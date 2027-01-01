@@ -1,0 +1,905 @@
+{
+    "id": 254,
+    "alias": "Vi",
+    "name": "蔚",
+    "title": "皮城执法官",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/254.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 30,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 105,
+        "healthRegen": 2,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 295,
+        "manaPerLevel": 65,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViPassive",
+            "name": "爆裂护盾",
+            "icon": "game/assets/characters/vi/hud/icons2d/vipassive.png",
+            "ranks": 1,
+            "summary": "蔚持续为护盾充能。护盾会在蔚的技能命中一名敌人后激活。",
+            "description": "蔚在用一个已激活的技能命中一名敌人或建筑物后，会获得10% 最大生命值护盾值，持续3秒。",
+            "details": "这个技能有16–7.5 (等级 1–18)秒的冷却时间，每当蔚触发爆弹重拳时，剩余的冷却时间就会减少4秒。",
+            "markup": "蔚在用一个已激活的技能命中一名敌人或建筑物后，会获得<shield><number of=\"TotalShield\">10% 最大生命值</number>护盾值</shield>，持续<number of=\"ShieldDuration\">3</number>秒。",
+            "values": {
+                "CDReductionOn3Hit": [
+                    4
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "16–7.5 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                15.5,
+                                15,
+                                14.5,
+                                14,
+                                13.5,
+                                13,
+                                12.5,
+                                12,
+                                11.5,
+                                11,
+                                10.5,
+                                10,
+                                9.5,
+                                9,
+                                8.5,
+                                8,
+                                7.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "10% 最大生命值",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% 最大生命值",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViQ",
+            "name": "强能冲拳",
+            "icon": "game/assets/characters/vi/hud/icons2d/viq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 法力",
+            "range": [
+                250
+            ],
+            "summary": "蔚对她的拳套进行充能，并且释放一记粉碎性的勾拳，同时带着她前冲。被她命中的敌人会被击退，同时会被施加一层爆弹重拳的效果。",
+            "description": "开始蓄力：蔚开始积蓄一次强力的冲拳，自身减速15%。\n释放：蔚向前冲刺，基于蓄力时间造成40/60/80/100/120 (+60% 额外攻击力)到100/150/200/250/300 (+150% 额外攻击力)物理伤害，并对命中的所有敌人施加爆弹重拳。蔚会在与一名敌方英雄碰撞时停下，并将其击退。",
+            "details": "命中的非英雄单位会被拉向蔚。\n如果蓄力被打断，那么这个技能会进入为期3秒的冷却时间。",
+            "markup": "<charge>开始蓄力：</charge>蔚开始积蓄一次强力的冲拳，自身<status>减速</status><number of=\"SelfSlow\" unit=\"%\">15%</number>。<br><br><release>释放：</release>蔚向前冲刺，基于蓄力时间造成<physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+60% 额外攻击力)</number>到<number of=\"MaxDamageTooltip\">100/150/200/250/300 (+150% 额外攻击力)</number>物理伤害</physicalDamage>，并对命中的所有敌人施加<spellName>爆弹重拳</spellName>。蔚会在与一名敌方英雄碰撞时停下，并将其<status>击</status><status>退</status>。",
+            "levelUp": [
+                {
+                    "name": "最小伤害",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "最大伤害",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "CanceledRefundTime": [
+                    3
+                ],
+                "ChargeDuration": [
+                    6
+                ],
+                "DashWallCheating": [
+                    50
+                ],
+                "ExtraDashRangeAtMaxCharge": [
+                    475
+                ],
+                "KnockbackDuration": [
+                    0.75
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MaxDamageMult": [
+                    2.5
+                ],
+                "MinDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "MinDashRange": [
+                    250
+                ],
+                "MinionDamageMult": [
+                    1
+                ],
+                "SelfSlow": [
+                    15
+                ],
+                "VFXChargeDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "100/150/200/250/300 (+150% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 额外攻击力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+60% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 额外攻击力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageTooltip": {
+                            "text": "100/150/200/250/300 (+175% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "175% 额外攻击力",
+                                    "values": [
+                                        1.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "40/60/80/100/120 (+70% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% 额外攻击力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "开始蓄力：蔚开始积蓄一次强力的冲拳，自身减速15%。\n释放：蔚向前冲刺，基于蓄力时间造成40/60/80/100/120 (+70% 额外攻击力)到100/150/200/250/300 (+175% 额外攻击力)物理伤害，并对命中的所有敌人施加爆弹重拳。蔚会在与一名敌方英雄碰撞时停下，并将其击退。",
+                    "markup": "<charge>开始蓄力：</charge>蔚开始积蓄一次强力的冲拳，自身<status>减速</status><number of=\"SelfSlow\" unit=\"%\">15%</number>。<br><br><release>释放：</release>蔚向前冲刺，基于蓄力时间造成<physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+70% 额外攻击力)</number>到<number of=\"MaxDamageTooltip\">100/150/200/250/300 (+175% 额外攻击力)</number>物理伤害</physicalDamage>，并对命中的所有敌人施加<spellName>爆弹重拳</spellName>。蔚会在与一名敌方英雄碰撞时停下，并将其<status>击</status><status>退</status>。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViW",
+            "name": "爆弹重拳",
+            "icon": "game/assets/characters/vi/hud/icons2d/viw.png",
+            "ranks": 5,
+            "costText": "被动",
+            "range": [
+                750
+            ],
+            "summary": "蔚的出拳会打破她对手的护甲，造成额外伤害并为她提供额外攻击速度。",
+            "description": "被动：对相同目标的每第三次攻击会造成额外4/5/6/7/8% (+3.5% / 100 额外攻击力)最大生命值的物理伤害，移除目标20%护甲，并为蔚提供30/35/40/45/50%攻击速度，持续4秒。它还可缩短爆裂护盾4秒冷却时间。",
+            "details": "对抗野怪时最多造成300伤害。",
+            "markup": "<spellPassive>被动：</spellPassive>对相同目标的每第三次攻击会造成额外<physicalDamage><number of=\"TotalDamageTooltip\" times=\"100\" unit=\"%\">4/5/6/7/8% (+3.5% / 100 额外攻击力)</number>最大生命值的物理伤害</physicalDamage>，移除目标<scaleArmor><number of=\"ShredAmount\" unit=\"%\">20%</number>护甲</scaleArmor>，并为蔚提供<attackSpeed><number of=\"AttackSpeed\" unit=\"%\">30/35/40/45/50%</number>攻击速度</attackSpeed>，持续<number of=\"SharedBuffsDuration\">4</number>秒。它还可缩短<spellName>爆裂护盾</spellName><number of=\"ViPassive:CDReductionOn3Hit\">4</number>秒冷却时间。",
+            "levelUp": [
+                {
+                    "name": "最大生命值伤害",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADCoefficient": [
+                    0.035
+                ],
+                "AttackSpeed": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MarkerBuffDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "SharedBuffsDuration": [
+                    4
+                ],
+                "ShredAmount": [
+                    20
+                ],
+                "StacksBeforeEffect": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "4/5/6/7/8% (+3.5% / 100 额外攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 额外攻击力",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "ViPassive:CDReductionOn3Hit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViE",
+            "name": "透体之劲",
+            "icon": "game/assets/characters/vi/hud/icons2d/vie.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                26,
+                32,
+                38,
+                44,
+                50
+            ],
+            "costText": "26/32/38/44/50 法力",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "summary": "蔚的下次攻击会爆裂，并透过她的目标，对目标身后的敌人造成伤害。",
+            "description": "蔚的下次攻击对目标和目标后方的敌人造成10/35/60/85/110 (+110% 攻击力) (+100% 法术强度)物理伤害。\n这个技能有2层充能(12/11/10/9/8秒充能时间)。",
+            "markup": "蔚的下次攻击对目标和目标后方的敌人造成<physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+110% 攻击力) (+100% 法术强度)</number>物理伤害</physicalDamage>。<br><br>这个技能有2层充能(12/11/10/9/8秒充能时间)。",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "10/35/60/85/110"
+                },
+                {
+                    "name": "充能时间",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.1
+                ],
+                "AttackBuffDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    10,
+                    35,
+                    60,
+                    85,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "StaticCooldown": [
+                    1
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "10/35/60/85/110 (+110% 攻击力) (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                35,
+                                60,
+                                85,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% 攻击力",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                -1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "10/35/60/85/110 (+100% 攻击力) (+100% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        35,
+                                        60,
+                                        85,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% 攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 法术强度",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "蔚的下次攻击对目标和目标后方的敌人造成10/35/60/85/110 (+100% 攻击力) (+100% 法术强度)物理伤害。\n这个技能有2层充能(12/11/10/9/8秒充能时间)。",
+                    "markup": "蔚的下次攻击对目标和目标后方的敌人造成<physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+100% 攻击力) (+100% 法术强度)</number>物理伤害</physicalDamage>。<br><br>这个技能有2层充能(12/11/10/9/8秒充能时间)。"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViR",
+            "name": "天霸横空烈轰",
+            "icon": "game/assets/characters/vi/hud/icons2d/vir.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                800
+            ],
+            "summary": "蔚撞向一名敌人，将途中的人击退到两边。当她接触到目标时，她会将目标击飞到空中，然后跳上去，将目标轰到地面上。",
+            "description": "蔚挑出一名敌方英雄，将其显形并不可阻挡地向其冲刺。在触碰到该英雄后，蔚会将其击飞1.3秒，并造成150/250/350 (+90% 额外攻击力)物理伤害。\n任何与蔚产生碰撞的敌人都会受到伤害、被震开并晕眩0.75秒。",
+            "markup": "蔚挑出一名敌方英雄，将其显形并不可阻挡地向其冲刺。在触碰到该英雄后，蔚会将其<status>击飞</status><number of=\"RStunDuration\">1.3</number>秒，并造成<physicalDamage><number of=\"Damage\">150/250/350 (+90% 额外攻击力)</number>物理伤害</physicalDamage>。<br><br>任何与蔚产生碰撞的敌人都会受到伤害、被震开并<status>晕眩</status><number of=\"SecondaryTargetStunDuration\">0.75</number>秒。",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "RBaseSpeed": [
+                    800
+                ],
+                "RBonusADRatio": [
+                    0.9
+                ],
+                "RStunDuration": [
+                    1.3
+                ],
+                "SecondaryTargetDamageMultiplier": [
+                    1
+                ],
+                "SecondaryTargetKnockbackDistance": [
+                    350
+                ],
+                "SecondaryTargetKnockbackDuration": [
+                    0.25
+                ],
+                "SecondaryTargetStunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+90% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 额外攻击力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "150/250/350 (+90% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 额外攻击力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            150,
+                            200,
+                            250
+                        ],
+                        "RBonusADRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "150/200/250 (+60% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 额外攻击力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryTargetDamage": {
+                            "text": "150/200/250 (+60% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 额外攻击力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "蔚挑出一名敌方英雄，将其显形并不可阻挡地向其冲刺。在触碰到该英雄后，蔚会将其击飞1.3秒，并造成150/200/250 (+60% 额外攻击力)物理伤害。\n任何与蔚产生碰撞的敌人都会受到伤害、被震开并晕眩0.75秒。",
+                    "markup": "蔚挑出一名敌方英雄，将其显形并不可阻挡地向其冲刺。在触碰到该英雄后，蔚会将其<status>击飞</status><number of=\"RStunDuration\">1.3</number>秒，并造成<physicalDamage><number of=\"Damage\">150/200/250 (+60% 额外攻击力)</number>物理伤害</physicalDamage>。<br><br>任何与蔚产生碰撞的敌人都会受到伤害、被震开并<status>晕眩</status><number of=\"SecondaryTargetStunDuration\">0.75</number>秒。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "陷阵",
+        "普攻"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02637
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.36,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical"
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

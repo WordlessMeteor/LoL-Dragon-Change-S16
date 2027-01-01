@@ -1,0 +1,1473 @@
+{
+    "id": 142,
+    "alias": "Zoe",
+    "name": "柔依",
+    "title": "暮光星靈",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/142.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 630,
+        "healthPerLevel": 106,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 425,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 340,
+        "selectionHeight": 145,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZoePassive",
+            "name": "閃耀星火",
+            "icon": "game/assets/characters/zoe/hud/icons2d/zoe_p.png",
+            "ranks": 1,
+            "description": "使用一個技能後，柔依下一次的普攻將造成額外 16–130 (等級 1–18) (+20% 魔法攻擊) 魔法傷害。",
+            "details": "強化攻擊會立刻造成傷害。",
+            "markup": "使用一個技能後，柔依下一次的普攻將造成額外 <magicDamage><number of=\"PassiveDamage\">16–130 (等級 1–18) (+20% 魔法攻擊)</number> 魔法傷害</magicDamage>。",
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "WPickupDurationChampion": [
+                    40
+                ],
+                "WPickupDurationMinion": [
+                    20
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "16–130 (等級 1–18) (+20% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                42,
+                                48,
+                                54,
+                                60,
+                                66,
+                                74,
+                                82,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔法攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveDamage": {
+                            "text": "16–130 (等級 1–18) (+40% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        16,
+                                        20,
+                                        24,
+                                        28,
+                                        32,
+                                        36,
+                                        42,
+                                        48,
+                                        54,
+                                        60,
+                                        66,
+                                        74,
+                                        82,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔法攻擊",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "使用一個技能後，柔依下一次的普攻將造成額外 16–130 (等級 1–18) (+40% 魔法攻擊) 魔法傷害。",
+                    "markup": "使用一個技能後，柔依下一次的普攻將造成額外 <magicDamage><number of=\"PassiveDamage\">16–130 (等級 1–18) (+40% 魔法攻擊)</number> 魔法傷害</magicDamage>。"
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "ZoeQ",
+            "name": "星迴百轉",
+            "icon": "game/assets/characters/zoe/hud/icons2d/zoe_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8.5,
+                8,
+                7.5,
+                7,
+                6.5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 魔力",
+            "range": [
+                800
+            ],
+            "summary": "柔依發射一顆星星，飛行期間她可以重啟技能，將星星導向至新的位置。星星在直線上飛行的距離越長，造成的傷害越高。",
+            "description": "柔依發射一顆星星，對第一名擊中的敵軍及周圍敵軍造成傷害，距離越遠傷害越高，介於52–100/82–130/112–160/142–190/172–220 (等級 1–18) (+60% 魔法攻擊)至130–250/205–325/280–400/355–475/430–550 (等級 1–18) (+150% 魔法攻擊)魔法傷害之間。\n重施技能即可將星星重新導向柔依附近的新位置。",
+            "markup": "柔依發射一顆星星，對第一名擊中的敵軍及周圍敵軍造成傷害，距離越遠傷害越高，介於<magicDamage><number of=\"TotalDamageTooltip\">52–100/82–130/112–160/142–190/172–220 (等級 1–18) (+60% 魔法攻擊)</number>至<number of=\"MaxDamageTooltip\">130–250/205–325/280–400/355–475/430–550 (等級 1–18) (+150% 魔法攻擊)</number>魔法傷害</magicDamage>之間。<br><br><recast>重施技能</recast>即可將星星重新導向柔依附近的新位置。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "8.5/8/7.5/7/6.5"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "MinionDamageMod": [
+                    1
+                ],
+                "UnnamedEffectAmount1": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "130–250/205–325/280–400/355–475/430–550 (等級 1–18) (+150% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    130,
+                                    135,
+                                    140,
+                                    145,
+                                    150,
+                                    155,
+                                    160,
+                                    165,
+                                    170,
+                                    177.5,
+                                    185,
+                                    192.5,
+                                    200,
+                                    210,
+                                    220,
+                                    230,
+                                    240,
+                                    250
+                                ],
+                                [
+                                    205,
+                                    210,
+                                    215,
+                                    220,
+                                    225,
+                                    230,
+                                    235,
+                                    240,
+                                    245,
+                                    252.5,
+                                    260,
+                                    267.5,
+                                    275,
+                                    285,
+                                    295,
+                                    305,
+                                    315,
+                                    325
+                                ],
+                                [
+                                    280,
+                                    285,
+                                    290,
+                                    295,
+                                    300,
+                                    305,
+                                    310,
+                                    315,
+                                    320,
+                                    327.5,
+                                    335,
+                                    342.5,
+                                    350,
+                                    360,
+                                    370,
+                                    380,
+                                    390,
+                                    400
+                                ],
+                                [
+                                    355,
+                                    360,
+                                    365,
+                                    370,
+                                    375,
+                                    380,
+                                    385,
+                                    390,
+                                    395,
+                                    402.5,
+                                    410,
+                                    417.5,
+                                    425,
+                                    435,
+                                    445,
+                                    455,
+                                    465,
+                                    475
+                                ],
+                                [
+                                    430,
+                                    435,
+                                    440,
+                                    445,
+                                    450,
+                                    455,
+                                    460,
+                                    465,
+                                    470,
+                                    477.5,
+                                    485,
+                                    492.5,
+                                    500,
+                                    510,
+                                    520,
+                                    530,
+                                    540,
+                                    550
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 魔法攻擊",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "52–100/82–130/112–160/142–190/172–220 (等級 1–18) (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    52,
+                                    54,
+                                    56,
+                                    58,
+                                    60,
+                                    62,
+                                    64,
+                                    66,
+                                    68,
+                                    71,
+                                    74,
+                                    77,
+                                    80,
+                                    84,
+                                    88,
+                                    92,
+                                    96,
+                                    100
+                                ],
+                                [
+                                    82,
+                                    84,
+                                    86,
+                                    88,
+                                    90,
+                                    92,
+                                    94,
+                                    96,
+                                    98,
+                                    101,
+                                    104,
+                                    107,
+                                    110,
+                                    114,
+                                    118,
+                                    122,
+                                    126,
+                                    130
+                                ],
+                                [
+                                    112,
+                                    114,
+                                    116,
+                                    118,
+                                    120,
+                                    122,
+                                    124,
+                                    126,
+                                    128,
+                                    131,
+                                    134,
+                                    137,
+                                    140,
+                                    144,
+                                    148,
+                                    152,
+                                    156,
+                                    160
+                                ],
+                                [
+                                    142,
+                                    144,
+                                    146,
+                                    148,
+                                    150,
+                                    152,
+                                    154,
+                                    156,
+                                    158,
+                                    161,
+                                    164,
+                                    167,
+                                    170,
+                                    174,
+                                    178,
+                                    182,
+                                    186,
+                                    190
+                                ],
+                                [
+                                    172,
+                                    174,
+                                    176,
+                                    178,
+                                    180,
+                                    182,
+                                    184,
+                                    186,
+                                    188,
+                                    191,
+                                    194,
+                                    197,
+                                    200,
+                                    204,
+                                    208,
+                                    212,
+                                    216,
+                                    220
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageTooltip": {
+                            "text": "130–250/205–325/280–400/355–475/430–550 (等級 1–18) (+175% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            130,
+                                            135,
+                                            140,
+                                            145,
+                                            150,
+                                            155,
+                                            160,
+                                            165,
+                                            170,
+                                            177.5,
+                                            185,
+                                            192.5,
+                                            200,
+                                            210,
+                                            220,
+                                            230,
+                                            240,
+                                            250
+                                        ],
+                                        [
+                                            205,
+                                            210,
+                                            215,
+                                            220,
+                                            225,
+                                            230,
+                                            235,
+                                            240,
+                                            245,
+                                            252.5,
+                                            260,
+                                            267.5,
+                                            275,
+                                            285,
+                                            295,
+                                            305,
+                                            315,
+                                            325
+                                        ],
+                                        [
+                                            280,
+                                            285,
+                                            290,
+                                            295,
+                                            300,
+                                            305,
+                                            310,
+                                            315,
+                                            320,
+                                            327.5,
+                                            335,
+                                            342.5,
+                                            350,
+                                            360,
+                                            370,
+                                            380,
+                                            390,
+                                            400
+                                        ],
+                                        [
+                                            355,
+                                            360,
+                                            365,
+                                            370,
+                                            375,
+                                            380,
+                                            385,
+                                            390,
+                                            395,
+                                            402.5,
+                                            410,
+                                            417.5,
+                                            425,
+                                            435,
+                                            445,
+                                            455,
+                                            465,
+                                            475
+                                        ],
+                                        [
+                                            430,
+                                            435,
+                                            440,
+                                            445,
+                                            450,
+                                            455,
+                                            460,
+                                            465,
+                                            470,
+                                            477.5,
+                                            485,
+                                            492.5,
+                                            500,
+                                            510,
+                                            520,
+                                            530,
+                                            540,
+                                            550
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "175% 魔法攻擊",
+                                    "values": [
+                                        1.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTooltip": {
+                            "text": "52–100/82–130/112–160/142–190/172–220 (等級 1–18) (+70% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            52,
+                                            54,
+                                            56,
+                                            58,
+                                            60,
+                                            62,
+                                            64,
+                                            66,
+                                            68,
+                                            71,
+                                            74,
+                                            77,
+                                            80,
+                                            84,
+                                            88,
+                                            92,
+                                            96,
+                                            100
+                                        ],
+                                        [
+                                            82,
+                                            84,
+                                            86,
+                                            88,
+                                            90,
+                                            92,
+                                            94,
+                                            96,
+                                            98,
+                                            101,
+                                            104,
+                                            107,
+                                            110,
+                                            114,
+                                            118,
+                                            122,
+                                            126,
+                                            130
+                                        ],
+                                        [
+                                            112,
+                                            114,
+                                            116,
+                                            118,
+                                            120,
+                                            122,
+                                            124,
+                                            126,
+                                            128,
+                                            131,
+                                            134,
+                                            137,
+                                            140,
+                                            144,
+                                            148,
+                                            152,
+                                            156,
+                                            160
+                                        ],
+                                        [
+                                            142,
+                                            144,
+                                            146,
+                                            148,
+                                            150,
+                                            152,
+                                            154,
+                                            156,
+                                            158,
+                                            161,
+                                            164,
+                                            167,
+                                            170,
+                                            174,
+                                            178,
+                                            182,
+                                            186,
+                                            190
+                                        ],
+                                        [
+                                            172,
+                                            174,
+                                            176,
+                                            178,
+                                            180,
+                                            182,
+                                            184,
+                                            186,
+                                            188,
+                                            191,
+                                            194,
+                                            197,
+                                            200,
+                                            204,
+                                            208,
+                                            212,
+                                            216,
+                                            220
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 魔法攻擊",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "柔依發射一顆星星，對第一名擊中的敵軍及周圍敵軍造成傷害，距離越遠傷害越高，介於52–100/82–130/112–160/142–190/172–220 (等級 1–18) (+70% 魔法攻擊)至130–250/205–325/280–400/355–475/430–550 (等級 1–18) (+175% 魔法攻擊)魔法傷害之間。\n重施技能即可將星星重新導向柔依附近的新位置。",
+                    "markup": "柔依發射一顆星星，對第一名擊中的敵軍及周圍敵軍造成傷害，距離越遠傷害越高，介於<magicDamage><number of=\"TotalDamageTooltip\">52–100/82–130/112–160/142–190/172–220 (等級 1–18) (+70% 魔法攻擊)</number>至<number of=\"MaxDamageTooltip\">130–250/205–325/280–400/355–475/430–550 (等級 1–18) (+175% 魔法攻擊)</number>魔法傷害</magicDamage>之間。<br><br><recast>重施技能</recast>即可將星星重新導向柔依附近的新位置。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ZoeQInterstitial",
+                    "speed": 1,
+                    "width": 50,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeQMis2",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 70,
+                    "minSpeed": 2500,
+                    "maxSpeed": 2500,
+                    "acceleration": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeQMis2SleepCombo",
+                    "movement": "accelerating",
+                    "speed": 2800,
+                    "width": 70,
+                    "minSpeed": 2800,
+                    "maxSpeed": 2800,
+                    "acceleration": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeQMis2Warning",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 60,
+                    "minSpeed": 2500,
+                    "maxSpeed": 2500,
+                    "acceleration": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeQMis2Warning2",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 60,
+                    "minSpeed": 2500,
+                    "maxSpeed": 2500,
+                    "acceleration": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeQMis2WarningSleepCombo",
+                    "movement": "accelerating",
+                    "speed": 2800,
+                    "width": 60,
+                    "minSpeed": 2800,
+                    "maxSpeed": 2800,
+                    "acceleration": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeQMissile",
+                    "speed": 1200,
+                    "width": 50,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZoeW",
+            "name": "法術竊盜",
+            "icon": "game/assets/characters/zoe/hud/icons2d/zoe_w.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "無消耗",
+            "range": [
+                3000,
+                4500,
+                6000,
+                3000,
+                3000
+            ],
+            "summary": "柔依可拾起敵方召喚師技能及主動道具效果的碎片，並施放一次該召喚師技能或主動道具效果。每次施放一個召喚師技能，她會獲得 3 顆星彈，其會朝最接近的敵方目標發射。",
+            "description": "被動：敵軍施放召喚師技能或使用主動道具時，會掉落法術碎片。有些士兵被柔依或鄰近友軍擊殺時也會掉落法術碎片。柔依撿起碎片後，可施放該技能一次。\n被動：每當柔依施放此技能或任何召喚師技能，會增加30/40/50/60/70%跑速2/2.25/2.5/2.75/3秒，並對最後一名被柔依普攻命中的目標發射3發星彈。每一發星彈可造成15/25/35/45/55 (+10% 魔法攻擊)魔法傷害。\n主動：施放柔依所撿起法術碎片的技能。",
+            "details": "法術碎片將能在地上保存 40 秒。\n每顆星彈都附加 閃耀星火",
+            "markup": "<spellPassive>被動：</spellPassive>敵軍施放召喚師技能或使用主動道具時，會掉落法術碎片。有些士兵被柔依或鄰近友軍擊殺時也會掉落法術碎片。柔依撿起碎片後，可施放該技能一次。<br><br><spellPassive>被動：</spellPassive>每當柔依施放此技能或任何召喚師技能，會增加<speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30/40/50/60/70%</number>跑速</speed><number of=\"MSDuration\">2/2.25/2.5/2.75/3</number>秒，並對最後一名被柔依普攻命中的目標發射3發星彈。每一發星彈可造成<magicDamage><number of=\"MissileDamageTooltip\">15/25/35/45/55 (+10% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><spellActive>主動：</spellActive>施放柔依所撿起法術碎片的技能。",
+            "levelUp": [
+                {
+                    "name": "總傷害",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "跑速",
+                    "text": "30/40/50/60/70%"
+                },
+                {
+                    "name": "加速持續時間",
+                    "text": "2/2.25/2.5/2.75/3"
+                }
+            ],
+            "values": {
+                "DurationOfSummonerCanCast": [
+                    60
+                ],
+                "MSDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "MoveSpeedDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "MoveSpeedMod": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MovementSpeed": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "TotalAPRatio": [
+                    0.1
+                ],
+                "TotalBaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "MissileDamageTooltip": {
+                    "text": "15/25/35/45/55 (+10% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TotalBaseDamage": [
+                            20,
+                            35,
+                            50,
+                            65,
+                            80
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamageTooltip": {
+                            "text": "20/35/50/65/80 (+10% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% 魔法攻擊",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：敵軍施放召喚師技能或使用主動道具時，會掉落法術碎片。有些士兵被柔依或鄰近友軍擊殺時也會掉落法術碎片。柔依撿起碎片後，可施放該技能一次。\n被動：每當柔依施放此技能或任何召喚師技能，會增加30/40/50/60/70%跑速2/2.25/2.5/2.75/3秒，並對最後一名被柔依普攻命中的目標發射3發星彈。每一發星彈可造成20/35/50/65/80 (+10% 魔法攻擊)魔法傷害。\n主動：施放柔依所撿起法術碎片的技能。",
+                    "markup": "<spellPassive>被動：</spellPassive>敵軍施放召喚師技能或使用主動道具時，會掉落法術碎片。有些士兵被柔依或鄰近友軍擊殺時也會掉落法術碎片。柔依撿起碎片後，可施放該技能一次。<br><br><spellPassive>被動：</spellPassive>每當柔依施放此技能或任何召喚師技能，會增加<speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30/40/50/60/70%</number>跑速</speed><number of=\"MSDuration\">2/2.25/2.5/2.75/3</number>秒，並對最後一名被柔依普攻命中的目標發射3發星彈。每一發星彈可造成<magicDamage><number of=\"MissileDamageTooltip\">20/35/50/65/80 (+10% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><spellActive>主動：</spellActive>施放柔依所撿起法術碎片的技能。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ZoeWPassiveMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "ZoeWPassiveMissileTwo",
+                    "speed": 1400,
+                    "castRange": [
+                        725
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3000,
+                4500,
+                6000,
+                3000,
+                3000
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZoeE",
+            "name": "沉睡夢域",
+            "icon": "game/assets/characters/zoe/hud/icons2d/zoe_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 魔力",
+            "range": [
+                800
+            ],
+            "summary": "使目標疲倦，接著陷入沉睡。沉睡期間，目標的魔法防禦將會降低。首次對該目標的攻擊會喚醒目標並造成雙倍傷害，此傷害不會超過系統設定的上限。",
+            "description": "柔依踢出一顆泡泡，造成70/110/150/190/230 (+45% 魔法攻擊)魔法傷害，若沒有擊中任何目標，則會做為陷阱停留在場上。泡泡飛越地行物後飛行距離將提升。\n如果泡泡或陷阱命中敵方英雄，她會重置16/19.5/23/26.5/30%的冷卻時間。\n在延遲一段時間後，被泡泡命中的目標會陷入沉睡狀態，且魔防減少30%，持續2秒。普攻和技能命中目標後會中斷沉睡，但可造成雙倍傷害，最多造成70/110/150/190/230 (+45% 魔法攻擊)真實傷害。",
+            "details": "目標陷入沉睡前，會先變得疲倦，受到逐漸增加的緩速效果(最多10/15/20/25/30%)。",
+            "markup": "柔依踢出一顆泡泡，造成<magicDamage><number of=\"TotalDamageTooltip\">70/110/150/190/230 (+45% 魔法攻擊)</number>魔法傷害</magicDamage>，若沒有擊中任何目標，則會做為陷阱停留在場上。泡泡飛越地行物後飛行距離將提升。<br><br>如果泡泡或陷阱命中敵方英雄，她會重置<number of=\"CooldownRefresh\" times=\"100\" unit=\"%\">16/19.5/23/26.5/30%</number>的冷卻時間。<br><br>在延遲一段時間後，被泡泡命中的目標會陷入<status>沉睡</status>狀態，且<scaleMR>魔防</scaleMR>減少<number of=\"PercentPen\" times=\"100\" unit=\"%\">30%</number>，持續2秒。普攻和技能命中目標後會中斷沉睡，但可造成雙倍傷害，最多造成<trueDamage><number of=\"BreakDamageTooltip\">70/110/150/190/230 (+45% 魔法攻擊)</number>真實傷害</trueDamage>。<br><br>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "額外傷害上限",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "冷卻時間重置",
+                    "text": "16/19.5/23/26.5/30%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BrittleLinger": [
+                    1
+                ],
+                "CooldownRefresh": [
+                    0.16,
+                    0.195,
+                    0.23,
+                    0.265,
+                    0.3
+                ],
+                "DrowsyDuration": [
+                    1.4
+                ],
+                "DrowsySlow": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "PercentPen": [
+                    0.3
+                ],
+                "SleepDuration": [
+                    2.25
+                ],
+                "TrapLife": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BreakDamageTooltip": {
+                    "text": "70/110/150/190/230 (+45% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔法攻擊",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "70/110/150/190/230 (+45% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔法攻擊",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            85,
+                            125,
+                            165,
+                            205,
+                            245
+                        ]
+                    },
+                    "formulas": {
+                        "BreakDamageTooltip": {
+                            "text": "85/125/165/205/245 (+45% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        125,
+                                        165,
+                                        205,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% 魔法攻擊",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTooltip": {
+                            "text": "85/125/165/205/245 (+45% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        125,
+                                        165,
+                                        205,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% 魔法攻擊",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "柔依踢出一顆泡泡，造成85/125/165/205/245 (+45% 魔法攻擊)魔法傷害，若沒有擊中任何目標，則會做為陷阱停留在場上。泡泡飛越地行物後飛行距離將提升。\n如果泡泡或陷阱命中敵方英雄，她會重置16/19.5/23/26.5/30%的冷卻時間。\n在延遲一段時間後，被泡泡命中的目標會陷入沉睡狀態，且魔防減少30%，持續2秒。普攻和技能命中目標後會中斷沉睡，但可造成雙倍傷害，最多造成85/125/165/205/245 (+45% 魔法攻擊)真實傷害。",
+                    "markup": "柔依踢出一顆泡泡，造成<magicDamage><number of=\"TotalDamageTooltip\">85/125/165/205/245 (+45% 魔法攻擊)</number>魔法傷害</magicDamage>，若沒有擊中任何目標，則會做為陷阱停留在場上。泡泡飛越地行物後飛行距離將提升。<br><br>如果泡泡或陷阱命中敵方英雄，她會重置<number of=\"CooldownRefresh\" times=\"100\" unit=\"%\">16/19.5/23/26.5/30%</number>的冷卻時間。<br><br>在延遲一段時間後，被泡泡命中的目標會陷入<status>沉睡</status>狀態，且<scaleMR>魔防</scaleMR>減少<number of=\"PercentPen\" times=\"100\" unit=\"%\">30%</number>，持續2秒。普攻和技能命中目標後會中斷沉睡，但可造成雙倍傷害，最多造成<trueDamage><number of=\"BreakDamageTooltip\">85/125/165/205/245 (+45% 魔法攻擊)</number>真實傷害</trueDamage>。<br><br>"
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "ZoeE",
+                    "speed": 1850,
+                    "width": 40,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ZoeEDistanceSolver",
+                    "speed": 99999,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ZoeEDistanceSolver2",
+                    "speed": 99999,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ZoeEDistanceSolver3",
+                    "speed": 99999,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ZoeEDistanceSolver4",
+                    "speed": 99999,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ZoeEMis",
+                    "speed": 1850,
+                    "width": 50,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeEMisAudio",
+                    "speed": 1850,
+                    "width": 1,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "ZoeEb",
+                    "speed": 1850,
+                    "width": 70,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "ZoeEb2",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        2875
+                    ]
+                },
+                {
+                    "spell": "ZoeEb3",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        2875
+                    ]
+                },
+                {
+                    "spell": "ZoeEb4",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        2875
+                    ]
+                },
+                {
+                    "spell": "ZoeEb5",
+                    "speed": 1700,
+                    "width": 80,
+                    "castRange": [
+                        2875
+                    ]
+                },
+                {
+                    "spell": "ZoeEc",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.8,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZoeR",
+            "name": "星界躍動",
+            "icon": "game/assets/characters/zoe/hud/icons2d/zoe_r.png",
+            "ranks": 3,
+            "cooldown": [
+                11,
+                8,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                575
+            ],
+            "summary": "暫時傳送至附近新的位置，1 秒後返回原本的位置。",
+            "description": "柔依傳送到附近的一個位置 1 秒後傳送回原來的位置。在此期間，柔依可以使用技能和攻擊，但無法移動。",
+            "details": "在傳送期間，柔依的視線將能夠穿過牆體。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "11/8/5"
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                575
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "爆發",
+        "遠距攻擊"
+    ],
+    "since": "7.23",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01621
+        }
+    ],
+    "attack": {
+        "castTime": 0.2453774,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZoeBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "ZoeCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "extra",
+            "spell": "ZoeBasicAttackPassive",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "ZoeBasicAttack2",
+            "spellSpeed": 1900,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "extra",
+            "spell": "ZoeBasicAttack3",
+            "spellSpeed": 1900,
+            "missileSpeed": 1900
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

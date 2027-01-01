@@ -1,0 +1,773 @@
+{
+    "id": 44,
+    "alias": "Taric",
+    "name": "塔里克",
+    "title": "瓦洛兰之盾",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 40,
+        "armorPerLevel": 4.3,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 99,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaricPassive",
+            "name": "正气凌人",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_passive.png",
+            "ranks": 1,
+            "summary": "每次施放技能会强化塔里克的下2次普攻，以造成额外魔法伤害，使他的基础技能的冷却时间减少，并且可以快速地连续攻击。",
+            "description": "在使用一次技能后，塔里克在5秒内的下2次攻击获得100%攻击速度，造成额外的25–93 (等级 1–18) (+15% 额外护甲)魔法伤害，并使他的基础技能的冷却时间缩短1秒。",
+            "markup": "在使用一次技能后，塔里克在<number of=\"Duration\">5</number>秒内的下2次攻击获得<attackSpeed>100%攻击速度</attackSpeed>，造成额外的<magicDamage><number of=\"TotalDamage\">25–93 (等级 1–18) (+15% 额外护甲)</number>魔法伤害</magicDamage>，并使他的基础技能的冷却时间缩短<number of=\"CDR\">1</number>秒。",
+            "values": {
+                "ArmorDamageValue": [
+                    0.15
+                ],
+                "BaseDamageMultiplierForModesBalance": [
+                    1
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "CDR": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25–93 (等级 1–18) (+15% 额外护甲)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                29,
+                                33,
+                                37,
+                                41,
+                                45,
+                                49,
+                                53,
+                                57,
+                                61,
+                                65,
+                                69,
+                                73,
+                                77,
+                                81,
+                                85,
+                                89,
+                                93
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "15% 额外护甲",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaricQ",
+            "name": "星光之触",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60法力值，所有充能数",
+            "recharge": [
+                15
+            ],
+            "range": [
+                325
+            ],
+            "summary": "基于已储存的充能来治疗附近的友方英雄。【正气凌人】的强化普攻会为这个技能提供一层充能。",
+            "description": "被动：每15秒和打出一次正气凌人攻击时获得一层效果(最多1/2/3/4/5)。\n主动：消耗所有层数来为附近的友方英雄们回复25 (+15% 法术强度) (+1% 最大生命值)x层数的生命值(在1/2/3/4/5层时回复25/50/75/100/125 (+15/30/45/60/75% 法术强度) (+1/2/3/4/5% 最大生命值)生命值)。",
+            "markup": "<spellPassive>被动：</spellPassive>每<number of=\"StackCooldown\">15</number>秒和打出一次<spellName>正气凌人</spellName>攻击时获得一层效果(最多<number of=\"MaxCharges\">1/2/3/4/5</number>)。<br><br><spellActive>主动：</spellActive>消耗所有层数来为附近的友方英雄们回复<healing><number of=\"HealingPerStack\">25 (+15% 法术强度) (+1% 最大生命值)</number>x层数的生命值</healing>(在<number of=\"MaxCharges\">1/2/3/4/5</number>层时回复<healing><number of=\"MaxStackHealing\">25/50/75/100/125 (+15/30/45/60/75% 法术强度) (+1/2/3/4/5% 最大生命值)</number>生命值</healing>)。",
+            "levelUp": [
+                {
+                    "name": "最大充能",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "最大治疗效果",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "BaseHealMax": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "HealingAPRatio": [
+                    0.15
+                ],
+                "HealingHPRatio": [
+                    0.01
+                ],
+                "HealingPerStackBase": [
+                    25
+                ],
+                "MaxCharges": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "Recharge": [
+                    15
+                ]
+            },
+            "formulas": {
+                "HealingPerStack": {
+                    "text": "25 (+15% 法术强度) (+1% 最大生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 法术强度",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% 最大生命值",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MaxStackHealing": {
+                    "text": "25/50/75/100/125 (+15/30/45/60/75% 法术强度) (+1/2/3/4/5% 最大生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15/30/45/60/75% 法术强度",
+                            "values": [
+                                0.15,
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1/2/3/4/5% 最大生命值",
+                            "values": [
+                                0.01,
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StackCooldown": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealingAPRatio": [
+                            0.07
+                        ],
+                        "HealingHPRatio": [
+                            0.005
+                        ],
+                        "HealingPerStackBase": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingPerStack": {
+                            "text": "20 (+7% 法术强度) (+0.5% 最大生命值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7% 法术强度",
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5% 最大生命值",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxStackHealing": {
+                            "text": "20/40/60/80/100 (+7/14/21/28/35% 法术强度) (+0.5/1/1.5/2/2.5% 最大生命值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7/14/21/28/35% 法术强度",
+                                    "values": [
+                                        0.07,
+                                        0.14,
+                                        0.21,
+                                        0.28,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5/1/1.5/2/2.5% 最大生命值",
+                                    "values": [
+                                        0.005,
+                                        0.01,
+                                        0.015,
+                                        0.02,
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：每15秒和打出一次正气凌人攻击时获得一层效果(最多1/2/3/4/5)。\n主动：消耗所有层数来为附近的友方英雄们回复20 (+7% 法术强度) (+0.5% 最大生命值)x层数的生命值(在1/2/3/4/5层时回复20/40/60/80/100 (+7/14/21/28/35% 法术强度) (+0.5/1/1.5/2/2.5% 最大生命值)生命值)。",
+                    "markup": "<spellPassive>被动：</spellPassive>每<number of=\"StackCooldown\">15</number>秒和打出一次<spellName>正气凌人</spellName>攻击时获得一层效果(最多<number of=\"MaxCharges\">1/2/3/4/5</number>)。<br><br><spellActive>主动：</spellActive>消耗所有层数来为附近的友方英雄们回复<healing><number of=\"HealingPerStack\">20 (+7% 法术强度) (+0.5% 最大生命值)</number>x层数的生命值</healing>(在<number of=\"MaxCharges\">1/2/3/4/5</number>层时回复<healing><number of=\"MaxStackHealing\">20/40/60/80/100 (+7/14/21/28/35% 法术强度) (+0.5/1/1.5/2/2.5% 最大生命值)</number>生命值</healing>)。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaricW",
+            "name": "坚毅壁垒",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 法力",
+            "range": [
+                800
+            ],
+            "summary": "被动提升塔里克和带有【坚毅壁垒】效果的友方英雄的护甲。\n主动施放会为一名友方英雄提供护盾和【坚毅壁垒】效果，只要该英雄呆在塔里克身边，【坚毅壁垒】效果会一直持续。塔里克的技能也会从带有【坚毅壁垒】效果的友方英雄身上施放。",
+            "description": "被动：塔里克获得6/7/8/9/10% 护甲护甲并在他和被此技能绑定过的友方英雄之间形成一条灵链。只要他们在彼此附近，该友方英雄就会获得6/7/8/9/10% 护甲护甲并且塔里克的各个技能也会从他自己和该友方英雄处施放。\n主动：塔里克与一名友方英雄进行绑定，提供持续2.5秒的7/8/9/10/11%最大生命值的护盾值。",
+            "details": "模仿的技能效果不会叠加。\n同一时间仅能绑定一名友方英雄。",
+            "markup": "<spellPassive>被动：</spellPassive>塔里克获得<scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% 护甲</number>护甲</scaleArmor>并在他和被此技能绑定过的友方英雄之间形成一条灵链。只要他们在彼此附近，该友方英雄就会获得<scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% 护甲</number>护甲</scaleArmor>并且塔里克的各个技能也会从他自己和该友方英雄处施放。<br><br><spellPassive>主动：</spellPassive>塔里克与一名友方英雄进行绑定，提供持续<number of=\"ShieldDuration\">2.5</number>秒的<shield><number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number>最大生命值的护盾值</shield>。",
+            "levelUp": [
+                {
+                    "name": "被动护甲",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "护盾收益系数",
+                    "text": "7/8/9/10/11%"
+                }
+            ],
+            "values": {
+                "ArmorBonusPercentage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "LeashBreakActualRange": [
+                    1300
+                ],
+                "LeashBreakWarningRange": [
+                    1000
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldHPRatio": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "6/7/8/9/10% 护甲",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "6/7/8/9/10% 护甲",
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorBonusPercentage": [
+                            0.045,
+                            0.05,
+                            0.055,
+                            0.06,
+                            0.065
+                        ]
+                    },
+                    "formulas": {
+                        "BonusArmor": {
+                            "text": "4.5/5/5.5/6/6.5% 护甲",
+                            "parts": [
+                                {
+                                    "by": "armor",
+                                    "text": "4.5/5/5.5/6/6.5% 护甲",
+                                    "values": [
+                                        0.045,
+                                        0.05,
+                                        0.055,
+                                        0.06,
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：塔里克获得4.5/5/5.5/6/6.5% 护甲护甲并在他和被此技能绑定过的友方英雄之间形成一条灵链。只要他们在彼此附近，该友方英雄就会获得4.5/5/5.5/6/6.5% 护甲护甲并且塔里克的各个技能也会从他自己和该友方英雄处施放。\n主动：塔里克与一名友方英雄进行绑定，提供持续2.5秒的7/8/9/10/11%最大生命值的护盾值。",
+                    "markup": "<spellPassive>被动：</spellPassive>塔里克获得<scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% 护甲</number>护甲</scaleArmor>并在他和被此技能绑定过的友方英雄之间形成一条灵链。只要他们在彼此附近，该友方英雄就会获得<scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% 护甲</number>护甲</scaleArmor>并且塔里克的各个技能也会从他自己和该友方英雄处施放。<br><br><spellPassive>主动：</spellPassive>塔里克与一名友方英雄进行绑定，提供持续<number of=\"ShieldDuration\">2.5</number>秒的<shield><number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number>最大生命值的护盾值</shield>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaricWAllyBuffMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaricE",
+            "name": "炫光",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                610
+            ],
+            "summary": "塔里克准备施放一束星光，在短暂的延迟后，会对敌人造成魔法伤害和晕眩效果。",
+            "description": "塔里克投射一束星光，在1秒后爆裂，以造成90/130/170/210/250 (+50% 法术强度) (+50% 额外护甲)魔法伤害并使敌人们晕眩1.5秒。",
+            "details": "如果友军在施放技能期间消失，则该技能无法由其施放。",
+            "markup": "塔里克投射一束星光，在<number of=\"ChargeDuration\">1</number>秒后爆裂，以造成<magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+50% 法术强度) (+50% 额外护甲)</number>魔法伤害</magicDamage>并使敌人们<status>晕眩</status><number of=\"StunDuration\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ChargeDuration": [
+                    1
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+50% 法术强度) (+50% 额外护甲)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "50% 额外护甲",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaricR",
+            "name": "宇宙之辉",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "summary": "在短暂的延迟后，放射一道宇宙能量到附近的友方英雄身上，让他们免疫伤害一段时间。",
+            "description": "塔里克召唤来自天堂的保护。在2.5秒后，附近的所有友方英雄都会免疫伤害2.5秒。",
+            "markup": "塔里克召唤来自天堂的保护。在<number of=\"InitialDelay\">2.5</number>秒后，附近的所有友方英雄都会免疫伤害<number of=\"InvulnDuration\">2.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "InitialDelay": [
+                    2.5
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InvulnDuration": [
+                            2
+                        ]
+                    },
+                    "description": "塔里克召唤来自天堂的保护。在2.5秒后，附近的所有友方英雄都会免疫伤害2秒。",
+                    "markup": "塔里克召唤来自天堂的保护。在<number of=\"InitialDelay\">2.5</number>秒后，附近的所有友方英雄都会免疫伤害<number of=\"InvulnDuration\">2</number>秒。"
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "耐久",
+        "友军保护"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaricBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

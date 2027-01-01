@@ -1,0 +1,880 @@
+{
+    "id": 888,
+    "alias": "Renata",
+    "name": "ريناتا غلاسك",
+    "title": "بارونة الكيمتيك",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/888.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 545,
+        "healthPerLevel": 94,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenataPassive",
+            "name": "النفوذ",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_p.png",
+            "ranks": 1,
+            "summary": "تُلحق هجمات ريناتا ضررًا إضافيًا وتَسِمُ الأعداء. يمكن لحلفاء ريناتا مهاجمة الأعداء الموسومين ليلحقوا بهم ضررًا إضافيًا.",
+            "description": "تَسِمُ هجمات ريناتا الأعداء لمدة 6 ثوان وتلحق مقدارًا إضافيًا من 1–3.3% (المستوى 1–18) (+2% / 100 قوة القدرة) ضرر السحر كنسبة من الصحة القصوى إذا لم يكونوا موسومين.\nتستهلك هجمات أبطال الحلفاء وقدراتهم الوسم وتلحق 1–3.3% (المستوى 1–18) (+2% / 100 قوة القدرة) ضرر السحر كنسبة من الصحة القصوى.\nبإمكان ريناتا وسم هدف واحد في كل مرة.",
+            "markup": "تَسِمُ هجمات ريناتا الأعداء لمدة <number of=\"PassiveDuration\">6</number> ثوان وتلحق مقدارًا إضافيًا من <magicDamage><number of=\"PercentAmpCalcSelf\" times=\"100\" unit=\"%\">1–3.3% (المستوى 1–18) (+2% / 100 قوة القدرة)</number> ضرر السحر كنسبة من الصحة القصوى</magicDamage> إذا لم يكونوا موسومين.<br><br>تستهلك هجمات أبطال الحلفاء وقدراتهم الوسم وتلحق <magicDamage><number of=\"PercentAmpCalc\" times=\"100\" unit=\"%\">1–3.3% (المستوى 1–18) (+2% / 100 قوة القدرة)</number> ضرر السحر كنسبة من الصحة القصوى</magicDamage>.<br><br><rules>بإمكان ريناتا وسم هدف واحد في كل مرة.</rules>",
+            "values": {
+                "APToPercentRatio": [
+                    0.0002
+                ],
+                "MonsterDamageCap": [
+                    150
+                ],
+                "PassiveDuration": [
+                    6
+                ],
+                "PercentAmp": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "PercentAmpCalc": {
+                    "text": "1–3.3% (المستوى 1–18) (+2% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 قوة القدرة",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "PercentAmpCalcSelf": {
+                    "text": "1–3.3% (المستوى 1–18) (+2% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 قوة القدرة",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "RenataPassiveBasicAttack",
+                    "speed": 1800
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RenataQ",
+            "name": "المصافحة",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 المانا",
+            "range": [
+                900
+            ],
+            "summary": "تطلق ريناتا قذيفةً تثبت أول عدو تصيبه في مكانه، ويمكنها إعادة إلقاء القدرة لرمي العدو في اتجاه مُعين.",
+            "description": "تطلق ريناتا قذيفةً من ذراعها تثبّت أول عدو تصيبه في مكانه لمدة 1 ثوان وتلحق 80/125/170/215/260 (+80% قوة القدرة) ضرر سحر.\nإعادة الإلقاء: تسحب ريناتا العدو باتجاه ما وتلحق 80/125/170/215/260 (+80% قوة القدرة) ضرر سحر بالأعداء الذين تم رميهم و تصعقهم لمدة 0.5 ثوان إذا ما كان العدو الذي تم رميه بطلًا.",
+            "markup": "تطلق ريناتا قذيفةً من ذراعها <status>تثبّت</status> أول عدو تصيبه في مكانه لمدة <number of=\"RootDuration\">1</number> ثوان وتلحق <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% قوة القدرة)</number></magicDamage> <magicDamage>ضرر سحر</magicDamage>.<br><br><recast>إعادة الإلقاء:</recast> <status>تسحب</status> ريناتا العدو باتجاه ما وتلحق <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء الذين تم رميهم و <status>تصعقهم</status> لمدة <number of=\"StunDuration\">0.5</number> ثوان إذا ما كان العدو الذي تم رميه بطلًا.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "PullDistance": [
+                    275
+                ],
+                "RootDuration": [
+                    1
+                ],
+                "SelfSlow": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+90% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% قوة القدرة",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تطلق ريناتا قذيفةً من ذراعها تثبّت أول عدو تصيبه في مكانه لمدة 1 ثوان وتلحق 80/125/170/215/260 (+90% قوة القدرة) ضرر سحر.\nإعادة الإلقاء: تسحب ريناتا العدو باتجاه ما وتلحق 80/125/170/215/260 (+90% قوة القدرة) ضرر سحر بالأعداء الذين تم رميهم و تصعقهم لمدة 0.5 ثوان إذا ما كان العدو الذي تم رميه بطلًا.",
+                    "markup": "تطلق ريناتا قذيفةً من ذراعها <status>تثبّت</status> أول عدو تصيبه في مكانه لمدة <number of=\"RootDuration\">1</number> ثوان وتلحق <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% قوة القدرة)</number></magicDamage> <magicDamage>ضرر سحر</magicDamage>.<br><br><recast>إعادة الإلقاء:</recast> <status>تسحب</status> ريناتا العدو باتجاه ما وتلحق <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء الذين تم رميهم و <status>تصعقهم</status> لمدة <number of=\"StunDuration\">0.5</number> ثوان إذا ما كان العدو الذي تم رميه بطلًا."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataQ",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenataW",
+            "name": "خطة الإنقاذ",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_w.png",
+            "ranks": 5,
+            "cooldown": [
+                28,
+                27,
+                26,
+                25,
+                24
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 المانا",
+            "range": [
+                800
+            ],
+            "summary": "تُحفّز ريناتا بطلًا حليفًا ليقاتل بقوة أكبر، مما يؤخر موته ويحتمل أن تنقذه إذا حقق إطاحة.",
+            "description": "تُشبع ريناتا بطلًا حليفًا وتمنحه 10/15/20/25/30% (+1% / 100 قوة القدرة) سرعة هجوم و 10/12.5/15/17.5/20% (+1% / 100 قوة القدرة) سرعة حركة باتجاه الأعداء، تتزايد إلى 20/30/40/50/60% (+2% / 100 قوة القدرة) سرعة هجوم و 20/25/30/35/40% (+2% / 100 قوة القدرة) سرعة حركة خلال 5 ثوان. تتسبب الإطاحات بتجديد مدة المحفز.\nإذا كان الحليف على وشك الموت، سيعود إلى كامل صحته بدلًا من ذلك، يتلاشى بعدها المحفز على مدى 3 ثوان.\nإذا تلقى إطاحة أثناء التلاشي، سيتم الضبط إلى 20% من الصحة القصوى ويتوقف التلاشي.\nبالإمكان تأجيل موت البطل عبر العلاج أو تأثيرات مشابهة عندما يكون في مرحلة التلاشي، لكن لا يمكن منعها إلى أن يتلقى البطل إطاحة. بإمكان الأبطال تأجيل موتهم مرة واحدة فقط.",
+            "markup": "تُشبع ريناتا بطلًا حليفًا وتمنحه <attackSpeed><number of=\"ASCalc\" times=\"100\" unit=\"%\">10/15/20/25/30% (+1% / 100 قوة القدرة)</number> سرعة هجوم</attackSpeed> و <speed><number of=\"MSCalc\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20% (+1% / 100 قوة القدرة)</number> سرعة حركة</speed> باتجاه الأعداء، تتزايد إلى <attackSpeed><number of=\"FinalASCalc\" times=\"100\" unit=\"%\">20/30/40/50/60% (+2% / 100 قوة القدرة)</number> سرعة هجوم</attackSpeed> و <speed><number of=\"FinalMSCalc\" times=\"100\" unit=\"%\">20/25/30/35/40% (+2% / 100 قوة القدرة)</number> سرعة حركة</speed> خلال <number of=\"Duration\">5</number> ثوان.  تتسبب الإطاحات بتجديد مدة المحفز.<br><br>إذا كان الحليف على وشك الموت، سيعود إلى كامل صحته بدلًا من ذلك، يتلاشى بعدها المحفز على مدى 3 ثوان.<br><br>إذا تلقى إطاحة أثناء التلاشي، سيتم الضبط إلى <healing><number of=\"TriumphPercent\" unit=\"%\">20%</number> من الصحة القصوى</healing> ويتوقف التلاشي.<br><br><rules>بالإمكان تأجيل موت البطل عبر العلاج أو تأثيرات مشابهة عندما يكون في مرحلة التلاشي، لكن لا يمكن منعها إلى أن يتلقى البطل إطاحة. بإمكان الأبطال تأجيل موتهم مرة واحدة فقط.</rules>",
+            "levelUp": [
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "سرعة الحركة",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "28/27/26/25/24"
+                }
+            ],
+            "values": {
+                "APToPercentRatio": [
+                    0.01
+                ],
+                "BonusAttackSpeed": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusMoveSpeed": [
+                    10,
+                    12.5,
+                    15,
+                    17.5,
+                    20
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStatMultiplier": [
+                    2
+                ],
+                "TagDuration": [
+                    6
+                ],
+                "TicksBeforeDeath": [
+                    10
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "TriumphPercent": [
+                    20
+                ]
+            },
+            "formulas": {
+                "ASCalc": {
+                    "text": "10/15/20/25/30% (+1% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 قوة القدرة",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "FinalASCalc": {
+                    "text": "20/30/40/50/60% (+2% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 قوة القدرة",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "FinalMSCalc": {
+                    "text": "20/25/30/35/40% (+2% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 قوة القدرة",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "MSCalc": {
+                    "text": "10/12.5/15/17.5/20% (+1% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 قوة القدرة",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "{85d7d7f0}": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenataE",
+            "name": "برنامج الولاء",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 المانا",
+            "range": [
+                800
+            ],
+            "summary": "ترسل ريناتا زوجًا من القذائف الكيميائية، فتُدرّع الحلفاء وتلحق الضرر بالأعداء المصابين وتبطئهم.",
+            "description": "ترسل ريناتا زوجًا من القذائف الكيميائية، فتلحق 65/95/125/155/185 (+55% قوة القدرة) ضرر سحر و إبطاء بالأعداء المحيطين والأعداء المصابين بنسبة 30% لمدة 2 ثوان. يكسب الحلفاء المصابين 50/65/80/95/110 (+50% قوة القدرة) درع لمدة 3 ثوان.",
+            "markup": "ترسل ريناتا زوجًا من القذائف الكيميائية، فتلحق <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% قوة القدرة)</number> ضرر سحر</magicDamage> و <status>إبطاء</status> بالأعداء المحيطين والأعداء المصابين بنسبة 30% لمدة <number of=\"SlowDuration\">2</number> ثوان. يكسب الحلفاء المصابين <shield><number of=\"ShieldCalc\">50/65/80/95/110 (+50% قوة القدرة)</number> درع</shield> لمدة <number of=\"ShieldDuration\">3</number> ثوان.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "مقدار الدرع",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "EndAoE": [
+                    225
+                ],
+                "InitialAoE": [
+                    325
+                ],
+                "ShieldAPRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldValue": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    30
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/65/80/95/110 (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+55% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% قوة القدرة",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{fe737c05}": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldCalc": {
+                            "text": "50/65/80/95/110 (+60% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% قوة القدرة",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ترسل ريناتا زوجًا من القذائف الكيميائية، فتلحق 65/95/125/155/185 (+55% قوة القدرة) ضرر سحر و إبطاء بالأعداء المحيطين والأعداء المصابين بنسبة 30% لمدة 2 ثوان. يكسب الحلفاء المصابين 50/65/80/95/110 (+60% قوة القدرة) درع لمدة 3 ثوان.",
+                    "markup": "ترسل ريناتا زوجًا من القذائف الكيميائية، فتلحق <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% قوة القدرة)</number> ضرر سحر</magicDamage> و <status>إبطاء</status> بالأعداء المحيطين والأعداء المصابين بنسبة 30% لمدة <number of=\"SlowDuration\">2</number> ثوان. يكسب الحلفاء المصابين <shield><number of=\"ShieldCalc\">50/65/80/95/110 (+60% قوة القدرة)</number> درع</shield> لمدة <number of=\"ShieldDuration\">3</number> ثوان."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataE",
+                    "speed": 1450,
+                    "width": 110,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenataR",
+            "name": "استحواذ معادي",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                2000
+            ],
+            "summary": "تطلق ريناتا موجة من المواد الكيميائية، فتجعل الأعداء المصابين يدخلون في طور الجنون الجامح.",
+            "description": "تطلق ريناتا موجة من المواد الكيميائية فتسبب الجنون الجامح للأعداء لمدة 1.25/1.75/2.25 ثوان، تجعلهم يهاجمون أقرب وحدة إليهم مع إعطاء الأولوية لحلفائهم.\nأثناء الجنون الجامح، يكسب الأعداء 100% سرعة هجوم.",
+            "markup": "تطلق ريناتا موجة من المواد الكيميائية فتسبب <status>الجنون الجامح</status> للأعداء لمدة <number of=\"BerserkDuration\">1.25/1.75/2.25</number> ثوان، تجعلهم يهاجمون أقرب وحدة إليهم مع إعطاء الأولوية لحلفائهم.<br><br>أثناء <status>الجنون الجامح</status>، يكسب الأعداء <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">100%</number> سرعة هجوم</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "المدة",
+                    "text": "1.25/1.75/2.25"
+                }
+            ],
+            "values": {
+                "BerserkDuration": [
+                    1.25,
+                    1.75,
+                    2.25
+                ],
+                "BonusAttackSpeed": [
+                    1
+                ]
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "RenataRMissile",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RenataRMissileSides",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "إعاقة تحكم",
+        "حماية الحليف"
+    ],
+    "since": "12.4",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01027
+        }
+    ],
+    "attack": {
+        "castTime": 0.3008,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenataBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "RenataBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

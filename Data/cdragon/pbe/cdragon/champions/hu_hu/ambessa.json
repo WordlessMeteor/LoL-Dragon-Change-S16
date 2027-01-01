@@ -1,0 +1,1359 @@
+{
+    "id": 799,
+    "alias": "Ambessa",
+    "name": "Ambessa",
+    "title": "A háború mátriárkája",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/799.png",
+    "resource": "Energia",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmbessaPassive",
+            "name": "A Sárkánykutya lépte",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_passive.png",
+            "ranks": 1,
+            "range": [
+                350
+            ],
+            "summary": "Ha egy képesség aktiválása közben támadási vagy mozgási parancsot hajt végre, Ambessa a képesség elsütése után rövid távolságú rohamot indít, és a következő támadása bónusz hatótávval, sebzéssel és támadási sebességgel rendelkezik, valamint visszatölti az energiáját.",
+            "description": "Amikor Ambessa egy képességének elsütése közben kiadsz egy mozgási vagy támadási parancsot, az elsütés után az adott irányba rohamoz.\nMinden képességelsütés egy 4 másodpercig tartó töltetet biztosít (legfeljebb 3 töltet). Ambessa a töltetek révén 75 támadási hatótávra és 50% támadási sebességre tesz szert. A töltetet felhasználó támadások 5–25 (Szint 1–18) (+20% bónusz sebzés) fizikai sebzést okoznak, és visszatöltenek 40/55/70 (Szint 1/7/13) energiát.",
+            "details": "Az elsütéskor, illetve a képességek vagy támadások közben kiadott parancsok eltárolódnak. A képesség vagy támadás befejezése után végbemegy a legutóbb eltárolt parancs. A feltöltött támadások előkészítése nem szakítható meg. Ha egy képesség elsütése közben kiadott támadási parancs után egy megállítási parancsot adsz ki, az megállítja Ambessa rohamozását, de a támadási parancs végbemegy, ha a célpont hatótávolságon belül van.",
+            "markup": "Amikor Ambessa egy képességének elsütése közben kiadsz egy mozgási vagy támadási parancsot, az elsütés után az adott irányba rohamoz.<br><br>Minden képességelsütés egy <number of=\"Attack_Buff_Duration\">4</number> másodpercig tartó töltetet biztosít (legfeljebb <number of=\"Attack_Buff_Max_Stacks\">3</number> töltet). Ambessa a töltetek révén <attention><number of=\"Attack_Range_Amount\">75</number>  támadási hatótávra</attention> és <attackSpeed><number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">50%</number>  támadási sebességre</attackSpeed> tesz szert. A töltetet felhasználó támadások <physicalDamage><number of=\"Calc_OnHit_Damage_Flat\">5–25 (Szint 1–18) (+20% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoznak, és visszatöltenek <keywordMajor><number of=\"Calc_OnHit_Energy_Refund\">40/55/70 (Szint 1/7/13)</number> energiát</keywordMajor>.",
+            "values": {
+                "Attack_Buff_Duration": [
+                    4
+                ],
+                "Attack_Buff_Max_Stacks": [
+                    3
+                ],
+                "Attack_Range_Amount": [
+                    75
+                ],
+                "Attack_Range_Total": [
+                    200
+                ],
+                "Attack_Speed": [
+                    0.5
+                ],
+                "Buffer_Dash_Distance": [
+                    350
+                ],
+                "Buffer_Dash_Forgiveness_Window": [
+                    0.275
+                ],
+                "Buffer_Dash_Min_Distance": [
+                    175
+                ],
+                "Buffer_Dash_Time": [
+                    0.3
+                ],
+                "Buffer_Dash_W_Forgiveness_Window": [
+                    0.25
+                ],
+                "Buffer_Dash_Wall_Forgiveness": [
+                    500
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Damage_Flat": {
+                    "text": "5–25 (Szint 1–18) (+20% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bónusz sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Energy_Refund": {
+                    "text": "40/55/70 (Szint 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70
+                            ]
+                        }
+                    ]
+                },
+                "{01a5d393}": {
+                    "text": "10–50 (Szint 1–18) (+40% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "by": "bonus ad*crit damage",
+                            "text": "40% bónusz sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10–50 (Szint 1–18)",
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "770/830/890/950 (Szint 1/6/11/16) (+100% mozgási sebesség)",
+                    "parts": [
+                        {
+                            "levels": [
+                                770,
+                                770,
+                                770,
+                                770,
+                                770,
+                                830,
+                                830,
+                                830,
+                                830,
+                                830,
+                                890,
+                                890,
+                                890,
+                                890,
+                                890,
+                                950,
+                                950,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% mozgási sebesség",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d87d470b}": {
+                    "text": "0",
+                    "parts": []
+                }
+            },
+            "castRange": [
+                350
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AmbessaQ",
+            "name": "Ravasz suhintás/Hasító csapás",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Energia",
+            "range": [
+                650
+            ],
+            "summary": "Ambessa félkör alakban suhint maga előtt a sárkánykutyáival, bónusz sebzést okozva a pengék által eltalált ellenfeleknek. Ha eltalált egy ellenfelet, a képesség következő elsütése rövid időre átváltozik, és egy vonalban lecsap a két sárkánykutyával maga előtt, amivel bónusz sebzést okoz az első eltalált ellenfélnek.",
+            "description": "Ravasz suhintás: Ambessa előresuhint a pengéivel, amivel 40/60/80/100/120 (+60% bónusz sebzés) + a maximális életerő 4/4.5/5/5.5/6% (+3% / 100 bónusz sebzés)-ával egyenlő fizikai sebzést okoz a csapás peremén lévő ellenfeleknek. A többi ellenfél 50% sebzést szenved el. Ha eltalált egy ellenfelet, elérhetővé válik a Hasító csapás.\nHasító csapás: Ambessa lecsap a pengéivel, amivel 50/75/100/125/150 (+90% bónusz sebzés) + a maximális életerő 4/4.5/5/5.5/6% (+4% / 100 bónusz sebzés)-ával egyenlő fizikai sebzést okoz az első eltalált ellenfélnek. A többi ellenfél 50% sebzést szenved el.",
+            "details": "További 75 fizikai sebzést okoz a szörnyeknek.\nA szörnyek elleni, maximális életerővel arányos sebzés legfeljebb 100–300 (Szint 1–18) lehet.",
+            "markup": "<spellActive>Ravasz suhintás</spellActive>: Ambessa előresuhint a pengéivel, amivel <physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+60% bónusz sebzés)</number> + a maximális életerő <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+3% / 100 bónusz sebzés)</number>-ával egyenlő fizikai sebzést</physicalDamage> okoz a csapás peremén lévő ellenfeleknek. A többi ellenfél <number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> sebzést szenved el. Ha eltalált egy ellenfelet, elérhetővé válik a <spellActive>Hasító csapás</spellActive>.<br><br><spellActive>Hasító csapás</spellActive>: Ambessa lecsap a pengéivel, amivel <physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+90% bónusz sebzés)</number> + a maximális életerő <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+4% / 100 bónusz sebzés)</number>-ával egyenlő fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek. A többi ellenfél <number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> sebzést szenved el.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Ravasz suhintás | Sebzés",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Ravasz suhintás | Maximális életerővel arányos sebzés",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "Hasító csapás | Sebzés",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Hasító csapás | Maximális életerővel arányos sebzés",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "Damage_1_BAD_Ratio": [
+                    0.6
+                ],
+                "Damage_1_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Damage_1_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_1_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Damage_2_BAD_Ratio": [
+                    0.9
+                ],
+                "Damage_2_Base": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Damage_2_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_2_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Swap_Duration": [
+                    4
+                ],
+                "Swap_Static_Cooldown": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_1_Max": {
+                    "text": "40/60/80/100/120 (+60% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bónusz sebzés",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+3% / 100 bónusz sebzés)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 bónusz sebzés",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Max": {
+                    "text": "50/75/100/125/150 (+90% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bónusz sebzés",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+4% / 100 bónusz sebzés)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 bónusz sebzés",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Flat_Bonus": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Percent_Cap": {
+                    "text": "100–300 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "{1442dbe0}": {
+                    "text": "2/2.25/2.5/2.75/3% (+2% / 100 bónusz sebzés)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 bónusz sebzés",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "{17768f39}": {
+                    "text": "2/2.25/2.5/2.75/3% (+1.5% / 100 bónusz sebzés)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.5% / 100 bónusz sebzés",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "{3ce89b9e}": {
+                    "text": "25/37.5/50/62.5/75 (+45% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                37.5,
+                                50,
+                                62.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% bónusz sebzés",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{a7907b77}": {
+                    "text": "20/30/40/50/60 (+30% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% bónusz sebzés",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage_1_BAD_Ratio": [
+                            0.45
+                        ],
+                        "Damage_1_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ],
+                        "Damage_2_BAD_Ratio": [
+                            0.7
+                        ],
+                        "Damage_2_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage_1_Max": {
+                            "text": "40/60/80/100/120 (+45% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "45% bónusz sebzés",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_1_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+3% / 100 bónusz sebzés)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 bónusz sebzés",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Max": {
+                            "text": "50/75/100/125/150 (+70% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% bónusz sebzés",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+4% / 100 bónusz sebzés)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "4% / 100 bónusz sebzés",
+                                    "values": [
+                                        0.0004
+                                    ]
+                                }
+                            ]
+                        },
+                        "{1442dbe0}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+2% / 100 bónusz sebzés)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 bónusz sebzés",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "{17768f39}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+1.5% / 100 bónusz sebzés)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 bónusz sebzés",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "{3ce89b9e}": {
+                            "text": "25/37.5/50/62.5/75 (+35% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        37.5,
+                                        50,
+                                        62.5,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% bónusz sebzés",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a7907b77}": {
+                            "text": "20/30/40/50/60 (+22.5% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "22.5% bónusz sebzés",
+                                    "values": [
+                                        0.225
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ravasz suhintás: Ambessa előresuhint a pengéivel, amivel 40/60/80/100/120 (+45% bónusz sebzés) + a maximális életerő 2/2.75/3.5/4.25/5% (+3% / 100 bónusz sebzés)-ával egyenlő fizikai sebzést okoz a csapás peremén lévő ellenfeleknek. A többi ellenfél 50% sebzést szenved el. Ha eltalált egy ellenfelet, elérhetővé válik a Hasító csapás.\nHasító csapás: Ambessa lecsap a pengéivel, amivel 50/75/100/125/150 (+70% bónusz sebzés) + a maximális életerő 2/2.75/3.5/4.25/5% (+4% / 100 bónusz sebzés)-ával egyenlő fizikai sebzést okoz az első eltalált ellenfélnek. A többi ellenfél 50% sebzést szenved el.",
+                    "markup": "<spellActive>Ravasz suhintás</spellActive>: Ambessa előresuhint a pengéivel, amivel <physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+45% bónusz sebzés)</number> + a maximális életerő <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+3% / 100 bónusz sebzés)</number>-ával egyenlő fizikai sebzést</physicalDamage> okoz a csapás peremén lévő ellenfeleknek. A többi ellenfél <number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> sebzést szenved el. Ha eltalált egy ellenfelet, elérhetővé válik a <spellActive>Hasító csapás</spellActive>.<br><br><spellActive>Hasító csapás</spellActive>: Ambessa lecsap a pengéivel, amivel <physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+70% bónusz sebzés)</number> + a maximális életerő <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+4% / 100 bónusz sebzés)</number>-ával egyenlő fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek. A többi ellenfél <number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> sebzést szenved el."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AmbessaW",
+            "name": "Eltaszítás",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Energia",
+            "range": [
+                325
+            ],
+            "summary": "Ambessa pajzsra tesz szert, rövid ideig védelmezi magát, majd a földre csap, amivel megsebzi a közeli ellenfeleket. Ha nem minionok általi sebzést blokkol, miközben védelmezi magát, a képesség sebzése megnő.",
+            "description": "Ambessa 1.5 másodpercig 50–320 (Szint 1–18) (+150% bónusz sebzés) erejű pajzsra tesz szert, és 0.5 másodpercig védelmezi magát. Ezután a földre csap, amivel 50/75/100/125/150 (+50% bónusz sebzés) fizikai sebzést okoz a közeli ellenfeleknek. Ez az érték 75/112.5/150/187.5/225 (+75% bónusz sebzés) fizikai sebzésre növekszik, ha egy ellenséges hős, nagy szörny vagy épület sebzésével szemben sikerült védelmeznie magát.",
+            "markup": "Ambessa <number of=\"Shield_Duration\">1.5</number> másodpercig <shield><number of=\"Calc_Shield\">50–320 (Szint 1–18) (+150% bónusz sebzés)</number> erejű pajzsra</shield> tesz szert, és <number of=\"Buff_Duration\">0.5</number> másodpercig védelmezi magát. Ezután a földre csap, amivel <physicalDamage><number of=\"Calc_Damage_Low\">50/75/100/125/150 (+50% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz a közeli ellenfeleknek. Ez az érték <physicalDamage><number of=\"Calc_Damage_High\">75/112.5/150/187.5/225 (+75% bónusz sebzés)</number> fizikai sebzésre</physicalDamage> növekszik, ha egy ellenséges hős, nagy szörny vagy épület sebzésével szemben sikerült védelmeznie magát.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Buff_Duration": [
+                    0.5
+                ],
+                "DamageADRatio": [
+                    0.5
+                ],
+                "Dash_Delay": [
+                    0.225
+                ],
+                "HighDamageMultiplier": [
+                    1.5
+                ],
+                "Shield_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_High": {
+                    "text": "75/112.5/150/187.5/225 (+75% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bónusz sebzés",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Low": {
+                    "text": "50/75/100/125/150 (+50% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bónusz sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield": {
+                    "text": "50–320 (Szint 1–18) (+150% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65.8824,
+                                81.7647,
+                                97.6471,
+                                113.529,
+                                129.412,
+                                145.294,
+                                161.176,
+                                177.059,
+                                192.941,
+                                208.824,
+                                224.706,
+                                240.588,
+                                256.471,
+                                272.353,
+                                288.235,
+                                304.118,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% bónusz sebzés",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AmbessaE",
+            "name": "Felhasítás",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Energia",
+            "range": [
+                325
+            ],
+            "summary": "Ambessa a két sárkánykutyájával körbesuhint, amivel megsebzi és lelassítja a közeli ellenfeleket. Ha ezzel a képességgel aktiválja A Sárkánykutya léptét, a roham után másodszor is lecsap.",
+            "description": "Ambessa a láncaival körbesuhint, amivel 40/60/80/100/120 (+50% bónusz sebzés) fizikai sebzést okoz, és 99%-kal lelassítja az ellenfeleket. A lassítás 1 másodperc alatt fokozatosan megszűnik. Ha ebből a képességből aktiválja A Sárkánykutya lépte képességet, egy további csapást indít.",
+            "markup": "Ambessa a láncaival körbesuhint, amivel <physicalDamage><number of=\"Calc_Damage_Flat\">40/60/80/100/120 (+50% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <status><number of=\"Slow_Amount\" times=\"100\" unit=\"%\">99%</number>-kal</status> <status>lelassítja</status> az ellenfeleket. A lassítás <number of=\"Slow_Duration\">1</number> másodperc alatt fokozatosan megszűnik. Ha ebből a képességből aktiválja <spellName>A Sárkánykutya lépte</spellName> képességet, egy további csapást indít.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "Damage_Flat_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Flat": {
+                    "text": "40/60/80/100/120 (+50% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bónusz sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.225,
+            "castRange": [
+                325
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AmbessaR",
+            "name": "Nyilvános kivégzés",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                1250
+            ],
+            "summary": "Ambessa egy általa választott vonal mentén a legtávolabbi ellenfélhez teleportál, és az érkezésekor magatehetetlenné teszi. Ezután a földhöz csapja az ellenfelet, aki sebzést szenved, és elkábul.",
+            "description": "Passzív: Ambessa 10/20/30% páncéltörésre tesz szert, és a képességei az általa kiosztott sebzés 15/17.5/20% (+50% × életlopás)-ával egyenlő életerőt töltenek vissza neki.\nAktív: Ambessa megállíthatatlanná válik, és egy vonal mentén a legtávolabbi ellenfélhez teleportál, 0.75 másodpercig magatehetetlenné teszi a célpontot, majd földhöz vágja, amivel 150/250/350 (+80% bónusz sebzés) fizikai sebzést okoz, és 0.4 másodpercre elkábítja.",
+            "details": "A gyógyítás a minionok ellen 25%-os, a szörnyek ellen pedig 25%-os hatékonyságú.",
+            "markup": "<spellPassive>Passzív</spellPassive>: Ambessa <armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">10/20/30%</number>  páncéltörésre</armorPen> tesz szert, és a képességei <healing>az általa kiosztott sebzés <number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × életlopás)</number>-ával egyenlő életerőt töltenek vissza neki</healing>.<br><br><spellActive>Aktív:</spellActive> Ambessa <attention>megállíthatatlanná</attention> válik, és egy vonal mentén a legtávolabbi ellenfélhez teleportál, <number of=\"Suppress_Duration\">0.75</number> másodpercig <status>magatehetetlenné</status> teszi a célpontot, majd földhöz vágja, amivel <physicalDamage><number of=\"Calc_Damage\">150/250/350 (+80% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"Stun_Duration\">0.4</number> másodpercre <status>elkábítja</status>.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Páncéltörés",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "Gyógyítás",
+                    "text": "15/17.5/20%"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "Armor_Penetration": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Omnivamp": [
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "Omnivamp_LifeStealScaling": [
+                    0.5
+                ],
+                "Omnivamp_MinionMod": [
+                    0.25
+                ],
+                "Omnivamp_MonsterMod": [
+                    0.25
+                ],
+                "Stun_Duration": [
+                    0.4
+                ],
+                "Suppress_Duration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Calc_Damage": {
+                    "text": "150/250/350 (+80% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% bónusz sebzés",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Omnivamp": {
+                    "text": "15/17.5/20% (+50% × életlopás)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "life steal",
+                            "text": "50% × életlopás",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ],
+                        "Armor_Penetration": [
+                            0.075,
+                            0.15,
+                            0.225
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage": {
+                            "text": "150/250/350 (+70% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% bónusz sebzés",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: Ambessa 7.5/15/22.5% páncéltörésre tesz szert, és a képességei az általa kiosztott sebzés 15/17.5/20% (+50% × életlopás)-ával egyenlő életerőt töltenek vissza neki.\nAktív: Ambessa megállíthatatlanná válik, és egy vonal mentén a legtávolabbi ellenfélhez teleportál, 0.75 másodpercig magatehetetlenné teszi a célpontot, majd földhöz vágja, amivel 150/250/350 (+70% bónusz sebzés) fizikai sebzést okoz, és 0.4 másodpercre elkábítja.",
+                    "markup": "<spellPassive>Passzív</spellPassive>: Ambessa <armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">7.5/15/22.5%</number>  páncéltörésre</armorPen> tesz szert, és a képességei <healing>az általa kiosztott sebzés <number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × életlopás)</number>-ával egyenlő életerőt töltenek vissza neki</healing>.<br><br><spellActive>Aktív:</spellActive> Ambessa <attention>megállíthatatlanná</attention> válik, és egy vonal mentén a legtávolabbi ellenfélhez teleportál, <number of=\"Suppress_Duration\">0.75</number> másodpercig <status>magatehetetlenné</status> teszi a célpontot, majd földhöz vágja, amivel <physicalDamage><number of=\"Calc_Damage\">150/250/350 (+70% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"Stun_Duration\">0.4</number> másodpercre <status>elkábítja</status>."
+                }
+            },
+            "castTime": 0.7,
+            "castRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Lerohanó"
+    ],
+    "since": "14.22",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01975
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmbessaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

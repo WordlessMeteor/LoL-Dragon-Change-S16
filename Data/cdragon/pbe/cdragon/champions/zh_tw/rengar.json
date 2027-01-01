@@ -1,0 +1,1804 @@
+{
+    "id": 107,
+    "alias": "Rengar",
+    "name": "雷葛爾",
+    "title": "傲慢伏擊者",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/107.png",
+    "resource": "殘虐",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 4,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RengarPassive",
+            "name": "潛行怒獅",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_p.png",
+            "ranks": 1,
+            "summary": "當雷葛爾處於草叢中，他普攻時會跳躍至目標身上。\n每當雷葛爾施放一個技能，便會產生殘虐值。達到最大殘虐值時，他的下一次技能將被強化。\n擊殺敵方英雄可使雷格爾的骨牙項鍊獲得戰利品，提供他額外物理攻擊。",
+            "description": "當雷葛爾處於草叢中，普攻時會跳躍至敵軍身上。\n雷葛爾使用非大絕技能時，累加1層殘虐。跳躍時，「潛行怒獅」累加1層殘虐(若目前的殘虐堆層不是以此方式累加)。\n達到4層殘虐時，雷葛爾下一次非大絕技能獲得強化。施放強化技能時，雷葛爾增加30/40/50% (等級 1/7/13)跑速，持續1.5秒。\n雷葛爾每次參與擊殺，骨牙項鍊賦予物攻。",
+            "details": "雷葛爾脫離戰鬥 10 秒後會失去所有殘虐值。\n雷葛爾擊殺卡力斯可獲得額外物理攻擊。",
+            "markup": "當雷葛爾處於草叢中，普攻時會跳躍至敵軍身上。<br><br>雷葛爾使用非大絕技能時，累加<keywordMajor>1層殘虐</keywordMajor>。跳躍時，「潛行怒獅」累加<keywordMajor>1層殘虐</keywordMajor>(若目前的殘虐堆層不是以此方式累加)。<br><br>達到<keywordMajor><number of=\"MaxFerocity\">4</number>層殘虐</keywordMajor>時，雷葛爾下一次非大絕技能獲得強化。施放強化技能時，雷葛爾增加<speed><number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">30/40/50% (等級 1/7/13)</number>跑速</speed>，持續<number of=\"EmpoweredMSDuration\">1.5</number>秒。<br><br>雷葛爾每次參與擊殺，<keywordMajor>骨牙項鍊</keywordMajor>賦予<physicalDamage>物攻</physicalDamage>。",
+            "values": {
+                "BonusLeapRange": [
+                    620
+                ],
+                "EmpoweredMSDuration": [
+                    1.5
+                ],
+                "InCombatTimer": [
+                    10
+                ],
+                "InCombatTimerVisual": [
+                    10
+                ],
+                "LeapFerocityGeneration": [
+                    1
+                ],
+                "MaxFerocity": [
+                    4
+                ],
+                "RengarPassiveRangeIncrease": [
+                    620
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "30/40/50% (等級 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RengarQ",
+            "name": "兇殘打擊",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengarq.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "產生 1 點殘虐值",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "range": [
+                450
+            ],
+            "summary": "雷葛爾的下一次普攻殘忍地刺穿目標並造成額外傷害。\n殘虐加成：增加傷害和攻速。",
+            "description": "雷葛爾接下來2次普攻增加40%攻速。第一次普攻造成20/55/90/125/160 (+105% 物理攻擊)物理傷害。\n最大殘虐：第一次普攻造成35–240 (等級 1–18) (+120% 物理攻擊)物理傷害，並給予雷葛爾50–101% (等級 1–18)攻速，持續5秒。",
+            "details": "此技能的額外傷害對建築物降低為60%。",
+            "markup": "雷葛爾接下來2次普攻增加<attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number>攻速</attackSpeed>。第一次普攻造成<physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+105% 物理攻擊)</number>物理傷害</physicalDamage>。<br><br><keywordMajor>最大殘虐：</keywordMajor>第一次普攻造成<physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (等級 1–18) (+120% 物理攻擊)</number>物理傷害</physicalDamage>，並給予雷葛爾<attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (等級 1–18)</number>攻速</attackSpeed>，持續<number of=\"ASDuration\">5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "20/55/90/125/160"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    40
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BaseADRatio": [
+                    0.05
+                ],
+                "BaseADRatioTooltip": [
+                    5
+                ],
+                "BaseDamage": [
+                    20,
+                    55,
+                    90,
+                    125,
+                    160
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "EmpoweredADRatio": [
+                    0.2
+                ],
+                "TowerMod": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "EmpoweredQAS": {
+                    "text": "50–101% (等級 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.53,
+                                0.56,
+                                0.59,
+                                0.62,
+                                0.65,
+                                0.68,
+                                0.71,
+                                0.74,
+                                0.77,
+                                0.8,
+                                0.83,
+                                0.86,
+                                0.89,
+                                0.92,
+                                0.95,
+                                0.98,
+                                1.01
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredQTotalDamage": {
+                    "text": "35–240 (等級 1–18) (+120% 物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% 物理攻擊",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "QBonusDamage": {
+                    "text": "20/55/90/125/160 (+5% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "5% 物理攻擊",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QTotalDamage": {
+                    "text": "20/55/90/125/160 (+105% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 物理攻擊",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{95c7ca04}": {
+                    "text": "12/33/54/75/96 (+3% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                33,
+                                54,
+                                75,
+                                96
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "3% 物理攻擊",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "{d4a43abe}": {
+                    "text": "35–240 (等級 1–18) (+20% 物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% 物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{f2ca2500}": {
+                    "text": "21–144 (等級 1–18) (+12% 物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                30,
+                                39,
+                                48,
+                                57,
+                                66,
+                                75,
+                                84,
+                                90,
+                                96,
+                                102,
+                                108,
+                                114,
+                                120,
+                                126,
+                                132,
+                                138,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% 物理攻擊",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (等級 1–18) (+140% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% 物理攻擊",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% 物理攻擊",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% 物理攻擊",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% 物理攻擊",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (等級 1–18) (+40% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% 物理攻擊",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (等級 1–18) (+24% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% 物理攻擊",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷葛爾接下來2次普攻增加40%攻速。第一次普攻造成20/55/90/125/160 (+110/113.75/117.5/121.25/125% 物理攻擊)物理傷害。\n最大殘虐：第一次普攻造成35–240 (等級 1–18) (+140% 物理攻擊)物理傷害，並給予雷葛爾50–101% (等級 1–18)攻速，持續5秒。",
+                    "markup": "雷葛爾接下來2次普攻增加<attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number>攻速</attackSpeed>。第一次普攻造成<physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% 物理攻擊)</number>物理傷害</physicalDamage>。<br><br><keywordMajor>最大殘虐：</keywordMajor>第一次普攻造成<physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (等級 1–18) (+140% 物理攻擊)</number>物理傷害</physicalDamage>，並給予雷葛爾<attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (等級 1–18)</number>攻速</attackSpeed>，持續<number of=\"ASDuration\">5</number>秒。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "BaseDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ],
+                        "EmpoweredADRatio": [
+                            0.55
+                        ],
+                        "TotalADRatio": [
+                            1.05,
+                            1.1,
+                            1.15,
+                            1.2,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.55
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (等級 1–18) (+155% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "155% 物理攻擊",
+                                    "values": [
+                                        1.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "40/80/120/160/200 (+5/10/15/20/25% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "5/10/15/20/25% 物理攻擊",
+                                    "values": [
+                                        0.05,
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "40/80/120/160/200 (+105/110/115/120/125% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "105/110/115/120/125% 物理攻擊",
+                                    "values": [
+                                        1.05,
+                                        1.1,
+                                        1.15,
+                                        1.2,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "24/48/72/96/120 (+3/6/9/12/15% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "3/6/9/12/15% 物理攻擊",
+                                    "values": [
+                                        0.03,
+                                        0.06,
+                                        0.09,
+                                        0.12,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (等級 1–18) (+55% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "55% 物理攻擊",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (等級 1–18) (+33% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "33% 物理攻擊",
+                                    "values": [
+                                        0.33
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷葛爾接下來2次普攻增加40%攻速。第一次普攻造成40/80/120/160/200 (+105/110/115/120/125% 物理攻擊)物理傷害。\n最大殘虐：第一次普攻造成35–240 (等級 1–18) (+155% 物理攻擊)物理傷害，並給予雷葛爾50–101% (等級 1–18)攻速，持續5秒。",
+                    "markup": "雷葛爾接下來2次普攻增加<attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number>攻速</attackSpeed>。第一次普攻造成<physicalDamage><number of=\"QTotalDamage\">40/80/120/160/200 (+105/110/115/120/125% 物理攻擊)</number>物理傷害</physicalDamage>。<br><br><keywordMajor>最大殘虐：</keywordMajor>第一次普攻造成<physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (等級 1–18) (+155% 物理攻擊)</number>物理傷害</physicalDamage>，並給予雷葛爾<attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (等級 1–18)</number>攻速</attackSpeed>，持續<number of=\"ASDuration\">5</number>秒。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            1.1,
+                            1.1375,
+                            1.175,
+                            1.2125,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (等級 1–18) (+140% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% 物理攻擊",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% 物理攻擊",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% 物理攻擊",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% 物理攻擊",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (等級 1–18) (+40% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% 物理攻擊",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (等級 1–18) (+24% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% 物理攻擊",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷葛爾接下來2次普攻增加40%攻速。第一次普攻造成20/55/90/125/160 (+110/113.75/117.5/121.25/125% 物理攻擊)物理傷害。\n最大殘虐：第一次普攻造成35–240 (等級 1–18) (+140% 物理攻擊)物理傷害，並給予雷葛爾50–101% (等級 1–18)攻速，持續5秒。",
+                    "markup": "雷葛爾接下來2次普攻增加<attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number>攻速</attackSpeed>。第一次普攻造成<physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% 物理攻擊)</number>物理傷害</physicalDamage>。<br><br><keywordMajor>最大殘虐：</keywordMajor>第一次普攻造成<physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (等級 1–18) (+140% 物理攻擊)</number>物理傷害</physicalDamage>，並給予雷葛爾<attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (等級 1–18)</number>攻速</attackSpeed>，持續<number of=\"ASDuration\">5</number>秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RengarW",
+            "name": "怒獅戰吼",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "產生 1 點殘虐值",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "range": [
+                450
+            ],
+            "summary": "雷葛爾發出狂嚎，對敵人造成傷害並治療自己近期受到的傷害。\n殘虐加成：額外解除控制效果。",
+            "description": "雷葛爾狂吼，對鄰近敵軍造成50/80/110/140/170 (+80% 魔法攻擊)魔法傷害並回復生命(他在最近1.5秒內所受傷害的50%)。\n最大殘虐：造成50–220 (等級 1–18) (+80% 魔法攻擊)魔法傷害並額外淨化雷葛爾所受的控場效果。",
+            "details": "對野怪造成額外65–130 (等級 1–18)魔法傷害。回復100%來自野怪的傷害。",
+            "markup": "雷葛爾狂吼，對鄰近敵軍造成<magicDamage><number of=\"TotalDamage\">50/80/110/140/170 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>並回復生命(他在最近<number of=\"HealingWindow\">1.5</number>秒內所受傷害的<healing><number of=\"DamagePercentageHealed\" unit=\"%\">50%</number></healing>)。<br><br><keywordMajor>最大殘虐：</keywordMajor><magicDamage>造成<number of=\"TotalDamageEmpowered\">50–220 (等級 1–18) (+80% 魔法攻擊)</number>魔法傷害</magicDamage>並額外淨化雷葛爾所受的控場效果。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "CCImmuneDuration": [
+                    1.5
+                ],
+                "DamagePercentageHealed": [
+                    50
+                ],
+                "EmpoweredAPRatio": [
+                    0.8
+                ],
+                "HealingWindow": [
+                    1.5
+                ],
+                "MonsterHealingMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusMonsterDamage": {
+                    "text": "65–130 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                68.8235,
+                                72.6471,
+                                76.4706,
+                                80.2941,
+                                84.1176,
+                                87.9412,
+                                91.7647,
+                                95.5882,
+                                99.4118,
+                                103.235,
+                                107.059,
+                                110.882,
+                                114.706,
+                                118.529,
+                                122.353,
+                                126.176,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/80/110/140/170 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageEmpowered": {
+                    "text": "50–220 (等級 1–18) (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "BaseDamage": [
+                            60,
+                            100,
+                            140,
+                            180,
+                            220
+                        ],
+                        "DamagePercentageHealed": [
+                            60
+                        ],
+                        "EmpoweredAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/100/140/180/220 (+120% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        100,
+                                        140,
+                                        180,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 魔法攻擊",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageEmpowered": {
+                            "text": "50–220 (等級 1–18) (+120% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 魔法攻擊",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷葛爾狂吼，對鄰近敵軍造成60/100/140/180/220 (+120% 魔法攻擊)魔法傷害並回復生命(他在最近1.5秒內所受傷害的60%)。\n最大殘虐：造成50–220 (等級 1–18) (+120% 魔法攻擊)魔法傷害並額外淨化雷葛爾所受的控場效果。",
+                    "markup": "雷葛爾狂吼，對鄰近敵軍造成<magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+120% 魔法攻擊)</number>魔法傷害</magicDamage>並回復生命(他在最近<number of=\"HealingWindow\">1.5</number>秒內所受傷害的<healing><number of=\"DamagePercentageHealed\" unit=\"%\">60%</number></healing>)。<br><br><keywordMajor>最大殘虐：</keywordMajor><magicDamage>造成<number of=\"TotalDamageEmpowered\">50–220 (等級 1–18) (+120% 魔法攻擊)</number>魔法傷害</magicDamage>並額外淨化雷葛爾所受的控場效果。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RengarE",
+            "name": "狩獵拋繩",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "產生 1 點殘虐值",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                10
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "雷葛爾擲出墜繩，對目標造成緩速效果。\n殘虐加成：目標定身在原地。",
+            "description": "雷葛爾拋出絆索，對第一位命中的敵軍造成55/100/145/190/235 (+80% 額外物理攻擊)物理傷害，揭露並緩速目標30/45/60/75/90%，持續1.75秒。\n最大殘虐：造成50–305 (等級 1–18) (+80% 額外物理攻擊)物理傷害並定身敵軍，持續1.75秒。",
+            "details": "揭露敵軍2秒。\n「狩獵拋繩」在跳躍過程中沒有施放時間。",
+            "markup": "雷葛爾拋出絆索，對第一位命中的敵軍造成<physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+80% 額外物理攻擊)</number>物理傷害</physicalDamage>，揭露並<status>緩速</status>目標<number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number>，持續<number of=\"CCDuration\">1.75</number>秒。<br><br><keywordMajor>最大殘虐：</keywordMajor>造成<physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (等級 1–18) (+80% 額外物理攻擊)</number>物理傷害</physicalDamage>並<status>定身</status>敵軍，持續<number of=\"CCDuration\">1.75</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "55/100/145/190/235"
+                },
+                {
+                    "name": "緩速",
+                    "text": "30/45/60/75/90%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    100,
+                    145,
+                    190,
+                    235
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "CCDuration": [
+                    1.75
+                ],
+                "RevealDuration": [
+                    2
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/100/145/190/235 (+80% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                100,
+                                145,
+                                190,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 額外物理攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "50–305 (等級 1–18) (+80% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215,
+                                230,
+                                245,
+                                260,
+                                275,
+                                290,
+                                305
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 額外物理攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 額外物理攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (等級 1–18) (+100% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 額外物理攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷葛爾拋出絆索，對第一位命中的敵軍造成55/100/145/190/235 (+100% 額外物理攻擊)物理傷害，揭露並緩速目標30/45/60/75/90%，持續1.75秒。\n最大殘虐：造成50–305 (等級 1–18) (+100% 額外物理攻擊)物理傷害並定身敵軍，持續1.75秒。",
+                    "markup": "雷葛爾拋出絆索，對第一位命中的敵軍造成<physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% 額外物理攻擊)</number>物理傷害</physicalDamage>，揭露並<status>緩速</status>目標<number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number>，持續<number of=\"CCDuration\">1.75</number>秒。<br><br><keywordMajor>最大殘虐：</keywordMajor>造成<physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (等級 1–18) (+100% 額外物理攻擊)</number>物理傷害</physicalDamage>並<status>定身</status>敵軍，持續<number of=\"CCDuration\">1.75</number>秒。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 額外物理攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (等級 1–18) (+100% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 額外物理攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷葛爾拋出絆索，對第一位命中的敵軍造成55/100/145/190/235 (+100% 額外物理攻擊)物理傷害，揭露並緩速目標30/45/60/75/90%，持續1.75秒。\n最大殘虐：造成50–305 (等級 1–18) (+100% 額外物理攻擊)物理傷害並定身敵軍，持續1.75秒。",
+                    "markup": "雷葛爾拋出絆索，對第一位命中的敵軍造成<physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% 額外物理攻擊)</number>物理傷害</physicalDamage>，揭露並<status>緩速</status>目標<number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number>，持續<number of=\"CCDuration\">1.75</number>秒。<br><br><keywordMajor>最大殘虐：</keywordMajor>造成<physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (等級 1–18) (+100% 額外物理攻擊)</number>物理傷害</physicalDamage>並<status>定身</status>敵軍，持續<number of=\"CCDuration\">1.75</number>秒。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RengarEMis",
+                    "speed": 1500,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RengarR",
+            "name": "血性獵殺",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "costText": "無消耗",
+            "range": [
+                2500,
+                3000,
+                3500
+            ],
+            "summary": "雷葛爾的掠奪天性控制了他。偽裝 自己並在大範圍內揭露最近敵方英雄。在血性獵殺作用期間，雷葛爾獲得跑速，而就算沒有在草叢內，他的下次攻擊依然可以跳向敵人，並減少他們的物理防禦。",
+            "description": "被動：雷葛爾在偽裝狀態中也能跳向敵軍攻擊。\n主動：雷葛爾增加40/50/60%跑速，並獲得最近敵方英雄周遭小範圍的真視視野，持續12/16/20秒。\n在2秒後，雷葛爾進入偽裝狀態，且無須處在草叢內就能跳向敵軍。跳向最近的英雄會造成額外100% 物理攻擊物理傷害，削減15/20/25物理防禦，持續4秒，並結束此技能。",
+            "details": "偽裝單位無法被看見，除非進入鄰近敵方英雄的視野範圍內。",
+            "markup": "<spellPassive>被動：</spellPassive>雷葛爾在<keywordStealth>偽裝</keywordStealth>狀態中也能跳向敵軍攻擊。<br><br><spellActive>主動：</spellActive>雷葛爾增加<speed><number of=\"StealthMS\" unit=\"%\">40/50/60%</number>跑速</speed>，並獲得最近敵方英雄周遭小範圍的<keywordStealth>真視視野</keywordStealth>，持續<number of=\"StealthDuration\">12/16/20</number>秒。<br><br>在<number of=\"FadeTime\">2</number>秒後，雷葛爾進入<keywordStealth>偽裝</keywordStealth>狀態，且無須處在草叢內就能跳向敵軍。跳向最近的英雄會造成額外<physicalDamage><number of=\"BonusDamage\">100% 物理攻擊</number>物理傷害</physicalDamage>，削減<scaleArmor><number of=\"ArmorShred\">15/20/25</number>物理防禦</scaleArmor>，持續<number of=\"ArmorShredDuration\">4</number>秒，並結束此技能。",
+            "levelUp": [
+                {
+                    "name": "物理防禦降低",
+                    "text": "15/20/25"
+                },
+                {
+                    "name": "持續時間",
+                    "text": "12/16/20"
+                },
+                {
+                    "name": "跑速",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "追蹤距離",
+                    "text": "2500/3000/3500"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    15,
+                    20,
+                    25
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "EnemyDetectionRange": [
+                    1600
+                ],
+                "FadeTime": [
+                    2
+                ],
+                "LeapRange": [
+                    725
+                ],
+                "SelfRevealRange": [
+                    750
+                ],
+                "SelfVisionRange": [
+                    2500,
+                    3000,
+                    3500
+                ],
+                "StealthDuration": [
+                    12,
+                    16,
+                    20
+                ],
+                "StealthMS": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "100% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealthMS": [
+                            50,
+                            70,
+                            90
+                        ]
+                    },
+                    "description": "被動：雷葛爾在偽裝狀態中也能跳向敵軍攻擊。\n主動：雷葛爾增加50/70/90%跑速，並獲得最近敵方英雄周遭小範圍的真視視野，持續12/16/20秒。\n在2秒後，雷葛爾進入偽裝狀態，且無須處在草叢內就能跳向敵軍。跳向最近的英雄會造成額外100% 物理攻擊物理傷害，削減15/20/25物理防禦，持續4秒，並結束此技能。",
+                    "markup": "<spellPassive>被動：</spellPassive>雷葛爾在<keywordStealth>偽裝</keywordStealth>狀態中也能跳向敵軍攻擊。<br><br><spellActive>主動：</spellActive>雷葛爾增加<speed><number of=\"StealthMS\" unit=\"%\">50/70/90%</number>跑速</speed>，並獲得最近敵方英雄周遭小範圍的<keywordStealth>真視視野</keywordStealth>，持續<number of=\"StealthDuration\">12/16/20</number>秒。<br><br>在<number of=\"FadeTime\">2</number>秒後，雷葛爾進入<keywordStealth>偽裝</keywordStealth>狀態，且無須處在草叢內就能跳向敵軍。跳向最近的英雄會造成額外<physicalDamage><number of=\"BonusDamage\">100% 物理攻擊</number>物理傷害</physicalDamage>，削減<scaleArmor><number of=\"ArmorShred\">15/20/25</number>物理防禦</scaleArmor>，持續<number of=\"ArmorShredDuration\">4</number>秒，並結束此技能。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                2500,
+                3000,
+                3500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "潛行",
+        "爆發"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02211
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RengarBasicAttack",
+            "probability": 0.45,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RengarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "probability": 0.45
+        },
+        {
+            "kind": "extra",
+            "probability": 0.1
+        },
+        {
+            "kind": "extra",
+            "spell": "RengarPassiveAttack",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

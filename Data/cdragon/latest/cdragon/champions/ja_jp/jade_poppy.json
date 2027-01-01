@@ -1,0 +1,663 @@
+{
+    "id": 60078,
+    "alias": "Jade_Poppy",
+    "name": "ポッピー",
+    "title": "鋼鉄の大使",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60078.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 26,
+        "armorPerLevel": 4,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.35,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 504,
+        "healthPerLevel": 81,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 215,
+        "manaPerLevel": 30,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PoppyPassive",
+            "name": "勇敢な戦士",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_valiantfighter.png",
+            "ranks": 1,
+            "summary": "自身の現在体力の一定割合を超えて受けたダメージが軽減される。",
+            "description": "簡単には倒されない。自身の現在体力の10%を超えるあらゆるダメージが50%軽減される。建造物からのダメージは影響を受けない。",
+            "markup": "簡単には倒されない。自身の現在体力の<number of=\"HealthThreshold\" times=\"100\" unit=\"%\">10%</number>を超えるあらゆるダメージが<number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number>軽減される。建造物からのダメージは影響を受けない。",
+            "values": {
+                "DamageReduction": [
+                    0.5
+                ],
+                "HealthThreshold": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PoppyQ",
+            "name": "渾身の一撃",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydevastatingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 マナ",
+            "range": [
+                430
+            ],
+            "summary": "次の通常攻撃が相手を打ち砕き、対象の最大体力に応じた追加ダメージを与える。",
+            "description": "次の通常攻撃が20/40/60/80/100 (+100% 攻撃力) (+60% 魔力) + 最大体力の8%の魔法ダメージを与える。",
+            "details": "「渾身の一撃」のダメージ上限が75/150/225/300/375 (+100% 攻撃力) (+60% 魔力)になる。\n「追撃」によるダメージが魔法ダメージに変換される。\nクリティカル時に20/40/60/80/100 (+200% 攻撃力) (+60% 魔力)ダメージを与える(上限は75/150/225/300/375 (+200% 攻撃力) (+60% 魔力))。",
+            "markup": "次の通常攻撃が<magicDamage><number of=\"FlatDamageCalc\">20/40/60/80/100 (+100% 攻撃力) (+60% 魔力)</number> + 最大体力の<number of=\"HealthRatio\" times=\"100\" unit=\"%\">8%</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "追加ダメージ",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "最大ダメージ",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "HealthDamageCap": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "HealthRatio": [
+                    0.08
+                ],
+                "TotalADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "20/40/60/80/100 (+100% 攻撃力) (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "8% 対象の最大体力",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "8% 対象の最大体力",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{4703f6f4}": {
+                    "text": "75/150/225/300/375 (+200% 攻撃力) (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{c8693ea4}": {
+                    "text": "75/150/225/300/375 (+100% 攻撃力) (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{dfd66c3f}": {
+                    "text": "20/40/60/80/100 (+200% 攻撃力) (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PoppyW",
+            "name": "デマーシアの規範",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydefenseofdemacia.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 マナ",
+            "summary": "自動効果: 通常攻撃でダメージを受けるか与えると、自身の物理防御とダメージが増加する。この効果はスタックする。\n発動効果: 「デマーシアの規範」のスタックが最大になり、移動速度が増加する。",
+            "description": "自動効果: 通常攻撃でダメージを受けるか、ダメージを与えると、5秒間、物理防御と攻撃力が1.5/2/2.5/3/3.5増加する。この効果は10回スタックする。\n発動効果: 「デマーシアの規範」のスタックが最大になり、5秒間、移動速度が17/19/21/23/25%増加する。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 通常攻撃でダメージを受けるか、ダメージを与えると、<number of=\"PassiveDuration\">5</number>秒間、<scaleArmor>物理防御</scaleArmor>と<scaleAD>攻撃力</scaleAD>が<number of=\"BonusStats\">1.5/2/2.5/3/3.5</number>増加する。この効果は<number of=\"MaxStacks\">10</number>回スタックする。<br><br><spellActive>発動効果:</spellActive> 「デマーシアの規範」のスタックが最大になり、<number of=\"ActiveDuration\">5</number>秒間、移動速度が<number of=\"Speed\" times=\"100\" unit=\"%\">17/19/21/23/25%</number>増加する。",
+            "levelUp": [
+                {
+                    "name": "物理防御と攻撃力",
+                    "text": "1.5/2/2.5/3/3.5"
+                },
+                {
+                    "name": "最高移動速度",
+                    "text": "17/19/21/23/25%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    5
+                ],
+                "BonusStats": [
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveDuration": [
+                    5
+                ],
+                "Speed": [
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PoppyE",
+            "name": "ヒロイックチャージ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_heroiccharge.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 マナ",
+            "range": [
+                525
+            ],
+            "summary": "敵に向かって突撃して、敵もろとも、さらに遠くへ移動する。最初の衝突で少量のダメージを与え、対象が地形に衝突した場合は、大ダメージを与えてスタンさせる。",
+            "description": "敵に向かって突撃して、50/75/100/125/150 (+40% 魔力)の魔法ダメージを与えて、敵もろとも短い距離を移動する。地形に衝突すると、対象に75/125/175/225/275 (+40% 魔力)の魔法ダメージを追加で与え、1.5秒間スタンさせる。",
+            "markup": "敵に向かって突撃して、<magicDamage><number of=\"InitialDamageCalc\">50/75/100/125/150 (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与えて、敵もろとも短い距離を移動する。地形に衝突すると、対象に<magicDamage><number of=\"{f846fa4d}\">75/125/175/225/275 (+40% 魔力)</number>の魔法ダメージ</magicDamage>を追加で与え、<number of=\"StunDuration\">1.5</number>秒間<status>スタン</status>させる。",
+            "levelUp": [
+                {
+                    "name": "初期ダメージ",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "壁でのダメージ",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    1600
+                ],
+                "EnemyPushSpeed": [
+                    1400
+                ],
+                "InitialDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "WallDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "50/75/100/125/150 (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{f846fa4d}": {
+                    "text": "75/125/175/225/275 (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PoppyR",
+            "name": "絶対的特権",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_diplomaticimmunity.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                900
+            ],
+            "summary": "1体の敵チャンピオンに集中し、その対象に与えるダメージが増加する。対象以外の敵からのダメージとスキルは無効化される。",
+            "description": "最も重要な敵に狙いを定める。6/7/8秒間、自身が対象に与えるダメージが20/30/40%増加し、その他のすべての敵に対して無敵状態になる。",
+            "markup": "最も重要な敵に狙いを定める。<number of=\"Duration\">6/7/8</number>秒間、自身が対象に与えるダメージが<number of=\"DamageMulti\" unit=\"%\">20/30/40%</number>増加し、その他のすべての敵に対して<status>無敵</status>状態になる。",
+            "levelUp": [
+                {
+                    "name": "効果時間",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "追加ダメージ",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "DamageMulti": [
+                    20,
+                    30,
+                    40
+                ],
+                "Duration": [
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ]
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "耐久性",
+        "ダイブ"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,948 @@
+{
+    "id": 147,
+    "alias": "Seraphine",
+    "name": "Серафина",
+    "title": "Мечтательная певица",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/147.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 95,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 360,
+        "manaPerLevel": 40,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SeraphinePassive",
+            "name": "Сценическое обаяние",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_passive.png",
+            "ranks": 1,
+            "range": [
+                800
+            ],
+            "summary": "Каждое третье базовое умение Серафины применяется дважды. Кроме того, если она применяет умения рядом с союзниками, дальность и магический урон ее следующей автоатаки увеличиваются.",
+            "description": "Каждое третье базовое умение Серафины отдается эхом и автоматически срабатывает второй раз.\nКроме того, Серафина черпает вдохновение из музыки внутри своих союзников - при применении умений она создает ноту для каждого союзника поблизости. Каждая нота усиливает следующую автоатаку Серафины: ее дальность увеличивается на 25, и она дополнительно наносит 4–25 (Уровень 1–18) (+4% силы умений) магического урона. Все ноты при этом поглощаются.",
+            "details": "Каждое третье базовое умение Серафины отдается эхом и автоматически срабатывает второй раз.\nКроме того, Серафина черпает вдохновение из музыки в сердцах ее союзников – при применении умений она создает ноту для каждого союзника поблизости (ноты существуют 6 сек.; у каждого союзника может быть до 4 нот). Каждая нота усиливает следующую автоатаку Серафины: ее дальность увеличивается на 25, и она дополнительно наносит 4–25 (Уровень 1–18) (+4% силы умений) магического урона. Все ноты при этом поглощаются.\nНоты союзников наносят 25% урона.",
+            "markup": "Каждое третье базовое умение Серафины отдается эхом и автоматически срабатывает второй раз.<br><br>Кроме того, Серафина черпает вдохновение из музыки внутри своих союзников - при применении умений она создает <keywordMajor>ноту</keywordMajor> для каждого союзника поблизости. Каждая <keywordMajor>нота</keywordMajor> усиливает следующую автоатаку Серафины: ее дальность увеличивается на <number of=\"BonusAARange\">25</number>, и она дополнительно наносит <magicDamage><number of=\"AutoDamage\">4–25 (Уровень 1–18) (+4% силы умений)</number> магического урона</magicDamage>. Все <keywordMajor>ноты</keywordMajor> при этом поглощаются.",
+            "values": {
+                "AllyNoteDamagePercent": [
+                    0.25
+                ],
+                "AutoAPRatio": [
+                    0.075
+                ],
+                "BonusAARange": [
+                    25
+                ],
+                "DelayBetweenNoteCasts": [
+                    0.075
+                ],
+                "DelayBetweenNoteCastsDecayRate": [
+                    0.95
+                ],
+                "EchoCastDelay": [
+                    0.01
+                ],
+                "MaxNotes": [
+                    4
+                ],
+                "MinionDamageMultiplier": [
+                    1
+                ],
+                "NoteAPRatio": [
+                    0.04
+                ],
+                "NoteDuration": [
+                    6
+                ],
+                "NoteRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "AutoDamage": {
+                    "text": "4–25 (Уровень 1–18) (+4% силы умений)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.23529,
+                                6.47059,
+                                7.70588,
+                                8.94118,
+                                10.1765,
+                                11.4118,
+                                12.6471,
+                                13.8824,
+                                15.1176,
+                                16.3529,
+                                17.5882,
+                                18.8235,
+                                20.0588,
+                                21.2941,
+                                22.5294,
+                                23.7647,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% силы умений",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                800
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SeraphineQ",
+            "name": "Высокая нота",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Мана",
+            "range": [
+                900
+            ],
+            "summary": "Серафина наносит урон по площади.",
+            "description": "Серафина выдает чистую ноту, нанося 60/85/110/135/160 (+40% силы умений) ед. магического урона. Урон против чемпионов и монстров увеличивается в зависимости от недостающего здоровья цели – вплоть до 105/148.75/192.5/236.25/280 (+70% силы умений) ед., когда у цели меньше 25% здоровья.",
+            "markup": "Серафина выдает чистую ноту, нанося <magicDamage><number of=\"ExplosionDamage\">60/85/110/135/160 (+40% силы умений)</number> ед. магического урона</magicDamage>. Урон против чемпионов и монстров увеличивается в зависимости от недостающего здоровья цели – вплоть до <magicDamage><number of=\"TotalEmpoweredDamage\">105/148.75/192.5/236.25/280 (+70% силы умений)</number></magicDamage> ед., когда у цели меньше <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">25%</number> здоровья.",
+            "levelUp": [
+                {
+                    "name": "Начальный урон",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DamageAmp": [
+                    75
+                ],
+                "ExecuteThreshold": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "60/85/110/135/160 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "105/148.75/192.5/236.25/280 (+70% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                148.75,
+                                192.5,
+                                236.25,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ExplosionDamage": {
+                            "text": "60/85/110/135/160 (+50% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% силы умений",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "105/148.75/192.5/236.25/280 (+87.5% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        148.75,
+                                        192.5,
+                                        236.25,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "87.5% силы умений",
+                                    "values": [
+                                        0.875
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Серафина выдает чистую ноту, нанося 60/85/110/135/160 (+50% силы умений) ед. магического урона. Урон против чемпионов и монстров увеличивается в зависимости от недостающего здоровья цели – вплоть до 105/148.75/192.5/236.25/280 (+87.5% силы умений) ед., когда у цели меньше 25% здоровья.",
+                    "markup": "Серафина выдает чистую ноту, нанося <magicDamage><number of=\"ExplosionDamage\">60/85/110/135/160 (+50% силы умений)</number> ед. магического урона</magicDamage>. Урон против чемпионов и монстров увеличивается в зависимости от недостающего здоровья цели – вплоть до <magicDamage><number of=\"TotalEmpoweredDamage\">105/148.75/192.5/236.25/280 (+87.5% силы умений)</number></magicDamage> ед., когда у цели меньше <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">25%</number> здоровья."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SeraphineQInitialMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SeraphineQSecondaryMissile",
+                    "speed": 600,
+                    "width": 50,
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SeraphineW",
+            "name": "Объемный звук",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                22
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Мана",
+            "range": [
+                800
+            ],
+            "summary": "Серафина накладывает щит на союзников поблизости и ускоряет их. Если на Серафину уже наложен щит, она также лечит союзников поблизости.",
+            "description": "Серафина поет песню для союзных чемпионов поблизости, увеличивая их скорость передвижения на 8% (+0.8% / 100 силы умений) и свою скорость передвижения на 20% (+2% / 100 силы умений) (эффект ослабевает со временем), а также накладывая на всех щит прочностью 60/80/100/120/140 (+20% силы умений) на 2.5 сек.\nЕсли на Серафину уже действует щит, она приглашает союзников присоединиться к ней, восстанавливая им 8/10/12/14/16% от недостающего здоровья через 2.5 сек.",
+            "details": "Это умение всегда лечит лишь раз, даже если применяется дважды.",
+            "markup": "Серафина поет песню для союзных чемпионов поблизости, увеличивая <speed>их скорость передвижения на <number of=\"HasteValueAllies\" times=\"100\" unit=\"%\">8% (+0.8% / 100 силы умений)</number></speed> и <speed>свою скорость передвижения на <number of=\"WMSBonusTotal\" times=\"100\" unit=\"%\">20% (+2% / 100 силы умений)</number> (эффект ослабевает со временем)</speed>, а также накладывая на всех <shield>щит прочностью <number of=\"ShieldValueSeraphine\">60/80/100/120/140 (+20% силы умений)</number></shield> на <number of=\"ShieldDuration\">2.5</number> сек.<br><br>Если на Серафину уже действует <shield>щит</shield>, она приглашает союзников присоединиться к ней, восстанавливая им <healing><number of=\"WMissingHPHeal\" unit=\"%\">8/10/12/14/16%</number> от недостающего здоровья</healing> через <number of=\"WHealSplitDelay\">2.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Прочность щита",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Лечение",
+                    "text": "8/10/12/14/16"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "HasteValueForAllies": [
+                    0.4
+                ],
+                "ShieldAPRatio": [
+                    0.2
+                ],
+                "ShieldAmpForSeraphine": [
+                    1
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldStrength": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "WHealSplitDelay": [
+                    2.5
+                ],
+                "WMSBonus": [
+                    0.2
+                ],
+                "WMSBonusAPRatio": [
+                    0.0002
+                ],
+                "WMissingHPBase": [
+                    8,
+                    10,
+                    12,
+                    14,
+                    16
+                ],
+                "WMissingHPPer100AP": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HasteValueAllies": {
+                    "text": "8% (+0.8% / 100 силы умений)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.8% / 100 силы умений",
+                            "values": [
+                                8e-05
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValueSeraphine": {
+                    "text": "60/80/100/120/140 (+20% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% силы умений",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldStrength": {
+                    "text": "60/80/100/120/140 (+20% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% силы умений",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "WMSBonusTotal": {
+                    "text": "20% (+2% / 100 силы умений)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 силы умений",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "WMissingHPHeal": {
+                    "text": "8/10/12/14/16",
+                    "parts": [
+                        {
+                            "values": [
+                                8,
+                                10,
+                                12,
+                                14,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValueSeraphine": {
+                            "text": "60/80/100/120/140 (+15% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% силы умений",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalShieldStrength": {
+                            "text": "60/80/100/120/140 (+15% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% силы умений",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Серафина поет песню для союзных чемпионов поблизости, увеличивая их скорость передвижения на 8% (+0.8% / 100 силы умений) и свою скорость передвижения на 20% (+2% / 100 силы умений) (эффект ослабевает со временем), а также накладывая на всех щит прочностью 60/80/100/120/140 (+15% силы умений) на 2.5 сек.\nЕсли на Серафину уже действует щит, она приглашает союзников присоединиться к ней, восстанавливая им 8/10/12/14/16% от недостающего здоровья через 2.5 сек.",
+                    "markup": "Серафина поет песню для союзных чемпионов поблизости, увеличивая <speed>их скорость передвижения на <number of=\"HasteValueAllies\" times=\"100\" unit=\"%\">8% (+0.8% / 100 силы умений)</number></speed> и <speed>свою скорость передвижения на <number of=\"WMSBonusTotal\" times=\"100\" unit=\"%\">20% (+2% / 100 силы умений)</number> (эффект ослабевает со временем)</speed>, а также накладывая на всех <shield>щит прочностью <number of=\"ShieldValueSeraphine\">60/80/100/120/140 (+15% силы умений)</number></shield> на <number of=\"ShieldDuration\">2.5</number> сек.<br><br>Если на Серафину уже действует <shield>щит</shield>, она приглашает союзников присоединиться к ней, восстанавливая им <healing><number of=\"WMissingHPHeal\" unit=\"%\">8/10/12/14/16%</number> от недостающего здоровья</healing> через <number of=\"WHealSplitDelay\">2.5</number> сек."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SeraphineE",
+            "name": "Ударный ритм",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Мана",
+            "range": [
+                1300
+            ],
+            "summary": "Серафина наносит урон врагам на прямой и ограничивает их передвижение.",
+            "description": "Серафина выпускает мощную звуковую волну, нанося 70/100/130/160/190 (+50% силы умений) магического урона врагам на прямой и замедляя их на 99% на 1.1/1.2/1.3/1.4/1.5 сек.\nЗамедленных врагов она обездвиживает, а обездвиженных оглушает.",
+            "details": "Наносит 70% урона миньонам.",
+            "markup": "Серафина выпускает мощную звуковую волну, нанося <magicDamage><number of=\"FinalDamage\">70/100/130/160/190 (+50% силы умений)</number> магического урона</magicDamage> врагам на прямой и <status>замедляя</status> их на <number of=\"SlowValue\" unit=\"%\">99%</number> на <number of=\"SlowDuration\">1.1/1.2/1.3/1.4/1.5</number> сек.<br><br><status>Замедленных</status> врагов она <status>обездвиживает</status>, а <status>обездвиженных</status> <status>оглушает</status>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Продолжительность замедления",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MinionDamageMod": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ],
+                "SlowValue": [
+                    99
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "70/100/130/160/190 (+50% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            105,
+                            140,
+                            175,
+                            210
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "70/105/140/175/210 (+60% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        105,
+                                        140,
+                                        175,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% силы умений",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Серафина выпускает мощную звуковую волну, нанося 70/105/140/175/210 (+60% силы умений) магического урона врагам на прямой и замедляя их на 99% на 1.1/1.2/1.3/1.4/1.5 сек.\nЗамедленных врагов она обездвиживает, а обездвиженных оглушает.",
+                    "markup": "Серафина выпускает мощную звуковую волну, нанося <magicDamage><number of=\"FinalDamage\">70/105/140/175/210 (+60% силы умений)</number> магического урона</magicDamage> врагам на прямой и <status>замедляя</status> их на <number of=\"SlowValue\" unit=\"%\">99%</number> на <number of=\"SlowDuration\">1.1/1.2/1.3/1.4/1.5</number> сек.<br><br><status>Замедленных</status> врагов она <status>обездвиживает</status>, а <status>обездвиженных</status> <status>оглушает</status>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SeraphineEMissile",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SeraphineR",
+            "name": "Исполнение на бис",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                25000
+            ],
+            "summary": "Серафина очаровывает пораженных врагов и наносит им урон. Когда заряд касается союзного или вражеского чемпиона, дальность полета обновляется.",
+            "description": "Серафина начинает выступление, выпуская волну, которая очаровывает врагов на 1.25/1.5/1.75 сек. и наносит 150/200/250 (+40% силы умений) магического урона.\nВсе затронутые чемпионы (включая союзников) становятся частью выступления, увеличивая дальность полета волны. Союзные чемпионы при этом получают максимальное количество нот.",
+            "markup": "Серафина начинает выступление, выпуская волну, которая <status>очаровывает</status> врагов на <number of=\"RChannelDuration\">1.25/1.5/1.75</number> сек. и наносит <magicDamage><number of=\"R1TotalDamage\">150/200/250 (+40% силы умений)</number> магического урона</magicDamage>.<br><br>Все затронутые чемпионы (включая союзников) становятся частью выступления, увеличивая дальность полета волны. Союзные чемпионы при этом получают максимальное количество <keywordMajor>нот</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Начальный урон",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "Продолжительность очарования",
+                    "text": "1.25/1.5/1.75"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "R1APRatio": [
+                    0.4
+                ],
+                "R1BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "RChannelDuration": [
+                    1.25,
+                    1.5,
+                    1.75
+                ],
+                "RMaxSlow": [
+                    -0.99
+                ],
+                "RMinSlow": [
+                    -0.4
+                ],
+                "RRange": [
+                    1200
+                ]
+            },
+            "formulas": {
+                "R1TotalDamage": {
+                    "text": "150/200/250 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "SeraphineR",
+                    "speed": 1600,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "УпП",
+        "Защита"
+    ],
+    "since": "10.22",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03299
+        }
+    ],
+    "attack": {
+        "castTime": 0.27952167,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SeraphineBasicAttack",
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

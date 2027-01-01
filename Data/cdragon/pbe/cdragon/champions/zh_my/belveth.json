@@ -1,0 +1,1146 @@
+{
+    "id": 200,
+    "alias": "Belveth",
+    "name": "贝尔薇斯",
+    "title": "虚空女皇",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/200.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 28,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 1.5,
+        "attackRange": 150,
+        "attackSpeed": 0.67,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 105,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BelvethPassive",
+            "name": "魂断紫海",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belveth_passive.png",
+            "ranks": 1,
+            "summary": "贝尔薇斯参与击杀大型士兵、大型野怪或英雄时永久增加额外攻速。施放技能后，她将短暂获得额外攻速。",
+            "description": "使用技能后，贝尔薇斯会无视单位碰撞并获得20%攻击速度，持续3秒。\n参与击杀/助攻大型士兵和野怪时，贝尔薇斯会获得1层紫化效果，参与击杀/助攻英雄和史诗野怪时会获得2层紫化效果。每层效果永久提供0.1–2% (等级 1–18)攻击速度。\n总计额外攻速加成：0.1–2% (等级 1–18)/层",
+            "details": "贝尔薇斯在升级时不会获得攻击速度，且没有攻速上限。\n无视碰撞的单位可以穿越其他单位。",
+            "markup": "使用技能后，贝尔薇斯会无视单位碰撞并获得<attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number>攻击速度</attackSpeed>，持续<number of=\"SheenDuration\">3</number>秒。<br><br>参与击杀/助攻大型士兵和野怪时，贝尔薇斯会获得<keywordMajor><number of=\"MonsterStacks\">1</number>层紫化</keywordMajor>效果，参与击杀/助攻英雄和史诗野怪时会获得<keywordMajor><number of=\"ChampionStacks\">2</number>层紫化</keywordMajor>效果。每层效果永久提供<attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–2% (等级 1–18)</number>攻击速度</attackSpeed>。<br><br>总计额外<attackSpeed>攻速</attackSpeed>加成：<attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–2% (等级 1–18)/层</number></attackSpeed>",
+            "values": {
+                "ARAMBonusStacks": [
+                    1
+                ],
+                "ASPerStackInitialBonusPerLevel": [
+                    0.05
+                ],
+                "ASPerStackLevel11BonusPerLevel": [
+                    0.15
+                ],
+                "ASPerStackLevel1Value": [
+                    0.1
+                ],
+                "ASPerStackLevel6BonusPerLevel": [
+                    0.1
+                ],
+                "AdditionalBonusAtThisLevel": [
+                    0
+                ],
+                "AttackADRatio": [
+                    1
+                ],
+                "BaronBuffDuration": [
+                    180
+                ],
+                "BrawlBonusStacks": [
+                    2
+                ],
+                "ChampionStacks": [
+                    2
+                ],
+                "MonsterStacks": [
+                    1
+                ],
+                "OnHitRatio": [
+                    1
+                ],
+                "SheenDuration": [
+                    3
+                ],
+                "SheenNumberOfAttacks": [
+                    2
+                ],
+                "TakedownDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AttackSpeedPerStack": {
+                    "text": "0.1–2 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "SheenSpeedPerStack": {
+                    "text": "20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackSpeedFromStacks": {
+                    "text": "0.1–2 (等级 1–18)/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.1–2 (等级 1–18)/层",
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ASPerStackLevel11BonusPerLevel": [
+                            0.1
+                        ],
+                        "ASPerStackLevel6BonusPerLevel": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "AttackSpeedPerStack": {
+                            "text": "0.1–1.5 (等级 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalAttackSpeedFromStacks": {
+                            "text": "0.1–1.5 (等级 1–18)/层",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.1–1.5 (等级 1–18)/层",
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "使用技能后，贝尔薇斯会无视单位碰撞并获得20%攻击速度，持续3秒。\n参与击杀/助攻大型士兵和野怪时，贝尔薇斯会获得1层紫化效果，参与击杀/助攻英雄和史诗野怪时会获得2层紫化效果。每层效果永久提供0.1–1.5% (等级 1–18)攻击速度。\n总计额外攻速加成：0.1–1.5% (等级 1–18)/层",
+                    "markup": "使用技能后，贝尔薇斯会无视单位碰撞并获得<attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number>攻击速度</attackSpeed>，持续<number of=\"SheenDuration\">3</number>秒。<br><br>参与击杀/助攻大型士兵和野怪时，贝尔薇斯会获得<keywordMajor><number of=\"MonsterStacks\">1</number>层紫化</keywordMajor>效果，参与击杀/助攻英雄和史诗野怪时会获得<keywordMajor><number of=\"ChampionStacks\">2</number>层紫化</keywordMajor>效果。每层效果永久提供<attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–1.5% (等级 1–18)</number>攻击速度</attackSpeed>。<br><br>总计额外<attackSpeed>攻速</attackSpeed>加成：<attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–1.5% (等级 1–18)/层</number></attackSpeed>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "BelvethPassiveMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "BelvethQ",
+            "name": "虚空强袭",
+            "icon": "game/assets/characters/belveth/hud/icons2d/bv_q_1.png",
+            "ranks": 5,
+            "cooldown": [
+                4,
+                3.25,
+                2.5,
+                1.75,
+                1
+            ],
+            "costText": "无消耗",
+            "range": [
+                450
+            ],
+            "summary": "贝尔薇斯朝选择方向冲刺，对途径中的敌人造成伤害。",
+            "description": "贝尔薇斯进行冲刺，对途径中的敌人造成 12/14/16/18/20 (+105% 攻击力)物理伤害。\n每个方向都有 @f1@ 秒各自的冷却时间 ，并会根据她的 攻速 提升而缩短。",
+            "details": "对首个命中的目标施加命中效果。\n每1%攻速视为此技能每个方向冷却时间的0.2技能加速。\n贝尔薇斯对野怪造成额外70物理伤害。",
+            "markup": "贝尔薇斯进行冲刺，对途径中的敌人造成 <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+105% 攻击力)</number>物理伤害</physicalDamage>。<br><br>每个方向都有 @f1@ 秒各自的冷却时间 ，并会根据她的 <attackSpeed>攻速</attackSpeed> 提升而缩短。<br>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "每个方向的冷却时间",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "4/3.25/2.5/1.75/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "AttackSpeed": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    2
+                ],
+                "BaseDashSpeed": [
+                    850
+                ],
+                "BaseHealthSteal": [
+                    0.01,
+                    0.02,
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "CDReduction": [
+                    0.5
+                ],
+                "Damage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "DashDistance": [
+                    400
+                ],
+                "MaxDistanceOverWalls": [
+                    625
+                ],
+                "MinonMod": [
+                    1
+                ],
+                "MonsterMod": [
+                    70
+                ],
+                "NumberOfAttacks": [
+                    2
+                ],
+                "PerSideCDAttackSpeedMultiplier": [
+                    0.2
+                ],
+                "PerSideCooldown": [
+                    16,
+                    15,
+                    14,
+                    13,
+                    12
+                ],
+                "RiftDashSpeed": [
+                    1500
+                ],
+                "SpeedDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "12/14/16/18/20 (+105% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 攻击力",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{290ee56e}": {
+                    "text": "100% × 攻击速度",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "100% × 攻击速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "12/14/16/18/20 (+95% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        14,
+                                        16,
+                                        18,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "95% 攻击力",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "贝尔薇斯进行冲刺，对途径中的敌人造成 12/14/16/18/20 (+95% 攻击力)物理伤害。\n每个方向都有 @f1@ 秒各自的冷却时间 ，并会根据她的 攻速 提升而缩短。",
+                    "markup": "贝尔薇斯进行冲刺，对途径中的敌人造成 <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+95% 攻击力)</number>物理伤害</physicalDamage>。<br><br>每个方向都有 @f1@ 秒各自的冷却时间 ，并会根据她的 <attackSpeed>攻速</attackSpeed> 提升而缩短。<br>"
+                },
+                "URF": {
+                    "values": {
+                        "PerSideCooldown": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation"
+        },
+        {
+            "slot": "W",
+            "spell": "BelvethW",
+            "name": "尾棘鞭笞",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "无消耗",
+            "range": [
+                715
+            ],
+            "summary": "贝尔薇斯将尾刺甩向地面，造成伤害、击飞并缓速命中的敌人。",
+            "description": "贝尔薇斯将尾刺甩向地面，造成 80/140/200/260/320 (+150% 额外法术强度) 魔法伤害，击飞 敌人 0.6/0.7/0.8/0.9/1 秒，并 缓速 30% 持续 2 秒。若击中一名英雄，则刷新命中英雄方向的 虚空强袭 冷却时间。",
+            "markup": "贝尔薇斯将尾刺甩向地面，造成 <magicDamage><number of=\"Damage\">80/140/200/260/320 (+150% 额外法术强度)</number> 魔法伤害</magicDamage>，<status>击飞</status> 敌人 <number of=\"Duration\">0.6/0.7/0.8/0.9/1</number> 秒，并 <status>缓速</status> <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30%</number> 持续 <number of=\"SlowDuration\">2</number> 秒。若击中一名英雄，则刷新命中英雄方向的 <spellName>虚空强袭</spellName> 冷却时间。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "击飞持续时间",
+                    "text": "0.6/0.7/0.8/0.9/1"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "Duration": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+150% 额外法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "150% 额外法术强度",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BelvethW",
+                    "speed": 300000,
+                    "width": 100,
+                    "castRange": [
+                        715
+                    ]
+                }
+            ],
+            "castRange": [
+                715
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BelvethE",
+            "name": "女皇风暴",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethe.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "costText": "无消耗",
+            "range": [
+                500
+            ],
+            "summary": "贝尔薇斯停留在原地，在身边召唤出斩击风暴，每次斩击都会以范围内生命最低的敌人为目标，并获得普攻吸血与伤害减免。",
+            "description": "贝尔薇斯召唤并斩击附近敌人，获得 20/30/40/50/60% 伤害减免和 20/25/30/35/40% 普攻吸血，技能持续 1.5 秒，并在期间攻击 @f2.0@ 次，攻击次数会随着 攻速 而上升。每次斩击都会以范围内生命最低的敌人为目标，根据目标已损失生命造成 10/12/14/16/18 (+12% 攻击力) 至 20/24/28/32/36 (+24% 攻击力) 物理伤害 。\n施放另一个技能或 重新施放 会提前结束这个技能。",
+            "details": "此技能的攻击对野怪造成200%伤害，并根据目标的已损失生命值施加12%至24%的命中效果。",
+            "markup": "贝尔薇斯召唤并斩击附近敌人，获得 <number of=\"DRPercent\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> 伤害减免和 <number of=\"TotalLifesteal\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> 普攻吸血，技能持续 <number of=\"TotalDuration\">1.5</number> 秒，并在期间攻击 @f2.0@ 次，攻击次数会随着 <attackSpeed>攻速</attackSpeed> 而上升。每次斩击都会以范围内生命最低的敌人为目标，根据目标已损失生命造成 <physicalDamage><number of=\"DamagePerStrike\">10/12/14/16/18 (+12% 攻击力)</number></physicalDamage> 至 <physicalDamage><number of=\"MaxDamagePerStrikeTooltip\">20/24/28/32/36 (+24% 攻击力)</number> 物理伤害</physicalDamage> 。<br><br>施放另一个技能或 <recast>重新施放</recast> 会提前结束这个技能。<br>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "10/12/14/16/18"
+                },
+                {
+                    "name": "伤害减免",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "普攻吸血",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "24/21/18/15/12"
+                }
+            ],
+            "values": {
+                "AttackSpeedMult": [
+                    8
+                ],
+                "BonusLifeSteal": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "DRPercent": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "DamagePerHit": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18
+                ],
+                "MissingHealthMult": [
+                    1
+                ],
+                "MonsterMod": [
+                    2
+                ],
+                "NumberOfStrikes": [
+                    6
+                ],
+                "OnHitRatio": [
+                    0.12
+                ],
+                "TotalDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamagePerStrike": {
+                    "text": "10/12/14/16/18 (+12% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% 攻击力",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerStrikeTooltip": {
+                    "text": "20/24/28/32/36 (+24% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "24% 攻击力",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalLifesteal": {
+                    "text": "20/25/30/35/40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalStrikes": {
+                    "text": "6 (+2.4 × 额外攻击速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "2.4 × 额外攻击速度",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitRatio": [
+                            0.08
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f2.0"
+            ],
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "self",
+            "isChannel": true
+        },
+        {
+            "slot": "R",
+            "spell": "BelvethR",
+            "name": "无尽盛宴",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethr.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "costText": "无消耗",
+            "range": [
+                450
+            ],
+            "summary": "贝尔薇斯吞噬虚空珊瑚残片，激活她的真实形态，并提升最大生命值、攻击距离和攻击速度。吞噬虚空史诗野怪留下的虚空珊瑚残片后，她将获得召唤虚空鱼的能力。",
+            "description": "被动：普攻造成额外2/4/6 (+3% 额外攻击力)真实伤害，可无限叠加。参与击杀/助攻英雄和史诗野怪会留下一块虚空珊瑚。\n主动：贝尔薇斯吞噬一块虚空珊瑚，获得1层紫化效果，并激活她的真实形态。虚空史诗野怪掉落的虚空珊瑚会让附近死亡的士兵变成虚空鱼。施放时，贝尔薇斯会减速附近的敌人，随后引爆，造成150/200/250 (+150% 法术强度) + 20%已损失生命值的真实伤害。\n在真实形态下，贝尔薇斯获得100/250/400 (+150% 法术强度) (+150% 额外攻击力)最大生命值、25/75/125攻击距离、6/13/20%总攻速，且虚空强袭可以穿越墙体。\n真实形态持续45秒，叠至40层紫化效果时提升至90秒。叠至80层紫化效果时，真实形态会持续至死亡为止。",
+            "details": "虚空鱼被视为拥有 20/45/70% 生命 和 110% 物理攻击的小兵。\n贝尔薇斯吃下虚空珊瑚时施加的 缓速 会逐渐提升至 99 %。\n被动会对史诗级野怪造成最大 16/32/48 (+24% 额外攻击力) 真实伤害 。在真实型态下，吃下虚空珊瑚会刷新真实型态的持续时间并回复 100/250/400 生命 。",
+            "markup": "<spellPassive>被动：</spellPassive>普攻造成额外<trueDamage><number of=\"FinalOnHitDamage\">2/4/6 (+3% 额外攻击力)</number>真实伤害</trueDamage>，可无限叠加。参与击杀/助攻英雄和史诗野怪会留下一块虚空珊瑚。<br><br><spellActive>主动：</spellActive>贝尔薇斯吞噬一块虚空珊瑚，获得<keywordMajor><number of=\"PassiveStacksOnDevour\">1</number>层紫化</keywordMajor>效果，并激活她的真实形态。虚空史诗野怪掉落的虚空珊瑚会让附近死亡的士兵变成虚空鱼。施放时，贝尔薇斯会<status>减速</status>附近的敌人，随后引爆，造成<trueDamage><number of=\"TotalExplosionDamage\">150/200/250 (+150% 法术强度)</number> + <number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">20%</number>已损失生命值的真实伤害</trueDamage>。<br><br>在真实形态下，贝尔薇斯获得<healing><number of=\"MaxHealthOnDevour\">100/250/400 (+150% 法术强度) (+150% 额外攻击力)</number>最大生命值</healing>、<number of=\"BonusAARange\">25/75/125</number>攻击距离、<attackSpeed><number of=\"TotalASMod\" times=\"100\" unit=\"%\">6/13/20%</number>总攻速</attackSpeed>，且<spellName>虚空强袭</spellName>可以穿越墙体。<br><br><rules>真实形态持续<number of=\"SteroidDuration\">45</number>秒，叠至<keywordMajor><number of=\"StackThresholdForUpgrade\">40</number>层紫化</keywordMajor>效果时提升至<number of=\"SteroidDurationUpgrade\">90</number>秒。叠至<keywordMajor><number of=\"StackThresholdForPermanent\">80</number>层紫化</keywordMajor>效果时，真实形态会持续至死亡为止。</rules><br><br><br>",
+            "levelUp": [
+                {
+                    "name": "命中伤害",
+                    "text": "2/4/6"
+                },
+                {
+                    "name": "爆炸伤害",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "额外生命",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "6/13/20%"
+                },
+                {
+                    "name": "距离",
+                    "text": "25/75/125"
+                },
+                {
+                    "name": "虚空鱼 生命",
+                    "text": "20/45/70%"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    500
+                ],
+                "BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "BaseMaxHealth": [
+                    100,
+                    250,
+                    400
+                ],
+                "BonusAARange": [
+                    25,
+                    75,
+                    125
+                ],
+                "CorpseDuration": [
+                    15
+                ],
+                "MaxEpicMonsterStacks": [
+                    8
+                ],
+                "MaxExecuteVsMonsters": [
+                    1500
+                ],
+                "MeleeVoidlingSkinScaleMod": [
+                    0.15
+                ],
+                "MinionRadius": [
+                    1000
+                ],
+                "MissingHealthDamage": [
+                    0.2
+                ],
+                "OOCMS": [
+                    0
+                ],
+                "OnHitDamage": [
+                    2,
+                    4,
+                    6
+                ],
+                "PassiveStacksOnDevour": [
+                    1
+                ],
+                "RPassiveStackDuration": [
+                    5
+                ],
+                "SizeIncreasePercent": [
+                    0.05,
+                    0.13,
+                    0.21
+                ],
+                "StackThresholdForPermanent": [
+                    80
+                ],
+                "StackThresholdForUpgrade": [
+                    40
+                ],
+                "SteroidDuration": [
+                    45
+                ],
+                "SteroidDurationUpgrade": [
+                    90
+                ],
+                "TotalASMod": [
+                    0.06,
+                    0.13,
+                    0.2
+                ],
+                "VoidDuration": [
+                    180
+                ],
+                "VoidlingADScale": [
+                    1.1
+                ],
+                "VoidlingHPScale": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "VoidlingMovementSpeedMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "FinalOnHitDamage": {
+                    "text": "2/4/6 (+3% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                4,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% 额外攻击力",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthOnDevour": {
+                    "text": "100/250/400 (+150% 法术强度) (+150% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                250,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 法术强度",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 额外攻击力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxMonsterOnHitTooltip": {
+                    "text": "16/32/48 (+24% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                32,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "24% 额外攻击力",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "150/200/250 (+150% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 法术强度",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "自动普攻",
+        "机动型"
+    ],
+    "since": "12.11",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01453
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BelvethBasicAttack",
+            "probability": 1,
+            "castTime": 0.22,
+            "totalTime": 1.493,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "BelvethBasicAttack2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

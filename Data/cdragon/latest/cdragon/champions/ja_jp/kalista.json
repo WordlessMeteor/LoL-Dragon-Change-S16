@@ -1,0 +1,829 @@
+{
+    "id": 429,
+    "alias": "Kalista",
+    "name": "カリスタ",
+    "title": "復讐の槍",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/429.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 5.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4.75,
+        "attackRange": 525,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 4.5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 560,
+        "healthPerLevel": 114,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 45,
+        "manaRegen": 1.26,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KalistaPassiveBuff",
+            "name": "戦の所作",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_passive.png",
+            "ranks": 1,
+            "summary": "通常攻撃または「貫魂の一投」の準備アクション中に移動指示を出すと、攻撃時にその方向へ跳躍して移動する。",
+            "description": "通常攻撃の準備動作中に移動入力を行うと、槍を投げてからその方向にダッシュする。\nまた、「復讐の黒槍」を持って試合を開始し、味方1体と恒久的に「魂盟の同志」になれる。",
+            "details": "カリスタの通常攻撃はキャンセルできない。\nダッシュの距離はブーツのティアに応じて増加する。",
+            "markup": "通常攻撃の準備動作中に移動入力を行うと、槍を投げてからその方向にダッシュする。<br><br>また、「復讐の黒槍」を持って試合を開始し、味方1体と恒久的に<keywordMajor>「魂盟の同志」</keywordMajor>になれる。",
+            "values": {
+                "DashSpeedDivisor": [
+                    1.5
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "ModesASCap": [
+                    6
+                ],
+                "ModesAStoADRatio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "MoveSpeedMultiplier": {
+                    "text": "0.28 (+0.2% 移動速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "0.2% 移動速度",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "{091295b4}": {
+                    "text": "1 × 攻撃速度",
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "1 × 攻撃速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{5728f7e1}": {
+                    "text": "-420% (+70% × 攻撃速度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -4.2
+                            ]
+                        },
+                        {
+                            "by": "attack speed",
+                            "text": "70% × 攻撃速度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{c3169619}": {
+                    "text": "1.5 (+1.5 × 増加攻撃速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.5 × 増加攻撃速度",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "通常攻撃の準備動作中に移動入力を行うと、槍を投げてからその方向にダッシュする。\nまた、「復讐の黒槍」を持って試合を開始し、味方1体と恒久的に「魂盟の同志」になれる。\n攻撃速度の上限が6になる。攻撃速度がさらに増加攻撃力に変換される(現在: @f1.0@)。",
+                    "markup": "通常攻撃の準備動作中に移動入力を行うと、槍を投げてからその方向にダッシュする。<br><br>また、「復讐の黒槍」を持って試合を開始し、味方1体と恒久的に<keywordMajor>「魂盟の同志」</keywordMajor>になれる。<br><br><buffedStat><attackSpeed>攻撃速度</attackSpeed>の上限が<number of=\"ModesASCap\">6</number>になる。<attackSpeed>攻撃速度</attackSpeed>がさらに増加<physicalDamage>攻撃力</physicalDamage>に変換される(現在: <physicalDamage>@f1.0@</physicalDamage>)。</buffedStat>"
+                },
+                "URF": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "通常攻撃の準備動作中に移動入力を行うと、槍を投げてからその方向にダッシュする。\nまた、「復讐の黒槍」を持って試合を開始し、味方1体と恒久的に「魂盟の同志」になれる。\n攻撃速度の上限が6になる。攻撃速度がさらに増加攻撃力に変換される(現在: @f1.0@)。",
+                    "markup": "通常攻撃の準備動作中に移動入力を行うと、槍を投げてからその方向にダッシュする。<br><br>また、「復讐の黒槍」を持って試合を開始し、味方1体と恒久的に<keywordMajor>「魂盟の同志」</keywordMajor>になれる。<br><br><buffedStat><attackSpeed>攻撃速度</attackSpeed>の上限が<number of=\"ModesASCap\">6</number>になる。<attackSpeed>攻撃速度</attackSpeed>がさらに増加<physicalDamage>攻撃力</physicalDamage>に変換される(現在: <physicalDamage>@f1.0@</physicalDamage>)。</buffedStat>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KalistaAltarOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPAltarBuff",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPInvocation",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaPassiveDashTargeter",
+                    "width": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KalistaMysticShot",
+            "name": "貫魂の一投",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 マナ",
+            "range": [
+                1150
+            ],
+            "summary": "高速で飛ぶ槍を投げる。命中した敵の体力がゼロになると、槍がその敵を貫通する。",
+            "description": "槍を投げて最初に命中した敵に10/75/140/205/270 (+105% 攻撃力)の物理ダメージを与える。これで対象をキルすると槍は飛び続け、「引き裂く遺恨」のスタックが次に命中した対象に持ち越される。\nこのスキルを使用後、「戦の所作」を使ってダッシュできる。",
+            "markup": "槍を投げて最初に命中した敵に<physicalDamage><number of=\"TotalDamage\">10/75/140/205/270 (+105% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。これで対象をキルすると槍は飛び続け、<spellName>「引き裂く遺恨」</spellName>のスタックが次に命中した対象に持ち越される。<br><br>このスキルを使用後、<spellName>「戦の所作」</spellName>を使ってダッシュできる。",
+            "levelUp": [
+                {
+                    "name": "マナコスト",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "10/75/140/205/270"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    75,
+                    140,
+                    205,
+                    270
+                ],
+                "TotalADRatio": [
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/75/140/205/270 (+105% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                75,
+                                140,
+                                205,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 攻撃力",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KalistaMysticShotMisTrue",
+                    "speed": 2400,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaMysticShotMissile",
+                    "speed": 3000,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KalistaW",
+            "name": "執念の霊魂",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30
+            ],
+            "costText": "コスト無し",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "range": [
+                5000
+            ],
+            "summary": "カリスタと「魂盟の同志」が同じ対象を攻撃すると追加ダメージを与える。\nスキルを発動すると霊魂を飛ばして周辺を偵察させ、霊魂の前方エリアを可視状態にする。",
+            "description": "自動効果: 自身と「魂盟の同志」が同じ対象に通常攻撃すると、対象の最大体力の10/12/14/16/18%にあたる魔法ダメージを与える。この効果は、対象ごとに10秒のクールダウンがあり、チャンピオン以外には100/125/150/175/200の上限がある。\n発動効果: 霊魂を飛ばしてエリアを偵察させる。この際、霊魂はエリア内を3往復する。霊魂が発見したチャンピオンは4秒間可視状態になる。このスキルは2回までチャージできる(90/80/70/60/50秒でリチャージ)。",
+            "markup": "<spellPassive>自動効果: </spellPassive>自身と<keywordMajor>「魂盟の同志」</keywordMajor>が同じ対象に通常攻撃すると、対象の最大体力の<magicDamage><number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">10/12/14/16/18%</number>にあたる魔法ダメージ</magicDamage>を与える。この効果は、対象ごとに<number of=\"PerTargetCooldown\">10</number>秒のクールダウンがあり、チャンピオン以外には<number of=\"MaximumMonsterDamage\">100/125/150/175/200</number>の上限がある。<br><br><spellPassive>発動効果: </spellPassive>霊魂を飛ばしてエリアを偵察させる。この際、霊魂はエリア内を3往復する。霊魂が発見したチャンピオンは4秒間可視状態になる。このスキルは2回までチャージできる(<number of=\"AmmoRechargeTooltip\">90/80/70/60/50</number>秒でリチャージ)。",
+            "levelUp": [
+                {
+                    "name": "最大体力ダメージ",
+                    "text": "10/12/14/16/18%"
+                },
+                {
+                    "name": "リチャージ時間",
+                    "text": "90/80/70/60/50"
+                },
+                {
+                    "name": "モンスターへのダメージ上限",
+                    "text": "100/125/150/175/200"
+                }
+            ],
+            "values": {
+                "AmmoRechargeTooltip": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "MaximumMonsterDamage": [
+                    100,
+                    125,
+                    150,
+                    175,
+                    200
+                ],
+                "PerTargetCooldown": [
+                    10
+                ],
+                "ProcDamage": [
+                    0
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "KalistaWAllyPassive",
+                    "speed": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KalistaExpungeWrapper",
+            "name": "引き裂く遺恨",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_e.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "通常攻撃するたびに、対象に槍の幻影が残る。発動すると槍の幻影が炸裂し、対象に刺さった槍の本数に比例するダメージを与え、スロウ効果を付与する。",
+            "description": "自動効果: 通常攻撃が命中した敵に4秒間槍の幻影が残る。槍は何回でもスタックする。\n発動効果: 範囲内の敵に刺さった槍が炸裂し、5/15/25/35/45 (+70% 攻撃力) (+65% 魔力) + 2本目以降の槍1本につき7/14/21/28/35 (+20/27.5/35/42.5/50% 攻撃力) (+50% 魔力)の物理ダメージを与える。また、命中した敵に2秒間、10/18/26/34/42% (+5% / 100 魔力)のスロウ効果を付与する。\nこのスキルで敵を倒すと、このスキルのクールダウンが解消され、10/15/20/25/30マナが還元される。",
+            "details": "エピックジャングルモンスターには50%のダメージを与える。",
+            "markup": "<spellPassive>自動効果: </spellPassive>通常攻撃が命中した敵に4秒間槍の幻影が残る。槍は何回でもスタックする。<br><br><spellActive>発動効果:</spellActive> 範囲内の敵に刺さった槍が炸裂し、<physicalDamage><number of=\"NormalDamage\">5/15/25/35/45 (+70% 攻撃力) (+65% 魔力)</number></physicalDamage> + 2本目以降の槍1本につき<physicalDamage><number of=\"AdditionalDamage\">7/14/21/28/35 (+20/27.5/35/42.5/50% 攻撃力) (+50% 魔力)</number>の物理ダメージ</physicalDamage>を与える。また、命中した敵に<number of=\"SlowDuration\">2</number>秒間、<attention><number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">10/18/26/34/42% (+5% / 100 魔力)</number></attention>の<status>スロウ効果</status>を付与する。<br><br>このスキルで敵を倒すと、このスキルのクールダウンが解消され、<scaleMana><number of=\"ManaRefund\">10/15/20/25/30</number>マナ</scaleMana>が還元される。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "1スタックごとのダメージ",
+                    "text": "7/14/21/28/35"
+                },
+                {
+                    "name": "1スタックごとの攻撃力反映率",
+                    "text": "20/27.5/35/42.5/50%"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "10/18/26/34/42%"
+                },
+                {
+                    "name": "マナ還元",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "AdditionalADRatio": [
+                    0.2,
+                    0.275,
+                    0.35,
+                    0.425,
+                    0.5
+                ],
+                "AdditionalAPRatio": [
+                    0.5
+                ],
+                "AdditionalBaseDamage": [
+                    7,
+                    14,
+                    21,
+                    28,
+                    35
+                ],
+                "BaseADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "EpicMonsterDamageMod": [
+                    0.5
+                ],
+                "FakedCooldown": [
+                    10,
+                    9.5,
+                    9,
+                    8.5,
+                    8
+                ],
+                "ManaRefund": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MaxSpears": [
+                    254
+                ],
+                "SlowAPRatio": [
+                    0.0005
+                ],
+                "SlowAmount": [
+                    0.1,
+                    0.18,
+                    0.26,
+                    0.34,
+                    0.42
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "7/14/21/28/35 (+20/27.5/35/42.5/50% 攻撃力) (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                14,
+                                21,
+                                28,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/27.5/35/42.5/50% 攻撃力",
+                            "values": [
+                                0.2,
+                                0.275,
+                                0.35,
+                                0.425,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "NormalDamage": {
+                    "text": "5/15/25/35/45 (+70% 攻撃力) (+65% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% 攻撃力",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 魔力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "10/18/26/34/42% (+5% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.18,
+                                0.26,
+                                0.34,
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 魔力",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaExpungeParticle",
+                    "speed": 3000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KalistaRx",
+            "name": "宿命の呼び声",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "「魂盟の同志」を強制的に自身の近くに吸い寄せる。カリスタの元に吸い寄せられた「魂盟の同志」は自分で指定した地点に突撃でき、範囲内にいる敵ユニットをわずかにノックバックさせる。",
+            "description": "最大4秒間、「魂盟の同志」を固有時停止状態にして自分の元に引き寄せる。「魂盟の同志」はクリックすることで飛び出すことができる。このとき、最初にチャンピオンと衝突した時点で停止し、周囲のすべての敵をノックバックさせる。「魂盟の同志」はチャンピオンに命中すると、その対象から通常攻撃の最大射程分離れた位置に着地する。",
+            "markup": "最大4秒間、<keywordMajor>「魂盟の同志」</keywordMajor>を固有時停止状態にして自分の元に引き寄せる。<keywordMajor>「魂盟の同志」</keywordMajor>はクリックすることで飛び出すことができる。このとき、最初にチャンピオンと衝突した時点で停止し、周囲のすべての敵を<status>ノックバック</status>させる。<keywordMajor>「魂盟の同志」</keywordMajor>はチャンピオンに命中すると、その対象から通常攻撃の最大射程分離れた位置に着地する。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "160/140/120"
+                },
+                {
+                    "name": "ノックアップ効果時間",
+                    "text": "1/1.5/2"
+                }
+            ],
+            "values": {
+                "KnockupDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaRAlly",
+                    "speed": 700,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KalistaRMis",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "機動性",
+        "通常攻撃"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01925
+        }
+    ],
+    "attack": {
+        "castTime": 0.518732,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KalistaBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "KalistaCritAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "KalistaBasicAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1046 @@
+{
+    "id": 120,
+    "alias": "Hecarim",
+    "name": "Hecarim",
+    "title": "umbra războiului",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/120.png",
+    "resource": "Mană",
+    "stats": {
+        "armor": 32,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.7,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 625,
+        "healthPerLevel": 106,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HecarimPassive",
+            "name": "Calea războiului",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_passive.png",
+            "ranks": 1,
+            "summary": "Hecarim primește daune din atac egale cu un procent din viteza sa de mișcare bonus.",
+            "description": "Hecarim primește 12–24% (Nivel 1–18) viteză de mișcare bonus daune din atac, valoare ce crește în funcție de nivel.",
+            "details": "Daunele din atac cresc în funcție de viteza de mișcare bonus.",
+            "markup": "Hecarim primește <scaleAD><number of=\"BonusAD\">12–24% (Nivel 1–18) viteză de mișcare bonus</number> daune din atac</scaleAD>, valoare ce crește în funcție de nivel.",
+            "formulas": {
+                "BonusAD": {
+                    "text": "12–24% (Nivel 1–18) viteză de mișcare bonus",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "12–24% (Nivel 1–18) viteză de mișcare bonus",
+                            "levels": [
+                                0.12,
+                                0.12,
+                                0.14,
+                                0.14,
+                                0.14,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.18,
+                                0.18,
+                                0.18,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.22,
+                                0.22,
+                                0.22,
+                                0.24
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HecarimRapidSlash",
+            "name": "Furia",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_rampage.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                28,
+                26,
+                24,
+                22,
+                20
+            ],
+            "costText": "28/26/24/22/20 Mană",
+            "range": [
+                350
+            ],
+            "summary": "Hecarim spintecă inamicii din apropiere provocând daune fizice. Dacă Hecarim îi provoacă daune cel puțin unui inamic, daunele pentru folosirile ulterioare ale ''Furiei'' cresc, iar timpul de reactivare scade.",
+            "description": "Hecarim spintecă inamicii din apropiere, provocându-le 60/90/120/150/180 (+90% AD bonus) daune fizice. Dacă această abilitate lovește o țintă, primește un cumul care îi reduce timpul de reactivare cu 0.75 secunde și îi crește daunele cu 3% (+3% / 100 AD bonus) timp de 8 secunde. Se cumulează de maximum 3 ori.",
+            "details": "Provoacă 36/54/72/90/108 (+54% AD bonus) daune de bază împotriva minionilor.",
+            "markup": "Hecarim spintecă inamicii din apropiere, provocându-le <physicalDamage><number of=\"Damage\">60/90/120/150/180 (+90% AD bonus)</number> daune fizice</physicalDamage>. Dacă această abilitate lovește o țintă, primește un cumul care îi reduce timpul de reactivare cu <number of=\"RampageCooldownReduction\">0.75</number> secunde și îi crește daunele cu <number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 AD bonus)</number> timp de <number of=\"BuffDuration\">8</number> secunde. Se cumulează de maximum <number of=\"MaxStacks\">3</number> ori.<br>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Cost de mană",
+                    "text": "28/26/24/22/20"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseDamageBonusAD": [
+                    0.9
+                ],
+                "BuffDuration": [
+                    8
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "MinionDamageRatio": [
+                    0.6
+                ],
+                "RampageBonusRatio": [
+                    3
+                ],
+                "RampageCooldownReduction": [
+                    0.75
+                ],
+                "RampageDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/90/120/150/180 (+90% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% AD bonus",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "36/54/72/90/108 (+54% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                54,
+                                72,
+                                90,
+                                108
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "54% AD bonus",
+                            "values": [
+                                0.54
+                            ]
+                        }
+                    ]
+                },
+                "RampageBonusDamagePerc": {
+                    "text": "3 (+3% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% AD bonus",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/95/120/145/170 (+90% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% AD bonus",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "42/57/72/87/102 (+54% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        42,
+                                        57,
+                                        72,
+                                        87,
+                                        102
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "54% AD bonus",
+                                    "values": [
+                                        0.54
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim spintecă inamicii din apropiere, provocându-le 70/95/120/145/170 (+90% AD bonus) daune fizice. Dacă această abilitate lovește o țintă, primește un cumul care îi reduce timpul de reactivare cu 0.75 secunde și îi crește daunele cu 3% (+3% / 100 AD bonus) timp de 8 secunde. Se cumulează de maximum 3 ori.",
+                    "markup": "Hecarim spintecă inamicii din apropiere, provocându-le <physicalDamage><number of=\"Damage\">70/95/120/145/170 (+90% AD bonus)</number> daune fizice</physicalDamage>. Dacă această abilitate lovește o țintă, primește un cumul care îi reduce timpul de reactivare cu <number of=\"RampageCooldownReduction\">0.75</number> secunde și îi crește daunele cu <number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 AD bonus)</number> timp de <number of=\"BuffDuration\">8</number> secunde. Se cumulează de maximum <number of=\"MaxStacks\">3</number> ori.<br>"
+                },
+                "URF": {
+                    "values": {
+                        "RampageCooldownReduction": [
+                            0
+                        ]
+                    },
+                    "description": "Hecarim spintecă inamicii din apropiere, provocându-le 60/90/120/150/180 (+90% AD bonus) daune fizice. Dacă această abilitate lovește o țintă, primește un cumul care îi reduce timpul de reactivare cu 0 secunde și îi crește daunele cu 3% (+3% / 100 AD bonus) timp de 8 secunde. Se cumulează de maximum 3 ori.",
+                    "markup": "Hecarim spintecă inamicii din apropiere, provocându-le <physicalDamage><number of=\"Damage\">60/90/120/150/180 (+90% AD bonus)</number> daune fizice</physicalDamage>. Dacă această abilitate lovește o țintă, primește un cumul care îi reduce timpul de reactivare cu <number of=\"RampageCooldownReduction\">0</number> secunde și îi crește daunele cu <number of=\"RampageBonusDamagePerc\" unit=\"%\">3% (+3% / 100 AD bonus)</number> timp de <number of=\"BuffDuration\">8</number> secunde. Se cumulează de maximum <number of=\"MaxStacks\">3</number> ori.<br>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HecarimW",
+            "name": "Spiritul groazei",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_spiritofdread.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "range": [
+                525
+            ],
+            "summary": "Hecarim primește armură și rezistență la magie. Hecarim le provoacă daune magice inamicilor din apropiere și primește viață egală cu un procent din orice daune suferite de acei inamici.",
+            "description": "Hecarim le provoacă inamicilor din apropiere 80/120/160/200/240 (+80% AP) daune magice de-a lungul a 4 secunde.\nHecarim primește 5/10/15/20/25 armură și rezistență la magie și se vindecă în valoare de 25% din daunele suferite de inamicii din apropiere de la Hecarim și 12.5% din daunele suferite de la aliații săi.",
+            "details": "Hecarim nu își poate vindeca mai mult de 120/150/180/210/240 viață de la minioni sau monștri din junglă.",
+            "markup": "Hecarim le provoacă inamicilor din apropiere <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% AP)</number> daune magice</magicDamage> de-a lungul a <number of=\"BuffDuration\">4</number> secunde. <br><br>Hecarim primește <passive><number of=\"ResistAmount\">5/10/15/20/25</number></passive> <scaleArmor>armură</scaleArmor> și <scaleMR>rezistență la magie</scaleMR> și se vindecă în valoare de <healing><number of=\"LeechAmount\" unit=\"%\">25%</number> din daunele</healing> suferite de inamicii din apropiere de la Hecarim și <healing><number of=\"AllyTooltipLeachValue\" unit=\"%\">12.5%</number> din daunele</healing> suferite de la aliații săi.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Rezistențe bonus",
+                    "text": "5/10/15/20/25"
+                },
+                {
+                    "name": "Limită vindecare",
+                    "text": "120/150/180/210/240"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageLeechPerc": [
+                    25
+                ],
+                "HealBonusADRatio": [
+                    0.02
+                ],
+                "MinionHealCap": [
+                    120,
+                    150,
+                    180,
+                    210,
+                    240
+                ],
+                "NonSelfLeechRatio": [
+                    0.5
+                ],
+                "ResistAmount": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "TickTime": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AllyTooltipLeachValue": {
+                    "text": "12.5",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5
+                            ]
+                        }
+                    ]
+                },
+                "LeechAmount": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "DamageLeechPerc": [
+                            35
+                        ],
+                        "HealBonusADRatio": [
+                            0.03
+                        ]
+                    },
+                    "formulas": {
+                        "AllyTooltipLeachValue": {
+                            "text": "17.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeechAmount": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+120% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% AP",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim le provoacă inamicilor din apropiere 80/120/160/200/240 (+120% AP) daune magice de-a lungul a 4 secunde.\nHecarim primește 5/10/15/20/25 armură și rezistență la magie și se vindecă în valoare de 35% din daunele suferite de inamicii din apropiere de la Hecarim și 17.5% din daunele suferite de la aliații săi.",
+                    "markup": "Hecarim le provoacă inamicilor din apropiere <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+120% AP)</number> daune magice</magicDamage> de-a lungul a <number of=\"BuffDuration\">4</number> secunde. <br><br>Hecarim primește <passive><number of=\"ResistAmount\">5/10/15/20/25</number></passive> <scaleArmor>armură</scaleArmor> și <scaleMR>rezistență la magie</scaleMR> și se vindecă în valoare de <healing><number of=\"LeechAmount\" unit=\"%\">35%</number> din daunele</healing> suferite de inamicii din apropiere de la Hecarim și <healing><number of=\"AllyTooltipLeachValue\" unit=\"%\">17.5%</number> din daunele</healing> suferite de la aliații săi."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HecarimRamp",
+            "name": "Atac devastator",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_devastingcharge.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                300
+            ],
+            "summary": "Hecarim primește un bonus la viteza de mișcare și se poate deplasa prin unități pentru scurt timp. Următorul său atac aruncă ținta în spate și îi provoacă daune fizice suplimentare în funcție de distanța pe care a parcurs-o de la activarea abilității.",
+            "description": "Hecarim primește efectul ''Fantomă'' și 25% viteză de mișcare, valoare ce crește la 65% de-a lungul a 4 secunde. Următorul său atac aruncă în spate ținta și îi provoacă între 30/45/60/75/90 (+50% AD bonus) și 60/90/120/150/180 (+100% AD bonus) daune fizice. Distanța aruncării în spate și daunele cresc în funcție de distanța parcursă în timpul acestei abilități.",
+            "details": "Unitățile cu efectul ''Fantomă'' ignoră coliziunea cu alte unități.\nDurata rămasă din această abilitate este întreruptă în timpul abilității ''Măcelul umbrelor''.\nAceastă abilitate declanșează efectele vrăjilor când provoacă daune.",
+            "markup": "Hecarim primește efectul ''Fantomă'' și <speed><number of=\"MinMoveSpeed\" times=\"100\" unit=\"%\">25%</number> viteză de mișcare</speed>, valoare ce crește la <speed><number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">65%</number></speed> de-a lungul a <number of=\"Duration\">4</number> secunde. Următorul său atac <status>aruncă în spate</status> ținta și îi provoacă între <physicalDamage><number of=\"MinDamage\">30/45/60/75/90 (+50% AD bonus)</number></physicalDamage> și <physicalDamage><number of=\"MaxDamage\">60/90/120/150/180 (+100% AD bonus)</number> daune fizice</physicalDamage>. Distanța <status>aruncării în spate</status> și daunele cresc în funcție de distanța parcursă în timpul acestei abilități.",
+            "levelUp": [
+                {
+                    "name": "Daune minime",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Daune maxime",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "DistanceToMaxDamage": [
+                    1200
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MaxKnockback": [
+                    350
+                ],
+                "MaxMoveSpeed": [
+                    0.65
+                ],
+                "MinBaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "MinKnockback": [
+                    150
+                ],
+                "MinMoveSpeed": [
+                    0.25
+                ],
+                "TimeToMaxMoveSpeed": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "60/90/120/150/180 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "30/45/60/75/90 (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.6
+                        ],
+                        "MaxBaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ],
+                        "MinBaseDamage": [
+                            50,
+                            65,
+                            80,
+                            95,
+                            110
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "100/130/160/190/220 (+120% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% AD bonus",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "50/65/80/95/110 (+60% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% AD bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim primește efectul ''Fantomă'' și 25% viteză de mișcare, valoare ce crește la 65% de-a lungul a 4 secunde. Următorul său atac aruncă în spate ținta și îi provoacă între 50/65/80/95/110 (+60% AD bonus) și 100/130/160/190/220 (+120% AD bonus) daune fizice. Distanța aruncării în spate și daunele cresc în funcție de distanța parcursă în timpul acestei abilități.",
+                    "markup": "Hecarim primește efectul ''Fantomă'' și <speed><number of=\"MinMoveSpeed\" times=\"100\" unit=\"%\">25%</number> viteză de mișcare</speed>, valoare ce crește la <speed><number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">65%</number></speed> de-a lungul a <number of=\"Duration\">4</number> secunde. Următorul său atac <status>aruncă în spate</status> ținta și îi provoacă între <physicalDamage><number of=\"MinDamage\">50/65/80/95/110 (+60% AD bonus)</number></physicalDamage> și <physicalDamage><number of=\"MaxDamage\">100/130/160/190/220 (+120% AD bonus)</number> daune fizice</physicalDamage>. Distanța <status>aruncării în spate</status> și daunele cresc în funcție de distanța parcursă în timpul acestei abilități."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HecarimUlt",
+            "name": "Măcelul umbrelor",
+            "icon": "game/assets/characters/hecarim/hud/icons2d/hecarim_onslaughtofshadows.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                50000
+            ],
+            "summary": "Hecarim invocă mai mulți călăreți spectrali și se năpustește înainte, provocând daune magice în linie dreaptă. Când asaltul se încheie, Hecarim creează o undă de șoc, făcând inamicii din apropiere să fugă îngroziți.",
+            "description": "Hecarim invocă mai mulți călăreți spectrali și se năpustește înainte, provocându-le 150/250/350 (+100% AP) daune magice inamicilor. Hecarim dezlănțuie o undă de șoc la sfârșitul năpustirii care terifiază inamicii timp de între 0.75 și 1.5 secunde, în funcție de distanța parcursă.",
+            "details": "Hecarim se va deplasa până la locația-țintă, însă călăreții parcurg mereu toată distanța.",
+            "markup": "Hecarim invocă mai mulți călăreți spectrali și se năpustește înainte, provocându-le <magicDamage><number of=\"DamageDone\">150/250/350 (+100% AP)</number> daune magice</magicDamage> inamicilor. Hecarim dezlănțuie o undă de șoc la sfârșitul năpustirii care <status>terifiază</status> inamicii timp de între <number of=\"FearDurationMin\">0.75</number> și <number of=\"FearDurationMax\">1.5</number> secunde, în funcție de distanța parcursă.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DashSpeed": [
+                    1100
+                ],
+                "FearDurationMax": [
+                    1.5
+                ],
+                "FearDurationMin": [
+                    0.75
+                ],
+                "MaxDashRange": [
+                    1000
+                ],
+                "RangeForMaxFearDuration": [
+                    950
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "150/250/350 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "DamageDone": {
+                            "text": "150/250/350 (+130% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% AP",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim invocă mai mulți călăreți spectrali și se năpustește înainte, provocându-le 150/250/350 (+130% AP) daune magice inamicilor. Hecarim dezlănțuie o undă de șoc la sfârșitul năpustirii care terifiază inamicii timp de între 0.75 și 1.5 secunde, în funcție de distanța parcursă.",
+                    "markup": "Hecarim invocă mai mulți călăreți spectrali și se năpustește înainte, provocându-le <magicDamage><number of=\"DamageDone\">150/250/350 (+130% AP)</number> daune magice</magicDamage> inamicilor. Hecarim dezlănțuie o undă de șoc la sfârșitul năpustirii care <status>terifiază</status> inamicii timp de între <number of=\"FearDurationMin\">0.75</number> și <number of=\"FearDurationMax\">1.5</number> secunde, în funcție de distanța parcursă."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "HecarimUltMissile",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileGrab",
+                    "speed": 1200,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileGrabEmpty",
+                    "speed": 1200,
+                    "width": 180,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4Audio",
+                    "speed": 1100,
+                    "width": 280,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4C",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4L1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4L2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4R1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "HecarimUltMissileSkn4R2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                50000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Înaintare"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02258
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HecarimBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "HecarimCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "HecarimBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

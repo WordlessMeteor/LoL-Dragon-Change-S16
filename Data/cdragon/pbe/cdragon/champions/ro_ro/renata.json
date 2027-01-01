@@ -1,0 +1,880 @@
+{
+    "id": 888,
+    "alias": "Renata",
+    "name": "Renata Glasc",
+    "title": "baroana chimică",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/888.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 545,
+        "healthPerLevel": 94,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenataPassive",
+            "name": "Avantaj",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_p.png",
+            "ranks": 1,
+            "summary": "Atacurile Renatei provoacă daune bonus și însemnează inamicii. Aliații Renatei le pot provoca daune inamicilor însemnați pentru daune bonus.",
+            "description": "Atacurile Renatei însemnează inamicii timp de 6 secunde și provoacă daune magice suplimentare în valoare de 1–3.3% (Nivel 1–18) (+2% / 100 AP) din viața maximă dacă aceștia nu erau însemnați.\nAtacurile și abilitățile campionilor aliați consumă însemnul, provocând daune magice în valoare de 1–3.3% (Nivel 1–18) (+2% / 100 AP) din viața maximă.\nRenata poate însemna o singură țintă la un moment dat.",
+            "markup": "Atacurile Renatei însemnează inamicii timp de <number of=\"PassiveDuration\">6</number> secunde și provoacă <magicDamage>daune magice suplimentare în valoare de <number of=\"PercentAmpCalcSelf\" times=\"100\" unit=\"%\">1–3.3% (Nivel 1–18) (+2% / 100 AP)</number> din viața maximă</magicDamage> dacă aceștia nu erau însemnați.<br><br>Atacurile și abilitățile campionilor aliați consumă însemnul, provocând <magicDamage>daune magice în valoare de <number of=\"PercentAmpCalc\" times=\"100\" unit=\"%\">1–3.3% (Nivel 1–18) (+2% / 100 AP)</number> din viața maximă</magicDamage>.<br><br><rules>Renata poate însemna o singură țintă la un moment dat.</rules>",
+            "values": {
+                "APToPercentRatio": [
+                    0.0002
+                ],
+                "MonsterDamageCap": [
+                    150
+                ],
+                "PassiveDuration": [
+                    6
+                ],
+                "PercentAmp": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "PercentAmpCalc": {
+                    "text": "1–3.3% (Nivel 1–18) (+2% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 AP",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "PercentAmpCalcSelf": {
+                    "text": "1–3.3% (Nivel 1–18) (+2% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 AP",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "RenataPassiveBasicAttack",
+                    "speed": 1800
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RenataQ",
+            "name": "Strângere de mână",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Renata trimite un proiectil care țintuiește primul inamic lovit, iar apoi poate refolosi abilitatea pentru a-l arunca într-o direcție.",
+            "description": "Renata trimite un proiectil din brațul ei, țintuind primul inamic lovit timp de 1 secundă și provocându-i 80/125/170/215/260 (+80% AP) daune magice.\nRefolosire: Renata trage inamicul într-o direcție, provocându-le 80/125/170/215/260 (+80% AP) daune magice inamicilor loviți de unitatea respectivă și amețindu-i timp de 0.5 secunde dacă inamicul aruncat este un campion.",
+            "markup": "Renata trimite un proiectil din brațul ei, <status>țintuind</status> primul inamic lovit timp de <number of=\"RootDuration\">1</number> secundă și provocându-i <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% AP)</number></magicDamage> <magicDamage>daune magice</magicDamage>.<br><br><recast>Refolosire:</recast> Renata <status>trage</status> inamicul într-o direcție, provocându-le <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% AP)</number> daune magice</magicDamage> inamicilor loviți de unitatea respectivă și <status>amețindu-i</status> timp de <number of=\"StunDuration\">0.5</number> secunde dacă inamicul aruncat este un campion.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "PullDistance": [
+                    275
+                ],
+                "RootDuration": [
+                    1
+                ],
+                "SelfSlow": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+90% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Renata trimite un proiectil din brațul ei, țintuind primul inamic lovit timp de 1 secundă și provocându-i 80/125/170/215/260 (+90% AP) daune magice.\nRefolosire: Renata trage inamicul într-o direcție, provocându-le 80/125/170/215/260 (+90% AP) daune magice inamicilor loviți de unitatea respectivă și amețindu-i timp de 0.5 secunde dacă inamicul aruncat este un campion.",
+                    "markup": "Renata trimite un proiectil din brațul ei, <status>țintuind</status> primul inamic lovit timp de <number of=\"RootDuration\">1</number> secundă și provocându-i <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% AP)</number></magicDamage> <magicDamage>daune magice</magicDamage>.<br><br><recast>Refolosire:</recast> Renata <status>trage</status> inamicul într-o direcție, provocându-le <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% AP)</number> daune magice</magicDamage> inamicilor loviți de unitatea respectivă și <status>amețindu-i</status> timp de <number of=\"StunDuration\">0.5</number> secunde dacă inamicul aruncat este un campion."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataQ",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenataW",
+            "name": "Ajutor social",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_w.png",
+            "ranks": 5,
+            "cooldown": [
+                28,
+                27,
+                26,
+                25,
+                24
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mană",
+            "range": [
+                800
+            ],
+            "summary": "Renata îi oferă un buff unui campion aliat pentru a lupta mai intens, întârziindu-i moartea și salvându-l de la moarte dacă reușește o doborâre.",
+            "description": "Renata infuzează un campion aliat, oferindu-i 10/15/20/25/30% (+1% / 100 AP) viteză de atac și 10/12.5/15/17.5/20% (+1% / 100 AP) viteză de mișcare către inamici, valoare ce crește la 20/30/40/50/60% (+2% / 100 AP) viteză de atac și 20/25/30/35/40% (+2% / 100 AP) viteză de mișcare de-a lungul a 5 secunde. Doborârile reîmprospătează durata buff-ului.\nDacă aliatul ar urma să moară, acesta își reface complet viața, care scade de-a lungul a 3 secunde.\nDacă aliatul reușește o doborâre în timp ce îi scade viața, aceasta va fi setată la 20% din viața maximă și nu va mai scădea.\nMoartea campionului poate fi întârziată prin vindecări sau efecte similare în faza de scădere, dar nu poate fi prevenită decât în cazul în care campionul reușește o doborâre. Campionii își pot întârzia moartea o singură dată.",
+            "markup": "Renata infuzează un campion aliat, oferindu-i <attackSpeed><number of=\"ASCalc\" times=\"100\" unit=\"%\">10/15/20/25/30% (+1% / 100 AP)</number> viteză de atac</attackSpeed> și <speed><number of=\"MSCalc\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20% (+1% / 100 AP)</number> viteză de mișcare</speed> către inamici, valoare ce crește la <attackSpeed><number of=\"FinalASCalc\" times=\"100\" unit=\"%\">20/30/40/50/60% (+2% / 100 AP)</number> viteză de atac</attackSpeed> și <speed><number of=\"FinalMSCalc\" times=\"100\" unit=\"%\">20/25/30/35/40% (+2% / 100 AP)</number> viteză de mișcare</speed> de-a lungul a <number of=\"Duration\">5</number> secunde. Doborârile reîmprospătează durata buff-ului.<br><br>Dacă aliatul ar urma să moară, acesta își reface complet viața, care scade de-a lungul a 3 secunde.<br><br>Dacă aliatul reușește o doborâre în timp ce îi scade viața, aceasta va fi setată la <healing><number of=\"TriumphPercent\" unit=\"%\">20%</number> din viața maximă</healing> și nu va mai scădea.<br><br><rules>Moartea campionului poate fi întârziată prin vindecări sau efecte similare în faza de scădere, dar nu poate fi prevenită decât în cazul în care campionul reușește o doborâre. Campionii își pot întârzia moartea o singură dată.</rules>",
+            "levelUp": [
+                {
+                    "name": "Viteză de atac",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "28/27/26/25/24"
+                }
+            ],
+            "values": {
+                "APToPercentRatio": [
+                    0.01
+                ],
+                "BonusAttackSpeed": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusMoveSpeed": [
+                    10,
+                    12.5,
+                    15,
+                    17.5,
+                    20
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStatMultiplier": [
+                    2
+                ],
+                "TagDuration": [
+                    6
+                ],
+                "TicksBeforeDeath": [
+                    10
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "TriumphPercent": [
+                    20
+                ]
+            },
+            "formulas": {
+                "ASCalc": {
+                    "text": "10/15/20/25/30% (+1% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 AP",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "FinalASCalc": {
+                    "text": "20/30/40/50/60% (+2% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 AP",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "FinalMSCalc": {
+                    "text": "20/25/30/35/40% (+2% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 AP",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "MSCalc": {
+                    "text": "10/12.5/15/17.5/20% (+1% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 AP",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "{85d7d7f0}": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenataE",
+            "name": "Program de fidelitate",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mană",
+            "range": [
+                800
+            ],
+            "summary": "Renata trimite o pereche de proiectile chimtech, protejând aliații cu scuturi, încetinind inamicii loviți și provocându-le daune.",
+            "description": "Renata trimite o pereche de proiectile chimtech, provocându-le 65/95/125/155/185 (+55% AP) daune magice și încetinind inamicii din jur și inamicii loviți cu 30% timp de 2 secunde. Aliații loviți primesc un scut în valoare de 50/65/80/95/110 (+50% AP) timp de 3 secunde.",
+            "markup": "Renata trimite o pereche de proiectile chimtech, provocându-le <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii din jur și inamicii loviți cu 30% timp de <number of=\"SlowDuration\">2</number> secunde. Aliații loviți primesc un <shield>scut în valoare de <number of=\"ShieldCalc\">50/65/80/95/110 (+50% AP)</number></shield> timp de <number of=\"ShieldDuration\">3</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Valoarea scutului",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "EndAoE": [
+                    225
+                ],
+                "InitialAoE": [
+                    325
+                ],
+                "ShieldAPRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldValue": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    30
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/65/80/95/110 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{fe737c05}": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldCalc": {
+                            "text": "50/65/80/95/110 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Renata trimite o pereche de proiectile chimtech, provocându-le 65/95/125/155/185 (+55% AP) daune magice și încetinind inamicii din jur și inamicii loviți cu 30% timp de 2 secunde. Aliații loviți primesc un scut în valoare de 50/65/80/95/110 (+60% AP) timp de 3 secunde.",
+                    "markup": "Renata trimite o pereche de proiectile chimtech, provocându-le <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii din jur și inamicii loviți cu 30% timp de <number of=\"SlowDuration\">2</number> secunde. Aliații loviți primesc un <shield>scut în valoare de <number of=\"ShieldCalc\">50/65/80/95/110 (+60% AP)</number></shield> timp de <number of=\"ShieldDuration\">3</number> secunde."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataE",
+                    "speed": 1450,
+                    "width": 110,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenataR",
+            "name": "Preluare ostilă",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                2000
+            ],
+            "summary": "Renata trimite un val de chimicale, înnebunind inamicii loviți.",
+            "description": "Renata trimite un val de chimicale, care înnebunește inamicii timp de 1.25/1.75/2.25 secunde, făcându-i să atace cea mai apropiată unitate, țintindu-și cu prioritate aliații.\nCât timp sunt înnebuniți, inamicii primesc 100% viteză de atac.",
+            "markup": "Renata trimite un val de chimicale, care <status>înnebunește</status> inamicii timp de <number of=\"BerserkDuration\">1.25/1.75/2.25</number> secunde, făcându-i să atace cea mai apropiată unitate, țintindu-și cu prioritate aliații.<br><br>Cât timp sunt <status>înnebuniți</status>, inamicii primesc <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">100%</number> viteză de atac</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "Durată",
+                    "text": "1.25/1.75/2.25"
+                }
+            ],
+            "values": {
+                "BerserkDuration": [
+                    1.25,
+                    1.75,
+                    2.25
+                ],
+                "BonusAttackSpeed": [
+                    1
+                ]
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "RenataRMissile",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RenataRMissileSides",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Controlul maselor",
+        "Protecție aliați"
+    ],
+    "since": "12.4",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00932
+        }
+    ],
+    "attack": {
+        "castTime": 0.3008,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenataBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "RenataBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

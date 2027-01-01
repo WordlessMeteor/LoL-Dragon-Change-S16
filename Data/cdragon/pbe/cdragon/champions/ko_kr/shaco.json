@@ -1,0 +1,1561 @@
+{
+    "id": 35,
+    "alias": "Shaco",
+    "name": "샤코",
+    "title": "악마 어릿광대",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/35.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 297,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.07,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ShacoPassive",
+            "name": "암습",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "샤코의 기본 공격과 양날 독을 뒤에서 사용하면 추가 피해를 입힙니다.",
+            "description": "샤코가 대상의 뒤에서 공격 시:\n• 기본 공격 시 20–35 (레벨 1–18) (+20% 추가 공격력)의 추가 물리 피해를 입히며 치명타가 적용될 수 있습니다.\n• 양날 독 사용 시 15–30 (레벨 1–18) (+10% 주문력) (+10% 추가 공격력)의 추가 마법 피해를 입힙니다. 대상의 체력이 30%보다 낮은 경우 22.5–45 (레벨 1–18) (+15% 주문력) (+15% 추가 공격력)의 추가 마법 피해까지 증가합니다.",
+            "markup": "샤코가 대상의 뒤에서 공격 시:<li>기본 공격 시 <physicalDamage><number of=\"BasicAttackDamage\">20–35 (레벨 1–18) (+20% 추가 공격력)</number>의 추가 물리 피해</physicalDamage>를 입히며 치명타가 적용될 수 있습니다.<li><spellName>양날 독</spellName> 사용 시 <magicDamage><number of=\"ShivDamage\">15–30 (레벨 1–18) (+10% 주문력) (+10% 추가 공격력)</number>의 추가 마법 피해</magicDamage>를 입힙니다. 대상의 체력이 30%보다 낮은 경우 <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (레벨 1–18) (+15% 주문력) (+15% 추가 공격력)</number>의 추가 마법 피해</magicDamage>까지 증가합니다.",
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackBonusADRatio": [
+                    0.2
+                ],
+                "CloneMult": [
+                    0.75
+                ],
+                "MonsterCritMod": [
+                    2
+                ],
+                "PerUnitCD": [
+                    3
+                ],
+                "ShivExecuteDamagePercent": [
+                    1.5
+                ],
+                "ShivSlowAmount": [
+                    -0.4
+                ],
+                "ShredDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicAttackDamage": {
+                    "text": "20–35 (레벨 1–18) (+20% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 추가 공격력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageTooltip": {
+                    "text": "200% 공격력 (+40% 주문력) (+100% 공격력 × 추가 치명타 피해량)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% 공격력",
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% 공격력 × 추가 치명타 피해량",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamage": {
+                    "text": "15–30 (레벨 1–18) (+10% 주문력) (+10% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15.8824,
+                                16.7647,
+                                17.6471,
+                                18.5294,
+                                19.4118,
+                                20.2941,
+                                21.1765,
+                                22.0588,
+                                22.9412,
+                                23.8235,
+                                24.7059,
+                                25.5882,
+                                26.4706,
+                                27.3529,
+                                28.2353,
+                                29.1176,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% 추가 공격력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamageExecute": {
+                    "text": "22.5–45 (레벨 1–18) (+15% 주문력) (+15% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22.5,
+                                23.8235,
+                                25.1471,
+                                26.4706,
+                                27.7941,
+                                29.1176,
+                                30.4412,
+                                31.7647,
+                                33.0882,
+                                34.4118,
+                                35.7353,
+                                37.0588,
+                                38.3824,
+                                39.7059,
+                                41.0294,
+                                42.3529,
+                                43.6765,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 주문력",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% 추가 공격력",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (레벨 1–18) (+40% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% 추가 공격력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "샤코가 대상의 뒤에서 공격 시:\n• 기본 공격 시 20–35 (레벨 1–18) (+40% 추가 공격력)의 추가 물리 피해를 입히며 치명타가 적용될 수 있습니다.\n• 양날 독 사용 시 15–30 (레벨 1–18) (+10% 주문력) (+10% 추가 공격력)의 추가 마법 피해를 입힙니다. 대상의 체력이 30%보다 낮은 경우 22.5–45 (레벨 1–18) (+15% 주문력) (+15% 추가 공격력)의 추가 마법 피해까지 증가합니다.",
+                    "markup": "샤코가 대상의 뒤에서 공격 시:<li>기본 공격 시 <physicalDamage><number of=\"BasicAttackDamage\">20–35 (레벨 1–18) (+40% 추가 공격력)</number>의 추가 물리 피해</physicalDamage>를 입히며 치명타가 적용될 수 있습니다.<li><spellName>양날 독</spellName> 사용 시 <magicDamage><number of=\"ShivDamage\">15–30 (레벨 1–18) (+10% 주문력) (+10% 추가 공격력)</number>의 추가 마법 피해</magicDamage>를 입힙니다. 대상의 체력이 30%보다 낮은 경우 <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (레벨 1–18) (+15% 주문력) (+15% 추가 공격력)</number>의 추가 마법 피해</magicDamage>까지 증가합니다."
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (레벨 1–18) (+40% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% 추가 공격력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "샤코가 대상의 뒤에서 공격 시:\n• 기본 공격 시 20–35 (레벨 1–18) (+40% 추가 공격력)의 추가 물리 피해를 입히며 치명타가 적용될 수 있습니다.\n• 양날 독 사용 시 15–30 (레벨 1–18) (+10% 주문력) (+10% 추가 공격력)의 추가 마법 피해를 입힙니다. 대상의 체력이 30%보다 낮은 경우 22.5–45 (레벨 1–18) (+15% 주문력) (+15% 추가 공격력)의 추가 마법 피해까지 증가합니다.",
+                    "markup": "샤코가 대상의 뒤에서 공격 시:<li>기본 공격 시 <physicalDamage><number of=\"BasicAttackDamage\">20–35 (레벨 1–18) (+40% 추가 공격력)</number>의 추가 물리 피해</physicalDamage>를 입히며 치명타가 적용될 수 있습니다.<li><spellName>양날 독</spellName> 사용 시 <magicDamage><number of=\"ShivDamage\">15–30 (레벨 1–18) (+10% 주문력) (+10% 추가 공격력)</number>의 추가 마법 피해</magicDamage>를 입힙니다. 대상의 체력이 30%보다 낮은 경우 <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (레벨 1–18) (+15% 주문력) (+15% 추가 공격력)</number>의 추가 마법 피해</magicDamage>까지 증가합니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (레벨 1–18) (+40% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% 추가 공격력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "샤코가 대상의 뒤에서 공격 시:\n• 기본 공격 시 20–35 (레벨 1–18) (+40% 추가 공격력)의 추가 물리 피해를 입히며 치명타가 적용될 수 있습니다.\n• 양날 독 사용 시 15–30 (레벨 1–18) (+10% 주문력) (+10% 추가 공격력)의 추가 마법 피해를 입힙니다. 대상의 체력이 30%보다 낮은 경우 22.5–45 (레벨 1–18) (+15% 주문력) (+15% 추가 공격력)의 추가 마법 피해까지 증가합니다.",
+                    "markup": "샤코가 대상의 뒤에서 공격 시:<li>기본 공격 시 <physicalDamage><number of=\"BasicAttackDamage\">20–35 (레벨 1–18) (+40% 추가 공격력)</number>의 추가 물리 피해</physicalDamage>를 입히며 치명타가 적용될 수 있습니다.<li><spellName>양날 독</spellName> 사용 시 <magicDamage><number of=\"ShivDamage\">15–30 (레벨 1–18) (+10% 주문력) (+10% 추가 공격력)</number>의 추가 마법 피해</magicDamage>를 입힙니다. 대상의 체력이 30%보다 낮은 경우 <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (레벨 1–18) (+15% 주문력) (+15% 추가 공격력)</number>의 추가 마법 피해</magicDamage>까지 증가합니다."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Deceive",
+            "name": "속임수",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                400
+            ],
+            "summary": "샤코가 즉시 투명해지며 지정한 위치로 순간이동합니다.\n투명 상태에서 가하는 첫 번째 기본 공격이 강화되어 추가 피해를 입히고 뒤에서 공격 시 치명타로 적중합니다.",
+            "description": "샤코가 근처로 순간이동해 2.5/2.75/3/3.25/3.5초 동안 투명 상태가 됩니다. 깜짝 상자나 환각 스킬을 사용해도 투명 상태는 유지됩니다.\n투명 상태에서 다음 기본 공격 시 25/35/45/55/65 (+60% 추가 공격력)의 물리 피해를 추가로 입힙니다. 뒤에서 기본 공격 시 치명타가 적용되어 160%의 피해를 입힙니다.",
+            "details": "기본 공격 시 추가 피해량에 치명타가 적용될 수 있습니다.\n투명 상태의 유닛은 포탑이나 절대 시야로만 모습이 드러납니다.",
+            "markup": "샤코가 근처로 순간이동해 <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number>초 동안 <keywordStealth>투명</keywordStealth> 상태가 됩니다. <spellName>깜짝 상자</spellName>나 <spellName>환각</spellName> 스킬을 사용해도 <keywordStealth>투명</keywordStealth> 상태는 유지됩니다.<br><br><keywordStealth>투명</keywordStealth> 상태에서 다음 기본 공격 시 <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+60% 추가 공격력)</number>의 물리 피해</physicalDamage>를 추가로 입힙니다. 뒤에서 기본 공격 시 치명타가 적용되어 <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number>의 피해를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "은신 지속시간",
+                    "text": "2.5/2.75/3/3.25/3.5"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "13/12.5/12/11.5/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "CDRefund": [
+                    2.5
+                ],
+                "ExtraAATime": [
+                    0.25
+                ],
+                "NonCritBackstabMod": [
+                    0.6
+                ],
+                "PseudoCastTime": [
+                    0.125
+                ],
+                "StealthDuration": [
+                    2.5,
+                    2.75,
+                    3,
+                    3.25,
+                    3.5
+                ]
+            },
+            "formulas": {
+                "QCritDamageMod": {
+                    "text": "160%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "120%",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/35/45/55/65 (+60% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 추가 공격력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% 추가 공격력",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "샤코가 근처로 순간이동해 2.5/2.75/3/3.25/3.5초 동안 투명 상태가 됩니다. 깜짝 상자나 환각 스킬을 사용해도 투명 상태는 유지됩니다.\n투명 상태에서 다음 기본 공격 시 25/35/45/55/65 (+85% 추가 공격력)의 물리 피해를 추가로 입힙니다. 뒤에서 기본 공격 시 치명타가 적용되어 160%의 피해를 입힙니다.",
+                    "markup": "샤코가 근처로 순간이동해 <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number>초 동안 <keywordStealth>투명</keywordStealth> 상태가 됩니다. <spellName>깜짝 상자</spellName>나 <spellName>환각</spellName> 스킬을 사용해도 <keywordStealth>투명</keywordStealth> 상태는 유지됩니다.<br><br><keywordStealth>투명</keywordStealth> 상태에서 다음 기본 공격 시 <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% 추가 공격력)</number>의 물리 피해</physicalDamage>를 추가로 입힙니다. 뒤에서 기본 공격 시 치명타가 적용되어 <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number>의 피해를 입힙니다."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            45,
+                            65,
+                            85,
+                            105,
+                            125
+                        ],
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "45/65/85/105/125 (+85% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        65,
+                                        85,
+                                        105,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% 추가 공격력",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "샤코가 근처로 순간이동해 2.5/2.75/3/3.25/3.5초 동안 투명 상태가 됩니다. 깜짝 상자나 환각 스킬을 사용해도 투명 상태는 유지됩니다.\n투명 상태에서 다음 기본 공격 시 45/65/85/105/125 (+85% 추가 공격력)의 물리 피해를 추가로 입힙니다. 뒤에서 기본 공격 시 치명타가 적용되어 160%의 피해를 입힙니다.",
+                    "markup": "샤코가 근처로 순간이동해 <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number>초 동안 <keywordStealth>투명</keywordStealth> 상태가 됩니다. <spellName>깜짝 상자</spellName>나 <spellName>환각</spellName> 스킬을 사용해도 <keywordStealth>투명</keywordStealth> 상태는 유지됩니다.<br><br><keywordStealth>투명</keywordStealth> 상태에서 다음 기본 공격 시 <physicalDamage><number of=\"TotalDamage\">45/65/85/105/125 (+85% 추가 공격력)</number>의 물리 피해</physicalDamage>를 추가로 입힙니다. 뒤에서 기본 공격 시 치명타가 적용되어 <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number>의 피해를 입힙니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% 추가 공격력",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "샤코가 근처로 순간이동해 2.5/2.75/3/3.25/3.5초 동안 투명 상태가 됩니다. 깜짝 상자나 환각 스킬을 사용해도 투명 상태는 유지됩니다.\n투명 상태에서 다음 기본 공격 시 25/35/45/55/65 (+85% 추가 공격력)의 물리 피해를 추가로 입힙니다. 뒤에서 기본 공격 시 치명타가 적용되어 160%의 피해를 입힙니다.",
+                    "markup": "샤코가 근처로 순간이동해 <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number>초 동안 <keywordStealth>투명</keywordStealth> 상태가 됩니다. <spellName>깜짝 상자</spellName>나 <spellName>환각</spellName> 스킬을 사용해도 <keywordStealth>투명</keywordStealth> 상태는 유지됩니다.<br><br><keywordStealth>투명</keywordStealth> 상태에서 다음 기본 공격 시 <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% 추가 공격력)</number>의 물리 피해</physicalDamage>를 추가로 입힙니다. 뒤에서 기본 공격 시 치명타가 적용되어 <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number>의 피해를 입힙니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "JackInTheBox",
+            "name": "깜짝 상자",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                65,
+                60,
+                55,
+                50
+            ],
+            "costText": "70/65/60/55/50 마나",
+            "range": [
+                500
+            ],
+            "summary": "샤코가 깜짝 상자를 숨깁니다. 상자가 발동되면 주변의 적들을 공포 상태에 빠뜨린 다음 공격합니다.",
+            "description": "샤코가 2초 뒤 시야에서 사라지는 상자를 남깁니다. 상자는 40 (+10% 주문력)초 동안 보이지 않습니다. 적이 가까이 다가오거나 발각되면 발동해 주변 적 챔피언을 0.5/0.75/1/1.25/1.5초 동안, 미니언과 정글 몬스터를 2초 동안 공포에 빠뜨립니다.\n상자가 발동되면 주변 모든 적을 5초 동안 공격해 10/15/20/25/30 (+10% 주문력)의 마법 피해를 입히거나 단일 대상 공격 시 25/40/55/70/85 (+15% 주문력)의 피해를 입힙니다.\n깜짝 상자는 몬스터에게 20/35/50/65/80의 추가 피해를 입힙니다.",
+            "markup": "샤코가 <number of=\"ArmTime\">2</number>초 뒤 시야에서 사라지는 상자를 남깁니다. 상자는 <number of=\"TrapDuration\">40 (+10% 주문력)</number>초 동안 보이지 않습니다. 적이 가까이 다가오거나 발각되면 발동해 주변 적 챔피언을 <number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number>초 동안, 미니언과 정글 몬스터를 <number of=\"MinionFearDuration\">2</number>초 동안 <status>공포</status>에 빠뜨립니다.<br><br>상자가 발동되면 주변 모든 적을 5초 동안 공격해 <magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% 주문력)</number>의 마법 피해</magicDamage>를 입히거나 단일 대상 공격 시 <magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% 주문력)</number>의 피해</magicDamage>를 입힙니다.<br><br>깜짝 상자는 몬스터에게 <magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage>의 추가 피해를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "피해량",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "추가 몬스터 피해량",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "공포 지속시간",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/65/60/55/50"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmTime": [
+                    2
+                ],
+                "BoxDuration": [
+                    40
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinionFearDuration": [
+                    2
+                ],
+                "MonsterBonusDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "STBaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "WAoEAPRatio": [
+                    0.1
+                ],
+                "WSingleTargetAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/15/20/25/30 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/40/55/70/85 (+15% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 주문력",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TrapDuration": {
+                    "text": "40 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "FearDuration": [
+                            0.5,
+                            0.625,
+                            0.75,
+                            0.875,
+                            1
+                        ],
+                        "MaxTraps": [
+                            6
+                        ]
+                    },
+                    "description": "샤코가 2초 뒤 시야에서 사라지는 상자를 남깁니다. 상자는 40 (+10% 주문력)초 동안 보이지 않습니다. 적이 가까이 다가오거나 발각되면 발동해 주변 적 챔피언을 0.5/0.625/0.75/0.875/1초 동안, 미니언과 정글 몬스터를 2초 동안 공포에 빠뜨립니다.\n상자가 발동되면 주변 모든 적을 5초 동안 공격해 10/15/20/25/30 (+10% 주문력)의 마법 피해를 입히거나 단일 대상 공격 시 25/40/55/70/85 (+15% 주문력)의 피해를 입힙니다.\n깜짝 상자는 몬스터에게 20/35/50/65/80의 추가 피해를 입힙니다.",
+                    "markup": "샤코가 <number of=\"ArmTime\">2</number>초 뒤 시야에서 사라지는 상자를 남깁니다. 상자는 <number of=\"TrapDuration\">40 (+10% 주문력)</number>초 동안 보이지 않습니다. 적이 가까이 다가오거나 발각되면 발동해 주변 적 챔피언을 <number of=\"FearDuration\">0.5/0.625/0.75/0.875/1</number>초 동안, 미니언과 정글 몬스터를 <number of=\"MinionFearDuration\">2</number>초 동안 <status>공포</status>에 빠뜨립니다.<br><br>상자가 발동되면 주변 모든 적을 5초 동안 공격해 <magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% 주문력)</number>의 마법 피해</magicDamage>를 입히거나 단일 대상 공격 시 <magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% 주문력)</number>의 피해</magicDamage>를 입힙니다.<br><br>깜짝 상자는 몬스터에게 <magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage>의 추가 피해를 입힙니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TwoShivPoison",
+            "name": "양날 독",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 마나",
+            "range": [
+                625
+            ],
+            "summary": "샤코의 단검은 공격에 맞은 대상을 중독시켜 이동 속도를 늦춥니다. 샤코는 단검을 던져 적에게 피해를 입히고 중독시킬 수 있으며 이때 대상의 체력이 30% 이하면 추가 피해를 입힙니다.",
+            "description": "기본 지속 효과: 이 스킬이 재사용 대기 상태가 아닐 때 샤코가 기본 공격 시 2초 동안 대상을 20/22.5/25/27.5/30% 둔화시킵니다.\n사용 시: 샤코가 단검을 던져 70/95/120/145/170 (+60% 주문력) (+80% 추가 공격력)의 마법 피해를 입히고 대상을3초 동안 20/22.5/25/27.5/30% 둔화시킵니다. 대상의 체력이 30% 미만이면 105/142.5/180/217.5/255 (+90% 주문력) (+120% 추가 공격력)의 피해를 입힙니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 이 스킬이 재사용 대기 상태가 아닐 때 샤코가 기본 공격 시 <number of=\"SlowDurationPassive\">2</number>초 동안 대상을 <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> <status>둔화</status>시킵니다.<br><br><spellActive>사용 시:</spellActive> 샤코가 단검을 던져 <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% 주문력) (+80% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히고 대상을<number of=\"SlowDurationActive\">3</number>초 동안 <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> <status>둔화</status>시킵니다. 대상의 체력이 <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> 미만이면 <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% 주문력) (+120% 추가 공격력)</number>의 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "둔화",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "ExecuteDamagePercent": [
+                    1.5
+                ],
+                "ExecuteHealthThreshold": [
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.225,
+                    -0.25,
+                    -0.275,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+60% 주문력) (+80% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 추가 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalExecuteDamage": {
+                    "text": "105/142.5/180/217.5/255 (+90% 주문력) (+120% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                142.5,
+                                180,
+                                217.5,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 주문력",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% 추가 공격력",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% 주문력) (+100% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 주문력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 추가 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% 주문력) (+150% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 주문력",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% 추가 공격력",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 이 스킬이 재사용 대기 상태가 아닐 때 샤코가 기본 공격 시 2초 동안 대상을 20/22.5/25/27.5/30% 둔화시킵니다.\n사용 시: 샤코가 단검을 던져 70/95/120/145/170 (+60% 주문력) (+100% 추가 공격력)의 마법 피해를 입히고 대상을3초 동안 20/22.5/25/27.5/30% 둔화시킵니다. 대상의 체력이 30% 미만이면 105/142.5/180/217.5/255 (+90% 주문력) (+150% 추가 공격력)의 피해를 입힙니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 이 스킬이 재사용 대기 상태가 아닐 때 샤코가 기본 공격 시 <number of=\"SlowDurationPassive\">2</number>초 동안 대상을 <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> <status>둔화</status>시킵니다.<br><br><spellActive>사용 시:</spellActive> 샤코가 단검을 던져 <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% 주문력) (+100% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히고 대상을<number of=\"SlowDurationActive\">3</number>초 동안 <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> <status>둔화</status>시킵니다. 대상의 체력이 <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> 미만이면 <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% 주문력) (+150% 추가 공격력)</number>의 피해</magicDamage>를 입힙니다."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+50% 주문력) (+100% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 주문력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 추가 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+75% 주문력) (+150% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% 주문력",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% 추가 공격력",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 이 스킬이 재사용 대기 상태가 아닐 때 샤코가 기본 공격 시 2초 동안 대상을 20/22.5/25/27.5/30% 둔화시킵니다.\n사용 시: 샤코가 단검을 던져 70/95/120/145/170 (+50% 주문력) (+100% 추가 공격력)의 마법 피해를 입히고 대상을3초 동안 20/22.5/25/27.5/30% 둔화시킵니다. 대상의 체력이 30% 미만이면 105/142.5/180/217.5/255 (+75% 주문력) (+150% 추가 공격력)의 피해를 입힙니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 이 스킬이 재사용 대기 상태가 아닐 때 샤코가 기본 공격 시 <number of=\"SlowDurationPassive\">2</number>초 동안 대상을 <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> <status>둔화</status>시킵니다.<br><br><spellActive>사용 시:</spellActive> 샤코가 단검을 던져 <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+50% 주문력) (+100% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히고 대상을<number of=\"SlowDurationActive\">3</number>초 동안 <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> <status>둔화</status>시킵니다. 대상의 체력이 <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> 미만이면 <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+75% 주문력) (+150% 추가 공격력)</number>의 피해</magicDamage>를 입힙니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% 주문력) (+100% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 주문력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 추가 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% 주문력) (+150% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 주문력",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% 추가 공격력",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 이 스킬이 재사용 대기 상태가 아닐 때 샤코가 기본 공격 시 2초 동안 대상을 20/22.5/25/27.5/30% 둔화시킵니다.\n사용 시: 샤코가 단검을 던져 70/95/120/145/170 (+60% 주문력) (+100% 추가 공격력)의 마법 피해를 입히고 대상을3초 동안 20/22.5/25/27.5/30% 둔화시킵니다. 대상의 체력이 30% 미만이면 105/142.5/180/217.5/255 (+90% 주문력) (+150% 추가 공격력)의 피해를 입힙니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 이 스킬이 재사용 대기 상태가 아닐 때 샤코가 기본 공격 시 <number of=\"SlowDurationPassive\">2</number>초 동안 대상을 <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> <status>둔화</status>시킵니다.<br><br><spellActive>사용 시:</spellActive> 샤코가 단검을 던져 <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% 주문력) (+100% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히고 대상을<number of=\"SlowDurationActive\">3</number>초 동안 <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> <status>둔화</status>시킵니다. 대상의 체력이 <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> 미만이면 <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% 주문력) (+150% 추가 공격력)</number>의 피해</magicDamage>를 입힙니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HallucinateFull",
+            "name": "환각",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                200
+            ],
+            "summary": "샤코가 자신의 환영을 생성합니다. 적 포탑에게는 환영의 피해량이 줄어듭니다. 환영은 죽을 경우 폭발하며 세 개의 작은 깜짝 상자를 남겨 주변 적에게 피해를 입힙니다.",
+            "description": "샤코가 잠시 사라졌다가 18초 동안 유지되는 분신과 함께 다시 나타납니다. 분신은 처치되면 폭발하여 150/225/300 (+70% 주문력)의 마법 피해를 입히고 즉시 발동하는 작은 깜짝 상자 세 개를 남깁니다. 분신은 샤코의 60%에 해당하는 피해를 입히지만, 받는 피해량이 50% 증가합니다.\n작은 깜짝 상자는 10/20/30 (+10% 주문력)의 마법 피해를 입히거나 단일 적 공격 시 25/50/75 (+15% 주문력)의 마법 피해를 입히고 1초 동안 적을 공포에 빠뜨립니다.",
+            "details": "Alt 키를 누른 채로 마우스 오른쪽 버튼을 누르거나 이 스킬을 재사용하면 분신을 조종할 수 있습니다.",
+            "markup": "샤코가 잠시 사라졌다가 <number of=\"CloneLifetime\">18</number>초 동안 유지되는 분신과 함께 다시 나타납니다. 분신은 처치되면 폭발하여 <magicDamage><number of=\"ExplosionTotalDamage\">150/225/300 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고 즉시 발동하는 작은 <spellName>깜짝 상자</spellName> 세 개를 남깁니다. 분신은 샤코의 <number of=\"CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number>에 해당하는 피해를 입히지만, 받는 피해량이 <number of=\"CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number> 증가합니다.<br><br>작은 <spellName>깜짝 상자</spellName>는 <magicDamage><number of=\"AoEDamage\">10/20/30 (+10% 주문력)</number>의 마법 피해</magicDamage>를 입히거나 단일 적 공격 시 <magicDamage><number of=\"STDamage\">25/50/75 (+15% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"BoxFearDuration\">1</number>초 동안 적을 <status>공포</status>에 빠뜨립니다.<br>",
+            "levelUp": [
+                {
+                    "name": "분신 사망 시 피해량",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "작은 상자 피해량",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    20,
+                    30
+                ],
+                "BoxArmTime": [
+                    2
+                ],
+                "BoxFearDuration": [
+                    1
+                ],
+                "BoxLifetime": [
+                    6
+                ],
+                "CloneAADamagePercent": [
+                    0.6
+                ],
+                "CloneIncomingDamagePercent": [
+                    0.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "STBaseDamage": [
+                    25,
+                    50,
+                    75
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/20/30 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionTotalDamage": {
+                    "text": "150/225/300 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/50/75 (+15% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 주문력",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "HallucinateGuide",
+                    "name": "명령: 환각",
+                    "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "소모값 없음",
+                    "range": [
+                        20000
+                    ],
+                    "description": "샤코가 분신에게 명령해 지정한 위치로 이동하거나 지정한 적을 공격하게 합니다.\n분신은 18초 동안 유지되며 처치되면 폭발하여 주변 적에게 150/225/300 (+70% 주문력)의 마법 피해를 입히고 세 개의 작은 깜짝 상자를 남깁니다.\n• 작은 상자는 10/20/30 (+10% 주문력)의 마법 피해(단일 적 공격 시 25/50/75 (+15% 주문력)의 마법 피해)를 입히고 적을 1초 동안 공포에 빠뜨립니다.\n• 분신은 샤코의 60%에 해당하는 피해를 입히며 받는 피해량이 50% 증가합니다.\nAlt 키를 누른 채 마우스 오른쪽 버튼을 누르면 분신을 조종할 수 있습니다.",
+                    "markup": "샤코가 분신에게 명령해 지정한 위치로 이동하거나 지정한 적을 공격하게 합니다.<br><br>분신은 <number of=\"HallucinateFull:CloneLifetime\">18</number>초 동안 유지되며 처치되면 폭발하여 주변 적에게 <magicDamage><number of=\"HallucinateFull:ExplosionTotalDamage\">150/225/300 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고 세 개의 작은 <spellName>깜짝 상자</spellName>를 남깁니다.<ul><li>작은 상자는 <magicDamage><number of=\"HallucinateFull:AoEDamage\">10/20/30 (+10% 주문력)</number>의 마법 피해</magicDamage>(단일 적 공격 시 <magicDamage><number of=\"HallucinateFull:STDamage\">25/50/75 (+15% 주문력)</number>의 마법 피해</magicDamage>)를 입히고 적을 <number of=\"HallucinateFull:BoxFearDuration\">1</number>초 동안 <status>공포</status>에 빠뜨립니다.</li><li>분신은 샤코의 <number of=\"HallucinateFull:CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number>에 해당하는 피해를 입히며 받는 피해량이 <number of=\"HallucinateFull:CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number> 증가합니다.</li></ul><br>Alt 키를 누른 채 마우스 오른쪽 버튼을 누르면 분신을 조종할 수 있습니다.",
+                    "formulas": {
+                        "HallucinateFull:AoEDamage": {
+                            "text": "10/20/30 (+10% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% 주문력",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:BoxFearDuration": {
+                            "text": "1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneAADamagePercent": {
+                            "text": "0.6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:ExplosionTotalDamage": {
+                            "text": "150/225/300 (+70% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 주문력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:STDamage": {
+                            "text": "25/50/75 (+15% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% 주문력",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "은신",
+        "소환"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02289
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,695 @@
+{
+    "id": 60099,
+    "alias": "Jade_Lux",
+    "name": "Lux",
+    "title": "Tiểu Thư Ánh Sáng",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60099.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16,
+        "armorPerLevel": 4,
+        "attackDamage": 53.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 424,
+        "healthPerLevel": 79,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.32,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LuxIlluminationPassive",
+            "name": "Chớp Lửa Soi Rọi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxilluminatingfraulein.png",
+            "ranks": 1,
+            "summary": "Các kỹ năng gây sát thương của Lux tích tụ năng lượng lại trên nạn nhân. Đòn đánh kế tiếp của Lux sẽ kích phát năng lượng đó, gây sát thương phép cộng thêm.",
+            "description": "Kỹ Năng gây sát thương sẽ gây hiệu ứng Chớp Lửa Soi Rọi lên kẻ địch trong 6 giây. Đòn đánh thường của Lux tiêu hao Chớp Lửa Soi Rọi để gây 20–190 (Cấp độ 1–18) sát thương phép.",
+            "markup": "Kỹ Năng gây sát thương sẽ gây hiệu ứng <keyword>Chớp Lửa Soi Rọi</keyword> lên kẻ địch trong <number of=\"DebuffDuration\">6</number> giây. Đòn đánh thường của Lux tiêu hao <keyword>Chớp Lửa Soi Rọi</keyword> để gây <magicDamage><number of=\"TotalDamage\">20–190 (Cấp độ 1–18)</number> sát thương phép</magicDamage>.",
+            "values": {
+                "DebuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20–190 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LuxLightBinding",
+            "name": "Khóa Ánh Sáng",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxcrashingblitz2.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Năng Lượng",
+            "range": [
+                1175
+            ],
+            "summary": "Lux phóng ra một quả cầu ánh sáng làm trói chân và gây sát thương lên tối đa 2 mục tiêu.",
+            "description": "Bắn ra một quả cầu ánh sáng, Trói Chân kẻ địch đầu tiên trúng phải trong 2 giây và gây 60/110/160/210/260 (+70% SMPT) sát thương phép. Kẻ địch thứ hai chịu 30/55/80/105/130 (+35% SMPT) và bị Trói Chân trong 1 giây.",
+            "markup": "Bắn ra một quả cầu ánh sáng, <status>Trói Chân</status> kẻ địch đầu tiên trúng phải trong 2 giây và gây <magicDamage><number of=\"TotalDamageTT\">60/110/160/210/260 (+70% SMPT)</number> sát thương phép</magicDamage>. Kẻ địch thứ hai chịu <magicDamage><number of=\"{0cd0a5b3}\">30/55/80/105/130 (+35% SMPT)</number></magicDamage> và bị <status>Trói Chân</status> trong 1 giây.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "60/110/160/210/260 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{0cd0a5b3}": {
+                    "text": "30/55/80/105/130 (+35% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% SMPT",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuxLightBindingDummy",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "Jade_LuxLightBindingMis",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LuxPrismaticWave",
+            "name": "Lăng Kính Phòng Hộ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxprismawrap.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                1150
+            ],
+            "summary": "Lux ném chiếc gậy phép của mình làm bẻ cong tia sáng quanh các đơn vị đồng minh chạm phải, bảo vệ họ khỏi sát thương từ kẻ địch.",
+            "description": "Ném cây trượng của Lux đến một vị trí chỉ định rồi quay trở lại, tạo lá chắn cho bản thân và tất cả tướng đồng minh mà nó chạm vào khỏi 80/105/130/155/180 (+35% SMPT) sát thương trong 3 giây.",
+            "markup": "Ném cây trượng của Lux đến một vị trí chỉ định rồi quay trở lại, <shield>tạo lá chắn</shield> cho bản thân và tất cả tướng đồng minh mà nó chạm vào khỏi <shield><number of=\"TotalShieldTT\">80/105/130/155/180 (+35% SMPT)</number> sát thương</shield> trong 3 giây.",
+            "levelUp": [
+                {
+                    "name": "Lá chắn",
+                    "text": "80/105/130/155/180"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseShieldAmount": [
+                    80,
+                    105,
+                    130,
+                    155,
+                    180
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalShieldTT": {
+                    "text": "80/105/130/155/180 (+35% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% SMPT",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuxPrismaticWaveMissile",
+                    "speed": 1400,
+                    "width": 110,
+                    "castRange": [
+                        1175
+                    ]
+                },
+                {
+                    "spell": "Jade_LuxPrismaticWaveReturn",
+                    "speed": 1400,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LuxPrismaticWaveReturnDead",
+                    "speed": 1400,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LuxLightStrikeKugel",
+            "name": "Quả Cầu Ánh Sáng",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxlightstrikekugel.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 Năng Lượng",
+            "range": [
+                1000
+            ],
+            "summary": "Bắn một vòng xoáy năng lượng đến vị trí đã chọn, làm chậm kẻ địch cạnh bên. Lux có thể kích nổ gây sát thương lên kẻ địch trong khu vực ảnh hưởng.",
+            "description": "Lux tạo ra một vùng ánh sáng, Làm Chậm 20/24/28/32/36% và soi sáng khu vực xung quanh. Sau 5 giây nó sẽ phát nổ, gây 60/105/150/195/240 (+60% SMPT) sát thương phép.\nTái kích hoạt để nổ sớm.",
+            "markup": "Lux tạo ra một vùng ánh sáng, <status>Làm Chậm</status> <number of=\"SlowPercent\" unit=\"%\">20/24/28/32/36%</number> và soi sáng khu vực xung quanh. Sau <number of=\"SlowZoneDuration\">5</number> giây nó sẽ phát nổ, gây <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+60% SMPT)</number> sát thương phép</magicDamage>.<br><br><recast>Tái kích hoạt</recast> để nổ sớm.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Làm chậm Di chuyển",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "AOEradius": [
+                    350
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "Damage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "ECooldown": [
+                    10
+                ],
+                "SlowPercent": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ],
+                "SlowZoneDuration": [
+                    5
+                ],
+                "VisionRadius": [
+                    650
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{ee9714e4}": {
+                    "text": "-0.2/-0.24/-0.28/-0.32/-0.36",
+                    "parts": [
+                        {
+                            "values": [
+                                -0.2,
+                                -0.24,
+                                -0.28,
+                                -0.32,
+                                -0.36
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuxLightStrikeKugel",
+                    "speed": 1300,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LuxR",
+            "name": "Cầu Vồng Tối Thượng",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxfinalefunkeln.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                60,
+                40
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                3340
+            ],
+            "summary": "Sau khi tích tụ năng lượng, Lux bắn một dải sáng gây sát thương lên tất cả mục tiêu trong vùng ảnh hưởng. Ngoài ra tuyệt chiêu này còn kích hoạt nội tại của Lux và đặt lại thời gian bùa hại Chớp Lửa Soi Rọi trên mục tiêu.",
+            "description": "Tụ lực bắn ra một tia sáng chói lòa, gây 300/400/500 (+85% SMPT) sát thương phép lên tất cả kẻ địch trong một đường thẳng. Cầu Vồng Tối Thượng kích phát và làm mới Chớp Lửa Soi Rọi.",
+            "markup": "Tụ lực bắn ra một tia sáng chói lòa, gây <magicDamage><number of=\"TotalDamage\">300/400/500 (+85% SMPT)</number> sát thương phép</magicDamage> lên tất cả kẻ địch trong một đường thẳng. <spellName>Cầu Vồng Tối Thượng</spellName> kích phát và làm mới <spellName>Chớp Lửa Soi Rọi</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "80/60/40"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "Damage": [
+                    300,
+                    400,
+                    500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "300/400/500 (+85% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% SMPT",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3340
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Dồn Sát Thương",
+        "Tấn Công Tầm Xa"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LuxBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LuxCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LuxBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

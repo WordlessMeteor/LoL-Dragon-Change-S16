@@ -1,0 +1,1010 @@
+{
+    "id": 412,
+    "alias": "Thresh",
+    "name": "Thresh",
+    "title": "Zincirli Gardiyan",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/412.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 33,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.2,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 36,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 120,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.55,
+        "mana": 274,
+        "manaPerLevel": 44,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ThreshPassiveSouls",
+            "name": "Felaket",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_passive.png",
+            "ranks": 1,
+            "summary": "Thresh yakınında katledilen rakiplerin ruhlarını toplayarak, kalıcı olarak zırh ve yetenek gücü kazanır.",
+            "description": "Thresh, katledilmiş rakiplerin yakınına giderek ruhlarını toplar. Her ruh ona 1 Zırh ve 1 Yetenek Gücü sağlar.",
+            "details": "Mevcut Ruh İlaveleri: 1/yük Yetenek Gücü, 1/yük Zırh\nŞampiyonlar ve büyük minyonlar her zaman arkalarında bir ruh bırakır. Küçük minyonlar ve orman canavarlarıysa bazen bir ruh bırakır. Destansı orman canavarları iki ruh bırakır.",
+            "markup": "Thresh, katledilmiş rakiplerin yakınına giderek <keywordMajor>ruhlarını</keywordMajor> toplar. Her <keywordMajor>ruh</keywordMajor> ona <scaleArmor><number of=\"StatValuePerSoul\">1</number> Zırh</scaleArmor> ve <scaleAP><number of=\"StatValuePerSoul\">1</number> Yetenek Gücü</scaleAP> sağlar.",
+            "values": {
+                "SoulsToGainOnPickUp": [
+                    1
+                ],
+                "StatValuePerSoul": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CurrentSoulBonus": {
+                    "text": "1/yük",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1/yük",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "BRAWL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "NEXUSBLITZ": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ONEFORALL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ULTBOOK": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ThreshQ",
+            "name": "Ölüm Cezası",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q.png",
+            "ranks": 5,
+            "cooldown": [
+                19,
+                16.5,
+                14,
+                11.5,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Thresh bir rakibi zinciriyle bağlar ve kendine doğru çeker. Bu yeteneğin ikinci kez etkinleştirilmesi, Thresh'in rakibe doğru çekilmesini sağlar.",
+            "description": "Thresh tırpanını fırlatarak isabet alan ilk birimi sersemletir ve onu 1.5 saniye boyunca kendisine doğru çeker. Tırpan 100/150/200/250/300 (+90% YG) Büyü Hasarı verir ve süre boyunca Gerçek Görüş sağlar.\nThresh yeteneği yeniden kullanarak kendisini rakibe çekebilir.\nBu yetenek bir rakibe isabet ederse bekleme süresi 2 saniye azalır.",
+            "markup": "Thresh tırpanını fırlatarak isabet alan ilk birimi <status>sersemletir</status> ve onu <number of=\"TauntLength\">1.5</number> saniye boyunca kendisine doğru <status>çeker</status>. Tırpan <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% YG)</number> Büyü Hasarı</magicDamage> verir ve süre boyunca <keywordStealth>Gerçek Görüş</keywordStealth> sağlar.<br><br>Thresh yeteneği <recast>yeniden kullanarak</recast> kendisini rakibe çekebilir.<br><br>Bu yetenek bir rakibe isabet ederse bekleme süresi <number of=\"HitBonusCooldown\">2</number> saniye azalır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "19/16.5/14/11.5/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "HitBonusCooldown": [
+                    2
+                ],
+                "SlowPercent": [
+                    75
+                ],
+                "TauntLength": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% YG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200/250/300 (+130% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% YG",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Thresh tırpanını fırlatarak isabet alan ilk birimi sersemletir ve onu 1.5 saniye boyunca kendisine doğru çeker. Tırpan 100/150/200/250/300 (+130% YG) Büyü Hasarı verir ve süre boyunca Gerçek Görüş sağlar.\nThresh yeteneği yeniden kullanarak kendisini rakibe çekebilir.\nBu yetenek bir rakibe isabet ederse bekleme süresi 2 saniye azalır.",
+                    "markup": "Thresh tırpanını fırlatarak isabet alan ilk birimi <status>sersemletir</status> ve onu <number of=\"TauntLength\">1.5</number> saniye boyunca kendisine doğru <status>çeker</status>. Tırpan <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+130% YG)</number> Büyü Hasarı</magicDamage> verir ve süre boyunca <keywordStealth>Gerçek Görüş</keywordStealth> sağlar.<br><br>Thresh yeteneği <recast>yeniden kullanarak</recast> kendisini rakibe çekebilir.<br><br>Bu yetenek bir rakibe isabet ederse bekleme süresi <number of=\"HitBonusCooldown\">2</number> saniye azalır."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "ThreshQLeap",
+                    "name": "Ölümcül Atlayış",
+                    "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q3.png",
+                    "ranks": 5,
+                    "range": [
+                        975
+                    ],
+                    "description": "Thresh kendini aciz ruha doğru çeker.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "ThreshQMissile",
+                            "speed": 1900,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "ThreshQPullMissile",
+                            "speed": 1000,
+                            "width": 85,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        975
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "ThreshQMissile",
+                    "speed": 1900,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "ThreshQPullMissile",
+                    "speed": 1000,
+                    "width": 85,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ThreshW",
+            "name": "Karanlık Geçiş",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_w.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Thresh'in fırlattığı fener, yakındaki takım arkadaşlarını hasardan korur. Takım arkadaşları fenere tıklayarak Thresh'e doğru atılabilir.",
+            "description": "Thresh'in attığı fener, takım arkadaşının ona tıklayarak Thresh'e atılmasını sağlar.\nAyrıca fener Thresh'e ve temas ettiği ilk takım arkadaşına 4 saniyeliğine 50/70/90/110/130 (+2/yük) Kalkan verir.",
+            "details": "Kalkan miktarı toplanan ruh sayısına bağlı olarak artar. Thresh ruh toplamak için fenerini kullanabilir.",
+            "markup": "Thresh'in attığı fener, takım arkadaşının ona tıklayarak Thresh'e atılmasını sağlar.<br><br>Ayrıca fener Thresh'e ve temas ettiği ilk takım arkadaşına <number of=\"ShieldDuration\">4</number> saniyeliğine <shield><number of=\"TotalShield\">50/70/90/110/130 (+2/yük)</number> Kalkan</shield> verir.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseShieldValue": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "LanternDuration": [
+                    6
+                ],
+                "ShieldDuration": [
+                    4
+                ],
+                "ShieldPerSoul": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "50/70/90/110/130 (+2/yük)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "2/yük",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ThreshWLanternOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "ThreshWLanternReturn",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ThreshE",
+            "name": "Derisini Yüz",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.25,
+                11.5,
+                10.75,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Thresh'in saldırıları giderek güçlenerek, saldırılar arasında beklediği süre arttıkça daha fazla hasar verir. Etkinleştirildiğinde, Thresh zincirini sallayarak tüm rakipleri darbe yönünde savurur.",
+            "description": "Pasif: Thresh'in saldırıları, en son saldırdığı zamandan bu yana geçen süreye bağlı olarak fazladan hasar verir. Saldırılar 1.7/yük ila 90/120/150/180/210% SG (+1.7/yük) Büyü Hasarı verir.\nAktif: Thresh zincirlerini bir kırbaç gibi kullanarak rakipleri hedef yöne doğru çeker veya iter. Ayrıca isabet alan rakipler 1 saniyeliğine %20/25/30/35/40 yavaşlar ve 65/110/155/200/245 (+60% YG) Büyü Hasarı alır.",
+            "details": "Pasif hasarı toplanan ruh sayısına bağlı olarak artar.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Thresh'in saldırıları, en son saldırdığı zamandan bu yana geçen süreye bağlı olarak fazladan hasar verir. Saldırılar <magicDamage><number of=\"PAttackDamageMin\">1.7/yük</number></magicDamage> ila <magicDamage><number of=\"PAttackDamageMax\">90/120/150/180/210% SG (+1.7/yük)</number> Büyü Hasarı</magicDamage> verir.<br><br><spellActive>Aktif:</spellActive> Thresh zincirlerini bir kırbaç gibi kullanarak rakipleri hedef yöne doğru <status>çeker</status> veya <status>iter</status>. Ayrıca isabet alan rakipler <number of=\"SlowDuration\">1</number> saniyeliğine %<number of=\"ActiveSlowPercentage\">20/25/30/35/40</number> <status>yavaşlar</status> ve <magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+60% YG)</number> Büyü Hasarı</magicDamage> alır.",
+            "levelUp": [
+                {
+                    "name": "Pasif Hasarı",
+                    "text": "90/120/150/180/210%"
+                },
+                {
+                    "name": "Aktif Hasarı",
+                    "text": "65/110/155/200/245"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "13/12.25/11.5/10.75/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ActiveBaseDamage": [
+                    65,
+                    110,
+                    155,
+                    200,
+                    245
+                ],
+                "ActiveSlowPercentage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "DmgPerSoul": [
+                    1.7
+                ],
+                "FullChargeDuration": [
+                    10
+                ],
+                "Icon1ThresholdPercentage": [
+                    0.3
+                ],
+                "Icon2ThresholdPercentage": [
+                    0.6
+                ],
+                "Icon3ThresholdPercentage": [
+                    0.975
+                ],
+                "PassiveADRatio": [
+                    90,
+                    120,
+                    150,
+                    180,
+                    210
+                ],
+                "PassiveADRatioTT": [
+                    0.9,
+                    1.2,
+                    1.5,
+                    1.8,
+                    2.1
+                ],
+                "PassiveDmgPerSoul": [
+                    1.5
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "PAttackDamageMax": {
+                    "text": "90/120/150/180/210% SG (+1.7/yük)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "90/120/150/180/210% SG",
+                            "values": [
+                                0.9,
+                                1.2,
+                                1.5,
+                                1.8,
+                                2.1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1.7/yük",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "PAttackDamageMin": {
+                    "text": "1.7/yük",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1.7/yük",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/110/155/200/245 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                110,
+                                155,
+                                200,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "FullChargeDuration": [
+                            5
+                        ],
+                        "PassiveADRatio": [
+                            100,
+                            150,
+                            200,
+                            250,
+                            300
+                        ],
+                        "PassiveADRatioTT": [
+                            1,
+                            1.5,
+                            2,
+                            2.5,
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "PAttackDamageMax": {
+                            "text": "100/150/200/250/300% SG (+1.7/yük)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "100/150/200/250/300% SG",
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2,
+                                        2.5,
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "1.7/yük",
+                                    "values": [
+                                        1.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+90% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% YG",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Thresh'in saldırıları, en son saldırdığı zamandan bu yana geçen süreye bağlı olarak fazladan hasar verir. Saldırılar 1.7/yük ila 100/150/200/250/300% SG (+1.7/yük) Büyü Hasarı verir.\nAktif: Thresh zincirlerini bir kırbaç gibi kullanarak rakipleri hedef yöne doğru çeker veya iter. Ayrıca isabet alan rakipler 1 saniyeliğine %20/25/30/35/40 yavaşlar ve 65/110/155/200/245 (+90% YG) Büyü Hasarı alır.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Thresh'in saldırıları, en son saldırdığı zamandan bu yana geçen süreye bağlı olarak fazladan hasar verir. Saldırılar <magicDamage><number of=\"PAttackDamageMin\">1.7/yük</number></magicDamage> ila <magicDamage><number of=\"PAttackDamageMax\">100/150/200/250/300% SG (+1.7/yük)</number> Büyü Hasarı</magicDamage> verir.<br><br><spellActive>Aktif:</spellActive> Thresh zincirlerini bir kırbaç gibi kullanarak rakipleri hedef yöne doğru <status>çeker</status> veya <status>iter</status>. Ayrıca isabet alan rakipler <number of=\"SlowDuration\">1</number> saniyeliğine %<number of=\"ActiveSlowPercentage\">20/25/30/35/40</number> <status>yavaşlar</status> ve <magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+90% YG)</number> Büyü Hasarı</magicDamage> alır."
+                }
+            },
+            "castTime": 0.3889,
+            "missiles": [
+                {
+                    "spell": "ThreshEMissile1",
+                    "speed": 2000,
+                    "width": 110,
+                    "castRange": [
+                        1075
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ThreshRPenta",
+            "name": "Hücre",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Yıkılması halinde hasar veren ve yavaşlatan duvarlardan oluşan bir hapishane oluşturur.",
+            "description": "Thresh kendi etrafında hayalet duvarlar örerek şampiyonları 2 saniyeliğine %99 yavaşlatır ve onlara 200/350/500 (+100% YG) Büyü Hasarı verir. Duvarlar bir birime çarptıktan sonra kırılır ve bunlardan biri kırıldıktan sonra diğer duvarlar hasar vermez ve ilkinin yarısı kadar yavaşlatır.",
+            "markup": "Thresh kendi etrafında hayalet duvarlar örerek şampiyonları <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"SlowAmount\">99</number> <status>yavaşlatır</status> ve onlara <magicDamage><number of=\"TotalDamage\">200/350/500 (+100% YG)</number> Büyü Hasarı</magicDamage> verir. Duvarlar bir birime çarptıktan sonra kırılır ve bunlardan biri kırıldıktan sonra diğer duvarlar hasar vermez ve ilkinin yarısı kadar <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    200,
+                    350,
+                    500
+                ],
+                "SlowAmount": [
+                    99
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "ThreshRCageRadius": [
+                    400
+                ],
+                "ThreshRWallLength": [
+                    470.228
+                ],
+                "ThreshRWallThickness": [
+                    30
+                ],
+                "WallDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ],
+                        "Damage": [
+                            350,
+                            500,
+                            650
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/500/650 (+130% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        500,
+                                        650
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% YG",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Thresh kendi etrafında hayalet duvarlar örerek şampiyonları 2 saniyeliğine %99 yavaşlatır ve onlara 350/500/650 (+130% YG) Büyü Hasarı verir. Duvarlar bir birime çarptıktan sonra kırılır ve bunlardan biri kırıldıktan sonra diğer duvarlar hasar vermez ve ilkinin yarısı kadar yavaşlatır.",
+                    "markup": "Thresh kendi etrafında hayalet duvarlar örerek şampiyonları <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"SlowAmount\">99</number> <status>yavaşlatır</status> ve onlara <magicDamage><number of=\"TotalDamage\">350/500/650 (+130% YG)</number> Büyü Hasarı</magicDamage> verir. Duvarlar bir birime çarptıktan sonra kırılır ve bunlardan biri kırıldıktan sonra diğer duvarlar hasar vermez ve ilkinin yarısı kadar <status>yavaşlatır</status>."
+                }
+            },
+            "castTime": 0.45,
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Çatışma Başlatma",
+        "Takım Arkadaşı Koruma"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.06745
+        }
+    ],
+    "attack": {
+        "castTime": 0.38333333
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ThreshBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "ThreshBasicAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1M",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1S",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1SFast"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2M",
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

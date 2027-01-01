@@ -1,0 +1,580 @@
+{
+    "id": 60011,
+    "alias": "Jade_MasterYi",
+    "name": "Master Yi",
+    "title": "นักดาบวูจู",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60011.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.98,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 530,
+        "healthPerLevel": 86,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 36,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MasterYiPassive",
+            "name": "Double Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_doublestrike.png",
+            "ranks": 1,
+            "summary": "Master Yi จะโจมตีสองครั้งเป็นระยะ",
+            "description": "Master Yi มีโอกาส 15% ที่จะโจมตีสองครั้ง",
+            "markup": "Master Yi มีโอกาส <number of=\"DoubleStrikeChance\" unit=\"%\">15%</number> ที่จะโจมตีสองครั้ง",
+            "values": {
+                "DoubleStrikeChance": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MasterYiAlphaStrike",
+            "name": "Alpha Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_leapstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Master Yi จะกระโจนสู่สมรภูมิด้วยความเร็วที่ตามไม่ทัน ซึ่งจะสร้างความเสียหายกายภาพให้กับยูนิตหลายตัวในเส้นทาง Alpha Strike จะสามารถติดคริติคอลได้และจะสร้างโบนัสความเสียหายกายภาพให้กับมินเนี่ยนและมอนสเตอร์ การโจมตีปกติจะช่วยลดคูลดาวน์ของ Alpha Strike",
+            "description": "Master Yi กระโจนสู่สมรภูมิเพื่อโจมตีศัตรูสูงสุด 4 ตัว สร้างความเสียหายเวท 100/150/200/250/300 (+100% พลังเวท) หน่วย ให้กับศัตรูแต่ละตัว โดยมีโอกาส 50% ที่จะสร้างความเสียหายเวทเพิ่มเติม 260/320/380/440/500 หน่วย ให้กับมินเนี่ยนและมอนสเตอร์",
+            "markup": "Master Yi กระโจนสู่สมรภูมิเพื่อโจมตีศัตรูสูงสุด 4 ตัว สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">100/150/200/250/300 (+100% พลังเวท)</number> หน่วย</magicDamage> ให้กับศัตรูแต่ละตัว โดยมีโอกาส <number of=\"MonsterDamageProcChance\" times=\"100\" unit=\"%\">50%</number> ที่จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"TotalMonsterDamage\">260/320/380/440/500</number> หน่วย</magicDamage> ให้กับมินเนี่ยนและมอนสเตอร์",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "โบนัสความเสียหายต่อสัตว์ป่า",
+                    "text": "260/320/380/440/500"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "MonsterDamageProcChance": [
+                    0.5
+                ],
+                "TotalMonsterDamage": [
+                    260,
+                    320,
+                    380,
+                    440,
+                    500
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "360/470/580/690/800 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                360,
+                                470,
+                                580,
+                                690,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "missiles": [
+                {
+                    "spell": "Jade_MasterYiAlphaStrike",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_MasterYiAlphaStrikeBounce",
+                    "speed": 2000,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MasterYiMeditate",
+            "name": "Meditate",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus.png",
+            "ranks": 5,
+            "cooldown": [
+                35
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 มานา",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi จะฟื้นฟูร่างกายด้วยการตั้งสมาธิ ฟื้นฟูพลังชีวิตและลดความเสียหายที่ได้รับเป็นเวลาสั้น ๆ",
+            "description": "Master Yi นั่งสมาธิ ฟื้นฟูพลังชีวิต 200/350/500/650/800 (+200% พลังเวท) หน่วยภายในช่วงเวลา 5 วินาที ในขณะที่นั่งสมาธิ Master Yi จะได้รับเกราะและต้านทานเวท 100/150/200/250/300 หน่วย",
+            "markup": "Master Yi นั่งสมาธิ ฟื้นฟู<healing>พลังชีวิต <number of=\"TotalHeal\">200/350/500/650/800 (+200% พลังเวท)</number> หน่วย</healing>ภายในช่วงเวลา <number of=\"Duration\">5</number> วินาที ในขณะที่นั่งสมาธิ Master Yi จะได้รับ<scaleArmor>เกราะ</scaleArmor>และ<scaleMR>ต้านทานเวท <number of=\"DefenseStat\">100/150/200/250/300</number> หน่วย</scaleMR>",
+            "levelUp": [
+                {
+                    "name": "ฟื้นฟูพลังชีวิต",
+                    "text": "200/350/500/650/800"
+                },
+                {
+                    "name": "เกราะและต้านทานเวท",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "BaseHeal": [
+                    200,
+                    350,
+                    500,
+                    650,
+                    800
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DefenseStat": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    5
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "200/350/500/650/800 (+200% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500,
+                                650,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% พลังเวท",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MasterYiWujuStyle",
+            "name": "Wuju Style",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_sunderingstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi เชี่ยวชาญในศาสตร์แห่ง Wuju เขาจึงได้รับพลังโจมตีเพิ่มขึ้นต่อเนื่อง การกดใช้ Wuju Style จะทำให้การโจมตีปกติสร้างโบนัสความเสียหายจริง แต่จะสูญเสียโบนัสติดตัวในช่วงที่สกิลนี้ติดคูลดาวน์",
+            "description": "ติดตัว: Master Yi ได้รับพลังโจมตี 15/20/25/30/35 หน่วย\nกดใช้: Master Yi ได้รับพลังโจมตี 30/40/50/60/70 หน่วยเป็นเวลา 10 วินาที แต่จะสูญเสียโบนัสติดตัวไปจนกว่าสกิลจะคูลดาวน์เสร็จ",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> Master Yi ได้รับ<physicalDamage>พลังโจมตี <number of=\"PassiveAD\">15/20/25/30/35</number> หน่วย</physicalDamage><br><br><spellActive>กดใช้:</spellActive> Master Yi ได้รับ<physicalDamage>พลังโจมตี <number of=\"PassiveAD\" times=\"2\">30/40/50/60/70</number> หน่วย</physicalDamage>เป็นเวลา <number of=\"Duration\">10</number> วินาที แต่จะสูญเสียโบนัสติดตัวไปจนกว่าสกิลจะคูลดาวน์เสร็จ",
+            "levelUp": [
+                {
+                    "name": "พลังโจมตี",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    10
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ],
+                "PassiveAD": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MasterYiHighlander",
+            "name": "Highlander",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus2.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                1
+            ],
+            "summary": "Master Yi เคลื่อนที่ด้วยความเร็วอันไร้ที่ติ เพิ่มความเร็วเคลื่อนที่และความเร็วโจมตีชั่วขณะ พร้อมทั้งต้านทานเอฟเฟกต์สโลว์ทุกรูปแบบ ขณะที่เปิดใช้งาน การสังหารหรือช่วยสังหารแชมเปี้ยนจะขยายระยะเวลาของ Highlander การสังหารหรือช่วยสังหารจะลดคูลดาวน์ของสกิลอื่น ๆ",
+            "description": "Master Yi เพิ่มความเร็วเคลื่อนที่ 40% และความเร็วโจมตี 40/60/80% พร้อมทั้งต้านทานเอฟเฟกต์สโลว์ทั้งหมดเป็นเวลา 8/10/12 วินาที\nขณะที่เปิดใช้งาน การสังหารแชมเปี้ยนจะรีเฟรชเวลาคูลดาวน์ทั้งหมดของ Master Yi (การช่วยสังหารจะลดคูลดาวน์พื้นฐานลงครึ่งหนึ่ง)",
+            "markup": "Master Yi เพิ่ม<speed>ความเร็วเคลื่อนที่</speed> <number of=\"RMSBonus\" times=\"100\" unit=\"%\">40%</number> และ<attackSpeed>ความเร็วโจมตี</attackSpeed> <number of=\"RASBonus\" times=\"100\" unit=\"%\">40/60/80%</number> พร้อมทั้งต้านทานเอฟเฟกต์สโลว์ทั้งหมดเป็นเวลา <number of=\"RDuration\">8/10/12</number> วินาที <br><br>ขณะที่เปิดใช้งาน การสังหารแชมเปี้ยนจะรีเฟรชเวลาคูลดาวน์ทั้งหมดของ Master Yi (การช่วยสังหารจะลดคูลดาวน์พื้นฐานลงครึ่งหนึ่ง)",
+            "levelUp": [
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "40/60/80%"
+                },
+                {
+                    "name": "ระยะเวลา",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "RDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "RMSBonus": [
+                    0.4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "โจมตีปกติ",
+        "แครี่ท้ายเกม"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

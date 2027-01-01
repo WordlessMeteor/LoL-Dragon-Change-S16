@@ -1,0 +1,647 @@
+{
+    "id": 60059,
+    "alias": "Jade_JarvanIV",
+    "name": "ジャーヴァンⅣ",
+    "title": "デマーシアの儀範",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60059.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21.6,
+        "armorPerLevel": 3,
+        "attackDamage": 53.4,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 510,
+        "healthPerLevel": 90,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JarvanIVMartialCadence",
+            "name": "武魂の律動",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_martialcadence.png",
+            "ranks": 1,
+            "summary": "最初の通常攻撃が命中する際、対象の現在体力に応じた追加物理ダメージを与えるが、同一の敵に対しては数秒間に一度しか発動できない。",
+            "description": "敵に最初の通常攻撃が命中した際に、現在体力の6/8/10% (レベル 1/7/13)の物理ダメージ(最大400)を追加で与える。同じ敵には、6秒間効果が発生しない。",
+            "markup": "敵に最初の通常攻撃が命中した際に、現在体力の<number of=\"{35fa703b}\" unit=\"%\">6/8/10% (レベル 1/7/13)</number>の<physicalDamage>物理ダメージ</physicalDamage>(最大<number of=\"MaximumCadenceDamage\">400</number>)を追加で与える。同じ敵には、<number of=\"Cooldown\">6</number>秒間効果が発生しない。",
+            "values": {
+                "Cooldown": [
+                    6
+                ],
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ]
+            },
+            "formulas": {
+                "CurrentHealthDamage": {
+                    "text": "0.06/0.08/0.1 (レベル 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{35fa703b}": {
+                    "text": "6/8/10 (レベル 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JarvanIVDragonStrike",
+            "name": "ドラゴンストライク",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_dragonstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 マナ",
+            "range": [
+                770
+            ],
+            "summary": "槍を伸ばして貫通したすべての敵ユニットに物理ダメージを与え、物理防御を低下させる。さらに「デマーシアの旗印」にこのスキルが命中した場合、自身をそこまで引き寄せ、通り道にいた敵をノックアップさせる。",
+            "description": "槍を伸ばして貫通したすべての敵に70/115/160/205/250 (+120% 増加攻撃力)の物理ダメージを与え、3秒間物理防御を10/14/18/22/26%低下させる。\n槍がデマーシアの旗印に触れるとジャーヴァンⅣが旗の位置まで移動し、触れた敵ユニットをノックアップする。",
+            "markup": "槍を伸ばして貫通したすべての敵に<physicalDamage><number of=\"TotalDamage\">70/115/160/205/250 (+120% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<number of=\"ArmorShredDuration\">3</number>秒間物理防御を<number of=\"ArmorShredPercent\" unit=\"%\">10/14/18/22/26%</number>低下させる。<br><br>槍が<spellName>デマーシアの旗印</spellName>に触れるとジャーヴァンⅣが旗の位置まで移動し、触れた敵ユニットを<status>ノックアップ</status>する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "物理防御低下",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ArmorShredDuration": [
+                    3
+                ],
+                "ArmorShredPercent": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+120% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% 増加攻撃力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JarvanIVGoldenAegis",
+            "name": "ゴールデンイージス",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_goldenaegis.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 マナ",
+            "range": [
+                500
+            ],
+            "summary": "デマーシアの歴代王の力を借りて、ダメージを防ぐシールドを発生させ、周囲の敵にスロウを与える。",
+            "description": "5秒間、最大50/90/130/170/210(+周囲の敵チャンピオン1体ごとに20/25/30/35/40)の耐久値を持つシールドを獲得し、周囲の敵に2秒間、15/20/25/30/35%のスロウ効果を付与する。",
+            "markup": "<number of=\"ShieldDuration\">5</number>秒間、最大<number of=\"ShieldAmount\">50/90/130/170/210</number>(+周囲の敵チャンピオン1体ごとに<number of=\"ShieldBonus\">20/25/30/35/40</number>)の耐久値を持つ<shield>シールド</shield>を獲得し、周囲の敵に<number of=\"SlowDuration\">2</number>秒間、<number of=\"SlowAmount\" unit=\"%\">15/20/25/30/35%</number>の<status>スロウ効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "シールド量",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "追加シールド量",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ShieldAmount": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "ShieldBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ShieldDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JarvanIVDemacianStandard",
+            "name": "デマーシアの旗印",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_demacianstandard.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 マナ",
+            "range": [
+                860
+            ],
+            "summary": "デマーシアの誇りを胸に抱き、自動効果で攻撃速度と物理防御が増加するようになる。発動すると指定地点にデマーシア軍の旗を投げ、地面に突き刺さると同時に魔法ダメージを与える。この旗は味方を鼓舞し、自身を含む味方チャンピオンの攻撃速度が、自動効果と同じ分だけ増加する。",
+            "description": "自動効果: 攻撃速度が10/13/16/19/22%、物理防御が10/13/16/19/22増加する。\n発動効果: 指定地点にデマーシアの旗印を投げ、周囲にいる敵ユニットに60/105/150/195/240 (+80% 魔力)の魔法ダメージを与える。旗は8秒間消えずに残り、周囲にいる味方チャンピオンの攻撃速度を10/13/16/19/22%増加させる。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <attackSpeed>攻撃速度が<number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/13/16/19/22%</number></attackSpeed>、<scaleArmor>物理防御が<number of=\"PassiveArmor\">10/13/16/19/22</number></scaleArmor>増加する。<br><br><spellActive>発動効果:</spellActive> 指定地点に<spellName>デマーシアの旗印</spellName>を投げ、周囲にいる敵ユニットに<magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<spellName>旗</spellName>は8秒間消えずに残り、周囲にいる味方チャンピオンの<attackSpeed>攻撃速度を<number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/13/16/19/22%</number></attackSpeed>増加させる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "10/13/16/19/22%"
+                },
+                {
+                    "name": "物理防御",
+                    "text": "10/13/16/19/22"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "PassiveArmor": [
+                    10,
+                    13,
+                    16,
+                    19,
+                    22
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JarvanIVCataclysm",
+            "name": "決戦場",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_cataclysm.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 マナ",
+            "range": [
+                650
+            ],
+            "summary": "ジャーヴァンⅣが対象に向かって雄々しく跳躍して、物理ダメージを与える。着地と同時に猛烈な力で地面を踏みつけ、周囲の地形を変化させて対象を囲い込む。",
+            "description": "敵チャンピオンに向かって雄々しく跳躍し、200/325/450 (+150% 増加攻撃力)の物理ダメージを与え、3.5秒間、周囲を通り抜けられない障壁で囲む。\n再発動すると障壁が消滅する。",
+            "markup": "敵チャンピオンに向かって雄々しく跳躍し、<physicalDamage><number of=\"DamageCalc\">200/325/450 (+150% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<number of=\"WallDuration\">3.5</number>秒間、周囲を通り抜けられない障壁で囲む。<br><br><recast>再発動</recast>すると障壁が消滅する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/105/90"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+150% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 増加攻撃力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "ダイブ",
+        "行動妨害"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

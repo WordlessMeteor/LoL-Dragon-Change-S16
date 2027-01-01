@@ -1,0 +1,903 @@
+{
+    "id": 64,
+    "alias": "LeeSin",
+    "name": "リー・シン",
+    "title": "盲目の修行僧",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/64.png",
+    "resource": "気",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 108,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeeSinPassive",
+            "name": "練気",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinp.png",
+            "ranks": 1,
+            "summary": "スキル使用後、次の通常攻撃2回の攻撃速度が増加し、それぞれ気を回復する。",
+            "description": "スキルを使用すると、次の通常攻撃2回の攻撃速度が40%増加する。最初の通常攻撃で気を20/30/40 (レベル 1/7/13)、2回目の通常攻撃で気を10/15/20 (レベル 1/7/13)回復する。",
+            "markup": "スキルを使用すると、次の通常攻撃2回の<attackSpeed>攻撃速度が<number of=\"PassiveAS\" unit=\"%\">40%</number></attackSpeed>増加する。最初の通常攻撃で<keywordMajor>気を<number of=\"TTFirstHitEnergy\">20/30/40 (レベル 1/7/13)</number></keywordMajor>、2回目の通常攻撃で<keywordMajor>気を<number of=\"EnergyReturn\">10/15/20 (レベル 1/7/13)</number></keywordMajor>回復する。",
+            "values": {
+                "FirstHitEnergyMult": [
+                    2
+                ],
+                "PassiveAS": [
+                    40
+                ]
+            },
+            "formulas": {
+                "EnergyReturn": {
+                    "text": "10/15/20 (レベル 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TTFirstHitEnergy": {
+                    "text": "20/30/40 (レベル 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "PassiveAS": [
+                            50
+                        ]
+                    },
+                    "description": "スキルを使用すると、次の通常攻撃2回の攻撃速度が50%増加する。最初の通常攻撃で気を20/30/40 (レベル 1/7/13)、2回目の通常攻撃で気を10/15/20 (レベル 1/7/13)回復する。",
+                    "markup": "スキルを使用すると、次の通常攻撃2回の<attackSpeed>攻撃速度が<number of=\"PassiveAS\" unit=\"%\">50%</number></attackSpeed>増加する。最初の通常攻撃で<keywordMajor>気を<number of=\"TTFirstHitEnergy\">20/30/40 (レベル 1/7/13)</number></keywordMajor>、2回目の通常攻撃で<keywordMajor>気を<number of=\"EnergyReturn\">10/15/20 (レベル 1/7/13)</number></keywordMajor>回復する。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeeSinQOne",
+            "name": "響掌/共鳴撃",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinq1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 気",
+            "range": [
+                1100
+            ],
+            "summary": "響掌: 敵の位置を探るひずんだ音波を発射して、最初に当たった敵に物理ダメージを与える。また、命中してから3秒間は「共鳴撃」を発動できる。\n共鳴撃: 「響掌」が命中した敵に素早く接近し、対象の減少体力に応じた物理ダメージを与える。",
+            "description": "ひずんだ音波を発射して、最初に当たった敵ユニットに60/90/120/150/180 (+90% 増加攻撃力)の物理ダメージを与え、対象の真の視界を得る。命中してから3秒間は再発動できる。\n再発動: 「響掌」が命中した敵に素早く接近し、対象の減少体力に応じて60/90/120/150/180 (+90% 増加攻撃力) - 120/180/240/300/360 (+180% 増加攻撃力)の物理ダメージを与える。",
+            "markup": "ひずんだ音波を発射して、最初に当たった敵ユニットに<physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、対象の<keywordStealth>真の視界</keywordStealth>を得る。命中してから<number of=\"ReactivateTime\">3</number>秒間は<recast>再発動</recast>できる。<br><br><recast>再発動</recast>: 「響掌」が命中した敵に素早く接近し、対象の減少体力に応じて<physicalDamage><number of=\"RecastDamage\">60/90/120/150/180 (+90% 増加攻撃力)</number> - <number of=\"EmpoweredDamage\">120/180/240/300/360 (+180% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "「響掌」基本ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "「共鳴撃」最小基本ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "「共鳴撃」最大基本ダメージ",
+                    "text": "120/180/240/300/360"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "CherryBonusHaste": [
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "Q1ADRatio": [
+                    0.9
+                ],
+                "Q1BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2ADRatio": [
+                    0.9
+                ],
+                "Q2BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2MaxMissingHealthMod": [
+                    1
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "120/180/240/300/360 (+180% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% 増加攻撃力",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+90% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 増加攻撃力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "60/90/120/150/180 (+90% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 増加攻撃力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "Q2BaseDamage": [
+                            80,
+                            120,
+                            160,
+                            200,
+                            240
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "160/240/320/400/480 (+180% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        160,
+                                        240,
+                                        320,
+                                        400,
+                                        480
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "180% 増加攻撃力",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecastDamage": {
+                            "text": "80/120/160/200/240 (+90% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 増加攻撃力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ひずんだ音波を発射して、最初に当たった敵ユニットに60/90/120/150/180 (+90% 増加攻撃力)の物理ダメージを与え、対象の真の視界を得る。命中してから3秒間は再発動できる。\n再発動: 「響掌」が命中した敵に素早く接近し、対象の減少体力に応じて80/120/160/200/240 (+90% 増加攻撃力) - 160/240/320/400/480 (+180% 増加攻撃力)の物理ダメージを与える。",
+                    "markup": "ひずんだ音波を発射して、最初に当たった敵ユニットに<physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、対象の<keywordStealth>真の視界</keywordStealth>を得る。命中してから<number of=\"ReactivateTime\">3</number>秒間は<recast>再発動</recast>できる。<br><br><recast>再発動</recast>: 「響掌」が命中した敵に素早く接近し、対象の減少体力に応じて<physicalDamage><number of=\"RecastDamage\">80/120/160/200/240 (+90% 増加攻撃力)</number> - <number of=\"EmpoweredDamage\">160/240/320/400/480 (+180% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeeSinWOne",
+            "name": "守りの型/鉄の意志",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinw1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 気",
+            "range": [
+                700
+            ],
+            "summary": "守りの型: 指定した味方に素早く接近し、シールドを出現させてダメージから自身を守る。接近した相手が味方チャンピオンの場合、自身と相手を両方シールドで保護する。また、使用後は「鉄の意志」を発動できる。\n鉄の意志: 厳しい修行の成果により、オムニヴァンプを獲得する。",
+            "description": "味方またはワードに向かってダッシュする。対象がチャンピオンの場合、自身と対象に60/105/150/195/240 (+80% 魔力)のシールドを2秒間付与する。使用後3秒間は再発動できる。\n再発動: 4秒間、10/14/18/22/26%のオムニヴァンプを獲得する。",
+            "markup": "味方またはワードに向かってダッシュする。対象がチャンピオンの場合、自身と対象に<shield><number of=\"ShieldAmount\">60/105/150/195/240 (+80% 魔力)</number>のシールド</shield>を<number of=\"ShieldDuration\">2</number>秒間付与する。使用後<number of=\"W1ReactivateTime\">3</number>秒間は<recast>再発動</recast>できる。<br><br><recast>再発動: </recast> <number of=\"LifestealAndSpellVampTime\">4</number>秒間、<number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number>のオムニヴァンプを獲得する。",
+            "levelUp": [
+                {
+                    "name": "「守りの型」シールド量",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "「鉄の意志」オムニヴァンプ%",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "LifestealAndSpellVampTime": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldValue": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "W1CooldownRecovered": [
+                    0.5
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "60/105/150/195/240 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "LifestealAndSpellVamp": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ],
+                        "ShieldValue": [
+                            70,
+                            140,
+                            210,
+                            280,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "70/140/210/280/350 (+80% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210,
+                                        280,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 魔力",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "味方またはワードに向かってダッシュする。対象がチャンピオンの場合、自身と対象に70/140/210/280/350 (+80% 魔力)のシールドを2秒間付与する。使用後3秒間は再発動できる。\n再発動: 4秒間、15/20/25/30/35%のオムニヴァンプを獲得する。",
+                    "markup": "味方またはワードに向かってダッシュする。対象がチャンピオンの場合、自身と対象に<shield><number of=\"ShieldAmount\">70/140/210/280/350 (+80% 魔力)</number>のシールド</shield>を<number of=\"ShieldDuration\">2</number>秒間付与する。使用後<number of=\"W1ReactivateTime\">3</number>秒間は<recast>再発動</recast>できる。<br><br><recast>再発動: </recast> <number of=\"LifestealAndSpellVampTime\">4</number>秒間、<number of=\"LifestealAndSpellVamp\" unit=\"%\">15/20/25/30/35%</number>のオムニヴァンプを獲得する。"
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldValue": [
+                            140,
+                            200,
+                            260,
+                            320,
+                            380
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "140/200/260/320/380 (+80% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        200,
+                                        260,
+                                        320,
+                                        380
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 魔力",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "味方またはワードに向かってダッシュする。対象がチャンピオンの場合、自身と対象に140/200/260/320/380 (+80% 魔力)のシールドを2秒間付与する。使用後3秒間は再発動できる。\n再発動: 4秒間、10/14/18/22/26%のオムニヴァンプを獲得する。",
+                    "markup": "味方またはワードに向かってダッシュする。対象がチャンピオンの場合、自身と対象に<shield><number of=\"ShieldAmount\">140/200/260/320/380 (+80% 魔力)</number>のシールド</shield>を<number of=\"ShieldDuration\">2</number>秒間付与する。使用後<number of=\"W1ReactivateTime\">3</number>秒間は<recast>再発動</recast>できる。<br><br><recast>再発動: </recast> <number of=\"LifestealAndSpellVampTime\">4</number>秒間、<number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number>のオムニヴァンプを獲得する。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeeSinEOne",
+            "name": "破風/縛脚",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesine1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 気",
+            "range": [
+                450
+            ],
+            "summary": "破風: 地面を強打して衝撃波を発生させることで魔法ダメージを与え、命中した敵ユニットを可視状態にする。「破風」が敵に命中した場合は、「縛脚」で追撃できる。\n縛脚: 「破風」でダメージを受けた敵にスロウ効果を付与する。低下した移動速度は時間の経過とともに徐々に元に戻る。",
+            "description": "破風: 地面を強打して衝撃波を発生させることで35/60/85/110/135 (+90% 攻撃力)の魔法ダメージを与え、命中した敵ユニットを4秒間、可視状態にする。このスキルが敵に命中した場合は、その後3秒間再発動できる。\n再発動: 衝撃波を受けた周囲の敵に35/45/55/65/75%のスロウ効果を与える。この効果は4秒かけて元に戻る。",
+            "markup": "破風: 地面を強打して衝撃波を発生させることで<magicDamage><number of=\"InitialDamage\">35/60/85/110/135 (+90% 攻撃力)</number>の魔法ダメージ</magicDamage>を与え、命中した敵ユニットを<number of=\"SlowDuration\">4</number>秒間、可視状態にする。このスキルが敵に命中した場合は、その後<number of=\"ReactivateTime\">3</number>秒間<recast>再発動</recast>できる。<br><br><recast>再発動:</recast> 衝撃波を受けた周囲の敵に<number of=\"SlowAmount\" unit=\"%\">35/45/55/65/75%</number>の<status>スロウ効果</status>を与える。この効果は<number of=\"SlowDuration\">4</number>秒かけて元に戻る。",
+            "levelUp": [
+                {
+                    "name": "「破風」基本ダメージ",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "「縛脚」スロウ効果",
+                    "text": "35/45/55/65/75%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/60/85/110/135 (+90% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% 攻撃力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "E1Damage": [
+                            55,
+                            90,
+                            125,
+                            160,
+                            195
+                        ],
+                        "SlowAmount": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "55/90/125/160/195 (+90% 攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        90,
+                                        125,
+                                        160,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "90% 攻撃力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "破風: 地面を強打して衝撃波を発生させることで55/90/125/160/195 (+90% 攻撃力)の魔法ダメージを与え、命中した敵ユニットを4秒間、可視状態にする。このスキルが敵に命中した場合は、その後3秒間再発動できる。\n再発動: 衝撃波を受けた周囲の敵に40/50/60/70/80%のスロウ効果を与える。この効果は4秒かけて元に戻る。",
+                    "markup": "破風: 地面を強打して衝撃波を発生させることで<magicDamage><number of=\"InitialDamage\">55/90/125/160/195 (+90% 攻撃力)</number>の魔法ダメージ</magicDamage>を与え、命中した敵ユニットを<number of=\"SlowDuration\">4</number>秒間、可視状態にする。このスキルが敵に命中した場合は、その後<number of=\"ReactivateTime\">3</number>秒間<recast>再発動</recast>できる。<br><br><recast>再発動:</recast> 衝撃波を受けた周囲の敵に<number of=\"SlowAmount\" unit=\"%\">40/50/60/70/80%</number>の<status>スロウ効果</status>を与える。この効果は<number of=\"SlowDuration\">4</number>秒かけて元に戻る。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeeSinR",
+            "name": "龍の怒り",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                85,
+                60
+            ],
+            "costText": "コスト無し",
+            "range": [
+                375
+            ],
+            "summary": "対象に強力な回し蹴りを食らわせ、物理ダメージを与えると同時に後方へノックバックさせ、その際に衝突した敵ユニットにも物理ダメージを与える。ノックバックした対象と接触した敵は、短時間ノックアップ状態になる(この技はジェシー・パーリングにより伝授されたものだが、リー・シンはプレイヤーをゲームからキックすることはない…きっと)。",
+            "description": "敵チャンピオン1体に強力な回し蹴りを食らわせて後方にノックバックさせ、150/350/550 (+200% 増加攻撃力)の物理ダメージを与える。\n蹴られたチャンピオンと衝突した敵は短時間ノックアップされて、150/350/550 (+200% 増加攻撃力)(+蹴られたチャンピオンの増加体力の12/15/18%)の物理ダメージを受ける。",
+            "details": "詠唱中、対象はスネア効果を受ける。",
+            "markup": "敵チャンピオン1体に強力な回し蹴りを食らわせて後方に<status>ノックバック</status>させ、<physicalDamage><number of=\"Damage\">150/350/550 (+200% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br>蹴られたチャンピオンと衝突した敵は短時間<status>ノックアップ</status>されて、<physicalDamage><number of=\"Damage\">150/350/550 (+200% 増加攻撃力)</number>(+蹴られたチャンピオンの増加体力の<number of=\"PercentHPCarryThrough\" unit=\"%\">12/15/18%</number>)の物理ダメージ</physicalDamage>を受ける。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "150/350/550"
+                },
+                {
+                    "name": "攻撃した対象の増加体力によるダメージ率",
+                    "text": "12/15/18%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "110/85/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    350,
+                    550
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/350/550 (+200% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                350,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% 増加攻撃力",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "機動性",
+        "デュエリスト"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

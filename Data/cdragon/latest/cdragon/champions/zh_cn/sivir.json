@@ -1,0 +1,890 @@
+{
+    "id": 15,
+    "alias": "Sivir",
+    "name": "希维尔",
+    "title": "战争女神",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/15.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 104,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 160,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SivirPassive",
+            "name": "敏锐疾行",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_passive.png",
+            "ranks": 1,
+            "summary": "希维尔在攻击一名敌方英雄时，会短暂地获得移动速度提升。",
+            "description": "希维尔在用攻击或技能对一名敌方英雄造成伤害时，会获得在1.5秒55/60/65/70/75 (等级 1/6/11/16/18)持续衰减的移动速度。",
+            "markup": "希维尔在用攻击或技能对一名敌方英雄造成伤害时，会获得在<number of=\"HasteDuration\">1.5</number>秒<speed><number of=\"FlatMS\">55/60/65/70/75 (等级 1/6/11/16/18)</number>持续衰减的移动速度</speed>。",
+            "values": {
+                "HasteDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatMS": {
+                    "text": "55/60/65/70/75 (等级 1/6/11/16/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                65,
+                                65,
+                                65,
+                                65,
+                                65,
+                                70,
+                                70,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SivirQ",
+            "name": "回旋之刃",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 法力",
+            "range": [
+                1200
+            ],
+            "summary": "希维尔像挥舞回力标一样挥出她的十字刃，并在往返时造成伤害。",
+            "description": "希维尔像挥舞回力标一样挥出她的十字刃，对命中的所有敌人造成60/85/110/135/160 (+60% 法术强度) (+70% 额外攻击力) (+24/34/44/54/64 × 暴击几率) (+24% 法术强度 × 暴击几率) (+28% 额外攻击力 × 暴击几率)。命中非英雄单位时，会使对每个后续目标的伤害减少，减到40%为止。",
+            "details": "伤害衰减会在折返开始时重置。\n伤害受益于暴击几率和暴击伤害，效能为40%。\n施放时间随着额外攻击速度的提升而缩短。",
+            "markup": "希维尔像挥舞回力标一样挥出她的十字刃，对命中的所有敌人造成<physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% 法术强度) (+70% 额外攻击力) (+24/34/44/54/64 × 暴击几率) (+24% 法术强度 × 暴击几率) (+28% 额外攻击力 × 暴击几率)</number></physicalDamage>。命中非英雄单位时，会使对每个后续目标的伤害减少，减到<number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>为止。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "CritRatio": [
+                    0.4
+                ],
+                "FallOffMinimum": [
+                    0.4
+                ],
+                "FallOffRatio": [
+                    0.15
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.5
+                ],
+                "QBaseCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritScaling": {
+                    "text": "40% × 暴击几率",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "40% × 暴击几率",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PreCritDamage": {
+                    "text": "60/85/110/135/160 (+60% 法术强度) (+70% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% 额外攻击力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% 法术强度) (+70% 额外攻击力) (+24/34/44/54/64 × 暴击几率) (+24% 法术强度 × 暴击几率) (+28% 额外攻击力 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-24% 法术强度 × 暴击几率",
+                            "values": [
+                                -0.24
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "48% 法术强度 × 暴击几率",
+                            "values": [
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% 额外攻击力",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-28% 额外攻击力 × 暴击几率",
+                            "values": [
+                                -0.28
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "56% 额外攻击力 × 暴击几率",
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-24/-34/-44/-54/-64 × 暴击几率",
+                            "values": [
+                                -24,
+                                -34,
+                                -44,
+                                -54,
+                                -64
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "48/68/88/108/128 × 暴击几率",
+                            "values": [
+                                24,
+                                34,
+                                44,
+                                54,
+                                64
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/85/110/135/160 (+80% 法术强度) (+70% 额外攻击力) (+24/34/44/54/64 × 暴击几率) (+32% 法术强度 × 暴击几率) (+28% 额外攻击力 × 暴击几率)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 法术强度",
+                                    "values": [
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-32% 法术强度 × 暴击几率",
+                                    "values": [
+                                        -0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "64% 法术强度 × 暴击几率",
+                                    "values": [
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% 额外攻击力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-28% 额外攻击力 × 暴击几率",
+                                    "values": [
+                                        -0.28
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "56% 额外攻击力 × 暴击几率",
+                                    "values": [
+                                        0.28
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-24/-34/-44/-54/-64 × 暴击几率",
+                                    "values": [
+                                        -24,
+                                        -34,
+                                        -44,
+                                        -54,
+                                        -64
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "48/68/88/108/128 × 暴击几率",
+                                    "values": [
+                                        24,
+                                        34,
+                                        44,
+                                        54,
+                                        64
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "希维尔像挥舞回力标一样挥出她的十字刃，对命中的所有敌人造成60/85/110/135/160 (+80% 法术强度) (+70% 额外攻击力) (+24/34/44/54/64 × 暴击几率) (+32% 法术强度 × 暴击几率) (+28% 额外攻击力 × 暴击几率)。命中非英雄单位时，会使对每个后续目标的伤害减少，减到40%为止。",
+                    "markup": "希维尔像挥舞回力标一样挥出她的十字刃，对命中的所有敌人造成<physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+80% 法术强度) (+70% 额外攻击力) (+24/34/44/54/64 × 暴击几率) (+32% 法术强度 × 暴击几率) (+28% 额外攻击力 × 暴击几率)</number></physicalDamage>。命中非英雄单位时，会使对每个后续目标的伤害减少，减到<number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>为止。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SivirQMissile",
+                    "speed": 1450,
+                    "width": 90,
+                    "castRange": [
+                        1250
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SivirW",
+            "name": "弹射",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 法力",
+            "range": [
+                20
+            ],
+            "summary": "希维尔的下几次普通攻击将获得额外攻击速度并弹射到周围的目标上，在弹射时造成削减过的伤害。",
+            "description": "在接下来的4秒里，希维尔获得20/25/30/35/40%攻击速度并且她的普攻会获得强化，弹射到附近的其它敌人上，每次弹射造成40/42.5/45/47.5/50% 攻击力物理伤害，至多弹射8次。\n如果生成弹射的那次攻击造成了暴击，那么该次普攻的所有弹射都会暴击。",
+            "details": "弹射将优先选择新的目标，如果没有，则折返到它们已经命中过的目标身上。每个目标至多仅会被命中2次弹射。\n弹射对小兵造成65%伤害。\n这个技能会处决低生命值的小兵。",
+            "markup": "在接下来的<number of=\"BuffDuration\">4</number>秒里，希维尔获得<attackSpeed><number of=\"RicochetAttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>攻击速度</attackSpeed>并且她的普攻会获得强化，弹射到附近的其它敌人上，每次弹射造成<physicalDamage><number of=\"BounceDamage\">40/42.5/45/47.5/50% 攻击力</number>物理伤害</physicalDamage>，至多弹射<number of=\"MaxBounces\">8</number>次。<br><br>如果生成弹射的那次攻击造成了暴击，那么该次普攻的所有弹射都会暴击。",
+            "levelUp": [
+                {
+                    "name": "攻击速度",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "总攻击力收益",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "BounceADRatio": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "BounceAttacks": [
+                    3
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "MaxBounces": [
+                    8
+                ],
+                "MinionDamageMod": [
+                    0.65
+                ],
+                "RicochetAttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BounceDamage": {
+                    "text": "40/42.5/45/47.5/50% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/42.5/45/47.5/50% 攻击力",
+                            "values": [
+                                0.4,
+                                0.425,
+                                0.45,
+                                0.475,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FirstTargetDamage": {
+                    "text": "100% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "420/440/460/480/500% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "420/440/460/480/500% 攻击力",
+                            "values": [
+                                4.2,
+                                4.4,
+                                4.6,
+                                4.8,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "SivirE",
+            "name": "法术护盾",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "range": [
+                20
+            ],
+            "summary": "制造一层法术屏障，来格挡一次对着希维尔施放的敌方单体技能。如果希维尔成功格挡了一次技能，那么就会回复生命值并获得爆发性的移动速度加成。",
+            "description": "希维尔制造一层持续1.5秒的法术屏障，来格挡一次即将到来的敌方技能。如果希维尔成功格挡了一次技能，那么就会回复60/65/70/75/80% 攻击力 (+50% 法术强度)生命值并触发【敏锐疾行】。",
+            "details": "这个护盾可以格挡英雄技能和装备技能。",
+            "markup": "希维尔制造一层持续<number of=\"SpellShieldDuration\">1.5</number>秒的法术屏障，来格挡一次即将到来的敌方技能。如果希维尔成功格挡了一次技能，那么就会回复<healing><number of=\"TotalHeal\">60/65/70/75/80% 攻击力 (+50% 法术强度)</number>生命值</healing>并触发【敏锐疾行】。",
+            "levelUp": [
+                {
+                    "name": "总攻击力收益",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "24/22.5/21/19.5/18"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.5
+                ],
+                "HealRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "SpellShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "60/65/70/75/80% 攻击力 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/65/70/75/80% 攻击力",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "60/65/70/75/80% 攻击力 (+120% 法术强度)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "60/65/70/75/80% 攻击力",
+                                    "values": [
+                                        0.6,
+                                        0.65,
+                                        0.7,
+                                        0.75,
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 法术强度",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "希维尔制造一层持续1.5秒的法术屏障，来格挡一次即将到来的敌方技能。如果希维尔成功格挡了一次技能，那么就会回复60/65/70/75/80% 攻击力 (+120% 法术强度)生命值并触发【敏锐疾行】。",
+                    "markup": "希维尔制造一层持续<number of=\"SpellShieldDuration\">1.5</number>秒的法术屏障，来格挡一次即将到来的敌方技能。如果希维尔成功格挡了一次技能，那么就会回复<healing><number of=\"TotalHeal\">60/65/70/75/80% 攻击力 (+120% 法术强度)</number>生命值</healing>并触发【敏锐疾行】。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SivirR",
+            "name": "狩猎",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                1000
+            ],
+            "summary": "希维尔在战斗中引领她的友军，为他们提供持续一段时间的爆发性移动速度加成。此外，希维尔的攻击会缩短她的技能的冷却时间。",
+            "description": "希维尔在战斗中引领附近的友军，为他们提供持续8/10/12秒的20/25/30%移动速度。\n在【狩猎】激活期间，希维尔对英雄进行的攻击会使她的基础技能的冷却时间缩短0.5秒。\n参与击杀近期造成过伤害的敌人会刷新【狩猎】的持续时长。",
+            "markup": "希维尔在战斗中引领附近的友军，为他们提供持续<number of=\"UltDuration\">8/10/12</number>秒的<speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">20/25/30%</number>移动速度</speed>。<br><br>在【狩猎】激活期间，希维尔对英雄进行的攻击会使她的基础技能的冷却时间缩短<number of=\"AttackCooldownRefund\">0.5</number>秒。<br><br>参与击杀近期造成过伤害的敌人会刷新【狩猎】的持续时长。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "最大移动速度",
+                    "text": "20/25/30%"
+                },
+                {
+                    "name": "持续时间",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "AttackCooldownRefund": [
+                    0.5
+                ],
+                "AuraRange": [
+                    1000
+                ],
+                "BuffExtension": [
+                    8,
+                    10,
+                    12
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "HuntAttackSpeed": [
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "MaxMS": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MaxMSDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "MinMS": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "UltDuration": [
+                    8,
+                    10,
+                    12
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "群体效果",
+        "普攻"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0212
+        }
+    ],
+    "attack": {
+        "castTime": 0.192,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SivirBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SivirCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack4"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

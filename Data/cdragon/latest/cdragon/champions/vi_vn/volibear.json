@@ -1,0 +1,1230 @@
+{
+    "id": 106,
+    "alias": "Volibear",
+    "name": "Volibear",
+    "title": "Bão Tố Cuồng Nộ",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/106.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.7,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 104,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 70,
+        "manaRegen": 1.25,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VolibearP",
+            "name": "Bão Tố Cuồng Nộ",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_p.png",
+            "ranks": 1,
+            "summary": "Các đòn tấn công và kỹ năng sẽ tăng Tốc độ Đánh cho Volibear, rồi sau đó cường hóa nó, giúp gây thêm sát thương phép ở mỗi Đòn lên kẻ địch gần kề.",
+            "description": "Volibear nhận 5% (+4% / 100 SMPT) Tốc Độ Đánh trong 6 giây mỗi khi gây sát thương bằng Kỹ Năng hoặc Đòn Đánh, cộng dồn tối đa 5 lần.\nKhi có 5 cộng dồn, vuốt của Volibear phát sáng với những tia sét, khiến đòn đánh gây thêm 11–60 (Cấp độ 1–18) (+45% SMPT) (+20% SMCK cộng thêm) sát thương phép lên mục tiêu và 4 kẻ địch gần nhất.",
+            "markup": "Volibear nhận <attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 SMPT)</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"BuffDuration\">6</number> giây mỗi khi gây sát thương bằng Kỹ Năng hoặc Đòn Đánh, cộng dồn tối đa 5 lần.<br><br>Khi có 5 cộng dồn, vuốt của Volibear phát sáng với những tia sét, khiến đòn đánh gây thêm <magicDamage><number of=\"ChainLightningDamage\">11–60 (Cấp độ 1–18) (+45% SMPT) (+20% SMCK cộng thêm)</number> sát thương phép</magicDamage> lên mục tiêu và 4 kẻ địch gần nhất.",
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BounceCounterMax": [
+                    5
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "PAttackSpeed": [
+                    0.05
+                ],
+                "PDamageRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "AttackSpeedCalc": {
+                    "text": "5% (+4% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 SMPT",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "ChainLightningDamage": {
+                    "text": "11–60 (Cấp độ 1–18) (+45% SMPT) (+20% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                11,
+                                12,
+                                13,
+                                15,
+                                17,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SMPT",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% SMCK cộng thêm",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "ChainLightningDamage": {
+                            "text": "11–60 (Cấp độ 1–18) (+35% SMPT) (+20% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        11,
+                                        12,
+                                        13,
+                                        15,
+                                        17,
+                                        19,
+                                        22,
+                                        25,
+                                        28,
+                                        31,
+                                        34,
+                                        37,
+                                        40,
+                                        44,
+                                        48,
+                                        52,
+                                        56,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% SMPT",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% SMCK cộng thêm",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear nhận 5% (+4% / 100 SMPT) Tốc Độ Đánh trong 6 giây mỗi khi gây sát thương bằng Kỹ Năng hoặc Đòn Đánh, cộng dồn tối đa 5 lần.\nKhi có 5 cộng dồn, vuốt của Volibear phát sáng với những tia sét, khiến đòn đánh gây thêm 11–60 (Cấp độ 1–18) (+35% SMPT) (+20% SMCK cộng thêm) sát thương phép lên mục tiêu và 4 kẻ địch gần nhất.",
+                    "markup": "Volibear nhận <attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 SMPT)</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"BuffDuration\">6</number> giây mỗi khi gây sát thương bằng Kỹ Năng hoặc Đòn Đánh, cộng dồn tối đa 5 lần.<br><br>Khi có 5 cộng dồn, vuốt của Volibear phát sáng với những tia sét, khiến đòn đánh gây thêm <magicDamage><number of=\"ChainLightningDamage\">11–60 (Cấp độ 1–18) (+35% SMPT) (+20% SMCK cộng thêm)</number> sát thương phép</magicDamage> lên mục tiêu và 4 kẻ địch gần nhất."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VolibearQ",
+            "name": "Sấm Động",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Năng Lượng",
+            "range": [
+                300
+            ],
+            "summary": "Volibear tăng tốc khi di chuyển về phía kẻ địch, Làm Choáng và gây sát thương lên mục tiêu đầu tiên Tấn công.",
+            "description": "Volibear nhận 12/15.5/19/22.5/26% Tốc độ Di chuyển, gấp đôi tới 24/31/38/45/52% về phía tướng địch trong 4 giây. Khi kích hoạt, Đòn đánh thường kế tiếp của Volibear sẽ gây 10/20/30/40/50 (+100% SMCK) (+160% SMCK cộng thêm) sát thương vật lý và Làm Choáng mục tiêu trong 1 giây.\nVolibear trở nên cuồng loạn nếu kẻ địch làm Bất động ngài trước khi ngài Làm Choáng một mục tiêu, nó sẽ kết thúc sớm Kỹ năng và hoàn lại thời gian hồi chiêu.",
+            "details": "Volibear được tăng 25 tầm đánh cho đòn đánh này.",
+            "markup": "Volibear nhận <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> Tốc độ Di chuyển</speed>, gấp đôi tới <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed> về phía tướng địch trong <number of=\"Duration\">4</number> giây. Khi kích hoạt, Đòn đánh thường kế tiếp của Volibear sẽ gây <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% SMCK) (+160% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và <status>Làm Choáng</status> mục tiêu trong <number of=\"StunDuration\">1</number> giây.<br><br>Volibear trở nên cuồng loạn nếu kẻ địch làm <status>Bất động</status> ngài trước khi ngài <status>Làm Choáng</status> một mục tiêu, nó sẽ kết thúc sớm Kỹ năng và hoàn lại thời gian hồi chiêu.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Tốc Độ Di Chuyển",
+                    "text": "12/15.5/19/22.5/26%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusADRatio": [
+                    1.6
+                ],
+                "BonusRange": [
+                    25
+                ],
+                "CDReset": [
+                    0
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxSpeed": [
+                    0.24,
+                    0.31,
+                    0.38,
+                    0.45,
+                    0.52
+                ],
+                "MinSpeed": [
+                    0.12,
+                    0.155,
+                    0.19,
+                    0.225,
+                    0.26
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ADRatioTooltip": {
+                    "text": "160% SMCK cộng thêm",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "160% SMCK cộng thêm",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "10/20/30/40/50 (+100% SMCK) (+160% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% SMCK cộng thêm",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSpeedCalc": {
+                    "text": "24/31/38/45/52%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.31,
+                                0.38,
+                                0.45,
+                                0.52
+                            ]
+                        }
+                    ]
+                },
+                "MinSpeedCalc": {
+                    "text": "12/15.5/19/22.5/26%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.155,
+                                0.19,
+                                0.225,
+                                0.26
+                            ]
+                        }
+                    ]
+                },
+                "{10404951}": {
+                    "text": "10/20/30/40/50 (+160% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% SMCK cộng thêm",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioTooltip": {
+                            "text": "100% SMCK cộng thêm",
+                            "parts": [
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% SMCK cộng thêm",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "CalculatedDamage": {
+                            "text": "10/20/30/40/50 (+100% SMCK) (+100% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% SMCK",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% SMCK cộng thêm",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "{10404951}": {
+                            "text": "10/20/30/40/50 (+100% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% SMCK cộng thêm",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear nhận 12/15.5/19/22.5/26% Tốc độ Di chuyển, gấp đôi tới 24/31/38/45/52% về phía tướng địch trong 4 giây. Khi kích hoạt, Đòn đánh thường kế tiếp của Volibear sẽ gây 10/20/30/40/50 (+100% SMCK) (+100% SMCK cộng thêm) sát thương vật lý và Làm Choáng mục tiêu trong 1 giây.\nVolibear trở nên cuồng loạn nếu kẻ địch làm Bất động ngài trước khi ngài Làm Choáng một mục tiêu, nó sẽ kết thúc sớm Kỹ năng và hoàn lại thời gian hồi chiêu.",
+                    "markup": "Volibear nhận <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> Tốc độ Di chuyển</speed>, gấp đôi tới <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed> về phía tướng địch trong <number of=\"Duration\">4</number> giây. Khi kích hoạt, Đòn đánh thường kế tiếp của Volibear sẽ gây <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% SMCK) (+100% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và <status>Làm Choáng</status> mục tiêu trong <number of=\"StunDuration\">1</number> giây.<br><br>Volibear trở nên cuồng loạn nếu kẻ địch làm <status>Bất động</status> ngài trước khi ngài <status>Làm Choáng</status> một mục tiêu, nó sẽ kết thúc sớm Kỹ năng và hoàn lại thời gian hồi chiêu."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VolibearW",
+            "name": "Điên Cuồng Cắn Xé",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 Năng Lượng",
+            "range": [
+                325
+            ],
+            "summary": "Volibear tấn công kẻ địch, áp dụng hiệu ứng đòn đánh và đặt dấu ấn lên chúng. Tái sử dụng kỹ năng lên cùng mục tiêu sẽ giúp Volibear gây thêm sát thương và Hồi lại máu.",
+            "description": "Volibear vồ kẻ địch, gây 5/30/55/80/105 (+110% SMCK) (+6% Máu cộng thêm) sát thương vật lý và đánh dấu chúng trong 8 giây.\nNếu Kỹ năng này được sử dụng lên mục tiêu bị đánh dấu, sát thương của nó sẽ tăng thêm 7.5/45/82.5/120/157.5 (+165% SMCK) (+1.25/7.5/13.75/20/26.25% SMCK cộng thêm) (+9% Máu cộng thêm) (+0.275% SMCK × SMCK cộng thêm) (+0.015% SMCK cộng thêm × Máu cộng thêm) và hồi lại 20/35/50/65/80 cộng 8/11/14/17/20% Máu đã mất cho Volibear.",
+            "details": "Sát thương cường hóa tăng theo (Hệ số sát thương: 150% + 25%)\nKỹ Năng này gây hiệu ứng trên đòn đánh.\nHồi máu chỉ có 50% hiệu lực trên lính.",
+            "markup": "Volibear vồ kẻ địch, gây <physicalDamage><number of=\"TotalDamage\">5/30/55/80/105 (+110% SMCK) (+6% Máu cộng thêm)</number> sát thương vật lý</physicalDamage> và đánh dấu chúng trong <number of=\"MarkDuration\">8</number> giây.<br><br>Nếu Kỹ năng này được sử dụng lên mục tiêu bị đánh dấu, sát thương của nó sẽ tăng thêm <physicalDamage><number of=\"EmpoweredDamage\">7.5/45/82.5/120/157.5 (+165% SMCK) (+1.25/7.5/13.75/20/26.25% SMCK cộng thêm) (+9% Máu cộng thêm) (+0.275% SMCK × SMCK cộng thêm) (+0.015% SMCK cộng thêm × Máu cộng thêm)</number></physicalDamage> và hồi lại <healing><number of=\"BaseHeal\">20/35/50/65/80</number> cộng <number of=\"PercentMissingHealthHealingRatio\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> Máu đã mất</healing> cho Volibear.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "5/30/55/80/105"
+                },
+                {
+                    "name": "Hồi máu Cơ bản",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "% Máu Đã Mất Hồi Lại",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    30,
+                    55,
+                    80,
+                    105
+                ],
+                "BaseHeal": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BonusHealthRatio": [
+                    0.06
+                ],
+                "HealPercent": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinionAndMonsterMod": [
+                    0.5
+                ],
+                "W2BonusADDamageMultiplier": [
+                    0.0025
+                ],
+                "W2DamageMultiplier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "7.5/45/82.5/120/157.5 (+165% SMCK) (+1.25/7.5/13.75/20/26.25% SMCK cộng thêm) (+9% Máu cộng thêm) (+0.275% SMCK × SMCK cộng thêm) (+0.015% SMCK cộng thêm × Máu cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                45,
+                                82.5,
+                                120,
+                                157.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "165% SMCK",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus ad",
+                            "text": "0.275% SMCK × SMCK cộng thêm",
+                            "values": [
+                                0.00275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.25/7.5/13.75/20/26.25% SMCK cộng thêm",
+                            "values": [
+                                0.0125,
+                                0.075,
+                                0.1375,
+                                0.2,
+                                0.2625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus health",
+                            "text": "0.015% SMCK cộng thêm × Máu cộng thêm",
+                            "values": [
+                                0.00015
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "9% Máu cộng thêm",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentMissingHealthHealingRatio": {
+                    "text": "8/11/14/17/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "5/30/55/80/105 (+110% SMCK) (+6% Máu cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                30,
+                                55,
+                                80,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% SMCK",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% Máu cộng thêm",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VolibearE",
+            "name": "Gọi Bão",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Năng Lượng",
+            "range": [
+                1200
+            ],
+            "summary": "Volibear triệu hồi sấm chớp tại khu vực chỉ định, gây sát thương và Làm chậm kẻ địch, đồng thời, tạo một lớp Lá chắn nếu Volibear đứng trong vùng ảnh hưởng.",
+            "description": "Volibear triệu hồi mây giông sấm sét, gây sát thương phép tương đương 80/110/140/170/200 (+70% SMPT) cộng 11/12/13/14/15% Máu tối đa của kẻ địch và Làm Chậm chúng đi 40% trong 2 giây.\nNếu Volibear ở trong vùng sấm sét, ngài nhận một Lá Chắn tương đương 75% SMPT cộng 14% Máu tối đa trong 3 giây.",
+            "details": "Sát thương tối đa lên mục tiêu không phải tướng là 150/265/380/495/610 (+70% SMPT).",
+            "markup": "Volibear triệu hồi mây giông sấm sét, gây <magicDamage>sát thương phép tương đương <number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% SMPT)</number> cộng <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> Máu tối đa</magicDamage> của kẻ địch và <status>Làm Chậm</status> chúng đi <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> trong <number of=\"SlowDuration\">2</number> giây.<br><br>Nếu Volibear ở trong vùng sấm sét, ngài nhận một <shield>Lá Chắn tương đương <number of=\"ShieldAPRatioTooltip\">75% SMPT</number> cộng <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">14%</number> Máu tối đa</shield> trong <number of=\"ShieldDuration\">3</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Sát thương theo phần trăm",
+                    "text": "11/12/13/14/15%"
+                },
+                {
+                    "name": "Sát thương tối đa lên quái",
+                    "text": "150/265/380/495/610"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCapBase": [
+                    150,
+                    265,
+                    380,
+                    495,
+                    610
+                ],
+                "PercentDamage": [
+                    0.11,
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15
+                ],
+                "ShieldAPRatio": [
+                    0.75
+                ],
+                "ShieldAmount": [
+                    0.14
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "APRatioTooltip": {
+                    "text": "70% SMPT",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "80/110/140/170/200 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150/265/380/495/610 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                265,
+                                380,
+                                495,
+                                610
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAPRatioTooltip": {
+                    "text": "75% SMPT",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% SMPT",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "75% SMPT (+14% Máu tối đa)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% SMPT",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "14% Máu tối đa",
+                            "values": [
+                                0.14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "80/110/140/170/200 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShieldAmount": [
+                            0.11
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValue": {
+                            "text": "75% SMPT (+11% Máu tối đa)",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "75% SMPT",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "11% Máu tối đa",
+                                    "values": [
+                                        0.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear triệu hồi mây giông sấm sét, gây sát thương phép tương đương 80/110/140/170/200 (+70% SMPT) cộng 11/12/13/14/15% Máu tối đa của kẻ địch và Làm Chậm chúng đi 40% trong 2 giây.\nNếu Volibear ở trong vùng sấm sét, ngài nhận một Lá Chắn tương đương 75% SMPT cộng 11% Máu tối đa trong 3 giây.",
+                    "markup": "Volibear triệu hồi mây giông sấm sét, gây <magicDamage>sát thương phép tương đương <number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% SMPT)</number> cộng <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> Máu tối đa</magicDamage> của kẻ địch và <status>Làm Chậm</status> chúng đi <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> trong <number of=\"SlowDuration\">2</number> giây.<br><br>Nếu Volibear ở trong vùng sấm sét, ngài nhận một <shield>Lá Chắn tương đương <number of=\"ShieldAPRatioTooltip\">75% SMPT</number> cộng <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">11%</number> Máu tối đa</shield> trong <number of=\"ShieldDuration\">3</number> giây."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VolibearR",
+            "name": "Lôi Thần Giáng Thế",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                135,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                550
+            ],
+            "summary": "Volibear nhảy tới vị trí chỉ định, Làm chậm và gây sát thương lên kẻ địch phía dưới, đồng thời, nhận một lượng Máu cộng thêm. Trụ bảo vệ của phe địch gần khu vực Volibear nhảy tới sẽ tạm thời bị vô hiệu hóa.",
+            "description": "Volibear biến hình và nhảy, nhận 175/350/525 Máu, 50 Tầm Đánh trong 12 giây.\nKhi đáp xuống, Volibear xé toạc mặt đất, Vô hiệu hóa trụ bảo vệ của địch ở gần trong 2/3/4 giây và gây 300/500/700 (+125% SMPT) (+250% SMCK cộng thêm) sát thương vật lý lên chúng. Kẻ địch ở gần cũng sẽ bị làm chậm 50%, giảm dần trong 1 giây. Những kẻ địch ở dưới vị trí Volibear nhảy tới sẽ chịu 300/500/700 (+125% SMPT) (+250% SMCK cộng thêm) sát thương vật lý.",
+            "markup": "Volibear biến hình và nhảy, nhận <healing><number of=\"HealthAmount\">175/350/525</number> Máu</healing>, <number of=\"BonusAttackRange\">50</number> Tầm Đánh trong <number of=\"TransformDuration\">12</number> giây.<br><br>Khi đáp xuống, Volibear xé toạc mặt đất, <status>Vô hiệu hóa</status> trụ bảo vệ của địch ở gần trong <number of=\"TowerDisableDuration\">2/3/4</number> giây và gây <physicalDamage><number of=\"TowerDamageTooltip\">300/500/700 (+125% SMPT) (+250% SMCK cộng thêm)</number> sát thương vật lý lên chúng</physicalDamage>. Kẻ địch ở gần cũng sẽ bị làm chậm <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>, giảm dần trong 1 giây. Những kẻ địch ở dưới vị trí Volibear nhảy tới sẽ chịu <physicalDamage><number of=\"SweetSpotDamageTooltip\">300/500/700 (+125% SMPT) (+250% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Máu Cộng Thêm",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Thời Gian Vô Hiệu Trụ",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "160/135/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.25
+                ],
+                "BonusAttackRange": [
+                    50
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "HealthAmount": [
+                    175,
+                    350,
+                    525
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SweetSpotDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDisableDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "TransformDuration": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ADRatio": {
+                    "text": "250% SMCK cộng thêm",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "250% SMCK cộng thêm",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "APRatioTooltip": {
+                    "text": "125% SMPT",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "125% SMPT",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "SweetSpotDamageTooltip": {
+                    "text": "300/500/700 (+125% SMPT) (+250% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% SMPT",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% SMCK cộng thêm",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamageTooltip": {
+                    "text": "300/500/700 (+125% SMPT) (+250% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% SMPT",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% SMCK cộng thêm",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{4402b0fa}": {
+                    "text": "300/500/700 (+125% SMPT) (+250% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% SMPT",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% SMCK cộng thêm",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{d9a2963e}": {
+                    "text": "175/350/525",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Song Đấu",
+        "Chống Chịu"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02048
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VolibearBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "VolibearCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttackTower",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

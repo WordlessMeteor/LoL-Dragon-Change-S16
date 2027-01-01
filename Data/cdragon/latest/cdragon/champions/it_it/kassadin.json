@@ -1,0 +1,989 @@
+{
+    "id": 38,
+    "alias": "Kassadin",
+    "name": "Kassadin",
+    "title": "il camminatore del Vuoto",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/38.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 150,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 113,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 87,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VoidStone",
+            "name": "Pietra del nulla",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_passive.png",
+            "ranks": 1,
+            "summary": "Kassadin subisce danni magici ridotti e ignora le collisioni.",
+            "description": "Kassadin subisce il 10% di danni magici in meno e diventa spettrale.",
+            "details": "Spettralità permette di attraversare le altre unità.",
+            "markup": "Kassadin subisce il <number of=\"DamageReductionPercent\" times=\"100\" unit=\"%\">10%</number> di danni magici in meno e diventa spettrale.",
+            "values": {
+                "DamageReductionPercent": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NullLance",
+            "name": "Sfera del nulla",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Kassadin spara una sfera di energia del Vuoto a un bersaglio, infliggendogli danni e interrompendo le canalizzazioni. L'energia in eccesso gli si plasma addosso, conferendo uno scudo temporaneo che assorbe i danni magici.",
+            "description": "Kassadin spara una sfera di energia del Vuoto, infliggendogli 65/95/125/155/185 (+80% potere magico) danni magici e interrompendo le canalizzazioni. Inoltre, Kassadin ottiene uno scudo magico da 80/110/140/170/200 (+30% potere magico) per 1,5 secondi.",
+            "markup": "Kassadin spara una sfera di energia del Vuoto, infliggendogli <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+80% potere magico)</number> danni magici</magicDamage> e interrompendo le canalizzazioni. Inoltre, Kassadin ottiene uno <shield>scudo magico da <number of=\"TotalShield\">80/110/140/170/200 (+30% potere magico)</number></shield> per 1,5 secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Quantità scudo",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "ShieldAmount": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/110/140/170/200 (+30% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/130/160/190/220 (+80% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% potere magico",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin spara una sfera di energia del Vuoto, infliggendogli 100/130/160/190/220 (+80% potere magico) danni magici e interrompendo le canalizzazioni. Inoltre, Kassadin ottiene uno scudo magico da 80/110/140/170/200 (+30% potere magico) per 1,5 secondi.",
+                    "markup": "Kassadin spara una sfera di energia del Vuoto, infliggendogli <magicDamage><number of=\"TotalDamage\">100/130/160/190/220 (+80% potere magico)</number> danni magici</magicDamage> e interrompendo le canalizzazioni. Inoltre, Kassadin ottiene uno <shield>scudo magico da <number of=\"TotalShield\">80/110/140/170/200 (+30% potere magico)</number></shield> per 1,5 secondi."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NullLance",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NetherBlade",
+            "name": "Lama degli inferi",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                1
+            ],
+            "costText": "1 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Passiva: gli attacchi base di Kassadin infliggono danni magici bonus. Attiva: il prossimo attacco base di Kassadin infligge molti danni magici bonus e fa recuperare mana.",
+            "description": "Passiva: Gli attacchi di Kassadin infliggono 25 (+10% potere magico) danni magici aggiuntivi.\nAttiva: Kassadin carica la sua lama e il suo prossimo attacco infligge 50/75/100/125/150 (+80% potere magico) danni magici e ripristina 4/4.5/5/5.5/6% del suo mana mancante aumentato al 20/22.5/25/27.5/30% contro i campioni.",
+            "markup": "<spellPassive>Passiva</spellPassive>: Gli attacchi di Kassadin infliggono <magicDamage><number of=\"OnHitDamage\">25 (+10% potere magico)</number> danni magici</magicDamage> aggiuntivi.<br><br><spellActive>Attiva:</spellActive> Kassadin carica la sua lama e il suo prossimo attacco infligge <magicDamage><number of=\"ActiveDamage\">50/75/100/125/150 (+80% potere magico)</number> danni magici</magicDamage> e ripristina <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> del suo mana mancante</scaleMana> aumentato al <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> contro i campioni.",
+            "levelUp": [
+                {
+                    "name": "Danni attivi",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Ripristino mana base",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "Ripristino mana campione",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampionMissingManaRatio": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ],
+                "MissingManaRatio": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "PassiveBaseDamage": [
+                    25
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "25 (+10% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% potere magico",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            75,
+                            100,
+                            125,
+                            150,
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "75/100/125/150/175 (+80% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% potere magico",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: Gli attacchi di Kassadin infliggono 25 (+10% potere magico) danni magici aggiuntivi.\nAttiva: Kassadin carica la sua lama e il suo prossimo attacco infligge 75/100/125/150/175 (+80% potere magico) danni magici e ripristina 4/4.5/5/5.5/6% del suo mana mancante aumentato al 20/22.5/25/27.5/30% contro i campioni.",
+                    "markup": "<spellPassive>Passiva</spellPassive>: Gli attacchi di Kassadin infliggono <magicDamage><number of=\"OnHitDamage\">25 (+10% potere magico)</number> danni magici</magicDamage> aggiuntivi.<br><br><spellActive>Attiva:</spellActive> Kassadin carica la sua lama e il suo prossimo attacco infligge <magicDamage><number of=\"ActiveDamage\">75/100/125/150/175 (+80% potere magico)</number> danni magici</magicDamage> e ripristina <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> del suo mana mancante</scaleMana> aumentato al <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> contro i campioni."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "ForcePulse",
+            "name": "Pulsar della forza",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "summary": "Kassadin attinge all'energia delle abilità lanciate nelle vicinanze. Una volta carico, Kassadin può usare Pulsar della forza per danneggiare e rallentare i nemici in un'area conica davanti a sé.",
+            "description": "Passiva: il tempo di ricarica di Pulsar della forza viene ridotto di 0.75 secondo/i ogni volta che un'abilità viene usata vicino a Kassadin.\nAttiva: Kassadin scatena un impulso di vuoto, infliggendo 70/100/130/160/190 (+70% potere magico) danni magici e rallentando di un 50/55/60/65/70% per 1 secondo/i.",
+            "markup": "<spellPassive>Passiva:</spellPassive> il tempo di ricarica di <spellName>Pulsar della forza</spellName> viene ridotto di <number of=\"ReductionPerSpellCast\">0.75</number> secondo/i ogni volta che un'abilità viene usata vicino a Kassadin.<br><br><spellActive>Attiva:</spellActive> Kassadin scatena un impulso di vuoto, infliggendo <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+70% potere magico)</number> danni magici</magicDamage> e <status>rallentando</status> di un <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> per <number of=\"SlowDuration\">1</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "ReductionPerSpellCast": [
+                    0.75
+                ],
+                "SlowAmount": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% potere magico",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: il tempo di ricarica di Pulsar della forza viene ridotto di 0.75 secondo/i ogni volta che un'abilità viene usata vicino a Kassadin.\nAttiva: Kassadin scatena un impulso di vuoto, infliggendo 80/115/150/185/220 (+75% potere magico) danni magici e rallentando di un 50/55/60/65/70% per 1 secondo/i.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> il tempo di ricarica di <spellName>Pulsar della forza</spellName> viene ridotto di <number of=\"ReductionPerSpellCast\">0.75</number> secondo/i ogni volta che un'abilità viene usata vicino a Kassadin.<br><br><spellActive>Attiva:</spellActive> Kassadin scatena un impulso di vuoto, infliggendo <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% potere magico)</number> danni magici</magicDamage> e <status>rallentando</status> di un <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> per <number of=\"SlowDuration\">1</number> secondo/i."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "ReductionPerSpellCast": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/100/130/160/190 (+65% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% potere magico",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: il tempo di ricarica di Pulsar della forza viene ridotto di 1.5 secondo/i ogni volta che un'abilità viene usata vicino a Kassadin.\nAttiva: Kassadin scatena un impulso di vuoto, infliggendo 70/100/130/160/190 (+65% potere magico) danni magici e rallentando di un 50/55/60/65/70% per 1 secondo/i.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> il tempo di ricarica di <spellName>Pulsar della forza</spellName> viene ridotto di <number of=\"ReductionPerSpellCast\">1.5</number> secondo/i ogni volta che un'abilità viene usata vicino a Kassadin.<br><br><spellActive>Attiva:</spellActive> Kassadin scatena un impulso di vuoto, infliggendo <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% potere magico)</number> danni magici</magicDamage> e <status>rallentando</status> di un <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> per <number of=\"SlowDuration\">1</number> secondo/i."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% potere magico",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: il tempo di ricarica di Pulsar della forza viene ridotto di 0.75 secondo/i ogni volta che un'abilità viene usata vicino a Kassadin.\nAttiva: Kassadin scatena un impulso di vuoto, infliggendo 80/115/150/185/220 (+75% potere magico) danni magici e rallentando di un 50/55/60/65/70% per 1 secondo/i.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> il tempo di ricarica di <spellName>Pulsar della forza</spellName> viene ridotto di <number of=\"ReductionPerSpellCast\">0.75</number> secondo/i ogni volta che un'abilità viene usata vicino a Kassadin.<br><br><spellActive>Attiva:</spellActive> Kassadin scatena un impulso di vuoto, infliggendo <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% potere magico)</number> danni magici</magicDamage> e <status>rallentando</status> di un <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> per <number of=\"SlowDuration\">1</number> secondo/i."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RiftWalk",
+            "name": "Frattura spazio temporale",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                5,
+                3.5,
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Kassadin si teletrasporta in una posizione vicina, infliggendo danni alle unità nemiche nelle vicinanze. Usare più Fratture spazio temporali in un breve periodo di tempo costa più mana, ma permette di infliggere più danni.",
+            "description": "Kassadin si teletrasporta in un punto vicino e infligge 80/95/110 (+50% potere magico) (+2% mana massimo) danni magici.\nOgni successivo utilizzo di questa abilità entro i prossimi 15 secondi raddoppia il costo in mana e infligge 35/45/55 (+7% potere magico) (+1% mana massimo) danni magici aggiuntivi. L'aumento del costo e dei danni può accumularsi fino a 4 volte.",
+            "markup": "Kassadin si teletrasporta in un punto vicino e infligge <magicDamage><number of=\"BaseDamage\">80/95/110 (+50% potere magico) (+2% mana massimo)</number> danni magici</magicDamage>.<br><br>Ogni successivo utilizzo di questa abilità entro i prossimi <number of=\"RStackDuration\">15</number> secondi raddoppia il costo in mana e infligge <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% potere magico) (+1% mana massimo)</number> danni magici</magicDamage> aggiuntivi. L'aumento del costo e dei danni può accumularsi fino a <number of=\"MaxStacks\">4</number> volte.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/95/110"
+                },
+                {
+                    "name": "Danni per carica",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "5/3.5/2"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "APStackRatio": [
+                    0.07
+                ],
+                "BaseCD": [
+                    5,
+                    3.5,
+                    2
+                ],
+                "CastRange": [
+                    500
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "RBaseCost": [
+                    40
+                ],
+                "RBaseDamage": [
+                    80,
+                    95,
+                    110
+                ],
+                "RManaRatio": [
+                    2
+                ],
+                "RStackDuration": [
+                    15
+                ],
+                "RStackManaRatio": [
+                    1
+                ],
+                "RiftWalkBaseDamage": [
+                    70,
+                    90,
+                    110
+                ],
+                "StackDamage": [
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/95/110 (+50% potere magico) (+2% mana massimo)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% mana massimo",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamage": {
+                    "text": "35/45/55 (+7% potere magico) (+1% mana massimo)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% potere magico",
+                            "values": [
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% mana massimo",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            100,
+                            120,
+                            140
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "100/120/140 (+50% potere magico) (+2% mana massimo)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% potere magico",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% mana massimo",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin si teletrasporta in un punto vicino e infligge 100/120/140 (+50% potere magico) (+2% mana massimo) danni magici.\nOgni successivo utilizzo di questa abilità entro i prossimi 15 secondi raddoppia il costo in mana e infligge 35/45/55 (+7% potere magico) (+1% mana massimo) danni magici aggiuntivi. L'aumento del costo e dei danni può accumularsi fino a 4 volte.",
+                    "markup": "Kassadin si teletrasporta in un punto vicino e infligge <magicDamage><number of=\"BaseDamage\">100/120/140 (+50% potere magico) (+2% mana massimo)</number> danni magici</magicDamage>.<br><br>Ogni successivo utilizzo di questa abilità entro i prossimi <number of=\"RStackDuration\">15</number> secondi raddoppia il costo in mana e infligge <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% potere magico) (+1% mana massimo)</number> danni magici</magicDamage> aggiuntivi. L'aumento del costo e dei danni può accumularsi fino a <number of=\"MaxStacks\">4</number> volte."
+                },
+                "URF": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseCD": [
+                            15,
+                            10,
+                            5
+                        ],
+                        "Cooldown": [
+                            4,
+                            3,
+                            2
+                        ],
+                        "MaxStacks": [
+                            2
+                        ],
+                        "RBaseCost": [
+                            50
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/95/110 (+20% potere magico) (+2% mana massimo)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% potere magico",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% mana massimo",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin si teletrasporta in un punto vicino e infligge 80/95/110 (+20% potere magico) (+2% mana massimo) danni magici.\nOgni successivo utilizzo di questa abilità entro i prossimi 15 secondi raddoppia il costo in mana e infligge 35/45/55 (+7% potere magico) (+1% mana massimo) danni magici aggiuntivi. L'aumento del costo e dei danni può accumularsi fino a 2 volte.",
+                    "markup": "Kassadin si teletrasporta in un punto vicino e infligge <magicDamage><number of=\"BaseDamage\">80/95/110 (+20% potere magico) (+2% mana massimo)</number> danni magici</magicDamage>.<br><br>Ogni successivo utilizzo di questa abilità entro i prossimi <number of=\"RStackDuration\">15</number> secondi raddoppia il costo in mana e infligge <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% potere magico) (+1% mana massimo)</number> danni magici</magicDamage> aggiuntivi. L'aumento del costo e dei danni può accumularsi fino a <number of=\"MaxStacks\">2</number> volte."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Ipercarry",
+        "Mobilità"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01532
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

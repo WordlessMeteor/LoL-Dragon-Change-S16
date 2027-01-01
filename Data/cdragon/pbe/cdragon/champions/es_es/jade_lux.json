@@ -1,0 +1,687 @@
+{
+    "id": 60099,
+    "alias": "Jade_Lux",
+    "name": "Lux",
+    "title": "La Dama Luminosa",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60099.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16,
+        "armorPerLevel": 4,
+        "attackDamage": 53.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 424,
+        "healthPerLevel": 79,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.32,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LuxIlluminationPassive",
+            "name": "Iluminación",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxilluminatingfraulein.png",
+            "ranks": 1,
+            "summary": "Las habilidades de daño de Lux cargan de energía al objetivo. Su siguiente ataque desata la energía e inflige daño mágico adicional al objetivo.",
+            "description": "Las habilidades de daño aplican Iluminación a los enemigos durante 6 s. Los ataques básicos de Lux consumen Iluminación para infligir 20–190 (Nivel 1–18) de daño mágico.",
+            "markup": "Las habilidades de daño aplican <keyword>Iluminación</keyword> a los enemigos durante <number of=\"DebuffDuration\">6</number> s. Los ataques básicos de Lux consumen <keyword>Iluminación</keyword> para infligir <magicDamage><number of=\"TotalDamage\">20–190 (Nivel 1–18)</number> de daño mágico</magicDamage>.",
+            "values": {
+                "DebuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20–190 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LuxLightBinding",
+            "name": "Enlace de luz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxcrashingblitz2.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Maná",
+            "range": [
+                1175
+            ],
+            "summary": "Lux lanza una esfera de luz que inmoviliza e inflige daño a un máximo de 2 unidades enemigas.",
+            "description": "Lanza una bola de luz que enraíza al primer enemigo alcanzado durante 2 s e inflige 60/110/160/210/260 (+70% PH) de daño mágico. El segundo enemigo recibe 30/55/80/105/130 (+35% PH) y queda enraizado durante 1 s.",
+            "markup": "Lanza una bola de luz que <status>enraíza</status> al primer enemigo alcanzado durante 2 s e inflige <magicDamage><number of=\"TotalDamageTT\">60/110/160/210/260 (+70% PH)</number> de daño mágico</magicDamage>. El segundo enemigo recibe <magicDamage><number of=\"{0cd0a5b3}\">30/55/80/105/130 (+35% PH)</number></magicDamage> y queda <status>enraizado</status> durante 1 s.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "60/110/160/210/260 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{0cd0a5b3}": {
+                    "text": "30/55/80/105/130 (+35% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuxLightBindingDummy",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "Jade_LuxLightBindingMis",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LuxPrismaticWave",
+            "name": "Barrera prismática",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxprismawrap.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                1150
+            ],
+            "summary": "Lux lanza su varita y concentra la luz alrededor de los objetivos aliados a los que alcanza, protegiéndolos de cualquier daño.",
+            "description": "Lanza la varita de Lux hacia la zona objetivo, que luego vuelve, lo que otorga un escudo a ella y a los campeones aliados a los que toca de 80/105/130/155/180 (+35% PH) de daño durante 3 s.",
+            "markup": "Lanza la varita de Lux hacia la zona objetivo, que luego vuelve, lo que otorga un <shield>escudo</shield> a ella y a los campeones aliados a los que toca de <shield><number of=\"TotalShieldTT\">80/105/130/155/180 (+35% PH)</number> de daño</shield> durante 3 s.",
+            "levelUp": [
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "80/105/130/155/180"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseShieldAmount": [
+                    80,
+                    105,
+                    130,
+                    155,
+                    180
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalShieldTT": {
+                    "text": "80/105/130/155/180 (+35% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuxPrismaticWaveMissile",
+                    "speed": 1400,
+                    "width": 110,
+                    "castRange": [
+                        1175
+                    ]
+                },
+                {
+                    "spell": "Jade_LuxPrismaticWaveReturn",
+                    "speed": 1400,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LuxPrismaticWaveReturnDead",
+                    "speed": 1400,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LuxLightStrikeKugel",
+            "name": "Singularidad brillante",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxlightstrikekugel.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 Maná",
+            "range": [
+                1000
+            ],
+            "summary": "Lanza una anomalía de luz entrelazada a un área, que ralentiza a los enemigos cercanos. Lux puede activarla para dañar a los enemigos situados dentro del área de efecto.",
+            "description": "Lux crea una zona de luz que ralentiza un 20/24/28/32/36% y revela la zona. Después de 5 s, detona e inflige 60/105/150/195/240 (+60% PH) de daño mágico.\nAl reactivarla, explota antes de tiempo.",
+            "markup": "Lux crea una zona de luz que <status>ralentiza</status> un <number of=\"SlowPercent\" unit=\"%\">20/24/28/32/36%</number> y revela la zona. Después de <number of=\"SlowZoneDuration\">5</number> s, detona e inflige <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+60% PH)</number> de daño mágico</magicDamage>.<br><br><recast>Al reactivarla</recast>, explota antes de tiempo.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Ralentización de movimiento",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "AOEradius": [
+                    350
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "Damage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "ECooldown": [
+                    10
+                ],
+                "SlowPercent": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ],
+                "SlowZoneDuration": [
+                    5
+                ],
+                "VisionRadius": [
+                    650
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{ee9714e4}": {
+                    "text": "-0.2/-0.24/-0.28/-0.32/-0.36",
+                    "parts": [
+                        {
+                            "values": [
+                                -0.2,
+                                -0.24,
+                                -0.28,
+                                -0.32,
+                                -0.36
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuxLightStrikeKugel",
+                    "speed": 1300,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LuxR",
+            "name": "Finales Funkeln",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxfinalefunkeln.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                60,
+                40
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                3340
+            ],
+            "summary": "Tras reunir la energía necesaria, Lux lanza un rayo de luz que inflige daño a todos los objetivos de la zona. Además, activa la pasiva de Lux y reinicia la duración de la debilitación de Iluminación.",
+            "description": "Canaliza un deslumbrante rayo de luz que inflige 300/400/500 (+85% PH) de daño mágico a todos los enemigos situados en una línea recta. Finales Funkeln desata la energía de Iluminación y la restaura.",
+            "markup": "Canaliza un deslumbrante rayo de luz que inflige <magicDamage><number of=\"TotalDamage\">300/400/500 (+85% PH)</number> de daño mágico</magicDamage> a todos los enemigos situados en una línea recta. <spellName>Finales Funkeln</spellName> desata la energía de <spellName>Iluminación</spellName> y la restaura.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "80/60/40"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "Damage": [
+                    300,
+                    400,
+                    500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "300/400/500 (+85% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% PH",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3340
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Daño explosivo",
+        "Gran alcance"
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LuxBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LuxCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LuxBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

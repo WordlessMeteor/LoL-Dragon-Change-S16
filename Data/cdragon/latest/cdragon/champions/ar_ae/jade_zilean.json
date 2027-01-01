@@ -1,0 +1,484 @@
+{
+    "id": 60026,
+    "alias": "Jade_Zilean",
+    "name": "زيليان",
+    "title": "حافظ الزمن",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60026.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 14.55,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.6,
+        "attackDamagePerLevel": 3,
+        "attackRange": 600,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 451,
+        "healthPerLevel": 71,
+        "healthRegen": 1.02,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "mana": 320,
+        "manaPerLevel": 60,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 185,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ZileanPassive",
+            "name": "التعلم المعزز",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_slow.png",
+            "ranks": 1,
+            "summary": "يكسب زيليان وحلفاؤه خبرة إضافية.",
+            "description": "يتلقى زيليان وحلفاؤه 8% خبرة إضافية.\nإجمالي الخبرة الإضافية الممنوحة لفريقك: @f1@.",
+            "markup": "يتلقى زيليان وحلفاؤه <number of=\"BonusExperiencePercent\" unit=\"%\">8%</number> خبرة إضافية.<br><br>إجمالي الخبرة الإضافية الممنوحة لفريقك: <scaleArmor>@f1@</scaleArmor>.",
+            "values": {
+                "BonusExperiencePercent": [
+                    8
+                ]
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ZileanQ",
+            "name": "القنبلة الزمنية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_chronoblast.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 المانا",
+            "range": [
+                650
+            ],
+            "summary": "يضع زيليان قنبلة زمنية على هدفه، فتلحق الضرر بالأعداء القريبين حين انتهاء مدتها.",
+            "description": "يضع زيليان قنبلة موقوتة على هدف. بعد 4ث، تنفجر هذه القنبلة، فتلحق 90/145/200/260/320 (+90% قوة القدرة) ضرر سحر بجميع الأعداء المحيطين.\nيؤدي وضع قنبلة زمنية ثانية على هدف إلى تفجير الأولى فورًا.",
+            "markup": "يضع زيليان قنبلة موقوتة على هدف. بعد <number of=\"CountdownTimer\">4</number>ث، تنفجر هذه القنبلة، فتلحق <magicDamage><number of=\"TotalDamage\">90/145/200/260/320 (+90% قوة القدرة)</number> ضرر سحر</magicDamage> بجميع الأعداء المحيطين.<br><br>يؤدي وضع <spellName>قنبلة زمنية</spellName> ثانية على هدف إلى تفجير الأولى فورًا.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "90/145/200/260/320"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    260,
+                    320
+                ],
+                "CountdownTimer": [
+                    4
+                ],
+                "ExplosionRadius": [
+                    350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/145/200/260/320 (+90% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% قوة القدرة",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ZileanW",
+            "name": "العودة بالزمن",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_recall.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                15,
+                12,
+                9,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                600
+            ],
+            "summary": "يقلص زيليان جميع فترات تبريد قدراته الأخرى.",
+            "description": "يقلص زيليان جميع فترات تبريد قدراته الأخرى بمقدار 10ث.",
+            "markup": "يقلص زيليان جميع فترات تبريد قدراته الأخرى بمقدار <number of=\"CooldownRefund\">10</number>ث.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "18/15/12/9/6"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    10
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ZileanE",
+            "name": "التشوه الزمني",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_haste.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 المانا",
+            "range": [
+                650
+            ],
+            "summary": "يزيد زيليان سرعة حركة بطل حليف أو يبطئ حركة بطل معادٍ.",
+            "description": "يزيد زيليان سرعة حركة بطل حليف أو يبطئ بطلًا معاديًا بنسبة 55% لمدة 2.5/3.25/4/4.75/5.5ث.",
+            "markup": "يزيد زيليان <speed>سرعة حركة</speed> بطل حليف أو <status>يبطئ</status> بطلًا معاديًا بنسبة <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">55%</number> لمدة <number of=\"Duration\">2.5/3.25/4/4.75/5.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "المدة",
+                    "text": "2.5/3.25/4/4.75/5.5"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5,
+                    3.25,
+                    4,
+                    4.75,
+                    5.5
+                ],
+                "MoveSpeedMod": [
+                    0.55
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ZileanR",
+            "name": "النقلة الزمنية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_timetwister.png",
+            "ranks": 3,
+            "cooldown": [
+                180
+            ],
+            "cost": [
+                125,
+                150,
+                175
+            ],
+            "costText": "125/150/175 المانا",
+            "range": [
+                900
+            ],
+            "summary": "يضع زيليان رون زمن وقائيًا حوله أو حول بطل حليف. إن تعرض الهدف إلى ضرر قاتل، يعود به الزمن ويتم علاجه بدل ذلك.",
+            "description": "يضع زيليان رون زمن وقائيًا حوله أو حول بطل حليف لمدة 7ث. إن تعرض الهدف إلى ضرر قاتل، يعود به الزمن بدل ذلك، فيستعيد 600/850/1100 (+200% قوة القدرة) صحة.",
+            "markup": "يضع زيليان رون زمن وقائيًا حوله أو حول بطل حليف لمدة <number of=\"RDuration\">7</number>ث. إن تعرض الهدف إلى ضرر قاتل، يعود به الزمن بدل ذلك، فيستعيد <healing><number of=\"RTotalHeal\">600/850/1100 (+200% قوة القدرة)</number> صحة</healing>.",
+            "levelUp": [
+                {
+                    "name": "علاج",
+                    "text": "600/850/1100"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "125/150/175"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "RBaseHeal": [
+                    600,
+                    850,
+                    1100
+                ],
+                "RDuration": [
+                    7
+                ],
+                "ReviveStateDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RTotalHeal": {
+                    "text": "600/850/1100 (+200% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                600,
+                                850,
+                                1100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% قوة القدرة",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "إعاقة تحكم",
+        "حماية الحليف"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.288,
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ZileanBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ZileanCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ZileanBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

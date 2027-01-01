@@ -1,0 +1,1267 @@
+{
+    "id": 203,
+    "alias": "Kindred",
+    "name": "كيندريد",
+    "title": "الصيادان الخالدان",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/203.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 4.7,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KindredPassiveManager",
+            "name": "علامة كيندريد",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_passive.png",
+            "ranks": 1,
+            "summary": "يستطيع كيندريد وسم الأهداف لصيدها. ويؤدي إنجاز عملية صيد بنجاح إلى تعزيز قدرات كيندريد الأساسية بشكل دائم. وكل 4 عمليات صيد منجزة تزيد أيضًا مدى هجوم كيندريد الأساسي.",
+            "description": "بإمكان كيندريد تحديد بطل لمطاردته عبر النقر على صورته في أعلى مخزونه. كما يحدد بعض وحوش الأدغال لمطاردتها تلقائيًا عبر أيقونة تظهر على الخريطة المصغرة.\nيمنح تحقيق إطاحة بهدف خاضع للمطاردة كيندريد وسمًا مما يعزز قوته. بعد الحصول على 4 من الوسوم، يكسب كيندريد 75 مدى هجوم. يمنح كل 3 من الوسوم بعد الوسم الرابع إضافة 25 مدى هجوم.\nتعزز الوسوم قدرات كيندريد الأساسية:\n• رقصة السهام تمنح 5% لكل تكدس سرعة هجوم إضافية\n• جنون وولف تلحق 1% لكل تكدس ضرر صحة حالية إضافيًا.\n• الرهبة المتزايدة تلحق 0.5% لكل تكدس ضرر صحة ناقصة إضافيًا.",
+            "details": "يكسب حاليًا @f1@ مدى هجوم.\nتتغير وحوش الأدغال الخاضعة للمطاردة مع كسب كيندريد الوسوم وتتحرك تدريجيًا إلى أدغال العدو، حتى تطارد في نهاية المطاف الوحوش الخارقة.",
+            "markup": "بإمكان كيندريد تحديد بطل لمطاردته عبر النقر على صورته في أعلى مخزونه. كما يحدد بعض وحوش الأدغال لمطاردتها تلقائيًا عبر أيقونة تظهر على الخريطة المصغرة.<br><br>يمنح تحقيق إطاحة بهدف خاضع للمطاردة كيندريد <keywordMajor>وسمًا</keywordMajor> مما يعزز قوته. بعد الحصول على <number of=\"InitialMarkThreshold\">4</number> من <keywordMajor>الوسوم</keywordMajor>، يكسب كيندريد <number of=\"{d34fc902}\">75</number> مدى هجوم. يمنح كل <number of=\"AdditionalMarkThreshold\">3</number> من <keywordMajor>الوسوم</keywordMajor> بعد الوسم الرابع إضافة <number of=\"RangeIncrease\">25</number> مدى هجوم.<br><br>تعزز <keywordMajor>الوسوم</keywordMajor> قدرات كيندريد الأساسية:<li><spellName>رقصة السهام</spellName> تمنح <attackSpeed><number of=\"QMarkBonus\" times=\"100\" unit=\"%\">5% لكل تكدس</number> سرعة هجوم</attackSpeed> إضافية<li><spellName>جنون وولف</spellName> تلحق <magicDamage><number of=\"WMarkBonus\" times=\"100\" unit=\"%\">1% لكل تكدس</number> ضرر صحة حالية</magicDamage> إضافيًا.<li><spellName>الرهبة المتزايدة</spellName> تلحق <physicalDamage><number of=\"EMarkBonus\" times=\"100\" unit=\"%\">0.5% لكل تكدس</number> ضرر صحة ناقصة</physicalDamage> إضافيًا.",
+            "values": {
+                "ASPerMark": [
+                    0.05
+                ],
+                "AdditionalMarkThreshold": [
+                    3
+                ],
+                "BaseHealAmount": [
+                    45
+                ],
+                "EDamagePerMark": [
+                    0.5
+                ],
+                "FirstTierMultiplier": [
+                    3
+                ],
+                "HealAmountPerLevel": [
+                    2
+                ],
+                "InitialMarkThreshold": [
+                    4
+                ],
+                "RangeIncrease": [
+                    25
+                ]
+            },
+            "formulas": {
+                "EMarkBonus": {
+                    "text": "0.5% لكل تكدس",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.5% لكل تكدس",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "QMarkBonus": {
+                    "text": "5% لكل تكدس",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "5% لكل تكدس",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "WMarkBonus": {
+                    "text": "1% لكل تكدس",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1% لكل تكدس",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{d34fc902}": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KindredMonsterBountyLockout",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KindredQ",
+            "name": "رقصة السهام",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 المانا",
+            "range": [
+                340
+            ],
+            "summary": "يتشقلب كيندريد ويطلق ثلاثة أسهم كحدٍ أقصى على الأهداف القريبة.",
+            "description": "يقفز كيندريد لإطلاق سهمٍ على ما يصل إلى 3 أعداء، مما يلحق 40/65/90/115/140 (+75% ضرر الهجوم الإضافي) ضرر مادي إضافة إلى كسب 35% (+5% لكل تكدس) سرعة هجوم لمدة 4ث.\nعند الوجود داخل جنون وولف، يتم تقليص فترة تبريد هذه القدرة إلى 4/3.5/3/2.5/2ث.",
+            "details": "تتناسب سرعة الهجوم مع العلامات المُتلقاة.",
+            "markup": "يقفز كيندريد لإطلاق سهمٍ على ما يصل إلى 3 أعداء، مما يلحق <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> إضافة إلى كسب <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% لكل تكدس)</number> سرعة هجوم</attackSpeed> لمدة <number of=\"BaseASDuration\">4</number>ث.<br><br>عند الوجود داخل <spellName>جنون وولف</spellName>، يتم تقليص فترة تبريد هذه القدرة إلى <number of=\"CDNewValue\">4/3.5/3/2.5/2</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "فترة التبريد في جنون وولف",
+                    "text": "4/3.5/3/2.5/2"
+                }
+            ],
+            "values": {
+                "BaseASDuration": [
+                    4
+                ],
+                "BaseBonusAS": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "CDNewValue": [
+                    4,
+                    3.5,
+                    3,
+                    2.5,
+                    2
+                ],
+                "DashSpeed": [
+                    500
+                ],
+                "DashSpeedScaling": [
+                    12
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+75% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalQAttackSpeed": {
+                    "text": "35% (+5% لكل تكدس)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "5% لكل تكدس",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CDNewValue": [
+                            1.5,
+                            1.25,
+                            1,
+                            0.75,
+                            0.5
+                        ]
+                    },
+                    "description": "يقفز كيندريد لإطلاق سهمٍ على ما يصل إلى 3 أعداء، مما يلحق 40/65/90/115/140 (+75% ضرر الهجوم الإضافي) ضرر مادي إضافة إلى كسب 35% (+5% لكل تكدس) سرعة هجوم لمدة 4ث.\nعند الوجود داخل جنون وولف، يتم تقليص فترة تبريد هذه القدرة إلى 1.5/1.25/1/0.75/0.5ث.",
+                    "markup": "يقفز كيندريد لإطلاق سهمٍ على ما يصل إلى 3 أعداء، مما يلحق <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> إضافة إلى كسب <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% لكل تكدس)</number> سرعة هجوم</attackSpeed> لمدة <number of=\"BaseASDuration\">4</number>ث.<br><br>عند الوجود داخل <spellName>جنون وولف</spellName>، يتم تقليص فترة تبريد هذه القدرة إلى <number of=\"CDNewValue\">1.5/1.25/1/0.75/0.5</number>ث."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredQMissile",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQMissileMinor",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                340
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KindredW",
+            "name": "جنون وولف",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                560
+            ],
+            "summary": "يثور غضب وولف ويهاجم الأعداء المحيطين به. تكسب لامب بشكل كامن تكدسات عبر الحركة والهجوم. عند اكتمال الشحن، يستعيد هجوم لامب التالي الصحة.",
+            "description": "التأثير الكامن: يكسب كيندريد تكدسات أثناء تحركه وهجومه. عند بلوغ 100 تكدس، يستعيد هجوم كيندريد التالي ما يصل إلى 47–81 (المستوى 1–18) صحة بناء على صحته الناقصة.\nالتأثير النشط: يستحوذ كيندريد على منطقة ما، ويأمر وولف بعضّ آخر عدو هاجمه لامب. تُلحق عضة وولف 25/30/35/40/45 (+20% قوة القدرة) (+20% ضرر الهجوم الإضافي) إضافة إلى 1.5% (+1% لكل تكدس) ضرر سحر الصحة الحالية.",
+            "details": "تصبح ضربات وولف أسرع بناءً على سرعة هجوم كيندريد. أمام وحوش الأدغال، يلحق وولف ضررًا أكبر بنسبة 65% كما يبطئها بنسبة 50% لمدة 2ث.",
+            "markup": "<spellPassive>التأثير الكامن:</spellPassive> يكسب كيندريد تكدسات أثناء تحركه وهجومه. عند بلوغ 100 تكدس، يستعيد هجوم كيندريد التالي ما يصل إلى <healing><number of=\"AttackHeal\">47–81 (المستوى 1–18)</number> صحة</healing> بناء على صحته الناقصة.<br><br><spellActive>التأثير النشط:</spellActive> يستحوذ كيندريد على منطقة ما، ويأمر وولف بعضّ آخر عدو هاجمه لامب. تُلحق عضة وولف <magicDamage><number of=\"BaseWolfDamage\">25/30/35/40/45 (+20% قوة القدرة) (+20% ضرر الهجوم الإضافي)</number></magicDamage> إضافة إلى <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1.5% (+1% لكل تكدس)</number> ضرر سحر الصحة الحالية</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseCurrentHealthDamage": [
+                    1.5
+                ],
+                "CloneADRatio": [
+                    0.2
+                ],
+                "CloneBasePercentDamage": [
+                    0.015
+                ],
+                "CloneDamageFlat": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "ClonePercentDamagePerBounty": [
+                    0.01
+                ],
+                "LambToWolfAttackSpeedConversionPercent": [
+                    0.25
+                ],
+                "MonsterBonusDmg": [
+                    0.65
+                ],
+                "MonsterSlowAmount": [
+                    0.5
+                ],
+                "RingRange": [
+                    800
+                ],
+                "ZoneDuration": [
+                    8.5
+                ]
+            },
+            "formulas": {
+                "AttackHeal": {
+                    "text": "47–81 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                47,
+                                49,
+                                51,
+                                53,
+                                55,
+                                57,
+                                59,
+                                61,
+                                63,
+                                65,
+                                67,
+                                69,
+                                71,
+                                73,
+                                75,
+                                77,
+                                79,
+                                81
+                            ]
+                        }
+                    ]
+                },
+                "BaseWolfDamage": {
+                    "text": "25/30/35/40/45 (+20% قوة القدرة) (+20% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentWolfDamage": {
+                    "text": "1.5% (+1% لكل تكدس)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.015
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1% لكل تكدس",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{fe248f68}": {
+                    "text": "150% / 100 صحة الهدف الحالية (+100% / 100 صحة الهدف الحالية لكل تكدس)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks*target's current health",
+                            "text": "100% / 100 صحة الهدف الحالية لكل تكدس",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "150% / 100 صحة الهدف الحالية",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CloneADRatio": [
+                            0.1
+                        ],
+                        "CloneBasePercentDamage": [
+                            0.01
+                        ],
+                        "CloneDamageFlat": [
+                            10,
+                            15,
+                            20,
+                            25,
+                            30
+                        ],
+                        "ClonePercentDamagePerBounty": [
+                            0.005
+                        ]
+                    },
+                    "formulas": {
+                        "BaseWolfDamage": {
+                            "text": "10/15/20/25/30 (+20% قوة القدرة) (+10% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% قوة القدرة",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentWolfDamage": {
+                            "text": "1% (+0.5% لكل تكدس)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% لكل تكدس",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "{fe248f68}": {
+                            "text": "100% / 100 صحة الهدف الحالية (+50% / 100 صحة الهدف الحالية لكل تكدس)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "stacks*target's current health",
+                                    "text": "50% / 100 صحة الهدف الحالية لكل تكدس",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "target's current health",
+                                    "text": "100% / 100 صحة الهدف الحالية",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "التأثير الكامن: يكسب كيندريد تكدسات أثناء تحركه وهجومه. عند بلوغ 100 تكدس، يستعيد هجوم كيندريد التالي ما يصل إلى 47–81 (المستوى 1–18) صحة بناء على صحته الناقصة.\nالتأثير النشط: يستحوذ كيندريد على منطقة ما، ويأمر وولف بعضّ آخر عدو هاجمه لامب. تُلحق عضة وولف 10/15/20/25/30 (+20% قوة القدرة) (+10% ضرر الهجوم الإضافي) إضافة إلى 1% (+0.5% لكل تكدس) ضرر سحر الصحة الحالية.",
+                    "markup": "<spellPassive>التأثير الكامن:</spellPassive> يكسب كيندريد تكدسات أثناء تحركه وهجومه. عند بلوغ 100 تكدس، يستعيد هجوم كيندريد التالي ما يصل إلى <healing><number of=\"AttackHeal\">47–81 (المستوى 1–18)</number> صحة</healing> بناء على صحته الناقصة.<br><br><spellActive>التأثير النشط:</spellActive> يستحوذ كيندريد على منطقة ما، ويأمر وولف بعضّ آخر عدو هاجمه لامب. تُلحق عضة وولف <magicDamage><number of=\"BaseWolfDamage\">10/15/20/25/30 (+20% قوة القدرة) (+10% ضرر الهجوم الإضافي)</number></magicDamage> إضافة إلى <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1% (+0.5% لكل تكدس)</number> ضرر سحر الصحة الحالية</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredWPassiveHealMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                560
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KindredEWrapper",
+            "name": "الرهبة المتزايدة",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                500
+            ],
+            "summary": "تطلق لامب طلقة دقيقة التصويب فتبطئ الهدف. إذا شنت لامب هجومين آخرين على الهدف فسوف يؤدي ذلك إلى تحول هجومها الثالث إلى توجيه وولف لينقض على الهدف ويمزقه بوحشية محققًا بذلك ضررًا هائلًا.",
+            "description": "يُضعف ثنائي كيندريد عدوًا ويسبب له الإبطاء بنسبة 30% (+5% / 100 قوة القدرة) لمدة 1.5ث.\nيؤدي هجوم كيندريد الثالث ضد الهدف خلال مدة 4ث بين كل هجمة وأخرى إلى توجيه وولف للانقضاض على العدو، ليلحق 80/110/140/170/200 (+100% ضرر الهجوم الإضافي) (+40/55/70/85/100 × فرصة الضربة الحرجة) (+50% ضرر الهجوم الإضافي × فرصة الضربة الحرجة) إضافي بالإضافة غلى 5% (+2.5% × فرصة الضربة الحرجة) (+0.5% لكل تكدس) (+0.25% × فرصة الضربة الحرجة لكل تكدس) من الصحة الناقصة على شكل ضرر مادي.",
+            "details": "يزداد الضرر مع فرصة الضربة الحرجة وضرر الضربة الحرجة بنسبة فعالية تبلغ 50%.\nيبلغ الحد الأقصى لضرر الصحة الناقصة 200 ضد وحوش الأدغال.",
+            "markup": "يُضعف ثنائي كيندريد عدوًا ويسبب له <status>الإبطاء</status> بنسبة <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 قوة القدرة)</number> لمدة <number of=\"SlowDuration\">1.5</number>ث.<br><br>يؤدي هجوم كيندريد الثالث ضد الهدف خلال مدة <number of=\"TotalDuration\">4</number>ث بين كل هجمة وأخرى إلى توجيه وولف للانقضاض على العدو، ليلحق <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% ضرر الهجوم الإضافي) (+40/55/70/85/100 × فرصة الضربة الحرجة) (+50% ضرر الهجوم الإضافي × فرصة الضربة الحرجة)</number></physicalDamage> إضافي بالإضافة غلى <physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">5% (+2.5% × فرصة الضربة الحرجة) (+0.5% لكل تكدس) (+0.25% × فرصة الضربة الحرجة لكل تكدس)</number> من الصحة الناقصة على شكل ضرر مادي</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "14/12.5/11/9.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BasePercentDamage": [
+                    0.05
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "CritMod": [
+                    0.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "SlowAPRatio": [
+                    0.05
+                ],
+                "SlowAmount": [
+                    30
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "StacksToProc": [
+                    4
+                ],
+                "TotalDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "80/110/140/170/200 (+100% ضرر الهجوم الإضافي) (+40/55/70/85/100 × فرصة الضربة الحرجة) (+50% ضرر الهجوم الإضافي × فرصة الضربة الحرجة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-50% ضرر الهجوم الإضافي × فرصة الضربة الحرجة",
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "100% ضرر الهجوم الإضافي × فرصة الضربة الحرجة",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-40/-55/-70/-85/-100 × فرصة الضربة الحرجة",
+                            "values": [
+                                -40,
+                                -55,
+                                -70,
+                                -85,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "80/110/140/170/200 × فرصة الضربة الحرجة",
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "CritDamage": {
+                    "text": "7.5% (+5% × ضرر الضربة الحرجة الإضافي) (+3.75% × فرصة الضربة الحرجة) (+0.75% لكل تكدس) (+2.5% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة) (+0.5% × ضرر الضربة الحرجة الإضافي لكل تكدس) (+0.375% × فرصة الضربة الحرجة لكل تكدس) (+0.25% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة لكل تكدس)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "5% × ضرر الضربة الحرجة الإضافي",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "-2.5% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage",
+                            "text": "5% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage*stacks",
+                            "text": "0.5% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة لكل تكدس",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*stacks",
+                            "text": "-0.25% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة لكل تكدس",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*stacks",
+                            "text": "0.5% × ضرر الضربة الحرجة الإضافي لكل تكدس",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-3.75% × فرصة الضربة الحرجة",
+                            "values": [
+                                -0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "7.5% × فرصة الضربة الحرجة",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.75% × فرصة الضربة الحرجة لكل تكدس",
+                            "values": [
+                                0.00375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.375% × فرصة الضربة الحرجة لكل تكدس",
+                            "values": [
+                                -0.00375
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.75% لكل تكدس",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PercentBiteDamage": {
+                    "text": "5% (+2.5% × فرصة الضربة الحرجة) (+0.5% لكل تكدس) (+0.25% × فرصة الضربة الحرجة لكل تكدس)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-2.5% × فرصة الضربة الحرجة",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "5% × فرصة الضربة الحرجة",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.5% × فرصة الضربة الحرجة لكل تكدس",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.25% × فرصة الضربة الحرجة لكل تكدس",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5% لكل تكدس",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "30 (+5% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% قوة القدرة",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentDamage": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "CritDamage": {
+                            "text": "3% (+2% × ضرر الضربة الحرجة الإضافي) (+1.5% × فرصة الضربة الحرجة) (+0.75% لكل تكدس) (+1% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة) (+0.5% × ضرر الضربة الحرجة الإضافي لكل تكدس) (+0.375% × فرصة الضربة الحرجة لكل تكدس) (+0.25% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة لكل تكدس)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "2% × ضرر الضربة الحرجة الإضافي",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance",
+                                    "text": "-1% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage",
+                                    "text": "2% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage*stacks",
+                                    "text": "0.5% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة لكل تكدس",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*stacks",
+                                    "text": "-0.25% × ضرر الضربة الحرجة الإضافي × فرصة الضربة الحرجة لكل تكدس",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*stacks",
+                                    "text": "0.5% × ضرر الضربة الحرجة الإضافي لكل تكدس",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1.5% × فرصة الضربة الحرجة",
+                                    "values": [
+                                        -0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "3% × فرصة الضربة الحرجة",
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.75% × فرصة الضربة الحرجة لكل تكدس",
+                                    "values": [
+                                        0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.375% × فرصة الضربة الحرجة لكل تكدس",
+                                    "values": [
+                                        -0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.75% لكل تكدس",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentBiteDamage": {
+                            "text": "2% (+1% × فرصة الضربة الحرجة) (+0.5% لكل تكدس) (+0.25% × فرصة الضربة الحرجة لكل تكدس)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1% × فرصة الضربة الحرجة",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "2% × فرصة الضربة الحرجة",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.5% × فرصة الضربة الحرجة لكل تكدس",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.25% × فرصة الضربة الحرجة لكل تكدس",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% لكل تكدس",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يُضعف ثنائي كيندريد عدوًا ويسبب له الإبطاء بنسبة 30% (+5% / 100 قوة القدرة) لمدة 1.5ث.\nيؤدي هجوم كيندريد الثالث ضد الهدف خلال مدة 4ث بين كل هجمة وأخرى إلى توجيه وولف للانقضاض على العدو، ليلحق 80/110/140/170/200 (+100% ضرر الهجوم الإضافي) (+40/55/70/85/100 × فرصة الضربة الحرجة) (+50% ضرر الهجوم الإضافي × فرصة الضربة الحرجة) إضافي بالإضافة غلى 2% (+1% × فرصة الضربة الحرجة) (+0.5% لكل تكدس) (+0.25% × فرصة الضربة الحرجة لكل تكدس) من الصحة الناقصة على شكل ضرر مادي.",
+                    "markup": "يُضعف ثنائي كيندريد عدوًا ويسبب له <status>الإبطاء</status> بنسبة <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 قوة القدرة)</number> لمدة <number of=\"SlowDuration\">1.5</number>ث.<br><br>يؤدي هجوم كيندريد الثالث ضد الهدف خلال مدة <number of=\"TotalDuration\">4</number>ث بين كل هجمة وأخرى إلى توجيه وولف للانقضاض على العدو، ليلحق <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% ضرر الهجوم الإضافي) (+40/55/70/85/100 × فرصة الضربة الحرجة) (+50% ضرر الهجوم الإضافي × فرصة الضربة الحرجة)</number></physicalDamage> إضافي بالإضافة غلى <physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">2% (+1% × فرصة الضربة الحرجة) (+0.5% لكل تكدس) (+0.25% × فرصة الضربة الحرجة لكل تكدس)</number> من الصحة الناقصة على شكل ضرر مادي</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredE",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredESpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredEWolfMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KindredR",
+            "name": "استراحة لامب",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                500
+            ],
+            "summary": "تمنح لامب كل الكائنات الحية ضمن منطقة معينة تأجيلًا للموت. لا يموت أيها حتى انتهاء التأثير. وفي النهاية، يتم علاج الوحدات.",
+            "description": "يبارك كيندريد الأرض لمدة 4ث، مما يسمح لأي وحدة أو حليف أو عدو أو محايد بتجنب الموت أثناء الوجود داخل المنطقة. عند بلوغ الوحدات 10% صحة، لا يعود ممكنًا خضوع الوحدات للضرر أو العلاج أثناء وجودها داخل المنطقة.\nعندما ينتهي تأثير البركة، تعالج جميع الوحدات في الداخل لاستعادة 225/300/375 صحة.",
+            "markup": "يبارك كيندريد الأرض لمدة <number of=\"BuffDuration\">4</number>ث، مما يسمح لأي وحدة أو حليف أو عدو أو محايد بتجنب الموت أثناء الوجود داخل المنطقة. عند بلوغ الوحدات 10% صحة، لا يعود ممكنًا خضوع الوحدات للضرر أو العلاج أثناء وجودها داخل المنطقة.<br><br>عندما ينتهي تأثير البركة، تعالج جميع الوحدات في الداخل لاستعادة <healing><number of=\"HealFlat\">225/300/375</number> صحة</healing>.",
+            "levelUp": [
+                {
+                    "name": "العلاج",
+                    "text": "225/300/375"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    530
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "HealFlat": [
+                    225,
+                    300,
+                    375
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredRSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "هجوم تلقائي",
+        "حركة رشيقة"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01277
+        }
+    ],
+    "attack": {
+        "castTime": 0.28070176,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KindredBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KindredCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

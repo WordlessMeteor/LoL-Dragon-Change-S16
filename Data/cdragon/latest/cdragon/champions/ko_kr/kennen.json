@@ -1,0 +1,941 @@
+{
+    "id": 85,
+    "alias": "Kennen",
+    "name": "케넨",
+    "title": "폭풍의 심장",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/85.png",
+    "resource": "기력",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 29,
+        "armorPerLevel": 4.95,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 580,
+        "healthPerLevel": 98,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KennenPassive",
+            "name": "폭풍의 표식",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_passive.png",
+            "ranks": 1,
+            "summary": "케넨의 스킬에 3번 적중당한 적은 기절합니다.",
+            "description": "케넨의 스킬이 적중하면 6초 동안 중첩이 1회 쌓입니다. 중첩이 3회 쌓이면 해당 적은 1.25초 동안 기절하며 케넨이 25의 기력을 얻습니다.",
+            "details": "이 스킬에 맞은 적이 6초 안에 한 번 이상 기절하면 0.5초 동안 기절합니다.",
+            "markup": "케넨의 스킬이 적중하면 <number of=\"MarkDuration\">6</number>초 동안 중첩이 1회 쌓입니다. 중첩이 3회 쌓이면 해당 적은 <number of=\"StunDuration\">1.25</number>초 동안 <status>기절</status>하며 케넨이 <keywordMajor><number of=\"EnergyRestore\">25</number>의 기력</keywordMajor>을 얻습니다.",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KennenShurikenHurlMissile1",
+            "name": "천둥의 표창",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.25,
+                5.5,
+                4.75,
+                4
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 기력",
+            "range": [
+                950
+            ],
+            "summary": "케넨이 빠르게 날아가는 수리검을 날려 맞은 대상에게 피해를 입히고 폭풍의 표식을 남깁니다.",
+            "description": "케넨이 표창을 던져 처음 적중한 적에게 75/125/175/225/275 (+75% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "케넨이 표창을 던져 처음 적중한 적에게 <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "7/6.25/5.5/4.75/4"
+                },
+                {
+                    "name": "소모값 기력",
+                    "text": "60/55/50/45/40"
+                },
+                {
+                    "name": "피해량",
+                    "text": "75/125/175/225/275"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 주문력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "KennenShurikenHurlMissile1",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KennenBringTheLight",
+            "name": "전류 방출",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 기력",
+            "range": [
+                725
+            ],
+            "summary": "케넨이 기본 공격을 몇 번 하면 힘을 충전하여 다음 기본 공격 대상에게 폭풍의 표식을 남깁니다. 스킬 활성화시 이미 표식이 있는 대상에게 피해를 주며 또 다른 폭풍의 표식을 남길 수 있습니다.",
+            "description": "기본 지속 효과: 5번째 기본 공격마다 적중 시 35/45/55/65/75 (+35% 주문력) (+80/90/100/110/120% 추가 공격력)의 마법 피해를 추가로 입힙니다.\n사용 시: 케넨이 전기 폭발을 일으켜 폭풍의 표식이 있는 주변 적에게 70/95/120/145/170 (+80% 주문력)의 마법 피해를 입힙니다.",
+            "details": "기본 지속 효과로 폭풍의 표식이 적용되고, 치명타가 발동되어 49/63/77/91/105 (+49% 주문력) (+112/126/140/154/168% 추가 공격력) (+14/18/22/26/30 × 추가 치명타 피해량) (+14% 주문력 × 추가 치명타 피해량) (+32/36/40/44/48% 추가 공격력 × 추가 치명타 피해량)의 피해를 입힐 수 있습니다.\n구조물 공격 시 기본 지속 효과가 중첩되지만 소모하지는 않습니다. 사용 시 효과는 날카로운 소용돌이에 적중한 모든 적에게 적용됩니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 5번째 기본 공격마다  <OnHit>적중 시</OnHit> <magicDamage><number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% 주문력) (+80/90/100/110/120% 추가 공격력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.<br><br><spellActive>사용 시:</spellActive> 케넨이 전기 폭발을 일으켜 <spellName>폭풍의 표식</spellName>이 있는 주변 적에게 <magicDamage><number of=\"TotalDamageActive\">70/95/120/145/170 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br>",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "13/11.25/9.5/7.75/6"
+                },
+                {
+                    "name": "추가 공격력 %",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "피해량 (기본 지속 효과)",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "피해량 (사용 시)",
+                    "text": "70/95/120/145/170"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.8
+                ],
+                "BaseDamageActive": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BaseOnHitDamage": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "bADRatio": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "70/95/120/145/170 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "35/45/55/65/75 (+35% 주문력) (+80/90/100/110/120% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 주문력",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80/90/100/110/120% 추가 공격력",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassiveCrit": {
+                    "text": "49/63/77/91/105 (+49% 주문력) (+112/126/140/154/168% 추가 공격력) (+14/18/22/26/30 × 추가 치명타 피해량) (+14% 주문력 × 추가 치명타 피해량) (+32/36/40/44/48% 추가 공격력 × 추가 치명타 피해량)",
+                    "parts": [
+                        {
+                            "values": [
+                                49,
+                                63,
+                                77,
+                                91,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "49% 주문력",
+                            "values": [
+                                0.49
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus crit damage",
+                            "text": "14% 주문력 × 추가 치명타 피해량",
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "112/126/140/154/168% 추가 공격력",
+                            "values": [
+                                1.12,
+                                1.26,
+                                1.4,
+                                1.54,
+                                1.68
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus crit damage",
+                            "text": "32/36/40/44/48% 추가 공격력 × 추가 치명타 피해량",
+                            "values": [
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44,
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "14/18/22/26/30 × 추가 치명타 피해량",
+                            "values": [
+                                14,
+                                18,
+                                22,
+                                26,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioActive": [
+                            0.6
+                        ],
+                        "BaseDamageActive": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ],
+                        "bADRatio": [
+                            1.1,
+                            1.2,
+                            1.3,
+                            1.4,
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageActive": {
+                            "text": "70/90/110/130/150 (+60% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 주문력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassive": {
+                            "text": "35/45/55/65/75 (+35% 주문력) (+110/120/130/140/150% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% 주문력",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110/120/130/140/150% 추가 공격력",
+                                    "values": [
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassiveCrit": {
+                            "text": "49/63/77/91/105 (+49% 주문력) (+154/168/182/196/210% 추가 공격력) (+14/18/22/26/30 × 추가 치명타 피해량) (+14% 주문력 × 추가 치명타 피해량) (+44/48/52/56/60% 추가 공격력 × 추가 치명타 피해량)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        49,
+                                        63,
+                                        77,
+                                        91,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "49% 주문력",
+                                    "values": [
+                                        0.49
+                                    ]
+                                },
+                                {
+                                    "by": "ap*bonus crit damage",
+                                    "text": "14% 주문력 × 추가 치명타 피해량",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "154/168/182/196/210% 추가 공격력",
+                                    "values": [
+                                        1.54,
+                                        1.68,
+                                        1.82,
+                                        1.96,
+                                        2.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "44/48/52/56/60% 추가 공격력 × 추가 치명타 피해량",
+                                    "values": [
+                                        0.44,
+                                        0.48,
+                                        0.52,
+                                        0.56,
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "14/18/22/26/30 × 추가 치명타 피해량",
+                                    "values": [
+                                        14,
+                                        18,
+                                        22,
+                                        26,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 5번째 기본 공격마다 적중 시 35/45/55/65/75 (+35% 주문력) (+110/120/130/140/150% 추가 공격력)의 마법 피해를 추가로 입힙니다.\n사용 시: 케넨이 전기 폭발을 일으켜 폭풍의 표식이 있는 주변 적에게 70/90/110/130/150 (+60% 주문력)의 마법 피해를 입힙니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 5번째 기본 공격마다  <OnHit>적중 시</OnHit> <magicDamage><number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% 주문력) (+110/120/130/140/150% 추가 공격력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.<br><br><spellActive>사용 시:</spellActive> 케넨이 전기 폭발을 일으켜 <spellName>폭풍의 표식</spellName>이 있는 주변 적에게 <magicDamage><number of=\"TotalDamageActive\">70/90/110/130/150 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KennenLightningRush",
+            "name": "번개 질주",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 기력",
+            "range": [
+                170
+            ],
+            "summary": "케넨이 번개로 변신하여 유닛을 뚫고 지나가며 폭풍의 표식을 남깁니다. 번개로 변신하면 이동 속도가 증가하며, 원래 모습으로 돌아오면 공격 속도가 증가합니다.",
+            "description": "케넨이 2초 동안 번개 구체로 변신해 유체화 상태가 되어 100%의 이동 속도를 얻고 충돌하는 적에게 80/120/160/200/240 (+80% 주문력)의 마법 피해를 입힙니다. 한 명 이상의 적에게 피해를 입힐 경우 40의 기력을 얻습니다.\n이 스킬의 효과가 끝나면 5초 동안 50/65/80/95/110%의 공격 속도를 얻습니다. 치명타 발동 시 지속시간이 1초 늘어납니다. 재사용하면 스킬을 일찍 끝낼 수 있습니다.",
+            "details": "유체화 상태인 유닛은 다른 유닛을 통과할 수 있습니다.\n미니언과 정글 몬스터에게는 65%의 피해를 입힙니다.\n늘어나는 지속시간은 최초 수치를 초과하지 않습니다.",
+            "markup": "케넨이 <number of=\"DurationAsBall\">2</number>초 동안 번개 구체로 변신해 유체화 상태가 되어 <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number>의 이동 속도</speed>를 얻고 충돌하는 적에게 <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 한 명 이상의 적에게 피해를 입힐 경우 <number of=\"EnergyRefund\">40</number>의 기력을 얻습니다. <br><br>이 스킬의 효과가 끝나면 <number of=\"DurationAfterBall\">5</number>초 동안 <attackSpeed><number of=\"TotalAS\" times=\"100\" unit=\"%\">50/65/80/95/110%</number>의 공격 속도</attackSpeed>를 얻습니다. 치명타 발동 시 지속시간이 <number of=\"CritDurationBonus\">1</number>초 늘어납니다. <recast>재사용</recast>하면 스킬을 일찍 끝낼 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "피해량",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "50/65/80/95/110%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CritDurationBonus": [
+                    1
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.65
+                ],
+                "DurationAfterBall": [
+                    5
+                ],
+                "DurationAsBall": [
+                    2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "TotalAS": [
+                    0.5,
+                    0.65,
+                    0.8,
+                    0.95,
+                    1.1
+                ],
+                "defenses": [
+                    0
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "KennenLRCancel",
+                    "name": "번개 질주 취소",
+                    "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "번개 질주를 다시 사용하여 해당 스킬을 취소합니다.",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KennenShurikenStorm",
+            "name": "날카로운 소용돌이",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                550
+            ],
+            "summary": "케넨이 번개의 폭풍을 소환하여 근처 적 챔피언을 공격하고 마법 피해를 입힙니다.",
+            "description": "케넨이 마법 폭풍을 방출해 0.5초마다 주변 모든 적에게 50/85/120 (+25% 주문력)의 마법 피해를 입히고 3초 동안 25/50/75의 방어력 및 25/50/75의 마법 저항력을 얻습니다. 동일한 적에게 다시 스킬을 맞힐 때마다 피해량이 10%씩 증가합니다.",
+            "details": "이 스킬로 폭풍의 표식이 3회까지 중첩됩니다.",
+            "markup": "케넨이 마법 폭풍을 방출해 <number of=\"KennenRTickRate\">0.5</number>초마다 주변 모든 적에게 <magicDamage><number of=\"PerTickDamageCalculated\">50/85/120 (+25% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"KennenRDuration\">3</number>초 동안 <scaleArmor><number of=\"KennenRDefenses\">25/50/75</number>의 방어력</scaleArmor> 및 <scaleMR><number of=\"KennenRDefenses\">25/50/75</number>의 마법 저항력</scaleMR>을 얻습니다. 동일한 적에게 다시 스킬을 맞힐 때마다 피해량이 <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number>씩 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "50/85/120"
+                },
+                {
+                    "name": "추가 방어력",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "추가 마법 저항력",
+                    "text": "25/50/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "KennenRDefenses": [
+                    25,
+                    50,
+                    75
+                ],
+                "KennenRDuration": [
+                    3
+                ],
+                "KennenRTickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "50/85/120 (+25% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 주문력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.18
+                        ],
+                        "BaseDamage": [
+                            30,
+                            55,
+                            80
+                        ],
+                        "KennenRDefenses": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "PerTickDamageCalculated": {
+                            "text": "30/55/80 (+18% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        55,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "18% 주문력",
+                                    "values": [
+                                        0.18
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "케넨이 마법 폭풍을 방출해 0.5초마다 주변 모든 적에게 30/55/80 (+18% 주문력)의 마법 피해를 입히고 3초 동안 20/30/40의 방어력 및 20/30/40의 마법 저항력을 얻습니다. 동일한 적에게 다시 스킬을 맞힐 때마다 피해량이 10%씩 증가합니다.",
+                    "markup": "케넨이 마법 폭풍을 방출해 <number of=\"KennenRTickRate\">0.5</number>초마다 주변 모든 적에게 <magicDamage><number of=\"PerTickDamageCalculated\">30/55/80 (+18% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"KennenRDuration\">3</number>초 동안 <scaleArmor><number of=\"KennenRDefenses\">20/30/40</number>의 방어력</scaleArmor> 및 <scaleMR><number of=\"KennenRDefenses\">20/30/40</number>의 마법 저항력</scaleMR>을 얻습니다. 동일한 적에게 다시 스킬을 맞힐 때마다 피해량이 <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number>씩 증가합니다."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "폭발적 피해",
+        "광역"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00896
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

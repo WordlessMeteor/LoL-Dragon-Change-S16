@@ -1,0 +1,923 @@
+{
+    "id": 163,
+    "alias": "Taliyah",
+    "name": "Taliyah",
+    "title": "Phù Thủy Đá",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/163.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 18,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 470,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaliyahPassive",
+            "name": "Lướt Tường",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_passive.png",
+            "ranks": 1,
+            "summary": "Taliyah nhận thêm tốc độ di chuyển gần tường.",
+            "description": "Taliyah nhận 10/15/25/40% (Cấp độ 1/9/12/15) Tốc Độ Di Chuyển trong trạng thái không giao tranh và ở cạnh một bức tường trong vòng 3 giây.",
+            "markup": "Taliyah nhận <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10/15/25/40% (Cấp độ 1/9/12/15)</number> Tốc Độ Di Chuyển</speed> trong trạng thái không giao tranh và ở cạnh một bức tường trong vòng <number of=\"FallOffTime\">3</number> giây.",
+            "values": {
+                "FallOffTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalMS": {
+                    "text": "10/15/25/40% (Cấp độ 1/9/12/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaliyahQ",
+            "name": "Phi Thạch",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Năng Lượng",
+            "range": [
+                1000
+            ],
+            "summary": "Taliyah ném một loạt đá về hướng chỉ định, được di chuyển tự do trong khi tung kỹ năng. Kỹ năng này khiến biến mặt đất dưới chân cô thành Đất Bất Ổn. Nếu Taliyah sử dụng Phi Thạch trên Đất Bất Ổn, cô sẽ tiêu thụ nó để ném ra một tảng đá to làm chậm kẻ địch.",
+            "description": "Taliyah quăng 5 tảng đá, mỗi tảng đá gây 55/72.5/90/107.5/125 (+50% SMPT) sát thương phép lên khu vực xung quanh kẻ địch đầu tiên trúng phải, đồng thời tạo ra Đất Bất Ổn tại khu vực đó. Những đòn tiếp theo lên cùng một kẻ địch sẽ bị giảm 60% sát thương gây ra.\nKích hoạt trên Đất Bất Ổn sẽ tiêu hao 10 Năng Lượng và có thời gian hồi chiêu ngắn hơn 50%, tiêu thụ vùng Đất Bất Ổn đó để quăng ra một tảng đá Làm Chậm kẻ địch trúng phải đi 20/25/30/35/40% trong 1.5 giây, gây 99/130.5/162/193.5/225 (+90% SMPT) sát thương phép lên mục tiêu chính. Quái vật trúng tảng đá sẽ bị Làm Choáng trong 3 giây.",
+            "details": "Taliyah có thể di chuyển và sử dụng các Kỹ Năng khác trong khi ném đá.\nSử dụng kỹ năng này trên Đất Bất Ổn không thể giảm hồi chiêu của nó đến quá 0.75 giây.\nTổng sát thương mục tiêu đơn: 143/188.5/234/279.5/325 (+130% SMPT)\nMỗi viên đá gây 20/25/30/35/40 sát thương thêm lên quái..",
+            "markup": "Taliyah quăng 5 tảng đá, mỗi tảng đá gây <magicDamage><number of=\"RockDamage\">55/72.5/90/107.5/125 (+50% SMPT)</number> sát thương phép</magicDamage> lên khu vực xung quanh kẻ địch đầu tiên trúng phải, đồng thời tạo ra Đất Bất Ổn tại khu vực đó. Những đòn tiếp theo lên cùng một kẻ địch sẽ bị giảm <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number> sát thương gây ra.<br><br>Kích hoạt trên Đất Bất Ổn sẽ tiêu hao <number of=\"BigRockManaCost\">10</number> Năng Lượng và có thời gian hồi chiêu ngắn hơn <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number>, tiêu thụ vùng Đất Bất Ổn đó để quăng ra một tảng đá <status>Làm Chậm</status> kẻ địch trúng phải đi <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> trong <number of=\"SlowDuration\">1.5</number> giây, gây <magicDamage><number of=\"BigRockDamage\">99/130.5/162/193.5/225 (+90% SMPT)</number> sát thương phép</magicDamage> lên mục tiêu chính. Quái vật trúng tảng đá sẽ bị <status>Làm Choáng</status> trong <number of=\"MonsterStunDuration\">3</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "55/72.5/90/107.5/125"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Sát thương lên Quái",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AoERadius": [
+                    175
+                ],
+                "AoERadiusBig": [
+                    225
+                ],
+                "BaseDamage": [
+                    55,
+                    72.5,
+                    90,
+                    107.5,
+                    125
+                ],
+                "BigRockDamageMult": [
+                    1.8
+                ],
+                "BigRockManaCost": [
+                    10
+                ],
+                "ExtraMissileReducedDamagePercent": [
+                    60
+                ],
+                "GroundExhaustDuration": [
+                    30
+                ],
+                "GroundExhaustRadius": [
+                    400
+                ],
+                "MinimumWorkedGroundCD": [
+                    0.75
+                ],
+                "MinionExecuteThreshold": [
+                    0
+                ],
+                "MonsterBonusFlatDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "MonsterStunDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercent": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WorkedGroundCDR": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BigRockDamage": {
+                    "text": "99/130.5/162/193.5/225 (+90% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                99,
+                                130.5,
+                                162,
+                                193.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SMPT",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTooltip": {
+                    "text": "143/188.5/234/279.5/325 (+130% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                143,
+                                188.5,
+                                234,
+                                279.5,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% SMPT",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "RockDamage": {
+                    "text": "55/72.5/90/107.5/125 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                72.5,
+                                90,
+                                107.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusFlatMonsterDamage": {
+                    "text": "20/25/30/35/40",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "{c363b92e}": {
+                    "text": "36/45/54/63/72",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                45,
+                                54,
+                                63,
+                                72
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "BigRockDamage": {
+                            "text": "126/162/198/234/270 (+108% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        126,
+                                        162,
+                                        198,
+                                        234,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108% SMPT",
+                                    "values": [
+                                        1.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTooltip": {
+                            "text": "182/234/286/338/390 (+156% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        182,
+                                        234,
+                                        286,
+                                        338,
+                                        390
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "156% SMPT",
+                                    "values": [
+                                        1.56
+                                    ]
+                                }
+                            ]
+                        },
+                        "RockDamage": {
+                            "text": "70/90/110/130/150 (+60% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SMPT",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Taliyah quăng 5 tảng đá, mỗi tảng đá gây 70/90/110/130/150 (+60% SMPT) sát thương phép lên khu vực xung quanh kẻ địch đầu tiên trúng phải, đồng thời tạo ra Đất Bất Ổn tại khu vực đó. Những đòn tiếp theo lên cùng một kẻ địch sẽ bị giảm 60% sát thương gây ra.\nKích hoạt trên Đất Bất Ổn sẽ tiêu hao 10 Năng Lượng và có thời gian hồi chiêu ngắn hơn 50%, tiêu thụ vùng Đất Bất Ổn đó để quăng ra một tảng đá Làm Chậm kẻ địch trúng phải đi 20/25/30/35/40% trong 1.5 giây, gây 126/162/198/234/270 (+108% SMPT) sát thương phép lên mục tiêu chính. Quái vật trúng tảng đá sẽ bị Làm Choáng trong 3 giây.",
+                    "markup": "Taliyah quăng 5 tảng đá, mỗi tảng đá gây <magicDamage><number of=\"RockDamage\">70/90/110/130/150 (+60% SMPT)</number> sát thương phép</magicDamage> lên khu vực xung quanh kẻ địch đầu tiên trúng phải, đồng thời tạo ra Đất Bất Ổn tại khu vực đó. Những đòn tiếp theo lên cùng một kẻ địch sẽ bị giảm <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number> sát thương gây ra.<br><br>Kích hoạt trên Đất Bất Ổn sẽ tiêu hao <number of=\"BigRockManaCost\">10</number> Năng Lượng và có thời gian hồi chiêu ngắn hơn <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number>, tiêu thụ vùng Đất Bất Ổn đó để quăng ra một tảng đá <status>Làm Chậm</status> kẻ địch trúng phải đi <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> trong <number of=\"SlowDuration\">1.5</number> giây, gây <magicDamage><number of=\"BigRockDamage\">126/162/198/234/270 (+108% SMPT)</number> sát thương phép</magicDamage> lên mục tiêu chính. Quái vật trúng tảng đá sẽ bị <status>Làm Choáng</status> trong <number of=\"MonsterStunDuration\">3</number> giây."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahQMis",
+                    "movement": "accelerating",
+                    "speed": 3600,
+                    "width": 100,
+                    "minSpeed": 1500,
+                    "maxSpeed": 3600,
+                    "acceleration": -5000,
+                    "castRange": [
+                        4000
+                    ]
+                },
+                {
+                    "spell": "TaliyahQMisBig",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaliyahWVC",
+            "name": "Quăng Địa Chấn",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 Năng Lượng",
+            "range": [
+                900
+            ],
+            "summary": "Taliyah khiến một vùng đất trồi lên và ném kẻ địch đứng trên nó theo hướng cô chỉ định.",
+            "description": "Taliyah gây chấn động trên mặt đất, Hất Văng kẻ địch trong một vùng về hướng chỉ định.",
+            "markup": "Taliyah gây chấn động trên mặt đất, <status>Hất Văng</status> kẻ địch trong một vùng về hướng chỉ định.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "14/12.5/11/9.5/8"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "40/30/20/10/0"
+                }
+            ],
+            "values": {
+                "KnockupDelay": [
+                    0.5
+                ],
+                "ThrowDistance": [
+                    400
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaliyahE",
+            "name": "Tấm Thảm Bất Ổn",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Năng Lượng",
+            "range": [
+                950
+            ],
+            "summary": "Taliyah tạo ra một bãi mìn đá gây làm chậm. Nếu kẻ địch lướt qua hoặc bị kéo/hất qua chúng, bãi mìn sẽ phát nổ và làm choáng chúng.",
+            "description": "Taliyah rải những mảng đá bất ổn trên một khu vực, Làm Chậm kẻ địch trúng chiêu đi 20% và gây 70/115/160/205/250 (+70% SMPT) sát thương phép. Những mảng đá sẽ phát nổ khi đối phương lướt hoặc bị Hất qua chúng, Làm Choáng trong thời gian còn lại của cú lướt + 0.75 giây và gây 30/45/60/75/90 (+30% SMPT) sát thương phép.",
+            "details": "Hiệu ứng choáng không thể kéo dài hơn 2 giây. Kẻ địch chỉ có thể bị choáng một lần mỗi kỹ năng. Quái luôn bị choáng trong thời gian tối đa.\nNhững mảnh đá sau mảnh đầu tiên gây ít hơn 25% sát thương.\nSát thương kích nổ tối đa: 75/112.5/150/187.5/225 (+75% SMPT)\nKỹ năng này gây 225% sát thương lên quái.",
+            "markup": "Taliyah rải những mảng đá bất ổn trên một khu vực, <status>Làm Chậm</status> kẻ địch trúng chiêu đi <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20%</number> và gây <magicDamage><number of=\"ScatterDamage\">70/115/160/205/250 (+70% SMPT)</number> sát thương phép</magicDamage>. Những mảng đá sẽ phát nổ khi đối phương lướt hoặc bị <status>Hất</status> qua chúng, <status>Làm Choáng</status> trong thời gian còn lại của cú lướt + <number of=\"StunDuration\">0.75</number> giây và gây <magicDamage><number of=\"DetonationDamage\">30/45/60/75/90 (+30% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Sát Thương Kích Nổ",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseDetonationDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DelayBetweenRows": [
+                    0.17
+                ],
+                "MaxStunDuration": [
+                    2
+                ],
+                "MineDamageFalloff": [
+                    0.25
+                ],
+                "MineLifetime": [
+                    4
+                ],
+                "MineRadius": [
+                    85
+                ],
+                "MonsterModPercent": [
+                    2.25
+                ],
+                "SlowPercent": [
+                    0.2
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "DetonationDamage": {
+                    "text": "30/45/60/75/90 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDetonationDamageTooltip": {
+                    "text": "75/112.5/150/187.5/225 (+75% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SMPT",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ScatterDamage": {
+                    "text": "70/115/160/205/250 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahESoundBlowupMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "TaliyahESoundMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaliyahR",
+            "name": "Mặt Đất Dậy Sóng",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                2500,
+                4500,
+                6500
+            ],
+            "summary": "Taliyah tạo ra một bức tường siêu dài và lướt trên nó.",
+            "description": "Taliyah dựng nên một bức tường đá khổng lồ trong 4 giây. Nếu ngay lập tức Tái Kích Hoạt kỹ năng, cô sẽ lướt đi theo bức tường khi nó thành hình. Di chuyển hoặc bị làm bất động sẽ kết thúc quá trình lướt đi.\nTaliyah không thể sử dụng kỹ năng này nếu đã nhận sát thương từ Tướng hoặc trụ trong vòng 3 giây trước đó.",
+            "details": "Khi bức tường đã được hoàn toàn thành hình, Taliyah có thể Tái kích hoạt để phá hủy nó sớm hơn.",
+            "markup": "Taliyah dựng nên một bức tường đá khổng lồ trong <number of=\"WallDuration\">4</number> giây. Nếu ngay lập tức <recast>Tái Kích Hoạt</recast> kỹ năng, cô sẽ lướt đi theo bức tường khi nó thành hình. Di chuyển hoặc bị làm bất động sẽ kết thúc quá trình lướt đi.<br><br>Taliyah không thể sử dụng kỹ năng này nếu đã nhận sát thương từ Tướng hoặc trụ trong vòng <number of=\"DamageLockoutTime\">3</number> giây trước đó.",
+            "levelUp": [
+                {
+                    "name": "Chiều dài tường",
+                    "text": "2500/4500/6500"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "DCapPassive": [
+                    0.1
+                ],
+                "DamageLockoutTime": [
+                    3
+                ],
+                "ManaCost": [
+                    100
+                ],
+                "MaxJumpRange": [
+                    700
+                ],
+                "MaxJumpRangeOverWalls": [
+                    1000
+                ],
+                "MinJumpRange": [
+                    150
+                ],
+                "MissileSpeed": [
+                    2000
+                ],
+                "WallDuration": [
+                    4
+                ],
+                "WallLength": [
+                    2500,
+                    4500,
+                    6500
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageLockoutTime": [
+                            1
+                        ]
+                    },
+                    "description": "Taliyah dựng nên một bức tường đá khổng lồ trong 4 giây. Nếu ngay lập tức Tái Kích Hoạt kỹ năng, cô sẽ lướt đi theo bức tường khi nó thành hình. Di chuyển hoặc bị làm bất động sẽ kết thúc quá trình lướt đi.\nTaliyah không thể sử dụng kỹ năng này nếu đã nhận sát thương từ Tướng hoặc trụ trong vòng 1 giây trước đó.",
+                    "markup": "Taliyah dựng nên một bức tường đá khổng lồ trong <number of=\"WallDuration\">4</number> giây. Nếu ngay lập tức <recast>Tái Kích Hoạt</recast> kỹ năng, cô sẽ lướt đi theo bức tường khi nó thành hình. Di chuyển hoặc bị làm bất động sẽ kết thúc quá trình lướt đi.<br><br>Taliyah không thể sử dụng kỹ năng này nếu đã nhận sát thương từ Tướng hoặc trụ trong vòng <number of=\"DamageLockoutTime\">1</number> giây trước đó."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "TaliyahRBlowUpSoundMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRNoClick",
+                    "speed": 2000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRPreMis",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2500,
+                4500,
+                6500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Khống Chế",
+        "Hiệu Ứng Diện Rộng"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.012
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01072
+        }
+    ],
+    "attack": {
+        "castTime": 0.2453774,
+        "missileSpeed": 2100
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaliyahBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2100,
+            "missileSpeed": 2100
+        },
+        {
+            "kind": "critical",
+            "spell": "TaliyahCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

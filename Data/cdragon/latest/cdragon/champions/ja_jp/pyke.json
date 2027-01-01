@@ -1,0 +1,1017 @@
+{
+    "id": 555,
+    "alias": "Pyke",
+    "name": "パイク",
+    "title": "ブラッドハーバーの殺戮鬼",
+    "roles": [
+        "support",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/555.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 150,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 415,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PykePassive",
+            "name": "沈みし者の力",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykepassive.png",
+            "ranks": 1,
+            "description": "チャンピオンから受けたダメージの9% (+20% / 100 脅威)を溜めておく。周囲に敵が1体以上いると、この割合が40% (+40% / 100 脅威)に増加する。最大80 (+800% 増加攻撃力)ダメージまで溜めておける。敵の視界から消えると、溜めていたダメージが急速に回復する。\nさらに、体力14につき攻撃力1の変換率で、あらゆるソースから得た増加最大体力のすべてを攻撃力に変換する。",
+            "details": "増加攻撃力: 攻撃力@f1@",
+            "markup": "チャンピオンから受けたダメージの<number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">9% (+20% / 100 脅威)</number>を溜めておく。周囲に敵が1体以上いると、この割合が<number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">40% (+40% / 100 脅威)</number>に増加する。最大<number of=\"DamageStorageMax\">80 (+800% 増加攻撃力)</number>ダメージまで溜めておける。敵の<unique>視界から消える</unique>と、溜めていたダメージが急速に回復する。<br><br>さらに、<healing>体力14</healing>につき<physicalDamage>攻撃力1</physicalDamage>の変換率で、あらゆるソースから得た増加最大体力のすべてを攻撃力に変換する。",
+            "values": {
+                "AdditionalBonus": [
+                    0.4
+                ],
+                "AmmoCooldown": [
+                    30
+                ],
+                "BonusADGain": [
+                    0
+                ],
+                "BonusDamagePercent": [
+                    0
+                ],
+                "BonusDamagePercentPerLevel": [
+                    0
+                ],
+                "CooldownPerChamp": [
+                    1
+                ],
+                "DamageStoreMaxBonusADRatio": [
+                    8
+                ],
+                "HPPerBAD": [
+                    14
+                ],
+                "OneEnemy": [
+                    0.09
+                ]
+            },
+            "formulas": {
+                "AdditionalBonusCalc": {
+                    "text": "40% (+40% / 100 脅威)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "40% / 100 脅威",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                },
+                "DamageStorageMax": {
+                    "text": "80 (+800% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "800% 増加攻撃力",
+                            "values": [
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "OneEnemyCalc": {
+                    "text": "9% (+20% / 100 脅威)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "20% / 100 脅威",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonus": [
+                            0.6
+                        ],
+                        "OneEnemy": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalBonusCalc": {
+                            "text": "60% (+40% / 100 脅威)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "40% / 100 脅威",
+                                    "values": [
+                                        0.004
+                                    ]
+                                }
+                            ]
+                        },
+                        "OneEnemyCalc": {
+                            "text": "30% (+20% / 100 脅威)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "20% / 100 脅威",
+                                    "values": [
+                                        0.002
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "チャンピオンから受けたダメージの30% (+20% / 100 脅威)を溜めておく。周囲に敵が1体以上いると、この割合が60% (+40% / 100 脅威)に増加する。最大80 (+800% 増加攻撃力)ダメージまで溜めておける。敵の視界から消えると、溜めていたダメージが急速に回復する。\nさらに、体力14につき攻撃力1の変換率で、あらゆるソースから得た増加最大体力のすべてを攻撃力に変換する。",
+                    "markup": "チャンピオンから受けたダメージの<number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">30% (+20% / 100 脅威)</number>を溜めておく。周囲に敵が1体以上いると、この割合が<number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">60% (+40% / 100 脅威)</number>に増加する。最大<number of=\"DamageStorageMax\">80 (+800% 増加攻撃力)</number>ダメージまで溜めておける。敵の<unique>視界から消える</unique>と、溜めていたダメージが急速に回復する。<br><br>さらに、<healing>体力14</healing>につき<physicalDamage>攻撃力1</physicalDamage>の変換率で、あらゆるソースから得た増加最大体力のすべてを攻撃力に変換する。"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PykeQ",
+            "name": "ボーンスキューア",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykeq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 マナ",
+            "summary": "前方にいる1体の敵を突き刺すか、1体の敵を引き寄せる。",
+            "description": "短く押す(タップ): 突きを繰り出し、チャンピオンを優先して最初に当たった敵に100/150/200/250/300 (+75% 増加攻撃力)の物理ダメージを与える。その後、対象に1秒間、90%のスロウ効果を与える。\n長く押す(ホールド): 銛を投げ、最初に当たった敵に100/150/200/250/300 (+75% 増加攻撃力)の物理ダメージを与えて自身の方向に引き寄せる。その後、対象に1秒間、90%のスロウ効果を与える。\nこのスキルが敵チャンピオンに命中するか、詠唱が途中で中断されると、マナコストの75%にあたるマナが回復する。",
+            "markup": "<tap>短く押す(タップ):</tap> 突きを繰り出し、チャンピオンを優先して最初に当たった敵に<physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。その後、対象に<number of=\"SlowDuration\">1</number>秒間、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number>の<status>スロウ効果</status>を与える。<br><br><hold>長く押す(ホールド): </hold>銛を投げ、最初に当たった敵に<physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えて自身の方向に<status>引き寄せる</status>。その後、対象に<number of=\"SlowDuration\">1</number>秒間、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number>の<status>スロウ効果</status>を与える。<br><br>このスキルが敵チャンピオンに命中するか、詠唱が途中で中断されると、マナコストの<number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number>にあたるマナが回復する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "ChargeTimeToGetMaxRange": [
+                    1
+                ],
+                "ManaRefund": [
+                    0.75
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxRangeDistance": [
+                    1100
+                ],
+                "MinChargeTime": [
+                    0.5
+                ],
+                "MinRangeDistance": [
+                    500
+                ],
+                "PullDistance": [
+                    500
+                ],
+                "SelfSlow": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.9
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+75% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 増加攻撃力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            120,
+                            175,
+                            230,
+                            285,
+                            340
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "120/175/230/285/340 (+75% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        175,
+                                        230,
+                                        285,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% 増加攻撃力",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "短く押す(タップ): 突きを繰り出し、チャンピオンを優先して最初に当たった敵に120/175/230/285/340 (+75% 増加攻撃力)の物理ダメージを与える。その後、対象に1秒間、90%のスロウ効果を与える。\n長く押す(ホールド): 銛を投げ、最初に当たった敵に120/175/230/285/340 (+75% 増加攻撃力)の物理ダメージを与えて自身の方向に引き寄せる。その後、対象に1秒間、90%のスロウ効果を与える。\nこのスキルが敵チャンピオンに命中するか、詠唱が途中で中断されると、マナコストの75%にあたるマナが回復する。",
+                    "markup": "<tap>短く押す(タップ):</tap> 突きを繰り出し、チャンピオンを優先して最初に当たった敵に<physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。その後、対象に<number of=\"SlowDuration\">1</number>秒間、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number>の<status>スロウ効果</status>を与える。<br><br><hold>長く押す(ホールド): </hold>銛を投げ、最初に当たった敵に<physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えて自身の方向に<status>引き寄せる</status>。その後、対象に<number of=\"SlowDuration\">1</number>秒間、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number>の<status>スロウ効果</status>を与える。<br><br>このスキルが敵チャンピオンに命中するか、詠唱が途中で中断されると、マナコストの<number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number>にあたるマナが回復する。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "PykeQRange",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PykeW",
+            "name": "ゴーストウォーター",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykew.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 マナ",
+            "range": [
+                600
+            ],
+            "summary": "カモフラージュ状態になり、移動速度が大きく増加する。移動速度は徐々に元に戻る。",
+            "description": "カモフラージュ状態になり、移動速度が45% (+200% / 100 脅威)増加する。この増加移動速度は5秒かけて元に戻る。",
+            "details": "移動速度は脅威に応じて増加する。\nカモフラージュ状態のユニットは敵チャンピオンが検出範囲内に入ってこない限り可視化されない。",
+            "markup": "<keywordStealth>カモフラージュ</keywordStealth>状態になり、<speed>移動速度が<number of=\"MoveSpeed\" unit=\"%\">45% (+200% / 100 脅威)</number></speed>増加する。この増加移動速度は<number of=\"CamoDuration\">5</number>秒かけて元に戻る。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseHealCap": [
+                    80
+                ],
+                "BaseMoveSpeed": [
+                    45
+                ],
+                "CamoDuration": [
+                    5
+                ],
+                "CooldownPerChamp": [
+                    0
+                ],
+                "HealADRatio": [
+                    8
+                ],
+                "HealRampBase": [
+                    0.01
+                ],
+                "HealRampPerTick": [
+                    1.15
+                ],
+                "MaxHPHealCap": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "45 (+200% 脅威)",
+                    "parts": [
+                        {
+                            "values": [
+                                45
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "200% 脅威",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{601654a1}": {
+                    "text": "25–50% (レベル 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.25,
+                                0.28,
+                                0.31,
+                                0.33,
+                                0.35,
+                                0.37,
+                                0.39,
+                                0.4,
+                                0.41,
+                                0.42,
+                                0.43,
+                                0.44,
+                                0.45,
+                                0.46,
+                                0.47,
+                                0.48,
+                                0.49,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "PykeE",
+            "name": "亡者の引き波",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykee.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                550
+            ],
+            "summary": "亡霊を残してダッシュする。亡霊はパイクのところまで戻ってきて触れた敵チャンピオンをスタンさせる。",
+            "description": "その場に溺死者の亡霊を残してダッシュする。少ししてから亡霊は自身のところまで追い付き、チャンピオンに1.25 (+1% 脅威)秒間のスタン効果と100/150/200/250/300 (+100% 増加攻撃力)の物理ダメージを与える。",
+            "details": "スタン効果の時間は脅威に応じて増加する。",
+            "markup": "その場に溺死者の亡霊を残してダッシュする。少ししてから亡霊は自身のところまで追い付き、チャンピオンに<number of=\"StunDuration\">1.25 (+1% 脅威)</number>秒間の<status>スタン効果</status>と<physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BaseStunDuration": [
+                    1.25
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "ELethalityRatio": [
+                    0.01
+                ],
+                "StunDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.25 (+1% 脅威)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "1% 脅威",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.275,
+            "missiles": [
+                {
+                    "spell": "PykeEMissile",
+                    "speed": 3000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PykeR",
+            "name": "水底の急襲",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pyker.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                750
+            ],
+            "summary": "ブリンクして体力の低下した敵にとどめを刺す。とどめを刺すと再度使用可能になり、アシストした味方1人に追加ゴールドを付与する。",
+            "description": "十字型の範囲内のすべての敵チャンピオンに攻撃して、体力が250–550 (レベル 1–18) (+80% 増加攻撃力) (+150% 脅威)を下回る対象のところまで瞬間移動してとどめを刺す。体力がこのしきい値を上回っているチャンピオンおよびチャンピオン以外の敵は、代わりにこの体力しきい値の50%にあたる物理ダメージ(125–275 (レベル 1–18) (+40% 増加攻撃力) (+75% 脅威))を受ける。\n十字の範囲内で敵チャンピオンが倒されると、20秒間、このスキルをコスト無しで再発動可能になる。そのチャンピオンにとどめを刺したのが自身だった場合、最後にアシストした味方もキルゴールドを獲得する。自分以外がとどめを刺した場合、自身もキルゴールドを獲得できる。",
+            "details": "味方と共有したゴールドの合計: @f9@\n自身が獲得したゴールドの合計: @f10@",
+            "markup": "十字型の範囲内のすべての敵チャンピオンに攻撃して、体力が<scaleAD><number of=\"RDamage\">250–550 (レベル 1–18) (+80% 増加攻撃力) (+150% 脅威)</number></scaleAD>を下回る対象のところまで瞬間移動して<danger>とどめを刺す</danger>。体力がこのしきい値を上回っているチャンピオンおよびチャンピオン以外の敵は、代わりにこの体力しきい値の<number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number>にあたる物理ダメージ(<physicalDamage><number of=\"ReducedDamageFinal\">125–275 (レベル 1–18) (+40% 増加攻撃力) (+75% 脅威)</number></physicalDamage>)を受ける。<br><br>十字の範囲内で敵チャンピオンが倒されると、<number of=\"RRecastDuration\">20</number>秒間、このスキルをコスト無しで<recast>再発動</recast>可能になる。そのチャンピオンにとどめを刺したのが自身だった場合、最後にアシストした味方もキルゴールドを獲得する。自分以外がとどめを刺した場合、自身もキルゴールドを獲得できる。<br>",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "DamageCap": [
+                    0.5
+                ],
+                "RRecastDuration": [
+                    20
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "RADDamage": {
+                    "text": "80% 増加攻撃力",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 増加攻撃力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "RBaseDamage": {
+                    "text": "250–550 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "250–550 (レベル 1–18) (+80% 増加攻撃力) (+150% 脅威)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 増加攻撃力",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "150% 脅威",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "RLethalityDamage": {
+                    "text": "150% 脅威",
+                    "parts": [
+                        {
+                            "by": "lethality",
+                            "text": "150% 脅威",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "ReducedDamageFinal": {
+                    "text": "125–275 (レベル 1–18) (+40% 増加攻撃力) (+75% 脅威)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                145,
+                                165,
+                                185,
+                                200,
+                                215,
+                                225,
+                                235,
+                                245,
+                                255,
+                                265,
+                                270,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 増加攻撃力",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "75% 脅威",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ReducedDamage": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ReducedDamageFinal": {
+                            "text": "150–330 (レベル 1–18) (+48% 増加攻撃力) (+90% 脅威)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        174,
+                                        198,
+                                        222,
+                                        240,
+                                        258,
+                                        270,
+                                        282,
+                                        294,
+                                        306,
+                                        318,
+                                        324,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "48% 増加攻撃力",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "90% 脅威",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "十字型の範囲内のすべての敵チャンピオンに攻撃して、体力が250–550 (レベル 1–18) (+80% 増加攻撃力) (+150% 脅威)を下回る対象のところまで瞬間移動してとどめを刺す。体力がこのしきい値を上回っているチャンピオンおよびチャンピオン以外の敵は、代わりにこの体力しきい値の60%にあたる物理ダメージ(150–330 (レベル 1–18) (+48% 増加攻撃力) (+90% 脅威))を受ける。\n十字の範囲内で敵チャンピオンが倒されると、20秒間、このスキルをコスト無しで再発動可能になる。そのチャンピオンにとどめを刺したのが自身だった場合、最後にアシストした味方もキルゴールドを獲得する。自分以外がとどめを刺した場合、自身もキルゴールドを獲得できる。",
+                    "markup": "十字型の範囲内のすべての敵チャンピオンに攻撃して、体力が<scaleAD><number of=\"RDamage\">250–550 (レベル 1–18) (+80% 増加攻撃力) (+150% 脅威)</number></scaleAD>を下回る対象のところまで瞬間移動して<danger>とどめを刺す</danger>。体力がこのしきい値を上回っているチャンピオンおよびチャンピオン以外の敵は、代わりにこの体力しきい値の<number of=\"ReducedDamage\" times=\"100\" unit=\"%\">60%</number>にあたる物理ダメージ(<physicalDamage><number of=\"ReducedDamageFinal\">150–330 (レベル 1–18) (+48% 増加攻撃力) (+90% 脅威)</number></physicalDamage>)を受ける。<br><br>十字の範囲内で敵チャンピオンが倒されると、<number of=\"RRecastDuration\">20</number>秒間、このスキルをコスト無しで<recast>再発動</recast>可能になる。そのチャンピオンにとどめを刺したのが自身だった場合、最後にアシストした味方もキルゴールドを獲得する。自分以外がとどめを刺した場合、自身もキルゴールドを獲得できる。<br>"
+                }
+            },
+            "live": [
+                "f9",
+                "f10"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "PykeRSpellPassive",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "PykeRTrail",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "機動性",
+        "ステルス"
+    ],
+    "since": "8.11",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02966
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PykeBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "PykeCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "PykeBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,623 @@
+{
+    "id": 60018,
+    "alias": "Jade_Tristana",
+    "name": "트리스타나",
+    "title": "메글링 여단 사수",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60018.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 22,
+        "armorPerLevel": 3,
+        "attackDamage": 49.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 497,
+        "healthPerLevel": 82,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 225,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 325,
+        "selectionHeight": 110,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TristanaPassive",
+            "name": "정조준",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_drawabead.png",
+            "ranks": 1,
+            "summary": "레벨이 올라갈수록 트리스타나의 공격 사거리도 올라갑니다.",
+            "description": "트리스타나의 공격 사거리와 폭발 탄환의 사거리가 영구적으로 0–153 (레벨 1–18) 증가합니다.",
+            "markup": "<mainText>트리스타나의 공격 사거리와 <spellName>폭발 탄환</spellName>의 사거리가 영구적으로 <number of=\"BonusPassiveRange\">0–153 (레벨 1–18)</number> 증가합니다.</mainText>",
+            "formulas": {
+                "BonusPassiveRange": {
+                    "text": "0–153 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                9,
+                                18,
+                                27,
+                                36,
+                                45,
+                                54,
+                                63,
+                                72,
+                                81,
+                                90,
+                                99,
+                                108,
+                                117,
+                                126,
+                                135,
+                                144,
+                                153
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TristanaQ",
+            "name": "속사",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_headshot.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 마나",
+            "range": [
+                20
+            ],
+            "summary": "트리스타나가 짧은 시간 동안 공격 속도를 높이며 빠르게 탄환을 발사합니다.",
+            "description": "트리스타나가 7초 동안 30/45/60/75/90%의 공격 속도를 얻습니다.",
+            "markup": "트리스타나가 <number of=\"BuffDuration\">7</number>초 동안 <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/45/60/75/90%</number>의 공격 속도</attackSpeed>를 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "공격 속도",
+                    "text": "30/45/60/75/90%"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.45,
+                    0.6,
+                    0.75,
+                    0.9
+                ],
+                "BuffDuration": [
+                    7
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TristanaW",
+            "name": "로켓 점프",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_rendingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 마나",
+            "range": [
+                900
+            ],
+            "summary": "트리스타나가 땅에 대포를 쏴 먼 곳으로 이동하며 착지한 지점의 적에게 피해를 입히고 둔화시킵니다.",
+            "description": "트리스타나가 땅에 대포를 발사해 지정한 위치로 도약합니다. 착지 시 70/115/160/205/250 (+80% 주문력)의 마법 피해를 입히고 2.5초 동안 60% 둔화시킵니다. 챔피언 킬 또는 어시스트를 기록하면 재사용 대기시간이 초기화됩니다.",
+            "markup": "트리스타나가 땅에 대포를 발사해 지정한 위치로 도약합니다. 착지 시 <magicDamage><number of=\"LandingDamage\">70/115/160/205/250 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">2.5</number>초 동안 <number of=\"Slow\" unit=\"%\">60%</number> <status>둔화</status>시킵니다. 챔피언 킬 또는 어시스트를 기록하면 재사용 대기시간이 초기화됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "Slow": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "LandingDamage": {
+                    "text": "70/115/160/205/250 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TristanaE",
+            "name": "폭발 화약",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_explosiveshot.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 마나",
+            "range": [
+                550
+            ],
+            "summary": "트리스타나가 적을 처치할 때마다 대포알이 조각조각 터지면서 주변 적에게 피해를 입힙니다. 사용 시 대상 유닛에게 지속 피해를 입히고 받는 체력 회복량을 감소시킵니다.",
+            "description": "기본 지속 효과: 트리스타나가 기본 공격으로 처치한 적이 폭발하면서 주변 적에게 50/75/100/125/150 (+25% 주문력)의 마법 피해를 입힙니다.\n사용 시: 지정한 적을 분쇄해, 5초 동안 50%의 고통스러운 상처를 적용하고 110/150/190/230/270 (+100% 주문력)의 마법 피해를 입힙니다.",
+            "details": "고통스러운 상처: 체력 회복 및 재생 효과를 감소시킵니다.",
+            "markup": "<spellPassive>기본 지속 효과: </spellPassive>트리스타나가 기본 공격으로 처치한 적이 폭발하면서 주변 적에게 <magicDamage><number of=\"PassiveDamage\">50/75/100/125/150 (+25% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><spellActive>사용 시: </spellActive>지정한 적을 분쇄해, <number of=\"GrievousDuration\">5</number>초 동안 <keyword>50%의 고통스러운 상처</keyword>를 적용하고 <magicDamage><number of=\"{8b3077db}\">110/150/190/230/270 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "기본 지속 효과 폭발 피해량",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "지속 피해",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveDot": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "GrievousAmount": [
+                    0.5
+                ],
+                "GrievousDuration": [
+                    5
+                ],
+                "PassiveAPRatio": [
+                    0.25
+                ],
+                "PassiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "50/75/100/125/150 (+25% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 주문력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{5948c87d}": {
+                    "text": "22/30/38/46/54 (+20% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                30,
+                                38,
+                                46,
+                                54
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 주문력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{8b3077db}": {
+                    "text": "110/150/190/230/270 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_TristanaE",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TristanaR",
+            "name": "대구경 탄환",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tristana_bustershot.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                550
+            ],
+            "summary": "트리스타나가 무기에 거대한 대포알을 장착하여 적 유닛에게 발사합니다. 대포알은 대상에게 마법 피해를 입히고 뒤로 밀어냅니다.",
+            "description": "트리스타나가 적에게 거대한 대포를 발사하여 300/400/500 (+150% 주문력)의 마법 피해를 입히고 피해를 입힌 적과 그 주변 유닛을 600/800/1000만큼 뒤로 밀어냅니다.",
+            "markup": "<mainText>트리스타나가 적에게 거대한 대포를 발사하여 <magicDamage><number of=\"DamageCalc\">300/400/500 (+150% 주문력)</number>의 마법 피해</magicDamage>를 입히고 피해를 입힌 적과 그 주변 유닛을 <number of=\"KnockbackDistance\">600/800/1000</number>만큼 <status>뒤로 밀어냅니다</status>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "밀려나는 거리",
+                    "text": "600/800/1000"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    300,
+                    400,
+                    500
+                ],
+                "KnockbackDistance": [
+                    600,
+                    800,
+                    1000
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "300/400/500 (+150% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 주문력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TristanaR",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "기동력",
+        "기본 공격"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.22560975,
+        "missileSpeed": 2250
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TristanaBasicAttack",
+            "probability": 0.85,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TristanaCritAttack",
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TristanaBasicAttack2",
+            "probability": 0.15,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

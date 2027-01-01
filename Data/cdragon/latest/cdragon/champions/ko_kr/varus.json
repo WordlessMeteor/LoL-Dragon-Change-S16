@@ -1,0 +1,1162 @@
+{
+    "id": 110,
+    "alias": "Varus",
+    "name": "바루스",
+    "title": "응징의 화살",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 575,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 105,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VarusPassive",
+            "name": "죽지 않는 복수심",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuspassive.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "적을 처치하거나 어시스트를 올리면 잠시 바루스의 공격력과 주문력이 상승합니다. 대상이 챔피언인 경우 공격력과 주문력이 더 큰 폭으로 상승합니다.",
+            "description": "바루스가 적을 처치하면 5/7/9/11 (레벨 1/6/11/16)초간 공격 속도가 10/15/20% (레벨 1/7/13), 공격력이 14 × 추가 공격 속도, 주문력이 14 × 추가 공격 속도 상승합니다.\n챔피언 처치 관여 시 공격 속도가 30% (최고 공격 속도 제한을 초과할 수 있음), 공격력이 42 × 추가 공격 속도, 주문력이 42 × 추가 공격 속도 상승합니다.",
+            "markup": "바루스가 적을 처치하면 <number of=\"ASDuration\">5/7/9/11 (레벨 1/6/11/16)</number>초간 <attackSpeed>공격 속도가 <number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (레벨 1/7/13)</number></attackSpeed>, <scaleAD>공격력이 <number of=\"MinionAD\">14 × 추가 공격 속도</number></scaleAD>, <scaleAP>주문력이 <number of=\"MinionAP\">14 × 추가 공격 속도</number></scaleAP> 상승합니다.<br><br>챔피언 처치 관여 시 <attackSpeed>공격 속도가 <number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number></attackSpeed> (최고 공격 속도 제한을 초과할 수 있음), <scaleAD>공격력이 <number of=\"ChampionAD\">42 × 추가 공격 속도</number></scaleAD>, <scaleAP>주문력이 <number of=\"ChampionAP\">42 × 추가 공격 속도</number></scaleAP> 상승합니다.",
+            "values": {
+                "AStoADChampion": [
+                    42
+                ],
+                "AStoADMinion": [
+                    14
+                ],
+                "AStoAPChampion": [
+                    42
+                ],
+                "AStoAPMinion": [
+                    14
+                ],
+                "NewASCap": [
+                    3.33
+                ],
+                "PassiveAS": [
+                    0.3
+                ],
+                "PassiveASMinion": [
+                    0.1
+                ],
+                "PassiveASRatio": [
+                    0.4
+                ],
+                "PassiveASRatioMinion": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ASDuration": {
+                    "text": "5/7/9/11 (레벨 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                9,
+                                9,
+                                9,
+                                9,
+                                9,
+                                11,
+                                11,
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAD": {
+                    "text": "42 × 추가 공격 속도",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × 추가 공격 속도",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAP": {
+                    "text": "42 × 추가 공격 속도",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × 추가 공격 속도",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAS": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionAD": {
+                    "text": "14 × 추가 공격 속도",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × 추가 공격 속도",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAP": {
+                    "text": "14 × 추가 공격 속도",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × 추가 공격 속도",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAS": {
+                    "text": "10/15/20% (레벨 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AStoADChampion": [
+                            30
+                        ],
+                        "AStoADMinion": [
+                            15
+                        ],
+                        "AStoAPChampion": [
+                            30
+                        ],
+                        "AStoAPMinion": [
+                            15
+                        ],
+                        "NewASCap": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionAD": {
+                            "text": "30 × 추가 공격 속도",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × 추가 공격 속도",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChampionAP": {
+                            "text": "30 × 추가 공격 속도",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × 추가 공격 속도",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAD": {
+                            "text": "15 × 추가 공격 속도",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × 추가 공격 속도",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAP": {
+                            "text": "15 × 추가 공격 속도",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × 추가 공격 속도",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "바루스가 적을 처치하면 5/7/9/11 (레벨 1/6/11/16)초간 공격 속도가 10/15/20% (레벨 1/7/13), 공격력이 15 × 추가 공격 속도, 주문력이 15 × 추가 공격 속도 상승합니다.\n챔피언 처치 관여 시 공격 속도가 30% (최고 공격 속도 제한을 초과할 수 있음), 공격력이 30 × 추가 공격 속도, 주문력이 30 × 추가 공격 속도 상승합니다.",
+                    "markup": "바루스가 적을 처치하면 <number of=\"ASDuration\">5/7/9/11 (레벨 1/6/11/16)</number>초간 <attackSpeed>공격 속도가 <number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (레벨 1/7/13)</number></attackSpeed>, <scaleAD>공격력이 <number of=\"MinionAD\">15 × 추가 공격 속도</number></scaleAD>, <scaleAP>주문력이 <number of=\"MinionAP\">15 × 추가 공격 속도</number></scaleAP> 상승합니다.<br><br>챔피언 처치 관여 시 <attackSpeed>공격 속도가 <number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number></attackSpeed> (최고 공격 속도 제한을 초과할 수 있음), <scaleAD>공격력이 <number of=\"ChampionAD\">30 × 추가 공격 속도</number></scaleAD>, <scaleAP>주문력이 <number of=\"ChampionAP\">30 × 추가 공격 속도</number></scaleAP> 상승합니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "NewASCap": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castRange": [
+                650
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "VarusQ",
+            "name": "꿰뚫는 화살",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusq.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                925
+            ],
+            "summary": "바루스가 조준한 다음 강화된 화살을 발사하면, 조준한 시간에 비례하여 사거리와 피해량이 늘어납니다.",
+            "description": "충전 시작 시: 바루스가 다음 화살을 조준하며 20% 둔화됩니다. 4초가 경과한 후 쏘지 않으면 바루스가 스킬을 취소하고 소모한 마나의 50%를 돌려받습니다.\n발사 시: 바루스가 화살을 발사하여 50/100/150/200/250 (+80% 추가 공격력)의 물리 피해를 입힙니다. 관통당한 적 하나당 15%씩 피해량이 감소합니다. (최소 33%) 피해량과 역병 폭발 효과는 충전 시간에 비례해 최대 70%까지 증가합니다. (최대 85/170/255/340/425 (+136% 추가 공격력)의 물리 피해)",
+            "markup": "<attention>충전 시작 시:</attention> 바루스가 다음 화살을 조준하며 <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number> <status>둔화</status>됩니다. <number of=\"MaxChannelDuration\">4</number>초가 경과한 후 쏘지 않으면 바루스가 스킬을 취소하고 소모한 마나의 <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>를 돌려받습니다.<br><br><attention>발사 시:</attention> 바루스가 화살을 발사하여 <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+80% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 관통당한 적 하나당 <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number>씩 피해량이 감소합니다. (최소 <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>) 피해량과 <keywordMajor>역병</keywordMajor> 폭발 효과는 충전 시간에 비례해 최대 <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>까지 증가합니다. (최대 <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+136% 추가 공격력)</number>의 물리 피해</physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamageMin": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "CDRefund": [
+                    3
+                ],
+                "FalloffPercent": [
+                    0.15
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "MaxChannelAmp": [
+                    0.7
+                ],
+                "MaxChannelDuration": [
+                    4
+                ],
+                "MinDamagePercent": [
+                    0.33
+                ],
+                "MoveSpeedMod": [
+                    -0.2
+                ],
+                "tADRatioMin": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamageMax": {
+                    "text": "85/170/255/340/425 (+136% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                170,
+                                255,
+                                340,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "136% 추가 공격력",
+                            "values": [
+                                1.36
+                            ]
+                        }
+                    ]
+                },
+                "{b3ef3984}": {
+                    "text": "50/100/150/200/250 (+80% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 추가 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% 추가 공격력",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 추가 공격력",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "충전 시작 시: 바루스가 다음 화살을 조준하며 20% 둔화됩니다. 4초가 경과한 후 쏘지 않으면 바루스가 스킬을 취소하고 소모한 마나의 50%를 돌려받습니다.\n발사 시: 바루스가 화살을 발사하여 50/100/150/200/250 (+90% 추가 공격력)의 물리 피해를 입힙니다. 관통당한 적 하나당 15%씩 피해량이 감소합니다. (최소 33%) 피해량과 역병 폭발 효과는 충전 시간에 비례해 최대 70%까지 증가합니다. (최대 85/170/255/340/425 (+153% 추가 공격력)의 물리 피해)",
+                    "markup": "<attention>충전 시작 시:</attention> 바루스가 다음 화살을 조준하며 <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number> <status>둔화</status>됩니다. <number of=\"MaxChannelDuration\">4</number>초가 경과한 후 쏘지 않으면 바루스가 스킬을 취소하고 소모한 마나의 <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>를 돌려받습니다.<br><br><attention>발사 시:</attention> 바루스가 화살을 발사하여 <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 관통당한 적 하나당 <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number>씩 피해량이 감소합니다. (최소 <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>) 피해량과 <keywordMajor>역병</keywordMajor> 폭발 효과는 충전 시간에 비례해 최대 <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>까지 증가합니다. (최대 <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% 추가 공격력)</number>의 물리 피해</physicalDamage>)"
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% 추가 공격력",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 추가 공격력",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "충전 시작 시: 바루스가 다음 화살을 조준하며 20% 둔화됩니다. 4초가 경과한 후 쏘지 않으면 바루스가 스킬을 취소하고 소모한 마나의 50%를 돌려받습니다.\n발사 시: 바루스가 화살을 발사하여 50/100/150/200/250 (+90% 추가 공격력)의 물리 피해를 입힙니다. 관통당한 적 하나당 15%씩 피해량이 감소합니다. (최소 33%) 피해량과 역병 폭발 효과는 충전 시간에 비례해 최대 70%까지 증가합니다. (최대 85/170/255/340/425 (+153% 추가 공격력)의 물리 피해)",
+                    "markup": "<attention>충전 시작 시:</attention> 바루스가 다음 화살을 조준하며 <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number> <status>둔화</status>됩니다. <number of=\"MaxChannelDuration\">4</number>초가 경과한 후 쏘지 않으면 바루스가 스킬을 취소하고 소모한 마나의 <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>를 돌려받습니다.<br><br><attention>발사 시:</attention> 바루스가 화살을 발사하여 <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 관통당한 적 하나당 <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number>씩 피해량이 감소합니다. (최소 <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>) 피해량과 <keywordMajor>역병</keywordMajor> 폭발 효과는 충전 시간에 비례해 최대 <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>까지 증가합니다. (최대 <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% 추가 공격력)</number>의 물리 피해</physicalDamage>)"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VarusW",
+            "name": "역병 화살",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusw.png",
+            "ranks": 5,
+            "cooldown": [
+                40
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                750
+            ],
+            "summary": "기본 지속 효과: 바루스의 기본 공격이 추가 마법 피해를 입히고 역병을 붙입니다. 바루스가 이 대상을 다른 스킬로 공격하면 역병이 폭발하며 대상의 최대 체력에 비례한 마법 피해를 입힙니다. 사용 시: 다음번 꿰뚫는 화살이 강화됩니다.",
+            "description": "기본 지속 효과: 바루스의 기본 공격이 4/10/16/22/28 (+30% 주문력) (+20% 추가 공격력)의 마법 피해를 추가로 입히고 6초 동안 역병 중첩을 적용합니다. (최대 3회 중첩)\n바루스가 다른 스킬을 사용해 역병 중첩을 폭발시키면 중첩 횟수당 최대 체력의 2.5/3/3.5/4/4.5% (+1.4% / 100 주문력)에 해당하는 마법 피해를 입힙니다. (최대 피해량: 최대 체력의 7.5/9/10.5/12/13.5% (+4.2% / 100 주문력)) 챔피언과 에픽 몬스터를 대상으로 역병을 폭발시키면 기본 스킬의 재사용 대기시간이 중첩 횟수당 최대 재사용 대기시간의 11%만큼 감소합니다.\n사용 시: 다음 꿰뚫는 화살 스킬이 잃은 체력의 6/7/8/9/10%에 해당하는 마법 피해를 추가로 입힙니다. 피해량은 충전 시간에 비례하여 잃은 체력의 10.2/11.9/13.6/15.3/17%까지 증가합니다.",
+            "details": "역병 폭발로 인한 기본 지속 효과 피해량은 정글 몬스터에게 중첩당 최대 120의 피해를 입힙니다.",
+            "markup": "<spellPassive>기본 지속 효과: </spellPassive>바루스의 기본 공격이 <magicDamage><number of=\"OnHitDamage\">4/10/16/22/28 (+30% 주문력) (+20% 추가 공격력)</number>의 마법 피해</magicDamage>를 추가로 입히고 <number of=\"DebuffDuration\">6</number>초 동안 <keywordMajor>역병</keywordMajor> 중첩을 적용합니다. (최대 <number of=\"MaxStacks\">3</number>회 중첩)<br><br>바루스가 다른 스킬을 사용해 <keywordMajor>역병</keywordMajor> 중첩을 폭발시키면 중첩 횟수당 <magicDamage>최대 체력의 <number of=\"PercentHPPerStack\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.4% / 100 주문력)</number>에 해당하는 마법 피해</magicDamage>를 입힙니다. (최대 피해량: <magicDamage>최대 체력의 <number of=\"MaxPercentHPPerStack\" times=\"100\" unit=\"%\">7.5/9/10.5/12/13.5% (+4.2% / 100 주문력)</number></magicDamage>) 챔피언과 에픽 몬스터를 대상으로 <keywordMajor>역병</keywordMajor>을 폭발시키면 기본 스킬의 재사용 대기시간이 중첩 횟수당 최대 재사용 대기시간의 <number of=\"CDRPerBlightStack\" times=\"100\" unit=\"%\">11%</number>만큼 감소합니다.<br><br><spellActive>사용 시:</spellActive> 다음 <spellName>꿰뚫는 화살</spellName> 스킬이 <magicDamage>잃은 체력의 <number of=\"QEmpowerPercentHP\" times=\"100\" unit=\"%\">6/7/8/9/10%</number>에 해당하는 마법 피해</magicDamage>를 추가로 입힙니다. 피해량은 충전 시간에 비례하여 <magicDamage>잃은 체력의 <number of=\"MaxQEmpowerPercentHP\" times=\"100\" unit=\"%\">10.2/11.9/13.6/15.3/17%</number></magicDamage>까지 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "공격 시 피해량",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "적 최대 체력 비례 피해량",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "잃은 체력 비례 피해량",
+                    "text": "6/7/8/9/10%"
+                }
+            ],
+            "values": {
+                "BasePercentHPPerStack": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "CDRPerBlightStack": [
+                    0.11
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "MaxMonsterDamage": [
+                    120
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "OnHitADRatio": [
+                    0.2
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "QEmpowerMonsterCap": [
+                    360
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxChargeHPDamage": [
+                    1.7
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ],
+                "VarusWOnHitDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "WQHealthDamage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "MaxPercentHPPerStack": {
+                    "text": "7.5/9/10.5/12/13.5% (+4.2% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075,
+                                0.09,
+                                0.105,
+                                0.12,
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.2% / 100 주문력",
+                            "values": [
+                                0.00042
+                            ]
+                        }
+                    ]
+                },
+                "MaxQEmpowerPercentHP": {
+                    "text": "10.2/11.9/13.6/15.3/17%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.102,
+                                0.119,
+                                0.136,
+                                0.153,
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "4/10/16/22/28 (+30% 주문력) (+20% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 추가 공격력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPPerStack": {
+                    "text": "2.5/3/3.5/4/4.5% (+1.4% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.4% / 100 주문력",
+                            "values": [
+                                0.00014
+                            ]
+                        }
+                    ]
+                },
+                "QEmpowerPercentHP": {
+                    "text": "6/7/8/9/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VarusE",
+            "name": "퍼붓는 화살",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuse.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 마나",
+            "range": [
+                925
+            ],
+            "summary": "바루스가 화살을 비처럼 쏟아부어 물리 피해를 주고 지면을 오염시킵니다. 오염된 지면은 적의 이동 속도를 늦추며 자신에 대한 체력 회복 및 재생 효과를 감소시킵니다.",
+            "description": "바루스가 화살을 비처럼 쏟아부어 60/90/120/150/180 (+90% 추가 공격력)의 물리 피해를 입히고 4초 동안 지면을 오염시켜 적을 30/35/40/45/50% 둔화시키며 40%의 고통스러운 상처를 남깁니다.",
+            "details": "고통스러운 상처는 치유 및 회복 효과를 감소시킵니다.",
+            "markup": "바루스가 화살을 비처럼 쏟아부어 <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+90% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"GroundDuration\">4</number>초 동안 지면을 오염시켜 적을 <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> <status>둔화</status>시키며 <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>의 고통스러운 상처를 남깁니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "둔화",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BonusADRatio": [
+                    0.9
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    0.5
+                ],
+                "GroundDuration": [
+                    4
+                ],
+                "SlowPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+90% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 추가 공격력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/90/120/150/180 (+110% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% 추가 공격력",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "바루스가 화살을 비처럼 쏟아부어 60/90/120/150/180 (+110% 추가 공격력)의 물리 피해를 입히고 4초 동안 지면을 오염시켜 적을 30/35/40/45/50% 둔화시키며 40%의 고통스러운 상처를 남깁니다.",
+                    "markup": "바루스가 화살을 비처럼 쏟아부어 <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+110% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"GroundDuration\">4</number>초 동안 지면을 오염시켜 적을 <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> <status>둔화</status>시키며 <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>의 고통스러운 상처를 남깁니다."
+                }
+            },
+            "castTime": 0.2419,
+            "missiles": [
+                {
+                    "spell": "VarusEMissileDummy",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "VarusEMissileDummyMedium",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VarusR",
+            "name": "부패의 사슬",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                1300
+            ],
+            "summary": "바루스가 부패의 촉수를 발사하여 처음 맞은 적 챔피언의 이동을 차단합니다. 촉수는 주변의 감염되지 않은 챔피언들에게 계속 뻗어 나가 닿은 적들을 모두 이동 불가 상태로 만듭니다.",
+            "description": "바루스가 부패의 촉수를 발사해 처음 맞은 챔피언을 2초 동안 속박하고 150/250/350 (+100% 주문력)의 마법 피해를 입힙니다. 속박된 적은 지속시간에 걸쳐 역병 중첩이 3회 쌓입니다.\n촉수는 대상으로부터 감염되지 않은 적 챔피언에게 뻗어 나가, 닿은 적에게 동일한 양의 피해를 입히고 속박합니다.",
+            "markup": "바루스가 부패의 촉수를 발사해 처음 맞은 챔피언을 <number of=\"RootDuration\">2</number>초 동안 <status>속박</status>하고 <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. <status>속박</status>된 적은 지속시간에 걸쳐 <keywordMajor>역병</keywordMajor> 중첩이 <number of=\"PassiveStacks\">3</number>회 쌓입니다.<br><br>촉수는 대상으로부터 감염되지 않은 적 챔피언에게 뻗어 나가, 닿은 적에게 동일한 양의 피해를 입히고 <status>속박</status>합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "PassiveStacks": [
+                    3
+                ],
+                "PassiveStacksAdded": [
+                    3
+                ],
+                "RootDuration": [
+                    2
+                ],
+                "TimeBetweenStackAddition": [
+                    0.5
+                ],
+                "VarusRLeashTimer": [
+                    1.75
+                ],
+                "VarusRTargetAcquisitionRange": [
+                    650
+                ],
+                "VarusRTargetLeashRange": [
+                    600
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "장거리",
+        "기본 공격"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01706
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VarusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VarusCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

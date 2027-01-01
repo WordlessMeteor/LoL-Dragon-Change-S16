@@ -1,0 +1,479 @@
+{
+    "id": 60026,
+    "alias": "Jade_Zilean",
+    "name": "Zilean",
+    "title": "El Guardián del Tiempo",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60026.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 14.55,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.6,
+        "attackDamagePerLevel": 3,
+        "attackRange": 600,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 451,
+        "healthPerLevel": 71,
+        "healthRegen": 1.02,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "mana": 320,
+        "manaPerLevel": 60,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 185,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ZileanPassive",
+            "name": "Aprendizaje intenso",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_slow.png",
+            "ranks": 1,
+            "summary": "Zilean y sus aliados obtienen experiencia adicional.",
+            "description": "Zilean y sus aliados reciben un 8% de experiencia adicional.\nExperiencia adicional total otorgada a tu equipo: @f1@.",
+            "markup": "Zilean y sus aliados reciben un <number of=\"BonusExperiencePercent\" unit=\"%\">8%</number> de experiencia adicional.<br><br>Experiencia adicional total otorgada a tu equipo: <scaleArmor>@f1@</scaleArmor>.",
+            "values": {
+                "BonusExperiencePercent": [
+                    8
+                ]
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ZileanQ",
+            "name": "Bomba de relojería",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_chronoblast.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 Maná",
+            "range": [
+                650
+            ],
+            "summary": "Zilean coloca una bomba de relojería sobre su objetivo que inflige daño a los enemigos cercanos cuando explota.",
+            "description": "Zilean coloca una bomba de efecto retardado sobre un objetivo. Tras 4 segundos, esta bomba explota e inflige 90/145/200/260/320 (+90% PH) de daño mágico a todos los enemigos circundantes.\nAl adherir una segunda Bomba de relojería a un objetivo, la primera detonará al instante.",
+            "markup": "Zilean coloca una bomba de efecto retardado sobre un objetivo. Tras <number of=\"CountdownTimer\">4</number> segundos, esta bomba explota e inflige <magicDamage><number of=\"TotalDamage\">90/145/200/260/320 (+90% PH)</number> de daño mágico</magicDamage> a todos los enemigos circundantes.<br><br>Al adherir una segunda <spellName>Bomba de relojería</spellName> a un objetivo, la primera detonará al instante.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "90/145/200/260/320"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    260,
+                    320
+                ],
+                "CountdownTimer": [
+                    4
+                ],
+                "ExplosionRadius": [
+                    350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/145/200/260/320 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ZileanW",
+            "name": "Retroceder",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_recall.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                15,
+                12,
+                9,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Zilean reduce el resto de sus enfriamientos.",
+            "description": "Zilean reduce el enfriamiento de sus otras habilidades 10 s.",
+            "markup": "Zilean reduce el enfriamiento de sus otras habilidades <number of=\"CooldownRefund\">10</number> s.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "18/15/12/9/6"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    10
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ZileanE",
+            "name": "Distorsión temporal",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_haste.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Maná",
+            "range": [
+                650
+            ],
+            "summary": "Zilean aumenta la velocidad de movimiento de un campeón aliado o ralentiza a uno enemigo.",
+            "description": "Zilean aumenta la velocidad de movimiento de un campeón aliado o ralentiza a un campeón enemigo un 55% durante 2.5/3.25/4/4.75/5.5 s.",
+            "markup": "Zilean aumenta la <speed>velocidad de movimiento</speed> de un campeón aliado o <status>ralentiza</status> a un campeón enemigo un <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">55%</number> durante <number of=\"Duration\">2.5/3.25/4/4.75/5.5</number> s.",
+            "levelUp": [
+                {
+                    "name": "Duración",
+                    "text": "2.5/3.25/4/4.75/5.5"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5,
+                    3.25,
+                    4,
+                    4.75,
+                    5.5
+                ],
+                "MoveSpeedMod": [
+                    0.55
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ZileanR",
+            "name": "Alteración del tiempo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_timetwister.png",
+            "ranks": 3,
+            "cooldown": [
+                180
+            ],
+            "cost": [
+                125,
+                150,
+                175
+            ],
+            "costText": "125/150/175 Maná",
+            "range": [
+                900
+            ],
+            "summary": "Zilean se marca a sí mismo o a un campeón aliado con una runa protectora temporal. Si el objetivo recibe daño mortal, se desplaza hacia atrás en el tiempo y recupera vida.",
+            "description": "Zilean se marca a sí mismo o a un campeón aliado con una runa protectora temporal durante 7 s. Si el objetivo recibe daño mortal, se desplaza hacia atrás en el tiempo y recupera 600/850/1100 (+200% PH) de vida.",
+            "markup": "Zilean se marca a sí mismo o a un campeón aliado con una runa protectora temporal durante <number of=\"RDuration\">7</number> s. Si el objetivo recibe daño mortal, se desplaza hacia atrás en el tiempo y recupera <healing><number of=\"RTotalHeal\">600/850/1100 (+200% PH)</number> de vida</healing>.",
+            "levelUp": [
+                {
+                    "name": "Curar",
+                    "text": "600/850/1100"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "125/150/175"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "RBaseHeal": [
+                    600,
+                    850,
+                    1100
+                ],
+                "RDuration": [
+                    7
+                ],
+                "ReviveStateDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RTotalHeal": {
+                    "text": "600/850/1100 (+200% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                600,
+                                850,
+                                1100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% PH",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Control de adversario",
+        "Protección aliada"
+    ],
+    "attack": {
+        "castTime": 0.288,
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ZileanBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ZileanCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ZileanBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,798 @@
+{
+    "id": 60266,
+    "alias": "Jade_Aatrox",
+    "name": "Άατροξ",
+    "title": "Η Λεπίδα των Ντάρκιν",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60266.png",
+    "resource": "Πηγάδι Αίματος",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 17.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 150,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 480,
+        "healthPerLevel": 85,
+        "healthRegen": 1.25,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 75,
+        "manaPerLevel": 45,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AatroxPassive",
+            "name": "Πηγάδι Αίματος",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Όταν χρησιμοποιεί μια ικανότητα που κοστίζει Ζωή, ο Άατροξ αποθηκεύει τη ζημιά που προκαλεί στον εαυτό του στο Πηγάδι Αίματος. Όταν δέχεται θανατηφόρα ζημιά, ο Άατροξ αντλεί το αίμα από το πηγάδι και το ανακτά ως Ζωή για μικρό χρονικό διάστημα. Επιπλέον, ο Άατροξ κερδίζει 1% Ταχύτητα Επίθεσης για κάθε 2% αίματος που υπάρχει στο πηγάδι.",
+            "description": "Ο Άατροξ αποθηκεύει τη ζημιά που προκαλεί στον εαυτό του από τις ικανότητές του στο Πηγάδι Αίματος και αποκτά 1% Ταχύτητα Επίθεσης για κάθε 2% που έχει αποθηκεύσει.\nΌταν δεχτεί θανατηφόρο χτύπημα, ο Άατροξ αδειάζει το Πηγάδι Αίματος για να αποφύγει τον θάνατο, επαναφέροντας 35% μέγιστου Μάνα - 135% μέγιστου Μάνα Ζωή μέσα σε διάστημα 3 δευτ. 225/200/175/150 (Επίπεδο 1/6/11/16) δευτ. Χρόνος Επαναφόρτισης.",
+            "details": "Το Πηγάδι Αίματος του Άατροξ εξασθενεί κατά 2% μέγιστου Μάνα ανά δευτερόλεπτο όταν βρίσκεται εκτός μάχης.",
+            "markup": "Ο Άατροξ αποθηκεύει τη ζημιά που προκαλεί στον εαυτό του από τις ικανότητές του στο <keywordMajor>Πηγάδι Αίματος</keywordMajor> και αποκτά <attackSpeed><number of=\"AttackSpeedGain\" unit=\"%\">1%</number> Ταχύτητα Επίθεσης</attackSpeed> για κάθε <number of=\"SpeedPerBloodWell\" unit=\"%\">2%</number> που έχει αποθηκεύσει.<br><br>Όταν δεχτεί θανατηφόρο χτύπημα, ο Άατροξ αδειάζει το <keywordMajor>Πηγάδι Αίματος</keywordMajor> για να αποφύγει τον θάνατο, επαναφέροντας <healing><number of=\"{e8933305}\">35% μέγιστου Μάνα</number> - <number of=\"{735c0acf}\">135% μέγιστου Μάνα</number> Ζωή</healing> μέσα σε διάστημα <number of=\"HealthGainDuration\">3</number> δευτ. <number of=\"PassiveCooldown\">225/200/175/150 (Επίπεδο 1/6/11/16)</number> δευτ. Χρόνος Επαναφόρτισης.",
+            "values": {
+                "AttackSpeedGain": [
+                    1
+                ],
+                "DecayRate": [
+                    2
+                ],
+                "HealthGainDuration": [
+                    3
+                ],
+                "SpeedPerBloodWell": [
+                    2
+                ],
+                "TotalPoolPercentage": [
+                    35
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "225/200/175/150 (Επίπεδο 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                225,
+                                225,
+                                225,
+                                225,
+                                225,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                175,
+                                175,
+                                175,
+                                175,
+                                175,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{735c0acf}": {
+                    "text": "135% μέγιστου Μάνα",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "135% μέγιστου Μάνα",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                },
+                "{a95da23c}": {
+                    "text": "2% μέγιστου Μάνα",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% μέγιστου Μάνα",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{e8933305}": {
+                    "text": "35% μέγιστου Μάνα",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% μέγιστου Μάνα",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AatroxQ",
+            "name": "Σκοτεινή Πτήση",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "costText": "Κοστίζει το 10% της τρέχουσας Ζωής (10% τρέχουσας Ζωής).",
+            "range": [
+                650
+            ],
+            "summary": "Ο Άατροξ εκτοξεύεται στον αέρα και προσγειώνεται με δύναμη στην επιλεγμένη περιοχή, προκαλώντας ζημιά και εκτοξεύοντας στον αέρα εχθρούς που βρίσκονται στο κέντρο της πρόσκρουσης.",
+            "description": "Ο Άατροξ εκτοξεύεται στον αέρα και προσγειώνεται με δύναμη, προκαλώντας 70/115/160/205/250 (+60% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά σε όλους τους κοντινούς εχθρούς και εκσφενδονίζοντας τους στόχους στο κέντρο της πρόσκρουσης για 1 δευτ.",
+            "markup": "Ο Άατροξ εκτοξεύεται στον αέρα και προσγειώνεται με δύναμη, προκαλώντας <physicalDamage><number of=\"QDamage\">70/115/160/205/250 (+60% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> σε όλους τους κοντινούς εχθρούς και <status>εκσφενδονίζοντας</status> τους στόχους στο κέντρο της πρόσκρουσης για <number of=\"QKnockupDuration\">1</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "QBonusADRatio": [
+                    0.6
+                ],
+                "QDamageRadius": [
+                    310
+                ],
+                "QHealthCostPercent": [
+                    0.1
+                ],
+                "QKnockupDuration": [
+                    1
+                ],
+                "QKnockupRadius": [
+                    190
+                ],
+                "QMaxLeapRange": [
+                    650
+                ]
+            },
+            "formulas": {
+                "HealthCost": {
+                    "text": "10% τρέχουσας Ζωής",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "10% τρέχουσας Ζωής",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "70/115/160/205/250 (+60% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "area"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AatroxW",
+            "name": "Δίψα για Αίμα / Τιμή σε Αίμα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_w2.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "Χωρίς κόστος",
+            "summary": "Όσο η εναλλαγή είναι ενεργοποιημένη, ο Άατροξ προκαλεί επιπλέον ζημιά κάθε τρίτη επακόλουθη επίθεση σε βάρος της δικής του Ζωής. Όταν είναι απενεργοποιημένη, ο Άατροξ αναπληρώνει Ζωή με κάθε τρίτη επακόλουθη επίθεσή του.",
+            "description": "Εναλλαγή: Ο Άατροξ εναλλάσσει ανάμεσα στη Δίψα για Αίμα και την Τιμή σε Αίμα, αποκτώντας μπόνους επιδράσεις σε κάθε τρίτη επίθεση.\nΔίψα για Αίμα: Ο Άατροξ αναπληρώνει 20/25/30/35/40 (+25% μπόνους Ζημιάς Επίθεσης) Ζωή, που αυξάνεται σε 60/75/90/105/120 (+75% μπόνους Ζημιάς Επίθεσης) όταν βρίσκεται κάτω από το 50% Ζωής.\nΤιμή σε Αίμα: Ο Άατροξ προκαλεί 60/95/130/165/200 (+100% μπόνους Ζημιάς Επίθεσης) μπόνους Σωματική Ζημιά και χάνει 15/23.75/32.5/41.25/50 (+25% μπόνους Ζημιάς Επίθεσης) Ζωή.",
+            "markup": "<toggle>Εναλλαγή:</toggle> Ο Άατροξ εναλλάσσει ανάμεσα στη <keywordMajor>Δίψα για Αίμα</keywordMajor> και την <keywordMajor>Τιμή σε Αίμα</keywordMajor>, αποκτώντας μπόνους επιδράσεις σε κάθε <attention>τρίτη</attention> επίθεση.<br><br><keywordMajor>Δίψα για Αίμα: </keywordMajor>Ο Άατροξ αναπληρώνει <healing><number of=\"{fc3ca7f8}\">20/25/30/35/40 (+25% μπόνους Ζημιάς Επίθεσης)</number> Ζωή</healing>, που αυξάνεται σε <healing><number of=\"{049d8bc1}\">60/75/90/105/120 (+75% μπόνους Ζημιάς Επίθεσης)</number></healing> όταν βρίσκεται κάτω από το <scaleHealth><number of=\"LowHealthPercent\" unit=\"%\">50%</number> Ζωής</scaleHealth>.<br><br><keywordMajor>Τιμή σε Αίμα: </keywordMajor>Ο Άατροξ προκαλεί <physicalDamage><number of=\"WDamage\">60/95/130/165/200 (+100% μπόνους Ζημιάς Επίθεσης)</number> μπόνους Σωματική Ζημιά</physicalDamage> και <font color='#FF3300'>χάνει <number of=\"{10284fb6}\">15/23.75/32.5/41.25/50 (+25% μπόνους Ζημιάς Επίθεσης)</number> Ζωή</font>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Θεραπεία",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "LowHealthPercent": [
+                    50
+                ],
+                "WBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "WBaseHeal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WDamageADRatio": [
+                    1
+                ],
+                "WHealADRatio": [
+                    0.25
+                ],
+                "WLowHealthHealBonus": [
+                    3
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "60/95/130/165/200 (+100% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{049d8bc1}": {
+                    "text": "60/75/90/105/120 (+75% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{10284fb6}": {
+                    "text": "15/23.75/32.5/41.25/50 (+25% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                23.75,
+                                32.5,
+                                41.25,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{4e552c11}": {
+                    "text": "60/75/90/105/120 (+75% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{fc3ca7f8}": {
+                    "text": "20/25/30/35/40 (+25% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AatroxE",
+            "name": "Λεπίδες του Μαρτυρίου",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Κοστίζει το 5% της τρέχουσας Ζωής (5% τρέχουσας Ζωής).",
+            "range": [
+                1000
+            ],
+            "summary": "Ο Άατροξ εξαπολύει την ισχύ της λεπίδας του και προκαλεί ζημιά σε όλους τους εχθρούς, ενώ παράλληλα τους επιβραδύνει.",
+            "description": "Ο Άατροξ εξαπολύει την ισχύ της λεπίδας του και προκαλεί 75/120/165/210/255 (+60% Ισχύος Ικανότητας) (+60% μπόνους Ζημιάς Επίθεσης)Μαγική ζημιά σε όλους τους εχθρούς, ενώ παράλληλα τους επιβραδύνει κατά 40% για 1.75/2/2.25/2.5/2.75 δευτ.",
+            "markup": "Ο Άατροξ εξαπολύει την ισχύ της λεπίδας του και προκαλεί <magicDamage><number of=\"EDamage\">75/120/165/210/255 (+60% Ισχύος Ικανότητας) (+60% μπόνους Ζημιάς Επίθεσης)</number>Μαγική ζημιά</magicDamage> σε όλους τους εχθρούς, ενώ παράλληλα τους <status>επιβραδύνει</status> κατά <number of=\"ESlowAmount\" unit=\"%\">40%</number> για <number of=\"ESlowDuration\">1.75/2/2.25/2.5/2.75</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Διάρκεια",
+                    "text": "1.75/2/2.25/2.5/2.75"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "EAPRatio": [
+                    0.6
+                ],
+                "EBaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EBonusADRatio": [
+                    0.6
+                ],
+                "EHealthCostPercent": [
+                    0.05
+                ],
+                "ESlowAmount": [
+                    40
+                ],
+                "ESlowDuration": [
+                    1.75,
+                    2,
+                    2.25,
+                    2.5,
+                    2.75
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "75/120/165/210/255 (+60% Ισχύος Ικανότητας) (+60% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "HealthCost": {
+                    "text": "5% τρέχουσας Ζωής",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "5% τρέχουσας Ζωής",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxEConeMissile",
+                    "speed": 1250,
+                    "width": 40,
+                    "castRange": [
+                        1080
+                    ]
+                },
+                {
+                    "spell": "Jade_AatroxEConeMissile2",
+                    "speed": 1250,
+                    "width": 15,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AatroxR",
+            "name": "Σφαγή",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                25000
+            ],
+            "summary": "Ο Άατροξ ρουφάει το αίμα των εχθρών του, προκαλώντας ζημιά σε όλους τους κοντινούς αντίπαλους ήρωες και αποκτώντας αυξημένη Ταχύτητα Επίθεσης, καθώς και επιπλέον Εμβέλεια Επίθεσης για μικρό χρονικό διάστημα.",
+            "description": "Ο Άατροξ ρουφά το αίμα των εχθρών του, προκαλώντας 200/300/400 (+100% Ισχύος Ικανότητας) Μαγική Ζημιά σε όλους τους αντίπαλους Ήρωες γύρω του, αυξάνει την Ταχύτητα Επίθεσής του κατά 40/50/60% και αποκτά 175 Εμβέλεια Επίθεσης για 12 δευτ.",
+            "markup": "Ο Άατροξ ρουφά το αίμα των εχθρών του, προκαλώντας <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε όλους τους αντίπαλους Ήρωες γύρω του, αυξάνει την <attackSpeed>Ταχύτητα Επίθεσής του κατά <number of=\"RAttackSpeed\" times=\"100\" unit=\"%\">40/50/60%</number></attackSpeed> και αποκτά <attention><number of=\"RBonusRange\">175</number> Εμβέλεια Επίθεσης</attention> για <number of=\"RDuration\">12</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Ταχύτητα Επίθεσης",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RBonusRange": [
+                    175
+                ],
+                "RDuration": [
+                    12
+                ],
+                "RRadius": [
+                    550
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxRHeal",
+                    "speed": 1500,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Παρατεταμένη Ζημιά",
+        "Αυτοθεραπεία"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack"
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack1"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

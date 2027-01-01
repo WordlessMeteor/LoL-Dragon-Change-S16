@@ -1,0 +1,852 @@
+{
+    "id": 41,
+    "alias": "Gangplank",
+    "name": "Gangplank",
+    "title": "หายนะแห่งท้องทะเล",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GangplankPassive",
+            "name": "Trial by Fire",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
+            "ranks": 1,
+            "summary": "ทุก ๆ ไม่กี่วินาที การโจมตีระยะประชิดของ Gangplank จะจุดไฟเผาคู่ต่อสู้",
+            "description": "การโจมตีใกล้ของ Gangplank จะเผาไหม้เป้าหมาย สร้างความเสียหายจริงเพิ่มเติม 50–250 (เลเวล 1–18) (+100% โบนัสพลังโจมตี) หน่วยในช่วงเวลา 2.5 วินาที และมอบความเร็วเคลื่อนที่ 15–30% (เลเวล 1–18) ให้กับ Gangplank เป็นเวลา 2 วินาที\nการทำลายถังดินปืนจะรีเฟรชคูลดาวน์นี้และมอบความเร็วเคลื่อนที่ให้กับ Gangplank ในจำนวนที่เท่ากัน",
+            "details": "สร้างความเสียหาย 50% ให้กับป้อมปราการ\nParrrley จะไม่ทำให้ความสามารถนี้ทำงาน",
+            "markup": "การโจมตีใกล้ของ Gangplank จะเผาไหม้เป้าหมาย สร้าง<trueDamage>ความเสียหายจริงเพิ่มเติม <number of=\"TotalDamage\">50–250 (เลเวล 1–18) (+100% โบนัสพลังโจมตี)</number> หน่วย</trueDamage>ในช่วงเวลา <number of=\"DoTDuration\">2.5</number> วินาที และมอบ<speed>ความเร็วเคลื่อนที่ <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15–30% (เลเวล 1–18)</number> </speed>ให้กับ Gangplank เป็นเวลา <number of=\"MoveSpeedDuration\">2</number> วินาที<br><br>การทำลาย<keywordMajor>ถังดินปืน</keywordMajor>จะรีเฟรชคูลดาวน์นี้และมอบ<speed>ความเร็วเคลื่อนที่</speed>ให้กับ Gangplank ในจำนวนที่เท่ากัน",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Cooldown": [
+                    15
+                ],
+                "DoTDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "TurretDamageMult": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "15–30% (เลเวล 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.158824,
+                                0.167647,
+                                0.176471,
+                                0.185294,
+                                0.194118,
+                                0.202941,
+                                0.211765,
+                                0.220588,
+                                0.229412,
+                                0.238235,
+                                0.247059,
+                                0.255882,
+                                0.264706,
+                                0.273529,
+                                0.282353,
+                                0.291176,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–250 (เลเวล 1–18) (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                61.7647,
+                                73.5294,
+                                85.2941,
+                                97.0588,
+                                108.824,
+                                120.588,
+                                132.353,
+                                144.118,
+                                155.882,
+                                167.647,
+                                179.412,
+                                191.176,
+                                202.941,
+                                214.706,
+                                226.471,
+                                238.235,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            10
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GangplankQWrapper",
+            "name": "Parrrley",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4.5
+            ],
+            "cost": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "50/45/40/35/30 มานา",
+            "range": [
+                625
+            ],
+            "summary": "ยิงเป้าหมาย และทำการปล้นทองถ้าสังหารศัตรูสำเร็จ",
+            "description": "Gangplank ยิงลูกกระสุนออกไป สร้างความเสียหายกายภาพ 10/40/70/100/130 (+100% พลังโจมตี) หน่วย หากสกิลนี้สังหารเป้าหมายได้ Gangplank จะได้รับทองเพิ่มเติม 3/4/5/6/7 ทอง และเหรียญ Silver Serpent 4/5/6/7/8 เหรียญ\nGangplank สามารถใช้เหรียญ Silver Serpent ได้ที่ร้านค้าเพื่ออัปเกรด Cannon Barrage",
+            "details": "กระสุนจะติดเอฟเฟกต์ On-Hit (นอกเหนือจาก Trial by Fire) และสามารถติดคริติคอลเป็นความเสียหายกายภาพ 20/80/140/200/260 (+200% พลังโจมตี) หน่วย",
+            "markup": "Gangplank ยิงลูกกระสุนออกไป สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"ShotDamage\">10/40/70/100/130 (+100% พลังโจมตี)</number> หน่วย</physicalDamage> หากสกิลนี้สังหารเป้าหมายได้ Gangplank จะได้รับทองเพิ่มเติม 3/4/5/6/7 ทอง และเหรียญ Silver Serpent 4/5/6/7/8 เหรียญ<br><br>Gangplank สามารถใช้เหรียญ Silver Serpent ได้ที่ร้านค้าเพื่ออัปเกรด <spellName>Cannon Barrage</spellName>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "ทองที่ปล้นได้",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "เหรียญ Silver Serpernts ที่ปล้นได้",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CherryRatio": [
+                    0.07
+                ],
+                "CritDamageMod": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldProc": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "ManaRefundPercent": [
+                    0
+                ],
+                "PlunderThreshold": [
+                    500
+                ],
+                "SSProc": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "SpellDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "ShotCrit": {
+                    "text": "20/80/140/200/260 (+200% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/80/140/200/260",
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "ShotDamage": {
+                    "text": "10/40/70/100/130 (+100% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Gangplank ยิงลูกกระสุนออกไป สร้างความเสียหายกายภาพ 10/40/70/100/130 (+100% พลังโจมตี) หน่วย Gangplank จะได้รับทองและ Silver Serpent 7% ของความเสียหายที่ทำต่อแชมเปี้ยน หากสกิลนี้สังหารเป้าหมายได้ Gangplank จะได้รับทองเพิ่มเติม 3/4/5/6/7 ทอง และเหรียญ Silver Serpent 4/5/6/7/8 เหรียญ\nGangplank สามารถใช้เหรียญ Silver Serpent ได้ที่ร้านค้าเพื่ออัปเกรด Cannon Barrage",
+                    "markup": "Gangplank ยิงลูกกระสุนออกไป สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"ShotDamage\">10/40/70/100/130 (+100% พลังโจมตี)</number> หน่วย</physicalDamage> Gangplank จะได้รับทองและ Silver Serpent <number of=\"CherryRatio\" times=\"100\" unit=\"%\">7%</number> ของความเสียหายที่ทำต่อแชมเปี้ยน หากสกิลนี้สังหารเป้าหมายได้ Gangplank จะได้รับทองเพิ่มเติม 3/4/5/6/7 ทอง และเหรียญ Silver Serpent 4/5/6/7/8 เหรียญ<br><br>Gangplank สามารถใช้เหรียญ Silver Serpent ได้ที่ร้านค้าเพื่ออัปเกรด <spellName>Cannon Barrage</spellName>"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "GangplankQProceed",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                },
+                {
+                    "spell": "GangplankQProceedCrit",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "GangplankW",
+            "name": "Remove Scurvy",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 มานา",
+            "summary": "กินส้มเปรี้ยวเพื่อที่จะลบเอฟเฟกต์ของ CC (Crowd Control) พร้อมทั้งฟื้นฟูพลังชีวิต",
+            "description": "Gangplank กินส้มเป็นจำนวนมาก ลบเอฟเฟกต์หยุดการเคลื่อนที่ทั้งหมด และฟื้นฟูพลังชีวิต 45/70/95/120/145 (+90% พลังเวท) หน่วยบวก 13% ของพลังชีวิตที่หายไป",
+            "markup": "Gangplank กินส้มเป็นจำนวนมาก ลบเอฟเฟกต์<status>หยุดการเคลื่อนที่</status>ทั้งหมด และฟื้นฟู<healing>พลังชีวิต <number of=\"BaseHealth\">45/70/95/120/145 (+90% พลังเวท)</number> หน่วยบวก <number of=\"PercentHeal\" unit=\"%\">13%</number> ของพลังชีวิตที่หายไป</healing>",
+            "levelUp": [
+                {
+                    "name": "ฮีล",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BuffDuration_unused": [
+                    0.25
+                ],
+                "HasteAmount": [
+                    200
+                ],
+                "PercentHeal": [
+                    13
+                ],
+                "SteroidAmount_unused": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "formulas": {
+                "BaseHealth": {
+                    "text": "45/70/95/120/145 (+90% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% พลังเวท",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GangplankE",
+            "name": "Powder Keg",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_e.png",
+            "ranks": 5,
+            "costText": "ไม่เสียอะไรเลย",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Gangplank วางถังดินปืนลงบนพื้นที่เป้าหมาย ถ้าเขาโจมตีมันจะระเบิดออกสร้างความเสียหายให้แก่ศัตรูที่อยู่ในบริเวณนั้นพร้อมทั้งสโลว์ศัตรูด้วย",
+            "description": "Gangplank วางถังดินปืนที่ถูกทำลายได้โดย Gangplank และแชมเปี้ยนศัตรูเป็นเวลา 25 วินาที เมื่อศัตรูทำลาย ถังดินปืนจะไม่ระเบิด เมื่อ Gangplank ทำลาย มันจะระเบิด สโลว์ 40/50/60/70/80% เป็นเวลา 2 วินาทีและสร้างความเสียหายกายภาพ และเจาะเกราะ40% โดยแชมเปี้ยนจะได้รับความเสียหายกายภาพเพิ่มเติม 75/95/115/135/155 หน่วย\nพลังชีวิตของถังดินปืนจะลดลงเรื่อย ๆ ทุก 2/1/0.5 (เลเวล 1/7/13) วินาที การระเบิดของถังจะระเบิดถังอื่นที่อยู่ในระยะระเบิดที่ซ้อนกัน แต่จะไม่สร้างความเสียหายไปยังเป้าเดิมซ้ำกันเกินหนึ่งครั้ง การระเบิดของถังที่เกิดจาก Parrrley จะได้รับโบนัสทองสำหรับเป้าหมายที่ถูกสังหาร",
+            "details": "อัตราการลดพลังชีวิตของถังดินปืนจะเพิ่มขึ้นที่เลเวล 7 และ 13",
+            "markup": "Gangplank วางถังดินปืนที่ถูกทำลายได้โดย Gangplank และแชมเปี้ยนศัตรูเป็นเวลา <number of=\"BarrelDuration\">25</number> วินาที เมื่อศัตรูทำลาย ถังดินปืนจะไม่ระเบิด เมื่อ Gangplank ทำลาย มันจะระเบิด <status>สโลว์</status> <number of=\"FinalSlowAmount\" unit=\"%\">40/50/60/70/80%</number> เป็นเวลา <number of=\"DebuffDuration\">2</number> วินาทีและสร้าง<physicalDamage>ความเสียหายกายภาพ</physicalDamage> และเจาะเกราะ<number of=\"BarrelArmorPenetration\" unit=\"%\">40%</number> โดยแชมเปี้ยนจะได้รับ<physicalDamage>ความเสียหายกายภาพเพิ่มเติม <number of=\"BonusDamageToChampions\">75/95/115/135/155</number> หน่วย</physicalDamage><br><br>พลังชีวิตของถังดินปืนจะลดลงเรื่อย ๆ ทุก <number of=\"BarrelDecayTime\">2/1/0.5 (เลเวล 1/7/13)</number> วินาที การระเบิดของถังจะระเบิดถังอื่นที่อยู่ในระยะระเบิดที่ซ้อนกัน แต่จะไม่สร้างความเสียหายไปยังเป้าเดิมซ้ำกันเกินหนึ่งครั้ง การระเบิดของถังที่เกิดจาก <spellName>Parrrley</spellName> จะได้รับโบนัสทองสำหรับเป้าหมายที่ถูกสังหาร",
+            "levelUp": [
+                {
+                    "name": "โบนัสความเสียหายต่อแชมเปี้ยน",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "ชาร์จสะสมสูงสุด",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "ระยะเวลารีชาร์จ",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "BarrelArmorPenetration": [
+                    40
+                ],
+                "BarrelBaseDecay": [
+                    2
+                ],
+                "BarrelDuration": [
+                    25
+                ],
+                "BarrelEnemyGoldBounty": [
+                    10
+                ],
+                "BarrelSlow": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "BonusDamageToChampions": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "CooldownBetweenBarrels": [
+                    0.5
+                ],
+                "DebuffDuration": [
+                    2
+                ],
+                "MaxBarrels": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MinionDamagePercentage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BarrelDecayTime": {
+                    "text": "2/1/0.5 (เลเวล 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FinalSlowAmount": {
+                    "text": "40/50/60/70/80",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GangplankEBarrelFuseMissile",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GangplankR",
+            "name": "Cannon Barrage",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                30000
+            ],
+            "summary": "Gangplank สั่งให้เรือของเขากระหน่ำยิงลงบนพื้นที่ที่ต้องการ สร้างความเสียหายพร้อมทั้งสโลว์ศัตรูที่อยู่ในพื้นที่",
+            "description": "Gangplank ส่งสัญญาณเรือของเขาให้ยิงกระสุนปืนใหญ่ 12 ระลอกที่ไหนก็ได้บนแผนที่ในช่วงเวลา 8 วินาที แต่ละระลอกจะสโลว์ศัตรู 30% เป็นเวลา 0.5 วินาที และสร้างความเสียหายเวท 40/70/100 (+10% พลังเวท) หน่วย ความเสียหายสูงสุด: 480/840/1200 (+120% พลังเวท) หน่วย\nสกิลนี้สามารถอัปเกรดได้ในร้านค้าด้วย Parrrley\nFire at Will: ยิงกระสุนปืนใหญ่เพิ่มเติม 6 ระลอก\nDeath's Daughter: ยิงกระสุนปืนใหญ่ขนาดยักษ์ สร้างความเสียหายจริง 120/210/300 (+30% พลังเวท) หน่วย และสโลว์ 75% เป็นเวลา 1 วินาที\nRaise Morale: เพื่อนร่วมทีมที่อยู่ในพื้นที่ของ Cannon Barrage จะได้รับความเร็วเคลื่อนที่ 40% เป็นเวลา 2 วินาที",
+            "markup": "Gangplank ส่งสัญญาณเรือของเขาให้ยิงกระสุนปืนใหญ่ <number of=\"TotalWavesTooltip\">12</number> ระลอกที่ไหนก็ได้บนแผนที่ในช่วงเวลา <number of=\"ZoneDuration\">8</number> วินาที แต่ละระลอกจะ<status>สโลว์</status>ศัตรู <number of=\"SlowPercent\" unit=\"%\">30%</number> เป็นเวลา <number of=\"SlowDuration\">0.5</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"OneWaveDamage\">40/70/100 (+10% พลังเวท)</number> หน่วย</magicDamage> ความเสียหายสูงสุด: <number of=\"TotalDamageTooltip\">480/840/1200 (+120% พลังเวท)</number> หน่วย<br><br>สกิลนี้สามารถอัปเกรดได้ในร้านค้าด้วย <spellName>Parrrley</spellName><br><br><spellName>Fire at Will</spellName>: ยิงกระสุนปืนใหญ่เพิ่มเติม 6 ระลอก<br><spellName>Death's Daughter</spellName>: ยิงกระสุนปืนใหญ่ขนาดยักษ์ สร้าง<trueDamage>ความเสียหายจริง <number of=\"DeathsDaughterDamage\">120/210/300 (+30% พลังเวท)</number> หน่วย</trueDamage> และ<status>สโลว์</status> <number of=\"DeathsDaughterSlow\" unit=\"%\">75%</number> เป็นเวลา <number of=\"DeathsDaughterSlowDuration\">1</number> วินาที<br><spellName>Raise Morale</spellName>: เพื่อนร่วมทีมที่อยู่ในพื้นที่ของ Cannon Barrage จะได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"RaiseMoraleHaste\" unit=\"%\">40%</number></speed> เป็นเวลา <number of=\"RaiseMoraleHasteDuration\">2</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายต่อระลอก",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "CannonDelay": [
+                    0.5
+                ],
+                "CannonInterval": [
+                    2
+                ],
+                "DamagePerWave": [
+                    40,
+                    70,
+                    100
+                ],
+                "DeathsDaughterBaseDamage": [
+                    120,
+                    210,
+                    300
+                ],
+                "DeathsDaughterSlow": [
+                    75
+                ],
+                "DeathsDaughterSlowDuration": [
+                    1
+                ],
+                "RaiseMoraleHaste": [
+                    40
+                ],
+                "RaiseMoraleHasteDuration": [
+                    2
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    30
+                ],
+                "TotalWavesTooltip": [
+                    12
+                ],
+                "ZoneDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DeathsDaughterDamage": {
+                    "text": "120/210/300 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "OneWaveDamage": {
+                    "text": "40/70/100 (+10% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% พลังเวท",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "480/840/1200 (+120% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                480,
+                                840,
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% พลังเวท",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                30000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "โจมตีวงกว้าง",
+        "ความเสียหายฉับพลัน"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

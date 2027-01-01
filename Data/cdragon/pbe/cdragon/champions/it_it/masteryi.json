@@ -1,0 +1,1036 @@
+{
+    "id": 11,
+    "alias": "MasterYi",
+    "name": "Master Yi",
+    "title": "lo spadaccino Wuju",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/11.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 251,
+        "manaPerLevel": 42,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MasterYiPassive",
+            "name": "Doppio colpo",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_passive1.png",
+            "ranks": 1,
+            "summary": "Dopo alcuni attacchi base consecutivi, Master Yi colpisce due volte.",
+            "description": "A ogni 4° attacco, Master Yi colpisce due volte. Il secondo attacco infligge 50% attacco fisico danni fisici.",
+            "details": "Il secondo colpo conta come un attacco normale; può infliggere colpi critici e applicare effetti sul colpo.",
+            "markup": "A ogni <number of=\"AttackCount\">4</number>° attacco, Master Yi colpisce due volte. Il secondo attacco infligge <physicalDamage><number of=\"TotalDamage\">50% attacco fisico</number> danni fisici</physicalDamage>.",
+            "values": {
+                "AttackCount": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% attacco fisico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AlphaStrike",
+            "name": "Colpo alfa",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_q.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19.5,
+                19,
+                18.5,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Master Yi si teletrasporta in giro per il campo di battaglia ad altissima velocità, infliggendo danni fisici a più unità sul suo percorso senza essere bersagliabile. Colpo alfa può infliggere colpi critici e infligge danni bonus ai mostri. Gli attacchi base riducono la ricarica di Colpo alfa.",
+            "description": "Master Yi diventa non bersagliabile e si teletrasporta per colpire rapidamente i nemici vicini al suo bersaglio, infliggendo 20/40/60/80/100 (+60% attacco fisico) danni fisici a tutti i nemici colpiti dopo 4 colpi.\nSe non sono presenti altri bersagli, questa abilità può colpire ripetutamente lo stesso nemico, infliggendo un 25% dei danni per ogni colpo successivo (5/10/15/20/25 (+15% attacco fisico)) fino a un massimo di 35/70/105/140/175 (+105% attacco fisico) danni fisici per singolo bersaglio.",
+            "details": "Applica gli effetti sul colpo al 75% di danni. Gli attacchi successivi sono ridotti a un 25% di questo valore.\nPuò infliggere colpi critici pari a 20/40/60/80/100 (+60% attacco fisico) danni fisici aggiuntivi. Gli attacchi successivi sono ridotti a un 25% di questo valore, fino a un massimo di 70/140/210/280/350 (+210% attacco fisico) per singolo bersaglio.\nI mostri della giungla subiscono 60/85/110/135/160 danni bonus per colpo.\nGli attacchi riducono la ricarica di questa abilità di 1 secondo/i.\nColpo alfa non riduce la propria ricarica e non accumula cariche di Doppio colpo sul colpo.\nMaster Yi riappare accanto al bersaglio iniziale.",
+            "markup": "Master Yi diventa non bersagliabile e si teletrasporta per colpire rapidamente i nemici vicini al suo bersaglio, infliggendo <physicalDamage><number of=\"TotalDamage\">20/40/60/80/100 (+60% attacco fisico)</number> danni fisici</physicalDamage> a tutti i nemici colpiti dopo <number of=\"AlphaStrikeBounces\">4</number> colpi. <br><br>Se non sono presenti altri bersagli, questa abilità può colpire ripetutamente lo stesso nemico, infliggendo un <number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number> dei danni per ogni colpo successivo (<physicalDamage><number of=\"SubesquentDamage\">5/10/15/20/25 (+15% attacco fisico)</number></physicalDamage>) fino a un massimo di <physicalDamage><number of=\"SingleTotalDamage\">35/70/105/140/175 (+105% attacco fisico)</number> danni fisici</physicalDamage> per singolo bersaglio.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Danni bonus ai mostri",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "20/19.5/19/18.5/18"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AlphaStrikeBounces": [
+                    4
+                ],
+                "AttackDamageRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "BaseOnHitMultiplier": [
+                    0.75
+                ],
+                "BasicAttackCDR": [
+                    1
+                ],
+                "BonusCritDamageRatio": [
+                    1
+                ],
+                "BonusMonsterDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "SubsequentHitMultiplier": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritBonus": {
+                    "text": "20/40/60/80/100 (+60% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                -20,
+                                -40,
+                                -60,
+                                -80,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-60% attacco fisico",
+                            "values": [
+                                -0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "120% attacco fisico",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "40/80/120/160/200",
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "SingleCritTotalDamage": {
+                    "text": "70/140/210/280/350 (+210% attacco fisico)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% attacco fisico",
+                            "values": [
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "70/140/210/280/350",
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "SingleTotalDamage": {
+                    "text": "35/70/105/140/175 (+105% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% attacco fisico",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "SubesquentDamage": {
+                    "text": "5/10/15/20/25 (+15% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% attacco fisico",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/40/60/80/100 (+60% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% attacco fisico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{b0f66055}": {
+                    "text": "5/10/15/20/25 (+15% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                -5,
+                                -10,
+                                -15,
+                                -20,
+                                -25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-15% attacco fisico",
+                            "values": [
+                                -0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "30% attacco fisico",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10/20/30/40/50",
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackDamageRatio": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            20,
+                            45,
+                            70,
+                            95,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "CritBonus": {
+                            "text": "20/45/70/95/120 (+40% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -20,
+                                        -45,
+                                        -70,
+                                        -95,
+                                        -120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-40% attacco fisico",
+                                    "values": [
+                                        -0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "80% attacco fisico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "40/90/140/190/240",
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleCritTotalDamage": {
+                            "text": "70/157.5/245/332.5/420 (+140% attacco fisico)",
+                            "parts": [
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "140% attacco fisico",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "70/157.5/245/332.5/420",
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleTotalDamage": {
+                            "text": "35/78.75/122.5/166.25/210 (+70% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70% attacco fisico",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "SubesquentDamage": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10% attacco fisico",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "20/45/70/95/120 (+40% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% attacco fisico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b0f66055}": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -5,
+                                        -11.25,
+                                        -17.5,
+                                        -23.75,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-10% attacco fisico",
+                                    "values": [
+                                        -0.1
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "20% attacco fisico",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "10/22.5/35/47.5/60",
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Master Yi diventa non bersagliabile e si teletrasporta per colpire rapidamente i nemici vicini al suo bersaglio, infliggendo 20/45/70/95/120 (+40% attacco fisico) danni fisici a tutti i nemici colpiti dopo 4 colpi.\nSe non sono presenti altri bersagli, questa abilità può colpire ripetutamente lo stesso nemico, infliggendo un 25% dei danni per ogni colpo successivo (5/11.25/17.5/23.75/30 (+10% attacco fisico)) fino a un massimo di 35/78.75/122.5/166.25/210 (+70% attacco fisico) danni fisici per singolo bersaglio.",
+                    "markup": "Master Yi diventa non bersagliabile e si teletrasporta per colpire rapidamente i nemici vicini al suo bersaglio, infliggendo <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+40% attacco fisico)</number> danni fisici</physicalDamage> a tutti i nemici colpiti dopo <number of=\"AlphaStrikeBounces\">4</number> colpi. <br><br>Se non sono presenti altri bersagli, questa abilità può colpire ripetutamente lo stesso nemico, infliggendo un <number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number> dei danni per ogni colpo successivo (<physicalDamage><number of=\"SubesquentDamage\">5/11.25/17.5/23.75/30 (+10% attacco fisico)</number></physicalDamage>) fino a un massimo di <physicalDamage><number of=\"SingleTotalDamage\">35/78.75/122.5/166.25/210 (+70% attacco fisico)</number> danni fisici</physicalDamage> per singolo bersaglio."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AlphaStrikeBounce",
+                    "movement": "time",
+                    "travelTime": 0.18,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissile",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissileReturn",
+                    "movement": "time",
+                    "travelTime": 0.15,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "MasterYi_Q_Reposition",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Meditate",
+            "name": "Meditazione",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana (+6% mana massimo al secondo)",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi ringiovanisce il suo corpo con la concentrazione della mente, recuperando salute e subendo meno danni per un breve periodo di tempo. Inoltre, Master Yi otterrà cariche di Doppio colpo e metterà in pausa la durata rimasta di Stile Wuju e Agilità superiore per ogni secondo di canalizzazione.",
+            "description": "Master Yi canalizza, recuperando 120/200/280/360/440 (+100% potere magico) salute in 4 secondi. La guarigione aumenta fino a un 100% in base alla salute mancante di Master Yi.\nMentre canalizza e per i 0.5 secondi successivi, subisce 70% danni ridotti, che diminuiscono a un 45/47.5/50/52.5/55% dopo i primi 0.5 secondi.",
+            "details": "Master Yi ottiene cariche di Doppio colpo.\nLa riduzione dei danni è dimezzata contro le torri.",
+            "markup": "Master Yi canalizza, recuperando <healing><number of=\"TotalHeal\">120/200/280/360/440 (+100% potere magico)</number> salute</healing> in <number of=\"HealDuration\">4</number> secondi. La guarigione aumenta fino a un <number of=\"MaxMissingHealthPercent\" times=\"100\" unit=\"%\">100%</number> in base alla salute mancante di Master Yi.<br><br>Mentre canalizza e per i <number of=\"DRLinger\">0.5</number> secondi successivi, subisce <number of=\"InitialDR\" times=\"100\" unit=\"%\">70%</number> danni ridotti, che diminuiscono a un <number of=\"DamageReduction\" times=\"100\" unit=\"%\">45/47.5/50/52.5/55%</number> dopo i primi <number of=\"InitialExtraDRDuration\">0.5</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Salute ripristinata",
+                    "text": "120/200/280/360/440"
+                },
+                {
+                    "name": "Riduzione danni",
+                    "text": "45/47.5/50/52.5/55%"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    120,
+                    200,
+                    280,
+                    360,
+                    440
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DRLinger": [
+                    0.5
+                ],
+                "DamageReduction": [
+                    0.45,
+                    0.475,
+                    0.5,
+                    0.525,
+                    0.55
+                ],
+                "DamageReductionTowerMod": [
+                    0.5
+                ],
+                "HealDuration": [
+                    4
+                ],
+                "InitialExtraDR": [
+                    0.25,
+                    0.225,
+                    0.2,
+                    0.175,
+                    0.15
+                ],
+                "InitialExtraDRDuration": [
+                    0.5
+                ],
+                "MaxMissingHealthPercent": [
+                    1
+                ],
+                "PercentManaCostPerSecond": [
+                    0.06
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "InitialDR": {
+                    "text": "70%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "120/200/280/360/440 (+100% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280,
+                                360,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% potere magico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WujuStyle",
+            "name": "Stile Wuju",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                20
+            ],
+            "summary": "Conferisce danni puri bonus agli attacchi base.",
+            "description": "Gli attacchi di Master Yi infliggono 20/25/30/35/40 (+35% attacco fisico bonus) danni puri aggiuntivi per 5 secondi.",
+            "details": "La durata di Stile Wuju viene messa in pausa durante Colpo alfa e Meditazione",
+            "markup": "Gli attacchi di Master Yi infliggono <trueDamage><number of=\"TotalDamage\">20/25/30/35/40 (+35% attacco fisico bonus)</number> danni puri</trueDamage> aggiuntivi per <number of=\"Duration\">5</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "Duration": [
+                    5
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/25/30/35/40 (+35% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% attacco fisico bonus",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "15/20/25/30/35 (+20% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% attacco fisico bonus",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Gli attacchi di Master Yi infliggono 15/20/25/30/35 (+20% attacco fisico bonus) danni puri aggiuntivi per 5 secondi.",
+                    "markup": "Gli attacchi di Master Yi infliggono <trueDamage><number of=\"TotalDamage\">15/20/25/30/35 (+20% attacco fisico bonus)</number> danni puri</trueDamage> aggiuntivi per <number of=\"Duration\">5</number> secondi."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Highlander",
+            "name": "Agilità superiore",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_r.png",
+            "ranks": 3,
+            "cooldown": [
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Master Yi si muove con agilità impareggiabile, aumentando temporaneamente velocità di movimento e di attacco, e diventando immune agli effetti di rallentamento. Quando l'effetto è attivo, le uccisioni dei campioni o gli assist aumentano la durata di Agilità superiore. Riduce passivamente la ricarica per le altre abilità quando si effettua un assist o un'uccisione.",
+            "description": "Passiva: le eliminazioni dei campioni riducono il tempo di ricarica rimanente delle abilità base di Master Yi del 70%.\nAttiva: Master Yi entra in trance, guadagnando 40/50/60% velocità di movimento, 25/45/65% velocità d'attacco e immunità ai rallentamenti per 7 secondi. Uccidere i campioni prolunga la durata di questa abilità di 7 secondi.",
+            "details": "La durata di Agilità superiore viene messa in pausa durante Colpo alfa e Meditazione",
+            "markup": "<spellPassive>Passiva:</spellPassive> le eliminazioni dei campioni riducono il tempo di ricarica rimanente delle abilità base di Master Yi del <number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">70%</number>.<br><br><spellActive>Attiva:</spellActive> Master Yi entra in trance, guadagnando <speed><number of=\"RMSBonus\" unit=\"%\">40/50/60%</number> velocità di movimento</speed>, <attackSpeed><number of=\"RASBonus\" unit=\"%\">25/45/65%</number> velocità d'attacco</attackSpeed> e immunità ai <status>rallentamenti</status> per <number of=\"RDuration\">7</number> secondi. Uccidere i campioni prolunga la durata di questa abilità di <number of=\"RKillAssistExtension\">7</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Velocità d'attacco",
+                    "text": "25/45/65%"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    25,
+                    45,
+                    65
+                ],
+                "RCooldownRefund": [
+                    0.7
+                ],
+                "RDuration": [
+                    7
+                ],
+                "RKillAssistExtension": [
+                    7
+                ],
+                "RMSBonus": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RCooldownRefund": [
+                            0.5
+                        ],
+                        "RDuration": [
+                            5
+                        ],
+                        "RKillAssistExtension": [
+                            5
+                        ]
+                    },
+                    "description": "Passiva: le eliminazioni dei campioni riducono il tempo di ricarica rimanente delle abilità base di Master Yi del 50%.\nAttiva: Master Yi entra in trance, guadagnando 40/50/60% velocità di movimento, 25/45/65% velocità d'attacco e immunità ai rallentamenti per 5 secondi. Uccidere i campioni prolunga la durata di questa abilità di 5 secondi.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> le eliminazioni dei campioni riducono il tempo di ricarica rimanente delle abilità base di Master Yi del <number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">50%</number>.<br><br><spellActive>Attiva:</spellActive> Master Yi entra in trance, guadagnando <speed><number of=\"RMSBonus\" unit=\"%\">40/50/60%</number> velocità di movimento</speed>, <attackSpeed><number of=\"RASBonus\" unit=\"%\">25/45/65%</number> velocità d'attacco</attackSpeed> e immunità ai <status>rallentamenti</status> per <number of=\"RDuration\">5</number> secondi. Uccidere i campioni prolunga la durata di questa abilità di <number of=\"RKillAssistExtension\">5</number> secondi."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Auto-attacco",
+        "Ipercarry"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02518
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

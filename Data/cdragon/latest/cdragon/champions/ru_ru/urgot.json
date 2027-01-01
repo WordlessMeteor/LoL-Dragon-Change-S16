@@ -1,0 +1,1124 @@
+{
+    "id": 6,
+    "alias": "Urgot",
+    "name": "Ургот",
+    "title": "Дредноут",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/6.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 36,
+        "armorPerLevel": 5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 4,
+        "attackRange": 350,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 655,
+        "healthPerLevel": 102,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155.5556,
+        "selectionRadius": 136.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "UrgotPassive",
+            "name": "Огненное эхо",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_passive.png",
+            "ranks": 1,
+            "summary": "Если Ургот поражает автоатакой врага или использует против него Зачистку, из его лап периодически вырывается пламя, наносящее физический урон.",
+            "description": "В каждую из 6 лап Ургота встроена пушка. Когда Ургот применяет автоатаки или умение Зачистка, он выстреливает в цель из направленной в нее пушки, нанося физический урон в размере 40/52/64/76/88/100% (Уровень 1/6/9/11/13/15) силы атаки плюс 2/3/4/5/6% (Уровень 1/6/9/11/13) от максимального запаса здоровья. Перезарядка эффекта для каждой лапы - 30/20/10/5/2.5 (Уровень 1/6/9/11/13) сек.",
+            "details": "Максимальный урон против лесных монстров - 100–360 (Уровень 1–18).",
+            "markup": "В каждую из 6 лап Ургота встроена пушка. Когда Ургот применяет автоатаки или умение <spellName>Зачистка</spellName>, он выстреливает в цель из направленной в нее пушки, нанося <physicalDamage>физический урон в размере <number of=\"ADDamage\">40/52/64/76/88/100% (Уровень 1/6/9/11/13/15) силы атаки</number> плюс <number of=\"PercentHPRatio\" times=\"100\" unit=\"%\">2/3/4/5/6% (Уровень 1/6/9/11/13)</number> от максимального запаса здоровья</physicalDamage>. Перезарядка эффекта для каждой лапы - <number of=\"PerLegCD\">30/20/10/5/2.5 (Уровень 1/6/9/11/13)</number> сек.",
+            "values": {
+                "LegWarningTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "ADDamage": {
+                    "text": "40/52/64/76/88/100% (Уровень 1/6/9/11/13/15) силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/52/64/76/88/100% (Уровень 1/6/9/11/13/15) силы атаки",
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.52,
+                                0.52,
+                                0.52,
+                                0.64,
+                                0.64,
+                                0.76,
+                                0.76,
+                                0.88,
+                                0.88,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "CastRange": {
+                    "text": "700 (+100% доп. дальности атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                700
+                            ]
+                        },
+                        {
+                            "by": "bonus attack range",
+                            "text": "100% доп. дальности атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "100–360 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                115.294,
+                                130.588,
+                                145.882,
+                                161.176,
+                                176.471,
+                                191.765,
+                                207.059,
+                                222.353,
+                                237.647,
+                                252.941,
+                                268.235,
+                                283.529,
+                                298.824,
+                                314.118,
+                                329.412,
+                                344.706,
+                                360
+                            ]
+                        }
+                    ]
+                },
+                "PerLegCD": {
+                    "text": "30/20/10/5/2.5 (Уровень 1/6/9/11/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                20,
+                                20,
+                                20,
+                                10,
+                                10,
+                                5,
+                                5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPRatio": {
+                    "text": "2/3/4/5/6% (Уровень 1/6/9/11/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.02,
+                                0.02,
+                                0.02,
+                                0.02,
+                                0.02,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.04,
+                                0.04,
+                                0.05,
+                                0.05,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "TriggerRange": {
+                    "text": "650 (+100% доп. дальности атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                650
+                            ]
+                        },
+                        {
+                            "by": "bonus attack range",
+                            "text": "100% доп. дальности атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "UrgotQ",
+            "name": "Коррозийный заряд",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Мана",
+            "range": [
+                800
+            ],
+            "summary": "Ургот выпускает в указанную точку разрывной снаряд, который наносит физический урон всем врагам в области взрыва и замедляет их.",
+            "description": "Ургот выпускает разрывной снаряд, нанося врагам 25/70/115/160/205 (+70% силы атаки) физического урона и замедляя их на 45/50/55/60/65% на 1.25 сек.",
+            "markup": "Ургот выпускает разрывной снаряд, нанося врагам <physicalDamage><number of=\"TotalDamage\">25/70/115/160/205 (+70% силы атаки)</number> физического урона</physicalDamage> и <status>замедляя</status> их на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45/50/55/60/65%</number> на <number of=\"SlowDuration\">1.25</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Урон",
+                    "text": "25/70/115/160/205"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "45/50/55/60/65%"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    210
+                ],
+                "BaseDamage": [
+                    25,
+                    70,
+                    115,
+                    160,
+                    205
+                ],
+                "DelayOnMissileLaunch": [
+                    0.1
+                ],
+                "ExplosionDelayPostMissile": [
+                    0.3
+                ],
+                "SlowAmount": [
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6,
+                    0.65
+                ],
+                "SlowDuration": [
+                    1.25
+                ],
+                "WHalterDuration": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "25/70/115/160/205 (+70% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                70,
+                                115,
+                                160,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% силы атаки",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            25,
+                            65,
+                            105,
+                            145,
+                            185
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/65/105/145/185 (+70% силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        65,
+                                        105,
+                                        145,
+                                        185
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70% силы атаки",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ургот выпускает разрывной снаряд, нанося врагам 25/65/105/145/185 (+70% силы атаки) физического урона и замедляя их на 45/50/55/60/65% на 1.25 сек.",
+                    "markup": "Ургот выпускает разрывной снаряд, нанося врагам <physicalDamage><number of=\"TotalDamage\">25/65/105/145/185 (+70% силы атаки)</number> физического урона</physicalDamage> и <status>замедляя</status> их на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45/50/55/60/65%</number> на <number of=\"SlowDuration\">1.25</number> сек."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "UrgotQMissile",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "UrgotQMissileExtraSkin03",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "UrgotQMissileSkin03",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "UrgotW",
+            "name": "Зачистка",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                9,
+                6,
+                3,
+                0
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 Мана",
+            "range": [
+                490
+            ],
+            "summary": "Ургот разряжает свое оружие в ближайших врагов, при этом замедляясь. Предпочтение отдается врагам, которых Ургот недавно поразил другими умениями. Возможно срабатывание Огненного эха.",
+            "description": "Пассивно: другие умения Ургота помечают последнего пораженного чемпиона на 5 сек.\nАктивно: Ургот начинает расстреливать ближайшего врага, отдавая приоритет целям с меткой. Он совершает несколько (3) автоатак в секунду, нанося 12 (+20/23.5/27/30.5/34% силы атаки) ед. физ. урона за выстрел. Пока действует умение, Ургот может передвигаться, его устойчивость к замедлению выше на 40%, но скорость передвижения ниже на 125.\nНа макс. уровне умения его длительность не ограничена, и Ургот может включать и отключать его.",
+            "details": "Выстрелы накладывают эффекты при попадании, нанося 50% урона, который не может быть критическим.\nВыстрелы наносят не менее 50 ед. урона миньонам и лесным монстрам.\nВо время действия этого умения Ургот может проходить сквозь миньонов и неэпических лесных монстров.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> другие умения Ургота помечают последнего пораженного чемпиона на 5 сек.<br><br><spellActive>Активно:</spellActive> Ургот начинает расстреливать ближайшего врага, отдавая приоритет целям с меткой. Он совершает несколько (<number of=\"WAttacksPerSecond\">3</number>) автоатак в секунду, нанося <physicalDamage><number of=\"DamagePerShot\">12 (+20/23.5/27/30.5/34% силы атаки)</number> ед. физ. урона</physicalDamage> за выстрел. Пока действует умение, Ургот может передвигаться, его устойчивость к <status>замедлению</status> выше на <number of=\"SlowResistance\" unit=\"%\">40%</number>, но <speed>скорость передвижения</speed> ниже на <speed><number of=\"MoveSpeedMod\">125</number></speed>.<br><br>На макс. уровне умения его длительность не ограничена, и Ургот может <toggle>включать и отключать</toggle> его.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "12/9/6/3/0"
+                },
+                {
+                    "name": "Сила атаки за выстрел",
+                    "text": "0.2/0.235/0.27/0.305/0.34%"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "40/30/20/10/0"
+                }
+            ],
+            "values": {
+                "ADRatioTT": [
+                    0.2,
+                    0.235,
+                    0.27,
+                    0.305,
+                    0.34
+                ],
+                "BaseDamage": [
+                    12
+                ],
+                "Duration": [
+                    4,
+                    4,
+                    4,
+                    4,
+                    25000
+                ],
+                "MinionMinimumDamage": [
+                    50
+                ],
+                "MoveSpeedDuration": [
+                    0.5
+                ],
+                "MoveSpeedMod": [
+                    125
+                ],
+                "OnHitDamageReduction": [
+                    0.5
+                ],
+                "SlowResistance": [
+                    40
+                ],
+                "WAttacksPerSecond": [
+                    3
+                ]
+            },
+            "formulas": {
+                "DamagePerShot": {
+                    "text": "12 (+20/23.5/27/30.5/34% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                12
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/23.5/27/30.5/34% силы атаки",
+                            "values": [
+                                0.2,
+                                0.235,
+                                0.27,
+                                0.305,
+                                0.34
+                            ]
+                        }
+                    ]
+                },
+                "RangeCheck": {
+                    "text": "450 (+100% доп. дальности атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus attack range",
+                            "text": "100% доп. дальности атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            17
+                        ],
+                        "OnHitDamageReduction": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerShot": {
+                            "text": "17 (+20/23.5/27/30.5/34% силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "20/23.5/27/30.5/34% силы атаки",
+                                    "values": [
+                                        0.2,
+                                        0.235,
+                                        0.27,
+                                        0.305,
+                                        0.34
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Пассивно: другие умения Ургота помечают последнего пораженного чемпиона на 5 сек.\nАктивно: Ургот начинает расстреливать ближайшего врага, отдавая приоритет целям с меткой. Он совершает несколько (3) автоатак в секунду, нанося 17 (+20/23.5/27/30.5/34% силы атаки) ед. физ. урона за выстрел. Пока действует умение, Ургот может передвигаться, его устойчивость к замедлению выше на 40%, но скорость передвижения ниже на 125.\nНа макс. уровне умения его длительность не ограничена, и Ургот может включать и отключать его.",
+                    "markup": "<spellPassive>Пассивно:</spellPassive> другие умения Ургота помечают последнего пораженного чемпиона на 5 сек.<br><br><spellActive>Активно:</spellActive> Ургот начинает расстреливать ближайшего врага, отдавая приоритет целям с меткой. Он совершает несколько (<number of=\"WAttacksPerSecond\">3</number>) автоатак в секунду, нанося <physicalDamage><number of=\"DamagePerShot\">17 (+20/23.5/27/30.5/34% силы атаки)</number> ед. физ. урона</physicalDamage> за выстрел. Пока действует умение, Ургот может передвигаться, его устойчивость к <status>замедлению</status> выше на <number of=\"SlowResistance\" unit=\"%\">40%</number>, но <speed>скорость передвижения</speed> ниже на <speed><number of=\"MoveSpeedMod\">125</number></speed>.<br><br>На макс. уровне умения его длительность не ограничена, и Ургот может <toggle>включать и отключать</toggle> его."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "UrgotWCancel",
+                    "name": "Отмена Зачистки",
+                    "icon": "game/assets/characters/urgot/hud/icons2d/urgot_wcancel.png",
+                    "ranks": 5,
+                    "description": "Ургот прекращает применять это умение.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "UrgotWMissile",
+                            "speed": 2500,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "UrgotWMissile2Skin03",
+                            "speed": 2500,
+                            "castRange": [
+                                10000
+                            ]
+                        },
+                        {
+                            "spell": "UrgotWMissileExtra",
+                            "speed": 2500,
+                            "castRange": [
+                                10000
+                            ]
+                        },
+                        {
+                            "spell": "UrgotWMissileExtra2Skin03",
+                            "speed": 2500,
+                            "castRange": [
+                                10000
+                            ]
+                        }
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "UrgotWMissile",
+                    "speed": 2500,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "UrgotWMissile2Skin03",
+                    "speed": 2500,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "UrgotWMissileExtra",
+                    "speed": 2500,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "UrgotWMissileExtra2Skin03",
+                    "speed": 2500,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "displayRange": [
+                490
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "UrgotE",
+            "name": "Презрение",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15.5,
+                15,
+                14.5,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Мана",
+            "range": [
+                475
+            ],
+            "summary": "Ургот делает рывок в выбранном направлении, топча миньонов и монстров, а также накладывая на себя щит. Поймав вражеского чемпиона, он останавливается и отшвыривает его со своего пути.",
+            "description": "Ургот совершает рывок вперед, получая щит прочностью 55/75/95/115/135 (+135% доп. силы атаки) (+13.5% доп. здоровья) на 4 сек. Первый пораженный чемпион оглушается на 1.5 сек. и перебрасывается через Ургота. Все враги на пути Ургота получают 90/120/150/180/210 (+100% доп. силы атаки) физического урона.",
+            "details": "С помощью этого умения нельзя пересекать элементы ландшафта.",
+            "markup": "Ургот совершает рывок вперед, получая <shield>щит прочностью <number of=\"ETotalShieldHealth\">55/75/95/115/135 (+135% доп. силы атаки) (+13.5% доп. здоровья)</number></shield> на <number of=\"EShieldDuration\">4</number> сек. Первый пораженный чемпион <status>оглушается</status> на <number of=\"StunDuration\">1.5</number> сек. и перебрасывается через Ургота. Все враги на пути Ургота получают <physicalDamage><number of=\"EDamage\">90/120/150/180/210 (+100% доп. силы атаки)</number> физического урона</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "90/120/150/180/210"
+                },
+                {
+                    "name": "Прочность щита",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "16/15.5/15/14.5/14"
+                }
+            ],
+            "values": {
+                "BaseDashSpeed": [
+                    1200
+                ],
+                "EBaseDamage": [
+                    90,
+                    120,
+                    150,
+                    180,
+                    210
+                ],
+                "EShieldBaseHealth": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "EShieldBonusHealthRatio": [
+                    0.135
+                ],
+                "EShieldDuration": [
+                    4
+                ],
+                "EShieldbADRatio": [
+                    1.35
+                ],
+                "MinimumDashRange": [
+                    450
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "ThrowDistance": [
+                    100
+                ],
+                "WHalterDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "90/120/150/180/210 (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                120,
+                                150,
+                                180,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ETotalShieldHealth": {
+                    "text": "55/75/95/115/135 (+135% доп. силы атаки) (+13.5% доп. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% доп. силы атаки",
+                            "values": [
+                                1.35
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "13.5% доп. здоровья",
+                            "values": [
+                                0.135
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EShieldBonusHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "ETotalShieldHealth": {
+                            "text": "55/75/95/115/135 (+135% доп. силы атаки) (+15% доп. здоровья)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        75,
+                                        95,
+                                        115,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "135% доп. силы атаки",
+                                    "values": [
+                                        1.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% доп. здоровья",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ургот совершает рывок вперед, получая щит прочностью 55/75/95/115/135 (+135% доп. силы атаки) (+15% доп. здоровья) на 4 сек. Первый пораженный чемпион оглушается на 1.5 сек. и перебрасывается через Ургота. Все враги на пути Ургота получают 90/120/150/180/210 (+100% доп. силы атаки) физического урона.",
+                    "markup": "Ургот совершает рывок вперед, получая <shield>щит прочностью <number of=\"ETotalShieldHealth\">55/75/95/115/135 (+135% доп. силы атаки) (+15% доп. здоровья)</number></shield> на <number of=\"EShieldDuration\">4</number> сек. Первый пораженный чемпион <status>оглушается</status> на <number of=\"StunDuration\">1.5</number> сек. и перебрасывается через Ургота. Все враги на пути Ургота получают <physicalDamage><number of=\"EDamage\">90/120/150/180/210 (+100% доп. силы атаки)</number> физического урона</physicalDamage>."
+                }
+            },
+            "castTime": 0.45,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UrgotR",
+            "name": "Сильнее страха смерти",
+            "icon": "game/assets/characters/urgot/hud/icons2d/urgot_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                2500
+            ],
+            "summary": "Ургот активирует химтековый бур, который пронзает первого задетого вражеского чемпиона. Если здоровье этого чемпиона падает ниже определенного порога, Ургот признает его слабым и может казнить его.",
+            "description": "Ургот выпускает химтековый бур, который пронзает первого пораженного вражеского чемпиона, нанося 100/225/350 (+50% доп. силы атаки) физического урона и замедляя на 4 сек. на 1% за каждый 1% недостающего здоровья (максимальное замедление - 75%).\nЕсли у пронзенной цели остается менее 25% здоровья, Ургот может повторно применить это умение, подавив цель и притянув ее к себе. Когда жертва достигает Ургота, она погибает, а окружающие враги пугаются на 1.5 сек.",
+            "details": "Если по окончании действия эффекта здоровье цели ниже порога казни, повторное применение происходит автоматически.",
+            "markup": "Ургот выпускает химтековый бур, который пронзает первого пораженного вражеского чемпиона, нанося <physicalDamage><number of=\"RCalculatedDamage\">100/225/350 (+50% доп. силы атаки)</number> физического урона</physicalDamage> и <status>замедляя</status> на <number of=\"RSlowDuration\">4</number> сек. на 1% за каждый 1% недостающего здоровья (максимальное замедление - <number of=\"RMoveSpeedMod\" unit=\"%\">75%</number>).<br><br>Если у пронзенной цели остается менее <number of=\"RHealthThreshold\" unit=\"%\">25%</number> здоровья, Ургот может <recast>повторно применить</recast> это умение, <status>подавив</status> цель и притянув ее к себе. Когда жертва достигает Ургота, она погибает, а окружающие враги <status>пугаются</status> на <number of=\"RFearDuration\">1.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "100/225/350"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    100,
+                    225,
+                    350
+                ],
+                "RBonusADRatio": [
+                    0.5
+                ],
+                "RChannelTimeReel": [
+                    1
+                ],
+                "RFearDuration": [
+                    1.5
+                ],
+                "RFearRadius": [
+                    600
+                ],
+                "RHealthThreshold": [
+                    25
+                ],
+                "RMoveSpeedMod": [
+                    75
+                ],
+                "RSlowDuration": [
+                    4
+                ],
+                "RSlowMultiplier": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "100/225/350 (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                225,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "UrgotRRecast",
+                    "name": "Милосердие",
+                    "icon": "game/assets/characters/urgot/hud/icons2d/urgot_rrecast.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        5
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Казнит слабого.",
+                    "description": "Казнит слабого.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "UrgotR",
+                            "speed": 3200,
+                            "width": 80,
+                            "castRange": [
+                                2500
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "UrgotR",
+                    "speed": 3200,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2500
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Дуэлянт",
+        "Стаб. урон"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01036
+        }
+    ],
+    "attack": {
+        "castTime": 0.24,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "UrgotBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "UrgotCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "UrgotBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "UrgotBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

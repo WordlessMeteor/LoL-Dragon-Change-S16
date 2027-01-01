@@ -1,0 +1,802 @@
+{
+    "id": 53,
+    "alias": "Blitzcrank",
+    "name": "Blitzcrank",
+    "title": "Golem de vapeur",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/53.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 109,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 267,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ManaBarrierIcon",
+            "name": "Barrière de mana",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankp.png",
+            "ranks": 1,
+            "summary": "Lorsqu'il lui reste peu de PV, Blitzcrank obtient un bouclier dont les PV dépendent de son mana.",
+            "description": "Quand Blitzcrank tombe sous 30% de ses PV, il gagne un bouclier de 35% PM max PV pendant 10 sec.",
+            "markup": "Quand Blitzcrank tombe sous <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">30%</number> de ses PV, il gagne un <shield>bouclier de <number of=\"ShieldAmount\">35% PM max</number> PV</shield> pendant <number of=\"ShieldDuration\">10</number> sec.",
+            "values": {
+                "Cooldown": [
+                    90
+                ],
+                "HealthThreshold": [
+                    0.3
+                ],
+                "ManaPercent": [
+                    0.35
+                ],
+                "ManaRatio": [
+                    1
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "35% PM max",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% PM max",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            20
+                        ],
+                        "ManaRatio": [
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RocketGrab",
+            "name": "Grappin propulsé",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankq.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1079
+            ],
+            "summary": "Blitzcrank tire sa main droite pour attraper un adversaire, lui infliger des dégâts et l'attirer vers lui.",
+            "description": "Blitzcrank tire sa main droite, attirant vers lui le premier ennemi touché et infligeant 110/160/210/260/310 (+120% AP) pts de dégâts magiques.",
+            "markup": "Blitzcrank tire sa main droite, <status>attirant</status> vers lui le premier ennemi touché et infligeant <magicDamage><number of=\"TotalDamage\">110/160/210/260/310 (+120% AP)</number> pts de dégâts magiques</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "110/160/210/260/310"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "CherryBonusHaste": [
+                    0
+                ],
+                "LolipopLength": [
+                    70
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "110/160/210/260/310 (+120% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% AP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ],
+                        "CherryBonusHaste": [
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "110/160/210/260/310 (+150% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        160,
+                                        210,
+                                        260,
+                                        310
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% AP",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Blitzcrank tire sa main droite, attirant vers lui le premier ennemi touché et infligeant 110/160/210/260/310 (+150% AP) pts de dégâts magiques.",
+                    "markup": "Blitzcrank tire sa main droite, <status>attirant</status> vers lui le premier ennemi touché et infligeant <magicDamage><number of=\"TotalDamage\">110/160/210/260/310 (+150% AP)</number> pts de dégâts magiques</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RocketGrabMissile",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1079
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Overdrive",
+            "name": "Surcharge",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankw.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Blitzcrank entre en surcharge pour augmenter considérablement ses vitesses d'attaque et de déplacement. Il est temporairement ralenti à la fin de l'effet.",
+            "description": "Blitzcrank surcharge ses circuits pour gagner +60/65/70/75/80% de vitesse de déplacement (diminuant progressivement) et +30/40/50/60/70% de vitesse d'attaque pendant 5 sec.\nEnsuite, Blitzcrank est ralenti de 30% pendant 1.5 sec.",
+            "details": "Le bonus en vitesse de déplacement diminue à 10% en 2.5 sec.",
+            "markup": "Blitzcrank surcharge ses circuits pour gagner <speed>+<number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">60/65/70/75/80%</number> de vitesse de déplacement</speed> (diminuant progressivement) et <attackSpeed>+<number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> de vitesse d'attaque</attackSpeed> pendant <number of=\"Duration\">5</number> sec.<br><br>Ensuite, Blitzcrank est <status>ralenti</status> de <number of=\"MoveSpeedModReduction\" times=\"100\" unit=\"%\">30%</number> pendant <number of=\"SlowDuration\">1.5</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "Duration": [
+                    5
+                ],
+                "MoveSpeedMod": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "MoveSpeedModMin": [
+                    0.1
+                ],
+                "MoveSpeedModMinTime": [
+                    2.5
+                ],
+                "MoveSpeedModReduction": [
+                    0.3
+                ],
+                "PercentHealthDamage": [
+                    0.01
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{c01903c1}": {
+                    "text": "60–220 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140,
+                                160,
+                                165,
+                                170,
+                                175,
+                                180,
+                                185,
+                                190,
+                                195,
+                                200,
+                                205,
+                                210,
+                                215,
+                                220
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackSpeedMod": [
+                            0.7,
+                            0.75,
+                            0.8,
+                            0.85,
+                            0.9
+                        ],
+                        "MoveSpeedModReduction": [
+                            0.2
+                        ],
+                        "SlowDuration": [
+                            1
+                        ]
+                    },
+                    "description": "Blitzcrank surcharge ses circuits pour gagner +60/65/70/75/80% de vitesse de déplacement (diminuant progressivement) et +70/75/80/85/90% de vitesse d'attaque pendant 5 sec.\nEnsuite, Blitzcrank est ralenti de 20% pendant 1 sec.",
+                    "markup": "Blitzcrank surcharge ses circuits pour gagner <speed>+<number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">60/65/70/75/80%</number> de vitesse de déplacement</speed> (diminuant progressivement) et <attackSpeed>+<number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">70/75/80/85/90%</number> de vitesse d'attaque</attackSpeed> pendant <number of=\"Duration\">5</number> sec.<br><br>Ensuite, Blitzcrank est <status>ralenti</status> de <number of=\"MoveSpeedModReduction\" times=\"100\" unit=\"%\">20%</number> pendant <number of=\"SlowDuration\">1</number> sec."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PowerFist",
+            "name": "Poing d'acier",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcranke.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Blitzcrank charge son poing pour que sa prochaine attaque inflige le double de dégâts et projette la cible dans les airs.",
+            "description": "Blitzcrank charge son poing pour que sa prochaine attaque projette dans les airs pendant 1 sec et inflige 200% AD (+25% AP) pts de dégâts physiques.",
+            "markup": "Blitzcrank charge son poing pour que sa prochaine attaque <status>projette dans les airs</status> pendant <number of=\"CCDuration\">1</number> sec et inflige <physicalDamage><number of=\"TotalDamage\">200% AD (+25% AP)</number> pts de dégâts physiques</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "7/6.5/6/5.5/5"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200% AD (+25% AP)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% AD",
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{a9d6b924}": {
+                    "text": "175% AD (+125% AP)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "175% AD",
+                            "values": [
+                                1.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "StaticField",
+            "name": "Champ de stase",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankr.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                40,
+                20
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Les ennemis attaqués par Blitzcrank sont marqués et, après 1 sec, sont frappés par des éclairs. De plus, Blitzcrank peut activer cette compétence pour détruire les boucliers des ennemis proches, blessant ces ennemis et les réduisant brièvement au silence.",
+            "description": "Passive : quand cette compétence est disponible, les poings de Blitzcrank sont chargés d'électricité, ce qui permet à ses attaques de marquer les ennemis. Après un délai de 1 sec, les ennemis marqués sont frappés par des éclairs qui leur infligent 50/100/150 (+30/40/50% AP) (+2% PM max) pts de dégâts magiques.\nActive : Blitzcrank entre en surcharge, infligeant 275/400/525 (+100% AP) pts de dégâts magiques et réduisant au silence les ennemis proches pendant 0.5 sec. Les boucliers de ces ennemis sont également détruits.",
+            "details": "Ne brise pas les boucliers des monstres.",
+            "markup": "<spellPassive>Passive : </spellPassive>quand cette compétence est disponible, les poings de Blitzcrank sont chargés d'électricité, ce qui permet à ses attaques de marquer les ennemis. Après un délai de 1 sec, les ennemis marqués sont frappés par des éclairs qui leur infligent <magicDamage><number of=\"PassiveDamage\">50/100/150 (+30/40/50% AP) (+2% PM max)</number> pts de dégâts magiques</magicDamage>.<br><br><spellActive>Active : </spellActive>Blitzcrank entre en surcharge, infligeant <magicDamage><number of=\"ActiveDamage\">275/400/525 (+100% AP)</number> pts de dégâts magiques</magicDamage> et <status>réduisant au silence</status> les ennemis proches pendant <number of=\"SilenceDuration\">0.5</number> sec. Les boucliers de ces ennemis sont également détruits.",
+            "levelUp": [
+                {
+                    "name": "Dégâts de base du passif",
+                    "text": "50/100/150"
+                },
+                {
+                    "name": "Ratio de puissance de la propriété passive",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Dégâts de base de l'actif",
+                    "text": "275/400/525"
+                },
+                {
+                    "name": "Délai de récupération de l'actif",
+                    "text": "60/40/20"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveBaseDamage": [
+                    275,
+                    400,
+                    525
+                ],
+                "ActiveRange": [
+                    600
+                ],
+                "PassiveAPRatio": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "PassiveBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "PassiveManaRatio": [
+                    0.05
+                ],
+                "SilenceDuration": [
+                    0.5
+                ],
+                "ZapCountdown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "275/400/525 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                275,
+                                400,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "50/100/150 (+30/40/50% AP) (+2% PM max)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30/40/50% AP",
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% PM max",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveAPRatio": [
+                            1.3
+                        ],
+                        "PassiveAPRatio": [
+                            0.4,
+                            0.5,
+                            0.6
+                        ],
+                        "PassiveBaseDamage": [
+                            60,
+                            110,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "275/400/525 (+130% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        275,
+                                        400,
+                                        525
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% AP",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveDamage": {
+                            "text": "60/110/160 (+40/50/60% AP) (+2% PM max)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40/50/60% AP",
+                                    "values": [
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% PM max",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive : quand cette compétence est disponible, les poings de Blitzcrank sont chargés d'électricité, ce qui permet à ses attaques de marquer les ennemis. Après un délai de 1 sec, les ennemis marqués sont frappés par des éclairs qui leur infligent 60/110/160 (+40/50/60% AP) (+2% PM max) pts de dégâts magiques.\nActive : Blitzcrank entre en surcharge, infligeant 275/400/525 (+130% AP) pts de dégâts magiques et réduisant au silence les ennemis proches pendant 0.5 sec. Les boucliers de ces ennemis sont également détruits.",
+                    "markup": "<spellPassive>Passive : </spellPassive>quand cette compétence est disponible, les poings de Blitzcrank sont chargés d'électricité, ce qui permet à ses attaques de marquer les ennemis. Après un délai de 1 sec, les ennemis marqués sont frappés par des éclairs qui leur infligent <magicDamage><number of=\"PassiveDamage\">60/110/160 (+40/50/60% AP) (+2% PM max)</number> pts de dégâts magiques</magicDamage>.<br><br><spellActive>Active : </spellActive>Blitzcrank entre en surcharge, infligeant <magicDamage><number of=\"ActiveDamage\">275/400/525 (+130% AP)</number> pts de dégâts magiques</magicDamage> et <status>réduisant au silence</status> les ennemis proches pendant <number of=\"SilenceDuration\">0.5</number> sec. Les boucliers de ces ennemis sont également détruits."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Initiateur",
+        "Contrôle de foule"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03953
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BlitzcrankBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "BlitzcrankCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BlitzcrankBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

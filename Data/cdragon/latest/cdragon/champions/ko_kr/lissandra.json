@@ -1,0 +1,770 @@
+{
+    "id": 127,
+    "alias": "Lissandra",
+    "name": "리산드라",
+    "title": "얼음 마녀",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/127.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.2,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 250,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LissandraPassive",
+            "name": "냉기의 지배",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_passive.png",
+            "ranks": 1,
+            "summary": "리산드라 주변의 적 챔피언이 쓰러지면 얼음 노예가 됩니다. 얼음 노예는 주변의 적을 모두 둔화시키고 잠시 후 극도로 차가운 냉기에 의해 폭발하며 마법 피해를 입힙니다.",
+            "description": "리산드라 주변의 적 챔피언은 사망 시 살아있는 적을 쫓는 얼음 노예가 됩니다. 얼음 노예는 근처 적들을 25% 둔화시키고, 4초 후 폭발하며 120–520 (레벨 1–18) (+50% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "리산드라 주변의 적 챔피언은 사망 시 살아있는 적을 쫓는 얼음 노예가 됩니다. 얼음 노예는 근처 적들을 <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">25%</number> <status>둔화</status>시키고, <number of=\"ExplosionDelay\">4</number>초 후 폭발하며 <magicDamage><number of=\"TotalDamage\">120–520 (레벨 1–18) (+50% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "values": {
+                "ExplosionDelay": [
+                    4
+                ],
+                "MoveSpeedMod": [
+                    -0.25
+                ],
+                "Radius": [
+                    450
+                ],
+                "Range": [
+                    1350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120–520 (레벨 1–18) (+50% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                220,
+                                240,
+                                260,
+                                280,
+                                300,
+                                320,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LissandraPassiveAttack",
+                    "speed": 3500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LissandraQ",
+            "name": "얼음 파편",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 마나",
+            "range": [
+                725
+            ],
+            "summary": "적을 맞히면 부서지는 얼음창을 던져 마법 피해를 입히고 이동 속도를 늦춥니다. 파편들이 대상을 꿰뚫고 나가, 여기에 맞는 다른 적들에게도 동일한 피해를 입힙니다.",
+            "description": "리산드라가 처음으로 적에게 적중하면 부서지는 얼음창을 던져 80/115/150/185/220 (+75% 주문력)의 마법 피해를 입히고 1.5초 동안 20/24/28/32/36% 둔화시킵니다. 대상 뒤의 적들에게도 피해를 입히고 둔화시킵니다.",
+            "markup": "리산드라가 처음으로 적에게 적중하면 부서지는 얼음창을 던져 <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"slowDuration\">1.5</number>초 동안 <number of=\"slowPercentage\" times=\"-100\" unit=\"%\">20/24/28/32/36%</number> <status>둔화</status>시킵니다. 대상 뒤의 적들에게도 피해를 입히고 둔화시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "둔화",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ],
+                "damage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "slowDuration": [
+                    1.5
+                ],
+                "slowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/115/150/185/220 (+75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 주문력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LissandraQMissile",
+                    "speed": 2200,
+                    "width": 75,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LissandraQShards",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LissandraW",
+            "name": "서릿발",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                450
+            ],
+            "summary": "주변 적들을 꽁꽁 얼려 마법 피해를 입히면서 발을 묶습니다.",
+            "description": "리산드라가 얼음 지대를 생성해 1.25/1.35/1.45/1.55/1.65초 동안 근처 적들을 속박하고 70/105/140/175/210 (+70% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "리산드라가 얼음 지대를 생성해 <number of=\"SnareDuration\">1.25/1.35/1.45/1.55/1.65</number>초 동안 근처 적들을 <status>속박</status>하고 <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "속박 지속시간",
+                    "text": "1.25/1.35/1.45/1.55/1.65"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "FreeCastCD": [
+                    8
+                ],
+                "SnareDuration": [
+                    1.25,
+                    1.35,
+                    1.45,
+                    1.55,
+                    1.65
+                ],
+                "TargetsToHit": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraWFrozen",
+                    "speed": 2300,
+                    "width": 250,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LissandraE",
+            "name": "얼음갈퀴 길",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 마나",
+            "range": [
+                1050
+            ],
+            "summary": "리산드라가 마법 피해를 주는 얼음갈퀴를 생성합니다. 이 스킬을 다시 시전하면 리산드라가 얼음갈퀴의 현재 위치로 순간이동합니다.",
+            "description": "리산드라가 전방으로 얼음갈퀴를 던져 70/105/140/175/210 (+60% 주문력)의 마법 피해를 입힙니다. 재사용하면 얼음갈퀴의 현재 위치로 순간이동합니다.",
+            "markup": "리산드라가 전방으로 얼음갈퀴를 던져 <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. <recast>재사용</recast>하면 얼음갈퀴의 현재 위치로 순간이동합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "24/21/18/15/12"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraEDamage",
+                    "speed": 850,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "LissandraEMissile",
+                    "speed": 1200,
+                    "width": 125,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LissandraR",
+            "name": "얼음 무덤",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                550
+            ],
+            "summary": "적 챔피언에게 시전하면 대상이 꽁꽁 얼면서 기절합니다. 리산드라에게 시전하면 몸을 어둠의 얼음으로 감싸, 공격할 수 없는 무적 상태가 된 채로 자신을 치유합니다. 그 다음 어둠의 얼음이 대상에게서 번져나가 적들에게 마법 피해를 주며 이동 속도를 늦춥니다.",
+            "description": "리산드라가 자신 또는 적 챔피언을 얼음으로 감쌉니다. 적에게 사용하면 1.5초 동안 기절시키고, 자신에게 사용하면 2.5초 동안 경직되며 체력을 100/150/200 (+55% 주문력) 회복합니다. 회복량은 잃은 체력 1%당 1%씩 증가합니다.\n그 다음 검은 얼음이 대상에게서 번져나가 150/250/350 (+75% 주문력)의 마법 피해를 입힙니다. 얼음은 3초 동안 유지되며 적들을 45/60/75% 둔화시킵니다.",
+            "details": "경직 상태에 빠진 유닛은 움직이거나 행동할 수 없으며 대상으로 지정할 수 없는 무적 상태가 됩니다.\n적을 쓰러뜨리는 스킬입니다.",
+            "markup": "리산드라가 자신 또는 적 챔피언을 얼음으로 감쌉니다. 적에게 사용하면 <number of=\"EnemyCastDuration\">1.5</number>초 동안 <status>기절</status>시키고, 자신에게 사용하면 <number of=\"SelfCastDuration\">2.5</number>초 동안 경직되며 <healing>체력을 <number of=\"HealAmount\">100/150/200 (+55% 주문력)</number></healing> 회복합니다. 회복량은 잃은 체력 <number of=\"SelfCastMissingHPPerAbove\" unit=\"%\">1%</number>당 <number of=\"SelfCastMissingHPRatio\" unit=\"%\">1%</number>씩 증가합니다.<br><br>그 다음 검은 얼음이 대상에게서 번져나가 <magicDamage><number of=\"CalculatedDamage\">150/250/350 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 얼음은 <number of=\"SlowDuration\">3</number>초 동안 유지되며 적들을 <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">45/60/75%</number> <status>둔화</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "둔화",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "회복량",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "EnemyCastDuration": [
+                    1.5
+                ],
+                "PercentMissingHPRatio": [
+                    0.55
+                ],
+                "SelfCastDuration": [
+                    2.5
+                ],
+                "SelfCastFlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "SelfCastMissingHPPerAbove": [
+                    1
+                ],
+                "SelfCastMissingHPRatio": [
+                    1
+                ],
+                "SlowAmount": [
+                    -0.45,
+                    -0.6,
+                    -0.75
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StartingAoESize": [
+                    292
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "150/250/350 (+75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 주문력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "100/150/200 (+55% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 주문력",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraREnemy2",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "LissandraRSlow",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "LissandraRSpellShieldCheck",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "군중 제어",
+        "폭발적 피해"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02403
+        }
+    ],
+    "attack": {
+        "castTime": 0.28582317,
+        "missileSpeed": 2200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LissandraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "critical",
+            "spell": "LissandraCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "LissandraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,633 @@
+{
+    "id": 60089,
+    "alias": "Jade_Leona",
+    "name": "Leona",
+    "title": "A Alvorada Radiante",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60089.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.1,
+        "armorPerLevel": 3.1,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 517,
+        "healthPerLevel": 87,
+        "healthRegen": 1.9699999,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeonaSunlightPassive",
+            "name": "Luz do Sol",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasunlight.png",
+            "ranks": 1,
+            "summary": "Habilidades de dano aplicam Luz do Sol aos inimigos. Quando Campeões aliados causam dano a esses alvos, a Luz do Sol é consumida para causar dano adicional.",
+            "description": "Habilidades atingem os inimigos com Luz do Sol por 3.5s. Quando Campeões aliados causam dano a esses inimigos, eles causam 20–140 (Nível 1–18) de Dano Mágico adicional, consumindo a Luz do Sol.",
+            "markup": "Habilidades atingem os inimigos com <spellName>Luz do Sol</spellName> por <number of=\"MarkDuration\">3.5</number>s. Quando Campeões aliados causam dano a esses inimigos, eles causam <magicDamage><number of=\"TotalDamage\">20–140 (Nível 1–18)</number> de Dano Mágico</magicDamage> adicional, consumindo a <spellName>Luz do Sol</spellName>.",
+            "values": {
+                "MarkDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20–140 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                35,
+                                35,
+                                50,
+                                50,
+                                65,
+                                65,
+                                80,
+                                80,
+                                95,
+                                95,
+                                110,
+                                110,
+                                125,
+                                125,
+                                140,
+                                140
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeonaShieldOfDaybreak",
+            "name": "Proteção da Aurora",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonashieldofdaybreak.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                100
+            ],
+            "summary": "Leona usa o escudo para desferir o próximo Ataque básico, causando Dano Mágico adicional e Atordoando o alvo.",
+            "description": "O próximo Ataque básico causa 40/70/100/130/160 (+30% PdH) de Dano Mágico adicional e Atordoa um inimigo por 1s.",
+            "markup": "O próximo Ataque básico causa <magicDamage><number of=\"TotalDamageTooltip\">40/70/100/130/160 (+30% PdH)</number> de Dano Mágico</magicDamage> adicional e <status>Atordoa</status> um inimigo por <number of=\"StunDuration\">1</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "40/70/100/130/160 (+30% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PdH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeonaSolarBarrier",
+            "name": "Eclipse",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarbarrier.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Leona ergue o escudo e recebe Armadura e Resistência Mágica. Quando o primeiro Eclipse chega ao fim, caso haja inimigos próximos, Leona causa Dano Mágico a eles e estende o efeito.",
+            "description": "Leona recebe 30/40/50/60/70 de Armadura e Resistência Mágica por 3s. No final do efeito, inimigos próximos atingidos sofrem 60/110/160/210/260 (+40% PdH) de Dano Mágico e Leona mantém a Armadura e a Resistência Mágica adicionais por 3s.",
+            "markup": "Leona recebe <scaleArmor><number of=\"BonusARMR\">30/40/50/60/70</number> de Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR> por <number of=\"BuffDuration\">3</number>s. No final do efeito, inimigos próximos atingidos sofrem <magicDamage><number of=\"TotalDamageTooltip\">60/110/160/210/260 (+40% PdH)</number> de Dano Mágico</magicDamage> e Leona mantém a <scaleArmor>Armadura</scaleArmor> e a <scaleMR>Resistência Mágica</scaleMR> adicionais por <number of=\"BuffDuration\">3</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Armadura e Resistência Mágica",
+                    "text": "30/40/50/60/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BonusARMR": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/110/160/210/260 (+40% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PdH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeonaZenithBlade",
+            "name": "Lâmina Zênite",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonazenithblade.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                875
+            ],
+            "summary": "Leona projeta uma imagem solar da sua espada, causando Dano Mágico a todos os inimigos em linha reta. Quando a imagem some, o último Campeão inimigo atingido é brevemente imobilizado e Leona avança até ele.",
+            "description": "Atinge todos os inimigos em linha reta, causando 60/100/140/180/220 (+40% PdH) de Dano Mágico. O último Campeão inimigo atingido é brevemente Enraizado e Leona avança até ele.",
+            "markup": "Atinge todos os inimigos em linha reta, causando <magicDamage><number of=\"TotalDamageTooltip\">60/100/140/180/220 (+40% PdH)</number> de Dano Mágico</magicDamage>. O último Campeão inimigo atingido é brevemente <status>Enraizado</status> e Leona avança até ele.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/100/140/180/220 (+40% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PdH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeonaZenithBladeMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeonaSolarFlare",
+            "name": "Labareda Solar",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarflare.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Leona invoca um raio de energia solar, causando dano e Lentidão a inimigos em uma área. Inimigos no centro da área são atordoados e inimigos nas extremidades sofrem Lentidão.",
+            "description": "Evoca um intenso raio de energia solar que causa 150/250/350 (+80% PdH) de Dano Mágico e 80% de Lentidão a inimigos por 1.5s. Inimigos no centro da explosão ficam Atordoados.",
+            "markup": "Evoca um intenso raio de energia solar que causa <magicDamage><number of=\"ExplosionCalculatedDamage\">150/250/350 (+80% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowPercent\" unit=\"%\">80%</number> de <status>Lentidão</status> a inimigos por <number of=\"CCDuration\">1.5</number>s. Inimigos no centro da explosão ficam <status>Atordoados</status>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "100/150/200"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    100
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "ExplosionAPRatio": [
+                    0.8
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "OnHitAPRatio": [
+                    0.15
+                ],
+                "OnHitBaseDamage": [
+                    30,
+                    40,
+                    50
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitStacks": [
+                    3,
+                    4,
+                    5
+                ],
+                "SlowPercent": [
+                    80
+                ]
+            },
+            "formulas": {
+                "ExplosionCalculatedDamage": {
+                    "text": "150/250/350 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{f4c90e5c}": {
+                    "text": "30/40/50 (+15% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PdH",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Iniciadora",
+        "Controle de Grupo"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeonaCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

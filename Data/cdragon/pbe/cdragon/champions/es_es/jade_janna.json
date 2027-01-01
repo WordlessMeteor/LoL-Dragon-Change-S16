@@ -1,0 +1,784 @@
+{
+    "id": 60040,
+    "alias": "Jade_Janna",
+    "name": "Janna",
+    "title": "La Furia de la Tormenta",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60040.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 16.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 475,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 434,
+        "healthPerLevel": 78,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 366,
+        "manaPerLevel": 64,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JannaTailwindSelf",
+            "name": "Empuje",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_tailwind.png",
+            "ranks": 1,
+            "summary": "Janna y los campeones aliados obtienen velocidad de movimiento adicional.",
+            "description": "Janna y los campeones aliados obtienen un 2% de velocidad de movimiento adicional.",
+            "markup": "Janna y los campeones aliados obtienen un <number of=\"MSPercent\" times=\"100\" unit=\"%\">2%</number> de <speed>velocidad de movimiento</speed> adicional.",
+            "values": {
+                "MSPercent": [
+                    0.02
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JannaHowlingGale",
+            "name": "Temporal",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_howlinggale.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                90,
+                105,
+                120,
+                135,
+                150
+            ],
+            "costText": "90/105/120/135/150 Maná",
+            "range": [
+                1075
+            ],
+            "summary": "Cambiando puntualmente la presión y la temperatura, Janna crea una pequeña tormenta que aumenta de tamaño con el tiempo. La tormenta se lanza al activar de nuevo la habilidad. Al lanzarla, esta tormenta se desplaza hacia la dirección en que fue arrojada, lo que inflige daño y lanza por los aires a los enemigos que se encuentren en su camino.",
+            "description": "Invoca un torbellino que inflige 60/85/110/135/160 (+75% PH) de daño mágico a todos los enemigos que encuentre a su paso y los lanza por los aires. Por cada segundo de carga (hasta un máximo de 3 s), el torbellino llega más lejos, inflige 25/30/40/50/60 de daño adicional y lanza más alto a los enemigos.\nAl reactivarla, el torbellino se lanza antes.",
+            "markup": "Invoca un torbellino que inflige <magicDamage><number of=\"MinimumDamage\">60/85/110/135/160 (+75% PH)</number> de daño mágico</magicDamage> a todos los enemigos que encuentre a su paso y los <status>lanza por los aires</status>. Por cada segundo de carga (hasta un máximo de <number of=\"MaxDuration\">3</number> s), el torbellino llega más lejos, inflige <magicDamage><number of=\"ChargeDamage\">25/30/40/50/60</number> de daño adicional</magicDamage> y <status>lanza</status> más alto a los enemigos.<br><br><recast>Al reactivarla</recast>, el torbellino se lanza antes.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Daño por segundo cargada",
+                    "text": "25/30/40/50/60"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "90/105/120/135/150"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BaseKnockup": [
+                    0.5
+                ],
+                "BaseRange": [
+                    1100
+                ],
+                "BonusRatio": [
+                    0.1
+                ],
+                "ChargeDamage": [
+                    25,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ChargeDistancePercent": [
+                    20
+                ],
+                "ChargeKnockup": [
+                    0.25
+                ],
+                "MaxDuration": [
+                    3
+                ],
+                "MinimumRatio": [
+                    0.5
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "MissileTravelTime": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "MinimumDamage": {
+                    "text": "60/85/110/135/160 (+75% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamage": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "BonusRatio": [
+                            0.2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_JannaHowlingGaleSpell",
+                    "speed": 900,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "isChannel": true
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JannaSowTheWind",
+            "name": "Céfiro",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_zephyr.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Maná",
+            "range": [
+                -1
+            ],
+            "summary": "Janna invoca un elemental de aire que aumenta de forma pasiva su velocidad de movimiento y le permite atravesar unidades. También puede activar esta habilidad para infligir daño y reducir la velocidad de movimiento de un enemigo. La pasiva se pierde mientras esta habilidad está en enfriamiento.",
+            "description": "Pasiva: Aumenta la velocidad de movimiento un 4/7/10/13/16% y permite que atraviese unidades.\nActiva: Inflige 60/115/170/225/280 (+60% PH) de daño mágico a un enemigo y lo ralentiza un 24/30/36/42/48% durante 2 s. El beneficio de la pasiva se pierde mientras Céfiro está en enfriamiento.",
+            "markup": "<spellPassive>Pasiva: </spellPassive>Aumenta la <speed>velocidad de movimiento</speed> un <number of=\"MSPercent\" times=\"100\" unit=\"%\">4/7/10/13/16%</number> y permite que atraviese unidades.<br><br><spellActive>Activa: </spellActive>Inflige <magicDamage><number of=\"TotalDamage\">60/115/170/225/280 (+60% PH)</number> de daño mágico</magicDamage> a un enemigo y lo <status>ralentiza</status> un <number of=\"{132e5eed}\" unit=\"%\">24/30/36/42/48%</number> durante <number of=\"SlowDuration\">2</number> s. El beneficio de la pasiva se pierde mientras <spellName>Céfiro</spellName> está en enfriamiento.",
+            "levelUp": [
+                {
+                    "name": "Velocidad de movimiento de la pasiva",
+                    "text": "4/7/10/13/16%"
+                },
+                {
+                    "name": "Daño",
+                    "text": "60/115/170/225/280"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "24/30/36/42/48%"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    115,
+                    170,
+                    225,
+                    280
+                ],
+                "MSAPRatio": [
+                    0.0002
+                ],
+                "MSPercent": [
+                    0.04,
+                    0.07,
+                    0.1,
+                    0.13,
+                    0.16
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -24,
+                    -30,
+                    -36,
+                    -42,
+                    -48
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/115/170/225/280 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                115,
+                                170,
+                                225,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "4/7/10/13/16% (+2% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.07,
+                                0.1,
+                                0.13,
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 PH",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "-24/-30/-36/-42/-48% (+6% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.24,
+                                -0.3,
+                                -0.36,
+                                -0.42,
+                                -0.48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 PH",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                },
+                "{132e5eed}": {
+                    "text": "24/30/36/42/48",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                30,
+                                36,
+                                42,
+                                48
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.245,
+            "missiles": [
+                {
+                    "spell": "Jade_JannaSowTheWind",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                -1
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JannaEyeOfTheStorm",
+            "name": "Ojo de la tormenta",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_eyeofthestorm.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Maná",
+            "range": [
+                800
+            ],
+            "summary": "Janna conjura un vendaval defensivo que protege a una torreta o un campeón aliado del daño y aumenta su daño de ataque.",
+            "description": "Otorga un escudo a un campeón aliado o a una torreta aliada durante 5 s. El escudo absorbe hasta 80/120/160/200/240 (+90% PH) de daño y otorga 14/23/32/41/50 de daño de ataque hasta que se rompe.",
+            "markup": "Otorga un escudo a un campeón aliado o a una torreta aliada durante <number of=\"ShieldDuration\">5</number> s. El escudo absorbe hasta <shield><number of=\"TotalShield\">80/120/160/200/240 (+90% PH)</number> de daño</shield> y otorga <physicalDamage><number of=\"BonusAD\">14/23/32/41/50</number> de daño de ataque</physicalDamage> hasta que se rompe.",
+            "levelUp": [
+                {
+                    "name": "Vida del escudo",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Daño de ataque",
+                    "text": "14/23/32/41/50"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "ADAPRatio": [
+                    0.1
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAD": [
+                    14,
+                    23,
+                    32,
+                    41,
+                    50
+                ],
+                "DecayGracePeriod": [
+                    4
+                ],
+                "ECDRefundforCC": [
+                    0.2
+                ],
+                "EmpowerDuration": [
+                    5
+                ],
+                "EmpowerPercent": [
+                    0
+                ],
+                "ShieldAPRatio": [
+                    0.9
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalAD": {
+                    "text": "14/23/32/41/50 (+10% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                23,
+                                32,
+                                41,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/120/160/200/240 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JannaReapTheWhirlwind",
+            "name": "Monzón",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_reapthewhirlwind.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                200,
+                275,
+                350
+            ],
+            "costText": "200/275/350 Maná",
+            "range": [
+                725
+            ],
+            "summary": "Janna se envuelve con una tormenta mágica que repele a sus enemigos. Una vez pasada la tormenta, unos vientos reparadores curan a los aliados cercanos mientras la habilidad se encuentra activa.",
+            "description": "Invoca el poder del viento para empujar a los enemigos cercanos y restaura 280/440/600 (+140% PH) de vida a los aliados cercanos a lo largo de 4 s (curación máxima: 280/440/600 (+140% PH)).",
+            "markup": "Invoca el poder del viento para <recast>empujar</recast> a los enemigos cercanos y restaura <healing><number of=\"TotalHeal\">280/440/600 (+140% PH)</number> de vida</healing> a los aliados cercanos a lo largo de <number of=\"MaxChannelDuration\">4</number> s (curación máxima: <healing><number of=\"TotalHeal\">280/440/600 (+140% PH)</number></healing>).",
+            "levelUp": [
+                {
+                    "name": "Curación por segundo",
+                    "text": "70/110/150"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "150/135/120"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "200/275/350"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.35
+                ],
+                "HealBasePerSecond": [
+                    70,
+                    110,
+                    150
+                ],
+                "MaxChannelDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "HealPerSecond": {
+                    "text": "70/110/150 (+35% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "280/440/600 (+140% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                280,
+                                440,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "140% PH",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Control de adversario",
+        "Protección aliada"
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JannaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JannaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JannaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

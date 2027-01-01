@@ -1,0 +1,1172 @@
+{
+    "id": 420,
+    "alias": "Illaoi",
+    "name": "伊罗旖",
+    "title": "海妖祭司",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/420.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 656,
+        "healthPerLevel": 115,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 350,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "IllaoiPassive",
+            "name": "远古预言",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_p.png",
+            "ranks": 1,
+            "summary": "伊罗旖和她制造的 宿主在邻近的不可穿越地形召唤出触手，触手会向灵魂、 宿主和严酷考验的受害者击打。触手对击中的敌方造成物理伤害，若击中敌方英雄，则会回复伊罗旖的生命。",
+            "description": "伊罗旖使神灵现身，如果附近没有其他触手存在的话，就会在附近地形召唤出一个触手。（18–7 (等级 1–18)秒冷却时间）。触手不会自行攻击，但可通过伊罗旖的技能来让它们猛击。\n猛击造成9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (等级 1–18) (+121/126.5/132/137.5/143% 攻击力) (+44/46/48/50/52% 法术强度) (+3.3/3.45/3.6/3.75/3.9% 额外生命值)物理伤害。命中至少一名敌方英雄会回复伊罗旖5%已损失的生命值。",
+            "details": "若敌人同时被多只触手鞭打，第二只触手造成 50% 伤害，后续所有触手只会造成 25% 伤害。\n触手会持续存在，直到被击杀或伊罗旖离开范围超过 30 秒。",
+            "markup": "伊罗旖使神灵现身，如果附近没有其他触手存在的话，就会在附近地形召唤出一个触手。（<scaleLevel><number of=\"SpawnCD\">18–7 (等级 1–18)</number></scaleLevel>秒冷却时间）。触手不会自行攻击，但可通过伊罗旖的技能来让它们<keywordMajor>猛击</keywordMajor>。<br><br><keywordMajor>猛击</keywordMajor>造成<physicalDamage><number of=\"IllaoiQ:TentacleDamageTotal\">9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (等级 1–18) (+121/126.5/132/137.5/143% 攻击力) (+44/46/48/50/52% 法术强度) (+3.3/3.45/3.6/3.75/3.9% 额外生命值)</number>物理伤害</physicalDamage>。命中至少一名敌方英雄会回复伊罗旖<healing><number of=\"MissingHPPercentHeal\" times=\"100\" unit=\"%\">5%</number>已损失的生命值</healing>。",
+            "values": {
+                "MissingHPPercentHeal": [
+                    0.05
+                ],
+                "PassiveTentacleLength": [
+                    925
+                ],
+                "PassiveTentacleWidth": [
+                    200
+                ],
+                "SpawnDensity": [
+                    1000
+                ],
+                "SpawnRadius": [
+                    1200
+                ],
+                "TentacleDisabledLifetime": [
+                    30
+                ]
+            },
+            "formulas": {
+                "IllaoiQ:TentacleDamageTotal": {
+                    "text": "9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (等级 1–18) (+121/126.5/132/137.5/143% 攻击力) (+44/46/48/50/52% 法术强度) (+3.3/3.45/3.6/3.75/3.9% 额外生命值)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    9.9,
+                                    19.6706,
+                                    29.4412,
+                                    39.2118,
+                                    48.9824,
+                                    58.7529,
+                                    68.5235,
+                                    78.2941,
+                                    88.0647,
+                                    97.8353,
+                                    107.606,
+                                    117.376,
+                                    127.147,
+                                    136.918,
+                                    146.688,
+                                    156.459,
+                                    166.229,
+                                    176
+                                ],
+                                [
+                                    10.35,
+                                    20.5647,
+                                    30.7794,
+                                    40.9941,
+                                    51.2088,
+                                    61.4235,
+                                    71.6382,
+                                    81.8529,
+                                    92.0676,
+                                    102.282,
+                                    112.497,
+                                    122.712,
+                                    132.926,
+                                    143.141,
+                                    153.356,
+                                    163.571,
+                                    173.785,
+                                    184
+                                ],
+                                [
+                                    10.8,
+                                    21.4588,
+                                    32.1176,
+                                    42.7765,
+                                    53.4353,
+                                    64.0941,
+                                    74.7529,
+                                    85.4118,
+                                    96.0706,
+                                    106.729,
+                                    117.388,
+                                    128.047,
+                                    138.706,
+                                    149.365,
+                                    160.024,
+                                    170.682,
+                                    181.341,
+                                    192
+                                ],
+                                [
+                                    11.25,
+                                    22.3529,
+                                    33.4559,
+                                    44.5588,
+                                    55.6618,
+                                    66.7647,
+                                    77.8676,
+                                    88.9706,
+                                    100.074,
+                                    111.176,
+                                    122.279,
+                                    133.382,
+                                    144.485,
+                                    155.588,
+                                    166.691,
+                                    177.794,
+                                    188.897,
+                                    200
+                                ],
+                                [
+                                    11.7,
+                                    23.2471,
+                                    34.7941,
+                                    46.3412,
+                                    57.8882,
+                                    69.4353,
+                                    80.9824,
+                                    92.5294,
+                                    104.076,
+                                    115.624,
+                                    127.171,
+                                    138.718,
+                                    150.265,
+                                    161.812,
+                                    173.359,
+                                    184.906,
+                                    196.453,
+                                    208
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "121/126.5/132/137.5/143% 攻击力",
+                            "values": [
+                                1.21,
+                                1.265,
+                                1.32,
+                                1.375,
+                                1.43
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "44/46/48/50/52% 法术强度",
+                            "values": [
+                                0.44,
+                                0.46,
+                                0.48,
+                                0.5,
+                                0.52
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3.3/3.45/3.6/3.75/3.9% 额外生命值",
+                            "values": [
+                                0.033,
+                                0.0345,
+                                0.036,
+                                0.0375,
+                                0.039
+                            ]
+                        }
+                    ]
+                },
+                "SpawnCD": {
+                    "text": "18–7 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                18,
+                                17.3529,
+                                16.7059,
+                                16.0588,
+                                15.4118,
+                                14.7647,
+                                14.1176,
+                                13.4706,
+                                12.8235,
+                                12.1765,
+                                11.5294,
+                                10.8824,
+                                10.2353,
+                                9.58824,
+                                8.94118,
+                                8.29412,
+                                7.64706,
+                                7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MissingHPPercentHeal": [
+                            0.025
+                        ]
+                    },
+                    "description": "伊罗旖使神灵现身，如果附近没有其他触手存在的话，就会在附近地形召唤出一个触手。（18–7 (等级 1–18)秒冷却时间）。触手不会自行攻击，但可通过伊罗旖的技能来让它们猛击。\n猛击造成9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (等级 1–18) (+121/126.5/132/137.5/143% 攻击力) (+44/46/48/50/52% 法术强度) (+3.3/3.45/3.6/3.75/3.9% 额外生命值)物理伤害。命中至少一名敌方英雄会回复伊罗旖2.5%已损失的生命值。",
+                    "markup": "伊罗旖使神灵现身，如果附近没有其他触手存在的话，就会在附近地形召唤出一个触手。（<scaleLevel><number of=\"SpawnCD\">18–7 (等级 1–18)</number></scaleLevel>秒冷却时间）。触手不会自行攻击，但可通过伊罗旖的技能来让它们<keywordMajor>猛击</keywordMajor>。<br><br><keywordMajor>猛击</keywordMajor>造成<physicalDamage><number of=\"IllaoiQ:TentacleDamageTotal\">9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (等级 1–18) (+121/126.5/132/137.5/143% 攻击力) (+44/46/48/50/52% 法术强度) (+3.3/3.45/3.6/3.75/3.9% 额外生命值)</number>物理伤害</physicalDamage>。命中至少一名敌方英雄会回复伊罗旖<healing><number of=\"MissingHPPercentHeal\" times=\"100\" unit=\"%\">2.5%</number>已损失的生命值</healing>。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "IllaoiQ",
+            "name": "鞭笞触手",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 魔力",
+            "range": [
+                850
+            ],
+            "summary": "提高触手造成的伤害。当启动时，伊罗旖砸下一只触手并造成物理伤害。",
+            "description": "被动：猛击伤害提升10/15/20/25/30%（当前9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (等级 1–18) (+121/126.5/132/137.5/143% 攻击力) (+44/46/48/50/52% 法术强度) (+3.3/3.45/3.6/3.75/3.9% 额外生命值)物理伤害）。\n主动：伊罗旖挥动神像，使一条触手向前猛击。",
+            "markup": "<passive>被动：</passive><keywordMajor>猛击</keywordMajor>伤害提升<physicalDamage><number of=\"TentacleDamageAmp\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></physicalDamage>（当前<physicalDamage><number of=\"TentacleDamageTotal\">9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (等级 1–18) (+121/126.5/132/137.5/143% 攻击力) (+44/46/48/50/52% 法术强度) (+3.3/3.45/3.6/3.75/3.9% 额外生命值)</number>物理伤害</physicalDamage>）。<br><br><active>主动：</active>伊罗旖挥动神像，使一条触手向前<keywordMajor>猛击</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "鞭打伤害",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "TentacleDamageAmp": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "TentacleLength": [
+                    800
+                ],
+                "TentacleWidth": [
+                    200
+                ],
+                "TotalADRatio": [
+                    1.1
+                ]
+            },
+            "formulas": {
+                "DamageIncreaseTooltip": {
+                    "text": "0.9–16.2/1.35–24.3/1.8–32.4/2.25–40.5/2.7–48.6 (等级 1–18) (+11/16.5/22/27.5/33% 攻击力) (+4/6/8/10/12% 法术强度)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    0.9,
+                                    1.8,
+                                    2.7,
+                                    3.6,
+                                    4.5,
+                                    5.4,
+                                    6.3,
+                                    7.2,
+                                    8.1,
+                                    9,
+                                    9.9,
+                                    10.8,
+                                    11.7,
+                                    12.6,
+                                    13.5,
+                                    14.4,
+                                    15.3,
+                                    16.2
+                                ],
+                                [
+                                    1.35,
+                                    2.7,
+                                    4.05,
+                                    5.4,
+                                    6.75,
+                                    8.1,
+                                    9.45,
+                                    10.8,
+                                    12.15,
+                                    13.5,
+                                    14.85,
+                                    16.2,
+                                    17.55,
+                                    18.9,
+                                    20.25,
+                                    21.6,
+                                    22.95,
+                                    24.3
+                                ],
+                                [
+                                    1.8,
+                                    3.6,
+                                    5.4,
+                                    7.2,
+                                    9,
+                                    10.8,
+                                    12.6,
+                                    14.4,
+                                    16.2,
+                                    18,
+                                    19.8,
+                                    21.6,
+                                    23.4,
+                                    25.2,
+                                    27,
+                                    28.8,
+                                    30.6,
+                                    32.4
+                                ],
+                                [
+                                    2.25,
+                                    4.5,
+                                    6.75,
+                                    9,
+                                    11.25,
+                                    13.5,
+                                    15.75,
+                                    18,
+                                    20.25,
+                                    22.5,
+                                    24.75,
+                                    27,
+                                    29.25,
+                                    31.5,
+                                    33.75,
+                                    36,
+                                    38.25,
+                                    40.5
+                                ],
+                                [
+                                    2.7,
+                                    5.4,
+                                    8.1,
+                                    10.8,
+                                    13.5,
+                                    16.2,
+                                    18.9,
+                                    21.6,
+                                    24.3,
+                                    27,
+                                    29.7,
+                                    32.4,
+                                    35.1,
+                                    37.8,
+                                    40.5,
+                                    43.2,
+                                    45.9,
+                                    48.6
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "11/16.5/22/27.5/33% 攻击力",
+                            "values": [
+                                0.11,
+                                0.165,
+                                0.22,
+                                0.275,
+                                0.33
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4/6/8/10/12% 法术强度",
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08,
+                                0.1,
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TentacleDamageTotal": {
+                    "text": "9.9–176/10.35–184/10.8–192/11.25–200/11.7–208 (等级 1–18) (+121/126.5/132/137.5/143% 攻击力) (+44/46/48/50/52% 法术强度) (+3.3/3.45/3.6/3.75/3.9% 额外生命值)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    9.9,
+                                    19.6706,
+                                    29.4412,
+                                    39.2118,
+                                    48.9824,
+                                    58.7529,
+                                    68.5235,
+                                    78.2941,
+                                    88.0647,
+                                    97.8353,
+                                    107.606,
+                                    117.376,
+                                    127.147,
+                                    136.918,
+                                    146.688,
+                                    156.459,
+                                    166.229,
+                                    176
+                                ],
+                                [
+                                    10.35,
+                                    20.5647,
+                                    30.7794,
+                                    40.9941,
+                                    51.2088,
+                                    61.4235,
+                                    71.6382,
+                                    81.8529,
+                                    92.0676,
+                                    102.282,
+                                    112.497,
+                                    122.712,
+                                    132.926,
+                                    143.141,
+                                    153.356,
+                                    163.571,
+                                    173.785,
+                                    184
+                                ],
+                                [
+                                    10.8,
+                                    21.4588,
+                                    32.1176,
+                                    42.7765,
+                                    53.4353,
+                                    64.0941,
+                                    74.7529,
+                                    85.4118,
+                                    96.0706,
+                                    106.729,
+                                    117.388,
+                                    128.047,
+                                    138.706,
+                                    149.365,
+                                    160.024,
+                                    170.682,
+                                    181.341,
+                                    192
+                                ],
+                                [
+                                    11.25,
+                                    22.3529,
+                                    33.4559,
+                                    44.5588,
+                                    55.6618,
+                                    66.7647,
+                                    77.8676,
+                                    88.9706,
+                                    100.074,
+                                    111.176,
+                                    122.279,
+                                    133.382,
+                                    144.485,
+                                    155.588,
+                                    166.691,
+                                    177.794,
+                                    188.897,
+                                    200
+                                ],
+                                [
+                                    11.7,
+                                    23.2471,
+                                    34.7941,
+                                    46.3412,
+                                    57.8882,
+                                    69.4353,
+                                    80.9824,
+                                    92.5294,
+                                    104.076,
+                                    115.624,
+                                    127.171,
+                                    138.718,
+                                    150.265,
+                                    161.812,
+                                    173.359,
+                                    184.906,
+                                    196.453,
+                                    208
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "121/126.5/132/137.5/143% 攻击力",
+                            "values": [
+                                1.21,
+                                1.265,
+                                1.32,
+                                1.375,
+                                1.43
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "44/46/48/50/52% 法术强度",
+                            "values": [
+                                0.44,
+                                0.46,
+                                0.48,
+                                0.5,
+                                0.52
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3.3/3.45/3.6/3.75/3.9% 额外生命值",
+                            "values": [
+                                0.033,
+                                0.0345,
+                                0.036,
+                                0.0375,
+                                0.039
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "IllaoiW",
+            "name": "严酷考验",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_w.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 魔力",
+            "range": [
+                400
+            ],
+            "summary": "伊罗旖跃向她的目标，造成物理伤害并会令邻近的触手同时向目标挥击。",
+            "description": "伊罗旖的下一次攻击会使她跃向她的目标，造成额外3/3.5/4/4.5/5% (+3.5% / 100 攻击力)最大生命值的物理伤害。攻击时，附近的触手将猛击目标。",
+            "details": "百分比生命值伤害的最小值为20/30/40/50/60。对野怪的伤害最多为300。\n此技能会在造成伤害时触发技能效果。",
+            "markup": "伊罗旖的下一次攻击会使她跃向她的目标，造成额外<physicalDamage><number of=\"HealthPercentTotal\" times=\"100\" unit=\"%\">3/3.5/4/4.5/5% (+3.5% / 100 攻击力)</number>最大生命值的物理伤害</physicalDamage>。攻击时，附近的触手将<keywordMajor>猛击</keywordMajor>目标。",
+            "levelUp": [
+                {
+                    "name": "最大生命伤害",
+                    "text": "3/3.5/4/4.5/5%"
+                },
+                {
+                    "name": "最小伤害",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    6
+                ],
+                "CooldownDuringR": [
+                    2
+                ],
+                "DashSpeedBonus": [
+                    600
+                ],
+                "HealthDamageADRatio": [
+                    0.035
+                ],
+                "HealthPercentDamage": [
+                    3,
+                    3.5,
+                    4,
+                    4.5,
+                    5
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "WMinDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "600 (+100% 移动速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 移动速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealthPercentTotal": {
+                    "text": "3/3.5/4/4.5/5% (+3.5% / 100 攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "3.5% / 100 攻击力",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                400
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "IllaoiE",
+            "name": "祖灵之试",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 魔力",
+            "range": [
+                900
+            ],
+            "summary": "伊罗旖将灵魂从敌人身体中撕裂，使之立于她前方。灵魂所受的伤害会以一定百分比转嫁给主人。如果灵魂被击杀，或主人距离灵魂太远，目标将会变为 宿主 并会在附近生出触手。",
+            "description": "伊罗旖从一名敌方英雄身上扯出灵魂，持续7秒。灵魂可以像英雄一样受到伤害，并且所受的 25/30/35/40/45% (+8% / 100 攻击力)的伤害会传递给本体。\n如果灵体阵亡，或者离本体太远，那么目标就会被标记4秒，并被减速80%，持续1.5秒。被标记的敌人会尽可能地生成触手。\n触手将每4/3.5/3 (等级 1/7/13)秒自动猛击一次灵魂和被标记的敌人。",
+            "details": "被标记的敌人会短时间现形。",
+            "markup": "伊罗旖从一名敌方英雄身上扯出灵魂，持续<number of=\"SpiritDuration\">7</number>秒。灵魂可以像英雄一样受到伤害，并且所受的 <number of=\"EchoPercent\" times=\"100\" unit=\"%\">25/30/35/40/45% (+8% / 100 攻击力)</number>的伤害会传递给本体。<br><br>如果灵体阵亡，或者离本体太远，那么目标就会被标记<number of=\"VesselDuration\">4</number>秒，并被<status>减速</status><number of=\"SlowAmount\" times=\"100\" unit=\"%\">80%</number>，持续<number of=\"SlowDuration\">1.5</number>秒。被标记的敌人会尽可能地生成触手。<br><br>触手将每<number of=\"TimeBetweenVesselTentacleSlams\">4/3.5/3 (等级 1/7/13)</number>秒自动<keywordMajor>猛击</keywordMajor>一次灵魂和被标记的敌人。",
+            "levelUp": [
+                {
+                    "name": "转嫁伤害",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "35/40/45/50/55"
+                }
+            ],
+            "values": {
+                "BaseDamageTransferPercent": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "Density": [
+                    700
+                ],
+                "EchoTADScalar": [
+                    0.0008
+                ],
+                "GraceBeforeDormantAfterELand": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.8
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SpiritDuration": [
+                    7
+                ],
+                "SpiritLeashRange": [
+                    1500
+                ],
+                "VesselDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "EchoPercent": {
+                    "text": "25/30/35/40/45% (+8% / 100 攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "8% / 100 攻击力",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "TimeBetweenVesselTentacleSlams": {
+                    "text": "4/3.5/3 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{87aff6dd}": {
+                    "text": "5/4/3 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "IllaoiEMis",
+                    "speed": 1900,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "IllaoiESpiritMissile",
+                    "movement": "time",
+                    "travelTime": 0.75,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "IllaoiR",
+            "name": "虔信一跃",
+            "icon": "game/assets/characters/illaoi/hud/icons2d/illaoi_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                95,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                450
+            ],
+            "summary": "伊罗旖将她的石球砸入地面，对邻近敌方造成物理伤害。每击中一名英雄就会生出一只触手。",
+            "description": "伊罗旖将她的神像砸入地面，对附近敌人造成150/250/350 (+50% 额外攻击力)物理伤害并且每命中一个敌方英雄就会生成一条触手。\n在接下来8秒里，触手进入不可选取状态，猛击加快50%，且严酷考验有一个2秒的冷却时间。",
+            "details": "来自祖灵之试的灵魂如果被这个技能命中，也会生成一条触手。",
+            "markup": "伊罗旖将她的神像砸入地面，对附近敌人造成<physicalDamage><number of=\"DamageCalc\">150/250/350 (+50% 额外攻击力)</number>物理伤害</physicalDamage>并且每命中一个敌方英雄就会生成一条触手。<br><br>在接下来<number of=\"Duration\">8</number>秒里，触手进入不可选取状态，<keywordMajor>猛击</keywordMajor>加快50%，且<spellName>严酷考验</spellName>有一个<number of=\"IllaoiW:CooldownDuringR\">2</number>秒的冷却时间。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/95/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BuffRadius": [
+                    500
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "150/250/350 (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IllaoiW:CooldownDuringR": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                450
+            ],
+            "displayRange": [
+                450
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedArea",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "自我治疗",
+        "决斗型"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01295
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "IllaoiBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.75,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "IllaoiCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "IllaoiBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "IllaoiBasicAttack3",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "IllaoiBasicAttackTurret",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

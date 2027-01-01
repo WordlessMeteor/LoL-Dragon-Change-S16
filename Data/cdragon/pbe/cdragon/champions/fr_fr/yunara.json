@@ -1,0 +1,1145 @@
+{
+    "id": 804,
+    "alias": "Yunara",
+    "name": "Yunara",
+    "title": "Foi inébranlable",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/804.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 575,
+        "attackSpeed": 0.65,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.65,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 275,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 325,
+        "selectionHeight": 125,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YunaraPassive",
+            "name": "Serment aux Terres premières",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_passive.png",
+            "ranks": 1,
+            "summary": "Les coups critiques de Yunara infligent des dégâts magiques bonus.",
+            "description": "Les coups critiques de Yunara infligent 10% (+10% / 100 AP) pts de dégâts magiques bonus.",
+            "markup": "Les coups critiques de Yunara infligent <magicDamage><number of=\"Calc_Damage_Amp\" times=\"100\" unit=\"%\">10% (+10% / 100 AP)</number> pts de dégâts magiques</magicDamage> bonus.",
+            "formulas": {
+                "Calc_Damage_Amp": {
+                    "text": "10% (+10% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% / 100 AP",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YunaraQ",
+            "name": "Déchaînement spirituel",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_q.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "summary": "Yunara gagne de la vitesse d'attaque, des dégâts bonus à l'impact et ses attaques rebondissent sur les ennemis proches.",
+            "description": "Passive : Yunara inflige 3/8/13/18/23 (+20% AP) pts de dégâts magiques à l'impact et ses attaques octroient 1 effets Déchaînement (2 effets Déchaînement aux champions).\nActive : Yunara consomme 8 effets Déchaînement, gagne +20/30/40/50/60% vitesse d'attaque pendant 5 sec et inflige 3/8/13/18/23 (+20% AP) pts de dégâts magiques bonus à l'impact. Pendant ce temps, ses attaques rebondissent sur les ennemis proches en leur infligeant 30% AD pts de dégâts physiques.\nÉtat de transe : cette compétence s'active instantanément pendant 15 sec.",
+            "details": "Les rebonds peuvent infliger des coups critiques et appliquent les effets à l'impact avec 30% d'efficacité. Les rebonds infligent 250% pts de dégâts aux sbires qui ont moins de 30% PV.",
+            "markup": "<spellPassive>Passive :</spellPassive> Yunara inflige <magicDamage><number of=\"Calc_Passive_Damage\">3/8/13/18/23 (+20% AP)</number> pts de dégâts magiques</magicDamage> <OnHit> à l'impact</OnHit> et ses attaques octroient <evolve><number of=\"Resource_Nonchampion\">1</number> effets Déchaînement</evolve> (<evolve><number of=\"Resource_Champion\">2</number> effets Déchaînement</evolve> aux champions).<br><br><spellPassive>Active</spellPassive> : Yunara consomme <evolve><number of=\"Resource_Max\">8</number> effets Déchaînement</evolve>, gagne +<attackSpeed><number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> vitesse d'attaque</attackSpeed> pendant <number of=\"Buff_Duration\">5</number> sec et inflige <magicDamage><number of=\"Calc_Damage\">3/8/13/18/23 (+20% AP)</number> pts de dégâts magiques</magicDamage> bonus <OnHit> à l'impact</OnHit>. Pendant ce temps, ses attaques rebondissent sur les ennemis proches en leur infligeant <physicalDamage><number of=\"Calc_Damage_Spread\">30% AD</number> pts de dégâts physiques</physicalDamage>.<br><br><keywordMajor>État de transe</keywordMajor> : cette compétence s'active instantanément pendant <number of=\"YunaraR:Buff_Duration\">15</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts à l'impact du passif",
+                    "text": "3/8/13/18/23"
+                },
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Dégâts à l'impact de l'actif",
+                    "text": "3/8/13/18/23"
+                }
+            ],
+            "values": {
+                "Attack_Speed": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "Buff_Duration": [
+                    5
+                ],
+                "Damage": [
+                    3,
+                    8,
+                    13,
+                    18,
+                    23
+                ],
+                "Damage_Passive": [
+                    3,
+                    8,
+                    13,
+                    18,
+                    23
+                ],
+                "Resource_Champion": [
+                    2
+                ],
+                "Resource_Duration": [
+                    6
+                ],
+                "Resource_Loss": [
+                    1
+                ],
+                "Resource_Loss_Interval": [
+                    0.5
+                ],
+                "Resource_Max": [
+                    8
+                ],
+                "Resource_Nonchampion": [
+                    1
+                ],
+                "Spread_AD_Ratio": [
+                    0.3
+                ],
+                "Spread_Lifesteal_Efficacy": [
+                    1
+                ],
+                "Spread_Onhit_Efficacy": [
+                    0.3
+                ],
+                "Spread_Radius": [
+                    300
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "20/30/40/50/60%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage": {
+                    "text": "3/8/13/18/23 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                8,
+                                13,
+                                18,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Spread": {
+                    "text": "30% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% AD",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Minion_Execute_Amp": {
+                    "text": "250%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Minion_Execute_Threshold": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Passive_Damage": {
+                    "text": "3/8/13/18/23 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                8,
+                                13,
+                                18,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:Buff_Duration": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YunaraQBounceCritMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "YunaraQBounceMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YunaraW",
+            "name": "Arc du jugement | Arc de la ruine",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Yunara lance un grain de chapelet virevoltant qui inflige des dégâts et ralentit les ennemis. En transe, elle tire à la place un rayon qui inflige des dégâts et ralentit les ennemis.",
+            "description": "Yunara lance un grain de chapelet qui inflige 55/95/135/175/215 (+50% AP) (+85% dégâts d'attaque supplémentaires) pts de dégâts magiques et ralentit de 99%. Ce ralentissement diminue en 1.5 sec. Elle inflige 33/57/81/105/129 (+30% AP) (+51% dégâts d'attaque supplémentaires) pts de dégâts magiques bonus par seconde.\nÉtat de transe - Arc de la ruine : Yunara tire un rayon qui inflige 160/320/480 (+75% AP) (+120% dégâts d'attaque supplémentaires) pts de dégâts magiques et ralentit de 99%. Ce ralentissement diminue en 1 sec.",
+            "details": "Le temps d'incantation diminue avec la vitesse d'attaque permanente (@f3.0@% / 100%). Arc du jugement inflige 50/75/100% (Niveau 1/9/13) pts de dégâts aux sbires et ses dégâts exécutent les sbires ayant peu de PV. Arc de la ruine profite des avantages d'une compétence ultime.",
+            "markup": "Yunara lance un grain de chapelet qui inflige <magicDamage><number of=\"Calc_Damage_Initial\">55/95/135/175/215 (+50% AP) (+85% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> et <status>ralentit de <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">99%</number>. Ce ralentissement diminue en <number of=\"Slow_Duration\">1.5</number> sec</status>. Elle inflige <magicDamage><number of=\"Calc_Damage_Per_Second\">33/57/81/105/129 (+30% AP) (+51% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> bonus par seconde.<br><br><keywordMajor>État de transe - Arc de la ruine</keywordMajor> : Yunara tire un rayon qui inflige <magicDamage><number of=\"YunaraR:Calc_RW_Damage\">160/320/480 (+75% AP) (+120% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> et <status>ralentit de <number of=\"YunaraR:Calc_RW_Slow_Amount\" times=\"100\" unit=\"%\">99%</number>. Ce ralentissement diminue en <number of=\"YunaraR:RW_Slow_Duration\">1</number> sec</status>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "55/95/135/175/215"
+                },
+                {
+                    "name": "Dégâts par seconde",
+                    "text": "33/57/81/105/129"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.85
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap_Empowered": [
+                    100
+                ],
+                "Cast_Time_Base": [
+                    0.45
+                ],
+                "Cast_Time_Base_Empowered": [
+                    0.6
+                ],
+                "Cast_Time_Min": [
+                    0.225
+                ],
+                "Cast_Time_Min_Empowered": [
+                    0.45
+                ],
+                "DPS_Modifier": [
+                    0.6
+                ],
+                "Damage": [
+                    55,
+                    95,
+                    135,
+                    175,
+                    215
+                ],
+                "Linger_Duration": [
+                    1
+                ],
+                "Minion_Execute_Tick_Count": [
+                    6
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Initial": {
+                    "text": "55/95/135/175/215 (+50% AP) (+85% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                135,
+                                175,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Per_Second": {
+                    "text": "33/57/81/105/129 (+30% AP) (+51% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                33,
+                                57,
+                                81,
+                                105,
+                                129
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "51% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.51
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Minion_Damage_Mod": {
+                    "text": "50/75/100% (Niveau 1/9/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "99%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.99
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:Calc_RW_Damage": {
+                    "text": "160/320/480 (+75% AP) (+120% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                320,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:Calc_RW_Slow_Amount": {
+                    "text": "99%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.99
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:RW_Slow_Duration": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{669adf33}": {
+                    "text": "27.5–55/47.5–95/67.5–135/87.5–175/107.5–215 (Niveau 1–18) (+25/37.5/50% (Niveau 1/9/13) AP) (+42.5/63.75/85% (Niveau 1/9/13) dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    41.25,
+                                    41.25,
+                                    41.25,
+                                    41.25,
+                                    55,
+                                    55,
+                                    55,
+                                    55,
+                                    55,
+                                    55
+                                ],
+                                [
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    71.25,
+                                    71.25,
+                                    71.25,
+                                    71.25,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95
+                                ],
+                                [
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    101.25,
+                                    101.25,
+                                    101.25,
+                                    101.25,
+                                    135,
+                                    135,
+                                    135,
+                                    135,
+                                    135,
+                                    135
+                                ],
+                                [
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    131.25,
+                                    131.25,
+                                    131.25,
+                                    131.25,
+                                    175,
+                                    175,
+                                    175,
+                                    175,
+                                    175,
+                                    175
+                                ],
+                                [
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    161.25,
+                                    161.25,
+                                    161.25,
+                                    161.25,
+                                    215,
+                                    215,
+                                    215,
+                                    215,
+                                    215,
+                                    215
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25/37.5/50% (Niveau 1/9/13) AP",
+                            "levels": [
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.375,
+                                0.375,
+                                0.375,
+                                0.375,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "42.5/63.75/85% (Niveau 1/9/13) dégâts d'attaque supplémentaires",
+                            "levels": [
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.6375,
+                                0.6375,
+                                0.6375,
+                                0.6375,
+                                0.85,
+                                0.85,
+                                0.85,
+                                0.85,
+                                0.85,
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f3.0"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "YunaraW",
+                    "speed": 2150,
+                    "width": 60,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YunaraE",
+            "name": "Célérité des kanmei | Ombres ineffables",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "Yunara gagne de la vitesse de déplacement et devient fantomatique. Si elle est en état de transe, elle fait une ruée à la place.",
+            "description": "Yunara gagne 30/35/40/45/50% vitesse de déplacement, augmentée à 45/52.5/60/67.5/75% vitesse de déplacement lorsqu'elle se dirige vers un champion ennemi, pendant 1.5 sec.\nÉtat de transe - Ombres ineffables : Yunara se rue dans une direction.",
+            "details": "Célérité des kanmei rend Yunara fantomatique. Ombres ineffables profite des avantages d'une compétence ultime.",
+            "markup": "Yunara gagne <speed><number of=\"Calc_Move_Speed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> vitesse de déplacement</speed>, augmentée à <speed><number of=\"Calc_Move_Speed_Enhanced\" times=\"100\" unit=\"%\">45/52.5/60/67.5/75%</number> vitesse de déplacement</speed> lorsqu'elle se dirige vers un champion ennemi, pendant <number of=\"Buff_Duration\">1.5</number> sec.<br><br><keywordMajor>État de transe - Ombres ineffables</keywordMajor> : Yunara se rue dans une direction.",
+            "levelUp": [
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Vitesse de déplacement maximum",
+                    "text": "45/52.5/60/67.5/75%"
+                }
+            ],
+            "values": {
+                "Buff_Duration": [
+                    1.5
+                ],
+                "Move_Speed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "Move_Speed_Modifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Move_Speed": {
+                    "text": "30/35/40/45/50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Move_Speed_Enhanced": {
+                    "text": "45/52.5/60/67.5/75%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.45,
+                                0.525,
+                                0.6,
+                                0.675,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "Move_Speed": [
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Move_Speed": {
+                            "text": "40/45/50/55/60%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4,
+                                        0.45,
+                                        0.5,
+                                        0.55,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Move_Speed_Enhanced": {
+                            "text": "60/67.5/75/82.5/90%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6,
+                                        0.675,
+                                        0.75,
+                                        0.825,
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yunara gagne 40/45/50/55/60% vitesse de déplacement, augmentée à 60/67.5/75/82.5/90% vitesse de déplacement lorsqu'elle se dirige vers un champion ennemi, pendant 1.5 sec.\nÉtat de transe - Ombres ineffables : Yunara se rue dans une direction.",
+                    "markup": "Yunara gagne <speed><number of=\"Calc_Move_Speed\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> vitesse de déplacement</speed>, augmentée à <speed><number of=\"Calc_Move_Speed_Enhanced\" times=\"100\" unit=\"%\">60/67.5/75/82.5/90%</number> vitesse de déplacement</speed> lorsqu'elle se dirige vers un champion ennemi, pendant <number of=\"Buff_Duration\">1.5</number> sec.<br><br><keywordMajor>État de transe - Ombres ineffables</keywordMajor> : Yunara se rue dans une direction."
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "R",
+            "spell": "YunaraR",
+            "name": "Transe",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Yunara entre dans une transe qui améliore ses compétences de base.",
+            "description": "Yunara entre dans une transe qui améliore ses compétences de base pendant 15 sec.",
+            "markup": "Yunara entre dans une <keywordMajor>transe</keywordMajor> qui améliore ses compétences de base pendant <number of=\"Buff_Duration\">15</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "100/90/80"
+                },
+                {
+                    "name": "Arc de la ruine | Dégâts",
+                    "text": "160/320/480"
+                },
+                {
+                    "name": "Ombres ineffables | Vitesse de la ruée",
+                    "text": "1350/1500/1650"
+                }
+            ],
+            "values": {
+                "Buff_Duration": [
+                    15
+                ],
+                "RE_Dash_Speed": [
+                    1350,
+                    1500,
+                    1650
+                ],
+                "RW_ADRatio": [
+                    1.2
+                ],
+                "RW_APRatio": [
+                    0.75
+                ],
+                "RW_CDR": [
+                    0.8
+                ],
+                "RW_Damage_Base": [
+                    160,
+                    320,
+                    480
+                ],
+                "RW_Slow_Amount": [
+                    0.99
+                ],
+                "RW_Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_RW_Cooldown_Reduction": {
+                    "text": "80%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_RW_Damage": {
+                    "text": "160/320/480 (+75% AP) (+120% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                320,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_RW_Slow_Amount": {
+                    "text": "99%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.99
+                            ]
+                        }
+                    ]
+                },
+                "{42964db5}": {
+                    "text": "1350/1500/1650",
+                    "parts": [
+                        {
+                            "values": [
+                                1350,
+                                1500,
+                                1650
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2
+    },
+    "tags": [
+        "Attaque auto",
+        "Dégâts réguliers"
+    ],
+    "since": "15.14",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.04733
+        }
+    ],
+    "attack": {
+        "castTime": 0.250075,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YunaraBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.538,
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraCritAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraQCrit",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraQCrit2",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        },
+        {
+            "kind": "extra",
+            "spell": "YunaraBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "YunaraQAttack",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        },
+        {
+            "kind": "extra",
+            "spell": "YunaraQAttack2",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,612 @@
+{
+    "id": 60091,
+    "alias": "Jade_Talon",
+    "name": "Talon",
+    "title": "Der Klingenschatten",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60091.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53.1,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.6684492,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.6684492,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TalonPassive",
+            "name": "Gnade",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonp.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "Talons Angriffe verursachen mehr Schaden an Gegnern, die von bestimmten Massenkontrolleffekten betroffen sind.",
+            "description": "Talons Angriffe verursachen 10% zusätzlichen Schaden an Gegnern, die verlangsamt, betäubt, festgehalten oder unterdrückt sind.",
+            "markup": "Talons Angriffe verursachen <physicalDamage><number of=\"BonusDamage\" times=\"100\" unit=\"%\">10%</number> zusätzlichen Schaden</physicalDamage> an Gegnern, die <status>verlangsamt</status>, <status>betäubt</status>, <status>festgehalten</status> oder <status>unterdrückt</status> sind.",
+            "values": {
+                "BonusDamage": [
+                    0.1
+                ]
+            },
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TalonQ",
+            "name": "Noxianische Diplomatie",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Talons nächster Angriff verursacht zusätzlichen Schaden, lässt gegnerische Champions bluten und enthüllt sie.",
+            "description": "Talons nächster Angriff innerhalb von 5 Sekunden verursacht 30/60/90/120/150 (+100% AD) (+30% zusätzlicher Angriffsschaden) normalen Schaden.\nTreffer gegen einen Champion verursachen außerdem über 5 Sekunden 12/24/36/48/60 (+100% zusätzlicher Angriffsschaden) normalen Schaden und enthüllen ihn für 6 Sekunden.",
+            "markup": "Talons nächster Angriff innerhalb von <number of=\"ReadyDuration\">5</number> Sekunden verursacht <physicalDamage><number of=\"TotalAttackDamage\">30/60/90/120/150 (+100% AD) (+30% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>.<br><br>Treffer gegen einen Champion verursachen außerdem über <number of=\"BleedDuration\">5</number> Sekunden <physicalDamage><number of=\"TotalBleedDamage\">12/24/36/48/60 (+100% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> und enthüllen ihn für <number of=\"RevealDuration\">6</number> Sekunden.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Blutungsschaden",
+                    "text": "12/24/36/48/60"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BleedBaseDamage": [
+                    12,
+                    24,
+                    36,
+                    48,
+                    60
+                ],
+                "BleedBonusADRatio": [
+                    1
+                ],
+                "BleedDuration": [
+                    5
+                ],
+                "BonusADRatio": [
+                    0.3
+                ],
+                "ReadyDuration": [
+                    5
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalAttackDamage": {
+                    "text": "30/60/90/120/150 (+100% AD) (+30% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalBleedDamage": {
+                    "text": "12/24/36/48/60 (+100% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                24,
+                                36,
+                                48,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+30% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TalonW",
+            "name": "Klingensalve",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Talon wirft Klingen, die zurückkehren und Gegnern auf dem Hin- und Rückweg Schaden zufügen und sie verlangsamen.",
+            "description": "Talon wirft Klingen, die schnell zurückkehren. Sie verursachen auf dem Hin- und Rückweg 30/55/80/105/130 (+60% zusätzlicher Angriffsschaden) normalen Schaden und verlangsamen Gegner 2 Sekunden lang um 20/25/30/35/40%.",
+            "markup": "Talon wirft Klingen, die schnell zurückkehren. Sie verursachen auf dem Hin- und Rückweg <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+60% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> und <status>verlangsamen</status> Gegner <number of=\"WSlowDuration\">2</number> Sekunden lang um <scaleBonus><number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></scaleBonus>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WSlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+60% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TalonE",
+            "name": "Mörder",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talone.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Talon teleportiert sich hinter ein Ziel. Er lässt Gegner verstummen und fügt ihnen erhöhten Schaden zu.",
+            "description": "Talon teleportiert sich hinter ein Ziel. Handelt es sich um einen Gegner, verstummt dieser 1 Sekunden lang und erleidet 3 Sekunden lang 3/6/9/12/15%mehr Schaden durch Talon.",
+            "markup": "Talon teleportiert sich hinter ein Ziel. Handelt es sich um einen Gegner, <status>verstummt</status> dieser <number of=\"SilenceDuration\">1</number> Sekunden lang und erleidet <number of=\"AmpDuration\">3</number> Sekunden lang <scaleBonus><number of=\"DamageAmp\" times=\"100\" unit=\"%\">3/6/9/12/15%</number></scaleBonus>mehr Schaden durch Talon.",
+            "levelUp": [
+                {
+                    "name": "Schadenserhöhung",
+                    "text": "3/6/9/12/15%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AmpDuration": [
+                    3
+                ],
+                "DamageAmp": [
+                    0.03,
+                    0.06,
+                    0.09,
+                    0.12,
+                    0.15
+                ],
+                "SilenceDuration": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TalonR",
+            "name": "Schattenangriff",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonr.png",
+            "ranks": 3,
+            "cooldown": [
+                75,
+                65,
+                55
+            ],
+            "cost": [
+                80,
+                90,
+                100
+            ],
+            "costText": "80/90/100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Talon verstreut Klingen, wird unsichtbar und erhält erhöhtes Lauftempo. Die Klingen kehren zurück, wenn er wieder erscheint.",
+            "description": "Talon verstreut Klingen, die 120/170/220 (+75% zusätzlicher Angriffsschaden) normalen Schaden verursachen, und erhält Unsichtbarkeit sowie 40% Lauftempo für 2.5 Sekunden.\nWenn die Unsichtbarkeit endet, kehren die Klingen zurück und verursachen erneut 120/170/220 (+75% zusätzlicher Angriffsschaden) normalen Schaden.\nReaktivierung, Angriffe oder der Einsatz einer Fähigkeit beenden die Unsichtbarkeit vorzeitig.",
+            "markup": "Talon verstreut Klingen, die <physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursachen, und erhält <keywordStealth>Unsichtbarkeit</keywordStealth> sowie <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40%</number> Lauftempo</speed> für <number of=\"RStealthDuration\">2.5</number> Sekunden.<br><br>Wenn die Unsichtbarkeit endet, kehren die Klingen zurück und verursachen erneut <physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>.<br><br><recast>Reaktivierung</recast>, Angriffe oder der Einsatz einer Fähigkeit beenden die Unsichtbarkeit vorzeitig.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "120/170/220"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "75/65/55"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    120,
+                    170,
+                    220
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "MoveSpeed": [
+                    0.4
+                ],
+                "RStealthDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220 (+75% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TalonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TalonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TalonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

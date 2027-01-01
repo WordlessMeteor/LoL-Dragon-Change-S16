@@ -1,0 +1,1037 @@
+{
+    "id": 201,
+    "alias": "Braum",
+    "name": "布隆",
+    "title": "弗雷尔卓德之心",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/201.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 610,
+        "healthPerLevel": 112,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 311,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 122,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BraumPassive",
+            "name": "震荡猛击",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_passive.png",
+            "ranks": 1,
+            "summary": "布隆的普通攻击会对目标施加震荡猛击效果。一旦施加了第一层震荡猛击，友军的普通攻击也会对目标叠加震荡猛击。\n在效果到达4层后，目标会被击晕并受到魔法伤害。在接下来的数秒里，布隆和友军无法再次对目标叠加震荡猛击的层数，但布隆的攻击会对目标造成额外魔法伤害。",
+            "description": "布隆的攻击会施加持续4秒的震荡猛击。带有震荡猛击的敌人会被任何友军的攻击施加额外的层数。\n在4层时，目标会被晕眩1.25/1.5/1.75 (等级 1/7/13)秒，并受到26–196 (等级 1–18)魔法伤害。在接下来的8/6/4 (等级 1/6/11)秒里，该目标不会被施加层数，但布隆的攻击会对其造成额外的10.4–78.4 (等级 1–18)魔法伤害。",
+            "markup": "布隆的攻击会施加持续<number of=\"StackDuration\">4</number>秒的<keywordMajor>震荡猛击</keywordMajor>。带有<keywordMajor>震荡猛击</keywordMajor>的敌人会被任何友军的攻击施加额外的层数。<br><br>在<number of=\"StackCap\">4</number>层时，目标会被<status>晕眩</status><number of=\"StunDuration\">1.25/1.5/1.75 (等级 1/7/13)</number>秒，并受到<magicDamage><number of=\"TotalDamage\">26–196 (等级 1–18)</number>魔法伤害</magicDamage>。在接下来的<number of=\"StunCD\">8/6/4 (等级 1/6/11)</number>秒里，该目标不会被施加层数，但布隆的攻击会对其造成额外的<magicDamage><number of=\"OnHitDamage\">10.4–78.4 (等级 1–18)</number>魔法伤害</magicDamage>。",
+            "values": {
+                "AlreadyStunnedDamageAmp": [
+                    0.4
+                ],
+                "StackCap": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "10.4–78.4 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10.4,
+                                14.4,
+                                18.4,
+                                22.4,
+                                26.4,
+                                30.4,
+                                34.4,
+                                38.4,
+                                42.4,
+                                46.4,
+                                50.4,
+                                54.4,
+                                58.4,
+                                62.4,
+                                66.4,
+                                70.4,
+                                74.4,
+                                78.4
+                            ]
+                        }
+                    ]
+                },
+                "StunCD": {
+                    "text": "8/6/4 (等级 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "StunDuration": {
+                    "text": "1.25/1.5/1.75 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "26–196 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                26,
+                                36,
+                                46,
+                                56,
+                                66,
+                                76,
+                                86,
+                                96,
+                                106,
+                                116,
+                                126,
+                                136,
+                                146,
+                                156,
+                                166,
+                                176,
+                                186,
+                                196
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AlreadyStunnedDamageAmp": [
+                            0.25
+                        ]
+                    },
+                    "formulas": {
+                        "OnHitDamage": {
+                            "text": "6.5–49 (等级 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        6.5,
+                                        9,
+                                        11.5,
+                                        14,
+                                        16.5,
+                                        19,
+                                        21.5,
+                                        24,
+                                        26.5,
+                                        29,
+                                        31.5,
+                                        34,
+                                        36.5,
+                                        39,
+                                        41.5,
+                                        44,
+                                        46.5,
+                                        49
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "布隆的攻击会施加持续4秒的震荡猛击。带有震荡猛击的敌人会被任何友军的攻击施加额外的层数。\n在4层时，目标会被晕眩1.25/1.5/1.75 (等级 1/7/13)秒，并受到26–196 (等级 1–18)魔法伤害。在接下来的8/6/4 (等级 1/6/11)秒里，该目标不会被施加层数，但布隆的攻击会对其造成额外的6.5–49 (等级 1–18)魔法伤害。",
+                    "markup": "布隆的攻击会施加持续<number of=\"StackDuration\">4</number>秒的<keywordMajor>震荡猛击</keywordMajor>。带有<keywordMajor>震荡猛击</keywordMajor>的敌人会被任何友军的攻击施加额外的层数。<br><br>在<number of=\"StackCap\">4</number>层时，目标会被<status>晕眩</status><number of=\"StunDuration\">1.25/1.5/1.75 (等级 1/7/13)</number>秒，并受到<magicDamage><number of=\"TotalDamage\">26–196 (等级 1–18)</number>魔法伤害</magicDamage>。在接下来的<number of=\"StunCD\">8/6/4 (等级 1/6/11)</number>秒里，该目标不会被施加层数，但布隆的攻击会对其造成额外的<magicDamage><number of=\"OnHitDamage\">6.5–49 (等级 1–18)</number>魔法伤害</magicDamage>。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BraumQ",
+            "name": "寒冬之咬",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 法力",
+            "range": [
+                1000
+            ],
+            "summary": "布隆驱动盾牌中的冷冻冰块，对敌人造成魔法伤害和减速效果。\n对目标施加一层震荡猛击。",
+            "description": "布隆驱动盾牌里的冷冻冰块，对命中的第一个敌人造成75/120/165/210/255 (+2.5% 最大生命值)魔法伤害和在2秒里持续衰减的70%减速。\n施加一层震荡猛击。",
+            "markup": "布隆驱动盾牌里的冷冻冰块，对命中的第一个敌人造成<magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+2.5% 最大生命值)</number>魔法伤害</magicDamage>和在<number of=\"SlowDuration\">2</number>秒里持续衰减的<number of=\"InitialSlow\" unit=\"%\">70%</number><status>减速</status>。<br><br>施加一层<keywordMajor>震荡猛击</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "InitialSlow": [
+                    70
+                ],
+                "MaxHPDamageValue": [
+                    0.025
+                ],
+                "MinSlow": [
+                    30
+                ],
+                "MissileRange": [
+                    1050
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+2.5% 最大生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "2.5% 最大生命值",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPDamageValue": [
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/120/165/210/255 (+5% 最大生命值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        120,
+                                        165,
+                                        210,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "5% 最大生命值",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "布隆驱动盾牌里的冷冻冰块，对命中的第一个敌人造成75/120/165/210/255 (+5% 最大生命值)魔法伤害和在2秒里持续衰减的70%减速。\n施加一层震荡猛击。",
+                    "markup": "布隆驱动盾牌里的冷冻冰块，对命中的第一个敌人造成<magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+5% 最大生命值)</number>魔法伤害</magicDamage>和在<number of=\"SlowDuration\">2</number>秒里持续衰减的<number of=\"InitialSlow\" unit=\"%\">70%</number><status>减速</status>。<br><br>施加一层<keywordMajor>震荡猛击</keywordMajor>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BraumQMissile",
+                    "speed": 1700,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                200000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BraumW",
+            "name": "挺身而出",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                650
+            ],
+            "summary": "布隆跃向目标友军英雄或小兵。在抵达时，布隆和友军会暂时获得护甲和魔法抗性加成。",
+            "description": "布隆跃向一名友方英雄或小兵。在抵达时，布隆为目标提供持续3秒的20/25/30/35/40 (+12% 额外护甲)护甲和20/25/30/35/40 (+12% 额外魔法抗性)魔法抗性。布隆为他自己提供相同持续时间的20/25/30/35/40 (+36% 额外护甲)护甲和20/25/30/35/40 (+36% 额外魔法抗性)魔法抗性。",
+            "markup": "布隆跃向一名友方英雄或小兵。在抵达时，布隆为目标提供持续<number of=\"Duration\">3</number>秒的<scaleArmor><number of=\"GrantedAllyArmor\">20/25/30/35/40 (+12% 额外护甲)</number>护甲</scaleArmor>和<scaleMR><number of=\"GrantedAllyMR\">20/25/30/35/40 (+12% 额外魔法抗性)</number>魔法抗性</scaleMR>。布隆为他自己提供相同持续时间的<scaleArmor><number of=\"GrantedBraumArmor\">20/25/30/35/40 (+36% 额外护甲)</number>护甲</scaleArmor>和<scaleMR><number of=\"GrantedBraumMR\">20/25/30/35/40 (+36% 额外魔法抗性)</number>魔法抗性</scaleMR>。",
+            "levelUp": [
+                {
+                    "name": "基础抗性",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "AllyArmorPercent": [
+                    0.12
+                ],
+                "BaseResists": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "BonusDashSpeed": [
+                    750
+                ],
+                "BraumArmorPercent": [
+                    0.36
+                ],
+                "Duration": [
+                    3
+                ],
+                "RangedDamageThreshold": [
+                    400
+                ]
+            },
+            "formulas": {
+                "GrantedAllyArmor": {
+                    "text": "20/25/30/35/40 (+12% 额外护甲)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "12% 额外护甲",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "GrantedAllyMR": {
+                    "text": "20/25/30/35/40 (+12% 额外魔法抗性)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "12% 额外魔法抗性",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "GrantedBraumArmor": {
+                    "text": "20/25/30/35/40 (+36% 额外护甲)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "36% 额外护甲",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "GrantedBraumMR": {
+                    "text": "20/25/30/35/40 (+36% 额外魔法抗性)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "36% 额外魔法抗性",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AllyArmorPercent": [
+                            0.16
+                        ],
+                        "BaseResists": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "BraumArmorPercent": [
+                            0.45
+                        ]
+                    },
+                    "formulas": {
+                        "GrantedAllyArmor": {
+                            "text": "20/30/40/50/60 (+16% 额外护甲)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "16% 额外护甲",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedAllyMR": {
+                            "text": "20/30/40/50/60 (+16% 额外魔法抗性)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "16% 额外魔法抗性",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedBraumArmor": {
+                            "text": "20/30/40/50/60 (+45% 额外护甲)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "45% 额外护甲",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "GrantedBraumMR": {
+                            "text": "20/30/40/50/60 (+45% 额外魔法抗性)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "45% 额外魔法抗性",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "布隆跃向一名友方英雄或小兵。在抵达时，布隆为目标提供持续3秒的20/30/40/50/60 (+16% 额外护甲)护甲和20/30/40/50/60 (+16% 额外魔法抗性)魔法抗性。布隆为他自己提供相同持续时间的20/30/40/50/60 (+45% 额外护甲)护甲和20/30/40/50/60 (+45% 额外魔法抗性)魔法抗性。",
+                    "markup": "布隆跃向一名友方英雄或小兵。在抵达时，布隆为目标提供持续<number of=\"Duration\">3</number>秒的<scaleArmor><number of=\"GrantedAllyArmor\">20/30/40/50/60 (+16% 额外护甲)</number>护甲</scaleArmor>和<scaleMR><number of=\"GrantedAllyMR\">20/30/40/50/60 (+16% 额外魔法抗性)</number>魔法抗性</scaleMR>。布隆为他自己提供相同持续时间的<scaleArmor><number of=\"GrantedBraumArmor\">20/30/40/50/60 (+45% 额外护甲)</number>护甲</scaleArmor>和<scaleMR><number of=\"GrantedBraumMR\">20/30/40/50/60 (+45% 额外魔法抗性)</number>魔法抗性</scaleMR>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BraumE",
+            "name": "坚不可摧",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 法力",
+            "range": [
+                25000
+            ],
+            "summary": "布隆朝一个方向举起盾牌，持续数秒，可以拦截所有敌方飞行道具，并将它们摧毁，但自身要承受这些飞行道具的伤害。在举盾后，布隆将使承受的第一次攻击变得完全无效，并降低来自这个方向的所有后续攻击的伤害。",
+            "description": "布隆将他的盾牌举起3/3.25/3.5/3.75/4秒，拦截来自选定方向的所有敌方弹体，使其命中布隆然后被摧毁。布隆格挡的首个弹体不会造成伤害，并且后续弹体造成的伤害降低35/40/45/50/55%。\n布隆在举盾时获得10%移动速度。",
+            "markup": "布隆将他的盾牌举起<number of=\"ShieldHoldDuration\">3/3.25/3.5/3.75/4</number>秒，拦截来自选定方向的所有敌方弹体，使其命中布隆然后被摧毁。布隆格挡的首个弹体不会造成伤害，并且后续弹体造成的伤害降低<number of=\"ShieldFacingDRAmount\" unit=\"%\">35/40/45/50/55%</number>。<br><br>布隆在举盾时获得<speed><number of=\"MoveSpeedPercent\" unit=\"%\">10%</number>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "持续时间",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "伤害减免",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "MoveSpeedPercent": [
+                    10
+                ],
+                "RangedReflect": [
+                    0.15
+                ],
+                "ShieldFacingDRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "ShieldHoldDuration": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BraumRWrapper",
+            "name": "冰川裂隙",
+            "icon": "game/assets/characters/braum/hud/icons2d/braum_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                1250
+            ],
+            "summary": "布隆敲击地面，击飞他身边和前方一条直线上的所有敌人。此外，还会在前方的直线上留下一条能让敌方减速的裂隙。",
+            "description": "布隆猛砸地面并向前发出一道裂隙，来击飞沿途和布隆身边的敌人，并造成150/250/350 (+60% 法术强度)魔法伤害。被命中的第一个目标会被击飞0.6到1/1.5/2秒，取决于其与布隆之间的距离。被命中的其他目标也会被击飞0.6秒。\n裂隙还会留下一个持续4秒的地带，可使敌人减速40/50/60%。",
+            "markup": "布隆猛砸地面并向前发出一道裂隙，来<status>击飞</status>沿途和布隆身边的敌人，并造成<magicDamage><number of=\"TotalDamage\">150/250/350 (+60% 法术强度)</number>魔法伤害</magicDamage>。被命中的第一个目标会被<status>击飞</status><number of=\"MinKnockup\">0.6</number>到<number of=\"MaxKnockup\">1/1.5/2</number>秒，取决于其与布隆之间的距离。被命中的其他目标也会被击飞<number of=\"MinKnockup\">0.6</number>秒。<br><br>裂隙还会留下一个持续<number of=\"SlowZoneDuration\">4</number>秒的地带，可使敌人<status>减速</status><number of=\"MoveSpeedMod\" unit=\"%\">40/50/60%</number>。<br>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "击飞时长",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "减速",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "FirstKnockupDuration": [
+                    1,
+                    1.5,
+                    2
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "MaxKnockup": [
+                    1,
+                    1.5,
+                    2
+                ],
+                "MaxKnockupRatio": [
+                    0.9
+                ],
+                "MinKnockup": [
+                    0.6
+                ],
+                "MoveSpeedMod": [
+                    40,
+                    50,
+                    60
+                ],
+                "SlowDebuffDuration": [
+                    0.25
+                ],
+                "SlowZoneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            200,
+                            400,
+                            600
+                        ],
+                        "MoveSpeedMod": [
+                            50,
+                            60,
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "200/400/600 (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "布隆猛砸地面并向前发出一道裂隙，来击飞沿途和布隆身边的敌人，并造成200/400/600 (+60% 法术强度)魔法伤害。被命中的第一个目标会被击飞0.6到1/1.5/2秒，取决于其与布隆之间的距离。被命中的其他目标也会被击飞0.6秒。\n裂隙还会留下一个持续4秒的地带，可使敌人减速50/60/70%。",
+                    "markup": "布隆猛砸地面并向前发出一道裂隙，来<status>击飞</status>沿途和布隆身边的敌人，并造成<magicDamage><number of=\"TotalDamage\">200/400/600 (+60% 法术强度)</number>魔法伤害</magicDamage>。被命中的第一个目标会被<status>击飞</status><number of=\"MinKnockup\">0.6</number>到<number of=\"MaxKnockup\">1/1.5/2</number>秒，取决于其与布隆之间的距离。被命中的其他目标也会被击飞<number of=\"MinKnockup\">0.6</number>秒。<br><br>裂隙还会留下一个持续<number of=\"SlowZoneDuration\">4</number>秒的地带，可使敌人<status>减速</status><number of=\"MoveSpeedMod\" unit=\"%\">50/60/70%</number>。<br>"
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BraumRMissile",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "耐久",
+        "控制"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02376
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BraumBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical"
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackShieldOverride",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackPassiveOverride",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "BraumBasicAttackTower",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

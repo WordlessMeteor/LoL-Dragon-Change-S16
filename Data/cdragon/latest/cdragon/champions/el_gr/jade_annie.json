@@ -1,0 +1,609 @@
+{
+    "id": 60001,
+    "alias": "Jade_Annie",
+    "name": "Άνι",
+    "title": "Το Τέκνο του Σκότους",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60001.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16.5,
+        "armorPerLevel": 4,
+        "attackDamage": 50.625,
+        "attackDamagePerLevel": 2.625,
+        "attackRange": 625,
+        "attackSpeed": 0.579,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.579,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AnniePassive",
+            "name": "Πυρομανία",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_passive.png",
+            "ranks": 1,
+            "summary": "Τα επιθετικά ξόρκια της Άνι μερικές φορές Ακινητοποιούν τον στόχο της.",
+            "description": "Κάθε 4 ικανότητες, η επόμενη επιθετική ικανότητα της Άνι θα Ακινητοποιήσει τον στόχο της για 1.75 δευτ.",
+            "markup": "Κάθε <number of=\"MaxStacks\">4</number> ικανότητες, η επόμενη επιθετική ικανότητα της Άνι θα <status>Ακινητοποιήσει</status> τον στόχο της για <number of=\"StunDuration\">1.75</number> δευτ.",
+            "values": {
+                "MaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.75",
+                    "parts": [
+                        {
+                            "values": [
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AnnieQ",
+            "name": "Αποσύνθεση",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Μάνα",
+            "range": [
+                625
+            ],
+            "summary": "Η Άνι εξαπολύει μια πύρινη μπάλα γεμάτη Μάνα, η οποία προκαλεί ζημιά και επιστρέφει το κόστος του Μάνα στην περίπτωση που καταστρέψει το στόχο της.",
+            "description": "Η Άνι εκτοξεύει μια μπάλα φωτιάς που προκαλεί 90/130/170/210/250 (+75% Ισχύος Ικανότητας) Μαγική Ζημιά. Το κόστος σε Μάνα επιστρέφεται αν η Αποσύνθεση εκτελέσει τον στόχο.",
+            "markup": "Η Άνι εκτοξεύει μια μπάλα φωτιάς που προκαλεί <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+75% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>. Το κόστος σε Μάνα επιστρέφεται αν η <spellName>Αποσύνθεση</spellName> εκτελέσει τον στόχο.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+75% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% Ισχύος Ικανότητας",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AnnieQ",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AnnieW",
+            "name": "Απανθράκωση",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Μάνα",
+            "range": [
+                600
+            ],
+            "summary": "Η Άνι εξαπολύει έναν πανίσχυρο κώνο φωτιάς, ο οποίος προκαλεί ζημιά σε όλους τους στόχους που βρίσκονται στην περιοχή.",
+            "description": "Η Άνι εξαπολύει έναν κώνο φωτιάς, ο οποίος προκαλεί 85/135/185/235/285 (+80% Ισχύος Ικανότητας) Μαγική Ζημιά σε όλους τους εχθρούς που βρίσκονται στην περιοχή.",
+            "markup": "Η Άνι εξαπολύει έναν κώνο φωτιάς, ο οποίος προκαλεί <magicDamage><number of=\"TotalDamage\">85/135/185/235/285 (+80% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε όλους τους εχθρούς που βρίσκονται στην περιοχή.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "85/135/185/235/285"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    85,
+                    135,
+                    185,
+                    235,
+                    285
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/135/185/235/285 (+80% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                135,
+                                185,
+                                235,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% Ισχύος Ικανότητας",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AnnieE",
+            "name": "Πύρινη Ασπίδα",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Μάνα",
+            "range": [
+                800
+            ],
+            "summary": "Αυξάνει τη Θωράκιση και την Αντίσταση Μαγείας της Άνι και προκαλεί ζημιά στους εχθρούς που χτυπούν την Άνι με βασικές επιθέσεις.",
+            "description": "Η Άνι περιβάλλεται με ένα φλογερό φράγμα, αυξάνοντας τη Θωράκιση και την Αντίσταση Μαγείας της κατά 20/30/40/50/60 για 5 δευτερόλεπτα. Οι εχθροί που επιτίθενται στην Άνι δέχονται 20/30/40/50/60 (+20% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "markup": "Η Άνι περιβάλλεται με ένα φλογερό φράγμα, αυξάνοντας τη <scaleArmor>Θωράκιση </scaleArmor>και την <scaleMR>Αντίσταση Μαγείας της κατά <number of=\"Resistances\">20/30/40/50/60</number></scaleMR> για <number of=\"ShieldDuration\">5</number> δευτερόλεπτα. Οι εχθροί που επιτίθενται στην Άνι δέχονται <magicDamage><number of=\"DamageReturn\">20/30/40/50/60 (+20% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Επιπλέον Θωράκιση",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Επιπλέον Αντίσταση Μαγείας",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "DamageReflection": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "Resistances": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "DamageReturn": {
+                    "text": "20/30/40/50/60 (+20% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% Ισχύος Ικανότητας",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AnnieR",
+            "name": "Επίκληση: Τίμπερς",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                600
+            ],
+            "summary": "Η Άνι ζωντανεύει τον αρκούδο Τίμπερς, προκαλώντας Ζημιά στις μονάδες που βρίσκονται στην περιοχή. Ο Τίμπερς μπορεί να επιτεθεί και καίει τους εχθρούς που βρίσκονται κοντά του.",
+            "description": "Ο Τίμπερς εμφανίζεται μέσα σε μια έκρηξη φωτιάς, προκαλώντας 200/325/450 (+70% Ισχύος Ικανότητας) Μαγική Ζημιά στους εχθρούς στην περιοχή-στόχο.\nΓια τα επόμενα 45 δευτερόλεπτα, ο Τίμπερς κυνηγά τους εχθρούς και προκαλεί 35 (+20% Ισχύος Ικανότητας) Μαγική Ζημιά κάθε δευτερόλεπτο σε κοντινούς εχθρούς.",
+            "details": "Μπορείτε να ελέγξετε τον Τίμπερς αν κρατήσετε πατημένο το πλήκτρο alt και χρησιμοποιήσετε το δεξί κουμπί του ποντικιού ή αν ενεργοποιήσετε ξανά αυτήν την ικανότητα.",
+            "markup": "Ο Τίμπερς εμφανίζεται μέσα σε μια έκρηξη φωτιάς, προκαλώντας <magicDamage><number of=\"InitialBurstDamage\">200/325/450 (+70% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στους εχθρούς στην περιοχή-στόχο.<br><br>Για τα επόμενα <number of=\"TibbersLifetime\">45</number> δευτερόλεπτα, ο Τίμπερς κυνηγά τους εχθρούς και προκαλεί <magicDamage><number of=\"TibbersAuraDamage\">35 (+20% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> κάθε δευτερόλεπτο σε κοντινούς εχθρούς.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Ζωή του Τίμπερς",
+                    "text": "1200/2100/3000"
+                },
+                {
+                    "name": "Θωράκιση και Αντίσταση Μαγείας του Τίμπερς",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Ζημιά Επίθεσης Τίμπερς",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "AuraDamage": [
+                    35
+                ],
+                "Health": [
+                    1200,
+                    2100,
+                    3000
+                ],
+                "InitialDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "TibbersAA": [
+                    80,
+                    105,
+                    130
+                ],
+                "TibbersAttackSpeedDecay": [
+                    -0.1
+                ],
+                "TibbersLifetime": [
+                    45
+                ],
+                "TibbersTotalResists": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "formulas": {
+                "InitialBurstDamage": {
+                    "text": "200/325/450 (+70% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% Ισχύος Ικανότητας",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TibbersAuraDamage": {
+                    "text": "35 (+20% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% Ισχύος Ικανότητας",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Επίκληση",
+        "Άμεση Ζημιά"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.33816022,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AnnieBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AnnieCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AnnieBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

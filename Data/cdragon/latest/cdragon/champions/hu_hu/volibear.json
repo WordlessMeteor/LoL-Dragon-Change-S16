@@ -1,0 +1,1230 @@
+{
+    "id": 106,
+    "alias": "Volibear",
+    "name": "Volibear",
+    "title": "a Kíméletlen vihar",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/106.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.7,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 104,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 70,
+        "manaRegen": 1.25,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VolibearP",
+            "name": "A Kíméletlen vihar",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_p.png",
+            "ranks": 1,
+            "summary": "Volibear támadásai és képességei támadási sebességet biztosítanak, és végül lehetővé teszik, hogy a támadásai bónusz varázssebzést okozzanak a közeli ellenfeleknek.",
+            "description": "Valahányszor sebzést okoz egy képességgel vagy támadással, Volibear 6 másodpercre 5% (+4% / 100 varázserő) támadási sebességet kap, ami legfeljebb 5 alkalommal halmozódhat.\n5 jelző elérésekor Volibear karmai villámokat kezdenek szórni, amitől a támadásai további 11–60 (Szint 1–18) (+45% varázserő) (+20% bónusz sebzés) varázssebzést okoznak a célpontnak és a 4 legközelebbi ellenfélnek.",
+            "markup": "Valahányszor sebzést okoz egy képességgel vagy támadással, Volibear <number of=\"BuffDuration\">6</number> másodpercre <attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 varázserő)</number> támadási sebességet</attackSpeed> kap, ami legfeljebb 5 alkalommal halmozódhat.<br><br>5 jelző elérésekor Volibear karmai villámokat kezdenek szórni, amitől a támadásai további <magicDamage><number of=\"ChainLightningDamage\">11–60 (Szint 1–18) (+45% varázserő) (+20% bónusz sebzés)</number> varázssebzést</magicDamage> okoznak a célpontnak és a 4 legközelebbi ellenfélnek.",
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BounceCounterMax": [
+                    5
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "PAttackSpeed": [
+                    0.05
+                ],
+                "PDamageRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "AttackSpeedCalc": {
+                    "text": "5% (+4% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 varázserő",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "ChainLightningDamage": {
+                    "text": "11–60 (Szint 1–18) (+45% varázserő) (+20% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                11,
+                                12,
+                                13,
+                                15,
+                                17,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% varázserő",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bónusz sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "ChainLightningDamage": {
+                            "text": "11–60 (Szint 1–18) (+35% varázserő) (+20% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        11,
+                                        12,
+                                        13,
+                                        15,
+                                        17,
+                                        19,
+                                        22,
+                                        25,
+                                        28,
+                                        31,
+                                        34,
+                                        37,
+                                        40,
+                                        44,
+                                        48,
+                                        52,
+                                        56,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% varázserő",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% bónusz sebzés",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Valahányszor sebzést okoz egy képességgel vagy támadással, Volibear 6 másodpercre 5% (+4% / 100 varázserő) támadási sebességet kap, ami legfeljebb 5 alkalommal halmozódhat.\n5 jelző elérésekor Volibear karmai villámokat kezdenek szórni, amitől a támadásai további 11–60 (Szint 1–18) (+35% varázserő) (+20% bónusz sebzés) varázssebzést okoznak a célpontnak és a 4 legközelebbi ellenfélnek.",
+                    "markup": "Valahányszor sebzést okoz egy képességgel vagy támadással, Volibear <number of=\"BuffDuration\">6</number> másodpercre <attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 varázserő)</number> támadási sebességet</attackSpeed> kap, ami legfeljebb 5 alkalommal halmozódhat.<br><br>5 jelző elérésekor Volibear karmai villámokat kezdenek szórni, amitől a támadásai további <magicDamage><number of=\"ChainLightningDamage\">11–60 (Szint 1–18) (+35% varázserő) (+20% bónusz sebzés)</number> varázssebzést</magicDamage> okoznak a célpontnak és a 4 legközelebbi ellenfélnek."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VolibearQ",
+            "name": "Mennydörgő csapás",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Volibear mozgási sebessége egyre nő az ellenfelek felé közeledve, az első megtámadott ellenfelet pedig elkábítja és megsebzi.",
+            "description": "Volibear 4 másodpercre 12/15.5/19/22.5/26% mozgási sebességet kap, amely ellenséges hősök felé haladva megduplázódik (24/31/38/45/52% lesz). Amíg a hatás aktív, Volibear következő alaptámadása 10/20/30/40/50 (+100% sebzés) (+160% bónusz sebzés) fizikai sebzést okoz, és 1 másodpercre elkábítja a célpontot.\nVolibear feldühödik, ha egy ellenség mozgásképtelenné teszi, mielőtt elkábíthatna egy célpontot, így ez a képesség megszakad, de a töltési ideje nullázódik.",
+            "details": "Volibear 25 támadási hatótávra tesz szert ehhez a támadáshoz.",
+            "markup": "Volibear <number of=\"Duration\">4</number> másodpercre <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> mozgási sebességet</speed> kap, amely ellenséges hősök felé haladva megduplázódik (<speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed> lesz). Amíg a hatás aktív, Volibear következő alaptámadása <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% sebzés) (+160% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"StunDuration\">1</number> másodpercre <status>elkábítja</status> a célpontot.<br><br>Volibear feldühödik, ha egy ellenség <status>mozgásképtelenné</status> teszi, mielőtt <status>elkábíthatna</status> egy célpontot, így ez a képesség megszakad, de a töltési ideje nullázódik.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "12/15.5/19/22.5/26%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusADRatio": [
+                    1.6
+                ],
+                "BonusRange": [
+                    25
+                ],
+                "CDReset": [
+                    0
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxSpeed": [
+                    0.24,
+                    0.31,
+                    0.38,
+                    0.45,
+                    0.52
+                ],
+                "MinSpeed": [
+                    0.12,
+                    0.155,
+                    0.19,
+                    0.225,
+                    0.26
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ADRatioTooltip": {
+                    "text": "160% bónusz sebzés",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "160% bónusz sebzés",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "10/20/30/40/50 (+100% sebzés) (+160% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% bónusz sebzés",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSpeedCalc": {
+                    "text": "24/31/38/45/52%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.31,
+                                0.38,
+                                0.45,
+                                0.52
+                            ]
+                        }
+                    ]
+                },
+                "MinSpeedCalc": {
+                    "text": "12/15.5/19/22.5/26%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.155,
+                                0.19,
+                                0.225,
+                                0.26
+                            ]
+                        }
+                    ]
+                },
+                "{10404951}": {
+                    "text": "10/20/30/40/50 (+160% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% bónusz sebzés",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioTooltip": {
+                            "text": "100% bónusz sebzés",
+                            "parts": [
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bónusz sebzés",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "CalculatedDamage": {
+                            "text": "10/20/30/40/50 (+100% sebzés) (+100% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% sebzés",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bónusz sebzés",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "{10404951}": {
+                            "text": "10/20/30/40/50 (+100% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bónusz sebzés",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear 4 másodpercre 12/15.5/19/22.5/26% mozgási sebességet kap, amely ellenséges hősök felé haladva megduplázódik (24/31/38/45/52% lesz). Amíg a hatás aktív, Volibear következő alaptámadása 10/20/30/40/50 (+100% sebzés) (+100% bónusz sebzés) fizikai sebzést okoz, és 1 másodpercre elkábítja a célpontot.\nVolibear feldühödik, ha egy ellenség mozgásképtelenné teszi, mielőtt elkábíthatna egy célpontot, így ez a képesség megszakad, de a töltési ideje nullázódik.",
+                    "markup": "Volibear <number of=\"Duration\">4</number> másodpercre <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> mozgási sebességet</speed> kap, amely ellenséges hősök felé haladva megduplázódik (<speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed> lesz). Amíg a hatás aktív, Volibear következő alaptámadása <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% sebzés) (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"StunDuration\">1</number> másodpercre <status>elkábítja</status> a célpontot.<br><br>Volibear feldühödik, ha egy ellenség <status>mozgásképtelenné</status> teszi, mielőtt <status>elkábíthatna</status> egy célpontot, így ez a képesség megszakad, de a töltési ideje nullázódik."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VolibearW",
+            "name": "Őrjöngő marcangolás",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Volibear megsebez egy ellenfelet, alkalmazza rá a találati hatásokat, és megjelöli. Ha a képesség újabb aktiválásakor a célpont ugyanaz az ellenfél, bónusz sebzést okoz neki, Volibeart pedig gyógyítja.",
+            "description": "Volibear marcangolása 5/30/55/80/105 (+110% sebzés) (+6% bónusz életerő) fizikai sebzést okoz az ellenfélnek, és 8 másodpercre megjelöli őt.\nHa a képesség egy megjelölt célpont ellen aktiválódik, a sebzése 7.5/45/82.5/120/157.5 (+165% sebzés) (+1.25/7.5/13.75/20/26.25% bónusz sebzés) (+9% bónusz életerő) (+0.275% sebzés × bónusz sebzés) (+0.015% bónusz sebzés × bónusz életerő) pontra nő, és Volibear visszanyer 20/35/50/65/80 életerőt, továbbá a hiányzó életerejének 8/11/14/17/20%-át.",
+            "details": "A felerősített sebzés a mértékétől függően növekszik (Sebzési szorzó: 150% + 25%)\nA képesség alkalmazza a találati hatásokat.\nA gyógyítás minionok ellen 50%-os hatékonyságú.",
+            "markup": "Volibear marcangolása <physicalDamage><number of=\"TotalDamage\">5/30/55/80/105 (+110% sebzés) (+6% bónusz életerő)</number> fizikai sebzést</physicalDamage> okoz az ellenfélnek, és <number of=\"MarkDuration\">8</number> másodpercre megjelöli őt.<br><br>Ha a képesség egy megjelölt célpont ellen aktiválódik, a sebzése <physicalDamage><number of=\"EmpoweredDamage\">7.5/45/82.5/120/157.5 (+165% sebzés) (+1.25/7.5/13.75/20/26.25% bónusz sebzés) (+9% bónusz életerő) (+0.275% sebzés × bónusz sebzés) (+0.015% bónusz sebzés × bónusz életerő)</number></physicalDamage> pontra nő, és Volibear visszanyer <healing><number of=\"BaseHeal\">20/35/50/65/80</number> életerőt, továbbá a hiányzó életerejének <number of=\"PercentMissingHealthHealingRatio\" times=\"100\" unit=\"%\">8/11/14/17/20%</number>-át</healing>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "5/30/55/80/105"
+                },
+                {
+                    "name": "Alapgyógyítás",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Hiányzó életerő százaléka",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    30,
+                    55,
+                    80,
+                    105
+                ],
+                "BaseHeal": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BonusHealthRatio": [
+                    0.06
+                ],
+                "HealPercent": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinionAndMonsterMod": [
+                    0.5
+                ],
+                "W2BonusADDamageMultiplier": [
+                    0.0025
+                ],
+                "W2DamageMultiplier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "7.5/45/82.5/120/157.5 (+165% sebzés) (+1.25/7.5/13.75/20/26.25% bónusz sebzés) (+9% bónusz életerő) (+0.275% sebzés × bónusz sebzés) (+0.015% bónusz sebzés × bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                45,
+                                82.5,
+                                120,
+                                157.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "165% sebzés",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus ad",
+                            "text": "0.275% sebzés × bónusz sebzés",
+                            "values": [
+                                0.00275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.25/7.5/13.75/20/26.25% bónusz sebzés",
+                            "values": [
+                                0.0125,
+                                0.075,
+                                0.1375,
+                                0.2,
+                                0.2625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus health",
+                            "text": "0.015% bónusz sebzés × bónusz életerő",
+                            "values": [
+                                0.00015
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "9% bónusz életerő",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentMissingHealthHealingRatio": {
+                    "text": "8/11/14/17/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "5/30/55/80/105 (+110% sebzés) (+6% bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                30,
+                                55,
+                                80,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% sebzés",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% bónusz életerő",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VolibearE",
+            "name": "Éghasadás",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Volibear egy villámot idéz meg egy kijelölt területen, amely megsebzi és lelassítja az eltalált ellenfeleket, Volibear pedig kap egy pajzsot, ha a becsapódás hatósugarában van.",
+            "description": "Volibear viharfelhőt idéz meg, amelyből villám csap ki, amely 80/110/140/170/200 (+70% varázserő) plusz a célpont maximális életerejének 11/12/13/14/15%-ával egyenlő varázssebzést okoz, és 2 másodpercre 40%-kal lelassítja az eltalált ellenfeleket.\nHa Volibear a becsapódási zónában van, 3 másodpercre 75% varázserő plusz a maximális életereje 14%-ával egyenlő erejű pajzsot kap.",
+            "details": "Nem hős típusú egységeknek legfeljebb 150/265/380/495/610 (+70% varázserő) sebzést okoz.",
+            "markup": "Volibear viharfelhőt idéz meg, amelyből villám csap ki, amely <magicDamage><number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% varázserő)</number> plusz a célpont maximális életerejének <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number>-ával egyenlő varázssebzést</magicDamage> okoz, és <number of=\"SlowDuration\">2</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>-kal <status>lelassítja</status> az eltalált ellenfeleket.<br><br>Ha Volibear a becsapódási zónában van, <number of=\"ShieldDuration\">3</number> másodpercre <shield><number of=\"ShieldAPRatioTooltip\">75% varázserő</number> plusz a maximális életereje <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">14%</number>-ával egyenlő erejű pajzsot</shield> kap.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Százalékos sebzés",
+                    "text": "11/12/13/14/15%"
+                },
+                {
+                    "name": "Szörnyek elleni sebzés felső határa",
+                    "text": "150/265/380/495/610"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCapBase": [
+                    150,
+                    265,
+                    380,
+                    495,
+                    610
+                ],
+                "PercentDamage": [
+                    0.11,
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15
+                ],
+                "ShieldAPRatio": [
+                    0.75
+                ],
+                "ShieldAmount": [
+                    0.14
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "APRatioTooltip": {
+                    "text": "70% varázserő",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "80/110/140/170/200 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150/265/380/495/610 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                265,
+                                380,
+                                495,
+                                610
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAPRatioTooltip": {
+                    "text": "75% varázserő",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% varázserő",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "75% varázserő (+14% maximális életerő)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% varázserő",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "14% maximális életerő",
+                            "values": [
+                                0.14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "80/110/140/170/200 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShieldAmount": [
+                            0.11
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValue": {
+                            "text": "75% varázserő (+11% maximális életerő)",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "75% varázserő",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "11% maximális életerő",
+                                    "values": [
+                                        0.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear viharfelhőt idéz meg, amelyből villám csap ki, amely 80/110/140/170/200 (+70% varázserő) plusz a célpont maximális életerejének 11/12/13/14/15%-ával egyenlő varázssebzést okoz, és 2 másodpercre 40%-kal lelassítja az eltalált ellenfeleket.\nHa Volibear a becsapódási zónában van, 3 másodpercre 75% varázserő plusz a maximális életereje 11%-ával egyenlő erejű pajzsot kap.",
+                    "markup": "Volibear viharfelhőt idéz meg, amelyből villám csap ki, amely <magicDamage><number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% varázserő)</number> plusz a célpont maximális életerejének <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number>-ával egyenlő varázssebzést</magicDamage> okoz, és <number of=\"SlowDuration\">2</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>-kal <status>lelassítja</status> az eltalált ellenfeleket.<br><br>Ha Volibear a becsapódási zónában van, <number of=\"ShieldDuration\">3</number> másodpercre <shield><number of=\"ShieldAPRatioTooltip\">75% varázserő</number> plusz a maximális életereje <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">11%</number>-ával egyenlő erejű pajzsot</shield> kap."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VolibearR",
+            "name": "Viharhozó",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                135,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Volibear egy célhelyre ugrik, lelassítva és megsebezve az alatta lévő ellenfeleket, ő maga pedig bónusz életerőt kap. A földet érésének közelében lévő tornyok rövid időre megbénulnak.",
+            "description": "Volibear átváltozik és a kijelölt helyre ugrik, amitől 175/350/525 életerőt és 50 támadási hatótávot kap a következő 12 másodpercre.\nVolibear landolásától megremeg a föld, így a közeli tornyok 2/3/4 másodpercre megbénulnak, továbbá 300/500/700 (+125% varázserő) (+250% bónusz sebzés) fizikai sebzést is szenvednek. A közeli ellenfelek 50%-kal lelassulnak. A hatás 1 másodperc alatt fokozatosan megszűnik. A közvetlenül Volibear alatt tartózkodó ellenfelek 300/500/700 (+125% varázserő) (+250% bónusz sebzés) fizikai sebzést szenvednek el.",
+            "markup": "Volibear átváltozik és a kijelölt helyre ugrik, amitől <healing><number of=\"HealthAmount\">175/350/525</number> életerőt</healing> és <number of=\"BonusAttackRange\">50</number> támadási hatótávot kap a következő <number of=\"TransformDuration\">12</number> másodpercre.<br><br>Volibear landolásától megremeg a föld, így a közeli tornyok <number of=\"TowerDisableDuration\">2/3/4</number> másodpercre <status>megbénulnak</status>, továbbá <physicalDamage><number of=\"TowerDamageTooltip\">300/500/700 (+125% varázserő) (+250% bónusz sebzés)</number> fizikai sebzést</physicalDamage> is szenvednek. A közeli ellenfelek <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>-kal <status>lelassulnak</status>. A hatás 1 másodperc alatt fokozatosan megszűnik. A közvetlenül Volibear alatt tartózkodó ellenfelek <physicalDamage><number of=\"SweetSpotDamageTooltip\">300/500/700 (+125% varázserő) (+250% bónusz sebzés)</number> fizikai sebzést</physicalDamage> szenvednek el.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Bónusz életerő",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "A toronybénítás időtartama",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "160/135/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.25
+                ],
+                "BonusAttackRange": [
+                    50
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "HealthAmount": [
+                    175,
+                    350,
+                    525
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SweetSpotDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDisableDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "TransformDuration": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ADRatio": {
+                    "text": "250% bónusz sebzés",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "250% bónusz sebzés",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "APRatioTooltip": {
+                    "text": "125% varázserő",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "125% varázserő",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "SweetSpotDamageTooltip": {
+                    "text": "300/500/700 (+125% varázserő) (+250% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% varázserő",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% bónusz sebzés",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamageTooltip": {
+                    "text": "300/500/700 (+125% varázserő) (+250% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% varázserő",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% bónusz sebzés",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{4402b0fa}": {
+                    "text": "300/500/700 (+125% varázserő) (+250% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% varázserő",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% bónusz sebzés",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{d9a2963e}": {
+                    "text": "175/350/525",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Párbajhős",
+        "Szívós"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02048
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VolibearBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "VolibearCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttackTower",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

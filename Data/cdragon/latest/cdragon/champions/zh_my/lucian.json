@@ -1,0 +1,925 @@
+{
+    "id": 236,
+    "alias": "Lucian",
+    "name": "路西恩",
+    "title": "驱魔圣枪",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/236.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 28,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 641,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 43,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LucianPassive",
+            "name": "光之猎手",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_passive.png",
+            "ranks": 1,
+            "summary": "每使用一个技能，路西恩的下次普攻会变成2次射击。当路西恩从另一位友军处获得治疗或护盾，或附近有敌方英雄被定身时，他接下来的2次普攻会造成额外魔法伤害。",
+            "description": "使用技能后，3.5秒内路西恩的下一次普攻将发射两颗子弹。第二次射击对目标造成50/55/60% (等级 1/7/13) 攻击力物理伤害，目标为士兵时则伤害提升至100% 攻击力。\n警惕：当路西恩直接从另一位友军处获得治疗或护盾，或附近有敌方英雄被定身时，他的双枪将会过载充能，使他接下来的2次普攻额外造成5 (+15% 攻击力)魔法伤害。",
+            "details": "警惕最多可储存4强化普攻。",
+            "markup": "使用技能后，<number of=\"PassiveDuration\">3.5</number>秒内路西恩的下一次普攻将发射两颗子弹。第二次射击对目标造成<physicalDamage><number of=\"TotalDamage\">50/55/60% (等级 1/7/13) 攻击力</number>物理伤害</physicalDamage>，目标为士兵时则伤害提升至<physicalDamage><number of=\"MinionDamage\">100% 攻击力</number></physicalDamage>。<br><br><attention>警惕：</attention>当路西恩直接从另一位友军处获得治疗或护盾，或附近有敌方英雄被<status>定身</status>时，他的双枪将会<keywordMajor>过载</keywordMajor>充能，使他接下来的<number of=\"NumAuto\">2</number>次普攻额外造成<magicDamage><number of=\"PassiveTotalDamage\">5 (+15% 攻击力)</number>魔法伤害</magicDamage>。",
+            "values": {
+                "CCRange": [
+                    1000
+                ],
+                "MaxAutos": [
+                    4
+                ],
+                "NumAuto": [
+                    2
+                ],
+                "OnhitPassiveDuration": [
+                    6
+                ],
+                "PassiveDamageBase": [
+                    5
+                ],
+                "PassiveDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "87.5/96.25/105% (等级 1/7/13) 攻击力 (+50/55/60% (等级 1/7/13) 攻击力 × 额外暴击伤害)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "87.5/96.25/105% (等级 1/7/13) 攻击力",
+                            "levels": [
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "50/55/60% (等级 1/7/13) 攻击力 × 额外暴击伤害",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinionCritDamage": {
+                    "text": "175% 攻击力 (+100% 攻击力 × 额外暴击伤害)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "175% 攻击力",
+                            "values": [
+                                1.75
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% 攻击力 × 额外暴击伤害",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "100% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveTotalDamage": {
+                    "text": "5 (+15% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% 攻击力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/55/60% (等级 1/7/13) 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/55/60% (等级 1/7/13) 攻击力",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LucianPAttributionMissile",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPAttributionMissile2",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveAttack",
+                    "speed": 2800,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShot",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShotDummy",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LucianQ",
+            "name": "锋芒贯穿",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                48,
+                56,
+                64,
+                72,
+                80
+            ],
+            "costText": "48/56/64/72/80 魔力",
+            "range": [
+                500
+            ],
+            "summary": "路西恩向目标射出一道锐利的光束。",
+            "description": "路西恩发射一束贯穿锋芒，造成 90/130/170/210/250 (+100% 额外攻击力) 物理伤害。",
+            "details": "这个技能的施放时间会随着路西恩的等级提升而缩短。",
+            "markup": "路西恩发射一束贯穿锋芒，造成 <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+100% 额外攻击力)</number> 物理伤害</physicalDamage>。<br>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "48/56/64/72/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "Range": [
+                    1000
+                ],
+                "Width": [
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LucianW",
+            "name": "烈炎铁血",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                900
+            ],
+            "summary": "路西恩发射一枚导弹，爆炸时会迸发星形火花，标记并短暂地使敌人现形。路西恩击中被标记的敌人会获得移动速度。",
+            "description": "路西恩发射一颗子弹，子弹会在到达射程终点或命中首个敌人时爆炸，造成75/110/145/180/215 (+90% 法术强度)魔法伤害，使敌人短暂现形并将其标记6秒。\n当路西恩或其他友军对被标记的敌人造成伤害时，路西恩会获得60/65/70/75/80移动速度，持续1秒。友军在触发此效果时，也会为路西恩提供警惕效果。",
+            "markup": "路西恩发射一颗子弹，子弹会在到达射程终点或命中首个敌人时爆炸，造成<magicDamage><number of=\"TotalDamage\">75/110/145/180/215 (+90% 法术强度)</number>魔法伤害</magicDamage>，使敌人短暂现形并将其标记6秒。<br><br>当路西恩或其他友军对被标记的敌人造成伤害时，路西恩会获得<speed><number of=\"MoveSpeedAmount\">60/65/70/75/80</number>移动速度</speed>，持续1秒。友军在触发此效果时，也会为路西恩提供<attention>警惕</attention>效果。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "BuffDuration": [
+                    1
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "DebuffMarkerDuration": [
+                    1
+                ],
+                "ImpactRangeCheck": [
+                    700
+                ],
+                "MoveSpeedAmount": [
+                    60,
+                    65,
+                    70,
+                    75,
+                    80
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/110/145/180/215 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LucianWMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LucianE",
+            "name": "冷酷进击",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15.5,
+                15,
+                14.5,
+                14
+            ],
+            "cost": [
+                32,
+                24,
+                16,
+                8,
+                0
+            ],
+            "costText": "32/24/16/8/0 魔力",
+            "range": [
+                445
+            ],
+            "summary": "路西恩向前冲刺一小段距离。光之猎手的攻击将减少冷酷进击的冷却时间。",
+            "description": "路西恩进行冲刺。\n每当路西恩使用光之猎手命中敌人时，冷却时间就会缩短1秒（命中英雄时缩短2秒）。",
+            "details": "路西恩可以在冲刺时使用其他技能。",
+            "markup": "路西恩进行冲刺。<br><br>每当路西恩使用<spellName>光之猎手</spellName>命中敌人时，冷却时间就会缩短<number of=\"CDRefundBase\">1</number>秒（命中英雄时缩短<number of=\"CDRefundChampion\">2</number>秒）。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "16/15.5/15/14.5/14"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "32/24/16/8/0"
+                }
+            ],
+            "values": {
+                "CDRefundBase": [
+                    1
+                ],
+                "CDRefundChampion": [
+                    2
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxDistance": [
+                    425
+                ],
+                "MinDistance": [
+                    200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                445
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LucianR",
+            "name": "赤色屠戮",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1400
+            ],
+            "summary": "路西恩从他的武器中释放连续射击。",
+            "description": "路西恩朝一个方向快速进行 22 (+22 × 暴击几率) 次射击，持续 3 秒或直到他重新施放。每次射击对第一个命中的敌人造成 15/30/45 (+25% 攻击力) (+15% 法术强度) 物理伤害。\n射击途中，路西恩可以使用冷酷进击。\n总伤害：330/660/990 (+550% 攻击力) (+330% 法术强度) (+330/660/990 × 暴击几率) (+550% 攻击力 × 暴击几率) (+330% 法术强度 × 暴击几率) 物理伤害",
+            "details": "效能为100%时，子弹数量会随着路西恩的暴击机率和暴击伤害而提升。\n对士兵造成200%伤害。",
+            "markup": "路西恩朝一个方向快速进行 <keywordMajor><number of=\"TotalNumShots\">22 (+22 × 暴击几率)</number></keywordMajor> 次射击，持续 <number of=\"Duration\">3</number> 秒或直到他<recast>重新施放</recast>。每次射击对第一个命中的敌人造成 <physicalDamage><number of=\"DamagePerBullet\">15/30/45 (+25% 攻击力) (+15% 法术强度)</number> 物理伤害</physicalDamage>。<br><br>射击途中，路西恩可以使用<spellName>冷酷进击</spellName>。<br><br>总伤害：<physicalDamage><number of=\"TotalDamage\">330/660/990 (+550% 攻击力) (+330% 法术强度) (+330/660/990 × 暴击几率) (+550% 攻击力 × 暴击几率) (+330% 法术强度 × 暴击几率)</number> 物理伤害</physicalDamage><br>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    30,
+                    45
+                ],
+                "CritValueMod": [
+                    1
+                ],
+                "DamageADRatio": [
+                    0.25
+                ],
+                "DamageAPRatio": [
+                    0.15
+                ],
+                "Duration": [
+                    3
+                ],
+                "NumShots": [
+                    22
+                ],
+                "PercentDamageAmpToMinions": [
+                    200
+                ],
+                "RangeCheck": [
+                    1050
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "DamagePerBullet": {
+                    "text": "15/30/45 (+25% 攻击力) (+15% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% 攻击力",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 法术强度",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "330/660/990 (+550% 攻击力) (+330% 法术强度) (+330/660/990 × 暴击几率) (+550% 攻击力 × 暴击几率) (+330% 法术强度 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "550% 攻击力",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-550% 攻击力 × 暴击几率",
+                            "values": [
+                                -5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "1100% 攻击力 × 暴击几率",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "330% 法术强度",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-330% 法术强度 × 暴击几率",
+                            "values": [
+                                -3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "660% 法术强度 × 暴击几率",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-330/-660/-990 × 暴击几率",
+                            "values": [
+                                -330,
+                                -660,
+                                -990
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "660/1320/1980 × 暴击几率",
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumShots": {
+                    "text": "22 (+22 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                22
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22 × 暴击几率",
+                            "values": [
+                                -22
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44 × 暴击几率",
+                            "values": [
+                                22
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LucianRMissile",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "LucianRMissileOffhand",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1400
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "机动型",
+        "爆发型"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0393
+        }
+    ],
+    "attack": {
+        "castTime": 0.23510972,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LucianBasicAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack2",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "LucianBasicAttack2",
+            "probability": 1,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

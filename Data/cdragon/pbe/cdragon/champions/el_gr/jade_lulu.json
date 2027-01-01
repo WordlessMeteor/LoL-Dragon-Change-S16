@@ -1,0 +1,744 @@
+{
+    "id": 60117,
+    "alias": "Jade_Lulu",
+    "name": "Λούλου",
+    "title": "Η Νεραϊδομάγισσα",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60117.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16.7,
+        "armorPerLevel": 3.7,
+        "attackDamage": 46.6,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 497,
+        "healthPerLevel": 82,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 255,
+        "manaPerLevel": 55,
+        "manaRegen": 1.1,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LuluPassive",
+            "name": "Πιξ, ο Νεραϊδοβοηθός",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_pixfaeriecompanion.png",
+            "ranks": 1,
+            "summary": "Ο Πιξ εξαπολύει μαγικές βολές ενέργειας όταν ο Ήρωας που ακολουθεί επιτίθεται σε άλλη εχθρική μονάδα. Αυτές οι βολές ακολουθούν τον στόχο, αλλά μπορούν να μπλοκαριστούν από άλλες μονάδες.",
+            "description": "Η Λούλου δέχεται βοήθεια από τον Πιξ τον Νεράιδο. Όταν η Λούλου επιτίθεται, ο Πιξ ρίχνει 3 βολές στον στόχο της, προκαλώντας 9–105 (Επίπεδο 1–18) Μαγική Ζημιά στον πρώτο εχθρό που χτυπάει.",
+            "markup": "Η Λούλου δέχεται βοήθεια από τον Πιξ τον Νεράιδο. Όταν η Λούλου επιτίθεται, ο Πιξ ρίχνει 3 βολές στον στόχο της, προκαλώντας <magicDamage><number of=\"TotalDamageCalc\">9–105 (Επίπεδο 1–18)</number> Μαγική Ζημιά</magicDamage> στον πρώτο εχθρό που χτυπάει.",
+            "formulas": {
+                "TotalDamageCalc": {
+                    "text": "9–105 (Επίπεδο 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                9,
+                                9,
+                                21,
+                                21,
+                                33,
+                                33,
+                                45,
+                                45,
+                                57,
+                                57,
+                                69,
+                                69,
+                                81,
+                                81,
+                                93,
+                                93,
+                                105,
+                                105
+                            ]
+                        }
+                    ]
+                },
+                "{7816c04b}": {
+                    "text": "3–35 (Επίπεδο 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3,
+                                7,
+                                7,
+                                11,
+                                11,
+                                15,
+                                15,
+                                19,
+                                19,
+                                23,
+                                23,
+                                27,
+                                27,
+                                31,
+                                31,
+                                35,
+                                35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_LuluPassiveMissile",
+                    "movement": "accelerating",
+                    "speed": 900,
+                    "width": 30,
+                    "minSpeed": 900,
+                    "maxSpeed": 2600,
+                    "acceleration": 5200,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_LuluPassiveMissileController",
+                    "speed": 1000,
+                    "width": 1,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LuluQ",
+            "name": "Νεραϊδολόγχη",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_glitterbolt.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Μάνα",
+            "range": [
+                925
+            ],
+            "summary": "Ο Πιξ και η Λούλου εξαπολύουν ο καθένας από μια βολή μαγικής ενέργειας, που επιβραδύνει κατά πολύ όλους τους εχθρούς που χτυπά. Ένας εχθρός μπορεί να δεχθεί ζημιά μόνο από μία βολή.",
+            "description": "Η Λούλου και ο Πιξ εξαπολύουν από μία διεισδυτική βολή, προκαλώντας 80/125/170/215/260 (+50% Ισχύος Ικανότητας) Μαγική Ζημιά και Επιβράδυνση κατά 80% στους εχθρούς που χτυπούν, η οποία μειώνεται σταδιακά επί 1/1.25/1.5/1.75/2 δευτ.\nΈνας εχθρός μπορεί να δεχθεί ζημιά μόνο από μία βολή.",
+            "markup": "Η Λούλου και ο Πιξ εξαπολύουν από μία διεισδυτική βολή, προκαλώντας <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Επιβράδυνση</status> κατά <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">80%</number> στους εχθρούς που χτυπούν, η οποία μειώνεται σταδιακά επί <number of=\"SlowDuration\">1/1.25/1.5/1.75/2</number> δευτ.<br><br>Ένας εχθρός μπορεί να δεχθεί ζημιά μόνο από μία βολή.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Διάρκεια Επιβράδυνσης",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "SlowAmount": [
+                    -0.8
+                ],
+                "SlowDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuluQMissile",
+                    "speed": 1450,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_LuluQMissileTwo",
+                    "speed": 1450,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LuluW",
+            "name": "Φάρσα",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_whimsy.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Μάνα",
+            "range": [
+                650
+            ],
+            "summary": "Αν χρησιμοποιηθεί σε σύμμαχο, του δίνει Ταχύτητα Κίνησης και Ισχύ Ικανότητας για σύντομο χρονικό διάστημα. Αν χρησιμοποιηθεί σε εχθρό, τον μεταμορφώνει σε ένα αξιαγάπητο πλάσμα που δεν μπορεί να επιτεθεί ή να χρησιμοποιήσει ικανότητες.",
+            "description": "Χρήση σε σύμμαχο: Ο στοχευμένος σύμμαχος αποκτά 35% Ταχύτητα Κίνησης και 20/30/40/50/60 Ισχύ Ικανότητας για 5 δευτ.\nΧρήση σε Εχθρό: Μεταμορφώνει έναν αντίπαλο Ήρωα για 1.5/1.75/2/2.25/2.5 δευτ. Ο Ήρωας δεν μπορεί να επιτεθεί ή να χρησιμοποιήσει ικανότητες και Επιβραδύνεται κατά 60.",
+            "details": "Οι Μεταμορφωμένοι στόχοι έχουν Σιωπή, Αφοπλίζονται και Επιβραδύνονται κατά @Effect4Amount*-1@.",
+            "markup": "<mainText>Χρήση σε σύμμαχο: Ο στοχευμένος σύμμαχος αποκτά <speed><number of=\"MSBoost\" times=\"100\" unit=\"%\">35%</number> Ταχύτητα Κίνησης</speed> και <magicDamage><number of=\"APBoost\">20/30/40/50/60</number> Ισχύ Ικανότητας</magicDamage> για <number of=\"BuffDuration\">5</number> δευτ.<br><br>Χρήση σε Εχθρό: <status>Μεταμορφώνει</status> έναν αντίπαλο Ήρωα για <number of=\"PolymorphDuration\">1.5/1.75/2/2.25/2.5</number> δευτ. Ο Ήρωας δεν μπορεί να επιτεθεί ή να χρησιμοποιήσει ικανότητες και <status>Επιβραδύνεται</status> κατά 60.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Μπόνους Ισχύς Ικανότητας",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Διάρκεια Μεταμόρφωσης",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APBoost": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "MSBoost": [
+                    0.35
+                ],
+                "PolymorphDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "{62954ee2}": {
+                    "text": "0.35 (+0.1% μπόνους Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "0.1% μπόνους Ισχύος Ικανότητας",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "Effect4Amount"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_LuluWDebuff",
+                    "speed": 2250,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LuluWTwo",
+                    "speed": 2250,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LuluE",
+            "name": "Βοήθεια, Πιξ!",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_commandpix.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Μάνα",
+            "range": [
+                650
+            ],
+            "summary": "Αν χρησιμοποιηθεί σε σύμμαχο, ο Πιξ θα τρέξει στον σύμμαχο και θα τον προστατέψει. Στη συνέχεια, θα τον ακολουθήσει και θα ενισχύει τις επιθέσεις του. Αν χρησιμοποιηθεί σε εχθρό, ο Πιξ θα τρέξει στον εχθρό και θα του κάνει ζημιά. Στη συνέχεια, θα τον ακολουθήσει και θα σας επιτρέψει να βλέπετε τον εχθρό.",
+            "description": "Χρήση σε σύμμαχο: Διατάζει τον Πιξ να τρέξει σε έναν σύμμαχο και στη συνέχεια να τον ακολουθεί και να ενισχύει τις επιθέσεις του, αντί για αυτές της Λούλου, για 6 δευτ. Κατά την άφιξη, ο Πιξ δίνει μια Ασπίδα που προστατεύει από 60/105/150/195/240 (+40% Ισχύος Ικανότητας) ζημιά για 6 δευτ.\nΧρήση σε εχθρό: Ο Πιξ προκαλεί 80/130/180/230/280 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά στη στοχευμένη εχθρική μονάδα. Στη συνέχεια, ο Πιξ ακολουθεί τη μονάδα και την κάνει ορατή για 6 δευτ.",
+            "markup": "Χρήση σε σύμμαχο: Διατάζει τον Πιξ να τρέξει σε έναν σύμμαχο και στη συνέχεια να τον ακολουθεί και να ενισχύει τις επιθέσεις του, αντί για αυτές της Λούλου, για <number of=\"AllyFollowDuration\">6</number> δευτ. Κατά την άφιξη, ο Πιξ <shield>δίνει μια Ασπίδα που προστατεύει από <number of=\"TotalShield\">60/105/150/195/240 (+40% Ισχύος Ικανότητας)</number> ζημιά</shield> για <number of=\"ShieldDuration\">6</number> δευτ.<br><br>Χρήση σε εχθρό: Ο Πιξ προκαλεί <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> στη στοχευμένη εχθρική μονάδα. Στη συνέχεια, ο Πιξ ακολουθεί τη μονάδα και την κάνει ορατή για <number of=\"EnemyFollowDuration\">6</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Αντοχή Ασπίδας",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Ζημιά",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "10"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "AllyFollowDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "BaseShield": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "EnemyFollowDuration": [
+                    6
+                ],
+                "ShieldAPRatio": [
+                    0.4
+                ],
+                "ShieldDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/105/150/195/240 (+40% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% Ισχύος Ικανότητας",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LuluR",
+            "name": "Ραγδαία Ανάπτυξη",
+            "icon": "game/assets/characters/jade_lulu/hud/icons2d/jade_lulu_giantgrowth.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Μάνα",
+            "range": [
+                900
+            ],
+            "summary": "Η Λούλου γιγαντώνει ένα σύμμαχο, εκτοξεύοντας στον αέρα τους κοντινούς εχθρούς και χαρίζοντάς του μεγάλο ποσό μπόνους Ζωής. Για λίγα δευτερόλεπτα, αυτός ο σύμμαχος αποκτά μια αύρα που επιβραδύνει τους κοντινούς εχθρούς.",
+            "description": "Η Λούλου γιγαντώνει έναν σύμμαχο, εκτοξεύοντας στον αέρα τους κοντινούς εχθρούς. Για 7 δευτ., ο σύμμαχος αποκτά 300/450/600 (+50% Ισχύος Ικανότητας) μπόνους Ζωή και οι κοντινοί εχθροί Επιβραδύνονται κατά 30/45/60%.",
+            "markup": "Η Λούλου γιγαντώνει έναν σύμμαχο, <status>εκτοξεύοντας στον αέρα</status> τους κοντινούς εχθρούς. Για <number of=\"BuffDuration\">7</number> δευτ., ο σύμμαχος αποκτά <scaleHealth><number of=\"TotalBonusHealth\">300/450/600 (+50% Ισχύος Ικανότητας)</number> μπόνους Ζωή</scaleHealth> και οι κοντινοί εχθροί <status>Επιβραδύνονται</status> κατά <number of=\"SlowPercent\" unit=\"%\">30/45/60%</number>.",
+            "levelUp": [
+                {
+                    "name": "Μπόνους Ζωή",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    400
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "KnockbackDistance": [
+                    275
+                ],
+                "KnockbackDuration": [
+                    1
+                ],
+                "MSMod": [
+                    -0.3,
+                    -0.45,
+                    -0.6
+                ],
+                "SlowPercent": [
+                    30,
+                    45,
+                    60
+                ]
+            },
+            "formulas": {
+                "TotalBonusHealth": {
+                    "text": "300/450/600 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Προστασία συμμάχου",
+        "Καταστολή Πλήθους"
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1450
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LuluBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1450,
+            "missileSpeed": 1450
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LuluCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LuluBasicAttack2",
+            "spellSpeed": 1450,
+            "missileSpeed": 1450
+        },
+        {
+            "kind": "extra",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

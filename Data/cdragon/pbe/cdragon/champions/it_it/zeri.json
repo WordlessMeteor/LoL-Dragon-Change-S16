@@ -1,0 +1,1515 @@
+{
+    "id": 221,
+    "alias": "Zeri",
+    "name": "Zeri",
+    "title": "La scintilla di Zaun",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/221.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 40,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 110,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 250,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZeriPassive",
+            "name": "Dinamo",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriqpassivecharged.png",
+            "ranks": 1,
+            "summary": "Gli attacchi di Zeri infliggono danni magici e vengono considerati abilità. Il movimento e il lancio di Fuoco a raffica accumulano energia nello Zaino scintilla di Zeri. Al massimo delle cariche, il suo prossimo attacco infligge danni bonus.",
+            "description": "Gli attacchi di Zeri vengono considerati abilità e possono essere caricati muovendosi e lanciando Fuoco a raffica. Gli attacchi non caricati consumano una piccola quantità di carica, infliggendo 10–25 (Livello 1–18) (+3% potere magico) danni magici e giustiziando i nemici con una salute inferiore a 70–160 (Livello 1–18) (+20% potere magico). Un attacco caricato al massimo infligge 75–160 (Livello 1–18) (+110% potere magico) + 1–11% (Livello 1–18) della salute massima del bersaglio in danni magici e consuma tutta la carica.",
+            "details": "Il limite di danni percentuali sulla salute inflitti ai mostri della giungla è 300.",
+            "markup": "Gli attacchi di Zeri vengono considerati abilità e possono essere caricati muovendosi e lanciando <spellName>Fuoco a raffica</spellName>. Gli attacchi non caricati consumano una piccola quantità di carica, infliggendo <magicDamage><number of=\"ZeriQ:MinDamage\">10–25 (Livello 1–18) (+3% potere magico)</number> danni magici</magicDamage> e <danger>giustiziando</danger> i nemici con una salute inferiore a <attention><number of=\"ZeriQ:PassiveExecuteThreshold\">70–160 (Livello 1–18) (+20% potere magico)</number></attention>. Un attacco caricato al massimo infligge <magicDamage><number of=\"ZeriQ:PassiveMaxDamage\">75–160 (Livello 1–18) (+110% potere magico)</number> + <number of=\"ZeriQ:PassiveMaxChargePercentHealth\" times=\"100\" unit=\"%\">1–11% (Livello 1–18)</number> della salute massima del bersaglio in danni magici</magicDamage> e consuma tutta la carica.",
+            "values": {
+                "ChampHitHasteDuration": [
+                    1.5
+                ],
+                "EnergizedDuration": [
+                    2
+                ],
+                "HastePercent": [
+                    0.1
+                ],
+                "PercentShieldSteal": [
+                    0.45
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PassiveAttackSpeed": {
+                    "text": "0.2/0.25/0.3 (Livello 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:MinDamage": {
+                    "text": "10–25 (Livello 1–18) (+3% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% potere magico",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveExecuteThreshold": {
+                    "text": "70–160 (Livello 1–18) (+20% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (Livello 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxDamage": {
+                    "text": "75–160 (Livello 1–18) (+110% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% potere magico",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriPShieldMissile",
+                    "movement": "time",
+                    "travelTime": 0.3,
+                    "castRange": [
+                        80000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "ZeriQ",
+            "name": "Fuoco a raffica",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriq.png",
+            "ranks": 5,
+            "costText": "Nessun costo",
+            "range": [
+                700
+            ],
+            "summary": "Fuoco a raffica spara una raffica di 7 proiettili che infliggono attacco fisico al primo nemico colpito. Quest'abilità è considerata un attacco.",
+            "description": "Zeri spara una raffica di 7 proiettili che infliggono 22/26/30/34/38 (+102/104/106/108/110% attacco fisico) danni fisici al primo nemico colpito. Quest'abilità è considerata un attacco.",
+            "details": "Questa abilità può infliggere colpi critici, applicare gli effetti sul colpo e colpire tutto ciò che può essere colpito da un attacco. La ricarica e il tempo di lancio diminuiscono con la velocità d'attacco (massimo 1.5 attacchi al secondo). Il 60% della velocità d'attacco in eccesso viene convertito in attacco fisico.",
+            "markup": "Zeri spara una raffica di <number of=\"NumberOfMissiles\">7</number> proiettili che infliggono <physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+102/104/106/108/110% attacco fisico)</number> danni fisici</physicalDamage> al primo nemico colpito. Quest'abilità è considerata un attacco.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "22/26/30/34/38"
+                },
+                {
+                    "name": "Rapporto attacco fisico totale",
+                    "text": "102/104/106/108/110%"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    1.02,
+                    1.04,
+                    1.06,
+                    1.08,
+                    1.1
+                ],
+                "ActivePercentDamageToTowers": [
+                    1
+                ],
+                "AttackSpeedCap": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    22,
+                    26,
+                    30,
+                    34,
+                    38
+                ],
+                "ChargeDistanceMultiplier": [
+                    0.025
+                ],
+                "ChargePerAttack": [
+                    10
+                ],
+                "EnergizedMissiles": [
+                    3
+                ],
+                "ExcessAttackSpeedToADMult": [
+                    0.6
+                ],
+                "MaxPercentHealthToMonsters": [
+                    300
+                ],
+                "MinCooldown": [
+                    0.5
+                ],
+                "NumberOfMissiles": [
+                    7
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "ActiveDamageThatCanCrit": {
+                    "text": "22/26/30/34/38 (+102/104/106/108/110% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                26,
+                                30,
+                                34,
+                                38
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "102/104/106/108/110% attacco fisico",
+                            "values": [
+                                1.02,
+                                1.04,
+                                1.06,
+                                1.08,
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "CurrentCritDamage": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "10–25 (Livello 1–18) (+3% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% potere magico",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "PassiveExecuteThreshold": {
+                    "text": "70–160 (Livello 1–18) (+20% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (Livello 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxDamage": {
+                    "text": "75–160 (Livello 1–18) (+110% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% potere magico",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveADRatio": [
+                            1.07,
+                            1.09,
+                            1.11,
+                            1.13,
+                            1.15
+                        ],
+                        "ExcessAttackSpeedToADMult": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamageThatCanCrit": {
+                            "text": "22/26/30/34/38 (+107/109/111/113/115% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        26,
+                                        30,
+                                        34,
+                                        38
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "107/109/111/113/115% attacco fisico",
+                                    "values": [
+                                        1.07,
+                                        1.09,
+                                        1.11,
+                                        1.13,
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri spara una raffica di 7 proiettili che infliggono 22/26/30/34/38 (+107/109/111/113/115% attacco fisico) danni fisici al primo nemico colpito. Quest'abilità è considerata un attacco.",
+                    "markup": "Zeri spara una raffica di <number of=\"NumberOfMissiles\">7</number> proiettili che infliggono <physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+107/109/111/113/115% attacco fisico)</number> danni fisici</physicalDamage> al primo nemico colpito. Quest'abilità è considerata un attacco."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriQMis",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpowered",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierce",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        825
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierce",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZeriW",
+            "name": "Laser ultrashock",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Zeri spara un impulso elettrico che rallenta e danneggia il primo nemico colpito. Se l'impulso colpisce un muro, si espande in un laser a lungo raggio.",
+            "description": "Zeri spara un impulso elettrico che infligge 30/70/110/150/190 (+100% attacco fisico) (+50% potere magico) danni fisici al primo nemico colpito e lo rallenta di un 30/35/40/45/50% per 2 secondi.\nSe l'impulso colpisce il terreno, si espande in un laser che applica gli effetti in un'area e infligge colpi critici per 45/105/165/225/285 (+150% attacco fisico) (+75% potere magico) danni fisici a campioni e mostri.",
+            "details": "Il tempo di lancio dell'abilità diminuisce con la velocità d'attacco.\nI danni potenziati crescono con i danni critici e un 50% dell'efficacia.",
+            "markup": "Zeri spara un impulso elettrico che infligge <physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% attacco fisico) (+50% potere magico)</number> danni fisici</physicalDamage> al primo nemico colpito e lo <status>rallenta</status> di un <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> per <number of=\"SlowDuration\">2</number> secondi.<br><br>Se l'impulso colpisce il terreno, si espande in un laser che applica gli effetti in un'area e infligge colpi critici per <physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% attacco fisico) (+75% potere magico)</number> danni fisici</physicalDamage> a campioni e mostri.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "30/70/110/150/190"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "ASpeedCastTimeScalarPerHundrethSecond": [
+                    0.09
+                ],
+                "BaseCastTime": [
+                    0.55
+                ],
+                "BeamCastTime": [
+                    0.85
+                ],
+                "BeamWidth": [
+                    200
+                ],
+                "CriticalEffectiveness": [
+                    0.5
+                ],
+                "Damage": [
+                    30,
+                    70,
+                    110,
+                    150,
+                    190
+                ],
+                "MinCastTime": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "WallBeamRange": [
+                    1500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/70/110/150/190 (+100% attacco fisico) (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                70,
+                                110,
+                                150,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "WallDamage": {
+                    "text": "45/105/165/225/285 (+150% attacco fisico) (+75% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% attacco fisico",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% potere magico",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "30/70/110/150/190",
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30/70/110/150/190 (+100% attacco fisico) (+100% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        70,
+                                        110,
+                                        150,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% attacco fisico",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% potere magico",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "WallDamage": {
+                            "text": "45/105/165/225/285 (+150% attacco fisico) (+150% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% attacco fisico",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "100% attacco fisico",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% potere magico",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "100% potere magico",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "30/70/110/150/190",
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri spara un impulso elettrico che infligge 30/70/110/150/190 (+100% attacco fisico) (+100% potere magico) danni fisici al primo nemico colpito e lo rallenta di un 30/35/40/45/50% per 2 secondi.\nSe l'impulso colpisce il terreno, si espande in un laser che applica gli effetti in un'area e infligge colpi critici per 45/105/165/225/285 (+150% attacco fisico) (+150% potere magico) danni fisici a campioni e mostri.",
+                    "markup": "Zeri spara un impulso elettrico che infligge <physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% attacco fisico) (+100% potere magico)</number> danni fisici</physicalDamage> al primo nemico colpito e lo <status>rallenta</status> di un <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> per <number of=\"SlowDuration\">2</number> secondi.<br><br>Se l'impulso colpisce il terreno, si espande in un laser che applica gli effetti in un'area e infligge colpi critici per <physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% attacco fisico) (+150% potere magico)</number> danni fisici</physicalDamage> a campioni e mostri."
+                }
+            },
+            "castTime": 0.55,
+            "missiles": [
+                {
+                    "spell": "ZeriW",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "wallDetection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZeriE",
+            "name": "Scarica di scintille",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerie.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "cost": [
+                90,
+                85,
+                80,
+                75,
+                70
+            ],
+            "costText": "90/85/80/75/70 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Zeri scatta per una breve distanza ed energizza Fuoco a raffica per trapassare i nemici. Supera e scavalca qualsiasi ostacolo che tocca.",
+            "description": "Zeri scatta per una breve distanza e scavalca ogni ostacolo che tocca, aumentando notevolmente la gittata dello scatto. Per i prossimi 5 secondi i colpi di Fuoco a raffica perforano i nemici, infliggendo 80/85/90/95/100% danni ai nemici dopo il primo e altri 22/24/26/28/30 (+20% potere magico) (+22/24/26/28/30 × probabilità di colpo critico) (+20% potere magico × probabilità di colpo critico) danni magici sul colpo al primo bersaglio colpito.\nColpire un nemico con un attacco riduce il tempo di ricarica di questa abilità di 0.5 secondi. I colpi critici riducono i tempi di ricarica di 1.5 secondi.",
+            "details": "I danni sul colpo sono aumentati dalla probabilità di colpo critico e dai danni critici di Zeri, con un 100% dell'efficacia.\nI danni da perforazione possono mettere a segno colpi critici, ma non applicano effetti sul colpo.",
+            "markup": "Zeri scatta per una breve distanza e scavalca ogni ostacolo che tocca, aumentando notevolmente la gittata dello scatto. Per i prossimi <number of=\"BuffDuration\">5</number> secondi i colpi di <spellName>Fuoco a raffica</spellName> perforano i nemici, infliggendo <number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number> danni ai nemici dopo il primo e altri <magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+20% potere magico) (+22/24/26/28/30 × probabilità di colpo critico) (+20% potere magico × probabilità di colpo critico)</number> danni magici</magicDamage> sul colpo al primo bersaglio colpito. <br><br>Colpire un nemico con un attacco riduce il tempo di ricarica di questa abilità di <number of=\"CDReductionPerHit\">0.5</number> secondi. I colpi critici riducono i tempi di ricarica di <number of=\"CritCDReductionPerHit\">1.5</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni percentuali",
+                    "text": "80/85/90/95/100%"
+                },
+                {
+                    "name": "Danni base",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "24/22.5/21/19.5/18"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "90/85/80/75/70"
+                }
+            ],
+            "values": {
+                "BonusAPRatio": [
+                    0.2
+                ],
+                "BonusDamageBase": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CDReductionModNonChamp": [
+                    1
+                ],
+                "CDReductionPerHit": [
+                    0.5
+                ],
+                "CritCDReductionPerHit": [
+                    1.5
+                ],
+                "CritScalingMod": [
+                    1
+                ],
+                "IndicatorRevealTime": [
+                    0.75
+                ],
+                "MaxDistance": [
+                    300
+                ],
+                "MaxDistanceOverWalls": [
+                    3000
+                ],
+                "MediumHopAnimCutoff": [
+                    550
+                ],
+                "NumberOfPierceShots": [
+                    3
+                ],
+                "PenDamagePercent": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "RevealRangeOverWalls": [
+                    1500
+                ],
+                "ShortHopAnimCutoff": [
+                    250
+                ]
+            },
+            "formulas": {
+                "BonusDamageTotal": {
+                    "text": "22/24/26/28/30 (+20% potere magico) (+22/24/26/28/30 × probabilità di colpo critico) (+20% potere magico × probabilità di colpo critico)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-20% potere magico × probabilità di colpo critico",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "40% potere magico × probabilità di colpo critico",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22/-24/-26/-28/-30 × probabilità di colpo critico",
+                            "values": [
+                                -22,
+                                -24,
+                                -26,
+                                -28,
+                                -30
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44/48/52/56/60 × probabilità di colpo critico",
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "600 (+100% velocità di movimento)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% velocità di movimento",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{93e3e1a0}": {
+                    "text": "600 (+100% velocità di movimento)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% velocità di movimento",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusAPRatio": [
+                            0.3
+                        ],
+                        "CDReductionPerHit": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamageTotal": {
+                            "text": "22/24/26/28/30 (+30% potere magico) (+22/24/26/28/30 × probabilità di colpo critico) (+30% potere magico × probabilità di colpo critico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% potere magico",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-30% potere magico × probabilità di colpo critico",
+                                    "values": [
+                                        -0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "60% potere magico × probabilità di colpo critico",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22/-24/-26/-28/-30 × probabilità di colpo critico",
+                                    "values": [
+                                        -22,
+                                        -24,
+                                        -26,
+                                        -28,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "44/48/52/56/60 × probabilità di colpo critico",
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri scatta per una breve distanza e scavalca ogni ostacolo che tocca, aumentando notevolmente la gittata dello scatto. Per i prossimi 5 secondi i colpi di Fuoco a raffica perforano i nemici, infliggendo 80/85/90/95/100% danni ai nemici dopo il primo e altri 22/24/26/28/30 (+30% potere magico) (+22/24/26/28/30 × probabilità di colpo critico) (+30% potere magico × probabilità di colpo critico) danni magici sul colpo al primo bersaglio colpito.\nColpire un nemico con un attacco riduce il tempo di ricarica di questa abilità di 1 secondi. I colpi critici riducono i tempi di ricarica di 1.5 secondi.",
+                    "markup": "Zeri scatta per una breve distanza e scavalca ogni ostacolo che tocca, aumentando notevolmente la gittata dello scatto. Per i prossimi <number of=\"BuffDuration\">5</number> secondi i colpi di <spellName>Fuoco a raffica</spellName> perforano i nemici, infliggendo <number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number> danni ai nemici dopo il primo e altri <magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+30% potere magico) (+22/24/26/28/30 × probabilità di colpo critico) (+30% potere magico × probabilità di colpo critico)</number> danni magici</magicDamage> sul colpo al primo bersaglio colpito. <br><br>Colpire un nemico con un attacco riduce il tempo di ricarica di questa abilità di <number of=\"CDReductionPerHit\">1</number> secondi. I colpi critici riducono i tempi di ricarica di <number of=\"CritCDReductionPerHit\">1.5</number> secondi."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "wallDetection",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZeriR",
+            "name": "Schianto elettrico",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerir.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                75,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Zeri scarica un'esplosione di elettricità e si sovraccarica, ottenendo danni aumentati e accumulando velocità di movimento che si ripristina e diventa più forte ogni volta che colpisce un campione nemico. Quando Zeri è in sovraccarico, Fuoco a raffica diventa un rapido colpo triplo che fa rimbalzare fulmini tra i nemici.",
+            "description": "Zeri scarica un'esplosione di elettricità, infliggendo 150/250/350 (+110% potere magico) (+60% attacco fisico bonus) danni magici ai nemici vicini. Se colpisce un campione nemico, Zeri ottiene 30% velocità d'attacco e 15% velocità di movimento per 5 secondi. Colpire un campione nemico con un attacco o un'abilità estende la durata dell'abilità e aggiunge una carica di Sovraccarico per 2.5 secondi. I colpi critici aggiungono 2 cariche aggiuntive. Ogni carica conferisce 1.5% velocità di movimento.\nDurante questo periodo, Fuoco a raffica diventa un colpo triplo più rapido che concatena 40% attacco fisico danni fisici ai nemici vicini.",
+            "details": "La velocità d'attacco aumenta anche la velocità d'attacco massima di Zeri. I fulmini a catena possono mettere a segno colpi critici, ma non applicano effetti sul colpo. Gli attacchi non caricati non si accumulano né ripristinano questa abilità.\nL'estensione della durata dell'abilità non può superare la durata originale di 5 secondi.",
+            "markup": "Zeri scarica un'esplosione di elettricità, infliggendo <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% potere magico) (+60% attacco fisico bonus)</number> danni magici</magicDamage> ai nemici vicini. Se colpisce un campione nemico, Zeri ottiene <attackSpeed><number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number> velocità d'attacco</attackSpeed> e <speed><number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">15%</number> velocità di movimento</speed> per <number of=\"RDuration\">5</number> secondi. Colpire un campione nemico con un attacco o un'abilità estende la durata dell'abilità e aggiunge una carica di Sovraccarico per <number of=\"MaxHyperchargeDuration\">2.5</number> secondi. I colpi critici aggiungono 2 cariche aggiuntive. Ogni carica conferisce <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">1.5%</number> velocità di movimento</speed>.<br><br>Durante questo periodo, <spellName>Fuoco a raffica</spellName> diventa un colpo triplo più rapido che concatena <physicalDamage><number of=\"ChainPhysicalDamage\">40% attacco fisico</number> danni fisici</physicalDamage> ai nemici vicini.<br><br>",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "1.5%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "80/75/70"
+                }
+            ],
+            "values": {
+                "ActiveDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BaseASPercent": [
+                    0.3
+                ],
+                "BaseBonusMS": [
+                    0.15
+                ],
+                "BonusMagicDamage": [
+                    5,
+                    10,
+                    15
+                ],
+                "ChainADRatio": [
+                    0.4
+                ],
+                "DurationIncreasePerHit": [
+                    2.5
+                ],
+                "MSPercent": [
+                    0.015
+                ],
+                "MaxChainTargets": [
+                    5
+                ],
+                "MaxHyperchargeDuration": [
+                    2.5
+                ],
+                "MaxStacks": [
+                    100000
+                ],
+                "NovaRange": [
+                    825
+                ],
+                "RDuration": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ],
+                "StacksPerHit": [
+                    0
+                ]
+            },
+            "formulas": {
+                "ChainPhysicalDamage": {
+                    "text": "40% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% attacco fisico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalActiveDamage": {
+                    "text": "150/250/350 (+110% potere magico) (+60% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% potere magico",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% attacco fisico bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "5/10/15 (+15% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% potere magico",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseBonusMS": [
+                            0.2
+                        ],
+                        "MSPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "Zeri scarica un'esplosione di elettricità, infliggendo 150/250/350 (+110% potere magico) (+60% attacco fisico bonus) danni magici ai nemici vicini. Se colpisce un campione nemico, Zeri ottiene 30% velocità d'attacco e 20% velocità di movimento per 5 secondi. Colpire un campione nemico con un attacco o un'abilità estende la durata dell'abilità e aggiunge una carica di Sovraccarico per 2.5 secondi. I colpi critici aggiungono 2 cariche aggiuntive. Ogni carica conferisce 2% velocità di movimento.\nDurante questo periodo, Fuoco a raffica diventa un colpo triplo più rapido che concatena 40% attacco fisico danni fisici ai nemici vicini.",
+                    "markup": "Zeri scarica un'esplosione di elettricità, infliggendo <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% potere magico) (+60% attacco fisico bonus)</number> danni magici</magicDamage> ai nemici vicini. Se colpisce un campione nemico, Zeri ottiene <attackSpeed><number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number> velocità d'attacco</attackSpeed> e <speed><number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">20%</number> velocità di movimento</speed> per <number of=\"RDuration\">5</number> secondi. Colpire un campione nemico con un attacco o un'abilità estende la durata dell'abilità e aggiunge una carica di Sovraccarico per <number of=\"MaxHyperchargeDuration\">2.5</number> secondi. I colpi critici aggiungono 2 cariche aggiuntive. Ogni carica conferisce <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">2%</number> velocità di movimento</speed>.<br><br>Durante questo periodo, <spellName>Fuoco a raffica</spellName> diventa un colpo triplo più rapido che concatena <physicalDamage><number of=\"ChainPhysicalDamage\">40% attacco fisico</number> danni fisici</physicalDamage> ai nemici vicini.<br><br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3
+    },
+    "tags": [
+        "Mobilità",
+        "Raffica"
+    ],
+    "since": "12.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02488
+        }
+    ],
+    "attack": {
+        "castTime": 0.237462
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

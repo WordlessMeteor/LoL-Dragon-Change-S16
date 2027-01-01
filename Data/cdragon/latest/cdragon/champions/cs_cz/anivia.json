@@ -1,0 +1,759 @@
+{
+    "id": 34,
+    "alias": "Anivia",
+    "name": "Anivia",
+    "title": "Kryofénix",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/34.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19,
+        "armorPerLevel": 4.1,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.68,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 92,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 495,
+        "manaPerLevel": 45,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RebirthMarker",
+            "name": "Znovuzrození",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_p.png",
+            "ranks": 1,
+            "summary": "Poté, co Anivia utrpí smrtelné poškození, vrátí se do vejce a znovu se zrodí s plným zdravím.",
+            "description": "Poté, co Anivia utrpí smrtelné poškození, vrátí se do vejce, získá zpět plné zdraví a hodnoty brnění a odolnosti vůči magii se jí zvýší o -40/-25/-10/5/20 (Úroveň 1/5/8/12/15). Pokud přežije dalších 6 sek., znovu se zrodí.",
+            "markup": "Poté, co Anivia utrpí smrtelné poškození, vrátí se do vejce, získá zpět plné zdraví a hodnoty <scaleArmor>brnění</scaleArmor> a <scaleMR>odolnosti vůči magii</scaleMR> se jí zvýší o <Level><number of=\"BonusResists\">-40/-25/-10/5/20 (Úroveň 1/5/8/12/15)</number></Level>. Pokud přežije dalších 6 sek., znovu se zrodí.",
+            "values": {
+                "Cooldown": [
+                    240
+                ]
+            },
+            "formulas": {
+                "BonusResists": {
+                    "text": "-40/-25/-10/5/20 (Úroveň 1/5/8/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                -40,
+                                -40,
+                                -40,
+                                -40,
+                                -25,
+                                -25,
+                                -25,
+                                -10,
+                                -10,
+                                -10,
+                                -10,
+                                5,
+                                5,
+                                5,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "BonusResistsTooltip": {
+                    "text": "40/25/10/-5/-20 (Úroveň 1/5/8/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                25,
+                                25,
+                                25,
+                                10,
+                                10,
+                                10,
+                                10,
+                                -5,
+                                -5,
+                                -5,
+                                -20,
+                                -20,
+                                -20,
+                                -20
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "Cooldown": [
+                            60
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "FlashFrost",
+            "name": "Blesková námraza",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Anivia sklopí křídla k sobě a vyvolá kouli ledu, která vyletí k jejím nepřátelům, přičemž ochladí a poškodí všechny v cestě. Když koule vybuchne, způsobí středně velké poškození v okolní oblasti a každého zasaženého protivníka omráčí.",
+            "description": "Anivia vystřelí ohromný kus ledu, který nepřátelům způsobí 50/70/90/110/130 (+25% SS) bodů magického poškození a na 3 sek. je ochladí, čímž je zpomalí o 20/30/40%. Na konci dosahu led vybuchne, zasažené nepřátele tak na 1.1/1.2/1.3/1.4/1.5 sek. omráčí a způsobí jim 60/95/130/165/200 (+45% SS) bodů magického poškození.\nDokud led letí, může Anivia tuto schopnost seslat znovu a odpálit ho tím předčasně.",
+            "markup": "Anivia vystřelí ohromný kus ledu, který nepřátelům způsobí <magicDamage><number of=\"TotalPassthroughDamage\">50/70/90/110/130 (+25% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">3</number> sek. je <keywordMajor>ochladí</keywordMajor>, čímž je <status>zpomalí</status> o <number of=\"GlacialStorm:SlowAmount\" unit=\"%\">20/30/40%</number>. Na konci dosahu led vybuchne, zasažené nepřátele tak na <number of=\"StunDuration\">1.1/1.2/1.3/1.4/1.5</number> sek. <status>omráčí</status> a způsobí jim <magicDamage><number of=\"TotalExplosionDamage\">60/95/130/165/200 (+45% SS)</number> bodů magického poškození</magicDamage>.<br><br>Dokud led letí, může Anivia tuto schopnost <recast>seslat znovu</recast> a odpálit ho tím předčasně.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Poškození odpálením",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Trvání omráčení",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ExplosionBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "PassthroughBaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ]
+            },
+            "formulas": {
+                "GlacialStorm:SlowAmount": {
+                    "text": "20/30/40",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "60/95/130/165/200 (+45% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SS",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassthroughDamage": {
+                    "text": "50/70/90/110/130 (+25% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "FlashFrostSpell",
+                    "speed": 950,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Crystallize",
+            "name": "Krystalizovat",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Anivia zhustí vzdušnou vlhkost do neproniknutelné ledové zdi, která zabrání jakémukoliv pohybu. Zeď vydrží pouze krátkou dobu a pak roztaje.",
+            "description": "Anivia vyvolá ledovou zeď, která je široká 400/500/600/700/800 jednotek. Po uplynutí 5 sek. zeď roztaje.",
+            "markup": "Anivia vyvolá ledovou zeď, která je široká <number of=\"WallWidth\">400/500/600/700/800</number> jednotek. Po uplynutí <number of=\"WallDuration\">5</number> sek. zeď roztaje.",
+            "levelUp": [
+                {
+                    "name": "Šířka",
+                    "text": "400/500/600/700/800"
+                }
+            ],
+            "values": {
+                "ChampPushDistance": [
+                    120
+                ],
+                "NonChampPushDistance": [
+                    250
+                ],
+                "WallChunks": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "WallDuration": [
+                    5
+                ],
+                "WallWidth": [
+                    400,
+                    500,
+                    600,
+                    700,
+                    800
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Frostbite",
+            "name": "Omrzliny",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_e.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Mávnutím křídel Anivia na cíl vyšle mrazivý poryv větru, čímž mu způsobí poškození. Pokud byl tento cíl nedávno zasažen Bleskovou námrazou nebo utrpěl poškození plně zformovanou Ledovou bouří, poškození z Omrzlin se zdvojnásobí.",
+            "description": "Anivia vyšle na nepřítele mrazivý vichr, který mu způsobí 55/80/105/130/155 (+55% SS) bodů magického poškození. Pokud je protivník ochlazený, způsobí mu Anivia 110/160/210/260/310 (+110% SS) bodů magického poškození.",
+            "markup": "Anivia vyšle na nepřítele mrazivý vichr, který mu způsobí <magicDamage><number of=\"TotalDamage\">55/80/105/130/155 (+55% SS)</number> bodů magického poškození</magicDamage>. Pokud je protivník <keywordMajor>ochlazený</keywordMajor>, způsobí mu Anivia <magicDamage><number of=\"EmpoweredDamage\">110/160/210/260/310 (+110% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "55/80/105/130/155"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "110/160/210/260/310 (+110% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% SS",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+55% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% SS",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Frostbite",
+                    "speed": 1600,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GlacialStorm",
+            "name": "Ledová bouře",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_r.png",
+            "ranks": 3,
+            "cooldown": [
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 + 35/45/55 many za sekundu",
+            "range": [
+                750
+            ],
+            "summary": "Anivia vyvolá příval krup a ledu, jenž poškodí nepřátele a zpomalí jejich postup.",
+            "description": "Přepnutí: Anivia přivolá příval krup a ledu, který zpomalí nepřátele o 20/30/40% a způsobuje jim 30/45/60 (+12.5% SS) bodů magického poškození za sekundu. Oblast zasažená bouří se po dobu 1.5 sek. zvětšuje.\nPlně zformovaná bouře zasažené nepřátele zmrazuje, zpomaluje je o 30/45/60% a způsobuje jim 90/135/180 (+37.5% SS) bodů magického poškození za sekundu.",
+            "details": "Bouře se rozplyne, pokud se od ní Anivia příliš vzdálí.",
+            "markup": "<toggle>Přepnutí:</toggle> Anivia přivolá příval krup a ledu, který <status>zpomalí</status> nepřátele o <number of=\"SlowAmount\" unit=\"%\">20/30/40%</number> a způsobuje jim <magicDamage><number of=\"TotalDamagePerSecond\">30/45/60 (+12.5% SS)</number> bodů magického poškození za sekundu</magicDamage>. Oblast zasažená bouří se po dobu <number of=\"GrowthTime\">1.5</number> sek. zvětšuje.<br><br>Plně zformovaná bouře zasažené nepřátele <keywordMajor>zmrazuje</keywordMajor>, <status>zpomaluje</status> je o <number of=\"SlowPercentEmpoweredTT\" unit=\"%\">30/45/60%</number> a způsobuje jim <magicDamage><number of=\"EmpoweredDamagePerSecondTooltipOnly\">90/135/180 (+37.5% SS)</number> bodů magického poškození za sekundu</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození za sekundu",
+                    "text": "30/45/60"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Míra zpomalení při zmrazení",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "Mana pro seslání za sekundu",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "4/3/2"
+                }
+            ],
+            "values": {
+                "AdditionalSlowPercentAtMax": [
+                    0.5
+                ],
+                "BonusMultiplier": [
+                    300
+                ],
+                "ChillDuration": [
+                    1
+                ],
+                "DamagePerSecond": [
+                    30,
+                    45,
+                    60
+                ],
+                "GrowthTime": [
+                    1.5
+                ],
+                "LeashBreak": [
+                    1000
+                ],
+                "LeashWarning": [
+                    1000
+                ],
+                "ManaCostPerSecond": [
+                    35,
+                    45,
+                    55
+                ],
+                "MinCooldown": [
+                    1
+                ],
+                "SlowAmount": [
+                    20,
+                    30,
+                    40
+                ],
+                "SlowDurationAtMaxMultiplier": [
+                    1.5
+                ],
+                "SlowPercentEmpoweredTT": [
+                    30,
+                    45,
+                    60
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamagePerSecondTooltipOnly": {
+                    "text": "90/135/180 (+37.5% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "37.5% SS",
+                            "values": [
+                                0.375
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedSlow": {
+                    "text": "30/45/60",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePerSecond": {
+                    "text": "30/45/60 (+12.5% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12.5% SS",
+                            "values": [
+                                0.125
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Plošné poškození",
+        "Omezující efekty"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00987
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AniviaBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "AniviaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "AniviaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1500,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

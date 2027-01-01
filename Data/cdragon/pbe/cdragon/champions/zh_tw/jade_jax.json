@@ -1,0 +1,636 @@
+{
+    "id": 60024,
+    "alias": "Jade_Jax",
+    "name": "賈克斯",
+    "title": "武器達人",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60024.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.5,
+        "armorPerLevel": 3.2,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 83,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 265,
+        "manaPerLevel": 35,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 350,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JaxPassive",
+            "name": "裝備精通",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_masterofarms.png",
+            "ranks": 1,
+            "summary": "賈克斯會根據道具提供的額外物攻和魔攻增加額外生命。",
+            "description": "道具每提供1額外物攻，賈克斯增加3最大生命；道具每提供1額外魔攻，賈克斯增加2最大生命。\n目前加成：@f1.0@最大生命。",
+            "markup": "道具每提供1額外物攻，賈克斯增加<healing><number of=\"HealthPerAD\">3</number>最大生命</healing>；道具每提供1額外魔攻，賈克斯增加<healing><number of=\"HealthPerAP\">2</number>最大生命</healing>。<br><br>目前加成：<healing>@f1.0@最大生命</healing>。",
+            "values": {
+                "HealthPerAD": [
+                    3
+                ],
+                "HealthPerAP": [
+                    2
+                ]
+            },
+            "live": [
+                "f1.0"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JaxQ",
+            "name": "跳斬",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_relentlessassault.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                14,
+                11,
+                8,
+                5
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 魔力",
+            "range": [
+                700
+            ],
+            "summary": "賈克斯跳起並揮斬。",
+            "description": "賈克斯跳向目標，若目標為敵軍，造成50/75/100/125/150 (+80% 魔法攻擊) (+100% 額外物理攻擊)魔法傷害。",
+            "markup": "賈克斯跳向目標，若目標為敵軍，造成<magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+80% 魔法攻擊) (+100% 額外物理攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "17/14/11/8/5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+80% 魔法攻擊) (+100% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JaxW",
+            "name": "蓄力一擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_empower.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 魔力",
+            "range": [
+                300
+            ],
+            "summary": "賈克斯下一次普攻或跳斬會造成額外傷害，並對鄰近敵軍造成傷害。",
+            "description": "賈克斯將武器蓄滿能量，下一次普攻或「跳斬」對目標和鄰近敵軍額外造成40/60/80/100/120 (+20% 魔法攻擊) (+20% 額外物理攻擊)魔法傷害。",
+            "markup": "賈克斯將武器蓄滿能量，下一次普攻或「跳斬」對目標和鄰近敵軍額外造成<magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+20% 魔法攻擊) (+20% 額外物理攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.2
+                ],
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "40/60/80/100/120 (+20% 魔法攻擊) (+20% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔法攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 額外物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+20% 魔法攻擊) (+20% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔法攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 額外物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JaxE",
+            "name": "反擊風暴",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_disarm.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                300
+            ],
+            "summary": "賈克斯進入防禦狀態，期間可閃避所有普攻，並減免所受的範圍技能傷害。接著，暈眩周遭敵軍並造成傷害。",
+            "description": "賈克斯進入防禦狀態，最長持續2秒，期間可閃避所有普攻，且受到的範圍技能傷害減免25%。技能結束時會自動重新施放。\n重施技能：賈克斯造成50/75/100/125/150 (+50% 額外物理攻擊)物理傷害並暈眩鄰近敵軍，持續1秒。\n賈克斯每閃過一次攻擊，反擊風暴造成的傷害便增加20%，最多造成100/150/200/250/300 (+100% 額外物理攻擊)傷害。",
+            "markup": "賈克斯進入防禦狀態，最長持續<number of=\"DodgeDuration\">2</number>秒，期間可閃避所有普攻，且受到的範圍技能傷害減免<number of=\"AoEDamageReduction\" unit=\"%\">25%</number>。技能結束時會自動<recast>重新施放</recast>。<br><br><recast>重施技能</recast>：賈克斯造成<physicalDamage><number of=\"TotalDamage\">50/75/100/125/150 (+50% 額外物理攻擊)</number>物理傷害</physicalDamage>並<status>暈眩</status>鄰近敵軍，持續<number of=\"StunDuration\">1</number>秒。<br><br>賈克斯每閃過一次攻擊，反擊風暴造成的傷害便增加<number of=\"PercentIncreasedPerDodge\" times=\"100\" unit=\"%\">20%</number>，最多造成<physicalDamage><number of=\"MaxDamage\">100/150/200/250/300 (+100% 額外物理攻擊)</number></physicalDamage>傷害。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AoEDamageReduction": [
+                    25
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "DamageRadius": [
+                    375
+                ],
+                "DodgeDuration": [
+                    2
+                ],
+                "MaxDodgesForDamageIncrease": [
+                    5
+                ],
+                "PercentIncreasedPerDodge": [
+                    0.2
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "100/150/200/250/300 (+100% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+50% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 額外物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JaxR",
+            "name": "無情突擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_coupdegrace.png",
+            "ranks": 3,
+            "costText": "被動",
+            "summary": "賈克斯攻擊時會提升攻速。每三下連續普攻會造成額外傷害。",
+            "description": "被動：賈克斯每次攻擊會增加6/10/14%攻速，最多累加10層。每三下連續攻擊會額外造成140/170/200 (+70% 魔法攻擊)魔法傷害。",
+            "markup": "<spellPassive>被動</spellPassive>：賈克斯每次攻擊會增加<attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">6/10/14%</number>攻速</attackSpeed>，最多累加<number of=\"MaxStacks\">10</number>層。每三下連續攻擊會額外造成<magicDamage><number of=\"OnHitDamage\">140/170/200 (+70% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "攻擊速度",
+                    "text": "6/10/14%"
+                },
+                {
+                    "name": "被動傷害",
+                    "text": "140/170/200"
+                }
+            ],
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.06,
+                    0.1,
+                    0.14
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveAPRatio": [
+                    0.7
+                ],
+                "PassiveBaseDamage": [
+                    140,
+                    170,
+                    200
+                ],
+                "PassiveFallOffTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "140/170/200 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "決鬥者",
+        "普攻"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JaxBasicAttack",
+            "probability": 1,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JaxCritAttack",
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower2",
+            "spellSpeed": 400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

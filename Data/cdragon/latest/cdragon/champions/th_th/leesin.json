@@ -1,0 +1,903 @@
+{
+    "id": 64,
+    "alias": "LeeSin",
+    "name": "Lee Sin",
+    "title": "นักบวชตาบอด",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/64.png",
+    "resource": "Energy",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 108,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeeSinPassive",
+            "name": "Flurry",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinp.png",
+            "ranks": 1,
+            "summary": "หลังจากที่ Lee Sin ใช้สกิล การโจมตีปกติครั้งถัดไป 2 ครั้ง จะได้รับความเร็วโจมตีเพิ่มขึ้นและช่วยฟื้นฟู Energy กลับคืนมา",
+            "description": "สกิลของ Lee Sin จะเพิ่มความเร็วโจมตี 40% สำหรับการโจมตี 2 ครั้ง การโจมตีครั้งแรกจะฟื้นฟูEnergy 20/30/40 (เลเวล 1/7/13) หน่วย และครั้งที่สองจะฟื้นฟูEnergy 10/15/20 (เลเวล 1/7/13) หน่วย",
+            "markup": "สกิลของ Lee Sin จะเพิ่ม<attackSpeed>ความเร็วโจมตี <number of=\"PassiveAS\" unit=\"%\">40%</number></attackSpeed> สำหรับการโจมตี 2 ครั้ง การโจมตีครั้งแรกจะฟื้นฟู<keywordMajor>Energy <number of=\"TTFirstHitEnergy\">20/30/40 (เลเวล 1/7/13)</number> หน่วย</keywordMajor> และครั้งที่สองจะฟื้นฟู<keywordMajor>Energy <number of=\"EnergyReturn\">10/15/20 (เลเวล 1/7/13)</number> หน่วย</keywordMajor>",
+            "values": {
+                "FirstHitEnergyMult": [
+                    2
+                ],
+                "PassiveAS": [
+                    40
+                ]
+            },
+            "formulas": {
+                "EnergyReturn": {
+                    "text": "10/15/20 (เลเวล 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TTFirstHitEnergy": {
+                    "text": "20/30/40 (เลเวล 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "PassiveAS": [
+                            50
+                        ]
+                    },
+                    "description": "สกิลของ Lee Sin จะเพิ่มความเร็วโจมตี 50% สำหรับการโจมตี 2 ครั้ง การโจมตีครั้งแรกจะฟื้นฟูEnergy 20/30/40 (เลเวล 1/7/13) หน่วย และครั้งที่สองจะฟื้นฟูEnergy 10/15/20 (เลเวล 1/7/13) หน่วย",
+                    "markup": "สกิลของ Lee Sin จะเพิ่ม<attackSpeed>ความเร็วโจมตี <number of=\"PassiveAS\" unit=\"%\">50%</number></attackSpeed> สำหรับการโจมตี 2 ครั้ง การโจมตีครั้งแรกจะฟื้นฟู<keywordMajor>Energy <number of=\"TTFirstHitEnergy\">20/30/40 (เลเวล 1/7/13)</number> หน่วย</keywordMajor> และครั้งที่สองจะฟื้นฟู<keywordMajor>Energy <number of=\"EnergyReturn\">10/15/20 (เลเวล 1/7/13)</number> หน่วย</keywordMajor>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeeSinQOne",
+            "name": "Sonic Wave / Resonating Strike",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinq1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energy",
+            "range": [
+                1100
+            ],
+            "summary": "Sonic Wave: Lee Sin ยิงคลื่นเสียงออกไปเพื่อค้นหาตำแหน่งของศัตรู สร้างความเสียหายกายภาพให้กับศัตรูตัวแรกที่โดน ถ้าหากใช้ Sonic Wave โดน Lee Sin จะสามารถใช้ Resonating Strike ได้เป็นเวลา 3 วินาที\nResonating Strike: Lee Sin พุ่งไปหาศัตรูที่โดน Sonic Wave สร้างความเสียหายกายภาพตามพลังชีวิตที่หายไปของเป้าหมาย",
+            "description": "Lee Sin ปล่อยคลื่นเสียงออกไป สร้างความเสียหายกายภาพ 60/90/120/150/180 (+90% โบนัสพลังโจมตี) หน่วยแก่ศัตรูตัวแรกที่โดน และมอบ True Sight บนตัวเป้าหมาย และ Lee Sin สามารถกดใช้ซ้ำสกิลนี้ได้ภายในระยะเวลา 3 วินาที\nกดใช้ซ้ำ: Lee Sin พุ่งไปหาศัตรูที่โดนคลื่นเสียง สร้างความเสียหายกายภาพ 60/90/120/150/180 (+90% โบนัสพลังโจมตี) ถึง 120/180/240/300/360 (+180% โบนัสพลังโจมตี) หน่วย ซึ่งจะสเกลตามพลังชีวิตที่หายไปของเป้าหมาย",
+            "markup": "Lee Sin ปล่อยคลื่นเสียงออกไป สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"InitialDamage\">60/90/120/150/180 (+90% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>แก่ศัตรูตัวแรกที่โดน และมอบ <keywordStealth>True Sight</keywordStealth> บนตัวเป้าหมาย และ Lee Sin สามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้ได้ภายในระยะเวลา <number of=\"ReactivateTime\">3</number> วินาที<br><br><recast>กดใช้ซ้ำ:</recast> Lee Sin พุ่งไปหาศัตรูที่โดนคลื่นเสียง สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"RecastDamage\">60/90/120/150/180 (+90% โบนัสพลังโจมตี)</number> ถึง <number of=\"EmpoweredDamage\">120/180/240/300/360 (+180% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> ซึ่งจะสเกลตามพลังชีวิตที่หายไปของเป้าหมาย",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายของ Sonic Wave",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "ความเสียหายพื้นฐานขั้นต่ำของ Resonating Strike",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "ความเสียหายพื้นฐานสูงสุดของ Resonating Strike",
+                    "text": "120/180/240/300/360"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "CherryBonusHaste": [
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "Q1ADRatio": [
+                    0.9
+                ],
+                "Q1BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2ADRatio": [
+                    0.9
+                ],
+                "Q2BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2MaxMissingHealthMod": [
+                    1
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "120/180/240/300/360 (+180% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% โบนัสพลังโจมตี",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+90% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% โบนัสพลังโจมตี",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "60/90/120/150/180 (+90% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% โบนัสพลังโจมตี",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "Q2BaseDamage": [
+                            80,
+                            120,
+                            160,
+                            200,
+                            240
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "160/240/320/400/480 (+180% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        160,
+                                        240,
+                                        320,
+                                        400,
+                                        480
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "180% โบนัสพลังโจมตี",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecastDamage": {
+                            "text": "80/120/160/200/240 (+90% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin ปล่อยคลื่นเสียงออกไป สร้างความเสียหายกายภาพ 60/90/120/150/180 (+90% โบนัสพลังโจมตี) หน่วยแก่ศัตรูตัวแรกที่โดน และมอบ True Sight บนตัวเป้าหมาย และ Lee Sin สามารถกดใช้ซ้ำสกิลนี้ได้ภายในระยะเวลา 3 วินาที\nกดใช้ซ้ำ: Lee Sin พุ่งไปหาศัตรูที่โดนคลื่นเสียง สร้างความเสียหายกายภาพ 80/120/160/200/240 (+90% โบนัสพลังโจมตี) ถึง 160/240/320/400/480 (+180% โบนัสพลังโจมตี) หน่วย ซึ่งจะสเกลตามพลังชีวิตที่หายไปของเป้าหมาย",
+                    "markup": "Lee Sin ปล่อยคลื่นเสียงออกไป สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"InitialDamage\">60/90/120/150/180 (+90% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>แก่ศัตรูตัวแรกที่โดน และมอบ <keywordStealth>True Sight</keywordStealth> บนตัวเป้าหมาย และ Lee Sin สามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้ได้ภายในระยะเวลา <number of=\"ReactivateTime\">3</number> วินาที<br><br><recast>กดใช้ซ้ำ:</recast> Lee Sin พุ่งไปหาศัตรูที่โดนคลื่นเสียง สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"RecastDamage\">80/120/160/200/240 (+90% โบนัสพลังโจมตี)</number> ถึง <number of=\"EmpoweredDamage\">160/240/320/400/480 (+180% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> ซึ่งจะสเกลตามพลังชีวิตที่หายไปของเป้าหมาย"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeeSinWOne",
+            "name": "Safeguard / Iron Will",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinw1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energy",
+            "range": [
+                700
+            ],
+            "summary": "Safeguard: Lee Sin พุ่งตัวไปหาเป้าหมายร่วมทีม สร้างโล่ป้องกันความเสียหายให้กับตนเอง หากเป้าหมายเป็นแชมเปี้ยน พวกเขาจะได้รับโล่ป้องกันด้วย หลังจากที่ใช้ Safeguard ไปแล้ว Lee Sin จะสามารถใช้ Iron Will\nIron Will: Lee Sin ฝึกฝนมาอย่างหนักหน่วง ทำให้เขาประสบความสำเร็จในการต่อสู้ Lee Sin ได้รับดูดเลือดต่อความเสียหายที่ทำได้",
+            "description": "Lee Sin พุ่งตัวไปหาเพื่อนร่วมทีมหรือวอร์ด หากเป้าหมายเป็นแชมเปี้ยน Lee Sin จะมอบโล่ป้องกันให้กับตัวเองและเพื่อนร่วมทีม 60/105/150/195/240 (+80% พลังเวท) หน่วยเป็นเวลา 2 วินาที Lee Sin สามารถกดใช้ซ้ำสกิลนี้ได้ภายในระยะเวลา 3 วินาที\nกดใช้ซ้ำ: Lee Sin ได้รับดูดเลือดต่อความเสียหายที่ทำได้ 10/14/18/22/26% เป็นเวลา 4 วินาที",
+            "markup": "Lee Sin พุ่งตัวไปหาเพื่อนร่วมทีมหรือวอร์ด หากเป้าหมายเป็นแชมเปี้ยน Lee Sin จะมอบโล่ป้องกันให้กับตัวเองและเพื่อนร่วมทีม <shield><number of=\"ShieldAmount\">60/105/150/195/240 (+80% พลังเวท)</number> หน่วย</shield>เป็นเวลา <number of=\"ShieldDuration\">2</number> วินาที Lee Sin สามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้ได้ภายในระยะเวลา <number of=\"W1ReactivateTime\">3</number> วินาที<br><br><recast>กดใช้ซ้ำ:</recast> Lee Sin ได้รับดูดเลือดต่อความเสียหายที่ทำได้ <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> เป็นเวลา <number of=\"LifestealAndSpellVampTime\">4</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "พลังของ Safeguard Shield",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Iron Will ดูดเลือดต่อความเสียหายที่ทำได้เป็นเปอร์เซ็นต์",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "LifestealAndSpellVampTime": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldValue": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "W1CooldownRecovered": [
+                    0.5
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "60/105/150/195/240 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "LifestealAndSpellVamp": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ],
+                        "ShieldValue": [
+                            70,
+                            140,
+                            210,
+                            280,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "70/140/210/280/350 (+80% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210,
+                                        280,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% พลังเวท",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin พุ่งตัวไปหาเพื่อนร่วมทีมหรือวอร์ด หากเป้าหมายเป็นแชมเปี้ยน Lee Sin จะมอบโล่ป้องกันให้กับตัวเองและเพื่อนร่วมทีม 70/140/210/280/350 (+80% พลังเวท) หน่วยเป็นเวลา 2 วินาที Lee Sin สามารถกดใช้ซ้ำสกิลนี้ได้ภายในระยะเวลา 3 วินาที\nกดใช้ซ้ำ: Lee Sin ได้รับดูดเลือดต่อความเสียหายที่ทำได้ 15/20/25/30/35% เป็นเวลา 4 วินาที",
+                    "markup": "Lee Sin พุ่งตัวไปหาเพื่อนร่วมทีมหรือวอร์ด หากเป้าหมายเป็นแชมเปี้ยน Lee Sin จะมอบโล่ป้องกันให้กับตัวเองและเพื่อนร่วมทีม <shield><number of=\"ShieldAmount\">70/140/210/280/350 (+80% พลังเวท)</number> หน่วย</shield>เป็นเวลา <number of=\"ShieldDuration\">2</number> วินาที Lee Sin สามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้ได้ภายในระยะเวลา <number of=\"W1ReactivateTime\">3</number> วินาที<br><br><recast>กดใช้ซ้ำ:</recast> Lee Sin ได้รับดูดเลือดต่อความเสียหายที่ทำได้ <number of=\"LifestealAndSpellVamp\" unit=\"%\">15/20/25/30/35%</number> เป็นเวลา <number of=\"LifestealAndSpellVampTime\">4</number> วินาที"
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldValue": [
+                            140,
+                            200,
+                            260,
+                            320,
+                            380
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "140/200/260/320/380 (+80% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        200,
+                                        260,
+                                        320,
+                                        380
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% พลังเวท",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin พุ่งตัวไปหาเพื่อนร่วมทีมหรือวอร์ด หากเป้าหมายเป็นแชมเปี้ยน Lee Sin จะมอบโล่ป้องกันให้กับตัวเองและเพื่อนร่วมทีม 140/200/260/320/380 (+80% พลังเวท) หน่วยเป็นเวลา 2 วินาที Lee Sin สามารถกดใช้ซ้ำสกิลนี้ได้ภายในระยะเวลา 3 วินาที\nกดใช้ซ้ำ: Lee Sin ได้รับดูดเลือดต่อความเสียหายที่ทำได้ 10/14/18/22/26% เป็นเวลา 4 วินาที",
+                    "markup": "Lee Sin พุ่งตัวไปหาเพื่อนร่วมทีมหรือวอร์ด หากเป้าหมายเป็นแชมเปี้ยน Lee Sin จะมอบโล่ป้องกันให้กับตัวเองและเพื่อนร่วมทีม <shield><number of=\"ShieldAmount\">140/200/260/320/380 (+80% พลังเวท)</number> หน่วย</shield>เป็นเวลา <number of=\"ShieldDuration\">2</number> วินาที Lee Sin สามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้ได้ภายในระยะเวลา <number of=\"W1ReactivateTime\">3</number> วินาที<br><br><recast>กดใช้ซ้ำ:</recast> Lee Sin ได้รับดูดเลือดต่อความเสียหายที่ทำได้ <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> เป็นเวลา <number of=\"LifestealAndSpellVampTime\">4</number> วินาที"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeeSinEOne",
+            "name": "Tempest / Cripple",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesine1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energy",
+            "range": [
+                450
+            ],
+            "summary": "Tempest: Lee Sin ทุบพื้นและส่งคลื่นกระแทกที่จะสร้างความเสียหายเวท พร้อมเปิดเผยตัวศัตรูที่โดน หาก Tempest โดนศัตรู Lee Sin จะสามารถใช้งาน Cripple ต่อได้\nCripple: Lee Sin ตัดกำลังศัตรูใกล้เคียงที่โดนความเสียหายของ Tempest ทำให้ความเร็วเคลื่อนที่ลดลง ความเร็วเคลื่อนที่จะค่อย ๆ กลับเป็นปกติในช่วงระยะเวลาหนึ่ง",
+            "description": "Lee Sin ทุบพื้นและส่งคลื่นกระแทกที่จะสร้างความเสียหายเวท 35/60/85/110/135 (+90% พลังโจมตี) หน่วย พร้อมเปิดเผยตัวศัตรูที่โดนเป็นเวลา 4 วินาที หากสกิลนี้โจมตีโดนศัตรู Lee Sin จะสามารถกดใช้ซ้ำสกิลนี้ได้ภายในระยะเวลา 3 วินาที\nกดใช้ซ้ำ: Lee Sin จะส่งผลสโลว์ 35/45/55/65/75% แก่ศัตรูใกล้เคียงที่โดนคลื่นกระแทก ความเร็วเคลื่อนที่จะค่อย ๆ กลับเป็นปกติในช่วงระยะเวลา 4 วินาที",
+            "markup": "Lee Sin ทุบพื้นและส่งคลื่นกระแทกที่จะสร้าง<magicDamage>ความเสียหายเวท <number of=\"InitialDamage\">35/60/85/110/135 (+90% พลังโจมตี)</number> หน่วย</magicDamage> พร้อมเปิดเผยตัวศัตรูที่โดนเป็นเวลา <number of=\"SlowDuration\">4</number> วินาที หากสกิลนี้โจมตีโดนศัตรู Lee Sin จะสามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้ได้ภายในระยะเวลา <number of=\"ReactivateTime\">3</number> วินาที<br><br><recast>กดใช้ซ้ำ:</recast> Lee Sin จะส่งผล<status>สโลว์</status> <number of=\"SlowAmount\" unit=\"%\">35/45/55/65/75%</number> แก่ศัตรูใกล้เคียงที่โดนคลื่นกระแทก ความเร็วเคลื่อนที่จะค่อย ๆ กลับเป็นปกติในช่วงระยะเวลา <number of=\"SlowDuration\">4</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายของ Tempest",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "ผลสโลว์ของ Cripple",
+                    "text": "35/45/55/65/75%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/60/85/110/135 (+90% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% พลังโจมตี",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "E1Damage": [
+                            55,
+                            90,
+                            125,
+                            160,
+                            195
+                        ],
+                        "SlowAmount": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "55/90/125/160/195 (+90% พลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        90,
+                                        125,
+                                        160,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "90% พลังโจมตี",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin ทุบพื้นและส่งคลื่นกระแทกที่จะสร้างความเสียหายเวท 55/90/125/160/195 (+90% พลังโจมตี) หน่วย พร้อมเปิดเผยตัวศัตรูที่โดนเป็นเวลา 4 วินาที หากสกิลนี้โจมตีโดนศัตรู Lee Sin จะสามารถกดใช้ซ้ำสกิลนี้ได้ภายในระยะเวลา 3 วินาที\nกดใช้ซ้ำ: Lee Sin จะส่งผลสโลว์ 40/50/60/70/80% แก่ศัตรูใกล้เคียงที่โดนคลื่นกระแทก ความเร็วเคลื่อนที่จะค่อย ๆ กลับเป็นปกติในช่วงระยะเวลา 4 วินาที",
+                    "markup": "Lee Sin ทุบพื้นและส่งคลื่นกระแทกที่จะสร้าง<magicDamage>ความเสียหายเวท <number of=\"InitialDamage\">55/90/125/160/195 (+90% พลังโจมตี)</number> หน่วย</magicDamage> พร้อมเปิดเผยตัวศัตรูที่โดนเป็นเวลา <number of=\"SlowDuration\">4</number> วินาที หากสกิลนี้โจมตีโดนศัตรู Lee Sin จะสามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้ได้ภายในระยะเวลา <number of=\"ReactivateTime\">3</number> วินาที<br><br><recast>กดใช้ซ้ำ:</recast> Lee Sin จะส่งผล<status>สโลว์</status> <number of=\"SlowAmount\" unit=\"%\">40/50/60/70/80%</number> แก่ศัตรูใกล้เคียงที่โดนคลื่นกระแทก ความเร็วเคลื่อนที่จะค่อย ๆ กลับเป็นปกติในช่วงระยะเวลา <number of=\"SlowDuration\">4</number> วินาที"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeeSinR",
+            "name": "Dragon's Rage",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                85,
+                60
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                375
+            ],
+            "summary": "Lee Sin หมุนตัวเตะอย่างแรง ส่งศัตรูกระเด็นถอยหลังไป สร้างความเสียหายกายภาพ และถ้าไปกระแทกโดนศัตรูจะถูกทำให้ลอยขึ้นในช่วงเวลาสั้น ๆ เขาได้รับการสั่งสอนเทคนิคอันยอดเยี่ยมนี้มาจากท่าน Jesse Perring แต่ถึงกระนั้น Lee Sin ก็จะไม่เตะผู้เล่นออกจากแผนที่",
+            "description": "Lee Sin หมุนตัวเตะแชมเปี้ยนศัตรู กระแทกศัตรูออกไปและสร้างความเสียหายกายภาพ 150/350/550 (+200% โบนัสพลังโจมตี) หน่วย\nศัตรูที่โดนเป้าหมายกระเด็นมาโดนจะถูกกระแทกให้ลอยขึ้นบนอากาศ และรับความเสียหายกายภาพ 150/350/550 (+200% โบนัสพลังโจมตี) หน่วย บวกด้วย 12/15/18% จากโบนัสพลังชีวิตแชมเปี้ยนที่ถูกเตะ",
+            "details": "เป้าหมายถูกตรึงไว้ในช่วงระหว่างร่าย",
+            "markup": "Lee Sin หมุนตัวเตะแชมเปี้ยนศัตรู <status>กระแทก</status>ศัตรูออกไปและสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"Damage\">150/350/550 (+200% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage><br><br>ศัตรูที่โดนเป้าหมายกระเด็นมาโดนจะถูก<status>กระแทกให้ลอยขึ้นบนอากาศ</status> และรับ<physicalDamage>ความเสียหายกายภาพ <number of=\"Damage\">150/350/550 (+200% โบนัสพลังโจมตี)</number> หน่วย บวกด้วย <number of=\"PercentHPCarryThrough\" unit=\"%\">12/15/18%</number> จากโบนัสพลังชีวิตแชมเปี้ยนที่ถูกเตะ</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "150/350/550"
+                },
+                {
+                    "name": "ความเสียหายจากโบนัสพลังชีวิต",
+                    "text": "12/15/18%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "110/85/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    350,
+                    550
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/350/550 (+200% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                350,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% โบนัสพลังโจมตี",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "คล่องตัวสูง",
+        "นักดวล"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.06536
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,700 @@
+{
+    "id": 60044,
+    "alias": "Jade_Taric",
+    "name": "Taric",
+    "title": "A drágakőlovag",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60044.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 23.7,
+        "armorPerLevel": 3.2,
+        "attackDamage": 55.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.02,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 558,
+        "healthPerLevel": 90,
+        "healthRegen": 1.52,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 311,
+        "manaPerLevel": 56,
+        "manaRegen": 0.9,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TaricPassive",
+            "name": "Drágakőművesség",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_gemcraft.png",
+            "ranks": 1,
+            "summary": "Taric imád mágikus drágaköveket foglalni az összes fegyverébe, így az alaptámadásai a maximális manájával arányos bónusz varázssebzést okoznak.",
+            "description": "Taric alaptámadásai 2% maximális mana bónusz varázssebzést okoznak. A hősöknek ehelyett 4% maximális mana varázssebzést okoz.",
+            "markup": "<mainText>Taric alaptámadásai <magicDamage><number of=\"{0f379d64}\">2% maximális mana</number> bónusz varázssebzést</magicDamage> okoznak. A hősöknek ehelyett <magicDamage><number of=\"{321779cc}\">4% maximális mana</number> varázssebzést</magicDamage> okoz.</mainText>",
+            "values": {
+                "ChampionRatioTT": [
+                    0.04
+                ],
+                "RatioTT": [
+                    0.02
+                ]
+            },
+            "formulas": {
+                "{0f379d64}": {
+                    "text": "2% maximális mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% maximális mana",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{321779cc}": {
+                    "text": "4% maximális mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "4% maximális mana",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TaricQ",
+            "name": "Feltöltés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_imbue.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                95,
+                110,
+                125,
+                140
+            ],
+            "costText": "80/95/110/125/140 Mana",
+            "recharge": [
+                15
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Taric a föld energiájának megidézésével gyógyítja saját magát és egy szövetségesét. A gyógyítás erősebb, ha Taric csak saját magát gyógyítja. Ezenkívül Taric alaptámadásai csökkentik a Feltöltés töltési idejét.",
+            "description": "Taric a föld energiájának megidézésével 60/100/140/180/220 (+60% varázserő) életerővel gyógyítja saját magát és egy szövetségesét. Ha saját magát célozza, a gyógyítás erősebb, és 84/140/196/252/308 (+84% varázserő) életerőt tölt vissza.\nTaric alaptámadásai 1 másodperccel csökkentik a Feltöltés töltési idejét (3 másodperccel, ha egy ellenséges hőst támad).",
+            "markup": "Taric a föld energiájának megidézésével <healing><number of=\"HealAmount\">60/100/140/180/220 (+60% varázserő)</number> életerővel</healing> gyógyítja saját magát és egy szövetségesét. Ha saját magát célozza, a gyógyítás erősebb, és <healing><number of=\"{41769c81}\">84/140/196/252/308 (+84% varázserő)</number> életerőt</healing> tölt vissza.<br><br>Taric alaptámadásai <number of=\"BasicAttackCooldownReduction\">1</number> másodperccel csökkentik a <spellName>Feltöltés</spellName> töltési idejét (<number of=\"ChampionBasicAttackCooldownReduction\">3</number> másodperccel, ha egy ellenséges hőst támad).",
+            "levelUp": [
+                {
+                    "name": "Gyógyítás",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseHeal": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BasicAttackCooldownReduction": [
+                    1
+                ],
+                "ChampionBasicAttackCooldownReduction": [
+                    3
+                ],
+                "SelfCastHealMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "60/100/140/180/220 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{41769c81}": {
+                    "text": "84/140/196/252/308 (+84% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                84,
+                                140,
+                                196,
+                                252,
+                                308
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% varázserő",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TaricW",
+            "name": "Kristálypajzs",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_shatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "summary": "Taricot egy megerősített aura védi, amely a sajátja mellett a közeli szövetséges hősök páncélját is megnöveli. Dönthet úgy, hogy szétzúzza az őt körülvevő bűvös sziklákat, így rövid ideig tartó páncélveszteség árán sebzést okozhat a közelben tartózkodó ellenfeleknek, és csökkentheti a páncéljukat.",
+            "description": "Passzív: Taric drágakövei 10/15/20/25/30 ponttal növelik a páncélját. Emellett a közeli szövetséges hősök 10% páncél páncélt kapnak (Taric páncéljának 10%-át).\nAktív: Taric szétzúzza a páncélját, amivel 50/90/130/170/210 (+60% varázserő) (+20% páncél) varázssebzést okoz a közeli ellenfeleknek, és 4 másodpercre 10/15/20/25/30 ponttal csökkenti a páncéljukat. Taric elveszít 10/15/20/25/30 pontnyi páncélt, amíg a Kristálypajzs töltődik.",
+            "markup": "<spellPassive>Passzív: </spellPassive>Taric drágakövei <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number> ponttal növelik a páncélját</scaleArmor>. Emellett a közeli szövetséges hősök <scaleArmor><number of=\"{6d035af7}\">10% páncél</number> páncélt</scaleArmor> kapnak (Taric páncéljának <number of=\"ArmorBonusCoefficient\" times=\"100\" unit=\"%\">10%</number>-át).<br><br><spellActive>Aktív: </spellActive>Taric szétzúzza a páncélját, amivel <magicDamage><number of=\"TotalDamage\">50/90/130/170/210 (+60% varázserő) (+20% páncél)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek, és <number of=\"ArmorShredDuration\">4</number> másodpercre <scaleArmor><number of=\"ArmorShred\" times=\"-1\">10/15/20/25/30</number></scaleArmor> ponttal csökkenti a páncéljukat. Taric elveszít <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number> pontnyi páncélt</scaleArmor>, amíg a <spellName>Kristálypajzs</spellName> töltődik.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Bónusz páncél",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Páncélcsökkentés",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmorBonusCoefficient": [
+                    0.1
+                ],
+                "ArmorRatio": [
+                    0.2
+                ],
+                "ArmorShred": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/90/130/170/210 (+60% varázserő) (+20% páncél)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "20% páncél",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{6d035af7}": {
+                    "text": "10% páncél",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "10% páncél",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TaricE",
+            "name": "Káprázat",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_dazzle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Taric vakító, prizmás fénygömböt idéz meg ékköves pajzsából, amivel elkábítja az ellenfelét, és a kettejük közti távolságtól függő mértékben meg is sebzi a célpontját.",
+            "description": "Taric egy prizmás gömböt lő ki egy célba vett ellenfélre, amely 35/65/95/125/155 (+40% varázserő) és 70/130/190/250/310 (+80% varázserő) közötti varázssebzést okoz, és 1–2 másodpercre elkábítja a célpontot.\nA Káprázat sebzése annál nagyobb, minél közelebb van Taric a célponthoz, a kábítás időtartama pedig annál hosszabb, minél távolabb van tőle.",
+            "markup": "Taric egy prizmás gömböt lő ki egy célba vett ellenfélre, amely <magicDamage><number of=\"TotalDamage\">35/65/95/125/155 (+40% varázserő)</number></magicDamage> és <magicDamage><number of=\"{14982b14}\">70/130/190/250/310 (+80% varázserő)</number> közötti varázssebzést</magicDamage> okoz, és <number of=\"MinStunLength\">1</number>–<number of=\"MaxStunLength\">2</number> másodpercre <status>elkábítja</status> a célpontot.<br><br>A Káprázat sebzése annál nagyobb, minél közelebb van Taric a célponthoz, a kábítás időtartama pedig annál hosszabb, minél távolabb van tőle.",
+            "levelUp": [
+                {
+                    "name": "Minimális sebzés",
+                    "text": "35/65/95/125/155"
+                },
+                {
+                    "name": "Maximális sebzés",
+                    "text": "70/130/190/250/310"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "MaxAPRatio": [
+                    0.8
+                ],
+                "MaxDmageTT": [
+                    70,
+                    130,
+                    190,
+                    250,
+                    310
+                ],
+                "MaxStunLength": [
+                    2
+                ],
+                "MinAPRatio": [
+                    0.4
+                ],
+                "MinDamage": [
+                    35,
+                    65,
+                    95,
+                    125,
+                    155
+                ],
+                "MinStunLength": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/65/95/125/155 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                65,
+                                95,
+                                125,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{14982b14}": {
+                    "text": "70/130/190/250/310 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                130,
+                                190,
+                                250,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TaricE",
+                    "speed": 1050,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TaricR",
+            "name": "Fényesség",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_radiance.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Taric a földbe csapja a kalapácsát, hogy sebzést okozzon a közeli ellenfeleknek. Ezután egy ideig Taric drágakövei energiát sugároznak, ami bónusz sebzést és varázserőt adó energiával tölti fel Taricot és a szövetségeseit.",
+            "description": "Taric a földbe csapja a kalapácsát, hogy 150/250/350 (+70% varázserő) varázssebzést okozzon a közeli ellenfeleknek.\nA következő 10 másodpercben Taric drágakövei energiát sugároznak, ami 20/40/60 sebzést és varázserőt ad neki. A közeli szövetségesei 10/20/30 sebzést és varázserőt kapnak.",
+            "markup": "Taric a földbe csapja a kalapácsát, hogy <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% varázserő)</number> varázssebzést</magicDamage> okozzon a közeli ellenfeleknek.<br><br>A következő <number of=\"RadianceDuration\">10</number> másodpercben Taric drágakövei energiát sugároznak, ami <physicalDamage><number of=\"DamageIncrease\">20/40/60</number> sebzést</physicalDamage> és <magicDamage>varázserőt</magicDamage> ad neki. A közeli szövetségesei <physicalDamage><number of=\"AllyBonus\">10/20/30</number> sebzést</physicalDamage> és <magicDamage>varázserőt</magicDamage> kapnak.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "20/40/60"
+                },
+                {
+                    "name": "Varázserő",
+                    "text": "20/40/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AllyBonus": [
+                    10,
+                    20,
+                    30
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DamageIncrease": [
+                    20,
+                    40,
+                    60
+                ],
+                "RadianceDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Szívós",
+        "Oltalmazó"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TaricBasicAttack",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricBasicAttack2",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricBasicAttack3",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

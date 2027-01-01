@@ -1,0 +1,638 @@
+{
+    "id": 60089,
+    "alias": "Jade_Leona",
+    "name": "蕾欧娜",
+    "title": "曙光女神",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60089.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.1,
+        "armorPerLevel": 3.1,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 517,
+        "healthPerLevel": 87,
+        "healthRegen": 1.9699999,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeonaSunlightPassive",
+            "name": "日光",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasunlight.png",
+            "ranks": 1,
+            "summary": "伤害类技能将对敌人施加日光效果。当友方英雄对这些目标造成伤害时，会消耗该日光减益以造成额外的伤害。",
+            "description": "技能将对敌人施加持续3.5秒的日光效果。当友方英雄对这些目标造成伤害时，会消耗该日光效果以造成额外的20–140 (等级 1–18)魔法伤害。",
+            "markup": "技能将对敌人施加持续<number of=\"MarkDuration\">3.5</number>秒的<spellName>日光</spellName>效果。当友方英雄对这些目标造成伤害时，会消耗该<spellName>日光</spellName>效果以造成额外的<magicDamage><number of=\"TotalDamage\">20–140 (等级 1–18)</number>魔法伤害</magicDamage>。",
+            "values": {
+                "MarkDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20–140 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                35,
+                                35,
+                                50,
+                                50,
+                                65,
+                                65,
+                                80,
+                                80,
+                                95,
+                                95,
+                                110,
+                                110,
+                                125,
+                                125,
+                                140,
+                                140
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeonaShieldOfDaybreak",
+            "name": "破晓之盾",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonashieldofdaybreak.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 法力",
+            "range": [
+                100
+            ],
+            "summary": "蕾欧娜用盾进行下次普通攻击，造成额外魔法伤害并晕眩目标。",
+            "description": "下一次普攻对一个敌人造成额外的40/70/100/130/160 (+30% 法术强度)魔法伤害和1秒晕眩。",
+            "markup": "下一次普攻对一个敌人造成额外的<magicDamage><number of=\"TotalDamageTooltip\">40/70/100/130/160 (+30% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"StunDuration\">1</number>秒<status>晕眩</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "40/70/100/130/160 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeonaSolarBarrier",
+            "name": "日蚀",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarbarrier.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 法力",
+            "range": [
+                450
+            ],
+            "summary": "蕾欧娜举起盾牌，获得护甲和魔法抗性。第一段持续时间结束时，如果附近有敌人，则蕾欧娜对其造成魔法伤害，并延长此效果的持续时间。",
+            "description": "蕾欧娜获得30/40/50/60/70护甲与魔抗，持续3秒。当此效果结束时，周围被击中的敌人会受到60/110/160/210/260 (+40% 法术强度)魔法伤害，并且蕾欧娜会使她的额外护甲与魔法抗性延长3秒。",
+            "markup": "蕾欧娜获得<scaleArmor><number of=\"BonusARMR\">30/40/50/60/70</number>护甲</scaleArmor>与<scaleMR>魔抗</scaleMR>，持续<number of=\"BuffDuration\">3</number>秒。当此效果结束时，周围被击中的敌人会受到<magicDamage><number of=\"TotalDamageTooltip\">60/110/160/210/260 (+40% 法术强度)</number>魔法伤害</magicDamage>，并且蕾欧娜会使她的额外<scaleArmor>护甲</scaleArmor>与<scaleMR>魔法抗性</scaleMR>延长<number of=\"BuffDuration\">3</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "护甲和魔法抗性",
+                    "text": "30/40/50/60/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BonusARMR": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/110/160/210/260 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeonaZenithBlade",
+            "name": "天顶之刃",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonazenithblade.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 法力",
+            "range": [
+                875
+            ],
+            "summary": "蕾欧娜投掷一束日光，对直线上的所有敌人造成魔法伤害。当效果消失时，最后一个被命中的敌方英雄将被短暂定身，同时蕾欧娜会冲向该英雄。",
+            "description": "对一条直线上的所有敌人造成60/100/140/180/220 (+40% 法术强度)魔法伤害。最后一个被命中的敌方英雄将会被短暂禁锢，同时蕾欧娜会冲向该英雄。",
+            "markup": "对一条直线上的所有敌人造成<magicDamage><number of=\"TotalDamageTooltip\">60/100/140/180/220 (+40% 法术强度)</number>魔法伤害</magicDamage>。最后一个被命中的敌方英雄将会被短暂<status>禁锢</status>，同时蕾欧娜会冲向该英雄。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/100/140/180/220 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeonaZenithBladeMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeonaSolarFlare",
+            "name": "日炎耀斑",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarflare.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 法力",
+            "range": [
+                1200
+            ],
+            "summary": "蕾欧娜召唤一道太阳光束，对区域内的敌人造成伤害。区域中心的敌人会被晕眩，外围的敌人会被减速。",
+            "description": "召唤一道太阳光束，对敌人们造成150/250/350 (+80% 法术强度)魔法伤害和持续1.5秒的80%减速。处于区域正中的敌人会被晕眩。",
+            "markup": "召唤一道太阳光束，对敌人们造成<magicDamage><number of=\"ExplosionCalculatedDamage\">150/250/350 (+80% 法术强度)</number>魔法伤害</magicDamage>和持续<number of=\"CCDuration\">1.5</number>秒的<number of=\"SlowPercent\" unit=\"%\">80%</number><status>减速</status>。处于区域正中的敌人会被<status>晕眩</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "100/150/200"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    100
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "ExplosionAPRatio": [
+                    0.8
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "OnHitAPRatio": [
+                    0.15
+                ],
+                "OnHitBaseDamage": [
+                    30,
+                    40,
+                    50
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitStacks": [
+                    3,
+                    4,
+                    5
+                ],
+                "SlowPercent": [
+                    80
+                ]
+            },
+            "formulas": {
+                "ExplosionCalculatedDamage": {
+                    "text": "150/250/350 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{f4c90e5c}": {
+                    "text": "30/40/50 (+15% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 法术强度",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "先手发起者",
+        "控制"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeonaCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

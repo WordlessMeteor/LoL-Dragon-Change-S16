@@ -1,0 +1,626 @@
+{
+    "id": 60063,
+    "alias": "Jade_Brand",
+    "name": "ブランド",
+    "title": "復讐の炎",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60063.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 456,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BrandPassive",
+            "name": "炎上",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandblaze.png",
+            "ranks": 1,
+            "summary": "スキルで攻撃するたびに対象が炎上し、相手の最大体力の一定割合にあたる魔法ダメージを与える。",
+            "description": "スキルで攻撃するたびに対象が炎上し、相手の最大体力の8%に相当する魔法ダメージを4秒かけて与える。",
+            "details": "(モンスターに対しては最大毎秒80ダメージ)",
+            "markup": "スキルで攻撃するたびに対象が<keywordMajor>炎上</keywordMajor>し、相手の最大体力の<magicDamage><number of=\"PercentHealthDamage\" times=\"4\" unit=\"%\">8%</number>に相当する魔法ダメージ</magicDamage>を<number of=\"Duration\">4</number>秒かけて与える。",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "MaxDamageVsMonsters": [
+                    80
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BrandQ",
+            "name": "焦炎",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandsear.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                1050
+            ],
+            "summary": "指定方向に火の玉を放ち、最初に命中した敵ユニットに魔法ダメージを与える。炎上中の対象は、このスキルが命中するとスタン状態になる。",
+            "description": "指定方向に火の玉を放ち、最初に命中した敵ユニットに80/120/160/200/240 (+65% 魔力)の魔法ダメージを与える。\n炎上: 炎上中の対象に、焦炎が命中すると2秒間、対象をスタンさせる。",
+            "markup": "指定方向に火の玉を放ち、最初に命中した敵ユニットに<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br><spellPassive>炎上:</spellPassive> <keywordMajor>炎上中</keywordMajor>の対象に、<spellName>焦炎</spellName>が命中すると<number of=\"StunDuration\">2</number>秒間、対象を<status>スタン</status>させる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "StunDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+65% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 魔力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BrandW",
+            "name": "烈火の柱",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpillarofflame.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 マナ",
+            "range": [
+                900
+            ],
+            "summary": "発動から一瞬遅れて指定地点に火柱を発生させ、範囲内の敵ユニットに魔法ダメージを与える。炎上中の対象は追加ダメージを受ける。",
+            "description": "発動から一瞬遅れて指定地点に火柱を発生させ、範囲内の敵ユニットに75/120/165/210/255 (+60% 魔力)魔法ダメージを与える。\n炎上: 炎上中のユニットには、烈火の柱が代わりに93.75/150/206.25/262.5/318.75 (+75% 魔力)の魔法ダメージを与える。",
+            "markup": "発動から一瞬遅れて指定地点に火柱を発生させ、範囲内の敵ユニットに<magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+60% 魔力)</number>魔法ダメージ</magicDamage>を与える。<br><br><spellPassive>炎上:</spellPassive> <keywordMajor>炎上中</keywordMajor>のユニットには、<spellName>烈火の柱</spellName>が代わりに<magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+75% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EmpoweredScaling": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+75% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BrandE",
+            "name": "焼灼",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandconflagration.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 マナ",
+            "range": [
+                625
+            ],
+            "summary": "強力な爆風で対象を攻撃し、魔法ダメージを与える。炎上中の対象に爆風が命中すると火の粉がはじけ飛んで、周囲にいる敵にも「焼灼」のダメージを与える。",
+            "description": "強力な爆風で対象を攻撃し、70/105/140/175/210 (+55% 魔力)の魔法ダメージを与える。\n炎上: 炎上中の対象に爆風が命中すると火の粉がはじけ飛んで、周囲にいる敵にも焼灼のダメージを与える。",
+            "markup": "<mainText>強力な爆風で対象を攻撃し、<magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+55% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br><spellPassive>炎上:</spellPassive> <keywordMajor>炎上中</keywordMajor>の対象に爆風が命中すると火の粉がはじけ飛んで、周囲にいる敵にも<spellName>焼灼</spellName>のダメージを与える。</mainText>",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.55
+                ],
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+55% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔力",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BrandR",
+            "name": "業火",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpyroclasm.png",
+            "ranks": 3,
+            "cooldown": [
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                750
+            ],
+            "summary": "指定した対象に跳ね返る強力な火炎弾を放ち、1回跳ね返るごとに魔法ダメージを与える。対象が炎上中だった場合、「業火」は次に跳ね返る際にチャンピオンを優先する。",
+            "description": "指定した対象に跳ね返る強力な火炎弾を放ち、1回跳ね返るごとに150/250/350 (+50% 魔力)の魔法ダメージを与え、最大で5回まで跳ね返る。\n炎上: 対象が炎上中だった場合、業火は次に跳ね返る際にチャンピオンを優先する。",
+            "markup": "<mainText>指定した対象に跳ね返る強力な火炎弾を放ち、1回跳ね返るごとに<magicDamage><number of=\"TotalDamage\">150/250/350 (+50% 魔力)</number>の魔法ダメージ</magicDamage>を与え、最大で<number of=\"Bounces\">5</number>回まで跳ね返る。<br><br><spellPassive>炎上:</spellPassive> 対象が<keywordMajor>炎上中</keywordMajor>だった場合、<spellName>業火</spellName>は次に跳ね返る際にチャンピオンを優先する。</mainText>",
+            "levelUp": [
+                {
+                    "name": "バウンドごとのダメージ",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "105/90/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Bounces": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "継続ダメージ",
+        "範囲効果"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

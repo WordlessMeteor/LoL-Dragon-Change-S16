@@ -1,0 +1,770 @@
+{
+    "id": 127,
+    "alias": "Lissandra",
+    "name": "Lissandra",
+    "title": "Wiedźma Lodu",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/127.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.2,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 250,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LissandraPassive",
+            "name": "Zrodzona z Lodu Niewola",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_passive.png",
+            "ranks": 1,
+            "summary": "Gdy wrogi bohater zginie w pobliżu Lissandry, stanie się Zamarzniętym Niewolnikiem. Zamarznięci Niewolnicy spowalniają pobliskich wrogów, a po chwili pękają pod wpływem przenikliwego zimna, zadając obrażenia magiczne pobliskim celom.",
+            "description": "Gdy wrogi bohater zginie w pobliżu Lissandry, stanie się on zamarzniętym zombie, które porusza się w stronę wrogów. Wrogowie w pobliżu tych zombie zostają spowolnieni o 25%. Po 4 sek. zamarznięte zombie pękają, zadając 120–520 (Poziom 1–18) (+50% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "Gdy wrogi bohater zginie w pobliżu Lissandry, stanie się on zamarzniętym zombie, które porusza się w stronę wrogów. Wrogowie w pobliżu tych zombie zostają <status>spowolnieni</status> o <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">25%</number>. Po <number of=\"ExplosionDelay\">4</number> sek. zamarznięte zombie pękają, zadając <magicDamage><number of=\"TotalDamage\">120–520 (Poziom 1–18) (+50% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "values": {
+                "ExplosionDelay": [
+                    4
+                ],
+                "MoveSpeedMod": [
+                    -0.25
+                ],
+                "Radius": [
+                    450
+                ],
+                "Range": [
+                    1350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120–520 (Poziom 1–18) (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                220,
+                                240,
+                                260,
+                                280,
+                                300,
+                                320,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LissandraPassiveAttack",
+                    "speed": 3500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LissandraQ",
+            "name": "Odłamek Lodu",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Ciska lodową włócznią, która rozbija się i trafia w przeciwnika; jednocześnie zadaje obrażenia i spowalnia go. Przez cel przenikają odłamki, które zadają obrażenia innym wrogom.",
+            "description": "Lissandra rzuca lodową włócznią, która rozbija się po trafieniu w pierwszego wroga, zadając 80/115/150/185/220 (+75% mocy umiejętności) pkt. obrażeń magicznych i spowalniając o 20/24/28/32/36% na 1.5 sek. Włócznia zadaje również obrażenia wrogom znajdującym się za trafionym celem i spowalnia ich.",
+            "markup": "Lissandra rzuca lodową włócznią, która rozbija się po trafieniu w pierwszego wroga, zadając <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalniając</status> o <number of=\"slowPercentage\" times=\"-100\" unit=\"%\">20/24/28/32/36%</number> na <number of=\"slowDuration\">1.5</number> sek. Włócznia zadaje również obrażenia wrogom znajdującym się za trafionym celem i spowalnia ich.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ],
+                "damage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "slowDuration": [
+                    1.5
+                ],
+                "slowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/115/150/185/220 (+75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% mocy umiejętności",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LissandraQMissile",
+                    "speed": 2200,
+                    "width": 75,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LissandraQShards",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LissandraW",
+            "name": "Pierścień Mrozu",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Zamraża pobliskich wrogów, zadając im obrażenia magiczne i unieruchamia ich.",
+            "description": "Lissandra tworzy lodowe pole, unieruchamiając pobliskich wrogów na 1.25/1.35/1.45/1.55/1.65 sek. i zadając im 70/105/140/175/210 (+70% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "Lissandra tworzy lodowe pole, <status>unieruchamiając</status> pobliskich wrogów na <number of=\"SnareDuration\">1.25/1.35/1.45/1.55/1.65</number> sek. i zadając im <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+70% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Czas działania unieruchomienia",
+                    "text": "1.25/1.35/1.45/1.55/1.65"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "FreeCastCD": [
+                    8
+                ],
+                "SnareDuration": [
+                    1.25,
+                    1.35,
+                    1.45,
+                    1.55,
+                    1.65
+                ],
+                "TargetsToHit": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraWFrozen",
+                    "speed": 2300,
+                    "width": 250,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LissandraE",
+            "name": "Ścieżka Lodowca",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Lissandra tworzy lodowy pazur, który zadaje obrażenia magiczne. Ponowne użycie umiejętności teleportuje Lissandrę do miejsca, w którym aktualnie znajduje się pazur.",
+            "description": "Lissandra wysyła naprzód lodowy pazur, który zadaje 70/105/140/175/210 (+60% mocy umiejętności) pkt. obrażeń magicznych. Lissandra może ponownie użyć tej umiejętności, gdy pazur jest w ruchu, by teleportować się w jego miejsce.",
+            "markup": "Lissandra wysyła naprzód lodowy pazur, który zadaje <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Lissandra może <recast>ponownie użyć</recast> tej umiejętności, gdy pazur jest w ruchu, by teleportować się w jego miejsce.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "24/21/18/15/12"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraEDamage",
+                    "speed": 850,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "LissandraEMissile",
+                    "speed": 1200,
+                    "width": 125,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LissandraR",
+            "name": "Lodowy Grobowiec",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Rzucony na wrogiego bohatera sprawia, iż ten zamarza i zostaje ogłuszony. Jeśli Lissandra rzuci czar na siebie, otacza się mrocznym lodem, leczy się i staje się niewrażliwa i niemożliwa do obrania za cel. Następnie z celu umiejętności emanuje mroczny lód, zadając obrażenia i spowalniając pobliskich wrogów.",
+            "description": "Lissandra otacza lodem siebie lub wrogiego bohatera. Wrogowie zostają ogłuszeni na 1.5 sek. Gdy Lissandra używa tej umiejętności na sobie, wchodzi w stan inercji na 2.5 sek. i przywraca sobie 100/150/200 (+55% mocy umiejętności) pkt. zdrowia, zwiększonych o 1% za każde 1% jej brakującego zdrowia.\nW obu przypadkach mroczny lód emanuje od celu, zadając 150/250/350 (+75% mocy umiejętności) pkt. obrażeń magicznych. Lód utrzymuje się przez 3 sek, spowalniając wrogów o 45/60/75%.",
+            "details": "Jednostki będące pod wpływem inercji nie mogą się ruszać i wykonywać czynności, są niewrażliwe oraz nie można ich obrać za cel.\nTa umiejętność powala wrogów.",
+            "markup": "Lissandra otacza lodem siebie lub wrogiego bohatera. Wrogowie zostają <status>ogłuszeni</status> na <number of=\"EnemyCastDuration\">1.5</number> sek. Gdy Lissandra używa tej umiejętności na sobie, wchodzi w stan inercji na <number of=\"SelfCastDuration\">2.5</number> sek. i przywraca sobie <healing><number of=\"HealAmount\">100/150/200 (+55% mocy umiejętności)</number> pkt. zdrowia</healing>, zwiększonych o <number of=\"SelfCastMissingHPRatio\" unit=\"%\">1%</number> za każde <number of=\"SelfCastMissingHPPerAbove\" unit=\"%\">1%</number> jej brakującego zdrowia.<br><br>W obu przypadkach mroczny lód emanuje od celu, zadając <magicDamage><number of=\"CalculatedDamage\">150/250/350 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Lód utrzymuje się przez <number of=\"SlowDuration\">3</number> sek, <status>spowalniając</status> wrogów o <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">45/60/75%</number>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Leczenie",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "EnemyCastDuration": [
+                    1.5
+                ],
+                "PercentMissingHPRatio": [
+                    0.55
+                ],
+                "SelfCastDuration": [
+                    2.5
+                ],
+                "SelfCastFlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "SelfCastMissingHPPerAbove": [
+                    1
+                ],
+                "SelfCastMissingHPRatio": [
+                    1
+                ],
+                "SlowAmount": [
+                    -0.45,
+                    -0.6,
+                    -0.75
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StartingAoESize": [
+                    292
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "150/250/350 (+75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% mocy umiejętności",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "100/150/200 (+55% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% mocy umiejętności",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraREnemy2",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "LissandraRSlow",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "LissandraRSpellShieldCheck",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Kontrola tłumu",
+        "Obrażenia eksplozywne"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02367
+        }
+    ],
+    "attack": {
+        "castTime": 0.28582317,
+        "missileSpeed": 2200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LissandraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "critical",
+            "spell": "LissandraCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "LissandraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1028 @@
+{
+    "id": 421,
+    "alias": "RekSai",
+    "name": "Рек'Сай",
+    "title": "Хозяйка недр Бездны",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/421.png",
+    "resource": "Ярость",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 99,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 340,
+        "selectionHeight": 122,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RekSaiPassive",
+            "name": "Ярость зер'сай",
+            "icon": "game/assets/characters/reksai/hud/icons2d/reksai_passive.png",
+            "ranks": 1,
+            "summary": "Поражая врагов автоатаками и базовыми умениями, Рек'Сай накапливает ярость. Уход под землю поглощает накопленную ярость и восстанавливает здоровье.",
+            "description": "Рек'Сай получает 25 ярости, когда использует автоатаки, и 25 ярости, когда применяет умения.\nУход под землю поглощает накопленную ярость, восстанавливая до 9–20% (Уровень 1–18) макс. здоровья здоровья (зависит от уровня) в течение 3 сек.",
+            "details": "Рек'Сай не поглощает ярость, когда у нее полный запас здоровья.\nЕсли Рек'Сай не накапливает ярость в течение 5 сек., она начинает терять по 20 ярости в секунду.\nРек'Сай восстанавливает 16% ярости, когда поражает миньонов автоатаками.",
+            "markup": "Рек'Сай получает <keywordMajor><number of=\"FuryFromAttacks\">25</number> ярости</keywordMajor>, когда использует автоатаки, и <keywordMajor><number of=\"FuryFromAbilities\">25</number> ярости</keywordMajor>, когда применяет умения.<br><br><keywordMajor>Уход под землю</keywordMajor> поглощает накопленную <keywordMajor>ярость</keywordMajor>, восстанавливая до <healing><number of=\"HealAmount\">9–20% (Уровень 1–18) макс. здоровья</number> здоровья</healing> (зависит от уровня) в течение <number of=\"HealDuration\">3</number> сек.",
+            "values": {
+                "FuryFromAbilities": [
+                    25
+                ],
+                "FuryFromAttacks": [
+                    25
+                ],
+                "FuryMinionMod": [
+                    0.16
+                ],
+                "HealDuration": [
+                    3
+                ],
+                "HealPercentEndValue": [
+                    0.2
+                ],
+                "HealPercentStartValue": [
+                    0.09
+                ],
+                "PauseDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "9–20% (Уровень 1–18) макс. здоровья",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "9–20% (Уровень 1–18) макс. здоровья",
+                            "levels": [
+                                0.09,
+                                0.0964706,
+                                0.102941,
+                                0.109412,
+                                0.115882,
+                                0.122353,
+                                0.128824,
+                                0.135294,
+                                0.141765,
+                                0.148235,
+                                0.154706,
+                                0.161176,
+                                0.167647,
+                                0.174118,
+                                0.180588,
+                                0.187059,
+                                0.193529,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealPercentEndValue": [
+                            0.45
+                        ],
+                        "HealPercentStartValue": [
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "HealAmount": {
+                            "text": "10–45% (Уровень 1–18) макс. здоровья",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "10–45% (Уровень 1–18) макс. здоровья",
+                                    "levels": [
+                                        0.1,
+                                        0.120588,
+                                        0.141176,
+                                        0.161765,
+                                        0.182353,
+                                        0.202941,
+                                        0.223529,
+                                        0.244118,
+                                        0.264706,
+                                        0.285294,
+                                        0.305882,
+                                        0.326471,
+                                        0.347059,
+                                        0.367647,
+                                        0.388235,
+                                        0.408824,
+                                        0.429412,
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Рек'Сай получает 25 ярости, когда использует автоатаки, и 25 ярости, когда применяет умения.\nУход под землю поглощает накопленную ярость, восстанавливая до 10–45% (Уровень 1–18) макс. здоровья здоровья (зависит от уровня) в течение 3 сек.",
+                    "markup": "Рек'Сай получает <keywordMajor><number of=\"FuryFromAttacks\">25</number> ярости</keywordMajor>, когда использует автоатаки, и <keywordMajor><number of=\"FuryFromAbilities\">25</number> ярости</keywordMajor>, когда применяет умения.<br><br><keywordMajor>Уход под землю</keywordMajor> поглощает накопленную <keywordMajor>ярость</keywordMajor>, восстанавливая до <healing><number of=\"HealAmount\">10–45% (Уровень 1–18) макс. здоровья</number> здоровья</healing> (зависит от уровня) в течение <number of=\"HealDuration\">3</number> сек."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RekSaiQ",
+            "name": "Гнев королевы / Поиск жертвы",
+            "icon": "game/assets/characters/reksai/hud/icons2d/reksai_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4,
+                3.5,
+                3,
+                2.5,
+                2
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                325
+            ],
+            "summary": "Три следующие автоатаки Рек'Сай наносят дополнительный физический урон всем окружающим ее врагам.\nБудучи под землей, Рек'Сай выстреливает зарядом энергии Бездны, который взрывается при столкновении с первым врагом на пути, нанося урон всем противникам в области поражения и раскрывая их.",
+            "description": "На поверхности: скорость атаки 3 следующих автоатак Рек'Сай, примененных в течение 3 сек., увеличивается на 35%, и они дополнительно наносят 30/35/40/45/50% силы атаки физического урона врагам поблизости. Автоатаки обновляют продолжительность действия этого умения.",
+            "details": "Дополнительный урон по основной цели может быть критическим.",
+            "markup": "<keywordMajor>На поверхности:</keywordMajor> <attackSpeed>скорость атаки</attackSpeed> 3 следующих автоатак Рек'Сай, примененных в течение <number of=\"BuffDuration\">3</number> сек., увеличивается на <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">35%</number>, и они дополнительно наносят <physicalDamage><number of=\"TotalDamageTooltip\">30/35/40/45/50% силы атаки</number> физического урона</physicalDamage> врагам поблизости. Автоатаки обновляют продолжительность действия этого умения.",
+            "levelUp": [
+                {
+                    "name": "Урон Гнева королевы от силы атаки",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Перезарядка Гнева королевы",
+                    "text": "4/3.5/3/2.5/2"
+                },
+                {
+                    "name": "Урон Поиска жертвы",
+                    "text": "50/80/110/140/170"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "AttackSpeed": [
+                    0.35
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "BurrowedAPRatio": [
+                    0.7
+                ],
+                "BurrowedAoE": [
+                    200
+                ],
+                "BurrowedBaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "BurrowedBonusADRatio": [
+                    0.25
+                ],
+                "BurrowedCooldown": [
+                    12,
+                    11.5,
+                    11,
+                    10.5,
+                    10
+                ],
+                "BurrowedDebuffDuration": [
+                    5
+                ],
+                "UnburrowedADRatio": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "UnburrowedBaseDamage": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "____BURROWED_DATA____": [
+                    0
+                ]
+            },
+            "formulas": {
+                "BurrowDamageTooltip": {
+                    "text": "50/80/110/140/170 (+70% силы умений) (+25% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% доп. силы атаки",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "30/35/40/45/50% силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30/35/40/45/50% силы атаки",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackSpeed": [
+                            0.45
+                        ],
+                        "BurrowedAPRatio": [
+                            1.3
+                        ],
+                        "BurrowedBaseDamage": [
+                            70,
+                            120,
+                            170,
+                            220,
+                            270
+                        ],
+                        "BurrowedBonusADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "BurrowDamageTooltip": {
+                            "text": "70/120/170/220/270 (+130% силы умений) (+70% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        120,
+                                        170,
+                                        220,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% силы умений",
+                                    "values": [
+                                        1.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% доп. силы атаки",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "На поверхности: скорость атаки 3 следующих автоатак Рек'Сай, примененных в течение 3 сек., увеличивается на 45%, и они дополнительно наносят 30/35/40/45/50% силы атаки физического урона врагам поблизости. Автоатаки обновляют продолжительность действия этого умения.",
+                    "markup": "<keywordMajor>На поверхности:</keywordMajor> <attackSpeed>скорость атаки</attackSpeed> 3 следующих автоатак Рек'Сай, примененных в течение <number of=\"BuffDuration\">3</number> сек., увеличивается на <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">45%</number>, и они дополнительно наносят <physicalDamage><number of=\"TotalDamageTooltip\">30/35/40/45/50% силы атаки</number> физического урона</physicalDamage> врагам поблизости. Автоатаки обновляют продолжительность действия этого умения."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RekSaiW",
+            "name": "Уход под землю / Выход на поверхность",
+            "icon": "game/assets/characters/reksai/hud/icons2d/reksai_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                1650
+            ],
+            "summary": "Рек'Сай зарывается под землю, приобретая альтернативный набор умений и увеличивая скорость передвижения, но уменьшая дальность обзора и теряя возможность использовать автоатаки.\nБудучи под землей, Рек'Сай может выйти на поверхность, подбросив всех окружающих врагов и нанеся им урон.",
+            "description": "На поверхности: Рек'Сай уходит под землю, получая доступ к новым умениям, но лишаясь возможности применять автоатаки. При этом ее скорость передвижения увеличивается на 5/10/15/20/25. Радиус ее обзора уменьшен на 65%, но Рек'Сай и ее союзникам становится известно положение перемещающихся врагов поблизости.",
+            "details": "Под землей: Рек'Сай возвращается на поверхность, нанося 30/55/80/105/130 (+80% силы умений) магического урона всем врагам поблизости, а также подбрасывая основную цель и ближайших чемпионов и больших монстров на 1 сек. Это умение может подбросить каждого врага не чаще чем раз в 10/9/8/7/6 сек.",
+            "markup": "<keywordMajor>На поверхности</keywordMajor>: Рек'Сай уходит под землю, получая доступ к новым умениям, но лишаясь возможности применять автоатаки. При этом ее <speed>скорость передвижения</speed> увеличивается на <speed><number of=\"BurrowedMoveSpeed\">5/10/15/20/25</number></speed>. Радиус ее обзора уменьшен на <number of=\"VisionRadiusMod\" times=\"-100\" unit=\"%\">65%</number>, но Рек'Сай и ее союзникам становится известно положение перемещающихся врагов поблизости.",
+            "levelUp": [
+                {
+                    "name": "Урон Выхода на поверхность",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Невосприимчивость к подбрасыванию",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Скорость передвижения под землей",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "BurrowedMoveSpeed": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "ChampKnockbackRange": [
+                    250
+                ],
+                "DistanceCheck": [
+                    85
+                ],
+                "KnockbackDuration": [
+                    0.3
+                ],
+                "KnockupDuration": [
+                    1
+                ],
+                "KnockupImmunity": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "KnockupRange": [
+                    220
+                ],
+                "LockoutTime": [
+                    0.15
+                ],
+                "OtherKnockbackRange": [
+                    175
+                ],
+                "SearchRange": [
+                    1500
+                ],
+                "Slow": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1.25
+                ],
+                "TremorTickTime": [
+                    1
+                ],
+                "VisionRadiusMod": [
+                    -0.65
+                ],
+                "___TREMOR_SENSE___": [
+                    0
+                ]
+            },
+            "formulas": {
+                "UnburrowDamage": {
+                    "text": "30/55/80/105/130 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "BaseDamage": [
+                            50,
+                            75,
+                            100,
+                            125,
+                            150
+                        ],
+                        "BurrowedMoveSpeed": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "UnburrowDamage": {
+                            "text": "50/75/100/125/150 (+100% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% силы умений",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "На поверхности: Рек'Сай уходит под землю, получая доступ к новым умениям, но лишаясь возможности применять автоатаки. При этом ее скорость передвижения увеличивается на 20/30/40/50/60. Радиус ее обзора уменьшен на 65%, но Рек'Сай и ее союзникам становится известно положение перемещающихся врагов поблизости.",
+                    "markup": "<keywordMajor>На поверхности</keywordMajor>: Рек'Сай уходит под землю, получая доступ к новым умениям, но лишаясь возможности применять автоатаки. При этом ее <speed>скорость передвижения</speed> увеличивается на <speed><number of=\"BurrowedMoveSpeed\">20/30/40/50/60</number></speed>. Радиус ее обзора уменьшен на <number of=\"VisionRadiusMod\" times=\"-100\" unit=\"%\">65%</number>, но Рек'Сай и ее союзникам становится известно положение перемещающихся врагов поблизости."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1650
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RekSaiE",
+            "name": "Яростный укус / Тоннель",
+            "icon": "game/assets/characters/reksai/hud/icons2d/reksai_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                250
+            ],
+            "summary": "Рек'Сай кусает врага, нанося ему физический урон. Если у нее максимальный запас ярости, она наносит ему дополнительный чистый урон.\nБудучи под землей, Рек'Сай прокапывает долговечный тоннель с выходами на обоих его концах. Враг может уничтожить тоннель, встав на любой выход.",
+            "description": "На поверхности: Рек'Сай кусает цель, нанося 70/95/120/145/170 (+60% доп. силы атаки) ед. физ. урона. При макс. запасе ярости укус наносит 84/114/144/174/204 (+72% доп. силы атаки) ед. чист. урона.",
+            "details": "Под землей: Рек'Сай прокапывает тоннель вперед с выходами на обоих концах. Он существует 10 мин. Щелчок по одному из выходов заставляет Рек'Сай переместиться к противоположному выходу. Каждый тоннель можно использовать не чаще чем раз в 6/5/4/3/2 сек. Одновременно может существовать до 8 тоннелей.",
+            "markup": "<keywordMajor>На поверхности:</keywordMajor> Рек'Сай кусает цель, нанося <physicalDamage><number of=\"BaseDamageCalculation\">70/95/120/145/170 (+60% доп. силы атаки)</number> ед. физ. урона</physicalDamage>. При макс. запасе <keywordMajor>ярости</keywordMajor> укус наносит <trueDamage><number of=\"EmpoweredDamageCalculation\">84/114/144/174/204 (+72% доп. силы атаки)</number> ед. чист. урона</trueDamage>.",
+            "levelUp": [
+                {
+                    "name": "Базовый урон",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Усиленный урон",
+                    "text": "84/114/144/174/204"
+                },
+                {
+                    "name": "Перезарядка создания Тоннеля",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Перезарядка использования Тоннеля",
+                    "text": "6/5/4/3/2"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BonusAD": [
+                    0.6
+                ],
+                "DashCooldown": [
+                    18,
+                    17,
+                    16,
+                    15,
+                    14
+                ],
+                "DashDistance": [
+                    850
+                ],
+                "DashSpeedBase": [
+                    500
+                ],
+                "DashSpeedMod": [
+                    1
+                ],
+                "EmpoweredRatio": [
+                    1.2
+                ],
+                "MaximumTunnels": [
+                    8
+                ],
+                "MinimumRange": [
+                    850
+                ],
+                "TunnelDurationMinutes": [
+                    10
+                ],
+                "TunnelReuseCooldown": [
+                    6,
+                    5,
+                    4,
+                    3,
+                    2
+                ],
+                "TunnelTimeRatio": [
+                    0.65
+                ],
+                "_____BURROWED_DATA_____": [
+                    0
+                ]
+            },
+            "formulas": {
+                "BaseDamageCalculation": {
+                    "text": "70/95/120/145/170 (+60% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% доп. силы атаки",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "500 (+100% скорости передвижения)",
+                    "parts": [
+                        {
+                            "values": [
+                                500
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% скорости передвижения",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredDamageCalculation": {
+                    "text": "84/114/144/174/204 (+72% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                84,
+                                114,
+                                144,
+                                174,
+                                204
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "72% доп. силы атаки",
+                            "values": [
+                                0.72
+                            ]
+                        }
+                    ]
+                },
+                "{009db1c8}": {
+                    "text": "600",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{438d87f9}": {
+                    "text": "325 (+65% скорости передвижения)",
+                    "parts": [
+                        {
+                            "values": [
+                                325
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "65% скорости передвижения",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DashCooldown": [
+                            9,
+                            8,
+                            7,
+                            6,
+                            5
+                        ],
+                        "TunnelReuseCooldown": [
+                            4,
+                            3,
+                            2,
+                            1,
+                            0
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                225
+            ],
+            "displayRange": [
+                250
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RekSaiR",
+            "name": "Натиск Бездны",
+            "icon": "game/assets/characters/reksai/hud/icons2d/reksai_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                1500
+            ],
+            "summary": "Пассивно: Рек'Сай помечает цели при нанесении урона. Активно: Рек'Сай готовится к атаке в течение короткого времени, получая недосягаемость, после чего набрасывается на помеченного врага и наносит ему большой урон в зависимости от его максимального запаса здоровья.",
+            "description": "Рек'Сай выбирает целью врага, которому она наносила урон за последние 5 сек., а затем уходит под землю и получает недосягаемость. После небольшой задержки она получает неудержимость и прыгает к своей цели, нанося ей физический урон в размере 150/250/350 (+100% доп. силы атаки) ед. плюс 15/20/25% от максимального запаса здоровья и сбрасывая перезарядку умения Уход под землю / Выход на поверхность.",
+            "markup": "Рек'Сай выбирает целью врага, которому она наносила урон за последние <number of=\"PreyMarkDuration\">5</number> сек., а затем уходит под землю и получает недосягаемость. После небольшой задержки она получает неудержимость и прыгает к своей цели, нанося ей <physicalDamage>физический урон в размере <number of=\"RBaseDamageCalc\">150/250/350 (+100% доп. силы атаки)</number> ед. плюс <number of=\"PercentHealthDamage\" unit=\"%\">15/20/25%</number> от максимального запаса здоровья</physicalDamage> и сбрасывая перезарядку умения <keywordMajor>Уход под землю / Выход на поверхность</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Урон от % здоровья",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CastBuffDuration": [
+                    1.1
+                ],
+                "DamageCheckRadius": [
+                    1000
+                ],
+                "ExtraDistance": [
+                    125
+                ],
+                "LeapMovementSpeed": [
+                    1400
+                ],
+                "PercentHealthDamage": [
+                    15,
+                    20,
+                    25
+                ],
+                "PreyMarkDuration": [
+                    5
+                ],
+                "RBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "TravelDistancePercent": [
+                    0.4
+                ],
+                "VODistance": [
+                    4000
+                ]
+            },
+            "formulas": {
+                "RBaseDamageCalc": {
+                    "text": "150/250/350 (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                1500
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Подвижность",
+        "Дайв"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00657
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RekSaiBasicAttack",
+            "probability": 0.166667,
+            "castTime": 0.3,
+            "totalTime": 1.5
+        },
+        {
+            "kind": "critical",
+            "spell": "RekSaiCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.5
+        },
+        {
+            "kind": "extra",
+            "spell": "RekSaiBasicAttack2",
+            "probability": 0.166667
+        },
+        {
+            "kind": "extra",
+            "spell": "RekSaiBasicAttack3",
+            "probability": 0.166667
+        },
+        {
+            "kind": "extra",
+            "spell": "RekSaiBasicAttack4",
+            "probability": 0.166667
+        },
+        {
+            "kind": "extra",
+            "spell": "RekSaiBasicAttack5",
+            "probability": 0.166667
+        },
+        {
+            "kind": "extra",
+            "spell": "RekSaiBasicAttack6",
+            "probability": 0.166667
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

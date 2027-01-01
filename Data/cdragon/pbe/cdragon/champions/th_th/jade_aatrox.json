@@ -1,0 +1,798 @@
+{
+    "id": 60266,
+    "alias": "Jade_Aatrox",
+    "name": "Aatrox",
+    "title": "ดาบแห่งดาร์คิน",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60266.png",
+    "resource": "Blood Well",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 17.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 150,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 480,
+        "healthPerLevel": 85,
+        "healthRegen": 1.25,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 75,
+        "manaPerLevel": 45,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AatroxPassive",
+            "name": "Blood Well",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "เมื่อใช้สกิลที่ต้องเสียพลังชีวิต Aatrox จะเก็บสะสมความเสียหายที่สร้างให้ตัวเองลงใน Blood Well เมื่อได้รับความเสียหายถึงตาย Aatrox จะดึงเลือดออกจากบ่อและฟื้นฟูเป็นพลังชีวิตในช่วงเวลาสั้น ๆ นอกจากนี้ Aatrox จะได้รับความเร็วโจมตี 1% ต่อทุก ๆ 2% ของเลือดที่อยู่ในบ่อ",
+            "description": "Aatrox กักเก็บความเสียหายที่ได้รับจากสกิลของเขาเองไว้ใน Blood Well และได้รับความเร็วโจมตี 1% ต่อทุก ๆ 2% ที่เก็บไว้\nเมื่อได้รับความเสียหายถึงตาย Aatrox จะดูดกลืน Blood Well ทั้งหมดเพื่อหลีกเลี่ยงความตาย ฟื้นฟูพลังชีวิต 35% มานาสูงสุด - 135% มานาสูงสุด หน่วยในช่วงเวลา 3 วินาที เอฟเฟกต์นี้มีคูลดาวน์ 225/200/175/150 (เลเวล 1/6/11/16) วินาที",
+            "details": "Blood Well ของ Aatrox ค่อย ๆ ลดลง 2% มานาสูงสุด หน่วยต่อวินาทีเมื่อไม่ได้อยู่ในการต่อสู้",
+            "markup": "Aatrox กักเก็บความเสียหายที่ได้รับจากสกิลของเขาเองไว้ใน <keywordMajor>Blood Well</keywordMajor> และได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"AttackSpeedGain\" unit=\"%\">1%</number></attackSpeed> ต่อทุก ๆ <number of=\"SpeedPerBloodWell\" unit=\"%\">2%</number> ที่เก็บไว้<br><br>เมื่อได้รับความเสียหายถึงตาย Aatrox จะดูดกลืน <keywordMajor>Blood Well</keywordMajor> ทั้งหมดเพื่อหลีกเลี่ยงความตาย ฟื้นฟู<healing>พลังชีวิต <number of=\"{e8933305}\">35% มานาสูงสุด</number> - <number of=\"{735c0acf}\">135% มานาสูงสุด</number> หน่วย</healing>ในช่วงเวลา <number of=\"HealthGainDuration\">3</number> วินาที เอฟเฟกต์นี้มีคูลดาวน์ <number of=\"PassiveCooldown\">225/200/175/150 (เลเวล 1/6/11/16)</number> วินาที",
+            "values": {
+                "AttackSpeedGain": [
+                    1
+                ],
+                "DecayRate": [
+                    2
+                ],
+                "HealthGainDuration": [
+                    3
+                ],
+                "SpeedPerBloodWell": [
+                    2
+                ],
+                "TotalPoolPercentage": [
+                    35
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "225/200/175/150 (เลเวล 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                225,
+                                225,
+                                225,
+                                225,
+                                225,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                175,
+                                175,
+                                175,
+                                175,
+                                175,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{735c0acf}": {
+                    "text": "135% มานาสูงสุด",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "135% มานาสูงสุด",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                },
+                "{a95da23c}": {
+                    "text": "2% มานาสูงสุด",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% มานาสูงสุด",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{e8933305}": {
+                    "text": "35% มานาสูงสุด",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% มานาสูงสุด",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AatroxQ",
+            "name": "Dark Flight",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "costText": "ใช้ 10% ของพลังชีวิตที่เหลืออยู่ (10% พลังชีวิตปัจจุบัน หน่วย)",
+            "range": [
+                650
+            ],
+            "summary": "Aatrox ทะยานขึ้นไปบนฟ้าและพุ่งกระแทกลงมายังตำแหน่งเป้าหมาย สร้างความเสียหายและกระแทกศัตรูที่อยู่ตรงกลางจุดตกให้ลอยขึ้น",
+            "description": "Aatrox ทะยานขึ้นไปบนฟ้าและพุ่งกระแทกลงมา สร้างความเสียหายกายภาพ 70/115/160/205/250 (+60% โบนัสพลังโจมตี) หน่วย แก่ศัตรูใกล้เคียงทั้งหมด และกระแทกเป้าหมายที่อยู่ตรงกลางจุดตกให้ลอยขึ้นเป็นเวลา 1 วินาที",
+            "markup": "Aatrox ทะยานขึ้นไปบนฟ้าและพุ่งกระแทกลงมา สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"QDamage\">70/115/160/205/250 (+60% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> แก่ศัตรูใกล้เคียงทั้งหมด และ<status>กระแทก</status>เป้าหมายที่อยู่ตรงกลางจุดตกให้ลอยขึ้นเป็นเวลา <number of=\"QKnockupDuration\">1</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "QBonusADRatio": [
+                    0.6
+                ],
+                "QDamageRadius": [
+                    310
+                ],
+                "QHealthCostPercent": [
+                    0.1
+                ],
+                "QKnockupDuration": [
+                    1
+                ],
+                "QKnockupRadius": [
+                    190
+                ],
+                "QMaxLeapRange": [
+                    650
+                ]
+            },
+            "formulas": {
+                "HealthCost": {
+                    "text": "10% พลังชีวิตปัจจุบัน",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "10% พลังชีวิตปัจจุบัน",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "70/115/160/205/250 (+60% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% โบนัสพลังโจมตี",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "area"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AatroxW",
+            "name": "Blood Thirst / Blood Price",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_w2.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "summary": "เมื่อเปิดใช้งาน Aatrox จะสร้างโบนัสความเสียหายในทุกการโจมตีต่อเนื่องครั้งที่สาม โดยแลกกับการเสียพลังชีวิตของตัวเอง เมื่อไม่ได้เปิดใช้งาน Aatrox จะฟื้นฟูพลังชีวิตทุกการโจมตีต่อเนื่องครั้งที่สาม",
+            "description": "เปิด/ปิด: Aatrox สลับไปมาระหว่าง Blood Thirst และ Blood Price ซึ่งสร้างเอฟเฟกต์โบนัสเมื่อโจมตีครบทุกสามครั้ง\nBlood Thirst: Aatrox ฟื้นฟูพลังชีวิต 20/25/30/35/40 (+25% โบนัสพลังโจมตี) หน่วย เพิ่มขึ้นเป็น 60/75/90/105/120 (+75% โบนัสพลังโจมตี) หน่วย เมื่อพลังชีวิตต่ำกว่า 50%\nBlood Price: Aatrox สร้างโบนัสความเสียหายกายภาพ 60/95/130/165/200 (+100% โบนัสพลังโจมตี) หน่วย และสูญเสียพลังชีวิต 15/23.75/32.5/41.25/50 (+25% โบนัสพลังโจมตี) หน่วย",
+            "markup": "<toggle>เปิด/ปิด:</toggle> Aatrox สลับไปมาระหว่าง <keywordMajor>Blood Thirst</keywordMajor> และ <keywordMajor>Blood Price</keywordMajor> ซึ่งสร้างเอฟเฟกต์โบนัสเมื่อโจมตีครบทุก<attention>สาม</attention>ครั้ง<br><br><keywordMajor>Blood Thirst: </keywordMajor>Aatrox ฟื้นฟู<healing>พลังชีวิต <number of=\"{fc3ca7f8}\">20/25/30/35/40 (+25% โบนัสพลังโจมตี)</number> หน่วย</healing> เพิ่มขึ้นเป็น <healing><number of=\"{049d8bc1}\">60/75/90/105/120 (+75% โบนัสพลังโจมตี)</number> หน่วย</healing> เมื่อ<scaleHealth>พลังชีวิตต่ำกว่า <number of=\"LowHealthPercent\" unit=\"%\">50%</number></scaleHealth><br><br><keywordMajor>Blood Price: </keywordMajor>Aatrox สร้าง<physicalDamage>โบนัสความเสียหายกายภาพ <number of=\"WDamage\">60/95/130/165/200 (+100% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และ<font color='#FF3300'>สูญเสียพลังชีวิต <number of=\"{10284fb6}\">15/23.75/32.5/41.25/50 (+25% โบนัสพลังโจมตี)</number> หน่วย</font>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "ฮีล",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "LowHealthPercent": [
+                    50
+                ],
+                "WBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "WBaseHeal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WDamageADRatio": [
+                    1
+                ],
+                "WHealADRatio": [
+                    0.25
+                ],
+                "WLowHealthHealBonus": [
+                    3
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "60/95/130/165/200 (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{049d8bc1}": {
+                    "text": "60/75/90/105/120 (+75% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% โบนัสพลังโจมตี",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{10284fb6}": {
+                    "text": "15/23.75/32.5/41.25/50 (+25% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                23.75,
+                                32.5,
+                                41.25,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% โบนัสพลังโจมตี",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{4e552c11}": {
+                    "text": "60/75/90/105/120 (+75% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% โบนัสพลังโจมตี",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{fc3ca7f8}": {
+                    "text": "20/25/30/35/40 (+25% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% โบนัสพลังโจมตี",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AatroxE",
+            "name": "Blades of Torment",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "ใช้ 5% ของพลังชีวิตที่เหลืออยู่ (5% พลังชีวิตปัจจุบัน หน่วย)",
+            "range": [
+                1000
+            ],
+            "summary": "Aatrox ปลดปล่อยพลังแห่งดาบ สร้างความเสียหายแก่ศัตรูทั้งหมดที่โดนและสโลว์พวกเขา",
+            "description": "Aatrox ปลดปล่อยพลังแห่งดาบ สร้างความเสียหายเวท 75/120/165/210/255 (+60% พลังเวท) (+60% โบนัสพลังโจมตี) หน่วยแก่ศัตรูทั้งหมดที่โดน และสโลว์พวกเขา 40% เป็นเวลา 1.75/2/2.25/2.5/2.75 วินาที",
+            "markup": "Aatrox ปลดปล่อยพลังแห่งดาบ สร้าง<magicDamage>ความเสียหายเวท <number of=\"EDamage\">75/120/165/210/255 (+60% พลังเวท) (+60% โบนัสพลังโจมตี)</number> หน่วย</magicDamage>แก่ศัตรูทั้งหมดที่โดน และ<status>สโลว์</status>พวกเขา <number of=\"ESlowAmount\" unit=\"%\">40%</number> เป็นเวลา <number of=\"ESlowDuration\">1.75/2/2.25/2.5/2.75</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "ระยะเวลา",
+                    "text": "1.75/2/2.25/2.5/2.75"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "EAPRatio": [
+                    0.6
+                ],
+                "EBaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EBonusADRatio": [
+                    0.6
+                ],
+                "EHealthCostPercent": [
+                    0.05
+                ],
+                "ESlowAmount": [
+                    40
+                ],
+                "ESlowDuration": [
+                    1.75,
+                    2,
+                    2.25,
+                    2.5,
+                    2.75
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "75/120/165/210/255 (+60% พลังเวท) (+60% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% โบนัสพลังโจมตี",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "HealthCost": {
+                    "text": "5% พลังชีวิตปัจจุบัน",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "5% พลังชีวิตปัจจุบัน",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxEConeMissile",
+                    "speed": 1250,
+                    "width": 40,
+                    "castRange": [
+                        1080
+                    ]
+                },
+                {
+                    "spell": "Jade_AatroxEConeMissile2",
+                    "speed": 1250,
+                    "width": 15,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AatroxR",
+            "name": "Massacre",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox ดูดเลือดของศัตรู สร้างความเสียหายแก่แชมเปี้ยนศัตรูใกล้เคียงทั้งหมด พร้อมกับได้รับความ⁠เร็ว⁠โจม⁠ตีและระยะโจมตีโบนัสเพิ่มขึ้นเป็นเวลาสั้น ๆ",
+            "description": "Aatrox ดูดเลือดจากศัตรู สร้างความเสียหายเวท 200/300/400 (+100% พลังเวท) หน่วย แก่แชมเปี้ยนศัตรูใกล้เคียงทั้งหมด เพิ่มความเร็วโจมตี 40/50/60% และได้รับระยะโจมตี 175 หน่วย เป็นเวลา 12 วินาที",
+            "markup": "Aatrox ดูดเลือดจากศัตรู สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">200/300/400 (+100% พลังเวท)</number> หน่วย</magicDamage> แก่แชมเปี้ยนศัตรูใกล้เคียงทั้งหมด เพิ่ม<attackSpeed>ความเร็วโจมตี <number of=\"RAttackSpeed\" times=\"100\" unit=\"%\">40/50/60%</number></attackSpeed> และได้รับ<attention>ระยะโจมตี <number of=\"RBonusRange\">175</number> หน่วย</attention> เป็นเวลา <number of=\"RDuration\">12</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RBonusRange": [
+                    175
+                ],
+                "RDuration": [
+                    12
+                ],
+                "RRadius": [
+                    550
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxRHeal",
+                    "speed": 1500,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "ความเสียหายตลอดไฟต์",
+        "ฟื้นฟูตนเอง"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack"
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack1"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

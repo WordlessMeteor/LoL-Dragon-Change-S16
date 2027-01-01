@@ -1,0 +1,1060 @@
+{
+    "id": 60120,
+    "alias": "Jade_Hecarim",
+    "name": "Hecarim",
+    "title": "Stín války",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60120.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 535,
+        "healthPerLevel": 95,
+        "healthRegen": 1.75,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 40,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_HecarimPassive",
+            "name": "Válečná stezka",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_passive.png",
+            "ranks": 1,
+            "summary": "Hecarim získává bonus k útočnému poškození, který se rovná určitému procentu jeho bonusové rychlosti útoků.",
+            "description": "Hecarim má efekt Duch a získá 10–25% (Úroveň 1–18) bonusové rychlosti pohybu k útočnému poškození.",
+            "details": "Jednotky s efektem Duch mohou procházet ostatními jednotkami.",
+            "markup": "Hecarim má efekt <status>Duch</status> a získá <physicalDamage><number of=\"BonusAD\">10–25% (Úroveň 1–18) bonusové rychlosti pohybu</number> k útočnému poškození</physicalDamage>.",
+            "formulas": {
+                "ADPercent": {
+                    "text": "10–25% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.125,
+                                0.125,
+                                0.125,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.175,
+                                0.175,
+                                0.175,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.225,
+                                0.225,
+                                0.225,
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "BonusAD": {
+                    "text": "10–25% (Úroveň 1–18) bonusové rychlosti pohybu",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "10–25% (Úroveň 1–18) bonusové rychlosti pohybu",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.125,
+                                0.125,
+                                0.125,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.175,
+                                0.175,
+                                0.175,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.225,
+                                0.225,
+                                0.225,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_HecarimQ",
+            "name": "Běsnění",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_rampage.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                24,
+                28,
+                32,
+                36,
+                40
+            ],
+            "costText": "24/28/32/36/40 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Hecarim sekne po okolních nepřátelích, čímž jim způsobí fyzické poškození.",
+            "description": "Hecarim sekne po okolních nepřátelích a způsobí jim 60/95/130/165/200 (+60% bonusového ÚP) bodů fyzického poškození.\nJestliže Hecarim tímto útokem způsobí poškození alespoň jednomu protivníkovi, získá jeden stupeň Běsnění a základní přebíjecí doba této schopnosti se mu na chvíli zkrátí o 1 sek. Tento efekt se může nasčítat až 2x.",
+            "details": "Poskokům a příšerám způsobuje schopnost 66% poškození.",
+            "markup": "Hecarim sekne po okolních nepřátelích a způsobí jim <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.<br><br>Jestliže Hecarim tímto útokem způsobí poškození alespoň jednomu protivníkovi, získá jeden stupeň <spellName>Běsnění</spellName> a základní přebíjecí doba této schopnosti se mu na chvíli zkrátí o <number of=\"RampageCooldownReduction\">1</number> sek. Tento efekt se může nasčítat až <attention><number of=\"MaxStacks\">2</number></attention>x.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "24/28/32/36/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "BaseDamageBonusAD": [
+                    0.6
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "MaxStacks": [
+                    2
+                ],
+                "MinionDamageRatio": [
+                    0.66
+                ],
+                "RampageBonusRatio": [
+                    0
+                ],
+                "RampageCooldownReduction": [
+                    1
+                ],
+                "RampageDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "39.6/62.7/85.8/108.9/132 (+39.6% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                39.6,
+                                62.7,
+                                85.8,
+                                108.9,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "39.6% bonusového ÚP",
+                            "values": [
+                                0.396
+                            ]
+                        }
+                    ]
+                },
+                "RampageBonusDamagePerc": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bonusového ÚP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "MinionDamage": {
+                            "text": "46.2/62.7/79.2/95.7/112.2 (+39.6% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        46.2,
+                                        62.7,
+                                        79.2,
+                                        95.7,
+                                        112.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "39.6% bonusového ÚP",
+                                    "values": [
+                                        0.396
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% bonusového ÚP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim sekne po okolních nepřátelích a způsobí jim 70/95/120/145/170 (+60% bonusového ÚP) bodů fyzického poškození.\nJestliže Hecarim tímto útokem způsobí poškození alespoň jednomu protivníkovi, získá jeden stupeň Běsnění a základní přebíjecí doba této schopnosti se mu na chvíli zkrátí o 1 sek. Tento efekt se může nasčítat až 2x.",
+                    "markup": "Hecarim sekne po okolních nepřátelích a způsobí jim <physicalDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.<br><br>Jestliže Hecarim tímto útokem způsobí poškození alespoň jednomu protivníkovi, získá jeden stupeň <spellName>Běsnění</spellName> a základní přebíjecí doba této schopnosti se mu na chvíli zkrátí o <number of=\"RampageCooldownReduction\">1</number> sek. Tento efekt se může nasčítat až <attention><number of=\"MaxStacks\">2</number></attention>x."
+                },
+                "URF": {
+                    "values": {
+                        "RampageCooldownReduction": [
+                            0
+                        ]
+                    },
+                    "description": "Hecarim sekne po okolních nepřátelích a způsobí jim 60/95/130/165/200 (+60% bonusového ÚP) bodů fyzického poškození.\nJestliže Hecarim tímto útokem způsobí poškození alespoň jednomu protivníkovi, získá jeden stupeň Běsnění a základní přebíjecí doba této schopnosti se mu na chvíli zkrátí o 0 sek. Tento efekt se může nasčítat až 2x.",
+                    "markup": "Hecarim sekne po okolních nepřátelích a způsobí jim <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.<br><br>Jestliže Hecarim tímto útokem způsobí poškození alespoň jednomu protivníkovi, získá jeden stupeň <spellName>Běsnění</spellName> a základní přebíjecí doba této schopnosti se mu na chvíli zkrátí o <number of=\"RampageCooldownReduction\">0</number> sek. Tento efekt se může nasčítat až <attention><number of=\"MaxStacks\">2</number></attention>x."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_HecarimW",
+            "name": "Duch hrůzy",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_spiritofdread.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Hecarim po krátkou dobu způsobuje okolním nepřátelům magické poškození. Hecarim si obnoví zdraví ve výši určitého procenta veškerého poškození, které jeho nepřátelé utrpí.",
+            "description": "Hecarim po dobu 4 sek. způsobuje všem okolním nepřátelům 80/120/160/200/240 (+80% SS) bodů magického poškození. Hecarim se vyléčí ve výši 10/15/20/25/30% poškození, které tito protivníci utrpí ze všech zdrojů.",
+            "details": "Léčením z poskoků a příšer může Hecarim získat maximálně 60/90/120/150/180 bodů zdraví.",
+            "markup": "Hecarim po dobu <number of=\"BuffDuration\">4</number> sek. způsobuje všem okolním nepřátelům <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% SS)</number> bodů magického poškození</magicDamage>. Hecarim se <healing>vyléčí</healing> ve výši <attention><number of=\"DamageLeechPerc\" unit=\"%\">10/15/20/25/30%</number></attention> poškození, které tito protivníci utrpí ze všech zdrojů.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Maximální léčení",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageLeechPerc": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "HealBonusADRatio": [
+                    0
+                ],
+                "MinionHealCap": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "NonSelfLeechRatio": [
+                    1
+                ],
+                "ResistAmount": [
+                    0
+                ],
+                "TickTime": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AllyTooltipLeachValue": {
+                    "text": "10/15/20/25/30",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "LeechAmount": {
+                    "text": "10/15/20/25/30",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "DamageLeechPerc": [
+                            35
+                        ],
+                        "HealBonusADRatio": [
+                            0.03
+                        ]
+                    },
+                    "formulas": {
+                        "AllyTooltipLeachValue": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeechAmount": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+120% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% SS",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim po dobu 4 sek. způsobuje všem okolním nepřátelům 80/120/160/200/240 (+120% SS) bodů magického poškození. Hecarim se vyléčí ve výši 35% poškození, které tito protivníci utrpí ze všech zdrojů.",
+                    "markup": "Hecarim po dobu <number of=\"BuffDuration\">4</number> sek. způsobuje všem okolním nepřátelům <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+120% SS)</number> bodů magického poškození</magicDamage>. Hecarim se <healing>vyléčí</healing> ve výši <attention><number of=\"DamageLeechPerc\" unit=\"%\">35%</number></attention> poškození, které tito protivníci utrpí ze všech zdrojů."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_HecarimE",
+            "name": "Ničivý výpad",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_devastingcharge.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Hecarim na chvíli získá zvyšující se bonus k rychlosti pohybu. Jeho příští útok odhodí cíl zpět a způsobí mu dodatečné fyzické poškození podle toho, jak velkou vzdálenost od aktivace této schopnosti urazil.",
+            "description": "Hecarim získá na 4 sek. postupně se zvyšující bonus k rychlosti pohybu (od 25 do 75%). Svým dalším útokem cíl odhodí a způsobí mu 40/75/110/145/180 (+50% bonusového ÚP)–80/150/220/290/360 (+100% bonusového ÚP) bodů fyzického poškození v závislosti na tom, jak velkou vzdálenost schopností Ničivý výpad urazil.",
+            "markup": "Hecarim získá na <number of=\"Duration\">4</number> sek. postupně se zvyšující bonus k <speed>rychlosti pohybu</speed> (od <number of=\"MinMoveSpeed\" times=\"100\">25</number> do <number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">75%</number>). Svým dalším útokem cíl <status>odhodí</status> a způsobí mu <physicalDamage><number of=\"MinDamage\">40/75/110/145/180 (+50% bonusového ÚP)</number>–<number of=\"MaxDamage\">80/150/220/290/360 (+100% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> v závislosti na tom, jak velkou vzdálenost schopností <spellName>Ničivý výpad</spellName> urazil.",
+            "levelUp": [
+                {
+                    "name": "Minimální poškození",
+                    "text": "40/75/110/145/180"
+                },
+                {
+                    "name": "Maximální poškození",
+                    "text": "80/150/220/290/360"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "DistanceToMaxDamage": [
+                    1200
+                ],
+                "Duration": [
+                    4
+                ],
+                "Knockback": [
+                    300
+                ],
+                "MaxBaseDamage": [
+                    80,
+                    150,
+                    220,
+                    290,
+                    360
+                ],
+                "MaxMoveSpeed": [
+                    0.75
+                ],
+                "MinBaseDamage": [
+                    40,
+                    75,
+                    110,
+                    145,
+                    180
+                ],
+                "MinMoveSpeed": [
+                    0.25
+                ],
+                "TimeToMaxMoveSpeed": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "80/150/220/290/360 (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                150,
+                                220,
+                                290,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "40/75/110/145/180 (+50% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                75,
+                                110,
+                                145,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonusového ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.6
+                        ],
+                        "MaxBaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ],
+                        "MinBaseDamage": [
+                            50,
+                            65,
+                            80,
+                            95,
+                            110
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "100/130/160/190/220 (+120% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% bonusového ÚP",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "50/65/80/95/110 (+60% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% bonusového ÚP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim získá na 4 sek. postupně se zvyšující bonus k rychlosti pohybu (od 25 do 75%). Svým dalším útokem cíl odhodí a způsobí mu 50/65/80/95/110 (+60% bonusového ÚP)–100/130/160/190/220 (+120% bonusového ÚP) bodů fyzického poškození v závislosti na tom, jak velkou vzdálenost schopností Ničivý výpad urazil.",
+                    "markup": "Hecarim získá na <number of=\"Duration\">4</number> sek. postupně se zvyšující bonus k <speed>rychlosti pohybu</speed> (od <number of=\"MinMoveSpeed\" times=\"100\">25</number> do <number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">75%</number>). Svým dalším útokem cíl <status>odhodí</status> a způsobí mu <physicalDamage><number of=\"MinDamage\">50/65/80/95/110 (+60% bonusového ÚP)</number>–<number of=\"MaxDamage\">100/130/160/190/220 (+120% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> v závislosti na tom, jak velkou vzdálenost schopností <spellName>Ničivý výpad</spellName> urazil."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_HecarimR",
+            "name": "Nájezd stínů",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_onslaughtofshadows.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                50000
+            ],
+            "summary": "Hecarim vyvolá přízračné jezdce, vyrazí kupředu a způsobí magické poškození cílům před sebou. Po dokončení výpadu vytvoří tlakovou vlnu, která zastraší okolní nepřátele a zažene je na útěk.",
+            "description": "Hecarim vyvolá přízračné jezdce, vyrazí kupředu a způsobí 150/250/350 (+100% SS) bodů magického poškození každému, koho zasáhnou.\nPo dokončení výpadu vytvoří tlakovou vlnu, která zastraší okolní nepřátele a přinutí je 1 sek. prchat.",
+            "details": "Sám Hecarim se přesune pouze na cílovou pozici. Jezdci však vždy urazí plnou vzdálenost, která je dána schopností.",
+            "markup": "Hecarim vyvolá přízračné jezdce, vyrazí kupředu a způsobí <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% SS)</number> bodů magického poškození</magicDamage> každému, koho zasáhnou. <br><br>Po dokončení výpadu vytvoří tlakovou vlnu, která <status>zastraší</status> okolní nepřátele a přinutí je <number of=\"FearDuration\">1</number> sek. prchat.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DashSpeed": [
+                    1100
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "MaxDashRange": [
+                    1000
+                ],
+                "RangeForMaxFearDuration": [
+                    950
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/250/350 (+130% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% SS",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim vyvolá přízračné jezdce, vyrazí kupředu a způsobí 150/250/350 (+130% SS) bodů magického poškození každému, koho zasáhnou.\nPo dokončení výpadu vytvoří tlakovou vlnu, která zastraší okolní nepřátele a přinutí je 1 sek. prchat.",
+                    "markup": "Hecarim vyvolá přízračné jezdce, vyrazí kupředu a způsobí <magicDamage><number of=\"TotalDamage\">150/250/350 (+130% SS)</number> bodů magického poškození</magicDamage> každému, koho zasáhnou. <br><br>Po dokončení výpadu vytvoří tlakovou vlnu, která <status>zastraší</status> okolní nepřátele a přinutí je <number of=\"FearDuration\">1</number> sek. prchat."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_HecarimRMissile",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileGrab",
+                    "speed": 1200,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileGrabEmpty",
+                    "speed": 1200,
+                    "width": 180,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4Audio",
+                    "speed": 1100,
+                    "width": 280,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4C",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4L1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4L2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4R1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4R2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                50000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilní",
+        "Výpady"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_HecarimBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_HecarimCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_HecarimBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

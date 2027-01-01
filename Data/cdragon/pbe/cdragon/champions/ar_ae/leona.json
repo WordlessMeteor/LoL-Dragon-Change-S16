@@ -1,0 +1,741 @@
+{
+    "id": 89,
+    "alias": "Leona",
+    "name": "ليونا",
+    "title": "الفجر المشع",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/89.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.7999997,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 101,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 302,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeonaSunlightPassive",
+            "name": "ضوء الشمس",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonap.png",
+            "ranks": 1,
+            "summary": "تخضع تعويذات الضرر الأعداء لتأثير ضوء الشمس لمدة 1.5 ثانية. وعندما يلحق الأبطال الحلفاء الضرر بتلك الأهداف، يستهلكون ضوء الشمس لإلحاق ضرر سحر إضافي.",
+            "description": "تقوم قدرات ليونا بوسم الأعداء لمدة 2.5ث. يستهلك أبطال الحلفاء الآخرون العلامة عندما يلحقون الضرر بالعدو الموسوم، قيلحقون 32–151 (المستوى 1–18) ضرر سحر.",
+            "markup": "تقوم قدرات ليونا بوسم الأعداء لمدة <number of=\"MarkDuration\">2.5</number>ث. يستهلك أبطال الحلفاء الآخرون العلامة عندما يلحقون الضرر بالعدو الموسوم، قيلحقون <magicDamage><number of=\"TotalDamage\">32–151 (المستوى 1–18)</number> ضرر سحر</magicDamage>.",
+            "values": {
+                "MarkDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "32–151 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                32,
+                                39,
+                                46,
+                                53,
+                                60,
+                                67,
+                                74,
+                                81,
+                                88,
+                                95,
+                                102,
+                                109,
+                                116,
+                                123,
+                                130,
+                                137,
+                                144,
+                                151
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeonaShieldOfDaybreak",
+            "name": "درع بزوغ الفجر",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonaq.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 المانا",
+            "range": [
+                100
+            ],
+            "summary": "تستخدم ليونا درعها لتنفيذ هجومها الأساسي التالي فتلحق ضرر سحر إضافي وتصعق الهدف.",
+            "description": "يؤدي هجوم ليونا التالي إلى الصعق لمدة 1ث ويلحق 10/35/60/85/110 (+30% قوة القدرة) ضرر سحر إضافي.",
+            "details": "يجب استخدام الهجوم خلال 6 ثوانٍ وإلا فسيُفقد.",
+            "markup": "يؤدي هجوم ليونا التالي إلى <status>الصعق</status> لمدة <number of=\"StunDuration\">1</number>ث ويلحق <magicDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+30% قوة القدرة)</number></magicDamage> ضرر سحر إضافي.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "10/35/60/85/110"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    35,
+                    60,
+                    85,
+                    110
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "10/35/60/85/110 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                35,
+                                60,
+                                85,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeonaSolarBarrier",
+            "name": "الكسوف",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonaw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                450
+            ],
+            "summary": "ترفع ليونا درعها لكسب تقليص الضرر والدروع ومقاومة السحر. عند بداية انتهاء التأثير، إذا كان هناك أعداء قريبون فسوف تلحق ضرر سحر بهم وتطيل مدة التأثير.",
+            "description": "ترفع ليونا درعها، فتقلص الضرر الملحق بمقدار 8/12/16/20/24 وتكسب 20/27.5/35/42.5/50 (+20% الدروع الإضافية) دروع و 20/27.5/35/42.5/50 (+20% مقاومة السحر الإضافية) مقاومة سحر لمدة 3ث. بعد ذلك، ينفجر درعها، فيلحق 55/85/115/145/175 (+40% قوة القدرة) ضرر سحر بالأعداء في الجوار. إذا أصابت هدفًا واحدًا على الأقل، فإنها تحتفظ بمكافآت الدروع ومقاومة السحر لمدة 3ث إضافية.",
+            "details": "لا يمكن لتأثير تقليص الضرر أن يخفض الضرر إلى أقل من 50%.",
+            "markup": "ترفع ليونا درعها، فتقلص الضرر الملحق بمقدار <number of=\"FlatDamageReduction\">8/12/16/20/24</number> وتكسب <scaleArmor><number of=\"BonusArmorTooltip\">20/27.5/35/42.5/50 (+20% الدروع الإضافية)</number> دروع</scaleArmor> و <scaleMR><number of=\"BonusMRTooltip\">20/27.5/35/42.5/50 (+20% مقاومة السحر الإضافية)</number> مقاومة سحر</scaleMR> لمدة <number of=\"ArmorMRDuration\">3</number>ث. بعد ذلك، ينفجر درعها، فيلحق <magicDamage><number of=\"TotalDamageTooltip\">55/85/115/145/175 (+40% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء في الجوار. إذا أصابت هدفًا واحدًا على الأقل، فإنها تحتفظ بمكافآت <scaleArmor>الدروع</scaleArmor> و<scaleMR>مقاومة السحر</scaleMR> لمدة <number of=\"ArmorMRDuration\">3</number>ث إضافية.<br>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "الدروع ومقاومة السحر",
+                    "text": "20/27.5/35/42.5/50"
+                },
+                {
+                    "name": "تقليص الضرر",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "ArmorBaseBonus": [
+                    20,
+                    27.5,
+                    35,
+                    42.5,
+                    50
+                ],
+                "ArmorMRDuration": [
+                    3
+                ],
+                "ExplosionBaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "FlatDamageReduction": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "FlatDamageReductionMax": [
+                    0.5
+                ],
+                "MRBaseBonus": [
+                    20,
+                    27.5,
+                    35,
+                    42.5,
+                    50
+                ]
+            },
+            "formulas": {
+                "BonusArmorTooltip": {
+                    "text": "20/27.5/35/42.5/50 (+20% الدروع الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                27.5,
+                                35,
+                                42.5,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "20% الدروع الإضافية",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "BonusMRTooltip": {
+                    "text": "20/27.5/35/42.5/50 (+20% مقاومة السحر الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                27.5,
+                                35,
+                                42.5,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "20% مقاومة السحر الإضافية",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "55/85/115/145/175 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeonaZenithBlade",
+            "name": "سيف السطوع",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonae.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 المانا",
+            "range": [
+                875
+            ],
+            "summary": "تطلق ليونا صورة شمسية من سيفها فتلحق ضرر السحر بكل الأعداء في خط مستقيم. وعندما تتلاشى الصورة، يتم شل حركة آخر بطل معاد أصيب بها لفترة وجيزة وتندفع ليونا باتجاهه.",
+            "description": "تنقضّ ليونا بسيف من النور، فتلحق 50/90/130/170/210 (+40% قوة القدرة) ضرر سحر. ويتم تثبيت آخر بطل تصيبه لمدة 0.5ث وتندفع ليونا نحوه.",
+            "markup": "تنقضّ ليونا بسيف من النور، فتلحق <magicDamage><number of=\"TotalDamageTooltip\">50/90/130/170/210 (+40% قوة القدرة)</number> ضرر سحر</magicDamage>. ويتم <status>تثبيت</status> آخر بطل تصيبه لمدة <number of=\"RootDuration\">0.5</number>ث وتندفع ليونا نحوه.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "RootDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "50/90/130/170/210 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeonaZenithBladeMissile",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeonaSolarFlare",
+            "name": "الوهج الشمسي",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonar.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                1200
+            ],
+            "summary": "تستدعي ليونا شعاعًا من الطاقة الشمسية فتلحق الضرر بالأعداء ضمن منطقة محددة. يتم صعق الأعداء في مركز تلك المنطقة، بينما يتم إبطاء الأعداء على الحافة الخارجية.",
+            "description": "تستدعي ليونا شعاعًا ساطعًا من الطاقة الشمسية يلحق 150/225/300 (+80% قوة القدرة) ضرر سحر و يبطئ بنسبة 80% لمدة 1.75 ثانية. يتم صعق الأعداء الموجودين في المركز بدل إبطائهم.",
+            "markup": "تستدعي ليونا شعاعًا ساطعًا من الطاقة الشمسية يلحق <magicDamage><number of=\"ExplosionCalculatedDamage\">150/225/300 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> و <status>يبطئ</status> بنسبة <number of=\"SlowPercent\" unit=\"%\">80%</number> لمدة <number of=\"CCDuration\">1.75</number> ثانية. يتم <status>صعق</status> الأعداء الموجودين في المركز بدل <status>إبطائهم</status>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    100
+                ],
+                "CCDuration": [
+                    1.75
+                ],
+                "ExplosionAPRatio": [
+                    0.8
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "OnHitAPRatio": [
+                    0.15
+                ],
+                "OnHitBaseDamage": [
+                    30,
+                    40,
+                    50
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitStacks": [
+                    3,
+                    4,
+                    5
+                ],
+                "SlowPercent": [
+                    80
+                ]
+            },
+            "formulas": {
+                "ExplosionCalculatedDamage": {
+                    "text": "150/225/300 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{f4c90e5c}": {
+                    "text": "30/40/50 (+15% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% قوة القدرة",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ExplosionAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ExplosionCalculatedDamage": {
+                            "text": "150/225/300 (+100% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% قوة القدرة",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تستدعي ليونا شعاعًا ساطعًا من الطاقة الشمسية يلحق 150/225/300 (+100% قوة القدرة) ضرر سحر و يبطئ بنسبة 80% لمدة 1.75 ثانية. يتم صعق الأعداء الموجودين في المركز بدل إبطائهم.",
+                    "markup": "تستدعي ليونا شعاعًا ساطعًا من الطاقة الشمسية يلحق <magicDamage><number of=\"ExplosionCalculatedDamage\">150/225/300 (+100% قوة القدرة)</number> ضرر سحر</magicDamage> و <status>يبطئ</status> بنسبة <number of=\"SlowPercent\" unit=\"%\">80%</number> لمدة <number of=\"CCDuration\">1.75</number> ثانية. يتم <status>صعق</status> الأعداء الموجودين في المركز بدل <status>إبطائهم</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "مبادر",
+        "إعاقة تحكم"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03768
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "LeonaCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "LeonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "LeonaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1095 @@
+{
+    "id": 60076,
+    "alias": "Jade_Nidalee",
+    "name": "Нидали",
+    "title": "Дикая охотница",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60076.png",
+    "resource": "Мана",
+    "stats": {
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 52.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 525,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 90,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 265,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 120,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NidaleeProwl",
+            "name": "Крадущийся зверь",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_ontheprowl.png",
+            "ranks": 1,
+            "range": [
+                1400
+            ],
+            "summary": "Когда Нидали проходит сквозь кусты, ее скорость передвижения увеличивается.",
+            "description": "Перемещаясь в кустах, Нидали получает 15% скорости передвижения на 2 сек.",
+            "markup": "Перемещаясь в кустах, Нидали получает <speed><number of=\"BrushMoveSpeed\" times=\"100\" unit=\"%\">15%</number> скорости передвижения</speed> на <number of=\"MoveSpeedDuration\">2</number> сек.",
+            "values": {
+                "BrushMoveSpeed": [
+                    0.15
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ]
+            },
+            "castRange": [
+                1400
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NidaleeJavelinToss",
+            "name": "Бросок копья / Добивание",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_javelinthrow.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Мана",
+            "range": [
+                1500
+            ],
+            "summary": "В человеческой форме Нидали бросает в указанном направлении копье. Его урон зависит от дистанции. В форме пумы Нидали старается добить цель, усиливая свою следующую автоатаку. Следующий удар нанесет тем больше урона, чем меньше у цели здоровья.",
+            "description": "Человеческая форма: Нидали бросает копье, нанося 55/95/140/185/230 (+65% силы умений)–137.5/237.5/350/462.5/575 (+162.5% силы умений) ед. маг. урона при попадании, в зависимости от дистанции от Нидали до цели.\nФорма пумы: следующая автоатака Нидали наносит 40/70/100 (+100% силы атаки)–120/210/300 (+300% силы атаки) ед. физ. урона (зависит от недост. здоровья цели).",
+            "markup": "<keywordMajor>Человеческая форма:</keywordMajor> Нидали бросает копье, нанося <magicDamage><number of=\"{d2b61fd4}\">55/95/140/185/230 (+65% силы умений)</number></magicDamage>–<magicDamage><number of=\"MaxDamage\">137.5/237.5/350/462.5/575 (+162.5% силы умений)</number> ед. маг. урона</magicDamage> при попадании, в зависимости от дистанции от Нидали до цели. <br><br><keywordMajor>Форма пумы:</keywordMajor> следующая автоатака Нидали наносит <physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage\">40/70/100 (+100% силы атаки)</number></physicalDamage>–<physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:{ee8e64b1}\">120/210/300 (+300% силы атаки)</number> ед. физ. урона</physicalDamage> (зависит от недост. здоровья цели).",
+            "levelUp": [
+                {
+                    "name": "Затраты маны на Бросок копья",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Урон",
+                    "text": "55/95/140/185/230"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "Damage": [
+                    55,
+                    95,
+                    140,
+                    185,
+                    230
+                ],
+                "MaxDamageMultiplier": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage": {
+                    "text": "40/70/100 (+100% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Jade_NidaleeAspectOfTheCougar:{ee8e64b1}": {
+                    "text": "120/210/300 (+300% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "300% силы атаки",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "137.5/237.5/350/462.5/575 (+162.5% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                137.5,
+                                237.5,
+                                350,
+                                462.5,
+                                575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "162.5% силы умений",
+                            "values": [
+                                1.625
+                            ]
+                        }
+                    ]
+                },
+                "{d2b61fd4}": {
+                    "text": "55/95/140/185/230 (+65% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                140,
+                                185,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% силы умений",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_NidaleeTakedown",
+                    "name": "Бросок копья / Добивание",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_takedown.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "range": [
+                        500
+                    ],
+                    "summary": "В человеческой форме Нидали бросает в указанном направлении копье. Его урон зависит от дистанции. В форме пумы Нидали старается добить цель, усиливая свою следующую автоатаку. Следующий удар нанесет тем больше урона, чем меньше у цели здоровья.",
+                    "description": "Форма пумы: следующая автоатака Нидали наносит 40/70/100 (+100% силы атаки)–120/210/300 (+300% силы атаки) ед. физ. урона (зависит от недост. здоровья цели).\nЧеловеческая форма: Нидали бросает копье, нанося 55/95/140/185/230 (+65% силы умений)–137.5/237.5/350/462.5/575 (+162.5% силы умений) ед. маг. урона при попадании, в зависимости от дистанции от Нидали до цели.",
+                    "markup": "<keywordMajor>Форма пумы:</keywordMajor> следующая автоатака Нидали наносит <physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage\">40/70/100 (+100% силы атаки)</number></physicalDamage>–<physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:{ee8e64b1}\">120/210/300 (+300% силы атаки)</number> ед. физ. урона</physicalDamage> (зависит от недост. здоровья цели).<br><br><keywordMajor>Человеческая форма:</keywordMajor> Нидали бросает копье, нанося <magicDamage><number of=\"Jade_NidaleeJavelinToss:{d2b61fd4}\">55/95/140/185/230 (+65% силы умений)</number></magicDamage>–<magicDamage><number of=\"Jade_NidaleeJavelinToss:MaxDamage\">137.5/237.5/350/462.5/575 (+162.5% силы умений)</number> ед. маг. урона</magicDamage> при попадании, в зависимости от дистанции от Нидали до цели.",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage": {
+                            "text": "40/70/100 (+100% силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        70,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% силы атаки",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeAspectOfTheCougar:{ee8e64b1}": {
+                            "text": "120/210/300 (+300% силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        210,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "300% силы атаки",
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeJavelinToss:MaxDamage": {
+                            "text": "137.5/237.5/350/462.5/575 (+162.5% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        137.5,
+                                        237.5,
+                                        350,
+                                        462.5,
+                                        575
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "162.5% силы умений",
+                                    "values": [
+                                        1.625
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeJavelinToss:{d2b61fd4}": {
+                            "text": "55/95/140/185/230 (+65% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% силы умений",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        500
+                    ],
+                    "targeting": "self",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NidaleeJavelinToss",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1500
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NidaleeBushwhack",
+            "name": "Ловушка / Прыжок",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_bushwhack.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Мана",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                900
+            ],
+            "summary": "В человеческой форме Нидали ставит ловушку, раскрывающую пораженного врага, наносящую ему урон и снижающую его броню и сопр. магии. В форме пумы Нидали прыгает вперед, нанося небольшой урон по области в точке приземления.",
+            "description": "Человеческая форма: Нидали ставит ловушку, наносящую 80/125/170/215/260 (+40% силы умений) ед. маг. урона в течение 2.5 сек., раскрывающую цель и снижающую броню и сопр. магии цели на 20/25/30/35/40% на 12 сек. Ловушка действует 4 мин.\nФорма пумы: Нидали прыгает вперед, нанося 125/175/225 (+40% силы умений) ед. маг. урона врагам поблизости.",
+            "markup": "<keywordMajor>Человеческая форма:</keywordMajor> Нидали ставит ловушку, наносящую <magicDamage><number of=\"DamagePerSecond\">80/125/170/215/260 (+40% силы умений)</number> ед. маг. урона</magicDamage> в течение <number of=\"DamageDuration\">2.5</number> сек., раскрывающую цель и <status>снижающую</status> <scaleArmor>броню</scaleArmor> и <scaleMR>сопр. магии</scaleMR> цели на <number of=\"ResistDecreases\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> на <number of=\"ShredDuration\">12</number> сек. Ловушка действует <number of=\"TrapDurationMins\">4</number> мин.<br><br><keywordMajor>Форма пумы:</keywordMajor> Нидали прыгает вперед, нанося <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalPounceDamage\">125/175/225 (+40% силы умений)</number> ед. маг. урона</magicDamage> врагам поблизости.",
+            "levelUp": [
+                {
+                    "name": "Урон от Ловушки",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Снижение брони / сопр. магии от ловушки",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DamageDuration": [
+                    2.5
+                ],
+                "DamagePerSecondData": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "ResistDecreases": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ShredDuration": [
+                    12
+                ],
+                "TrapDurationMins": [
+                    4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "80/125/170/215/260 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTick": {
+                    "text": "20/31.25/42.5/53.75/65 (+10% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                31.25,
+                                42.5,
+                                53.75,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% силы умений",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "Jade_NidaleeAspectOfTheCougar:TotalPounceDamage": {
+                    "text": "125/175/225 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_NidaleePounce",
+                    "name": "Ловушка / Прыжок",
+                    "icon": "game/assets/characters/nidalee/hud/icons2d/nidalee_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        3.5
+                    ],
+                    "costText": "Без стоимости",
+                    "range": [
+                        400
+                    ],
+                    "summary": "В человеческой форме Нидали ставит ловушку, раскрывающую пораженного врага, наносящую ему урон и снижающую его броню и сопр. магии. В форме пумы Нидали прыгает вперед, нанося небольшой урон по области в точке приземления.",
+                    "description": "Форма пумы: Нидали прыгает вперед, нанося 125/175/225 (+40% силы умений) ед. маг. урона врагам поблизости.\nЧеловеческая форма: Нидали ставит ловушку, наносящую 80/125/170/215/260 (+40% силы умений) ед. маг. урона в течение 2.5 сек., раскрывающую цель и снижающую броню и сопр. магии цели на 20/25/30/35/40% на 12 сек.",
+                    "markup": "<keywordMajor>Форма пумы:</keywordMajor> Нидали прыгает вперед, нанося <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalPounceDamage\">125/175/225 (+40% силы умений)</number> ед. маг. урона</magicDamage> врагам поблизости.<br><br><keywordMajor>Человеческая форма:</keywordMajor> Нидали ставит ловушку, наносящую <magicDamage><number of=\"Jade_NidaleeBushwhack:DamagePerSecond\">80/125/170/215/260 (+40% силы умений)</number> ед. маг. урона</magicDamage> в течение <number of=\"Jade_NidaleeBushwhack:DamageDuration\">2.5</number> сек., раскрывающую цель и <status>снижающую</status> <scaleArmor>броню</scaleArmor> и <scaleMR>сопр. магии цели на <number of=\"Jade_NidaleeBushwhack:ResistDecreases\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></scaleMR> на <number of=\"Jade_NidaleeBushwhack:ShredDuration\">12</number> сек.",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalPounceDamage": {
+                            "text": "125/175/225 (+40% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        175,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% силы умений",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:DamageDuration": {
+                            "text": "2.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:DamagePerSecond": {
+                            "text": "80/125/170/215/260 (+40% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% силы умений",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:ResistDecreases": {
+                            "text": "0.2/0.25/0.3/0.35/0.4",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.35,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:ShredDuration": {
+                            "text": "12",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "targeting": "area",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NidaleePrimalSurge",
+            "name": "Зов предков / Размах",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_primalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                80,
+                100,
+                120,
+                140
+            ],
+            "costText": "60/80/100/120/140 Мана",
+            "range": [
+                575
+            ],
+            "summary": "В человеческой форме Нидали призывает дух пумы, леча союзников и давая им скорость атаки. В форме пумы Нидали быстро бьет когтями врагов перед собой.",
+            "description": "Человеческая форма: Нидали восстанавливает союзному чемпиону 50/85/120/155/190 (+70% силы умений) здоровья и дает ему 20/30/40/50/60% скорости атаки на 7 сек.\nФорма пумы: Нидали бьет когтями врагов перед собой, нанося 150/225/300 (+60% силы умений) ед. маг. урона.",
+            "markup": "<keywordMajor>Человеческая форма:</keywordMajor> Нидали восстанавливает союзному чемпиону <healing><number of=\"TotalHealing\">50/85/120/155/190 (+70% силы умений)</number></healing> здоровья и дает ему <attackSpeed><number of=\"BonusAS\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> скорости атаки</attackSpeed> на <number of=\"ASDuration\">7</number> сек.<br><br><keywordMajor>Форма пумы:</keywordMajor> Нидали бьет когтями врагов перед собой, нанося <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage\">150/225/300 (+60% силы умений)</number> ед. маг. урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Восстановление здоровья от Зова предков",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "Увеличение скорости атаки от Зова предков",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Затраты маны на Зов предков",
+                    "text": "60/80/100/120/140"
+                }
+            ],
+            "values": {
+                "ASDuration": [
+                    7
+                ],
+                "BaseHeal": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "BonusAS": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage": {
+                    "text": "150/225/300 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "50/85/120/155/190 (+70% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_NidaleeSwipe",
+                    "name": "Зов предков / Размах",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_swipe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        350
+                    ],
+                    "summary": "В человеческой форме Нидали призывает дух пумы, леча союзников и давая им скорость атаки. В форме пумы Нидали быстро бьет когтями врагов перед собой.",
+                    "description": "Форма пумы: Нидали бьет когтями врагов перед собой, нанося 150/225/300 (+60% силы умений) ед. маг. урона.\nЧеловеческая форма: Нидали восстанавливает союзному чемпиону 50/85/120/155/190 (+70% силы умений) здоровья и дает ему 20/30/40/50/60% скорости атаки на 7 сек.",
+                    "markup": "<keywordMajor>Форма пумы:</keywordMajor> Нидали бьет когтями врагов перед собой, нанося <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage\">150/225/300 (+60% силы умений)</number> ед. маг. урона</magicDamage>.<br><br><keywordMajor>Человеческая форма:</keywordMajor> Нидали восстанавливает союзному чемпиону <healing><number of=\"Jade_NidaleePrimalSurge:TotalHealing\">50/85/120/155/190 (+70% силы умений)</number></healing> здоровья и дает ему <attackSpeed><number of=\"Jade_NidaleePrimalSurge:BonusAS\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> скорости атаки</attackSpeed> на <number of=\"Jade_NidaleePrimalSurge:ASDuration\">7</number> сек.",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage": {
+                            "text": "150/225/300 (+60% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% силы умений",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:ASDuration": {
+                            "text": "7",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:BonusAS": {
+                            "text": "0.2/0.3/0.4/0.5/0.6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.3,
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:TotalHealing": {
+                            "text": "50/85/120/155/190 (+70% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        85,
+                                        120,
+                                        155,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% силы умений",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        350
+                    ],
+                    "targeting": "cone",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                575
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NidaleeAspectOfTheCougar",
+            "name": "Форма пумы",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_aspectofthecougar.png",
+            "ranks": 3,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Нидали принимает форму пумы, получая новые умения и скорость передвижения.",
+            "description": "Человеческая форма: Нидали принимает форму дикой пумы, получая 20 скорости передвижения. Ее баз. умениями становятся Добивание, Прыжок и Размах.\nФорма пумы: Нидали вновь становится человеком.",
+            "markup": "<keywordMajor>Человеческая форма:</keywordMajor> Нидали принимает форму дикой пумы, получая <speed><number of=\"CougarMoveSpeed\">20</number> скорости передвижения</speed>. Ее баз. умениями становятся <spellName>Добивание</spellName>, <spellName>Прыжок</spellName> и <spellName>Размах</spellName>.<br><br><keywordMajor>Форма пумы:</keywordMajor> Нидали вновь становится человеком.",
+            "levelUp": [
+                {
+                    "name": "Урон от Добивания",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "Урон от Прыжка",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "Урон от Размаха",
+                    "text": "150/225/300"
+                }
+            ],
+            "values": {
+                "CougarMoveSpeed": [
+                    20
+                ],
+                "PounceAPRatio": [
+                    0.4
+                ],
+                "PounceDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "SwipeADRatio": [
+                    0.7
+                ],
+                "SwipeAPRatio": [
+                    0.6
+                ],
+                "SwipeDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "TakedownADRatio": [
+                    1
+                ],
+                "TakedownBaseDamage": [
+                    40,
+                    70,
+                    100
+                ],
+                "TakedownMaxDamageMultiplier": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalPounceDamage": {
+                    "text": "125/175/225 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalSwipeDamage": {
+                    "text": "150/225/300 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalTakedownDamage": {
+                    "text": "40/70/100 (+100% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{ee8e64b1}": {
+                    "text": "120/210/300 (+300% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "300% силы атаки",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Смена формы",
+        "Подвижность"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.29850745,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NidaleeBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NidaleeCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NidaleeCougarCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeCougarBasicAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeCougarBasicAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

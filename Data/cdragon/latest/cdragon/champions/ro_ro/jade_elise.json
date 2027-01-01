@@ -1,0 +1,1155 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "Elise",
+    "title": "Regina-păianjen",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "Regina-păianjen",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "Formă umană: loviturile cu abilitățile stochează pui de păianjen inactivi. Formă de păianjen: atacurile provoacă daune magice bonus, iar puii de păianjen atacă odată cu tine.",
+            "description": "Formă umană: loviturile cu abilitățile oferă pui de păianjen inactivi, până la maximum 2/3/4/5.\nFormă de păianjen: atacurile provoacă 10/20/30/40 (+30% AP) daune magice bonus, iar puii de păianjen atacă inamicii din apropiere, fiecare provocând 10/20/30/40 (+10% AP) daune fizice.",
+            "details": "Puii de păianjen au 90–260 (Nivel 1–18) viață, 30/50/70/90 armură, 50/70/90/110 rezistență la magie și primesc doar 75% daune AoE.",
+            "markup": "<keywordMajor>Formă umană</keywordMajor>: loviturile cu abilitățile oferă <keywordMajor>pui de păianjen</keywordMajor> inactivi, până la maximum <scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus>.<br><br><keywordMajor>Formă de păianjen</keywordMajor>: atacurile provoacă <magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% AP)</number> daune magice bonus</magicDamage>, iar <keywordMajor>puii de păianjen</keywordMajor> atacă inamicii din apropiere, fiecare provocând <physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% AP)</number> daune fizice</physicalDamage>.",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "Neurotoxină / Mușcătura veninoasă",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mană",
+            "range": [
+                615
+            ],
+            "summary": "Formă umană: daunele cresc în funcție de viața actuală a inamicului. Formă de păianjen: se năpustește spre un inamic, provocând mai multe daune pe măsură ce viața acestuia scade.",
+            "description": "Formă umană: scuipă o neurotoxină, provocând daune magice în valoare de 40/80/120/160/200 plus 8% (+3% / 100 AP) din viața actuală a țintei. Daunele în funcție de viață sunt limitate la 60/120/180/240/300 împotriva monștrilor.",
+            "details": "Formă de păianjen: se năpustește spre un inamic, provocându-i daune magice în valoare de 60/110/160/210/260 plus 8% (+3% / 100 AP) din viața lipsă a țintei. Daunele în funcție de viață sunt limitate la 60/120/180/240/300 împotriva monștrilor.",
+            "markup": "<keywordMajor>Formă umană</keywordMajor>: scuipă o neurotoxină, provocând <magicDamage>daune magice în valoare de <number of=\"BaseDamage\">40/80/120/160/200</number> plus <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 AP)</number> din viața actuală a țintei</magicDamage>. Daunele în funcție de viață sunt limitate la <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> împotriva monștrilor.",
+            "levelUp": [
+                {
+                    "name": "Daune ''Neurotoxină''",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Limită de daune împotriva monștrilor din ''Neurotoxină''",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Cost de mană",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "Daune ''Mușcătura veninoasă''",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Limită de daune împotriva monștrilor din ''Mușcătura veninoasă''",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% viața actuală a țintei) (+0.03% AP × viața actuală a țintei)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% AP × viața actuală a țintei",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% viața actuală a țintei",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "Mușcătura veninoasă / Neurotoxină",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "Se năpustește spre un inamic, provocând mai multe daune pe măsură ce viața acestuia scade.",
+                    "description": "Formă de păianjen: se năpustește spre un inamic, provocându-i daune magice în valoare de 60/110/160/210/260 plus 8% (+3% / 100 AP) din viața lipsă a țintei. Daunele în funcție de viață sunt limitate la 60/120/180/240/300 împotriva monștrilor.",
+                    "details": "Formă umană: scuipă o neurotoxină, provocând daune magice în valoare de 40/80/120/160/200 plus 8% (+3% / 100 AP) din viața actuală a țintei. Daunele în funcție de viață sunt limitate la 60/120/180/240/300 împotriva monștrilor.",
+                    "markup": "<keywordMajor>Formă de păianjen</keywordMajor>: se năpustește spre un inamic, provocându-i <magicDamage>daune magice în valoare de <number of=\"BaseDamage\">60/110/160/210/260</number> plus <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 AP)</number> din viața lipsă a țintei</magicDamage>. Daunele în funcție de viață sunt limitate la <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> împotriva monștrilor.",
+                    "levelUp": [
+                        {
+                            "name": "Daune ''Neurotoxină''",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "Limită de daune împotriva monștrilor din ''Neurotoxină''",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "Cost de mană",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "Daune ''Mușcătura veninoasă''",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "Limită de daune împotriva monștrilor din ''Mușcătura veninoasă''",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 AP",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% viața lipsă a țintei) (+0.03% AP × viața lipsă a țintei)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% AP × viața lipsă a țintei",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% viața lipsă a țintei",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "Păianjen exploziv / Frenezia păianjenilor",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mană",
+            "range": [
+                950
+            ],
+            "summary": "Lansează un pui de păianjen exploziv care urmărește inamicii din apropiere.",
+            "description": "Formă umană: invocă un pui de păianjen exploziv care urmărește inamicii din apropiere, explodând la contact sau după 3 secunde și provocând 75/125/175/225/275 (+80% AP) daune magice.",
+            "details": "Formă de păianjen Pasivă: pui de păianjen primesc 5/10/15/20/25% viteză de atac.\nActivă: Elise și puii de păianjen primesc 60/80/100/120/140% viteză de atac timp de 3 secunde. În timpul freneziei, atacurile ei și ale puilor de păianjen îi refac 4 (+4% AP) viață.",
+            "markup": "<keywordMajor>Formă umană</keywordMajor>: invocă un pui de păianjen exploziv care urmărește inamicii din apropiere, explodând la contact sau după <number of=\"TimeToExplode\">3</number> secunde și provocând <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune ''Păianjen exploziv''",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Cost de mană ''Păianjen exploziv''",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Viteză de atac pasivă pui de păianjen",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Viteză de atac din ''Frenezia păianjenilor''",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "Frenezia păianjenilor",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Puii de păianjen primesc viteză de atac pasivă. Activează pentru a crește viteza de atac a lui Elise și a puilor de păianjen și a o vindeca pe Elise când aceștia atacă.",
+                    "description": "Formă de păianjen Pasivă: pui de păianjen primesc 5/10/15/20/25% viteză de atac.\nActivă: Elise și puii de păianjen primesc 60/80/100/120/140% viteză de atac timp de 3 secunde. În timpul freneziei, atacurile ei și ale puilor de păianjen îi refac 4 (+4% AP) viață.",
+                    "details": "Formă umană: invocă un pui de păianjen exploziv care urmărește inamicii din apropiere, explodând la contact sau după 3 secunde și provocând 75/125/175/225/275 (+80% AP) daune magice.",
+                    "markup": "<keywordMajor>Formă de păianjen</keywordMajor> <spellPassive>Pasivă:</spellPassive> <keywordMajor>pui de păianjen</keywordMajor> primesc <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> viteză de atac</attackSpeed>.<br><br><spellActive>Activă:</spellActive> Elise și <keywordMajor>puii de păianjen</keywordMajor> primesc <attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number> viteză de atac</attackSpeed> timp de <number of=\"SpiderWDuration\">3</number> secunde. În timpul freneziei, atacurile ei și ale puilor de păianjen îi refac <healing><number of=\"TotalHealing\">4 (+4% AP)</number> viață</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "Daune ''Păianjen exploziv''",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "Cost de mană ''Păianjen exploziv''",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "Viteză de atac pasivă pui de păianjen",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "Viteză de atac din ''Frenezia păianjenilor''",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% AP",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "Cocon / Rapel",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                1075
+            ],
+            "summary": "Lansează un cocon care amețește primul inamic lovit și îl dezvăluie dacă este vizibil.",
+            "description": "Formă umană: aruncă un cocon care amețește timp de 1.5 secunde și dezvăluie ținta.",
+            "details": "''Coconul'' nu dezvăluie unitățile invizibile.",
+            "markup": "<keywordMajor>Formă umană</keywordMajor>: aruncă un cocon care <status>amețește</status> timp de <number of=\"HumanEDuration\">1.5</number> secunde și <status>dezvăluie</status> ținta.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare ''Cocon''",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Timp de reactivare ''Rapel''",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "Rapel / Cocon",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "Se înalță în aer cu puii de păianjen, devenind imposibil de țintit, apoi coboară asupra unui inamic.",
+                    "description": "Formă de păianjen: se înalță în aer cu puii de păianjen, devenind imposibil de țintit și dezvăluind inamicii din apropiere. Refolosește pe un inamic pentru a coborî asupra lui.",
+                    "details": "Formă umană: aruncă un cocon care amețește timp de 1.5 secunde și dezvăluie ținta.",
+                    "markup": "<keywordMajor>Formă de păianjen</keywordMajor>: se înalță în aer cu <keywordMajor>puii de păianjen</keywordMajor>, devenind imposibil de țintit și dezvăluind inamicii din apropiere. <recast>Refolosește</recast> pe un inamic pentru a coborî asupra lui.",
+                    "levelUp": [
+                        {
+                            "name": "Timp de reactivare ''Cocon''",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "Timp de reactivare ''Rapel''",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "Formă de păianjen",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Se transformă într-un păianjen, primind atacuri melee, viteză de mișcare, abilități noi și puii de păianjen inactivi.",
+            "description": "Se transformă în forma de păianjen, devenind melee, provocând 10/20/30/40 (+30% AP) daune magice bonus la impact și invocând puii de păianjen inactivi, care provoacă 10/20/30/40 (+10% AP) daune fizice cu fiecare atac.",
+            "details": "Revine la forma umană. Puii de păianjen devin inactivi.",
+            "markup": "Se transformă în <keywordMajor>forma de păianjen</keywordMajor>, devenind melee, provocând <magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% AP)</number> daune magice bonus</magicDamage> la impact și invocând <keywordMajor>puii de păianjen</keywordMajor> inactivi, care provoacă <physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% AP)</number> daune fizice</physicalDamage> cu fiecare atac.",
+            "levelUp": [
+                {
+                    "name": "Daune din atac în forma de păianjen",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Daune din atac pui de păianjen",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Număr maxim pui de păianjen",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "Armură pui de păianjen",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "Rezistență la magie pui de păianjen",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "Formă umană",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "Revine la forma umană și stochează puii de păianjen pentru următoarea transformare.",
+                    "description": "Revine la forma umană. Puii de păianjen devin inactivi.",
+                    "details": "Se transformă în forma de păianjen, devenind melee, provocând 10/20/30/40 (+30% AP) daune magice bonus la impact și invocând puii de păianjen inactivi, care provoacă 10/20/30/40 (+10% AP) daune fizice cu fiecare atac.",
+                    "markup": "Revine la <keywordMajor>forma umană</keywordMajor>. <keywordMajor>Puii de păianjen</keywordMajor> devin inactivi.",
+                    "levelUp": [
+                        {
+                            "name": "Daune din atac în forma de păianjen",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Daune din atac pui de păianjen",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Număr maxim pui de păianjen",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "Armură pui de păianjen",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "Rezistență la magie pui de păianjen",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Transfigurator",
+        "Daune pe termen scurt"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

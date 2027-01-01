@@ -1,0 +1,745 @@
+{
+    "id": 122,
+    "alias": "Darius",
+    "name": "다리우스",
+    "title": "녹서스의 실력자",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/122.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 37,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "health": 652,
+        "healthPerLevel": 114,
+        "healthRegen": 2,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 263,
+        "manaPerLevel": 58,
+        "manaRegen": 1.32,
+        "manaRegenPerLevel": 0.07,
+        "moveSpeed": 340,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DariusHemoMarker",
+            "name": "과다출혈",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_hemorrhage.png",
+            "ranks": 1,
+            "summary": "다리우스의 기본 공격과 스킬 공격은 적에게 출혈을 일으켜 5초 동안 물리 피해를 입힙니다. 최대 5회까지 중첩됩니다. 최대 중첩 시 다리우스가 분노하며 공격력이 크게 증가합니다.",
+            "description": "다리우스의 기본 공격과 공격 스킬이 대상에게 과다출혈을 일으켜 5초에 걸쳐 13–30 (레벨 1–18) (+25% 추가 공격력)의 물리 피해를 입힙니다. 이 효과는 최대 5번 중첩됩니다.\n적이 최대로 중첩되거나 녹서스의 단두대 스킬로 처치되면 5초 동안 다리우스의 공격력이 25–200 (레벨 1–18) (+4% 추가 체력) 증가하고 모든 기본 공격과 스킬 공격 사용 시 과다출혈 중첩이 5번 적용됩니다.",
+            "details": "과다출혈은 정글 몬스터에게 250%의 피해를 입힙니다.",
+            "markup": "다리우스의 기본 공격과 공격 스킬이 대상에게 <keywordMajor>과다출혈</keywordMajor>을 일으켜 <number of=\"BleedDuration\">5</number>초에 걸쳐 <physicalDamage><number of=\"BleedDamagePerStack\">13–30 (레벨 1–18) (+25% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 이 효과는 최대 <number of=\"MaxStacks\">5</number>번 중첩됩니다.<br><br>적이 최대로 중첩되거나 <spellName>녹서스의 단두대</spellName> 스킬로 처치되면 <number of=\"BleedDuration\">5</number>초 동안 다리우스의 <scaleAD>공격력이 <number of=\"NoxianMightBonusAD\">25–200 (레벨 1–18) (+4% 추가 체력)</number></scaleAD> 증가하고 모든 기본 공격과 스킬 공격 사용 시 <keywordMajor>과다출혈</keywordMajor> 중첩이 <number of=\"MaxStacks\">5</number>번 적용됩니다.",
+            "values": {
+                "BleedDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "MonsterMod": [
+                    2.5
+                ],
+                "SecondsPerTick": [
+                    1.26
+                ]
+            },
+            "formulas": {
+                "BleedDamagePerStack": {
+                    "text": "13–30 (레벨 1–18) (+25% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25,
+                                26,
+                                27,
+                                28,
+                                29,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% 추가 공격력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "NoxianMightBonusAD": {
+                    "text": "25–200 (레벨 1–18) (+4% 추가 체력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                29,
+                                33,
+                                37,
+                                41,
+                                46,
+                                51,
+                                56,
+                                61,
+                                66,
+                                74,
+                                82,
+                                90,
+                                112,
+                                134,
+                                156,
+                                178,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% 추가 체력",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "DariusCleave",
+            "name": "학살",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_decimate.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                7.75,
+                6.5,
+                5.25,
+                4
+            ],
+            "cost": [
+                25,
+                30,
+                35,
+                40,
+                45
+            ],
+            "costText": "25/30/35/40/45 마나",
+            "range": [
+                1
+            ],
+            "summary": "다리우스가 도끼를 큰 원의 형태로 휘두릅니다. 도끼날에 맞은 적들은 도끼자루에 맞은 적들보다 더 큰 피해를 입습니다. 다리우스는 도끼날에 맞은 적 챔피언과 대형 몬스터의 수에 비례하여 체력이 회복됩니다.",
+            "description": "다리우스가 도끼를 들어 올린 후 주위로 휘둘러 도끼날로는 50/80/110/140/170 (+100/110/120/130/140% 공격력)의 물리 피해, 도끼 자루로는 17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% 공격력)의 피해를 입힙니다. 도끼 자루에 맞은 적은 과다출혈이 중첩되지 않습니다.\n다리우스는 도끼날로 맞힌 적 챔피언과 대형 정글 몬스터 하나당 잃은 체력의 17%를 회복합니다. 최대 51%까지 회복됩니다.",
+            "markup": "다리우스가 도끼를 들어 올린 후 주위로 휘둘러 도끼날로는 <physicalDamage><number of=\"BladeDamage\">50/80/110/140/170 (+100/110/120/130/140% 공격력)</number>의 물리 피해</physicalDamage>, 도끼 자루로는 <physicalDamage><number of=\"HandleDamage\">17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% 공격력)</number>의 피해</physicalDamage>를 입힙니다. 도끼 자루에 맞은 적은 <keywordMajor>과다출혈</keywordMajor>이 중첩되지 않습니다.<br><br>다리우스는 도끼날로 맞힌 적 챔피언과 대형 정글 몬스터 하나당 <healing>잃은 체력의 <number of=\"MissingHealthHeal\" unit=\"%\">17%</number></healing>를 회복합니다. 최대 <healing><number of=\"MissingHealPercent\" unit=\"%\">51%</number></healing>까지 회복됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "총 공격력 %",
+                    "text": "100/110/120/130/140%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "9/7.75/6.5/5.25/4"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "25/30/35/40/45"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "InnerCircleDamagePercent": [
+                    35
+                ],
+                "MissingHealPercent": [
+                    51
+                ],
+                "MissingHealthHeal": [
+                    17
+                ],
+                "TotalADRatio": [
+                    100,
+                    110,
+                    120,
+                    130,
+                    140
+                ]
+            },
+            "formulas": {
+                "BladeDamage": {
+                    "text": "50/80/110/140/170 (+100/110/120/130/140% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100/110/120/130/140% 공격력",
+                            "values": [
+                                1,
+                                1.1,
+                                1.2,
+                                1.3,
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "HandleDamage": {
+                    "text": "17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                28,
+                                38.5,
+                                49,
+                                59.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "35/38.5/42/45.5/49% 공격력",
+                            "values": [
+                                0.35,
+                                0.385,
+                                0.42,
+                                0.455,
+                                0.49
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MissingHealthHeal": [
+                            10
+                        ],
+                        "TotalADRatio": [
+                            80,
+                            90,
+                            100,
+                            110,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "BladeDamage": {
+                            "text": "50/80/110/140/170 (+80/90/100/110/120% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "80/90/100/110/120% 공격력",
+                                    "values": [
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "HandleDamage": {
+                            "text": "17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17.5,
+                                        28,
+                                        38.5,
+                                        49,
+                                        59.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "28/31.5/35/38.5/42% 공격력",
+                                    "values": [
+                                        0.28,
+                                        0.315,
+                                        0.35,
+                                        0.385,
+                                        0.42
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "다리우스가 도끼를 들어 올린 후 주위로 휘둘러 도끼날로는 50/80/110/140/170 (+80/90/100/110/120% 공격력)의 물리 피해, 도끼 자루로는 17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% 공격력)의 피해를 입힙니다. 도끼 자루에 맞은 적은 과다출혈이 중첩되지 않습니다.\n다리우스는 도끼날로 맞힌 적 챔피언과 대형 정글 몬스터 하나당 잃은 체력의 10%를 회복합니다. 최대 51%까지 회복됩니다.",
+                    "markup": "다리우스가 도끼를 들어 올린 후 주위로 휘둘러 도끼날로는 <physicalDamage><number of=\"BladeDamage\">50/80/110/140/170 (+80/90/100/110/120% 공격력)</number>의 물리 피해</physicalDamage>, 도끼 자루로는 <physicalDamage><number of=\"HandleDamage\">17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% 공격력)</number>의 피해</physicalDamage>를 입힙니다. 도끼 자루에 맞은 적은 <keywordMajor>과다출혈</keywordMajor>이 중첩되지 않습니다.<br><br>다리우스는 도끼날로 맞힌 적 챔피언과 대형 정글 몬스터 하나당 <healing>잃은 체력의 <number of=\"MissingHealthHeal\" unit=\"%\">10%</number></healing>를 회복합니다. 최대 <healing><number of=\"MissingHealPercent\" unit=\"%\">51%</number></healing>까지 회복됩니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                270
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DariusNoxianTacticsONH",
+            "name": "마비의 일격",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_hamstring.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                300
+            ],
+            "summary": "다리우스의 다음 공격은 적의 대동맥을 가격합니다. 적들이 출혈을 일으키면서 이동 속도가 감소합니다.",
+            "description": "다리우스의 다음 기본 공격은 140/145/150/155/160% 공격력의 물리 피해를 입히고, 1초 동안 90% 둔화시킵니다.\n이 스킬로 대상을 처치하면 소모한 마나를 되돌려받고, 재사용 대기시간이 50% 감소합니다.\n이 스킬은 피해를 입힐 때 효과가 발동합니다.",
+            "markup": "다리우스의 다음 기본 공격은 <physicalDamage><number of=\"EmpoweredAttackDamage\">140/145/150/155/160% 공격력</number>의 물리 피해</physicalDamage>를 입히고, <number of=\"SlowDuration\">1</number>초 동안 <number of=\"SlowPercent\" unit=\"%\">90%</number> <status>둔화</status>시킵니다.<br><br>이 스킬로 대상을 처치하면 소모한 마나를 되돌려받고, 재사용 대기시간이 <number of=\"PercentCDRefund\" unit=\"%\">50%</number> 감소합니다.<br><br><rules>이 스킬은 피해를 입힐 때 효과가 발동합니다.</rules>",
+            "levelUp": [
+                {
+                    "name": "총 공격력 %",
+                    "text": "140/145/150/155/160"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.4,
+                    1.45,
+                    1.5,
+                    1.55,
+                    1.6
+                ],
+                "PercentCDRefund": [
+                    50
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    90
+                ]
+            },
+            "formulas": {
+                "EmpoweredAttackDamage": {
+                    "text": "140/145/150/155/160% 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "140/145/150/155/160% 공격력",
+                            "values": [
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "DariusAxeGrabCone",
+            "name": "포획",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_axe_grab.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23.5,
+                21,
+                18.5,
+                16
+            ],
+            "cost": [
+                70,
+                60,
+                50,
+                40,
+                30
+            ],
+            "costText": "70/60/50/40/30 마나",
+            "range": [
+                535
+            ],
+            "summary": "다리우스가 도끼날을 날카롭게 세워, 물리 피해를 가할 때 대상의 방어력 중 일정 비율을 무시합니다. 스킬을 사용하면 다리우스가 도끼의 갈고리 부분으로 적들을 휘감아 자기 쪽으로 끌어당깁니다.",
+            "description": "기본 지속 효과: 다리우스의 방어구 관통력이 20/25/30/35/40% 상승합니다.\n사용 시: 다리우스가 도끼를 걸어 끌어당기고 공중으로 띄워 올린 후 1초 동안 40% 둔화시킵니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 다리우스의 방어구 관통력이 <number of=\"PassivePercentArmorPen\" unit=\"%\">20/25/30/35/40%</number> 상승합니다.<br><br><spellActive>사용 시:</spellActive> 다리우스가 도끼를 걸어 <status>끌어당기고</status> <status>공중으로 띄워 올린</status> 후 <number of=\"SlowDuration\">1</number>초 동안 <number of=\"SlowPercent\" unit=\"%\">40%</number> <status>둔화</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "방어구 관통력 %",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/60/50/40/30"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "26/23.5/21/18.5/16"
+                }
+            ],
+            "values": {
+                "PassivePercentArmorPen": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    40
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                535
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DariusExecute",
+            "name": "녹서스의 단두대",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_sudden_death.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100,
+                100,
+                0
+            ],
+            "costText": "100/100/0 마나",
+            "range": [
+                460
+            ],
+            "summary": "다리우스가 적 챔피언에게 뛰어올라 치명적 타격을 가해 고정 피해를 입힙니다. 대상에 중첩된 과다출혈에 비례하여 피해량이 증가합니다. 녹서스의 단두대로 적을 처치하는 경우, 잠시 동안 재사용 대기시간이 초기화됩니다.",
+            "description": "다리우스가 적에게 뛰어올라 치명적 타격을 가하여 125/250/375 (+75% 추가 공격력)의 고정 피해를 입힙니다. 대상의 과다출혈 중첩 하나당 20%의 피해를 추가로 입힙니다. 최대 250/500/750 (+150% 추가 공격력)의 피해가 적용됩니다.\n이 스킬로 대상을 처치할 경우, 다리우스가 20초 안에 이 스킬을 재사용할 수 있습니다. 스킬 레벨이 3이 되면 이 스킬을 사용할 때 마나가 소모되지 않으며 챔피언을 처치하면 재사용 대기시간이 완전히 초기화됩니다.",
+            "markup": "다리우스가 적에게 뛰어올라 치명적 타격을 가하여 <trueDamage><number of=\"Damage\">125/250/375 (+75% 추가 공격력)</number>의 고정 피해</trueDamage>를 입힙니다. 대상의 <keywordMajor>과다출혈</keywordMajor> 중첩 하나당 <number of=\"RDamagePercentPerHemoStack\" times=\"100\" unit=\"%\">20%</number>의 피해를 추가로 입힙니다. 최대 <trueDamage><number of=\"MaximumDamage\">250/500/750 (+150% 추가 공격력)</number>의 피해</trueDamage>가 적용됩니다.<br><br>이 스킬로 대상을 처치할 경우, 다리우스가 <number of=\"RRecastDuration\">20</number>초 안에 이 스킬을 <recast>재사용</recast>할 수 있습니다. 스킬 레벨이 3이 되면 이 스킬을 사용할 때 마나가 소모되지 않으며 챔피언을 처치하면 재사용 대기시간이 완전히 초기화됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "RDamagePercentPerHemoStack": [
+                    0.2
+                ],
+                "RRecastDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "125/250/375 (+75% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 추가 공격력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MaximumDamage": {
+                    "text": "250/500/750 (+150% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                500,
+                                750
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 추가 공격력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3667,
+            "castRange": [
+                475
+            ],
+            "displayRange": [
+                460
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "결투가",
+        "자가 체력 회복"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03702
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DariusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DariusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DariusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

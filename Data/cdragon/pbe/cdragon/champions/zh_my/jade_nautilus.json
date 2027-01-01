@@ -1,0 +1,762 @@
+{
+    "id": 60111,
+    "alias": "Jade_Nautilus",
+    "name": "纳帝鲁斯",
+    "title": "深渊巨人",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60111.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 55.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.613,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.613,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 86,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 50,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NautilusPassive",
+            "name": "沉重打击",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "纳帝鲁斯的普攻会造成额外物理伤害并禁锢目标。此效果在数秒内无法对同一目标再次触发。",
+            "description": "纳帝鲁斯对一个目标发起的第一次攻击会造成8–110 (等级 1–18)额外物理伤害，并将其禁锢0.5/0.75/1 (等级 1/7/13)秒。\n此效果的冷却时间为9.75秒。",
+            "markup": "纳帝鲁斯对一个目标发起的第一次攻击会造成<physicalDamage><number of=\"BonusDamage\">8–110 (等级 1–18)</number>额外物理伤害</physicalDamage>，并将其<status>禁锢</status><number of=\"RootDuration\">0.5/0.75/1 (等级 1/7/13)</number>秒。<br><br>此效果的冷却时间为<number of=\"PerTargetCD\">9.75</number>秒。",
+            "formulas": {
+                "BonusDamage": {
+                    "text": "8–110 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110
+                            ]
+                        }
+                    ]
+                },
+                "PerTargetCD": {
+                    "text": "9.75",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.5/0.75/1 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NautilusQ",
+            "name": "深渊铁锚",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                1150
+            ],
+            "summary": "纳帝鲁斯向前掷出他的锚。如果命中一名英雄，他会将自己和对手一同拉近。如果命中地形，纳帝鲁斯会将自己拉向铁锚，并且深渊铁锚的冷却时间会缩短。",
+            "description": "纳帝鲁斯向前掷出他的锚。如果命中敌人，纳帝鲁斯会将自己与目标一起拉近，造成60/105/150/195/240 (+75% 法术强度)魔法伤害并使其短暂晕眩。\n如果命中地形，则会将纳帝鲁斯拉向前方，并使该技能的冷却时间缩短50%。",
+            "markup": "纳帝鲁斯向前掷出他的锚。如果命中敌人，纳帝鲁斯会将自己与目标一起拉近，造成<magicDamage><number of=\"QDamageCalc\">60/105/150/195/240 (+75% 法术强度)</number>魔法伤害</magicDamage>并使其短暂<status>晕眩</status>。<br><br>如果命中地形，则会将纳帝鲁斯<status>拉向</status>前方，并使该技能的冷却时间缩短<number of=\"TerrainCDR\" times=\"100\" unit=\"%\">50%</number>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "60/105/150/195/240 (+75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusQ_Missile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NautilusW",
+            "name": "巨人之怒",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 魔力",
+            "range": [
+                350
+            ],
+            "summary": "纳帝鲁斯获得一个短暂的护盾。当护盾存在时，他的攻击会对目标以及目标周围的敌人造成持续伤害。",
+            "description": "纳帝鲁斯被暗能量环绕，为自己获得 100/150/200/250/300 (+15% 额外生命值) 护盾 ，持续 10 秒。\n在 护盾 持续期间，纳帝鲁斯的普攻会在 2 秒内对目标及周围敌人造成 40/65/90/115/140 (+40% 法术强度) 魔法伤害 。",
+            "markup": "纳帝鲁斯被暗能量环绕，为自己获得 <shield><number of=\"ShieldCalc\">100/150/200/250/300 (+15% 额外生命值)</number> 护盾</shield> ，持续 <number of=\"ShieldDuration\">10</number> 秒。<br><br>在 <shield>护盾</shield> 持续期间，纳帝鲁斯的普攻会在 <number of=\"DotDuration\">2</number> 秒内对目标及周围敌人造成 <magicDamage><number of=\"DotDamageCalc\">40/65/90/115/140 (+40% 法术强度)</number> 魔法伤害</magicDamage> 。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "魔法伤害",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "ShieldBase": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "ShieldDuration": [
+                    10
+                ],
+                "ShieldHealthRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "40/65/90/115/140 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "100/150/200/250/300 (+15% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% 额外生命值",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NautilusE",
+            "name": "钢铁怒涛",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                550
+            ],
+            "summary": "纳帝鲁斯猛击地面，使周围大地连续发生三次爆炸。每次爆炸都会对敌人造成伤害和减速效果。",
+            "description": "纳帝鲁斯猛击地面，制造三次爆炸，每次造成 60/100/140/180/220 (+50% 法术强度) 魔法伤害 ，并对敌人施加 缓速 效果，缓速值为 30/35/40/45/50%，在 2 秒内逐渐衰减。一个单位可能会被多个爆炸命中，但他们只会从额外的爆炸中受到 30/50/70/90/110 (+25% 法术强度) 伤害 。",
+            "markup": "纳帝鲁斯猛击地面，制造三次爆炸，每次造成 <magicDamage><number of=\"DamageCalc\">60/100/140/180/220 (+50% 法术强度)</number> 魔法伤害</magicDamage> ，并对敌人施加 <status>缓速</status> 效果，缓速值为 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>，在 <number of=\"SlowDuration\">2</number> 秒内逐渐衰减。一个单位可能会被多个爆炸命中，但他们只会从额外的爆炸中受到 <magicDamage><number of=\"{df5a5e5b}\">30/50/70/90/110 (+25% 法术强度)</number> 伤害</magicDamage> 。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "缓速",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/100/140/180/220 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "50% 法术强度",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{df5a5e5b}": {
+                    "text": "30/50/70/90/110 (+25% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 法术强度",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusE_Splash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NautilusR",
+            "name": "潜航冲击",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                825
+            ],
+            "summary": "纳帝鲁斯朝地下发出一道追踪敌人的冲击波。冲击波会撕裂地面，并将敌人击飞。抵达目标时，冲击波会爆炸，将目标击飞并使其晕眩。",
+            "description": "纳帝鲁斯朝地下发出一道追踪敌方英雄的冲击波，造成200/325/450 (+80% 法术强度)魔法伤害，并使其击飞和晕眩1/1.5/2 秒。其他被冲击波命中的敌人也会被击飞和晕眩，并承受125/175/225 (+40% 法术强度)魔法伤害。",
+            "markup": "纳帝鲁斯朝地下发出一道追踪敌方英雄的冲击波，造成<magicDamage><number of=\"PrimaryTargetDamage\">200/325/450 (+80% 法术强度)</number>魔法伤害</magicDamage>，并使其<status>击飞</status>和<status>晕眩</status><number of=\"StunDuration\">1/1.5/2</number> 秒。其他被冲击波命中的敌人也会被<status>击飞</status>和<status>晕眩</status>，并承受<magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "爆炸伤害",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "晕眩时间：",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "路径上伤害",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "200/325/450 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "发动者",
+        "控制型"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

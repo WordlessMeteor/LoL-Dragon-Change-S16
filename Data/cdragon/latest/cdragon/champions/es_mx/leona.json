@@ -1,0 +1,741 @@
+{
+    "id": 89,
+    "alias": "Leona",
+    "name": "Leona",
+    "title": "el Radiante Amanecer",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/89.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.7999997,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 101,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 302,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeonaSunlightPassive",
+            "name": "Luz Solar",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonap.png",
+            "ranks": 1,
+            "summary": "Los hechizos que infligen daño aplican Luz Solar a enemigos durante 1.5 seg. Cuando los campeones aliados infligen daño a esos objetivos, consumen la Luz Solar para infligir daño mágico adicional.",
+            "description": "Las habilidades de Leona marcan a los enemigos durante 2.5 seg. Otros campeones aliados consumen la marca al infligir daño al enemigo marcado. Esto inflige 32–151 (Nivel 1–18) de daño mágico adicional.",
+            "markup": "Las habilidades de Leona marcan a los enemigos durante <number of=\"MarkDuration\">2.5</number> seg. Otros campeones aliados consumen la marca al infligir daño al enemigo marcado. Esto inflige <magicDamage><number of=\"TotalDamage\">32–151 (Nivel 1–18)</number> de daño mágico</magicDamage> adicional.",
+            "values": {
+                "MarkDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "32–151 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                32,
+                                39,
+                                46,
+                                53,
+                                60,
+                                67,
+                                74,
+                                81,
+                                88,
+                                95,
+                                102,
+                                109,
+                                116,
+                                123,
+                                130,
+                                137,
+                                144,
+                                151
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeonaShieldOfDaybreak",
+            "name": "Escudo del Amanecer",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonaq.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Maná",
+            "range": [
+                100
+            ],
+            "summary": "Leona usa su escudo para realizar su siguiente ataque básico, infligiendo daño mágico adicional y aturdiendo al objetivo.",
+            "description": "El siguiente ataque de Leona inflige 10/35/60/85/110 (+30% PH) de daño mágico adicional y aturde durante 1 seg.",
+            "details": "Debes usar el ataque dentro de 6 seg o lo perderás.",
+            "markup": "El siguiente ataque de Leona inflige <magicDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+30% PH)</number></magicDamage> de daño mágico adicional y <status>aturde</status> durante <number of=\"StunDuration\">1</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "10/35/60/85/110"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    35,
+                    60,
+                    85,
+                    110
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "10/35/60/85/110 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                35,
+                                60,
+                                85,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeonaSolarBarrier",
+            "name": "Eclipse",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonaw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                450
+            ],
+            "summary": "Leona eleva su escudo para obtener reducción de daño, armadura y resistencia mágica. Cuando la duración termine, si hay enemigos cercanos, les infligirá daño mágico y extenderá la duración del efecto.",
+            "description": "Leona levanta su escudo, lo que reduce el daño recibido en 8/12/16/20/24 y le otorga 20/27.5/35/42.5/50 (+20% armadura adicional) de Armadura y 20/27.5/35/42.5/50 (+20% resistencia mágica adicional) de Resistencia Mágica durante 3 seg. Luego, el escudo detona, lo que inflige 55/85/115/145/175 (+40% PH) de daño mágico a los enemigos cercanos. Si la explosión impacta a un objetivo, Leona conserva las bonificaciones de armadura y resistencia mágica durante 3 seg más.",
+            "details": "El efecto de reducción de daño no puede reducir el daño a menos del 50%.",
+            "markup": "Leona levanta su escudo, lo que reduce el daño recibido en <number of=\"FlatDamageReduction\">8/12/16/20/24</number> y le otorga <scaleArmor><number of=\"BonusArmorTooltip\">20/27.5/35/42.5/50 (+20% armadura adicional)</number> de Armadura</scaleArmor> y <scaleMR><number of=\"BonusMRTooltip\">20/27.5/35/42.5/50 (+20% resistencia mágica adicional)</number> de Resistencia Mágica</scaleMR> durante <number of=\"ArmorMRDuration\">3</number> seg. Luego, el escudo detona, lo que inflige <magicDamage><number of=\"TotalDamageTooltip\">55/85/115/145/175 (+40% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos. Si la explosión impacta a un objetivo, Leona conserva las bonificaciones de <scaleArmor>armadura</scaleArmor> y <scaleMR>resistencia mágica</scaleMR> durante <number of=\"ArmorMRDuration\">3</number> seg más.<br>",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Armadura y resistencia mágica",
+                    "text": "20/27.5/35/42.5/50"
+                },
+                {
+                    "name": "Reducción de daño",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "ArmorBaseBonus": [
+                    20,
+                    27.5,
+                    35,
+                    42.5,
+                    50
+                ],
+                "ArmorMRDuration": [
+                    3
+                ],
+                "ExplosionBaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "FlatDamageReduction": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "FlatDamageReductionMax": [
+                    0.5
+                ],
+                "MRBaseBonus": [
+                    20,
+                    27.5,
+                    35,
+                    42.5,
+                    50
+                ]
+            },
+            "formulas": {
+                "BonusArmorTooltip": {
+                    "text": "20/27.5/35/42.5/50 (+20% armadura adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                27.5,
+                                35,
+                                42.5,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "20% armadura adicional",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "BonusMRTooltip": {
+                    "text": "20/27.5/35/42.5/50 (+20% resistencia mágica adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                27.5,
+                                35,
+                                42.5,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "20% resistencia mágica adicional",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "55/85/115/145/175 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeonaZenithBlade",
+            "name": "Espada del Cénit",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonae.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Maná",
+            "range": [
+                875
+            ],
+            "summary": "Leona proyecta una imagen solar de su espada, infligiendo daño mágico a todos los enemigos en línea recta. Cuando la imagen desaparece, el último campeón enemigo alcanzado por ella se quedará inmovilizado brevemente, y Leona irá rápidamente hacia él.",
+            "description": "Leona realiza una estocada con su espada de luz, lo que inflige 50/90/130/170/210 (+40% PH) de daño mágico. Luego, inmoviliza al último campeón impactado durante 0.5 seg y se desplaza hacia él.",
+            "markup": "Leona realiza una estocada con su espada de luz, lo que inflige <magicDamage><number of=\"TotalDamageTooltip\">50/90/130/170/210 (+40% PH)</number> de daño mágico</magicDamage>. Luego, <status>inmoviliza</status> al último campeón impactado durante <number of=\"RootDuration\">0.5</number> seg y se desplaza hacia él.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "RootDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "50/90/130/170/210 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeonaZenithBladeMissile",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeonaSolarFlare",
+            "name": "Llamarada Solar",
+            "icon": "game/assets/characters/leona/hud/icons2d/leonar.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1200
+            ],
+            "summary": "Leona invoca un rayo de energía solar que inflige daño a los enemigos en un área. Los enemigos en el centro del área quedan aturdidos mientras que los del exterior quedan ralentizados.",
+            "description": "Leona invoca un radiante rayo de energía solar que inflige 150/225/300 (+80% PH) de daño mágico y ralentiza un 80% durante 1.75 seg. Los enemigos en el centro de la llamarada quedan aturdidos en lugar de ralentizados.",
+            "markup": "Leona invoca un radiante rayo de energía solar que inflige <magicDamage><number of=\"ExplosionCalculatedDamage\">150/225/300 (+80% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"SlowPercent\" unit=\"%\">80%</number> durante <number of=\"CCDuration\">1.75</number> seg. Los enemigos en el centro de la llamarada quedan <status>aturdidos</status> en lugar de <status>ralentizados</status>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    100
+                ],
+                "CCDuration": [
+                    1.75
+                ],
+                "ExplosionAPRatio": [
+                    0.8
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "OnHitAPRatio": [
+                    0.15
+                ],
+                "OnHitBaseDamage": [
+                    30,
+                    40,
+                    50
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitStacks": [
+                    3,
+                    4,
+                    5
+                ],
+                "SlowPercent": [
+                    80
+                ]
+            },
+            "formulas": {
+                "ExplosionCalculatedDamage": {
+                    "text": "150/225/300 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{f4c90e5c}": {
+                    "text": "30/40/50 (+15% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PH",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ExplosionAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ExplosionCalculatedDamage": {
+                            "text": "150/225/300 (+100% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% PH",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Leona invoca un radiante rayo de energía solar que inflige 150/225/300 (+100% PH) de daño mágico y ralentiza un 80% durante 1.75 seg. Los enemigos en el centro de la llamarada quedan aturdidos en lugar de ralentizados.",
+                    "markup": "Leona invoca un radiante rayo de energía solar que inflige <magicDamage><number of=\"ExplosionCalculatedDamage\">150/225/300 (+100% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"SlowPercent\" unit=\"%\">80%</number> durante <number of=\"CCDuration\">1.75</number> seg. Los enemigos en el centro de la llamarada quedan <status>aturdidos</status> en lugar de <status>ralentizados</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Iniciador",
+        "Control de masas"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03975
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "LeonaCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "LeonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "LeonaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

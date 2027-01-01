@@ -1,0 +1,1106 @@
+{
+    "id": 18,
+    "alias": "Tristana",
+    "name": "Tristana",
+    "title": "La Artillera Yordle",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/18.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 640,
+        "healthPerLevel": 102,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 32,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 325,
+        "selectionHeight": 110,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TristanaPassive",
+            "name": "Tiro certero",
+            "icon": "game/assets/characters/tristana/hud/icons2d/tristana_passive.png",
+            "ranks": 1,
+            "summary": "Aumenta el alcance de los ataques de Tristana cuando sube de nivel.",
+            "description": "El alcance de ataque de Tristana y el alcance de Carga explosiva y Tiro destructor aumentan en 0–150 (Nivel 1–18).",
+            "markup": "El alcance de ataque de Tristana y el alcance de <spellName>Carga explosiva</spellName> y <spellName>Tiro destructor</spellName> aumentan en <number of=\"BonusPassiveRange\">0–150 (Nivel 1–18)</number>.",
+            "formulas": {
+                "BonusPassiveRange": {
+                    "text": "0–150 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                8.82353,
+                                17.6471,
+                                26.4706,
+                                35.2941,
+                                44.1176,
+                                52.9412,
+                                61.7647,
+                                70.5882,
+                                79.4118,
+                                88.2353,
+                                97.0588,
+                                105.882,
+                                114.706,
+                                123.529,
+                                132.353,
+                                141.176,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TristanaQ",
+            "name": "Tiro rápido",
+            "icon": "game/assets/characters/tristana/hud/icons2d/tristana_q.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                15,
+                20,
+                25,
+                30,
+                35
+            ],
+            "costText": "15/20/25/30/35 Maná",
+            "range": [
+                20
+            ],
+            "summary": "Tristana incrementa su velocidad de ataque durante un breve tiempo.",
+            "description": "Tristana activa el modo automático y obtiene un 40/60/80/100/120% de velocidad de ataque durante 7 s.",
+            "markup": "Tristana activa el modo automático y obtiene un <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">40/60/80/100/120%</number> de velocidad de ataque</attackSpeed> durante <number of=\"BuffDuration\">7</number> s.",
+            "levelUp": [
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "40/60/80/100/120%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "15/20/25/30/35"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.4,
+                    0.6,
+                    0.8,
+                    1,
+                    1.2
+                ],
+                "BuffDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackSpeedMod": [
+                            0.6,
+                            0.7,
+                            0.8,
+                            0.9,
+                            1
+                        ]
+                    },
+                    "description": "Tristana activa el modo automático y obtiene un 60/70/80/90/100% de velocidad de ataque durante 7 s.",
+                    "markup": "Tristana activa el modo automático y obtiene un <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">60/70/80/90/100%</number> de velocidad de ataque</attackSpeed> durante <number of=\"BuffDuration\">7</number> s."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TristanaW",
+            "name": "Salto misil",
+            "icon": "game/assets/characters/tristana/hud/icons2d/tristana_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Maná",
+            "range": [
+                900
+            ],
+            "summary": "Tristana dispara al suelo para propulsarse hasta un punto lejano. Al aterrizar, dañará y ralentizará durante un breve periodo de tiempo a las unidades circundantes.",
+            "description": "Tristana salta por los aires y al aterrizar inflige 70/105/140/175/210 (+50% PH) (+100% DA adicional) de daño mágico y ralentiza un 40% durante 2 s.\nLos asesinatos o asistencias de campeones y las detonaciones de Carga explosiva en campeones con el máximo de acumulaciones reinician el enfriamiento de la habilidad.",
+            "markup": "Tristana salta por los aires y al aterrizar inflige <magicDamage><number of=\"LandingDamage\">70/105/140/175/210 (+50% PH) (+100% DA adicional)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"SlowMod\" times=\"-100\" unit=\"%\">40%</number> durante <number of=\"SlowDuration\">2</number> s.<br><br>Los asesinatos o asistencias de campeones y las detonaciones de <spellName>Carga explosiva</spellName> en campeones con el máximo de acumulaciones reinician el enfriamiento de la habilidad.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "DamageRadius": [
+                    350
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowMod": [
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "LandingDamage": {
+                    "text": "70/105/140/175/210 (+50% PH) (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "LandingDamage": {
+                            "text": "70/105/140/175/210 (+120% PH) (+100% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        105,
+                                        140,
+                                        175,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% PH",
+                                    "values": [
+                                        1.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% DA adicional",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Tristana salta por los aires y al aterrizar inflige 70/105/140/175/210 (+120% PH) (+100% DA adicional) de daño mágico y ralentiza un 40% durante 2 s.\nLos asesinatos o asistencias de campeones y las detonaciones de Carga explosiva en campeones con el máximo de acumulaciones reinician el enfriamiento de la habilidad.",
+                    "markup": "Tristana salta por los aires y al aterrizar inflige <magicDamage><number of=\"LandingDamage\">70/105/140/175/210 (+120% PH) (+100% DA adicional)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"SlowMod\" times=\"-100\" unit=\"%\">40%</number> durante <number of=\"SlowDuration\">2</number> s.<br><br>Los asesinatos o asistencias de campeones y las detonaciones de <spellName>Carga explosiva</spellName> en campeones con el máximo de acumulaciones reinician el enfriamiento de la habilidad."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TristanaE",
+            "name": "Carga explosiva",
+            "icon": "game/assets/characters/tristana/hud/icons2d/tristana_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15.5,
+                15,
+                14.5,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                550
+            ],
+            "summary": "Cuando Tristana mata a una unidad, sus proyectiles estallan como metralla e infligen daño a los enemigos circundantes. Se puede activar para colocarle una bomba a un enemigo, que explotará al cabo de unos segundos y hará daño a todas las unidades circundantes.",
+            "description": "Pasiva: Los ataques de Tristana que matan al enemigo infligen 45/60/75/90/105 (+25% PH) de daño mágico a los enemigos cercanos.\nActiva: Tristana adhiere una bomba a un enemigo o a una torreta que inflige 60/85/110/135/160 (+50% PH) (+80% DA adicional) (+24/34/44/54/64 × probabilidad de impacto crítico) (+20% PH × probabilidad de impacto crítico) (+32% DA adicional × probabilidad de impacto crítico) de daño físico a los enemigos cercanos tras 4 s. El daño aumenta un 25% cada vez que Tristana golpea con un ataque o habilidad (máximo de 4 acumulaciones).\nCon 4 acumulaciones, la bomba explota inmediatamente (máximo: 120/170/220/270/320 (+100% PH) (+160% DA adicional) (+48/68/88/108/128 × probabilidad de impacto crítico) (+40% PH × probabilidad de impacto crítico) (+64% DA adicional × probabilidad de impacto crítico) de daño físico).",
+            "details": "El daño de la activa aumenta con la probabilidad y el daño de impacto crítico, con un 40% de efectividad.\nEl alcance de la detonación se duplica si se usa contra una torreta.",
+            "markup": "<spellPassive>Pasiva: </spellPassive>Los ataques de Tristana que matan al enemigo infligen <magicDamage><number of=\"PassiveDamage\">45/60/75/90/105 (+25% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos.<br><br><spellActive>Activa:</spellActive> Tristana adhiere una bomba a un enemigo o a una torreta que inflige <physicalDamage><number of=\"ActiveDamage\">60/85/110/135/160 (+50% PH) (+80% DA adicional) (+24/34/44/54/64 × probabilidad de impacto crítico) (+20% PH × probabilidad de impacto crítico) (+32% DA adicional × probabilidad de impacto crítico)</number> de daño físico</physicalDamage> a los enemigos cercanos tras <number of=\"ActiveDuration\">4</number> s. El daño aumenta un <number of=\"ActivePerStackAmp\" times=\"100\" unit=\"%\">25%</number> cada vez que Tristana golpea con un ataque o habilidad (máximo de 4 acumulaciones).<br><br>Con <number of=\"ActiveMaxStacks\">4</number> acumulaciones, la bomba explota inmediatamente (máximo: <physicalDamage><number of=\"ActiveMaxDamage\">120/170/220/270/320 (+100% PH) (+160% DA adicional) (+48/68/88/108/128 × probabilidad de impacto crítico) (+40% PH × probabilidad de impacto crítico) (+64% DA adicional × probabilidad de impacto crítico)</number> de daño físico</physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Daño de explosión de la pasiva",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Daño de carga básico",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "16/15.5/15/14.5/14"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "ActiveBADRatio": [
+                    0.8
+                ],
+                "ActiveBaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "ActiveMaxStacks": [
+                    4
+                ],
+                "ActivePerStackAmp": [
+                    0.25
+                ],
+                "ActiveRadius": [
+                    300
+                ],
+                "ActiveTowerRadius": [
+                    600
+                ],
+                "CritChanceModifier": [
+                    0.4
+                ],
+                "PassiveBaseDamage": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "PassiveRadius": [
+                    300
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "60/85/110/135/160 (+50% PH) (+80% DA adicional) (+24/34/44/54/64 × probabilidad de impacto crítico) (+20% PH × probabilidad de impacto crítico) (+32% DA adicional × probabilidad de impacto crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-20% PH × probabilidad de impacto crítico",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "40% PH × probabilidad de impacto crítico",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% DA adicional",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-32% DA adicional × probabilidad de impacto crítico",
+                            "values": [
+                                -0.32
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "64% DA adicional × probabilidad de impacto crítico",
+                            "values": [
+                                0.32
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-24/-34/-44/-54/-64 × probabilidad de impacto crítico",
+                            "values": [
+                                -24,
+                                -34,
+                                -44,
+                                -54,
+                                -64
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "48/68/88/108/128 × probabilidad de impacto crítico",
+                            "values": [
+                                24,
+                                34,
+                                44,
+                                54,
+                                64
+                            ]
+                        }
+                    ]
+                },
+                "ActiveMaxDamage": {
+                    "text": "120/170/220/270/320 (+100% PH) (+160% DA adicional) (+48/68/88/108/128 × probabilidad de impacto crítico) (+40% PH × probabilidad de impacto crítico) (+64% DA adicional × probabilidad de impacto crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220,
+                                270,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-40% PH × probabilidad de impacto crítico",
+                            "values": [
+                                -0.4
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "80% PH × probabilidad de impacto crítico",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% DA adicional",
+                            "values": [
+                                1.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-64% DA adicional × probabilidad de impacto crítico",
+                            "values": [
+                                -0.64
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "128% DA adicional × probabilidad de impacto crítico",
+                            "values": [
+                                0.64
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-48/-68/-88/-108/-128 × probabilidad de impacto crítico",
+                            "values": [
+                                -48,
+                                -68,
+                                -88,
+                                -108,
+                                -128
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "96/136/176/216/256 × probabilidad de impacto crítico",
+                            "values": [
+                                48,
+                                68,
+                                88,
+                                108,
+                                128
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "45/60/75/90/105 (+25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.8
+                        ],
+                        "ActiveBADRatio": [
+                            0.75,
+                            0.85,
+                            0.95,
+                            1.05,
+                            1.15
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "60/85/110/135/160 (+80% PH) (+75/85/95/105/115% DA adicional) (+24/34/44/54/64 × probabilidad de impacto crítico) (+32% PH × probabilidad de impacto crítico) (+30/34/38/42/46% DA adicional × probabilidad de impacto crítico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% PH",
+                                    "values": [
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-32% PH × probabilidad de impacto crítico",
+                                    "values": [
+                                        -0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "64% PH × probabilidad de impacto crítico",
+                                    "values": [
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75/85/95/105/115% DA adicional",
+                                    "values": [
+                                        0.75,
+                                        0.85,
+                                        0.95,
+                                        1.05,
+                                        1.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-30/-34/-38/-42/-46% DA adicional × probabilidad de impacto crítico",
+                                    "values": [
+                                        -0.3,
+                                        -0.34,
+                                        -0.38,
+                                        -0.42,
+                                        -0.46
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "60/68/76/84/92% DA adicional × probabilidad de impacto crítico",
+                                    "values": [
+                                        0.3,
+                                        0.34,
+                                        0.38,
+                                        0.42,
+                                        0.46
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-24/-34/-44/-54/-64 × probabilidad de impacto crítico",
+                                    "values": [
+                                        -24,
+                                        -34,
+                                        -44,
+                                        -54,
+                                        -64
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "48/68/88/108/128 × probabilidad de impacto crítico",
+                                    "values": [
+                                        24,
+                                        34,
+                                        44,
+                                        54,
+                                        64
+                                    ]
+                                }
+                            ]
+                        },
+                        "ActiveMaxDamage": {
+                            "text": "120/170/220/270/320 (+160% PH) (+150/170/190/210/230% DA adicional) (+48/68/88/108/128 × probabilidad de impacto crítico) (+64% PH × probabilidad de impacto crítico) (+60/68/76/84/92% DA adicional × probabilidad de impacto crítico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        170,
+                                        220,
+                                        270,
+                                        320
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "160% PH",
+                                    "values": [
+                                        1.6
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-64% PH × probabilidad de impacto crítico",
+                                    "values": [
+                                        -0.64
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "128% PH × probabilidad de impacto crítico",
+                                    "values": [
+                                        0.64
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150/170/190/210/230% DA adicional",
+                                    "values": [
+                                        1.5,
+                                        1.7,
+                                        1.9,
+                                        2.1,
+                                        2.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-60/-68/-76/-84/-92% DA adicional × probabilidad de impacto crítico",
+                                    "values": [
+                                        -0.6,
+                                        -0.68,
+                                        -0.76,
+                                        -0.84,
+                                        -0.92
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "120/136/152/168/184% DA adicional × probabilidad de impacto crítico",
+                                    "values": [
+                                        0.6,
+                                        0.68,
+                                        0.76,
+                                        0.84,
+                                        0.92
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-48/-68/-88/-108/-128 × probabilidad de impacto crítico",
+                                    "values": [
+                                        -48,
+                                        -68,
+                                        -88,
+                                        -108,
+                                        -128
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "96/136/176/216/256 × probabilidad de impacto crítico",
+                                    "values": [
+                                        48,
+                                        68,
+                                        88,
+                                        108,
+                                        128
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Los ataques de Tristana que matan al enemigo infligen 45/60/75/90/105 (+25% PH) de daño mágico a los enemigos cercanos.\nActiva: Tristana adhiere una bomba a un enemigo o a una torreta que inflige 60/85/110/135/160 (+80% PH) (+75/85/95/105/115% DA adicional) (+24/34/44/54/64 × probabilidad de impacto crítico) (+32% PH × probabilidad de impacto crítico) (+30/34/38/42/46% DA adicional × probabilidad de impacto crítico) de daño físico a los enemigos cercanos tras 4 s. El daño aumenta un 25% cada vez que Tristana golpea con un ataque o habilidad (máximo de 4 acumulaciones).\nCon 4 acumulaciones, la bomba explota inmediatamente (máximo: 120/170/220/270/320 (+160% PH) (+150/170/190/210/230% DA adicional) (+48/68/88/108/128 × probabilidad de impacto crítico) (+64% PH × probabilidad de impacto crítico) (+60/68/76/84/92% DA adicional × probabilidad de impacto crítico) de daño físico).",
+                    "markup": "<spellPassive>Pasiva: </spellPassive>Los ataques de Tristana que matan al enemigo infligen <magicDamage><number of=\"PassiveDamage\">45/60/75/90/105 (+25% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos.<br><br><spellActive>Activa:</spellActive> Tristana adhiere una bomba a un enemigo o a una torreta que inflige <physicalDamage><number of=\"ActiveDamage\">60/85/110/135/160 (+80% PH) (+75/85/95/105/115% DA adicional) (+24/34/44/54/64 × probabilidad de impacto crítico) (+32% PH × probabilidad de impacto crítico) (+30/34/38/42/46% DA adicional × probabilidad de impacto crítico)</number> de daño físico</physicalDamage> a los enemigos cercanos tras <number of=\"ActiveDuration\">4</number> s. El daño aumenta un <number of=\"ActivePerStackAmp\" times=\"100\" unit=\"%\">25%</number> cada vez que Tristana golpea con un ataque o habilidad (máximo de 4 acumulaciones).<br><br>Con <number of=\"ActiveMaxStacks\">4</number> acumulaciones, la bomba explota inmediatamente (máximo: <physicalDamage><number of=\"ActiveMaxDamage\">120/170/220/270/320 (+160% PH) (+150/170/190/210/230% DA adicional) (+48/68/88/108/128 × probabilidad de impacto crítico) (+64% PH × probabilidad de impacto crítico) (+60/68/76/84/92% DA adicional × probabilidad de impacto crítico)</number> de daño físico</physicalDamage>)."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "TristanaE",
+                    "speed": 2400,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TristanaR",
+            "name": "Tiro destructor",
+            "icon": "game/assets/characters/tristana/hud/icons2d/tristana_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                550
+            ],
+            "summary": "Tristana carga una gran bola de cañón en su arma y la dispara a la unidad enemiga, que sufre daño mágico y cae hacia atrás.",
+            "description": "Tristana dispara una bola de cañón enorme que inflige 225/275/325 (+100% PH) (+70% DA adicional) de daño mágico al objetivo, lo empuja hacia atrás y lo aturde junto a los enemigos cercanos durante 0.4/0.55/0.7 s.",
+            "details": "Si esta habilidad aplica la última acumulación de Carga explosiva, explota después de que la unidad sea empujada hacia atrás.",
+            "markup": "Tristana dispara una bola de cañón enorme que inflige <magicDamage><number of=\"DamageCalc\">225/275/325 (+100% PH) (+70% DA adicional)</number> de daño mágico</magicDamage> al objetivo, lo <status>empuja hacia atrás</status> y lo <status>aturde</status> junto a los enemigos cercanos durante <number of=\"StunDuration\">0.4/0.55/0.7</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "225/275/325"
+                },
+                {
+                    "name": "Distancia de empujón",
+                    "text": "600/800/1000"
+                },
+                {
+                    "name": "Duración del aturdimiento",
+                    "text": "0.4/0.55/0.7"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    225,
+                    275,
+                    325
+                ],
+                "KnockbackArea": [
+                    200
+                ],
+                "KnockbackDistance": [
+                    600,
+                    800,
+                    1000
+                ],
+                "StunDuration": [
+                    0.4,
+                    0.55,
+                    0.7
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "225/275/325 (+100% PH) (+70% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                275,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% DA adicional",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "DamageCalc": {
+                            "text": "225/275/325 (+150% PH) (+70% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        225,
+                                        275,
+                                        325
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% PH",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% DA adicional",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Tristana dispara una bola de cañón enorme que inflige 225/275/325 (+150% PH) (+70% DA adicional) de daño mágico al objetivo, lo empuja hacia atrás y lo aturde junto a los enemigos cercanos durante 0.4/0.55/0.7 s.",
+                    "markup": "Tristana dispara una bola de cañón enorme que inflige <magicDamage><number of=\"DamageCalc\">225/275/325 (+150% PH) (+70% DA adicional)</number> de daño mágico</magicDamage> al objetivo, lo <status>empuja hacia atrás</status> y lo <status>aturde</status> junto a los enemigos cercanos durante <number of=\"StunDuration\">0.4/0.55/0.7</number> s."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TristanaR",
+                    "speed": 2000,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Movilidad",
+        "Autoataque"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02548
+        }
+    ],
+    "attack": {
+        "castTime": 0.22560975,
+        "missileSpeed": 2250
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TristanaBasicAttack",
+            "probability": 0.85,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "critical",
+            "spell": "TristanaCritAttack",
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        },
+        {
+            "kind": "extra",
+            "spell": "TristanaBasicAttack2",
+            "probability": 0.15,
+            "spellSpeed": 2250,
+            "missileSpeed": 2250
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

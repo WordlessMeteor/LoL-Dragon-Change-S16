@@ -1,0 +1,903 @@
+{
+    "id": 64,
+    "alias": "LeeSin",
+    "name": "Lee Sin",
+    "title": "der blinde Mönch",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/64.png",
+    "resource": "Energie",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 108,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeeSinPassive",
+            "name": "Unruhe",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinp.png",
+            "ranks": 1,
+            "summary": "Nachdem Lee Sin eine Fähigkeit eingesetzt hat, ist das Angriffstempo seiner nächsten 2 normalen Angriffe erhöht und er erhält durch sie Energie zurück.",
+            "description": "Lee Sins Fähigkeiten gewähren ihm 40% Angriffstempo für zwei Angriffe. Der erste Angriff stellt 20/30/40 (Stufe 1/7/13) Energie wieder her und der zweite 10/15/20 (Stufe 1/7/13) Energie.",
+            "markup": "Lee Sins Fähigkeiten gewähren ihm <attackSpeed><number of=\"PassiveAS\" unit=\"%\">40%</number> Angriffstempo</attackSpeed> für zwei Angriffe. Der erste Angriff stellt <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (Stufe 1/7/13)</number> Energie</keywordMajor> wieder her und der zweite <keywordMajor><number of=\"EnergyReturn\">10/15/20 (Stufe 1/7/13)</number> Energie</keywordMajor>.",
+            "values": {
+                "FirstHitEnergyMult": [
+                    2
+                ],
+                "PassiveAS": [
+                    40
+                ]
+            },
+            "formulas": {
+                "EnergyReturn": {
+                    "text": "10/15/20 (Stufe 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TTFirstHitEnergy": {
+                    "text": "20/30/40 (Stufe 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "PassiveAS": [
+                            50
+                        ]
+                    },
+                    "description": "Lee Sins Fähigkeiten gewähren ihm 50% Angriffstempo für zwei Angriffe. Der erste Angriff stellt 20/30/40 (Stufe 1/7/13) Energie wieder her und der zweite 10/15/20 (Stufe 1/7/13) Energie.",
+                    "markup": "Lee Sins Fähigkeiten gewähren ihm <attackSpeed><number of=\"PassiveAS\" unit=\"%\">50%</number> Angriffstempo</attackSpeed> für zwei Angriffe. Der erste Angriff stellt <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (Stufe 1/7/13)</number> Energie</keywordMajor> wieder her und der zweite <keywordMajor><number of=\"EnergyReturn\">10/15/20 (Stufe 1/7/13)</number> Energie</keywordMajor>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeeSinQOne",
+            "name": "Schallwelle / Resonanzschlag",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinq1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energie",
+            "range": [
+                1100
+            ],
+            "summary": "Schallwelle: Lee Sin erzeugt eine disharmonische Schallwelle, um seine Gegner aufzudecken, und verursacht am 1. getroffenen Gegner normalen Schaden. Trifft „Schallwelle“ einen Gegner, kann Lee Sin innerhalb von 3 Sekunden „Resonanzschlag“ einsetzen.\nResonanzschlag: Lee Sin springt zum von „Schallwelle“ getroffenen Gegner und verursacht normalen Schaden basierend auf dem fehlenden Leben des Ziels.",
+            "description": "Lee Sin erzeugt eine disharmonische Schallwelle, die dem ersten getroffenen Gegner 60/90/120/150/180 (+90% zusätzlicher Angriffsschaden) normalen Schaden zufügt und absolute Sicht auf ihn gewährt. Lee Sin kann diese Fähigkeit innerhalb der nächsten 3 Sekunden reaktivieren.\nReaktivierung: Lee Sin springt zu dem getroffenen Gegner und verursacht zwischen 60/90/120/150/180 (+90% zusätzlicher Angriffsschaden) und 120/180/240/300/360 (+180% zusätzlicher Angriffsschaden) normalen Schaden, der sich mit dem fehlenden Leben des Ziels erhöht.",
+            "markup": "Lee Sin erzeugt eine disharmonische Schallwelle, die dem ersten getroffenen Gegner <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zufügt und <keywordStealth>absolute Sicht</keywordStealth> auf ihn gewährt. Lee Sin kann diese Fähigkeit innerhalb der nächsten <number of=\"ReactivateTime\">3</number> Sekunden <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Lee Sin springt zu dem getroffenen Gegner und verursacht zwischen <physicalDamage><number of=\"RecastDamage\">60/90/120/150/180 (+90% zusätzlicher Angriffsschaden)</number> und <number of=\"EmpoweredDamage\">120/180/240/300/360 (+180% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>, der sich mit dem fehlenden Leben des Ziels erhöht.",
+            "levelUp": [
+                {
+                    "name": "Schallwelle: Schaden",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Resonanzschlag: Minimaler Grundschaden",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Resonanzschlag: Maximaler Grundschaden",
+                    "text": "120/180/240/300/360"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "CherryBonusHaste": [
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "Q1ADRatio": [
+                    0.9
+                ],
+                "Q1BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2ADRatio": [
+                    0.9
+                ],
+                "Q2BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2MaxMissingHealthMod": [
+                    1
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "120/180/240/300/360 (+180% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+90% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "60/90/120/150/180 (+90% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "Q2BaseDamage": [
+                            80,
+                            120,
+                            160,
+                            200,
+                            240
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "160/240/320/400/480 (+180% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        160,
+                                        240,
+                                        320,
+                                        400,
+                                        480
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "180% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecastDamage": {
+                            "text": "80/120/160/200/240 (+90% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin erzeugt eine disharmonische Schallwelle, die dem ersten getroffenen Gegner 60/90/120/150/180 (+90% zusätzlicher Angriffsschaden) normalen Schaden zufügt und absolute Sicht auf ihn gewährt. Lee Sin kann diese Fähigkeit innerhalb der nächsten 3 Sekunden reaktivieren.\nReaktivierung: Lee Sin springt zu dem getroffenen Gegner und verursacht zwischen 80/120/160/200/240 (+90% zusätzlicher Angriffsschaden) und 160/240/320/400/480 (+180% zusätzlicher Angriffsschaden) normalen Schaden, der sich mit dem fehlenden Leben des Ziels erhöht.",
+                    "markup": "Lee Sin erzeugt eine disharmonische Schallwelle, die dem ersten getroffenen Gegner <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zufügt und <keywordStealth>absolute Sicht</keywordStealth> auf ihn gewährt. Lee Sin kann diese Fähigkeit innerhalb der nächsten <number of=\"ReactivateTime\">3</number> Sekunden <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Lee Sin springt zu dem getroffenen Gegner und verursacht zwischen <physicalDamage><number of=\"RecastDamage\">80/120/160/200/240 (+90% zusätzlicher Angriffsschaden)</number> und <number of=\"EmpoweredDamage\">160/240/320/400/480 (+180% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>, der sich mit dem fehlenden Leben des Ziels erhöht."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeeSinWOne",
+            "name": "Lebensretter / Eiserner Wille",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinw1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energie",
+            "range": [
+                700
+            ],
+            "summary": "Lebensretter: Lee Sin springt zum anvisierten Verbündeten und schützt sich vor Schaden. Falls der Verbündete ein Champion ist, wird dieser ebenfalls geschützt. Nutzt er „Lebensretter“, kann Lee Sin „Eiserner Wille“ einsetzen.\nEiserner Wille: Lee Sins intensive Ausbildung erlaubt es ihm, im Kampf aufzublühen. Lee Sin erhält Omnivampir.",
+            "description": "Lee Sin springt zu einem Verbündeten oder einem Auge. Ist das Ziel ein Champion, gewährt Lee Sin ihm und sich selbst 2 Sekunden lang einen Schild in Höhe von 60/105/150/195/240 (+80% AP). Lee Sin kann diese Fähigkeit innerhalb der nächsten 3 Sekunden reaktivieren.\nReaktivierung: Lee Sin erhält für 4 Sekunden 10/14/18/22/26% Omnivampir.",
+            "markup": "Lee Sin springt zu einem Verbündeten oder einem Auge. Ist das Ziel ein Champion, gewährt Lee Sin ihm und sich selbst <number of=\"ShieldDuration\">2</number> Sekunden lang einen <shield>Schild in Höhe von <number of=\"ShieldAmount\">60/105/150/195/240 (+80% AP)</number></shield>. Lee Sin kann diese Fähigkeit innerhalb der nächsten <number of=\"W1ReactivateTime\">3</number> Sekunden <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Lee Sin erhält für <number of=\"LifestealAndSpellVampTime\">4</number> Sekunden <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> Omnivampir.",
+            "levelUp": [
+                {
+                    "name": "Lebensretter: Schadensabsorption",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Eiserner Wille – % Omnivampir",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "LifestealAndSpellVampTime": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldValue": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "W1CooldownRecovered": [
+                    0.5
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "60/105/150/195/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "LifestealAndSpellVamp": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ],
+                        "ShieldValue": [
+                            70,
+                            140,
+                            210,
+                            280,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "70/140/210/280/350 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210,
+                                        280,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin springt zu einem Verbündeten oder einem Auge. Ist das Ziel ein Champion, gewährt Lee Sin ihm und sich selbst 2 Sekunden lang einen Schild in Höhe von 70/140/210/280/350 (+80% AP). Lee Sin kann diese Fähigkeit innerhalb der nächsten 3 Sekunden reaktivieren.\nReaktivierung: Lee Sin erhält für 4 Sekunden 15/20/25/30/35% Omnivampir.",
+                    "markup": "Lee Sin springt zu einem Verbündeten oder einem Auge. Ist das Ziel ein Champion, gewährt Lee Sin ihm und sich selbst <number of=\"ShieldDuration\">2</number> Sekunden lang einen <shield>Schild in Höhe von <number of=\"ShieldAmount\">70/140/210/280/350 (+80% AP)</number></shield>. Lee Sin kann diese Fähigkeit innerhalb der nächsten <number of=\"W1ReactivateTime\">3</number> Sekunden <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Lee Sin erhält für <number of=\"LifestealAndSpellVampTime\">4</number> Sekunden <number of=\"LifestealAndSpellVamp\" unit=\"%\">15/20/25/30/35%</number> Omnivampir."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldValue": [
+                            140,
+                            200,
+                            260,
+                            320,
+                            380
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "140/200/260/320/380 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        200,
+                                        260,
+                                        320,
+                                        380
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin springt zu einem Verbündeten oder einem Auge. Ist das Ziel ein Champion, gewährt Lee Sin ihm und sich selbst 2 Sekunden lang einen Schild in Höhe von 140/200/260/320/380 (+80% AP). Lee Sin kann diese Fähigkeit innerhalb der nächsten 3 Sekunden reaktivieren.\nReaktivierung: Lee Sin erhält für 4 Sekunden 10/14/18/22/26% Omnivampir.",
+                    "markup": "Lee Sin springt zu einem Verbündeten oder einem Auge. Ist das Ziel ein Champion, gewährt Lee Sin ihm und sich selbst <number of=\"ShieldDuration\">2</number> Sekunden lang einen <shield>Schild in Höhe von <number of=\"ShieldAmount\">140/200/260/320/380 (+80% AP)</number></shield>. Lee Sin kann diese Fähigkeit innerhalb der nächsten <number of=\"W1ReactivateTime\">3</number> Sekunden <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Lee Sin erhält für <number of=\"LifestealAndSpellVampTime\">4</number> Sekunden <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> Omnivampir."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeeSinEOne",
+            "name": "Orkan / Verkrüppeln",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesine1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energie",
+            "range": [
+                450
+            ],
+            "summary": "Orkan: Lee Sin schlägt auf den Boden und erzeugt eine Druckwelle, die magischen Schaden verursacht und getroffene gegnerische Einheiten aufdeckt. Trifft „Orkan“ einen Gegner, kann Lee Sin „Verkrüppeln“ einsetzen.\nVerkrüppeln: Lee Sin verringert das Lauftempo von Gegnern in der Nähe, die durch „Orkan“ Schaden erlitten haben. Das Lauftempo wird während der Dauer langsam wiederhergestellt.",
+            "description": "Lee Sin schlägt auf den Boden und erzeugt eine Schockwelle, die Gegnern 35/60/85/110/135 (+90% AD) magischen Schaden zufügt und sie 4 Sekunden lang aufdeckt. Wird ein Gegner von ihr getroffen, kann Lee Sin die Fähigkeit innerhalb der nächsten 3 Sekunden reaktivieren.\nReaktivierung: Nahe Gegner, die von der Schockwelle getroffen werden, werden um 35/45/55/65/75% verlangsamt. Die Verlangsamung fällt über 4 Sekunden ab.",
+            "markup": "Lee Sin schlägt auf den Boden und erzeugt eine Schockwelle, die Gegnern <magicDamage><number of=\"InitialDamage\">35/60/85/110/135 (+90% AD)</number> magischen Schaden</magicDamage> zufügt und sie <number of=\"SlowDuration\">4</number> Sekunden lang aufdeckt. Wird ein Gegner von ihr getroffen, kann Lee Sin die Fähigkeit innerhalb der nächsten <number of=\"ReactivateTime\">3</number> Sekunden <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Nahe Gegner, die von der Schockwelle getroffen werden, werden um <number of=\"SlowAmount\" unit=\"%\">35/45/55/65/75%</number> <status>verlangsamt</status>. Die Verlangsamung fällt über <number of=\"SlowDuration\">4</number> Sekunden ab.",
+            "levelUp": [
+                {
+                    "name": "Orkan: Schaden",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Verkrüppeln: Verlangsamung",
+                    "text": "35/45/55/65/75%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/60/85/110/135 (+90% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% AD",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "E1Damage": [
+                            55,
+                            90,
+                            125,
+                            160,
+                            195
+                        ],
+                        "SlowAmount": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "55/90/125/160/195 (+90% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        90,
+                                        125,
+                                        160,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "90% AD",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin schlägt auf den Boden und erzeugt eine Schockwelle, die Gegnern 55/90/125/160/195 (+90% AD) magischen Schaden zufügt und sie 4 Sekunden lang aufdeckt. Wird ein Gegner von ihr getroffen, kann Lee Sin die Fähigkeit innerhalb der nächsten 3 Sekunden reaktivieren.\nReaktivierung: Nahe Gegner, die von der Schockwelle getroffen werden, werden um 40/50/60/70/80% verlangsamt. Die Verlangsamung fällt über 4 Sekunden ab.",
+                    "markup": "Lee Sin schlägt auf den Boden und erzeugt eine Schockwelle, die Gegnern <magicDamage><number of=\"InitialDamage\">55/90/125/160/195 (+90% AD)</number> magischen Schaden</magicDamage> zufügt und sie <number of=\"SlowDuration\">4</number> Sekunden lang aufdeckt. Wird ein Gegner von ihr getroffen, kann Lee Sin die Fähigkeit innerhalb der nächsten <number of=\"ReactivateTime\">3</number> Sekunden <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Nahe Gegner, die von der Schockwelle getroffen werden, werden um <number of=\"SlowAmount\" unit=\"%\">40/50/60/70/80%</number> <status>verlangsamt</status>. Die Verlangsamung fällt über <number of=\"SlowDuration\">4</number> Sekunden ab."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeeSinR",
+            "name": "Zorn des Drachen",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                85,
+                60
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                375
+            ],
+            "summary": "Lee Sin führt einen kräftigen Roundhouse-Kick aus, der sein Ziel und alle Gegner, mit dem dieses Ziel zusammentrifft, zurückschleudert. Gegner, mit denen es kollidiert, werden für kurze Zeit in die Luft geworfen. Diese Technik hat er von Jesse Perring erlernt, auch wenn Lee Sin keine Gegner von der Karte kickt.",
+            "description": "Lee Sin führt einen kräftigen Roundhouse-Kick aus, der einen gegnerischen Champion zurückschleudert und 150/350/550 (+200% zusätzlicher Angriffsschaden) normalen Schaden verursacht.\nGegner, mit denen das Ziel zusammenstößt, werden kurz hochgeschleudert und erleiden 150/350/550 (+200% zusätzlicher Angriffsschaden) plus 12/15/18% des zusätzlichen Lebens des gekickten Gegners als normalen Schaden.",
+            "details": "Das Ziel wird während der Ausführungsdauer festgehalten.",
+            "markup": "Lee Sin führt einen kräftigen Roundhouse-Kick aus, der einen gegnerischen Champion <status>zurückschleudert</status> und <physicalDamage><number of=\"Damage\">150/350/550 (+200% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht.<br><br>Gegner, mit denen das Ziel zusammenstößt, werden kurz <status>hochgeschleudert</status> und erleiden <physicalDamage><number of=\"Damage\">150/350/550 (+200% zusätzlicher Angriffsschaden)</number> plus <number of=\"PercentHPCarryThrough\" unit=\"%\">12/15/18%</number> des zusätzlichen Lebens des gekickten Gegners als normalen Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "150/350/550"
+                },
+                {
+                    "name": "Zusätzlicher Schaden basierend auf dem Leben",
+                    "text": "12/15/18%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "110/85/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    350,
+                    550
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/350/550 (+200% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                350,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% zusätzlicher Angriffsschaden",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Duellant"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

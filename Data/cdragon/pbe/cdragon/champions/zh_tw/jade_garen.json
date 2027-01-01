@@ -1,0 +1,603 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "蓋倫",
+    "title": "蒂瑪西亞之力",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "堅韌",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "如果蓋倫近期內未受到傷害或是被敵人的技能影響的話，每秒將會回復一定比例的總生命。",
+            "description": "若蓋倫9秒內未受傷害或未被敵軍技能命中，每秒回復0.5% 最大生命生命。士兵的傷害不會中斷堅韌。",
+            "markup": "若蓋倫<number of=\"DamageTimer\">9</number>秒內未受傷害或未被敵軍技能命中，每秒<healing>回復<number of=\"{ee20c691}\">0.5% 最大生命</number>生命</healing>。士兵的傷害不會中斷<spellName>堅韌</spellName>。",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% 最大生命",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% 最大生命",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "致命打擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "無消耗",
+            "range": [
+                300
+            ],
+            "summary": "蓋倫的跑速獲得大量提升，並解除身上的所有緩速效果。他的下一次普攻會重傷敵人，造成額外傷害並將其沉默。",
+            "description": "蓋倫解除所有減速效果，並增加35%跑速，持續1.5/2.25/3/3.75/4.5秒。\n他的下一次普攻造成30/55/80/105/130 (+140% 物理攻擊)物理傷害，並使目標沉默1.5/1.75/2/2.25/2.5秒。",
+            "markup": "蓋倫解除所有減速效果，並增加<speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number>跑速</speed>，持續<number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number>秒。<br><br>他的下一次普攻造成<physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% 物理攻擊)</number>物理傷害</physicalDamage>，並使目標<status>沉默</status><number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "跑速持續時間",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "沉默持續時間",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% 物理攻擊",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "勇氣",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "無消耗",
+            "summary": "蓋倫被動從額外雙防獲得更多加成。\n主動：蓋倫暫時減少所受傷害並獲得韌性。",
+            "description": "被動：蓋倫從額外物防和魔防獲得30%加成。\n主動：蓋倫獲得持續2/3/4/5/6秒的防禦護盾，所受傷害減少30%，並獲得30%控場抗性。",
+            "markup": "<spellPassive>被動：</spellPassive>蓋倫從額外<scaleArmor>物防</scaleArmor>和<scaleMR>魔防</scaleMR>獲得<number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number>加成。<br><br><spellActive>主動：</spellActive>蓋倫獲得持續<number of=\"BuffDuration\">2/3/4/5/6</number>秒的防禦護盾，所受傷害減少<number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number>，並獲得<number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number>控場抗性。",
+            "levelUp": [
+                {
+                    "name": "持續時間",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "審判",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "無消耗",
+            "range": [
+                325
+            ],
+            "summary": "蓋倫在他的身邊迅速旋轉大劍，對附近敵人造成物理傷害。",
+            "description": "蓋倫快速旋身揮舞闊劍3秒，每秒對鄰近敵軍造成20/45/70/95/120 (+80/90/100/110/120% 物理攻擊)物理傷害。(最大傷害：60/135/210/285/360 (+240/270/300/330/360% 物理攻擊))",
+            "details": "蓋倫在旋轉時可以穿越單位，但移動速度會降低20%。\n審判每秒可以造成40/45/50/55/60% 物理攻擊 (+80/90/100/110/120% 物理攻擊 × 額外暴擊傷害)額外傷害的暴擊。\n審判對士兵和野怪造成75%傷害。",
+            "markup": "蓋倫快速旋身揮舞闊劍<number of=\"Duration\">3</number>秒，每秒對鄰近敵軍造成<physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% 物理攻擊)</number>物理傷害</physicalDamage>。(最大傷害：<physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% 物理攻擊)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "每秒基礎傷害",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "總物攻係數",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% 物理攻擊",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% 物理攻擊",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% 物理攻擊 (+80/90/100/110/120% 物理攻擊 × 額外暴擊傷害)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% 物理攻擊",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% 物理攻擊 × 額外暴擊傷害",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "取消審判",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "無消耗",
+                    "description": "蓋倫停止施放這個技能。",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "蒂瑪西亞制裁",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "無消耗",
+            "summary": "蓋倫召喚蒂瑪西亞之力，試圖處決一名敵方英雄。",
+            "description": "蓋倫召喚蒂瑪西亞之力，試圖處決一名敵方英雄，造成175/350/525魔法傷害，敵軍每失去3.5/3/2.5生命，傷害+1。",
+            "markup": "蓋倫召喚蒂瑪西亞之力，試圖處決一名敵方英雄，造成<magicDamage><number of=\"BaseDamage\">175/350/525</number>魔法傷害</magicDamage>，敵軍每失去<number of=\"ExecuteDamage\">3.5/3/2.5</number>生命，傷害+1。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "根據已損失生命造成傷害",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "耐戰型",
+        "持續輸出"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,603 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "가렌",
+    "title": "데마시아의 힘",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "인내심",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "가렌이 잠시 적의 기본 공격 및 스킬 공격에 맞지 않으면 1초마다 총 체력의 일정 비율씩 회복됩니다.",
+            "description": "가렌은 9초 동안 피해를 받거나 적의 스킬에 맞지 않으면 매초 0.5% 최대 체력의 체력을 회복합니다. 미니언이 입히는 피해는 인내심에 영향을 주지 않습니다.",
+            "markup": "가렌은 <number of=\"DamageTimer\">9</number>초 동안 피해를 받거나 적의 스킬에 맞지 않으면 매초 <healing><number of=\"{ee20c691}\">0.5% 최대 체력</number>의 체력을 회복</healing>합니다. 미니언이 입히는 피해는 <spellName>인내심</spellName>에 영향을 주지 않습니다.",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% 최대 체력",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% 최대 체력",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "결정타",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                300
+            ],
+            "summary": "가렌의 이동 속도가 큰 폭으로 증가하고 현재 걸려 있는 모든 둔화 효과가 제거됩니다. 가렌의 다음 공격은 적의 급소를 가격하여 추가 피해를 입히고 침묵시킵니다.",
+            "description": "가렌이 자신에게 적용 중인 모든 둔화 효과를 해제하고 1.5/2.25/3/3.75/4.5초 동안 35%의 이동 속도를 얻습니다.\n다음 기본 공격 시 대상에게 30/55/80/105/130 (+140% 공격력)의 물리 피해를 입히고 1.5/1.75/2/2.25/2.5초 동안 침묵시킵니다.",
+            "markup": "가렌이 자신에게 적용 중인 모든 둔화 효과를 해제하고 <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number>초 동안 <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number>의 이동 속도</speed>를 얻습니다.<br><br>다음 기본 공격 시 대상에게 <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number>초 동안 <status>침묵</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "이동 속도 지속시간",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "침묵 지속시간",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% 공격력",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "용기",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "소모값 없음",
+            "summary": "가렌이 기본 지속 효과로 추가 방어력 및 마법 저항력을 얻습니다.\n사용 시: 가렌이 받는 피해가 잠시 감소하고 강인함을 얻습니다.",
+            "description": "기본 지속 효과: 가렌의 추가 방어력과 마법 저항력이 30% 증가합니다.\n사용 시: 가렌이 2/3/4/5/6초 동안 보호막을 얻어, 받는 피해가 30% 감소하고 30%의 군중 제어 효과 감소를 획득합니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 가렌의 추가 <scaleArmor>방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>이 <number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number> 증가합니다.<br><br><spellActive>사용 시: </spellActive>가렌이 <number of=\"BuffDuration\">2/3/4/5/6</number>초 동안 보호막을 얻어, 받는 피해가 <number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number> 감소하고 <number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number>의 군중 제어 효과 감소를 획득합니다.",
+            "levelUp": [
+                {
+                    "name": "지속시간",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "심판",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                325
+            ],
+            "summary": "가렌이 검을 들고 빠르게 회전하여 주변 적에게 물리 피해를 입힙니다.",
+            "description": "가렌이 3초 동안 검을 들고 빠르게 회전하여 주변 적에게 매초 20/45/70/95/120 (+80/90/100/110/120% 공격력)의 물리 피해를 입힙니다. (최대 피해량: 60/135/210/285/360 (+240/270/300/330/360% 공격력))",
+            "details": "회전 중에는 유닛을 통과해 움직일 수 있지만, 이 경우 이동 속도가 20% 감소합니다.\n심판은 치명타를 발동하여 초당 40/45/50/55/60% 공격력 (+80/90/100/110/120% 공격력 × 추가 치명타 피해량)의 추가 피해를 입힐 수 있습니다.\n심판은 미니언과 몬스터에게는 75%의 피해를 입힙니다.",
+            "markup": "가렌이 <number of=\"Duration\">3</number>초 동안 검을 들고 빠르게 회전하여 주변 적에게 매초 <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. (최대 피해량: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% 공격력)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "초당 기본 피해량",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "총공격력 계수",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% 공격력",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% 공격력",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% 공격력 (+80/90/100/110/120% 공격력 × 추가 치명타 피해량)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% 공격력",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% 공격력 × 추가 치명타 피해량",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "심판 취소",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "소모값 없음",
+                    "description": "가렌이 스킬 사용을 중단합니다.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "데마시아의 정의",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "소모값 없음",
+            "summary": "가렌이 적 챔피언을 처단할 데마시아의 힘을 소환합니다.",
+            "description": "가렌이 적 챔피언을 처단할 데마시아의 힘을 소환해 175/350/525의 마법 피해를 입히고, 적이 잃은 체력 3.5/3/2.5당 1의 피해를 추가로 입힙니다.",
+            "markup": "가렌이 적 챔피언을 처단할 데마시아의 힘을 소환해 <magicDamage><number of=\"BaseDamage\">175/350/525</number>의 마법 피해</magicDamage>를 입히고, 적이 잃은 체력 <number of=\"ExecuteDamage\">3.5/3/2.5</number>당 1의 피해를 추가로 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "잃은 체력 비례 피해량",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "내구성",
+        "지속 피해"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

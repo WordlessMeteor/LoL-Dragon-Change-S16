@@ -1,0 +1,604 @@
+{
+    "id": 60091,
+    "alias": "Jade_Talon",
+    "name": "Talon",
+    "title": "Umbra tăișului",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60091.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53.1,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.6684492,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.6684492,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TalonPassive",
+            "name": "Compasiune",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonp.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "Atacurile lui Talon provoacă mai multe daune împotriva inamicilor afectați de anumite efecte de controlul maselor.",
+            "description": "Atacurile lui Talon provoacă 10% daune bonus împotriva inamicilor care sunt încetiniți, amețiți, țintuiți sau suprimați.",
+            "markup": "Atacurile lui Talon provoacă <physicalDamage><number of=\"BonusDamage\" times=\"100\" unit=\"%\">10%</number> daune bonus</physicalDamage> împotriva inamicilor care sunt <status>încetiniți</status>, <status>amețiți</status>, <status>țintuiți</status> sau <status>suprimați</status>.",
+            "values": {
+                "BonusDamage": [
+                    0.1
+                ]
+            },
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TalonQ",
+            "name": "Diplomație noxiană",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mană",
+            "range": [
+                300
+            ],
+            "summary": "Următorul atac al lui Talon provoacă daune bonus și face campionii inamici să sângereze, dezvăluindu-i.",
+            "description": "Următorul atac al lui Talon în următoarele 5 secunde va provoca 30/60/90/120/150 (+100% AD) (+30% AD bonus) daune fizice.\nDacă lovește un campion, provoacă și 12/24/36/48/60 (+100% AD bonus) daune fizice de-a lungul a 5 secunde și îl dezvăluie timp de 6 secunde.",
+            "markup": "Următorul atac al lui Talon în următoarele <number of=\"ReadyDuration\">5</number> secunde va provoca <physicalDamage><number of=\"TotalAttackDamage\">30/60/90/120/150 (+100% AD) (+30% AD bonus)</number> daune fizice</physicalDamage>.<br><br>Dacă lovește un campion, provoacă și <physicalDamage><number of=\"TotalBleedDamage\">12/24/36/48/60 (+100% AD bonus)</number> daune fizice</physicalDamage> de-a lungul a <number of=\"BleedDuration\">5</number> secunde și îl dezvăluie timp de <number of=\"RevealDuration\">6</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Daune din sângerare",
+                    "text": "12/24/36/48/60"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BleedBaseDamage": [
+                    12,
+                    24,
+                    36,
+                    48,
+                    60
+                ],
+                "BleedBonusADRatio": [
+                    1
+                ],
+                "BleedDuration": [
+                    5
+                ],
+                "BonusADRatio": [
+                    0.3
+                ],
+                "ReadyDuration": [
+                    5
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalAttackDamage": {
+                    "text": "30/60/90/120/150 (+100% AD) (+30% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% AD bonus",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalBleedDamage": {
+                    "text": "12/24/36/48/60 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                24,
+                                36,
+                                48,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+30% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% AD bonus",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TalonW",
+            "name": "Potop de pumnale",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mană",
+            "range": [
+                650
+            ],
+            "summary": "Talon aruncă tăișuri care revin spre el, încetinind inamicii și provocându-le daune la ambele treceri.",
+            "description": "Talon aruncă tăișuri care revin rapid spre el, provocând 30/55/80/105/130 (+60% AD bonus) daune fizice la fiecare trecere și încetinind cu 20/25/30/35/40% inamicii timp de 2 secunde.",
+            "markup": "Talon aruncă tăișuri care revin rapid spre el, provocând <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+60% AD bonus)</number> daune fizice</physicalDamage> la fiecare trecere și <status>încetinind</status> cu <scaleBonus><number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></scaleBonus> inamicii timp de <number of=\"WSlowDuration\">2</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WSlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TalonE",
+            "name": "Decapitare",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talone.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 Mană",
+            "range": [
+                600
+            ],
+            "summary": "Talon se deplasează instantaneu în spatele unei ținte. El amuțește inamicii și le provoacă daune crescute.",
+            "description": "Talon se deplasează instantaneu în spatele unei ținte. Dacă este un inamic, îl amuțește timp de 1 secundă și îi provoacă 3/6/9/12/15% daune crescute timp de 3 secunde.",
+            "markup": "Talon se deplasează instantaneu în spatele unei ținte. Dacă este un inamic, îl <status>amuțește</status> timp de <number of=\"SilenceDuration\">1</number> secundă și îi provoacă <scaleBonus><number of=\"DamageAmp\" times=\"100\" unit=\"%\">3/6/9/12/15%</number></scaleBonus> daune crescute timp de <number of=\"AmpDuration\">3</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Creștere daune",
+                    "text": "3/6/9/12/15%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AmpDuration": [
+                    3
+                ],
+                "DamageAmp": [
+                    0.03,
+                    0.06,
+                    0.09,
+                    0.12,
+                    0.15
+                ],
+                "SilenceDuration": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TalonR",
+            "name": "Asalt din umbră",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonr.png",
+            "ranks": 3,
+            "cooldown": [
+                75,
+                65,
+                55
+            ],
+            "cost": [
+                80,
+                90,
+                100
+            ],
+            "costText": "80/90/100 Mană",
+            "range": [
+                600
+            ],
+            "summary": "Talon împrăștie tăișurile și devine invizibil cu viteză de mișcare crescută. Tăișurile revin când reapare.",
+            "description": "Talon împrăștie tăișurile, provocând 120/170/220 (+75% AD bonus) daune fizice și primind invizibilitate și 40% viteză de mișcare timp de 2.5 secunde.\nCând invizibilitatea se termină, tăișurile se întorc, provocând din nou 120/170/220 (+75% AD bonus) daune fizice.\nReactivează, atacă sau folosește o abilitate pentru a încheia invizibilitatea mai devreme.",
+            "markup": "Talon împrăștie tăișurile, provocând <physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% AD bonus)</number> daune fizice</physicalDamage> și primind <keywordStealth>invizibilitate</keywordStealth> și <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40%</number> viteză de mișcare</speed> timp de <number of=\"RStealthDuration\">2.5</number> secunde.<br><br>Când invizibilitatea se termină, tăișurile se întorc, provocând din nou <physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% AD bonus)</number> daune fizice</physicalDamage>.<br><br><recast>Reactivează</recast>, atacă sau folosește o abilitate pentru a încheia invizibilitatea mai devreme.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "120/170/220"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "75/65/55"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    120,
+                    170,
+                    220
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "MoveSpeed": [
+                    0.4
+                ],
+                "RStealthDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220 (+75% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% AD bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Daune pe termen scurt"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TalonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TalonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TalonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,583 @@
+{
+    "id": 60045,
+    "alias": "Jade_Veigar",
+    "name": "Veigar",
+    "title": "A gonoszság apró mestere",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60045.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 19.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.65,
+        "attackDamagePerLevel": 2.65,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 437,
+        "healthPerLevel": 82,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VeigarPassive",
+            "name": "Egyensúly",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigar_entropy.png",
+            "ranks": 1,
+            "summary": "Veigar mana-regenerálódása a hiányzó manájával arányosan növekszik.",
+            "description": "Veigar legfeljebb 100% bónusz mana-regenerálódásra tesz szert a hiányzó manája alapján.",
+            "markup": "Veigar legfeljebb <scaleMana><number of=\"MaximumRegenPercent\" unit=\"%\">100%</number> bónusz mana-regenerálódásra</scaleMana> tesz szert a hiányzó manája alapján.",
+            "values": {
+                "MaximumRegenPercent": [
+                    100
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VeigarBalefulStrike",
+            "name": "Baljós gömb",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarbalefulstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Sötét energiát szabadít az ellenségre, amivel varázssebzést okoz. Ha egy egység ennek hatására meghal, Veigar varázsereje tartósan megnő.",
+            "description": "Aktív: Veigar sötét energiát szabadít a megcélzott ellenfélre, amivel 80/125/170/215/260 (+65% varázserő) varázssebzést okoz. Ha a célpont ettől meghal, Veigar 1 varázserőt szerez. Kétszeres bónusz érhető el hősök, nagy minionok és nagy szörnyek ellen.\nPasszív: Veigar 1/2/3/4/5 varázserőt kap, ha bármilyen módon megöl egy ellenséges hőst.\nBónusz varázserő: +@f1@",
+            "markup": "<spellActive>Aktív: </spellActive>Veigar sötét energiát szabadít a megcélzott ellenfélre, amivel <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+65% varázserő)</number> varázssebzést</magicDamage> okoz. Ha a célpont ettől meghal, Veigar <magicDamage><number of=\"APPerStack\">1</number> varázserőt</magicDamage> szerez. Kétszeres bónusz érhető el hősök, nagy minionok és nagy szörnyek ellen.<br><br><spellPassive>Passzív: </spellPassive>Veigar <magicDamage><number of=\"APPerKill\">1/2/3/4/5</number> varázserőt</magicDamage> kap, ha bármilyen módon megöl egy ellenséges hőst.<br><br>Bónusz <magicDamage>varázserő: +@f1@</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Varázserő gyilkosságonként",
+                    "text": "1/2/3/4/5"
+                }
+            ],
+            "values": {
+                "APPerKill": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "APPerStack": [
+                    1
+                ],
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+65% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% varázserő",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarBalefulStrike",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_VeigarBalefulStrikeDisplay",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VeigarDarkMatter",
+            "name": "Sötét anyag",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigardarkmatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Veigar rengeteg sötét anyagot idéz meg, amely az égből a célhelyre zuhan, és landoláskor varázssebzést okoz.",
+            "description": "1.2 másodperc elteltével sötét anyag zúdul az égből a célterületre, és 120/170/220/270/320 (+100% varázserő) varázssebzést okoz.",
+            "markup": "<number of=\"ImpactDelay\">1.2</number> másodperc elteltével sötét anyag zúdul az égből a célterületre, és <magicDamage><number of=\"TotalDamage\">120/170/220/270/320 (+100% varázserő)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "120/170/220/270/320"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    120,
+                    170,
+                    220,
+                    270,
+                    320
+                ],
+                "ImpactDelay": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220/270/320 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220,
+                                270,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VeigarEventHorizon",
+            "name": "Eseményhorizont",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigareventhorizon.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Veigar 3 másodpercre meghajlítja a teret a kijelölt terület körül, a határon átlépő egységeket pedig rövid időre elkábítja.",
+            "description": "Veigar 3 másodpercre meghajlítja a teret a kijelölt terület körül, a határon átlépő egységeket pedig 1.5/1.75/2/2.25/2.5 másodpercre elkábítja.",
+            "details": "Az ellenfeleket az Eseményhorizont egy elsütésével csak egyszer lehet elkábítani.",
+            "markup": "Veigar <number of=\"CageDuration\">3</number> másodpercre meghajlítja a teret a kijelölt terület körül, a határon átlépő egységeket pedig <number of=\"StunDuration\">1.5/1.75/2/2.25/2.5</number> másodpercre <status>elkábítja</status>.",
+            "levelUp": [
+                {
+                    "name": "Kábítás időtartama",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "CageDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VeigarR",
+            "name": "Ősrobbanás",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarprimordialburst.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                125,
+                175,
+                225
+            ],
+            "costText": "125/175/225 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Felrobbantja a célba vett ellenséges hőst, ezzel nagymértékű alap varázssebzést, illetve a célpont varázserejének 80%-át kitevő sebzést okoz.",
+            "description": "Veigar csapást mér egy ellenséges hősre, és 250/375/500 (+120% varázserő) + a célpont varázserejének 80%-ával megegyező varázssebzést okoz neki.",
+            "markup": "Veigar csapást mér egy ellenséges hősre, és <magicDamage><number of=\"MinDamage\">250/375/500 (+120% varázserő)</number> + a célpont varázserejének <number of=\"EnemyAPRatio\" times=\"100\" unit=\"%\">80%</number>-ával megegyező varázssebzést</magicDamage> okoz neki.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "250/375/500"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "130/110/90"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "125/175/225"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    250,
+                    375,
+                    500
+                ],
+                "EnemyAPRatio": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinDamage": {
+                    "text": "250/375/500 (+120% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                375,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% varázserő",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarR",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Szuperlövész",
+        "Hirtelen sebzés"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3055,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VeigarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VeigarCritAttack",
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VeigarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

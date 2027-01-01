@@ -1,0 +1,633 @@
+{
+    "id": 60020,
+    "alias": "Jade_Nunu",
+    "name": "Nunu & Willump",
+    "title": "Der Yeti-Reiter",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60020.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.510002,
+        "attackDamagePerLevel": 3.45,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 533,
+        "healthPerLevel": 96,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 42,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NunuPassive",
+            "name": "Visionär",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_frostnova.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Nach einigen Angriffen kann Nunu eine Fähigkeit kostenlos aktivieren.",
+            "description": "Nach 5 normalen Angriffen hat Nunus nächste Fähigkeit keine Manakosten.",
+            "markup": "<mainText>Nach <number of=\"AttacksRequired\">5</number> normalen Angriffen hat Nunus nächste Fähigkeit keine Manakosten.</mainText>",
+            "values": {
+                "ADRatioForAOE": [
+                    0.3
+                ],
+                "ASIncrease": [
+                    0.2
+                ],
+                "AttacksRequired": [
+                    5
+                ],
+                "BloodBoilBaseDuration": [
+                    4
+                ],
+                "LargeRadius": [
+                    1000
+                ],
+                "MSIncrease": [
+                    0.1
+                ],
+                "MonsterRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "CleaveDamage": {
+                    "text": "30% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% AD",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NunuQ",
+            "name": "Konsumieren",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_consume.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                15,
+                13,
+                11,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                125
+            ],
+            "summary": "Nunu befiehlt dem Yeti, ein Stück aus einem gewählten Vasallen oder Monster zu beißen, wodurch er viel Schaden verursacht und sich selbst heilt.",
+            "description": "Befiehlt dem Yeti, einen Vasallen oder ein Monster zu beißen, wodurch er dem Ziel 500/625/750/875/1000 absoluten Schaden zufügt und sich selbst um 90/130/170/210/250 (+75% AP) heilt.\nNunu erhält 120/150/180/210/240 Sekunden lang Boni, abhängig davon, was er verschlungen hat.\nWölfe oder Reptilien: Deine Angriffe und Fähigkeiten verursachen zusätzlich 1% maximales Leben magischen Schaden.\nGolems: 5% Vergrößerung und 10% maximales Leben.\nGeister: Das Töten einer Einheit gewährt 3 Sekunden lang 15% Lauftempo.",
+            "markup": "<mainText>Befiehlt dem Yeti, einen Vasallen oder ein Monster zu beißen, wodurch er dem Ziel <trueDamage><number of=\"BaseDamage\">500/625/750/875/1000</number> absoluten Schaden</trueDamage> zufügt und sich selbst um <number of=\"TotalHealing\">90/130/170/210/250 (+75% AP)</number> <healing>heilt</healing>.<br><br>Nunu erhält <number of=\"ConsumeDuration\">120/150/180/210/240</number> Sekunden lang Boni, abhängig davon, was er verschlungen hat.<br><br><attention>Wölfe</attention> oder <attention>Reptilien: </attention>Deine Angriffe und Fähigkeiten verursachen zusätzlich <magicDamage><number of=\"{de93d4e5}\">1% maximales Leben</number> magischen Schaden</magicDamage>.<br><attention>Golems:</attention> <number of=\"GolemSizeBonus\" times=\"100\" unit=\"%\">5%</number> Vergrößerung und <scaleHealth><number of=\"GolemHealthBonus\" times=\"100\" unit=\"%\">10%</number> maximales Leben</scaleHealth>.<br><attention>Geister:</attention> Das Töten einer Einheit gewährt <number of=\"WraithMoveSpeedDuration\">3</number> Sekunden lang <speed><number of=\"WraithMoveSpeed\" times=\"100\" unit=\"%\">15%</number> Lauftempo</speed>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "500/625/750/875/1000"
+                },
+                {
+                    "name": "Heilung",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "17/15/13/11/9"
+                },
+                {
+                    "name": "Buffdauer (Konsumieren)",
+                    "text": "120/150/180/210/240"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    500,
+                    625,
+                    750,
+                    875,
+                    1000
+                ],
+                "BaseHealing": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ConsumeDuration": [
+                    120,
+                    150,
+                    180,
+                    210,
+                    240
+                ],
+                "GolemHealthBonus": [
+                    0.1
+                ],
+                "GolemSizeBonus": [
+                    0.05
+                ],
+                "WraithMoveSpeed": [
+                    0.15
+                ],
+                "WraithMoveSpeedDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/130/170/210/250 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{de93d4e5}": {
+                    "text": "1% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1% maximales Leben",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3,
+            "castRange": [
+                125
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NunuW",
+            "name": "Blutrausch",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_yetismash.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Nunu stärkt sich und eine verbündete Einheit, indem er ihr Blut erwärmt, wodurch sowohl das Angriffs- als auch das Lauftempo erhöht werden.",
+            "description": "Die Temperatur des Bluts von Nunu und einem anvisierten Verbündeten steigt, wodurch sich 12 Sekunden lang ihr Lauftempo um 8/9/10/11/12% und ihr Angriffstempo um 25/30/35/40/45% erhöhen. Nunu kann sich selbst als Ziel auswählen.",
+            "markup": "<mainText>Die Temperatur des Bluts von Nunu und einem anvisierten Verbündeten steigt, wodurch sich <number of=\"BuffDuration\">12</number> Sekunden lang ihr <speed>Lauftempo um <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">8/9/10/11/12%</number></speed> und ihr <attackSpeed>Angriffstempo um <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">25/30/35/40/45%</number></attackSpeed> erhöhen. Nunu kann sich selbst als Ziel auswählen.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Angriffstempo",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Lauftempo",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "BuffDuration": [
+                    12
+                ],
+                "MoveSpeed": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "castRange": [
+                700
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NunuE",
+            "name": "Eisgeschoss",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_iceblast.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                75,
+                85,
+                95,
+                105,
+                115
+            ],
+            "costText": "75/85/95/105/115 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Nunu wirft eine Eiskugel auf eine gegnerische Einheit, die Schaden verursacht und das Lauf- und Angriffstempo vorübergehend verringert.",
+            "description": "Nunu wirft einen Eisball auf eine gegnerische Einheit und verursacht dabei 85/130/175/225/275 (+100% AP) magischen Schaden. Gleichzeitig werden 3 Sekunden lang das Lauftempo der Einheit um 20/30/40/50/60% und das Angriffstempo um 25% verlangsamt.",
+            "markup": "<mainText>Nunu wirft einen Eisball auf eine gegnerische Einheit und verursacht dabei <magicDamage><number of=\"TotalDamage\">85/130/175/225/275 (+100% AP)</number> magischen Schaden</magicDamage>. Gleichzeitig werden <number of=\"SlowDuration\">3</number> Sekunden lang das Lauftempo der Einheit um <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/30/40/50/60%</number> und das Angriffstempo um <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number> <status>verlangsamt</status>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "85/130/175/225/275"
+                },
+                {
+                    "name": "Manakosten",
+                    "text": "75/85/95/105/115"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "20/30/40/50/60%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    225,
+                    275
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/225/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NunuE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NunuR",
+            "name": "Kältesturz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_shatter.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Nunu beginnt, dem Gebiet Wärme zu entziehen, wodurch alle Gegner in der Nähe verlangsamt werden. Wenn die Fähigkeit endet, verursacht er an allen Gegnern, die in diesem Bereich festgehalten wurden, massiven Schaden.",
+            "description": "Nunu entzieht dem Gebiet Wärme und kanalisiert. Gegner im Bereich werden um 50% verlangsamt und ihr Angriffstempo wird um 25% verringert.\nGegner, die sich bei Ablauf der Kanalisierung im Wirkbereich befinden, erleiden bis zu 625/875/1125 (+250% AP) magischen Schaden, abhängig davon, wie lange die Fähigkeit kanalisiert wurde.",
+            "markup": "<mainText>Nunu entzieht dem Gebiet Wärme und kanalisiert. Gegner im Bereich werden um <number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">50%</number> <status>verlangsamt</status> und ihr <attackSpeed>Angriffstempo</attackSpeed> wird um <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number> verringert.<br><br>Gegner, die sich bei Ablauf der Kanalisierung im Wirkbereich befinden, erleiden bis zu <magicDamage><number of=\"TotalDamage\">625/875/1125 (+250% AP)</number> magischen Schaden</magicDamage>, abhängig davon, wie lange die Fähigkeit kanalisiert wurde.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "625/875/1125"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    625,
+                    875,
+                    1125
+                ],
+                "MovementSpeedMod": [
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "625/875/1125 (+250% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                625,
+                                875,
+                                1125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% AP",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Initiator",
+        "Kampfzauberer"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NunuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NunuCritAttack",
+            "probability": 1
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack1",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack2",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

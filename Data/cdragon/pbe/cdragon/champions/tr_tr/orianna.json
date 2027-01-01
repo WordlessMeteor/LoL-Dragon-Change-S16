@@ -1,0 +1,809 @@
+{
+    "id": 61,
+    "alias": "Orianna",
+    "name": "Orianna",
+    "title": "Mekanik Kız",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/61.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 20,
+        "armorPerLevel": 4.2,
+        "attackDamage": 44,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 565,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 26,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OriannaP",
+            "name": "İşleyen Demir",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannap.png",
+            "ranks": 1,
+            "summary": "Orianna'nın saldırıları fazladan büyü hasarı verir. Bu hasar, Orianna aynı hedefe saldırdıkça artar.",
+            "description": "Orianna yeteneklerini topuyla kullanır. Orianna topundan fazla uzaklaşırsa, top kendiliğinden yanına döner.\nOrianna'nın saldırıları, fazladan 10–50 (Seviye 1–18) (+15% YG) Büyü Hasarı verir. 4 saniye boyunca aynı hedefe yönelik saldırılar fazladan 1.5–7.5 (Seviye 1–18) (+2.25% YG) Büyü Hasarı verir (en fazla 3–15 (Seviye 1–18) (+4.5% YG) Hasar).",
+            "markup": "Orianna yeteneklerini <keywordMajor>topuyla</keywordMajor> kullanır. Orianna <keywordMajor>topundan</keywordMajor> fazla uzaklaşırsa, top kendiliğinden yanına döner.<br><br>Orianna'nın saldırıları, fazladan <magicDamage><number of=\"TotalDamage\">10–50 (Seviye 1–18) (+15% YG)</number> Büyü Hasarı</magicDamage> verir. <number of=\"StackDuration\">4</number> saniye boyunca aynı hedefe yönelik saldırılar fazladan <magicDamage><number of=\"StackDamage\">1.5–7.5 (Seviye 1–18) (+2.25% YG)</number> Büyü Hasarı</magicDamage> verir (en fazla <magicDamage><number of=\"StackDamageMax\">3–15 (Seviye 1–18) (+4.5% YG)</number> Hasar</magicDamage>).",
+            "values": {
+                "APRatio": [
+                    0.15
+                ],
+                "StackCount": [
+                    2
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackMult": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "StackDamage": {
+                    "text": "1.5–7.5 (Seviye 1–18) (+2.25% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.85294,
+                                2.20588,
+                                2.55882,
+                                2.91176,
+                                3.26471,
+                                3.61765,
+                                3.97059,
+                                4.32353,
+                                4.67647,
+                                5.02941,
+                                5.38235,
+                                5.73529,
+                                6.08824,
+                                6.44118,
+                                6.79412,
+                                7.14706,
+                                7.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.25% YG",
+                            "values": [
+                                0.0225
+                            ]
+                        }
+                    ]
+                },
+                "StackDamageMax": {
+                    "text": "3–15 (Seviye 1–18) (+4.5% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.70588,
+                                4.41176,
+                                5.11765,
+                                5.82353,
+                                6.52941,
+                                7.23529,
+                                7.94118,
+                                8.64706,
+                                9.35294,
+                                10.0588,
+                                10.7647,
+                                11.4706,
+                                12.1765,
+                                12.8824,
+                                13.5882,
+                                14.2941,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.5% YG",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "10–50 (Seviye 1–18) (+15% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% YG",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "OrianaIzunaCommand",
+            "name": "Komut: Saldır",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                815
+            ],
+            "summary": "Orianna, topuna verdiği emirle hedef konuma fırlamasını ve yoluna çıkan hedeflere büyü hasarı vermesini sağlar. (çarptığı her hedefe bir öncekinden az hasar verir). Sonrasında top hedef konumda kalır.",
+            "description": "Orianna topuna, hedef bölgeye gidip içinden geçtiği ve hedef konumun yakınındaki rakiplere 60/90/120/150/180 (+60% YG) Büyü Hasarı vermesini emreder.\nİlk isabetten sonraki rakiplere verilen hasar azalarak 42/63/84/105/126 (+42% YG) Büyü Hasarı olur.",
+            "markup": "Orianna <keywordMajor>topuna</keywordMajor>, hedef bölgeye gidip içinden geçtiği ve hedef konumun yakınındaki rakiplere <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+60% YG)</number> Büyü Hasarı</magicDamage> vermesini emreder.<br><br>İlk isabetten sonraki rakiplere verilen hasar azalarak <magicDamage><number of=\"ReducedDamage\">42/63/84/105/126 (+42% YG)</number> Büyü Hasarı</magicDamage> olur.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReducedDamagePercent": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "42/63/84/105/126 (+42% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                63,
+                                84,
+                                105,
+                                126
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42% YG",
+                            "values": [
+                                0.42
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaIzuna",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "displayRange": [
+                815
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OrianaDissonanceCommand",
+            "name": "Komut: Uyumsuzluk",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                225
+            ],
+            "summary": "Orianna, topuna verdiği emirle çevresine büyü hasarı veren bir enerji darbesi oluşturur. Bu darbe, ardında takım arkadaşlarını hızlandırırken rakipleri yavaşlatan bir alan bırakır.",
+            "description": "Orianna, topuna çevredeki rakiplere 70/110/150/190/230 (+85% YG) Büyü Hasarı veren bir enerji darbesi oluşturmasını emreder.\nDarbe, ardında 3 saniye kalan bir enerji alanı bırakır. Bu alan, rakibi 2 saniyeliğine %20/25/30/35/40 yavaşlatırken, takım arkadaşlarına %20/25/30/35/40 Hareket Hızı sağlar. Bu etki zamanla azalarak yok olur.",
+            "markup": "Orianna, <keywordMajor>topuna</keywordMajor> çevredeki rakiplere <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+85% YG)</number> Büyü Hasarı</magicDamage> veren bir enerji darbesi oluşturmasını emreder.<br><br>Darbe, ardında <number of=\"FieldDuration\">3</number> saniye kalan bir enerji alanı bırakır. Bu alan, rakibi <number of=\"SlowAndHasteDuration\">2</number> saniyeliğine %<number of=\"SlowAmount\" times=\"100\">20/25/30/35/40</number> <status>yavaşlatırken</status>, takım arkadaşlarına <speed>%<number of=\"HasteAmount\" times=\"100\">20/25/30/35/40</number> Hareket Hızı</speed> sağlar. Bu etki zamanla azalarak yok olur.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "FieldDuration": [
+                    3
+                ],
+                "HasteAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAndHasteDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+85% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% YG",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+60% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% YG",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Orianna, topuna çevredeki rakiplere 70/110/150/190/230 (+60% YG) Büyü Hasarı veren bir enerji darbesi oluşturmasını emreder.\nDarbe, ardında 3 saniye kalan bir enerji alanı bırakır. Bu alan, rakibi 2 saniyeliğine %20/25/30/35/40 yavaşlatırken, takım arkadaşlarına %20/25/30/35/40 Hareket Hızı sağlar. Bu etki zamanla azalarak yok olur.",
+                    "markup": "Orianna, <keywordMajor>topuna</keywordMajor> çevredeki rakiplere <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% YG)</number> Büyü Hasarı</magicDamage> veren bir enerji darbesi oluşturmasını emreder.<br><br>Darbe, ardında <number of=\"FieldDuration\">3</number> saniye kalan bir enerji alanı bırakır. Bu alan, rakibi <number of=\"SlowAndHasteDuration\">2</number> saniyeliğine %<number of=\"SlowAmount\" times=\"100\">20/25/30/35/40</number> <status>yavaşlatırken</status>, takım arkadaşlarına <speed>%<number of=\"HasteAmount\" times=\"100\">20/25/30/35/40</number> Hareket Hızı</speed> sağlar. Bu etki zamanla azalarak yok olur."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OrianaRedactCommand",
+            "name": "Komut: Koru",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannae.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1095
+            ],
+            "summary": "Orianna, topuna verdiği emirle bir takım arkadaşına yapışıp ona kalkan olmasını ve şampiyona giderken çarptığı her rakibe büyü hasarı vermesini sağlar. Top, yapıştığı şampiyona fazladan zırh ve büyü direnci sağlar.",
+            "description": "Pasif: Top, yapıştığı takım arkadaşına 6/12/18/24/30 Zırh ve 6/12/18/24/30 Büyü Direnci kazandırır.\nAktif: Orianna topuna, bir takım arkadaşına yapışarak hedefe 2.5 saniyeliğine 55/90/125/160/195 (+45% YG) Kalkan vermesini emreder. Topun içinden geçtiği rakipler 60/90/120/150/180 (+30% YG) Büyü Hasarı alır.",
+            "markup": "<spellPassive>Pasif:</spellPassive> <keywordMajor>Top</keywordMajor>, yapıştığı takım arkadaşına <scaleArmor><number of=\"DefenseBonus\">6/12/18/24/30</number> Zırh</scaleArmor> ve <scaleMR><number of=\"DefenseBonus\">6/12/18/24/30</number> Büyü Direnci</scaleMR> kazandırır.<br><br><spellActive>Aktif:</spellActive> Orianna <keywordMajor>topuna</keywordMajor>, bir takım arkadaşına yapışarak hedefe <number of=\"ShieldDuration\">2.5</number> saniyeliğine <shield><number of=\"TotalShieldTooltip\">55/90/125/160/195 (+45% YG)</number> Kalkan</shield> vermesini emreder. <keywordMajor>Topun</keywordMajor> içinden geçtiği rakipler <magicDamage><number of=\"TotalDamageTooltip\">60/90/120/150/180 (+30% YG)</number> Büyü Hasarı</magicDamage> alır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Ek Zırh",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Ek Büyü Direnci",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "55/90/125/160/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DefenseBonus": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "ShieldAmount": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/90/120/150/180 (+30% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldTooltip": {
+                    "text": "55/90/125/160/195 (+45% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% YG",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaRedact",
+                    "speed": 1850,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1120
+            ],
+            "displayRange": [
+                1095
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OrianaDetonateCommand",
+            "name": "Komut: Şok Dalgası",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannar.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                410
+            ],
+            "summary": "Orianna, topuna verdiği emirle kısa bir aradan sonra hasar veren bir şok dalgası yaratır ve yakındaki rakiplerin topa doğru çekilmesini sağlar.",
+            "description": "Orianna topuna, yakındaki rakiplere 225/350/475 (+110% YG) Büyü Hasarı veren ve onları topa doğru savuran bir şok dalgası oluşturmasını emreder.",
+            "markup": "Orianna <keywordMajor>topuna</keywordMajor>, yakındaki rakiplere <magicDamage><number of=\"TotalDamage\">225/350/475 (+110% YG)</number> Büyü Hasarı</magicDamage> veren ve onları <keywordMajor>topa</keywordMajor> doğru <status>savuran</status> bir şok dalgası oluşturmasını emreder.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "225/350/475"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    415
+                ],
+                "Damage": [
+                    225,
+                    350,
+                    475
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "225/350/475 (+110% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                350,
+                                475
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% YG",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                410
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Alan Etkili",
+        "Uzun Menzilli"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02066
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OriannaBasicAttack",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "OriannaCritAttack",
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,773 @@
+{
+    "id": 44,
+    "alias": "Taric",
+    "name": "Taric",
+    "title": "Tarcza Valoranu",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 40,
+        "armorPerLevel": 4.3,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 99,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaricPassive",
+            "name": "Zuchwałość",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_passive.png",
+            "ranks": 1,
+            "summary": "Rzucane zaklęcia wzmacniają dwa kolejne podstawowe ataki Tarica, w wyniku czego zadają one dodatkowe obrażenia magiczne, skracają czas odnowienia jego umiejętności i są wyprowadzane w krótkim odstępie czasu.",
+            "description": "Po użyciu umiejętności następne 2 ataki Tarica wyprowadzone w ciągu 5 sek. zyskują 100% prędkości ataku, zadają dodatkowo 25–93 (Poziom 1–18) (+15% dodatkowego pancerza) pkt. obrażeń magicznych i zmniejszają czas odnowienia jego podstawowych umiejętności o 1 sek.",
+            "markup": "Po użyciu umiejętności następne 2 ataki Tarica wyprowadzone w ciągu <number of=\"Duration\">5</number> sek. zyskują <attackSpeed>100% prędkości ataku</attackSpeed>, zadają dodatkowo <magicDamage><number of=\"TotalDamage\">25–93 (Poziom 1–18) (+15% dodatkowego pancerza)</number> pkt. obrażeń magicznych</magicDamage> i zmniejszają czas odnowienia jego podstawowych umiejętności o <number of=\"CDR\">1</number> sek.",
+            "values": {
+                "ArmorDamageValue": [
+                    0.15
+                ],
+                "BaseDamageMultiplierForModesBalance": [
+                    1
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "CDR": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25–93 (Poziom 1–18) (+15% dodatkowego pancerza)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                29,
+                                33,
+                                37,
+                                41,
+                                45,
+                                49,
+                                53,
+                                57,
+                                61,
+                                65,
+                                69,
+                                73,
+                                77,
+                                81,
+                                85,
+                                89,
+                                93
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "15% dodatkowego pancerza",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaricQ",
+            "name": "Gwiezdne Muśnięcie",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 pkt. many, wszystkie ładunki",
+            "recharge": [
+                15
+            ],
+            "range": [
+                325
+            ],
+            "summary": "Leczy pobliskich, sojuszniczych bohaterów, bazując na liczbie zebranych ładunków. Ataki wzmocnione efektem Zuchwałości dają ładunek Gwiezdnego Muśnięcia.",
+            "description": "Biernie: Zyskuje ładunek (maks. 1/2/3/4/5) co 15 sek. i za każdym razem, gdy trafia atakiem wzmocnionym Zuchwałością.\nUżycie: Zużywa wszystkie ładunki, by przywrócić pobliskim sojuszniczym bohaterom 25 (+15% mocy umiejętności) (+1% maksymalnego zdrowia) pkt. zdrowia za każdy ładunek (25/50/75/100/125 (+15/30/45/60/75% mocy umiejętności) (+1/2/3/4/5% maksymalnego zdrowia) pkt. przy 1/2/3/4/5 ładunkach).",
+            "markup": "<spellPassive>Biernie:</spellPassive> Zyskuje ładunek (maks. <number of=\"MaxCharges\">1/2/3/4/5</number>) co <number of=\"StackCooldown\">15</number> sek. i za każdym razem, gdy trafia atakiem wzmocnionym <spellName>Zuchwałością</spellName>.<br><br><spellActive>Użycie:</spellActive> Zużywa wszystkie ładunki, by przywrócić pobliskim sojuszniczym bohaterom <healing><number of=\"HealingPerStack\">25 (+15% mocy umiejętności) (+1% maksymalnego zdrowia)</number> pkt. zdrowia</healing> za każdy ładunek (<healing><number of=\"MaxStackHealing\">25/50/75/100/125 (+15/30/45/60/75% mocy umiejętności) (+1/2/3/4/5% maksymalnego zdrowia)</number></healing> pkt. przy <number of=\"MaxCharges\">1/2/3/4/5</number> ładunkach).",
+            "levelUp": [
+                {
+                    "name": "Maksymalna liczba ładunków",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "Maksymalne leczenie",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "BaseHealMax": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "HealingAPRatio": [
+                    0.15
+                ],
+                "HealingHPRatio": [
+                    0.01
+                ],
+                "HealingPerStackBase": [
+                    25
+                ],
+                "MaxCharges": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "Recharge": [
+                    15
+                ]
+            },
+            "formulas": {
+                "HealingPerStack": {
+                    "text": "25 (+15% mocy umiejętności) (+1% maksymalnego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% mocy umiejętności",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% maksymalnego zdrowia",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MaxStackHealing": {
+                    "text": "25/50/75/100/125 (+15/30/45/60/75% mocy umiejętności) (+1/2/3/4/5% maksymalnego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15/30/45/60/75% mocy umiejętności",
+                            "values": [
+                                0.15,
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1/2/3/4/5% maksymalnego zdrowia",
+                            "values": [
+                                0.01,
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StackCooldown": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealingAPRatio": [
+                            0.07
+                        ],
+                        "HealingHPRatio": [
+                            0.005
+                        ],
+                        "HealingPerStackBase": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingPerStack": {
+                            "text": "20 (+7% mocy umiejętności) (+0.5% maksymalnego zdrowia)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7% mocy umiejętności",
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5% maksymalnego zdrowia",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxStackHealing": {
+                            "text": "20/40/60/80/100 (+7/14/21/28/35% mocy umiejętności) (+0.5/1/1.5/2/2.5% maksymalnego zdrowia)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7/14/21/28/35% mocy umiejętności",
+                                    "values": [
+                                        0.07,
+                                        0.14,
+                                        0.21,
+                                        0.28,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5/1/1.5/2/2.5% maksymalnego zdrowia",
+                                    "values": [
+                                        0.005,
+                                        0.01,
+                                        0.015,
+                                        0.02,
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Biernie: Zyskuje ładunek (maks. 1/2/3/4/5) co 15 sek. i za każdym razem, gdy trafia atakiem wzmocnionym Zuchwałością.\nUżycie: Zużywa wszystkie ładunki, by przywrócić pobliskim sojuszniczym bohaterom 20 (+7% mocy umiejętności) (+0.5% maksymalnego zdrowia) pkt. zdrowia za każdy ładunek (20/40/60/80/100 (+7/14/21/28/35% mocy umiejętności) (+0.5/1/1.5/2/2.5% maksymalnego zdrowia) pkt. przy 1/2/3/4/5 ładunkach).",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Zyskuje ładunek (maks. <number of=\"MaxCharges\">1/2/3/4/5</number>) co <number of=\"StackCooldown\">15</number> sek. i za każdym razem, gdy trafia atakiem wzmocnionym <spellName>Zuchwałością</spellName>.<br><br><spellActive>Użycie:</spellActive> Zużywa wszystkie ładunki, by przywrócić pobliskim sojuszniczym bohaterom <healing><number of=\"HealingPerStack\">20 (+7% mocy umiejętności) (+0.5% maksymalnego zdrowia)</number> pkt. zdrowia</healing> za każdy ładunek (<healing><number of=\"MaxStackHealing\">20/40/60/80/100 (+7/14/21/28/35% mocy umiejętności) (+0.5/1/1.5/2/2.5% maksymalnego zdrowia)</number></healing> pkt. przy <number of=\"MaxCharges\">1/2/3/4/5</number> ładunkach)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaricW",
+            "name": "Bastion",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Biernie zwiększa pancerz Tarica oraz sojusznika z efektem Bastionu.\nUżycie zapewnia sojusznikowi tarczę oraz obdarowuje efektem Bastionu, który pozostaje aktywny, dopóki nie oddali się on od Tarica. Ponadto czary Tarica rzucane będą także z bohatera chronionego Bastionem.",
+            "description": "Umiejętność bierna: Taric zyskuje 6/7/8/9/10% pancerza pkt. pancerza i za pomocą tej umiejętności tworzy więź między sobą a sojusznikiem. Kiedy objęci więzią bohaterowie znajdują się niedaleko siebie, połączony z Tarikiem sojusznik zyskuje 6/7/8/9/10% pancerza pkt. pancerza. Ponadto umiejętności Tarica rzucane są także z pozycji pobliskiego sojusznika.\nUżycie: Taric tworzy więź z sojuszniczym bohaterem, osłaniając go tarczą równą 7/8/9/10/11% maks. zdrowia na 2.5 sek.",
+            "details": "Efekty nakładane przez skopiowane umiejętności nie kumulują się.\nW tym samym czasie tylko jeden sojusznik może być połączony z Tarikiem za pomocą tej umiejętności.",
+            "markup": "<spellPassive>Umiejętność bierna:</spellPassive> Taric zyskuje <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% pancerza</number> pkt. pancerza</scaleArmor> i za pomocą tej umiejętności tworzy więź między sobą a sojusznikiem. Kiedy objęci więzią bohaterowie znajdują się niedaleko siebie, połączony z Tarikiem sojusznik zyskuje <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% pancerza</number> pkt. pancerza</scaleArmor>. Ponadto umiejętności Tarica rzucane są także z pozycji pobliskiego sojusznika.<br><br><spellPassive>Użycie: </spellPassive>Taric tworzy więź z sojuszniczym bohaterem, osłaniając go tarczą równą <shield><number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> maks. zdrowia</shield> na <number of=\"ShieldDuration\">2.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Bierny pancerz",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Współczynnik tarczy",
+                    "text": "7/8/9/10/11%"
+                }
+            ],
+            "values": {
+                "ArmorBonusPercentage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "LeashBreakActualRange": [
+                    1300
+                ],
+                "LeashBreakWarningRange": [
+                    1000
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldHPRatio": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "6/7/8/9/10% pancerza",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "6/7/8/9/10% pancerza",
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorBonusPercentage": [
+                            0.045,
+                            0.05,
+                            0.055,
+                            0.06,
+                            0.065
+                        ]
+                    },
+                    "formulas": {
+                        "BonusArmor": {
+                            "text": "4.5/5/5.5/6/6.5% pancerza",
+                            "parts": [
+                                {
+                                    "by": "armor",
+                                    "text": "4.5/5/5.5/6/6.5% pancerza",
+                                    "values": [
+                                        0.045,
+                                        0.05,
+                                        0.055,
+                                        0.06,
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Umiejętność bierna: Taric zyskuje 4.5/5/5.5/6/6.5% pancerza pkt. pancerza i za pomocą tej umiejętności tworzy więź między sobą a sojusznikiem. Kiedy objęci więzią bohaterowie znajdują się niedaleko siebie, połączony z Tarikiem sojusznik zyskuje 4.5/5/5.5/6/6.5% pancerza pkt. pancerza. Ponadto umiejętności Tarica rzucane są także z pozycji pobliskiego sojusznika.\nUżycie: Taric tworzy więź z sojuszniczym bohaterem, osłaniając go tarczą równą 7/8/9/10/11% maks. zdrowia na 2.5 sek.",
+                    "markup": "<spellPassive>Umiejętność bierna:</spellPassive> Taric zyskuje <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% pancerza</number> pkt. pancerza</scaleArmor> i za pomocą tej umiejętności tworzy więź między sobą a sojusznikiem. Kiedy objęci więzią bohaterowie znajdują się niedaleko siebie, połączony z Tarikiem sojusznik zyskuje <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% pancerza</number> pkt. pancerza</scaleArmor>. Ponadto umiejętności Tarica rzucane są także z pozycji pobliskiego sojusznika.<br><br><spellPassive>Użycie: </spellPassive>Taric tworzy więź z sojuszniczym bohaterem, osłaniając go tarczą równą <shield><number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> maks. zdrowia</shield> na <number of=\"ShieldDuration\">2.5</number> sek."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaricWAllyBuffMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaricE",
+            "name": "Rozbłysk",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                610
+            ],
+            "summary": "Taric przygotowuje promień gwiezdnego światła, który po chwili zadaje wrogom obrażenia magiczne i ogłusza ich.",
+            "description": "Taric wytwarza promień gwiezdnego światła, który po 1 sek. zadaje wrogom 90/130/170/210/250 (+50% mocy umiejętności) (+50% dodatkowego pancerza) pkt. obrażeń magicznych i ogłusza ich na 1.5 sek.",
+            "details": "Sojusznicy, którzy znikają podczas używania swoich umiejętności, nie używają tej umiejętności.",
+            "markup": "Taric wytwarza promień gwiezdnego światła, który po <number of=\"ChargeDuration\">1</number> sek. zadaje wrogom <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+50% mocy umiejętności) (+50% dodatkowego pancerza)</number> pkt. obrażeń magicznych</magicDamage> i <status>ogłusza</status> ich na <number of=\"StunDuration\">1.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ChargeDuration": [
+                    1
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+50% mocy umiejętności) (+50% dodatkowego pancerza)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "50% dodatkowego pancerza",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaricR",
+            "name": "Kosmiczna Poświata",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Z pewnym opóźnieniem uwalnia kosmiczną energię na pobliskich, sojuszniczych bohaterów, sprawiając, że na krótki czas stają się niewrażliwi.",
+            "description": "Taric wzywa ochronę z niebios. Po 2.5 sek. pobliscy sojuszniczy bohaterowie stają się niewrażliwi na 2.5 sek.",
+            "markup": "Taric wzywa ochronę z niebios. Po <number of=\"InitialDelay\">2.5</number> sek. pobliscy sojuszniczy bohaterowie stają się niewrażliwi na <number of=\"InvulnDuration\">2.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "InitialDelay": [
+                    2.5
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InvulnDuration": [
+                            2
+                        ]
+                    },
+                    "description": "Taric wzywa ochronę z niebios. Po 2.5 sek. pobliscy sojuszniczy bohaterowie stają się niewrażliwi na 2 sek.",
+                    "markup": "Taric wzywa ochronę z niebios. Po <number of=\"InitialDelay\">2.5</number> sek. pobliscy sojuszniczy bohaterowie stają się niewrażliwi na <number of=\"InvulnDuration\">2</number> sek."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Wytrzymały",
+        "Ochrona sojusznika"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaricBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

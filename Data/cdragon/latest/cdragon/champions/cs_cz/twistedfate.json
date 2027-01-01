@@ -1,0 +1,1039 @@
+{
+    "id": 4,
+    "alias": "TwistedFate",
+    "name": "Twisted Fate",
+    "title": "Karetní mistr",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/4.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4.35,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 604,
+        "healthPerLevel": 108,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 333,
+        "manaPerLevel": 39,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SecondSight",
+            "name": "Cinknuté kostky",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_sealfate.png",
+            "ranks": 1,
+            "summary": "Když Twisted Fate někoho zabije, hodí svými 'šťastnými' kostkami a dostane o 1 až 6 zlaťáků navíc.",
+            "description": "Když Twisted Fate někoho zabije, hodí svými „šťastnými“ kostkami a dostane o 1 až 6 zlaťáků navíc.",
+            "details": "Celkem získáno zlaťáků: @f1@\nCelkem získáno zlaťáků kritickým úspěchem: @f2@\nTato schopnost může způsobit kritický zásah.",
+            "values": {
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldRatioMaxCherry": [
+                    0.08
+                ],
+                "GoldRatioMinCherry": [
+                    0.02
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Twisted Fate dostává bonusové zlaťáky za poškozování nepřátelských šampionů, a to v náhodné výši 2–8% způsobeného poškození.",
+                    "markup": "Twisted Fate dostává bonusové zlaťáky za poškozování nepřátelských šampionů, a to v náhodné výši <number of=\"GoldRatioMinCherry\" times=\"100\">2</number>–<number of=\"GoldRatioMaxCherry\" times=\"100\" unit=\"%\">8%</number> způsobeného poškození."
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "WildCards",
+            "name": "Divoké karty",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.75,
+                5.5,
+                5.25,
+                5
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                10000
+            ],
+            "summary": "Twisted Fate hodí tři karty, které způsobí poškození všem zasaženým nepřátelům.",
+            "description": "Twisted Fate rozhodí tři karty, každá z nich způsobí 60/105/150/195/240 (+85% SS) (+50% bonusového ÚP) bodů magického poškození.",
+            "details": "Každému nepříteli může způsobit poškození jen jedna karta.",
+            "markup": "Twisted Fate rozhodí tři karty, každá z nich způsobí <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+85% SS) (+50% bonusového ÚP)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "6/5.75/5.5/5.25/5"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+85% SS) (+50% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% SS",
+                            "values": [
+                                0.85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonusového ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "BaseDamage": [
+                            70,
+                            120,
+                            170,
+                            220,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/120/170/220/270 (+100% SS) (+50% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        120,
+                                        170,
+                                        220,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% SS",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% bonusového ÚP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Twisted Fate rozhodí tři karty, každá z nich způsobí 70/120/170/220/270 (+100% SS) (+50% bonusového ÚP) bodů magického poškození.",
+                    "markup": "Twisted Fate rozhodí tři karty, každá z nich způsobí <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% SS) (+50% bonusového ÚP)</number> bodů magického poškození</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PickACard",
+            "name": "Vybrat kartu",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Twisted Fate si z balíčku vytáhne magickou kartu a použije ji při příštím útoku, čímž způsobí bonusový efekt.",
+            "description": "Twisted Fate zamíchá svůj balíček a opětovným sesláním si může vybrat jednu ze tří karet, která posílí jeho příští útok.\n• Modrá karta způsobí 40/60/80/100/120 (+100% ÚP) (+100% SS) (+23/34.5/46/57.5/69 × šance na kritický zásah) (+57.5% ÚP × šance na kritický zásah) (+57.5% SS × šance na kritický zásah) bodů magického poškození a obnoví mu 70/90/110/130/150 many.\n• Červená karta způsobí 30/45/60/75/90 (+100% ÚP) (+70% SS) (+10.5/15.75/21/26.25/31.5 × šance na kritický zásah) (+35% ÚP × šance na kritický zásah) (+24.5% SS × šance na kritický zásah) bodů magického poškození okolním nepřátelům a na 2,5 sek. je zpomalí o 30/35/40/45/50%.\n• Zlatá karta způsobí 15/22.5/30/37.5/45 (+100% ÚP) (+50% SS) (+3.75/5.63/7.5/9.38/11.25 × šance na kritický zásah) (+25% ÚP × šance na kritický zásah) (+12.5% SS × šance na kritický zásah) bodů magického poškození a na 1/1.25/1.5/1.75/2 sek. omráčí zasažený cíl.",
+            "details": "Twisted Fate zamíchá svůj balíček a opětovným sesláním si může vybrat jednu ze tří karet, která posílí jeho příští útok.\n• Modrá karta způsobí 40/60/80/100/120 (+100% ÚP) (+100% SS) (+23/34.5/46/57.5/69 × šance na kritický zásah) (+57.5% ÚP × šance na kritický zásah) (+57.5% SS × šance na kritický zásah) = (40/60/80/100/120 + 100% + 100%) bodů magického poškození, které se může působením zvýšit až na 57.5%, a obnoví mu 70/90/110/130/150 many.\n• Červená karta způsobí 30/45/60/75/90 (+100% ÚP) (+70% SS) (+10.5/15.75/21/26.25/31.5 × šance na kritický zásah) (+35% ÚP × šance na kritický zásah) (+24.5% SS × šance na kritický zásah) = (30/45/60/75/90 + 100% + 70%) bodů magického poškození okolním nepřátelům, které se může působením zvýšit až na 35%, a na 2,5 sek. je zpomalí o 30/35/40/45/50%.\n• Zlatá karta způsobí 15/22.5/30/37.5/45 (+100% ÚP) (+50% SS) (+3.75/5.63/7.5/9.38/11.25 × šance na kritický zásah) (+25% ÚP × šance na kritický zásah) (+12.5% SS × šance na kritický zásah) = (15/22.5/30/37.5/45 + 100% + 50%) bodů magického poškození, které se může působením zvýšit až na 25%, a na 1/1.25/1.5/1.75/2 sek. omráčí zasažený cíl.",
+            "markup": "Twisted Fate zamíchá svůj balíček a <recast>opětovným sesláním</recast> si může vybrat jednu ze tří karet, která posílí jeho příští útok.<br><li>Modrá karta způsobí <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% ÚP) (+100% SS) (+23/34.5/46/57.5/69 × šance na kritický zásah) (+57.5% ÚP × šance na kritický zásah) (+57.5% SS × šance na kritický zásah)</number> bodů magického poškození</magicDamage> a obnoví mu <scaleMana>70/90/110/130/150 many</scaleMana>.<li>Červená karta způsobí <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% ÚP) (+70% SS) (+10.5/15.75/21/26.25/31.5 × šance na kritický zásah) (+35% ÚP × šance na kritický zásah) (+24.5% SS × šance na kritický zásah)</number> bodů magického poškození</magicDamage> okolním nepřátelům a na 2,5 sek. je <status>zpomalí</status> o 30/35/40/45/50%.<li>Zlatá karta způsobí <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% ÚP) (+50% SS) (+3.75/5.63/7.5/9.38/11.25 × šance na kritický zásah) (+25% ÚP × šance na kritický zásah) (+12.5% SS × šance na kritický zásah)</number> bodů magického poškození</magicDamage> a na 1/1.25/1.5/1.75/2 sek. <status>omráčí</status> zasažený cíl.",
+            "levelUp": [
+                {
+                    "name": "Poškození modrou kartou",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Obnovení many modrou kartou",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Poškození červenou kartou",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Míra zpomalení červenou kartou",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Poškození zlatou kartou",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Délka omráčení zlatou kartou",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BlueCritMultiplier": [
+                    0.575
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "GoldCritMultiplier": [
+                    0.25
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "RedCritMultiplier": [
+                    0.35
+                ],
+                "ttAD": [
+                    1
+                ],
+                "ttBlueAP": [
+                    1
+                ],
+                "ttGoldAP": [
+                    0.5
+                ],
+                "ttRedAP": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% ÚP) (+100% SS) (+23/34.5/46/57.5/69 × šance na kritický zásah) (+57.5% ÚP × šance na kritický zásah) (+57.5% SS × šance na kritický zásah)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% ÚP × šance na kritický zásah",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% SS × šance na kritický zásah",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × šance na kritický zásah",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% ÚP) (+50% SS) (+3.75/5.63/7.5/9.38/11.25 × šance na kritický zásah) (+25% ÚP × šance na kritický zásah) (+12.5% SS × šance na kritický zásah)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% ÚP × šance na kritický zásah",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% SS × šance na kritický zásah",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × šance na kritický zásah",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% ÚP) (+70% SS) (+10.5/15.75/21/26.25/31.5 × šance na kritický zásah) (+35% ÚP × šance na kritický zásah) (+24.5% SS × šance na kritický zásah)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% ÚP × šance na kritický zásah",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% SS × šance na kritický zásah",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × šance na kritický zásah",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                },
+                "ttBlueDamage": {
+                    "text": "40/60/80/100/120 (+100% ÚP) (+100% SS) (+23/34.5/46/57.5/69 × šance na kritický zásah) (+57.5% ÚP × šance na kritický zásah) (+57.5% SS × šance na kritický zásah)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% ÚP × šance na kritický zásah",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% SS × šance na kritický zásah",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × šance na kritický zásah",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "ttGoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% ÚP) (+50% SS) (+3.75/5.63/7.5/9.38/11.25 × šance na kritický zásah) (+25% ÚP × šance na kritický zásah) (+12.5% SS × šance na kritický zásah)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% ÚP × šance na kritický zásah",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% SS × šance na kritický zásah",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × šance na kritický zásah",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "ttRedDamage": {
+                    "text": "30/45/60/75/90 (+100% ÚP) (+70% SS) (+10.5/15.75/21/26.25/31.5 × šance na kritický zásah) (+35% ÚP × šance na kritický zásah) (+24.5% SS × šance na kritický zásah)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% ÚP × šance na kritický zásah",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% SS × šance na kritický zásah",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × šance na kritický zásah",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CardmasterStack",
+            "name": "Podvodný balíček",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_rapidtoss.png",
+            "ranks": 5,
+            "costText": "Pasivní schopnost",
+            "summary": "Po každých 4 útocích způsobí Twisted Fate bonusové poškození. Navíc má zvýšenou rychlost útoků.",
+            "description": "Pasivní efekt: Twisted Fate získá 15/25/35/45/55% k rychlosti útoků a každý 4. útok způsobí dodatečných 65/90/115/140/165 (+40% SS) (+20% bonusového ÚP) bodů magického poškození.",
+            "details": "Proti budovám má tento efekt 50% účinnost.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Twisted Fate získá <attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> k rychlosti útoků</attackSpeed> a každý 4. útok způsobí dodatečných <magicDamage><number of=\"BonusDamage\">65/90/115/140/165 (+40% SS) (+20% bonusového ÚP)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Bonusové poškození",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Rychlost útoků",
+                    "text": "15/25/35/45/55%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedBonus": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BonusADRatio": [
+                    0.2
+                ],
+                "Damage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "TowerEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "65/90/115/140/165 (+40% SS) (+20% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bonusového ÚP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "Damage": [
+                            65,
+                            115,
+                            165,
+                            215,
+                            265
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "65/115/165/215/265 (+40% SS) (+20% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        115,
+                                        165,
+                                        215,
+                                        265
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% SS",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% bonusového ÚP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Twisted Fate získá 15/25/35/45/55% k rychlosti útoků a každý 4. útok způsobí dodatečných 65/115/165/215/265 (+40% SS) (+20% bonusového ÚP) bodů magického poškození.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Twisted Fate získá <attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> k rychlosti útoků</attackSpeed> a každý 4. útok způsobí dodatečných <magicDamage><number of=\"BonusDamage\">65/115/165/215/265 (+40% SS) (+20% bonusového ÚP)</number> bodů magického poškození</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Destiny",
+            "name": "Osud",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                140,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Twisted Fate předpoví budoucnost svých protivníků, čímž odhalí všechny nepřátelské šampiony a umožní použití Brány, jejíž pomocí se může během 1,5 sekundy teleportovat na libovolné místo na mapě.",
+            "description": "Twisted Fate se soustředí na své karty, na 6/8/10 sek. získá pravé vidění na všechny nepřátelské šampiony na mapě a může schopnost seslat znovu.\nOpětovné seslání: Twisted Fate se teleportuje na vzdálenost až 5500 jednotek.",
+            "details": "Omezující efekty teleportaci přeruší.",
+            "markup": "Twisted Fate se soustředí na své karty, na 6/8/10 sek. získá <keywordStealth>pravé vidění</keywordStealth> na všechny nepřátelské šampiony na mapě a může schopnost <recast>seslat znovu</recast>.<br><br><recast>Opětovné seslání:</recast> Twisted Fate se teleportuje na vzdálenost až 5500 jednotek.",
+            "levelUp": [
+                {
+                    "name": "Trvání",
+                    "text": "6/8/10"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "170/140/110"
+                }
+            ],
+            "values": {
+                "RecastDuration": [
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RecastDuration": [
+                            3,
+                            4,
+                            5
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Gate",
+                    "name": "Brána",
+                    "icon": "game/assets/spells/icons2d/cardmaster_premonition.png",
+                    "ranks": 3,
+                    "range": [
+                        5500
+                    ],
+                    "description": "Za 1,5 sekundy teleportuje Twisted Fatea do vybrané oblasti.",
+                    "castTime": 0,
+                    "castRange": [
+                        5500
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                5500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Nárazové poškození",
+        "Automatický útok"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0318
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,798 @@
+{
+    "id": 60266,
+    "alias": "Jade_Aatrox",
+    "name": "Aatrox",
+    "title": "Ostrze Darkinów",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60266.png",
+    "resource": "Studnia Krwi",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 17.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 150,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 480,
+        "healthPerLevel": 85,
+        "healthRegen": 1.25,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 75,
+        "manaPerLevel": 45,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AatroxPassive",
+            "name": "Studnia Krwi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Używając umiejętności, która kosztuje zdrowie, Aatrox przechowuje zadane sobie obrażenia w Studni Krwi. Po otrzymaniu śmiertelnych obrażeń wykorzystuje krew znajdującą się w studni i na przestrzeni krótkiego czasu przywraca sobie zdrowie. Ponadto Aatrox zyskuje 1% prędkości ataku za każde 2% wypełnienia studni.",
+            "description": "Aatrox kumuluje obrażenia, które sam sobie zadaje swoimi umiejętnościami, w Studni Krwi, zyskując 1% prędkości ataku za każde 2% skumulowanych obrażeń.\nPo otrzymaniu śmiertelnych obrażeń Aatrox opróżnia Studnię Krwi, by oszukać śmierć, przywracając sobie 35% maksymalnej many–135% maksymalnej many pkt. zdrowia w ciągu 3 sek. 225/200/175/150 (Poziom 1/6/11/16) sek. czasu odnowienia.",
+            "details": "Poziom Studni Krwi Aatroxa spada o 2% maksymalnej many pkt. co sekundę poza walką.",
+            "markup": "Aatrox kumuluje obrażenia, które sam sobie zadaje swoimi umiejętnościami, w <keywordMajor>Studni Krwi</keywordMajor>, zyskując <attackSpeed><number of=\"AttackSpeedGain\" unit=\"%\">1%</number> prędkości ataku</attackSpeed> za każde <number of=\"SpeedPerBloodWell\" unit=\"%\">2%</number> skumulowanych obrażeń.<br><br>Po otrzymaniu śmiertelnych obrażeń Aatrox opróżnia <keywordMajor>Studnię Krwi</keywordMajor>, by oszukać śmierć, przywracając sobie <healing><number of=\"{e8933305}\">35% maksymalnej many</number>–<number of=\"{735c0acf}\">135% maksymalnej many</number> pkt. zdrowia</healing> w ciągu <number of=\"HealthGainDuration\">3</number> sek. <number of=\"PassiveCooldown\">225/200/175/150 (Poziom 1/6/11/16)</number> sek. czasu odnowienia.",
+            "values": {
+                "AttackSpeedGain": [
+                    1
+                ],
+                "DecayRate": [
+                    2
+                ],
+                "HealthGainDuration": [
+                    3
+                ],
+                "SpeedPerBloodWell": [
+                    2
+                ],
+                "TotalPoolPercentage": [
+                    35
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "225/200/175/150 (Poziom 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                225,
+                                225,
+                                225,
+                                225,
+                                225,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                175,
+                                175,
+                                175,
+                                175,
+                                175,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{735c0acf}": {
+                    "text": "135% maksymalnej many",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "135% maksymalnej many",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                },
+                "{a95da23c}": {
+                    "text": "2% maksymalnej many",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% maksymalnej many",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{e8933305}": {
+                    "text": "35% maksymalnej many",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% maksymalnej many",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AatroxQ",
+            "name": "Mroczny Lot",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "costText": "Kosztuje 10% bieżącego zdrowia (10% aktualnego zdrowia pkt.).",
+            "range": [
+                650
+            ],
+            "summary": "Aatrox unosi się w powietrze i ląduje w wybranym miejscu, zadając obrażenia i podrzucając wrogów w centrum uderzenia.",
+            "description": "Aatrox unosi się w powietrze i uderza w ziemię, zadając 70/115/160/205/250 (+60% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych wszystkim pobliskim wrogom i podrzucając cele w centrum uderzenia na 1 sek.",
+            "markup": "Aatrox unosi się w powietrze i uderza w ziemię, zadając <physicalDamage><number of=\"QDamage\">70/115/160/205/250 (+60% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> wszystkim pobliskim wrogom i <status>podrzucając</status> cele w centrum uderzenia na <number of=\"QKnockupDuration\">1</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "QBonusADRatio": [
+                    0.6
+                ],
+                "QDamageRadius": [
+                    310
+                ],
+                "QHealthCostPercent": [
+                    0.1
+                ],
+                "QKnockupDuration": [
+                    1
+                ],
+                "QKnockupRadius": [
+                    190
+                ],
+                "QMaxLeapRange": [
+                    650
+                ]
+            },
+            "formulas": {
+                "HealthCost": {
+                    "text": "10% aktualnego zdrowia",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "10% aktualnego zdrowia",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "70/115/160/205/250 (+60% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "area"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AatroxW",
+            "name": "Żądza Krwi / Cena Krwi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_w2.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "Darmowe",
+            "summary": "Po włączeniu Aatrox zadaje dodatkowe obrażenia przy co trzecim ataku, tracąc przy tym zdrowie. Po wyłączeniu Aatrox przywraca sobie zdrowie każdym co trzecim atakiem.",
+            "description": "Po włączeniu: Aatrox przełącza się między Żądzą Krwi a Ceną Krwi, zyskując dodatkowe efekty przy co trzecim ataku.\nŻądza Krwi: Aatrox odzyskuje 20/25/30/35/40 (+25% dodatkowych obrażeń od ataku) pkt. zdrowia. Wartość wzrasta do 60/75/90/105/120 (+75% dodatkowych obrażeń od ataku) pkt., gdy jego zdrowie spadnie poniżej 50%.\nCena Krwi: Aatrox zadaje 60/95/130/165/200 (+100% dodatkowych obrażeń od ataku) pkt. dodatkowych obrażeń fizycznych i traci 15/23.75/32.5/41.25/50 (+25% dodatkowych obrażeń od ataku) pkt. zdrowia.",
+            "markup": "<toggle>Po włączeniu:</toggle> Aatrox przełącza się między <keywordMajor>Żądzą Krwi</keywordMajor> a <keywordMajor>Ceną Krwi</keywordMajor>, zyskując dodatkowe efekty przy co <attention>trzecim</attention> ataku.<br><br><keywordMajor>Żądza Krwi:</keywordMajor> Aatrox odzyskuje <healing><number of=\"{fc3ca7f8}\">20/25/30/35/40 (+25% dodatkowych obrażeń od ataku)</number> pkt. zdrowia</healing>. Wartość wzrasta do <healing><number of=\"{049d8bc1}\">60/75/90/105/120 (+75% dodatkowych obrażeń od ataku)</number></healing> pkt., gdy jego zdrowie spadnie poniżej <scaleHealth><number of=\"LowHealthPercent\" unit=\"%\">50%</number></scaleHealth>.<br><br><keywordMajor>Cena Krwi:</keywordMajor> Aatrox zadaje <physicalDamage><number of=\"WDamage\">60/95/130/165/200 (+100% dodatkowych obrażeń od ataku)</number> pkt. dodatkowych obrażeń fizycznych</physicalDamage> i <font color='#FF3300'>traci <number of=\"{10284fb6}\">15/23.75/32.5/41.25/50 (+25% dodatkowych obrażeń od ataku)</number> pkt. zdrowia</font>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Leczenie",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "LowHealthPercent": [
+                    50
+                ],
+                "WBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "WBaseHeal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WDamageADRatio": [
+                    1
+                ],
+                "WHealADRatio": [
+                    0.25
+                ],
+                "WLowHealthHealBonus": [
+                    3
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "60/95/130/165/200 (+100% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{049d8bc1}": {
+                    "text": "60/75/90/105/120 (+75% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{10284fb6}": {
+                    "text": "15/23.75/32.5/41.25/50 (+25% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                23.75,
+                                32.5,
+                                41.25,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{4e552c11}": {
+                    "text": "60/75/90/105/120 (+75% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{fc3ca7f8}": {
+                    "text": "20/25/30/35/40 (+25% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AatroxE",
+            "name": "Ostrza Udręki",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Kosztuje 5% bieżącego zdrowia (5% aktualnego zdrowia pkt.).",
+            "range": [
+                1000
+            ],
+            "summary": "Aatrox uwalnia moc swojego ostrza, zadając obrażenia wszystkim trafionym wrogom i spowalniając ich.",
+            "description": "Aatrox uwalnia moc swojego ostrza, zadając 75/120/165/210/255 (+60% mocy umiejętności) (+60% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych wszystkim trafionym wrogom i spowalniając ich o 40% na 1.75/2/2.25/2.5/2.75 sek.",
+            "markup": "Aatrox uwalnia moc swojego ostrza, zadając <magicDamage><number of=\"EDamage\">75/120/165/210/255 (+60% mocy umiejętności) (+60% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage> wszystkim trafionym wrogom i <status>spowalniając</status> ich o <number of=\"ESlowAmount\" unit=\"%\">40%</number> na <number of=\"ESlowDuration\">1.75/2/2.25/2.5/2.75</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Czas działania",
+                    "text": "1.75/2/2.25/2.5/2.75"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "EAPRatio": [
+                    0.6
+                ],
+                "EBaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EBonusADRatio": [
+                    0.6
+                ],
+                "EHealthCostPercent": [
+                    0.05
+                ],
+                "ESlowAmount": [
+                    40
+                ],
+                "ESlowDuration": [
+                    1.75,
+                    2,
+                    2.25,
+                    2.5,
+                    2.75
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "75/120/165/210/255 (+60% mocy umiejętności) (+60% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "HealthCost": {
+                    "text": "5% aktualnego zdrowia",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "5% aktualnego zdrowia",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxEConeMissile",
+                    "speed": 1250,
+                    "width": 40,
+                    "castRange": [
+                        1080
+                    ]
+                },
+                {
+                    "spell": "Jade_AatroxEConeMissile2",
+                    "speed": 1250,
+                    "width": 15,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AatroxR",
+            "name": "Masakra",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "costText": "Darmowe",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox wysysa krew wrogów, zadając obrażenia wszystkim pobliskim wrogim bohaterom i na krótki czas zyskując premię do prędkości i zasięgu ataku.",
+            "description": "Aatrox wysysa krew wrogów, zadając 200/300/400 (+100% mocy umiejętności) pkt. obrażeń magicznych wszystkim pobliskim wrogim bohaterom oraz na 12 sek. zwiększając swoją prędkość ataku o 40/50/60%, a swój zasięg ataku o 175 jedn.",
+            "markup": "Aatrox wysysa krew wrogów, zadając <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wszystkim pobliskim wrogim bohaterom oraz na <number of=\"RDuration\">12</number> sek. zwiększając swoją <attackSpeed>prędkość ataku o <number of=\"RAttackSpeed\" times=\"100\" unit=\"%\">40/50/60%</number></attackSpeed>, a swój zasięg ataku o <attention><number of=\"RBonusRange\">175</number> jedn</attention>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RBonusRange": [
+                    175
+                ],
+                "RDuration": [
+                    12
+                ],
+                "RRadius": [
+                    550
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxRHeal",
+                    "speed": 1500,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Obrażenia ciągłe",
+        "Samoleczenie"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack"
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack1"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

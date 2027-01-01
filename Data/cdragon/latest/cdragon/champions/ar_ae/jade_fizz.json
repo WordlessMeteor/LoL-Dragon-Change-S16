@@ -1,0 +1,750 @@
+{
+    "id": 60105,
+    "alias": "Jade_Fizz",
+    "name": "فيز",
+    "title": "مخادع الأمواج",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60105.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 20.1,
+        "armorPerLevel": 3.4,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 86,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.3100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FizzPassive",
+            "name": "المقاتل الرشيق",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpassive.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                600
+            ],
+            "summary": "تسمح براعة فيز له بالحركة عبر الوحدات وتلقي ضرر مادي أقل من الهجمات الأساسية.",
+            "description": "تسمح براعة فيز له بالتحرك عبر الوحدات وتلقي 4/6/8/10/12/14 (المستوى 1/4/7/10/13/16) ضرر أقل من الهجمات الأساسية.",
+            "markup": "تسمح براعة فيز له بالتحرك عبر الوحدات وتلقي <number of=\"DamageReductionCalc\">4/6/8/10/12/14 (المستوى 1/4/7/10/13/16)</number> ضرر أقل من الهجمات الأساسية.",
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4/6/8/10/12/14 (المستوى 1/4/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                12,
+                                12,
+                                12,
+                                14,
+                                14,
+                                14
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FizzQ",
+            "name": "ضربة القنفذ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpiercingstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 المانا",
+            "range": [
+                550
+            ],
+            "summary": "يضرب فيز هدفه ويخترقه، فيلحق ضرر سحر ويطبق تأثيرات لدى الإصابة.",
+            "description": "يندفع فيز عبر هدفه، فيلحق ضرر هجوم عاديًا بالإضافة إلى 10/40/70/100/130 (+40% قوة القدرة) ضرر سحر. يمكن لهذه القدرة تفعيل تأثيرات لدى الإصابة.",
+            "markup": "يندفع فيز عبر هدفه، فيلحق ضرر هجوم عاديًا بالإضافة إلى <magicDamage><number of=\"QDamage\">10/40/70/100/130 (+40% قوة القدرة)</number> ضرر سحر</magicDamage>. يمكن لهذه القدرة تفعيل تأثيرات لدى الإصابة.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "DashDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/40/70/100/130 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FizzW",
+            "name": "رمح صخر البحر الثلاثي",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzseastonepassive.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                600
+            ],
+            "summary": "يسبب رمح فيز الثلاثي جروحًا ممزقة لخصومه، فيلحق ضرر سحر بالهدف بناءً على مقدار صحته الناقصة.",
+            "description": "تأثير كامن: تتسبب هجمات فيز في تمزيق أعداءه، وتلحق 30/40/50/60/70 (+35% قوة القدرة) إضافة إلى 4/5/6/7/8% من صحة الهدف الناقصة على شكل ضرر سحر على مدار 3ث. (الحد أقصى 300 ضد الأتباع).\nتأثير نشط: لمدة 5ث، تلحق هجمات فيز 10/15/20/25/30 (+20% قوة القدرة) ضرر سحر إضافي عند الإصابة وتطبق الجراح الخطيرة على هدفه، مما يقلص العلاج المتلقى بنسبة 50%.",
+            "details": "الجراح الخطيرة: تتسبب بتقليص فعالية العلاج وتأثيرات التجدد.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> تتسبب هجمات فيز في تمزيق أعداءه، وتلحق <magicDamage><number of=\"DoTDamage\">30/40/50/60/70 (+35% قوة القدرة)</number> إضافة إلى <number of=\"MaxHealthScaling\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></magicDamage> من صحة الهدف الناقصة على شكل <magicDamage>ضرر سحر</magicDamage> على مدار <number of=\"PassiveDoTDuration\">3</number>ث. (الحد أقصى <number of=\"MaxMonsterDamage\">300</number> ضد الأتباع).<br><br><spellActive>تأثير نشط:</spellActive> لمدة <number of=\"ActiveDuration\">5</number>ث، تلحق هجمات فيز <magicDamage><number of=\"ActiveDamage\">10/15/20/25/30 (+20% قوة القدرة)</number> ضرر سحر</magicDamage> إضافي عند الإصابة وتطبق <status>الجراح الخطيرة</status> على هدفه، مما يقلص العلاج المتلقى بنسبة <number of=\"GrievousWounds\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "ضرر التأثير الكامن",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "ضرر الصحة الناقصة",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "ضرر التأثير النشط",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ActiveDuration": [
+                    5
+                ],
+                "ActiveRatio": [
+                    0.2
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DoTRatio": [
+                    0.35
+                ],
+                "DotRate": [
+                    0.5
+                ],
+                "GrievousWounds": [
+                    0.5
+                ],
+                "MaxHealthScaling": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxMonsterDamage": [
+                    300
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "WoundsDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "10/15/20/25/30 (+20% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/40/50/60/70 (+35% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% قوة القدرة",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FizzE",
+            "name": "لعوب / محتال",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzjump.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 المانا",
+            "range": [
+                400
+            ],
+            "summary": "يقفز فيز في الهواء، ويهبط برشاقة فوق رمحه ليصبح غير قابل للاستهداف. ومن هذا الموضع، يستطيع فيز خبط الأرض أو اختيار القفز ثانية قبل توجيه ضربة الهبوط.",
+            "description": "يقفز فيز باتجاه مؤشرك ليستقر ممتطيًا رمحه، فيصبح غير قابل للاستهداف، ثم يخبط الأرض فيلحق 70/120/170/220/270 (+75% قوة القدرة) ضرر سحر بالأعداء في الجوار، كما يبطئهم بنسبة 40/45/50/55/60% لمدة 2ث.\nعند إعادة تفعيل هذه القدرة أثناء ركوب فيز على رمحه، يقفز مجددًا باتجاه مؤشرك ويلحق 70/120/170/220/270 (+75% قوة القدرة) ضرر سحر بالأعداء في الجوار ضمن منطقة أصغر، بدلًا من خبط الأرض.",
+            "markup": "يقفز فيز باتجاه مؤشرك ليستقر ممتطيًا رمحه، فيصبح غير قابل للاستهداف، ثم يخبط الأرض فيلحق <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء في الجوار، كما <status>يبطئهم</status> بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> لمدة <number of=\"SlowDuration\">2</number>ث.<br><br>عند إعادة تفعيل هذه القدرة أثناء ركوب فيز على رمحه، يقفز مجددًا باتجاه مؤشرك ويلحق <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء في الجوار ضمن منطقة أصغر، بدلًا من خبط الأرض.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "70/120/170/220/270 (+75% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% قوة القدرة",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "يقفز فيز باتجاه مؤشرك ليستقر ممتطيًا رمحه، فيصبح غير قابل للاستهداف، ثم يخبط الأرض فيلحق 70/120/170/220/270 (+75% قوة القدرة) ضرر سحر بالأعداء في الجوار، كما يبطئهم بنسبة 50/55/60/65/70% لمدة 2ث.\nعند إعادة تفعيل هذه القدرة أثناء ركوب فيز على رمحه، يقفز مجددًا باتجاه مؤشرك ويلحق 70/120/170/220/270 (+75% قوة القدرة) ضرر سحر بالأعداء في الجوار ضمن منطقة أصغر، بدلًا من خبط الأرض.",
+                    "markup": "يقفز فيز باتجاه مؤشرك ليستقر ممتطيًا رمحه، فيصبح غير قابل للاستهداف، ثم يخبط الأرض فيلحق <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء في الجوار، كما <status>يبطئهم</status> بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number> لمدة <number of=\"SlowDuration\">2</number>ث.<br><br>عند إعادة تفعيل هذه القدرة أثناء ركوب فيز على رمحه، يقفز مجددًا باتجاه مؤشرك ويلحق <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% قوة القدرة)</number> ضرر سحر</magicDamage> بالأعداء في الجوار ضمن منطقة أصغر، بدلًا من خبط الأرض."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FizzR",
+            "name": "مصاحبة المياه",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzmarinerdoom.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                1275
+            ],
+            "summary": "يطلق فيز سمكة سحرية تلتصق بالأعداء أو تحوم فوق التضاريس، فتبطئ الأبطال إذا كانت ملتصقة بهم. بعد مهلة قصيرة، ينبثق قرش من تحت الأرض، فيلحق الضرر بالأعداء حول السمكة ويطيح بهم جانبًا.",
+            "description": "يطلق فيز نحو موقع سمكة سحرية يمكن أن تلتصق بأبطال العدو، مما يبطئ حركتهم بنسبة 50/60/70% لمدة 1.5ث. إذا لم تصب السمكة بطلًا معاديًا، تبقى على الأرض لفترة وجيزة، وتلتصق بأي بطل عدو يمشي فوقها.\nبعد 1.5ث، ينبثق قرش من الأرض، فيلحق 200/325/450 (+100% قوة القدرة) ضرر سحر في منطقة واسعة، ويسبب إطاحة في الهواء بالهدف الذي تلتصق به السمكة، كما يطيح بالأعداء الآخرين جانبًا ويطبق تأثير إبطاء على كل الأعداء المصابين بنسبة 50/60/70% لمدة 1.5ث.",
+            "markup": "يطلق فيز نحو موقع سمكة سحرية يمكن أن تلتصق بأبطال العدو، مما <status>يبطئ</status> حركتهم بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> لمدة <number of=\"SlowDuration\">1.5</number>ث. إذا لم تصب السمكة بطلًا معاديًا، تبقى على الأرض لفترة وجيزة، وتلتصق بأي بطل عدو يمشي فوقها.<br><br>بعد <number of=\"DetonationTime\">1.5</number>ث، ينبثق قرش من الأرض، فيلحق <magicDamage><number of=\"TotalDamage\">200/325/450 (+100% قوة القدرة)</number> ضرر سحر</magicDamage> في منطقة واسعة، ويسبب <status>إطاحة في الهواء</status> بالهدف الذي تلتصق به السمكة، كما <status>يطيح</status> بالأعداء الآخرين جانبًا ويطبق تأثير <status>إبطاء</status> على كل الأعداء المصابين بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> لمدة <number of=\"SlowDuration\">1.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "AOESize": [
+                    350
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DetonationTime": [
+                    1.5
+                ],
+                "KnockDistance": [
+                    150
+                ],
+                "KnockModifier": [
+                    150
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SnagDistance": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_FizzRMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1275
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "دفقات ضرر",
+        "حركة رشيقة"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzWBasicAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

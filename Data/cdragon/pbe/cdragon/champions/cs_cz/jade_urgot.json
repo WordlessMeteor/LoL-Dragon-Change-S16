@@ -1,0 +1,635 @@
+{
+    "id": 60006,
+    "alias": "Jade_Urgot",
+    "name": "Urgot",
+    "title": "Katova chlouba",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60006.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 22.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 51.6,
+        "attackDamagePerLevel": 3.6,
+        "attackRange": 425,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 526,
+        "healthPerLevel": 89,
+        "healthRegen": 1.22,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 275,
+        "manaPerLevel": 55,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 155.5556,
+        "selectionRadius": 136.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_UrgotPassive",
+            "name": "Zaunský posilovač střel",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgot_passive.png",
+            "ranks": 1,
+            "summary": "Urgotovy základní útoky a Kyselinoví lovci krátce snižují poškození, které jejich cíle způsobují.",
+            "description": "Urgotovy útoky a Kyselinoví lovci snižují na 2.5 sek. poškození způsobované jeho cílem o 15%.",
+            "markup": "Urgotovy útoky a <spellName>Kyselinoví lovci</spellName> snižují na <number of=\"Duration\">2.5</number> sek. poškození způsobované jeho cílem o <number of=\"DamageReduction\" times=\"100\" unit=\"%\">15%</number>.",
+            "values": {
+                "DamageReduction": [
+                    0.15
+                ],
+                "Duration": [
+                    2.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_UrgotQ",
+            "name": "Kyselinový lovec",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotacidhunter.png",
+            "ranks": 5,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Urgot vystřelí Kyselinového lovce, který způsobí poškození prvnímu zasaženému nepříteli. Kyselinový lovec se zaměří na nepřátele zasažené Noxijskou žíravou náloží.",
+            "description": "Urgot vystřelí raketu, která způsobí 10/40/70/100/130 (+85% ÚP) bodů fyzického poškození.\nZamíření na cíl zasažený Noxijskou žíravou náloží způsobí, že se na něj střela navede.",
+            "markup": "Urgot vystřelí raketu, která způsobí <physicalDamage><number of=\"TotalDamage\">10/40/70/100/130 (+85% ÚP)</number> bodů fyzického poškození</physicalDamage>.<br><br>Zamíření na cíl zasažený <spellName>Noxijskou žíravou náloží</spellName> způsobí, že se na něj střela navede.",
+            "levelUp": [
+                {
+                    "name": "Základní poškození",
+                    "text": "10/40/70/100/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/40/70/100/130 (+85% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "85% ÚP",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotQ_Home",
+                    "speed": 1800,
+                    "width": 10,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotQ_Line",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_UrgotW",
+            "name": "Kondenzátor hrůzy",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotterrorcapacitor.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                490
+            ],
+            "summary": "Urgot si nabitím kondenzátoru aktivuje štít. Dokud je štít aktivní, Urgotovy útoky a Kyselinoví lovci způsobují zpomalení.",
+            "description": "Urgot na 7 sek. získá štít o síle 60/100/140/180/220 (+80% SS) (+8% maximální many) bodů. Dokud štít trvá, Urgotovy útoky a Kyselinoví lovci způsobují zpomalení o 20/25/30/35/40% na 1.5 sek.",
+            "markup": "Urgot na <number of=\"Duration\">7</number> sek. získá <shield>štít o síle <number of=\"TotalShield\">60/100/140/180/220 (+80% SS) (+8% maximální many)</number> bodů</shield>. Dokud štít trvá, Urgotovy útoky a <spellName>Kyselinoví lovci</spellName> způsobují <status>zpomalení</status> o <number of=\"MoveSpeedModifier\" unit=\"%\">20/25/30/35/40%</number> na <number of=\"SlowDuration\">1.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Síla štítu",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    7
+                ],
+                "ManaRatio": [
+                    0.08
+                ],
+                "MoveSpeedModifier": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "60/100/140/180/220 (+80% SS) (+8% maximální many)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "8% maximální many",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "displayRange": [
+                490
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_UrgotE",
+            "name": "Noxijská žíravá nálož",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotcorrosivecharge.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Urgot vystřelí žíravou nálož, která poškodí nepřátele v zasažené oblasti a sníží jim hodnotu brnění.",
+            "description": "Urgot vystřelí Žíravou nálož, která nepřátelům sníží brnění o 12/14/16/18/20% a během 5 sek. jim způsobí 75/130/185/240/295 (+60% bonusového ÚP) bodů fyzického poškození.",
+            "markup": "Urgot vystřelí Žíravou nálož, která nepřátelům sníží brnění o <number of=\"ArmourReduction\" times=\"-100\" unit=\"%\">12/14/16/18/20%</number> a během <number of=\"Duration\">5</number> sek. jim způsobí <physicalDamage><number of=\"TotalDamage\">75/130/185/240/295 (+60% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Základní poškození",
+                    "text": "75/130/185/240/295"
+                },
+                {
+                    "name": "Míra snížení brnění",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -0.12,
+                    -0.14,
+                    -0.16,
+                    -0.18,
+                    -0.2
+                ],
+                "BaseDamage": [
+                    75,
+                    130,
+                    185,
+                    240,
+                    295
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/130/185/240/295 (+60% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                130,
+                                185,
+                                240,
+                                295
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bonusového ÚP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotCorrosiveDebuff",
+                    "speed": 1750,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotE_Boom",
+                    "speed": 1500,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_UrgotR",
+            "name": "Hyperkinetický poziční obraceč",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotpositionreverser.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550,
+                700,
+                850
+            ],
+            "summary": "Urgot nabije svůj Hyperkinetický poziční obraceč a prohodí si místo s cílem. Cíl je po dobu soustředění potlačen. Po dokončení výměny získá bonus k brnění a odolnosti vůči magii.",
+            "description": "Urgot potlačí nepřátelského šampiona a po dobu 1 sek. se soustředí. Pokud se mu to podaří, prohodí si s cílem pozici a na 3 sek. ho zpomalí o 40%.\nUrgot na začátku soustředění získá na 5 sek. 60/90/120 k brnění a odolnosti vůči magii.",
+            "markup": "Urgot <status>potlačí</status> nepřátelského šampiona a po dobu <number of=\"ChannelDuration\">1</number> sek. se soustředí. Pokud se mu to podaří, prohodí si s cílem pozici a na <number of=\"SlowDuration\">3</number> sek. ho <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>.<br><br>Urgot na začátku soustředění získá na <number of=\"DefenseDuration\">5</number> sek. <scaleArmor><number of=\"DefenseIncrease\">60/90/120</number> k brnění</scaleArmor> a <scaleMR>odolnosti vůči magii</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Dosah",
+                    "text": "550/700/850"
+                },
+                {
+                    "name": "Brnění a odolnost vůči magii",
+                    "text": "60/90/120"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ChannelDuration": [
+                    1
+                ],
+                "DefenseDuration": [
+                    5
+                ],
+                "DefenseIncrease": [
+                    60,
+                    90,
+                    120
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotR_Missile",
+                    "speed": 1000,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotR_Missile2",
+                    "speed": 1000,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550,
+                700,
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Duelista",
+        "Dlouhodobé poškození"
+    ],
+    "attack": {
+        "castTime": 0.20010245,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_UrgotBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_UrgotCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UrgotBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UrgotBasicAttack3_JAde",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

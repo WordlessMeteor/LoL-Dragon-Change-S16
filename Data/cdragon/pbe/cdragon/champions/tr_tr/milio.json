@@ -1,0 +1,901 @@
+{
+    "id": 902,
+    "alias": "Milio",
+    "name": "Milio",
+    "title": "Alevin Şefkati",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/902.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 560,
+        "healthPerLevel": 88,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 365,
+        "manaPerLevel": 43,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MilioPassive",
+            "name": "Ateş Parçası!",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_p.png",
+            "ranks": 1,
+            "range": [
+                25000
+            ],
+            "summary": "Milio'nun yetenekleri temas ettiği takım arkadaşlarını efsunlayarak onların bir sonraki hasar veren saldırılarının ilave anlık hasar vermesini ve hedefi yakmasını sağlar.",
+            "description": "Milio'nun yeteneklerinin temas ettiği takım arkadaşları, bir sonraki saldırı veya yeteneklerinde saldırı güçlerinin 7/11/15% (Seviye 1/6/9) kadarına eşdeğer miktarda fazladan büyü hasarı artı 1.5 saniye boyunca 10–50 (Seviye 1–18) (+20% YG) Büyü Hasarı verir.",
+            "details": "Aynı hedefe yönelik yakma hasarı birden fazla isabetle birikmez.",
+            "markup": "Milio'nun yeteneklerinin temas ettiği takım arkadaşları, bir sonraki saldırı veya yeteneklerinde <physicalDamage>saldırı güçlerinin <number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (Seviye 1/6/9)</number></physicalDamage> kadarına eşdeğer miktarda fazladan <magicDamage>büyü hasarı</magicDamage> artı <number of=\"BurnDuration\">1.5</number> saniye boyunca <magicDamage><number of=\"BurnDamage\">10–50 (Seviye 1–18) (+20% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "values": {
+                "BaseDamageEnd": [
+                    50
+                ],
+                "BaseDamageStart": [
+                    10
+                ],
+                "BurnDuration": [
+                    1.5
+                ],
+                "MaxMonsterDamage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "ADBurstRatio": {
+                    "text": "7/11/15% (Seviye 1/6/9)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.07,
+                                0.11,
+                                0.11,
+                                0.11,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "BurnDamage": {
+                    "text": "10–50 (Seviye 1–18) (+20% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% YG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamageEnd": [
+                            100
+                        ],
+                        "BaseDamageStart": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "BurnDamage": {
+                            "text": "20–100 (Seviye 1–18) (+20% YG)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        24.7059,
+                                        29.4118,
+                                        34.1176,
+                                        38.8235,
+                                        43.5294,
+                                        48.2353,
+                                        52.9412,
+                                        57.6471,
+                                        62.3529,
+                                        67.0588,
+                                        71.7647,
+                                        76.4706,
+                                        81.1765,
+                                        85.8824,
+                                        90.5882,
+                                        95.2941,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% YG",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Milio'nun yeteneklerinin temas ettiği takım arkadaşları, bir sonraki saldırı veya yeteneklerinde saldırı güçlerinin 7/11/15% (Seviye 1/6/9) kadarına eşdeğer miktarda fazladan büyü hasarı artı 1.5 saniye boyunca 20–100 (Seviye 1–18) (+20% YG) Büyü Hasarı verir.",
+                    "markup": "Milio'nun yeteneklerinin temas ettiği takım arkadaşları, bir sonraki saldırı veya yeteneklerinde <physicalDamage>saldırı güçlerinin <number of=\"ADBurstRatio\" times=\"100\" unit=\"%\">7/11/15% (Seviye 1/6/9)</number></physicalDamage> kadarına eşdeğer miktarda fazladan <magicDamage>büyü hasarı</magicDamage> artı <number of=\"BurnDuration\">1.5</number> saniye boyunca <magicDamage><number of=\"BurnDamage\">20–100 (Seviye 1–18) (+20% YG)</number> Büyü Hasarı</magicDamage> verir."
+                }
+            },
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "MilioQ",
+            "name": "Süper Güçlü Ateş Şutu",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Milio bir topu tekmeleyerek rakibini geri savurur. Top hedefine isabet ettikten sonra havaya yükselir ve rakibe doğru yere düşer. Topun etki alanındaki rakipler hasar alır ve yavaşlar.",
+            "description": "Milio bir ateş topu tekmeleyerek isabet alan ilk rakibi geri savurur. Top isabet ederse hedefin arkasına doğru seker ve patlayarak çevredeki rakiplere 80/140/200/260/320 (+120% YG) Büyü Hasarı verir ve onları 1.5 saniyeliğine 40/45/50/55/60% (+5% / 100 YG) yavaşlatır.\nSüper Güçlü Ateş Şutu yeteneği en az bir rakibe isabet ettiğinde mana bedelinin %50 kadarı iade edilir.",
+            "details": "Minyonlar ve canavarlar daha uzağa savrulur ve daha büyük bir patlama oluşturur.",
+            "markup": "Milio bir ateş topu tekmeleyerek isabet alan ilk rakibi <status>geri savurur</status>. Top isabet ederse hedefin arkasına doğru seker ve patlayarak çevredeki rakiplere <magicDamage><number of=\"Damage\">80/140/200/260/320 (+120% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"SlowDuration\">1.5</number> saniyeliğine <number of=\"SlowAmountPercent\" times=\"100\" unit=\"%\">40/45/50/55/60% (+5% / 100 YG)</number> <status>yavaşlatır</status>.<br><br><spellName>Süper Güçlü Ateş Şutu</spellName> yeteneği en az bir rakibe isabet ettiğinde mana bedelinin %<number of=\"RefundRatio\" times=\"100\">50</number> kadarı iade edilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ExtraVisionDuration": [
+                    1.25
+                ],
+                "FallDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "FallRadius": [
+                    250
+                ],
+                "FallTime": [
+                    0.8
+                ],
+                "ImpactAdjustment": [
+                    50
+                ],
+                "KnockbackDistance": [
+                    140
+                ],
+                "KnockbackMinionDistance": [
+                    340
+                ],
+                "MinionFallRadius": [
+                    275
+                ],
+                "MinionFallTime": [
+                    0.9
+                ],
+                "RefundRatio": [
+                    0.5
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+120% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% YG",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountPercent": {
+                    "text": "40/45/50/55/60% (+5% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 YG",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MilioQ",
+                    "speed": 1200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "MilioQHit",
+                    "movement": "time",
+                    "travelTime": 0.8,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "MilioQHitMinion",
+                    "movement": "time",
+                    "travelTime": 0.9,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MilioW",
+            "name": "Sıcacık Kamp Ateşi",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                29,
+                27,
+                25,
+                23,
+                21
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Milio takım arkadaşlarını iyileştiren ve onların saldırı menzilini arttıran bir güçlendirme alanı oluşturur. Alan, kullanım noktasına en yakın takım arkadaşını takip eder.",
+            "description": "Milio 6 saniye boyunca takım arkadaşlarını takip eden bir ateş yakar. Yakınındaki takım arkadaşları 10/12.5/15/17.5/20% Saldırı Menzili kazanır ve süre boyunca 70/90/110/130/150 (+15% YG) Can yeniler. Ayrıca ateş her 3 saniyede bir Ateş Parçası! etkisini uygular.\nYeniden Kullanım: Ateşin takip ettiği takım arkadaşını değiştirir.",
+            "markup": "Milio <number of=\"ZoneDuration\">6</number> saniye boyunca takım arkadaşlarını takip eden bir ateş yakar. Yakınındaki takım arkadaşları <number of=\"RangePercent\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> Saldırı Menzili kazanır ve süre boyunca <healing><number of=\"HealingOverTime\">70/90/110/130/150 (+15% YG)</number> Can</healing> yeniler. Ayrıca ateş her <number of=\"HealFrequencySeconds\">3</number> saniyede bir <spellName>Ateş Parçası!</spellName> etkisini uygular.<br><br><recast>Yeniden Kullanım:</recast> Ateşin takip ettiği takım arkadaşını değiştirir.",
+            "levelUp": [
+                {
+                    "name": "Menzil",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "İyileştirme",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "29/27/25/23/21"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.15
+                ],
+                "HealFrequencySeconds": [
+                    3
+                ],
+                "Radius": [
+                    350
+                ],
+                "RangePctIncrease": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "TotalHealingOverTime": [
+                    70,
+                    90,
+                    110,
+                    130,
+                    150
+                ],
+                "ZoneDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "HealingOverTime": {
+                    "text": "70/90/110/130/150 (+15% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                90,
+                                110,
+                                130,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% YG",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "RangePercent": {
+                    "text": "10/12.5/15/17.5/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "MilioWRetarget",
+                    "name": "Düş Peşine!",
+                    "icon": "game/assets/characters/milio/hud/icons2d/milio_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "range": [
+                        400
+                    ],
+                    "summary": "Milio, güçlendirme alanına yeni bir hedefi takip etmesini emreder.",
+                    "description": "Ateşin kimi takip ettiğini değiştirir.",
+                    "castTime": 0,
+                    "castRange": [
+                        3000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "queueThreshold": 0.25,
+                    "canMoveWhileChanneling": true
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                350
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MilioE",
+            "name": "Kor Kucak",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                650
+            ],
+            "summary": "Milio bir takım arkadaşına kalkan vererek ona geçici olarak hareket hızı kazandırır. Bu yetenek 2 yüke sahiptir.",
+            "description": "Milio bir takım arkadaşının etrafını koruyucu alevlerle sararak ona 45/75/105/135/165 (+45% YG) Kalkan ve 2.5 saniyeliğine %12/14/16/18/20 Hareket Hızı kazandırır.\nBu yetenek 2 yüke sahiptir ve aynı hedef üzerinde yeniden kullanılırsa etkileri birikir.",
+            "markup": "Milio bir takım arkadaşının etrafını koruyucu alevlerle sararak ona <shield><number of=\"ShieldCalc\">45/75/105/135/165 (+45% YG)</number> Kalkan</shield> ve <number of=\"MoveSpeedDuration\">2.5</number> saniyeliğine <speed>%<number of=\"MoveSpeedAmount\" times=\"100\">12/14/16/18/20</number> Hareket Hızı</speed> kazandırır.<br><br>Bu yetenek 2 yüke sahiptir ve aynı hedef üzerinde yeniden kullanılırsa etkileri birikir.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Dolma Süresi",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "DecayDelay": [
+                    0.15
+                ],
+                "MoveSpeedAmount": [
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18,
+                    0.2
+                ],
+                "MoveSpeedDuration": [
+                    2.5
+                ],
+                "ShieldBase": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "45/75/105/135/165 (+45% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% YG",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MilioR",
+            "name": "Hayat Alevi",
+            "icon": "game/assets/characters/milio/hud/icons2d/milio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Milio yaraları saran bir alev dalgası göndererek menzildeki takım arkadaşlarını iyileştirir ve onların üstlerindeki kitle kontrolü etkilerini kaldırır.",
+            "description": "Milio yakınındaki takım arkadaşlarına doğru yaraları saran bir alev dalgası göndererek onları engelleyici ve hareketsiz bırakan etkilerden arındırarak 3 saniyeliğine 150/250/350 (+50% YG) Can yeniler ve %65 Sıvışma sağlar.",
+            "details": "Havaya savurma etkilerini arındırmaz.",
+            "markup": "Milio yakınındaki takım arkadaşlarına doğru yaraları saran bir alev dalgası göndererek onları <status>engelleyici</status> ve <status>hareketsiz bırakan</status> etkilerden arındırarak <number of=\"TenacityDuration\">3</number> saniyeliğine <healing><number of=\"HealCalc\">150/250/350 (+50% YG)</number> Can</healing> yeniler ve %<number of=\"TenacityAmount\" times=\"100\">65</number> Sıvışma sağlar.",
+            "levelUp": [
+                {
+                    "name": "İyileştirme",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "160/145/130"
+                }
+            ],
+            "values": {
+                "HealBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "HealFXDelay": [
+                    0.1
+                ],
+                "TenacityAmount": [
+                    0.65
+                ],
+                "TenacityDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "HealCalc": {
+                    "text": "150/250/350 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealBase": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "HealCalc": {
+                            "text": "200/350/500 (+50% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% YG",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Milio yakınındaki takım arkadaşlarına doğru yaraları saran bir alev dalgası göndererek onları engelleyici ve hareketsiz bırakan etkilerden arındırarak 3 saniyeliğine 200/350/500 (+50% YG) Can yeniler ve %65 Sıvışma sağlar.",
+                    "markup": "Milio yakınındaki takım arkadaşlarına doğru yaraları saran bir alev dalgası göndererek onları <status>engelleyici</status> ve <status>hareketsiz bırakan</status> etkilerden arındırarak <number of=\"TenacityDuration\">3</number> saniyeliğine <healing><number of=\"HealCalc\">200/350/500 (+50% YG)</number> Can</healing> yeniler ve %<number of=\"TenacityAmount\" times=\"100\">65</number> Sıvışma sağlar."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Takım Arkadaşı Koruma",
+        "Alan Etkili"
+    ],
+    "since": "13.6",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02725
+        }
+    ],
+    "attack": {
+        "castTime": 0.2742857,
+        "missileSpeed": 1900
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MilioBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "critical",
+            "spell": "MilioCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        },
+        {
+            "kind": "extra",
+            "spell": "MilioBasicAttack2",
+            "probability": 0.5,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000,
+            "missileSpeed": 1900
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

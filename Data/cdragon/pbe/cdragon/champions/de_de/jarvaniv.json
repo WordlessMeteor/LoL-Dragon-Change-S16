@@ -1,0 +1,688 @@
+{
+    "id": 59,
+    "alias": "JarvanIV",
+    "name": "Jarvan IV.",
+    "title": "das Vorbild von Demacia",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/59.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 104,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 55,
+        "manaRegen": 1.3,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JarvanIVMartialCadence",
+            "name": "Kriegerische Kadenz",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivp.png",
+            "ranks": 1,
+            "summary": "Jarvans erster normaler Angriff gegen einen Gegner verursacht zusätzlichen normalen Schaden, der von dessen aktuellem Leben abhängig ist. Dieser Effekt kann nur einmal alle paar Sekunden auf denselben Gegner wirken.",
+            "description": "Jarvans Angriffe verursachen zusätzlich normalen Schaden in Höhe von 8% des aktuellen Lebens. Dieser Effekt hat pro Ziel eine Abklingzeit von 6/5/4/3 (Stufe 1/6/11/16) Sekunden.",
+            "details": "Einheiten, die keine Champions sind, erleiden mindestens 20 und höchstens 400 Schaden.",
+            "markup": "Jarvans Angriffe verursachen zusätzlich <physicalDamage>normalen Schaden</physicalDamage> in Höhe von <number of=\"TooltipCurrentHealthDamage\" times=\"100\" unit=\"%\">8%</number> des aktuellen Lebens. Dieser Effekt hat pro Ziel eine Abklingzeit von <number of=\"TooltipCooldown\">6/5/4/3 (Stufe 1/6/11/16)</number> Sekunden.",
+            "values": {
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ],
+                "TooltipCurrentHealthDamage": [
+                    0.08
+                ]
+            },
+            "formulas": {
+                "TooltipCooldown": {
+                    "text": "6/5/4/3 (Stufe 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "JarvanIVDragonStrike",
+            "name": "Drachenschlag",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                770
+            ],
+            "summary": "Jarvan IV. stößt mit seiner Lanze nach vorne, verursacht an getroffenen Gegnern auf seinem Weg normalen Schaden und verringert deren Rüstung. Jarvan IV. kann sich so auch zu seiner demacianischen Standarte ziehen, wobei er getroffene Gegner hochschlägt.",
+            "description": "Jarvan IV. stößt mit seiner Lanze zu, verursacht 90/130/170/210/250 (+145% zusätzlicher Angriffsschaden) normalen Schaden und entfernt 3 Sekunden lang 10/14/18/22/26% Rüstung.\nWenn die Lanze die Demacianische Standarte trifft, zieht sich Jarvan IV. an sie heran. Gegner auf seinem Weg werden 0,75 Sekunden lang hochgeschleudert.",
+            "details": "Jarvan IV. kann sich heranziehen, selbst wenn er bewegungsunfähig ist.",
+            "markup": "Jarvan IV. stößt mit seiner Lanze zu, verursacht <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+145% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> und entfernt 3 Sekunden lang <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> Rüstung</scaleArmor>.<br><br>Wenn die Lanze die <spellName>Demacianische Standarte</spellName> trifft, zieht sich Jarvan IV. an sie heran. Gegner auf seinem Weg werden 0,75 Sekunden lang <status>hochgeschleudert</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Rüstungsverringerung",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseARShred": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+145% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "145% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+145% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "145% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        1.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jarvan IV. stößt mit seiner Lanze zu, verursacht 70/110/150/190/230 (+145% zusätzlicher Angriffsschaden) normalen Schaden und entfernt 3 Sekunden lang 10/14/18/22/26% Rüstung.\nWenn die Lanze die Demacianische Standarte trifft, zieht sich Jarvan IV. an sie heran. Gegner auf seinem Weg werden 0,75 Sekunden lang hochgeschleudert.",
+                    "markup": "Jarvan IV. stößt mit seiner Lanze zu, verursacht <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+145% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> und entfernt 3 Sekunden lang <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> Rüstung</scaleArmor>.<br><br>Wenn die Lanze die <spellName>Demacianische Standarte</spellName> trifft, zieht sich Jarvan IV. an sie heran. Gegner auf seinem Weg werden 0,75 Sekunden lang <status>hochgeschleudert</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JarvanIVGoldenAegis",
+            "name": "Goldene Ägide",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Jarvan IV. ruft die einstigen Könige von Demacia an, um ihn vor Schaden zu schützen und umstehende Gegner zu verlangsamen.",
+            "description": "Jarvan IV. beschwört eine Ägide, die Gegner in der Nähe 2 Sekunden lang um 15/20/25/30/35% verlangsamt und ihm einen Schild in Höhe von 60/80/100/120/140 (+70% zusätzlicher Angriffsschaden) gewährt (wird für jeden getroffenen gegnerischen Champion um 1.3% maximales Leben erhöht).",
+            "markup": "Jarvan IV. beschwört eine Ägide, die Gegner in der Nähe 2 Sekunden lang um <number of=\"BaseSlowAmount\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> <status>verlangsamt</status> und ihm einen <shield>Schild in Höhe von <number of=\"TotalShield\">60/80/100/120/140 (+70% zusätzlicher Angriffsschaden)</number></shield> gewährt (wird für jeden getroffenen gegnerischen Champion um <shield><number of=\"BonusShield\">1.3% maximales Leben</number></shield> erhöht).",
+            "levelUp": [
+                {
+                    "name": "Schildstärke",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseSlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "BonusShield": {
+                    "text": "1.3% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1.3% maximales Leben",
+                            "values": [
+                                0.013
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/80/100/120/140 (+70% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JarvanIVDemacianStandard",
+            "name": "Demacianische Standarte",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                860
+            ],
+            "summary": "Jarvan IV. trägt Demacias Stolz und erhält so passiv zusätzliches Angriffstempo. Durch die Aktivierung von „Demacianische Standarte“ kann Jarvan IV. eine demacianische Flagge aufstellen, die bei Aufschlag magischen Schaden verursacht und verbündeten Champions in der Nähe Angriffstempo gewährt.",
+            "description": "Passiv: Jarvan IV. erhält 20/22.5/25/27.5/30% Angriffstempo.\nAktiv: Jarvan IV. platziert eine Standarte, verursacht dadurch 80/120/160/200/240 (+80% AP) magischen Schaden und gewährt Verbündeten in der Nähe der Standarte 8 Sekunden lang 20/22.5/25/27.5/30% Angriffstempo.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Jarvan IV. erhält <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> Angriffstempo</attackSpeed>.<br><br><spellActive>Aktiv:</spellActive> Jarvan IV. platziert eine Standarte, verursacht dadurch <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% AP)</number> magischen Schaden</magicDamage> und gewährt Verbündeten in der Nähe der Standarte 8 Sekunden lang <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> Angriffstempo</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Angriffstempo (Passiv)",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Angriffstempo (Aktiv)",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseAuraAS": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "EBehindJarvanCheck": [
+                    400
+                ],
+                "EDashSpeed": [
+                    1400
+                ],
+                "EKnockUpAoE": [
+                    180
+                ],
+                "PermanentAttackSpeed": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+140% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% AP",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Jarvan IV. erhält 20/22.5/25/27.5/30% Angriffstempo.\nAktiv: Jarvan IV. platziert eine Standarte, verursacht dadurch 80/120/160/200/240 (+140% AP) magischen Schaden und gewährt Verbündeten in der Nähe der Standarte 8 Sekunden lang 20/22.5/25/27.5/30% Angriffstempo.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Jarvan IV. erhält <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> Angriffstempo</attackSpeed>.<br><br><spellActive>Aktiv:</spellActive> Jarvan IV. platziert eine Standarte, verursacht dadurch <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+140% AP)</number> magischen Schaden</magicDamage> und gewährt Verbündeten in der Nähe der Standarte 8 Sekunden lang <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> Angriffstempo</attackSpeed>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JarvanIVCataclysm",
+            "name": "Kataklysmus",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Jarvan IV. springt mit solcher Kraft heldenhaft zu einem Ziel, dass sich rund um ihn und sein Ziel herum ein Erdwall erhebt, der eine Arena bildet. Gegner in der Nähe erleiden beim Aufprall Schaden.",
+            "description": "Jarvan IV. springt heldenhaft zu einem gegnerischen Champion, fügt ihm und umstehenden Gegnern 200/325/450 (+180% zusätzlicher Angriffsschaden) normalen Schaden zu und erschafft 3.5 Sekunden lang eine Arena aus unpassierbarem Gestein um sie herum.\nJarvan IV. kann diese Fähigkeit reaktivieren, um das Terrain wieder passierbar zu machen.",
+            "markup": "Jarvan IV. springt heldenhaft zu einem gegnerischen Champion, fügt ihm und umstehenden Gegnern <physicalDamage><number of=\"DamageCalc\">200/325/450 (+180% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu und erschafft <number of=\"WallDuration\">3.5</number> Sekunden lang eine Arena aus unpassierbarem Gestein um sie herum.<br><br>Jarvan IV. kann diese Fähigkeit <recast>reaktivieren</recast>, um das Terrain wieder passierbar zu machen.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+180% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Stürmer",
+        "Massenkontrolle"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03683
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

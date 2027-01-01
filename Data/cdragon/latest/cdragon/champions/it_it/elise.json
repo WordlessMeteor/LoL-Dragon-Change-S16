@@ -1,0 +1,1342 @@
+{
+    "id": 60,
+    "alias": "Elise",
+    "name": "Elise",
+    "title": "la regina dei ragni",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 30,
+        "armorPerLevel": 4.5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 109,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 324,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ElisePassive",
+            "name": "Regina dei ragni",
+            "icon": "game/assets/characters/elise/hud/icons2d/elisepassive.png",
+            "ranks": 1,
+            "summary": "Forma umana: quando Elise colpisce un nemico con le sue abilità, ottiene un Ragnetto.\nForma aracnide: gli attacchi base infliggono danni magici bonus e ripristinano salute a Elise.",
+            "description": "Elise inizia la partita con un punto nella sua Suprema, che le permette di passare dalla Forma umana alla Forma aracnide.\nForma umana: le abilità di Elise che colpiscono forniscono un Ragnetto dormiente, fino a un massimo di 2/3/4/5.\nForma aracnide: gli attacchi infliggono 14/24/34/44 (+15% potere magico) danni magici aggiuntivi e ripristinano 6/8/10/12 (+8% potere magico) salute.",
+            "markup": "Elise inizia la partita con un punto nella sua Suprema, che le permette di passare dalla <keywordMajor>Forma umana</keywordMajor> alla <keywordMajor>Forma aracnide</keywordMajor>.<br><br><keywordMajor>Forma umana:</keywordMajor> le abilità di Elise che colpiscono forniscono un <keywordMajor>Ragnetto</keywordMajor> dormiente, fino a un massimo di <number of=\"EliseR:BaseSpiderlingsStored\">2/3/4/5</number>.<br><br><keywordMajor>Forma aracnide:</keywordMajor> gli attacchi infliggono <magicDamage><number of=\"EliseR:PassiveTotalDamage\">14/24/34/44 (+15% potere magico)</number> danni magici</magicDamage> aggiuntivi e ripristinano <healing><number of=\"EliseR:PassiveTotalHealing\">6/8/10/12 (+8% potere magico)</number> salute</healing>.",
+            "values": {
+                "SpiderlingAPRatio": [
+                    0.15
+                ],
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "EliseR:PassiveTotalDamage": {
+                    "text": "14/24/34/44 (+15% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                24,
+                                34,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% potere magico",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "EliseR:PassiveTotalHealing": {
+                    "text": "6/8/10/12 (+8% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                8,
+                                10,
+                                12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% potere magico",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{38943004}": {
+                    "text": "5–305 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45,
+                                55,
+                                65,
+                                80,
+                                95,
+                                110,
+                                130,
+                                150,
+                                170,
+                                195,
+                                220,
+                                245,
+                                275,
+                                305
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "EliseR:BaseSpiderlingsStored": {
+                            "text": "4/6/8/10",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4,
+                                        6,
+                                        8,
+                                        10
+                                    ]
+                                }
+                            ]
+                        },
+                        "EliseR:PassiveTotalHealing": {
+                            "text": "10/15/20/25 (+8% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% potere magico",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Elise inizia la partita con un punto nella sua Suprema, che le permette di passare dalla Forma umana alla Forma aracnide.\nForma umana: le abilità di Elise che colpiscono forniscono un Ragnetto dormiente, fino a un massimo di 4/6/8/10.\nForma aracnide: gli attacchi infliggono 14/24/34/44 (+15% potere magico) danni magici aggiuntivi e ripristinano 10/15/20/25 (+8% potere magico) salute.",
+                    "markup": "Elise inizia la partita con un punto nella sua Suprema, che le permette di passare dalla <keywordMajor>Forma umana</keywordMajor> alla <keywordMajor>Forma aracnide</keywordMajor>.<br><br><keywordMajor>Forma umana:</keywordMajor> le abilità di Elise che colpiscono forniscono un <keywordMajor>Ragnetto</keywordMajor> dormiente, fino a un massimo di <number of=\"EliseR:BaseSpiderlingsStored\">4/6/8/10</number>.<br><br><keywordMajor>Forma aracnide:</keywordMajor> gli attacchi infliggono <magicDamage><number of=\"EliseR:PassiveTotalDamage\">14/24/34/44 (+15% potere magico)</number> danni magici</magicDamage> aggiuntivi e ripristinano <healing><number of=\"EliseR:PassiveTotalHealing\">10/15/20/25 (+8% potere magico)</number> salute</healing>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EliseHumanQ",
+            "name": "Neurotossina/morso velenoso",
+            "icon": "game/assets/characters/elise/hud/icons2d/elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Forma umana: infligge danni in base a quanto è alta la salute del nemico.\nForma aracnide: balza sul nemico e infligge danni in base a quanto è bassa la salute del nemico.",
+            "description": "Forma umana: Elise inietta una neurotossina che infligge 40/70/100/130/160 (+4% (+3% / 100 potere magico) salute attuale) danni magici.",
+            "details": "I danni basati sulla percentuale di salute in Forma umana e Forma aracnide sono limitati a 65/85/105/125/145 (+90% potere magico) contro i mostri.",
+            "markup": "<keywordMajor>Forma umana</keywordMajor>: Elise inietta una neurotossina che infligge <magicDamage><number of=\"BaseDamage\">40/70/100/130/160</number> (+<number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">4% (+3% / 100 potere magico)</number> salute attuale) danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni Neurotossina",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Danni Morso velenoso",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Limite danni ai mostri",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "Costo in mana (Neurotossina)",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "MonsterCapDamage": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "SpiderBaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "TargetHPDamage": [
+                    4
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "4% (+3% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 potere magico",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "65/85/105/125/145 (+90% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% potere magico",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "EliseSpiderQCast",
+                    "name": "Morso velenoso/neurotossina",
+                    "icon": "game/assets/characters/elise/hud/icons2d/elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "Nessun costo",
+                    "range": [
+                        475
+                    ],
+                    "summary": "Forma aracnide: balza sul nemico e infligge danni in base a quanto è bassa la salute del nemico.\nForma umana: infligge danni in base a quanto è alta la salute del nemico",
+                    "description": "Forma aracnide: Elise balza in avanti e assesta un morso velenoso che infligge 50/80/110/140/170 più 8% (+3% / 100 potere magico) salute mancante in danni magici.",
+                    "details": "Morso velenoso applica al bersaglio gli effetti sul colpo una volta",
+                    "markup": "<keywordMajor>Forma aracnide</keywordMajor>: Elise balza in avanti e assesta un morso velenoso che infligge <magicDamage><number of=\"BaseDamage\">50/80/110/140/170</number> più <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 potere magico)</number> salute mancante in danni magici</magicDamage>.",
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ],
+                        "DashSpeed": [
+                            1150
+                        ],
+                        "MonsterCapDamage": [
+                            65,
+                            85,
+                            105,
+                            125,
+                            145
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ],
+                        "UnnamedEffectAmount5": [
+                            0
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 potere magico)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 potere magico",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "65/85/105/125/145 (+90% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% potere magico",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EliseHumanQ",
+                    "speed": 2200,
+                    "castRange": [
+                        575
+                    ]
+                }
+            ],
+            "castRange": [
+                575
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EliseHumanW",
+            "name": "Larva instabile/furia chitinosa",
+            "icon": "game/assets/characters/elise/hud/icons2d/elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Forma umana: rilascia un Ragnetto velenoso che esplode nei pressi di un nemico.\nForma aracnide: Elise e i suoi Ragnetti guadagnano velocità d'attacco.",
+            "description": "Forma umana: Elise evoca un Ragnetto che raggiunge un luogo designato ed esplode quando raggiunge un nemico o dopo 3 secondi, infliggendo 60/100/140/180/220 (+75% potere magico) danni magici.",
+            "details": "Forma aracnide Passiva: i Ragnetti guadagnano 5/10/15/20/25% velocità d'attacco.\nForma aracnide Attiva: Elise conferisce a se stessa e ai suoi Ragnetti 70/85/100/115/130% velocità d'attacco per 3 secondi.",
+            "markup": "<keywordMajor>Forma umana</keywordMajor>: Elise evoca un Ragnetto che raggiunge un luogo designato ed esplode quando raggiunge un nemico o dopo 3 secondi, infliggendo <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+75% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "ExplosionSize": [
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ],
+                "UnnamedEffectAmount2": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+75% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% potere magico",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "EliseSpiderW",
+                    "name": "Furia chitinosa/Larva instabile",
+                    "icon": "game/assets/characters/elise/hud/icons2d/elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "Nessun costo",
+                    "range": [
+                        700
+                    ],
+                    "summary": "Elise e i suoi Ragnetti guadagnano velocità d'attacco.",
+                    "description": "Forma aracnide Passiva: i Ragnetti guadagnano 5/10/15/20/25% velocità d'attacco.\nForma aracnide Attiva: Elise conferisce a se stessa e ai suoi Ragnetti 70/85/100/115/130% velocità d'attacco per 3 secondi.",
+                    "details": "Forma umana: Elise evoca un Ragnetto che raggiunge un luogo designato ed esplode quando raggiunge un nemico o dopo 3 secondi, infliggendo 60/100/140/180/220 (+75% potere magico) danni magici.",
+                    "markup": "<keywordMajor>Forma aracnide</keywordMajor> <spellPassive>Passiva</spellPassive>: i <keywordMajor>Ragnetti</keywordMajor> guadagnano <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> velocità d'attacco</attackSpeed>.<br><br><keywordMajor>Forma aracnide</keywordMajor> <spellActive>Attiva</spellActive>: Elise conferisce a se stessa e ai suoi <keywordMajor>Ragnetti</keywordMajor> <attackSpeed><number of=\"ActiveAttackSpeed\" times=\"100\" unit=\"%\">70/85/100/115/130%</number> velocità d'attacco</attackSpeed> per <number of=\"BuffDuration\">3</number> secondi.",
+                    "levelUp": [
+                        {
+                            "name": "Velocità d'attacco passiva Ragnetti",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "Velocità d'attacco attiva",
+                            "text": "70/85/100/115/130%"
+                        }
+                    ],
+                    "values": {
+                        "ActiveAttackSpeed": [
+                            0.7,
+                            0.85,
+                            1,
+                            1.15,
+                            1.3
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EliseHumanE",
+            "name": "Bozzolo/calata",
+            "icon": "game/assets/characters/elise/hud/icons2d/elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Forma umana: stordisce la prima unità colpita e la rivela se non è invisibile.\nForma aracnide: Elise e i suoi Ragnetti si librano in aria e poi si calano sul bersaglio nemico. Dopo aver raggiunto il bersaglio, i danni bonus e la guarigione di Elise in Forma aracnide aumentano.",
+            "description": "Forma umana: Elise scaglia un bozzolo che stordisce e rivela il primo nemico colpito per 1.6/1.8/2/2.2/2.4 secondi.",
+            "details": "Forma aracnide: Elise e i suoi Ragnetti si sollevano in aria diventando non bersagliabili per un massimo di 2 secondi e raggiungendo i nemici bersaglio. All'arrivo, Elise aumenta i danni bonus e la guarigione di Regina dei ragni del 40/55/70/85/100% per 5 secondi.",
+            "markup": "<keywordMajor>Forma umana</keywordMajor>: Elise scaglia un bozzolo che <status>stordisce</status> e rivela il primo nemico colpito per <number of=\"TotalStunDuration\">1.6/1.8/2/2.2/2.4</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Durata stordimento",
+                    "text": "1.6/1.8/2/2.2/2.4"
+                },
+                {
+                    "name": "Ricarica (Bozzolo)",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Ricarica (Calata)",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Danni e guarigione aumentati",
+                    "text": "40/55/70/85/100%"
+                }
+            ],
+            "values": {
+                "BaseStunDuration": [
+                    1.6,
+                    1.8,
+                    2,
+                    2.2,
+                    2.4
+                ],
+                "RappelCooldown": [
+                    22,
+                    21,
+                    20,
+                    19,
+                    18
+                ],
+                "RappelDamageAmp": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalStunDuration": {
+                    "text": "1.6/1.8/2/2.2/2.4",
+                    "parts": [
+                        {
+                            "values": [
+                                1.6,
+                                1.8,
+                                2,
+                                2.2,
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseStunDuration": [
+                            1.9,
+                            2.05,
+                            2.2,
+                            2.35,
+                            2.5
+                        ],
+                        "RappelCooldown": [
+                            17,
+                            16,
+                            15,
+                            14,
+                            13
+                        ],
+                        "RappelDamageAmp": [
+                            60,
+                            75,
+                            90,
+                            105,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "TotalStunDuration": {
+                            "text": "1.9/2.05/2.2/2.35/2.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.9,
+                                        2.05,
+                                        2.2,
+                                        2.35,
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Forma umana: Elise scaglia un bozzolo che stordisce e rivela il primo nemico colpito per 1.9/2.05/2.2/2.35/2.5 secondi.",
+                    "markup": "<keywordMajor>Forma umana</keywordMajor>: Elise scaglia un bozzolo che <status>stordisce</status> e rivela il primo nemico colpito per <number of=\"TotalStunDuration\">1.9/2.05/2.2/2.35/2.5</number> secondi."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "EliseSpiderE",
+                    "name": "Calata/bozzolo",
+                    "icon": "game/assets/characters/elise/hud/icons2d/elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        22,
+                        21,
+                        20,
+                        19,
+                        18
+                    ],
+                    "costText": "Nessun costo",
+                    "range": [
+                        200
+                    ],
+                    "summary": "Si libra in aria, diventando non bersagliabile per un breve momento, per poi discendere su un nemico.",
+                    "description": "Forma aracnide: Elise e i suoi Ragnetti si sollevano in aria diventando non bersagliabili per un massimo di 2 secondi e raggiungendo i nemici bersaglio. All'arrivo, Elise aumenta i danni bonus e la guarigione di Regina dei ragni del 40/55/70/85/100% per 5 secondi.",
+                    "markup": "<keywordMajor>Forma aracnide</keywordMajor>: Elise e i suoi <keywordMajor>Ragnetti</keywordMajor> si sollevano in aria diventando non bersagliabili per un massimo di 2 secondi e raggiungendo i nemici bersaglio. All'arrivo, Elise aumenta i danni bonus e la guarigione di <spellName>Regina dei ragni</spellName> del <number of=\"PBonusIncrease\" times=\"100\" unit=\"%\">40/55/70/85/100%</number> per <number of=\"BuffDuration\">5</number> secondi. <br>",
+                    "levelUp": [
+                        {
+                            "name": "Ricarica",
+                            "text": "22/21/20/19/18"
+                        },
+                        {
+                            "name": "Amplificazione Regina dei ragni",
+                            "text": "0.4/0.55/0.7/0.85/1%"
+                        }
+                    ],
+                    "values": {
+                        "BuffDuration": [
+                            5
+                        ],
+                        "PBonusIncrease": [
+                            0.4,
+                            0.55,
+                            0.7,
+                            0.85,
+                            1
+                        ]
+                    },
+                    "modes": {
+                        "CHERRY": {
+                            "values": {
+                                "PBonusIncrease": [
+                                    0.6,
+                                    0.75,
+                                    0.9,
+                                    1.05,
+                                    1.2
+                                ]
+                            },
+                            "description": "Forma aracnide: Elise e i suoi Ragnetti si sollevano in aria diventando non bersagliabili per un massimo di 2 secondi e raggiungendo i nemici bersaglio. All'arrivo, Elise aumenta i danni bonus e la guarigione di Regina dei ragni del 60/75/90/105/120% per 5 secondi.",
+                            "markup": "<keywordMajor>Forma aracnide</keywordMajor>: Elise e i suoi <keywordMajor>Ragnetti</keywordMajor> si sollevano in aria diventando non bersagliabili per un massimo di 2 secondi e raggiungendo i nemici bersaglio. All'arrivo, Elise aumenta i danni bonus e la guarigione di <spellName>Regina dei ragni</spellName> del <number of=\"PBonusIncrease\" times=\"100\" unit=\"%\">60/75/90/105/120%</number> per <number of=\"BuffDuration\">5</number> secondi. <br>"
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        900
+                    ],
+                    "displayRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EliseHumanEMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EliseR",
+            "name": "Forma aracnide",
+            "icon": "game/assets/characters/elise/hud/icons2d/eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                3
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                20
+            ],
+            "summary": "Si trasforma in un minaccioso ragno, perdendo gittata d'attacco ma ottenendo velocità di movimento, nuove abilità e uno sciame di Ragnetti che attacca i suoi nemici.",
+            "description": "Forma umana: Elise si trasforma in un ragno minaccioso, i suoi attacchi non colpiscono più a distanza, può accedere alle abilità della Forma aracnide ed evoca tutti i Ragnetti inattivi.",
+            "details": "I Ragnetti infliggono 10/20/30/40 (+15% potere magico) danni magici e subiscono il 25% dei danni in meno dalle abilità con bersagli multipli.\nForma aracnide: Elise torna alla sua Forma umana e tutti i Ragnetti rimasti diventano inattivi.",
+            "markup": "<keywordMajor>Forma umana</keywordMajor>: Elise si trasforma in un ragno minaccioso, i suoi attacchi non colpiscono più a distanza, può accedere alle abilità della <keywordMajor>Forma aracnide</keywordMajor> ed evoca tutti i <keywordMajor>Ragnetti</keywordMajor> inattivi.",
+            "levelUp": [
+                {
+                    "name": "Danni morso Forma aracnide",
+                    "text": "14/24/34/44"
+                },
+                {
+                    "name": "Danni bonus Ragnetti",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Numero massimo Ragnetti",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "Armatura Ragnetti",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "Resistenza magica Ragnetti",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "PassiveBonusDamage": [
+                    14,
+                    24,
+                    34,
+                    44
+                ],
+                "PassiveHealing": [
+                    6,
+                    8,
+                    10,
+                    12
+                ],
+                "PassiveMSOnHit": [
+                    0.1
+                ],
+                "SpiderlingAPRatio": [
+                    0.15
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingBonusResist": [
+                    0,
+                    20,
+                    40,
+                    60
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "SpiderlingsStoredCap": [
+                    20
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "14/24/34/44 (+15% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                24,
+                                34,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% potere magico",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "PassiveTotalHealing": {
+                    "text": "6/8/10/12 (+8% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                8,
+                                10,
+                                12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% potere magico",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+15% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% potere magico",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{60195651}": {
+                    "text": "14/24/34/44 (+15% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                24,
+                                34,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% potere magico",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{84a53877}": {
+                    "text": "14/24/34/44 (+15% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                24,
+                                34,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% potere magico",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{e5407a95}": {
+                    "text": "19.6/37.2/57.8/81.4/88 (+21/23.25/25.5/27.75/30% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                19.6,
+                                37.2,
+                                57.8,
+                                81.4,
+                                88
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "21/23.25/25.5/27.75/30% potere magico",
+                            "values": [
+                                0.21,
+                                0.2325,
+                                0.255,
+                                0.2775,
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseSpiderlingsStored": [
+                            4,
+                            6,
+                            8,
+                            10
+                        ],
+                        "PassiveHealing": [
+                            10,
+                            15,
+                            20,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveTotalHealing": {
+                            "text": "10/15/20/25 (+8% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% potere magico",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "{e5407a95}": {
+                            "text": "22.4/42/64.6/90.2/96.8 (+24/26.25/28.5/30.75/33% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22.4,
+                                        42,
+                                        64.6,
+                                        90.2,
+                                        96.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24/26.25/28.5/30.75/33% potere magico",
+                                    "values": [
+                                        0.24,
+                                        0.2625,
+                                        0.285,
+                                        0.3075,
+                                        0.33
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "EliseRSpider",
+                    "name": "Forma umana",
+                    "icon": "game/assets/characters/elise/hud/icons2d/eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        3
+                    ],
+                    "costText": "Nessun costo",
+                    "range": [
+                        20
+                    ],
+                    "summary": "Si trasforma in forma umana, perdendo i bonus della forma aracnide ma riprendendo l'abilità di generare nuovi Ragnetti lanciando incantesimi.",
+                    "description": "Forma aracnide: Elise torna alla sua Forma umana e tutti i Ragnetti rimasti diventano inattivi.",
+                    "details": "I Ragnetti infliggono 10/20/30/40 (+15% potere magico) danni magici e subiscono il 25% dei danni in meno dalle abilità con bersagli multipli.\nForma umana: Elise si trasforma in un ragno minaccioso, i suoi attacchi non colpiscono più a distanza, può accedere alle abilità della Forma aracnide ed evoca tutti i Ragnetti inattivi.",
+                    "markup": "<keywordMajor>Forma aracnide</keywordMajor>: Elise torna alla sua <keywordMajor>Forma umana</keywordMajor> e tutti i <keywordMajor>Ragnetti</keywordMajor> rimasti diventano inattivi.",
+                    "levelUp": [
+                        {
+                            "name": "Danni morso Forma aracnide",
+                            "text": "12/22/32/42"
+                        },
+                        {
+                            "name": "Danni bonus Ragnetti",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Numero massimo Ragnetti",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "Armatura Ragnetti",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "Resistenza magica Ragnetti",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "modes": {
+                        "CHERRY": {
+                            "values": {
+                                "SpiderlingCap": [
+                                    4,
+                                    6,
+                                    8,
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mutaforma",
+        "Raffica"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01305
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

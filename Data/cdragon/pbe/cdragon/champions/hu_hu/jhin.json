@@ -1,0 +1,1071 @@
+{
+    "id": 202,
+    "alias": "Jhin",
+    "name": "Jhin",
+    "title": "a virtuóz",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/202.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4.4,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedRatio": 0,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JhinPassive",
+            "name": "Suttogó",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_p.png",
+            "ranks": 1,
+            "description": "Jhin fegyverének fix a támadási sebessége, és 4 alkalommal tud tüzelni, mielőtt újra kellene tölteni. 4. lövése mindig kritikus találatot jelent, és a célpont hiányzó életerejének 15/20/25% (Szint 1/6/11)-ával egyező további fizikai sebzést okoz.\nEzenfelül:\n• Jhin 4–44% (Szint 1–18) (+30% × bónusz támadási sebesség) (+35% × kritikus csapási esély) bónusz sebzésre tesz szert\n• Jhin kritikus csapása 25%-kal kisebb sebzést okoz, viszont 2 másodpercre 14% (+44% × bónusz támadási sebesség) mozgási sebességet biztosít a számára.",
+            "details": "A támadási sebesség a kritikus csapási eséllyel és a bónusz támadási sebességgel arányosan növekszik.\nA mozgási sebesség a bónusz támadási sebességgel arányosan növekszik.\nA hiányzó életerővel arányos sebzés maximális értéke szörnyek ellen 800.",
+            "markup": "Jhin fegyverének fix a támadási sebessége, és <number of=\"MaxAmmo\">4</number> alkalommal tud tüzelni, mielőtt újra kellene tölteni. <number of=\"MaxAmmo\">4</number>. lövése mindig kritikus találatot jelent, és a célpont <physicalDamage>hiányzó életerejének <number of=\"FourthShotExecutePercent\" times=\"100\" unit=\"%\">15/20/25% (Szint 1/6/11)</number>-ával egyező további fizikai sebzést</physicalDamage> okoz.<br><br>Ezenfelül:<li>Jhin <physicalDamage><number of=\"TotalADPercent\" times=\"100\" unit=\"%\">4–44% (Szint 1–18) (+30% × bónusz támadási sebesség) (+35% × kritikus csapási esély)</number> bónusz sebzésre</physicalDamage> tesz szert<li>Jhin kritikus csapása <number of=\"CritReductionPercent\" times=\"100\" unit=\"%\">25%</number>-kal kisebb sebzést okoz, viszont <number of=\"HasteDuration\">2</number> másodpercre <speed><number of=\"CritMoveSpeedPercent\" times=\"100\" unit=\"%\">14% (+44% × bónusz támadási sebesség)</number> mozgási sebességet</speed> biztosít a számára.<br><br>",
+            "values": {
+                "BaseAttackSpeed": [
+                    0.625
+                ],
+                "CritMoveSpeedPercentASRatio": [
+                    0.44
+                ],
+                "CritReductionPercent": [
+                    0.25
+                ],
+                "FourthShotDamageMult": [
+                    1.5
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "MaxAmmo": [
+                    4
+                ],
+                "OutOfCombatTimeBeforeReload": [
+                    8
+                ],
+                "PercentAttackSpeedPerLevel": [
+                    0.03
+                ],
+                "ReloadTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CritMoveSpeedPercent": {
+                    "text": "14% (+44% × bónusz támadási sebesség)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "44% × bónusz támadási sebesség",
+                            "values": [
+                                0.44
+                            ]
+                        }
+                    ]
+                },
+                "FourthShotExecutePercent": {
+                    "text": "15/20/25% (Szint 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalADPercent": {
+                    "text": "4–44% (Szint 1–18) (+30% × bónusz támadási sebesség) (+35% × kritikus csapási esély)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12,
+                                0.14,
+                                0.16,
+                                0.2,
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "30% × bónusz támadási sebesség",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "35% × kritikus csapási esély",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CritMoveSpeedPercentASRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "CritMoveSpeedPercent": {
+                            "text": "14% (+60% × bónusz támadási sebesség)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "60% × bónusz támadási sebesség",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin fegyverének fix a támadási sebessége, és 4 alkalommal tud tüzelni, mielőtt újra kellene tölteni. 4. lövése mindig kritikus találatot jelent, és a célpont hiányzó életerejének 15/20/25% (Szint 1/6/11)-ával egyező további fizikai sebzést okoz.\nEzenfelül:\n• Jhin 4–44% (Szint 1–18) (+30% × bónusz támadási sebesség) (+35% × kritikus csapási esély) bónusz sebzésre tesz szert\n• Jhin kritikus csapása 25%-kal kisebb sebzést okoz, viszont 2 másodpercre 14% (+60% × bónusz támadási sebesség) mozgási sebességet biztosít a számára.",
+                    "markup": "Jhin fegyverének fix a támadási sebessége, és <number of=\"MaxAmmo\">4</number> alkalommal tud tüzelni, mielőtt újra kellene tölteni. <number of=\"MaxAmmo\">4</number>. lövése mindig kritikus találatot jelent, és a célpont <physicalDamage>hiányzó életerejének <number of=\"FourthShotExecutePercent\" times=\"100\" unit=\"%\">15/20/25% (Szint 1/6/11)</number>-ával egyező további fizikai sebzést</physicalDamage> okoz.<br><br>Ezenfelül:<li>Jhin <physicalDamage><number of=\"TotalADPercent\" times=\"100\" unit=\"%\">4–44% (Szint 1–18) (+30% × bónusz támadási sebesség) (+35% × kritikus csapási esély)</number> bónusz sebzésre</physicalDamage> tesz szert<li>Jhin kritikus csapása <number of=\"CritReductionPercent\" times=\"100\" unit=\"%\">25%</number>-kal kisebb sebzést okoz, viszont <number of=\"HasteDuration\">2</number> másodpercre <speed><number of=\"CritMoveSpeedPercent\" times=\"100\" unit=\"%\">14% (+60% × bónusz támadási sebesség)</number> mozgási sebességet</speed> biztosít a számára.<br><br>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "JhinPassiveAttack",
+                    "speed": 3000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JhinQ",
+            "name": "Táncoló ihlet",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Jhin mágikus töltetet hajít egy ellenfélre. A töltet legfeljebb négy célpontot találhat el, és valahányszor megöl valakit, megnő a sebzése.",
+            "description": "Jhin kilő egy töltetet, amely 44/69/94/119/144 (+44/51.5/59/66.5/74% sebzés) (+60% varázserő) fizikai sebzést okoz, majd továbbpattan egy közeli, még el nem talált ellenfélre.\nA töltet legfeljebb 4 célpontot találhat el. Ha az eltalált ellenfelek rövid időn belül meghalnak, a további találatok sebzése 35%-kal nagyobb lesz.",
+            "markup": "Jhin kilő egy töltetet, amely <physicalDamage><number of=\"TotalDamage\">44/69/94/119/144 (+44/51.5/59/66.5/74% sebzés) (+60% varázserő)</number> fizikai sebzést okoz</physicalDamage>, majd továbbpattan egy közeli, még el nem talált ellenfélre.<br><br>A töltet legfeljebb <number of=\"TooltipMaxTargetsHit\">4</number> célpontot találhat el. Ha az eltalált ellenfelek rövid időn belül meghalnak, a további találatok sebzése <number of=\"PercentAmpOnKill\" times=\"100\" unit=\"%\">35%</number>-kal nagyobb lesz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "44/69/94/119/144"
+                },
+                {
+                    "name": "Teljes sebzésarány",
+                    "text": "44/51.5/59/66.5/74%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.44,
+                    0.515,
+                    0.59,
+                    0.665,
+                    0.74
+                ],
+                "BaseDamage": [
+                    44,
+                    69,
+                    94,
+                    119,
+                    144
+                ],
+                "BounceRange": [
+                    450
+                ],
+                "NumberOfBounces": [
+                    3
+                ],
+                "PercentAmpOnKill": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "TooltipMaxTargetsHit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "44/69/94/119/144 (+44/51.5/59/66.5/74% sebzés) (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                44,
+                                69,
+                                94,
+                                119,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "44/51.5/59/66.5/74% sebzés",
+                            "values": [
+                                0.44,
+                                0.515,
+                                0.59,
+                                0.665,
+                                0.74
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7,
+                            0.8,
+                            0.9,
+                            1,
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            65,
+                            110,
+                            155,
+                            200,
+                            245
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+70/80/90/100/110% sebzés) (+60% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70/80/90/100/110% sebzés",
+                                    "values": [
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% varázserő",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin kilő egy töltetet, amely 65/110/155/200/245 (+70/80/90/100/110% sebzés) (+60% varázserő) fizikai sebzést okoz, majd továbbpattan egy közeli, még el nem talált ellenfélre.\nA töltet legfeljebb 4 célpontot találhat el. Ha az eltalált ellenfelek rövid időn belül meghalnak, a további találatok sebzése 35%-kal nagyobb lesz.",
+                    "markup": "Jhin kilő egy töltetet, amely <physicalDamage><number of=\"TotalDamage\">65/110/155/200/245 (+70/80/90/100/110% sebzés) (+60% varázserő)</number> fizikai sebzést okoz</physicalDamage>, majd továbbpattan egy közeli, még el nem talált ellenfélre.<br><br>A töltet legfeljebb <number of=\"TooltipMaxTargetsHit\">4</number> célpontot találhat el. Ha az eltalált ellenfelek rövid időn belül meghalnak, a további találatok sebzése <number of=\"PercentAmpOnKill\" times=\"100\" unit=\"%\">35%</number>-kal nagyobb lesz."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "JhinQ",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "JhinQMisBounce",
+                    "movement": "accelerating",
+                    "speed": 600,
+                    "minSpeed": 600,
+                    "maxSpeed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JhinW",
+            "name": "Kivirágzás",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Jhin meglendíti a botját, és egy óriási hatótávolságú lövést ad le. A lövedék keresztülhatol a minionokon és a szörnyeken, de az első eltalált ellenséges hősben elakad. Ha a célpontot nemrég eltalálta Jhin egy szövetségese, lótuszcsapdája vagy megsebezte bármilyen támadása, akkor mozgásképtelenné válik.",
+            "description": "Jhin egy nagy hatótávolságú lövést ad le, amely 70/105/140/175/210 (+50% sebzés) fizikai sebzést okoz az első eltalált hősnek és minden további, az útjába kerülő ellenfélnek.\nHa a képesség olyan hőst sebez meg, akit az elmúlt 4 másodpercben eltalált egy Jhinnel szövetséges hős, a célpont 1.25/1.5/1.75/2/2.25 másodpercre földbe gyökerezik, és Jhin megkapja a Suttogó mozgási sebességre vonatkozó bónuszát.",
+            "details": "Ez a képesség 75% sebzést okoz a minionoknak.\nA Rabul ejtett közönség csapdájára rálépő ellenfeleket is mozgásképtelenné teszi.",
+            "markup": "Jhin egy nagy hatótávolságú lövést ad le, amely <physicalDamage><number of=\"TotalDamage\">70/105/140/175/210 (+50% sebzés)</number> fizikai sebzést</physicalDamage> okoz az első eltalált hősnek és minden további, az útjába kerülő ellenfélnek.<br><br>Ha a képesség olyan hőst sebez meg, akit az elmúlt <number of=\"SpottingDuration\">4</number> másodpercben eltalált egy Jhinnel szövetséges hős, a célpont <number of=\"RootDuration\">1.25/1.5/1.75/2/2.25</number> másodpercre <status>földbe gyökerezik</status>, és Jhin megkapja a <spellName>Suttogó</spellName> mozgási sebességre vonatkozó bónuszát.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Mozgásképtelenség időtartama",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MinionMod": [
+                    0.75
+                ],
+                "RootDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "SpottingDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+50% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            115,
+                            160,
+                            205,
+                            250
+                        ],
+                        "RootDuration": [
+                            1.75,
+                            2.125,
+                            2.5,
+                            2.875,
+                            3.25
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/115/160/205/250 (+50% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        115,
+                                        160,
+                                        205,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% sebzés",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin egy nagy hatótávolságú lövést ad le, amely 70/115/160/205/250 (+50% sebzés) fizikai sebzést okoz az első eltalált hősnek és minden további, az útjába kerülő ellenfélnek.\nHa a képesség olyan hőst sebez meg, akit az elmúlt 4 másodpercben eltalált egy Jhinnel szövetséges hős, a célpont 1.75/2.13/2.5/2.88/3.25 másodpercre földbe gyökerezik, és Jhin megkapja a Suttogó mozgási sebességre vonatkozó bónuszát.",
+                    "markup": "Jhin egy nagy hatótávolságú lövést ad le, amely <physicalDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% sebzés)</number> fizikai sebzést</physicalDamage> okoz az első eltalált hősnek és minden további, az útjába kerülő ellenfélnek.<br><br>Ha a képesség olyan hőst sebez meg, akit az elmúlt <number of=\"SpottingDuration\">4</number> másodpercben eltalált egy Jhinnel szövetséges hős, a célpont <number of=\"RootDuration\">1.75/2.13/2.5/2.88/3.25</number> másodpercre <status>földbe gyökerezik</status>, és Jhin megkapja a <spellName>Suttogó</spellName> mozgási sebességre vonatkozó bónuszát."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JhinE",
+            "name": "Rabul ejtett közönség",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                24,
+                21.5,
+                19,
+                16.5,
+                14
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Jhin egy láthatatlan lótuszcsapdát helyez el, amely kivirul, ha rálépnek. Lelassítja a közeli ellenfeleket, majd egy robbanás pengeéles, sebzést okozó szirmokat szór szét.\nSzép halál – amikor Jhin megöl egy ellenséges hőst, a holttest közelében egy lótuszcsapda jelenik meg.",
+            "description": "Passzív: A Jhin által megölt hősök egy lótuszcsapdát hagynak hátra, amely felrobban.\nAktív: Jhin egy láthatatlan lótuszcsapdát helyez el 3 percre. A csapda egy zónát hoz létre, amely 35%-kal lassítja az ellenfeleket, ha a területére lépnek. 2 másodperc elteltével a csapda felrobban, és 20/80/140/200/260 (+120% sebzés) (+100% varázserő) varázssebzést okoz.\nA képességnek 2 töltete van (24/21.5/19/16.5/14 másodperc újratöltési idő).",
+            "details": "A lótuszcsapda 65% sebzést okoz a minionoknak, valamint az olyan ellenfeleknek, akiket nemrég megsebzett egy másik lótuszcsapda.",
+            "markup": "<passive>Passzív:</passive> A Jhin által megölt hősök egy lótuszcsapdát hagynak hátra, amely felrobban.<br><br><active>Aktív:</active> Jhin egy láthatatlan lótuszcsapdát helyez el <number of=\"TrapDuration\">3</number> percre. A csapda egy zónát hoz létre, amely <number of=\"TrapSlowAmount\" times=\"100\" unit=\"%\">35%</number>-kal <status>lassítja</status> az ellenfeleket, ha a területére lépnek. <number of=\"TrapDetonationTime\">2</number> másodperc elteltével a csapda felrobban, és <magicDamage><number of=\"TotalDamage\">20/80/140/200/260 (+120% sebzés) (+100% varázserő)</number> varázssebzést</magicDamage> okoz.<br><br>A képességnek 2 töltete van (<number of=\"AmmoRechargeRateTooltip\">24/21.5/19/16.5/14</number> másodperc újratöltési idő).",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "20/80/140/200/260"
+                },
+                {
+                    "name": "Újratöltési idő",
+                    "text": "24/21.5/19/16.5/14"
+                }
+            ],
+            "values": {
+                "AmmoRechargeRateBaseTooltip": [
+                    24,
+                    21.5,
+                    19,
+                    16.5,
+                    14
+                ],
+                "BaseDamage": [
+                    20,
+                    80,
+                    140,
+                    200,
+                    260
+                ],
+                "ReducedDamagePercent": [
+                    0.65
+                ],
+                "TrapAoERadius": [
+                    260
+                ],
+                "TrapArmTime": [
+                    0.75
+                ],
+                "TrapDetonationTime": [
+                    2
+                ],
+                "TrapDuration": [
+                    3
+                ],
+                "TrapRevealDuration": [
+                    4
+                ],
+                "TrapSlowAmount": [
+                    0.35
+                ],
+                "TrapTriggerRadius": [
+                    160
+                ]
+            },
+            "formulas": {
+                "AmmoRechargeRateTooltip": {
+                    "text": "24/21.5/19/16.5/14",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                21.5,
+                                19,
+                                16.5,
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/80/140/200/260 (+120% sebzés) (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                80,
+                                140,
+                                200,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% sebzés",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TrapSlowAmount": [
+                            0.5
+                        ]
+                    },
+                    "description": "Passzív: A Jhin által megölt hősök egy lótuszcsapdát hagynak hátra, amely felrobban.\nAktív: Jhin egy láthatatlan lótuszcsapdát helyez el 3 percre. A csapda egy zónát hoz létre, amely 50%-kal lassítja az ellenfeleket, ha a területére lépnek. 2 másodperc elteltével a csapda felrobban, és 20/80/140/200/260 (+120% sebzés) (+100% varázserő) varázssebzést okoz.\nA képességnek 2 töltete van (24/21.5/19/16.5/14 másodperc újratöltési idő).",
+                    "markup": "<passive>Passzív:</passive> A Jhin által megölt hősök egy lótuszcsapdát hagynak hátra, amely felrobban.<br><br><active>Aktív:</active> Jhin egy láthatatlan lótuszcsapdát helyez el <number of=\"TrapDuration\">3</number> percre. A csapda egy zónát hoz létre, amely <number of=\"TrapSlowAmount\" times=\"100\" unit=\"%\">50%</number>-kal <status>lassítja</status> az ellenfeleket, ha a területére lépnek. <number of=\"TrapDetonationTime\">2</number> másodperc elteltével a csapda felrobban, és <magicDamage><number of=\"TotalDamage\">20/80/140/200/260 (+120% sebzés) (+100% varázserő)</number> varázssebzést</magicDamage> okoz.<br><br>A képességnek 2 töltete van (<number of=\"AmmoRechargeRateTooltip\">24/21.5/19/16.5/14</number> másodperc újratöltési idő)."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "JhinETrap",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JhinR",
+            "name": "Halál négy felvonásban",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Jhin varázsolni kezd, és a Suttogót egy hatalmas megapuskává alakítja. Ezzel 4 szuperlövedéket lőhet ki óriási távolságra, amelyek áthatolnak a minionokon és a szörnyeken, de elakadnak az első eltalált hősben. A Suttogó megbénítja az eltalált ellenfeleket, amivel lelassítja őket, és kivégzési sebzést okoz nekik. A 4. lövedék különleges kidolgozású, így rendkívül erős, és mindig kritikus találatot okoz.",
+            "description": "Jhin felkészül, és 4 szuperlövedéket lő ki, amelyek a hiányzó életereje alapján egyenként 64/128/192 (+25% sebzés)–256/512/768 (+100% sebzés) fizikai sebzést okoznak az első eltalált célpontnak, és 0.5 másodpercre 80%-kal lelassítják a célpontot. A negyedik lövés egy kritikus csapás, amely 200% sebzést okoz.",
+            "markup": "Jhin felkészül, és 4 szuperlövedéket lő ki, amelyek a hiányzó életereje alapján egyenként <physicalDamage><number of=\"DamageCalc\">64/128/192 (+25% sebzés)</number></physicalDamage>–<physicalDamage><number of=\"MaxIncreaseCalc\">256/512/768 (+100% sebzés)</number> fizikai sebzést</physicalDamage> okoznak az első eltalált célpontnak, és <number of=\"SlowDuration\">0.5</number> másodpercre <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number>-kal <status>lelassítják</status> a célpontot. A negyedik lövés egy kritikus csapás, amely <number of=\"FourthShotMultiplier\" times=\"100\" unit=\"%\">200%</number> sebzést okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "64/128/192"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "Damage": [
+                    64,
+                    128,
+                    192
+                ],
+                "FourthShotMultiplier": [
+                    2
+                ],
+                "MInimumDelayBetweenShots": [
+                    1
+                ],
+                "PercentMissingAmp": [
+                    3
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "64/128/192 (+25% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                64,
+                                128,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% sebzés",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "MaxIncreaseCalc": {
+                    "text": "256/512/768 (+100% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                256,
+                                512,
+                                768
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.44
+                        ],
+                        "Damage": [
+                            144,
+                            294,
+                            444
+                        ]
+                    },
+                    "formulas": {
+                        "DamageCalc": {
+                            "text": "144/294/444 (+44% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        144,
+                                        294,
+                                        444
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "44% sebzés",
+                                    "values": [
+                                        0.44
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxIncreaseCalc": {
+                            "text": "576/1176/1776 (+176% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        576,
+                                        1176,
+                                        1776
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "176% sebzés",
+                                    "values": [
+                                        1.76
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin felkészül, és 4 szuperlövedéket lő ki, amelyek a hiányzó életereje alapján egyenként 144/294/444 (+44% sebzés)–576/1176/1776 (+176% sebzés) fizikai sebzést okoznak az első eltalált célpontnak, és 0.5 másodpercre 80%-kal lelassítják a célpontot. A negyedik lövés egy kritikus csapás, amely 200% sebzést okoz.",
+                    "markup": "Jhin felkészül, és 4 szuperlövedéket lő ki, amelyek a hiányzó életereje alapján egyenként <physicalDamage><number of=\"DamageCalc\">144/294/444 (+44% sebzés)</number></physicalDamage>–<physicalDamage><number of=\"MaxIncreaseCalc\">576/1176/1776 (+176% sebzés)</number> fizikai sebzést</physicalDamage> okoznak az első eltalált célpontnak, és <number of=\"SlowDuration\">0.5</number> másodpercre <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number>-kal <status>lelassítják</status> a célpontot. A negyedik lövés egy kritikus csapás, amely <number of=\"FourthShotMultiplier\" times=\"100\" unit=\"%\">200%</number> sebzést okoz."
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "JhinRShotMis",
+                    "speed": 5000,
+                    "width": 80,
+                    "castRange": [
+                        3500
+                    ]
+                },
+                {
+                    "spell": "JhinRShotMis4",
+                    "speed": 5000,
+                    "width": 80,
+                    "castRange": [
+                        3500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hosszú hatótávú",
+        "Hirtelen sebzés"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.08938
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JhinBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "JhinCritAttack",
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "extra",
+            "spell": "JhinBasicAttack2",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "JhinBasicAttack3",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

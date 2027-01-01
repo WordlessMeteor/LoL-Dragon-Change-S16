@@ -1,0 +1,664 @@
+{
+    "id": 60027,
+    "alias": "Jade_Singed",
+    "name": "Singed",
+    "title": "นักเคมีคลั่ง",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60027.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 300,
+        "armor": 25.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 60.025,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.613,
+        "attackSpeedPerLevel": 1.81,
+        "attackSpeedRatio": 0.613,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 487,
+        "healthPerLevel": 82,
+        "healthRegen": 1.53,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 260,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4300001,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SingedP",
+            "name": "Empowered Bulwark",
+            "icon": "game/assets/ux/jade/s3icons/samesized/singed_empoweredbulwark.png",
+            "ranks": 1,
+            "range": [
+                225
+            ],
+            "summary": "Singed ได้รับพลังชีวิตเพิ่มขึ้นตามค่ามานาสูงสุดของเขา",
+            "description": "Singed ได้รับโบนัสพลังชีวิต 25% มานาสูงสุด หน่วย",
+            "markup": "Singed ได้รับ<healing>โบนัสพลังชีวิต <number of=\"BonusHealth\">25% มานาสูงสุด</number> หน่วย</healing>",
+            "values": {
+                "PassiveHealthPerMana": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "BonusHealth": {
+                    "text": "25% มานาสูงสุด",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "25% มานาสูงสุด",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SingedPoisonTrail",
+            "name": "Poison Trail",
+            "icon": "game/assets/ux/jade/s3icons/samesized/singed_acidspray.png",
+            "ranks": 5,
+            "cost": [
+                13
+            ],
+            "costText": "13 มานา",
+            "range": [
+                20
+            ],
+            "summary": "Singed ปล่อยควันพิษไปข้างหลัง สร้างความเสียหายแก่ศัตรูทั้งหมดในเส้นทาง",
+            "description": "เปิด/ปิด: Singed ปล่อยละอองพิษตามเส้นทางที่เขาเดินผ่าน สร้างความเสียหายเวท 22/34/46/58/70 (+30% พลังเวท) หน่วยต่อวินาที",
+            "markup": "<toggle>เปิด/ปิด: </toggle>Singed ปล่อยละอองพิษตามเส้นทางที่เขาเดินผ่าน สร้าง<magicDamage>ความเสียหายเวท <number of=\"DamagePerSecond\">22/34/46/58/70 (+30% พลังเวท)</number> หน่วย</magicDamage>ต่อวินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "22/34/46/58/70"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.3
+                ],
+                "BaseDamagePerSecond": [
+                    22,
+                    34,
+                    46,
+                    58,
+                    70
+                ],
+                "CloudDuration": [
+                    3.25
+                ],
+                "MaxLingerTicks": [
+                    8
+                ],
+                "PoisonDuration": [
+                    2
+                ],
+                "TicksPerSecond": [
+                    1
+                ],
+                "ToggleCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ApproximateTotalDamageTooltip": {
+                    "text": "104.5/161.5/218.5/275.5/332.5 (+142.5% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                104.5,
+                                161.5,
+                                218.5,
+                                275.5,
+                                332.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "142.5% พลังเวท",
+                            "values": [
+                                1.425
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "22/34/46/58/70 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                34,
+                                46,
+                                58,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.325
+                        ],
+                        "BaseDamagePerSecond": [
+                            15,
+                            22.5,
+                            30,
+                            37.5,
+                            45
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "71.25/106.88/142.5/178.13/213.75 (+154.38% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.25,
+                                        106.875,
+                                        142.5,
+                                        178.125,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "154.38% พลังเวท",
+                                    "values": [
+                                        1.54375
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "15/22.5/30/37.5/45 (+32.5% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "32.5% พลังเวท",
+                                    "values": [
+                                        0.325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "เปิด/ปิด: Singed ปล่อยละอองพิษตามเส้นทางที่เขาเดินผ่าน สร้างความเสียหายเวท 15/22.5/30/37.5/45 (+32.5% พลังเวท) หน่วยต่อวินาที",
+                    "markup": "<toggle>เปิด/ปิด: </toggle>Singed ปล่อยละอองพิษตามเส้นทางที่เขาเดินผ่าน สร้าง<magicDamage>ความเสียหายเวท <number of=\"DamagePerSecond\">15/22.5/30/37.5/45 (+32.5% พลังเวท)</number> หน่วย</magicDamage>ต่อวินาที"
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.375
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "104.5/161.5/218.5/275.5/332.5 (+178.13% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        104.5,
+                                        161.5,
+                                        218.5,
+                                        275.5,
+                                        332.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "178.13% พลังเวท",
+                                    "values": [
+                                        1.78125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "22/34/46/58/70 (+37.5% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        34,
+                                        46,
+                                        58,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "37.5% พลังเวท",
+                                    "values": [
+                                        0.375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "เปิด/ปิด: Singed ปล่อยละอองพิษตามเส้นทางที่เขาเดินผ่าน สร้างความเสียหายเวท 22/34/46/58/70 (+37.5% พลังเวท) หน่วยต่อวินาที",
+                    "markup": "<toggle>เปิด/ปิด: </toggle>Singed ปล่อยละอองพิษตามเส้นทางที่เขาเดินผ่าน สร้าง<magicDamage>ความเสียหายเวท <number of=\"DamagePerSecond\">22/34/46/58/70 (+37.5% พลังเวท)</number> หน่วย</magicDamage>ต่อวินาที"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SingedMegaAdhesive",
+            "name": "Mega Adhesive",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chemman_megaadhesive.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "ปาหลอดกาวชนิดพิเศษที่เหนียวมาก ๆ ลงบนพื้นเพื่อสโลว์ศัตรูที่เดินผ่าน",
+            "description": "ทิ้งพื้นที่เหนียวหนืดไว้บนพื้นเป็นเวลา 5 วินาที สโลว์ศัตรูในระยะ 35/45/55/65/75% (สโลว์ต่อไป 1 วินาทีหลังออกจากระยะ)",
+            "markup": "ทิ้งพื้นที่เหนียวหนืดไว้บนพื้นเป็นเวลา <number of=\"WDuration\">5</number> วินาที <status>สโลว์</status>ศัตรูในระยะ <number of=\"SlowPercent\" unit=\"%\">35/45/55/65/75%</number> (สโลว์ต่อไป <number of=\"SlowDuration\">1</number> วินาทีหลังออกจากระยะ)",
+            "levelUp": [
+                {
+                    "name": "สโลว์",
+                    "text": "35/45/55/65/75%"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "DelayExecute": [
+                    0.375
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "WDuration": [
+                    5
+                ],
+                "WRadius": [
+                    265
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SingedFling",
+            "name": "Fling",
+            "icon": "game/assets/ux/jade/s3icons/samesized/singed_fling.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                100,
+                110,
+                120,
+                130,
+                140
+            ],
+            "costText": "100/110/120/130/140 มานา",
+            "range": [
+                125
+            ],
+            "summary": "Singed โยนศัตรูไปข้างหลังและสร้างความเสียหาย",
+            "description": "Singed โยนศัตรูไปข้างหลัง สร้างความเสียหายเวท 80/125/170/215/260 (+75% พลังเวท) หน่วย",
+            "markup": "Singed โยนศัตรูไปข้างหลัง สร้าง<magicDamage>ความเสียหายเวท <number of=\"Damage\">80/125/170/215/260 (+75% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ใช้ มานา",
+                    "text": "100/110/120/130/140"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/125/170/215/260 (+75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% พลังเวท",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                125
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SingedInsanityPotion",
+            "name": "Insanity Potion",
+            "icon": "game/assets/ux/jade/s3icons/samesized/singed_chemicalrage.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 มานา",
+            "range": [
+                20
+            ],
+            "summary": "Singed ดื่มน้ำยาชูกำลังที่ปรุงขึ้นมาเอง ช่วยให้เขามีค่าพลังเพิ่มขึ้นอย่างมาก",
+            "description": "Singed ดื่มสารเคมีจากหลอดทดลองเพื่อให้เขาได้รับพลังเวท, เกราะ, ต้านทานเวท, ความเร็วเคลื่อนที่, อัตราฟื้นฟูพลังชีวิต และอัตราฟื้นฟูมานาเพิ่มขึ้น 35/50/65 หน่วย เป็นเวลา 25 วินาที",
+            "markup": "Singed ดื่มสารเคมีจากหลอดทดลองเพื่อให้เขาได้รับ<magicDamage>พลังเวท</magicDamage>, <scaleArmor>เกราะ</scaleArmor>, <scaleMR>ต้านทานเวท</scaleMR>, <speed>ความเร็วเคลื่อนที่</speed>, <healing>อัตราฟื้นฟูพลังชีวิต</healing> และ<scaleMana>อัตราฟื้นฟูมานา</scaleMana>เพิ่มขึ้น <number of=\"StatAmount\">35/50/65</number> หน่วย เป็นเวลา <number of=\"Duration\">25</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "โบนัสค่าสเตตัส",
+                    "text": "35/50/65"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    25
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    1
+                ],
+                "StatAmount": [
+                    35,
+                    50,
+                    65
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StatAmount": [
+                            30,
+                            55,
+                            80
+                        ]
+                    },
+                    "description": "Singed ดื่มสารเคมีจากหลอดทดลองเพื่อให้เขาได้รับพลังเวท, เกราะ, ต้านทานเวท, ความเร็วเคลื่อนที่, อัตราฟื้นฟูพลังชีวิต และอัตราฟื้นฟูมานาเพิ่มขึ้น 30/55/80 หน่วย เป็นเวลา 25 วินาที",
+                    "markup": "Singed ดื่มสารเคมีจากหลอดทดลองเพื่อให้เขาได้รับ<magicDamage>พลังเวท</magicDamage>, <scaleArmor>เกราะ</scaleArmor>, <scaleMR>ต้านทานเวท</scaleMR>, <speed>ความเร็วเคลื่อนที่</speed>, <healing>อัตราฟื้นฟูพลังชีวิต</healing> และ<scaleMana>อัตราฟื้นฟูมานา</scaleMana>เพิ่มขึ้น <number of=\"StatAmount\">30/55/80</number> หน่วย เป็นเวลา <number of=\"Duration\">25</number> วินาที"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "นักเวทแนวหน้า",
+        "ความเสียหายต่อเนื่อง"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SingedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 700
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SingedCritAttack",
+            "spellSpeed": 700
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SingedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

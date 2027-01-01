@@ -1,0 +1,633 @@
+{
+    "id": 60089,
+    "alias": "Jade_Leona",
+    "name": "Leona",
+    "title": "strălucirea zorilor",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60089.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.1,
+        "armorPerLevel": 3.1,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 517,
+        "healthPerLevel": 87,
+        "healthRegen": 1.9699999,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeonaSunlightPassive",
+            "name": "Lumina soarelui",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasunlight.png",
+            "ranks": 1,
+            "summary": "Vrăjile care provoacă daune le aplică inamicilor efectul ''Lumina soarelui''. Când campionii aliați le provoacă daune țintelor afectate, consumă debuff-ul ''Lumina soarelui'' pentru a provoca daune suplimentare.",
+            "description": "Vrăjile le aplică inamicilor efectul ''Lumina soarelui'' timp de 3.5 secunde. Când campionii aliați le provoacă daune acestor inamici, consumă efectul ''Luminii soarelui'' și le provoacă 20–140 (Nivel 1–18) daune magice suplimentare.",
+            "markup": "Vrăjile le aplică inamicilor efectul <spellName>''Lumina soarelui''</spellName> timp de <number of=\"MarkDuration\">3.5</number> secunde. Când campionii aliați le provoacă daune acestor inamici, consumă efectul <spellName>''Luminii soarelui''</spellName> și le provoacă <magicDamage><number of=\"TotalDamage\">20–140 (Nivel 1–18)</number> daune magice</magicDamage> suplimentare.",
+            "values": {
+                "MarkDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20–140 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                35,
+                                35,
+                                50,
+                                50,
+                                65,
+                                65,
+                                80,
+                                80,
+                                95,
+                                95,
+                                110,
+                                110,
+                                125,
+                                125,
+                                140,
+                                140
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeonaShieldOfDaybreak",
+            "name": "Scutul zorilor",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonashieldofdaybreak.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mană",
+            "range": [
+                100
+            ],
+            "summary": "Leona își folosește scutul pentru a lansa următorul atac de bază, provocând daune magice bonus și amețindu-și ținta.",
+            "description": "Următorul atac de bază provoacă 40/70/100/130/160 (+30% AP) daune magice suplimentare și amețește un inamic timp de 1 secunde.",
+            "markup": "Următorul atac de bază provoacă <magicDamage><number of=\"TotalDamageTooltip\">40/70/100/130/160 (+30% AP)</number> daune magice</magicDamage> suplimentare și <status>amețește</status> un inamic timp de <number of=\"StunDuration\">1</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "40/70/100/130/160 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeonaSolarBarrier",
+            "name": "Eclipsă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarbarrier.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                450
+            ],
+            "summary": "Leona își ridică scutul și primește armură și rezistență la magie. Când durata efectului se încheie, dacă există inamici în apropiere, aceștia suferă daune magice, iar durata efectului se prelungește.",
+            "description": "Leona primește 30/40/50/60/70 armură și rezistență la magie timp de 3 secunde. La încheierea efectului, inamicii loviți aflați în apropiere suferă 60/110/160/210/260 (+40% AP) daune magice, iar Leona își păstrează bonusul de armură și rezistență la magie timp de încă 3 secunde.",
+            "markup": "Leona primește <scaleArmor><number of=\"BonusARMR\">30/40/50/60/70</number> armură</scaleArmor> și <scaleMR>rezistență la magie</scaleMR> timp de <number of=\"BuffDuration\">3</number> secunde. La încheierea efectului, inamicii loviți aflați în apropiere suferă <magicDamage><number of=\"TotalDamageTooltip\">60/110/160/210/260 (+40% AP)</number> daune magice</magicDamage>, iar Leona își păstrează bonusul de <scaleArmor>armură</scaleArmor> și <scaleMR>rezistență la magie</scaleMR> timp de încă <number of=\"BuffDuration\">3</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Armură și rezistență la magie",
+                    "text": "30/40/50/60/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BonusARMR": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/110/160/210/260 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeonaZenithBlade",
+            "name": "Spada zenitului",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonazenithblade.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                875
+            ],
+            "summary": "Leona proiectează o imagine solară a sabiei sale, provocându-le daune magice tuturor inamicilor aflați într-o linie dreaptă. Când imaginea proiectată se estompează, ultimul campion inamic lovit va fi imobilizat pentru scurt timp, iar Leona se va năpusti spre el.",
+            "description": "Lovește toți inamicii aflați în linie dreaptă, provocând 60/100/140/180/220 (+40% AP) daune magice. Ultimul campion inamic lovit va fi țintuit pentru scurt timp, iar Leona se va năpusti spre el.",
+            "markup": "Lovește toți inamicii aflați în linie dreaptă, provocând <magicDamage><number of=\"TotalDamageTooltip\">60/100/140/180/220 (+40% AP)</number> daune magice</magicDamage>. Ultimul campion inamic lovit va fi <status>țintuit</status> pentru scurt timp, iar Leona se va năpusti spre el.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/100/140/180/220 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeonaZenithBladeMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeonaSolarFlare",
+            "name": "Erupție solară",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarflare.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 Mană",
+            "range": [
+                1200
+            ],
+            "summary": "Leona invocă o rază de energie solară, care le provoacă daune inamicilor aflați într-o anumită zonă. Inamicii din centrul zonei sunt amețiți, iar ceilalți sunt încetiniți.",
+            "description": "Invocă o rază de energie solară, ce provoacă 150/250/350 (+80% AP) daune magice și încetinește inamicii cu 80% timp de 1.5 secunde. Inamicii din centrul exploziei sunt amețiți.",
+            "markup": "Invocă o rază de energie solară, ce provoacă <magicDamage><number of=\"ExplosionCalculatedDamage\">150/250/350 (+80% AP)</number> daune magice</magicDamage> și <status>încetinește</status> inamicii cu <number of=\"SlowPercent\" unit=\"%\">80%</number> timp de <number of=\"CCDuration\">1.5</number> secunde. Inamicii din centrul exploziei sunt <status>amețiți</status>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "100/150/200"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    100
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "ExplosionAPRatio": [
+                    0.8
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "OnHitAPRatio": [
+                    0.15
+                ],
+                "OnHitBaseDamage": [
+                    30,
+                    40,
+                    50
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitStacks": [
+                    3,
+                    4,
+                    5
+                ],
+                "SlowPercent": [
+                    80
+                ]
+            },
+            "formulas": {
+                "ExplosionCalculatedDamage": {
+                    "text": "150/250/350 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{f4c90e5c}": {
+                    "text": "30/40/50 (+15% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Inițiator",
+        "Controlul maselor"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeonaCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

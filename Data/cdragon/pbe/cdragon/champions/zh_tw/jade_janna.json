@@ -1,0 +1,784 @@
+{
+    "id": 60040,
+    "alias": "Jade_Janna",
+    "name": "珍娜",
+    "title": "風暴女神",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60040.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 16.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 475,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 434,
+        "healthPerLevel": 78,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 366,
+        "manaPerLevel": 64,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JannaTailwindSelf",
+            "name": "順風而行",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_tailwind.png",
+            "ranks": 1,
+            "summary": "珍娜和友方英雄增加跑速。",
+            "description": "珍娜和友方英雄增加2%跑速。",
+            "markup": "珍娜和友方英雄增加<number of=\"MSPercent\" times=\"100\" unit=\"%\">2%</number><speed>跑速</speed>。",
+            "values": {
+                "MSPercent": [
+                    0.02
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JannaHowlingGale",
+            "name": "颶風呼嘯",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_howlinggale.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                90,
+                105,
+                120,
+                135,
+                150
+            ],
+            "costText": "90/105/120/135/150 魔力",
+            "range": [
+                1075
+            ],
+            "summary": "珍娜改變小範圍內的氣溫與氣壓，創造一個規模隨時間增大的小型風暴。再次發動技能可以釋放風暴。釋放後，風暴會朝施放方向移動，傷害並擊退路徑上的敵軍。",
+            "description": "召喚一道旋風，對路徑上所有敵軍造成60/85/110/135/160 (+75% 魔法攻擊)魔法傷害，並將其擊飛。每蓄力1秒(最多3秒)，旋風便颳得更遠，對敵軍造成25/30/40/50/60額外傷害，並擊飛得更高。\n重施技能可提早釋放旋風。",
+            "markup": "召喚一道旋風，對路徑上所有敵軍造成<magicDamage><number of=\"MinimumDamage\">60/85/110/135/160 (+75% 魔法攻擊)</number>魔法傷害</magicDamage>，並將其<status>擊飛</status>。每蓄力1秒(最多<number of=\"MaxDuration\">3</number>秒)，旋風便颳得更遠，對敵軍造成<magicDamage><number of=\"ChargeDamage\">25/30/40/50/60</number>額外傷害</magicDamage>，並<status>擊飛</status>得更高。<br><br><recast>重施技能</recast>可提早釋放旋風。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "蓄力每秒傷害",
+                    "text": "25/30/40/50/60"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "90/105/120/135/150"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BaseKnockup": [
+                    0.5
+                ],
+                "BaseRange": [
+                    1100
+                ],
+                "BonusRatio": [
+                    0.1
+                ],
+                "ChargeDamage": [
+                    25,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ChargeDistancePercent": [
+                    20
+                ],
+                "ChargeKnockup": [
+                    0.25
+                ],
+                "MaxDuration": [
+                    3
+                ],
+                "MinimumRatio": [
+                    0.5
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "MissileTravelTime": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "MinimumDamage": {
+                    "text": "60/85/110/135/160 (+75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔法攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamage": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "BonusRatio": [
+                            0.2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_JannaHowlingGaleSpell",
+                    "speed": 900,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "isChannel": true
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JannaSowTheWind",
+            "name": "和風守護",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_zephyr.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 魔力",
+            "range": [
+                -1
+            ],
+            "summary": "珍娜呼喚和風守護者，被動提高自身跑速，並讓她可以穿過其他單位，也可以主動施放此技能，對敵軍造成傷害和緩速效果。技能進入冷卻時，不會提供被動效果。",
+            "description": "被動：跑速增加4/7/10/13/16%，且可以穿過單位。\n主動：對敵軍造成60/115/170/225/280 (+60% 魔法攻擊)魔法傷害，並緩速24/30/36/42/48%，持續2秒。和風守護進入冷卻時，不會提供被動加成效果。",
+            "markup": "<spellPassive>被動：</spellPassive><speed>跑速</speed>增加<number of=\"MSPercent\" times=\"100\" unit=\"%\">4/7/10/13/16%</number>，且可以穿過單位。<br><br><spellActive>主動：</spellActive>對敵軍造成<magicDamage><number of=\"TotalDamage\">60/115/170/225/280 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>，並<status>緩速</status><number of=\"{132e5eed}\" unit=\"%\">24/30/36/42/48%</number>，持續<number of=\"SlowDuration\">2</number>秒。<spellName>和風守護</spellName>進入冷卻時，不會提供被動加成效果。",
+            "levelUp": [
+                {
+                    "name": "被動跑速",
+                    "text": "4/7/10/13/16%"
+                },
+                {
+                    "name": "傷害",
+                    "text": "60/115/170/225/280"
+                },
+                {
+                    "name": "緩速",
+                    "text": "24/30/36/42/48%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    115,
+                    170,
+                    225,
+                    280
+                ],
+                "MSAPRatio": [
+                    0.0002
+                ],
+                "MSPercent": [
+                    0.04,
+                    0.07,
+                    0.1,
+                    0.13,
+                    0.16
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -24,
+                    -30,
+                    -36,
+                    -42,
+                    -48
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/115/170/225/280 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                115,
+                                170,
+                                225,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "4/7/10/13/16% (+2% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.07,
+                                0.1,
+                                0.13,
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 魔法攻擊",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "-24/-30/-36/-42/-48% (+6% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.24,
+                                -0.3,
+                                -0.36,
+                                -0.42,
+                                -0.48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 魔法攻擊",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                },
+                "{132e5eed}": {
+                    "text": "24/30/36/42/48",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                30,
+                                36,
+                                42,
+                                48
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.245,
+            "missiles": [
+                {
+                    "spell": "Jade_JannaSowTheWind",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                -1
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JannaEyeOfTheStorm",
+            "name": "風暴之眼",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_eyeofthestorm.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 魔力",
+            "range": [
+                800
+            ],
+            "summary": "珍娜對友方英雄或防禦塔施放一道風之護盾，吸收傷害並增加物攻。",
+            "description": "賦予友方英雄或防禦塔護盾，持續5秒。護盾可吸收最多80/120/160/200/240 (+90% 魔法攻擊)傷害，並賦予14/23/32/41/50物攻，直到被破壞為止。",
+            "markup": "賦予友方英雄或防禦塔護盾，持續<number of=\"ShieldDuration\">5</number>秒。護盾可吸收最多<shield><number of=\"TotalShield\">80/120/160/200/240 (+90% 魔法攻擊)</number>傷害</shield>，並賦予<physicalDamage><number of=\"BonusAD\">14/23/32/41/50</number>物攻</physicalDamage>，直到被破壞為止。",
+            "levelUp": [
+                {
+                    "name": "護盾值",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "物理攻擊",
+                    "text": "14/23/32/41/50"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "ADAPRatio": [
+                    0.1
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAD": [
+                    14,
+                    23,
+                    32,
+                    41,
+                    50
+                ],
+                "DecayGracePeriod": [
+                    4
+                ],
+                "ECDRefundforCC": [
+                    0.2
+                ],
+                "EmpowerDuration": [
+                    5
+                ],
+                "EmpowerPercent": [
+                    0
+                ],
+                "ShieldAPRatio": [
+                    0.9
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalAD": {
+                    "text": "14/23/32/41/50 (+10% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                23,
+                                32,
+                                41,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/120/160/200/240 (+90% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔法攻擊",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JannaReapTheWhirlwind",
+            "name": "復甦季風",
+            "icon": "game/assets/ux/jade/s3icons/samesized/janna_reapthewhirlwind.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                200,
+                275,
+                350
+            ],
+            "costText": "200/275/350 魔力",
+            "range": [
+                725
+            ],
+            "summary": "珍娜呼喚魔法風暴環繞自身，並擊退敵軍。風暴平息後，在技能發動期間，和風會持續治療鄰近友軍。",
+            "description": "珍娜召喚魔法風暴擊退周遭敵軍，在4秒內為鄰近友軍回復280/440/600 (+140% 魔法攻擊)生命。(最大治療：280/440/600 (+140% 魔法攻擊))",
+            "markup": "珍娜召喚魔法風暴<recast>擊退</recast>周遭敵軍，在<number of=\"MaxChannelDuration\">4</number>秒內為鄰近友軍回復<healing><number of=\"TotalHeal\">280/440/600 (+140% 魔法攻擊)</number>生命</healing>。(最大治療：<healing><number of=\"TotalHeal\">280/440/600 (+140% 魔法攻擊)</number></healing>)",
+            "levelUp": [
+                {
+                    "name": "每秒治療生命",
+                    "text": "70/110/150"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "150/135/120"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "200/275/350"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.35
+                ],
+                "HealBasePerSecond": [
+                    70,
+                    110,
+                    150
+                ],
+                "MaxChannelDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "HealPerSecond": {
+                    "text": "70/110/150 (+35% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔法攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "280/440/600 (+140% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                280,
+                                440,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "140% 魔法攻擊",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "控場",
+        "團隊守護"
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JannaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JannaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JannaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

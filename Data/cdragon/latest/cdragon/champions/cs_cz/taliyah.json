@@ -1,0 +1,923 @@
+{
+    "id": 163,
+    "alias": "Taliyah",
+    "name": "Taliyah",
+    "title": "Splétačka kamene",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/163.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 18,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 470,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaliyahPassive",
+            "name": "Jízda na balvanu",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_passive.png",
+            "ranks": 1,
+            "summary": "Taliyah získá poblíž zdí bonus k rychlosti k pohybu.",
+            "description": "Pokud se Taliyah nacházela během uplynulých 3 sek. poblíž zdi, získá 10/15/25/40% (Úroveň 1/9/12/15) k rychlosti pohybu mimo boj.",
+            "markup": "Pokud se Taliyah nacházela během uplynulých <number of=\"FallOffTime\">3</number> sek. poblíž zdi, získá <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10/15/25/40% (Úroveň 1/9/12/15)</number> k rychlosti pohybu</speed> mimo boj.",
+            "values": {
+                "FallOffTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalMS": {
+                    "text": "10/15/25/40% (Úroveň 1/9/12/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaliyahQ",
+            "name": "Kamenná salva",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Taliyah hodí zvoleným směrem salvu kamenů, během sesílání schopnosti se může volně pohybovat. Pod jejíma nohama vznikne vytěžená země. Pokud sešle Kamennou salvu na vytěžené zemi, spotřebuje tento efekt a hodí velký balvan, který zpomalí nepřátele.",
+            "description": "Taliyah hodí 5 kamenů, každý z nich způsobí 55/72.5/90/107.5/125 (+50% SS) bodů magického poškození v oblasti kolem prvního zasaženého nepřítele a vytvoří tam vytěženou zem. Dodatečné zásahy téhož nepřítele způsobí o 60% nižší poškození.\nSeslání na vytěžené zemi stojí 10 many a má o 50% kratší přebíjecí dobu, efekt vytěžené země se tím spotřebuje a Taliyah hodí balvan, který na 1.5 sek. zpomalí zasažené nepřátele o 20/25/30/35/40% a způsobí primárnímu cíli 99/130.5/162/193.5/225 (+90% SS) bodů magického poškození. Příšery zasažené balvanem budou na 3 sek. omráčené.",
+            "details": "Taliyah se může při házení kamenů přesouvat a používat své ostatní schopnosti.\nPři seslání této schopnosti na vytěžené zemi se nemůže její přebíjecí doba zkrátit na méně než 0.75 sek.\nCelkové poškození jednomu cíli: 143/188.5/234/279.5/325 (+130% SS)\nPříšerám způsobí každý kámen 20/25/30/35/40 bodů dodatečného poškození.",
+            "markup": "Taliyah hodí 5 kamenů, každý z nich způsobí <magicDamage><number of=\"RockDamage\">55/72.5/90/107.5/125 (+50% SS)</number> bodů magického poškození</magicDamage> v oblasti kolem prvního zasaženého nepřítele a vytvoří tam vytěženou zem. Dodatečné zásahy téhož nepřítele způsobí o <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number> nižší poškození.<br><br>Seslání na vytěžené zemi stojí <number of=\"BigRockManaCost\">10</number> many a má o <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number> kratší přebíjecí dobu, efekt vytěžené země se tím spotřebuje a Taliyah hodí balvan, který na <number of=\"SlowDuration\">1.5</number> sek. <status>zpomalí</status> zasažené nepřátele o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> a způsobí primárnímu cíli <magicDamage><number of=\"BigRockDamage\">99/130.5/162/193.5/225 (+90% SS)</number> bodů magického poškození</magicDamage>. Příšery zasažené balvanem budou na <number of=\"MonsterStunDuration\">3</number> sek. <status>omráčené</status>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "55/72.5/90/107.5/125"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Poškození příšerám",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AoERadius": [
+                    175
+                ],
+                "AoERadiusBig": [
+                    225
+                ],
+                "BaseDamage": [
+                    55,
+                    72.5,
+                    90,
+                    107.5,
+                    125
+                ],
+                "BigRockDamageMult": [
+                    1.8
+                ],
+                "BigRockManaCost": [
+                    10
+                ],
+                "ExtraMissileReducedDamagePercent": [
+                    60
+                ],
+                "GroundExhaustDuration": [
+                    30
+                ],
+                "GroundExhaustRadius": [
+                    400
+                ],
+                "MinimumWorkedGroundCD": [
+                    0.75
+                ],
+                "MinionExecuteThreshold": [
+                    0
+                ],
+                "MonsterBonusFlatDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "MonsterStunDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercent": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WorkedGroundCDR": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BigRockDamage": {
+                    "text": "99/130.5/162/193.5/225 (+90% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                99,
+                                130.5,
+                                162,
+                                193.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SS",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTooltip": {
+                    "text": "143/188.5/234/279.5/325 (+130% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                143,
+                                188.5,
+                                234,
+                                279.5,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% SS",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "RockDamage": {
+                    "text": "55/72.5/90/107.5/125 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                72.5,
+                                90,
+                                107.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusFlatMonsterDamage": {
+                    "text": "20/25/30/35/40",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "{c363b92e}": {
+                    "text": "36/45/54/63/72",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                45,
+                                54,
+                                63,
+                                72
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "BigRockDamage": {
+                            "text": "126/162/198/234/270 (+108% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        126,
+                                        162,
+                                        198,
+                                        234,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108% SS",
+                                    "values": [
+                                        1.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTooltip": {
+                            "text": "182/234/286/338/390 (+156% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        182,
+                                        234,
+                                        286,
+                                        338,
+                                        390
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "156% SS",
+                                    "values": [
+                                        1.56
+                                    ]
+                                }
+                            ]
+                        },
+                        "RockDamage": {
+                            "text": "70/90/110/130/150 (+60% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SS",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Taliyah hodí 5 kamenů, každý z nich způsobí 70/90/110/130/150 (+60% SS) bodů magického poškození v oblasti kolem prvního zasaženého nepřítele a vytvoří tam vytěženou zem. Dodatečné zásahy téhož nepřítele způsobí o 60% nižší poškození.\nSeslání na vytěžené zemi stojí 10 many a má o 50% kratší přebíjecí dobu, efekt vytěžené země se tím spotřebuje a Taliyah hodí balvan, který na 1.5 sek. zpomalí zasažené nepřátele o 20/25/30/35/40% a způsobí primárnímu cíli 126/162/198/234/270 (+108% SS) bodů magického poškození. Příšery zasažené balvanem budou na 3 sek. omráčené.",
+                    "markup": "Taliyah hodí 5 kamenů, každý z nich způsobí <magicDamage><number of=\"RockDamage\">70/90/110/130/150 (+60% SS)</number> bodů magického poškození</magicDamage> v oblasti kolem prvního zasaženého nepřítele a vytvoří tam vytěženou zem. Dodatečné zásahy téhož nepřítele způsobí o <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number> nižší poškození.<br><br>Seslání na vytěžené zemi stojí <number of=\"BigRockManaCost\">10</number> many a má o <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number> kratší přebíjecí dobu, efekt vytěžené země se tím spotřebuje a Taliyah hodí balvan, který na <number of=\"SlowDuration\">1.5</number> sek. <status>zpomalí</status> zasažené nepřátele o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> a způsobí primárnímu cíli <magicDamage><number of=\"BigRockDamage\">126/162/198/234/270 (+108% SS)</number> bodů magického poškození</magicDamage>. Příšery zasažené balvanem budou na <number of=\"MonsterStunDuration\">3</number> sek. <status>omráčené</status>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahQMis",
+                    "movement": "accelerating",
+                    "speed": 3600,
+                    "width": 100,
+                    "minSpeed": 1500,
+                    "maxSpeed": 3600,
+                    "acceleration": -5000,
+                    "castRange": [
+                        4000
+                    ]
+                },
+                {
+                    "spell": "TaliyahQMisBig",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaliyahWVC",
+            "name": "Seismické proražení",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Taliyah způsobí, že země ve zvolené oblasti vybuchne a odhodí nepřátele směrem, který si sama zvolí.",
+            "description": "Taliyah otřese zemí a nepřátele v dané oblasti odhodí zvoleným směrem.",
+            "markup": "Taliyah otřese zemí a nepřátele v dané oblasti <status>odhodí</status> zvoleným směrem.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "14/12.5/11/9.5/8"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/30/20/10/0"
+                }
+            ],
+            "values": {
+                "KnockupDelay": [
+                    0.5
+                ],
+                "ThrowDistance": [
+                    400
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaliyahE",
+            "name": "Rozpáraná země",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Taliyah vytvoří zpomalující minové pole. Pokud se přes něj nepřátelé pokusí přeběhnout nebo do něj budou odhozeni, miny vybuchnou a omráčí je.",
+            "description": "Taliyah rozhodí do oblasti vratké kameny, zasažené nepřátele tak zpomalí o 20% a způsobí jim 70/115/160/205/250 (+70% SS) bodů magického poškození. Nepřátelé, kteří přes kameny přeběhnou nebo na ně budou odhozeni, je odpálí, tento výbuch je omráčí na zbývající dobu pohybu + 0.75 sek. a způsobí jim 30/45/60/75/90 (+30% SS) bodů magického poškození.",
+            "details": "Omráčení nemůže působit déle než 2 sek. Každého protivníka lze omráčit pouze jednou. Příšery jsou vždy omráčeny na maximální možnou dobu.\nDalší kameny kromě prvního způsobí o 25% nižší poškození.\nMaximální poškození odpálením: 75/112.5/150/187.5/225 (+75% SS)\nPříšerám způsobuje tato schopnost 225% poškození.",
+            "markup": "Taliyah rozhodí do oblasti vratké kameny, zasažené nepřátele tak <status>zpomalí</status> o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20%</number> a způsobí jim <magicDamage><number of=\"ScatterDamage\">70/115/160/205/250 (+70% SS)</number> bodů magického poškození</magicDamage>. Nepřátelé, kteří přes kameny přeběhnou nebo na ně budou <status>odhozeni</status>, je odpálí, tento výbuch je <status>omráčí</status> na zbývající dobu pohybu + <number of=\"StunDuration\">0.75</number> sek. a způsobí jim <magicDamage><number of=\"DetonationDamage\">30/45/60/75/90 (+30% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Poškození odpálením",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseDetonationDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DelayBetweenRows": [
+                    0.17
+                ],
+                "MaxStunDuration": [
+                    2
+                ],
+                "MineDamageFalloff": [
+                    0.25
+                ],
+                "MineLifetime": [
+                    4
+                ],
+                "MineRadius": [
+                    85
+                ],
+                "MonsterModPercent": [
+                    2.25
+                ],
+                "SlowPercent": [
+                    0.2
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "DetonationDamage": {
+                    "text": "30/45/60/75/90 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDetonationDamageTooltip": {
+                    "text": "75/112.5/150/187.5/225 (+75% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SS",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ScatterDamage": {
+                    "text": "70/115/160/205/250 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahESoundBlowupMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "TaliyahESoundMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaliyahR",
+            "name": "Propletená zeď",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2500,
+                4500,
+                6500
+            ],
+            "summary": "Taliyah vytvoří velice dlouhou zeď a poté se po ní sveze.",
+            "description": "Taliyah na 4 sek. vytvoří mohutnou kamennou zeď. Pokud schopnost okamžitě sešle znovu, bude se po ní při jejím vyvolání přesouvat. Příkazem k pohybu nebo znehybněním se jízda ukončí.\nTuto schopnost nelze seslat, pokud Taliyah během posledních 3 sek. utrpěla poškození od šampionů nebo budov.",
+            "details": "Jakmile se zeď zcela vytvoří, může ji Taliyah opětovným sesláním předčasně zničit.",
+            "markup": "Taliyah na <number of=\"WallDuration\">4</number> sek. vytvoří mohutnou kamennou zeď. Pokud schopnost okamžitě <recast>sešle znovu</recast>, bude se po ní při jejím vyvolání přesouvat. Příkazem k pohybu nebo znehybněním se jízda ukončí.<br><br>Tuto schopnost nelze seslat, pokud Taliyah během posledních <number of=\"DamageLockoutTime\">3</number> sek. utrpěla poškození od šampionů nebo budov.",
+            "levelUp": [
+                {
+                    "name": "Délka zdi",
+                    "text": "2500/4500/6500"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "DCapPassive": [
+                    0.1
+                ],
+                "DamageLockoutTime": [
+                    3
+                ],
+                "ManaCost": [
+                    100
+                ],
+                "MaxJumpRange": [
+                    700
+                ],
+                "MaxJumpRangeOverWalls": [
+                    1000
+                ],
+                "MinJumpRange": [
+                    150
+                ],
+                "MissileSpeed": [
+                    2000
+                ],
+                "WallDuration": [
+                    4
+                ],
+                "WallLength": [
+                    2500,
+                    4500,
+                    6500
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageLockoutTime": [
+                            1
+                        ]
+                    },
+                    "description": "Taliyah na 4 sek. vytvoří mohutnou kamennou zeď. Pokud schopnost okamžitě sešle znovu, bude se po ní při jejím vyvolání přesouvat. Příkazem k pohybu nebo znehybněním se jízda ukončí.\nTuto schopnost nelze seslat, pokud Taliyah během posledních 1 sek. utrpěla poškození od šampionů nebo budov.",
+                    "markup": "Taliyah na <number of=\"WallDuration\">4</number> sek. vytvoří mohutnou kamennou zeď. Pokud schopnost okamžitě <recast>sešle znovu</recast>, bude se po ní při jejím vyvolání přesouvat. Příkazem k pohybu nebo znehybněním se jízda ukončí.<br><br>Tuto schopnost nelze seslat, pokud Taliyah během posledních <number of=\"DamageLockoutTime\">1</number> sek. utrpěla poškození od šampionů nebo budov."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "TaliyahRBlowUpSoundMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRNoClick",
+                    "speed": 2000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRPreMis",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2500,
+                4500,
+                6500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Omezující efekty",
+        "Plošné poškození"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01289
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01136
+        }
+    ],
+    "attack": {
+        "castTime": 0.2453774,
+        "missileSpeed": 2100
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaliyahBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2100,
+            "missileSpeed": 2100
+        },
+        {
+            "kind": "critical",
+            "spell": "TaliyahCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,638 @@
+{
+    "id": 60089,
+    "alias": "Jade_Leona",
+    "name": "Leona",
+    "title": "The Radiant Dawn",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60089.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.1,
+        "armorPerLevel": 3.1,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 517,
+        "healthPerLevel": 87,
+        "healthRegen": 1.9699999,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeonaSunlightPassive",
+            "name": "Sunlight",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasunlight.png",
+            "ranks": 1,
+            "summary": "Spell penghasil damage menerapkan efek Sunlight pada musuh. Saat Champion sekutu menghasilkan damage pada target yang ditandai, debuff Sunlight akan dikonsumsi untuk menghasilkan tambahan damage.",
+            "description": "Spell mengenai musuh dengan Sunlight selama 3.5 detik. Saat Champion sekutu menghasilkan damage ke musuh, mereka akan menghasilkan 20–140 (Level 1–18) magic damage tambahan dengan mengonsumsi Sunlight.",
+            "markup": "Spell mengenai musuh dengan <spellName>Sunlight</spellName> selama <number of=\"MarkDuration\">3.5</number> detik. Saat Champion sekutu menghasilkan damage ke musuh, mereka akan menghasilkan <magicDamage><number of=\"TotalDamage\">20–140 (Level 1–18)</number> magic damage</magicDamage> tambahan dengan mengonsumsi <spellName>Sunlight</spellName>.",
+            "values": {
+                "MarkDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20–140 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                35,
+                                35,
+                                50,
+                                50,
+                                65,
+                                65,
+                                80,
+                                80,
+                                95,
+                                95,
+                                110,
+                                110,
+                                125,
+                                125,
+                                140,
+                                140
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeonaShieldOfDaybreak",
+            "name": "Shield of Daybreak",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonashieldofdaybreak.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                100
+            ],
+            "summary": "Leona menggunakan shield untuk melakukan basic attack berikutnya, menghasilkan magic damage bonus dan stun ke target.",
+            "description": "Basic attack berikutnya memberikan tambahan 40/70/100/130/160 (+30% AP) magic damage dan menerapkan stun pada musuh selama 1 detik.",
+            "markup": "Basic attack berikutnya memberikan tambahan <magicDamage><number of=\"TotalDamageTooltip\">40/70/100/130/160 (+30% AP)</number> magic damage</magicDamage> dan menerapkan <status>stun</status> pada musuh selama <number of=\"StunDuration\">1</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "40/70/100/130/160 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeonaSolarBarrier",
+            "name": "Eclipse",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarbarrier.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Leona mengangkat shield untuk memperoleh Armor dan Magic Resistance. Saat durasi yang pertama berakhir, jika ada musuh di sekitar, dia akan menghasilkan magic damage ke mereka dan memperpanjang durasi efek ini.",
+            "description": "Leona mendapatkan 30/40/50/60/70 Armor dan Magic Resist selama 3 detik. Saat efek berakhir, musuh di sekitar yang kena menerima 60/110/160/210/260 (+40% AP) magic damage dan Leona mempertahankan Armor dan Magic Resist bonus selama 3 detik lagi.",
+            "markup": "Leona mendapatkan <scaleArmor><number of=\"BonusARMR\">30/40/50/60/70</number> Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR> selama <number of=\"BuffDuration\">3</number> detik. Saat efek berakhir, musuh di sekitar yang kena menerima <magicDamage><number of=\"TotalDamageTooltip\">60/110/160/210/260 (+40% AP)</number> magic damage</magicDamage> dan Leona mempertahankan <scaleArmor>Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR> bonus selama <number of=\"BuffDuration\">3</number> detik lagi.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Armor dan Magic Resist",
+                    "text": "30/40/50/60/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BonusARMR": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/110/160/210/260 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeonaZenithBlade",
+            "name": "Zenith Blade",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonazenithblade.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                875
+            ],
+            "summary": "Leona memproyeksikan energi matahari dari pedangnya, menghasilkan magic damage ke semua musuh di satu garis. Saat sinar menghilang, champion musuh terakhir yang kena akan menjadi immobilize sesaat, lalu Leona akan dash ke arahnya.",
+            "description": "Menyerang semua musuh di satu garis akan menghasilkan 60/100/140/180/220 (+40% AP) magic damage. Champion musuh terakhir yang diserang akan terkena Root sesaat, dan Leona akan melakukan dash ke arahnya.",
+            "markup": "Menyerang semua musuh di satu garis akan menghasilkan <magicDamage><number of=\"TotalDamageTooltip\">60/100/140/180/220 (+40% AP)</number> magic damage</magicDamage>. Champion musuh terakhir yang diserang akan terkena <status>Root</status> sesaat, dan Leona akan melakukan dash ke arahnya.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/100/140/180/220 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeonaZenithBladeMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeonaSolarFlare",
+            "name": "Solar Flare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leonasolarflare.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Leona memanggil sinar energi matahari yang menghasilkan damage ke musuh dalam 1 area. Musuh yang berada di tengah area akan terkena stun, sementara musuh di luar area akan terkena slow.",
+            "description": "Menurunkan sinar energi matahari yang menyilaukan, menghasilkan 150/250/350 (+80% AP) magic damage dan menerapkan Slow pada musuh sebesar 80% selama 1.5 detik. Musuh di bagian tengah sinar akan terkena Stun.",
+            "markup": "Menurunkan sinar energi matahari yang menyilaukan, menghasilkan <magicDamage><number of=\"ExplosionCalculatedDamage\">150/250/350 (+80% AP)</number> magic damage</magicDamage> dan menerapkan <status>Slow</status> pada musuh sebesar <number of=\"SlowPercent\" unit=\"%\">80%</number> selama <number of=\"CCDuration\">1.5</number> detik. Musuh di bagian tengah sinar akan terkena <status>Stun</status>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "100/150/200"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    100
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "ExplosionAPRatio": [
+                    0.8
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "OnHitAPRatio": [
+                    0.15
+                ],
+                "OnHitBaseDamage": [
+                    30,
+                    40,
+                    50
+                ],
+                "OnHitDuration": [
+                    5
+                ],
+                "OnHitStacks": [
+                    3,
+                    4,
+                    5
+                ],
+                "SlowPercent": [
+                    80
+                ]
+            },
+            "formulas": {
+                "ExplosionCalculatedDamage": {
+                    "text": "150/250/350 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{f4c90e5c}": {
+                    "text": "30/40/50 (+15% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Initiator",
+        "Crowd Control"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeonaCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeonaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

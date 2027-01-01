@@ -1,0 +1,1021 @@
+{
+    "id": 28,
+    "alias": "Evelynn",
+    "name": "Evelynn",
+    "title": "A gyötrelem ölelése",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/28.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 642,
+        "healthPerLevel": 98,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 42,
+        "manaRegen": 1.622,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EvelynnPassive",
+            "name": "Démoni árnyék",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_passive.png",
+            "ranks": 1,
+            "summary": "Harcon kívül Evelynnt egy Démoni árnyék veszi körül. A Démoni árnyék gyógyítja a kevés életerővel rendelkező Evelynnt, a 6. szint után pedig álcát is biztosít számára.",
+            "description": "Ha Evelynn 4 másodpercig nem támad vagy használja a képességeit, egy Démoni árnyék veszi körül. Amíg kevesebb mint 250–590 (Szint 1–18) (+250% varázserő) életereje van, a Démoni árnyék másodpercenként 15–150 (Szint 1–18) életerőt tölt vissza. A 6. szinttől kezdve álcázást is biztosít.\nA hősöktől vagy tornyoktól elszenvedett sebzés 1.5 másodpercre szünetelteti a Démoni árnyék hatást.",
+            "details": "Az álcázott egységek csak akkor válnak láthatóvá, ha egy ellenséges hős az észlelési hatókörükön belül tartózkodik.",
+            "markup": "Ha Evelynn <number of=\"DemonShadeTimer\">4</number> másodpercig nem támad vagy használja a képességeit, egy <keywordMajor>Démoni árnyék</keywordMajor> veszi körül. Amíg kevesebb mint <healing><number of=\"HealingThresholdTOOLTIP\">250–590 (Szint 1–18) (+250% varázserő)</number> életereje</healing> van, a <keywordMajor>Démoni árnyék</keywordMajor> másodpercenként <healing><number of=\"HealPerSecondTOOLTIP\">15–150 (Szint 1–18)</number> életerőt</healing> tölt vissza. A 6. szinttől kezdve <keywordStealth>álcázást</keywordStealth> is biztosít.<br><br>A hősöktől vagy tornyoktól elszenvedett sebzés <number of=\"StealthDropTimer\">1.5</number> másodpercre szünetelteti a <keywordMajor>Démoni árnyék</keywordMajor> hatást.",
+            "values": {
+                "DemonShadeTimer": [
+                    4
+                ],
+                "StealthDropTimer": [
+                    1.5
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HealPerSecondTOOLTIP": {
+                    "text": "15–150 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                22.9412,
+                                30.8824,
+                                38.8235,
+                                46.7647,
+                                54.7059,
+                                62.6471,
+                                70.5882,
+                                78.5294,
+                                86.4706,
+                                94.4118,
+                                102.353,
+                                110.294,
+                                118.235,
+                                126.176,
+                                134.118,
+                                142.059,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "HealingThresholdTOOLTIP": {
+                    "text": "250–590 (Szint 1–18) (+250% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                270,
+                                290,
+                                310,
+                                330,
+                                350,
+                                370,
+                                390,
+                                410,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                550,
+                                570,
+                                590
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% varázserő",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EvelynnQ",
+            "name": "Gyűlölettüske",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Evelynn lecsap ostorszerű csápjával, és megsebzi az első eltalált célpontot. Ezután Evelynn párszor tüskéket lőhet ki egy vonal mentén a közeli ellenfelekre.",
+            "description": "Evelynn lecsap ostorszerű csápjával, 25/30/35/40/45 (+25% varázserő) varázssebzést okozva az első eltalált ellenfelének. Evelynn a célpont elleni következő 3 támadása vagy képessége további 15/25/35/45/55 (+25% varázserő) varázssebzést okoz. Evelynn legfeljebb 3 alkalommal újraaktiválhatja a képességet.\nÚjraaktiválás: Evelynn tüskéket lő ki a legközelebbi célpontra, amelyek áthatolnak rajta, és 25/30/35/40/45 (+25% varázserő) varázssebzést okoznak minden eltalált ellenfélnek.",
+            "details": "A tüske azokat a célpontokat részesíti előnyben, akiket Evelynn éppen támad.",
+            "markup": "Evelynn lecsap ostorszerű csápjával, <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% varázserő)</number> varázssebzést</magicDamage> okozva az első eltalált ellenfelének. Evelynn a célpont elleni következő 3 támadása vagy képessége további <magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% varázserő)</number> varázssebzést</magicDamage> okoz. Evelynn legfeljebb <number of=\"QStackCount\">3</number> alkalommal <recast>újraaktiválhatja</recast> a képességet.<br><br><recast>Újraaktiválás:</recast> Evelynn tüskéket lő ki a legközelebbi célpontra, amelyek áthatolnak rajta, és <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% varázserő)</number> varázssebzést</magicDamage> okoznak minden eltalált ellenfélnek.",
+            "levelUp": [
+                {
+                    "name": "Ostorcsapás és tüske sebzése",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Bónusz sebzés",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BonusDamageAPRatio": [
+                    0.25
+                ],
+                "BonusDamageBase": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "CooldownRefund": [
+                    0.5
+                ],
+                "FakeCD": [
+                    4
+                ],
+                "HateSpikeAPRatio": [
+                    0.25
+                ],
+                "HateSpikeBaseDamage": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MissileBaseDamage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MonsterPercentRefund": [
+                    0
+                ],
+                "QStackCount": [
+                    3
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "25/30/35/40/45 (+25% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% varázserő",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "15/25/35/45/55 (+25% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% varázserő",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamageAPRatio": [
+                            0.4
+                        ],
+                        "BonusDamageBase": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "HateSpikeAPRatio": [
+                            0.35
+                        ],
+                        "HateSpikeBaseDamage": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "35/45/55/65/75 (+35% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% varázserő",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalBonusDamage": {
+                            "text": "20/30/40/50/60 (+40% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% varázserő",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Evelynn lecsap ostorszerű csápjával, 35/45/55/65/75 (+35% varázserő) varázssebzést okozva az első eltalált ellenfelének. Evelynn a célpont elleni következő 3 támadása vagy képessége további 20/30/40/50/60 (+40% varázserő) varázssebzést okoz. Evelynn legfeljebb 3 alkalommal újraaktiválhatja a képességet.\nÚjraaktiválás: Evelynn tüskéket lő ki a legközelebbi célpontra, amelyek áthatolnak rajta, és 35/45/55/65/75 (+35% varázserő) varázssebzést okoznak minden eltalált ellenfélnek.",
+                    "markup": "Evelynn lecsap ostorszerű csápjával, <magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% varázserő)</number> varázssebzést</magicDamage> okozva az első eltalált ellenfelének. Evelynn a célpont elleni következő 3 támadása vagy képessége további <magicDamage><number of=\"TotalBonusDamage\">20/30/40/50/60 (+40% varázserő)</number> varázssebzést</magicDamage> okoz. Evelynn legfeljebb <number of=\"QStackCount\">3</number> alkalommal <recast>újraaktiválhatja</recast> a képességet.<br><br><recast>Újraaktiválás:</recast> Evelynn tüskéket lő ki a legközelebbi célpontra, amelyek áthatolnak rajta, és <magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% varázserő)</number> varázssebzést</magicDamage> okoznak minden eltalált ellenfélnek."
+                },
+                "URF": {
+                    "values": {
+                        "QStackCount": [
+                            10
+                        ]
+                    },
+                    "description": "Evelynn lecsap ostorszerű csápjával, 25/30/35/40/45 (+25% varázserő) varázssebzést okozva az első eltalált ellenfelének. Evelynn a célpont elleni következő 3 támadása vagy képessége további 15/25/35/45/55 (+25% varázserő) varázssebzést okoz. Evelynn legfeljebb 10 alkalommal újraaktiválhatja a képességet.\nÚjraaktiválás: Evelynn tüskéket lő ki a legközelebbi célpontra, amelyek áthatolnak rajta, és 25/30/35/40/45 (+25% varázserő) varázssebzést okoznak minden eltalált ellenfélnek.",
+                    "markup": "Evelynn lecsap ostorszerű csápjával, <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% varázserő)</number> varázssebzést</magicDamage> okozva az első eltalált ellenfelének. Evelynn a célpont elleni következő 3 támadása vagy képessége további <magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% varázserő)</number> varázssebzést</magicDamage> okoz. Evelynn legfeljebb <number of=\"QStackCount\">10</number> alkalommal <recast>újraaktiválhatja</recast> a képességet.<br><br><recast>Újraaktiválás:</recast> Evelynn tüskéket lő ki a legközelebbi célpontra, amelyek áthatolnak rajta, és <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% varázserő)</number> varázssebzést</magicDamage> okoznak minden eltalált ellenfélnek."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "EvelynnQDebuffCircleMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "EvelynnQLineMissile",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 3000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EvelynnW",
+            "name": "Vonzalom",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "summary": "Evelynn megátkozza a célpontját. Némi késleltetést követően a célpont elleni következő támadása vagy varázslata elcsábítja a célpontot, és lecsökkenti annak varázsellenállását.",
+            "description": "Evelynn 5 másodpercre megjelöl egy hőst vagy szörnyet. Ha Evelynn eltalálja a célpontot egy támadással vagy képességgel, felhasználja a jelet, visszanyeri annak költségét, és 0.75 másodpercre 45%-kal lelassítja ellenfelét.\nHa a jel legalább 2,5 másodpercig aktív marad, a megszüntetéséhez bónusz hatások társulnak:\n• Hősök ellen: 1.25/1.5/1.75/2/2.25 másodpercre elcsábítja őket, valamint 4 másodpercre 35/37.5/40/42.5/45%-kal csökkenti a varázsellenállást.\n• Szörnyek ellen: 3/3.25/3.5/3.75/4 másodpercre elcsábítja őket, és 250/300/350/400/450 (+60% varázserő) varázssebzést okoz.",
+            "details": "A képesség használata nem távolítja el a Démoni árnyékot Evelynnről.",
+            "markup": "Evelynn 5 másodpercre megjelöl egy hőst vagy szörnyet. Ha Evelynn eltalálja a célpontot egy támadással vagy képességgel, felhasználja a jelet, visszanyeri annak költségét, és <number of=\"SlowDuration\">0.75</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number>-kal <status>lelassítja</status> ellenfelét.<br><br>Ha a jel legalább 2,5 másodpercig aktív marad, a megszüntetéséhez bónusz hatások társulnak:<li>Hősök ellen: <number of=\"CharmDuration\">1.25/1.5/1.75/2/2.25</number> másodpercre <status>elcsábítja</status> őket, valamint <number of=\"ShredDuration\">4</number> másodpercre <scaleMR><number of=\"MRShred\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number>-kal csökkenti a varázsellenállást</scaleMR>.<li>Szörnyek ellen: <number of=\"MonsterCharm\">3/3.25/3.5/3.75/4</number> másodpercre <status>elcsábítja</status> őket, és <magicDamage><number of=\"MonsterDamageTotalTOOLTIP\">250/300/350/400/450 (+60% varázserő)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Csábítás időtartama",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Szörnycsábítás időtartama",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "Varázsellenállás-csökkentő hatás",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "Szörnyek elleni sebzés",
+                    "text": "250/300/350/400/450"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Hatótáv",
+                    "text": "1200/1300/1400/1500/1600"
+                }
+            ],
+            "values": {
+                "ActualCD": [
+                    15,
+                    14,
+                    13,
+                    12,
+                    11
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CharmDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "MRShred": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MonsterCharm": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ],
+                "MonsterDamage": [
+                    250,
+                    300,
+                    350,
+                    400,
+                    450
+                ],
+                "MonsterExtraCharm": [
+                    2
+                ],
+                "NonCharmSlowDuration": [
+                    1.5
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowAmount": [
+                    0.45
+                ],
+                "SlowDuration": [
+                    0.75
+                ],
+                "SlowDuringCharm": [
+                    -0.45
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MonsterDamageTotalTOOLTIP": {
+                    "text": "250/300/350/400/450 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                300,
+                                350,
+                                400,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "EvelynnWMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EvelynnE",
+            "name": "Ostorcsapás",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                210
+            ],
+            "summary": "Evelynn lecsap a célpontra ostorszerű csápjával, megsebesítve azt. Ezután rövid időre megnő a mozgási sebessége.",
+            "description": "Evelynn lecsap egy ellenfélre, 60/90/120/150/180 + a maximális életerejének 3% (+1.5% / 100 varázserő)-ával megegyező varázssebzést okozva neki. Evelynn-nek 2 másodpercre 30/35/40/45/50%-kal megnő a mozgási sebessége.\nA Démoni árnyék aktiválásakor a képesség töltési ideje újratöltődik, és felerősödik a hatása. Amikor a képesség felerősödik, Evelynn a kijelölt célpontnak ront, és 80/120/160/200/240 + a maximális életerejének 4% (+2.5% / 100 varázserő)-ával megegyező varázssebzést okoz a célpontjának és mindenkinek, akin áthalad.",
+            "details": "A képesség a célponton alkalmazza a találati hatásokat.",
+            "markup": "Evelynn lecsap egy ellenfélre, <magicDamage><number of=\"BaseDamage\">60/90/120/150/180</number> + a maximális életerejének <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">3% (+1.5% / 100 varázserő)</number>-ával megegyező varázssebzést okozva neki</magicDamage>. Evelynn-nek <number of=\"SpeedDuration\">2</number> másodpercre <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>-kal megnő a mozgási sebessége</speed>.<br><br>A <keywordMajor>Démoni árnyék</keywordMajor> aktiválásakor a képesség töltési ideje újratöltődik, és felerősödik a hatása. Amikor a képesség felerősödik, Evelynn a kijelölt célpontnak ront, és <magicDamage><number of=\"EmpoweredDamage\">80/120/160/200/240</number> + a maximális életerejének <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">4% (+2.5% / 100 varázserő)</number>-ával megegyező varázssebzést</magicDamage> okoz a célpontjának és mindenkinek, akin áthalad.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Felerősített sebzés",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BasePercentHealth": [
+                    3
+                ],
+                "EmpoweredDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "EmpoweredPercentHealth": [
+                    4
+                ],
+                "MSDuration": [
+                    2
+                ],
+                "MonsterCap": [
+                    450
+                ],
+                "MonsterDamageCamp": [
+                    450
+                ],
+                "MoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedDuration": [
+                    2
+                ],
+                "TOOLTIP_ONLY": [
+                    0
+                ]
+            },
+            "formulas": {
+                "PercentHealthBaseTOOLTIP": {
+                    "text": "3% (+1.5% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 varázserő",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthEmpoweredTOOLTIP": {
+                    "text": "4% (+2.5% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% / 100 varázserő",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentHealth": [
+                            4
+                        ],
+                        "EmpoweredPercentHealth": [
+                            6
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHealthBaseTOOLTIP": {
+                            "text": "4% (+1.5% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 varázserő",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthEmpoweredTOOLTIP": {
+                            "text": "6% (+2.5% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2.5% / 100 varázserő",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Evelynn lecsap egy ellenfélre, 60/90/120/150/180 + a maximális életerejének 4% (+1.5% / 100 varázserő)-ával megegyező varázssebzést okozva neki. Evelynn-nek 2 másodpercre 30/35/40/45/50%-kal megnő a mozgási sebessége.\nA Démoni árnyék aktiválásakor a képesség töltési ideje újratöltődik, és felerősödik a hatása. Amikor a képesség felerősödik, Evelynn a kijelölt célpontnak ront, és 80/120/160/200/240 + a maximális életerejének 6% (+2.5% / 100 varázserő)-ával megegyező varázssebzést okoz a célpontjának és mindenkinek, akin áthalad.",
+                    "markup": "Evelynn lecsap egy ellenfélre, <magicDamage><number of=\"BaseDamage\">60/90/120/150/180</number> + a maximális életerejének <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">4% (+1.5% / 100 varázserő)</number>-ával megegyező varázssebzést okozva neki</magicDamage>. Evelynn-nek <number of=\"SpeedDuration\">2</number> másodpercre <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>-kal megnő a mozgási sebessége</speed>.<br><br>A <keywordMajor>Démoni árnyék</keywordMajor> aktiválásakor a képesség töltési ideje újratöltődik, és felerősödik a hatása. Amikor a képesség felerősödik, Evelynn a kijelölt célpontnak ront, és <magicDamage><number of=\"EmpoweredDamage\">80/120/160/200/240</number> + a maximális életerejének <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">6% (+2.5% / 100 varázserő)</number>-ával megegyező varázssebzést</magicDamage> okoz a célpontjának és mindenkinek, akin áthalad."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                210
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EvelynnR",
+            "name": "Végzetes ölelés",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Evelynn rövid időre megcélozhatatlanná válik, és pusztító erővel támad az előtte lévő területre, majd messzire hátrateleportál.",
+            "description": "Evelynn szabadon engedi démoni hatalmát, jelentős sebzést okoz, megcélozhatatlanná válik, és hátrateleportál. 125/250/375 (+75% varázserő) varázssebzést okoz, illetve még nagyobb, 300/600/900 (+180% varázserő) sebzést, ha az ellenfél életereje 30% alatt van. Elsütéskor a Démoni árnyék 1,25 másodperces töltési időt kap.",
+            "details": "A megcélozhatatlan egységekre nem hatnak az ellenséges támadások és képességek, hacsak nem a hatás aktiválása előtt találták el a célpontot.",
+            "markup": "Evelynn szabadon engedi démoni hatalmát, jelentős sebzést okoz, megcélozhatatlanná válik, és hátrateleportál. <magicDamage><number of=\"Damage\">125/250/375 (+75% varázserő)</number> varázssebzést</magicDamage> okoz, illetve még nagyobb, <magicDamage><number of=\"CritDamage\">300/600/900 (+180% varázserő)</number></magicDamage> sebzést, ha az ellenfél <healing>életereje 30%</healing> alatt van. Elsütéskor a Démoni árnyék 1,25 másodperces töltési időt kap.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "Felerősített sebzés",
+                    "text": "300/600/900"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "CritBonus": [
+                    1.4
+                ],
+                "CritMultiplier": [
+                    2.4
+                ],
+                "CritTreshold": [
+                    0.3
+                ],
+                "PassiveReset": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "300/600/900 (+180% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                600,
+                                900
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "180% varázserő",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "125/250/375 (+75% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% varázserő",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "EvelynnRTrail",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Láthatatlanság",
+        "Hirtelen sebzés"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01516
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

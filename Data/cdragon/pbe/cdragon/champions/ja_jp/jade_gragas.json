@@ -1,0 +1,659 @@
+{
+    "id": 60079,
+    "alias": "Jade_Gragas",
+    "name": "グラガス",
+    "title": "騒乱の飲んだくれ",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60079.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 23.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 59.155,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.05,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 523,
+        "healthPerLevel": 89,
+        "healthRegen": 1.62,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 30,
+        "mana": 268,
+        "manaPerLevel": 47,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 185,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GragasPassive",
+            "name": "ハッピーアワー",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragaspassiveheal.png",
+            "ranks": 1,
+            "summary": "スキルを使用すると美酒に酔いしれ、体力を少し回復する。",
+            "description": "スキルを使用するたびに、4秒かけて体力を2% 最大体力回復する。",
+            "markup": "スキルを使用するたびに、<number of=\"HealDuration\">4</number>秒かけて<healing>体力を<number of=\"HealAmount\">2% 最大体力</number></healing>回復する。",
+            "values": {
+                "HealDuration": [
+                    4
+                ],
+                "HealRatio": [
+                    0.02
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "2% 最大体力",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "2% 最大体力",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{f5ba9851}": {
+                    "text": "0.5% 最大体力",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% 最大体力",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GragasQ",
+            "name": "タル転がし",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragasbarrelroll.png",
+            "ranks": 5,
+            "cooldown": [
+                12.5,
+                11.5,
+                10.5,
+                9.5,
+                8.5
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 マナ",
+            "range": [
+                1100
+            ],
+            "summary": "タルを転がす。タルは少し経つと爆発し、ダメージを与えて攻撃速度を低下させる。再発動するとタルが早めに爆発する。",
+            "description": "タルを転がす。タルは5秒経つと爆発し、75/125/175/225/275 (+90% 魔力)の魔法ダメージを与えて、4秒間スロウ効果を付与して攻撃速度を20/25/30/35/40%低下させる。\n再発動: タルが早めに爆発する。",
+            "markup": "タルを転がす。タルは<number of=\"BarrelDuration\">5</number>秒経つと爆発し、<magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+90% 魔力)</number>の魔法ダメージ</magicDamage>を与えて、<number of=\"DebuffDuration\">4</number>秒間<status>スロウ効果</status>を付与して攻撃速度を<number of=\"ASDebuff\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number>低下させる。<br><br><recast>再発動</recast>: タルが早めに爆発する。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "攻撃速度低下率",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "12.5/11.5/10.5/9.5/8.5"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "ASDebuff": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ],
+                "BarrelDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+90% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GragasQ_Missile",
+                    "speed": 1000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GragasW",
+            "name": "飲みすぎ注意",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragasdrunkenrage.png",
+            "ranks": 5,
+            "cooldown": [
+                30
+            ],
+            "range": [
+                20
+            ],
+            "summary": "酒を飲み干し、マナを回復する。その後、数秒間攻撃力が増加し、受けるダメージが減少する。",
+            "description": "酒を飲み干し、マナを30/45/60/75/90回復する。その後20秒間、攻撃力が30/40/50/60/70増加し、受けるダメージが10/12/14/16/18%減少する。",
+            "markup": "酒を飲み干し、<scaleMana>マナを<number of=\"ManaRestored\">30/45/60/75/90</number></scaleMana>回復する。その後<number of=\"Duration\">20</number>秒間、<physicalDamage>攻撃力が<number of=\"DamageIncrease\">30/40/50/60/70</number>増加</physicalDamage>し、受けるダメージが<number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/12/14/16/18%</number>減少する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ軽減",
+                    "text": "10/12/14/16/18%"
+                },
+                {
+                    "name": "追加ダメージ",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "マナ回復",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "DamageIncrease": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DamageReduction": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "Duration": [
+                    20
+                ],
+                "ManaRestored": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ]
+            },
+            "formulas": {
+                "{dda2232f}": {
+                    "text": "15/22.5/30/37.5/45",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GragasE",
+            "name": "ボディスラム",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragasbodyslam.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 マナ",
+            "range": [
+                600
+            ],
+            "summary": "前方へ突進し、最初に出会った敵に衝突する。衝突時に周囲の敵にダメージを与え、スロウ効果を付与する。",
+            "description": "前方へ突進し、最初に出会った敵に衝突する。衝突時、周囲の敵に80/120/160/200/240 (+66% 攻撃力) (+50% 魔力)の魔法ダメージを分散して与え、2.5秒間、35%のスロウ効果を付与する。",
+            "details": "敵は最低50/75/100/125/150 (+50% 魔力)のダメージを受ける。",
+            "markup": "前方へ突進し、最初に出会った敵に衝突する。衝突時、周囲の敵に<magicDamage><number of=\"{aaffb967}\">80/120/160/200/240 (+66% 攻撃力) (+50% 魔力)</number>の魔法ダメージ</magicDamage>を分散して与え、<number of=\"SlowDuration\">2.5</number>秒間、<number of=\"Slow\" times=\"-100\" unit=\"%\">35%</number>の<status>スロウ効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "最小ダメージ",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.66
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MinimumDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "MinimumDistance": [
+                    200
+                ],
+                "Slow": [
+                    -0.35
+                ],
+                "SlowDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "{aaffb967}": {
+                    "text": "80/120/160/200/240 (+66% 攻撃力) (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "66% 攻撃力",
+                            "values": [
+                                0.66
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{c529f643}": {
+                    "text": "50/75/100/125/150 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GragasR",
+            "name": "ワシの奢りじゃ！",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gragasexplosivecask.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "タルを放り投げ、敵にダメージを与えて着弾地点からノックバックさせる。",
+            "description": "タルを放り投げて200/325/450 (+100% 魔力)の魔法ダメージを与え、着弾地点から敵をノックバックさせる。",
+            "markup": "タルを放り投げて<magicDamage><number of=\"TotalDamage\">200/325/450 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与え、着弾地点から敵を<status>ノックバック</status>させる。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GragasR_Boom",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "Jade_GragasR_Debuff",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "バースト",
+        "行動妨害"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GragasBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GragasCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GragasBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

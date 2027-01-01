@@ -1,0 +1,989 @@
+{
+    "id": 38,
+    "alias": "Kassadin",
+    "name": "Kassadin",
+    "title": "călătorul din Vid",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/38.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 150,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 113,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 87,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VoidStone",
+            "name": "Piatra Vidului",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_passive.png",
+            "ranks": 1,
+            "summary": "Kassadin suferă daune magice reduse și ignoră coliziunea dintre unități.",
+            "description": "Kassadin suferă daune magice reduse cu 10% și primește efectul ''Fantomă''.",
+            "details": "Unitățile cu efectul ''Fantomă'' pot trece prin alte unități.",
+            "markup": "Kassadin suferă daune magice reduse cu <number of=\"DamageReductionPercent\" times=\"100\" unit=\"%\">10%</number> și primește efectul ''Fantomă''.",
+            "values": {
+                "DamageReductionPercent": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NullLance",
+            "name": "Sfera Vidului",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mană",
+            "range": [
+                650
+            ],
+            "summary": "Kassadin lansează spre țintă o sferă de energie a Vidului, provocându-i daune și întrerupându-i pregătirea vrăjilor. Energia în exces se adună în jurul lui, oferindu-i temporar un scut care absoarbe daune magice.",
+            "description": "Kassadin lansează o sferă de energie a Vidului, provocând 65/95/125/155/185 (+80% AP) daune magice și întrerupând pregătirea vrăjilor. El primește și un scut anti-magie în valoare de 80/110/140/170/200 (+30% AP) timp de 1,5 secunde.",
+            "markup": "Kassadin lansează o sferă de energie a Vidului, provocând <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+80% AP)</number> daune magice</magicDamage> și întrerupând pregătirea vrăjilor. El primește și un <shield>scut anti-magie în valoare de <number of=\"TotalShield\">80/110/140/170/200 (+30% AP)</number></shield> timp de 1,5 secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Valoarea scutului",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "ShieldAmount": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/110/140/170/200 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/130/160/190/220 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin lansează o sferă de energie a Vidului, provocând 100/130/160/190/220 (+80% AP) daune magice și întrerupând pregătirea vrăjilor. El primește și un scut anti-magie în valoare de 80/110/140/170/200 (+30% AP) timp de 1,5 secunde.",
+                    "markup": "Kassadin lansează o sferă de energie a Vidului, provocând <magicDamage><number of=\"TotalDamage\">100/130/160/190/220 (+80% AP)</number> daune magice</magicDamage> și întrerupând pregătirea vrăjilor. El primește și un <shield>scut anti-magie în valoare de <number of=\"TotalShield\">80/110/140/170/200 (+30% AP)</number></shield> timp de 1,5 secunde."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NullLance",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NetherBlade",
+            "name": "Spada infernului",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                1
+            ],
+            "costText": "1 Mană",
+            "range": [
+                1
+            ],
+            "summary": "Pasivă: atacurile de bază ale lui Kassadin provoacă daune magice bonus. Activă: următorul atac de bază al lui Kassadin provoacă daune magice bonus și reface mană.",
+            "description": "Pasivă: atacurile lui Kassadin provoacă 25 (+10% AP) daune magice suplimentare.\nActivă: Kassadin își încarcă spada, iar următorul său atac va provoca 50/75/100/125/150 (+80% AP) daune magice și îi va reface 4/4.5/5/5.5/6% din mana lipsă, valoare ce crește la 20/22.5/25/27.5/30% împotriva campionilor.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> atacurile lui Kassadin provoacă <magicDamage><number of=\"OnHitDamage\">25 (+10% AP)</number> daune magice</magicDamage> suplimentare.<br><br><spellActive>Activă:</spellActive> Kassadin își încarcă spada, iar următorul său atac va provoca <magicDamage><number of=\"ActiveDamage\">50/75/100/125/150 (+80% AP)</number> daune magice</magicDamage> și îi va reface <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> din mana lipsă</scaleMana>, valoare ce crește la <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> împotriva campionilor.",
+            "levelUp": [
+                {
+                    "name": "Daune activă",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Refacere mană de bază",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "Refacere mană campion",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampionMissingManaRatio": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ],
+                "MissingManaRatio": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "PassiveBaseDamage": [
+                    25
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "25 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            75,
+                            100,
+                            125,
+                            150,
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "75/100/125/150/175 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: atacurile lui Kassadin provoacă 25 (+10% AP) daune magice suplimentare.\nActivă: Kassadin își încarcă spada, iar următorul său atac va provoca 75/100/125/150/175 (+80% AP) daune magice și îi va reface 4/4.5/5/5.5/6% din mana lipsă, valoare ce crește la 20/22.5/25/27.5/30% împotriva campionilor.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> atacurile lui Kassadin provoacă <magicDamage><number of=\"OnHitDamage\">25 (+10% AP)</number> daune magice</magicDamage> suplimentare.<br><br><spellActive>Activă:</spellActive> Kassadin își încarcă spada, iar următorul său atac va provoca <magicDamage><number of=\"ActiveDamage\">75/100/125/150/175 (+80% AP)</number> daune magice</magicDamage> și îi va reface <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> din mana lipsă</scaleMana>, valoare ce crește la <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> împotriva campionilor."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "ForcePulse",
+            "name": "Impuls de forță",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mană",
+            "summary": "Kassadin se hrănește cu energie din vrăjile folosite în apropierea lui. După încărcare, Kassadin poate folosi ''Impulsul de forță'' pentru a provoca daune și a încetini inamicii dintr-o zonă în formă de con din fața lui.",
+            "description": "Pasivă: timpul de reactivare al ''Impuls de forță'' este redus cu 0.75 sec. de fiecare dată când se folosește o abilitate în apropierea lui Kassadin.\nActivă: Kassadin dezlănțuie un impuls din Vid, provocând 70/100/130/160/190 (+70% AP) daune magice și încetinind inamicii cu 50/55/60/65/70% timp de 1 secundă.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> timpul de reactivare al <spellName>''Impuls de forță''</spellName> este redus cu <number of=\"ReductionPerSpellCast\">0.75</number> sec. de fiecare dată când se folosește o abilitate în apropierea lui Kassadin.<br><br><spellActive>Activă:</spellActive> Kassadin dezlănțuie un impuls din Vid, provocând <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+70% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii cu <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> timp de <number of=\"SlowDuration\">1</number> secundă.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "ReductionPerSpellCast": [
+                    0.75
+                ],
+                "SlowAmount": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: timpul de reactivare al ''Impuls de forță'' este redus cu 0.75 sec. de fiecare dată când se folosește o abilitate în apropierea lui Kassadin.\nActivă: Kassadin dezlănțuie un impuls din Vid, provocând 80/115/150/185/220 (+75% AP) daune magice și încetinind inamicii cu 50/55/60/65/70% timp de 1 secundă.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> timpul de reactivare al <spellName>''Impuls de forță''</spellName> este redus cu <number of=\"ReductionPerSpellCast\">0.75</number> sec. de fiecare dată când se folosește o abilitate în apropierea lui Kassadin.<br><br><spellActive>Activă:</spellActive> Kassadin dezlănțuie un impuls din Vid, provocând <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii cu <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> timp de <number of=\"SlowDuration\">1</number> secundă."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "ReductionPerSpellCast": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/100/130/160/190 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: timpul de reactivare al ''Impuls de forță'' este redus cu 1.5 sec. de fiecare dată când se folosește o abilitate în apropierea lui Kassadin.\nActivă: Kassadin dezlănțuie un impuls din Vid, provocând 70/100/130/160/190 (+65% AP) daune magice și încetinind inamicii cu 50/55/60/65/70% timp de 1 secundă.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> timpul de reactivare al <spellName>''Impuls de forță''</spellName> este redus cu <number of=\"ReductionPerSpellCast\">1.5</number> sec. de fiecare dată când se folosește o abilitate în apropierea lui Kassadin.<br><br><spellActive>Activă:</spellActive> Kassadin dezlănțuie un impuls din Vid, provocând <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii cu <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> timp de <number of=\"SlowDuration\">1</number> secundă."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: timpul de reactivare al ''Impuls de forță'' este redus cu 0.75 sec. de fiecare dată când se folosește o abilitate în apropierea lui Kassadin.\nActivă: Kassadin dezlănțuie un impuls din Vid, provocând 80/115/150/185/220 (+75% AP) daune magice și încetinind inamicii cu 50/55/60/65/70% timp de 1 secundă.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> timpul de reactivare al <spellName>''Impuls de forță''</spellName> este redus cu <number of=\"ReductionPerSpellCast\">0.75</number> sec. de fiecare dată când se folosește o abilitate în apropierea lui Kassadin.<br><br><spellActive>Activă:</spellActive> Kassadin dezlănțuie un impuls din Vid, provocând <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% AP)</number> daune magice</magicDamage> și <status>încetinind</status> inamicii cu <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> timp de <number of=\"SlowDuration\">1</number> secundă."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RiftWalk",
+            "name": "Pașii riftului",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                5,
+                3.5,
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                500
+            ],
+            "summary": "Kassadin se teleportează într-o locație apropiată, provocând daune unităților inamice din zonă. Folosirea ''Pașilor riftului'' de mai multe ori într-o perioadă scurtă de timp costă mană suplimentară, însă provoacă și daune în plus.",
+            "description": "Kassadin se deplasează instantaneu într-o locație apropiată, provocând 80/95/110 (+50% AP) (+2% mană maximă) daune magice.\nFiecare folosire ulterioară a abilității în decurs de 15 secunde dublează costul de mană și provoacă 35/45/55 (+7% AP) (+1% mană maximă) daune magice suplimentare. Creșterea costului și daunelor se poate cumula de până la 4 ori.",
+            "markup": "Kassadin se deplasează instantaneu într-o locație apropiată, provocând <magicDamage><number of=\"BaseDamage\">80/95/110 (+50% AP) (+2% mană maximă)</number> daune magice</magicDamage>.<br><br>Fiecare folosire ulterioară a abilității în decurs de <number of=\"RStackDuration\">15</number> secunde dublează costul de mană și provoacă <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% AP) (+1% mană maximă)</number> daune magice</magicDamage> suplimentare. Creșterea costului și daunelor se poate cumula de până la <number of=\"MaxStacks\">4</number> ori.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/95/110"
+                },
+                {
+                    "name": "Daune per cumul",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "5/3.5/2"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "APStackRatio": [
+                    0.07
+                ],
+                "BaseCD": [
+                    5,
+                    3.5,
+                    2
+                ],
+                "CastRange": [
+                    500
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "RBaseCost": [
+                    40
+                ],
+                "RBaseDamage": [
+                    80,
+                    95,
+                    110
+                ],
+                "RManaRatio": [
+                    2
+                ],
+                "RStackDuration": [
+                    15
+                ],
+                "RStackManaRatio": [
+                    1
+                ],
+                "RiftWalkBaseDamage": [
+                    70,
+                    90,
+                    110
+                ],
+                "StackDamage": [
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/95/110 (+50% AP) (+2% mană maximă)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% mană maximă",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamage": {
+                    "text": "35/45/55 (+7% AP) (+1% mană maximă)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% AP",
+                            "values": [
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% mană maximă",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            100,
+                            120,
+                            140
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "100/120/140 (+50% AP) (+2% mană maximă)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% mană maximă",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin se deplasează instantaneu într-o locație apropiată, provocând 100/120/140 (+50% AP) (+2% mană maximă) daune magice.\nFiecare folosire ulterioară a abilității în decurs de 15 secunde dublează costul de mană și provoacă 35/45/55 (+7% AP) (+1% mană maximă) daune magice suplimentare. Creșterea costului și daunelor se poate cumula de până la 4 ori.",
+                    "markup": "Kassadin se deplasează instantaneu într-o locație apropiată, provocând <magicDamage><number of=\"BaseDamage\">100/120/140 (+50% AP) (+2% mană maximă)</number> daune magice</magicDamage>.<br><br>Fiecare folosire ulterioară a abilității în decurs de <number of=\"RStackDuration\">15</number> secunde dublează costul de mană și provoacă <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% AP) (+1% mană maximă)</number> daune magice</magicDamage> suplimentare. Creșterea costului și daunelor se poate cumula de până la <number of=\"MaxStacks\">4</number> ori."
+                },
+                "URF": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseCD": [
+                            15,
+                            10,
+                            5
+                        ],
+                        "Cooldown": [
+                            4,
+                            3,
+                            2
+                        ],
+                        "MaxStacks": [
+                            2
+                        ],
+                        "RBaseCost": [
+                            50
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/95/110 (+20% AP) (+2% mană maximă)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% AP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% mană maximă",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin se deplasează instantaneu într-o locație apropiată, provocând 80/95/110 (+20% AP) (+2% mană maximă) daune magice.\nFiecare folosire ulterioară a abilității în decurs de 15 secunde dublează costul de mană și provoacă 35/45/55 (+7% AP) (+1% mană maximă) daune magice suplimentare. Creșterea costului și daunelor se poate cumula de până la 2 ori.",
+                    "markup": "Kassadin se deplasează instantaneu într-o locație apropiată, provocând <magicDamage><number of=\"BaseDamage\">80/95/110 (+20% AP) (+2% mană maximă)</number> daune magice</magicDamage>.<br><br>Fiecare folosire ulterioară a abilității în decurs de <number of=\"RStackDuration\">15</number> secunde dublează costul de mană și provoacă <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% AP) (+1% mană maximă)</number> daune magice</magicDamage> suplimentare. Creșterea costului și daunelor se poate cumula de până la <number of=\"MaxStacks\">2</number> ori."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01504
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

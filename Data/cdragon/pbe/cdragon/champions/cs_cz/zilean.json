@@ -1,0 +1,737 @@
+{
+    "id": 26,
+    "alias": "Zilean",
+    "name": "Zilean",
+    "title": "Strážce času",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/26.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 24,
+        "armorPerLevel": 5,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 574,
+        "healthPerLevel": 96,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 452,
+        "manaPerLevel": 50,
+        "manaRegen": 2.27,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 185,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeightenedLearning",
+            "name": "Čas v láhvi",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_passive.png",
+            "ranks": 1,
+            "range": [
+                825
+            ],
+            "summary": "Zilean si ukládá čas jako zkušenosti, které může následně udělit svým spojencům. Až nastřádá dostatek zkušeností na to, aby dokončil úroveň svého spojence, může na něj kliknout pravým tlačítkem a tím mu je předat. Zilean obdrží stejné množství zkušeností, kolik jich předal.",
+            "description": "Zilean si ukládá čas jako zkušenosti, a to rychlostí 2/3.5/5/6 (Úroveň 1/6/11/16) za 5 sekund. Zilean může tyto zkušenosti předat pravým kliknutím spojenci, pokud jich má dostatek na dokončení jeho úrovně, a pokud tak učiní, získá stejné množství zkušeností i on sám. Tento účinek má přebíjecí dobu 120 sek.",
+            "details": "Celkem uděleno: 1 za stupeň zkušeností.\nZkušenosti nelze udělovat během boje.",
+            "markup": "Zilean si ukládá čas jako zkušenosti, a to rychlostí <number of=\"XPPer5\">2/3.5/5/6 (Úroveň 1/6/11/16)</number> za 5 sekund. Zilean může tyto zkušenosti předat pravým kliknutím spojenci, pokud jich má dostatek na dokončení jeho úrovně, a pokud tak učiní, získá stejné množství zkušeností i on sám. Tento účinek má přebíjecí dobu <number of=\"PassiveCooldown\">120</number> sek.",
+            "values": {
+                "GamemodeInteger": [
+                    1
+                ],
+                "PassiveCooldown": [
+                    120
+                ]
+            },
+            "formulas": {
+                "TotalXP": {
+                    "text": "1 za stupeň",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 za stupeň",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "XPPer5": {
+                    "text": "2/3.5/5/6 (Úroveň 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                3.5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "{e359ec0d}": {
+                    "text": "0.8/1.4/2/2.4 (Úroveň 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2.4,
+                                2.4,
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveCooldown": [
+                            90
+                        ]
+                    },
+                    "description": "Zilean si ukládá čas jako zkušenosti, a to rychlostí 2/3.5/5/6 (Úroveň 1/6/11/16) za 5 sekund. Zilean může tyto zkušenosti předat pravým kliknutím spojenci, pokud jich má dostatek na dokončení jeho úrovně, a pokud tak učiní, získá stejné množství zkušeností i on sám. Tento účinek má přebíjecí dobu 90 sek.",
+                    "markup": "Zilean si ukládá čas jako zkušenosti, a to rychlostí <number of=\"XPPer5\">2/3.5/5/6 (Úroveň 1/6/11/16)</number> za 5 sekund. Zilean může tyto zkušenosti předat pravým kliknutím spojenci, pokud jich má dostatek na dokončení jeho úrovně, a pokud tak učiní, získá stejné množství zkušeností i on sám. Tento účinek má přebíjecí dobu <number of=\"PassiveCooldown\">90</number> sek."
+                },
+                "CHERRY": {
+                    "values": {
+                        "GainLevelsEveryXRounds": [
+                            3
+                        ],
+                        "GamemodeInteger": [
+                            2
+                        ],
+                        "PassiveCooldown": [
+                            90
+                        ]
+                    },
+                    "description": "Zilean si ukládá čas jako zkušenosti rychlostí 2/3.5/5/6 (Úroveň 1/6/11/16) za 5 sekund a vždy po uplynutí 3 kol získá navíc ekvivalent jedné úrovně. Zilean může tyto zkušenosti předat pravým kliknutím spojenci, pokud jich má dostatek na dokončení jeho úrovně, a pokud tak učiní, získá stejné množství zkušeností i on sám. Tento účinek má přebíjecí dobu 90 sek.",
+                    "markup": "Zilean si ukládá čas jako zkušenosti rychlostí <number of=\"XPPer5\">2/3.5/5/6 (Úroveň 1/6/11/16)</number> za 5 sekund a vždy po uplynutí <number of=\"GainLevelsEveryXRounds\">3</number> kol získá navíc ekvivalent jedné úrovně. Zilean může tyto zkušenosti předat pravým kliknutím spojenci, pokud jich má dostatek na dokončení jeho úrovně, a pokud tak učiní, získá stejné množství zkušeností i on sám. Tento účinek má přebíjecí dobu <number of=\"PassiveCooldown\">90</number> sek."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveCooldown": [
+                            90
+                        ]
+                    },
+                    "description": "Zilean si ukládá čas jako zkušenosti, a to rychlostí 2/3.5/5/6 (Úroveň 1/6/11/16) za 5 sekund. Zilean může tyto zkušenosti předat pravým kliknutím spojenci, pokud jich má dostatek na dokončení jeho úrovně, a pokud tak učiní, získá stejné množství zkušeností i on sám. Tento účinek má přebíjecí dobu 90 sek.",
+                    "markup": "Zilean si ukládá čas jako zkušenosti, a to rychlostí <number of=\"XPPer5\">2/3.5/5/6 (Úroveň 1/6/11/16)</number> za 5 sekund. Zilean může tyto zkušenosti předat pravým kliknutím spojenci, pokud jich má dostatek na dokončení jeho úrovně, a pokud tak učiní, získá stejné množství zkušeností i on sám. Tento účinek má přebíjecí dobu <number of=\"PassiveCooldown\">90</number> sek."
+                }
+            },
+            "castRange": [
+                825
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "ZileanQ",
+            "name": "Časovaná bomba",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Hodí do zaměřené oblasti bombu, která se přilepí na jednotku, jež se ocitne v její blízkosti (upřednostňuje šampiony). Nálož po 3 sekundách vybuchne a způsobí plošné poškození. Pokud Časovaná bomba vybuchne předčasně kvůli jiné Časované bombě, exploze zasažené nepřátele navíc omráčí.",
+            "description": "Zilean hodí zpožděnou časovou bombu, která se přichytí k první jednotce, jež vstoupí do malé oblasti kolem ní. Po 3 sek. zařízení vybuchne a způsobí 75/115/165/230/300 (+90% SS) bodů magického poškození.\nV případě umístění druhé bomby na jednotku, která už na sobě jednu má, vybuchne ta první okamžitě a nepřátelé v dosahu exploze budou na 1.1/1.2/1.3/1.4/1.5 sek. omráčeni.",
+            "details": "Bomba se primárně snaží přichytit na šampiony a jednotky, které už na sobě jednu bombu mají.",
+            "markup": "Zilean hodí zpožděnou časovou bombu, která se přichytí k první jednotce, jež vstoupí do malé oblasti kolem ní. Po <number of=\"FuseDuration\">3</number> sek. zařízení vybuchne a způsobí <magicDamage><number of=\"TotalDamage\">75/115/165/230/300 (+90% SS)</number> bodů magického poškození</magicDamage>.<br><br>V případě umístění druhé bomby na jednotku, která už na sobě jednu má, vybuchne ta první okamžitě a nepřátelé v dosahu exploze budou na <number of=\"StunDuration\">1.1/1.2/1.3/1.4/1.5</number> sek. <status>omráčeni</status>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "75/115/165/230/300"
+                },
+                {
+                    "name": "Trvání omráčení",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BombBaseDamage": [
+                    75,
+                    115,
+                    165,
+                    230,
+                    300
+                ],
+                "FuseDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/165/230/300 (+90% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                165,
+                                230,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SS",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "ZileanQAttachMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQAttachMissileMinion",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQAttachMissileShort",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQAttachMissileTall",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.07,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "ZileanQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.45,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZileanW",
+            "name": "Přetočit",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 many",
+            "range": [
+                600
+            ],
+            "summary": "Zilean se může připravit na budoucí střety a zkrátit si přebíjecí doby všech ostatních základních schopností.",
+            "description": "Zilean přetočí čas a zkrátí si přebíjecí doby ostatních základních schopností o 10 sek.",
+            "markup": "Zilean přetočí čas a zkrátí si přebíjecí doby ostatních základních schopností o <number of=\"CooldownReduction\">10</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "CooldownReduction": [
+                    10
+                ],
+                "ManaCost": [
+                    35
+                ],
+                "UNUSED": [
+                    0
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TimeWarp",
+            "name": "Zakřivení času",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_e.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Zilean zakřiví čas kolem libovolné jednotky, čímž po krátkou dobu sníží rychlost pohybu protivníkovi či zvýší rychlost pohybu zvolenému spojenci.",
+            "description": "Zilean na 2.5 sek. zpomalí nepřátelského šampiona o 40/55/70/85/99% nebo poskytne spojeneckému šampionovi 40/55/70/85/99% k rychlosti pohybu.",
+            "markup": "Zilean na <number of=\"Duration\">2.5</number> sek. <status>zpomalí</status> nepřátelského šampiona o <number of=\"SpeedAmount\" unit=\"%\">40/55/70/85/99%</number> nebo poskytne spojeneckému šampionovi <speed><number of=\"SpeedAmount\" unit=\"%\">40/55/70/85/99%</number> k rychlosti pohybu</speed>.",
+            "levelUp": [
+                {
+                    "name": "Míra zpomalení",
+                    "text": "40/55/70/85/99%"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "40/55/70/85/99%"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5
+                ],
+                "SpeedAmount": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    99
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ChronoShift",
+            "name": "Časový posun",
+            "icon": "game/assets/characters/zilean/hud/icons2d/zilean_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                125,
+                150,
+                175
+            ],
+            "costText": "125/150/175 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Zilean umístí na spojeneckého šampiona ochrannou časovou runu. Pokud pak daný spojenenec utrpí smrtelné poškození, bude teleportován zpět v čase.",
+            "description": "Zilean na 5 sek. poskytne spojeneckému šampionovi ochrannou časovou runu. Pokud by měl cíl zemřít, přetočí runa jeho časovou linii zpět, umístí ho na 3 sek. do stáze a následně ho oživí a obnoví mu 600/850/1100 (+200% SS) zdraví.",
+            "details": "Jednotky ve stázi se nemohou pohybovat ani provádět žádné akce, zároveň jsou ale nezranitelné a nezaměřitelné.",
+            "markup": "Zilean na <number of=\"RDuration\">5</number> sek. poskytne spojeneckému šampionovi ochrannou časovou runu. Pokud by měl cíl zemřít, přetočí runa jeho časovou linii zpět, umístí ho na <number of=\"ReviveStateDuration\">3</number> sek. do stáze a následně ho oživí a obnoví mu <healing><number of=\"RTotalHeal\">600/850/1100 (+200% SS)</number> zdraví</healing>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "Léčení",
+                    "text": "600/850/1100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "RBaseHeal": [
+                    600,
+                    850,
+                    1100
+                ],
+                "RDuration": [
+                    5
+                ],
+                "ReviveStateDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RTotalHeal": {
+                    "text": "600/850/1100 (+200% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                600,
+                                850,
+                                1100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% SS",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "RTotalHeal": {
+                            "text": "600/850/1100 (+250% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        600,
+                                        850,
+                                        1100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "250% SS",
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zilean na 5 sek. poskytne spojeneckému šampionovi ochrannou časovou runu. Pokud by měl cíl zemřít, přetočí runa jeho časovou linii zpět, umístí ho na 3 sek. do stáze a následně ho oživí a obnoví mu 600/850/1100 (+250% SS) zdraví.",
+                    "markup": "Zilean na <number of=\"RDuration\">5</number> sek. poskytne spojeneckému šampionovi ochrannou časovou runu. Pokud by měl cíl zemřít, přetočí runa jeho časovou linii zpět, umístí ho na <number of=\"ReviveStateDuration\">3</number> sek. do stáze a následně ho oživí a obnoví mu <healing><number of=\"RTotalHeal\">600/850/1100 (+250% SS)</number> zdraví</healing>."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "RTotalHeal": {
+                            "text": "600/850/1100 (+250% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        600,
+                                        850,
+                                        1100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "250% SS",
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zilean na 5 sek. poskytne spojeneckému šampionovi ochrannou časovou runu. Pokud by měl cíl zemřít, přetočí runa jeho časovou linii zpět, umístí ho na 3 sek. do stáze a následně ho oživí a obnoví mu 600/850/1100 (+250% SS) zdraví.",
+                    "markup": "Zilean na <number of=\"RDuration\">5</number> sek. poskytne spojeneckému šampionovi ochrannou časovou runu. Pokud by měl cíl zemřít, přetočí runa jeho časovou linii zpět, umístí ho na <number of=\"ReviveStateDuration\">3</number> sek. do stáze a následně ho oživí a obnoví mu <healing><number of=\"RTotalHeal\">600/850/1100 (+250% SS)</number> zdraví</healing>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Omezující efekty",
+        "Ochrana spojence"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01423
+        }
+    ],
+    "attack": {
+        "castTime": 0.27355623,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZileanBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "ZileanCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "ZileanBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

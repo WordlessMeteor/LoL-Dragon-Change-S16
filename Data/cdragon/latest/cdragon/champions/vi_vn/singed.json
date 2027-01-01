@@ -1,0 +1,733 @@
+{
+    "id": 27,
+    "alias": "Singed",
+    "name": "Singed",
+    "title": "Dược Sĩ Điên",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/27.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 300,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.7,
+        "attackSpeedPerLevel": 1.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 96,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SingedP",
+            "name": "Xé Gió",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_passive.png",
+            "ranks": 1,
+            "range": [
+                225
+            ],
+            "summary": "Singed bứt tốc khỏi các tướng gần đó, nhận thêm Tốc độ Di chuyển khi đi qua chúng.",
+            "description": "Singed bứt tốc khỏi các tướng đồng minh hoặc địch gần đó, nhận 25% Tốc độ Di chuyển trong 2 giây. Hiệu ứng hồi lại sau 8 giây trên mỗi tướng.",
+            "markup": "Singed bứt tốc khỏi các tướng đồng minh hoặc địch gần đó, nhận <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">25%</number> Tốc độ Di chuyển</speed> trong <number of=\"MSDuration\">2</number> giây. Hiệu ứng hồi lại sau <number of=\"PerTargetCD\">8</number> giây trên mỗi tướng.",
+            "values": {
+                "MSDuration": [
+                    2
+                ],
+                "MSPercent": [
+                    0.25
+                ],
+                "PerTargetCD": [
+                    8
+                ],
+                "TriggerArea": [
+                    225
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "Singed bứt tốc khỏi các tướng đồng minh hoặc địch gần đó, nhận 20% Tốc độ Di chuyển trong 2 giây. Hiệu ứng hồi lại sau 10 giây trên mỗi tướng.",
+                    "markup": "Singed bứt tốc khỏi các tướng đồng minh hoặc địch gần đó, nhận <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number> Tốc độ Di chuyển</speed> trong <number of=\"MSDuration\">2</number> giây. Hiệu ứng hồi lại sau <number of=\"PerTargetCD\">10</number> giây trên mỗi tướng."
+                },
+                "KIWI": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "Singed bứt tốc khỏi các tướng đồng minh hoặc địch gần đó, nhận 20% Tốc độ Di chuyển trong 2 giây. Hiệu ứng hồi lại sau 10 giây trên mỗi tướng.",
+                    "markup": "Singed bứt tốc khỏi các tướng đồng minh hoặc địch gần đó, nhận <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number> Tốc độ Di chuyển</speed> trong <number of=\"MSDuration\">2</number> giây. Hiệu ứng hồi lại sau <number of=\"PerTargetCD\">10</number> giây trên mỗi tướng."
+                }
+            },
+            "castRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PoisonTrail",
+            "name": "Phun Khói Độc",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_q.png",
+            "ranks": 5,
+            "cost": [
+                13
+            ],
+            "costText": "13 Năng lượng mỗi giây",
+            "range": [
+                20
+            ],
+            "summary": "Để lại một vệt độc tố sau Singed, gây sát thương lên kẻ địch dẫm vào.",
+            "description": "Bật / Tắt: Singed rải một đường độc gây 20/30/40/50/60 (+42.5% SMPT) sát thương phép mỗi giây.",
+            "details": "Thời gian hiệu lực gió: 3.25 giây.\nThời gian hiệu lực độc: 2 giây.\nTổng sát thương ước tính: 95/142.5/190/237.5/285 (+201.88% SMPT) sát thương phép.\nNếu lính bị tiêu diệt bởi sát thương từ lính địch khi đang chịu hiệu ứng Phun Khói Độc, Singed sẽ được tính là người kết liễu.",
+            "markup": "<toggle>Bật / Tắt:</toggle> Singed rải một đường độc gây <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+42.5% SMPT)</number> sát thương phép</magicDamage> mỗi giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.425
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "CloudDuration": [
+                    3.25
+                ],
+                "DamagePerTick": [
+                    0
+                ],
+                "MaxLingerTicks": [
+                    8
+                ],
+                "PoisonDuration": [
+                    2
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "ToggleCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ApproximateTotalDamageTooltip": {
+                    "text": "95/142.5/190/237.5/285 (+201.88% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                142.5,
+                                190,
+                                237.5,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "201.88% SMPT",
+                            "values": [
+                                2.01875
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "20/30/40/50/60 (+42.5% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42.5% SMPT",
+                            "values": [
+                                0.425
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.325
+                        ],
+                        "BaseDamagePerSecond": [
+                            15,
+                            22.5,
+                            30,
+                            37.5,
+                            45
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "71.25/106.88/142.5/178.13/213.75 (+154.38% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.25,
+                                        106.875,
+                                        142.5,
+                                        178.125,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "154.38% SMPT",
+                                    "values": [
+                                        1.54375
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "15/22.5/30/37.5/45 (+32.5% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "32.5% SMPT",
+                                    "values": [
+                                        0.325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bật / Tắt: Singed rải một đường độc gây 15/22.5/30/37.5/45 (+32.5% SMPT) sát thương phép mỗi giây.",
+                    "markup": "<toggle>Bật / Tắt:</toggle> Singed rải một đường độc gây <magicDamage><number of=\"DamagePerSecond\">15/22.5/30/37.5/45 (+32.5% SMPT)</number> sát thương phép</magicDamage> mỗi giây."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.375
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "95/142.5/190/237.5/285 (+178.13% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        95,
+                                        142.5,
+                                        190,
+                                        237.5,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "178.13% SMPT",
+                                    "values": [
+                                        1.78125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "20/30/40/50/60 (+37.5% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "37.5% SMPT",
+                                    "values": [
+                                        0.375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bật / Tắt: Singed rải một đường độc gây 20/30/40/50/60 (+37.5% SMPT) sát thương phép mỗi giây.",
+                    "markup": "<toggle>Bật / Tắt:</toggle> Singed rải một đường độc gây <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+37.5% SMPT)</number> sát thương phép</magicDamage> mỗi giây."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MegaAdhesive",
+            "name": "Keo Siêu Dính",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Năng Lượng",
+            "range": [
+                1000
+            ],
+            "summary": "Quăng một hỗn hợp dung dịch keo dính lên mặt đất, làm chậm và sa lầy những kẻ địch bước lên đó.",
+            "description": "Singed ném ra một vũng dung dịch chất dính có khả năng Sa Lầy và Làm Chậm kẻ địch trong khu vực đi 50/55/60/65/70% trong 3 giây.",
+            "markup": "Singed ném ra một vũng dung dịch chất dính có khả năng <status>Sa Lầy</status> và <status>Làm Chậm</status> kẻ địch trong khu vực đi <number of=\"SlowPercent\" unit=\"%\">50/55/60/65/70%</number> trong <number of=\"WDuration\">3</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Làm Chậm",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DelayExecute": [
+                    0.375
+                ],
+                "Radius": [
+                    0
+                ],
+                "SlowPercent": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "WDuration": [
+                    3
+                ],
+                "WRadius": [
+                    265
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Fling",
+            "name": "Hất",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Năng Lượng",
+            "range": [
+                125
+            ],
+            "summary": "Sát thương mục tiêu kẻ địch và hất văng đơn vị đó lên không ra phía sau Singed. Nếu mục tiêu rơi vào Keo Siêu Dính của Singed, nạn nhân sẽ bị trói chân.",
+            "description": "Singed hất một kẻ địch ra sau, gây 50/60/70/80/90 (+55% SMPT) sát thương phép cộng 6/6.5/7/7.5/8% Máu tối đa.\nNếu Singed hất mục tiêu vào Keo Siêu Dính của mình, chúng sẽ bị Trói Chân trong 1/1.25/1.5/1.75/2 giây.",
+            "details": "Sát thương theo Máu tối đa lên lính và quái vật rừng cao nhất là 300.",
+            "markup": "Singed hất một kẻ địch ra sau, gây <magicDamage><number of=\"BaseDamage\">50/60/70/80/90 (+55% SMPT)</number> sát thương phép</magicDamage> cộng <number of=\"MaxHPDamage\" unit=\"%\">6/6.5/7/7.5/8%</number> Máu tối đa.<br><br>Nếu Singed hất mục tiêu vào <spellName>Keo Siêu Dính</spellName> của mình, chúng sẽ bị <status>Trói Chân</status> trong <number of=\"RootDuration\">1/1.25/1.5/1.75/2</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Sát thương máu tối đa",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "Thời gian Trói chân",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "FlingDistance": [
+                    420
+                ],
+                "MaxHPDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "NonChampionDamageCap": [
+                    300
+                ],
+                "RootDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "50/60/70/80/90 (+55% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% SMPT",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                125
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "InsanityPotion",
+            "name": "Thuốc Hóa Điên",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                20
+            ],
+            "summary": "Singed nốc vào một dung dịch hóa học, tăng các chỉ số của hắn, và khiến Phun Khói Độc áp dụng Vết Thương Sâu.",
+            "description": "Singed nốc một thứ hỗn hợp hóa học, tăng cho bản thân 25/55/85 Sức Mạnh Phép Thuật, Giáp, Kháng Phép, Tốc Độ Di Chuyển, Máu Phục Hồi, Năng Lượng Phục Hồi trong 25 giây. Trong thời gian kích hoạt, Phun Khói Độc của Singed sẽ gây hiệu ứng 40% Vết Thương Sâu trong 1 giây.",
+            "markup": "Singed nốc một thứ hỗn hợp hóa học, tăng cho bản thân <number of=\"StatAmount\">25/55/85</number> <scaleAP>Sức Mạnh Phép Thuật</scaleAP>, <scaleArmor>Giáp</scaleArmor>, <scaleMR>Kháng Phép</scaleMR>, <speed>Tốc Độ Di Chuyển</speed>, <healing>Máu Phục Hồi</healing>, <scaleMana>Năng Lượng Phục Hồi</scaleMana> trong <number of=\"Duration\">25</number> giây. Trong thời gian kích hoạt, <spellName>Phun Khói Độc</spellName> của Singed sẽ gây hiệu ứng <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number> Vết Thương Sâu trong <number of=\"GrievousDuration\">1</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Chỉ số Cộng thêm",
+                    "text": "25/55/85"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    25
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    1
+                ],
+                "StatAmount": [
+                    25,
+                    55,
+                    85
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StatAmount": [
+                            30,
+                            55,
+                            80
+                        ]
+                    },
+                    "description": "Singed nốc một thứ hỗn hợp hóa học, tăng cho bản thân 30/55/80 Sức Mạnh Phép Thuật, Giáp, Kháng Phép, Tốc Độ Di Chuyển, Máu Phục Hồi, Năng Lượng Phục Hồi trong 25 giây. Trong thời gian kích hoạt, Phun Khói Độc của Singed sẽ gây hiệu ứng 40% Vết Thương Sâu trong 1 giây.",
+                    "markup": "Singed nốc một thứ hỗn hợp hóa học, tăng cho bản thân <number of=\"StatAmount\">30/55/80</number> <scaleAP>Sức Mạnh Phép Thuật</scaleAP>, <scaleArmor>Giáp</scaleArmor>, <scaleMR>Kháng Phép</scaleMR>, <speed>Tốc Độ Di Chuyển</speed>, <healing>Máu Phục Hồi</healing>, <scaleMana>Năng Lượng Phục Hồi</scaleMana> trong <number of=\"Duration\">25</number> giây. Trong thời gian kích hoạt, <spellName>Phun Khói Độc</spellName> của Singed sẽ gây hiệu ứng <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number> Vết Thương Sâu trong <number of=\"GrievousDuration\">1</number> giây."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Pháp Sư Chiến Đấu",
+        "Sát Thương Theo Thời Gian"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01042
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SingedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 700
+        },
+        {
+            "kind": "critical",
+            "spell": "SingedCritAttack",
+            "spellSpeed": 700
+        },
+        {
+            "kind": "extra",
+            "spell": "SingedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

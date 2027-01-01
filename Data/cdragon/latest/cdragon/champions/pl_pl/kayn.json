@@ -1,0 +1,1181 @@
+{
+    "id": 141,
+    "alias": "Kayn",
+    "name": "Kayn",
+    "title": "Żniwiarz Cienia",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/141.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.669,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 103,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaynPassive",
+            "name": "Kosa Darkinów",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_passive_primary.png",
+            "ranks": 1,
+            "summary": "Kayn włada prastarą bronią i walczy o kontrolę z Rhaastem, zaklętym w niej Darkinem. Albo zwycięży Darkin, albo Kayn pokona Rhaasta i stanie się Cienistym Skrytobójcą.\nDarkin: Ulecz się o procent obrażeń zadawanych bohaterom za pomocą umiejętności.\nCienisty Skrytobójca: Przez pierwsze kilka sekund walki z wrogimi bohaterami zadajesz dodatkowe obrażenia.",
+            "description": "Cienisty Skrytobójca Kayn walczy z Darkińskim Zabójcą Rhaastem o przejęcie kontroli. Jeden wygra, drugi zginie.\nZadawanie obrażeń bohaterom walczącym z dystansu ładuje Cienistego Skrytobójcę, natomiast zadawanie obrażeń bohaterom walczącym w zwarciu ładuje Darkińskiego Zabójcę. Po osiągnięciu pełnego naładowania Kayn może na stałe zmienić formę w swojej fontannie.\nCienisty Skrytobójca: Po rozpoczęciu walki przez 3 sek. ataki i umiejętności Kayna zadają dodatkowe obrażenia magiczne równe 20–40% (Poziom 1–18) zadanych przez niego obrażeń. Efekt występuje wyłącznie jeżeli Kayn nie brał udziału w walce przez co najmniej 8 sek. lub jeżeli użył Wtargnięcia Umbry.\nDarkiński Zabójca: Kayn leczy się o 25% (+0.5% / 100 dodatkowego zdrowia) obrażeń fizycznych zadanych bohaterom.",
+            "details": "4 min po osiągnięciu pełnego naładowania jednej z form Kayn może przemienić się w dowolną formę, nawet tę, która nie została w pełni naładowana. Czas ten zostaje skrócony o 5 sek. za każdym razem, gdy Kayn zyska ładunek nienaładowanej formy.\nPo przemianie Kayn zyskuje Obronę Terytorialną.",
+            "markup": "<keywordMajor>Cienisty Skrytobójca</keywordMajor> Kayn walczy z <keywordMajor>Darkińskim Zabójcą</keywordMajor> Rhaastem o przejęcie kontroli. Jeden wygra, drugi zginie.<br><br>Zadawanie obrażeń bohaterom walczącym z dystansu ładuje <keywordMajor>Cienistego Skrytobójcę</keywordMajor>, natomiast zadawanie obrażeń bohaterom walczącym w zwarciu ładuje <keywordMajor>Darkińskiego Zabójcę</keywordMajor>. Po osiągnięciu pełnego naładowania Kayn może na stałe zmienić formę w swojej fontannie.<br><br><keywordMajor>Cienisty Skrytobójca:</keywordMajor> Po rozpoczęciu walki przez <number of=\"PAmpDurationAss\">3</number> sek. ataki i umiejętności Kayna zadają dodatkowe obrażenia magiczne równe <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">20–40% (Poziom 1–18)</number> zadanych przez niego obrażeń</magicDamage>. Efekt występuje wyłącznie jeżeli Kayn nie brał udziału w walce przez co najmniej <number of=\"PAmpCooldownAss\">8</number> sek. lub jeżeli użył <spellName>Wtargnięcia Umbry</spellName>.<br><br><keywordMajor>Darkiński Zabójca:</keywordMajor> Kayn leczy się o <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 dodatkowego zdrowia)</number> obrażeń fizycznych zadanych bohaterom.",
+            "values": {
+                "BonusHealRatio": [
+                    5e-05
+                ],
+                "KaynAssMaxValue": [
+                    0.4
+                ],
+                "KaynAssMinValue": [
+                    0.2
+                ],
+                "PAmpCooldownAss": [
+                    8
+                ],
+                "PAmpDurationAss": [
+                    3
+                ],
+                "PAmpPercentBaseAss": [
+                    18.823
+                ],
+                "PAmpPercentPerLvlAss": [
+                    1.1777
+                ],
+                "PassiveSecondFormDelayTooltip": [
+                    4
+                ],
+                "SlayerHealing": [
+                    0.25
+                ],
+                "TransformationVariable": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "KaynAssBonusDamage": {
+                    "text": "20–40% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.211765,
+                                0.223529,
+                                0.235294,
+                                0.247059,
+                                0.258824,
+                                0.270588,
+                                0.282353,
+                                0.294118,
+                                0.305882,
+                                0.317647,
+                                0.329412,
+                                0.341176,
+                                0.352941,
+                                0.364706,
+                                0.376471,
+                                0.388235,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "KaynSlayerHealing": {
+                    "text": "25% (+0.5% / 100 dodatkowego zdrowia)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 dodatkowego zdrowia",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (Poziom 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cienisty Skrytobójca Kayn walczy z Darkińskim Zabójcą Rhaastem o przejęcie kontroli. Jeden wygra, drugi zginie.\nZadawanie obrażeń bohaterom walczącym z dystansu ładuje Cienistego Skrytobójcę, natomiast zadawanie obrażeń bohaterom walczącym w zwarciu ładuje Darkińskiego Zabójcę. Po osiągnięciu pełnego naładowania Kayn może na stałe zmienić formę w swojej fontannie.\nCienisty Skrytobójca: Po rozpoczęciu walki przez 4 sek. ataki i umiejętności Kayna zadają dodatkowe obrażenia magiczne równe 35–55% (Poziom 1–18) zadanych przez niego obrażeń. Efekt występuje wyłącznie jeżeli Kayn nie brał udziału w walce przez co najmniej 4 sek. lub jeżeli użył Wtargnięcia Umbry.\nDarkiński Zabójca: Kayn leczy się o 25% (+0.5% / 100 dodatkowego zdrowia) obrażeń fizycznych zadanych bohaterom.",
+                    "markup": "<keywordMajor>Cienisty Skrytobójca</keywordMajor> Kayn walczy z <keywordMajor>Darkińskim Zabójcą</keywordMajor> Rhaastem o przejęcie kontroli. Jeden wygra, drugi zginie.<br><br>Zadawanie obrażeń bohaterom walczącym z dystansu ładuje <keywordMajor>Cienistego Skrytobójcę</keywordMajor>, natomiast zadawanie obrażeń bohaterom walczącym w zwarciu ładuje <keywordMajor>Darkińskiego Zabójcę</keywordMajor>. Po osiągnięciu pełnego naładowania Kayn może na stałe zmienić formę w swojej fontannie.<br><br><keywordMajor>Cienisty Skrytobójca:</keywordMajor> Po rozpoczęciu walki przez <number of=\"PAmpDurationAss\">4</number> sek. ataki i umiejętności Kayna zadają dodatkowe obrażenia magiczne równe <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (Poziom 1–18)</number> zadanych przez niego obrażeń</magicDamage>. Efekt występuje wyłącznie jeżeli Kayn nie brał udziału w walce przez co najmniej <number of=\"PAmpCooldownAss\">4</number> sek. lub jeżeli użył <spellName>Wtargnięcia Umbry</spellName>.<br><br><keywordMajor>Darkiński Zabójca:</keywordMajor> Kayn leczy się o <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 dodatkowego zdrowia)</number> obrażeń fizycznych zadanych bohaterom."
+                },
+                "CHERRY": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PAmpPercentBaseAss": [
+                            28.2353
+                        ],
+                        "SlayerHealing": [
+                            0.15
+                        ],
+                        "TransformationVariable": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (Poziom 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "KaynSlayerHealing": {
+                            "text": "15% (+0.5% / 100 dodatkowego zdrowia)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.5% / 100 dodatkowego zdrowia",
+                                    "values": [
+                                        5e-05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cienisty Skrytobójca Kayn walczy z Darkińskim Zabójcą Rhaastem o przejęcie kontroli. Jeden wygra, drugi zginie.\nZadawanie obrażeń bohaterom walczącym z dystansu ładuje Cienistego Skrytobójcę, natomiast zadawanie obrażeń bohaterom walczącym w zwarciu ładuje Darkińskiego Zabójcę. Po osiągnięciu pełnego naładowania Kayn może na stałe zmienić formę w swojej fontannie.\nCienisty Skrytobójca: Po rozpoczęciu walki przez 4 sek. ataki i umiejętności Kayna zadają dodatkowe obrażenia magiczne równe 35–55% (Poziom 1–18) zadanych przez niego obrażeń. Efekt występuje wyłącznie jeżeli Kayn nie brał udziału w walce przez co najmniej 4 sek. lub jeżeli użył Wtargnięcia Umbry.\nDarkiński Zabójca: Kayn leczy się o 15% (+0.5% / 100 dodatkowego zdrowia) obrażeń fizycznych zadanych bohaterom.",
+                    "markup": "<keywordMajor>Cienisty Skrytobójca</keywordMajor> Kayn walczy z <keywordMajor>Darkińskim Zabójcą</keywordMajor> Rhaastem o przejęcie kontroli. Jeden wygra, drugi zginie.<br><br>Zadawanie obrażeń bohaterom walczącym z dystansu ładuje <keywordMajor>Cienistego Skrytobójcę</keywordMajor>, natomiast zadawanie obrażeń bohaterom walczącym w zwarciu ładuje <keywordMajor>Darkińskiego Zabójcę</keywordMajor>. Po osiągnięciu pełnego naładowania Kayn może na stałe zmienić formę w swojej fontannie.<br><br><keywordMajor>Cienisty Skrytobójca:</keywordMajor> Po rozpoczęciu walki przez <number of=\"PAmpDurationAss\">4</number> sek. ataki i umiejętności Kayna zadają dodatkowe obrażenia magiczne równe <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (Poziom 1–18)</number> zadanych przez niego obrażeń</magicDamage>. Efekt występuje wyłącznie jeżeli Kayn nie brał udziału w walce przez co najmniej <number of=\"PAmpCooldownAss\">4</number> sek. lub jeżeli użył <spellName>Wtargnięcia Umbry</spellName>.<br><br><keywordMajor>Darkiński Zabójca:</keywordMajor> Kayn leczy się o <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">15% (+0.5% / 100 dodatkowego zdrowia)</number> obrażeń fizycznych zadanych bohaterom."
+                },
+                "KIWI": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (Poziom 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cienisty Skrytobójca Kayn walczy z Darkińskim Zabójcą Rhaastem o przejęcie kontroli. Jeden wygra, drugi zginie.\nZadawanie obrażeń bohaterom walczącym z dystansu ładuje Cienistego Skrytobójcę, natomiast zadawanie obrażeń bohaterom walczącym w zwarciu ładuje Darkińskiego Zabójcę. Po osiągnięciu pełnego naładowania Kayn może na stałe zmienić formę w swojej fontannie.\nCienisty Skrytobójca: Po rozpoczęciu walki przez 4 sek. ataki i umiejętności Kayna zadają dodatkowe obrażenia magiczne równe 35–55% (Poziom 1–18) zadanych przez niego obrażeń. Efekt występuje wyłącznie jeżeli Kayn nie brał udziału w walce przez co najmniej 4 sek. lub jeżeli użył Wtargnięcia Umbry.\nDarkiński Zabójca: Kayn leczy się o 25% (+0.5% / 100 dodatkowego zdrowia) obrażeń fizycznych zadanych bohaterom.",
+                    "markup": "<keywordMajor>Cienisty Skrytobójca</keywordMajor> Kayn walczy z <keywordMajor>Darkińskim Zabójcą</keywordMajor> Rhaastem o przejęcie kontroli. Jeden wygra, drugi zginie.<br><br>Zadawanie obrażeń bohaterom walczącym z dystansu ładuje <keywordMajor>Cienistego Skrytobójcę</keywordMajor>, natomiast zadawanie obrażeń bohaterom walczącym w zwarciu ładuje <keywordMajor>Darkińskiego Zabójcę</keywordMajor>. Po osiągnięciu pełnego naładowania Kayn może na stałe zmienić formę w swojej fontannie.<br><br><keywordMajor>Cienisty Skrytobójca:</keywordMajor> Po rozpoczęciu walki przez <number of=\"PAmpDurationAss\">4</number> sek. ataki i umiejętności Kayna zadają dodatkowe obrażenia magiczne równe <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (Poziom 1–18)</number> zadanych przez niego obrażeń</magicDamage>. Efekt występuje wyłącznie jeżeli Kayn nie brał udziału w walce przez co najmniej <number of=\"PAmpCooldownAss\">4</number> sek. lub jeżeli użył <spellName>Wtargnięcia Umbry</spellName>.<br><br><keywordMajor>Darkiński Zabójca:</keywordMajor> Kayn leczy się o <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 dodatkowego zdrowia)</number> obrażeń fizycznych zadanych bohaterom."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "KaynQ",
+            "name": "Koszące Cięcie",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_q_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Kayn doskakuje, a następnie atakuje. Obie czynności zadają obrażenia.",
+            "description": "Kayn doskakuje i obraca się ze swoją kosą, zadając 75/105/135/165/195 (+85% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych wrogom, przez których przenika, a następnie ponownie zadaje te obrażenia pobliskim wrogom.\nDarkiński Zabójca: Zadaje obrażenia fizyczne równe 65% obrażeń od ataku pkt. + 6% (+3.5% / 100 dodatkowych obrażeń od ataku) maks. zdrowia celu.",
+            "details": "Zadaje dodatkowo 40 pkt. obrażeń fizycznych stworom i potworom z dżungli (maks.: 200/250/300/350/400 pkt. obrażeń).",
+            "markup": "Kayn doskakuje i obraca się ze swoją kosą, zadając <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> wrogom, przez których przenika, a następnie ponownie zadaje te obrażenia pobliskim wrogom.<br><br><keywordMajor>Darkiński Zabójca:</keywordMajor> Zadaje <physicalDamage>obrażenia fizyczne równe <number of=\"DarkinFlatDamage\">65% obrażeń od ataku</number> pkt. + <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 dodatkowych obrażeń od ataku)</number> maks. zdrowia celu</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "75/105/135/165/195"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    75,
+                    105,
+                    135,
+                    165,
+                    195
+                ],
+                "BonusADRatio": [
+                    0.85
+                ],
+                "FlatBonusDmgToMonsters": [
+                    40
+                ],
+                "MaxDmgToMonsters": [
+                    200,
+                    250,
+                    300,
+                    350,
+                    400
+                ],
+                "SlayTADRatio": [
+                    0.65
+                ],
+                "SlayerBaseMaxHPDamage": [
+                    6
+                ],
+                "SlayerMaxHPPer100BAD": [
+                    3.5
+                ],
+                "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                    0.035
+                ]
+            },
+            "formulas": {
+                "DarkinFlatDamage": {
+                    "text": "65% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "65% obrażeń od ataku",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "DarkinPercentDamage": {
+                    "text": "6% (+3.5% / 100 dodatkowych obrażeń od ataku)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/105/135/165/195 (+85% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn doskakuje i obraca się ze swoją kosą, zadając 75/105/135/165/195 (+95% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych wrogom, przez których przenika, a następnie ponownie zadaje te obrażenia pobliskim wrogom.\nDarkiński Zabójca: Zadaje obrażenia fizyczne równe 65% obrażeń od ataku pkt. + 6% (+3.5% / 100 dodatkowych obrażeń od ataku) maks. zdrowia celu.",
+                    "markup": "Kayn doskakuje i obraca się ze swoją kosą, zadając <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> wrogom, przez których przenika, a następnie ponownie zadaje te obrażenia pobliskim wrogom.<br><br><keywordMajor>Darkiński Zabójca:</keywordMajor> Zadaje <physicalDamage>obrażenia fizyczne równe <number of=\"DarkinFlatDamage\">65% obrażeń od ataku</number> pkt. + <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 dodatkowych obrażeń od ataku)</number> maks. zdrowia celu</physicalDamage>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "SlayerBaseMaxHPDamage": [
+                            3
+                        ],
+                        "SlayerMaxHPPer100BAD": [
+                            1.5
+                        ],
+                        "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "DarkinPercentDamage": {
+                            "text": "3% (+1.5% / 100 dodatkowych obrażeń od ataku)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn doskakuje i obraca się ze swoją kosą, zadając 75/105/135/165/195 (+85% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych wrogom, przez których przenika, a następnie ponownie zadaje te obrażenia pobliskim wrogom.\nDarkiński Zabójca: Zadaje obrażenia fizyczne równe 65% obrażeń od ataku pkt. + 3% (+1.5% / 100 dodatkowych obrażeń od ataku) maks. zdrowia celu.",
+                    "markup": "Kayn doskakuje i obraca się ze swoją kosą, zadając <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> wrogom, przez których przenika, a następnie ponownie zadaje te obrażenia pobliskim wrogom.<br><br><keywordMajor>Darkiński Zabójca:</keywordMajor> Zadaje <physicalDamage>obrażenia fizyczne równe <number of=\"DarkinFlatDamage\">65% obrażeń od ataku</number> pkt. + <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">3% (+1.5% / 100 dodatkowych obrażeń od ataku)</number> maks. zdrowia celu</physicalDamage>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn doskakuje i obraca się ze swoją kosą, zadając 75/105/135/165/195 (+95% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych wrogom, przez których przenika, a następnie ponownie zadaje te obrażenia pobliskim wrogom.\nDarkiński Zabójca: Zadaje obrażenia fizyczne równe 65% obrażeń od ataku pkt. + 6% (+3.5% / 100 dodatkowych obrażeń od ataku) maks. zdrowia celu.",
+                    "markup": "Kayn doskakuje i obraca się ze swoją kosą, zadając <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> wrogom, przez których przenika, a następnie ponownie zadaje te obrażenia pobliskim wrogom.<br><br><keywordMajor>Darkiński Zabójca:</keywordMajor> Zadaje <physicalDamage>obrażenia fizyczne równe <number of=\"DarkinFlatDamage\">65% obrażeń od ataku</number> pkt. + <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 dodatkowych obrażeń od ataku)</number> maks. zdrowia celu</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KaynW",
+            "name": "Dotyk Ostrza",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_w_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Kayn zadaje obrażenia i spowalnia cele w linii.",
+            "description": "Kayn tnie kosą do góry, zadając 85/130/175/220/265 (+110% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i spowalniając trafionych wrogów o 90%. Efekt zanika w ciągu 1.5 sek.\nCienisty Skrytobójca: Kayn może poruszać się podczas używania tej umiejętności i zwiększa jej zasięg.\nDarkiński Zabójca: Dodatkowo podrzuca trafionych wrogów na 1 sek.",
+            "markup": "Kayn tnie kosą do góry, zadając <physicalDamage><number of=\"TotalDamage\">85/130/175/220/265 (+110% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>spowalniając</status> trafionych wrogów o 90%. Efekt zanika w ciągu 1.5 sek.<br><br><keywordMajor>Cienisty Skrytobójca:</keywordMajor> Kayn może poruszać się podczas używania tej umiejętności i zwiększa jej zasięg.<br><br><keywordMajor>Darkiński Zabójca:</keywordMajor> Dodatkowo <status>podrzuca</status> trafionych wrogów na 1 sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "85/130/175/220/265"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "AssRange": [
+                    900
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    220,
+                    265
+                ],
+                "BoxWidth": [
+                    160
+                ],
+                "KnockupDuration": [
+                    1
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowIntensity": [
+                    -0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/220/265 (+110% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                220,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.55,
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KaynE",
+            "name": "Krok w Cieniu",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_e_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                19,
+                17,
+                15,
+                13
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "summary": "Kayn może przechodzić przez teren.",
+            "description": "Kayn zyskuje 40% prędkości ruchu oraz przenikanie i może przechodzić przez teren przez 7/7.5/8/8.5/9 sek. Kiedy po raz pierwszy wnika w teren, odzyskuje 90/100/110/120/130 (+45% dodatkowych obrażeń od ataku) pkt. zdrowia.\nEfekty unieruchamiające lub jednorazowe spędzenie ponad 1.5 sek. poza terenem kończą tę umiejętność wcześniej.\nCienisty Skrytobójca: Zyskujesz 70% prędkości ruchu i niewrażliwość na spowolnienie, a czas odnowienia skraca się do 10 sek.",
+            "details": "Przenikające jednostki mogą przechodzić przez inne jednostki.\nMaksymalny czas działania podczas walki z wrogimi bohaterami: 1.5 sek.",
+            "markup": "Kayn zyskuje <speed>40% prędkości ruchu</speed> oraz przenikanie i może przechodzić przez teren przez 7/7.5/8/8.5/9 sek. Kiedy po raz pierwszy wnika w teren, odzyskuje <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% dodatkowych obrażeń od ataku)</number> pkt. zdrowia</healing>.<br><br>Efekty <status>unieruchamiające</status> lub jednorazowe spędzenie ponad 1.5 sek. poza terenem kończą tę umiejętność wcześniej.<br><br><keywordMajor>Cienisty Skrytobójca:</keywordMajor> Zyskujesz <speed>70% prędkości ruchu</speed> i niewrażliwość na <status>spowolnienie</status>, a czas odnowienia skraca się do <number of=\"AssassinCDReduction\">10</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Czas działania",
+                    "text": "7/7.5/8/8.5/9"
+                },
+                {
+                    "name": "Leczenie",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "AssMS": [
+                    70
+                ],
+                "AssassinCDReduction": [
+                    10
+                ],
+                "HealAmount": [
+                    90,
+                    100,
+                    110,
+                    120,
+                    130
+                ],
+                "HealBADRatio": [
+                    0.45
+                ],
+                "LingerTime": [
+                    1.5
+                ],
+                "MS": [
+                    40
+                ],
+                "MaxInCombatTime": [
+                    1.5
+                ],
+                "WallWalkDuration": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "WarningParticleRange": [
+                    1250
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/100/110/120/130 (+45% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn zyskuje 40% prędkości ruchu oraz przenikanie i może przechodzić przez teren przez 7/7.5/8/8.5/9 sek. Kiedy po raz pierwszy wnika w teren, odzyskuje 90/100/110/120/130 (+45% dodatkowych obrażeń od ataku) pkt. zdrowia.\nEfekty unieruchamiające lub jednorazowe spędzenie ponad 1.5 sek. poza terenem kończą tę umiejętność wcześniej.\nCienisty Skrytobójca: Zyskujesz 70% prędkości ruchu i niewrażliwość na spowolnienie, a czas odnowienia skraca się do 7 sek.",
+                    "markup": "Kayn zyskuje <speed>40% prędkości ruchu</speed> oraz przenikanie i może przechodzić przez teren przez 7/7.5/8/8.5/9 sek. Kiedy po raz pierwszy wnika w teren, odzyskuje <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% dodatkowych obrażeń od ataku)</number> pkt. zdrowia</healing>.<br><br>Efekty <status>unieruchamiające</status> lub jednorazowe spędzenie ponad 1.5 sek. poza terenem kończą tę umiejętność wcześniej.<br><br><keywordMajor>Cienisty Skrytobójca:</keywordMajor> Zyskujesz <speed>70% prędkości ruchu</speed> i niewrażliwość na <status>spowolnienie</status>, a czas odnowienia skraca się do <number of=\"AssassinCDReduction\">7</number> sek."
+                },
+                "CHERRY": {
+                    "values": {
+                        "AssMS": [
+                            100
+                        ],
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn zyskuje 40% prędkości ruchu oraz przenikanie i może przechodzić przez teren przez 7/7.5/8/8.5/9 sek. Kiedy po raz pierwszy wnika w teren, odzyskuje 90/100/110/120/130 (+45% dodatkowych obrażeń od ataku) pkt. zdrowia.\nEfekty unieruchamiające lub jednorazowe spędzenie ponad 1.5 sek. poza terenem kończą tę umiejętność wcześniej.\nCienisty Skrytobójca: Zyskujesz 70% prędkości ruchu i niewrażliwość na spowolnienie, a czas odnowienia skraca się do 7 sek.",
+                    "markup": "Kayn zyskuje <speed>40% prędkości ruchu</speed> oraz przenikanie i może przechodzić przez teren przez 7/7.5/8/8.5/9 sek. Kiedy po raz pierwszy wnika w teren, odzyskuje <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% dodatkowych obrażeń od ataku)</number> pkt. zdrowia</healing>.<br><br>Efekty <status>unieruchamiające</status> lub jednorazowe spędzenie ponad 1.5 sek. poza terenem kończą tę umiejętność wcześniej.<br><br><keywordMajor>Cienisty Skrytobójca:</keywordMajor> Zyskujesz <speed>70% prędkości ruchu</speed> i niewrażliwość na <status>spowolnienie</status>, a czas odnowienia skraca się do <number of=\"AssassinCDReduction\">7</number> sek."
+                },
+                "KIWI": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn zyskuje 40% prędkości ruchu oraz przenikanie i może przechodzić przez teren przez 7/7.5/8/8.5/9 sek. Kiedy po raz pierwszy wnika w teren, odzyskuje 90/100/110/120/130 (+45% dodatkowych obrażeń od ataku) pkt. zdrowia.\nEfekty unieruchamiające lub jednorazowe spędzenie ponad 1.5 sek. poza terenem kończą tę umiejętność wcześniej.\nCienisty Skrytobójca: Zyskujesz 70% prędkości ruchu i niewrażliwość na spowolnienie, a czas odnowienia skraca się do 7 sek.",
+                    "markup": "Kayn zyskuje <speed>40% prędkości ruchu</speed> oraz przenikanie i może przechodzić przez teren przez 7/7.5/8/8.5/9 sek. Kiedy po raz pierwszy wnika w teren, odzyskuje <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% dodatkowych obrażeń od ataku)</number> pkt. zdrowia</healing>.<br><br>Efekty <status>unieruchamiające</status> lub jednorazowe spędzenie ponad 1.5 sek. poza terenem kończą tę umiejętność wcześniej.<br><br><keywordMajor>Cienisty Skrytobójca:</keywordMajor> Zyskujesz <speed>70% prędkości ruchu</speed> i niewrażliwość na <status>spowolnienie</status>, a czas odnowienia skraca się do <number of=\"AssassinCDReduction\">7</number> sek."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KaynR",
+            "name": "Wtargnięcie Umbry",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r1_primary.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "recharge": [
+                12,
+                11,
+                10
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Kayn ukrywa się w ciele wroga, zadając olbrzymie obrażenia, gdy wydostaje się na zewnątrz.",
+            "description": "Biernie: Bohaterowie, którzy otrzymają od Kayna obrażenia, zostaną oznaczeni na 3,15 sek.\nKayn opanowuje oznaczonego wroga, stając się niemożliwym do obrania za cel. Po 2.5 sek. lub po ponownym użyciu Kayn opuszcza ciało opanowanego wroga, zadając mu 150/250/350 (+150% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych.\nCienisty Skrytobójca: Zwiększa zasięg tej umiejętności i dystans, na który Kayn przedostanie się po opuszczeniu ciała, oraz odświeża czas odnowienia Kosy Darkinów przy opuszczaniu ciała.\nDarkiński Zabójca: Zadaje obrażenia fizyczne równe 15% (+10% / 100 dodatkowych obrażeń od ataku) maks. zdrowia celu i przywraca 11.25% (+7.5% / 100 dodatkowych obrażeń od ataku) pkt. zdrowia (75% wartości obrażeń).",
+            "details": "Jednostki, których nie można obrać za cel, nie mogą zostać trafione atakami i umiejętnościami wrogów, chyba że zostały dotknięte ich efektami wcześniej.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Bohaterowie, którzy otrzymają od Kayna obrażenia, zostaną oznaczeni na 3,15 sek.<br><br>Kayn opanowuje oznaczonego wroga, stając się niemożliwym do obrania za cel. Po <number of=\"InfestDuration\">2.5</number> sek. lub po <recast>ponownym użyciu</recast> Kayn opuszcza ciało opanowanego wroga, zadając mu <physicalDamage><number of=\"Damage\">150/250/350 (+150% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br><keywordMajor>Cienisty Skrytobójca:</keywordMajor> Zwiększa zasięg tej umiejętności i dystans, na który Kayn przedostanie się po opuszczeniu ciała, oraz odświeża czas odnowienia <spellName>Kosy Darkinów</spellName> przy opuszczaniu ciała.<br><br><keywordMajor>Darkiński Zabójca:</keywordMajor> Zadaje <physicalDamage>obrażenia fizyczne równe <number of=\"SlayerDamage\" times=\"100\" unit=\"%\">15% (+10% / 100 dodatkowych obrażeń od ataku)</number> maks. zdrowia celu</physicalDamage> i przywraca <healing><number of=\"HealValue\" times=\"100\" unit=\"%\">11.25% (+7.5% / 100 dodatkowych obrażeń od ataku)</number> pkt. zdrowia</healing> (<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">75%</number> wartości obrażeń).",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AssCastRange": [
+                    750
+                ],
+                "AssassinCastRange": [
+                    750
+                ],
+                "AssassinJumpOutDistance": [
+                    500
+                ],
+                "BaseCastRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "InfestDuration": [
+                    2.5
+                ],
+                "JumpOutDistance": [
+                    300
+                ],
+                "MinimumInfestTime": [
+                    0.5
+                ],
+                "SlayerHealPercent": [
+                    0.75
+                ],
+                "SlayerMaxHPBaseDamage": [
+                    0.15
+                ],
+                "SlayerMaxHPDamagerPer100AD": [
+                    0.001
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+150% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "HealValue": {
+                    "text": "11.25% (+7.5% / 100 dodatkowych obrażeń od ataku)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1125
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% / 100 dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.00075
+                            ]
+                        }
+                    ]
+                },
+                "SlayerDamage": {
+                    "text": "15% (+10% / 100 dodatkowych obrażeń od ataku)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% / 100 dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AssassinCastRange": [
+                            950
+                        ],
+                        "AssassinJumpOutDistance": [
+                            700
+                        ],
+                        "SlayerHealPercent": [
+                            0.5
+                        ],
+                        "SlayerMaxHPBaseDamage": [
+                            0.07
+                        ],
+                        "SlayerMaxHPDamagerPer100AD": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "HealValue": {
+                            "text": "3.5% (+2.5% / 100 dodatkowych obrażeń od ataku)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2.5% / 100 dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        },
+                        "SlayerDamage": {
+                            "text": "7% (+5% / 100 dodatkowych obrażeń od ataku)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% / 100 dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Biernie: Bohaterowie, którzy otrzymają od Kayna obrażenia, zostaną oznaczeni na 3,15 sek.\nKayn opanowuje oznaczonego wroga, stając się niemożliwym do obrania za cel. Po 2.5 sek. lub po ponownym użyciu Kayn opuszcza ciało opanowanego wroga, zadając mu 150/250/350 (+150% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych.\nCienisty Skrytobójca: Zwiększa zasięg tej umiejętności i dystans, na który Kayn przedostanie się po opuszczeniu ciała, oraz odświeża czas odnowienia Kosy Darkinów przy opuszczaniu ciała.\nDarkiński Zabójca: Zadaje obrażenia fizyczne równe 7% (+5% / 100 dodatkowych obrażeń od ataku) maks. zdrowia celu i przywraca 3.5% (+2.5% / 100 dodatkowych obrażeń od ataku) pkt. zdrowia (50% wartości obrażeń).",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Bohaterowie, którzy otrzymają od Kayna obrażenia, zostaną oznaczeni na 3,15 sek.<br><br>Kayn opanowuje oznaczonego wroga, stając się niemożliwym do obrania za cel. Po <number of=\"InfestDuration\">2.5</number> sek. lub po <recast>ponownym użyciu</recast> Kayn opuszcza ciało opanowanego wroga, zadając mu <physicalDamage><number of=\"Damage\">150/250/350 (+150% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br><keywordMajor>Cienisty Skrytobójca:</keywordMajor> Zwiększa zasięg tej umiejętności i dystans, na który Kayn przedostanie się po opuszczeniu ciała, oraz odświeża czas odnowienia <spellName>Kosy Darkinów</spellName> przy opuszczaniu ciała.<br><br><keywordMajor>Darkiński Zabójca:</keywordMajor> Zadaje <physicalDamage>obrażenia fizyczne równe <number of=\"SlayerDamage\" times=\"100\" unit=\"%\">7% (+5% / 100 dodatkowych obrażeń od ataku)</number> maks. zdrowia celu</physicalDamage> i przywraca <healing><number of=\"HealValue\" times=\"100\" unit=\"%\">3.5% (+2.5% / 100 dodatkowych obrażeń od ataku)</number> pkt. zdrowia</healing> (<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">50%</number> wartości obrażeń)."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KaynRJumpOut",
+                    "name": "Wtargnięcie Umbry",
+                    "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r2_primary.png",
+                    "ranks": 3,
+                    "range": [
+                        500
+                    ],
+                    "description": "Zakończ tę umiejętność wcześniej.",
+                    "castTime": 0,
+                    "channel": [
+                        2
+                    ],
+                    "castRange": [
+                        450
+                    ],
+                    "displayRange": [
+                        500
+                    ],
+                    "targeting": "clampedLocation",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilny",
+        "Szturm"
+    ],
+    "since": "7.14",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03243
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KaynBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.495,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "KaynCritAttack",
+            "castTime": 0.28,
+            "totalTime": 1.8,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

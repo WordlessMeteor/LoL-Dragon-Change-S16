@@ -1,0 +1,875 @@
+{
+    "id": 133,
+    "alias": "Quinn",
+    "name": "Quinn",
+    "title": "Demacia's Wings",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/133.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 28,
+        "armorPerLevel": 4.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 525,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 565,
+        "healthPerLevel": 107,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 269,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "QuinnPassive",
+            "name": "Harrier",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_passive.png",
+            "ranks": 1,
+            "summary": "Valor, Quinn's Demacian eagle, periodically marks enemies with Harrier. Quinn's first basic attack against Harrier targets will deal bonus physical damage.",
+            "description": "Every @f1@ seconds, Valor marks a nearby enemy with Harrier, revealing it for 4 seconds and causing Quinn's next Attack On-Hit against them to deal 15–120 (level 1–18) (+40% bonus AD) bonus physical damage.",
+            "details": "Cooldown is reduced by Critical Strike Chance.\nDeals 75 bonus damage to Monsters.",
+            "markup": "Every @f1@ seconds, Valor marks a nearby enemy with <keywordMajor>Harrier</keywordMajor>, revealing it for <number of=\"RevealDuration\">4</number> seconds and causing Quinn's next Attack  <OnHit>On-Hit</OnHit> against them to deal <physicalDamage><number of=\"BonusDamage\">15–120 (level 1–18) (+40% bonus AD)</number> bonus physical damage</physicalDamage>.",
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "ModesPassiveDamageMultiplier": [
+                    1
+                ],
+                "RevealDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "15–120 (level 1–18) (+40% bonus AD)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                21.1765,
+                                27.3529,
+                                33.5294,
+                                39.7059,
+                                45.8824,
+                                52.0588,
+                                58.2353,
+                                64.4118,
+                                70.5882,
+                                76.7647,
+                                82.9412,
+                                89.1176,
+                                95.2941,
+                                101.471,
+                                107.647,
+                                113.824,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% bonus AD",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "BonusMonsterDmg": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ModesPassiveDamageMultiplier": [
+                            1.15
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "17.25–138 (level 1–18) (+46% bonus AD)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        17.25,
+                                        24.3529,
+                                        31.4559,
+                                        38.5588,
+                                        45.6618,
+                                        52.7647,
+                                        59.8676,
+                                        66.9706,
+                                        74.0735,
+                                        81.1765,
+                                        88.2794,
+                                        95.3824,
+                                        102.485,
+                                        109.588,
+                                        116.691,
+                                        123.794,
+                                        130.897,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "46% bonus AD",
+                                    "values": [
+                                        0.46
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Every @f1@ seconds, Valor marks a nearby enemy with Harrier, revealing it for 4 seconds and causing Quinn's next Attack On-Hit against them to deal 17.25–138 (level 1–18) (+46% bonus AD) bonus physical damage.",
+                    "markup": "Every @f1@ seconds, Valor marks a nearby enemy with <keywordMajor>Harrier</keywordMajor>, revealing it for <number of=\"RevealDuration\">4</number> seconds and causing Quinn's next Attack  <OnHit>On-Hit</OnHit> against them to deal <physicalDamage><number of=\"BonusDamage\">17.25–138 (level 1–18) (+46% bonus AD)</number> bonus physical damage</physicalDamage>."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "QuinnQ",
+            "name": "Blinding Assault",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1025
+            ],
+            "summary": "Quinn calls Valor to mark an enemy and hinder its vision before damaging all enemies in the immediate area.",
+            "description": "Quinn orders Valor to dive, making the first enemy hit with Harrier, reducing their vision radius for 1.75 seconds and dealing 65/100/135/170/205 (+50% AP) (+80/85/90/95/100% bonus AD) physical damage to all surrounding enemies.\nIf the first enemy struck is not a champion, it is Disarmed for 1.75 seconds.",
+            "details": "Deals 100% increased damage to Monsters (130/200/270/340/410 (+100% AP) (+160/170/180/190/200% bonus AD)).",
+            "markup": "Quinn orders Valor to dive, making the first enemy hit with <keywordMajor>Harrier</keywordMajor>, reducing their vision radius for <number of=\"VisionReductionDuration\">1.75</number> seconds and dealing <physicalDamage><number of=\"TotalDamage\">65/100/135/170/205 (+50% AP) (+80/85/90/95/100% bonus AD)</number> physical damage</physicalDamage> to all surrounding enemies.<br><br>If the first enemy struck is not a champion, it is <status>Disarmed</status> for <number of=\"VisionReductionDuration\">1.75</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "65/100/135/170/205"
+                },
+                {
+                    "name": "Bonus AD Ratio",
+                    "text": "80/85/90/95/100%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    65,
+                    100,
+                    135,
+                    170,
+                    205
+                ],
+                "BonusMonsterDmgMult": [
+                    1
+                ],
+                "VisionReductionDuration": [
+                    1.75
+                ],
+                "VisionReductionRadius": [
+                    -1000
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/100/135/170/205 (+50% AP) (+80/85/90/95/100% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                100,
+                                135,
+                                170,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80/85/90/95/100% bonus AD",
+                            "values": [
+                                0.8,
+                                0.85,
+                                0.9,
+                                0.95,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageMonster": {
+                    "text": "130/200/270/340/410 (+100% AP) (+160/170/180/190/200% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                130,
+                                200,
+                                270,
+                                340,
+                                410
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160/170/180/190/200% bonus AD",
+                            "values": [
+                                1.6,
+                                1.7,
+                                1.8,
+                                1.9,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.9,
+                            1,
+                            1.1,
+                            1.2,
+                            1.3
+                        ],
+                        "APRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "65/100/135/170/205 (+75% AP) (+90/100/110/120/130% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        100,
+                                        135,
+                                        170,
+                                        205
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90/100/110/120/130% bonus AD",
+                                    "values": [
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageMonster": {
+                            "text": "130/200/270/340/410 (+150% AP) (+180/200/220/240/260% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        130,
+                                        200,
+                                        270,
+                                        340,
+                                        410
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% AP",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "180/200/220/240/260% bonus AD",
+                                    "values": [
+                                        1.8,
+                                        2,
+                                        2.2,
+                                        2.4,
+                                        2.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Quinn orders Valor to dive, making the first enemy hit with Harrier, reducing their vision radius for 1.75 seconds and dealing 65/100/135/170/205 (+75% AP) (+90/100/110/120/130% bonus AD) physical damage to all surrounding enemies.\nIf the first enemy struck is not a champion, it is Disarmed for 1.75 seconds.",
+                    "markup": "Quinn orders Valor to dive, making the first enemy hit with <keywordMajor>Harrier</keywordMajor>, reducing their vision radius for <number of=\"VisionReductionDuration\">1.75</number> seconds and dealing <physicalDamage><number of=\"TotalDamage\">65/100/135/170/205 (+75% AP) (+90/100/110/120/130% bonus AD)</number> physical damage</physicalDamage> to all surrounding enemies.<br><br>If the first enemy struck is not a champion, it is <status>Disarmed</status> for <number of=\"VisionReductionDuration\">1.75</number> seconds."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "QuinnQ",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "QuinnW",
+            "name": "Heightened Senses",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "No Cost",
+            "range": [
+                2100
+            ],
+            "summary": "Passively grants Quinn Attack Speed and Move Speed after she attacks a Harrier target. Activate to have Valor reveal a large area nearby.",
+            "description": "Passive: Attacking a Harrier target grants Quinn 28/41/54/67/80% Attack Speed and 20/25/30/35/40% Move Speed for 2 seconds.\nActive: Valor reveals a large area nearby for 2 seconds.",
+            "markup": "<spellPassive>Passive:</spellPassive> Attacking a <keywordMajor>Harrier</keywordMajor> target grants Quinn <attackSpeed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">28/41/54/67/80%</number> Attack Speed</attackSpeed> and <speed><number of=\"MovespeedAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> Move Speed</speed> for <number of=\"BuffDuration\">2</number> seconds.<br><br><spellActive>Active:</spellActive> Valor reveals a large area nearby for <number of=\"VisionDuration\">2</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Attack Speed",
+                    "text": "28/41/54/67/80%"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "AttackSpeedBonus": [
+                    0.28,
+                    0.41,
+                    0.54,
+                    0.67,
+                    0.8
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "CherryBonusHaste": [
+                    100
+                ],
+                "MovespeedAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "VisionDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    2100
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "QuinnWEnhanced",
+                    "speed": 2000,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "QuinnWTimingMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        150
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2100
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "QuinnE",
+            "name": "Vault",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                675
+            ],
+            "summary": "Quinn dashes to an enemy, dealing physical damage and slowing the target's Move Speed. Upon reaching the target, she leaps off the target, briefly interrupting it, and lands near her maximum Attack Range away from the target.",
+            "description": "Quinn dashes to an enemy, dealing 40/65/90/115/140 (+20% bonus AD) physical damage and marking them with Harrier. Quinn then leaps backwards from the target, slightly Knocking them Back and Slowing them by 50%, decaying over 1.5 seconds.",
+            "markup": "Quinn dashes to an enemy, dealing <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+20% bonus AD)</number> physical damage</physicalDamage> and marking them with <keywordMajor>Harrier</keywordMajor>. Quinn then leaps backwards from the target, slightly <status>Knocking</status> them <status>Back</status> and <status>Slowing</status> them by <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>, decaying over <number of=\"SlowDecayTime\">1.5</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDecayTime": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+20% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bonus AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                675
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "QuinnR",
+            "name": "Behind Enemy Lines",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                50,
+                25,
+                0
+            ],
+            "costText": "50/25/0 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Quinn and Valor team up to fly around at great speed. Ending the ability casts Skystrike, which deals damage to nearby enemies and marks champions with Harrier.",
+            "description": "Quinn calls to Valor, pairing up after channeling for 2 seconds gaining 70/100/130% Move Speed and allowing her to Recast this Ability. Attacking or using Blinding Assault or Vault automatically Recasts this Ability.\nRecast: Quinn and Valor perform an aerial maneuver, dealing 60/90/120 (+35% bonus AD) physical damage, marking champions with Harrier, and ending this Ability.",
+            "details": "Being damaged by non-minions removes the Move Speed bonus for 3 seconds.",
+            "markup": "Quinn calls to Valor, pairing up after channeling for 2 seconds gaining <speed><number of=\"MovementSpeedMod\" times=\"100\" unit=\"%\">70/100/130%</number> Move Speed</speed> and allowing her to <recast>Recast</recast> this Ability. Attacking or using <spellName>Blinding Assault</spellName> or <spellName>Vault</spellName> automatically <recast>Recasts</recast> this Ability.<br><br><recast>Recast</recast>: Quinn and Valor perform an aerial maneuver, dealing <physicalDamage><number of=\"Damage\">60/90/120 (+35% bonus AD)</number> physical damage</physicalDamage>, marking champions with <keywordMajor>Harrier</keywordMajor>, and ending this Ability.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/90/120"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "70/100/130%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120
+                ],
+                "HarrierCooldown": [
+                    7
+                ],
+                "MovementSpeedMod": [
+                    0.7,
+                    1,
+                    1.3
+                ],
+                "RHarrierMarkDuration": [
+                    4.5
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/90/120 (+35% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% bonus AD",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ],
+                        "HarrierCooldown": [
+                            5
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "60/90/120 (+100% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bonus AD",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Quinn calls to Valor, pairing up after channeling for 2 seconds gaining 70/100/130% Move Speed and allowing her to Recast this Ability. Attacking or using Blinding Assault or Vault automatically Recasts this Ability.\nRecast: Quinn and Valor perform an aerial maneuver, dealing 60/90/120 (+100% bonus AD) physical damage, marking champions with Harrier, and ending this Ability.",
+                    "markup": "Quinn calls to Valor, pairing up after channeling for 2 seconds gaining <speed><number of=\"MovementSpeedMod\" times=\"100\" unit=\"%\">70/100/130%</number> Move Speed</speed> and allowing her to <recast>Recast</recast> this Ability. Attacking or using <spellName>Blinding Assault</spellName> or <spellName>Vault</spellName> automatically <recast>Recasts</recast> this Ability.<br><br><recast>Recast</recast>: Quinn and Valor perform an aerial maneuver, dealing <physicalDamage><number of=\"Damage\">60/90/120 (+100% bonus AD)</number> physical damage</physicalDamage>, marking champions with <keywordMajor>Harrier</keywordMajor>, and ending this Ability."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobile",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00474
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.00447
+        }
+    ],
+    "attack": {
+        "castTime": 0.26263264,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "QuinnBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "QuinnCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

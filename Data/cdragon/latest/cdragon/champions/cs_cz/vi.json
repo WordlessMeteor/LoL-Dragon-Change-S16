@@ -1,0 +1,905 @@
+{
+    "id": 254,
+    "alias": "Vi",
+    "name": "Vi",
+    "title": "Piltoverská strážkyně pořádku",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/254.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 30,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 105,
+        "healthRegen": 2,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 295,
+        "manaPerLevel": 65,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViPassive",
+            "name": "Ochranný štít",
+            "icon": "game/assets/characters/vi/hud/icons2d/vipassive.png",
+            "ranks": 1,
+            "summary": "Vi si postupně nabíjí štít. Ten lze aktivovat zasáhnutím nepřítele nějakou schopností.",
+            "description": "Poté, co Vi zasáhne nějakého nepřítele nebo budovu některou ze svých aktivovatelných schopností, získá na 3 sek. štít o síle 10% maximálního zdraví bodů.",
+            "details": "Tato schopnost má přebíjecí dobu 16–7.5 (Úroveň 1–18) sek., která se zkrátí o 4 sek., kdykoliv Vi aktivuje Průbojné údery.",
+            "markup": "Poté, co Vi zasáhne nějakého nepřítele nebo budovu některou ze svých aktivovatelných schopností, získá na <number of=\"ShieldDuration\">3</number> sek. <shield>štít o síle <number of=\"TotalShield\">10% maximálního zdraví</number> bodů</shield>.",
+            "values": {
+                "CDReductionOn3Hit": [
+                    4
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "16–7.5 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                15.5,
+                                15,
+                                14.5,
+                                14,
+                                13.5,
+                                13,
+                                12.5,
+                                12,
+                                11.5,
+                                11,
+                                10.5,
+                                10,
+                                9.5,
+                                9,
+                                8.5,
+                                8,
+                                7.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "10% maximálního zdraví",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% maximálního zdraví",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViQ",
+            "name": "Drtivý úder",
+            "icon": "game/assets/characters/vi/hud/icons2d/viq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Vi nabije své rukavice a udeří tak mocně, až ji síla úderu přenese dopředu. Zasažené nepřátele odrazí zpět a způsobí jim jeden stupeň Průbojných úderů.",
+            "description": "Začátek nabíjení: Vi začne nabíjet mocný úder, čímž se sama zpomalí o 15%.\nUvolnění: Vi se rozběhne kupředu, v závislosti na době nabíjení způsobí 40/60/80/100/120 (+60% bonusového ÚP) až 100/150/200/250/300 (+150% bonusového ÚP) bodů fyzického poškození a na všechny zasažené nepřátele aplikuje efekt Průbojných úderů. Vi se zastaví po srážce s nepřátelským šampionem, kterého tím odhodí zpět.",
+            "details": "Ostatní jednotky s výjimkou šampionů přitáhne Vi k sobě.\nPokud dojde k přerušení nabíjení, začne se schopnosti počítat přebíjecí doba dlouhá 3 sekundy.",
+            "markup": "<charge>Začátek nabíjení:</charge> Vi začne nabíjet mocný úder, čímž se sama <status>zpomalí</status> o <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Uvolnění:</release> Vi se rozběhne kupředu, v závislosti na době nabíjení způsobí <physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+60% bonusového ÚP)</number> až <number of=\"MaxDamageTooltip\">100/150/200/250/300 (+150% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a na všechny zasažené nepřátele aplikuje efekt <spellName>Průbojných úderů</spellName>. Vi se zastaví po srážce s nepřátelským šampionem, kterého tím <status>odhodí</status> <status>zpět</status>.",
+            "levelUp": [
+                {
+                    "name": "Minimální poškození",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Maximální poškození",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "CanceledRefundTime": [
+                    3
+                ],
+                "ChargeDuration": [
+                    6
+                ],
+                "DashWallCheating": [
+                    50
+                ],
+                "ExtraDashRangeAtMaxCharge": [
+                    475
+                ],
+                "KnockbackDuration": [
+                    0.75
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MaxDamageMult": [
+                    2.5
+                ],
+                "MinDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "MinDashRange": [
+                    250
+                ],
+                "MinionDamageMult": [
+                    1
+                ],
+                "SelfSlow": [
+                    15
+                ],
+                "VFXChargeDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "100/150/200/250/300 (+150% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% bonusového ÚP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+60% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bonusového ÚP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageTooltip": {
+                            "text": "100/150/200/250/300 (+175% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "175% bonusového ÚP",
+                                    "values": [
+                                        1.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "40/60/80/100/120 (+70% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% bonusového ÚP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Začátek nabíjení: Vi začne nabíjet mocný úder, čímž se sama zpomalí o 15%.\nUvolnění: Vi se rozběhne kupředu, v závislosti na době nabíjení způsobí 40/60/80/100/120 (+70% bonusového ÚP) až 100/150/200/250/300 (+175% bonusového ÚP) bodů fyzického poškození a na všechny zasažené nepřátele aplikuje efekt Průbojných úderů. Vi se zastaví po srážce s nepřátelským šampionem, kterého tím odhodí zpět.",
+                    "markup": "<charge>Začátek nabíjení:</charge> Vi začne nabíjet mocný úder, čímž se sama <status>zpomalí</status> o <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Uvolnění:</release> Vi se rozběhne kupředu, v závislosti na době nabíjení způsobí <physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+70% bonusového ÚP)</number> až <number of=\"MaxDamageTooltip\">100/150/200/250/300 (+175% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a na všechny zasažené nepřátele aplikuje efekt <spellName>Průbojných úderů</spellName>. Vi se zastaví po srážce s nepřátelským šampionem, kterého tím <status>odhodí</status> <status>zpět</status>."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViW",
+            "name": "Průbojné údery",
+            "icon": "game/assets/characters/vi/hud/icons2d/viw.png",
+            "ranks": 5,
+            "costText": "Pasivní efekt",
+            "range": [
+                750
+            ],
+            "summary": "Vi svými ranami prorazí nepřítelovo brnění. Způsobí mu tak bonusové poškození a navíc získá bonus k rychlosti útoků.",
+            "description": "Pasivní efekt: Každý 3. útok proti témuž cíli způsobí dodatečné fyzické poškození ve výši 4/5/6/7/8% (+3.5% / 100 bonusového ÚP) maximálního zdraví, připraví jednotku o 20% brnění a poskytne Vi na 4 sek. 30/35/40/45/50% k rychlosti útoků. Zbývající přebíjecí doba Ochranného štítu se navíc zkrátí o 4 sek.",
+            "details": "Příšerám v džungli může schopnost způsobit maximálně 300 bodů poškození.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Každý 3. útok proti témuž cíli způsobí dodatečné <physicalDamage>fyzické poškození ve výši <number of=\"TotalDamageTooltip\" times=\"100\" unit=\"%\">4/5/6/7/8% (+3.5% / 100 bonusového ÚP)</number> maximálního zdraví</physicalDamage>, připraví jednotku o <scaleArmor><number of=\"ShredAmount\" unit=\"%\">20%</number> brnění</scaleArmor> a poskytne Vi na <number of=\"SharedBuffsDuration\">4</number> sek. <attackSpeed><number of=\"AttackSpeed\" unit=\"%\">30/35/40/45/50%</number> k rychlosti útoků</attackSpeed>. Zbývající přebíjecí doba <spellName>Ochranného štítu</spellName> se navíc zkrátí o <number of=\"ViPassive:CDReductionOn3Hit\">4</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Poškození v závislosti na maximálním zdraví",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "Rychlost útoků",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADCoefficient": [
+                    0.035
+                ],
+                "AttackSpeed": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MarkerBuffDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "SharedBuffsDuration": [
+                    4
+                ],
+                "ShredAmount": [
+                    20
+                ],
+                "StacksBeforeEffect": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "4/5/6/7/8% (+3.5% / 100 bonusového ÚP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 bonusového ÚP",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "ViPassive:CDReductionOn3Hit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViE",
+            "name": "Neúnavná síla",
+            "icon": "game/assets/characters/vi/hud/icons2d/vie.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                26,
+                32,
+                38,
+                44,
+                50
+            ],
+            "costText": "26/32/38/44/50 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "summary": "Vi svým dalším útokem prorazí cíl a způsobí poškození jednotkám, které se nacházejí za ním.",
+            "description": "Viin následující útok způsobí 10/35/60/85/110 (+110% ÚP) (+100% SS) bodů fyzického poškození cíli a nepřátelům, kteří stojí za ním.\nTato schopnost má 2 nabití (rychlost dobíjení 12/11/10/9/8 sek.).",
+            "markup": "Viin následující útok způsobí <physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+110% ÚP) (+100% SS)</number> bodů fyzického poškození</physicalDamage> cíli a nepřátelům, kteří stojí za ním.<br><br>Tato schopnost má 2 nabití (rychlost dobíjení 12/11/10/9/8 sek.).",
+            "levelUp": [
+                {
+                    "name": "Základní poškození",
+                    "text": "10/35/60/85/110"
+                },
+                {
+                    "name": "Doba dobíjení",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.1
+                ],
+                "AttackBuffDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    10,
+                    35,
+                    60,
+                    85,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "StaticCooldown": [
+                    1
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "10/35/60/85/110 (+110% ÚP) (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                35,
+                                60,
+                                85,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% ÚP",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                -1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "10/35/60/85/110 (+100% ÚP) (+100% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        35,
+                                        60,
+                                        85,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% ÚP",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% SS",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Viin následující útok způsobí 10/35/60/85/110 (+100% ÚP) (+100% SS) bodů fyzického poškození cíli a nepřátelům, kteří stojí za ním.\nTato schopnost má 2 nabití (rychlost dobíjení 12/11/10/9/8 sek.).",
+                    "markup": "Viin následující útok způsobí <physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+100% ÚP) (+100% SS)</number> bodů fyzického poškození</physicalDamage> cíli a nepřátelům, kteří stojí za ním.<br><br>Tato schopnost má 2 nabití (rychlost dobíjení 12/11/10/9/8 sek.)."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViR",
+            "name": "Konec odporu",
+            "icon": "game/assets/characters/vi/hud/icons2d/vir.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Vi naběhne na protivníka a každého, kdo se jí postaví do cesty, odrazí stranou. Když se dostane k cíli, vyhodí jej do vzduchu, vyskočí za ním a srazí jej znovu na zem.",
+            "description": "Vi si vybere jednoho nepřátelského šampiona, odhalí ho a nezastavitelně se k němu rozběhne. Jakmile se dostane až k němu, vyhodí ho na 1.3 sek. do vzduchu a způsobí mu 150/250/350 (+90% bonusového ÚP) bodů fyzického poškození.\nVšem ostatním nepřátelům, s nimiž se srazí, způsobí Vi poškození, odhodí je stranou a na 0.75 sek. je omráčí.",
+            "markup": "Vi si vybere jednoho nepřátelského šampiona, odhalí ho a nezastavitelně se k němu rozběhne. Jakmile se dostane až k němu, <status>vyhodí</status> ho na <number of=\"RStunDuration\">1.3</number> sek. <status>do vzduchu</status> a způsobí mu <physicalDamage><number of=\"Damage\">150/250/350 (+90% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.<br><br>Všem ostatním nepřátelům, s nimiž se srazí, způsobí Vi poškození, odhodí je stranou a na <number of=\"SecondaryTargetStunDuration\">0.75</number> sek. je <status>omráčí</status>.",
+            "levelUp": [
+                {
+                    "name": "Základní poškození",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "RBaseSpeed": [
+                    800
+                ],
+                "RBonusADRatio": [
+                    0.9
+                ],
+                "RStunDuration": [
+                    1.3
+                ],
+                "SecondaryTargetDamageMultiplier": [
+                    1
+                ],
+                "SecondaryTargetKnockbackDistance": [
+                    350
+                ],
+                "SecondaryTargetKnockbackDuration": [
+                    0.25
+                ],
+                "SecondaryTargetStunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+90% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bonusového ÚP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "150/250/350 (+90% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bonusového ÚP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            150,
+                            200,
+                            250
+                        ],
+                        "RBonusADRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "150/200/250 (+60% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% bonusového ÚP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryTargetDamage": {
+                            "text": "150/200/250 (+60% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% bonusového ÚP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vi si vybere jednoho nepřátelského šampiona, odhalí ho a nezastavitelně se k němu rozběhne. Jakmile se dostane až k němu, vyhodí ho na 1.3 sek. do vzduchu a způsobí mu 150/200/250 (+60% bonusového ÚP) bodů fyzického poškození.\nVšem ostatním nepřátelům, s nimiž se srazí, způsobí Vi poškození, odhodí je stranou a na 0.75 sek. je omráčí.",
+                    "markup": "Vi si vybere jednoho nepřátelského šampiona, odhalí ho a nezastavitelně se k němu rozběhne. Jakmile se dostane až k němu, <status>vyhodí</status> ho na <number of=\"RStunDuration\">1.3</number> sek. <status>do vzduchu</status> a způsobí mu <physicalDamage><number of=\"Damage\">150/200/250 (+60% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.<br><br>Všem ostatním nepřátelům, s nimiž se srazí, způsobí Vi poškození, odhodí je stranou a na <number of=\"SecondaryTargetStunDuration\">0.75</number> sek. je <status>omráčí</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Výpady",
+        "Automatický útok"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0273
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.36,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical"
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

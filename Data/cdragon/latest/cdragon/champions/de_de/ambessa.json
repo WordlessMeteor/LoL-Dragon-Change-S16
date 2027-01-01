@@ -1,0 +1,1359 @@
+{
+    "id": 799,
+    "alias": "Ambessa",
+    "name": "Ambessa",
+    "title": "Matriarchin des Krieges",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/799.png",
+    "resource": "Energie",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmbessaPassive",
+            "name": "Drachenhundstapfer",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_passive.png",
+            "ranks": 1,
+            "range": [
+                350
+            ],
+            "summary": "Wenn du während des Wirkens einer Fähigkeit einen Angriffs- oder Bewegungsbefehl eingibst, stürmt Ambessa nach dem Wirken der Fähigkeit ein Stück nach vorne, wodurch ihr nächster Angriff Bonusreichweite, Schaden und Angriffsgeschwindigkeit erhält und Energie zurückerstattet wird.",
+            "description": "Wenn Ambessa eine Fähigkeit wirkt, führt ein Befehl zum Bewegen oder Angreifen dazu, dass sie nach Beendigung der Fähigkeit in diese Richtung vorspringt.\nJede Aktivierung verleiht ihr für 4 Sekunden (max.: 3) eine Aufladung. Solange Ambessa eine Aufladung hat, erhält sie 75 Angriffsreichweite und 50% Angriffstempo. Angriffe verbrauchen eine Aufladung, um 5–25 (Stufe 1–18) (+20% zusätzlicher Angriffsschaden) normalen Schaden zu verursachen und 40/55/70 (Stufe 1/7/13) Energie wiederherzustellen.",
+            "details": "Kommandos, die während der Ausführungsdauer oder Dauer von Fähigkeiten oder Angriffen gegeben werden, werden gespeichert. Sobald die Fähigkeit oder der Angriff beendet ist, wird das zuletzt gespeicherte Kommando ausgeführt. Das Einleiten aufgeladener Angriffe kann nicht abgebrochen werden. Ein Stopp-Befehl, nachdem ein Angriffsbefehl während der Ausführung einer Fähigkeit gegeben wurde, bricht Ambessas Sprung ab, aber ihr Angriffsbefehl bleibt erhalten, wenn das Ziel in Reichweite ist.",
+            "markup": "Wenn Ambessa eine Fähigkeit wirkt, führt ein Befehl zum Bewegen oder Angreifen dazu, dass sie nach Beendigung der Fähigkeit in diese Richtung vorspringt.<br><br>Jede Aktivierung verleiht ihr für <number of=\"Attack_Buff_Duration\">4</number> Sekunden (max.: <number of=\"Attack_Buff_Max_Stacks\">3</number>) eine Aufladung. Solange Ambessa eine Aufladung hat, erhält sie <attention><number of=\"Attack_Range_Amount\">75</number>  Angriffsreichweite</attention> und <attackSpeed><number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">50%</number>  Angriffstempo</attackSpeed>. Angriffe verbrauchen eine Aufladung, um <physicalDamage><number of=\"Calc_OnHit_Damage_Flat\">5–25 (Stufe 1–18) (+20% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu verursachen und <keywordMajor><number of=\"Calc_OnHit_Energy_Refund\">40/55/70 (Stufe 1/7/13)</number> Energie</keywordMajor> wiederherzustellen.",
+            "values": {
+                "Attack_Buff_Duration": [
+                    4
+                ],
+                "Attack_Buff_Max_Stacks": [
+                    3
+                ],
+                "Attack_Range_Amount": [
+                    75
+                ],
+                "Attack_Range_Total": [
+                    200
+                ],
+                "Attack_Speed": [
+                    0.5
+                ],
+                "Buffer_Dash_Distance": [
+                    350
+                ],
+                "Buffer_Dash_Forgiveness_Window": [
+                    0.275
+                ],
+                "Buffer_Dash_Min_Distance": [
+                    175
+                ],
+                "Buffer_Dash_Time": [
+                    0.3
+                ],
+                "Buffer_Dash_W_Forgiveness_Window": [
+                    0.25
+                ],
+                "Buffer_Dash_Wall_Forgiveness": [
+                    500
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Damage_Flat": {
+                    "text": "5–25 (Stufe 1–18) (+20% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Energy_Refund": {
+                    "text": "40/55/70 (Stufe 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70
+                            ]
+                        }
+                    ]
+                },
+                "{01a5d393}": {
+                    "text": "10–50 (Stufe 1–18) (+40% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "by": "bonus ad*crit damage",
+                            "text": "40% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10–50 (Stufe 1–18)",
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "770/830/890/950 (Stufe 1/6/11/16) (+100% Lauftempo)",
+                    "parts": [
+                        {
+                            "levels": [
+                                770,
+                                770,
+                                770,
+                                770,
+                                770,
+                                830,
+                                830,
+                                830,
+                                830,
+                                830,
+                                890,
+                                890,
+                                890,
+                                890,
+                                890,
+                                950,
+                                950,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Lauftempo",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d87d470b}": {
+                    "text": "0",
+                    "parts": []
+                }
+            },
+            "castRange": [
+                350
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AmbessaQ",
+            "name": "Tollkühner Schwung/Wuchtschlag",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Energie",
+            "range": [
+                650
+            ],
+            "summary": "Ambessa fegt ihre Zwillingsdrachenhunde in einem Halbkreis vor sich her und fügt Gegnern, die von den Klingen getroffen werden, zusätzlichen Schaden zu. Wenn du einen Gegner triffst, wird die nächste Ausführung dieser Fähigkeit für kurze Zeit transformiert, sodass sie ihre Zwillingsdrachenhunde in einer Reihe vor sich niederwirft und dem ersten getroffenen Gegner zusätzlichen Schaden zufügt.",
+            "description": "Tollkühner Schwung: Ambessa schwingt ihre Klingen nach vorne und fügt Gegnern am Ende des Angriffs 40/60/80/100/120 (+60% zusätzlicher Angriffsschaden) + 4/4.5/5/5.5/6% (+3% / 100 zusätzlicher Angriffsschaden) max. Lebensschaden zu. Alle anderen Gegner erleiden 50% Schaden. Wenn du einen Gegner triffst, wird Wuchtschlag vorbereitet.\nWuchtschlag: Ambessa schlägt ihre Klingen nieder und verursacht 50/75/100/125/150 (+90% zusätzlicher Angriffsschaden) + 4/4.5/5/5.5/6% (+4% / 100 zusätzlicher Angriffsschaden) max. Lebensschaden gegen den ersten getroffenen Gegner. Alle anderen Gegner erleiden 50% Schaden.",
+            "details": "Verursacht gegen Monster zusätzlich 75 normalen Schaden.\nDer Anteil an max. Lebensschaden gegen Monster ist auf 100–300 (Stufe 1–18) begrenzt.",
+            "markup": "<spellActive>Tollkühner Schwung</spellActive>: Ambessa schwingt ihre Klingen nach vorne und fügt Gegnern am Ende des Angriffs <physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+60% zusätzlicher Angriffsschaden)</number> + <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+3% / 100 zusätzlicher Angriffsschaden)</number> max. Lebensschaden</physicalDamage> zu. Alle anderen Gegner erleiden <number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> Schaden. Wenn du einen Gegner triffst, wird <spellActive>Wuchtschlag</spellActive> vorbereitet.<br><br><spellActive>Wuchtschlag</spellActive>: Ambessa schlägt ihre Klingen nieder und verursacht <physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+90% zusätzlicher Angriffsschaden)</number> + <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+4% / 100 zusätzlicher Angriffsschaden)</number> max. Lebensschaden </physicalDamage> gegen den ersten getroffenen Gegner. Alle anderen Gegner erleiden <number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> Schaden.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Tollkühner Schwung | Schaden",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Tollkühner Schwung | max. Lebensschaden",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "Wuchtschlag | Schaden",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Wuchtschlag | max. Lebensschaden",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "Damage_1_BAD_Ratio": [
+                    0.6
+                ],
+                "Damage_1_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Damage_1_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_1_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Damage_2_BAD_Ratio": [
+                    0.9
+                ],
+                "Damage_2_Base": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Damage_2_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_2_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Swap_Duration": [
+                    4
+                ],
+                "Swap_Static_Cooldown": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_1_Max": {
+                    "text": "40/60/80/100/120 (+60% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+3% / 100 zusätzlicher Angriffsschaden)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Max": {
+                    "text": "50/75/100/125/150 (+90% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+4% / 100 zusätzlicher Angriffsschaden)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Flat_Bonus": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Percent_Cap": {
+                    "text": "100–300 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "{1442dbe0}": {
+                    "text": "2/2.25/2.5/2.75/3% (+2% / 100 zusätzlicher Angriffsschaden)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "{17768f39}": {
+                    "text": "2/2.25/2.5/2.75/3% (+1.5% / 100 zusätzlicher Angriffsschaden)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.5% / 100 zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "{3ce89b9e}": {
+                    "text": "25/37.5/50/62.5/75 (+45% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                37.5,
+                                50,
+                                62.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{a7907b77}": {
+                    "text": "20/30/40/50/60 (+30% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage_1_BAD_Ratio": [
+                            0.45
+                        ],
+                        "Damage_1_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ],
+                        "Damage_2_BAD_Ratio": [
+                            0.7
+                        ],
+                        "Damage_2_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage_1_Max": {
+                            "text": "40/60/80/100/120 (+45% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "45% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_1_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+3% / 100 zusätzlicher Angriffsschaden)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Max": {
+                            "text": "50/75/100/125/150 (+70% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+4% / 100 zusätzlicher Angriffsschaden)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "4% / 100 zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.0004
+                                    ]
+                                }
+                            ]
+                        },
+                        "{1442dbe0}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+2% / 100 zusätzlicher Angriffsschaden)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "{17768f39}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+1.5% / 100 zusätzlicher Angriffsschaden)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "{3ce89b9e}": {
+                            "text": "25/37.5/50/62.5/75 (+35% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        37.5,
+                                        50,
+                                        62.5,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a7907b77}": {
+                            "text": "20/30/40/50/60 (+22.5% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "22.5% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.225
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Tollkühner Schwung: Ambessa schwingt ihre Klingen nach vorne und fügt Gegnern am Ende des Angriffs 40/60/80/100/120 (+45% zusätzlicher Angriffsschaden) + 2/2.75/3.5/4.25/5% (+3% / 100 zusätzlicher Angriffsschaden) max. Lebensschaden zu. Alle anderen Gegner erleiden 50% Schaden. Wenn du einen Gegner triffst, wird Wuchtschlag vorbereitet.\nWuchtschlag: Ambessa schlägt ihre Klingen nieder und verursacht 50/75/100/125/150 (+70% zusätzlicher Angriffsschaden) + 2/2.75/3.5/4.25/5% (+4% / 100 zusätzlicher Angriffsschaden) max. Lebensschaden gegen den ersten getroffenen Gegner. Alle anderen Gegner erleiden 50% Schaden.",
+                    "markup": "<spellActive>Tollkühner Schwung</spellActive>: Ambessa schwingt ihre Klingen nach vorne und fügt Gegnern am Ende des Angriffs <physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+45% zusätzlicher Angriffsschaden)</number> + <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+3% / 100 zusätzlicher Angriffsschaden)</number> max. Lebensschaden</physicalDamage> zu. Alle anderen Gegner erleiden <number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> Schaden. Wenn du einen Gegner triffst, wird <spellActive>Wuchtschlag</spellActive> vorbereitet.<br><br><spellActive>Wuchtschlag</spellActive>: Ambessa schlägt ihre Klingen nieder und verursacht <physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+70% zusätzlicher Angriffsschaden)</number> + <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+4% / 100 zusätzlicher Angriffsschaden)</number> max. Lebensschaden </physicalDamage> gegen den ersten getroffenen Gegner. Alle anderen Gegner erleiden <number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> Schaden."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AmbessaW",
+            "name": "Verstoßen",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Energie",
+            "range": [
+                325
+            ],
+            "summary": "Ambessa erhält einen Schild, schützt sich kurzzeitig und schlägt dann auf den Boden, um Gegnern in der Nähe Schaden zuzufügen. Wenn sie Schaden geblockt hat, der nicht von Vasallen verursacht wurde, während sie sich geschützt hat, verursacht diese Fähigkeit erhöhten Schaden.",
+            "description": "Ambessa erhält für 1.5 Sekunden einen 50–320 (Stufe 1–18) (+150% zusätzlicher Angriffsschaden) Schild und bereitet sich für 0.5 Sekunden vor. Dann schlägt sie auf den Boden und fügt Gegnern in der Nähe 50/75/100/125/150 (+50% zusätzlicher Angriffsschaden) normalen Schaden zu. Damit erhöht sich der Wert auf 75/112.5/150/187.5/225 (+75% zusätzlicher Angriffsschaden) normalen Schaden, wenn sie sich auf Schaden eines gegnerischen Champions, eines großen Monsters oder eines Gebäudes vorbereitet hat.",
+            "markup": "Ambessa erhält für <number of=\"Shield_Duration\">1.5</number> Sekunden einen <shield><number of=\"Calc_Shield\">50–320 (Stufe 1–18) (+150% zusätzlicher Angriffsschaden)</number> Schild</shield> und bereitet sich für <number of=\"Buff_Duration\">0.5</number> Sekunden vor. Dann schlägt sie auf den Boden und fügt Gegnern in der Nähe <physicalDamage><number of=\"Calc_Damage_Low\">50/75/100/125/150 (+50% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu. Damit erhöht sich der Wert auf <physicalDamage><number of=\"Calc_Damage_High\">75/112.5/150/187.5/225 (+75% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>, wenn sie sich auf Schaden eines gegnerischen Champions, eines großen Monsters oder eines Gebäudes vorbereitet hat.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Buff_Duration": [
+                    0.5
+                ],
+                "DamageADRatio": [
+                    0.5
+                ],
+                "Dash_Delay": [
+                    0.225
+                ],
+                "HighDamageMultiplier": [
+                    1.5
+                ],
+                "Shield_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_High": {
+                    "text": "75/112.5/150/187.5/225 (+75% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Low": {
+                    "text": "50/75/100/125/150 (+50% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield": {
+                    "text": "50–320 (Stufe 1–18) (+150% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65.8824,
+                                81.7647,
+                                97.6471,
+                                113.529,
+                                129.412,
+                                145.294,
+                                161.176,
+                                177.059,
+                                192.941,
+                                208.824,
+                                224.706,
+                                240.588,
+                                256.471,
+                                272.353,
+                                288.235,
+                                304.118,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AmbessaE",
+            "name": "Zerfetzen",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Energie",
+            "range": [
+                325
+            ],
+            "summary": "Ambessa peitscht ihre Zwillingsdrachenhunde um sich herum und fügt Gegnern in der Nähe Schaden zu und verlangsamt sie. Wenn du „Drachenhundstapfer“ mit dieser Fähigkeit auslöst, schlägt sie am Ende des Sprungs ein zweites Mal zu.",
+            "description": "Ambessa peitscht mit ihren Ketten und verursacht 40/60/80/100/120 (+50% zusätzlicher Angriffsschaden) normalen Schaden und verlangsamt Gegner um 99%. Dieser Wert löst sich über 1 Sekunden auf. Wenn du Drachenhundstapfer mit dieser Fähigkeit startest, löst dies einen zusätzlichen Schlag aus.",
+            "markup": "Ambessa peitscht mit ihren Ketten und verursacht <physicalDamage><number of=\"Calc_Damage_Flat\">40/60/80/100/120 (+50% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> und <status>verlangsamt</status> Gegner um <status><number of=\"Slow_Amount\" times=\"100\" unit=\"%\">99%</number></status>. Dieser Wert löst sich über <number of=\"Slow_Duration\">1</number> Sekunden auf. Wenn du <spellName>Drachenhundstapfer</spellName> mit dieser Fähigkeit startest, löst dies einen zusätzlichen Schlag aus.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "Damage_Flat_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Flat": {
+                    "text": "40/60/80/100/120 (+50% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.225,
+            "castRange": [
+                325
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AmbessaR",
+            "name": "Öffentliche Hinrichtung",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                1250
+            ],
+            "summary": "Ambessa teleportiert sich umgehend zu dem am weitesten entfernten gegnerischen Champion in einer von ihr gewählten Linie und unterdrückt ihn bei ihrer Ankunft. Dann rammt sie den Gegner in den Boden, wo er Schaden nimmt und betäubt wird.",
+            "description": "Passiv: Ambessa erhält 10/20/30% Rüstungsdurchdringung und ihre Fähigkeiten heilen sie um 15/17.5/20% (+50% × Lebensraub) des von ihr verursachten Schadens.\nAktiv: Ambessa wird Unaufhaltsam und springt zu dem Gegner, der auf einer Linie am weitesten entfernt ist. Sie unterdrückt den Gegner für 0.75 Sekunden und rammt ihn in den Boden. Damit verursacht sie 150/250/350 (+80% zusätzlicher Angriffsschaden) normalen Schaden und betäubt ihn 0.4 Sekunden lang.",
+            "details": "Heilung ist zu 25% effektiv gegen Vasallen und zu 25% effektiv gegen Monster.",
+            "markup": "<spellPassive>Passiv</spellPassive>: Ambessa erhält <armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">10/20/30%</number>  Rüstungsdurchdringung</armorPen> und ihre Fähigkeiten <healing>heilen sie um <number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × Lebensraub)</number> des von ihr verursachten Schadens</healing>.<br><br><spellActive>Aktiv</spellActive>: Ambessa wird <attention>Unaufhaltsam</attention> und springt zu dem Gegner, der auf einer Linie am weitesten entfernt ist. Sie <status>unterdrückt</status> den Gegner für <number of=\"Suppress_Duration\">0.75</number> Sekunden und rammt ihn in den Boden. Damit verursacht sie <physicalDamage><number of=\"Calc_Damage\">150/250/350 (+80% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> und <status>betäubt</status> ihn <number of=\"Stun_Duration\">0.4</number> Sekunden lang.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Rüstungsdurchdringung",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "Heilung",
+                    "text": "15/17.5/20%"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "Armor_Penetration": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Omnivamp": [
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "Omnivamp_LifeStealScaling": [
+                    0.5
+                ],
+                "Omnivamp_MinionMod": [
+                    0.25
+                ],
+                "Omnivamp_MonsterMod": [
+                    0.25
+                ],
+                "Stun_Duration": [
+                    0.4
+                ],
+                "Suppress_Duration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Calc_Damage": {
+                    "text": "150/250/350 (+80% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Omnivamp": {
+                    "text": "15/17.5/20% (+50% × Lebensraub)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "life steal",
+                            "text": "50% × Lebensraub",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ],
+                        "Armor_Penetration": [
+                            0.075,
+                            0.15,
+                            0.225
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage": {
+                            "text": "150/250/350 (+70% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Ambessa erhält 7.5/15/22.5% Rüstungsdurchdringung und ihre Fähigkeiten heilen sie um 15/17.5/20% (+50% × Lebensraub) des von ihr verursachten Schadens.\nAktiv: Ambessa wird Unaufhaltsam und springt zu dem Gegner, der auf einer Linie am weitesten entfernt ist. Sie unterdrückt den Gegner für 0.75 Sekunden und rammt ihn in den Boden. Damit verursacht sie 150/250/350 (+70% zusätzlicher Angriffsschaden) normalen Schaden und betäubt ihn 0.4 Sekunden lang.",
+                    "markup": "<spellPassive>Passiv</spellPassive>: Ambessa erhält <armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">7.5/15/22.5%</number>  Rüstungsdurchdringung</armorPen> und ihre Fähigkeiten <healing>heilen sie um <number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × Lebensraub)</number> des von ihr verursachten Schadens</healing>.<br><br><spellActive>Aktiv</spellActive>: Ambessa wird <attention>Unaufhaltsam</attention> und springt zu dem Gegner, der auf einer Linie am weitesten entfernt ist. Sie <status>unterdrückt</status> den Gegner für <number of=\"Suppress_Duration\">0.75</number> Sekunden und rammt ihn in den Boden. Damit verursacht sie <physicalDamage><number of=\"Calc_Damage\">150/250/350 (+70% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> und <status>betäubt</status> ihn <number of=\"Stun_Duration\">0.4</number> Sekunden lang."
+                }
+            },
+            "castTime": 0.7,
+            "castRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Stürmer"
+    ],
+    "since": "14.22",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0204
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmbessaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

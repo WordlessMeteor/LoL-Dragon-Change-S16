@@ -1,0 +1,971 @@
+{
+    "id": 777,
+    "alias": "Yone",
+    "name": "요네",
+    "title": "잊히지 못한 자",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/777.png",
+    "resource": "기류",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.6,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 500,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YonePassive",
+            "name": "사냥꾼의 길",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonepassive.png",
+            "ranks": 1,
+            "summary": "요네가 두 번째 공격을 할 때마다 마법 피해를 입힙니다. 또한 요네의 치명타 확률이 증가합니다.",
+            "description": "강철과 영혼: 두 자루의 검을 다루는 요네는 두 번째 공격을 할 때마다 50%의 마법 피해를 입힙니다.\n의지: 요네의 치명타 확률이 100% 증가하지만, 치명타 피해량이 200%까지 감소합니다. 100%를 초과하는 치명타 확률 1%당 0.5의 추가 공격력을 얻습니다.",
+            "details": "의지는 다른 치명타 확률 조정 효과 적용 후 계산됩니다.\n현재 추가 수치: 치명타 확률 @f2@%, 추가 공격력 @f3@",
+            "markup": "<spellPassive>강철과 영혼:</spellPassive> 두 자루의 검을 다루는 요네는 두 번째 공격을 할 때마다 <magicDamage><number of=\"MagicDamageSplit\" times=\"100\" unit=\"%\">50%</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><spellPassive>의지:</spellPassive> 요네의 치명타 확률이 <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number> 증가하지만, 치명타 피해량이 <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>까지 감소합니다. 100%를 초과하는 치명타 확률 1%당 <physicalDamage><number of=\"YoneCritToAD\" times=\"0.01\">0.5</number>의 추가 공격력</physicalDamage>을 얻습니다.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "MagicDamageSplit": [
+                    0.5
+                ],
+                "YoneCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YoneQ",
+            "name": "필멸의 검",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoneq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                450
+            ],
+            "summary": "전방으로 검을 내질러 일직선상의 모든 적에게 피해를 입힙니다.\n적중 시, 몇 초간 폭풍 구름 효과가 1회 중첩됩니다. 2회 중첩되면 전방으로 돌진하며 돌풍을 날려 적을 공중으로 띄워 올립니다.",
+            "description": "전방으로 검을 내질러 25/50/75/100/125 (+105% 공격력)의 물리 피해를 입힙니다.\n적중 시, 6초간 1회 중첩됩니다. 2회 중첩되면 요네가 전방으로 돌진하며 돌풍을 날려 0.75초 동안 적을 공중으로 띄워 올리고 25/50/75/100/125 (+105% 공격력)의 물리 피해를 입힙니다.",
+            "details": "이 스킬은 기본 공격으로 간주되어 치명타로 25/50/75/100/125 (+210% 공격력)의 물리 피해를 입힐 수 있고 처음 맞힌 적에게 적중 시 효과와 생명력 흡수를 적용합니다. 또한 군중 제어기에 방해를 받으며 공격 속도로 재사용 대기시간과 시전 소요 시간을 단축할 수 있습니다.",
+            "markup": "전방으로 검을 내질러 <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>적중 시, <number of=\"BuffDuration\">6</number>초간 1회 중첩됩니다. 2회 중첩되면 요네가 전방으로 돌진하며 돌풍을 날려 <number of=\"Q3KnockupDuration\">0.75</number>초 동안 적을 <status>공중으로 띄워 올리고</status> <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Q3AoESize": [
+                    100
+                ],
+                "Q3DashSpeed": [
+                    1500
+                ],
+                "Q3KnockupDuration": [
+                    0.75
+                ],
+                "Q3KnockupHeight": [
+                    0.5
+                ],
+                "Q3MaxDistance": [
+                    450
+                ],
+                "Q3MinDistance": [
+                    450
+                ],
+                "QAttackSpeedCDMax": [
+                    0.66667
+                ],
+                "QAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "QBaseCastTime": [
+                    0.35
+                ],
+                "Width": [
+                    80
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "25/50/75/100/125 (+105% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 공격력",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "25/50/75/100/125 (+210% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% 공격력",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "YoneQ3Missile",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YoneW",
+            "name": "영혼 가르기",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonew.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                700
+            ],
+            "summary": "전방 원뿔 범위 내 모든 적을 가르며 보호막을 획득합니다. 적중한 챔피언 수만큼 보호막 흡수량이 증가합니다.\n영혼 가르기의 재사용 대기시간과 시전 시간은 공격 속도에 비례합니다.",
+            "description": "요네가 전방을 가르며 5/10/15/20/25+최대 체력의 4/4.5/5/5.5/6%에 해당하는 물리 피해 및 5/10/15/20/25+최대 체력의 4/4.5/5/5.5/6%에 해당하는 마법 피해를 입힙니다.\n요네의 공격이 적중하면 1.5초 동안 40–90 (레벨 1–18) (+65% 추가 공격력)의 보호막을 얻습니다. 적중한 챔피언 수만큼 보호막 흡수량이 증가합니다.",
+            "details": "챔피언에게 처음으로 공격을 적중시키면 보호막 흡수량이 100% 증가하고, 이후 공격을 적중시킨 챔피언 한 명당 50% 증가합니다.\n공격 속도로 이 스킬의 재사용 대기시간과 시전 소요 시간을 단축할 수 있습니다.\n미니언의 경우 총 피해량은 최소 30–400 (레벨 1–18)입니다.",
+            "markup": "요네가 전방을 가르며 <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number>+최대 체력의 <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number>에 해당하는 물리 피해</physicalDamage> 및 <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number>+최대 체력의 <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number>에 해당하는 마법 피해</magicDamage>를 입힙니다.<br><br>요네의 공격이 적중하면 <number of=\"ShieldDuration\">1.5</number>초 동안 <shield><number of=\"WShield\">40–90 (레벨 1–18) (+65% 추가 공격력)</number>의 보호막</shield>을 얻습니다. 적중한 챔피언 수만큼 <shield>보호막</shield> 흡수량이 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "최대 체력 비례 총 피해량",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealing": [
+                    0
+                ],
+                "BaseShield": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "ConeWidth": [
+                    40
+                ],
+                "FirstChampShieldMultiplier": [
+                    1
+                ],
+                "HealthStealMultiplier": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ],
+                "MinionMod": [
+                    0.25
+                ],
+                "SecondChampShieldMultiplier": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldbADRatio": [
+                    0.65
+                ],
+                "WAttackSpeedCDMax": [
+                    0.57142
+                ],
+                "WAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "WAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "WAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "WBaseCastTime": [
+                    0.5
+                ],
+                "WCritMultiplier": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinimumDamageMinions": {
+                    "text": "30–400 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                240,
+                                280,
+                                320,
+                                360,
+                                400
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150–320 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270,
+                                280,
+                                290,
+                                300,
+                                310,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "WDamage": {
+                    "text": "10/20/30/40/50 (+100% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "WShield": {
+                    "text": "40–90 (레벨 1–18) (+65% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                42.9412,
+                                45.8824,
+                                48.8235,
+                                51.7647,
+                                54.7059,
+                                57.6471,
+                                60.5882,
+                                63.5294,
+                                66.4706,
+                                69.4118,
+                                72.3529,
+                                75.2941,
+                                78.2353,
+                                81.1765,
+                                84.1176,
+                                87.0588,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% 추가 공격력",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "{8dfeb810}": {
+                    "text": "20–100% (레벨 1–18) 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20–100% (레벨 1–18) 공격력",
+                            "levels": [
+                                0.2,
+                                0.247059,
+                                0.294118,
+                                0.341176,
+                                0.388235,
+                                0.435294,
+                                0.482353,
+                                0.529412,
+                                0.576471,
+                                0.623529,
+                                0.670588,
+                                0.717647,
+                                0.764706,
+                                0.811765,
+                                0.858824,
+                                0.905882,
+                                0.952941,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldbADRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "WShield": {
+                            "text": "40–90 (레벨 1–18) (+75% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        42.9412,
+                                        45.8824,
+                                        48.8235,
+                                        51.7647,
+                                        54.7059,
+                                        57.6471,
+                                        60.5882,
+                                        63.5294,
+                                        66.4706,
+                                        69.4118,
+                                        72.3529,
+                                        75.2941,
+                                        78.2353,
+                                        81.1765,
+                                        84.1176,
+                                        87.0588,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% 추가 공격력",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "요네가 전방을 가르며 5/10/15/20/25+최대 체력의 4/4.5/5/5.5/6%에 해당하는 물리 피해 및 5/10/15/20/25+최대 체력의 4/4.5/5/5.5/6%에 해당하는 마법 피해를 입힙니다.\n요네의 공격이 적중하면 1.5초 동안 40–90 (레벨 1–18) (+75% 추가 공격력)의 보호막을 얻습니다. 적중한 챔피언 수만큼 보호막 흡수량이 증가합니다.",
+                    "markup": "요네가 전방을 가르며 <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number>+최대 체력의 <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number>에 해당하는 물리 피해</physicalDamage> 및 <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number>+최대 체력의 <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number>에 해당하는 마법 피해</magicDamage>를 입힙니다.<br><br>요네의 공격이 적중하면 <number of=\"ShieldDuration\">1.5</number>초 동안 <shield><number of=\"WShield\">40–90 (레벨 1–18) (+75% 추가 공격력)</number>의 보호막</shield>을 얻습니다. 적중한 챔피언 수만큼 <shield>보호막</shield> 흡수량이 증가합니다."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YoneE",
+            "name": "영혼해방",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonee.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                25000
+            ],
+            "summary": "요네의 영혼이 육신을 떠나 이동 속도가 증가합니다. 지속시간이 끝나면 요네의 영혼은 다시 육신으로 돌아오며 영혼 상태에서 입힌 피해량의 일부를 다시 입힙니다.",
+            "description": "요네가 5초 동안 영혼 상태가 되어 육신을 떠나고 이동 속도가 10%에서 30%까지 점차 증가합니다.\n영혼 상태가 끝나면 다시 육신으로 돌아오며 영혼 상태에서 챔피언에게 입힌 모든 기본 공격 및 스킬 피해량의 25/27.5/30/32.5/35%를 다시 입힙니다. 영혼 상태에서 스킬을 재사용할 수 있습니다.\n재사용 시: 영혼 상태를 더 일찍 종료합니다.",
+            "details": "요네가 강력한 군중 제어 효과의 영향을 받는 동안에는 돌아올 수 없습니다.",
+            "markup": "요네가 <number of=\"ReturnTimer\">5</number>초 동안 영혼 상태가 되어 육신을 떠나고 <speed>이동 속도가 <number of=\"StartingMS\" times=\"100\" unit=\"%\">10%</number></speed>에서 <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30%</number></speed>까지 점차 증가합니다. <br><br>영혼 상태가 끝나면 다시 육신으로 돌아오며 영혼 상태에서 챔피언에게 입힌 모든 기본 공격 및 스킬 피해량의 <number of=\"DeathmarkPercent\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35%</number>를 다시 입힙니다. 영혼 상태에서 스킬을 <recast>재사용</recast>할 수 있습니다.<br><br><recast>재사용 시: </recast>영혼 상태를 더 일찍 종료합니다.",
+            "levelUp": [
+                {
+                    "name": "2차 피해량",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "DeathmarkBase": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "DeathmarkPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "EDashRange": [
+                    300
+                ],
+                "EDashSpeed": [
+                    1200
+                ],
+                "MissingHealthPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "MovementSpeed": [
+                    0.3
+                ],
+                "OnHitIncrease": [
+                    0.25
+                ],
+                "RecastLockout": [
+                    0.5
+                ],
+                "ReturnTimer": [
+                    5
+                ],
+                "StartingMS": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{df232269}": {
+                    "text": "20/35/50/65/80 (+25% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% 공격력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "YoneR",
+            "name": "운명봉인",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoner.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                1000
+            ],
+            "summary": "요네가 강력한 일격을 날리며 경로에 있는 마지막 챔피언 뒤로 순간적으로 이동하고 적중한 모든 적을 자신 쪽으로 끌어당깁니다.",
+            "description": "요네가 경로에 있는 모든 적을 공격해 100/200/300 (+40% 추가 공격력)의 물리 피해와 100/200/300 (+40% 추가 공격력)의 마법 피해를 입히고 경로에 있는 마지막 챔피언 뒤로 순간이동해 적중한 모든 적을 자신 쪽으로 끌어당기며 공중으로 띄워 올립니다.",
+            "details": "적 챔피언이 맞지 않았다면 최대 사거리만큼 순간적으로 이동합니다.",
+            "markup": "요네가 경로에 있는 모든 적을 공격해 <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+40% 추가 공격력)</number>의 물리 피해</physicalDamage>와 <magicDamage><number of=\"TooltipDamage\">100/200/300 (+40% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히고 경로에 있는 마지막 챔피언 뒤로 순간이동해 적중한 모든 적을 자신 쪽으로 끌어당기며 <status>공중으로 띄워 올립니다</status>.",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "BlinkDistanceBehindTarget": [
+                    200
+                ],
+                "RKnockTowardsDampener": [
+                    0.8
+                ],
+                "RKnockTowardsSpeed": [
+                    3000
+                ],
+                "RKnockupDuration": [
+                    0.75
+                ],
+                "RKnockupHeight": [
+                    0.5
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+80% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 추가 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TooltipDamage": {
+                    "text": "100/200/300 (+40% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 추가 공격력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "200/400/600 (+100% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 추가 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipDamage": {
+                            "text": "100/200/300 (+50% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 추가 공격력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "요네가 경로에 있는 모든 적을 공격해 100/200/300 (+50% 추가 공격력)의 물리 피해와 100/200/300 (+50% 추가 공격력)의 마법 피해를 입히고 경로에 있는 마지막 챔피언 뒤로 순간이동해 적중한 모든 적을 자신 쪽으로 끌어당기며 공중으로 띄워 올립니다.",
+                    "markup": "요네가 경로에 있는 모든 적을 공격해 <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+50% 추가 공격력)</number>의 물리 피해</physicalDamage>와 <magicDamage><number of=\"TooltipDamage\">100/200/300 (+50% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히고 경로에 있는 마지막 챔피언 뒤로 순간이동해 적중한 모든 적을 자신 쪽으로 끌어당기며 <status>공중으로 띄워 올립니다</status>."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "기동력",
+        "결투가"
+    ],
+    "since": "10.16",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03627
+        },
+        {
+            "position": "TOP",
+            "share": 0.03587
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YoneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

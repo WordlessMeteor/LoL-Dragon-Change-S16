@@ -1,0 +1,1060 @@
+{
+    "id": 60120,
+    "alias": "Jade_Hecarim",
+    "name": "Hecarim",
+    "title": "Bóng Ma Chiến Tranh",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60120.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 535,
+        "healthPerLevel": 95,
+        "healthRegen": 1.75,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 40,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_HecarimPassive",
+            "name": "Đường Ra Trận",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_passive.png",
+            "ranks": 1,
+            "summary": "Hecarim nhận thêm Sức Mạnh Công Kích tương đương với số phần trăm Tốc Độ Di Chuyển được cộng thêm của hắn.",
+            "description": "Hecarim nhận hiệu ứng Đi Xuyên Vật Thể và nhận thêm 10–25% (Cấp độ 1–18) Tốc Độ Di Chuyển cộng thêm Sức Mạnh Công Kích.",
+            "details": "Đơn vị đang có hiệu ứng Đi Xuyên Vật Thể có thể đi xuyên qua các đơn vị khác.",
+            "markup": "Hecarim nhận hiệu ứng <status>Đi Xuyên Vật Thể</status> và nhận thêm <physicalDamage><number of=\"BonusAD\">10–25% (Cấp độ 1–18) Tốc Độ Di Chuyển cộng thêm</number> Sức Mạnh Công Kích</physicalDamage>.",
+            "formulas": {
+                "ADPercent": {
+                    "text": "10–25% (Cấp độ 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.125,
+                                0.125,
+                                0.125,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.175,
+                                0.175,
+                                0.175,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.225,
+                                0.225,
+                                0.225,
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "BonusAD": {
+                    "text": "10–25% (Cấp độ 1–18) Tốc Độ Di Chuyển cộng thêm",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "10–25% (Cấp độ 1–18) Tốc Độ Di Chuyển cộng thêm",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.125,
+                                0.125,
+                                0.125,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.175,
+                                0.175,
+                                0.175,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.225,
+                                0.225,
+                                0.225,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_HecarimQ",
+            "name": "Càn Quét",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_rampage.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                24,
+                28,
+                32,
+                36,
+                40
+            ],
+            "costText": "24/28/32/36/40 Năng Lượng",
+            "range": [
+                350
+            ],
+            "summary": "Hecarim tấn công các mục tiêu xung quanh và gây sát thương vật lí.",
+            "description": "Hecarim chém kẻ địch xung quanh gây 60/95/130/165/200 (+60% SMCK cộng thêm) sát thương vật lý.\nNếu Hecarim đánh trúng ít nhất một mục tiêu với kỹ năng này, hắn nhận một điểm cộng dồn vào Càn Quét, giảm thời gian hồi cơ bản của kỹ năng đi 1 giây trong thoáng chốc. Hiệu ứng này có thể cộng dồn tối đa 2 lần.",
+            "details": "Gây 66% sát thương lên lính và quái",
+            "markup": "Hecarim chém kẻ địch xung quanh gây <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>.<br><br>Nếu Hecarim đánh trúng ít nhất một mục tiêu với kỹ năng này, hắn nhận một điểm cộng dồn vào <spellName>Càn Quét</spellName>, giảm thời gian hồi cơ bản của kỹ năng đi <number of=\"RampageCooldownReduction\">1</number> giây trong thoáng chốc. Hiệu ứng này có thể cộng dồn tối đa <attention><number of=\"MaxStacks\">2</number></attention> lần.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Tiêu hao",
+                    "text": "24/28/32/36/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "BaseDamageBonusAD": [
+                    0.6
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "MaxStacks": [
+                    2
+                ],
+                "MinionDamageRatio": [
+                    0.66
+                ],
+                "RampageBonusRatio": [
+                    0
+                ],
+                "RampageCooldownReduction": [
+                    1
+                ],
+                "RampageDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "39.6/62.7/85.8/108.9/132 (+39.6% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                39.6,
+                                62.7,
+                                85.8,
+                                108.9,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "39.6% SMCK cộng thêm",
+                            "values": [
+                                0.396
+                            ]
+                        }
+                    ]
+                },
+                "RampageBonusDamagePerc": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% SMCK cộng thêm",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "MinionDamage": {
+                            "text": "46.2/62.7/79.2/95.7/112.2 (+39.6% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        46.2,
+                                        62.7,
+                                        79.2,
+                                        95.7,
+                                        112.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "39.6% SMCK cộng thêm",
+                                    "values": [
+                                        0.396
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% SMCK cộng thêm",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim chém kẻ địch xung quanh gây 70/95/120/145/170 (+60% SMCK cộng thêm) sát thương vật lý.\nNếu Hecarim đánh trúng ít nhất một mục tiêu với kỹ năng này, hắn nhận một điểm cộng dồn vào Càn Quét, giảm thời gian hồi cơ bản của kỹ năng đi 1 giây trong thoáng chốc. Hiệu ứng này có thể cộng dồn tối đa 2 lần.",
+                    "markup": "Hecarim chém kẻ địch xung quanh gây <physicalDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>.<br><br>Nếu Hecarim đánh trúng ít nhất một mục tiêu với kỹ năng này, hắn nhận một điểm cộng dồn vào <spellName>Càn Quét</spellName>, giảm thời gian hồi cơ bản của kỹ năng đi <number of=\"RampageCooldownReduction\">1</number> giây trong thoáng chốc. Hiệu ứng này có thể cộng dồn tối đa <attention><number of=\"MaxStacks\">2</number></attention> lần."
+                },
+                "URF": {
+                    "values": {
+                        "RampageCooldownReduction": [
+                            0
+                        ]
+                    },
+                    "description": "Hecarim chém kẻ địch xung quanh gây 60/95/130/165/200 (+60% SMCK cộng thêm) sát thương vật lý.\nNếu Hecarim đánh trúng ít nhất một mục tiêu với kỹ năng này, hắn nhận một điểm cộng dồn vào Càn Quét, giảm thời gian hồi cơ bản của kỹ năng đi 0 giây trong thoáng chốc. Hiệu ứng này có thể cộng dồn tối đa 2 lần.",
+                    "markup": "Hecarim chém kẻ địch xung quanh gây <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>.<br><br>Nếu Hecarim đánh trúng ít nhất một mục tiêu với kỹ năng này, hắn nhận một điểm cộng dồn vào <spellName>Càn Quét</spellName>, giảm thời gian hồi cơ bản của kỹ năng đi <number of=\"RampageCooldownReduction\">0</number> giây trong thoáng chốc. Hiệu ứng này có thể cộng dồn tối đa <attention><number of=\"MaxStacks\">2</number></attention> lần."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_HecarimW",
+            "name": "Nhiếp Hồn Trận",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_spiritofdread.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Năng Lượng",
+            "range": [
+                525
+            ],
+            "summary": "Hecarim gây sát thương phép lên kẻ địch ở gần trong một khoảng thời gian ngắn. Hecarim hồi máu bằng một phần sát thương mà những kẻ địch này phải nhận.",
+            "description": "Hecarim gây 80/120/160/200/240 (+80% SMPT) sát thương phép trong 4 giây lên tất cả kẻ địch ở gần. Hecarim được Hồi Máu bằng 10/15/20/25/30% sát thương mà những kẻ địch này phải nhận từ mọi nguồn.",
+            "details": "Hecarim không thể hồi quá 60/90/120/150/180 Máu từ lính và quái.",
+            "markup": "Hecarim gây <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% SMPT)</number> sát thương phép</magicDamage> trong <number of=\"BuffDuration\">4</number> giây lên tất cả kẻ địch ở gần. Hecarim được <healing>Hồi Máu</healing> bằng <attention><number of=\"DamageLeechPerc\" unit=\"%\">10/15/20/25/30%</number></attention> sát thương mà những kẻ địch này phải nhận từ mọi nguồn.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Hồi máu Tối đa",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageLeechPerc": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "HealBonusADRatio": [
+                    0
+                ],
+                "MinionHealCap": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "NonSelfLeechRatio": [
+                    1
+                ],
+                "ResistAmount": [
+                    0
+                ],
+                "TickTime": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AllyTooltipLeachValue": {
+                    "text": "10/15/20/25/30",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "LeechAmount": {
+                    "text": "10/15/20/25/30",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "DamageLeechPerc": [
+                            35
+                        ],
+                        "HealBonusADRatio": [
+                            0.03
+                        ]
+                    },
+                    "formulas": {
+                        "AllyTooltipLeachValue": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeechAmount": {
+                            "text": "35",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+120% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% SMPT",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim gây 80/120/160/200/240 (+120% SMPT) sát thương phép trong 4 giây lên tất cả kẻ địch ở gần. Hecarim được Hồi Máu bằng 35% sát thương mà những kẻ địch này phải nhận từ mọi nguồn.",
+                    "markup": "Hecarim gây <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+120% SMPT)</number> sát thương phép</magicDamage> trong <number of=\"BuffDuration\">4</number> giây lên tất cả kẻ địch ở gần. Hecarim được <healing>Hồi Máu</healing> bằng <attention><number of=\"DamageLeechPerc\" unit=\"%\">35%</number></attention> sát thương mà những kẻ địch này phải nhận từ mọi nguồn."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_HecarimE",
+            "name": "Vó Ngựa Hủy Diệt",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_devastingcharge.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                300
+            ],
+            "summary": "Hecarim nhận thêm Tốc Độ Di Chuyển trong một khoảng thời gian ngắn. Đòn đánh tiếp theo của hắn hất văng mục tiêu và gây thêm sát thương vật lý dựa trên quãng đường di chuyển được từ khi kích hoạt kỹ năng.",
+            "description": "Hecarim nhận Tốc Độ Di Chuyển tăng dần (25 đến 75%) trong 4 giây. Đòn đánh kế tiếp của hắn Hất Văng mục tiêu, gây 40/75/110/145/180 (+50% SMCK cộng thêm) đến 80/150/220/290/360 (+100% SMCK cộng thêm) sát thương vật lý dựa trên khoảng cách Hecarim đã đi được trong lúc kích hoạt Vó Ngựa Hủy Diệt.",
+            "markup": "Hecarim nhận <speed>Tốc Độ Di Chuyển</speed> tăng dần (<number of=\"MinMoveSpeed\" times=\"100\">25</number> đến <number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">75%</number>) trong <number of=\"Duration\">4</number> giây. Đòn đánh kế tiếp của hắn <status>Hất Văng</status> mục tiêu, gây <physicalDamage><number of=\"MinDamage\">40/75/110/145/180 (+50% SMCK cộng thêm)</number> đến <number of=\"MaxDamage\">80/150/220/290/360 (+100% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> dựa trên khoảng cách Hecarim đã đi được trong lúc kích hoạt <spellName>Vó Ngựa Hủy Diệt</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương tối thiểu",
+                    "text": "40/75/110/145/180"
+                },
+                {
+                    "name": "Sát thương tối đa",
+                    "text": "80/150/220/290/360"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "DistanceToMaxDamage": [
+                    1200
+                ],
+                "Duration": [
+                    4
+                ],
+                "Knockback": [
+                    300
+                ],
+                "MaxBaseDamage": [
+                    80,
+                    150,
+                    220,
+                    290,
+                    360
+                ],
+                "MaxMoveSpeed": [
+                    0.75
+                ],
+                "MinBaseDamage": [
+                    40,
+                    75,
+                    110,
+                    145,
+                    180
+                ],
+                "MinMoveSpeed": [
+                    0.25
+                ],
+                "TimeToMaxMoveSpeed": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "80/150/220/290/360 (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                150,
+                                220,
+                                290,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "40/75/110/145/180 (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                75,
+                                110,
+                                145,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.6
+                        ],
+                        "MaxBaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ],
+                        "MinBaseDamage": [
+                            50,
+                            65,
+                            80,
+                            95,
+                            110
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "100/130/160/190/220 (+120% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% SMCK cộng thêm",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "50/65/80/95/110 (+60% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% SMCK cộng thêm",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim nhận Tốc Độ Di Chuyển tăng dần (25 đến 75%) trong 4 giây. Đòn đánh kế tiếp của hắn Hất Văng mục tiêu, gây 50/65/80/95/110 (+60% SMCK cộng thêm) đến 100/130/160/190/220 (+120% SMCK cộng thêm) sát thương vật lý dựa trên khoảng cách Hecarim đã đi được trong lúc kích hoạt Vó Ngựa Hủy Diệt.",
+                    "markup": "Hecarim nhận <speed>Tốc Độ Di Chuyển</speed> tăng dần (<number of=\"MinMoveSpeed\" times=\"100\">25</number> đến <number of=\"MaxMoveSpeed\" times=\"100\" unit=\"%\">75%</number>) trong <number of=\"Duration\">4</number> giây. Đòn đánh kế tiếp của hắn <status>Hất Văng</status> mục tiêu, gây <physicalDamage><number of=\"MinDamage\">50/65/80/95/110 (+60% SMCK cộng thêm)</number> đến <number of=\"MaxDamage\">100/130/160/190/220 (+120% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> dựa trên khoảng cách Hecarim đã đi được trong lúc kích hoạt <spellName>Vó Ngựa Hủy Diệt</spellName>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_HecarimR",
+            "name": "Bóng Ma Kị Sĩ",
+            "icon": "game/assets/characters/jade_hecarim/hud/icons2d/jade_hecarim_onslaughtofshadows.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                50000
+            ],
+            "summary": "Hecarim triệu hồi các bóng ma kị sĩ và lao tới trước, gây sát thương phép trên một đường thẳng. Hecarim sẽ tạo ra một luồng sóng năng lượng khi hắn kết thúc cú phóng tới, khiến những kẻ địch cạnh bên bỏ chạy tán loạn trong sợ hãi.",
+            "description": "Hecarim triệu hồi các bóng ma kị sĩ và lao tới trước, gây 150/250/350 (+100% SMPT) sát thương phép lên bất kỳ ai trúng phải.\nHecarim phát ra một luồng sóng năng lượng khi kết thúc cú phóng tới, khiến những kẻ địch ở gần bị Hoảng Sợ trong 1 giây.",
+            "details": "Bản thân Hecarim chỉ di chuyển đến vị trí chỉ định. Các kỵ sĩ sẽ luôn lao hết quãng đường.",
+            "markup": "Hecarim triệu hồi các bóng ma kị sĩ và lao tới trước, gây <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% SMPT)</number> sát thương phép</magicDamage> lên bất kỳ ai trúng phải. <br><br>Hecarim phát ra một luồng sóng năng lượng khi kết thúc cú phóng tới, khiến những kẻ địch ở gần bị <status>Hoảng Sợ</status> trong <number of=\"FearDuration\">1</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DashSpeed": [
+                    1100
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "MaxDashRange": [
+                    1000
+                ],
+                "RangeForMaxFearDuration": [
+                    950
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/250/350 (+130% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% SMPT",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Hecarim triệu hồi các bóng ma kị sĩ và lao tới trước, gây 150/250/350 (+130% SMPT) sát thương phép lên bất kỳ ai trúng phải.\nHecarim phát ra một luồng sóng năng lượng khi kết thúc cú phóng tới, khiến những kẻ địch ở gần bị Hoảng Sợ trong 1 giây.",
+                    "markup": "Hecarim triệu hồi các bóng ma kị sĩ và lao tới trước, gây <magicDamage><number of=\"TotalDamage\">150/250/350 (+130% SMPT)</number> sát thương phép</magicDamage> lên bất kỳ ai trúng phải. <br><br>Hecarim phát ra một luồng sóng năng lượng khi kết thúc cú phóng tới, khiến những kẻ địch ở gần bị <status>Hoảng Sợ</status> trong <number of=\"FearDuration\">1</number> giây."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_HecarimRMissile",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileGrab",
+                    "speed": 1200,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileGrabEmpty",
+                    "speed": 1200,
+                    "width": 180,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4Audio",
+                    "speed": 1100,
+                    "width": 280,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4C",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4L1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4L2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4R1",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                },
+                {
+                    "spell": "Jade_HecarimRMissileSkn4R2",
+                    "speed": 1100,
+                    "width": 40,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                50000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Cơ Động",
+        "Băng Vào"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_HecarimBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_HecarimCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_HecarimBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

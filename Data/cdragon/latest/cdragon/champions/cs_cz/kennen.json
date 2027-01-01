@@ -1,0 +1,941 @@
+{
+    "id": 85,
+    "alias": "Kennen",
+    "name": "Kennen",
+    "title": "Srdce bouře",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/85.png",
+    "resource": "Energie",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 29,
+        "armorPerLevel": 4.95,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 580,
+        "healthPerLevel": 98,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KennenPassive",
+            "name": "Znamení bouře",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_passive.png",
+            "ranks": 1,
+            "summary": "Kennen omráčí nepřátele, které zasáhne 3x svými schopnostmi.",
+            "description": "Kennenovy schopnosti umístí na cíl na 6 sek. jeden stupeň efektu. Po nasčítání 3 stupňů bude daný nepřítel na 1.25 sek. omráčený a Kennen získá 25 energie.",
+            "details": "Pokud nějakého nepřítele omráčí tato schopnost vícekrát během 6 sek., bude místo základní doby omráčen na 0.5 sek.",
+            "markup": "Kennenovy schopnosti umístí na cíl na <number of=\"MarkDuration\">6</number> sek. jeden stupeň efektu. Po nasčítání 3 stupňů bude daný nepřítel na <number of=\"StunDuration\">1.25</number> sek. <status>omráčený</status> a Kennen získá <keywordMajor><number of=\"EnergyRestore\">25</number> energie</keywordMajor>.",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KennenShurikenHurlMissile1",
+            "name": "Burácivý šuriken",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.25,
+                5.5,
+                4.75,
+                4
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 Energie",
+            "range": [
+                950
+            ],
+            "summary": "Kennen daným směrem hodí rychle se pohybující hvězdici, která poškodí prvního nepřítele, kterého zasáhne, a označí jej Znamením bouře.",
+            "description": "Kennen vrhne hvězdici, která prvnímu zasaženému nepříteli způsobí 75/125/175/225/275 (+75% SS) bodů magického poškození.",
+            "markup": "Kennen vrhne hvězdici, která prvnímu zasaženému nepříteli způsobí <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+75% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "7/6.25/5.5/4.75/4"
+                },
+                {
+                    "name": "Energie pro seslání",
+                    "text": "60/55/50/45/40"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "75/125/175/225/275"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+75% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SS",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "KennenShurikenHurlMissile1",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KennenBringTheLight",
+            "name": "Elektrický výboj",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Energie",
+            "range": [
+                725
+            ],
+            "summary": "Kennen pasivně způsobuje dodatečné poškození a každých pár útoků svůj cíl označí Znamením bouře. Tuto schopnost může aktivovat, čímž způsobí poškození a přidá další Znamení bouře již označeným cílům.",
+            "description": "Pasivní efekt: Každý 5. útok způsobí při zásahu dodatečných 35/45/55/65/75 (+35% SS) (+80/90/100/110/120% bonusového ÚP) bodů magického poškození.\nAktivace: Kennen vyšle výboj elektrické energie, který způsobí 70/95/120/145/170 (+80% SS) bodů magického poškození okolním nepřátelům, kteří jsou pod vlivem Znamení bouře.",
+            "details": "Pasivní složka také aplikuje Znamení bouře a může způsobit kritický zásah o síle 49/63/77/91/105 (+49% SS) (+112/126/140/154/168% bonusového ÚP) (+14/18/22/26/30 × bonusové poškození kritickým zásahem) (+14% SS × bonusové poškození kritickým zásahem) (+32/36/40/44/48% bonusového ÚP × bonusové poškození kritickým zásahem).\nÚtoky na budovy nasčítávají nové stupně, ale nespotřebují je. Aktivovatelná složka automaticky zasáhne nepřátele, kteří se nacházejí uvnitř Ostré bouře.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Každý 5. útok způsobí  <OnHit>při zásahu</OnHit> dodatečných <magicDamage><number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% SS) (+80/90/100/110/120% bonusového ÚP)</number> bodů magického poškození</magicDamage>.<br><br><spellActive>Aktivace:</spellActive> Kennen vyšle výboj elektrické energie, který způsobí <magicDamage><number of=\"TotalDamageActive\">70/95/120/145/170 (+80% SS)</number> bodů magického poškození</magicDamage> okolním nepřátelům, kteří jsou pod vlivem <spellName>Znamení bouře</spellName>.<br>",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "13/11.25/9.5/7.75/6"
+                },
+                {
+                    "name": "Závislost na bonusovém ÚP",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Poškození (pasivní)",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Poškození (aktivní)",
+                    "text": "70/95/120/145/170"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.8
+                ],
+                "BaseDamageActive": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BaseOnHitDamage": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "bADRatio": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "70/95/120/145/170 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "35/45/55/65/75 (+35% SS) (+80/90/100/110/120% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% SS",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80/90/100/110/120% bonusového ÚP",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassiveCrit": {
+                    "text": "49/63/77/91/105 (+49% SS) (+112/126/140/154/168% bonusového ÚP) (+14/18/22/26/30 × bonusové poškození kritickým zásahem) (+14% SS × bonusové poškození kritickým zásahem) (+32/36/40/44/48% bonusového ÚP × bonusové poškození kritickým zásahem)",
+                    "parts": [
+                        {
+                            "values": [
+                                49,
+                                63,
+                                77,
+                                91,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "49% SS",
+                            "values": [
+                                0.49
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus crit damage",
+                            "text": "14% SS × bonusové poškození kritickým zásahem",
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "112/126/140/154/168% bonusového ÚP",
+                            "values": [
+                                1.12,
+                                1.26,
+                                1.4,
+                                1.54,
+                                1.68
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus crit damage",
+                            "text": "32/36/40/44/48% bonusového ÚP × bonusové poškození kritickým zásahem",
+                            "values": [
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44,
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "14/18/22/26/30 × bonusové poškození kritickým zásahem",
+                            "values": [
+                                14,
+                                18,
+                                22,
+                                26,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioActive": [
+                            0.6
+                        ],
+                        "BaseDamageActive": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ],
+                        "bADRatio": [
+                            1.1,
+                            1.2,
+                            1.3,
+                            1.4,
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageActive": {
+                            "text": "70/90/110/130/150 (+60% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SS",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassive": {
+                            "text": "35/45/55/65/75 (+35% SS) (+110/120/130/140/150% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% SS",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110/120/130/140/150% bonusového ÚP",
+                                    "values": [
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassiveCrit": {
+                            "text": "49/63/77/91/105 (+49% SS) (+154/168/182/196/210% bonusového ÚP) (+14/18/22/26/30 × bonusové poškození kritickým zásahem) (+14% SS × bonusové poškození kritickým zásahem) (+44/48/52/56/60% bonusového ÚP × bonusové poškození kritickým zásahem)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        49,
+                                        63,
+                                        77,
+                                        91,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "49% SS",
+                                    "values": [
+                                        0.49
+                                    ]
+                                },
+                                {
+                                    "by": "ap*bonus crit damage",
+                                    "text": "14% SS × bonusové poškození kritickým zásahem",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "154/168/182/196/210% bonusového ÚP",
+                                    "values": [
+                                        1.54,
+                                        1.68,
+                                        1.82,
+                                        1.96,
+                                        2.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "44/48/52/56/60% bonusového ÚP × bonusové poškození kritickým zásahem",
+                                    "values": [
+                                        0.44,
+                                        0.48,
+                                        0.52,
+                                        0.56,
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "14/18/22/26/30 × bonusové poškození kritickým zásahem",
+                                    "values": [
+                                        14,
+                                        18,
+                                        22,
+                                        26,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Každý 5. útok způsobí při zásahu dodatečných 35/45/55/65/75 (+35% SS) (+110/120/130/140/150% bonusového ÚP) bodů magického poškození.\nAktivace: Kennen vyšle výboj elektrické energie, který způsobí 70/90/110/130/150 (+60% SS) bodů magického poškození okolním nepřátelům, kteří jsou pod vlivem Znamení bouře.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Každý 5. útok způsobí  <OnHit>při zásahu</OnHit> dodatečných <magicDamage><number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% SS) (+110/120/130/140/150% bonusového ÚP)</number> bodů magického poškození</magicDamage>.<br><br><spellActive>Aktivace:</spellActive> Kennen vyšle výboj elektrické energie, který způsobí <magicDamage><number of=\"TotalDamageActive\">70/90/110/130/150 (+60% SS)</number> bodů magického poškození</magicDamage> okolním nepřátelům, kteří jsou pod vlivem <spellName>Znamení bouře</spellName>.<br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KennenLightningRush",
+            "name": "Příval blesků",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Energie",
+            "range": [
+                170
+            ],
+            "summary": "Kennen se promění do bleskové podoby, díky čemuž bude moci procházet jednotkami a umisťovat na ně Znamení bouře. Při vstupu do této formy získá Kennen bonus rychlosti pohybu a při odchodu z ní bonus k rychlosti útoků.",
+            "description": "Kennen se přemění na kouli blesků, obdrží efekt Duch, získá 100% k rychlosti pohybu a všem nepřátelům, kterými projde, způsobí 80/120/160/200/240 (+80% SS) bodů magického poškození. Tento efekt může trvat až 2 sek. Pokud Kennen způsobí poškození alespoň jednomu nepříteli, získá 40 energie.\nPo skončení působení této schopnosti získá Kennen na 5 sek. 50/65/80/95/110% k rychlosti útoků. Kritické zásahy prodlužují tuto dobu o 1 sek. Opětovným sesláním může Kennen tuto schopnost ukončit předčasně.",
+            "details": "Jednotky s efektem Duch mohou procházet ostatními jednotkami.\nPoskokům a příšerám v džungli způsobuje schopnost 65% poškození.\nTrvání nelze prodloužit nad úvodní hodnotu.",
+            "markup": "Kennen se přemění na kouli blesků, obdrží efekt Duch, získá <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number> k rychlosti pohybu</speed> a všem nepřátelům, kterými projde, způsobí <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% SS)</number> bodů magického poškození</magicDamage>. Tento efekt může trvat až <number of=\"DurationAsBall\">2</number> sek. Pokud Kennen způsobí poškození alespoň jednomu nepříteli, získá <number of=\"EnergyRefund\">40</number> energie. <br><br>Po skončení působení této schopnosti získá Kennen na <number of=\"DurationAfterBall\">5</number> sek. <attackSpeed><number of=\"TotalAS\" times=\"100\" unit=\"%\">50/65/80/95/110%</number> k rychlosti útoků</attackSpeed>. Kritické zásahy prodlužují tuto dobu o <number of=\"CritDurationBonus\">1</number> sek. <recast>Opětovným sesláním</recast> může Kennen tuto schopnost ukončit předčasně.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Rychlost útoků",
+                    "text": "50/65/80/95/110%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CritDurationBonus": [
+                    1
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.65
+                ],
+                "DurationAfterBall": [
+                    5
+                ],
+                "DurationAsBall": [
+                    2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "TotalAS": [
+                    0.5,
+                    0.65,
+                    0.8,
+                    0.95,
+                    1.1
+                ],
+                "defenses": [
+                    0
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "KennenLRCancel",
+                    "name": "Příval blesků – zrušení",
+                    "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "Opětovnou aktivací Přívalu blesků můžeš zrušit aktuální kouzlo.",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KennenShurikenStorm",
+            "name": "Ostrá bouře",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                550
+            ],
+            "summary": "Kennen vyvolá bouři, která zasáhne okolní nepřátelské šampiony a způsobí jim magické poškození.",
+            "description": "Kennen na 3 sek. vyvolá magickou bouři, která každých 0.5 sek. způsobí všem okolním nepřátelům 50/85/120 (+25% SS) bodů magického poškození, a on sám na tuto dobu získá 25/50/75 k brnění a 25/50/75 k odolnosti vůči magii. Pokud některý cíl zasáhne vícekrát, utrpí daná jednotka s každým zásahem o 10% vyšší poškození.",
+            "details": "Tato schopnost může na nepřátele umístit maximálně 3 stupně Znamení bouře.",
+            "markup": "Kennen na <number of=\"KennenRDuration\">3</number> sek. vyvolá magickou bouři, která každých <number of=\"KennenRTickRate\">0.5</number> sek. způsobí všem okolním nepřátelům <magicDamage><number of=\"PerTickDamageCalculated\">50/85/120 (+25% SS)</number> bodů magického poškození</magicDamage>, a on sám na tuto dobu získá <scaleArmor><number of=\"KennenRDefenses\">25/50/75</number> k brnění</scaleArmor> a <scaleMR><number of=\"KennenRDefenses\">25/50/75</number> k odolnosti vůči magii</scaleMR>. Pokud některý cíl zasáhne vícekrát, utrpí daná jednotka s každým zásahem o <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> vyšší poškození.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "50/85/120"
+                },
+                {
+                    "name": "Bonus k hodnotě brnění",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "Bonus k odolnosti vůči magii",
+                    "text": "25/50/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "KennenRDefenses": [
+                    25,
+                    50,
+                    75
+                ],
+                "KennenRDuration": [
+                    3
+                ],
+                "KennenRTickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "50/85/120 (+25% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.18
+                        ],
+                        "BaseDamage": [
+                            30,
+                            55,
+                            80
+                        ],
+                        "KennenRDefenses": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "PerTickDamageCalculated": {
+                            "text": "30/55/80 (+18% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        55,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "18% SS",
+                                    "values": [
+                                        0.18
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kennen na 3 sek. vyvolá magickou bouři, která každých 0.5 sek. způsobí všem okolním nepřátelům 30/55/80 (+18% SS) bodů magického poškození, a on sám na tuto dobu získá 20/30/40 k brnění a 20/30/40 k odolnosti vůči magii. Pokud některý cíl zasáhne vícekrát, utrpí daná jednotka s každým zásahem o 10% vyšší poškození.",
+                    "markup": "Kennen na <number of=\"KennenRDuration\">3</number> sek. vyvolá magickou bouři, která každých <number of=\"KennenRTickRate\">0.5</number> sek. způsobí všem okolním nepřátelům <magicDamage><number of=\"PerTickDamageCalculated\">30/55/80 (+18% SS)</number> bodů magického poškození</magicDamage>, a on sám na tuto dobu získá <scaleArmor><number of=\"KennenRDefenses\">20/30/40</number> k brnění</scaleArmor> a <scaleMR><number of=\"KennenRDefenses\">20/30/40</number> k odolnosti vůči magii</scaleMR>. Pokud některý cíl zasáhne vícekrát, utrpí daná jednotka s každým zásahem o <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> vyšší poškození."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Nárazové poškození",
+        "Plošné poškození"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00896
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

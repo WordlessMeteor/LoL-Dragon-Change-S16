@@ -1,0 +1,687 @@
+{
+    "id": 60012,
+    "alias": "Jade_Alistar",
+    "name": "알리스타",
+    "title": "미노타우로스",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60012.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 3.5,
+        "attackDamage": 58.649998,
+        "attackDamagePerLevel": 3.62,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 544,
+        "healthPerLevel": 102,
+        "healthRegen": 1.62,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AlistarPassive",
+            "name": "짓밟기",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_colossalstrength.png",
+            "ranks": 1,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                365
+            ],
+            "summary": "알리스타가 스킬을 사용할 때마다 몇 초 동안 주변 유닛과 포탑을 짓밟아 경로에 있는 적에게 피해를 입힙니다.",
+            "description": "스킬을 사용한 뒤 알리스타가 3초 동안 유체화 상태가 되고, 주변 적 유닛과 구조물에 21–72 (레벨 1–18) (+30% 주문력)의 마법 피해를 입힙니다.",
+            "details": "유체화 상태인 유닛은 다른 유닛과 충돌하지 않습니다.\n미니언과 몬스터에게는 200%의 피해를 입힙니다.",
+            "markup": "스킬을 사용한 뒤 알리스타가 <number of=\"Duration\">3</number>초 동안 <status>유체화</status> 상태가 되고, 주변 적 유닛과 구조물에 <magicDamage><number of=\"{9ce452fe}\">21–72 (레벨 1–18) (+30% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "values": {
+                "APRatio": [
+                    0.1
+                ],
+                "Duration": [
+                    3
+                ],
+                "MinionMonsterDamageMod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "7–24 (레벨 1–18) (+10% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{9ce452fe}": {
+                    "text": "21–72 (레벨 1–18) (+30% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                24,
+                                27,
+                                30,
+                                33,
+                                36,
+                                39,
+                                42,
+                                45,
+                                48,
+                                51,
+                                54,
+                                57,
+                                60,
+                                63,
+                                66,
+                                69,
+                                72
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                365
+            ],
+            "displayRange": [
+                365
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AlistarQ",
+            "name": "분쇄",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_pulverize.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 마나",
+            "range": [
+                365
+            ],
+            "summary": "알리스타가 땅을 내리쳐 주변의 모든 적에게 피해를 입히고 공중에 띄웁니다. 착지 시 적은 기절합니다.",
+            "description": "알리스타가 땅을 내리쳐 1.5초 동안 적을 공중으로 띄워 올리고 60/105/150/195/240 (+80% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "알리스타가 땅을 내리쳐 <number of=\"KnockupDuration\">1.5</number>초 동안 적을 <status>공중으로 띄워 올리고</status> <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AoERadius": [
+                    375
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                365
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AlistarW",
+            "name": "박치기",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_headbutt.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 마나",
+            "range": [
+                650
+            ],
+            "summary": "알리스타가 적에게 박치기를 하여 피해를 입히고 적을 밀어냅니다.",
+            "description": "알리스타가 적에게 박치기를 하여 뒤로 밀어내고 55/110/165/220/275 (+100% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "알리스타가 적에게 박치기를 하여 <status>뒤로</status> <status>밀어내고</status> <magicDamage><number of=\"TotalDamage\">55/110/165/220/275 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "DashSpeed": [
+                    1200
+                ],
+                "KnockBackDistance": [
+                    700
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/110/165/220/275 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                110,
+                                165,
+                                220,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AlistarE",
+            "name": "승리의 포효",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_triumphantroar.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 마나",
+            "range": [
+                575
+            ],
+            "summary": "알리스타가 전투의 외침으로 자신과 주변 아군의 체력을 회복시킵니다. 주변에서 적이 사망하면 재사용 대기시간이 감소합니다.",
+            "description": "알리스타가 포효하여 자신은 60/90/120/150/180 (+25% 주문력)의 체력을, 주변 아군은 45/67.5/90/112.5/135 (+18.75% 주문력)의 체력을 회복시킵니다.\n주변에서 적이 사망하면 이 스킬의 재사용 대기시간이 2초 감소합니다.",
+            "markup": "알리스타가 포효하여 자신은 <healing><number of=\"TotalHeal\">60/90/120/150/180 (+25% 주문력)</number>의 체력</healing>을, 주변 아군은 <healing><number of=\"AllyHeal\">45/67.5/90/112.5/135 (+18.75% 주문력)</number>의 체력</healing>을 회복시킵니다.<br><br>주변에서 적이 사망하면 이 스킬의 재사용 대기시간이 <number of=\"NearbyDeathCDR\">2</number>초 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "회복량",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "AllyHealMod": [
+                    0.75
+                ],
+                "BaseHealAmount": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "NearbyDeathCDR": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AllyHeal": {
+                    "text": "45/67.5/90/112.5/135 (+18.75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                67.5,
+                                90,
+                                112.5,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "18.75% 주문력",
+                            "values": [
+                                0.1875
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "60/90/120/150/180 (+25% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 주문력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                575
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AlistarR",
+            "name": "꺾을 수 없는 의지",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_ferocioushowl.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                1
+            ],
+            "summary": "알리스타가 거친 함성을 지르며 추가 피해량을 얻고, 자신에게 걸린 모든 군중 제어 효과를 제거하며, 일정 시간 동안 받는 물리 피해 및 마법 피해를 감소시킵니다.",
+            "description": "알리스타가 즉시 모든 방해 효과를 없애고, 60/75/90의 공격력을 얻으며, 7초 동안 받는 피해가 50/60/70% 감소합니다.",
+            "markup": "알리스타가 즉시 모든 <status>방해</status> 효과를 없애고, <physicalDamage><number of=\"BonusDamage\">60/75/90</number>의 공격력</physicalDamage>을 얻으며, <number of=\"RDuration\">7</number>초 동안 받는 피해가 <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "공격력",
+                    "text": "60/75/90"
+                },
+                {
+                    "name": "피해량 감소",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    60,
+                    75,
+                    90
+                ],
+                "RDamageReduction": [
+                    50,
+                    60,
+                    70
+                ],
+                "RDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RDamageReduction": [
+                            50,
+                            60,
+                            70
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "RDuration": [
+                            3.5
+                        ]
+                    },
+                    "description": "알리스타가 즉시 모든 방해 효과를 없애고, 60/75/90의 공격력을 얻으며, 3.5초 동안 받는 피해가 50/60/70% 감소합니다.",
+                    "markup": "알리스타가 즉시 모든 <status>방해</status> 효과를 없애고, <physicalDamage><number of=\"BonusDamage\">60/75/90</number>의 공격력</physicalDamage>을 얻으며, <number of=\"RDuration\">3.5</number>초 동안 받는 피해가 <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> 감소합니다."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "군중 제어",
+        "전투 개시"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AlistarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AlistarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AlistarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

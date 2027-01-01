@@ -1,0 +1,717 @@
+{
+    "id": 60021,
+    "alias": "Jade_MissFortune",
+    "name": "Miss Fortune",
+    "title": "นักล่าค่าหัว",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60021.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 22,
+        "armorPerLevel": 3,
+        "attackDamage": 49.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3.01,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 250,
+        "manaPerLevel": 38,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MissFortunePassive",
+            "name": "Strut",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_strut.png",
+            "ranks": 1,
+            "summary": "ความเร็วเคลื่อนที่ของ Miss Fortune เพิ่มขึ้น จนกว่าจะถูกโจมตี",
+            "description": "หลังจากไม่ถูกโจมตีเป็นเวลา 5 วินาที Miss Fortune จะได้รับความเร็วเคลื่อนที่เพิ่มเติม 25 หน่วย โบนัสนี้จะเพิ่มขึ้นในทุก ๆ วินาที สูงสุดที่ 70 หน่วย",
+            "markup": "หลังจากไม่ถูกโจมตีเป็นเวลา <number of=\"DurationMin\">5</number> วินาที Miss Fortune จะได้รับ<speed>ความเร็วเคลื่อนที่เพิ่มเติม <number of=\"MinimumSpeed\">25</number> หน่วย</speed> โบนัสนี้จะเพิ่มขึ้นในทุก ๆ วินาที สูงสุดที่ <number of=\"MaximumSpeed\">70</number> หน่วย",
+            "values": {
+                "DurationMin": [
+                    5
+                ],
+                "MaximumSpeed": [
+                    70
+                ],
+                "MinimumSpeed": [
+                    25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MissFortuneRicochetShot",
+            "name": "Double Up",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_doubleup.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 มานา",
+            "range": [
+                650
+            ],
+            "summary": "Miss Fortune ยิงกระสุนหนึ่งนัดใส่ศัตรู สร้างความเสียหายใส่พวกเขาและเป้าหมายด้านหลัง",
+            "description": "Miss Fortune ยิงกระสุนใส่เป้าหมาย สร้างความเสียหายกายภาพ 35/70/105/140/175 (+75% พลังโจมตี) หน่วย และสร้างความเสียหายกายภาพ 42/84/126/168/210 (+90% พลังโจมตี) หน่วยแก่ศัตรูอีกตัวที่อยู่ด้านหลัง อีกทั้งส่งผลเอฟเฟกต์ On-Hit ด้วย",
+            "markup": "Miss Fortune ยิงกระสุนใส่เป้าหมาย สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">35/70/105/140/175 (+75% พลังโจมตี)</number> หน่วย</physicalDamage> และสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"{ce5e078d}\">42/84/126/168/210 (+90% พลังโจมตี)</number> หน่วย</physicalDamage>แก่ศัตรูอีกตัวที่อยู่ด้านหลัง อีกทั้งส่งผลเอฟเฟกต์ On-Hit ด้วย",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "35/70/105/140/175"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.75
+                ],
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    35,
+                    70,
+                    105,
+                    140,
+                    175
+                ],
+                "BounceRange": [
+                    500
+                ],
+                "RicochetBonus": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/70/105/140/175 (+75% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% พลังโจมตี",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{ce5e078d}": {
+                    "text": "42/84/126/168/210 (+90% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                84,
+                                126,
+                                168,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% พลังโจมตี",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_MissFortuneRShotExtra",
+                    "speed": 1400,
+                    "castRange": [
+                        575
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneRicochetShot",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneRicochetShotDud",
+                    "speed": 400,
+                    "width": 60,
+                    "castRange": [
+                        176
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MissFortuneViciousStrikes",
+            "name": "Impure Shots",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_impureshots.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Miss Fortune สร้างความเสียหายเพิ่มขึ้นแบบติดตัวเมื่อโจมตีเป้าหมายต่อเนื่อง สามารถกดใช้สกิลนี้เพื่อเพิ่มความเร็วโจมตีให้กับ Miss Fortune และทำให้การโจมตีของเธอลดการฟื้นฟูที่เป้าหมายได้รับ",
+            "description": "ติดตัว: Miss Fortune สร้างความเสียหายเวท 6/8/10/12/14 (+5% พลังเวท) หน่วย แก่เป้าหมายของเธอในแต่ละครั้งที่โจมตี สแตคได้สูงสุด 4 ครั้งบนเป้าหมายเดียวกัน\nโบนัสความเสียหายสูงสุด: 24/32/40/48/56 (+20% พลังเวท) หน่วย\nกดใช้: Miss Fortune ได้รับความเร็วโจมตี 30/35/40/45/50% เป็นเวลา 6 วินาที และทำให้การโจมตีของเธอติด Grievous Wounds 50% เป็นเวลา 3 วินาที",
+            "details": "Grievous Wounds จะลดประสิทธิภาพของการฮีลและเอฟเฟกต์การฟื้นฟู",
+            "markup": "<font color='#FF9900'>ติดตัว:</font> Miss Fortune สร้าง<magicDamage>ความเสียหายเวท <number of=\"{7a5be266}\">6/8/10/12/14 (+5% พลังเวท)</number> หน่วย</magicDamage> แก่เป้าหมายของเธอในแต่ละครั้งที่โจมตี สแตคได้สูงสุด <number of=\"MaxStacks\">4</number> ครั้งบนเป้าหมายเดียวกัน<br><magicDamage>โบนัสความเสียหายสูงสุด: <number of=\"{9926de8a}\">24/32/40/48/56 (+20% พลังเวท)</number> หน่วย</magicDamage><br><br><font color='#FF9900'>กดใช้:</font> Miss Fortune ได้รับ<attackSpeed>ความเร็วโจมตี</attackSpeed> <attackSpeed><number of=\"ASMod\" unit=\"%\">30/35/40/45/50%</number></attackSpeed> เป็นเวลา <number of=\"ActiveDuration\">6</number> วินาที และทำให้การโจมตีของเธอติด <keyword>Grievous Wounds 50%</keyword> เป็นเวลา 3 วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายต่อสแตค",
+                    "text": "6/8/10/12/14"
+                },
+                {
+                    "name": "โบนัสความเสียหายสูงสุด",
+                    "text": "24/32/40/48/56"
+                },
+                {
+                    "name": "เปอร์เซ็นต์ความเร็วโจมตี",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ASMod": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "ActiveDuration": [
+                    6
+                ],
+                "DamageOnHItPerStack": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ],
+                "DamageOnHitPerStackAPRatio": [
+                    0.05
+                ],
+                "GrievousAmount": [
+                    0.5
+                ],
+                "GrievousDuration": [
+                    3
+                ],
+                "MaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{7a5be266}": {
+                    "text": "6/8/10/12/14 (+5% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                8,
+                                10,
+                                12,
+                                14
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% พลังเวท",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "{9926de8a}": {
+                    "text": "24/32/40/48/56 (+20% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                32,
+                                40,
+                                48,
+                                56
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% พลังเวท",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MissFortuneScattershot",
+            "name": "Make It Rain",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_makeitrain.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 มานา",
+            "range": [
+                800
+            ],
+            "summary": "Miss Fortune ละเลงกระสุนไปยังพื้นที่เป้าหมาย สร้างความเสียหายเป็นระลอกแก่ศัตรูและสโลว์พวกเขา",
+            "description": "Miss Fortune ยิงกระสุนขึ้นฟ้าให้ตกลงมาเป็นฝน สร้างความเสียหายเวท 95/155/215/275/335 (+80% พลังเวท) หน่วยเป็นเวลา 2 วินาที และสโลว์ศัตรู 20/28/36/44/52%",
+            "markup": "Miss Fortune ยิงกระสุนขึ้นฟ้าให้ตกลงมาเป็นฝน <magicDamage>สร้างความเสียหายเวท <number of=\"TotalDamage\">95/155/215/275/335 (+80% พลังเวท)</number> หน่วย</magicDamage>เป็นเวลา <number of=\"Duration\">2</number> วินาที และ<status>สโลว์</status>ศัตรู <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/28/36/44/52%</number>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายต่อวินาที",
+                    "text": "95/155/215/275/335"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    95,
+                    155,
+                    215,
+                    275,
+                    335
+                ],
+                "Duration": [
+                    2
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.28,
+                    -0.36,
+                    -0.44,
+                    -0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "95/155/215/275/335 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                155,
+                                215,
+                                275,
+                                335
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MissFortuneBulletTime",
+            "name": "Bullet Time",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_bullettime.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                25000
+            ],
+            "summary": "Miss Fortune ยิงกระสุนจำนวนมากออกไปด้านหน้าเป็นพื้นที่รูปกรวย สร้างความเสียหายอย่างมากให้กับศัตรู",
+            "description": "Miss Fortune ยิงกระสุนจำนวนมากออกไปด้านหน้าเป็นพื้นที่รูปกรวยเป็นเวลา 2 วินาที สร้างความเสียหายกายภาพ 65/95/125 (+30% พลังเวท) (+45% โบนัสพลังโจมตี) หน่วยต่อนัด (ความเสียหายทั้งหมด: 520/760/1000 (+240% พลังเวท) (+360% โบนัสพลังโจมตี) หน่วย)",
+            "markup": "Miss Fortune ยิงกระสุนจำนวนมากออกไปด้านหน้าเป็นพื้นที่รูปกรวยเป็นเวลา <number of=\"ChannelDuration\">2</number> วินาที สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"PhysicalDamagePerWave\">65/95/125 (+30% พลังเวท) (+45% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>ต่อนัด (<physicalDamage>ความเสียหายทั้งหมด: <number of=\"TotalDamage\">520/760/1000 (+240% พลังเวท) (+360% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "65/95/125"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.45
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamagePerWave": [
+                    65,
+                    95,
+                    125
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "TotalWaves": [
+                    8
+                ]
+            },
+            "formulas": {
+                "PhysicalDamagePerWave": {
+                    "text": "65/95/125 (+30% พลังเวท) (+45% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% โบนัสพลังโจมตี",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "520/760/1000 (+240% พลังเวท) (+360% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                520,
+                                760,
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "240% พลังเวท",
+                            "values": [
+                                2.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "360% โบนัสพลังโจมตี",
+                            "values": [
+                                3.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.001,
+            "missiles": [
+                {
+                    "spell": "Jade_MissFortuneBulletEMPTY",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneBullets",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "โจมตีวงกว้าง",
+        "ความเสียหายฉับพลัน"
+    ],
+    "attack": {
+        "castTime": 0.22561988,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MissFortuneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MissFortuneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MissFortuneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

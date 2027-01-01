@@ -1,0 +1,1230 @@
+{
+    "id": 106,
+    "alias": "Volibear",
+    "name": "ボリベア",
+    "title": "無慈悲の嵐",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/106.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.7,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 104,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 70,
+        "manaRegen": 1.25,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VolibearP",
+            "name": "無慈悲の嵐",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_p.png",
+            "ranks": 1,
+            "summary": "通常攻撃およびスキルの使用で攻撃速度が増加していき、最終的に通常攻撃が周囲の敵に追加魔法ダメージを与えるようになる。",
+            "description": "スキルまたは通常攻撃でダメージを与えるたびに、6秒間、攻撃速度が5% (+4% / 100 魔力)増加する。最大5スタック。\n5スタックになるとボリベアの爪が雷で発火し、通常攻撃時に対象および自身から最も近い4体の敵に11–60 (レベル 1–18) (+45% 魔力) (+20% 増加攻撃力)の魔法ダメージを追加で与える。",
+            "markup": "スキルまたは通常攻撃でダメージを与えるたびに、<number of=\"BuffDuration\">6</number>秒間、<attackSpeed>攻撃速度が<number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 魔力)</number></attackSpeed>増加する。最大5スタック。<br><br>5スタックになるとボリベアの爪が雷で発火し、通常攻撃時に対象および自身から最も近い4体の敵に<magicDamage><number of=\"ChainLightningDamage\">11–60 (レベル 1–18) (+45% 魔力) (+20% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を追加で与える。",
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BounceCounterMax": [
+                    5
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "PAttackSpeed": [
+                    0.05
+                ],
+                "PDamageRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "AttackSpeedCalc": {
+                    "text": "5% (+4% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 魔力",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "ChainLightningDamage": {
+                    "text": "11–60 (レベル 1–18) (+45% 魔力) (+20% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                11,
+                                12,
+                                13,
+                                15,
+                                17,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔力",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 増加攻撃力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "ChainLightningDamage": {
+                            "text": "11–60 (レベル 1–18) (+35% 魔力) (+20% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        11,
+                                        12,
+                                        13,
+                                        15,
+                                        17,
+                                        19,
+                                        22,
+                                        25,
+                                        28,
+                                        31,
+                                        34,
+                                        37,
+                                        40,
+                                        44,
+                                        48,
+                                        52,
+                                        56,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% 魔力",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% 増加攻撃力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "スキルまたは通常攻撃でダメージを与えるたびに、6秒間、攻撃速度が5% (+4% / 100 魔力)増加する。最大5スタック。\n5スタックになるとボリベアの爪が雷で発火し、通常攻撃時に対象および自身から最も近い4体の敵に11–60 (レベル 1–18) (+35% 魔力) (+20% 増加攻撃力)の魔法ダメージを追加で与える。",
+                    "markup": "スキルまたは通常攻撃でダメージを与えるたびに、<number of=\"BuffDuration\">6</number>秒間、<attackSpeed>攻撃速度が<number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 魔力)</number></attackSpeed>増加する。最大5スタック。<br><br>5スタックになるとボリベアの爪が雷で発火し、通常攻撃時に対象および自身から最も近い4体の敵に<magicDamage><number of=\"ChainLightningDamage\">11–60 (レベル 1–18) (+35% 魔力) (+20% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を追加で与える。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VolibearQ",
+            "name": "稲妻の猛攻",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                300
+            ],
+            "summary": "敵に向かう際の移動速度が増加し、発動後最初に通常攻撃を行った対象にスタン効果とダメージを与える。",
+            "description": "4秒間、移動速度が12/15.5/19/22.5/26%増加する。敵チャンピオンに向かう場合は倍になって24/31/38/45/52%増加する。発動後最初に行う通常攻撃が対象に10/20/30/40/50 (+100% 攻撃力) (+160% 増加攻撃力)の物理ダメージを与え、1秒間スタンさせる。\n対象をスタンさせる前に敵から移動不能効果を受けると激怒し、スキルは早めに終了するがクールダウンが解消される。",
+            "details": "この通常攻撃の射程距離は25増加する。",
+            "markup": "<number of=\"Duration\">4</number>秒間、<speed>移動速度が<number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number></speed>増加する。敵チャンピオンに向かう場合は倍になって<speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed>増加する。発動後最初に行う通常攻撃が対象に<physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% 攻撃力) (+160% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<number of=\"StunDuration\">1</number>秒間<status>スタン</status>させる。<br><br>対象を<status>スタン</status>させる前に敵から<status>移動不能効果</status>を受けると激怒し、スキルは早めに終了するがクールダウンが解消される。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "12/15.5/19/22.5/26%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusADRatio": [
+                    1.6
+                ],
+                "BonusRange": [
+                    25
+                ],
+                "CDReset": [
+                    0
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxSpeed": [
+                    0.24,
+                    0.31,
+                    0.38,
+                    0.45,
+                    0.52
+                ],
+                "MinSpeed": [
+                    0.12,
+                    0.155,
+                    0.19,
+                    0.225,
+                    0.26
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ADRatioTooltip": {
+                    "text": "160% 増加攻撃力",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "160% 増加攻撃力",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "10/20/30/40/50 (+100% 攻撃力) (+160% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% 増加攻撃力",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSpeedCalc": {
+                    "text": "24/31/38/45/52%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.31,
+                                0.38,
+                                0.45,
+                                0.52
+                            ]
+                        }
+                    ]
+                },
+                "MinSpeedCalc": {
+                    "text": "12/15.5/19/22.5/26%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.155,
+                                0.19,
+                                0.225,
+                                0.26
+                            ]
+                        }
+                    ]
+                },
+                "{10404951}": {
+                    "text": "10/20/30/40/50 (+160% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% 増加攻撃力",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioTooltip": {
+                            "text": "100% 増加攻撃力",
+                            "parts": [
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 増加攻撃力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "CalculatedDamage": {
+                            "text": "10/20/30/40/50 (+100% 攻撃力) (+100% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% 攻撃力",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 増加攻撃力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "{10404951}": {
+                            "text": "10/20/30/40/50 (+100% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 増加攻撃力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "4秒間、移動速度が12/15.5/19/22.5/26%増加する。敵チャンピオンに向かう場合は倍になって24/31/38/45/52%増加する。発動後最初に行う通常攻撃が対象に10/20/30/40/50 (+100% 攻撃力) (+100% 増加攻撃力)の物理ダメージを与え、1秒間スタンさせる。\n対象をスタンさせる前に敵から移動不能効果を受けると激怒し、スキルは早めに終了するがクールダウンが解消される。",
+                    "markup": "<number of=\"Duration\">4</number>秒間、<speed>移動速度が<number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number></speed>増加する。敵チャンピオンに向かう場合は倍になって<speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed>増加する。発動後最初に行う通常攻撃が対象に<physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% 攻撃力) (+100% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<number of=\"StunDuration\">1</number>秒間<status>スタン</status>させる。<br><br>対象を<status>スタン</status>させる前に敵から<status>移動不能効果</status>を受けると激怒し、スキルは早めに終了するがクールダウンが解消される。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VolibearW",
+            "name": "激昂の斬撃",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 マナ",
+            "range": [
+                325
+            ],
+            "summary": "敵にダメージと通常攻撃時効果を与えてマークする。同じ対象にもう一度発動すると追加ダメージを与えて自身の体力を回復する。",
+            "description": "敵に咬みついて5/30/55/80/105 (+110% 攻撃力) (+6% 増加体力)の物理ダメージを与えて8秒間マークする。\nこのスキルをマークした対象に使用するとダメージが7.5/45/82.5/120/157.5 (+165% 攻撃力) (+1.25/7.5/13.75/20/26.25% 増加攻撃力) (+9% 増加体力) (+0.275% 攻撃力 × 増加攻撃力) (+0.015% 増加攻撃力 × 増加体力)に増加し、自身は20/35/50/65/80(+減少体力の8/11/14/17/20%)の体力を回復する。",
+            "details": "強化ダメージはで増加する(ダメージ倍率: 150% + 25%)。\nこのスキルは通常攻撃時効果を適用する。\nミニオンに対しては回復効果が50%になる。",
+            "markup": "敵に咬みついて<physicalDamage><number of=\"TotalDamage\">5/30/55/80/105 (+110% 攻撃力) (+6% 増加体力)</number>の物理ダメージ</physicalDamage>を与えて<number of=\"MarkDuration\">8</number>秒間マークする。<br><br>このスキルをマークした対象に使用するとダメージが<physicalDamage><number of=\"EmpoweredDamage\">7.5/45/82.5/120/157.5 (+165% 攻撃力) (+1.25/7.5/13.75/20/26.25% 増加攻撃力) (+9% 増加体力) (+0.275% 攻撃力 × 増加攻撃力) (+0.015% 増加攻撃力 × 増加体力)</number></physicalDamage>に増加し、自身は<healing><number of=\"BaseHeal\">20/35/50/65/80</number>(+減少体力の<number of=\"PercentMissingHealthHealingRatio\" times=\"100\" unit=\"%\">8/11/14/17/20%</number>)の体力</healing>を回復する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "5/30/55/80/105"
+                },
+                {
+                    "name": "基本体力回復量",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "減少体力割合",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    30,
+                    55,
+                    80,
+                    105
+                ],
+                "BaseHeal": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BonusHealthRatio": [
+                    0.06
+                ],
+                "HealPercent": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinionAndMonsterMod": [
+                    0.5
+                ],
+                "W2BonusADDamageMultiplier": [
+                    0.0025
+                ],
+                "W2DamageMultiplier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "7.5/45/82.5/120/157.5 (+165% 攻撃力) (+1.25/7.5/13.75/20/26.25% 増加攻撃力) (+9% 増加体力) (+0.275% 攻撃力 × 増加攻撃力) (+0.015% 増加攻撃力 × 増加体力)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                45,
+                                82.5,
+                                120,
+                                157.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "165% 攻撃力",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus ad",
+                            "text": "0.275% 攻撃力 × 増加攻撃力",
+                            "values": [
+                                0.00275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.25/7.5/13.75/20/26.25% 増加攻撃力",
+                            "values": [
+                                0.0125,
+                                0.075,
+                                0.1375,
+                                0.2,
+                                0.2625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus health",
+                            "text": "0.015% 増加攻撃力 × 増加体力",
+                            "values": [
+                                0.00015
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "9% 増加体力",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentMissingHealthHealingRatio": {
+                    "text": "8/11/14/17/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "5/30/55/80/105 (+110% 攻撃力) (+6% 増加体力)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                30,
+                                55,
+                                80,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% 攻撃力",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% 増加体力",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VolibearE",
+            "name": "天破の一撃",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                1200
+            ],
+            "summary": "指定地点に雷を落として周囲の敵にダメージとスロウ効果を与え、自身が範囲内にいた場合はシールドを獲得する。",
+            "description": "雷を落とす雷雲を召喚する。雷は80/110/140/170/200 (+70% 魔力)(+最大体力の11/12/13/14/15%)の魔法ダメージを与えて、2秒間40%のスロウ効果を付与する。\n自身が効果範囲内にいた場合は、3秒間、75% 魔力(+最大体力の14%)のシールドを獲得する。",
+            "details": "チャンピオン以外へのダメージは150/265/380/495/610 (+70% 魔力)が上限。",
+            "markup": "雷を落とす雷雲を召喚する。雷は<magicDamage><number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% 魔力)</number>(+最大体力の<number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number>)の魔法ダメージ</magicDamage>を与えて、<number of=\"SlowDuration\">2</number>秒間<number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>の<status>スロウ効果</status>を付与する。<br><br>自身が効果範囲内にいた場合は、<number of=\"ShieldDuration\">3</number>秒間、<shield><number of=\"ShieldAPRatioTooltip\">75% 魔力</number>(+最大体力の<number of=\"ShieldAmount\" times=\"100\" unit=\"%\">14%</number>)のシールド</shield>を獲得する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "割合ダメージ",
+                    "text": "11/12/13/14/15%"
+                },
+                {
+                    "name": "モンスターへのダメージ上限",
+                    "text": "150/265/380/495/610"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCapBase": [
+                    150,
+                    265,
+                    380,
+                    495,
+                    610
+                ],
+                "PercentDamage": [
+                    0.11,
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15
+                ],
+                "ShieldAPRatio": [
+                    0.75
+                ],
+                "ShieldAmount": [
+                    0.14
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "APRatioTooltip": {
+                    "text": "70% 魔力",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "80/110/140/170/200 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150/265/380/495/610 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                265,
+                                380,
+                                495,
+                                610
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAPRatioTooltip": {
+                    "text": "75% 魔力",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% 魔力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "75% 魔力 (+14% 最大体力)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% 魔力",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "14% 最大体力",
+                            "values": [
+                                0.14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "80/110/140/170/200 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShieldAmount": [
+                            0.11
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValue": {
+                            "text": "75% 魔力 (+11% 最大体力)",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "75% 魔力",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "11% 最大体力",
+                                    "values": [
+                                        0.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "雷を落とす雷雲を召喚する。雷は80/110/140/170/200 (+70% 魔力)(+最大体力の11/12/13/14/15%)の魔法ダメージを与えて、2秒間40%のスロウ効果を付与する。\n自身が効果範囲内にいた場合は、3秒間、75% 魔力(+最大体力の11%)のシールドを獲得する。",
+                    "markup": "雷を落とす雷雲を召喚する。雷は<magicDamage><number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% 魔力)</number>(+最大体力の<number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number>)の魔法ダメージ</magicDamage>を与えて、<number of=\"SlowDuration\">2</number>秒間<number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>の<status>スロウ効果</status>を付与する。<br><br>自身が効果範囲内にいた場合は、<number of=\"ShieldDuration\">3</number>秒間、<shield><number of=\"ShieldAPRatioTooltip\">75% 魔力</number>(+最大体力の<number of=\"ShieldAmount\" times=\"100\" unit=\"%\">11%</number>)のシールド</shield>を獲得する。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VolibearR",
+            "name": "嵐を起こす者",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                135,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                550
+            ],
+            "summary": "指定地点に飛びかかって踏みつけた敵にスロウ効果とダメージを与え、自身は体力が増加する。着地地点の近くにある敵のタワーは一時的に無効化される。",
+            "description": "変身して跳躍し、12秒間、体力が175/350/525、 射程距離が50増加する。\n着地時に大地がひび割れて周囲のタワーを2/3/4秒間無効化し、300/500/700 (+125% 魔力) (+250% 増加攻撃力)の物理ダメージを与える。周囲の敵には50%のスロウ効果を与える。このスロウ効果は1秒かけて元に戻る。自身の真下にいた敵には300/500/700 (+125% 魔力) (+250% 増加攻撃力)の物理ダメージを与える。",
+            "markup": "変身して跳躍し、<number of=\"TransformDuration\">12</number>秒間、<healing>体力が<number of=\"HealthAmount\">175/350/525</number></healing>、 射程距離が<number of=\"BonusAttackRange\">50</number>増加する。<br><br>着地時に大地がひび割れて周囲のタワーを<number of=\"TowerDisableDuration\">2/3/4</number>秒間<status>無効化</status>し、<physicalDamage><number of=\"TowerDamageTooltip\">300/500/700 (+125% 魔力) (+250% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。周囲の敵には<number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>の<status>スロウ効果</status>を与える。このスロウ効果は1秒かけて元に戻る。自身の真下にいた敵には<physicalDamage><number of=\"SweetSpotDamageTooltip\">300/500/700 (+125% 魔力) (+250% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "増加体力",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "タワー無効化時間",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "160/135/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.25
+                ],
+                "BonusAttackRange": [
+                    50
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "HealthAmount": [
+                    175,
+                    350,
+                    525
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SweetSpotDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDisableDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "TransformDuration": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ADRatio": {
+                    "text": "250% 増加攻撃力",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "250% 増加攻撃力",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "APRatioTooltip": {
+                    "text": "125% 魔力",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "125% 魔力",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "SweetSpotDamageTooltip": {
+                    "text": "300/500/700 (+125% 魔力) (+250% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 魔力",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% 増加攻撃力",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamageTooltip": {
+                    "text": "300/500/700 (+125% 魔力) (+250% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 魔力",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% 増加攻撃力",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{4402b0fa}": {
+                    "text": "300/500/700 (+125% 魔力) (+250% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 魔力",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% 増加攻撃力",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{d9a2963e}": {
+                    "text": "175/350/525",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "デュエリスト",
+        "耐久性"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02048
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VolibearBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "VolibearCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttackTower",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

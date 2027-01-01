@@ -1,0 +1,617 @@
+{
+    "id": 60114,
+    "alias": "Jade_Fiora",
+    "name": "Fiora",
+    "title": "Die große Duellantin",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60114.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.7,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.672,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.672,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 535,
+        "healthPerLevel": 85,
+        "healthRegen": 1.26,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FioraPassive",
+            "name": "Duellantin",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_duelist.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "Fiora regeneriert Leben über Zeit, wenn sie Schaden verursacht. Wenn du Champions triffst, wird dieser Effekt mehrfach gesteigert.",
+            "description": "Fiora regeneriert jedes Mal, wenn sie normalen Schaden zufügt, 6 Sekunden lang 8–25 (Stufe 1–18) Leben.\nWenn du Champions triffst, wird dieser Effekt bis zu 4-mal gesteigert.",
+            "markup": "Fiora regeneriert jedes Mal, wenn sie <physicalDamage>normalen Schaden</physicalDamage> zufügt, <number of=\"HealDuration\">6</number> Sekunden lang <healing><number of=\"PassiveHealAmount\">8–25 (Stufe 1–18)</number> Leben</healing>.<br><br>Wenn du Champions triffst, wird dieser Effekt bis zu <number of=\"MaxHealStacks\">4</number>-mal gesteigert.",
+            "values": {
+                "HealDuration": [
+                    6
+                ],
+                "MaxHealStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PassiveHealAmount": {
+                    "text": "8–25 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FioraQ",
+            "name": "Ausfallschritt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_lunge.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Fiora springt nach vorne, um ihr Ziel zu treffen und ihm normalen Schaden zuzufügen. Fiora kann den Sprung innerhalb weniger Sekunden ein zweites Mal ohne Manakosten ausführen.",
+            "description": "Fiora stürmt nach vorn, um ihr Ziel anzugreifen, und fügt ihm 40/65/90/115/140 (+60% zusätzlicher Angriffsschaden) normalen Schaden zu.\nFiora kann diese Fähigkeit innerhalb von 4 Sekunden ohne Manakosten reaktivieren, um erneut loszustürmen.",
+            "markup": "Fiora stürmt nach vorn, um ihr Ziel anzugreifen, und fügt ihm <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+60% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu.<br><br>Fiora kann diese Fähigkeit innerhalb von <number of=\"RecastWindow\">4</number> Sekunden ohne <scaleMana>Manakosten</scaleMana> <recast>reaktivieren</recast>, um erneut loszustürmen.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DashMovespeedBonus": [
+                    1200
+                ],
+                "MSBonus": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15
+                ],
+                "RecastWindow": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+60% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FioraW",
+            "name": "Konter",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_parry.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Fioras Angriffsschaden ist erhöht. Wenn aktiviert, pariert Fiora den nächsten normalen Angriff und reflektiert magischen Schaden zurück auf den Angreifer. Wirkt gegen Champions, Monster und große Vasallen.",
+            "description": "Passiv: Fioras Angriffsschaden ist um 10/15/20/25/30 erhöht.\nAktiv: Fiora pariert den nächsten Angriff innerhalb von 1.5 Sekunden und wirft 60/110/160/210/260 (+100% AP) magischen Schaden auf den Angreifer zurück. Funktioniert bei Champions, Monstern und großen Vasallen.",
+            "markup": "<spellPassive>Passiv: </spellPassive>Fioras <physicalDamage>Angriffsschaden</physicalDamage> ist um <physicalDamage><number of=\"BonusAD\">10/15/20/25/30</number></physicalDamage> erhöht.<br><br><spellActive>Aktiv: </spellActive>Fiora pariert den nächsten Angriff innerhalb von <number of=\"ParryDuration\">1.5</number> Sekunden und wirft <magicDamage><number of=\"{ec09df95}\">60/110/160/210/260 (+100% AP)</number> magischen Schaden</magicDamage> auf den Angreifer zurück. Funktioniert bei Champions, Monstern und großen Vasallen.",
+            "levelUp": [
+                {
+                    "name": "Zusätzlicher Angriffsschaden",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "BonusAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ParryDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{ec09df95}": {
+                    "text": "60/110/160/210/260 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_FioraW_Missile",
+                    "speed": 1400,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FioraE",
+            "name": "Geschwindigkeitsschub",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_burstofspeed.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Fiora erhält vorübergehend zusätzliches Angriffstempo. Jeder Angriff oder Ausfallschritt während dieser Zeit erhöht ihr Lauftempo. Wenn du einen Champion tötest, wird die Abklingzeit dieser Fähigkeit zurückgesetzt.",
+            "description": "Fiora erhält 3 Sekunden lang 60/75/90/105/120% Angriffstempo. Jeder erfolgreiche Angriff oder Ausfallschritt, den Fiora während dieser Zeit ausführt, gewährt ihr 3 Sekunden lang 7/9/11/13/15% Lauftempo. Dieser Effekt ist bis zu 3-mal steigerbar.\nWenn Fiora einen Champion tötet, wird die Abklingzeit dieser Fähigkeit zurückgesetzt. (Unterstützungen verringern die Abklingzeit um 7.5/7/6.5/6/5.5 Sekunden.)",
+            "markup": "Fiora erhält <number of=\"BuffDuration\">3</number> Sekunden lang <attackSpeed><number of=\"ASBonus\" times=\"100\" unit=\"%\">60/75/90/105/120%</number> Angriffstempo</attackSpeed>. Jeder erfolgreiche Angriff oder <spellName>Ausfallschritt</spellName>, den Fiora während dieser Zeit ausführt, gewährt ihr <number of=\"BuffDuration\">3</number> Sekunden lang <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">7/9/11/13/15%</number> Lauftempo</speed>. Dieser Effekt ist bis zu <number of=\"MaxStacks\">3</number>-mal steigerbar.<br><br>Wenn Fiora einen Champion tötet, wird die Abklingzeit dieser Fähigkeit zurückgesetzt. (Unterstützungen verringern die Abklingzeit um <number of=\"HalfCooldown\">7.5/7/6.5/6/5.5</number> Sekunden.)",
+            "levelUp": [
+                {
+                    "name": "Angriffstempo",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "Lauftempo",
+                    "text": "7/9/11/13/15%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "HalfCooldown": [
+                    7.5,
+                    7,
+                    6.5,
+                    6,
+                    5.5
+                ],
+                "MSBonus": [
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13,
+                    0.15
+                ],
+                "MaxStacks": [
+                    3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FioraR",
+            "name": "Klingenwalzer",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiora_danceofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Fiora springt über das Schlachtfeld und fügt gegnerischen Champions normalen Schaden zu. Folgetreffer gegen dasselbe Ziel verursachen weniger Schaden.",
+            "description": "Fiora springt über das Schlachtfeld und fügt zufälligen Champions 5-mal 125/255/385 (+85% zusätzlicher Angriffsschaden) normalen Schaden zu. Folgetreffer gegen dasselbe Ziel verursachen stattdessen 50/102/154 (+34% zusätzlicher Angriffsschaden) normalen Schaden.\nDer erste und letzte Angriff erfolgen auf dasselbe Ziel. Jeder Angriff löst Treffereffekte aus.",
+            "markup": "Fiora springt über das Schlachtfeld und fügt zufälligen Champions 5-mal <physicalDamage><number of=\"TotalDamage\">125/255/385 (+85% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu. Folgetreffer gegen dasselbe Ziel verursachen stattdessen <physicalDamage><number of=\"{819bcbb6}\">50/102/154 (+34% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>.<br><br>Der erste und letzte Angriff erfolgen auf dasselbe Ziel. Jeder Angriff löst Treffereffekte aus.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "125/255/385"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "150/130/110"
+                }
+            ],
+            "values": {
+                "AttackRadius": [
+                    600
+                ],
+                "Damage": [
+                    125,
+                    255,
+                    385
+                ],
+                "ExtraHitDmgAmount": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "125/255/385 (+85% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                255,
+                                385
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "{819bcbb6}": {
+                    "text": "50/102/154 (+34% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                102,
+                                154
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "34% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.34
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FioraR_Strike"
+                }
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Duellant",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

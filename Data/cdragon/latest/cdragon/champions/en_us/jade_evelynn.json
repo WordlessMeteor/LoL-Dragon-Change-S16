@@ -1,0 +1,664 @@
+{
+    "id": 60028,
+    "alias": "Jade_Evelynn",
+    "name": "Evelynn",
+    "title": "The Widowmaker",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60028.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 20,
+        "armorPerLevel": 4,
+        "attackDamage": 51.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 90,
+        "healthRegen": 1.89,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 45,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_EvelynnPassive",
+            "name": "Shadow Walk",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_shadowwalk.png",
+            "ranks": 1,
+            "summary": "When out of combat, Evelynn enters Camoflauge only being able to be seen by nearby enemy champions or true sight. While stealthed, she rapidly regenerates Mana.",
+            "description": "Evelynn stealths into the shadows, gaining Camouflage and regenerates 0.8% max mana Mana every second.\nCasting spells, taking damage, or dealing damage removes Camouflage for 6 seconds.",
+            "details": "Camouflaged units cannot be seen unless an enemy champion is inside their detection radius.",
+            "markup": "Evelynn stealths into the shadows, gaining <keywordStealth>Camouflage</keywordStealth> and regenerates <scaleMana><number of=\"{1200d33e}\">0.8% max mana</number> Mana</scaleMana> every second.<br><br>Casting spells, taking damage, or dealing damage removes <keywordStealth>Camouflage</keywordStealth> for <number of=\"StealthLockoutTimer\">6</number> seconds.",
+            "values": {
+                "ManaRegenRatio": [
+                    0.8
+                ],
+                "StealthLockoutTimer": [
+                    6
+                ]
+            },
+            "formulas": {
+                "{1200d33e}": {
+                    "text": "0.8% max mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "0.8% max mana",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EvelynnQ",
+            "name": "Hate Spike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_onlyhelltopay.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                16,
+                22,
+                28,
+                34,
+                40
+            ],
+            "costText": "16/22/28/34/40 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Evelynn fires a line of spikes through an enemy, dealing damage to all enemies in its path.",
+            "description": "Evelynn fires a line of spikes through a nearby enemy dealing 40/60/80/100/120 (+45% AP) (+50% bonus AD) magic damage to all enemies in its path.\nHate Spike prioritizes targets Evelynn has recently attacked.",
+            "markup": "Evelynn fires a line of spikes through a nearby enemy dealing <magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+45% AP) (+50% bonus AD)</number> magic damage</magicDamage> to all enemies in its path.<br><br><spellName>Hate Spike</spellName> prioritizes targets Evelynn has recently attacked.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+45% AP) (+50% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonus AD",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_EvelynnQMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 2000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                525
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EvelynnW",
+            "name": "Dark Frenzy",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_readytobetray.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "Evelynn passively increases her Movement Speed when hitting enemy champions with her spells. Upon activation, Evelynn breaks free from slows affecting her and gains a massive Movement Speed boost for a short duration.",
+            "description": "Passive: Evelynn's spell hits on enemy champions grant her 4/8/12/16/20 Movement Speed for 3 seconds (effect stacks up to 4 times).\nActive: Evelynn removes all slows affecting her and gains 30/40/50/60/70% Movement Speed for 3 seconds.\nChampion takedowns refresh Dark Frenzy's cooldown.",
+            "markup": "<spellPassive>Passive:</spellPassive> Evelynn's spell hits on enemy champions grant her <speed><number of=\"PassiveMS\">4/8/12/16/20</number> Movement Speed</speed> for <number of=\"PassiveDuration\">3</number> seconds (effect stacks up to <number of=\"MaxPassiveStacks\">4</number> times).<br><br><spellActive>Active:</spellActive> Evelynn removes all slows affecting her and gains <speed><number of=\"ActiveMS\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> Movement Speed</speed> for <number of=\"ActiveDuration\">3</number> seconds.<br><br>Champion takedowns refresh <spellName>Dark Frenzy's</spellName> cooldown.",
+            "levelUp": [
+                {
+                    "name": "Passive Movement Speed",
+                    "text": "4/8/12/16/20"
+                },
+                {
+                    "name": "Active Movement Speed",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    3
+                ],
+                "ActiveMS": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxPassiveStacks": [
+                    4
+                ],
+                "PassiveDuration": [
+                    3
+                ],
+                "PassiveMS": [
+                    4,
+                    8,
+                    12,
+                    16,
+                    20
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EvelynnE",
+            "name": "Ravage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_ravage.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                225
+            ],
+            "summary": "Evelynn slashes her target twice, dealing damage with each hit. She then gains increased Attack Speed for a short duration.",
+            "description": "Evelynn slashes a target 2 times, dealing a total of 70/110/150/190/230 (+100% AP) (+100% bonus AD) magic damage. Evelynn then gains 60/75/90/105/120% Attack Speed for 3 seconds.",
+            "markup": "Evelynn slashes a target <number of=\"NumberOfStrikes\">2</number> times, dealing a total of <magicDamage><number of=\"TotalDamageTooltip\">70/110/150/190/230 (+100% AP) (+100% bonus AD)</number> magic damage</magicDamage>. Evelynn then gains <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">60/75/90/105/120%</number> Attack Speed</attackSpeed> for <number of=\"AttackSpeedDuration\">3</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Damage Per Strike",
+                    "text": "35/55/75/95/115"
+                },
+                {
+                    "name": "Attack Speed",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "DamagePerStrike": [
+                    35,
+                    55,
+                    75,
+                    95,
+                    115
+                ],
+                "NumberOfStrikes": [
+                    2
+                ],
+                "TooltipADRatio": [
+                    1
+                ],
+                "TooltipAPRatio": [
+                    1
+                ],
+                "TooltipDamageMax": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/110/150/190/230 (+100% AP) (+100% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonus AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{bc63ae25}": {
+                    "text": "35/55/75/95/115 (+50% AP) (+50% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                55,
+                                75,
+                                95,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonus AD",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                225
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EvelynnR",
+            "name": "Agony's Embrace",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_agonysembrace.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                120,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Evelynn summons spikes from the ground to deal damage and slow enemies in the area. She then gains a shield based on how many enemy champions were hit.",
+            "description": "Evelynn impales all enemies in the targeted area, dealing 15/20/25% (+1% / 100 AP) current Health magic damage and Slowing them by 30/50/70% for 2 seconds.\nEvelynn siphons their pain, gaining a 150/225/300 Health Shield for each enemy champion hit which lasts up to 6 seconds.",
+            "markup": "Evelynn impales all enemies in the targeted area, dealing <magicDamage><number of=\"TotalDamage\" unit=\"%\">15/20/25% (+1% / 100 AP)</number> current Health magic damage</magicDamage> and <status>Slowing</status> them by <number of=\"Slow\" times=\"100\" unit=\"%\">30/50/70%</number> for <number of=\"SlowDuration\">2</number> seconds.<br><br>Evelynn siphons their pain, gaining a <shield><number of=\"ShieldAmount\">150/225/300</number> Health Shield</shield> for each enemy champion hit which lasts up to <number of=\"ShieldDuration\">6</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Current Health %",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Slow",
+                    "text": "30/50/70%"
+                },
+                {
+                    "name": "Shield Amount",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "150/120/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    15,
+                    20,
+                    25
+                ],
+                "ShieldAmount": [
+                    150,
+                    225,
+                    300
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "Slow": [
+                    0.3,
+                    0.5,
+                    0.7
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/20/25 (+1% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% AP",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnRShield_FakeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Stealth",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

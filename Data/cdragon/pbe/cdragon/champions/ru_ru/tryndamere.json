@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "Триндамир",
+    "title": "Король варваров",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "Ярость",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 5.1,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "Боевой раж",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "Автоатаки Триндамира дают ему 5 ярости (или 10, если он совершает критический удар). Кроме того, он получает 10 ярости, когда убивает бойца. После 8 сек. вне боя Триндамир начинает терять 5 ярости в секунду.\nКаждая единица ярости увеличивает шанс критического удара на 0.5%.",
+            "markup": "Автоатаки Триндамира дают ему <keywordMajor>5 ярости</keywordMajor> (или <keywordMajor>10</keywordMajor>, если он совершает критический удар). Кроме того, он получает <keywordMajor>10 ярости</keywordMajor>, когда убивает бойца. После 8 сек. вне боя Триндамир начинает терять <keywordMajor>5 ярости</keywordMajor> в секунду.<br><br>Каждая единица <keywordMajor>ярости</keywordMajor> увеличивает шанс критического удара на <number of=\"PassiveCritConversionTooltip\" unit=\"%\">0.5%</number>.",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "Жажда крови",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "Без стоимости",
+            "summary": "Триндамир получает наслаждение от битвы: с каждым ранением его сила атаки растет. Он может использовать Жажду крови, чтобы истратить ярость и вылечить себя.",
+            "description": "Пассивно: Триндамир жаждет крови: он получает вплоть до 20/35/50/65/80 силы атаки в зависимости от своего недостающего здоровья.\nАктивно: Триндамир поглощает ярость, восстанавливая здоровье в размере 30/40/50/60/70 (+30% силы умений) плюс 0.5/0.95/1.4/1.85/2.3 (+1.2% силы умений) за каждую единицу ярости (максимум – 30/40/50/60/70 (+30% силы умений) (+50/95/140/185/230% макс. маны) (+1.2% силы умений × макс. маны)).",
+            "details": "Максимальный бонус к силе атаки при 10% оставшегося здоровья.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> Триндамир жаждет крови: он получает вплоть до <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> силы атаки</scaleAD> в зависимости от своего недостающего здоровья.<br><br><spellActive>Активно:</spellActive> Триндамир поглощает <keywordMajor>ярость</keywordMajor>, восстанавливая <healing>здоровье в размере <number of=\"BaseHeal\">30/40/50/60/70 (+30% силы умений)</number> плюс <number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% силы умений)</number> за каждую единицу ярости (максимум – <number of=\"MaximumHeal\">30/40/50/60/70 (+30% силы умений) (+50/95/140/185/230% макс. маны) (+1.2% силы умений × макс. маны)</number>)</healing>.",
+            "levelUp": [
+                {
+                    "name": "Максимальный урон",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Лечение",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Восстановление здоровья за единицу ярости",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% силы умений",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% силы умений) (+50/95/140/185/230% макс. маны) (+1.2% силы умений × макс. маны)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% силы умений × макс. маны",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% макс. маны",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% силы умений",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% силы умений",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% силы умений) (+100/175/250/325/400% макс. маны) (+2% силы умений × макс. маны)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% силы умений",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% силы умений × макс. маны",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% макс. маны",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Пассивно: Триндамир жаждет крови: он получает вплоть до 20/35/50/65/80 силы атаки в зависимости от своего недостающего здоровья.\nАктивно: Триндамир поглощает ярость, восстанавливая здоровье в размере 60/80/100/120/140 (+50% силы умений) плюс 1/1.75/2.5/3.25/4 (+2% силы умений) за каждую единицу ярости (максимум – 60/80/100/120/140 (+50% силы умений) (+100/175/250/325/400% макс. маны) (+2% силы умений × макс. маны)).",
+                    "markup": "<spellPassive>Пассивно:</spellPassive> Триндамир жаждет крови: он получает вплоть до <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> силы атаки</scaleAD> в зависимости от своего недостающего здоровья.<br><br><spellActive>Активно:</spellActive> Триндамир поглощает <keywordMajor>ярость</keywordMajor>, восстанавливая <healing>здоровье в размере <number of=\"BaseHeal\">60/80/100/120/140 (+50% силы умений)</number> плюс <number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% силы умений)</number> за каждую единицу ярости (максимум – <number of=\"MaximumHeal\">60/80/100/120/140 (+50% силы умений) (+100/175/250/325/400% макс. маны) (+2% силы умений × макс. маны)</number>)</healing>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "Вызывающий крик",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                850
+            ],
+            "summary": "Триндамир оскорбляет окружающих вражеских чемпионов, уменьшая их силу атаки. У врагов, повернутых к Триндамиру спиной, также ненадолго уменьшается скорость передвижения.",
+            "description": "Триндамир выкрикивает оскорбления, уменьшая силу атаки чемпионов на 20/35/50/65/80 на 4 сек., а также замедляя их на 30/35/40/45/50% и вынуждая бежать прочь в течение 3.25 сек.",
+            "markup": "Триндамир выкрикивает оскорбления, уменьшая силу атаки чемпионов на <number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number> на <number of=\"ReductionDuration\">4</number> сек., а также <status>замедляя</status> их на <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> и вынуждая бежать прочь в течение <number of=\"SlowDuration\">3.25</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Уменьшение физического урона",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "Удар вихря",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                650
+            ],
+            "summary": "Триндамир прорубается к цели, нанося урон всем на пути.",
+            "description": "Триндамир совершает рывок сквозь врагов, нанося 80/120/160/200/240 (+80% силы умений) (+100% доп. силы атаки) ед. физического урона и получая 2 ярости за каждого пораженного врага. Поражая вражеских чемпионов, он получает 5 ярости.\nПерезарядка этого умения сокращается на 0.75 сек., когда Триндамир совершает критический удар. Если цель – чемпион, перезарядка сокращается на 1.5 сек.",
+            "markup": "Триндамир совершает рывок сквозь врагов, нанося <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% силы умений) (+100% доп. силы атаки)</number> ед. физического урона</physicalDamage> и получая <keywordMajor><number of=\"NonChampFuryGain\">2</number> ярости</keywordMajor> за каждого пораженного врага. Поражая вражеских чемпионов, он получает <keywordMajor><number of=\"ChampFuryGain\">5</number> ярости</keywordMajor>.<br><br>Перезарядка этого умения сокращается на <number of=\"NonChampCDRefund\">0.75</number> сек., когда Триндамир совершает критический удар. Если цель – чемпион, перезарядка сокращается на <number of=\"ChampCDRefund\">1.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% силы умений) (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "Неугасающая ярость",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Без стоимости",
+            "summary": "Жажда крови и ярость битвы настолько захватывают Триндамира, что он становится неубиваемым на некоторое время.",
+            "description": "Триндамир становится неубиваемым на 5 сек., сохраняя не менее 30/50/70 здоровья, а также мгновенно получает 50/75/100 ярости.",
+            "details": "Это умение можно применять во время действия нейтрализующих эффектов.",
+            "markup": "Триндамир становится неубиваемым на <number of=\"TryndRDuration\">5</number> сек., сохраняя не менее <number of=\"TryndRMinHealth\">30/50/70</number> здоровья, а также мгновенно получает <keywordMajor><number of=\"TryndRFuryGain\">50/75/100</number> ярости</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Минимальный запас здоровья",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Ярость",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Дуэлянт",
+        "Автоатаки"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

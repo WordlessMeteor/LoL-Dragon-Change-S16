@@ -1,0 +1,641 @@
+{
+    "id": 30,
+    "alias": "Karthus",
+    "name": "Karthus",
+    "title": "Ölümşakıyan",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/30.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 450,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 46,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 467,
+        "manaPerLevel": 31,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KarthusDeathDefied",
+            "name": "Ölüm Tanımaz",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_passive.png",
+            "ranks": 1,
+            "summary": "Karthus, katledildikten sonra yetenek kullanmaya devam edebildiği bir hayalet biçimine girer.",
+            "description": "Karthus katledildiğinde yeteneklerini 7 saniye boyunca bedelsiz kullanabilir.",
+            "markup": "Karthus katledildiğinde yeteneklerini <number of=\"PassiveDuration\">7</number> saniye boyunca bedelsiz kullanabilir.",
+            "values": {
+                "PassiveDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveDuration": [
+                            5
+                        ]
+                    },
+                    "description": "Karthus katledildiğinde yeteneklerini 5 saniye boyunca bedelsiz kullanabilir.",
+                    "markup": "Karthus katledildiğinde yeteneklerini <number of=\"PassiveDuration\">5</number> saniye boyunca bedelsiz kullanabilir."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveDuration": [
+                            5
+                        ]
+                    },
+                    "description": "Karthus katledildiğinde yeteneklerini 5 saniye boyunca bedelsiz kullanabilir.",
+                    "markup": "Karthus katledildiğinde yeteneklerini <number of=\"PassiveDuration\">5</number> saniye boyunca bedelsiz kullanabilir."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KarthusLayWasteA1",
+            "name": "Hortlak Mayın",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_q.png",
+            "ranks": 5,
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                1
+            ],
+            "range": [
+                875
+            ],
+            "summary": "Karthus belli bir konumda gecikmeli bir patlama meydana getirerek, çevredeki rakiplere hasar verir. Ayrı düşmüş rakiplere daha fazla hasar verir.",
+            "description": "Karthus 40/59/78/97/116 (+35% YG) Büyü Hasarı veren bir sihir patlaması oluşturur. Patlama yalnızca bir rakibe isabet ederse, 80/118/156/194/232 (+70% YG) Büyü Hasarı verir.",
+            "markup": "Karthus <magicDamage><number of=\"QDamage\">40/59/78/97/116 (+35% YG)</number> Büyü Hasarı</magicDamage> veren bir sihir patlaması oluşturur. Patlama yalnızca bir rakibe isabet ederse, <magicDamage><number of=\"QSingleTargetDamage\">80/118/156/194/232 (+70% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "40/59/78/97/116"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    59,
+                    78,
+                    97,
+                    116
+                ],
+                "MonsterMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "40/59/78/97/116 (+35% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                59,
+                                78,
+                                97,
+                                116
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% YG",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QSingleTargetDamage": {
+                    "text": "80/118/156/194/232 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                118,
+                                156,
+                                194,
+                                232
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                875
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KarthusWallOfPain",
+            "name": "Acı Duvarı",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Karthus sömürü enerjisinden bir perde oluşturur. Perdenin içinden geçen rakip birimlerin Hareket Hızı ve Büyü Direnci belirli bir süreliğine azalır.",
+            "description": "Karthus 5 saniyeliğine varlığını koruyan bir duvar oluşturur. Duvarın içinden geçen rakipler 5 saniyeliğine %25 Büyü Direnci kaybeder ve süre boyunca azalarak kaybolacak şekilde %40/50/60/70/80 yavaşlar.",
+            "markup": "Karthus <number of=\"WallDuration\">5</number> saniyeliğine varlığını koruyan bir duvar oluşturur. Duvarın içinden geçen rakipler <number of=\"DebuffDuration\">5</number> saniyeliğine <scaleMR>%<number of=\"MagicResistShred\">25</number> Büyü Direnci</scaleMR> kaybeder ve süre boyunca azalarak kaybolacak şekilde %<number of=\"SlowPercent\">40/50/60/70/80</number> <status>yavaşlar</status>.",
+            "levelUp": [
+                {
+                    "name": "Duvar Genişliği",
+                    "text": "800/900/1000/1100/1200"
+                },
+                {
+                    "name": "Hareket Hızında Azalma",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    5
+                ],
+                "MagicResistShred": [
+                    25
+                ],
+                "SlowPercent": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "TT_WallWidth": [
+                    800,
+                    900,
+                    1000,
+                    1100,
+                    1200
+                ],
+                "WallDuration": [
+                    5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KarthusDefile",
+            "name": "Çürüt",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                30,
+                42,
+                54,
+                66,
+                78
+            ],
+            "costText": "Saniye başına 30/42/54/66/78 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Karthus pasif olarak kurbanlarından enerji çalarak, öldürdüğü her kurbandan Mana kazanır. Alternatif olarak, Karthus kendini avlarının ruhlarıyla kuşatarak kendi Manasını hızla tüketirken, yakındaki rakiplere de hasar verebilir.",
+            "description": "Pasif: Karthus bir birimi katlettiğinde 10/20/30/40/50 Mana yeniler.\nAç/Kapa: Karthus ölümcül bir hare oluşturarak yakınındaki rakiplere her saniye 30/50/70/90/110 (+20% YG) Büyü Hasarı verir.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Karthus bir birimi katlettiğinde <scaleMana><number of=\"ManaRestoreOnKill\">10/20/30/40/50</number> Mana</scaleMana> yeniler.<br><br><toggle>Aç/Kapa:</toggle> Karthus ölümcül bir hare oluşturarak yakınındaki rakiplere her saniye <magicDamage><number of=\"TotalDPS\">30/50/70/90/110 (+20% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Saniye Başına Hasar",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Mana Yenilenmesi",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "30/42/54/66/78"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.2
+                ],
+                "DamagePerSecond": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "ManaRestoreOnKill": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDPS": {
+                    "text": "30/50/70/90/110 (+20% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% YG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{57456bbc}": {
+                    "text": "7.5/12.5/17.5/22.5/27.5 (+5% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                12.5,
+                                17.5,
+                                22.5,
+                                27.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% YG",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KarthusFallenOne",
+            "name": "Ağıt",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                10000
+            ],
+            "summary": "Karthus 3 saniye odaklandıktan sonra bütün rakip şampiyonlara hasar verir.",
+            "description": "Karthus 3 saniye boyunca yoğunlaştıktan sonra mesafeye bakılmaksızın tüm rakip şampiyonlara 200/350/500 (+70% YG) Büyü Hasarı verir.",
+            "markup": "Karthus 3 saniye boyunca yoğunlaştıktan sonra mesafeye bakılmaksızın tüm rakip şampiyonlara <magicDamage><number of=\"TotalDamage\">200/350/500 (+70% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    200,
+                    350,
+                    500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            350,
+                            550,
+                            750
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/550/750 (+90% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        550,
+                                        750
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% YG",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Karthus 3 saniye boyunca yoğunlaştıktan sonra mesafeye bakılmaksızın tüm rakip şampiyonlara 350/550/750 (+90% YG) Büyü Hasarı verir.",
+                    "markup": "Karthus 3 saniye boyunca yoğunlaştıktan sonra mesafeye bakılmaksızın tüm rakip şampiyonlara <magicDamage><number of=\"TotalDamage\">350/550/750 (+90% YG)</number> Büyü Hasarı</magicDamage> verir."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Alan Etkili",
+        "Sürekli Hasar"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00702
+        }
+    ],
+    "attack": {
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KarthusBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "KarthusCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "KarthusBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

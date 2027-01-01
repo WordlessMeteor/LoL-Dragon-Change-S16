@@ -1,0 +1,656 @@
+{
+    "id": 60019,
+    "alias": "Jade_Warwick",
+    "name": "沃维克",
+    "title": "血腥猎人",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60019.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 60.135,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.88,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 526,
+        "healthPerLevel": 98,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 220,
+        "manaPerLevel": 30,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 345,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_WarwickPassive",
+            "name": "无尽饥渴",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_innerhunger.png",
+            "ranks": 1,
+            "summary": "沃维克每次普攻都会为自己回复生命值。对同一目标的连续攻击会窃取越来越多的生命值。",
+            "description": "沃维克的普攻会造成3–16 (等级 1–18)额外魔法伤害，并为他提供等量治疗。此效果会随着连续命中次数而不断叠加，最多可叠加3次。",
+            "markup": "沃维克的普攻会造成<magicDamage><number of=\"OnHitDamage\">3–16 (等级 1–18)</number>额外魔法伤害</magicDamage>，并为他提供等量<healing>治疗</healing>。此效果会随着连续命中次数而不断叠加，最多可叠加3次。",
+            "values": {
+                "Jade_WarwickPassiveStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "3–16 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.5,
+                                4,
+                                4.5,
+                                5,
+                                5.5,
+                                6,
+                                6.5,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_WarwickQ",
+            "name": "嗜血打击",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_severarmor.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 魔力",
+            "summary": "撕咬一名敌方单位，并为沃维克提供治疗。",
+            "description": "对一名敌人造成75/125/175/225/275 (+100% 法术强度)和8/10/12/14/16%+100% 法术强度目标最大生命值中数值较高的魔法伤害（对野怪只能造成固定伤害），并为沃维克回复所造成伤害80%的生命值。",
+            "markup": "对一名敌人造成<magicDamage><number of=\"TotalFlatDamage\">75/125/175/225/275 (+100% 法术强度)</number></magicDamage>和<magicDamage><number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">8/10/12/14/16%</number>+<number of=\"APDamage\">100% 法术强度</number></magicDamage>目标最大生命值中数值较高的<magicDamage>魔法伤害</magicDamage>（对野怪只能造成固定伤害），并为沃维克<healing>回复</healing>所造成伤害<number of=\"HealingRatio\" times=\"100\" unit=\"%\">80%</number>的生命值。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "最大生命百分比",
+                    "text": "8/10/12/14/16%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "HealingRatio": [
+                    0.8
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16
+                ]
+            },
+            "formulas": {
+                "APDamage": {
+                    "text": "100% 法术强度",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalFlatDamage": {
+                    "text": "75/125/175/225/275 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_WarwickW",
+            "name": "猎手怒吼",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_frenziedstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                27,
+                24,
+                21,
+                18
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 魔力",
+            "recharge": [
+                3
+            ],
+            "range": [
+                1250
+            ],
+            "summary": "沃维克发出一声嚎叫，短暂提升所有友方英雄的攻击速度。",
+            "description": "沃维克发出一声嚎叫，激励所有友方英雄，沃维克的攻击速度提升40/50/60/70/80%，并使所有友方英雄的攻击速度提升20/25/30/35/40%，持续10秒。",
+            "markup": "沃维克发出一声嚎叫，激励所有友方英雄，沃维克的<attackSpeed>攻击速度提升<number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">40/50/60/70/80%</number></attackSpeed>，并使所有友方英雄的<attackSpeed>攻击速度提升<number of=\"AllyAttackSpeedMod\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></attackSpeed>，持续<number of=\"AttackSpeedDuration\">10</number>秒。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "30/27/24/21/18"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "AllyAttackSpeedMod": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    10
+                ],
+                "AttackSpeedMod": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "Range": [
+                    1200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "aroundSelf"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_WarwickE",
+            "name": "血迹追踪",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_bloodscent.png",
+            "ranks": 5,
+            "costText": "被动",
+            "range": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "summary": "沃维克会被动感知周围虚弱的敌方英雄。鲜血的气味会让他陷入狂怒，并以惊人的速度进行移动。",
+            "description": "被动：沃维克能够感知1500/2300/3100/3900/4700距离内生命值低于50%的敌方英雄；当他侦测到低生命值敌人时，会获得20/25/30/35/40%移动速度。",
+            "markup": "<spellPassive>被动：</spellPassive>沃维克能够感知<number of=\"Range\">1500/2300/3100/3900/4700</number>距离内生命值低于50%的敌方英雄；当他侦测到低生命值敌人时，会获得<speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "侦测距离",
+                    "text": "1500/2300/3100/3900/4700"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "MSBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "Range": [
+                    1500,
+                    2300,
+                    3100,
+                    3900,
+                    4700
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1500,
+                        2300,
+                        3100,
+                        3900,
+                        4700
+                    ]
+                }
+            ],
+            "castRange": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "displayRange": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_WarwickR",
+            "name": "无尽束缚",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_infiniteduress.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                80,
+                70
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 魔力",
+            "range": [
+                625
+            ],
+            "summary": "沃维克扑向一名敌方英雄，将其压制并在数秒内造成魔法伤害。",
+            "description": "沃维克扑向一名敌方英雄面前，将其压制1.8秒。在此期间，沃维克会攻击他的目标5次，造成总计180/300/420 (+200% 额外攻击力)魔法伤害（触发5次命中效果）。\n在此期间，沃维克获得30%普攻吸血。",
+            "markup": "沃维克扑向一名敌方英雄面前，将其<status>压制</status><number of=\"RDuration\">1.8</number>秒。在此期间，沃维克会攻击他的目标<number of=\"NumberOfHits\">5</number>次，造成总计<magicDamage><number of=\"TotalDamage\">180/300/420 (+200% 额外攻击力)</number>魔法伤害</magicDamage>（触发<number of=\"NumberOfHits\">5</number>次命中效果）。<br><br>在此期间，沃维克获得<number of=\"BonusLifesteal\" times=\"100\" unit=\"%\">30%</number>普攻吸血。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "180/300/420"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "90/80/70"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "ADScaling": [
+                    2
+                ],
+                "BonusLifesteal": [
+                    0.3
+                ],
+                "NumberOfHits": [
+                    5
+                ],
+                "RBaseDamage": [
+                    180,
+                    300,
+                    420
+                ],
+                "RDuration": [
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "180/300/420 (+200% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                300,
+                                420
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% 额外攻击力",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "自我治疗",
+        "决斗型"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

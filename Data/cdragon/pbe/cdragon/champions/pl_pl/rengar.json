@@ -1,0 +1,1804 @@
+{
+    "id": 107,
+    "alias": "Rengar",
+    "name": "Rengar",
+    "title": "Łowca",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/107.png",
+    "resource": "Zaciekłość",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 4,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RengarPassive",
+            "name": "Niewidoczny Drapieżnik",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_p.png",
+            "ranks": 1,
+            "summary": "Będąc w zaroślach, Rengar skacze na cel i wykonuje atak podstawowy.\nRengar tworzy Zaciekłość za każdym razem, gdy użyje jakiejś umiejętności. Gdy Zaciekłość osiągnie maksimum, jego kolejna umiejętność zostanie wzmocniona.\nZabicie wrogiego bohatera dodaje trofeum do Kościanego Naszyjnika Rengara i zapewnia dodatkowe obrażenia od ataku.",
+            "description": "Jeśli Rengar znajduje się w zaroślach, skacze na atakowanych przez siebie wrogów.\nRengar generuje 1 pkt Zaciekłości, gdy używa umiejętności niebędącej superumiejętnością. Na początku skoku Niewidoczny Drapieżnik wygeneruje 1 pkt Zaciekłości, jeśli żadna z jego obecnej Zaciekłości nie została wygenerowana w ten sposób.\nGdy ma 4 pkt. Zaciekłości, jego następna umiejętność (z wyjątkiem superumiejętności) zostaje wzmocniona. Rzucenie wzmocnionej umiejętności przyznaje Rengarowi 30/40/50% (Poziom 1/7/13) jedn. prędkości ruchu na 1.5 sek.\nUnikalne udziały w zabójstwach zwiększają obrażenia od ataku zapewniane Rengarowi przez Kościany Naszyjnik.",
+            "details": "Rengar traci całą swoją Zaciekłość, jeśli pozostaje poza walką przez 10 sek.\nRengar zyskuje dodatkowe obrażenia od ataku za zabicie Kha'Zixa.",
+            "markup": "Jeśli Rengar znajduje się w zaroślach, skacze na atakowanych przez siebie wrogów.<br><br>Rengar generuje <keywordMajor>1 pkt Zaciekłości</keywordMajor>, gdy używa umiejętności niebędącej superumiejętnością. Na początku skoku Niewidoczny Drapieżnik wygeneruje <keywordMajor>1 pkt Zaciekłości</keywordMajor>, jeśli żadna z jego obecnej Zaciekłości nie została wygenerowana w ten sposób.<br><br>Gdy ma <keywordMajor><number of=\"MaxFerocity\">4</number> pkt. Zaciekłości</keywordMajor>, jego następna umiejętność (z wyjątkiem superumiejętności) zostaje wzmocniona. Rzucenie wzmocnionej umiejętności przyznaje Rengarowi <speed><number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">30/40/50% (Poziom 1/7/13)</number> jedn. prędkości ruchu</speed> na <number of=\"EmpoweredMSDuration\">1.5</number> sek.<br><br>Unikalne udziały w zabójstwach zwiększają <physicalDamage>obrażenia od ataku</physicalDamage> zapewniane Rengarowi przez <keywordMajor>Kościany Naszyjnik</keywordMajor>.",
+            "values": {
+                "BonusLeapRange": [
+                    620
+                ],
+                "EmpoweredMSDuration": [
+                    1.5
+                ],
+                "InCombatTimer": [
+                    10
+                ],
+                "InCombatTimerVisual": [
+                    10
+                ],
+                "LeapFerocityGeneration": [
+                    1
+                ],
+                "MaxFerocity": [
+                    4
+                ],
+                "RengarPassiveRangeIncrease": [
+                    620
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "30/40/50% (Poziom 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RengarQ",
+            "name": "Dzikość",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengarq.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "Generuje 1 pkt. Zaciekłości.",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "range": [
+                450
+            ],
+            "summary": "Rengar swoim następnym atakiem brutalnie ugodzi cel, zadając dodatkowe obrażenia.\nEfekt Zaciekłości: zadaje zwiększone obrażenia i przyznaje prędkość ataku.",
+            "description": "Rengar zyskuje 40% prędkości ataku na swoje 2 następne ataki. Pierwszy atak zadaje 20/55/90/125/160 (+105% obrażeń od ataku) pkt. obrażeń fizycznych.\nMaksymalna Zaciekłość: Pierwszy atak zadaje 35–240 (Poziom 1–18) (+120% obrażeń od ataku) pkt. obrażeń fizycznych i zapewnia Rengarowi 50–101% (Poziom 1–18) prędkości ataku na 5 sek.",
+            "details": "Dodatkowe obrażenia tej umiejętności są zmniejszone do 60% przeciwko budowlom.",
+            "markup": "Rengar zyskuje <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number> prędkości ataku</attackSpeed> na swoje 2 następne ataki. Pierwszy atak zadaje <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+105% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br><keywordMajor>Maksymalna Zaciekłość:</keywordMajor> Pierwszy atak zadaje <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Poziom 1–18) (+120% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i zapewnia Rengarowi <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Poziom 1–18)</number> prędkości ataku</attackSpeed> na <number of=\"ASDuration\">5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "20/55/90/125/160"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    40
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BaseADRatio": [
+                    0.05
+                ],
+                "BaseADRatioTooltip": [
+                    5
+                ],
+                "BaseDamage": [
+                    20,
+                    55,
+                    90,
+                    125,
+                    160
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "EmpoweredADRatio": [
+                    0.2
+                ],
+                "TowerMod": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "EmpoweredQAS": {
+                    "text": "50–101% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.53,
+                                0.56,
+                                0.59,
+                                0.62,
+                                0.65,
+                                0.68,
+                                0.71,
+                                0.74,
+                                0.77,
+                                0.8,
+                                0.83,
+                                0.86,
+                                0.89,
+                                0.92,
+                                0.95,
+                                0.98,
+                                1.01
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredQTotalDamage": {
+                    "text": "35–240 (Poziom 1–18) (+120% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% obrażeń od ataku",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "QBonusDamage": {
+                    "text": "20/55/90/125/160 (+5% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "5% obrażeń od ataku",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QTotalDamage": {
+                    "text": "20/55/90/125/160 (+105% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% obrażeń od ataku",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{95c7ca04}": {
+                    "text": "12/33/54/75/96 (+3% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                33,
+                                54,
+                                75,
+                                96
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "3% obrażeń od ataku",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "{d4a43abe}": {
+                    "text": "35–240 (Poziom 1–18) (+20% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% obrażeń od ataku",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{f2ca2500}": {
+                    "text": "21–144 (Poziom 1–18) (+12% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                30,
+                                39,
+                                48,
+                                57,
+                                66,
+                                75,
+                                84,
+                                90,
+                                96,
+                                102,
+                                108,
+                                114,
+                                120,
+                                126,
+                                132,
+                                138,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% obrażeń od ataku",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (Poziom 1–18) (+140% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% obrażeń od ataku",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% obrażeń od ataku",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% obrażeń od ataku",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% obrażeń od ataku",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (Poziom 1–18) (+40% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% obrażeń od ataku",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (Poziom 1–18) (+24% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% obrażeń od ataku",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar zyskuje 40% prędkości ataku na swoje 2 następne ataki. Pierwszy atak zadaje 20/55/90/125/160 (+110/113.75/117.5/121.25/125% obrażeń od ataku) pkt. obrażeń fizycznych.\nMaksymalna Zaciekłość: Pierwszy atak zadaje 35–240 (Poziom 1–18) (+140% obrażeń od ataku) pkt. obrażeń fizycznych i zapewnia Rengarowi 50–101% (Poziom 1–18) prędkości ataku na 5 sek.",
+                    "markup": "Rengar zyskuje <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number> prędkości ataku</attackSpeed> na swoje 2 następne ataki. Pierwszy atak zadaje <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br><keywordMajor>Maksymalna Zaciekłość:</keywordMajor> Pierwszy atak zadaje <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Poziom 1–18) (+140% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i zapewnia Rengarowi <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Poziom 1–18)</number> prędkości ataku</attackSpeed> na <number of=\"ASDuration\">5</number> sek."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "BaseDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ],
+                        "EmpoweredADRatio": [
+                            0.55
+                        ],
+                        "TotalADRatio": [
+                            1.05,
+                            1.1,
+                            1.15,
+                            1.2,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.55
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (Poziom 1–18) (+155% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "155% obrażeń od ataku",
+                                    "values": [
+                                        1.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "40/80/120/160/200 (+5/10/15/20/25% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "5/10/15/20/25% obrażeń od ataku",
+                                    "values": [
+                                        0.05,
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "40/80/120/160/200 (+105/110/115/120/125% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "105/110/115/120/125% obrażeń od ataku",
+                                    "values": [
+                                        1.05,
+                                        1.1,
+                                        1.15,
+                                        1.2,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "24/48/72/96/120 (+3/6/9/12/15% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "3/6/9/12/15% obrażeń od ataku",
+                                    "values": [
+                                        0.03,
+                                        0.06,
+                                        0.09,
+                                        0.12,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (Poziom 1–18) (+55% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "55% obrażeń od ataku",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (Poziom 1–18) (+33% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "33% obrażeń od ataku",
+                                    "values": [
+                                        0.33
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar zyskuje 40% prędkości ataku na swoje 2 następne ataki. Pierwszy atak zadaje 40/80/120/160/200 (+105/110/115/120/125% obrażeń od ataku) pkt. obrażeń fizycznych.\nMaksymalna Zaciekłość: Pierwszy atak zadaje 35–240 (Poziom 1–18) (+155% obrażeń od ataku) pkt. obrażeń fizycznych i zapewnia Rengarowi 50–101% (Poziom 1–18) prędkości ataku na 5 sek.",
+                    "markup": "Rengar zyskuje <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number> prędkości ataku</attackSpeed> na swoje 2 następne ataki. Pierwszy atak zadaje <physicalDamage><number of=\"QTotalDamage\">40/80/120/160/200 (+105/110/115/120/125% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br><keywordMajor>Maksymalna Zaciekłość:</keywordMajor> Pierwszy atak zadaje <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Poziom 1–18) (+155% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i zapewnia Rengarowi <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Poziom 1–18)</number> prędkości ataku</attackSpeed> na <number of=\"ASDuration\">5</number> sek."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            1.1,
+                            1.1375,
+                            1.175,
+                            1.2125,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (Poziom 1–18) (+140% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% obrażeń od ataku",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% obrażeń od ataku",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% obrażeń od ataku",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% obrażeń od ataku",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (Poziom 1–18) (+40% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% obrażeń od ataku",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (Poziom 1–18) (+24% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% obrażeń od ataku",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar zyskuje 40% prędkości ataku na swoje 2 następne ataki. Pierwszy atak zadaje 20/55/90/125/160 (+110/113.75/117.5/121.25/125% obrażeń od ataku) pkt. obrażeń fizycznych.\nMaksymalna Zaciekłość: Pierwszy atak zadaje 35–240 (Poziom 1–18) (+140% obrażeń od ataku) pkt. obrażeń fizycznych i zapewnia Rengarowi 50–101% (Poziom 1–18) prędkości ataku na 5 sek.",
+                    "markup": "Rengar zyskuje <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number> prędkości ataku</attackSpeed> na swoje 2 następne ataki. Pierwszy atak zadaje <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br><br><keywordMajor>Maksymalna Zaciekłość:</keywordMajor> Pierwszy atak zadaje <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Poziom 1–18) (+140% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i zapewnia Rengarowi <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Poziom 1–18)</number> prędkości ataku</attackSpeed> na <number of=\"ASDuration\">5</number> sek."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RengarW",
+            "name": "Bitewny Ryk",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "Generuje 1 pkt. Zaciekłości.",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "range": [
+                450
+            ],
+            "summary": "Rengar używa swojego bitewnego ryku, zadając wrogom obrażenia i lecząc niektóre z niedawno otrzymanych obrażeń.\nEfekt Zaciekłości: dodatkowo przerywa efekty kontroli tłumu.",
+            "description": "Rengar ryczy, zadaje 50/80/110/140/170 (+80% mocy umiejętności) pkt. obrażeń magicznych pobliskim wrogom i przywraca sobie zdrowie równe 50% obrażeń otrzymanych w ostatnich 1.5 sek.\nMaksymalna Zaciekłość: Zadaje 50–220 (Poziom 1–18) (+80% mocy umiejętności) pkt. obrażeń magicznych i dodatkowo oczyszcza Rengara z kontroli tłumu.",
+            "details": "Zadaje dodatkowo 65–130 (Poziom 1–18) pkt. obrażeń magicznych potworom z dżungli. Przywraca 100% obrażeń otrzymanych od potworów z dżungli.",
+            "markup": "Rengar ryczy, zadaje <magicDamage><number of=\"TotalDamage\">50/80/110/140/170 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pobliskim wrogom i przywraca sobie zdrowie równe <healing><number of=\"DamagePercentageHealed\" unit=\"%\">50%</number></healing> obrażeń otrzymanych w ostatnich <number of=\"HealingWindow\">1.5</number> sek.<br><br><keywordMajor>Maksymalna Zaciekłość:</keywordMajor> Zadaje <magicDamage><number of=\"TotalDamageEmpowered\">50–220 (Poziom 1–18) (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i dodatkowo oczyszcza Rengara z kontroli tłumu.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "CCImmuneDuration": [
+                    1.5
+                ],
+                "DamagePercentageHealed": [
+                    50
+                ],
+                "EmpoweredAPRatio": [
+                    0.8
+                ],
+                "HealingWindow": [
+                    1.5
+                ],
+                "MonsterHealingMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusMonsterDamage": {
+                    "text": "65–130 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                68.8235,
+                                72.6471,
+                                76.4706,
+                                80.2941,
+                                84.1176,
+                                87.9412,
+                                91.7647,
+                                95.5882,
+                                99.4118,
+                                103.235,
+                                107.059,
+                                110.882,
+                                114.706,
+                                118.529,
+                                122.353,
+                                126.176,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/80/110/140/170 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageEmpowered": {
+                    "text": "50–220 (Poziom 1–18) (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "BaseDamage": [
+                            60,
+                            100,
+                            140,
+                            180,
+                            220
+                        ],
+                        "DamagePercentageHealed": [
+                            60
+                        ],
+                        "EmpoweredAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/100/140/180/220 (+120% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        100,
+                                        140,
+                                        180,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% mocy umiejętności",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageEmpowered": {
+                            "text": "50–220 (Poziom 1–18) (+120% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% mocy umiejętności",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar ryczy, zadaje 60/100/140/180/220 (+120% mocy umiejętności) pkt. obrażeń magicznych pobliskim wrogom i przywraca sobie zdrowie równe 60% obrażeń otrzymanych w ostatnich 1.5 sek.\nMaksymalna Zaciekłość: Zadaje 50–220 (Poziom 1–18) (+120% mocy umiejętności) pkt. obrażeń magicznych i dodatkowo oczyszcza Rengara z kontroli tłumu.",
+                    "markup": "Rengar ryczy, zadaje <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+120% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pobliskim wrogom i przywraca sobie zdrowie równe <healing><number of=\"DamagePercentageHealed\" unit=\"%\">60%</number></healing> obrażeń otrzymanych w ostatnich <number of=\"HealingWindow\">1.5</number> sek.<br><br><keywordMajor>Maksymalna Zaciekłość:</keywordMajor> Zadaje <magicDamage><number of=\"TotalDamageEmpowered\">50–220 (Poziom 1–18) (+120% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i dodatkowo oczyszcza Rengara z kontroli tłumu."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RengarE",
+            "name": "Rzut Bolą",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "Generuje 1 pkt. Zaciekłości.",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                10
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Rengar rzuca bolą, na chwilę spowalniając pierwszy trafiony cel.\nPremia za wściekłość: unieruchamia cel.",
+            "description": "Rengar rzuca bolą, zadając 55/100/145/190/235 (+80% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych pierwszemu trafionemu wrogowi, ujawniając i spowalniając go o 30/45/60/75/90% na 1.75 sek.\nMaksymalna Zaciekłość: Zadaje 50–305 (Poziom 1–18) (+80% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i unieruchamia na 1.75 sek.",
+            "details": "Ujawnia wrogów na 2 sek.\nW trakcie skoku Rzut Bolą nie ma czasu rzucenia.",
+            "markup": "Rengar rzuca bolą, zadając <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+80% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu wrogowi, ujawniając i <status>spowalniając</status> go o <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number> na <number of=\"CCDuration\">1.75</number> sek.<br><br><keywordMajor>Maksymalna Zaciekłość:</keywordMajor> Zadaje <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (Poziom 1–18) (+80% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>unieruchamia</status> na <number of=\"CCDuration\">1.75</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "55/100/145/190/235"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "30/45/60/75/90%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    100,
+                    145,
+                    190,
+                    235
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "CCDuration": [
+                    1.75
+                ],
+                "RevealDuration": [
+                    2
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/100/145/190/235 (+80% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                100,
+                                145,
+                                190,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "50–305 (Poziom 1–18) (+80% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215,
+                                230,
+                                245,
+                                260,
+                                275,
+                                290,
+                                305
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (Poziom 1–18) (+100% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar rzuca bolą, zadając 55/100/145/190/235 (+100% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych pierwszemu trafionemu wrogowi, ujawniając i spowalniając go o 30/45/60/75/90% na 1.75 sek.\nMaksymalna Zaciekłość: Zadaje 50–305 (Poziom 1–18) (+100% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i unieruchamia na 1.75 sek.",
+                    "markup": "Rengar rzuca bolą, zadając <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu wrogowi, ujawniając i <status>spowalniając</status> go o <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number> na <number of=\"CCDuration\">1.75</number> sek.<br><br><keywordMajor>Maksymalna Zaciekłość:</keywordMajor> Zadaje <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (Poziom 1–18) (+100% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>unieruchamia</status> na <number of=\"CCDuration\">1.75</number> sek."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (Poziom 1–18) (+100% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar rzuca bolą, zadając 55/100/145/190/235 (+100% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych pierwszemu trafionemu wrogowi, ujawniając i spowalniając go o 30/45/60/75/90% na 1.75 sek.\nMaksymalna Zaciekłość: Zadaje 50–305 (Poziom 1–18) (+100% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i unieruchamia na 1.75 sek.",
+                    "markup": "Rengar rzuca bolą, zadając <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu wrogowi, ujawniając i <status>spowalniając</status> go o <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number> na <number of=\"CCDuration\">1.75</number> sek.<br><br><keywordMajor>Maksymalna Zaciekłość:</keywordMajor> Zadaje <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (Poziom 1–18) (+100% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>unieruchamia</status> na <number of=\"CCDuration\">1.75</number> sek."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RengarEMis",
+                    "speed": 1500,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RengarR",
+            "name": "Zew Łowów",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "costText": "Darmowa",
+            "range": [
+                2500,
+                3000,
+                3500
+            ],
+            "summary": "Drapieżne instynkty Rengara przejmują nad nim kontrolę, dając mu Kamuflaż i odkrywając najbliższego wrogiego bohatera w jego polu widzenia. Podczas działania Zewu Łowów Rengar zyskuje premię do prędkości ruchu, a ponadto może wykonać skok na śledzonego wroga i osłabić jego pancerz, nie znajdując się w zaroślach.",
+            "description": "Biernie: Rengar skoczy również wtedy, gdy ukrywa się pod kamuflażem.\nUżycie: Rengar zyskuje 40/50/60% prędkości ruchu oraz prawdziwe widzenie na niewielkim obszarze wokół najbliższego wrogiego bohatera na 12/16/20 sek.\nPo 2 sek. Rengar ukrywa się pod kamuflażem i może skoczyć na wroga, nie znajdując się w zaroślach. Skoczenie na najbliższego bohatera zadaje celowi dodatkowe 100% obrażeń od ataku pkt. obrażeń fizycznych, osłabia jego pancerz o 15/20/25 pkt. na 4 sek. i kończy tę umiejętność.",
+            "details": "Zakamuflowane jednostki są niewidoczne, dopóki wrogi bohater nie znajdzie się w ich promieniu wykrycia.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Rengar skoczy również wtedy, gdy ukrywa się pod <keywordStealth>kamuflażem</keywordStealth>.<br><br><spellActive>Użycie:</spellActive> Rengar zyskuje <speed><number of=\"StealthMS\" unit=\"%\">40/50/60%</number> prędkości ruchu</speed> oraz <keywordStealth>prawdziwe widzenie</keywordStealth> na niewielkim obszarze wokół najbliższego wrogiego bohatera na <number of=\"StealthDuration\">12/16/20</number> sek.<br><br>Po <number of=\"FadeTime\">2</number> sek. Rengar ukrywa się pod <keywordStealth>kamuflażem</keywordStealth> i może skoczyć na wroga, nie znajdując się w zaroślach. Skoczenie na najbliższego bohatera zadaje celowi dodatkowe <physicalDamage><number of=\"BonusDamage\">100% obrażeń od ataku</number> pkt. obrażeń fizycznych</physicalDamage>, osłabia jego <scaleArmor>pancerz o <number of=\"ArmorShred\">15/20/25</number> pkt.</scaleArmor> na <number of=\"ArmorShredDuration\">4</number> sek. i kończy tę umiejętność.",
+            "levelUp": [
+                {
+                    "name": "Redukcja pancerza",
+                    "text": "15/20/25"
+                },
+                {
+                    "name": "Czas działania",
+                    "text": "12/16/20"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Zasięg śledzenia",
+                    "text": "2500/3000/3500"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    15,
+                    20,
+                    25
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "EnemyDetectionRange": [
+                    1600
+                ],
+                "FadeTime": [
+                    2
+                ],
+                "LeapRange": [
+                    725
+                ],
+                "SelfRevealRange": [
+                    750
+                ],
+                "SelfVisionRange": [
+                    2500,
+                    3000,
+                    3500
+                ],
+                "StealthDuration": [
+                    12,
+                    16,
+                    20
+                ],
+                "StealthMS": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "100% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealthMS": [
+                            50,
+                            70,
+                            90
+                        ]
+                    },
+                    "description": "Biernie: Rengar skoczy również wtedy, gdy ukrywa się pod kamuflażem.\nUżycie: Rengar zyskuje 50/70/90% prędkości ruchu oraz prawdziwe widzenie na niewielkim obszarze wokół najbliższego wrogiego bohatera na 12/16/20 sek.\nPo 2 sek. Rengar ukrywa się pod kamuflażem i może skoczyć na wroga, nie znajdując się w zaroślach. Skoczenie na najbliższego bohatera zadaje celowi dodatkowe 100% obrażeń od ataku pkt. obrażeń fizycznych, osłabia jego pancerz o 15/20/25 pkt. na 4 sek. i kończy tę umiejętność.",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Rengar skoczy również wtedy, gdy ukrywa się pod <keywordStealth>kamuflażem</keywordStealth>.<br><br><spellActive>Użycie:</spellActive> Rengar zyskuje <speed><number of=\"StealthMS\" unit=\"%\">50/70/90%</number> prędkości ruchu</speed> oraz <keywordStealth>prawdziwe widzenie</keywordStealth> na niewielkim obszarze wokół najbliższego wrogiego bohatera na <number of=\"StealthDuration\">12/16/20</number> sek.<br><br>Po <number of=\"FadeTime\">2</number> sek. Rengar ukrywa się pod <keywordStealth>kamuflażem</keywordStealth> i może skoczyć na wroga, nie znajdując się w zaroślach. Skoczenie na najbliższego bohatera zadaje celowi dodatkowe <physicalDamage><number of=\"BonusDamage\">100% obrażeń od ataku</number> pkt. obrażeń fizycznych</physicalDamage>, osłabia jego <scaleArmor>pancerz o <number of=\"ArmorShred\">15/20/25</number> pkt.</scaleArmor> na <number of=\"ArmorShredDuration\">4</number> sek. i kończy tę umiejętność."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                2500,
+                3000,
+                3500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Ukrywanie się",
+        "Obrażenia eksplozywne"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02211
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RengarBasicAttack",
+            "probability": 0.45,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RengarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "probability": 0.45
+        },
+        {
+            "kind": "extra",
+            "probability": 0.1
+        },
+        {
+            "kind": "extra",
+            "spell": "RengarPassiveAttack",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,719 @@
+{
+    "id": 60051,
+    "alias": "Jade_Caitlyn",
+    "name": "ケイトリン",
+    "title": "ピルトーヴァーの保安官",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60051.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 16.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 650,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 35,
+        "manaRegen": 1.41,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_CaitlynPassive",
+            "name": "ヘッドショット",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_headshot.png",
+            "ranks": 1,
+            "summary": "通常攻撃数回ごとにヘッドショットを繰り出し、追加ダメージを与える。",
+            "description": "8/7/6 (レベル 1/7/13)回通常攻撃するごと(茂みからの攻撃は2回分としてカウント)に、ケイトリンはヘッドショットを繰り出し、チャンピオンには150% 攻撃力物理ダメージ、その他の敵には250% 攻撃力物理ダメージを与える。",
+            "markup": "<number of=\"{369702ce}\">8/7/6 (レベル 1/7/13)</number>回通常攻撃するごと(茂みからの攻撃は2回分としてカウント)に、ケイトリンは<keywordMajor>ヘッドショット</keywordMajor>を繰り出し、チャンピオンには<physicalDamage><number of=\"{bf146a92}\">150% 攻撃力</number>物理ダメージ</physicalDamage>、その他の敵には<physicalDamage><number of=\"{3598dd78}\">250% 攻撃力</number>物理ダメージ</physicalDamage>を与える。",
+            "values": {
+                "BrushStackBonus": [
+                    1
+                ],
+                "CritChanceMultiplier": [
+                    1.25
+                ],
+                "HeadshotChampCritTimes": [
+                    1.25
+                ],
+                "HeadshotChampNoCritTimes": [
+                    1.5
+                ],
+                "HeadshotNonChampCritTimes": [
+                    1.75
+                ],
+                "HeadshotNonChampNoCritTimes": [
+                    2.5
+                ],
+                "TowerCap": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "BrushAttackTotal": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{3598dd78}": {
+                    "text": "250% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "250% 攻撃力",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{369702ce}": {
+                    "text": "8/7/6 (レベル 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "{bf146a92}": {
+                    "text": "150% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "150% 攻撃力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynHeadshotMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_CaitlynQ",
+            "name": "ピースメーカー",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_piltoverpeacemaker.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 マナ",
+            "range": [
+                1250
+            ],
+            "summary": "貫通弾を放ち、直線状にいるすべての敵にダメージを与える。",
+            "description": "貫通弾を発射し、20/60/100/140/180 (+130% 攻撃力)物理ダメージを与える。このダメージは2体目以降の敵に命中するたびに10%ずつ減少し、最低で10/30/50/70/90 (+65% 攻撃力)になる。",
+            "markup": "貫通弾を発射し、<physicalDamage><number of=\"InitialDamage\">20/60/100/140/180 (+130% 攻撃力)</number>物理ダメージ</physicalDamage>を与える。このダメージは2体目以降の敵に命中するたびに<number of=\"ExtraHitPercentReduction\" times=\"100\" unit=\"%\">10%</number>ずつ減少し、最低で<physicalDamage><number of=\"{c529f643}\">10/30/50/70/90 (+65% 攻撃力)</number></physicalDamage>になる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "20/60/100/140/180"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    20,
+                    60,
+                    100,
+                    140,
+                    180
+                ],
+                "CastTime": [
+                    1
+                ],
+                "ExtraHitPercentReduction": [
+                    0.1
+                ],
+                "MinimumDamagePercent": [
+                    0.5
+                ],
+                "SecondaryMult": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "20/60/100/140/180 (+130% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                60,
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% 攻撃力",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "{c529f643}": {
+                    "text": "10/30/50/70/90 (+65% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                30,
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% 攻撃力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.625,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynQ",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_CaitlynW",
+            "name": "ヨードルトラップ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_yordlesnaptrap.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                17,
+                14,
+                11,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                800
+            ],
+            "summary": "こそこそと動き回るヨードルを狙うトラップを仕掛ける。チャンピオンが踏むと、トラップが発動して対象を移動不能にして可視化し、短時間かけてダメージを与える。",
+            "description": "敵チャンピオンが踏むと作動する罠を4分間設置する。罠にかかった敵チャンピオンはスネア効果を受け、1.5秒かけて80/130/180/230/280 (+60% 魔力)の魔法ダメージを受け、8秒間可視状態になる。\nトラップは同時に3個まで設置しておくことができる。",
+            "markup": "敵チャンピオンが踏むと作動する罠を<number of=\"Duration\">4</number>分間設置する。罠にかかった敵チャンピオンは<status>スネア効果</status>を受け、<number of=\"RootDuration\">1.5</number>秒かけて<magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を受け、<number of=\"VisibilityDuration\">8</number>秒間可視状態になる。<br><br>トラップは同時に<number of=\"MaxTraps\">3</number>個まで設置しておくことができる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "20/17/14/11/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "DOTTime": [
+                    1.5
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxTraps": [
+                    3
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "VisibilityDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_CaitlynE",
+            "name": "L-90 カリバーネット",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_90calibernet.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 マナ",
+            "range": [
+                950
+            ],
+            "summary": "重たいネットを発射して、対象にスロウ効果を与える。自分は反動で反対方向にとぶ。",
+            "description": "後方へと飛び退きながらネットを発射する。ネットは最初に命中した敵に80/130/180/230/280 (+80% 魔力)魔法ダメージを与え、1/1.25/1.5/1.75/2秒間50%のスロウ効果を付与する。",
+            "markup": "後方へと飛び退きながらネットを発射する。ネットは最初に命中した敵に<magicDamage><number of=\"NetDamage\">80/130/180/230/280 (+80% 魔力)</number>魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">1/1.25/1.5/1.75/2</number>秒間<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">50%</number>の<status>スロウ効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "スロウ効果時間",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "NetDamage": {
+                    "text": "80/130/180/230/280 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynEMissile",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_CaitlynR",
+            "name": "ブルズアイ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_aceinthehole.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "特大の射程で狙いを定め、敵チャンピオンを狙撃して大ダメージを与える。別の敵チャンピオンが射線を塞いだ場合、弾丸はそのチャンピオンに命中する。",
+            "description": "1秒間かけて狙いを定め、敵チャンピオンに向けて弾丸を発射して、2000/2500/3000の射程で250/475/700 (+200% 増加攻撃力)の物理ダメージを与える。別の敵チャンピオンが射線を塞いだ場合、弾丸はそのチャンピオンに命中する。",
+            "markup": "1秒間かけて狙いを定め、敵チャンピオンに向けて弾丸を発射して、2000/2500/3000の射程で<physicalDamage><number of=\"RTotalDamage\">250/475/700 (+200% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。別の敵チャンピオンが射線を塞いだ場合、弾丸はそのチャンピオンに命中する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "250/475/700"
+                },
+                {
+                    "name": "射程",
+                    "text": "2000/2500/3000"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "RADRatio": [
+                    2
+                ],
+                "RBaseDamage": [
+                    250,
+                    475,
+                    700
+                ]
+            },
+            "formulas": {
+                "RTotalDamage": {
+                    "text": "250/475/700 (+200% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                475,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% 増加攻撃力",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynRMissile",
+                    "speed": 3200,
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "通常攻撃",
+        "バースト"
+    ],
+    "attack": {
+        "castTime": 0.28333333,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_CaitlynBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_CaitlynCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

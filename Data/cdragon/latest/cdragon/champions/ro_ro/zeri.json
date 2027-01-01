@@ -1,0 +1,1515 @@
+{
+    "id": 221,
+    "alias": "Zeri",
+    "name": "Zeri",
+    "title": "scânteia din Zaun",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/221.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 40,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 110,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 250,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZeriPassive",
+            "name": "Baterie vie",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriqpassivecharged.png",
+            "ranks": 1,
+            "summary": "Atacurile lui Zeri provoacă daune magice și sunt luate în considerare ca abilități. Folosirea ''Focului rapid'' și mișcarea stochează energie în rucsacul cu scântei al lui Zeri. Când e încărcat complet, următorul ei atac provoacă daune bonus.",
+            "description": "Atacurile lui Zeri sunt considerate a fi abilități în loc de atacuri și pot fi încărcate când se mișcă și când folosește ''Foc rapid''. Atacurile neîncărcate consumă o cantitate mică de încărcare, provoacă 10–25 (Nivel 1–18) (+3% AP) daune magice și execută inamicii care au sub 70–160 (Nivel 1–18) (+20% AP) viață. Un atac încărcat complet provoacă daune magice în valoare de 75–160 (Nivel 1–18) (+110% AP) + 1–11% (Nivel 1–18) din viața maximă și consumă toată încărcarea.",
+            "details": "Daunele procentuale din viață împotriva monștrilor din junglă sunt limitate la 300.",
+            "markup": "Atacurile lui Zeri sunt considerate a fi abilități în loc de atacuri și pot fi încărcate când se mișcă și când folosește <spellName>''Foc rapid''</spellName>. Atacurile neîncărcate consumă o cantitate mică de încărcare, provoacă <magicDamage><number of=\"ZeriQ:MinDamage\">10–25 (Nivel 1–18) (+3% AP)</number> daune magice</magicDamage> și <danger>execută</danger> inamicii care au sub <attention><number of=\"ZeriQ:PassiveExecuteThreshold\">70–160 (Nivel 1–18) (+20% AP)</number> viață</attention>. Un atac încărcat complet provoacă <magicDamage>daune magice în valoare de <number of=\"ZeriQ:PassiveMaxDamage\">75–160 (Nivel 1–18) (+110% AP)</number> + <number of=\"ZeriQ:PassiveMaxChargePercentHealth\" times=\"100\" unit=\"%\">1–11% (Nivel 1–18)</number> din viața maximă</magicDamage> și consumă toată încărcarea.",
+            "values": {
+                "ChampHitHasteDuration": [
+                    1.5
+                ],
+                "EnergizedDuration": [
+                    2
+                ],
+                "HastePercent": [
+                    0.1
+                ],
+                "PercentShieldSteal": [
+                    0.45
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PassiveAttackSpeed": {
+                    "text": "0.2/0.25/0.3 (Nivel 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:MinDamage": {
+                    "text": "10–25 (Nivel 1–18) (+3% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% AP",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveExecuteThreshold": {
+                    "text": "70–160 (Nivel 1–18) (+20% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxDamage": {
+                    "text": "75–160 (Nivel 1–18) (+110% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% AP",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriPShieldMissile",
+                    "movement": "time",
+                    "travelTime": 0.3,
+                    "castRange": [
+                        80000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "ZeriQ",
+            "name": "Foc rapid",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriq.png",
+            "ranks": 5,
+            "costText": "Fără cost",
+            "range": [
+                700
+            ],
+            "summary": "''Focul rapid'' lansează o rafală de 7 proiectile, care îi provoacă daunele din atac primului inamic lovit. Această abilitate este considerată a fi un atac.",
+            "description": "Zeri lansează o rafală de 7 proiectile care îi provoacă 22/26/30/34/38 (+102/104/106/108/110% AD) daune fizice primului inamic lovit. Această abilitate este considerată a fi un atac.",
+            "details": "Această abilitate poate lovi critic, aplică efectele la impact o dată per țintă și lovește orice poate lovi un atac. Timpul de reactivare și timpul de pregătire scad odată cu viteza de atac (maximum 1.5 atacuri pe secundă). 60% din viteza de atac în exces este transformată în daune din atac.",
+            "markup": "Zeri lansează o rafală de <number of=\"NumberOfMissiles\">7</number> proiectile care îi provoacă <physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+102/104/106/108/110% AD)</number> daune fizice</physicalDamage> primului inamic lovit. Această abilitate este considerată a fi un atac.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "22/26/30/34/38"
+                },
+                {
+                    "name": "Raport daune din atac totale",
+                    "text": "102/104/106/108/110%"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    1.02,
+                    1.04,
+                    1.06,
+                    1.08,
+                    1.1
+                ],
+                "ActivePercentDamageToTowers": [
+                    1
+                ],
+                "AttackSpeedCap": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    22,
+                    26,
+                    30,
+                    34,
+                    38
+                ],
+                "ChargeDistanceMultiplier": [
+                    0.025
+                ],
+                "ChargePerAttack": [
+                    10
+                ],
+                "EnergizedMissiles": [
+                    3
+                ],
+                "ExcessAttackSpeedToADMult": [
+                    0.6
+                ],
+                "MaxPercentHealthToMonsters": [
+                    300
+                ],
+                "MinCooldown": [
+                    0.5
+                ],
+                "NumberOfMissiles": [
+                    7
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "ActiveDamageThatCanCrit": {
+                    "text": "22/26/30/34/38 (+102/104/106/108/110% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                26,
+                                30,
+                                34,
+                                38
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "102/104/106/108/110% AD",
+                            "values": [
+                                1.02,
+                                1.04,
+                                1.06,
+                                1.08,
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "CurrentCritDamage": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "10–25 (Nivel 1–18) (+3% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% AP",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "PassiveExecuteThreshold": {
+                    "text": "70–160 (Nivel 1–18) (+20% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxDamage": {
+                    "text": "75–160 (Nivel 1–18) (+110% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% AP",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveADRatio": [
+                            1.07,
+                            1.09,
+                            1.11,
+                            1.13,
+                            1.15
+                        ],
+                        "ExcessAttackSpeedToADMult": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamageThatCanCrit": {
+                            "text": "22/26/30/34/38 (+107/109/111/113/115% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        26,
+                                        30,
+                                        34,
+                                        38
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "107/109/111/113/115% AD",
+                                    "values": [
+                                        1.07,
+                                        1.09,
+                                        1.11,
+                                        1.13,
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri lansează o rafală de 7 proiectile care îi provoacă 22/26/30/34/38 (+107/109/111/113/115% AD) daune fizice primului inamic lovit. Această abilitate este considerată a fi un atac.",
+                    "markup": "Zeri lansează o rafală de <number of=\"NumberOfMissiles\">7</number> proiectile care îi provoacă <physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+107/109/111/113/115% AD)</number> daune fizice</physicalDamage> primului inamic lovit. Această abilitate este considerată a fi un atac."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriQMis",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpowered",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierce",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        825
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierce",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZeriW",
+            "name": "Laser ultrașoc",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mană",
+            "range": [
+                1150
+            ],
+            "summary": "Zeri lansează un impuls electric care încetinește primul inamic lovit și îi provoacă daune. Dacă impulsul lovește un zid, se extinde într-un fascicul laser cu rază lungă.",
+            "description": "Zeri lansează un impuls electric care provoacă 30/70/110/150/190 (+100% AD) (+50% AP) daune fizice și încetinește primul inamic lovit cu 30/35/40/45/50% timp de 2 secunde.\nDacă impulsul lovește terenul, se extinde într-un fascicul laser care aplică efectele într-o zonă și lovește critic campionii și monștrii, provocându-le 45/105/165/225/285 (+150% AD) (+75% AP) daune fizice.",
+            "details": "Timpul de pregătire al abilității scade în funcție de viteza de atac.\nDaunele îmbunătățite cresc în funcție de daunele din lovituri critice, cu eficiență de 50%.",
+            "markup": "Zeri lansează un impuls electric care provoacă <physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% AD) (+50% AP)</number> daune fizice</physicalDamage> și <status>încetinește</status> primul inamic lovit cu <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> timp de <number of=\"SlowDuration\">2</number> secunde.<br><br>Dacă impulsul lovește terenul, se extinde într-un fascicul laser care aplică efectele într-o zonă și lovește critic campionii și monștrii, provocându-le <physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% AD) (+75% AP)</number> daune fizice</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "30/70/110/150/190"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "ASpeedCastTimeScalarPerHundrethSecond": [
+                    0.09
+                ],
+                "BaseCastTime": [
+                    0.55
+                ],
+                "BeamCastTime": [
+                    0.85
+                ],
+                "BeamWidth": [
+                    200
+                ],
+                "CriticalEffectiveness": [
+                    0.5
+                ],
+                "Damage": [
+                    30,
+                    70,
+                    110,
+                    150,
+                    190
+                ],
+                "MinCastTime": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "WallBeamRange": [
+                    1500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/70/110/150/190 (+100% AD) (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                70,
+                                110,
+                                150,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "WallDamage": {
+                    "text": "45/105/165/225/285 (+150% AD) (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% AD",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% AD",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "50% AP",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "30/70/110/150/190",
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30/70/110/150/190 (+100% AD) (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        70,
+                                        110,
+                                        150,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% AD",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "WallDamage": {
+                            "text": "45/105/165/225/285 (+150% AD) (+150% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% AD",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "100% AD",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "100% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "30/70/110/150/190",
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri lansează un impuls electric care provoacă 30/70/110/150/190 (+100% AD) (+100% AP) daune fizice și încetinește primul inamic lovit cu 30/35/40/45/50% timp de 2 secunde.\nDacă impulsul lovește terenul, se extinde într-un fascicul laser care aplică efectele într-o zonă și lovește critic campionii și monștrii, provocându-le 45/105/165/225/285 (+150% AD) (+150% AP) daune fizice.",
+                    "markup": "Zeri lansează un impuls electric care provoacă <physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% AD) (+100% AP)</number> daune fizice</physicalDamage> și <status>încetinește</status> primul inamic lovit cu <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> timp de <number of=\"SlowDuration\">2</number> secunde.<br><br>Dacă impulsul lovește terenul, se extinde într-un fascicul laser care aplică efectele într-o zonă și lovește critic campionii și monștrii, provocându-le <physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% AD) (+150% AP)</number> daune fizice</physicalDamage>."
+                }
+            },
+            "castTime": 0.55,
+            "missiles": [
+                {
+                    "spell": "ZeriW",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "wallDetection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZeriE",
+            "name": "Explozie de scântei",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerie.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "cost": [
+                90,
+                85,
+                80,
+                75,
+                70
+            ],
+            "costText": "90/85/80/75/70 Mană",
+            "range": [
+                25000
+            ],
+            "summary": "Zeri se năpustește pe o distanță scurtă și își energizează ''Focul rapid'' pentru a trece prin inamici. Va sări și se va lipi de orice teren pe care îl atinge.",
+            "description": "Zeri se năpustește pe o distanță scurtă și sare peste orice teren pe care îl atinge, extinzând semnificativ raza năpustirii. Pentru următoarele 5 secunde, loviturile de ''Foc rapid'' trec prin țintă, provocând 80/85/90/95/100% din daune inamicilor loviți după primul și încă 22/24/26/28/30 (+20% AP) (+22/24/26/28/30 × șansă de lovitură critică) (+20% AP × șansă de lovitură critică) daune magice suplimentare la impact împotriva primei ținte lovite.\nLovirea unui inamic cu un atac reduce timpul de reactivare al acestei abilități cu 0.5 secunde. Loviturile critice reduc timpul de reactivare cu până la 1.5 secunde.",
+            "details": "Daunele la impact cresc în funcție de șansele de lovitură critică și daunele din lovituri critice, cu eficiență de 100%.\nDaunele din străpungere pot lovi critic, dar nu aplică efectele la impact.",
+            "markup": "Zeri se năpustește pe o distanță scurtă și sare peste orice teren pe care îl atinge, extinzând semnificativ raza năpustirii. Pentru următoarele <number of=\"BuffDuration\">5</number> secunde, loviturile de ''<spellName>Foc rapid</spellName>'' trec prin țintă, provocând <number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number> din daune inamicilor loviți după primul și încă <magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+20% AP) (+22/24/26/28/30 × șansă de lovitură critică) (+20% AP × șansă de lovitură critică)</number> daune magice</magicDamage> suplimentare la impact împotriva primei ținte lovite. <br><br>Lovirea unui inamic cu un atac reduce timpul de reactivare al acestei abilități cu <number of=\"CDReductionPerHit\">0.5</number> secunde. Loviturile critice reduc timpul de reactivare cu până la <number of=\"CritCDReductionPerHit\">1.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune procentuale",
+                    "text": "80/85/90/95/100%"
+                },
+                {
+                    "name": "Daune de bază",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "24/22.5/21/19.5/18"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "90/85/80/75/70"
+                }
+            ],
+            "values": {
+                "BonusAPRatio": [
+                    0.2
+                ],
+                "BonusDamageBase": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CDReductionModNonChamp": [
+                    1
+                ],
+                "CDReductionPerHit": [
+                    0.5
+                ],
+                "CritCDReductionPerHit": [
+                    1.5
+                ],
+                "CritScalingMod": [
+                    1
+                ],
+                "IndicatorRevealTime": [
+                    0.75
+                ],
+                "MaxDistance": [
+                    300
+                ],
+                "MaxDistanceOverWalls": [
+                    3000
+                ],
+                "MediumHopAnimCutoff": [
+                    550
+                ],
+                "NumberOfPierceShots": [
+                    3
+                ],
+                "PenDamagePercent": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "RevealRangeOverWalls": [
+                    1500
+                ],
+                "ShortHopAnimCutoff": [
+                    250
+                ]
+            },
+            "formulas": {
+                "BonusDamageTotal": {
+                    "text": "22/24/26/28/30 (+20% AP) (+22/24/26/28/30 × șansă de lovitură critică) (+20% AP × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-20% AP × șansă de lovitură critică",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "40% AP × șansă de lovitură critică",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22/-24/-26/-28/-30 × șansă de lovitură critică",
+                            "values": [
+                                -22,
+                                -24,
+                                -26,
+                                -28,
+                                -30
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44/48/52/56/60 × șansă de lovitură critică",
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "600 (+100% viteză de mișcare)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% viteză de mișcare",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{93e3e1a0}": {
+                    "text": "600 (+100% viteză de mișcare)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% viteză de mișcare",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusAPRatio": [
+                            0.3
+                        ],
+                        "CDReductionPerHit": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamageTotal": {
+                            "text": "22/24/26/28/30 (+30% AP) (+22/24/26/28/30 × șansă de lovitură critică) (+30% AP × șansă de lovitură critică)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-30% AP × șansă de lovitură critică",
+                                    "values": [
+                                        -0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "60% AP × șansă de lovitură critică",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22/-24/-26/-28/-30 × șansă de lovitură critică",
+                                    "values": [
+                                        -22,
+                                        -24,
+                                        -26,
+                                        -28,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "44/48/52/56/60 × șansă de lovitură critică",
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zeri se năpustește pe o distanță scurtă și sare peste orice teren pe care îl atinge, extinzând semnificativ raza năpustirii. Pentru următoarele 5 secunde, loviturile de ''Foc rapid'' trec prin țintă, provocând 80/85/90/95/100% din daune inamicilor loviți după primul și încă 22/24/26/28/30 (+30% AP) (+22/24/26/28/30 × șansă de lovitură critică) (+30% AP × șansă de lovitură critică) daune magice suplimentare la impact împotriva primei ținte lovite.\nLovirea unui inamic cu un atac reduce timpul de reactivare al acestei abilități cu 1 secunde. Loviturile critice reduc timpul de reactivare cu până la 1.5 secunde.",
+                    "markup": "Zeri se năpustește pe o distanță scurtă și sare peste orice teren pe care îl atinge, extinzând semnificativ raza năpustirii. Pentru următoarele <number of=\"BuffDuration\">5</number> secunde, loviturile de ''<spellName>Foc rapid</spellName>'' trec prin țintă, provocând <number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number> din daune inamicilor loviți după primul și încă <magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+30% AP) (+22/24/26/28/30 × șansă de lovitură critică) (+30% AP × șansă de lovitură critică)</number> daune magice</magicDamage> suplimentare la impact împotriva primei ținte lovite. <br><br>Lovirea unui inamic cu un atac reduce timpul de reactivare al acestei abilități cu <number of=\"CDReductionPerHit\">1</number> secunde. Loviturile critice reduc timpul de reactivare cu până la <number of=\"CritCDReductionPerHit\">1.5</number> secunde."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "wallDetection",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZeriR",
+            "name": "Lovitură electrică",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerir.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                75,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                800
+            ],
+            "summary": "Zeri dezlănțuie o novă de electricitate și se supraîncarcă, primind daune crescute și cumulând viteză de mișcare, bonus ce se reîmprospătează și devine mai puternic de fiecare dată când lovește un campion inamic. Cât timp Zeri este supraîncărcată, ''Focul rapid'' devine o lovitură triplă mai rapidă, care declanșează fulgere în lanț de la un inamic la altul.",
+            "description": "Zeri descarcă o novă de electricitate, provocându-le 150/250/350 (+110% AP) (+60% AD bonus) daune magice inamicilor din apropiere. Dacă lovește un campion inamic, Zeri primește 30% viteză de atac și 15% viteză de mișcare timp de 5 secunde. Lovirea unui campion inamic cu un atac sau o abilitate extinde durata acestei abilități și adaugă un cumul de ''Supraîncărcare'' timp de 2.5 secunde. Loviturile critice adaugă încă 2 cumuluri. Fiecare cumul oferă 1.5% viteză de mișcare.\nÎn acest timp, Foc rapid devine o lovitură triplă mai rapidă care provoacă 40% AD daune fizice în lanț inamicilor din apropiere.",
+            "details": "Viteza de atac crește și viteza de atac maximă a lui Zeri. Fulgerele în lanț pot lovi critic, dar nu aplică efectele la impact. Atacurile neîncărcate nu se cumulează și nu reîmprospătează abilitatea.\nExtinderea duratei acestei abilități nu poate depăși durata inițială de 5 secunde.",
+            "markup": "Zeri descarcă o novă de electricitate, provocându-le <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% AP) (+60% AD bonus)</number> daune magice</magicDamage> inamicilor din apropiere. Dacă lovește un campion inamic, Zeri primește <attackSpeed><number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number> viteză de atac</attackSpeed> și <speed><number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">15%</number> viteză de mișcare</speed> timp de <number of=\"RDuration\">5</number> secunde. Lovirea unui campion inamic cu un atac sau o abilitate extinde durata acestei abilități și adaugă un cumul de ''Supraîncărcare'' timp de <number of=\"MaxHyperchargeDuration\">2.5</number> secunde. Loviturile critice adaugă încă 2 cumuluri. Fiecare cumul oferă <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">1.5%</number> viteză de mișcare</speed>.<br><br>În acest timp, <spellName>Foc rapid</spellName> devine o lovitură triplă mai rapidă care provoacă <physicalDamage><number of=\"ChainPhysicalDamage\">40% AD</number> daune fizice</physicalDamage> în lanț inamicilor din apropiere.<br><br>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "1.5%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "80/75/70"
+                }
+            ],
+            "values": {
+                "ActiveDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BaseASPercent": [
+                    0.3
+                ],
+                "BaseBonusMS": [
+                    0.15
+                ],
+                "BonusMagicDamage": [
+                    5,
+                    10,
+                    15
+                ],
+                "ChainADRatio": [
+                    0.4
+                ],
+                "DurationIncreasePerHit": [
+                    2.5
+                ],
+                "MSPercent": [
+                    0.015
+                ],
+                "MaxChainTargets": [
+                    5
+                ],
+                "MaxHyperchargeDuration": [
+                    2.5
+                ],
+                "MaxStacks": [
+                    100000
+                ],
+                "NovaRange": [
+                    825
+                ],
+                "RDuration": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ],
+                "StacksPerHit": [
+                    0
+                ]
+            },
+            "formulas": {
+                "ChainPhysicalDamage": {
+                    "text": "40% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% AD",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalActiveDamage": {
+                    "text": "150/250/350 (+110% AP) (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% AP",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "5/10/15 (+15% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseBonusMS": [
+                            0.2
+                        ],
+                        "MSPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "Zeri descarcă o novă de electricitate, provocându-le 150/250/350 (+110% AP) (+60% AD bonus) daune magice inamicilor din apropiere. Dacă lovește un campion inamic, Zeri primește 30% viteză de atac și 20% viteză de mișcare timp de 5 secunde. Lovirea unui campion inamic cu un atac sau o abilitate extinde durata acestei abilități și adaugă un cumul de ''Supraîncărcare'' timp de 2.5 secunde. Loviturile critice adaugă încă 2 cumuluri. Fiecare cumul oferă 2% viteză de mișcare.\nÎn acest timp, Foc rapid devine o lovitură triplă mai rapidă care provoacă 40% AD daune fizice în lanț inamicilor din apropiere.",
+                    "markup": "Zeri descarcă o novă de electricitate, provocându-le <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% AP) (+60% AD bonus)</number> daune magice</magicDamage> inamicilor din apropiere. Dacă lovește un campion inamic, Zeri primește <attackSpeed><number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number> viteză de atac</attackSpeed> și <speed><number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">20%</number> viteză de mișcare</speed> timp de <number of=\"RDuration\">5</number> secunde. Lovirea unui campion inamic cu un atac sau o abilitate extinde durata acestei abilități și adaugă un cumul de ''Supraîncărcare'' timp de <number of=\"MaxHyperchargeDuration\">2.5</number> secunde. Loviturile critice adaugă încă 2 cumuluri. Fiecare cumul oferă <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">2%</number> viteză de mișcare</speed>.<br><br>În acest timp, <spellName>Foc rapid</spellName> devine o lovitură triplă mai rapidă care provoacă <physicalDamage><number of=\"ChainPhysicalDamage\">40% AD</number> daune fizice</physicalDamage> în lanț inamicilor din apropiere.<br><br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3
+    },
+    "tags": [
+        "Mobil",
+        "Daune pe termen scurt"
+    ],
+    "since": "12.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02208
+        }
+    ],
+    "attack": {
+        "castTime": 0.237462
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

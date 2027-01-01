@@ -1,0 +1,676 @@
+{
+    "id": 60102,
+    "alias": "Jade_Shyvana",
+    "name": "Shyvana",
+    "title": "La Hija del Dragón",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60102.png",
+    "resource": "Furia",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25.35,
+        "armorPerLevel": 3.35,
+        "attackDamage": 58.4,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 530,
+        "healthPerLevel": 95,
+        "healthRegen": 1.61,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 100,
+        "moveSpeed": 350,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShyvanaPassive",
+            "name": "Furia de la Hija del Dragón",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanareinforcedscales.png",
+            "ranks": 1,
+            "summary": "Los ataques básicos de Shyvana mejoran sus habilidades.",
+            "description": "Los ataques básicos de Shyvana mejoran sus habilidades.\nMordida Gemela: Reduce el enfriamiento en 0.5 seg.\nQuemadura: Extiende la duración en 1 seg hasta 6 seg adicionales.\nAliento de Fuego: Inflige un 15% del daño mágico de la habilidad a objetivos debilitados.\nDescendiente del Dragón: Los ataques generan 2 de Furia y Shyvana obtiene 1 de Furia cada 1.5 seg mientras está en forma humana.",
+            "markup": "Los ataques básicos de Shyvana mejoran sus habilidades.<br><br><spellName>Mordida Gemela:</spellName> Reduce el enfriamiento en <number of=\"TwinBite_CDR_Reduction\">0.5</number> seg.<br><spellName>Quemadura:</spellName> Extiende la duración en <number of=\"Burnout_Duration_Increase\">1</number> seg hasta <number of=\"Burnout_Duration_MaxIncrease\">6</number> seg adicionales.<br><spellName>Aliento de Fuego:</spellName> Inflige un <number of=\"Flamebreath_Damage_Percent\" times=\"100\" unit=\"%\">15%</number> del <magicDamage>daño mágico</magicDamage> de la habilidad a objetivos debilitados.<br><spellName>Descendiente del Dragón:</spellName> Los ataques generan <keywordMajor><number of=\"Ult_Attack_Rage_Generation\">2</number> de Furia</keywordMajor> y Shyvana obtiene <keywordMajor><number of=\"Ult_Passive_Rage_Generation\">1</number> de Furia</keywordMajor> cada <number of=\"Ult_Passive_Rage_Generation_Tick\">1.5</number> seg mientras está en forma humana.",
+            "values": {
+                "Burnout_Duration_Increase": [
+                    1
+                ],
+                "Burnout_Duration_MaxIncrease": [
+                    6
+                ],
+                "Flamebreath_Damage_Percent": [
+                    0.15
+                ],
+                "TwinBite_CDR_Reduction": [
+                    0.5
+                ],
+                "Ult_Attack_Rage_Generation": [
+                    2
+                ],
+                "Ult_Passive_Rage_Generation": [
+                    1
+                ],
+                "Ult_Passive_Rage_Generation_Tick": [
+                    1.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShyvanaQ",
+            "name": "Mordida Gemela",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanatwinbite.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "Sin costo",
+            "range": [
+                25000
+            ],
+            "summary": "Shyvana golpea dos veces en su próximo ataque. Los ataques básicos reducen el enfriamiento de Mordida Gemela. Forma de Dragón: Mordida Gemela ataca a todas las unidades frente a Shyvana.",
+            "description": "Shyvana golpea dos veces en su próximo ataque e inflige 80/85/90/95/100% DA de daño físico en el segundo ataque. Los ataques básicos reducen el enfriamiento de Mordida Gemela en 0.5 seg.\nForma de Dragón: Mordida Gemela atacará a todas las unidades frente a Shyvana.",
+            "markup": "Shyvana golpea dos veces en su próximo ataque e inflige <physicalDamage><number of=\"{747d5218}\">80/85/90/95/100% DA</number> de daño físico</physicalDamage> en el segundo ataque. Los ataques básicos reducen el enfriamiento de <spellName>Mordida Gemela</spellName> en <number of=\"Cooldown_Reduction\">0.5</number> seg.<br><br><keywordMajor>Forma de Dragón: </keywordMajor><spellName>Mordida Gemela</spellName> atacará a todas las unidades frente a Shyvana.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Tasa de DA total",
+                    "text": "80/85/90/95/100%"
+                }
+            ],
+            "values": {
+                "BonusDamage_Ratio": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "Cooldown_Reduction": [
+                    0.5
+                ],
+                "DragonQRadius": [
+                    325
+                ],
+                "EnhanceDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "{747d5218}": {
+                    "text": "80/85/90/95/100% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "80/85/90/95/100% DA",
+                            "values": [
+                                0.8,
+                                0.85,
+                                0.9,
+                                0.95,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShyvanaW",
+            "name": "Quemadura",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanascorchedearth.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "Sin costo",
+            "range": [
+                350
+            ],
+            "summary": "Shyvana se rodea de fuego, lo que inflige daño mágico por seg a los enemigos cercanos y le permite a ella moverse más rápido por un periodo breve. La velocidad de movimiento se reduce a lo largo del efecto. Los ataques básicos extienden la duración de Quemadura. Forma de Dragón: Quemadura afecta el suelo debajo de ella; los enemigos sobre el terreno quemado continúan recibiendo daño.",
+            "description": "Shyvana inflige 25/40/55/70/85 (+20% DA adicional) de daño mágico por seg a los enemigos cercanos y se mueve un 30/35/40/45/50% más rápido durante 3 seg. La bonificación de velocidad de movimiento de Shyvana se reduce con el tiempo. Los ataques básicos extienden la duración de Quemadura en 1 seg, hasta un máximo de 6 seg.\nForma de Dragón: Quemadura calcina la tierra y continúa infligiendo daño a los enemigos que se paren sobre ella.",
+            "markup": "Shyvana inflige <magicDamage><number of=\"Damage\">25/40/55/70/85 (+20% DA adicional)</number> de daño mágico</magicDamage> por seg a los enemigos cercanos y <speed>se mueve un <number of=\"BaseMoveSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number></speed> más rápido durante <number of=\"MoveSpeedDuration\">3</number> seg. La bonificación de <speed>velocidad de movimiento</speed> de Shyvana se reduce con el tiempo. Los ataques básicos extienden la duración de <spellName>Quemadura</spellName> en <number of=\"DurationIncreasePerHit\">1</number> seg, hasta un máximo de <number of=\"MaxDurationIncrease\">6</number> seg.<br><br><keywordMajor>Forma de Dragón: </keywordMajor><spellName>Quemadura</spellName> calcina la tierra y continúa infligiendo daño a los enemigos que se paren sobre ella.",
+            "levelUp": [
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Daño",
+                    "text": "25/40/55/70/85"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BaseMoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "DragonAoEDuration": [
+                    2.5
+                ],
+                "DragonAoETick": [
+                    0.75
+                ],
+                "Duration": [
+                    3
+                ],
+                "DurationIncreasePerHit": [
+                    1
+                ],
+                "MaxDurationIncrease": [
+                    6
+                ],
+                "MoveSpeedDuration": [
+                    3
+                ],
+                "MoveSpeedReductionPerSec": [
+                    0.85
+                ],
+                "Radius": [
+                    325
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "25/40/55/70/85 (+20% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% DA adicional",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShyvanaE",
+            "name": "Aliento de Fuego",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanaflamebreath.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Sin costo",
+            "range": [
+                925
+            ],
+            "summary": "Shyvana lanza una bola de fuego para infligir daño a todos los enemigos a su paso y dejar cenizas en ellos, lo que los deja marcados brevemente. Los ataques básicos contra objetivos marcados infligen un porcentaje de su vida máxima como daño al impacto. Forma de Dragón: Aliento de Fuego engulle a todas las unidades en un cono frente a ella.",
+            "description": "Shyvana lanza una bola de fuego que inflige 80/125/170/215/260 (+60% PH) de daño mágico a los objetivos alcanzados, los debilita y reduce su Armadura en un 15% durante 4 seg. Los ataques básicos a objetivos debilitados infligen 12/18.75/25.5/32.25/39 (+9% PH) de daño mágico al impacto.\nForma de Dragón: Shyvana dispara Aliento de Fuego en un área en forma de cono frente a ella.",
+            "markup": "Shyvana lanza una bola de fuego que inflige <magicDamage><number of=\"Damage\">80/125/170/215/260 (+60% PH)</number> de daño mágico</magicDamage> a los objetivos alcanzados, los debilita y reduce su <scaleArmor>Armadura</scaleArmor> en un <number of=\"ArmorShred\" times=\"100\" unit=\"%\">15%</number> durante <number of=\"DebuffDuration\">4</number> seg. Los ataques básicos a objetivos debilitados infligen <magicDamage><number of=\"BonusDamage\">12/18.75/25.5/32.25/39 (+9% PH)</number> de daño mágico</magicDamage> al impacto.<br><br><keywordMajor>Forma de Dragón: </keywordMajor>Shyvana dispara <spellName>Aliento de Fuego</spellName> en un área en forma de cono frente a ella.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Daño",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.15
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxDamageToMinions": [
+                    100
+                ],
+                "SeasonOneDamagePercent": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "12/18.75/25.5/32.25/39 (+9% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                18.75,
+                                25.5,
+                                32.25,
+                                39
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% PH",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "80/125/170/215/260 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShyvanaE",
+                    "speed": 1200,
+                    "width": 60,
+                    "castRange": [
+                        925
+                    ]
+                },
+                {
+                    "spell": "Jade_ShyvanaE_Dragon_Missile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        850
+                    ]
+                },
+                {
+                    "spell": "Jade_ShyvanaE_Dragon_Sound_Missile",
+                    "speed": 1700,
+                    "width": 60,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShyvanaR",
+            "name": "Descendiente del Dragón",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shyvanadragonsdescent.png",
+            "ranks": 3,
+            "costText": "Sin costo",
+            "range": [
+                950
+            ],
+            "summary": "Shyvana se transforma en dragón y emprende el vuelo hacia una ubicación objetivo. Inflige daño a los enemigos en su camino y los lanza hacia la ubicación objetivo. Shyvana obtiene armadura y resistencia mágica de manera pasiva. Las bonificaciones defensivas se duplican al estar en Forma de Dragón.",
+            "description": "Activa: Shyvana se transforma en un dragón y emprende el vuelo hacia una ubicación objetivo. Inflige 200/300/400 (+70% PH) de daño mágico a los enemigos en su camino y los lanza hacia la ubicación objetivo.\nPasiva: Shyvana refuerza sus escamas, lo que aumenta su Armadura y Resistencia Mágica en 15/20/25. Las bonificaciones defensivas se duplican al estar en Forma de Dragón.\nMientras está en Forma de Dragón, las habilidades de Shyvana tienen efectos adicionales.",
+            "markup": "<spellActive>Activa: </spellActive>Shyvana se transforma en un dragón y emprende el vuelo hacia una ubicación objetivo. Inflige <magicDamage><number of=\"Damage\">200/300/400 (+70% PH)</number> de daño mágico</magicDamage> a los enemigos en su camino y los lanza hacia la ubicación objetivo.<br><br><spellPassive>Pasiva:</spellPassive> Shyvana refuerza sus escamas, lo que aumenta su <scaleArmor>Armadura</scaleArmor> y <scaleMR>Resistencia Mágica</scaleMR> en <number of=\"SeasonOne_ArmorMRGain\">15/20/25</number>. Las bonificaciones defensivas se duplican al estar en <keywordMajor>Forma de Dragón</keywordMajor>.<br><br>Mientras está en <keywordMajor>Forma de Dragón</keywordMajor>, las habilidades de Shyvana tienen efectos adicionales.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Armadura y resistencia mágica",
+                    "text": "15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "FuryDrainPerSecond": [
+                    6
+                ],
+                "FuryGainPerHit": [
+                    2
+                ],
+                "Fury_Generation": [
+                    0.66666
+                ],
+                "JumpDampening": [
+                    70
+                ],
+                "JumpDelay": [
+                    0.15
+                ],
+                "JumpForwardMultiplier": [
+                    100
+                ],
+                "JumpGravity": [
+                    10
+                ],
+                "MinCastRange": [
+                    100
+                ],
+                "SeasonOne_ArmorMRGain": [
+                    15,
+                    20,
+                    25
+                ],
+                "TargetMoveGravity": [
+                    10
+                ],
+                "TargetMoveSpeed": [
+                    1000
+                ],
+                "Width": [
+                    200
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/300/400 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "1100",
+                    "parts": [
+                        {
+                            "values": [
+                                1100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShyvanaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShyvanaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShyvanaDragonCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaDragonBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaDragonBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaQAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShyvanaQAttackDragon",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

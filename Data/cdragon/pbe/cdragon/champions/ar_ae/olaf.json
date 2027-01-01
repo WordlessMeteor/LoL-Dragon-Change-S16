@@ -1,0 +1,808 @@
+{
+    "id": 2,
+    "alias": "Olaf",
+    "name": "أولاف",
+    "title": "الجامح",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.7,
+        "attackRange": 125,
+        "attackSpeed": 0.72,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 119,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 316,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OlafBerzerkerRage",
+            "name": "غضب الجامح",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafp.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "يكسب أولاف سرعة هجوم وسرقة صحة حسب مقدار الصحة الناقصة لديه.",
+            "description": "يكسب أولاف حتى 50–100% (المستوى 1–18) سرعة هجوم و 8–25% (المستوى 1–18) سرقة صحة، حسب مقدار الصحة الناقصة لديه.",
+            "details": "يصل إلى الحد الأقصى عند 30% صحة",
+            "markup": "يكسب أولاف حتى <attackSpeed><number of=\"MaxAttackSpeed\" times=\"100\" unit=\"%\">50–100% (المستوى 1–18)</number> سرعة هجوم</attackSpeed> و <number of=\"MaxLifeSteal\" times=\"100\" unit=\"%\">8–25% (المستوى 1–18)</number> سرقة صحة، حسب مقدار الصحة الناقصة لديه.",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.009
+                ],
+                "MaxStatsThreshold": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxAttackSpeed": {
+                    "text": "50–100% (المستوى 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.521176,
+                                0.543382,
+                                0.566618,
+                                0.590882,
+                                0.616176,
+                                0.6425,
+                                0.669853,
+                                0.698235,
+                                0.727647,
+                                0.758088,
+                                0.789559,
+                                0.822059,
+                                0.855588,
+                                0.890147,
+                                0.925735,
+                                0.962353,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaxLifeSteal": {
+                    "text": "8–25% (المستوى 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0872,
+                                0.09475,
+                                0.10265,
+                                0.1109,
+                                0.1195,
+                                0.12845,
+                                0.13775,
+                                0.1474,
+                                0.1574,
+                                0.16775,
+                                0.17845,
+                                0.1895,
+                                0.2009,
+                                0.21265,
+                                0.22475,
+                                0.2372,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "OlafAxeThrowCast",
+            "name": "التيار السفلي",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafq.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "يرمي أولاف فأسًا في الأرض نحو موقع معين، فيلحق الضرر بالأعداء الذين يمر الفأس عبرهم، ويقلص من دروعهم ويبطئ سرعة حركتهم. إن التقط أولاف الفأس، يتم إعادة ضبط فترة تبريد القدرة.",
+            "description": "يرمي أولاف فأسًا، فيلحق 70/120/170/220/270 (+100% ضرر الهجوم الإضافي) ضرر مادي ويبطئ بنسبة 30/35/40/45/50% لمدة 3ث (اعتمادًا على المسافة المقطوعة). يفقد الأبطال المصابون 20% من الدروع لمدة 4ث.\nإن التقط أولاف الفأس، يتم تقليص فترة تبريد هذه القدرة إلى 2.5ث، أو يتم تعويضها بالكامل إذا مر عليها 2.5ث.",
+            "details": "تلحق 20/45/70/95/120 ضررًا إضافيًا ضد الوحوش.",
+            "markup": "يرمي أولاف فأسًا، فيلحق <physicalDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> و<status>يبطئ</status> بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> لمدة <number of=\"MaxSlowDuration\">3</number>ث (اعتمادًا على المسافة المقطوعة). يفقد الأبطال المصابون <scaleArmor><number of=\"ShredAmount\" times=\"100\" unit=\"%\">20%</number> من الدروع</scaleArmor> لمدة <number of=\"DebuffDuration\">4</number>ث.<br><br>إن التقط أولاف الفأس، يتم تقليص فترة تبريد هذه القدرة إلى <number of=\"TooltipCDRefund\">2.5</number>ث، أو يتم تعويضها بالكامل إذا مر عليها <number of=\"TooltipCDRefund\">2.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "ضرر الوحش",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxSlowDistance": [
+                    800
+                ],
+                "MaxSlowDuration": [
+                    3
+                ],
+                "MinSlowDistance": [
+                    400
+                ],
+                "MinSlowDuration": [
+                    1
+                ],
+                "MinimumCooldown": [
+                    2.5
+                ],
+                "MinimumRange": [
+                    425
+                ],
+                "MonsterDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "ShredAmount": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TooltipCDRefund": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+100% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "OlafAxeThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "OlafAxeThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OlafFrenziedStrikes",
+            "name": "اجعلها أقوى",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafw.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                700
+            ],
+            "summary": "تزداد سرعة هجوم أولاف ويكسب درعًا.",
+            "description": "يكسب أولاف 40/50/60/70/80% سرعة هجوم لمدة 5 ثوان، و 10/40/70/100/130 إضافة إلى 17.5% درع صحة ناقصة (بحد أقصى 10/40/70/100/130 (+12.25% الصحة القصوى) درع إلى ما دون30% صحة) لمدة 2.5 ثوان.",
+            "markup": "يكسب أولاف <attackSpeed><number of=\"Attackspeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> سرعة هجوم</attackSpeed> لمدة <number of=\"Duration\">5</number> ثوان، و <shield><number of=\"BaseShield\">10/40/70/100/130</number> إضافة إلى <number of=\"ShieldPercMissingHP\" times=\"100\" unit=\"%\">17.5%</number> درع صحة ناقصة (بحد أقصى <number of=\"MaxShieldCalc\">10/40/70/100/130 (+12.25% الصحة القصوى)</number> درع إلى ما دون<number of=\"ThresholdForMax\" times=\"100\" unit=\"%\">30%</number> صحة)</shield> لمدة <number of=\"ShieldDuration\">2.5</number> ثوان.",
+            "levelUp": [
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "الدرع الأساسي",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "Attackspeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "BaseShield": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "Duration": [
+                    5
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldPercMissingHP": [
+                    0.175
+                ],
+                "ThresholdForMax": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxShieldCalc": {
+                    "text": "10/40/70/100/130 (+12.25% الصحة القصوى)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.25% الصحة القصوى",
+                            "values": [
+                                0.1225
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "10/40/70/100/130 (+17.5% الصحة الناقصة)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "missing health",
+                            "text": "17.5% الصحة الناقصة",
+                            "values": [
+                                0.175
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OlafRecklessStrike",
+            "name": "الضربة المتهورة",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafe.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "تكلف 28/46/64/82/100 (+20% ضرر الهجوم) صحة",
+            "range": [
+                325
+            ],
+            "summary": "يهاجم أولاف بقوة كبيرة تلحق ضررًا حقيقيًا بالهدف وبه. ويتم تعويضه بالصحة التي خسرها إذا قضى على العدو.",
+            "description": "يلوح أولاف بفأسيه بشراسة فيلحق 70/115/160/205/250 (+50% ضرر الهجوم) ضرر حقيقي. إذا مات العدو، يتم تعويض التكلفة.\nتقلص الهجمات فترة تبريد هذه القدرة بمقدار 1 ثانية، يزداد التقليص إلى 2 ثانية عند مهاجمة الوحوش.",
+            "details": "تتناسب مدة الإلقاء مع سرعة الهجوم الإضافية.",
+            "markup": "يلوح أولاف بفأسيه بشراسة فيلحق <trueDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% ضرر الهجوم)</number> ضرر حقيقي</trueDamage>. إذا مات العدو، يتم تعويض التكلفة.<br><br>تقلص الهجمات فترة تبريد هذه القدرة بمقدار 1 ثانية، يزداد التقليص إلى 2 ثانية عند مهاجمة الوحوش.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseHealthCost": [
+                    28,
+                    46,
+                    64,
+                    82,
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    125
+                ],
+                "Cast_Time_Base": [
+                    0.25
+                ],
+                "Cast_Time_Min": [
+                    0.175
+                ],
+                "ChampionRefresh": [
+                    1
+                ],
+                "HealthCostADRatio": [
+                    0.2
+                ],
+                "HealthCostPercent": [
+                    0.4
+                ],
+                "MonsterRefresh": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthCostCalc": {
+                    "text": "28/46/64/82/100 (+20% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% ضرر الهجوم",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% ضرر الهجوم",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{fcf1daee}": {
+                    "text": "28/46/64/82/100 (+20% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% ضرر الهجوم",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OlafRagnarok",
+            "name": "راغناروك",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "summary": "يكتسب أولاف بشكل كامن دروع ومقاومة سحر متزايدين. يستطيع تفعيل هذه القدرة ليصبح منيعًا أمام المعطلات طوال المدة التي يستمر فيها بالهجوم.",
+            "description": "التأثير الكامن: يكسب أولاف 10/15/20 دروع و 10/15/20 مقاومة سحر.\nالتأثير النشط: يزيل أولاف كافة تأثرات شل الحركة و التعطيل من نفسه ويصبح منيعًا تجاهها لمدة 3 ثوان. أثناء التنشيط، يكسب أولاف 10/20/30 (+25% ضرر الهجوم) ضرر هجوم. إصابة بطل بهجوم أو بواسطة الضربة المتهورة يطيل المدة بمقدار 2.5 ثوان.\nوبشكل إضافي، يكسب أولاف 20/45/70% سرعة حركة باتجاه أبطال العدو لمدة 1 ثوان.",
+            "markup": "<spellPassive>التأثير الكامن:</spellPassive> يكسب أولاف <scaleArmor><number of=\"Resists\">10/15/20</number> دروع</scaleArmor> و <scaleMR><number of=\"Resists\">10/15/20</number> مقاومة سحر</scaleMR>.<br><br><spellActive>التأثير النشط: </spellActive>يزيل أولاف كافة تأثرات <status>شل الحركة</status> و <status>التعطيل</status> من نفسه ويصبح منيعًا تجاهها لمدة <number of=\"Duration\">3</number> ثوان. أثناء التنشيط، يكسب أولاف <scaleAD><number of=\"AD\">10/20/30 (+25% ضرر الهجوم)</number> ضرر هجوم</scaleAD>. إصابة بطل بهجوم أو بواسطة <spellName>الضربة المتهورة</spellName> يطيل المدة بمقدار <number of=\"DurationExtension\">2.5</number> ثوان.<br><br>وبشكل إضافي، يكسب أولاف <speed><number of=\"Haste\" times=\"100\" unit=\"%\">20/45/70%</number> سرعة حركة</speed> باتجاه أبطال العدو لمدة <number of=\"HasteDuration\">1</number> ثوان.",
+            "levelUp": [
+                {
+                    "name": "الدروع ومقاومة السحر",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "ضرر الهجوم",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "سرعة الحركة",
+                    "text": "20/45/70"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "DurationExtension": [
+                    2.5
+                ],
+                "FlatAD": [
+                    10,
+                    20,
+                    30
+                ],
+                "Haste": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "PercentTotalADAmp": [
+                    0.25
+                ],
+                "Resists": [
+                    10,
+                    15,
+                    20
+                ]
+            },
+            "formulas": {
+                "AD": {
+                    "text": "10/20/30 (+25% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% ضرر الهجوم",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OlafRagnarokPassiveBuff",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "فئة مبارز",
+        "علاج ذاتي"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

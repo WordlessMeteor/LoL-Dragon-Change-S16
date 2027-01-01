@@ -1,0 +1,1050 @@
+{
+    "id": 711,
+    "alias": "Vex",
+    "name": "Vex",
+    "title": "Ombre du désespoir",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/711.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 23,
+        "armorPerLevel": 4.45,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 490,
+        "manaPerLevel": 32,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VexP",
+            "name": "Malheur et Désespoir",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_passive.png",
+            "ranks": 1,
+            "range": [
+                1600
+            ],
+            "summary": "Vex est régulièrement renforcée, ce qui permet à sa prochaine compétence de base d'effrayer les ennemis et d'interrompre les ruées. Chaque fois qu'un ennemi proche fait une ruée, Vex applique une marque qui, si elle est consommée, inflige des dégâts supplémentaires et réduit le délai de récupération du renforcement.",
+            "description": "Toutes les 25/22/19/16 (Niveau 1/6/11/16) sec, Vex devient affectée par Malheur, ce qui permet à sa prochaine compétence de base de clouer au sol et d'effrayer les ennemis pendant 0.75/1/1.25/1.5 (Niveau 1/6/9/13) sec.\nChaque fois qu'un ennemi proche utilise une ruée ou une téléportation, Vex le marque avec Désespoir pendant 6 sec. La prochaine attaque de Vex contre un ennemi désespéré inflige 40–150 (Niveau 1–18) (+25% AP) pts de dégâts magiques supplémentaires et réduit de 25% le délai de récupération de cette compétence.",
+            "details": "Les non-champions subissent 40/45/50/55/60% (Niveau 1/6/9/13/16) des dégâts et réduisent de 10% le délai de récupération de cette compétence.\nLes déplacements des ennemis effrayés par cette compétence sont de plus en plus lents à mesure qu'ils s'éloignent de Vex.",
+            "markup": "Toutes les <number of=\"DoomCD\">25/22/19/16 (Niveau 1/6/11/16)</number> sec, Vex devient affectée par Malheur, ce qui permet à sa prochaine compétence de base de <status>clouer au sol</status> et d'<status>effrayer</status> les ennemis pendant <number of=\"FearDuration\">0.75/1/1.25/1.5 (Niveau 1/6/9/13)</number> sec.<br><br>Chaque fois qu'un ennemi proche utilise une ruée ou une téléportation, Vex le marque avec <keywordMajor>Désespoir</keywordMajor> pendant <number of=\"GloomDuration\">6</number> sec. La prochaine attaque de Vex contre un ennemi <keywordMajor>désespéré</keywordMajor> inflige <magicDamage><number of=\"GloomProcCalc\">40–150 (Niveau 1–18) (+25% AP)</number> pts de dégâts magiques</magicDamage> supplémentaires et réduit de <number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number> le délai de récupération de cette compétence.",
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "DashListenerRange": [
+                    1600
+                ],
+                "DashLockoutTime": [
+                    0.5
+                ],
+                "EFearedMinionSpeed": [
+                    5
+                ],
+                "FearSlowPercentMax": [
+                    0.99
+                ],
+                "FearSlowPercentMin": [
+                    0.6
+                ],
+                "FearedMinionSpeed": [
+                    25
+                ],
+                "GloomCDChamp": [
+                    0.25
+                ],
+                "GloomCDNonChamp": [
+                    0.1
+                ],
+                "GloomDuration": [
+                    6
+                ],
+                "MaxDoomCD": [
+                    15
+                ],
+                "RangeOfMaxFearSlow": [
+                    800
+                ],
+                "RangeOfMinFearSlow": [
+                    250
+                ]
+            },
+            "formulas": {
+                "DoomCD": {
+                    "text": "25/22/19/16 (Niveau 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                22,
+                                22,
+                                22,
+                                22,
+                                22,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                16,
+                                16,
+                                16
+                            ]
+                        }
+                    ]
+                },
+                "FearDuration": {
+                    "text": "0.75/1/1.25/1.5 (Niveau 1/6/9/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "GloomMinionMod": {
+                    "text": "40/45/50/55/60% (Niveau 1/6/9/13/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "GloomProcCalc": {
+                    "text": "40–150 (Niveau 1–18) (+25% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                46.4706,
+                                52.9412,
+                                59.4118,
+                                65.8824,
+                                72.3529,
+                                78.8235,
+                                85.2941,
+                                91.7647,
+                                98.2353,
+                                104.706,
+                                111.176,
+                                117.647,
+                                124.118,
+                                130.588,
+                                137.059,
+                                143.529,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{c21c264c}": {
+                    "text": "25000",
+                    "parts": [
+                        {
+                            "values": [
+                                25000
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "GloomProcCalc": {
+                            "text": "40–150 (Niveau 1–18) (+40% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        46.4706,
+                                        52.9412,
+                                        59.4118,
+                                        65.8824,
+                                        72.3529,
+                                        78.8235,
+                                        85.2941,
+                                        91.7647,
+                                        98.2353,
+                                        104.706,
+                                        111.176,
+                                        117.647,
+                                        124.118,
+                                        130.588,
+                                        137.059,
+                                        143.529,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Toutes les 25/22/19/16 (Niveau 1/6/11/16) sec, Vex devient affectée par Malheur, ce qui permet à sa prochaine compétence de base de clouer au sol et d'effrayer les ennemis pendant 0.75/1/1.25/1.5 (Niveau 1/6/9/13) sec.\nChaque fois qu'un ennemi proche utilise une ruée ou une téléportation, Vex le marque avec Désespoir pendant 6 sec. La prochaine attaque de Vex contre un ennemi désespéré inflige 40–150 (Niveau 1–18) (+40% AP) pts de dégâts magiques supplémentaires et réduit de 25% le délai de récupération de cette compétence.",
+                    "markup": "Toutes les <number of=\"DoomCD\">25/22/19/16 (Niveau 1/6/11/16)</number> sec, Vex devient affectée par Malheur, ce qui permet à sa prochaine compétence de base de <status>clouer au sol</status> et d'<status>effrayer</status> les ennemis pendant <number of=\"FearDuration\">0.75/1/1.25/1.5 (Niveau 1/6/9/13)</number> sec.<br><br>Chaque fois qu'un ennemi proche utilise une ruée ou une téléportation, Vex le marque avec <keywordMajor>Désespoir</keywordMajor> pendant <number of=\"GloomDuration\">6</number> sec. La prochaine attaque de Vex contre un ennemi <keywordMajor>désespéré</keywordMajor> inflige <magicDamage><number of=\"GloomProcCalc\">40–150 (Niveau 1–18) (+40% AP)</number> pts de dégâts magiques</magicDamage> supplémentaires et réduit de <number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number> le délai de récupération de cette compétence."
+                }
+            },
+            "castRange": [
+                1600
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "VexQ",
+            "name": "Mistral perdant",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_q01.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Vex lance un projectile qui inflige des dégâts et qui accélère pendant son vol.",
+            "description": "Vex lance une vague de brume qui inflige 70/115/160/205/250 (+70% AP) pts de dégâts magiques. Après un délai, la vague devient plus petite et plus rapide.\nConsomme Désespoir sur les ennemis touchés.",
+            "markup": "Vex lance une vague de brume qui inflige <magicDamage><number of=\"QDamageCalc\">70/115/160/205/250 (+70% AP)</number> pts de dégâts magiques</magicDamage>. Après un délai, la vague devient plus petite et plus rapide.<br><br>Consomme <keywordMajor>Désespoir</keywordMajor> sur les ennemis touchés.",
+            "levelUp": [
+                {
+                    "name": "Coût en Mana",
+                    "text": "45/50/55/60/65"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "70/115/160/205/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/115/160/205/250 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{7b4a4737}": {
+                    "text": "77/126.5/176/225.5/275 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                77,
+                                126.5,
+                                176,
+                                225.5,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseDamage": [
+                            90,
+                            135,
+                            180,
+                            225,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "QDamageCalc": {
+                            "text": "90/135/180/225/270 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        135,
+                                        180,
+                                        225,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "{7b4a4737}": {
+                            "text": "99/148.5/198/247.5/297 (+55% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        99,
+                                        148.5,
+                                        198,
+                                        247.5,
+                                        297
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55% AP",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vex lance une vague de brume qui inflige 90/135/180/225/270 (+70% AP) pts de dégâts magiques. Après un délai, la vague devient plus petite et plus rapide.\nConsomme Désespoir sur les ennemis touchés.",
+                    "markup": "Vex lance une vague de brume qui inflige <magicDamage><number of=\"QDamageCalc\">90/135/180/225/270 (+70% AP)</number> pts de dégâts magiques</magicDamage>. Après un délai, la vague devient plus petite et plus rapide.<br><br>Consomme <keywordMajor>Désespoir</keywordMajor> sur les ennemis touchés."
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "VexQ",
+                    "speed": 600,
+                    "width": 180,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VexW",
+            "name": "Lâchez-moi !",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_w01.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Vex gagne un bouclier et blesse les ennemis proches.",
+            "description": "Vex gagne un bouclier de 50/75/100/125/150 (+75% AP) PV pendant 2.5 sec et émet une onde de choc qui inflige 80/120/160/200/240 (+30% AP) pts de dégâts magiques.\nConsomme Désespoir sur les ennemis touchés.",
+            "markup": "Vex gagne un <shield>bouclier de <number of=\"ShieldCalc\">50/75/100/125/150 (+75% AP)</number> PV</shield> pendant <number of=\"ShieldDuration\">2.5</number> sec et émet une onde de choc qui inflige <magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+30% AP)</number> pts de dégâts magiques</magicDamage>.<br><br>Consomme <keywordMajor>Désespoir</keywordMajor> sur les ennemis touchés.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "PV du bouclier",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "AOERadius": [
+                    475
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAOERadiusVsDashes": [
+                    75
+                ],
+                "DamageAPRatio": [
+                    0.3
+                ],
+                "ShieldAmount": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/75/100/125/150 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "WDamageCalc": {
+                    "text": "80/120/160/200/240 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "WDamageCalc": {
+                            "text": "80/120/160/200/240 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vex gagne un bouclier de 50/75/100/125/150 (+75% AP) PV pendant 2.5 sec et émet une onde de choc qui inflige 80/120/160/200/240 (+50% AP) pts de dégâts magiques.\nConsomme Désespoir sur les ennemis touchés.",
+                    "markup": "Vex gagne un <shield>bouclier de <number of=\"ShieldCalc\">50/75/100/125/150 (+75% AP)</number> PV</shield> pendant <number of=\"ShieldDuration\">2.5</number> sec et émet une onde de choc qui inflige <magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+50% AP)</number> pts de dégâts magiques</magicDamage>.<br><br>Consomme <keywordMajor>Désespoir</keywordMajor> sur les ennemis touchés."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VexE",
+            "name": "Ténèbres imminentes",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_e01.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Vex invoque une zone qui blesse et ralentit les ennemis en plus d'appliquer Désespoir sur eux.",
+            "description": "Vex ordonne à Ombre de voler jusqu'à l'endroit ciblé. Ombre grandit au fur et à mesure de son déplacement. À l'arrivée, il inflige 50/70/90/110/130 (+40/45/50/55/60% AP) pts de dégâts magiques et ralentit les ennemis de 30/35/40/45/50% pendant 2 sec.\nÉliminer un ennemi avec cette compétence réduit le délai de récupération de Malheur et Désespoir de 10%.\nApplique Désespoir sur les ennemis touchés.",
+            "details": "Éliminer un champion réduit le délai de récupération de Malheur et Désespoir de 25% à la place.\nLes ennemis effrayés par cette compétence s'éloignent du centre de la zone d'effet, et non de Vex.",
+            "markup": "Vex ordonne à Ombre de voler jusqu'à l'endroit ciblé. Ombre grandit au fur et à mesure de son déplacement. À l'arrivée, il inflige <magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% AP)</number> pts de dégâts magiques</magicDamage> et <status>ralentit</status> les ennemis de <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> pendant <number of=\"SlowDuration\">2</number> sec.<br><br>Éliminer un ennemi avec cette compétence réduit le délai de récupération de <keywordMajor>Malheur et Désespoir</keywordMajor> de <number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number>.<br><br>Applique <keywordMajor>Désespoir</keywordMajor> sur les ennemis touchés.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Ralentissement",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Ratio de puissance total",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "GloomCDChampTooltip": [
+                    0.25
+                ],
+                "GloomCDNonChampTooltip": [
+                    0.1
+                ],
+                "MaxRadius": [
+                    300
+                ],
+                "RadiusGrowthRate": [
+                    13
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StartingRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "50/70/90/110/130 (+40/45/50/55/60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40/45/50/55/60% AP",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ]
+                    },
+                    "description": "Vex ordonne à Ombre de voler jusqu'à l'endroit ciblé. Ombre grandit au fur et à mesure de son déplacement. À l'arrivée, il inflige 50/70/90/110/130 (+40/45/50/55/60% AP) pts de dégâts magiques et ralentit les ennemis de 40/45/50/55/60% pendant 2 sec.\nÉliminer un ennemi avec cette compétence réduit le délai de récupération de Malheur et Désespoir de 10%.\nApplique Désespoir sur les ennemis touchés.",
+                    "markup": "Vex ordonne à Ombre de voler jusqu'à l'endroit ciblé. Ombre grandit au fur et à mesure de son déplacement. À l'arrivée, il inflige <magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% AP)</number> pts de dégâts magiques</magicDamage> et <status>ralentit</status> les ennemis de <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> pendant <number of=\"SlowDuration\">2</number> sec.<br><br>Éliminer un ennemi avec cette compétence réduit le délai de récupération de <keywordMajor>Malheur et Désespoir</keywordMajor> de <number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number>.<br><br>Applique <keywordMajor>Désespoir</keywordMajor> sur les ennemis touchés."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexE",
+                    "speed": 1300,
+                    "width": 80,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VexR",
+            "name": "Déferlement d'Ombre",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_r01.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Vex tire un projectile qui marque un champion ennemi. Elle peut réactiver cette compétence pour se ruer sur cet ennemi et lui infliger des dégâts.",
+            "description": "Ombre se jette vers l'avant avec entrain, infligeant 75/125/175 (+20% AP) pts de dégâts magiques et marquant pendant 4 sec le premier champion ennemi touché.\nRéactivation : Vex se rue sur le champion marqué, infligeant 150/250/350 (+50% AP) pts de dégâts magiques à l'arrivée.\nSi le champion marqué meurt dans les 8 sec après avoir été blessé par cette compétence, le délai de récupération est temporairement annulé.",
+            "markup": "Ombre se jette vers l'avant avec entrain, infligeant <magicDamage><number of=\"RDamageCalc\">75/125/175 (+20% AP)</number> pts de dégâts magiques</magicDamage> et marquant pendant 4 sec le premier champion ennemi touché.<br><br><recast>Réactivation </recast>: Vex se rue sur le champion marqué, infligeant <magicDamage><number of=\"RecastDamageCalc\">150/250/350 (+50% AP)</number> pts de dégâts magiques</magicDamage> à l'arrivée.<br><br>Si le champion marqué meurt dans les <number of=\"TakedownWindow\">8</number> sec après avoir été blessé par cette compétence, le délai de récupération est temporairement annulé.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Dégâts à la réactivation",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Portée",
+                    "text": "2000/2500/3000"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "R2Duration": [
+                    4
+                ],
+                "RecastDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "ResetWindow": [
+                    12
+                ],
+                "TakedownWindow": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RDamageCalc": {
+                    "text": "75/125/175 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamageCalc": {
+                    "text": "150/250/350 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexR",
+                    "speed": 1600,
+                    "width": 130,
+                    "castRange": [
+                        2000,
+                        2500,
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Burst",
+        "Contrôle de foule"
+    ],
+    "since": "11.19",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01349
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VexBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VexCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VexBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

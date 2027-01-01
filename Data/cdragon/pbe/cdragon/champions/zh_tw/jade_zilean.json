@@ -1,0 +1,479 @@
+{
+    "id": 60026,
+    "alias": "Jade_Zilean",
+    "name": "極靈",
+    "title": "時光守護者",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60026.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 14.55,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.6,
+        "attackDamagePerLevel": 3,
+        "attackRange": 600,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 451,
+        "healthPerLevel": 71,
+        "healthRegen": 1.02,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "mana": 320,
+        "manaPerLevel": 60,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 185,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ZileanPassive",
+            "name": "強化學習",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_slow.png",
+            "ranks": 1,
+            "summary": "極靈和友軍會獲得額外經驗值。",
+            "description": "極靈和友軍獲得8%額外經驗值。\n我方隊伍獲得的額外經驗總值：@f1@。",
+            "markup": "極靈和友軍獲得<number of=\"BonusExperiencePercent\" unit=\"%\">8%</number>額外經驗值。<br><br>我方隊伍獲得的額外經驗總值：<scaleArmor>@f1@</scaleArmor>。",
+            "values": {
+                "BonusExperiencePercent": [
+                    8
+                ]
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ZileanQ",
+            "name": "定時炸彈",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_chronoblast.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 魔力",
+            "range": [
+                650
+            ],
+            "summary": "極靈在目標身上放置一顆定時炸彈，炸彈爆炸時會對鄰近敵軍造成傷害。",
+            "description": "極靈在目標身上放置一顆延時炸彈。4秒後，炸彈會爆炸，對周圍所有敵軍造成90/145/200/260/320 (+90% 魔法攻擊)魔法傷害。\n對目標放置第二顆定時炸彈時，第一顆會立刻引爆。",
+            "markup": "極靈在目標身上放置一顆延時炸彈。<number of=\"CountdownTimer\">4</number>秒後，炸彈會爆炸，對周圍所有敵軍造成<magicDamage><number of=\"TotalDamage\">90/145/200/260/320 (+90% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br>對目標放置第二顆<spellName>定時炸彈</spellName>時，第一顆會立刻引爆。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "90/145/200/260/320"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    260,
+                    320
+                ],
+                "CountdownTimer": [
+                    4
+                ],
+                "ExplosionRadius": [
+                    350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/145/200/260/320 (+90% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔法攻擊",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ZileanW",
+            "name": "時光回溯",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_recall.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                15,
+                12,
+                9,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                600
+            ],
+            "summary": "極靈縮短所有其他技能的冷卻時間。",
+            "description": "極靈縮短其他技能冷卻時間10秒。",
+            "markup": "極靈縮短其他技能冷卻時間<number of=\"CooldownRefund\">10</number>秒。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "18/15/12/9/6"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    10
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ZileanE",
+            "name": "時間扭曲",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_haste.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 魔力",
+            "range": [
+                650
+            ],
+            "summary": "極靈提升一名友方英雄的跑速，或減緩一名敵方英雄的跑速。",
+            "description": "極靈提升一名友方英雄的跑速，或使一名敵方英雄緩速55%，持續2.5/3.25/4/4.75/5.5秒。",
+            "markup": "極靈提升一名友方英雄的<speed>跑速</speed>，或使一名敵方英雄<status>緩速</status><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">55%</number>，持續<number of=\"Duration\">2.5/3.25/4/4.75/5.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "持續時間",
+                    "text": "2.5/3.25/4/4.75/5.5"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5,
+                    3.25,
+                    4,
+                    4.75,
+                    5.5
+                ],
+                "MoveSpeedMod": [
+                    0.55
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ZileanR",
+            "name": "時光倒流",
+            "icon": "game/assets/ux/jade/s3icons/samesized/zilean_timetwister.png",
+            "ranks": 3,
+            "cooldown": [
+                180
+            ],
+            "cost": [
+                125,
+                150,
+                175
+            ],
+            "costText": "125/150/175 魔力",
+            "range": [
+                900
+            ],
+            "summary": "極靈為自己或一名友方英雄放置保護性時光符文。若目標受到致死傷害，時間會回溯到目標受傷之前並回復生命。",
+            "description": "極靈為自己或一名友方英雄放置保護性時光符文，持續7秒。若目標受到致死傷害，時間會回溯到目標受傷之前，並回復600/850/1100 (+200% 魔法攻擊)生命。",
+            "markup": "極靈為自己或一名友方英雄放置保護性時光符文，持續<number of=\"RDuration\">7</number>秒。若目標受到致死傷害，時間會回溯到目標受傷之前，並回復<healing><number of=\"RTotalHeal\">600/850/1100 (+200% 魔法攻擊)</number>生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "治療",
+                    "text": "600/850/1100"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "125/150/175"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "RBaseHeal": [
+                    600,
+                    850,
+                    1100
+                ],
+                "RDuration": [
+                    7
+                ],
+                "ReviveStateDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RTotalHeal": {
+                    "text": "600/850/1100 (+200% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                600,
+                                850,
+                                1100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% 魔法攻擊",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "控場",
+        "團隊守護"
+    ],
+    "attack": {
+        "castTime": 0.288,
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ZileanBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ZileanCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ZileanBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

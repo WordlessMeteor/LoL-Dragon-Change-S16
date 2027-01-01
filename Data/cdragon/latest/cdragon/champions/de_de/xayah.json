@@ -1,0 +1,944 @@
+{
+    "id": 498,
+    "alias": "Xayah",
+    "name": "Xayah",
+    "title": "die Rebellin",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/498.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.9,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 107,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 40,
+        "manaRegen": 1.65,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "XayahPassive",
+            "name": "Messerscharfe Federn",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahpassive.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "Nachdem Xayah eine Fähigkeit eingesetzt hat, treffen ihre nächsten normalen Angriffe alle Ziele auf ihrem Weg und lassen eine Feder zurück.",
+            "description": "Nachdem Xayah eine Fähigkeit eingesetzt hat, fügen ihre nächsten @f14@ Angriffe allen anderen Zielen auf ihrem Weg @f16*100@ % Schaden zu und hinterlassen @f12@ Sekunden lang eine Feder.\nInnige Verbindung: Xayah und Rakan können gemeinsam einen Rückruf ausführen.",
+            "details": "Das Primärziel von verstärkten Angriffen erleidet unverändert den vollen Schaden und Treffereffekte.",
+            "markup": "Nachdem Xayah eine Fähigkeit eingesetzt hat, fügen ihre nächsten @f14@ Angriffe allen anderen Zielen auf ihrem Weg @f16*100@ % Schaden zu und hinterlassen @f12@ Sekunden lang eine <keywordMajor>Feder</keywordMajor>.<br><br><spellName>Innige Verbindung:</spellName> Xayah und Rakan können gemeinsam einen Rückruf ausführen.",
+            "values": {
+                "PDamageFalloffMax": [
+                    0.55
+                ],
+                "PDamageFalloffMid": [
+                    0.45
+                ],
+                "PDamageFalloffMin": [
+                    0.35
+                ],
+                "PEmpoweredDuration": [
+                    8
+                ],
+                "PFeatherDuration": [
+                    6
+                ],
+                "PFeatherSpacingMax": [
+                    40
+                ],
+                "PFeatherSpacingMin": [
+                    25
+                ],
+                "PStackMax": [
+                    5
+                ],
+                "PStacksPerCast": [
+                    3
+                ]
+            },
+            "live": [
+                "f14",
+                "f16",
+                "f12"
+            ],
+            "castRange": [
+                1000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "XayahQ",
+            "name": "Zwillingsfedern",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Xayah wirft 2 Dolche, die Schaden verursachen und zudem Federn hinterlassen, die sie zu sich zurückrufen kann.",
+            "description": "Xayah wirft 2 Dolche, die 45/60/75/90/105 (+50% zusätzlicher Angriffsschaden) normalen Schaden verursachen und 2 Federn zurücklassen. Nach dem ersten getroffenen Ziel erleidet jedes weitere 22.5/30/37.5/45/52.5 (+25% zusätzlicher Angriffsschaden) Schaden von jedem Dolch.",
+            "markup": "Xayah wirft 2 Dolche, die <physicalDamage><number of=\"TotalDamage\">45/60/75/90/105 (+50% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursachen und 2 <keywordMajor>Federn</keywordMajor> zurücklassen. Nach dem ersten getroffenen Ziel erleidet jedes weitere <physicalDamage><number of=\"MultiHitDamage\">22.5/30/37.5/45/52.5 (+25% zusätzlicher Angriffsschaden)</number> Schaden</physicalDamage> von jedem Dolch.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "ASpeedCastTimeScalarPerHundrethSecond": [
+                    0.07
+                ],
+                "BaseDamage": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "MinCastTime": [
+                    0.1
+                ],
+                "Missile1DelaySpeed": [
+                    3500
+                ],
+                "Missile1DelayTime": [
+                    0.334
+                ],
+                "Missile2DelaySpeed": [
+                    3500
+                ],
+                "Missile2DelayTime": [
+                    0.584
+                ],
+                "MultiHitRatio": [
+                    0.5
+                ],
+                "StartingCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "MultiHitDamage": {
+                    "text": "22.5/30/37.5/45/52.5 (+25% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                22.5,
+                                30,
+                                37.5,
+                                45,
+                                52.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "45/60/75/90/105 (+50% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "XayahQMissile1",
+                    "speed": 400,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "XayahQMissile2",
+                    "speed": 400,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "XayahW",
+            "name": "Federwirbel",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahw.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Xayah erzeugt einen Klingenwirbel, der ihr Angriffstempo und den verursachten Schaden erhöht und ihr außerdem bei Angriffen gegen Champions Lauftempo gewährt.",
+            "description": "Xayah erschafft 4 Sekunden lang einen Klingensturm, der ihr 35/40/45/50/55% Angriffstempo verleiht. Ihre Angriffe feuern außerdem eine zweite Klinge ab, die 25% Schaden verursacht.\nWenn die zweite Klinge einen Champion trifft, erhält Xayah 1.5 Sekunden lang 30% Lauftempo.\nWenn Rakan sich in der Nähe befindet, werden ihm ebenfalls die Effekte dieser Fähigkeit gewährt, allerdings erhält er Lauftempo, wenn Xayah ein Ziel trifft.",
+            "markup": "Xayah erschafft <number of=\"WAttackSpeedDuration\">4</number> Sekunden lang einen Klingensturm, der ihr <attackSpeed><number of=\"WAttackSpeedAmount\" unit=\"%\">35/40/45/50/55%</number> Angriffstempo</attackSpeed> verleiht. Ihre Angriffe feuern außerdem eine zweite Klinge ab, die <number of=\"BonusDamagePercent\" unit=\"%\">25%</number> Schaden verursacht.<br><br>Wenn die zweite Klinge einen Champion trifft, erhält Xayah <number of=\"WMoveSpeedDuration\">1.5</number> Sekunden lang <speed><number of=\"WMoveSpeedAmount\" unit=\"%\">30%</number> Lauftempo</speed>.<br><br>Wenn Rakan sich in der Nähe befindet, werden ihm ebenfalls die Effekte dieser Fähigkeit gewährt, allerdings erhält er <speed>Lauftempo</speed>, wenn <i>Xayah</i> ein Ziel trifft.",
+            "levelUp": [
+                {
+                    "name": "Angriffstempo",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/55/50/45/40"
+                }
+            ],
+            "values": {
+                "BonusDamagePercent": [
+                    25
+                ],
+                "WAttackSpeedAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "WAttackSpeedDuration": [
+                    4
+                ],
+                "WMoveSpeedAmount": [
+                    30
+                ],
+                "WMoveSpeedDuration": [
+                    1.5
+                ],
+                "WRakanSeekDistance": [
+                    1000
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "XayahWMissile1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "XayahWMissile2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "XayahWRakanMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "XayahE",
+            "name": "Klingenrufer",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahe.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                2000
+            ],
+            "summary": "Xayah ruft alle fallengelassenen Federn zu sich zurück, fügt ihren Gegnern dabei Schaden zu und hält sie fest.",
+            "description": "Xayah ruft alle Federn zu sich zurück. Sie verursachen dabei jeweils 50/65/80/95/110 (+40% zusätzlicher Angriffsschaden) (+25/32.5/40/47.5/55 × Chance auf kritische Treffer) (+20% zusätzlicher Angriffsschaden × Chance auf kritische Treffer) normalen Schaden. Wenn 3 oder mehr Federn einen Gegner treffen, wird er 1.25 Sekunden lang festgehalten.",
+            "details": "Der Schaden skaliert mit der Chance auf kritische Treffer und dem kritischen Trefferschaden mit einer Effektivität von 50%.\nVasallen erleiden durch diese Fähigkeit 50% Schaden.\nGegner erleiden pro Feder, von der sie getroffen werden, 5 % weniger Schaden, bis minimal 10 % Schaden.",
+            "markup": "Xayah ruft alle <keywordMajor>Federn</keywordMajor> zu sich zurück. Sie verursachen dabei jeweils <physicalDamage><number of=\"FeatherDamage\">50/65/80/95/110 (+40% zusätzlicher Angriffsschaden) (+25/32.5/40/47.5/55 × Chance auf kritische Treffer) (+20% zusätzlicher Angriffsschaden × Chance auf kritische Treffer)</number> normalen Schaden</physicalDamage>. Wenn <number of=\"FeatherThreshold\">3</number> oder mehr <keywordMajor>Federn</keywordMajor> einen Gegner treffen, wird er <number of=\"RootDuration\">1.25</number> Sekunden lang <status>festgehalten</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "50/65/80/95/110"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "CritRatio": [
+                    0.5
+                ],
+                "FeatherFalloff": [
+                    0.05
+                ],
+                "FeatherReturnDelay": [
+                    0.25
+                ],
+                "FeatherThreshold": [
+                    3
+                ],
+                "MinionMultiplier": [
+                    0.5
+                ],
+                "RootDuration": [
+                    1.25
+                ],
+                "bADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "FeatherDamage": {
+                    "text": "50/65/80/95/110 (+40% zusätzlicher Angriffsschaden) (+25/32.5/40/47.5/55 × Chance auf kritische Treffer) (+20% zusätzlicher Angriffsschaden × Chance auf kritische Treffer)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-20% zusätzlicher Angriffsschaden × Chance auf kritische Treffer",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "40% zusätzlicher Angriffsschaden × Chance auf kritische Treffer",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-25/-32.5/-40/-47.5/-55 × Chance auf kritische Treffer",
+                            "values": [
+                                -25,
+                                -32.5,
+                                -40,
+                                -47.5,
+                                -55
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "50/65/80/95/110 × Chance auf kritische Treffer",
+                            "values": [
+                                25,
+                                32.5,
+                                40,
+                                47.5,
+                                55
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "25/32.5/40/47.5/55 (+20% zusätzlicher Angriffsschaden) (+12.5/16.25/20/23.75/27.5 × Chance auf kritische Treffer) (+10% zusätzlicher Angriffsschaden × Chance auf kritische Treffer)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                32.5,
+                                40,
+                                47.5,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-10% zusätzlicher Angriffsschaden × Chance auf kritische Treffer",
+                            "values": [
+                                -0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "20% zusätzlicher Angriffsschaden × Chance auf kritische Treffer",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-12.5/-16.25/-20/-23.75/-27.5 × Chance auf kritische Treffer",
+                            "values": [
+                                -12.5,
+                                -16.25,
+                                -20,
+                                -23.75,
+                                -27.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "25/32.5/40/47.5/55 × Chance auf kritische Treffer",
+                            "values": [
+                                12.5,
+                                16.25,
+                                20,
+                                23.75,
+                                27.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ],
+                        "bADRatio": [
+                            0.55
+                        ]
+                    },
+                    "formulas": {
+                        "FeatherDamage": {
+                            "text": "40/50/60/70/80 (+55% zusätzlicher Angriffsschaden) (+20/25/30/35/40 × Chance auf kritische Treffer) (+27.5% zusätzlicher Angriffsschaden × Chance auf kritische Treffer)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.55
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-27.5% zusätzlicher Angriffsschaden × Chance auf kritische Treffer",
+                                    "values": [
+                                        -0.275
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "55% zusätzlicher Angriffsschaden × Chance auf kritische Treffer",
+                                    "values": [
+                                        0.275
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-20/-25/-30/-35/-40 × Chance auf kritische Treffer",
+                                    "values": [
+                                        -20,
+                                        -25,
+                                        -30,
+                                        -35,
+                                        -40
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "40/50/60/70/80 × Chance auf kritische Treffer",
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "20/25/30/35/40 (+27.5% zusätzlicher Angriffsschaden) (+10/12.5/15/17.5/20 × Chance auf kritische Treffer) (+13.75% zusätzlicher Angriffsschaden × Chance auf kritische Treffer)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "27.5% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.275
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-13.75% zusätzlicher Angriffsschaden × Chance auf kritische Treffer",
+                                    "values": [
+                                        -0.1375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "27.5% zusätzlicher Angriffsschaden × Chance auf kritische Treffer",
+                                    "values": [
+                                        0.1375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-10/-12.5/-15/-17.5/-20 × Chance auf kritische Treffer",
+                                    "values": [
+                                        -10,
+                                        -12.5,
+                                        -15,
+                                        -17.5,
+                                        -20
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "20/25/30/35/40 × Chance auf kritische Treffer",
+                                    "values": [
+                                        10,
+                                        12.5,
+                                        15,
+                                        17.5,
+                                        20
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Xayah ruft alle Federn zu sich zurück. Sie verursachen dabei jeweils 40/50/60/70/80 (+55% zusätzlicher Angriffsschaden) (+20/25/30/35/40 × Chance auf kritische Treffer) (+27.5% zusätzlicher Angriffsschaden × Chance auf kritische Treffer) normalen Schaden. Wenn 3 oder mehr Federn einen Gegner treffen, wird er 1.25 Sekunden lang festgehalten.",
+                    "markup": "Xayah ruft alle <keywordMajor>Federn</keywordMajor> zu sich zurück. Sie verursachen dabei jeweils <physicalDamage><number of=\"FeatherDamage\">40/50/60/70/80 (+55% zusätzlicher Angriffsschaden) (+20/25/30/35/40 × Chance auf kritische Treffer) (+27.5% zusätzlicher Angriffsschaden × Chance auf kritische Treffer)</number> normalen Schaden</physicalDamage>. Wenn <number of=\"FeatherThreshold\">3</number> oder mehr <keywordMajor>Federn</keywordMajor> einen Gegner treffen, wird er <number of=\"RootDuration\">1.25</number> Sekunden lang <status>festgehalten</status>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "XayahEMissile",
+                    "speed": 4000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "XayahEMissileSFX",
+                    "speed": 1,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "R",
+            "spell": "XayahR",
+            "name": "Tosende Federn",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahr.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Xayah springt in die Luft und kann nicht anvisiert werden. Dann lässt sie es Dolche regnen, die Federn hinterlassen, welche sie wieder zu sich zurückrufen kann.",
+            "description": "Xayah springt in die Luft, kann 1,5 Sekunden lang nicht anvisiert werden und erhält „Geist“. Daraufhin lässt sie Dolche niederregnen, die 200/300/400 (+100% zusätzlicher Angriffsschaden) normalen Schaden verursachen und eine Reihe von Federn hinterlassen.",
+            "details": "Einheiten, die nicht anvisiert werden können, ignorieren gegnerische Angriffe oder Fähigkeiten, solange sie nicht zuvor von ihnen betroffen waren.\nEinheiten mit „Geist“ können sich durch andere Einheiten hindurchbewegen.\nXayah kann sich bewegen, während sie sich in der Luft befindet.",
+            "markup": "Xayah springt in die Luft, kann 1,5 Sekunden lang nicht anvisiert werden und erhält „Geist“. Daraufhin lässt sie Dolche niederregnen, die <physicalDamage><number of=\"Damage\">200/300/400 (+100% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursachen und eine Reihe von <keywordMajor>Federn</keywordMajor> hinterlassen.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "RAttackDelay": [
+                    1
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RMovementSlow": [
+                    0
+                ],
+                "RUntargetable": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/300/400 (+100% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "XayahRMissile",
+                    "speed": 4000,
+                    "width": 20,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Flächenschaden",
+        "Normaler Angriff"
+    ],
+    "since": "7.8",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.04427
+        }
+    ],
+    "attack": {
+        "castTime": 0.268807,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "XayahBasicAttack",
+            "probability": 1,
+            "castTime": 0.283,
+            "totalTime": 1.6,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "XayahCritAttack",
+            "castTime": 0.283,
+            "totalTime": 1.6,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra"
+        },
+        {
+            "kind": "extra"
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

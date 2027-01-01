@@ -1,0 +1,1243 @@
+{
+    "id": 800,
+    "alias": "Mel",
+    "name": "Mel",
+    "title": "Reflet de l'âme",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 107,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 455,
+        "manaPerLevel": 38,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.18,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MelPassive",
+            "name": "Luminescence incandescente",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_passive.png",
+            "ranks": 1,
+            "summary": "Chaque fois que Mel utilise une compétence, elle gagne trois projectiles bonus (neuf max) pour sa prochaine attaque.\nLorsque Mel inflige des dégâts grâce à une compétence ou une attaque, elle applique Accablement (cumulable à l'infini). S'il y a suffisamment d'effets cumulés sur un ennemi quand Mel le touche, les effets sont consommés pour exécuter la cible.",
+            "description": "Les attaques et les compétences de Mel appliquent et actualisent des effets Accablement pendant 5 sec à chaque fois qu'elles infligent des dégâts, ce qui emmagasine 60/70/80 (+10% AP) (+3/4/5 (+0.75% AP) par effet cumulé) pts de dégâts magiques. À l'application, si la quantité de dégâts emmagasinés dépasse la somme des PV et du bouclier de l'ennemi, il est exécuté.\nQuand Mel lance une compétence, sa prochaine attaque envoie 3 projectiles bonus, chacun infligeant 4–30 (Niveau 1–18) (+4% AP) pts de dégâts magiques. Cet effet peut cumuler jusqu'à 9 projectiles bonus.",
+            "details": "Le premier effet cumulé d'Accablement inflige 55% de dégâts en moins contre les sbires.",
+            "markup": "Les attaques et les compétences de Mel appliquent et actualisent des effets <keywordMajor>Accablement</keywordMajor> pendant <number of=\"OverwhelmDuration\">5</number> sec à chaque fois qu'elles infligent des dégâts, ce qui emmagasine <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% AP)</number> (+<number of=\"MelR:PassiveStackDamage\">3/4/5 (+0.75% AP)</number> par effet cumulé) pts de dégâts magiques</magicDamage>. À l'application, si la quantité de dégâts emmagasinés dépasse la somme des PV et du bouclier de l'ennemi, il est exécuté.<br><br>Quand Mel lance une compétence, sa prochaine attaque envoie <number of=\"PassiveBonusMissiles\">3</number> projectiles bonus, chacun infligeant <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Niveau 1–18) (+4% AP)</number> pts de dégâts magiques</magicDamage>. Cet effet peut cumuler jusqu'à <number of=\"MaxPassiveBonusMissiles\">9</number> projectiles bonus.",
+            "values": {
+                "BonusAttackDuration": [
+                    5
+                ],
+                "MaxPassiveBonusMissiles": [
+                    9
+                ],
+                "OverwhelmDuration": [
+                    5
+                ],
+                "PassiveBonusMissiles": [
+                    3
+                ]
+            },
+            "formulas": {
+                "MelR:PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MelR:PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% AP",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusMissileDamage": {
+                    "text": "4–30 (Niveau 1–18) (+4% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% AP",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "MelR:PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% AP",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Les attaques et les compétences de Mel appliquent et actualisent des effets Accablement pendant 5 sec à chaque fois qu'elles infligent des dégâts, ce qui emmagasine 60/70/80 (+10% AP) (+5/6/7 (+0.75% AP) par effet cumulé) pts de dégâts magiques. À l'application, si la quantité de dégâts emmagasinés dépasse la somme des PV et du bouclier de l'ennemi, il est exécuté.\nQuand Mel lance une compétence, sa prochaine attaque envoie 3 projectiles bonus, chacun infligeant 4–30 (Niveau 1–18) (+4% AP) pts de dégâts magiques. Cet effet peut cumuler jusqu'à 9 projectiles bonus.",
+                    "markup": "Les attaques et les compétences de Mel appliquent et actualisent des effets <keywordMajor>Accablement</keywordMajor> pendant <number of=\"OverwhelmDuration\">5</number> sec à chaque fois qu'elles infligent des dégâts, ce qui emmagasine <magicDamage><number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% AP)</number> (+<number of=\"MelR:PassiveStackDamage\">5/6/7 (+0.75% AP)</number> par effet cumulé) pts de dégâts magiques</magicDamage>. À l'application, si la quantité de dégâts emmagasinés dépasse la somme des PV et du bouclier de l'ennemi, il est exécuté.<br><br>Quand Mel lance une compétence, sa prochaine attaque envoie <number of=\"PassiveBonusMissiles\">3</number> projectiles bonus, chacun infligeant <magicDamage><number of=\"PassiveBonusMissileDamage\">4–30 (Niveau 1–18) (+4% AP)</number> pts de dégâts magiques</magicDamage>. Cet effet peut cumuler jusqu'à <number of=\"MaxPassiveBonusMissiles\">9</number> projectiles bonus."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MelPassiveBonusMissileLeft",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelPassiveBonusMissileRight",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MelQ",
+            "name": "Barrage lumineux",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Mel déclenche une salve de projectiles qui infligent des dégâts magiques. Toucher un champion ennemi réduit le délai de récupération de cette compétence.",
+            "description": "Mel déclenche une salve de 6/7/8/9/10 projectiles qui explosent à l'emplacement ciblé. La première fois qu'un ennemi est touché, il subit 60 (+25% AP) pts de dégâts magiques, les coups subséquents infligeant chacun 6/11/16/21/26 (+9% AP) pts de dégâts magiques, jusqu'à un maximum de 90/126/172/228/294 (+70/79/88/97/106% AP) pts de dégâts magiques.\nSi la salve touche un champion ennemi au moins une fois, le délai de récupération de cette compétence est réduit de 0.5–1 (Niveau 1–18) sec.",
+            "markup": "Mel déclenche une salve de <number of=\"Count\">6/7/8/9/10</number> projectiles qui explosent à l'emplacement ciblé. La première fois qu'un ennemi est touché, il subit <magicDamage><number of=\"InitialDamage\">60 (+25% AP)</number> pts de dégâts magiques</magicDamage>, les coups subséquents infligeant chacun <magicDamage><number of=\"{1baafc99}\">6/11/16/21/26 (+9% AP)</number> pts de dégâts magiques</magicDamage>, jusqu'à un maximum de <magicDamage><number of=\"TotalDamageTT\">90/126/172/228/294 (+70/79/88/97/106% AP)</number> pts de dégâts magiques</magicDamage>.<br><br>Si la salve touche un champion ennemi au moins une fois, le délai de récupération de cette compétence est réduit de <number of=\"{b7b202ec}\">0.5–1 (Niveau 1–18)</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts subséquents",
+                    "text": "6/11/16/21/26"
+                },
+                {
+                    "name": "Nombre de projectiles",
+                    "text": "6/7/8/9/10"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatioInitial": [
+                    0.25
+                ],
+                "APRatioSubsuquent": [
+                    0.09
+                ],
+                "BaseDamageInitial": [
+                    60
+                ],
+                "BaseDamageSubsequent": [
+                    6,
+                    11,
+                    16,
+                    21,
+                    26
+                ],
+                "Count": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "PostCastTime": [
+                    0.5
+                ],
+                "Radius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "90/126/172/228/294 (+70/79/88/97/106% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                126,
+                                172,
+                                228,
+                                294
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/79/88/97/106% AP",
+                            "values": [
+                                0.7,
+                                0.79,
+                                0.88,
+                                0.97,
+                                1.06
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "6/11/16/21/26 (+9% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                11,
+                                16,
+                                21,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% AP",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "{b7b202ec}": {
+                    "text": "0.5–1 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.529412,
+                                0.558824,
+                                0.588235,
+                                0.617647,
+                                0.647059,
+                                0.676471,
+                                0.705882,
+                                0.735294,
+                                0.764706,
+                                0.794118,
+                                0.823529,
+                                0.852941,
+                                0.882353,
+                                0.911765,
+                                0.941176,
+                                0.970588,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "MelQMissile1",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile10",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile2",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile3",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile4",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile5",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile6",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile7",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile8",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile9",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissileBase",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.75,
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MelW",
+            "name": "Réfutation",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                28.5,
+                27,
+                25.5,
+                24
+            ],
+            "cost": [
+                100,
+                75,
+                50,
+                25,
+                0
+            ],
+            "costText": "100/75/50/25/0 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Mel déclenche une nova de réfraction qui détruit les projectiles ennemis avec lesquels elle entre en collision, puis riposte avec des projectiles magiques.\nLa nova confère également un bouclier et augmente la vitesse de déplacement de Mel et de ses alliés.",
+            "description": "Mel déclenche une nova de réfraction qui détruit les projectiles ennemis avec lesquels elle entre en collision, puis riposte en infligeant 35/45/55/65/75 (+10% AP) pts de dégâts magiques. Les représailles subséquentes contre le même ennemi infligent 5/10/15/20/25 (+5% AP) pts de dégâts magiques à la place.\nLa nova confère également un bouclier de 50/90/130/170/210 (+50% AP) PV et 10–30% (Niveau 1–18) (+4% / 100 AP) vitesse de déplacement pendant 2 sec à Mel et à ses alliés.",
+            "details": "Impossible de riposter plus de 7 fois contre chaque ennemi individuel.",
+            "markup": "Mel déclenche une nova de réfraction qui détruit les projectiles ennemis avec lesquels elle entre en collision, puis riposte en infligeant <magicDamage><number of=\"InitialDamage\">35/45/55/65/75 (+10% AP)</number> pts de dégâts magiques</magicDamage>. Les représailles subséquentes contre le même ennemi infligent <magicDamage><number of=\"{1baafc99}\">5/10/15/20/25 (+5% AP)</number> pts de dégâts magiques</magicDamage> à la place.<br><br>La nova confère également un <shield>bouclier de <number of=\"TotalShield\">50/90/130/170/210 (+50% AP)</number> PV</shield> et <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">10–30% (Niveau 1–18) (+4% / 100 AP)</number> vitesse de déplacement</speed> pendant <number of=\"BuffDuration\">2</number> sec à Mel et à ses alliés.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "30/28.5/27/25.5/24"
+                },
+                {
+                    "name": "Coût en mana",
+                    "text": "100/75/50/25/0"
+                },
+                {
+                    "name": "PV du bouclier",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Dégâts initiaux",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Dégâts subséquents",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamageInitial": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "BaseDamageSubsequent": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseShield": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "MaxRetaliation": [
+                    7
+                ],
+                "Radius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/45/55/65/75 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "10–30% (Niveau 1–18) (+4% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.111765,
+                                0.123529,
+                                0.135294,
+                                0.147059,
+                                0.158824,
+                                0.170588,
+                                0.182353,
+                                0.194118,
+                                0.205882,
+                                0.217647,
+                                0.229412,
+                                0.241176,
+                                0.252941,
+                                0.264706,
+                                0.276471,
+                                0.288235,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 AP",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "50/90/130/170/210 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "5/10/15/20/25 (+5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MelWAbsorbMis",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis3",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis4",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis5",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "MelE",
+            "name": "Piège solaire",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Mel lance un orbe brillant qui immobilise les ennemis touchés par le centre du projectile et qui ralentit ceux qui se trouvent en périphérie tout en leur infligeant des dégâts sur la durée.",
+            "description": "Mel lance un orbe brillant qui immobilise les ennemis touchés par le centre du projectile pendant 0.8/0.85/0.9/0.95/1 à 1.6/1.75/1.9/2.05/2.2 sec (selon la distance parcourue) et qui inflige 60/105/150/195/240 (+70% AP) pts de dégâts magiques.\nL'orbe génère une aura néfaste autour de lui qui ralentit les ennemis de 20/25/30/35/40% et inflige 16/28/40/52/64 (+8% AP) pts de dégâts magiques par seconde.",
+            "details": "Le ralentissement et les dégâts sur la durée perdurent sur les ennemis pendant un court instant après qu'ils ont quitté la zone de l'orbe.\nCette compétence inflige 50% de dégâts en moins contre les sbires.",
+            "markup": "Mel lance un orbe brillant qui <status>immobilise</status> les ennemis touchés par le centre du projectile pendant <number of=\"RootDurationMin\">0.8/0.85/0.9/0.95/1</number> à <number of=\"RootDurationMax\">1.6/1.75/1.9/2.05/2.2</number> sec (selon la distance parcourue) et qui inflige <magicDamage><number of=\"Damage\">60/105/150/195/240 (+70% AP)</number> pts de dégâts magiques</magicDamage>.<br><br>L'orbe génère une aura néfaste autour de lui qui <status>ralentit</status> les ennemis de <number of=\"AreaSlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> et inflige <magicDamage><number of=\"AreaDamagePerSecond\">16/28/40/52/64 (+8% AP)</number> pts de dégâts magiques par seconde</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Dégâts par seconde",
+                    "text": "16/28/40/52/64"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Coût en mana",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "Ralentissement",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Durée max de l'immobilisation",
+                    "text": "1.6/1.75/1.9/2.05/2.2"
+                }
+            ],
+            "values": {
+                "AreaAPRatio": [
+                    0.08
+                ],
+                "AreaSlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AreaSlowDuration": [
+                    0.25
+                ],
+                "AreaTicksPerSecond": [
+                    8
+                ],
+                "BaseAreaDamage": [
+                    16,
+                    28,
+                    40,
+                    52,
+                    64
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DoTDuration": [
+                    0.5
+                ],
+                "MaxAreaRadius": [
+                    230
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RootDurationMax": [
+                    1.6,
+                    1.75,
+                    1.9,
+                    2.05,
+                    2.2
+                ],
+                "RootDurationMin": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "TimeToMaxRadius": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AreaDamagePerSecond": {
+                    "text": "16/28/40/52/64 (+8% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                28,
+                                40,
+                                52,
+                                64
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% AP",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "60/105/150/195/240 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MinionModTooltip": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MelE",
+                    "speed": 1100,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MelR",
+            "name": "Éclipse dorée",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Mel frappe tous les ennemis marqués par Accablement sans tenir compte de la distance qui les sépare d'elle. Cela leur inflige des dégâts bonus pour chaque effet d'Accablement cumulé.\nPlus la compétence Éclipse dorée a un niveau élevé, plus les dégâts d'Accablement sont importants.",
+            "description": "Passive : les dégâts d'Accablement sont augmentés à 60/70/80 (+10% AP) pts de dégâts magiques + 3/4/5 (+0.75% AP) pts de dégâts magiques par effet cumulé.\nActive : Mel libère sa puissance sur tous les ennemis affectés par Accablement, leur infligeant 125/200/275 (+30% AP) pts de dégâts magiques + 4/7/10 (+4% AP) pts de dégâts magiques par effet Accablement.\nCette compétence ne peut être lancée que si au moins un champion ennemi est affecté par Accablement.",
+            "markup": "<spellPassive>Passive</spellPassive> : les dégâts d'<keywordMajor>Accablement</keywordMajor> sont augmentés à <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% AP)</number> pts de dégâts magiques + <number of=\"PassiveStackDamage\">3/4/5 (+0.75% AP)</number> pts de dégâts magiques par effet cumulé</magicDamage>.<br><br><spellActive>Active</spellActive> : Mel libère sa puissance sur tous les ennemis affectés par <keywordMajor>Accablement</keywordMajor>, leur infligeant <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% AP)</number> pts de dégâts magiques + <number of=\"UltStackDamage\">4/7/10 (+4% AP)</number> pts de dégâts magiques par effet <keywordMajor>Accablement</keywordMajor></magicDamage>.<br><br><rules>Cette compétence ne peut être lancée que si au moins un champion ennemi est affecté par <keywordMajor>Accablement</keywordMajor>.</rules>",
+            "levelUp": [
+                {
+                    "name": "Dégâts fixes d'Éclipse dorée",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Dégâts des effets cumulés avec Éclipse dorée",
+                    "text": "4/7/10"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Dégâts fixes d'Accablement",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "Dégâts des effets cumulés d'Accablement",
+                    "text": "3/4/5"
+                }
+            ],
+            "values": {
+                "BasePassiveFlatDamage": [
+                    60,
+                    70,
+                    80
+                ],
+                "BasePassiveStackDamage": [
+                    3,
+                    4,
+                    5
+                ],
+                "BaseUltFlatDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseUltStackDamage": [
+                    4,
+                    7,
+                    10
+                ],
+                "DisintegrateDelay": [
+                    0.9
+                ],
+                "FlatMinionMod": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% AP",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "UltFlatDamage": {
+                    "text": "125/200/275 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "UltStackDamage": {
+                    "text": "4/7/10 (+4% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% AP",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePassiveStackDamage": [
+                            5,
+                            6,
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% AP",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive : les dégâts d'Accablement sont augmentés à 60/70/80 (+10% AP) pts de dégâts magiques + 5/6/7 (+0.75% AP) pts de dégâts magiques par effet cumulé.\nActive : Mel libère sa puissance sur tous les ennemis affectés par Accablement, leur infligeant 125/200/275 (+30% AP) pts de dégâts magiques + 4/7/10 (+4% AP) pts de dégâts magiques par effet Accablement.\nCette compétence ne peut être lancée que si au moins un champion ennemi est affecté par Accablement.",
+                    "markup": "<spellPassive>Passive</spellPassive> : les dégâts d'<keywordMajor>Accablement</keywordMajor> sont augmentés à <magicDamage><number of=\"PassiveFlatDamage\">60/70/80 (+10% AP)</number> pts de dégâts magiques + <number of=\"PassiveStackDamage\">5/6/7 (+0.75% AP)</number> pts de dégâts magiques par effet cumulé</magicDamage>.<br><br><spellActive>Active</spellActive> : Mel libère sa puissance sur tous les ennemis affectés par <keywordMajor>Accablement</keywordMajor>, leur infligeant <magicDamage><number of=\"UltFlatDamage\">125/200/275 (+30% AP)</number> pts de dégâts magiques + <number of=\"UltStackDamage\">4/7/10 (+4% AP)</number> pts de dégâts magiques par effet <keywordMajor>Accablement</keywordMajor></magicDamage>.<br><br><rules>Cette compétence ne peut être lancée que si au moins un champion ennemi est affecté par <keywordMajor>Accablement</keywordMajor>.</rules>"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Longue portée",
+        "Effet de zone"
+    ],
+    "since": "15.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01048
+        }
+    ],
+    "attack": {
+        "castTime": 0.2496,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MelBasicAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MelCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

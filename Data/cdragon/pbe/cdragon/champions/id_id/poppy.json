@@ -1,0 +1,831 @@
+{
+    "id": 78,
+    "alias": "Poppy",
+    "name": "Poppy",
+    "title": "Keeper of the Hammer",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/78.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 610,
+        "healthPerLevel": 110,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PoppyPassive",
+            "name": "Iron Ambassador",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_passive.png",
+            "ranks": 1,
+            "summary": "Poppy melemparkan buckler-nya yang memantul dari sasaran. Poppy bisa mengambilnya untuk mendapatkan shield sementara.",
+            "description": "Setiap 16/12/8 (Level 1/7/13) detik, Serangan Poppy berikutnya akan melemparkan buckler, mendapatkan 350 range dan menghasilkan 20–180 (Level 1–18) magic damage tambahan. Buckler akan memantul dari target, mendarat di sekitar. Poppy bisa mengambilnya untuk mendapatkan 11–20% (Level 1–18) health maksimum Shield, dan musuh dapat menginjaknya untuk menghancurkannya.\nBuckler tersebut secara otomatis kembali ke Poppy jika membunuh target.",
+            "markup": "Setiap <number of=\"ActualCooldown\">16/12/8 (Level 1/7/13)</number> detik, Serangan Poppy berikutnya akan melemparkan buckler, mendapatkan <number of=\"BonusRange\">350</number> range dan menghasilkan <magicDamage><number of=\"TotalDamage\">20–180 (Level 1–18)</number> magic damage</magicDamage> tambahan. Buckler akan memantul dari target, mendarat di sekitar. Poppy bisa mengambilnya untuk mendapatkan <shield><number of=\"ShieldValue\">11–20% (Level 1–18) health maksimum</number> Shield</shield>, dan musuh dapat menginjaknya untuk menghancurkannya.<br><br>Buckler tersebut secara otomatis kembali ke Poppy jika membunuh target.",
+            "values": {
+                "BonusRange": [
+                    350
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldPickUpTime": [
+                    4
+                ]
+            },
+            "formulas": {
+                "ActualCooldown": {
+                    "text": "16/12/8 (Level 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "11–20% (Level 1–18) health maksimum",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "11–20% (Level 1–18) health maksimum",
+                            "levels": [
+                                0.11,
+                                0.115294,
+                                0.120588,
+                                0.125882,
+                                0.131176,
+                                0.136471,
+                                0.141765,
+                                0.147059,
+                                0.152353,
+                                0.157647,
+                                0.162941,
+                                0.168235,
+                                0.173529,
+                                0.178824,
+                                0.184118,
+                                0.189412,
+                                0.194706,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20–180 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                29.4118,
+                                38.8235,
+                                48.2353,
+                                57.6471,
+                                67.0588,
+                                76.4706,
+                                85.8824,
+                                95.2941,
+                                104.706,
+                                114.118,
+                                123.529,
+                                132.941,
+                                142.353,
+                                151.765,
+                                161.176,
+                                170.588,
+                                180
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "PoppyPassiveAttack",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "PoppyPassiveBounce",
+                    "movement": "time",
+                    "travelTime": 1,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "PoppyPassiveKillBounce",
+                    "speed": 1600,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "PoppyQ",
+            "name": "Hammer Shock",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 Mana",
+            "range": [
+                430
+            ],
+            "summary": "Poppy mengayunkan palunya, menghasilkan damage dan menciptakan zona yang akan menerapkan slow ke musuh dan meledak setelah penundaan.",
+            "description": "Poppy menghantam tanah, menghasilkan 30/55/80/105/130 (+75% AD bonus) plus physical damage sebesar 7/7.5/8/8.5/9% Health maksimum dan membuat tanah jadi tidak stabil.\nArea yang tidak stabil membuat musuh terkena Slow sebesar 20/23/26/29/32% (+0.8% / 100 health bonus) dan meletus setelah 1 detik, menghasilkan 30/55/80/105/130 (+75% AD bonus) plus physical damage sebesar 7/7.5/8/8.5/9% Health maksimum lagi.",
+            "details": "Damage dari persentase Health menghasilkan maksimum 70/105/140/175/210 damage pada minion dan monster jungle per hit.",
+            "markup": "Poppy menghantam tanah, menghasilkan <physicalDamage><number of=\"BaseDamage\">30/55/80/105/130 (+75% AD bonus)</number></physicalDamage> plus <physicalDamage>physical damage sebesar <number of=\"HealthDamagePercent\" unit=\"%\">7/7.5/8/8.5/9%</number> Health maksimum</physicalDamage> dan membuat tanah jadi tidak stabil. <br><br>Area yang tidak stabil membuat musuh terkena <status>Slow</status> sebesar <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20/23/26/29/32% (+0.8% / 100 health bonus)</number> dan meletus setelah <number of=\"DelayBetweenTwoHits\">1</number> detik, menghasilkan <physicalDamage><number of=\"BaseDamage\">30/55/80/105/130 (+75% AD bonus)</number></physicalDamage> plus <physicalDamage>physical damage sebesar <number of=\"HealthDamagePercent\" unit=\"%\">7/7.5/8/8.5/9%</number> Health maksimum</physicalDamage> lagi.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "% Health Maksimum",
+                    "text": "7/7.5/8/8.5/9%"
+                },
+                {
+                    "name": "Slow",
+                    "text": "20/23/26/29/32%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "35/40/45/50/55"
+                },
+                {
+                    "name": "Batas Monster",
+                    "text": "70/105/140/175/210"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "BaseMoveSpeedMod": [
+                    0.2,
+                    0.23,
+                    0.26,
+                    0.29,
+                    0.32
+                ],
+                "DelayBetweenTwoHits": [
+                    1
+                ],
+                "HealthDamagePercent": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "MaxHealthDamageToNonHeroes": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "SlowDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "30/55/80/105/130 (+75% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% AD bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedMod": {
+                    "text": "20/23/26/29/32% (+0.8% / 100 health bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.23,
+                                0.26,
+                                0.29,
+                                0.32
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.8% / 100 health bonus",
+                            "values": [
+                                8e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PoppyW",
+            "name": "Steadfast Presence",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "summary": "Poppy mendapatkan Armor dan Magic Resist secara pasif. Bonus ini meningkat saat Health-nya rendah. Poppy bisa mengaktifkan Steadfast Presence untuk mendapatkan Move Speed dan menghentikan dash musuh di sekitarnya. Jika dash dihentikan, musuh terkena slow, dan terjatuh.",
+            "description": "Pasif: Poppy mendapatkan 16% armor Armor dan 16% magic resist Magic Resist. Bonus ini dikali dua jika Health Poppy di bawah 40%.\nAktif: Poppy mendapatkan 40% Move Speed dan memproyeksikan bidang di sekitarnya selama 2 detik yang menghentikan dash musuh. Musuh yang terhenti oleh bidang tersebut terkena Ground dan Slow sebesar 25% selama 2 detik serta menerima 70/110/150/190/230 (+70% AP) magic damage.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Poppy mendapatkan <scaleArmor><number of=\"BonusArmor\">16% armor</number> Armor</scaleArmor> dan <scaleMR><number of=\"BonusMR\">16% magic resist</number> Magic Resist</scaleMR>. Bonus ini dikali dua jika Health Poppy di bawah <number of=\"PassiveEmpoweredHealthPercent\" times=\"100\" unit=\"%\">40%</number>.<br><br><spellActive>Aktif:</spellActive> Poppy mendapatkan <speed><number of=\"Haste\" unit=\"%\">40%</number> Move Speed</speed> dan memproyeksikan bidang di sekitarnya selama <number of=\"Duration\">2</number> detik yang menghentikan dash musuh. Musuh yang terhenti oleh bidang tersebut terkena <status>Ground</status> dan <status>Slow</status> sebesar <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">25%</number> selama <number of=\"GroundingDuration\">2</number> detik serta menerima <magicDamage><number of=\"InterruptDamage\">70/110/150/190/230 (+70% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Damage",
+                    "text": "70/110/150/190/230"
+                }
+            ],
+            "values": {
+                "DamageValue": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Duration": [
+                    2
+                ],
+                "GroundingDuration": [
+                    2
+                ],
+                "Haste": [
+                    40
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "PassiveEmpoweredHealthPercent": [
+                    0.4
+                ],
+                "PassiveResistPercent": [
+                    0.16
+                ],
+                "SlowAmount": [
+                    -0.25
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "16% armor",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "16% armor",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "BonusMR": {
+                    "text": "16% magic resist",
+                    "parts": [
+                        {
+                            "by": "magic resist",
+                            "text": "16% magic resist",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "InterruptDamage": {
+                    "text": "70/110/150/190/230 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PoppyE",
+            "name": "Heroic Charge",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Poppy melakukan dash dan mendorong mundur target. Jika terdorong ke dinding, target akan terkena stun.",
+            "description": "Poppy menabrak musuh, menghasilkan 40/60/80/100/120 (+60% AD bonus) physical damage dan membawa mereka ke depan. Jika Poppy menabrak mereka ke arah medan, musuh akan terkena Stun selama 1.6/1.7/1.8/1.9/2 detik dan menerima 40/60/80/100/120 (+60% AD bonus) physical damage tambahan.",
+            "markup": "Poppy menabrak musuh, menghasilkan <physicalDamage><number of=\"TackleDamage\">40/60/80/100/120 (+60% AD bonus)</number> physical damage</physicalDamage> dan membawa mereka ke depan. Jika Poppy menabrak mereka ke arah medan, musuh akan terkena <status>Stun</status> selama <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number> detik dan menerima <physicalDamage><number of=\"TackleDamage\">40/60/80/100/120 (+60% AD bonus)</number> physical damage</physicalDamage> tambahan.",
+            "levelUp": [
+                {
+                    "name": "Damage Awal",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Damage Wall",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Durasi Stun",
+                    "text": "1.6/1.7/1.8/1.9/2"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "MaxEnemyPushbackDistance": [
+                    400
+                ],
+                "StunDuration": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "WallDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ]
+            },
+            "formulas": {
+                "TackleDamage": {
+                    "text": "40/60/80/100/120 (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PoppyR",
+            "name": "Keeper's Verdict",
+            "icon": "game/assets/characters/poppy/hud/icons2d/poppy_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Poppy melakukan channeling serangan palu yang mendorong musuh sangat jauh.",
+            "description": "Mulai Cast: Poppy mulai melakukan charge palunya hingga 4 detik, menerapkan efek Slow ke dirinya sebesar 15%.\nRelease: Poppy menghantam tanah, mengeluarkan gelombang kejut yang menghasilkan 200/300/400 (+90% AD bonus) physical damage pada champion pertama yang terkena dan musuh di sekitar, Knock Back mereka ke arah Nexus, dan membuat mereka Tidak Bisa Ditarget selama mereka terbang. Range dan jarak Knock Back meningkat seiring dengan durasi charge.\nAyunan yang tidak di-charge menghasilkan 100/150/200 (+45% AD bonus) physical damage dan menerapkan Knock Up selama 1 detik.",
+            "details": "Unit yang Tak Bisa Ditarget tidak akan terpengaruh oleh Serangan atau Ability musuh kecuali sudah terkena sebelumnya.",
+            "markup": "<charge>Mulai Cast:</charge> Poppy mulai melakukan charge palunya hingga <number of=\"ChannelMaxDuration\">4</number> detik, menerapkan efek <status>Slow</status> ke dirinya sebesar <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Release:</release> Poppy menghantam tanah, mengeluarkan gelombang kejut yang menghasilkan <physicalDamage><number of=\"Damage\">200/300/400 (+90% AD bonus)</number> physical damage</physicalDamage> pada champion pertama yang terkena dan musuh di sekitar, <status>Knock</status> <status>Back</status> mereka ke arah Nexus, dan membuat mereka Tidak Bisa Ditarget selama mereka terbang. Range dan jarak <status>Knock Back</status> meningkat seiring dengan durasi charge.<br><br>Ayunan yang tidak di-charge menghasilkan <physicalDamage><number of=\"HalfDamage\">100/150/200 (+45% AD bonus)</number> physical damage</physicalDamage> dan menerapkan <status>Knock Up</status> selama <number of=\"KnockupDurationSnap\">1</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "CancelCDRefund": [
+                    30
+                ],
+                "ChannelDistanceUpdateTick": [
+                    0.25
+                ],
+                "ChannelMaxDuration": [
+                    4
+                ],
+                "DurationUntilFullyCharged": [
+                    1
+                ],
+                "KnockupDurationCharged": [
+                    2
+                ],
+                "KnockupDurationSnap": [
+                    1
+                ],
+                "MaxKnockbackDistance": [
+                    3400
+                ],
+                "SelfSlow": [
+                    15
+                ],
+                "SnapCastDamageRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/300/400 (+90% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% AD bonus",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "HalfDamage": {
+                    "text": "100/150/200 (+45% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% AD bonus",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CancelCDRefund": [
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "PoppyRMissile",
+                    "speed": 2500,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Tangguh",
+        "Dive"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00962
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

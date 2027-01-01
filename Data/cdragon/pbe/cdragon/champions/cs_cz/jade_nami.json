@@ -1,0 +1,680 @@
+{
+    "id": 60267,
+    "alias": "Jade_Nami",
+    "name": "Nami",
+    "title": "Vládkyně přílivu",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60267.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 17,
+        "armorPerLevel": 4,
+        "attackDamage": 51.1,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 439,
+        "healthPerLevel": 74,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 348,
+        "manaPerLevel": 43,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NamiPassive",
+            "name": "Prudký příliv",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namipassive.png",
+            "ranks": 1,
+            "summary": "Když Nami svými schopnostmi zasáhne spojenecké šampiony, zvýší se jim na krátkou dobu rychlost pohybu.",
+            "description": "Když Nami svými schopnostmi zasáhne spojenecké šampiony, získají na 1.5 sek. 40 k rychlosti pohybu.",
+            "markup": "Když Nami svými schopnostmi zasáhne spojenecké šampiony, získají na <number of=\"BuffDuration\">1.5</number> sek. <speed><number of=\"FlatMS\">40</number> k rychlosti pohybu</speed>.",
+            "values": {
+                "BuffDuration": [
+                    1.5
+                ],
+                "FlatMS": [
+                    40
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NamiQ",
+            "name": "Vodní vězení",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namiq.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                875
+            ],
+            "summary": "Vyšle do cílové oblasti bublinu, která po dopadu poškodí a omráčí všechny nepřátele.",
+            "description": "Vyšle do cílové oblasti bublinu, která nepřátelům způsobí 90/145/200/255/310 (+100% SS) bodů magického poškození a na 1.5 sek. je omráčí.",
+            "markup": "Vyšle do cílové oblasti bublinu, která nepřátelům způsobí <magicDamage><number of=\"TotalDamageTT\">90/145/200/255/310 (+100% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"StunDuration\">1.5</number> sek. je omráčí.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "90/145/200/255/310"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    255,
+                    310
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "90/145/200/255/310 (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                255,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiQDummyMissile",
+                    "speed": 100,
+                    "width": 5,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.7,
+                    "castRange": [
+                        1625
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NamiW",
+            "name": "Příliv a odliv",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namiw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Vypustí proud vody, který se bude odrážet tam a zpět mezi spojenci a nepřáteli, přičemž spojence bude léčit a nepřátele poškozovat.",
+            "description": "Vypustí proud vody, který se bude odrážet tam a zpět mezi spojenci a nepřáteli.\nPři zásahu spojence: Obnoví 65/95/125/155/185 (+30% SS) bodů zdraví a odrazí se k nedalekému nepřátelskému šampionovi.\nPři zásahu nepřítele: Způsobí 70/110/150/190/230 (+50% SS) bodů magického poškození a odrazí se k nedalekému spojeneckému šampionovi.\nOdrazí se od každého cíle pouze jednou a zasáhne až 3 cíle/ů. S každým odrazem se poškození sníží o 15% a léčení o 15%.",
+            "markup": "Vypustí proud vody, který se bude odrážet tam a zpět mezi spojenci a nepřáteli.<br><br><font color='#CCFF99'>Při zásahu spojence: </font><healing>Obnoví <number of=\"TotalHeal\">65/95/125/155/185 (+30% SS)</number> bodů zdraví</healing> a odrazí se k nedalekému nepřátelskému šampionovi.<br><br><font color='#FF9999'>Při zásahu nepřítele: </font>Způsobí <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% SS)</number> bodů magického poškození</magicDamage> a odrazí se k nedalekému spojeneckému šampionovi.<br><br>Odrazí se od každého cíle pouze jednou a zasáhne až <number of=\"MaxTargets\">3</number> cíle/ů. S každým odrazem se poškození sníží o <number of=\"BounceScaling\" times=\"100\" unit=\"%\">15%</number> a léčení o <number of=\"HealBounceScaling\" times=\"100\" unit=\"%\">15%</number>.",
+            "levelUp": [
+                {
+                    "name": "Léčení",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BaseHeal": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BounceScaling": [
+                    0.15
+                ],
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "HealAPRatio": [
+                    0.3
+                ],
+                "HealBounceScaling": [
+                    0.15
+                ],
+                "MaxTargets": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "65/95/125/155/185 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiWAlly",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWEnemy",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWMissileAlly",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWMissileEnemy",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NamiE",
+            "name": "Požehnání Vládkyně přílivu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namie.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Na krátkou dobu posílí spojeneckého šampiona. Spojencovy základní útoky a schopnosti způsobí bonusové magické poškození a své cíle zpomalí.",
+            "description": "Posílí spojeneckého šampiona na dobu 6 sek. nebo 3 základních útoků. Spojencovy základní útoky způsobují 25/40/55/70/85 (+20% SS) bodů bonusového magického poškození a na 1 sek. zpomalují cíl o 15/20/25/30/35%.",
+            "markup": "Posílí spojeneckého šampiona na dobu <number of=\"BuffDuration\">6</number> sek. nebo <number of=\"HitCount\">3</number> základních útoků. Spojencovy základní útoky způsobují <magicDamage><number of=\"TotalDamage\">25/40/55/70/85 (+20% SS)</number> bodů bonusového magického poškození</magicDamage> a na <number of=\"SlowDuration\">1</number> sek. <status>zpomalují</status> cíl o <number of=\"BaseSlow\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BaseSlow": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamageRatio": [
+                    0.2
+                ],
+                "HitCount": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+20% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NamiR",
+            "name": "Přívalová vlna",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2550
+            ],
+            "summary": "Vyvolá masivní přívalovou vlnu, která nepřátele odhodí, zpomalí a způsobí jim poškození.",
+            "description": "Vyvolá z Naminy pozice Přívalovou vlnu.\nPřívalová vlna vyhodí do vzduchu nepřátele a zpomalí je o 50/60/70%, přičemž jim způsobí 150/250/350 (+70% SS) bodů magického poškození. Trvání zpomalení se prodlužuje podle toho, jak daleko Přívalová vlna doputovala, minimálně působí 2 sek. a maximálně 4 sek.",
+            "markup": "Vyvolá z Naminy pozice <spellName>Přívalovou vlnu</spellName>. <br><br><spellName>Přívalová vlna</spellName> <status>vyhodí do vzduchu</status> nepřátele a <status>zpomalí</status> je o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number>, přičemž jim způsobí <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% SS)</number> bodů magického poškození</magicDamage>. Trvání <status>zpomalení</status> se prodlužuje podle toho, jak daleko <spellName>Přívalová vlna</spellName> doputovala, minimálně působí <number of=\"MinSlowDuration\">2</number> sek. a maximálně <number of=\"MaxSlowDuration\">4</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "50/60/70%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DistToSlowRatio": [
+                    0.002
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "MaxSlowDuration": [
+                    4
+                ],
+                "MinSlowDuration": [
+                    2
+                ],
+                "PassiveUpdateAreaLength": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiRMissile",
+                    "speed": 850,
+                    "width": 250,
+                    "castRange": [
+                        2750
+                    ]
+                }
+            ],
+            "castRange": [
+                2200
+            ],
+            "displayRange": [
+                2550
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Ochrana spojence",
+        "Omezující efekty"
+    ],
+    "attack": {
+        "castTime": 0.2795031,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NamiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NamiCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NamiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,604 @@
+{
+    "id": 60001,
+    "alias": "Jade_Annie",
+    "name": "Annie",
+    "title": "The Dark Child",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60001.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16.5,
+        "armorPerLevel": 4,
+        "attackDamage": 50.625,
+        "attackDamagePerLevel": 2.625,
+        "attackRange": 625,
+        "attackSpeed": 0.579,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.579,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AnniePassive",
+            "name": "Pyromania",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_passive.png",
+            "ranks": 1,
+            "summary": "Spell ofensif Annie sesekali menerapkan Stun pada targetnya.",
+            "description": "Setelah cast 4 spell, spell ofensif Annie selanjutnya akan menerapkan Stun pada target selama 1.75 detik.",
+            "markup": "Setelah cast <number of=\"MaxStacks\">4</number> spell, spell ofensif Annie selanjutnya akan menerapkan <status>Stun</status> pada target selama <number of=\"StunDuration\">1.75</number> detik.",
+            "values": {
+                "MaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.75",
+                    "parts": [
+                        {
+                            "values": [
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AnnieQ",
+            "name": "Disintegrate",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Annie melemparkan bola api yang berisi Mana, menghasilkan damage dan mengembalikan biaya Mana jika bola itu menghancurkan target.",
+            "description": "Annie melempar bola api yang menghasilkan 90/130/170/210/250 (+75% AP) magic damage. Biaya Mana akan dikembalikan jika Disintegrate berhasil kill target.",
+            "markup": "Annie melempar bola api yang menghasilkan <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+75% AP)</number> magic damage</magicDamage>. Biaya Mana akan dikembalikan jika <spellName>Disintegrate</spellName> berhasil kill target.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AnnieQ",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AnnieW",
+            "name": "Incinerate",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Annie cast serangan api area kerucut, menghasilkan damage ke semua musuh dalam area.",
+            "description": "Annie cast api berbentuk kerucut yang menghasilkan 85/135/185/235/285 (+80% AP) magic damage pada semua musuh di area tersebut.",
+            "markup": "Annie cast api berbentuk kerucut yang menghasilkan <magicDamage><number of=\"TotalDamage\">85/135/185/235/285 (+80% AP)</number> magic damage</magicDamage> pada semua musuh di area tersebut.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "85/135/185/235/285"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    85,
+                    135,
+                    185,
+                    235,
+                    285
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/135/185/235/285 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                135,
+                                185,
+                                235,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AnnieE",
+            "name": "Molten Shield",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Meningkatkan Armor dan Magic Resist Annie serta menghasilkan damage pada musuh yang menyerang Annie dengan basic attack.",
+            "description": "Annie melindungi dirinya dengan perisai api, meningkatkan Armor dan Magic Resist-nya sebesar 20/30/40/50/60 selama 5 detik. Musuh yang menyerang Annie akan menerima 20/30/40/50/60 (+20% AP) magic damage.",
+            "markup": "Annie melindungi dirinya dengan perisai api, meningkatkan <scaleArmor>Armor </scaleArmor>dan <scaleMR>Magic Resist-nya sebesar <number of=\"Resistances\">20/30/40/50/60</number></scaleMR> selama <number of=\"ShieldDuration\">5</number> detik. Musuh yang menyerang Annie akan menerima <magicDamage><number of=\"DamageReturn\">20/30/40/50/60 (+20% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Bonus Armor",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Bonus Magic Resist",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "DamageReflection": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "Resistances": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "DamageReturn": {
+                    "text": "20/30/40/50/60 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AnnieR",
+            "name": "Summon: Tibbers",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Annie memanggil beruangnya, Tibbers, menghasilkan damage ke unit di area itu. Tibbers bisa menyerang serta menerapkan burn ke musuh yang berada di dekatnya.",
+            "description": "Tibbers muncul dalam semburan api, menghasilkan 200/325/450 (+70% AP) magic damage pada musuh di area target.\nSelama 45 detik berikutnya, Tibbers akan mengejar musuh dan menghasilkan 35 (+20% AP) magic damage setiap detik ke musuh di sekitar.",
+            "details": "Tibbers dapat dikontrol dengan menahan tombol Alt dan menggunakan tombol klik kanan mouse, atau dengan mengaktifkan kembali ability ini.",
+            "markup": "Tibbers muncul dalam semburan api, menghasilkan <magicDamage><number of=\"InitialBurstDamage\">200/325/450 (+70% AP)</number> magic damage</magicDamage> pada musuh di area target.<br><br>Selama <number of=\"TibbersLifetime\">45</number> detik berikutnya, Tibbers akan mengejar musuh dan menghasilkan <magicDamage><number of=\"TibbersAuraDamage\">35 (+20% AP)</number> magic damage</magicDamage> setiap detik ke musuh di sekitar.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Health Tibbers",
+                    "text": "1200/2100/3000"
+                },
+                {
+                    "name": "Armor dan Magic Resist Tibbers",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Attack Damage Tibbers",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "AuraDamage": [
+                    35
+                ],
+                "Health": [
+                    1200,
+                    2100,
+                    3000
+                ],
+                "InitialDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "TibbersAA": [
+                    80,
+                    105,
+                    130
+                ],
+                "TibbersAttackSpeedDecay": [
+                    -0.1
+                ],
+                "TibbersLifetime": [
+                    45
+                ],
+                "TibbersTotalResists": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "formulas": {
+                "InitialBurstDamage": {
+                    "text": "200/325/450 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TibbersAuraDamage": {
+                    "text": "35 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Summon",
+        "Burst"
+    ],
+    "attack": {
+        "castTime": 0.33816022,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AnnieBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AnnieCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AnnieBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

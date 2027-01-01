@@ -1,0 +1,925 @@
+{
+    "id": 236,
+    "alias": "Lucian",
+    "name": "Lucian",
+    "title": "lumina purificatoare",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/236.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 28,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 641,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 43,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LucianPassive",
+            "name": "Scânteiere",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_passive.png",
+            "ranks": 1,
+            "summary": "Când Lucian folosește o abilitate, următorul lui atac devine o lovitură dublă. Când Lucian e vindecat sau primește un scut din partea unui aliat sau când un campion de lângă el e imobilizat, următoarele sale 2 atacuri de bază provoacă daune magice bonus.",
+            "description": "După ce folosește o abilitate, următorul atac al lui Lucian în decurs de 3.5 secunde lovește de două ori. A doua lovitură îi provoacă 50/55/60% (Nivel 1/7/13) AD daune fizice țintei, valoare ce crește la 100% AD împotriva minionilor.\nVigilență: când Lucian e vindecat direct sau primește un scut din partea unui aliat sau când un campion de lângă el e imobilizat, pistoalele i se supraîncarcă cu energie, iar următoarele sale 2 atacuri de bază provoacă 5 (+15% AD) daune magice suplimentare.",
+            "details": "''Vigilența'' poate stoca până la 4 atacuri de bază îmbunătățite.",
+            "markup": "După ce folosește o abilitate, următorul atac al lui Lucian în decurs de <number of=\"PassiveDuration\">3.5</number> secunde lovește de două ori. A doua lovitură îi provoacă <physicalDamage><number of=\"TotalDamage\">50/55/60% (Nivel 1/7/13) AD</number> daune fizice</physicalDamage> țintei, valoare ce crește la <physicalDamage><number of=\"MinionDamage\">100% AD</number></physicalDamage> împotriva minionilor.<br><br><attention>Vigilență: </attention>când Lucian e vindecat direct sau primește un scut din partea unui aliat sau când un campion de lângă el e <status>imobilizat</status>, pistoalele i se <keywordMajor>supraîncarcă</keywordMajor> cu energie, iar următoarele sale <number of=\"NumAuto\">2</number> atacuri de bază provoacă <magicDamage><number of=\"PassiveTotalDamage\">5 (+15% AD)</number> daune magice</magicDamage> suplimentare.",
+            "values": {
+                "CCRange": [
+                    1000
+                ],
+                "MaxAutos": [
+                    4
+                ],
+                "NumAuto": [
+                    2
+                ],
+                "OnhitPassiveDuration": [
+                    6
+                ],
+                "PassiveDamageBase": [
+                    5
+                ],
+                "PassiveDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "87.5/96.25/105% (Nivel 1/7/13) AD (+50/55/60% (Nivel 1/7/13) AD × daune bonus din lovitură critică)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "87.5/96.25/105% (Nivel 1/7/13) AD",
+                            "levels": [
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "50/55/60% (Nivel 1/7/13) AD × daune bonus din lovitură critică",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinionCritDamage": {
+                    "text": "175% AD (+100% AD × daune bonus din lovitură critică)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "175% AD",
+                            "values": [
+                                1.75
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% AD × daune bonus din lovitură critică",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "100% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveTotalDamage": {
+                    "text": "5 (+15% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% AD",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/55/60% (Nivel 1/7/13) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/55/60% (Nivel 1/7/13) AD",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LucianPAttributionMissile",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPAttributionMissile2",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveAttack",
+                    "speed": 2800,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShot",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShotDummy",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LucianQ",
+            "name": "Rază de lumină",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                48,
+                56,
+                64,
+                72,
+                80
+            ],
+            "costText": "48/56/64/72/80 Mană",
+            "range": [
+                500
+            ],
+            "summary": "Lucian trage cu un fulger de lumină printr-o țintă.",
+            "description": "Lucian trage cu un fulger de lumină, provocând 90/130/170/210/250 (+100% AD bonus) daune fizice.",
+            "details": "Timpul de pregătire al abilității scade în funcție de nivelul lui Lucian.",
+            "markup": "Lucian trage cu un fulger de lumină, provocând <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+100% AD bonus)</number> daune fizice</physicalDamage>.<br>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "48/56/64/72/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "Range": [
+                    1000
+                ],
+                "Width": [
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LucianW",
+            "name": "Flacără mistuitoare",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Lucian lansează un proiectil care explodează în formă de stea, însemnând și dezvăluind pentru scurt timp inamicii. Când atacă inamicii însemnați, primește un bonus la viteza de mișcare.",
+            "description": "Lucian lansează o lovitură care explodează la capătul razei sau când lovește primul inamic, provocând 75/110/145/180/215 (+90% AP) daune magice, dezvăluind pentru scurt timp inamicii și însemnându-i timp de 6 secunde.\nCând Lucian sau un aliat îi provoacă daune unui inamic însemnat, Lucian primește 60/65/70/75/80 viteză de mișcare timp de 1 secundă. După ce declanșează acest efect, Lucian va primi și efectul ''Vigilență''.",
+            "markup": "Lucian lansează o lovitură care explodează la capătul razei sau când lovește primul inamic, provocând <magicDamage><number of=\"TotalDamage\">75/110/145/180/215 (+90% AP)</number> daune magice</magicDamage>, dezvăluind pentru scurt timp inamicii și însemnându-i timp de 6 secunde.<br><br>Când Lucian sau un aliat îi provoacă daune unui inamic însemnat, Lucian primește <speed><number of=\"MoveSpeedAmount\">60/65/70/75/80</number> viteză de mișcare</speed> timp de 1 secundă. După ce declanșează acest efect, Lucian va primi și efectul <attention>''Vigilență''</attention>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "BuffDuration": [
+                    1
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "DebuffMarkerDuration": [
+                    1
+                ],
+                "ImpactRangeCheck": [
+                    700
+                ],
+                "MoveSpeedAmount": [
+                    60,
+                    65,
+                    70,
+                    75,
+                    80
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/110/145/180/215 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LucianWMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LucianE",
+            "name": "Urmărire neîncetată",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15.5,
+                15,
+                14.5,
+                14
+            ],
+            "cost": [
+                32,
+                24,
+                16,
+                8,
+                0
+            ],
+            "costText": "32/24/16/8/0 Mană",
+            "range": [
+                445
+            ],
+            "summary": "Lucian aleargă rapid pe o distanță scurtă. Atacurile care beneficiază de ''Scânteiere'' reduc timpul de reactivare al ''Urmăririi neîncetate''.",
+            "description": "Lucian se năpustește.\nTimpul de reactivare se reduce cu 1 secundă de fiecare dată când Lucian lovește un inamic cu ''Scânteierea'' (2 secunde în cazul campionilor).",
+            "details": "Lucian poate folosi alte abilități în timp ce se năpustește.",
+            "markup": "Lucian se năpustește.<br><br>Timpul de reactivare se reduce cu <number of=\"CDRefundBase\">1</number> secundă de fiecare dată când Lucian lovește un inamic cu <spellName>''Scânteierea''</spellName> (<number of=\"CDRefundChampion\">2</number> secunde în cazul campionilor).",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "16/15.5/15/14.5/14"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "32/24/16/8/0"
+                }
+            ],
+            "values": {
+                "CDRefundBase": [
+                    1
+                ],
+                "CDRefundChampion": [
+                    2
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxDistance": [
+                    425
+                ],
+                "MinDistance": [
+                    200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                445
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LucianR",
+            "name": "Purificare",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                1400
+            ],
+            "summary": "Lucian dezlănțuie un torent de proiectile din armele sale.",
+            "description": "Lucian trage rapid 22 (+22 × șansă de lovitură critică) focuri într-o direcție timp de 3 secunde sau până când refolosește abilitatea. Fiecare lovitură îi provoacă 15/30/45 (+25% AD) (+15% AP) daune fizice primului inamic lovit.\nÎn timp ce trage, Lucian poate folosi ''Urmărirea neîncetată''.\nDaune totale: 330/660/990 (+550% AD) (+330% AP) (+330/660/990 × șansă de lovitură critică) (+550% AD × șansă de lovitură critică) (+330% AP × șansă de lovitură critică) daune fizice",
+            "details": "Numărul de lovituri crește în funcție de șansele de lovitură critică și daunele din lovituri critice, cu eficiență de 100%.\nProvoacă 200% daune împotriva minionilor.",
+            "markup": "Lucian trage rapid <keywordMajor><number of=\"TotalNumShots\">22 (+22 × șansă de lovitură critică)</number></keywordMajor> focuri într-o direcție timp de <number of=\"Duration\">3</number> secunde sau până când <recast>refolosește</recast> abilitatea. Fiecare lovitură îi provoacă <physicalDamage><number of=\"DamagePerBullet\">15/30/45 (+25% AD) (+15% AP)</number> daune fizice</physicalDamage> primului inamic lovit.<br><br>În timp ce trage, Lucian poate folosi <spellName>''Urmărirea neîncetată''</spellName>.<br><br>Daune totale: <physicalDamage><number of=\"TotalDamage\">330/660/990 (+550% AD) (+330% AP) (+330/660/990 × șansă de lovitură critică) (+550% AD × șansă de lovitură critică) (+330% AP × șansă de lovitură critică)</number> daune fizice</physicalDamage><br>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    30,
+                    45
+                ],
+                "CritValueMod": [
+                    1
+                ],
+                "DamageADRatio": [
+                    0.25
+                ],
+                "DamageAPRatio": [
+                    0.15
+                ],
+                "Duration": [
+                    3
+                ],
+                "NumShots": [
+                    22
+                ],
+                "PercentDamageAmpToMinions": [
+                    200
+                ],
+                "RangeCheck": [
+                    1050
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "DamagePerBullet": {
+                    "text": "15/30/45 (+25% AD) (+15% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% AD",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "330/660/990 (+550% AD) (+330% AP) (+330/660/990 × șansă de lovitură critică) (+550% AD × șansă de lovitură critică) (+330% AP × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "550% AD",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-550% AD × șansă de lovitură critică",
+                            "values": [
+                                -5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "1100% AD × șansă de lovitură critică",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "330% AP",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-330% AP × șansă de lovitură critică",
+                            "values": [
+                                -3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "660% AP × șansă de lovitură critică",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-330/-660/-990 × șansă de lovitură critică",
+                            "values": [
+                                -330,
+                                -660,
+                                -990
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "660/1320/1980 × șansă de lovitură critică",
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumShots": {
+                    "text": "22 (+22 × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                22
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22 × șansă de lovitură critică",
+                            "values": [
+                                -22
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44 × șansă de lovitură critică",
+                            "values": [
+                                22
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LucianRMissile",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "LucianRMissileOffhand",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1400
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Daune pe termen scurt"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.04029
+        }
+    ],
+    "attack": {
+        "castTime": 0.23510972,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LucianBasicAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack2",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "LucianBasicAttack2",
+            "probability": 1,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

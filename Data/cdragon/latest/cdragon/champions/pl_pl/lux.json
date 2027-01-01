@@ -1,0 +1,862 @@
+{
+    "id": 99,
+    "alias": "Lux",
+    "name": "Lux",
+    "title": "Pani Jasności",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/99.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.2,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 99,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 440,
+        "manaPerLevel": 23.5,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LuxIlluminationPassive",
+            "name": "Iluminacja",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxilluminatingfraulein.png",
+            "ranks": 1,
+            "summary": "Zadające obrażenia zaklęcia Lux ładują cel energią na kilka sekund. Kolejny atak Lux zapali tę energię, zadając celowi dodatkowe obrażenia magiczne (zależne od poziomu Lux).",
+            "description": "Zadające obrażenia umiejętności Lux oznaczają wrogów na 6 sek. Ataki Lux zużywają oznaczenie, zadając 30–200 (Poziom 1–18) (+35% mocy umiejętności) pkt. obrażeń magicznych.\nOstatnia Iskra zużyje nałożone na wrogów oznaczenia i je odświeży.",
+            "markup": "Zadające obrażenia umiejętności Lux oznaczają wrogów na <number of=\"DebuffDuration\">6</number> sek. Ataki Lux zużywają oznaczenie, zadając <magicDamage><number of=\"TotalDamage\">30–200 (Poziom 1–18) (+35% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br><spellName>Ostatnia Iskra</spellName> zużyje nałożone na wrogów oznaczenia i je odświeży.",
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "DebuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–200 (Poziom 1–18) (+35% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% mocy umiejętności",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30–200 (Poziom 1–18) (+50% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% mocy umiejętności",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zadające obrażenia umiejętności Lux oznaczają wrogów na 6 sek. Ataki Lux zużywają oznaczenie, zadając 30–200 (Poziom 1–18) (+50% mocy umiejętności) pkt. obrażeń magicznych.\nOstatnia Iskra zużyje nałożone na wrogów oznaczenia i je odświeży.",
+                    "markup": "Zadające obrażenia umiejętności Lux oznaczają wrogów na <number of=\"DebuffDuration\">6</number> sek. Ataki Lux zużywają oznaczenie, zadając <magicDamage><number of=\"TotalDamage\">30–200 (Poziom 1–18) (+50% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br><spellName>Ostatnia Iskra</spellName> zużyje nałożone na wrogów oznaczenia i je odświeży."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LuxLightBinding",
+            "name": "Związanie Światłem",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxcrashingblitz2.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1175
+            ],
+            "summary": "Lux tworzy kulę światła, która unieruchamia i zadaje obrażenia maksymalnie dwóm wrogim jednostkom.",
+            "description": "Lux wystrzeliwuje kulę światła, która unieruchamia pierwszych dwóch trafionych wrogów na 2 sek. i zadaje im 80/120/160/200/240 (+75% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "Lux wystrzeliwuje kulę światła, która <status>unieruchamia</status> pierwszych dwóch trafionych wrogów na <number of=\"RootDuration\">2</number> sek. i zadaje im <magicDamage><number of=\"TotalDamageTT\">80/120/160/200/240 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RootDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "80/120/160/200/240 (+75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% mocy umiejętności",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "BaseDamage": [
+                            110,
+                            150,
+                            190,
+                            230,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTT": {
+                            "text": "110/150/190/230/270 (+65% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        150,
+                                        190,
+                                        230,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% mocy umiejętności",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux wystrzeliwuje kulę światła, która unieruchamia pierwszych dwóch trafionych wrogów na 2 sek. i zadaje im 110/150/190/230/270 (+65% mocy umiejętności) pkt. obrażeń magicznych.",
+                    "markup": "Lux wystrzeliwuje kulę światła, która <status>unieruchamia</status> pierwszych dwóch trafionych wrogów na <number of=\"RootDuration\">2</number> sek. i zadaje im <magicDamage><number of=\"TotalDamageTT\">110/150/190/230/270 (+65% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxLightBindingDummy",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "LuxLightBindingMis",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LuxPrismaticWave",
+            "name": "Pryzmatyczna Bariera",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxprismawrap.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Lux rzuca swoją różdżkę i zagina światło wokół każdego sojusznika, którego ona dotknie, chroniąc go przed obrażeniami zadawanymi przez wrogów.",
+            "description": "Lux rzuca swoją różdżką, osłaniając trafionych sojuszników tarczą o wytrzymałości 40/55/70/85/100 (+40% mocy umiejętności) pkt.. Efekt tarczy utrzymuje się przez 2.5 sek. Po osiągnięciu celu różdżka wraca, ponownie osłaniając tarczą o tej samej wartości.",
+            "details": "Efekt tarczy kumuluje się.",
+            "markup": "Lux rzuca swoją różdżką, osłaniając trafionych sojuszników <shield>tarczą o wytrzymałości <number of=\"TotalShieldTT\">40/55/70/85/100 (+40% mocy umiejętności)</number> pkt.</shield>. Efekt tarczy utrzymuje się przez <number of=\"ShieldDuration\">2.5</number> sek. Po osiągnięciu celu różdżka wraca, ponownie osłaniając <shield>tarczą</shield> o tej samej wartości.",
+            "levelUp": [
+                {
+                    "name": "Wytrzymałość tarczy",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseShieldAmount": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalShieldTT": {
+                    "text": "40/55/70/85/100 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.45
+                        ],
+                        "BaseShieldAmount": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShieldTT": {
+                            "text": "60/90/120/150/180 (+45% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% mocy umiejętności",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux rzuca swoją różdżką, osłaniając trafionych sojuszników tarczą o wytrzymałości 60/90/120/150/180 (+45% mocy umiejętności) pkt.. Efekt tarczy utrzymuje się przez 2.5 sek. Po osiągnięciu celu różdżka wraca, ponownie osłaniając tarczą o tej samej wartości.",
+                    "markup": "Lux rzuca swoją różdżką, osłaniając trafionych sojuszników <shield>tarczą o wytrzymałości <number of=\"TotalShieldTT\">60/90/120/150/180 (+45% mocy umiejętności)</number> pkt.</shield>. Efekt tarczy utrzymuje się przez <number of=\"ShieldDuration\">2.5</number> sek. Po osiągnięciu celu różdżka wraca, ponownie osłaniając <shield>tarczą</shield> o tej samej wartości."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxPrismaticWaveMissile",
+                    "movement": "accelerating",
+                    "speed": 2200,
+                    "width": 110,
+                    "minSpeed": 500,
+                    "maxSpeed": 2200,
+                    "acceleration": -2300,
+                    "castRange": [
+                        1175
+                    ]
+                },
+                {
+                    "spell": "LuxPrismaticWaveReturn",
+                    "movement": "accelerating",
+                    "speed": 50,
+                    "width": 110,
+                    "minSpeed": 50,
+                    "maxSpeed": 2400,
+                    "acceleration": 1800,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LuxPrismaticWaveReturnDead",
+                    "movement": "accelerating",
+                    "speed": 50,
+                    "width": 110,
+                    "minSpeed": 50,
+                    "maxSpeed": 2400,
+                    "acceleration": 1800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LuxLightStrikeKugel",
+            "name": "Świetlista Osobliwość",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxlightstrikekugel.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Wystrzeliwuje na dany obszar anomalię poskręcanego światła, które spowalnia pobliskich wrogów. Lux może ją zdetonować, by zadać obrażenia wrogom znajdującym się w zasięgu jej działania.",
+            "description": "Lux tworzy strefę światła, która spowalnia wrogów o 25/30/35/40/45% i odkrywa dany obszar. Po 5 sek. lub po ponownym użyciu tej umiejętności strefa wybucha, zadając 65/115/165/215/265 (+80% mocy umiejętności) pkt. obrażeń magicznych i spowalniając na kolejne 1 sek.",
+            "markup": "Lux tworzy strefę światła, która <status>spowalnia</status> wrogów o <number of=\"SlowPercent\" unit=\"%\">25/30/35/40/45%</number> i odkrywa dany obszar. Po <number of=\"SlowZoneDuration\">5</number> sek. lub po <recast>ponownym użyciu</recast> tej umiejętności strefa wybucha, zadając <magicDamage><number of=\"TotalDamageTT\">65/115/165/215/265 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalniając</status> na kolejne <number of=\"SlowLingerDuration\">1</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "65/115/165/215/265"
+                },
+                {
+                    "name": "Spowolnienie prędkości ruchu",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    115,
+                    165,
+                    215,
+                    265
+                ],
+                "SlowLingerDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "SlowZoneDuration": [
+                    5
+                ],
+                "VisionRadius": [
+                    650
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "65/115/165/215/265 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                115,
+                                165,
+                                215,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{ee9714e4}": {
+                    "text": "-0.25/-0.3/-0.35/-0.4/-0.45",
+                    "parts": [
+                        {
+                            "values": [
+                                -0.25,
+                                -0.3,
+                                -0.35,
+                                -0.4,
+                                -0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowPercent": [
+                            35,
+                            40,
+                            45,
+                            50,
+                            55
+                        ]
+                    },
+                    "formulas": {
+                        "{ee9714e4}": {
+                            "text": "-0.35/-0.4/-0.45/-0.5/-0.55",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -0.35,
+                                        -0.4,
+                                        -0.45,
+                                        -0.5,
+                                        -0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lux tworzy strefę światła, która spowalnia wrogów o 35/40/45/50/55% i odkrywa dany obszar. Po 5 sek. lub po ponownym użyciu tej umiejętności strefa wybucha, zadając 65/115/165/215/265 (+80% mocy umiejętności) pkt. obrażeń magicznych i spowalniając na kolejne 1 sek.",
+                    "markup": "Lux tworzy strefę światła, która <status>spowalnia</status> wrogów o <number of=\"SlowPercent\" unit=\"%\">35/40/45/50/55%</number> i odkrywa dany obszar. Po <number of=\"SlowZoneDuration\">5</number> sek. lub po <recast>ponownym użyciu</recast> tej umiejętności strefa wybucha, zadając <magicDamage><number of=\"TotalDamageTT\">65/115/165/215/265 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalniając</status> na kolejne <number of=\"SlowLingerDuration\">1</number> sek."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LuxLightStrikeKugel",
+                    "speed": 1200,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LuxR",
+            "name": "Ostatnia Iskra",
+            "icon": "game/assets/characters/lux/hud/icons2d/luxfinalefunkeln.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3340
+            ],
+            "summary": "Po zgromadzeniu energii Lux wystrzeliwuje promień światła, który zadaje obrażenia wszystkim celom na danym obszarze. Dodatkowo zaklęcie aktywuje umiejętność bierną Lux i odświeża czas działania efektu Iluminacji.",
+            "description": "Lux wystrzeliwuje świetlisty promień, zadając 300/400/500 (+120% mocy umiejętności) pkt. obrażeń magicznych wszystkim wrogom w linii.",
+            "markup": "Lux wystrzeliwuje świetlisty promień, zadając <magicDamage><number of=\"TotalDamage\">300/400/500 (+120% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wszystkim wrogom w linii.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "60/50/40"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    300,
+                    400,
+                    500
+                ],
+                "ResetAssistWindow": [
+                    1.75
+                ],
+                "ResetPercent": [
+                    0.3,
+                    0.4,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "300/400/500 (+120% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% mocy umiejętności",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3340
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Obrażenia eksplozywne",
+        "Daleki zasięg"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03463
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.02041
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LuxBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "LuxCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "LuxBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,811 @@
+{
+    "id": 104,
+    "alias": "Graves",
+    "name": "Graves",
+    "title": "der Gesetzlose",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/104.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 33,
+        "armorPerLevel": 4.6,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 425,
+        "attackSpeed": 0.475,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.49,
+        "collisionRadius": 10,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 106,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 325,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GravesPassive",
+            "name": "Destiny Deluxe",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesp.png",
+            "ranks": 1,
+            "summary": "Graves' Schrotflinte verfügt über ein paar einzigartige Eigenschaften. Er muss nachladen, wenn ihm die Munition ausgeht. Angriffe feuern 4 Kugeln ab, die sich nicht durch Einheiten hindurchbewegen. Einheiten, die keine Champions sind und von mehr als einem Projektil getroffen wurden, werden zurückgeschleudert.",
+            "description": "Graves' Angriffe haben einzigartige Eigenschaften:\n• Er kann nur zwei Patronen abfeuern, bevor er nachladen muss. Sein Angriffstempo verringert die Nachladungsdauer geringfügig, reduziert allerdings die Zeit zwischen Angriffen erheblich.\n• Jeder Angriff feuert 4 Kugeln ab. Die erste Kugel, die ein Ziel trifft, verursacht 70–100% (Stufe 1–18) AD normalen Schaden. Alle nachfolgenden Kugeln verursachen jeweils 23.31–33.3% (Stufe 1–18) AD normalen Schaden. Anstatt normale kritische Treffereffekte auszulösen, feuern kritische Treffer 6 Kugeln ab und verursachen 50% erhöhten Schaden. Gebäude nehmen 25% weniger Schaden.\n• Kugeln stoppen bei der ersten getroffenen Einheit. Einheiten, die keine Champions sind und von mehreren Kugeln getroffen wurden, werden zurückgestoßen.",
+            "markup": "Graves' Angriffe haben einzigartige Eigenschaften:<br><li>Er kann nur zwei <keywordMajor>Patronen</keywordMajor> abfeuern, bevor er nachladen muss. Sein <attackSpeed>Angriffstempo</attackSpeed> verringert die Nachladungsdauer geringfügig, reduziert allerdings die Zeit zwischen Angriffen erheblich.<li>Jeder Angriff feuert 4 Kugeln ab. Die erste Kugel, die ein Ziel trifft, verursacht <physicalDamage><number of=\"SingleBulletDamage\">70–100% (Stufe 1–18) AD</number> normalen Schaden</physicalDamage>. Alle nachfolgenden Kugeln verursachen jeweils <physicalDamage><number of=\"MultiBulletDamage\">23.31–33.3% (Stufe 1–18) AD</number> normalen Schaden</physicalDamage>. Anstatt normale kritische Treffereffekte auszulösen, feuern kritische Treffer 6 Kugeln ab und verursachen <number of=\"CritDamageMult\" times=\"100\" unit=\"%\">50%</number> erhöhten Schaden. Gebäude nehmen <number of=\"StructureDamageReduction\" times=\"100\" unit=\"%\">25%</number> weniger Schaden.<li>Kugeln stoppen bei der ersten getroffenen Einheit. Einheiten, die keine Champions sind und von mehreren Kugeln getroffen wurden, werden <status>zurückgestoßen</status>.",
+            "values": {
+                "CritDamageRatio": [
+                    0.5
+                ],
+                "StructureDamageReduction": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritDamageMult": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "100%",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MultiBulletDamage": {
+                    "text": "23.31–33.3% (Stufe 1–18) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "23.31–33.3% (Stufe 1–18) AD",
+                            "levels": [
+                                0.233101,
+                                0.236862,
+                                0.240888,
+                                0.245179,
+                                0.249734,
+                                0.254553,
+                                0.259637,
+                                0.264986,
+                                0.270599,
+                                0.276476,
+                                0.282618,
+                                0.289025,
+                                0.295695,
+                                0.302631,
+                                0.309831,
+                                0.317295,
+                                0.325024,
+                                0.333017
+                            ]
+                        }
+                    ]
+                },
+                "SingleBulletDamage": {
+                    "text": "70–100% (Stufe 1–18) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "70–100% (Stufe 1–18) AD",
+                            "levels": [
+                                0.700002,
+                                0.711298,
+                                0.723388,
+                                0.736272,
+                                0.749951,
+                                0.764424,
+                                0.779691,
+                                0.795753,
+                                0.812609,
+                                0.830259,
+                                0.848703,
+                                0.867942,
+                                0.887974,
+                                0.908801,
+                                0.930423,
+                                0.952838,
+                                0.976048,
+                                1.00005
+                            ]
+                        }
+                    ]
+                },
+                "{549cda4d}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GravesQLineSpell",
+            "name": "Endstation",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Graves feuert eine explosive Patrone ab, die nach 1 Sekunde oder, wenn sie auf Terrain trifft, detoniert.",
+            "description": "Graves feuert eine explosive Patrone ab, die 50/75/100/125/150 (+55% zusätzlicher Angriffsschaden) normalen Schaden verursacht. Nach 1 Sekunde oder bei Kollision mit Terrain explodiert sie, wodurch sie erneut entlang ihrer Flugstrecke und an Gegnern in der Nähe der Explosion 80/125/170/215/260 (+45/60/75/90/105% zusätzlicher Angriffsschaden) normalen Schaden verursacht.",
+            "markup": "Graves feuert eine explosive Patrone ab, die <physicalDamage><number of=\"TotalDamage\">50/75/100/125/150 (+55% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht. Nach 1 Sekunde oder bei Kollision mit Terrain explodiert sie, wodurch sie erneut entlang ihrer Flugstrecke und an Gegnern in der Nähe der Explosion <physicalDamage><number of=\"TotalDetonationDamage\">80/125/170/215/260 (+45/60/75/90/105% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Explosionsschaden",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Angriffsschaden bei Detonation – Skalierung",
+                    "text": "45/60/75/90/105%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BaseDetonationDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "FirstADRatio": [
+                    0.55
+                ],
+                "TerrainCollisionDelay": [
+                    0.2
+                ],
+                "bADDetonationRatio": [
+                    0.45,
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+55% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDetonationDamage": {
+                    "text": "80/125/170/215/260 (+45/60/75/90/105% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45/60/75/90/105% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.45,
+                                0.6,
+                                0.75,
+                                0.9,
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesQLineMis",
+                    "speed": 3000,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GravesQReturn",
+                    "speed": 1600,
+                    "width": 100,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GravesQZoneMis",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 40,
+                    "minSpeed": 500,
+                    "maxSpeed": 2800,
+                    "acceleration": -2500,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GravesSmokeGrenade",
+            "name": "Nebelwand",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesw.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                24,
+                22,
+                20,
+                18
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Graves feuert einen Rauchkanister in den gewählten Bereich, der ihn in Rauch einhüllt und die Sichtweite verringert. Gegner, die vom ursprünglichen Aufprall getroffen werden, erleiden magischen Schaden und werden kurzzeitig verlangsamt.",
+            "description": "Graves erschafft 4 Sekunden lang eine schwarze Rauchwolke. Gegner innerhalb des Rauchs werden um 50% verlangsamt und haben eine verringerte Sichtweite. Der ursprüngliche Aufprall verursacht 60/110/160/210/260 (+60% AP) magischen Schaden.",
+            "markup": "Graves erschafft 4 Sekunden lang eine schwarze Rauchwolke. Gegner innerhalb des Rauchs werden um <number of=\"SlowAmount\" unit=\"%\">50%</number> <status>verlangsamt</status> und haben eine verringerte Sichtweite. Der ursprüngliche Aufprall verursacht <magicDamage><number of=\"ImpactDamage\">60/110/160/210/260 (+60% AP)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "SlowAmount": [
+                    50
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SmokeDuration": [
+                    4
+                ],
+                "SmokeRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "ImpactDamage": {
+                    "text": "60/110/160/210/260 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesSmokeGrenadeBoom",
+                    "speed": 1500,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GravesMove",
+            "name": "Schnelles Ziehen",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravese.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                425
+            ],
+            "summary": "Graves springt nach vorn und erhält einige Sekunden lang erhöhte Rüstung und Magieresistenz. Wenn Graves in Richtung eines gegnerischen Champions springt, werden ihm stattdessen 2 Steigerungen Wahrer Schneid gewährt. Treffer mit normalen Angriffen verringern die Abklingzeit dieser Fähigkeit und erneuern die Erhöhung der Magieresistenz.",
+            "description": "Graves springt und lädt eine Patrone in seine Schrotflinte. Außerdem erhält er 4 Sekunden lang 1 Steigerung (max. 8 Steigerungen) oder 2 Steigerungen, wenn er in die Richtung eines gegnerischen Champions springt. Steigerungen gewähren ihm 7/10/13/16/19 Rüstung und 3.5/5/6.5/8/9.5 Magieresistenz. Steigerungen werden erneuert, wenn er Schaden an Einheiten verursacht, die keine Vasallen sind.\nMit jeder getroffenen Kugel seiner Angriffe verringert sich die Abklingzeit dieser Fähigkeit um 0.5 Sekunden.",
+            "markup": "Graves springt und lädt eine <keywordMajor>Patrone</keywordMajor> in seine Schrotflinte. Außerdem erhält er <number of=\"BuffDuration\">4</number> Sekunden lang 1 Steigerung (max. <number of=\"MaxStacks\">8</number> Steigerungen) oder 2 Steigerungen, wenn er in die Richtung eines gegnerischen Champions springt. Steigerungen gewähren ihm <scaleArmor><number of=\"ArmorPerStack\">7/10/13/16/19</number> Rüstung</scaleArmor> und <scaleMR><number of=\"MRGrant\">3.5/5/6.5/8/9.5</number> Magieresistenz</scaleMR>. Steigerungen werden erneuert, wenn er Schaden an Einheiten verursacht, die keine Vasallen sind.<br><br>Mit jeder getroffenen Kugel seiner Angriffe verringert sich die Abklingzeit dieser Fähigkeit um <number of=\"CooldownPerHit\">0.5</number> Sekunden.",
+            "levelUp": [
+                {
+                    "name": "Rüstung",
+                    "text": "7/10/13/16/19"
+                },
+                {
+                    "name": "Magieresistenz",
+                    "text": "3.5/5/6.5/8/9.5"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "ArmorPerStack": [
+                    7,
+                    10,
+                    13,
+                    16,
+                    19
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CooldownPerHit": [
+                    0.5
+                ],
+                "DashAngle": [
+                    60
+                ],
+                "DashMaxDistance": [
+                    375
+                ],
+                "DashMinDistance": [
+                    275
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "MRGrantPercent": [
+                    0.5
+                ],
+                "MaxStacks": [
+                    8
+                ]
+            },
+            "formulas": {
+                "MRGrant": {
+                    "text": "3.5/5/6.5/8/9.5",
+                    "parts": [
+                        {
+                            "values": [
+                                3.5,
+                                5,
+                                6.5,
+                                8,
+                                9.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GravesChargeShot",
+            "name": "Kollateralschaden",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Graves feuert ein explosives Projektil, das am ersten getroffenen Gegner schweren Schaden verursacht. Wurde ein Champion getroffen oder hat das Projektil seine maximale Reichweite erreicht, explodiert es und verursacht Schaden innerhalb eines Kegels.",
+            "description": "Graves feuert eine explosive Patrone ab, die ihn zurückstößt. Die Patrone fügt dem ersten getroffenen Gegner 275/425/575 (+150% zusätzlicher Angriffsschaden) normalen Schaden zu. Wurde ein gegnerischer Champion getroffen oder hat die Patrone ihre maximale Reichweite erreicht, explodiert sie und verursacht 200/320/440 (+120% zusätzlicher Angriffsschaden) normalen Schaden.",
+            "markup": "Graves feuert eine explosive Patrone ab, die ihn zurückstößt. Die Patrone fügt dem ersten getroffenen Gegner <physicalDamage><number of=\"Damage\">275/425/575 (+150% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu. Wurde ein gegnerischer Champion getroffen oder hat die Patrone ihre maximale Reichweite erreicht, explodiert sie und verursacht <physicalDamage><number of=\"FalloffDamage\">200/320/440 (+120% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Primärschaden",
+                    "text": "275/425/575"
+                },
+                {
+                    "name": "Kegelschaden",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    275,
+                    425,
+                    575
+                ],
+                "RFalloffDamage": [
+                    200,
+                    320,
+                    440
+                ],
+                "RKnockbackDistance": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "275/425/575 (+150% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                275,
+                                425,
+                                575
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "FalloffDamage": {
+                    "text": "200/320/440 (+120% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesChargeShotFxMissile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "GravesChargeShotFxMissile2",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "GravesChargeShotShot",
+                    "speed": 2100,
+                    "width": 100,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Burst",
+        "Normaler Angriff"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03589
+        }
+    ],
+    "attack": {
+        "castTime": 0.010526316,
+        "missileSpeed": 3000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GravesBasicAttack",
+            "probability": 1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "GravesCritAttack",
+            "spellSpeed": 3400,
+            "missileSpeed": 3400
+        },
+        {
+            "kind": "extra",
+            "spell": "GravesBasicAttackSpread",
+            "spellSpeed": 3800,
+            "missileSpeed": 3800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

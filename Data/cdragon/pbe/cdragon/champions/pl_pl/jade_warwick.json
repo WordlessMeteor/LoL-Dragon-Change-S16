@@ -1,0 +1,651 @@
+{
+    "id": 60019,
+    "alias": "Jade_Warwick",
+    "name": "Warwick",
+    "title": "Krwawy Łowca",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60019.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 60.135,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.88,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 526,
+        "healthPerLevel": 98,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 220,
+        "manaPerLevel": 30,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 345,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_WarwickPassive",
+            "name": "Wieczne Pragnienie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_innerhunger.png",
+            "ranks": 1,
+            "summary": "Każdy atak Warwicka go leczy. Każdy kolejny atak przeciwko temu samemu celowi skradnie mu więcej zdrowia.",
+            "description": "Podstawowe ataki Warwicka zadają 3–16 (Poziom 1–18) pkt. dodatkowych obrażeń magicznych i zapewniają mu leczenie o tej samej wartości. Ten efekt kumuluje się z każdym kolejnym trafieniem, maksymalnie do 3 razy.",
+            "markup": "Podstawowe ataki Warwicka zadają <magicDamage><number of=\"OnHitDamage\">3–16 (Poziom 1–18)</number> pkt. dodatkowych obrażeń magicznych</magicDamage> i zapewniają mu <healing>leczenie</healing> o tej samej wartości. Ten efekt kumuluje się z każdym kolejnym trafieniem, maksymalnie do 3 razy.",
+            "values": {
+                "Jade_WarwickPassiveStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "3–16 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.5,
+                                4,
+                                4.5,
+                                5,
+                                5.5,
+                                6,
+                                6.5,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_WarwickQ",
+            "name": "Cios Wygłodniałego",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_severarmor.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "summary": "Wgryza się w przeciwnika i leczy Warwicka.",
+            "description": "Uderza przeciwnika, zadając obrażenia magiczne za wyższą z dwóch wartości: 75/125/175/225/275 (+100% mocy umiejętności) i 8/10/12/14/16% + 100% mocy umiejętności pkt. maksymalnego zdrowia celu (potworom zadaje tylko obrażenia stałe), oraz lecząc Warwicka o wartość 80% zadanych obrażeń.",
+            "markup": "Uderza przeciwnika, zadając <magicDamage>obrażenia magiczne</magicDamage> za wyższą z dwóch wartości: <magicDamage><number of=\"TotalFlatDamage\">75/125/175/225/275 (+100% mocy umiejętności)</number></magicDamage> i <magicDamage><number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">8/10/12/14/16%</number> + <number of=\"APDamage\">100% mocy umiejętności</number></magicDamage> pkt. maksymalnego zdrowia celu (potworom zadaje tylko obrażenia stałe), oraz <healing>lecząc</healing> Warwicka o wartość <number of=\"HealingRatio\" times=\"100\" unit=\"%\">80%</number> zadanych obrażeń.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "% maksymalnego zdrowia",
+                    "text": "8/10/12/14/16%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "HealingRatio": [
+                    0.8
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16
+                ]
+            },
+            "formulas": {
+                "APDamage": {
+                    "text": "100% mocy umiejętności",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalFlatDamage": {
+                    "text": "75/125/175/225/275 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_WarwickW",
+            "name": "Zew Łowcy",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_frenziedstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                27,
+                24,
+                21,
+                18
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "recharge": [
+                3
+            ],
+            "range": [
+                1250
+            ],
+            "summary": "Warwick wyje, zwiększając na chwilę prędkość ataku wszystkich sojuszniczych bohaterów.",
+            "description": "Warwick wyje, inspirując wszystkich sojuszniczych bohaterów, co zwiększa prędkość ataku Warwicka o 40/50/60/70/80%, a prędkość ataku sojuszników o 20/25/30/35/40% na 10 sek.",
+            "markup": "Warwick wyje, inspirując wszystkich sojuszniczych bohaterów, co zwiększa <attackSpeed>prędkość ataku Warwicka o <number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">40/50/60/70/80%</number></attackSpeed>, a <attackSpeed>prędkość ataku sojuszników o <number of=\"AllyAttackSpeedMod\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></attackSpeed> na <number of=\"AttackSpeedDuration\">10</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "30/27/24/21/18"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "AllyAttackSpeedMod": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    10
+                ],
+                "AttackSpeedMod": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "Range": [
+                    1200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "aroundSelf"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_WarwickE",
+            "name": "Zapach Krwi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_bloodscent.png",
+            "ranks": 5,
+            "costText": "Biernie",
+            "range": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "summary": "Warwick biernie wyczuwa osłabionych wrogich bohaterów w pobliżu. Zapach krwi wprowadza go w szał i powoduje, że porusza się z niezwykłą prędkością.",
+            "description": "Biernie: Warwick wykrywa wrogich bohaterów posiadających mniej niż 50% zdrowia w odległości do 1500/2300/3100/3900/4700 jedn. Kiedy wyczuje takiego przeciwnika, zyskuje premię 20/25/30/35/40% do prędkości ruchu.",
+            "markup": "<spellPassive>Biernie: </spellPassive>Warwick wykrywa wrogich bohaterów posiadających mniej niż 50% zdrowia w odległości do <number of=\"Range\">1500/2300/3100/3900/4700</number> jedn. Kiedy wyczuje takiego przeciwnika, zyskuje premię <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> do prędkości ruchu</speed>.",
+            "levelUp": [
+                {
+                    "name": "Zasięg wykrywania",
+                    "text": "1500/2300/3100/3900/4700"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "MSBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "Range": [
+                    1500,
+                    2300,
+                    3100,
+                    3900,
+                    4700
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1500,
+                        2300,
+                        3100,
+                        3900,
+                        4700
+                    ]
+                }
+            ],
+            "castRange": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "displayRange": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_WarwickR",
+            "name": "Bezkresna Niewola",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_infiniteduress.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                80,
+                70
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Warwick rzuca się na wrogiego bohatera, przygważdżając go oraz zadając obrażenia magiczne przez kilka sekund.",
+            "description": "Warwick doskakuje na przód wrogiego bohatera i przygważdża go na 1.8 sek. W tym czasie Warwick atakuje swoją ofiarę 5 razy, zadając łącznie 180/300/420 (+200% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych (nakłada efekty przy trafieniu 5 razy).\nWarwick zyskuje 30% kradzieży życia na czas działania efektu.",
+            "markup": "Warwick doskakuje na przód wrogiego bohatera i <status>przygważdża</status> go na <number of=\"RDuration\">1.8</number> sek. W tym czasie Warwick atakuje swoją ofiarę <number of=\"NumberOfHits\">5</number> razy, zadając łącznie <magicDamage><number of=\"TotalDamage\">180/300/420 (+200% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage> (nakłada efekty przy trafieniu <number of=\"NumberOfHits\">5</number> razy).<br><br>Warwick zyskuje <number of=\"BonusLifesteal\" times=\"100\" unit=\"%\">30%</number> kradzieży życia na czas działania efektu.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "180/300/420"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "90/80/70"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "ADScaling": [
+                    2
+                ],
+                "BonusLifesteal": [
+                    0.3
+                ],
+                "NumberOfHits": [
+                    5
+                ],
+                "RBaseDamage": [
+                    180,
+                    300,
+                    420
+                ],
+                "RDuration": [
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "180/300/420 (+200% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                300,
+                                420
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% dodatkowych obrażeń od ataku",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Samoleczenie",
+        "Pojedynkowicz"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

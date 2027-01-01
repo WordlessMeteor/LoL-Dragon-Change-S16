@@ -1,0 +1,633 @@
+{
+    "id": 60041,
+    "alias": "Jade_Gangplank",
+    "name": "ガングプランク",
+    "title": "大海原の大災厄",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60041.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 23.8,
+        "armorPerLevel": 3.3,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 576,
+        "healthPerLevel": 89,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4399999,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GangplankPassive",
+            "name": "ラム酒に濡れた剣",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_grogsoakedblade.png",
+            "ranks": 1,
+            "summary": "通常攻撃で毒を付与し、毎秒魔法ダメージを与える。このダメージはレベルに応じて増加する。",
+            "description": "通常攻撃で毒を付与し、3秒間、スロウ効果を付与して移動速度を7%低下させ、毎秒4–21 (レベル 1–18)の魔法ダメージを与える。この効果は最大4回スタックする。",
+            "markup": "通常攻撃で毒を付与し、<number of=\"DebuffDuration\">3</number>秒間、<status>スロウ効果</status>を付与して移動速度を<number of=\"MovementSpeedDebuff\" times=\"100\" unit=\"%\">7%</number>低下させ、毎秒<magicDamage><number of=\"TotalDamage\">4–21 (レベル 1–18)</number>の魔法ダメージ</magicDamage>を与える。この効果は最大<number of=\"MaxStacksTooltip\">4</number>回スタックする。",
+            "values": {
+                "DebuffDuration": [
+                    3
+                ],
+                "MaxStacksTooltip": [
+                    4
+                ],
+                "MovementSpeedDebuff": [
+                    0.07
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "4–21 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GangplankQ",
+            "name": "偽りの発砲",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_parley.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 マナ",
+            "range": [
+                625
+            ],
+            "summary": "ピストルで狙いを定めて敵ユニットを撃つ。「偽りの発砲」で敵を倒すと、追加でゴールドを獲得し、マナコストが半分回復する。",
+            "description": "ガングプランクが対象ユニットを射撃して20/45/70/95/120 (+100% 攻撃力)の物理ダメージを与える。偽りの発砲で敵を倒すと、追加で4/6/8/10/12ゴールドを獲得し、マナコストが半分回復する。\n偽りの発砲はクリティカル判定を持ち、近接通常攻撃のように通常攻撃時効果を付与する。\n奪ったゴールドの合計: @f2@ゴールド",
+            "markup": "ガングプランクが対象ユニットを射撃して<physicalDamage><number of=\"ShotDamage\">20/45/70/95/120 (+100% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<spellName>偽りの発砲</spellName>で敵を倒すと、追加で<number of=\"GoldGain\">4/6/8/10/12</number>ゴールドを獲得し、マナコストが半分回復する。<br><br><spellName>偽りの発砲</spellName>はクリティカル判定を持ち、近接通常攻撃のように通常攻撃時効果を付与する。<br><br><gold>奪ったゴールドの合計: @f2@ゴールド</gold>",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "追加ゴールド",
+                    "text": "4/6/8/10/12"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "GoldGain": [
+                    4,
+                    6,
+                    8,
+                    10,
+                    12
+                ],
+                "SpellDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ]
+            },
+            "formulas": {
+                "ShotDamage": {
+                    "text": "20/45/70/95/120 (+100% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GangplankQ",
+                    "speed": 2000,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GangplankW",
+            "name": "壊血病治癒",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_removescurvy.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 マナ",
+            "range": [
+                20
+            ],
+            "summary": "大量のオレンジを食べて、自身に付与されているすべての行動妨害効果を解除し、体力を回復する。",
+            "description": "大量のオレンジを食べて、自身に付与されているすべての行動妨害効果を解除し、体力を80/150/220/290/360 (+100% 魔力)回復する。",
+            "markup": "大量のオレンジを食べて、自身に付与されているすべての行動妨害効果を解除し、<healing>体力を<number of=\"TotalHeal\">80/150/220/290/360 (+100% 魔力)</number></healing>回復する。",
+            "levelUp": [
+                {
+                    "name": "体力回復量",
+                    "text": "80/150/220/290/360"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    80,
+                    150,
+                    220,
+                    290,
+                    360
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "80/150/220/290/360 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                150,
+                                220,
+                                290,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GangplankE",
+            "name": "士気上昇",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_raisemorale.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                1200
+            ],
+            "summary": "空に向けて発砲し、周囲の味方チャンピオンの攻撃力と移動速度を増加させる。",
+            "description": "自動効果: 攻撃力が8/10/12/14/16、移動速度が3/4/5/6/7%増加する。\n発動効果: 空に向けてピストルを撃つ。自動効果が無効になり、7秒間、攻撃力が14/22/30/38/46、移動速度が10/14/18/22/26%増加する。周辺の味方チャンピオンは7秒間、攻撃力が7/11/15/19/23、移動速度が5/7/9/11/13%増加する(ボーナスの半分)。",
+            "markup": "<spellPassive>自動効果: </spellPassive><physicalDamage>攻撃力が<number of=\"PassiveAD\">8/10/12/14/16</number></physicalDamage>、<speed>移動速度が<number of=\"PassiveMS\" times=\"100\" unit=\"%\">3/4/5/6/7%</number></speed>増加する。<br><br><spellActive>発動効果: </spellActive>空に向けてピストルを撃つ。自動効果が無効になり、<number of=\"Duration\">7</number>秒間、<physicalDamage>攻撃力が<number of=\"ActiveAD\">14/22/30/38/46</number></physicalDamage>、<speed>移動速度が<number of=\"ActiveMS\" times=\"100\" unit=\"%\">10/14/18/22/26%</number></speed>増加する。周辺の味方チャンピオンは<number of=\"Duration\">7</number>秒間、<physicalDamage>攻撃力が<number of=\"{2afc05a4}\">7/11/15/19/23</number></physicalDamage>、<speed>移動速度が<number of=\"AllyActiveMS\" times=\"100\" unit=\"%\">5/7/9/11/13%</number></speed>増加する(ボーナスの半分)。",
+            "levelUp": [
+                {
+                    "name": "自動効果による増加攻撃力",
+                    "text": "8/10/12/14/16"
+                },
+                {
+                    "name": "自動効果による増加移動速度",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "発動効果による増加攻撃力",
+                    "text": "14/22/30/38/46"
+                },
+                {
+                    "name": "発動効果による増加移動速度",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "ActiveAD": [
+                    14,
+                    22,
+                    30,
+                    38,
+                    46
+                ],
+                "ActiveMS": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "AllyActiveMS": [
+                    0.05,
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13
+                ],
+                "AllyShareRatio": [
+                    0.5
+                ],
+                "Duration": [
+                    7
+                ],
+                "PassiveAD": [
+                    8,
+                    10,
+                    12,
+                    14,
+                    16
+                ],
+                "PassiveMS": [
+                    0.03,
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07
+                ]
+            },
+            "formulas": {
+                "{2afc05a4}": {
+                    "text": "7/11/15/19/23",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        }
+                    ]
+                },
+                "{a2a00bc1}": {
+                    "text": "0.05/0.07/0.09/0.11/0.13",
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.07,
+                                0.09,
+                                0.11,
+                                0.13
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GangplankR",
+            "name": "一斉砲撃",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_cannonbarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                20000
+            ],
+            "summary": "船に合図を送り、マップ上の指定した範囲を砲撃させ、敵にスロウ効果と継続ダメージを与える。",
+            "description": "船に合図を送り、一定範囲を7秒間砲撃させ、範囲内の敵に25%のスロウ効果を与える。一定範囲に砲弾の雨を降らせる。各砲弾は75/120/165 (+20% 魔力)の魔法ダメージを与える。",
+            "markup": "船に合図を送り、一定範囲を<number of=\"Duration\">7</number>秒間砲撃させ、範囲内の敵に<number of=\"Slow\" times=\"100\" unit=\"%\">25%</number>の<status>スロウ効果</status>を与える。一定範囲に砲弾の雨を降らせる。各砲弾は<magicDamage><number of=\"TotalDamage\">75/120/165 (+20% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "75/120/165"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165
+                ],
+                "Duration": [
+                    7
+                ],
+                "Slow": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165 (+20% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GangplankR_Ball",
+                    "speed": 500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "範囲効果",
+        "バースト"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

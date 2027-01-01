@@ -1,0 +1,1007 @@
+{
+    "id": 245,
+    "alias": "Ekko",
+    "name": "Ekko",
+    "title": "Cậu Bé Đảo Lộn Thời Gian",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/245.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 99,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EkkoPassive",
+            "name": "Động Cơ Z Cộng Hưởng",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_p.png",
+            "ranks": 1,
+            "summary": "Mỗi đòn đánh hoặc kỹ năng sát thương thứ ba lên cùng mục tiêu sẽ khiến chúng chịu thêm sát thương phép, và tăng cho Ekko lượng lớn tốc độ di chuyển nếu đó là tướng.",
+            "description": "Mỗi 3 Đòn Đánh hoặc Kỹ Năng gây sát thương lên cùng một mục tiêu sẽ gây thêm 30–140 (Cấp độ 1–18) (+80% SMPT) sát thương phép. Nếu mục tiêu là tướng, Ekko được tăng 50/60/70/80% (Cấp độ 1/6/11/16) Tốc Độ Di Chuyển trong 2/2.5/3 (Cấp độ 1/6/11) giây. Hiệu ứng này không thể kích hoạt trên cùng một kẻ địch nhiều hơn một lần mỗi 4 giây.",
+            "details": "Hiệu ứng này gây 270% sát thương lên quái.",
+            "markup": "Mỗi 3 Đòn Đánh hoặc Kỹ Năng gây sát thương lên cùng một mục tiêu sẽ gây thêm <magicDamage><number of=\"ThreeHitDamage\">30–140 (Cấp độ 1–18) (+80% SMPT)</number> sát thương phép</magicDamage>. Nếu mục tiêu là tướng, Ekko được tăng <speed><number of=\"BonusMS\" times=\"100\" unit=\"%\">50/60/70/80% (Cấp độ 1/6/11/16)</number> Tốc Độ Di Chuyển</speed> trong <number of=\"SpeedDuration\">2/2.5/3 (Cấp độ 1/6/11)</number> giây. Hiệu ứng này không thể kích hoạt trên cùng một kẻ địch nhiều hơn một lần mỗi <number of=\"LockoutTime\">4</number> giây.",
+            "values": {
+                "LockoutTime": [
+                    4
+                ],
+                "ModesMultiplier": [
+                    1
+                ],
+                "MonsterMod": [
+                    2.7
+                ]
+            },
+            "formulas": {
+                "BonusMS": {
+                    "text": "50/60/70/80% (Cấp độ 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SpeedDuration": {
+                    "text": "2/2.5/3 (Cấp độ 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "ThreeHitDamage": {
+                    "text": "30–140 (Cấp độ 1–18) (+80% SMPT)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ModesMultiplier": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ThreeHitDamage": {
+                            "text": "33–154 (Cấp độ 1–18) (+88% SMPT)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        33,
+                                        44,
+                                        55,
+                                        66,
+                                        77,
+                                        88,
+                                        93.5,
+                                        99,
+                                        104.5,
+                                        110,
+                                        115.5,
+                                        121,
+                                        126.5,
+                                        132,
+                                        137.5,
+                                        143,
+                                        148.5,
+                                        154
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "88% SMPT",
+                                    "values": [
+                                        0.88
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Mỗi 3 Đòn Đánh hoặc Kỹ Năng gây sát thương lên cùng một mục tiêu sẽ gây thêm 33–154 (Cấp độ 1–18) (+88% SMPT) sát thương phép. Nếu mục tiêu là tướng, Ekko được tăng 50/60/70/80% (Cấp độ 1/6/11/16) Tốc Độ Di Chuyển trong 2/2.5/3 (Cấp độ 1/6/11) giây. Hiệu ứng này không thể kích hoạt trên cùng một kẻ địch nhiều hơn một lần mỗi 4 giây.",
+                    "markup": "Mỗi 3 Đòn Đánh hoặc Kỹ Năng gây sát thương lên cùng một mục tiêu sẽ gây thêm <magicDamage><number of=\"ThreeHitDamage\">33–154 (Cấp độ 1–18) (+88% SMPT)</number> sát thương phép</magicDamage>. Nếu mục tiêu là tướng, Ekko được tăng <speed><number of=\"BonusMS\" times=\"100\" unit=\"%\">50/60/70/80% (Cấp độ 1/6/11/16)</number> Tốc Độ Di Chuyển</speed> trong <number of=\"SpeedDuration\">2/2.5/3 (Cấp độ 1/6/11)</number> giây. Hiệu ứng này không thể kích hoạt trên cùng một kẻ địch nhiều hơn một lần mỗi <number of=\"LockoutTime\">4</number> giây."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EkkoQ",
+            "name": "Dây Cót Thời Gian",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Năng Lượng",
+            "range": [
+                1075
+            ],
+            "summary": "Ekko tung ra một quả lựu đạn, thứ sẽ phát nổ tạo ra một trường thời gian bóp méo khi trúng một tướng địch, làm chậm và gây sát thương lên mọi đơn vị bên trong. Sau đó, nó sẽ quay trở lại với Ekko, gây sát thương trên đường về.",
+            "description": "Ekko ném một thiết bị gây 80/95/110/125/140 (+30% SMPT) sát thương phép. Khi trúng tướng hoặc đến cuối tầm thi triển, nó mở rộng thành một vùng sẽ Làm Chậm kẻ địch bên trong đi 40/45/50/55/60%. Sau khi mở rộng, Ekko triệu hồi nó trở lại, gây 40/65/90/115/140 (+70% SMPT) sát thương phép.",
+            "markup": "Ekko ném một thiết bị gây <magicDamage><number of=\"InitialDamage\">80/95/110/125/140 (+30% SMPT)</number> sát thương phép</magicDamage>. Khi trúng tướng hoặc đến cuối tầm thi triển, nó mở rộng thành một vùng sẽ <status>Làm Chậm</status> kẻ địch bên trong đi <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">40/45/50/55/60%</number>. Sau khi mở rộng, Ekko triệu hồi nó trở lại, gây <magicDamage><number of=\"RecallDamage\">40/65/90/115/140 (+70% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "Sát thương Tung ra",
+                    "text": "80/95/110/125/140"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Sát thương Thu về",
+                    "text": "40/65/90/115/140"
+                }
+            ],
+            "values": {
+                "ExpandDuration": [
+                    1.75
+                ],
+                "OutgoingDamage": [
+                    80,
+                    95,
+                    110,
+                    125,
+                    140
+                ],
+                "ReturnDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "SlowAPRatio": [
+                    0
+                ],
+                "SlowPercent": [
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowZoneRadius": [
+                    165
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "80/95/110/125/140 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110,
+                                125,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RecallDamage": {
+                    "text": "40/65/90/115/140 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OutgoingDamage": [
+                            90,
+                            105,
+                            120,
+                            135,
+                            150
+                        ],
+                        "ReturnDamage": [
+                            50,
+                            75,
+                            100,
+                            125,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "90/105/120/135/150 (+30% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        105,
+                                        120,
+                                        135,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SMPT",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecallDamage": {
+                            "text": "50/75/100/125/150 (+70% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SMPT",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ekko ném một thiết bị gây 90/105/120/135/150 (+30% SMPT) sát thương phép. Khi trúng tướng hoặc đến cuối tầm thi triển, nó mở rộng thành một vùng sẽ Làm Chậm kẻ địch bên trong đi 40/45/50/55/60%. Sau khi mở rộng, Ekko triệu hồi nó trở lại, gây 50/75/100/125/150 (+70% SMPT) sát thương phép.",
+                    "markup": "Ekko ném một thiết bị gây <magicDamage><number of=\"InitialDamage\">90/105/120/135/150 (+30% SMPT)</number> sát thương phép</magicDamage>. Khi trúng tướng hoặc đến cuối tầm thi triển, nó mở rộng thành một vùng sẽ <status>Làm Chậm</status> kẻ địch bên trong đi <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">40/45/50/55/60%</number>. Sau khi mở rộng, Ekko triệu hồi nó trở lại, gây <magicDamage><number of=\"RecallDamage\">50/75/100/125/150 (+70% SMPT)</number> sát thương phép</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EkkoQMis",
+                    "speed": 1650,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "EkkoQReturn",
+                    "speed": 2300,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "EkkoQReturnDead",
+                    "speed": 2300,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EkkoW",
+            "name": "Lưỡng Giới Đồng Quy",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Năng Lượng",
+            "range": [
+                1600
+            ],
+            "summary": "Đòn đánh của Ekko gây thêm sát thương phép lên các kẻ địch thấp máu. Cậu có thể dùng Lưỡng Giới Đồng Quy để tạo ra một vùng thời không sau vài giây giúp làm chậm kẻ địch đứng trong đó. Nếu Ekko đi vào vùng thời không, cậu có lá chắn và làm choáng kẻ địch.",
+            "description": "Nội Tại: Đòn Đánh của Ekko lên các kẻ địch dưới 30% Máu sẽ gây sát thương phép dựa trên 3% (+3% / 100 SMPT) Máu đã mất.\nKích Hoạt: Ekko phóng ra một vùng thời không tồn tại trong 1.5 giây sau một khoảng trễ, Làm Chậm các kẻ địch bên trong đi 40%. Nếu Ekko bước vào vùng này, cậu ấy sẽ kích nổ nó, Làm Choáng trong 2.25 giây và nhận 100/120/140/160/180 (+150% SMPT) Lá Chắn.",
+            "details": "Sức Mạnh Công Kích cộng thêm gây tối thiểu 15 và tối đa 150 sát thương lên lính và quái.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Đòn Đánh của Ekko lên các kẻ địch dưới <number of=\"BelowHealthThreshold\" times=\"100\" unit=\"%\">30%</number> Máu sẽ gây <magicDamage>sát thương phép dựa trên <number of=\"MissingHealthPercent\" times=\"100\" unit=\"%\">3% (+3% / 100 SMPT)</number> Máu đã mất</magicDamage>.<br><br><spellActive>Kích Hoạt:</spellActive> Ekko phóng ra một vùng thời không tồn tại trong <number of=\"SlowZoneDuration\">1.5</number> giây sau một khoảng trễ, <status>Làm Chậm</status> các kẻ địch bên trong đi <number of=\"SlowPercent\" unit=\"%\">40%</number>. Nếu Ekko bước vào vùng này, cậu ấy sẽ kích nổ nó, <status>Làm Choáng</status> trong <number of=\"StunDuration\">2.25</number> giây và nhận <shield><number of=\"TotalShield\">100/120/140/160/180 (+150% SMPT)</number> Lá Chắn</shield>.",
+            "levelUp": [
+                {
+                    "name": "Giá trị lá chắn",
+                    "text": "100/120/140/160/180"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    375
+                ],
+                "BaseOnHitDamage": [
+                    3
+                ],
+                "BelowHealthThreshold": [
+                    0.3
+                ],
+                "DelayBeforeDetonation": [
+                    3
+                ],
+                "DelayBeforeEnemyCanSee": [
+                    2
+                ],
+                "OnHitMaxMinionDamage": [
+                    150
+                ],
+                "OnHitMinMinionDamage": [
+                    15
+                ],
+                "ShieldBase": [
+                    100,
+                    120,
+                    140,
+                    160,
+                    180
+                ],
+                "SlowPercent": [
+                    40
+                ],
+                "SlowZoneDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    2.25
+                ]
+            },
+            "formulas": {
+                "MissingHealthPercent": {
+                    "text": "3% (+3% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 SMPT",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/120/140/160/180 (+150% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                120,
+                                140,
+                                160,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% SMPT",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{79b6144b}": {
+                    "text": "300% / 100 Máu đã mất của mục tiêu (+3% / 100 SMPT × Máu đã mất của mục tiêu)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ap*target's missing health",
+                            "text": "3% / 100 SMPT × Máu đã mất của mục tiêu",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's missing health",
+                            "text": "300% / 100 Máu đã mất của mục tiêu",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseOnHitDamage": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHealthPercent": {
+                            "text": "4% (+3% / 100 SMPT)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 SMPT",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "{79b6144b}": {
+                            "text": "400% / 100 Máu đã mất của mục tiêu (+3% / 100 SMPT × Máu đã mất của mục tiêu)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "3% / 100 SMPT × Máu đã mất của mục tiêu",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "400% / 100 Máu đã mất của mục tiêu",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội Tại: Đòn Đánh của Ekko lên các kẻ địch dưới 30% Máu sẽ gây sát thương phép dựa trên 4% (+3% / 100 SMPT) Máu đã mất.\nKích Hoạt: Ekko phóng ra một vùng thời không tồn tại trong 1.5 giây sau một khoảng trễ, Làm Chậm các kẻ địch bên trong đi 40%. Nếu Ekko bước vào vùng này, cậu ấy sẽ kích nổ nó, Làm Choáng trong 2.25 giây và nhận 100/120/140/160/180 (+150% SMPT) Lá Chắn.",
+                    "markup": "<spellPassive>Nội Tại:</spellPassive> Đòn Đánh của Ekko lên các kẻ địch dưới <number of=\"BelowHealthThreshold\" times=\"100\" unit=\"%\">30%</number> Máu sẽ gây <magicDamage>sát thương phép dựa trên <number of=\"MissingHealthPercent\" times=\"100\" unit=\"%\">4% (+3% / 100 SMPT)</number> Máu đã mất</magicDamage>.<br><br><spellActive>Kích Hoạt:</spellActive> Ekko phóng ra một vùng thời không tồn tại trong <number of=\"SlowZoneDuration\">1.5</number> giây sau một khoảng trễ, <status>Làm Chậm</status> các kẻ địch bên trong đi <number of=\"SlowPercent\" unit=\"%\">40%</number>. Nếu Ekko bước vào vùng này, cậu ấy sẽ kích nổ nó, <status>Làm Choáng</status> trong <number of=\"StunDuration\">2.25</number> giây và nhận <shield><number of=\"TotalShield\">100/120/140/160/180 (+150% SMPT)</number> Lá Chắn</shield>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EkkoE",
+            "name": "Biến Chuyển Pha",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Năng Lượng",
+            "range": [
+                325
+            ],
+            "summary": "Ekko lướt đi né tránh sát thương và kích hoạt Động Cơ Zero. Đòn tấn công tiếp theo của cậu sẽ gây thêm sát thương và bóp méo thời gian, dịch chuyển tức thời cậu đến mục tiêu.",
+            "description": "Ekko lướt đi và cường hóa Đòn đánh kế tiếp của mình để có thêm tầm đánh, sau đó dịch chuyển bản thân đến vị trí của mục tiêu, gây thêm 50/75/100/125/150 (+40% SMPT) sát thương phép.",
+            "details": "Ekko có thể thoải mái sử dụng các Kỹ năng khác của mình trong khi lướt.",
+            "markup": "Ekko lướt đi và cường hóa Đòn đánh kế tiếp của mình để có thêm tầm đánh, sau đó dịch chuyển bản thân đến vị trí của mục tiêu, gây thêm <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+40% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    300
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "DashDistance": [
+                    350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EkkoR",
+            "name": "Đột Phá Thời Gian",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                80,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                850
+            ],
+            "summary": "Ekko tự đảo lộn dòng thời gian của bản thân, khiến cậu trở nên không thể bị chọn làm mục tiêu và quay về thời điểm thích hợp trong quá khứ. Cậu ta biến trở lại địa điểm vài giây trước, và hồi máu một phần sát thương nhận vào trong thời gian đó. Kẻ địch đứng gần địa điểm này sẽ phải chịu rất nhiều sát thương.",
+            "description": "Ekko quay ngược thời gian, vào trạng thái Ngưng Đọng trong khi dịch chuyển về vị trí cậu ở trước đó 4 giây và gây 200/350/500 (+175% SMPT) sát thương phép lên những kẻ địch ở gần. Ngoài ra, Ekko hồi lại 100/150/200 (+60% SMPT) Máu, tăng thêm 3% với mỗi 1% Máu mà cậu mất trong 4 giây vừa rồi.",
+            "details": "Sẽ kích nổ vùng cầu thời không từ Lưỡng Giới Đồng Quy [W] nếu Ekko đi xuyên qua.\nĐơn vị trong trạng thái Ngưng Đọng sẽ không thể di chuyển hoặc hành động, tuy nhiên được Bất Tử và Không Thể Chỉ Định.",
+            "markup": "Ekko quay ngược thời gian, vào trạng thái Ngưng Đọng trong khi dịch chuyển về vị trí cậu ở trước đó 4 giây và gây <magicDamage><number of=\"TotalDamage\">200/350/500 (+175% SMPT)</number> sát thương phép</magicDamage> lên những kẻ địch ở gần. Ngoài ra, Ekko hồi lại <healing><number of=\"TotalBaseHeal\">100/150/200 (+60% SMPT)</number> Máu</healing>, tăng thêm <number of=\"PercentHealAmpPerPercentMissingHealth\" unit=\"%\">3%</number> với mỗi 1% Máu mà cậu mất trong 4 giây vừa rồi.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Hồi Máu",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "110/80/50"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    375
+                ],
+                "Damage": [
+                    200,
+                    350,
+                    500
+                ],
+                "FlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentHealAmpPerPercentMissingHealth": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalBaseHeal": {
+                    "text": "100/150/200 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "200/350/500 (+175% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "175% SMPT",
+                            "values": [
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Dồn Sát Thương",
+        "Cơ Động"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02422
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.01975
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EkkoBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.26,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "EkkoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "EkkoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

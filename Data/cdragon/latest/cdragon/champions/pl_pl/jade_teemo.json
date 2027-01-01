@@ -1,0 +1,647 @@
+{
+    "id": 60017,
+    "alias": "Jade_Teemo",
+    "name": "Teemo",
+    "title": "Chyży Zwiadowca",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60017.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 21.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 47.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 82,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TeemoPassive",
+            "name": "Kamuflaż",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_camouflage.png",
+            "ranks": 1,
+            "summary": "Pozostając przez jakiś czas w bezruchu i nie wykonując żadnych akcji, Teemo na czas nieokreślony staje się niewidzialny. Po utracie niewidzialności Teemo zyskuje Element Zaskoczenia, zwiększając swoją prędkość ataku na kilka sekund.",
+            "description": "Jeśli Teemo przez 2 sek. pozostanie w bezruchu i nie otrzyma obrażeń, stanie się niewidzialny, dopóki się nie poruszy.\nPo przerwaniu tej niewidzialności Teemo zyskuje 40% prędkości ataku na 3 sek.",
+            "details": "Niewidzialne jednostki mogą zostać ujawnione tylko przez wieże lub prawdziwe widzenie.",
+            "markup": "Jeśli Teemo przez <number of=\"StealthCooldownDuration\">2</number> sek. pozostanie w bezruchu i nie otrzyma obrażeń, stanie się <keywordStealth>niewidzialny</keywordStealth>, dopóki się nie poruszy.<br><br>Po przerwaniu tej <keywordStealth>niewidzialności</keywordStealth> Teemo zyskuje <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">40%</number> prędkości ataku</attackSpeed> na <number of=\"AttackSpeedDuration\">3</number> sek.",
+            "values": {
+                "AttackSpeedBonus": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "StealthCooldownDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TeemoQ",
+            "name": "Oślepiająca Strzałka",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_tranquilizingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                680
+            ],
+            "summary": "Oślepia wroga potężnym jadem, zadając mu obrażenia i oślepiając go na czas działania.",
+            "description": "Zadaje 80/125/170/215/260 (+70% mocy umiejętności) pkt. obrażeń magicznych oraz oślepia cel na 1.5/1.75/2/2.25/2.5 sek.",
+            "markup": "<mainText>Zadaje <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> oraz <status>oślepia</status> cel na <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number> sek.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Czas działania",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TeemoW",
+            "name": "Szybkie Ruchy",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_movequick.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "Teemo truchta, biernie zwiększając prędkość ruchu do momentu zostania trafionym przez wrogiego bohatera bądź wieżę. Teemo może szybko biec, dzięki czemu na chwilę zyskuje dodatkową prędkość ruchu, która nie jest redukowana przez trafienie.",
+            "description": "Biernie: Prędkość ruchu Teemo zostaje zwiększona o 10/14/18/22/26%, chyba że w przeciągu 5 sek. został trafiony przez wrogiego bohatera bądź wieżę.\nUżycie: Teemo zyskuje 20/28/36/44/52% prędkości ruchu na 3 sek. Premia aktywna nie jest tracona w przypadku trafienia.",
+            "markup": "<mainText><spellPassive>Biernie:</spellPassive> <speed>Prędkość ruchu</speed> Teemo zostaje zwiększona o <number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">10/14/18/22/26%</number>, chyba że w przeciągu <number of=\"PassiveCooldownOnDamageTaken\">5</number> sek. został trafiony przez wrogiego bohatera bądź wieżę.<br><br><spellActive>Użycie: </spellActive>Teemo zyskuje <speed><number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> prędkości ruchu</speed> na <number of=\"ActiveMoveSpeedBuffDuration\">3</number> sek. Premia aktywna nie jest tracona w przypadku trafienia.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Prędkość ruchu efektu biernego",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Prędkość ruchu efektu użycia",
+                    "text": "20/28/36/44/52%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TeemoE",
+            "name": "Toksyczne Strzałki",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_poisoneddart.png",
+            "ranks": 5,
+            "range": [
+                680
+            ],
+            "summary": "Każdy atak Teemo zatruwa cel, zadając obrażenia przy trafieniu i w czasie.",
+            "description": "Ataki podstawowe Teemo zatruwają cel, zadając 10/20/30/40/50 (+30% mocy umiejętności) pkt. obrażeń magicznych przy trafieniu oraz 6/12/18/24/30 (+10% mocy umiejętności) pkt. obrażeń magicznych co sekundę przez 4 sek.",
+            "markup": "Ataki podstawowe Teemo zatruwają cel, zadając <magicDamage><number of=\"ImpactCalculatedDamage\">10/20/30/40/50 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> przy trafieniu oraz <magicDamage><number of=\"TickCalculatedDamage\">6/12/18/24/30 (+10% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> co sekundę przez <number of=\"PoisonDuration\">4</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia od uderzenia",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Obrażenia na sekundę",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "MonsterMod": [
+                    1.45
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "10/20/30/40/50 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% mocy umiejętności",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Attack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Crit",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TeemoR",
+            "name": "Trująca Pułapka",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_archersmark.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                75,
+                100,
+                125
+            ],
+            "costText": "75/100/125 Mana",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                35,
+                31,
+                27
+            ],
+            "range": [
+                230
+            ],
+            "summary": "Teemo rzuca trującą pułapką wybuchową w postaci jednego z grzybów, które trzyma w plecaku. Po uruchomieniu pułapka wypuści obłok trucizny, spowalniając wrogów i zadając obrażenia w czasie.",
+            "description": "Teemo kładzie grzybową pułapkę, która wybucha, gdy ktoś na nią nadepnie. Pułapki spowalniają o 30/40/50% i zadają 200/325/450 (+50% mocy umiejętności) pkt. obrażeń magicznych w ciągu 4 sek. Wrogowie zostają ujawnieni na tyle samo czasu.\nPułapki utrzymują się przez 10 min i są ukryte. Ta umiejętność ma następującą liczbę ładunków: 3 (35/31/27 sek. odnowienia).",
+            "markup": "Teemo kładzie grzybową pułapkę, która wybucha, gdy ktoś na nią nadepnie. Pułapki <status>spowalniają</status> o <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> i zadają <magicDamage><number of=\"TotalDamage\">200/325/450 (+50% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> w ciągu <number of=\"DebuffDuration\">4</number> sek. Wrogowie zostają ujawnieni na tyle samo czasu.<br><br>Pułapki utrzymują się przez <number of=\"MushroomDuration\">10</number> min i są ukryte. Ta umiejętność ma następującą liczbę ładunków: 3 (35/31/27 sek. odnowienia).",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Koszt many",
+                    "text": "75/100/125"
+                },
+                {
+                    "name": "Ładowanie amunicji",
+                    "text": "35/31/27"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxAmmo": [
+                    3
+                ],
+                "MushroomDuration": [
+                    10
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                230
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Obrażenia w czasie",
+        "Ukrywanie się"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1300
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1300
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

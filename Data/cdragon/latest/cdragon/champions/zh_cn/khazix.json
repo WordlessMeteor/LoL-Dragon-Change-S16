@@ -1,0 +1,884 @@
+{
+    "id": 121,
+    "alias": "Khazix",
+    "name": "卡兹克",
+    "title": "虚空掠夺者",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 643,
+        "healthPerLevel": 99,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 327,
+        "manaPerLevel": 40,
+        "manaRegen": 1.518,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KhazixPassive",
+            "name": "无形威胁",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_p.png",
+            "ranks": 1,
+            "summary": "附近陷入孤立无援状态的敌人会被标记出来。卡兹克的技能会与孤立无援的目标产生交互作用。\n当卡兹克没有被敌方队伍所看见时，他会获得无形威胁，使他的下次对敌方英雄发动的普通攻击造成额外魔法伤害，并使目标减速数秒。",
+            "description": "当卡兹克没有在敌方队伍的视野内时，他的下次对敌方英雄发起的攻击会造成额外的22–141 (等级 1–18) (+50% 额外攻击力)魔法伤害和持续2秒的25%减速。\n附近没有友军的敌人会处于孤立无援状态。",
+            "markup": "当卡兹克没有在敌方队伍的视野内时，他的下次对敌方英雄发起的攻击会造成额外的<magicDamage><number of=\"TotalDamage\">22–141 (等级 1–18) (+50% 额外攻击力)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDuration\">2</number>秒的<number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number><status>减速</status>。<br><br>附近没有友军的敌人会处于<keywordMajor>孤立无援</keywordMajor>状态。",
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "IsolationRange": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "22–141 (等级 1–18) (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                29,
+                                36,
+                                43,
+                                50,
+                                57,
+                                64,
+                                71,
+                                78,
+                                85,
+                                92,
+                                99,
+                                106,
+                                113,
+                                120,
+                                127,
+                                134,
+                                141
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.55
+                        ],
+                        "SlowAmount": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "22–141 (等级 1–18) (+55% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        22,
+                                        29,
+                                        36,
+                                        43,
+                                        50,
+                                        57,
+                                        64,
+                                        71,
+                                        78,
+                                        85,
+                                        92,
+                                        99,
+                                        106,
+                                        113,
+                                        120,
+                                        127,
+                                        134,
+                                        141
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% 额外攻击力",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "当卡兹克没有在敌方队伍的视野内时，他的下次对敌方英雄发起的攻击会造成额外的22–141 (等级 1–18) (+55% 额外攻击力)魔法伤害和持续2秒的35%减速。\n附近没有友军的敌人会处于孤立无援状态。",
+                    "markup": "当卡兹克没有在敌方队伍的视野内时，他的下次对敌方英雄发起的攻击会造成额外的<magicDamage><number of=\"TotalDamage\">22–141 (等级 1–18) (+55% 额外攻击力)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDuration\">2</number>秒的<number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number><status>减速</status>。<br><br>附近没有友军的敌人会处于<keywordMajor>孤立无援</keywordMajor>状态。"
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KhazixQ",
+            "name": "品尝恐惧",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 法力",
+            "range": [
+                325
+            ],
+            "summary": "对目标造成物理伤害。对孤立无援的目标造成的伤害会提高。如果他选择进化收割利爪的话，这个技能会在对抗孤立无援的目标时返还一部分冷却时间。卡兹克也会提升他的普通攻击和品尝恐惧的距离。",
+            "description": "卡兹克斩击一名附近的敌人，造成80/105/130/155/180 (+105% 额外攻击力)物理伤害。这个技能对孤立无援的目标造成168/220.5/273/325.5/378 (+220.5% 额外攻击力)伤害作为替代。",
+            "details": "进化版技能 - 被动：卡兹克提升这个技能和他的攻击的距离。\n进化版技能 - 主动：卡兹克用强化过的利爪进行斩击，造成80/105/130/155/180 (+105% 额外攻击力)伤害。对抗孤立无援的目标时，这个技能造成168/220.5/273/325.5/378 (+220.5% 额外攻击力)伤害作为替代，并使冷却时间缩短45%。",
+            "markup": "卡兹克斩击一名附近的敌人，造成<physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+105% 额外攻击力)</number>物理伤害</physicalDamage>。这个技能对<keywordMajor>孤立无援</keywordMajor>的目标造成<physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+220.5% 额外攻击力)</number>伤害</physicalDamage>作为替代。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/105/130/155/180"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    1.05
+                ],
+                "EvolutionIsolationCDRPercentage": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/105/130/155/180 (+105% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "105% 额外攻击力",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "IsoDamage": {
+                    "text": "168/220.5/273/325.5/378 (+220.5% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                168,
+                                220.5,
+                                273,
+                                325.5,
+                                378
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "220.5% 额外攻击力",
+                            "values": [
+                                2.205
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ],
+                        "EvolutionIsolationCDRPercentage": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/105/130/155/180 (+115% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        105,
+                                        130,
+                                        155,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% 额外攻击力",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "IsoDamage": {
+                            "text": "168/220.5/273/325.5/378 (+241.5% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        168,
+                                        220.5,
+                                        273,
+                                        325.5,
+                                        378
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "241.5% 额外攻击力",
+                                    "values": [
+                                        2.415
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡兹克斩击一名附近的敌人，造成80/105/130/155/180 (+115% 额外攻击力)物理伤害。这个技能对孤立无援的目标造成168/220.5/273/325.5/378 (+241.5% 额外攻击力)伤害作为替代。",
+                    "markup": "卡兹克斩击一名附近的敌人，造成<physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+115% 额外攻击力)</number>物理伤害</physicalDamage>。这个技能对<keywordMajor>孤立无援</keywordMajor>的目标造成<physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+241.5% 额外攻击力)</number>伤害</physicalDamage>作为替代。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KhazixW",
+            "name": "虚空突刺",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 法力",
+            "range": [
+                1000
+            ],
+            "summary": "卡兹克发射爆炸性的尖刺，对命中的敌人造成物理伤害。卡兹克如果在爆炸范围内，则会回复生命值。如果他选择进化刺鞘的话，虚空突刺现在会呈锥形发射三个尖刺，减速被命中的敌人并使被命中的敌方英雄显形2秒。孤立无援的目标会被减速额外的幅度。",
+            "description": "卡兹克发射一根尖刺，对命中的首个目标及一个小区域内造成75/105/135/165/195 (+100% 额外攻击力)物理伤害。如果卡兹克在该区域内，那么他会回复55/75/95/115/135 (+50% 法术强度)生命值。",
+            "details": "进化版技能：卡兹克发射3根尖刺，每根会对对命中的首个目标及一个小区域内造成75/105/135/165/195 (+100% 额外攻击力)物理伤害，以及持续2.25秒的显形和40%减速。如果卡兹克在爆裂区域内，那么他会回复55/75/95/115/135 (+50% 法术强度)生命值。孤立无援的敌人会被减速60%作为替代。",
+            "markup": "卡兹克发射一根尖刺，对命中的首个目标及一个小区域内造成<physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% 额外攻击力)</number>物理伤害</physicalDamage>。如果卡兹克在该区域内，那么他会回复<healing><number of=\"HealAmount\">55/75/95/115/135 (+50% 法术强度)</number>生命值</healing>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "75/105/135/165/195"
+                },
+                {
+                    "name": "治疗效果",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "HealAPRatio": [
+                    0.5
+                ],
+                "IsolatedSlowDuration": [
+                    2.25
+                ],
+                "IsolatedSlowPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.25
+                ],
+                "SlowPercentage": [
+                    40
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "75/105/135/165/195 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "55/75/95/115/135 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseHeal": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "HealAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HealAmount": {
+                            "text": "70/110/150/190/230 (+100% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 法术强度",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡兹克发射一根尖刺，对命中的首个目标及一个小区域内造成75/105/135/165/195 (+100% 额外攻击力)物理伤害。如果卡兹克在该区域内，那么他会回复70/110/150/190/230 (+100% 法术强度)生命值。",
+                    "markup": "卡兹克发射一根尖刺，对命中的首个目标及一个小区域内造成<physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% 额外攻击力)</number>物理伤害</physicalDamage>。如果卡兹克在该区域内，那么他会回复<healing><number of=\"HealAmount\">70/110/150/190/230 (+100% 法术强度)</number>生命值</healing>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KhazixWMissile",
+                    "speed": 1700,
+                    "width": 70,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KhazixE",
+            "name": "跃击",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 法力",
+            "range": [
+                700
+            ],
+            "summary": "卡兹克跳跃至一个区域，在着陆时造成物理伤害。如果他选择进化虫翼的话，【跃击】的距离会提升并在击杀和助攻时重置冷却时间。",
+            "description": "卡兹克进行跳跃，在着陆时造成65/100/135/170/205 (+40% 额外攻击力)物理伤害。",
+            "details": "进化版技能：卡兹克进行更远距离的跳跃，在着陆时造成65/100/135/170/205 (+40% 额外攻击力)物理伤害。这个技能会在参与击杀后刷新冷却时间。",
+            "markup": "卡兹克进行跳跃，在着陆时造成<physicalDamage><number of=\"TotalDamage\">65/100/135/170/205 (+40% 额外攻击力)</number>物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "65/100/135/170/205"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    65,
+                    100,
+                    135,
+                    170,
+                    205
+                ],
+                "EvolvedLeapRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "65/100/135/170/205 (+40% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                100,
+                                135,
+                                170,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 额外攻击力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KhazixEInvisMissile",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KhazixR",
+            "name": "虚空来袭",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                25000
+            ],
+            "summary": "每升一级此技能都会允许卡兹克进化他的一项技能，给予该技能独特的附加效果。在激活【虚空来袭】时，会使卡兹克变成隐形状态，触发无形威胁并提升移动速度。如果他选择进化动态遮蔽的话，【虚空来袭】获得已提升的隐形持续时间，以及一次额外的使用次数。",
+            "description": "主动：卡兹克进入持续1.25秒的隐形状态并获得40%移动速度。卡兹克可以在12秒内再次施放这个技能。\n被动：升级这个技能会允许卡兹克进化他的一个技能，来为该技能提供额外效果。\n• 品尝恐惧：获得技能距离、攻击距离，并且在对抗孤立无援的目标时会降低45%冷却时间。\n• 虚空突刺：发射3个尖刺，造成40%减速，对抗孤立无援的目标时会提升。\n• 跃击：提升距离并在参与击杀英雄后刷新冷却时间。\n• 虚空来袭： 隐形持续2秒并获得第二段再次施放。",
+            "details": "隐形单位只会被【防御塔】或真实视野显形。",
+            "markup": "<spellActive>主动：</spellActive>卡兹克进入持续<number of=\"StealthDuration\">1.25</number>秒的<keywordStealth>隐形状态</keywordStealth>并获得<speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number>移动速度</speed>。卡兹克可以在<number of=\"RecastWindow\">12</number>秒内<recast>再次施放</recast>这个技能。<br><br><spellPassive>被动：</spellPassive>升级这个技能会允许卡兹克<evolve>进化</evolve>他的一个技能，来为该技能提供额外效果。<li><spellName>品尝恐惧：</spellName>获得技能距离、攻击距离，并且在对抗<keywordMajor>孤立无援</keywordMajor>的目标时会降低45%冷却时间。<li><spellName>虚空突刺：</spellName>发射3个尖刺，造成40%<status>减速</status>，对抗<keywordMajor>孤立无援</keywordMajor>的目标时会提升。<li><spellName>跃击：</spellName>提升距离并在参与击杀英雄后刷新冷却时间。<li><spellName>虚空来袭：</spellName> <keywordStealth>隐形</keywordStealth>持续<number of=\"EvolvedStealthDuration\">2</number>秒并获得第二段<recast>再次施放</recast>。",
+            "levelUp": [
+                {
+                    "name": "进化可用",
+                    "text": "1/2/3"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "BonusMovementSpeedPercent": [
+                    0.4
+                ],
+                "EvolutionsAvailable": [
+                    1,
+                    2,
+                    3
+                ],
+                "EvolvedNumberOfCasts": [
+                    3
+                ],
+                "EvolvedStealthDuration": [
+                    2
+                ],
+                "NumberOfCasts": [
+                    2
+                ],
+                "RecastCD": [
+                    2
+                ],
+                "RecastWindow": [
+                    12
+                ],
+                "StealthDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EvolvedNumberOfCasts": [
+                            4
+                        ],
+                        "EvolvedStealthDuration": [
+                            3
+                        ],
+                        "RecastWindow": [
+                            18
+                        ]
+                    },
+                    "description": "主动：卡兹克进入持续1.25秒的隐形状态并获得40%移动速度。卡兹克可以在18秒内再次施放这个技能。\n被动：升级这个技能会允许卡兹克进化他的一个技能，来为该技能提供额外效果。\n• 品尝恐惧：获得技能距离、攻击距离，并且在对抗孤立无援的目标时会降低45%冷却时间。\n• 虚空突刺：发射3个尖刺，造成40%减速，对抗孤立无援的目标时会提升。\n• 跃击：提升距离并在参与击杀英雄后刷新冷却时间。\n• 虚空来袭： 隐形持续3秒并获得第二段再次施放。",
+                    "markup": "<spellActive>主动：</spellActive>卡兹克进入持续<number of=\"StealthDuration\">1.25</number>秒的<keywordStealth>隐形状态</keywordStealth>并获得<speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number>移动速度</speed>。卡兹克可以在<number of=\"RecastWindow\">18</number>秒内<recast>再次施放</recast>这个技能。<br><br><spellPassive>被动：</spellPassive>升级这个技能会允许卡兹克<evolve>进化</evolve>他的一个技能，来为该技能提供额外效果。<li><spellName>品尝恐惧：</spellName>获得技能距离、攻击距离，并且在对抗<keywordMajor>孤立无援</keywordMajor>的目标时会降低45%冷却时间。<li><spellName>虚空突刺：</spellName>发射3个尖刺，造成40%<status>减速</status>，对抗<keywordMajor>孤立无援</keywordMajor>的目标时会提升。<li><spellName>跃击：</spellName>提升距离并在参与击杀英雄后刷新冷却时间。<li><spellName>虚空来袭：</spellName> <keywordStealth>隐形</keywordStealth>持续<number of=\"EvolvedStealthDuration\">3</number>秒并获得第二段<recast>再次施放</recast>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "爆发",
+        "潜行"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02725
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KhazixBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "KhazixCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "KhazixBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

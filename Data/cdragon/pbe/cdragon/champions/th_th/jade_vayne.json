@@ -1,0 +1,637 @@
+{
+    "id": 60067,
+    "alias": "Jade_Vayne",
+    "name": "Vayne",
+    "title": "นักล่ารัตติกาล",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60067.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 16.7,
+        "armorPerLevel": 3.4,
+        "attackDamage": 53.25,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 442,
+        "healthPerLevel": 83,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VaynePassive",
+            "name": "Night Hunter",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_nighthunter.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "Vayne ไล่ล่าผู้กระทำผิดอย่างไร้ปรานี ได้รับโบนัสความเร็วเคลื่อนที่ขณะเคลื่อนที่เข้าหาแชมเปี้ยนศัตรูใกล้เคียง",
+            "description": "Vayne ไล่ล่าผู้กระทำผิดอย่างไร้ปรานี ได้รับความเร็วเคลื่อนที่ 30 หน่วยขณะเคลื่อนที่เข้าหาแชมเปี้ยนศัตรูใกล้เคียง",
+            "markup": "Vayne ไล่ล่าผู้กระทำผิดอย่างไร้ปรานี ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MovementSpeed\">30</number> หน่วย</speed>ขณะเคลื่อนที่เข้าหาแชมเปี้ยนศัตรูใกล้เคียง",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VayneQ",
+            "name": "Tumble",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_tumble.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 มานา",
+            "range": [
+                300
+            ],
+            "summary": "Vayne กลิ้งตัวไปยังตำแหน่งใหม่เพื่อเล็งยิงนัดถัดไป และการโจมตีปกติครั้งถัดไปสร้างความเสียหายเพิ่มเติม",
+            "description": "ม้วนตัวเป็นระยะสั้น ๆ และการโจมตีปกติครั้งถัดไปภายใน 7 วินาทีจะสร้างโบนัสความเสียหายกายภาพ 30/35/40/45/50% พลังโจมตี หน่วย",
+            "markup": "ม้วนตัวเป็นระยะสั้น ๆ และการโจมตีปกติครั้งถัดไปภายใน <number of=\"BuffDuration\">7</number> วินาทีจะสร้าง<physicalDamage>โบนัสความเสียหายกายภาพ <number of=\"{7f17b837}\">30/35/40/45/50% พลังโจมตี</number> หน่วย</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "อัตราส่วนความเสียหาย",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "Cooldown": [
+                    6,
+                    5,
+                    4,
+                    3,
+                    2
+                ],
+                "ScalingDamage": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "scalingDamageUlt": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "500 (+100% ความเร็วเคลื่อนที่)",
+                    "parts": [
+                        {
+                            "values": [
+                                500
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% ความเร็วเคลื่อนที่",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{7f17b837}": {
+                    "text": "30/35/40/45/50% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30/35/40/45/50% พลังโจมตี",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_Attack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VayneW",
+            "name": "Silver Bolts",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_silveredbolts.png",
+            "ranks": 5,
+            "costText": "ติดตัว",
+            "range": [
+                750
+            ],
+            "summary": "Vayne ชุบลูกศรด้วยโลหะหายาก ซึ่งมีพิษร้ายแรงต่อสิ่งชั่วร้าย ทำให้การโจมตีหรือใช้สกิล 3 ครั้งติดต่อกันใส่เป้าหมายตัวเดิม สร้างโบนัสความเสียหายจริงจากเปอร์เซ็นต์พลังชีวิตสูงสุดของเป้าหมาย",
+            "description": "การโจมตีหรือใช้สกิล 3 ครั้งติดต่อกันใส่ศัตรูตัวเดิม จะสร้างความเสียหายจริงเพิ่มเติม 20/30/40/50/60 หน่วย บวกด้วย 4/5/6/7/8% จากพลังชีวิตสูงสุดของศัตรู (สูงสุด: 200 หน่วยแก่มอนสเตอร์)",
+            "markup": "การโจมตีหรือใช้สกิล 3 ครั้งติดต่อกันใส่ศัตรูตัวเดิม จะสร้าง<trueDamage>ความเสียหายจริง</trueDamage>เพิ่มเติม <number of=\"BaseDamage\">20/30/40/50/60</number> หน่วย บวกด้วย <number of=\"MaxHealthRatio\" times=\"100\" unit=\"%\">4/5/6/7/8%</number> จากพลังชีวิตสูงสุดของศัตรู (สูงสุด: <number of=\"MonsterDamageCap\">200</number> หน่วยแก่มอนสเตอร์)",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายพื้นฐาน",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "ความเสียหายจากพลังชีวิตสูงสุด",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MonsterDamageCap": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/30/40/50/60 (+4/5/6/7/8% พลังชีวิตสูงสุดของเป้าหมาย)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "4/5/6/7/8% พลังชีวิตสูงสุดของเป้าหมาย",
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VayneE",
+            "name": "Condemn",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_condemn.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 มานา",
+            "range": [
+                550
+            ],
+            "summary": "Vayne ชักหน้าไม้ขนาดใหญ่ด้านหลังออกมา แล้วยิงลูกศรยักษ์ใส่เป้าหมาย สร้างความเสียหายและกระแทกศัตรูไปด้านหลัง หากพวกเขาชนเข้ากับกำแพง ศัตรูจะถูกเสียบทะลุ ได้รับโบนัสความเสียหายและติดสตัน",
+            "description": "ยิงลูกศรออกไป สร้างความเสียหายกายภาพ 45/80/115/150/185 (+50% โบนัสพลังโจมตี) หน่วย และกระแทกเป้าหมายไปด้านหลัง หากศัตรูชนเข้ากับกำแพง พวกเขาจะได้รับความเสียหายกายภาพเพิ่มเติม 45/80/115/150/185 (+50% โบนัสพลังโจมตี) หน่วย และถูกสตันเป็นเวลา 1.5 วินาที",
+            "markup": "ยิงลูกศรออกไป สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">45/80/115/150/185 (+50% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และกระแทกเป้าหมายไปด้านหลัง หากศัตรูชนเข้ากับกำแพง พวกเขาจะได้รับ<physicalDamage>ความเสียหายกายภาพเพิ่มเติม <number of=\"{d1c3872a}\">45/80/115/150/185 (+50% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และถูก<status>สตัน</status>เป็นเวลา <number of=\"StunDuration\">1.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "ความเสียหายพื้นฐาน",
+                    "text": "45/80/115/150/185"
+                }
+            ],
+            "values": {
+                "FirstHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "SecondHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "45/80/115/150/185 (+50% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% โบนัสพลังโจมตี",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{d1c3872a}": {
+                    "text": "45/80/115/150/185 (+50% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% โบนัสพลังโจมตี",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneE_Missile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VayneR",
+            "name": "Final Hour",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_inquisition.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 มานา",
+            "range": [
+                1
+            ],
+            "summary": "Vayne เตรียมพร้อมเผชิญหน้าครั้งใหญ่ ได้รับพลังโจมตีเพิ่มเติม สามารถหายตัวขณะใช้สกิล Tumble และเพิ่มโบนัสความเร็วเคลื่อนที่จาก Night Hunter แบบมหาศาล",
+            "description": "Vayne เตรียมพร้อมเผชิญหน้าครั้งใหญ่ ได้รับโบนัสพลังโจมตี 25/40/55 หน่วยเป็นเวลา 8/10/12 วินาที โดยขณะเปิดใช้งาน สกิล Tumble จะมอบสถานะล่องหนเป็นเวลา 1 วินาที และโบนัสความเร็วเคลื่อนที่จาก Night Hunter เพิ่มขึ้นเป็น 90 หน่วย",
+            "details": "ยูนิตล่องหนจะไม่ถูกเผยตัวนอกจากป้อมปราการหรือ True Sight",
+            "markup": "Vayne เตรียมพร้อมเผชิญหน้าครั้งใหญ่ ได้รับ<physicalDamage>โบนัสพลังโจมตี <number of=\"ADMod\">25/40/55</number> หน่วย</physicalDamage>เป็นเวลา <number of=\"Duration\">8/10/12</number> วินาที โดยขณะเปิดใช้งาน สกิล Tumble จะมอบสถานะ<keywordStealth>ล่องหน</keywordStealth>เป็นเวลา <number of=\"InvisibilityDuration\">1</number> วินาที และโบนัส<speed>ความเร็วเคลื่อนที่</speed>จาก <spellName>Night Hunter</spellName> เพิ่มขึ้นเป็น <number of=\"UltimateMovementSpeed\">90</number> หน่วย",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "ระยะเวลา",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "พลังโจมตี",
+                    "text": "25/40/55"
+                }
+            ],
+            "values": {
+                "ADMod": [
+                    25,
+                    40,
+                    55
+                ],
+                "Duration": [
+                    8,
+                    10,
+                    12
+                ],
+                "InvisibilityDuration": [
+                    1
+                ],
+                "UltimateMovementSpeed": [
+                    90
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_VayneR_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "แครี่ท้ายเกม",
+        "ซ่อนเร้น"
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

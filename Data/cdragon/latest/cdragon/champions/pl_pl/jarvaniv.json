@@ -1,0 +1,688 @@
+{
+    "id": 59,
+    "alias": "JarvanIV",
+    "name": "Jarvan IV",
+    "title": "Wzór dla Demacian",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/59.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 104,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 55,
+        "manaRegen": 1.3,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JarvanIVMartialCadence",
+            "name": "Bojowy Rytm",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivp.png",
+            "ranks": 1,
+            "summary": "Pierwszy atak podstawowy Jarvana zadaje wrogowi dodatkowe obrażenia fizyczne, zależne od jego obecnego zdrowia. Przez kilka sekund efekt ten nie zadziała na tego samego wroga.",
+            "description": "Ataki Jarvana zadają dodatkowo obrażenia fizyczne równe 8% aktualnego zdrowia celu. Czas odnowienia tego efektu wynosi 6/5/4/3 (Poziom 1/6/11/16) sek. dla każdego celu.",
+            "details": "Zadaje minimum 20 pkt. i maks. 400 pkt. obrażeń jednostkom niebędącym bohaterami.",
+            "markup": "Ataki Jarvana zadają dodatkowo <physicalDamage>obrażenia fizyczne równe <number of=\"TooltipCurrentHealthDamage\" times=\"100\" unit=\"%\">8%</number> aktualnego zdrowia celu</physicalDamage>. Czas odnowienia tego efektu wynosi <number of=\"TooltipCooldown\">6/5/4/3 (Poziom 1/6/11/16)</number> sek. dla każdego celu.",
+            "values": {
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ],
+                "TooltipCurrentHealthDamage": [
+                    0.08
+                ]
+            },
+            "formulas": {
+                "TooltipCooldown": {
+                    "text": "6/5/4/3 (Poziom 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "JarvanIVDragonStrike",
+            "name": "Cios Smoka",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                770
+            ],
+            "summary": "Jarvan IV wykonuje pchnięcie lancą, zadając obrażenia fizyczne i zmniejszając wartość pancerza przeciwników znajdujących się na jego drodze. Ponadto może przyciągnąć się do Demaciańskiego Sztandaru, podrzucając wrogów na swej drodze.",
+            "description": "Jarvan wydłuża swoją lancę, zadając 90/130/170/210/250 (+145% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i niszcząc 10/14/18/22/26% pancerza na 3 sek.\nJeśli lanca połączy się ze sztandarem pochodzącym z umiejętności Demaciański Sztandar, Jarvan przyciągnie się do niego, podrzucając wrogów na swojej drodze na 0,75 sek.",
+            "details": "Jarvan może się przyciągnąć, nawet gdy jest unieruchomiony.",
+            "markup": "Jarvan wydłuża swoją lancę, zadając <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+145% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i niszcząc <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> pancerza</scaleArmor> na 3 sek.<br><br>Jeśli lanca połączy się ze sztandarem pochodzącym z umiejętności <spellName>Demaciański Sztandar</spellName>, Jarvan przyciągnie się do niego, <status>podrzucając</status> wrogów na swojej drodze na 0,75 sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Redukcja pancerza",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseARShred": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+145% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "145% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+145% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "145% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jarvan wydłuża swoją lancę, zadając 70/110/150/190/230 (+145% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i niszcząc 10/14/18/22/26% pancerza na 3 sek.\nJeśli lanca połączy się ze sztandarem pochodzącym z umiejętności Demaciański Sztandar, Jarvan przyciągnie się do niego, podrzucając wrogów na swojej drodze na 0,75 sek.",
+                    "markup": "Jarvan wydłuża swoją lancę, zadając <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+145% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i niszcząc <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> pancerza</scaleArmor> na 3 sek.<br><br>Jeśli lanca połączy się ze sztandarem pochodzącym z umiejętności <spellName>Demaciański Sztandar</spellName>, Jarvan przyciągnie się do niego, <status>podrzucając</status> wrogów na swojej drodze na 0,75 sek."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JarvanIVGoldenAegis",
+            "name": "Złota Egida",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Jarvan IV przywołuje moc pradawnych królów Demacii, by chronili go i spowolnili przeciwników.",
+            "description": "Jarvan przyzywa egidę, spowalniając pobliskich wrogów o 15/20/25/30/35% na 2 sek. i zyskując 60/80/100/120/140 (+70% dodatkowych obrażeń od ataku) pkt. tarczy. Wartość zostaje zwiększona o 1.3% maksymalnego zdrowia pkt. za każdego trafionego bohatera.",
+            "markup": "Jarvan przyzywa egidę, <status>spowalniając</status> pobliskich wrogów o <number of=\"BaseSlowAmount\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> na 2 sek. i zyskując <shield><number of=\"TotalShield\">60/80/100/120/140 (+70% dodatkowych obrażeń od ataku)</number> pkt. tarczy</shield>. Wartość zostaje zwiększona o <shield><number of=\"BonusShield\">1.3% maksymalnego zdrowia</number></shield> pkt. za każdego trafionego bohatera.",
+            "levelUp": [
+                {
+                    "name": "Wytrzymałość tarczy",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseSlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "BonusShield": {
+                    "text": "1.3% maksymalnego zdrowia",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1.3% maksymalnego zdrowia",
+                            "values": [
+                                0.013
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/80/100/120/140 (+70% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JarvanIVDemacianStandard",
+            "name": "Demaciański Sztandar",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                860
+            ],
+            "summary": "Jarvan IV nosi dumę Demacii, która daje mu bierną premię do prędkości ataku. Użycie Demaciańskiego Sztandaru umożliwia Jarvanowi IV umieszczenie demaciańskiej flagi, która zadaje obrażenia magiczne przy uderzeniu i zwiększa prędkość ataku pobliskich sojuszników.",
+            "description": "Umiejętność bierna: Jarvan zyskuje 20/22.5/25/27.5/30% prędkości ataku.\nUżycie: Jarvan wbija sztandar w ziemię, zadając 80/120/160/200/240 (+80% mocy umiejętności) pkt. obrażeń magicznych i zapewniając sojusznikom w pobliżu sztandaru 20/22.5/25/27.5/30% prędkości ataku na 8 sek.",
+            "markup": "<spellPassive>Umiejętność bierna:</spellPassive> Jarvan zyskuje <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> prędkości ataku</attackSpeed>.<br><br><spellActive>Użycie:</spellActive> Jarvan wbija sztandar w ziemię, zadając <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i zapewniając sojusznikom w pobliżu sztandaru <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> prędkości ataku</attackSpeed> na 8 sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Bierna prędkość ataku",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Prędkość ataku po użyciu",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseAuraAS": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "EBehindJarvanCheck": [
+                    400
+                ],
+                "EDashSpeed": [
+                    1400
+                ],
+                "EKnockUpAoE": [
+                    180
+                ],
+                "PermanentAttackSpeed": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+140% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% mocy umiejętności",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Umiejętność bierna: Jarvan zyskuje 20/22.5/25/27.5/30% prędkości ataku.\nUżycie: Jarvan wbija sztandar w ziemię, zadając 80/120/160/200/240 (+140% mocy umiejętności) pkt. obrażeń magicznych i zapewniając sojusznikom w pobliżu sztandaru 20/22.5/25/27.5/30% prędkości ataku na 8 sek.",
+                    "markup": "<spellPassive>Umiejętność bierna:</spellPassive> Jarvan zyskuje <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> prędkości ataku</attackSpeed>.<br><br><spellActive>Użycie:</spellActive> Jarvan wbija sztandar w ziemię, zadając <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+140% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i zapewniając sojusznikom w pobliżu sztandaru <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> prędkości ataku</attackSpeed> na 8 sek."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JarvanIVCataclysm",
+            "name": "Kataklizm",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Jarvan IV bohatersko wskakuje w wir walki, atakując cel z taką siłą, że otaczający teren przekształca się w arenę. Pobliscy wrogowie otrzymują obrażenia w momencie uderzenia.",
+            "description": "Jarvan bohatersko skacze na wrogiego bohatera, zadając jemu i pobliskim wrogom 200/325/450 (+180% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i tworząc na 3.5 sek. arenę otoczoną nieprzekraczalnym terenem.\nJarvan może ponownie użyć tę umiejętność, by pozbyć się terenu.",
+            "markup": "Jarvan bohatersko skacze na wrogiego bohatera, zadając jemu i pobliskim wrogom <physicalDamage><number of=\"DamageCalc\">200/325/450 (+180% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i tworząc na <number of=\"WallDuration\">3.5</number> sek. arenę otoczoną nieprzekraczalnym terenem.<br><br>Jarvan może <recast>ponownie użyć</recast> tę umiejętność, by pozbyć się terenu.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+180% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Szturm",
+        "Kontrola tłumu"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03702
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

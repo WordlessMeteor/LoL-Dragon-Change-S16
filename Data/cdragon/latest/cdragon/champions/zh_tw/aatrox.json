@@ -1,0 +1,829 @@
+{
+    "id": 266,
+    "alias": "Aatrox",
+    "name": "厄薩斯",
+    "title": "冥血劍魔",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/266.png",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 38,
+        "armorPerLevel": 4.8,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 114,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AatroxPassive",
+            "name": "冥使劍姿",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "每隔一段時間，厄薩斯下一次普攻會根據目標的最大生命，造成額外魔法傷害並治療自身。",
+            "description": "厄薩斯的普攻會額外造成4–10% (等級 1–18)最大生命的魔法傷害，並回復所造成傷害100%的生命；目標為士兵時，此回復效果減為25%。此效果冷卻時間為22–10 (等級 1–18)秒。\n使用普攻與技能命中英雄與大型野怪會減少冷卻時間2秒。用冥血邪劍的劍鋒命中敵軍會減少冷卻時間4秒。",
+            "details": "對野怪造成的最大傷害為100–320 (等級 1–18)。\n以技能命中多次只會減少冷卻時間一次。",
+            "markup": "厄薩斯的普攻會額外造成<magicDamage><number of=\"PDamage\" times=\"100\" unit=\"%\">4–10% (等級 1–18)</number>最大生命的魔法傷害</magicDamage>，並<healing>回復所造成傷害<number of=\"PHealingRatio\" times=\"100\" unit=\"%\">100%</number>的生命</healing>；目標為士兵時，此回復效果減為<number of=\"PHealingMinionMod\" times=\"100\" unit=\"%\">25%</number>。此效果冷卻時間為<number of=\"PCooldown\">22–10 (等級 1–18)</number>秒。<br><br>使用普攻與技能命中英雄與大型野怪會減少冷卻時間2秒。用<spellName>冥血邪劍</spellName>的劍鋒命中敵軍會減少冷卻時間4秒。",
+            "values": {
+                "PBonusAARange": [
+                    50
+                ],
+                "PChargeRate": [
+                    2
+                ],
+                "PDamageTADBonusLevel1": [
+                    0.15
+                ],
+                "PDamageTADBonusLevel18": [
+                    0.25
+                ],
+                "PDebuffDuration": [
+                    3
+                ],
+                "PHealShieldReduction": [
+                    0.4
+                ],
+                "PHealingMinionMod": [
+                    0.25
+                ],
+                "PHealingRatio": [
+                    1
+                ],
+                "PStructureCap": [
+                    100
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCap": {
+                    "text": "100–320 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                112.941,
+                                125.882,
+                                138.824,
+                                151.765,
+                                164.706,
+                                177.647,
+                                190.588,
+                                203.529,
+                                216.471,
+                                229.412,
+                                242.353,
+                                255.294,
+                                268.235,
+                                281.176,
+                                294.118,
+                                307.059,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "PCooldown": {
+                    "text": "22–10 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                21.2941,
+                                20.5882,
+                                19.8824,
+                                19.1765,
+                                18.4706,
+                                17.7647,
+                                17.0588,
+                                16.3529,
+                                15.6471,
+                                14.9412,
+                                14.2353,
+                                13.5294,
+                                12.8235,
+                                12.1176,
+                                11.4118,
+                                10.7059,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "PDamage": {
+                    "text": "4–10% (等級 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.0435294,
+                                0.0470588,
+                                0.0505882,
+                                0.0541176,
+                                0.0576471,
+                                0.0611765,
+                                0.0647059,
+                                0.0682353,
+                                0.0717647,
+                                0.0752941,
+                                0.0788235,
+                                0.0823529,
+                                0.0858824,
+                                0.0894118,
+                                0.0929412,
+                                0.0964706,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AatroxQ",
+            "name": "冥血邪劍",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "無消耗",
+            "range": [
+                25000
+            ],
+            "summary": "厄薩斯猛力揮砍大劍並造成物理傷害。最多可揮砍 3 次，每次都有不同的技能範圍。",
+            "description": "厄薩斯猛力揮砍大劍，並造成 10/25/40/55/70 (+60/67.5/75/82.5/90% 物理攻擊) 物理傷害。如果敵人被劍鋒命中，還會被暫時擊飛並轉而承受 17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% 物理攻擊) 傷害。這個技能可以重新施放兩次，每次都會改變劍型並比上一次多造成 25% 傷害。",
+            "details": "對士兵造成55/60/65/70% (等級 1/6/11/16)傷害。\n對野怪的擊飛持續時間加倍，並造成25額外傷害。",
+            "markup": "厄薩斯猛力揮砍大劍，並造成 <physicalDamage><number of=\"QDamage\">10/25/40/55/70 (+60/67.5/75/82.5/90% 物理攻擊)</number> 物理傷害</physicalDamage>。如果敵人被劍鋒命中，還會被暫時<status>擊飛</status>並轉而承受 <physicalDamage><number of=\"QEdgeDamage\">17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% 物理攻擊)</number> 傷害</physicalDamage>。這個技能可以<recast>重新施放</recast>兩次，每次都會改變劍型並比上一次多造成 25% 傷害。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "傷害",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "總物理攻擊係數",
+                    "text": "60/67.5/75/82.5/90%"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "QExtensionTime": [
+                    4
+                ],
+                "QKnockupDuration": [
+                    0.25
+                ],
+                "QMonsterBonus": [
+                    25
+                ],
+                "QRampBonus": [
+                    0.25
+                ],
+                "QSweetSpotBonus": [
+                    0.75
+                ],
+                "QTotalADRatio": [
+                    0.6,
+                    0.675,
+                    0.75,
+                    0.825,
+                    0.9
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+60/67.5/75/82.5/90% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60/67.5/75/82.5/90% 物理攻擊",
+                            "values": [
+                                0.6,
+                                0.675,
+                                0.75,
+                                0.825,
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "QEdgeDamage": {
+                    "text": "17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                43.75,
+                                70,
+                                96.25,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105/118.13/131.25/144.38/157.5% 物理攻擊",
+                            "values": [
+                                1.05,
+                                1.18125,
+                                1.3125,
+                                1.44375,
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "QMinionDamage": {
+                    "text": "55/60/65/70% (等級 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "W",
+            "spell": "AatroxW",
+            "name": "冥府血鏈",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "costText": "無消耗",
+            "range": [
+                825
+            ],
+            "summary": "厄薩斯打擊地表，對首位命中的敵人造成傷害。若技能範圍內的敵方英雄和大型野怪未能及時逃離，他們將會被拉回範圍中心並再次受到傷害。",
+            "description": "厄薩斯丟出一道鎖鏈，對命中的第一位敵軍造成25/27.5/30/32.5/35%緩速1.5秒，以及30/40/50/60/70 (+40% 物理攻擊)物理傷害。若技能範圍內的敵方英雄和大型野怪未能在1.5秒內逃離，他們將會被拉拽回範圍中心並再次受到等值傷害。",
+            "details": "對士兵造成雙倍傷害。",
+            "markup": "厄薩斯丟出一道鎖鏈，對命中的第一位敵軍造成<number of=\"WSlowPercentage\" times=\"-100\" unit=\"%\">25/27.5/30/32.5/35%</number><status>緩速</status><number of=\"WSlowDuration\">1.5</number>秒，以及<physicalDamage><number of=\"WDamage\">30/40/50/60/70 (+40% 物理攻擊)</number>物理傷害</physicalDamage>。若技能範圍內的敵方英雄和大型野怪未能在<number of=\"WSlowDuration\">1.5</number>秒內逃離，他們將會被<status>拉拽</status>回範圍中心並再次受到等值傷害。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "傷害",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "緩速",
+                    "text": "25/27.5/30/32.5/35%"
+                }
+            ],
+            "values": {
+                "WBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "WBonusADRatio": [
+                    0.4
+                ],
+                "WSlowDuration": [
+                    1.5
+                ],
+                "WSlowPercentage": [
+                    -0.25,
+                    -0.275,
+                    -0.3,
+                    -0.325,
+                    -0.35
+                ],
+                "WTotalADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "30/40/50/60/70 (+40% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% 物理攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AatroxW",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AatroxE",
+            "name": "冥影衝鋒",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "costText": "無消耗",
+            "range": [
+                25000
+            ],
+            "summary": "被動效果為厄薩斯對敵方英雄造成傷害時回復自身生命。主動效果為朝某一個方向衝刺。",
+            "description": "被動：對敵方英雄造成傷害時，厄薩斯回復相當於其16% (+1.3% / 100 額外生命)傷害量的血量。\n主動：厄薩斯向前衝刺。可以在施放他的其他技能時使用此技能。",
+            "markup": "<spellPassive>被動：</spellPassive>對敵方英雄造成傷害時，厄薩斯回復相當於其<lifeSteal><number of=\"TotalEVamp\" times=\"100\" unit=\"%\">16% (+1.3% / 100 額外生命)</number></lifeSteal>傷害量的血量。<br><br><spellActive>主動：</spellActive>厄薩斯向前衝刺。可以在施放他的其他技能時使用此技能。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "EBaseRechargeTime": [
+                    26,
+                    22,
+                    18,
+                    14,
+                    10
+                ],
+                "EBonusAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "EDashSpeed": [
+                    800
+                ],
+                "EDuration": [
+                    1.5
+                ],
+                "EMaxRange": [
+                    300
+                ],
+                "EMinRange": [
+                    75
+                ],
+                "EResistancePerAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ESpellVamp": [
+                    16
+                ],
+                "ESpellVampEmpowered": [
+                    16
+                ],
+                "EVampHPRatio": [
+                    0.013
+                ]
+            },
+            "formulas": {
+                "TotalEVamp": {
+                    "text": "16% (+1.3% / 100 額外生命)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.3% / 100 額外生命",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EBaseRechargeTime": [
+                            22,
+                            19,
+                            16,
+                            13,
+                            10
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AatroxR",
+            "name": "劍魔滅世",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "無消耗",
+            "range": [
+                25000
+            ],
+            "summary": "厄薩斯釋放冥血之力，恐懼附近敵方士兵並獲得物理攻擊、提升生命值和跑速。如果他取得了一個擊殺或助攻，此效果將會延長。",
+            "description": "厄薩斯釋放冥血之力，恐懼附近的士兵 3 秒並獲得 60/80/100% 跑速，在 10 秒內衰減至失效。期間他還會獲得 20/30/40% 物理攻擊並提升 50/75/100% 自我治療效果。\n參與擊殺英雄後會使這個效果的持續時間延長 5 秒並刷新跑速效果。",
+            "details": "持續時間無法增加至超過 10 秒。",
+            "markup": "厄薩斯釋放冥血之力，<status>恐懼</status>附近的士兵 <number of=\"RMinionFearDuration\">3</number> 秒並獲得<speed> <number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number> 跑速</speed>，在 <number of=\"RDuration\">10</number> 秒內衰減至失效。期間他還會獲得<scaleAD> <number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">20/30/40%</number> 物理攻擊</scaleAD>並提升 <healing><number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number> 自我治療效果</healing>。<br><br>參與擊殺英雄後會使這個效果的持續時間延長 <number of=\"RExtension\">5</number> 秒並刷新<speed>跑速</speed>效果。",
+            "levelUp": [
+                {
+                    "name": "總物理攻擊提升",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "治療效果加成",
+                    "text": "50/75/100%"
+                },
+                {
+                    "name": "跑速",
+                    "text": "60/80/100%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBonusADRange": [
+                    75
+                ],
+                "RChampionFearDuration": [
+                    1
+                ],
+                "RDuration": [
+                    10
+                ],
+                "RERechargeBonus": [
+                    0.5
+                ],
+                "RExtension": [
+                    5
+                ],
+                "RFXExtraDuration": [
+                    0.6
+                ],
+                "RFearRadius": [
+                    600
+                ],
+                "RHealingAmp": [
+                    0.5,
+                    0.75,
+                    1
+                ],
+                "RMinionFearDuration": [
+                    3
+                ],
+                "RMovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "RMovementSpeedBonus": [
+                    0.6,
+                    0.8,
+                    1
+                ],
+                "RPercentBloodWellToBoostToMax": [
+                    0.8
+                ],
+                "RSpeedMinDuration": [
+                    3
+                ],
+                "RTotalADAmp": [
+                    0.2,
+                    0.3,
+                    0.4
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RTotalADAmp": [
+                            0.3,
+                            0.425,
+                            0.55
+                        ]
+                    },
+                    "description": "厄薩斯釋放冥血之力，恐懼附近的士兵 3 秒並獲得 60/80/100% 跑速，在 10 秒內衰減至失效。期間他還會獲得 30/42.5/55% 物理攻擊並提升 50/75/100% 自我治療效果。\n參與擊殺英雄後會使這個效果的持續時間延長 5 秒並刷新跑速效果。",
+                    "markup": "厄薩斯釋放冥血之力，<status>恐懼</status>附近的士兵 <number of=\"RMinionFearDuration\">3</number> 秒並獲得<speed> <number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number> 跑速</speed>，在 <number of=\"RDuration\">10</number> 秒內衰減至失效。期間他還會獲得<scaleAD> <number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">30/42.5/55%</number> 物理攻擊</scaleAD>並提升 <healing><number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number> 自我治療效果</healing>。<br><br>參與擊殺英雄後會使這個效果的持續時間延長 <number of=\"RExtension\">5</number> 秒並刷新<speed>跑速</speed>效果。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "持續輸出",
+        "自我治療"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "AatroxCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxPassiveAttack",
+            "castTime": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

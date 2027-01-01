@@ -1,0 +1,1261 @@
+{
+    "id": 136,
+    "alias": "AurelionSol",
+    "name": "أوريليون سول",
+    "title": "طارق النجم",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 530,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 0,
+        "selectionRadius": 150
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AurelionSolPassive",
+            "name": "المنشئ الكوني",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolp.png",
+            "ranks": 1,
+            "summary": "تقوم قدرات أوريليون سول التي تلحق الضرر بتفتيت أعدائه إلى تكدسات من غبار نجوم، مما يحسن من قدراته على نحو دائم.",
+            "description": "تقوم قدرات أوريليون سول التي تلحق الضرر بتفتيت أعدائه إلى غبار نجوم، مما يحسن من قدراته.\n• نفحة النور: تلحق الدفقات 0.031% لكل تكدس ضرر سحر إضافي يتناسب مع الصحة القصوى\n• التحليق النجمي: @f2.1@% من المسافة المتزايدة.\n• نقطة التفرد: @f3.1@% زيادة عتبة كل من منطقة التأثير و 0.026 لكل تكدس الإجهاز الإضافي.\n• النيزك و انطباق السماء: @f4.1@% زيادة المنطقة.\nاكتسب أوريليون سول غبار النجوم: @f1@",
+            "markup": "تقوم قدرات أوريليون سول التي تلحق الضرر بتفتيت أعدائه إلى <font color='#3458eb'>غبار نجوم</font>، مما يحسن من قدراته.<li><spellName>نفحة النور</spellName>: تلحق الدفقات <magicDamage><number of=\"QPassiveScaling\" times=\"100\" unit=\"%\">0.031% لكل تكدس</number> ضرر سحر إضافي يتناسب مع الصحة القصوى</magicDamage></li><li><spellName>التحليق النجمي</spellName>: @f2.1@% من المسافة المتزايدة.</li><li><spellName>نقطة التفرد</spellName>: @f3.1@% زيادة عتبة كل من منطقة التأثير و <scaleHealth><number of=\"EPassiveScalingExecute\">0.026 لكل تكدس</number></scaleHealth> الإجهاز الإضافي.</li><li><spellName>النيزك و انطباق السماء</spellName>: @f4.1@% زيادة المنطقة.</li><br><rules>اكتسب أوريليون سول <font color='#3458eb'>غبار النجوم</font>: <font color='#3458eb'>@f1@</font></rules>",
+            "values": {
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ]
+            },
+            "formulas": {
+                "EPassiveScalingExecute": {
+                    "text": "0.026 لكل تكدس",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.026 لكل تكدس",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteHealthThreshold": {
+                    "text": "5% صحة الهدف القصوى (+0.026% صحة الهدف القصوى لكل تكدس)",
+                    "parts": [
+                        {
+                            "by": "stacks*target's health",
+                            "text": "0.026% صحة الهدف القصوى لكل تكدس",
+                            "values": [
+                                0.00026
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "5% صحة الهدف القصوى",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QPassiveScaling": {
+                    "text": "0.031% لكل تكدس",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% لكل تكدس",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1",
+                "f3.1",
+                "f4.1",
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AurelionSolQ",
+            "name": "نفحة النور",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 مانا في الثانية",
+            "range": [
+                750
+            ],
+            "summary": "يوجّه أوريليون سول نفس التنين لبضع ثوان، ويلحق الضرر بأول عدو يصيبه وينثر ضررًا مخفضًا على الأعداء القريبين منه. كل ثانية يتم فيها توجيه النفس مباشرة نحو العدو ستلحق ضررًا إضافيًا يتم تحسينه بمقدار غبار النجوم الذي تم جمعه. تقوم هذه القدرة بجمع غبار النجوم إذا كان الهدف بطلاً.",
+            "description": "ينفث أوريليون سول لسان لهب النجوم لمدة أقصاها 3.25/3.25/3.25/3.25/9999ث، ملحقًا 45/60/75/90/105 (+55% قوة القدرة) ضرر سحر لكل ثانية ضد أول عدو يصيبه و 50% من الضرر للأعداء المحيطين به.\nكلما مرت ثانية كاملة من نفث اللهب على نفس العدو، تُلحَق به دفقة 60/70/80/90/100 (+30% قوة القدرة) ضرر سحر بالإضافة إلى 0.031% لكل تكدس ضرر سحر يتناسب مع الصحة القصوى و يُمتَص 2 1 غبار نجوم إذا كان العدو بطلًا.",
+            "details": "يبلغ مدى هذه القدرة 750–920 (المستوى 1–18).\nيؤدي إلغاء هذه القدرة في غضون 0.25 ثانية من إلقائها إلى إقفال القدرة لمدة 1 ثانية.\nيبلغ الحد الأدنى لتكلفة المانا 30/35/40/45/50 لكل إلقاء.\nتلحق النسبة المئوية من الضرر حدًا أقصى يبلغ 300 ضرر سحر ضد وحوش الأدغال.",
+            "markup": "ينفث أوريليون سول لسان لهب النجوم لمدة أقصاها <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number>ث، ملحقًا <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% قوة القدرة)</number> ضرر سحر</magicDamage> لكل ثانية ضد أول عدو يصيبه و <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> من الضرر للأعداء المحيطين به.<br><br>كلما مرت ثانية كاملة من نفث اللهب على نفس العدو، تُلحَق به دفقة <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% قوة القدرة)</number> ضرر سحر</magicDamage> بالإضافة إلى <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% لكل تكدس</number> ضرر سحر يتناسب مع الصحة القصوى</magicDamage> و يُمتَص <font color='#3458eb'><number of=\"QMassStolen\">2</number> 1 غبار نجوم</font> إذا كان العدو بطلًا.",
+            "levelUp": [
+                {
+                    "name": "تكلفة المانا",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "الضرر كل ثانية",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "ضرر الدفقات",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "مدة التوجيه القصوى",
+                    "text": "3.25/3.25/3.25/3.25/9999"
+                }
+            ],
+            "values": {
+                "AOEModifier": [
+                    0.5
+                ],
+                "APPerSecond": [
+                    0.55
+                ],
+                "AngularDegreesPerSec": [
+                    180
+                ],
+                "BeamSegments": [
+                    6
+                ],
+                "BeamWidth": [
+                    140
+                ],
+                "BurstAPRatio": [
+                    0.3
+                ],
+                "BurstAfter": [
+                    1
+                ],
+                "DistancePerMass": [
+                    0.375
+                ],
+                "ManaCostPerSecond": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MaxChannelDuration": [
+                    3.25,
+                    3.25,
+                    3.25,
+                    3.25,
+                    9999
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "QMassStolen": [
+                    2
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ],
+                "RankBurstDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "RankDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "WProcCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BurstBonusTrueDamageToChamps": {
+                    "text": "0.031% لكل تكدس",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% لكل تكدس",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                },
+                "BurstDamage": {
+                    "text": "60/70/80/90/100 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "45/60/75/90/105 (+55% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% قوة القدرة",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "description": "ينفث أوريليون سول لسان لهب النجوم لمدة أقصاها 3.25/3.25/3.25/3.25/9999ث، ملحقًا 45/60/75/90/105 (+55% قوة القدرة) ضرر سحر لكل ثانية ضد أول عدو يصيبه و 50% من الضرر للأعداء المحيطين به.\nكلما مرت ثانية كاملة من نفث اللهب على نفس العدو، تُلحَق به دفقة 60/70/80/90/100 (+30% قوة القدرة) ضرر سحر بالإضافة إلى 0.031% لكل تكدس ضرر سحر يتناسب مع الصحة القصوى و يُمتَص 4 1 غبار نجوم إذا كان العدو بطلًا.",
+                    "markup": "ينفث أوريليون سول لسان لهب النجوم لمدة أقصاها <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number>ث، ملحقًا <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% قوة القدرة)</number> ضرر سحر</magicDamage> لكل ثانية ضد أول عدو يصيبه و <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> من الضرر للأعداء المحيطين به.<br><br>كلما مرت ثانية كاملة من نفث اللهب على نفس العدو، تُلحَق به دفقة <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% قوة القدرة)</number> ضرر سحر</magicDamage> بالإضافة إلى <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% لكل تكدس</number> ضرر سحر يتناسب مع الصحة القصوى</magicDamage> و يُمتَص <font color='#3458eb'><number of=\"QMassStolen\">4</number> 1 غبار نجوم</font> إذا كان العدو بطلًا."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APPerSecond": [
+                            0.6
+                        ],
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecond": {
+                            "text": "45/60/75/90/105 (+60% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% قوة القدرة",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ينفث أوريليون سول لسان لهب النجوم لمدة أقصاها 3.25/3.25/3.25/3.25/9999ث، ملحقًا 45/60/75/90/105 (+60% قوة القدرة) ضرر سحر لكل ثانية ضد أول عدو يصيبه و 50% من الضرر للأعداء المحيطين به.\nكلما مرت ثانية كاملة من نفث اللهب على نفس العدو، تُلحَق به دفقة 60/70/80/90/100 (+30% قوة القدرة) ضرر سحر بالإضافة إلى 0.031% لكل تكدس ضرر سحر يتناسب مع الصحة القصوى و يُمتَص 4 1 غبار نجوم إذا كان العدو بطلًا.",
+                    "markup": "ينفث أوريليون سول لسان لهب النجوم لمدة أقصاها <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number>ث، ملحقًا <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+60% قوة القدرة)</number> ضرر سحر</magicDamage> لكل ثانية ضد أول عدو يصيبه و <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> من الضرر للأعداء المحيطين به.<br><br>كلما مرت ثانية كاملة من نفث اللهب على نفس العدو، تُلحَق به دفقة <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% قوة القدرة)</number> ضرر سحر</magicDamage> بالإضافة إلى <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% لكل تكدس</number> ضرر سحر يتناسب مع الصحة القصوى</magicDamage> و يُمتَص <font color='#3458eb'><number of=\"QMassStolen\">4</number> 1 غبار نجوم</font> إذا كان العدو بطلًا."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3.25
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AurelionSolW",
+            "name": "التحليق النجمي",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolw1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 المانا",
+            "range": [
+                1500
+            ],
+            "summary": "يحلق أوريليون سول فوق التضاريس في اتجاه مستهدف. يمكنه وهو في هذه الحالة إلقاء قدرات أخرى. تفقد قدرة نفحة النور فترة التبريد ومدة التوجيه القصوى، وتلحق ضررًا متزايدًا أثناء التحليق.\nيتم تقليص فترة التبريد المتبقية لقدرة التحليق النجمي كلما مات أحد أبطال العدو بعد أن يكون قد تعرض للضرر على يد أوريليون سول مؤخرًا.\nيزيد غبار النجوم النطاق الأقصى لقدرة التحليق النجمي.",
+            "description": "يطير أوريليون سول في اتجاه معين. أثناء طيرانه، لا توجد فترة تبريد لقدرة نفحة النور ولا توجد مدة توجيه قصوى ويزداد ضررها الثابت بنسبة 8/9/10/11/12%.\nتقوم الإطاحة بالأبطال خلال 3 ثوان من إلحاق الضرر بهم بتعويض 90% من فترة تبريد هذه القدرة.\nإعادة الإلقاء: إنهاء التحليق باكرًا.",
+            "details": "إلقاء نفحة النور أثناء الطيران يخفض سرعة الطيران بنسبة 50 %.\nسرعة الطيران هي 340 (+100% سرعة الحركة).",
+            "markup": "يطير أوريليون سول في اتجاه معين. أثناء طيرانه، لا توجد فترة تبريد لقدرة <spellName>نفحة النور</spellName> ولا توجد مدة توجيه قصوى ويزداد ضررها الثابت بنسبة <number of=\"TrueDamageBonus\" times=\"100\" unit=\"%\">8/9/10/11/12%</number>.<br><br>تقوم الإطاحة بالأبطال خلال <number of=\"ResetWindow\">3</number> ثوان من إلحاق الضرر بهم بتعويض <number of=\"TooltipTakedownCooldownMultiplier\" unit=\"%\">90%</number> من فترة تبريد هذه القدرة.<br><br><recast>إعادة الإلقاء:</recast> إنهاء التحليق باكرًا.",
+            "levelUp": [
+                {
+                    "name": "النسبة المئوية من ضرر السحر الإضافي",
+                    "text": "8/9/10/11/12%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "BaseCruiseMS": [
+                    340
+                ],
+                "BaseMS": [
+                    340
+                ],
+                "CD": [
+                    22,
+                    20.5,
+                    19,
+                    17.5,
+                    16
+                ],
+                "DistancePerMass": [
+                    7.5
+                ],
+                "FakeCastTime": [
+                    0.375
+                ],
+                "OverrideECastRange": [
+                    1100
+                ],
+                "ResetWindow": [
+                    3
+                ],
+                "TakedownCooldownMultiplier": [
+                    0.1
+                ],
+                "TooltipTakedownCooldownMultiplier": [
+                    90
+                ],
+                "TrueDamageBonus": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "340 (+100% سرعة الحركة)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% سرعة الحركة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{70212d39}": {
+                    "text": "170 (+50% سرعة الحركة)",
+                    "parts": [
+                        {
+                            "values": [
+                                170
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "50% سرعة الحركة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{e3ddb2ca}": {
+                    "text": "0.8–1.2 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.823529,
+                                0.847059,
+                                0.870588,
+                                0.894118,
+                                0.917647,
+                                0.941176,
+                                0.964706,
+                                0.988235,
+                                1.01176,
+                                1.03529,
+                                1.05882,
+                                1.08235,
+                                1.10588,
+                                1.12941,
+                                1.15294,
+                                1.17647,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{ffd78035}": {
+                    "text": "340 (+100% سرعة الحركة)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% سرعة الحركة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.375,
+            "castRange": [
+                1500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AurelionSolE",
+            "name": "نقطة التفرد",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsole.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 المانا",
+            "range": [
+                750
+            ],
+            "summary": "يستدعي أوريليون سول ثقبًا أسودَ، ويلحق الضرر بالأعداء ويسحبهم ببطء إلى مركزه. تمنح هذه القدرة غبار النجوم في كل مرة يموت فيها عدو داخل الثقب الأسود ولكل ثانية يبقى فيها أي بطل معادٍ داخله. يُجهز مركز الثقب الأسود على الأعداء الذين تقل نسبة صحتهم عن نسبة معينة من صحتهم القصوى. يزيد غبار النجوم من نطاق قدرة نقطة التفرد وكذلك عتبة الإعدام.",
+            "description": "يستدعي أوريليون سول ثقبًا أسود، ملحقًا 10/16/22/28/34 (+12/13/14/15/16% قوة القدرة) ضرر سحر كل ثانية و يجذب الأعداء تجاه مركزه لمدة 5 ثوان. يموت الأعداء في المركز ممن تقل صحتهم القصوى عن 5% (+0.026% لكل تكدس) فوريًا.\nيمتص الثقب الأسود غبار النجوم عند موت الأعداء بداخله وفي كل ثانية يكون فيها بطل معادٍ داخله.",
+            "details": "يبلغ مدى إلقاء هذه القدرة 750–920 (المستوى 1–18).\nتكون سرعة الحركة 0 بالنسبة لأتباع المسار ووحوش الأدغال بداخله.\nلا يمكن إعدام الوحوش الخارقة.\nتمتص 1 غبار نجوم كل ثانية من الأبطال.\nتمتص غبار النجوم من الوحدات التي تموت في الثقب الأسود:\n• الأبطال: 2 غبار نجوم\n• الوحوش الخارقة: 2 غبار نجوم\n• الوحوش الكبيرة: 2 غبار نجوم\n• أتباع الحصار: 2 غبار نجوم\n• الأتباع والوحوش الصغيرة: 1 غبار نجوم",
+            "markup": "يستدعي أوريليون سول ثقبًا أسود، ملحقًا <magicDamage><number of=\"DamagePerSecond\">10/16/22/28/34 (+12/13/14/15/16% قوة القدرة)</number> ضرر سحر</magicDamage> كل ثانية و <status>يجذب</status> الأعداء تجاه مركزه لمدة <number of=\"Duration\">5</number> ثوان. يموت الأعداء في المركز ممن تقل صحتهم القصوى <scaleHealth> عن </scaleHealth><number of=\"CurrentExecutionThreshold\" unit=\"%\">5% (+0.026% لكل تكدس)</number> فوريًا.<br><br>يمتص الثقب الأسود <font color='#3458eb'>غبار النجوم</font> عند موت الأعداء بداخله وفي كل ثانية يكون فيها بطل معادٍ داخله.",
+            "levelUp": [
+                {
+                    "name": "الضرر كل ثانية",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "معدل قوة القدرة الإجمالية",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ChampionCountBonus": [
+                    2
+                ],
+                "ChampionMassPerSecond": [
+                    1
+                ],
+                "DamageAPRatioTT": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageperSecondAPRatio": [
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15,
+                    0.16
+                ],
+                "Duration": [
+                    5
+                ],
+                "EpicMonsterCountBonus": [
+                    2
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "GravityIncPerBreakpoint": [
+                    0
+                ],
+                "GrowthBreakPoint": [
+                    1
+                ],
+                "InnerRadiusAreaPerStack": [
+                    180
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "LargeMinionCountBonus": [
+                    2
+                ],
+                "LargeMonsterCountBonus": [
+                    2
+                ],
+                "MinionMassDeath": [
+                    1
+                ],
+                "NonChampGravity": [
+                    300
+                ],
+                "OuterRadiusAreaPerStack": [
+                    900
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "StartingGravity": [
+                    150
+                ],
+                "StartingInnerRadius": [
+                    120
+                ],
+                "StartingRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "CurrentExecutionThreshold": {
+                    "text": "5 (+0.026 لكل تكدس)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.026 لكل تكدس",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "10/16/22/28/34 (+12/13/14/15/16% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                16,
+                                22,
+                                28,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12/13/14/15/16% قوة القدرة",
+                            "values": [
+                                0.12,
+                                0.13,
+                                0.14,
+                                0.15,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                },
+                "{57c521f0}": {
+                    "text": "150",
+                    "parts": [
+                        {
+                            "values": [
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{5dfac189}": {
+                    "text": "75625 (+286.48 لكل تكدس)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 لكل تكدس",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                },
+                "{7741d788}": {
+                    "text": "120/130/140/150 (المستوى 1/6/7/8)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                120,
+                                120,
+                                120,
+                                120,
+                                130,
+                                140,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{94f76880}": {
+                    "text": "15125 (+57.3 لكل تكدس)",
+                    "parts": [
+                        {
+                            "values": [
+                                15125
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "57.3 لكل تكدس",
+                            "values": [
+                                57.2958
+                            ]
+                        }
+                    ]
+                },
+                "{b0a79c98}": {
+                    "text": "275 (+1 لكل تكدس)",
+                    "parts": [
+                        {
+                            "values": [
+                                275
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 لكل تكدس",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "ChampionCountBonus": [
+                            4
+                        ],
+                        "ChampionMassPerSecond": [
+                            2
+                        ],
+                        "LargeMinionCountBonus": [
+                            4
+                        ],
+                        "LargeMonsterCountBonus": [
+                            4
+                        ],
+                        "MinionMassDeath": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.2,
+            "missiles": [
+                {
+                    "spell": "AurelionSolE",
+                    "speed": 2500000,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AurelionSolR",
+            "name": "تهاوي النجوم / انطباق السماء",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolr1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                1250
+            ],
+            "summary": "تهاوي النجوم: يضرب أوريليون سول الأرض بنجم هاوٍ. يلحق تأثير الارتطام ضرر سحر ويصعق الأعداء، كما يمنح غبار النجوم لكل بطل عدو يصيبه. يؤدي جمع ما يكفي من غبار النجوم إلى تحويل قدرة تهاوي النجوم التالية لدى أوريليون سول إلى انطباق السماء.\nانطباق السماء: يسحب أوريليون سول نجمًا عملاقًا من السماء إلى الأرض مع توسيع منطقة الارتطام وزيادة الضرر، مما يؤدي إلى الإطاحة بالأعداء إلى الأعلى بدلًا من صعقهم. تنتشر بعد ذلك موجة ارتجاجية من حافة منطقة الارتطام، مما يلحق الضرر بالأعداء الذين تصيبهم الموجة ويبطئهم. يزيد غبار النجوم من منطقة ارتطام كلا قدرتي تهاوي النجوم وانطباق السماء.",
+            "description": "يقتلع أوريليون سول نجمًا من السماء ويخبطه بالأرض، مما يلحق 150/250/350 (+75% قوة القدرة) ضرر سحر و يصعق الأعداء لمدة 1 ثانية، كما يمتص 5 غبار نجوم عن كل بطل يصيبه.\nإنّ تجميع 75 غبار النجوم يحوّل التالي من النيزك إلى انطباق السماء.\nانطباق السماء: يجذب أوريليون سول غضب كوكبة نجوم من الكون، ليلحق 187.5/312.5/437.5 (+93.75% قوة القدرة) ضرر سحر في منطقة أوسع، فيطيح في الهواء الأعداءَ الذين تصيبهم القدرة لمدة 1 ثانية، ويطلق موجة ارتجاجية عملاقة تلحق 135/225/315 (+67.5% قوة القدرة) ضرر سحر بالأبطال والوحوش الخارقة و تبطئ كل الأعداء الذين تصيبهم بنسبة 50% لمدة 1 ثانية.",
+            "details": "غبار النجوم المجموع باتجاه انطباق السماء: @f1@/75.",
+            "markup": "يقتلع أوريليون سول نجمًا من السماء ويخبطه بالأرض، مما يلحق <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% قوة القدرة)</number> ضرر سحر</magicDamage> و <status>يصعق</status> الأعداء لمدة <number of=\"StunDuration\">1</number> ثانية، كما يمتص <font color='#3458eb'><number of=\"MassStolen\">5</number> غبار نجوم</font> عن كل بطل يصيبه.<br><br>إنّ تجميع <font color='#3458eb'><number of=\"CalamityStacks\">75</number> غبار النجوم</font> يحوّل التالي من <spellName>النيزك</spellName> إلى <spellName>انطباق السماء</spellName>.<br><br><spellName>انطباق السماء</spellName>: يجذب أوريليون سول غضب كوكبة نجوم من الكون، ليلحق <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% قوة القدرة)</number> ضرر سحر</magicDamage> في منطقة أوسع، <status>فيطيح في الهواء</status> الأعداءَ الذين تصيبهم القدرة لمدة <number of=\"StunDuration\">1</number> ثانية، ويطلق موجة ارتجاجية عملاقة تلحق <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% قوة القدرة)</number> ضرر سحر</magicDamage> بالأبطال والوحوش الخارقة و <status>تبطئ</status> كل الأعداء الذين تصيبهم بنسبة <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> لمدة 1 ثانية.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "الضرر المعزَّز",
+                    "text": "187.5/312.5/437.5"
+                },
+                {
+                    "name": "ضرر الموجة الارتجاجية",
+                    "text": "135/225/315"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "AreaPerPassiveStack": [
+                    900
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "CalamitySizeBonus": [
+                    2
+                ],
+                "CalamityStacks": [
+                    75
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "MassStolen": [
+                    5
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "R2DamageRatio": [
+                    1.25
+                ],
+                "ShockwaveDamageRatio": [
+                    0.9
+                ],
+                "ShockwaveSlow": [
+                    0.5
+                ],
+                "SkiesDescendStartingRadius": [
+                    550
+                ],
+                "StartingRadius": [
+                    275
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "150/250/350 (+75% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% قوة القدرة",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "R2Damage": {
+                    "text": "187.5/312.5/437.5 (+93.75% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                187.5,
+                                312.5,
+                                437.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "93.75% قوة القدرة",
+                            "values": [
+                                0.9375
+                            ]
+                        }
+                    ]
+                },
+                "ShockwaveDamage": {
+                    "text": "135/225/315 (+67.5% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                225,
+                                315
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "67.5% قوة القدرة",
+                            "values": [
+                                0.675
+                            ]
+                        }
+                    ]
+                },
+                "{1d7ce9ef}": {
+                    "text": "75625 (+286.48 لكل تكدس)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 لكل تكدس",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "MassStolen": [
+                            10
+                        ]
+                    },
+                    "description": "يقتلع أوريليون سول نجمًا من السماء ويخبطه بالأرض، مما يلحق 150/250/350 (+75% قوة القدرة) ضرر سحر و يصعق الأعداء لمدة 1 ثانية، كما يمتص 10 غبار نجوم عن كل بطل يصيبه.\nإنّ تجميع 75 غبار النجوم يحوّل التالي من النيزك إلى انطباق السماء.\nانطباق السماء: يجذب أوريليون سول غضب كوكبة نجوم من الكون، ليلحق 187.5/312.5/437.5 (+93.75% قوة القدرة) ضرر سحر في منطقة أوسع، فيطيح في الهواء الأعداءَ الذين تصيبهم القدرة لمدة 1 ثانية، ويطلق موجة ارتجاجية عملاقة تلحق 135/225/315 (+67.5% قوة القدرة) ضرر سحر بالأبطال والوحوش الخارقة و تبطئ كل الأعداء الذين تصيبهم بنسبة 50% لمدة 1 ثانية.",
+                    "markup": "يقتلع أوريليون سول نجمًا من السماء ويخبطه بالأرض، مما يلحق <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% قوة القدرة)</number> ضرر سحر</magicDamage> و <status>يصعق</status> الأعداء لمدة <number of=\"StunDuration\">1</number> ثانية، كما يمتص <font color='#3458eb'><number of=\"MassStolen\">10</number> غبار نجوم</font> عن كل بطل يصيبه.<br><br>إنّ تجميع <font color='#3458eb'><number of=\"CalamityStacks\">75</number> غبار النجوم</font> يحوّل التالي من <spellName>النيزك</spellName> إلى <spellName>انطباق السماء</spellName>.<br><br><spellName>انطباق السماء</spellName>: يجذب أوريليون سول غضب كوكبة نجوم من الكون، ليلحق <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% قوة القدرة)</number> ضرر سحر</magicDamage> في منطقة أوسع، <status>فيطيح في الهواء</status> الأعداءَ الذين تصيبهم القدرة لمدة <number of=\"StunDuration\">1</number> ثانية، ويطلق موجة ارتجاجية عملاقة تلحق <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% قوة القدرة)</number> ضرر سحر</magicDamage> بالأبطال والوحوش الخارقة و <status>تبطئ</status> كل الأعداء الذين تصيبهم بنسبة <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> لمدة 1 ثانية."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AurelionSolR",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2Missile",
+                    "movement": "time",
+                    "travelTime": 2,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2SFXMissile",
+                    "movement": "time",
+                    "travelTime": 3,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolRMissile",
+                    "movement": "time",
+                    "travelTime": 1.25,
+                    "castRange": [
+                        400000
+                    ]
+                }
+            ],
+            "castRange": [
+                1250
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "كاري فائق",
+        "تأثير منطقة"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00883
+        }
+    ],
+    "attack": {
+        "castTime": 0.24533333,
+        "missileSpeed": 4000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AurelionSolBasicAttack",
+            "probability": 1,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        },
+        {
+            "kind": "critical",
+            "spell": "AurelionSolCritAttack",
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

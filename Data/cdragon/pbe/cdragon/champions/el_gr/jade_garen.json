@@ -1,0 +1,603 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "Γκάρεν",
+    "title": "Η Δύναμη της Ντεμάσια",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "Επιμονή",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "Αν ο Γκάρεν δεν έχει χτυπηθεί πρόσφατα από ζημιά ή εχθρικές ικανότητες, αναπληρώνει ένα ποσοστό της συνολικής Ζωής του κάθε δευτερόλεπτο.",
+            "description": "Αν ο Γκάρεν δεν έχει δεχτεί ζημιά ή δεν έχει επηρεαστεί από ικανότητες εχθρών για 9 δευτ., αναπληρώνει 0.5% μέγιστης Ζωής κάθε δευτ. Η ζημιά από υπηρέτες δεν διακόπτει την Επιμονή.",
+            "markup": "Αν ο Γκάρεν δεν έχει δεχτεί ζημιά ή δεν έχει επηρεαστεί από ικανότητες εχθρών για <number of=\"DamageTimer\">9</number> δευτ., <healing>αναπληρώνει <number of=\"{ee20c691}\">0.5% μέγιστης Ζωής</number></healing> κάθε δευτ. Η ζημιά από υπηρέτες δεν διακόπτει την <spellName>Επιμονή</spellName>.",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% μέγιστης Ζωής",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% μέγιστης Ζωής",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "Αποφασιστικό Χτύπημα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                300
+            ],
+            "summary": "Η Ταχύτητα Κίνησης του Γκάρεν αυξάνεται στιγμιαία αφαιρώντας όλες τις επιβραδύνσεις που τον επηρεάζουν. Η επόμενη επίθεσή του χτυπά τον αντίπαλο σε ζωτικό σημείο, προκαλώντας μπόνους ζημιά και αναγκάζοντάς τον να σιγήσει.",
+            "description": "Ο Γκάρεν απαλλάσσεται από όλες τις επιβραδύνσεις που τον επηρεάζουν και αποκτά 35% Ταχύτητα Κίνησης για 1.5/2.25/3/3.75/4.5 δευτ.\nΗ επόμενη βασική επίθεσή του προκαλεί 30/55/80/105/130 (+140% Ζημιάς Επίθεσης) Σωματική Ζημιά και σίγαση στον στόχο του για 1.5/1.75/2/2.25/2.5 δευτ..",
+            "markup": "Ο Γκάρεν απαλλάσσεται από όλες τις επιβραδύνσεις που τον επηρεάζουν και αποκτά <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> Ταχύτητα Κίνησης</speed> για <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number> δευτ.<br><br>Η επόμενη βασική επίθεσή του προκαλεί <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> και <status>σίγαση</status> στον στόχο του για <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> δευτ..",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Διάρκεια Ταχύτητας Κίνησης",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "Διάρκεια Σιωπής",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% Ζημιάς Επίθεσης",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "Κουράγιο",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "Χωρίς κόστος",
+            "summary": "Ο Γκάρεν αποκτά παθητικά επιπλέον αξία από τη μπόνους Θωράκιση και Αντίσταση Μαγείας.\nΕνεργή: Ο Γκάρεν μειώνει προσωρινά την εισερχόμενη ζημιά και αποκτά Εμμονή.",
+            "description": "Παθητική: Ο Γκάρεν αποκτά 30% επιπλέον όφελος από την μπόνους Θωράκιση και Αντίσταση Μαγείας.\nΕνεργή: Ο Γκάρεν αποκτά μια αμυντική ασπίδα για 2/3/4/5/6 δευτ. που μειώνει την εισερχόμενη ζημιά κατά 30% και δίνει 30% Μείωση Καταστολής Πλήθους.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Ο Γκάρεν αποκτά <number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number> επιπλέον όφελος από την μπόνους <scaleArmor>Θωράκιση</scaleArmor> και <scaleMR>Αντίσταση Μαγείας</scaleMR>.<br><br><spellActive>Ενεργή: </spellActive>Ο Γκάρεν αποκτά μια αμυντική ασπίδα για <number of=\"BuffDuration\">2/3/4/5/6</number> δευτ. που μειώνει την εισερχόμενη ζημιά κατά <number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number> και δίνει <number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number> Μείωση Καταστολής Πλήθους.",
+            "levelUp": [
+                {
+                    "name": "Διάρκεια",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "Κρίση",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                325
+            ],
+            "summary": "Ο Γκάρεν περιστρέφει γρήγορα το σπαθί του γύρω από το σώμα του και προκαλεί Σωματική Ζημιά στους κοντινούς εχθρούς.",
+            "description": "Ο Γκάρεν περιστρέφει γρήγορα το σπαθί του γύρω από το σώμα του για 3 δευτ. και προκαλεί 20/45/70/95/120 (+80/90/100/110/120% Ζημιάς Επίθεσης) Σωματική Ζημιά στους κοντινούς εχθρούς κάθε δευτ. (Μέγιστη ζημιά: 60/135/210/285/360 (+240/270/300/330/360% Ζημιάς Επίθεσης))",
+            "details": "Ο Γκάρεν μπορεί να κινείται μέσα από μονάδες ενώ περιστρέφεται, αλλά κινείται 20% πιο αργά όταν το κάνει.\nΗ Κρίση μπορεί να προκαλέσει Καίρια Χτυπήματα που κάνουν 40/45/50/55/60% Ζημιάς Επίθεσης (+80/90/100/110/120% Ζημιάς Επίθεσης × μπόνους Ζημιά Καίριου Χτυπήματος) μπόνους ζημιά ανά δευτερόλεπτο.\nΗ Κρίση προκαλεί 75% ζημιά σε υπηρέτες και τέρατα.",
+            "markup": "Ο Γκάρεν περιστρέφει γρήγορα το σπαθί του γύρω από το σώμα του για <number of=\"Duration\">3</number> δευτ. και προκαλεί <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> στους κοντινούς εχθρούς κάθε δευτ. (Μέγιστη ζημιά: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% Ζημιάς Επίθεσης)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά ανά δευτερόλεπτο",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Συνολική αναλογία Ζημιάς Επίθεσης",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% Ζημιάς Επίθεσης",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% Ζημιάς Επίθεσης",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% Ζημιάς Επίθεσης (+80/90/100/110/120% Ζημιάς Επίθεσης × μπόνους Ζημιά Καίριου Χτυπήματος)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% Ζημιάς Επίθεσης",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% Ζημιάς Επίθεσης × μπόνους Ζημιά Καίριου Χτυπήματος",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "Ακύρωση Κρίσης",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "Χωρίς κόστος",
+                    "description": "Ο Γκάρεν διακόπτει αυτήν την ικανότητα.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "Ντεμασιανή Δικαιοσύνη",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "Χωρίς κόστος",
+            "summary": "Ο Γκάρεν καλεί τη δύναμη της Ντεμάσια σε μια προσπάθεια να εκτελέσει έναν αντίπαλο Ήρωα.",
+            "description": "Ο Γκάρεν καλεί τη δύναμη της Ντεμάσια σε μια προσπάθεια να εκτελέσει έναν εχθρικό Ήρωα, προκαλώντας 175/350/525 Μαγική Ζημιά συν 1 ζημιά για κάθε 3.5/3/2.5 Ζωή που του λείπει.",
+            "markup": "Ο Γκάρεν καλεί τη δύναμη της Ντεμάσια σε μια προσπάθεια να εκτελέσει έναν εχθρικό Ήρωα, προκαλώντας <magicDamage><number of=\"BaseDamage\">175/350/525</number> Μαγική Ζημιά</magicDamage> συν 1 ζημιά για κάθε <number of=\"ExecuteDamage\">3.5/3/2.5</number> Ζωή που του λείπει.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Ζημιά βάσει Ζωής που λείπει",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Ανθεκτικότητα",
+        "Παρατεταμένη Ζημιά"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

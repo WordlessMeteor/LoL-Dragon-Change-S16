@@ -1,0 +1,1155 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "Elise",
+    "title": "A pókkirálynő",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "Pókkirálynő",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "Emberi alak: a képességgel elért találatok szunnyadó pókivadékokat tárolnak el. Pók alak: a támadások bónusz varázssebzést okoznak, és a pókivadékok veled együtt támadják az ellenfeleket.",
+            "description": "Emberi alak: a képességgel elért találatok szunnyadó pókivadékokat biztosítanak. Legfeljebb 2/3/4/5 pókivadékod lehet.\nPók alak: a támadások 10/20/30/40 (+30% varázserő) bónusz varázssebzést okoznak, a pókivadékaid pedig egyenként 10/20/30/40 (+10% varázserő) fizikai sebzést okozva támadják a közeli ellenfeleket.",
+            "details": "A pókivadékok 90–260 (Szint 1–18) életerővel, 30/50/70/90 páncéllal és 50/70/90/110 varázsellenállással rendelkeznek, és a területi sebzésnek csak a 75%-át szenvedik el.",
+            "markup": "<keywordMajor>Emberi alak</keywordMajor>: a képességgel elért találatok szunnyadó <keywordMajor>pókivadékokat</keywordMajor> biztosítanak. Legfeljebb <scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus> pókivadékod lehet.<br><br><keywordMajor>Pók alak</keywordMajor>: a támadások <magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% varázserő)</number> bónusz varázssebzést</magicDamage> okoznak, a <keywordMajor>pókivadékaid</keywordMajor> pedig egyenként <physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% varázserő)</number> fizikai sebzést</physicalDamage> okozva támadják a közeli ellenfeleket.",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% varázserő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "Idegméreg / Mérgező csípés",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Emberi alak: a sebzés az ellenfél aktuális életerejével arányosan nő. Pók alak: rátörsz egy ellenfélre, és minél inkább lecsökken az életereje, annál nagyobb sebzést okozol neki.",
+            "description": "Emberi alak: idegmérget köpsz, amivel 40/80/120/160/200 + a célpont aktuális életerejének 8% (+3% / 100 varázserő)-ával egyenlő varázssebzést okozol. Az életerőalapú sebzés szörnyek ellen legfeljebb 60/120/180/240/300 lehet.",
+            "details": "Pók alak: rátörsz egy ellenfélre, amivel 60/110/160/210/260 + a célpont hiányzó életerejének 8% (+3% / 100 varázserő)-ával egyenlő varázssebzést okozol. Az életerőalapú sebzés szörnyek ellen legfeljebb 60/120/180/240/300 lehet.",
+            "markup": "<keywordMajor>Emberi alak</keywordMajor>: idegmérget köpsz, amivel <magicDamage><number of=\"BaseDamage\">40/80/120/160/200</number> + a célpont aktuális életerejének <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 varázserő)</number>-ával egyenlő varázssebzést</magicDamage> okozol. Az életerőalapú sebzés szörnyek ellen legfeljebb <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> lehet.",
+            "levelUp": [
+                {
+                    "name": "Idegméreg sebzése",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Idegméreg szörnyek elleni sebzéskorlátja",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "Mérgező csípés sebzése",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Mérgező csípés szörnyek elleni sebzéskorlátja",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 varázserő",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% célpont aktuális életereje) (+0.03% varázserő × célpont aktuális életereje)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% varázserő × célpont aktuális életereje",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% célpont aktuális életereje",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "Mérges csípés / Idegméreg",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "Rátörsz egy ellenfélre, és minél inkább lecsökken az életereje, annál nagyobb sebzést okozol neki.",
+                    "description": "Pók alak: rátörsz egy ellenfélre, amivel 60/110/160/210/260 + a célpont hiányzó életerejének 8% (+3% / 100 varázserő)-ával egyenlő varázssebzést okozol. Az életerőalapú sebzés szörnyek ellen legfeljebb 60/120/180/240/300 lehet.",
+                    "details": "Emberi alak: idegmérget köpsz, amivel 40/80/120/160/200 + a célpont aktuális életerejének 8% (+3% / 100 varázserő)-ával egyenlő varázssebzést okozol. Az életerőalapú sebzés szörnyek ellen legfeljebb 60/120/180/240/300 lehet.",
+                    "markup": "<keywordMajor>Pók alak</keywordMajor>: rátörsz egy ellenfélre, amivel <magicDamage><number of=\"BaseDamage\">60/110/160/210/260</number> + a célpont hiányzó életerejének <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 varázserő)</number>-ával egyenlő varázssebzést</magicDamage> okozol. Az életerőalapú sebzés szörnyek ellen legfeljebb <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> lehet.",
+                    "levelUp": [
+                        {
+                            "name": "Idegméreg sebzése",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "Idegméreg szörnyek elleni sebzéskorlátja",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "Manaköltség",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "Mérgező csípés sebzése",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "Mérgező csípés szörnyek elleni sebzéskorlátja",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 varázserő",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% célpont hiányzó életereje) (+0.03% varázserő × célpont hiányzó életereje)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% varázserő × célpont hiányzó életereje",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% célpont hiányzó életereje",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "Robbanó pókivadék / Szapora őrjöngés",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Útnak indítasz egy robbanó pókivadékot, amely üldözőbe veszi a közeli ellenfeleket.",
+            "description": "Emberi alak: megidézel egy robbanó pókivadékot, amely üldözőbe veszi a közeli ellenfeleket, és érintkezéskor vagy 3 másodperc után felrobban, amivel 75/125/175/225/275 (+80% varázserő) varázssebzést okoz.",
+            "details": "Pók alak – Passzív: a pókivadékok 5/10/15/20/25% támadási sebességre tesznek szert.\nAktív: 3 másodpercre 60/80/100/120/140% támadási sebességet biztosítasz magadnak és a pókivadékaidnak. Az őrjöngés alatt a saját és a pókivadékaid támadásai 4 (+4% varázserő) életerőt töltenek vissza neked.",
+            "markup": "<keywordMajor>Emberi alak</keywordMajor>: megidézel egy robbanó pókivadékot, amely üldözőbe veszi a közeli ellenfeleket, és érintkezéskor vagy <number of=\"TimeToExplode\">3</number> másodperc után felrobban, amivel <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% varázserő)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Robbanó pókivadék sebzése",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Robbanó pókivadék manaköltsége",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Pókivadékok passzív támadási sebessége",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Szapora őrjöngés támadási sebessége",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "Szapora őrjöngés",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "A pókivadékok passzív támadási sebességre tesznek szert. A képesség aktiválása növeli Elise és a pókivadékok támadási sebességét, valamint gyógyítja Elise-t, amikor ő vagy a pókivadékok támadnak.",
+                    "description": "Pók alak – Passzív: a pókivadékok 5/10/15/20/25% támadási sebességre tesznek szert.\nAktív: 3 másodpercre 60/80/100/120/140% támadási sebességet biztosítasz magadnak és a pókivadékaidnak. Az őrjöngés alatt a saját és a pókivadékaid támadásai 4 (+4% varázserő) életerőt töltenek vissza neked.",
+                    "details": "Emberi alak: megidézel egy robbanó pókivadékot, amely üldözőbe veszi a közeli ellenfeleket, és érintkezéskor vagy 3 másodperc után felrobban, amivel 75/125/175/225/275 (+80% varázserő) varázssebzést okoz.",
+                    "markup": "<keywordMajor>Pók alak</keywordMajor> – <spellPassive>Passzív:</spellPassive> a <keywordMajor>pókivadékok</keywordMajor> <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> támadási sebességre</attackSpeed> tesznek szert.<br><br><spellActive>Aktív:</spellActive> <number of=\"SpiderWDuration\">3</number> másodpercre <attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number> támadási sebességet</attackSpeed> biztosítasz magadnak és a <keywordMajor>pókivadékaidnak</keywordMajor>. Az őrjöngés alatt a saját és a pókivadékaid támadásai <healing><number of=\"TotalHealing\">4 (+4% varázserő)</number> életerőt</healing> töltenek vissza neked.",
+                    "levelUp": [
+                        {
+                            "name": "Robbanó pókivadék sebzése",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "Robbanó pókivadék manaköltsége",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "Pókivadékok passzív támadási sebessége",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "Szapora őrjöngés támadási sebessége",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% varázserő",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "Gubó / Ereszkedés",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Kilő egy gubót, amely elkábítja az első eltalált ellenfelet, és felfedi, ha látható.",
+            "description": "Emberi alak: kilő egy gubót, amely 1.5 másodpercre elkábítja az eltalált ellenfeleket, és felfedi őket.",
+            "details": "A Gubó nem fedi fel a láthatatlan egységeket.",
+            "markup": "<keywordMajor>Emberi alak</keywordMajor>: kilő egy gubót, amely <number of=\"HumanEDuration\">1.5</number> másodpercre <status>elkábítja</status> az eltalált ellenfeleket, és <status>felfedi</status> őket.",
+            "levelUp": [
+                {
+                    "name": "Gubó töltési ideje",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Ereszkedés töltési ideje",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "Ereszkedés / Gubó",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "A pókivadékokkal együtt a levegőbe emelkedsz, megcélozhatatlanná válsz, majd leereszkedsz egy ellenfélre.",
+                    "description": "Pók alak: a pókivadékokkal együtt a levegőbe emelkedsz, megcélozhatatlanná válsz, és felfeded a közeli ellenfeleket. Ha a képességet egy ellenfelet célozva újraaktiválod, leereszkedsz nála.",
+                    "details": "Emberi alak: kilő egy gubót, amely 1.5 másodpercre elkábítja az eltalált ellenfeleket, és felfedi őket.",
+                    "markup": "<keywordMajor>Pók alak</keywordMajor>: a <keywordMajor>pókivadékokkal</keywordMajor> együtt a levegőbe emelkedsz, megcélozhatatlanná válsz, és felfeded a közeli ellenfeleket. Ha a képességet egy ellenfelet célozva <recast>újraaktiválod</recast>, leereszkedsz nála.",
+                    "levelUp": [
+                        {
+                            "name": "Gubó töltési ideje",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "Ereszkedés töltési ideje",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "Pók alak",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Pókká változol, és közelharci támadásokra, mozgási sebességre és új képességekre teszel szert, valamint megkapod a szunnyadó pókivadékokat is.",
+            "description": "Pók alakra váltasz, közelharcossá válsz, találatkor 10/20/30/40 (+30% varázserő) bónusz varázssebzést okozol, és magadhoz hívod a szunnyadó pókivadékokat, akik egyenként 10/20/30/40 (+10% varázserő) fizikai sebzést okoznak.",
+            "details": "Visszaváltasz emberi alakba. A pókivadékaid szunnyadó állapotba kerülnek.",
+            "markup": "<keywordMajor>Pók alakra</keywordMajor> váltasz, közelharcossá válsz, találatkor <magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% varázserő)</number> bónusz varázssebzést</magicDamage> okozol, és magadhoz hívod a szunnyadó <keywordMajor>pókivadékokat</keywordMajor>, akik egyenként <physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% varázserő)</number> fizikai sebzést</physicalDamage> okoznak.",
+            "levelUp": [
+                {
+                    "name": "Sebzés pók alakban",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Pókivadékok sebzése",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Pókivadékok maximális száma",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "Pókivadékok páncélja",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "Pókivadékok varázsellenállása",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% varázserő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "Emberi alak",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "Visszaváltasz emberi alakba, és a következő átváltozásig eltárolod a pókivadékaidat.",
+                    "description": "Visszaváltasz emberi alakba. A pókivadékaid szunnyadó állapotba kerülnek.",
+                    "details": "Pók alakra váltasz, közelharcossá válsz, találatkor 10/20/30/40 (+30% varázserő) bónusz varázssebzést okozol, és magadhoz hívod a szunnyadó pókivadékokat, akik egyenként 10/20/30/40 (+10% varázserő) fizikai sebzést okoznak.",
+                    "markup": "Visszaváltasz <keywordMajor>emberi alakba</keywordMajor>. A <keywordMajor>pókivadékaid</keywordMajor> szunnyadó állapotba kerülnek.",
+                    "levelUp": [
+                        {
+                            "name": "Sebzés pók alakban",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Pókivadékok sebzése",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Pókivadékok maximális száma",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "Pókivadékok páncélja",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "Pókivadékok varázsellenállása",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Alakváltás",
+        "Hirtelen sebzés"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

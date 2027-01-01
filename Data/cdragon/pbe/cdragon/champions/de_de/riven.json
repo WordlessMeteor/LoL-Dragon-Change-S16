@@ -1,0 +1,622 @@
+{
+    "id": 92,
+    "alias": "Riven",
+    "name": "Riven",
+    "title": "die Verbannte",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/92.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RivenPassive",
+            "name": "Runenklinge",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenrunicblades.png",
+            "ranks": 1,
+            "summary": "Rivens Fähigkeiten laden ihre Klinge auf. Ihre normalen Angriffe verbrauchen die Ladungen, um zusätzlichen Schaden zu verursachen.",
+            "description": "Wenn Riven eine Fähigkeit einsetzt, erhält sie 6 Sekunden lang eine Ladung (max. 3). Ihre Angriffe verbrauchen eine Ladung, um zusätzlich 30–45% (Stufe 1–18) AD normalen Schaden zu verursachen.",
+            "details": "Der zusätzliche Schaden kann kritisch treffen.\nFügt Monstern 50 zusätzlichen Schaden zu.",
+            "markup": "Wenn Riven eine Fähigkeit einsetzt, erhält sie 6 Sekunden lang eine Ladung (max. <number of=\"Charges\">3</number>). Ihre Angriffe verbrauchen eine Ladung, um zusätzlich <physicalDamage><number of=\"TotalDamage\">30–45% (Stufe 1–18) AD</number> normalen Schaden</physicalDamage> zu verursachen.",
+            "values": {
+                "Charges": [
+                    3
+                ],
+                "MonsterBonusDamage": [
+                    50
+                ],
+                "TowerRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–45% (Stufe 1–18) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30–45% (Stufe 1–18) AD",
+                            "levels": [
+                                0.3,
+                                0.308824,
+                                0.317647,
+                                0.326471,
+                                0.335294,
+                                0.344118,
+                                0.352941,
+                                0.361765,
+                                0.370588,
+                                0.379412,
+                                0.388235,
+                                0.397059,
+                                0.405882,
+                                0.414706,
+                                0.423529,
+                                0.432353,
+                                0.441176,
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RivenTriCleave",
+            "name": "Gebrochene Schwingen",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbrokenwings.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                275
+            ],
+            "summary": "Riven führt eine Reihe kräftiger Schläge aus. Diese Fähigkeit kann in kurzer Zeit 3-mal aktiviert werden, wobei der 3. Schlag nahe Gegner wegstößt.",
+            "description": "Riven springt nach vorne und verursacht 45/75/105/135/165 (+60/65/70/75/80% zusätzlicher Angriffsschaden) normalen Schaden. Sie kann diese Fähigkeit zweimal reaktivieren. Die erste Reaktivierung wiederholt die ursprüngliche Fähigkeit, die zweite hat allerdings einen anderen Effekt:\nReaktivierung: Riven springt nach vorne und schlägt auf den Boden, wodurch sie 45/75/105/135/165 (+60/65/70/75/80% zusätzlicher Angriffsschaden) normalen Schaden verursacht und Gegner in der Nähe 0,75 Sekunden lang hochschleudert.",
+            "details": "Nur der letzte Einsatz dieser Fähigkeit kann Terrain überwinden.\nRiven visiert die Einheit an, auf die der Mauszeiger gerichtet ist, oder springt nach vorn, wenn kein Ziel ausgewählt ist.",
+            "markup": "Riven springt nach vorne und verursacht <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage>. Sie kann diese Fähigkeit zweimal <recast>reaktivieren</recast>. Die erste <recast>Reaktivierung</recast> wiederholt die ursprüngliche Fähigkeit, die zweite hat allerdings einen anderen Effekt:<br><br><recast>Reaktivierung</recast>: Riven springt nach vorne und schlägt auf den Boden, wodurch sie <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht und Gegner in der Nähe 0,75 Sekunden lang <status>hochschleudert</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Angriffsschadenskalierung",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "FirstSlashDamage": {
+                    "text": "45/75/105/135/165 (+60/65/70/75/80% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/65/70/75/80% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                275
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RivenMartyr",
+            "name": "Ki-Schwall",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenkishout.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                260
+            ],
+            "summary": "Riven entfesselt einen Ki-Schwall, der nahe Gegner schädigt und betäubt.",
+            "description": "Rivens Schwert setzt gebündelte Runenenergie frei, die 65/95/125/155/185 (+100% zusätzlicher Angriffsschaden) normalen Schaden verursacht und 0.75 Sekunden lang betäubt.",
+            "markup": "Rivens Schwert setzt gebündelte Runenenergie frei, die <physicalDamage><number of=\"TotalDamage\">65/95/125/155/185 (+100% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht und <number of=\"StunDuration\">0.75</number> Sekunden lang <status>betäubt</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+100% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2667,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                260
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RivenFeint",
+            "name": "Heldenmut",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenpathoftheexile.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                250
+            ],
+            "summary": "Riven tritt vor und fängt erlittenen Schaden ab.",
+            "description": "Riven springt schnell und erhält 1,5 Sekunden lang einen Schild in Höhe von 70/95/120/145/170 (+110% zusätzlicher Angriffsschaden).",
+            "details": "Mit diesem Sprung kann kein Terrain überwunden werden.",
+            "markup": "Riven springt schnell und erhält 1,5 Sekunden lang einen <shield>Schild</shield> in Höhe von <number of=\"TotalShield\">70/95/120/145/170 (+110% zusätzlicher Angriffsschaden)</number>.",
+            "levelUp": [
+                {
+                    "name": "Schildstärke",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/95/120/145/170 (+110% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RivenFengShuiEngine",
+            "name": "Klinge des Exils",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbladeoftheexile.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "Keine Kosten",
+            "range": [
+                200
+            ],
+            "summary": "Riven verstärkt ihre Waffe mit Energie und erhält so zusätzlichen Angriffsschaden und Reichweite. Zudem kann sie während dieser Zeit „Windschnitt“, einen mächtigen Fernkampfangriff, einmalig einsetzen.",
+            "description": "Rivens Waffe ist von spiritueller Energie durchdrungen und gewährt ihr 20% AD Angriffsschaden und 15 Sekunden lang eine erhöhte Reichweite bei schadensverursachenden Fähigkeiten und Angriffen. Während sie aktiv ist, kann sie die Fähigkeit reaktivieren.\nReaktivierung: Riven feuert einen Windstoß ab, der zwischen 100/150/200 (+55% zusätzlicher Angriffsschaden) und 300/450/600 (+165% zusätzlicher Angriffsschaden) normalen Schaden verursacht, abhängig von ihrem fehlenden Leben.",
+            "details": "Erhält 75 Angriffsreichweite.",
+            "markup": "Rivens Waffe ist von spiritueller Energie durchdrungen und gewährt ihr <physicalDamage><number of=\"BonusAD\">20% AD</number> Angriffsschaden</physicalDamage> und <number of=\"Duration\">15</number> Sekunden lang eine erhöhte Reichweite bei schadensverursachenden Fähigkeiten und Angriffen. Während sie aktiv ist, kann sie die Fähigkeit <recast>reaktivieren</recast>.<br><br><recast>Reaktivierung:</recast> Riven feuert einen Windstoß ab, der zwischen <physicalDamage><number of=\"MinDamage\">100/150/200 (+55% zusätzlicher Angriffsschaden)</number></physicalDamage> und <physicalDamage><number of=\"MaxDamage\">300/450/600 (+165% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> verursacht, abhängig von ihrem fehlenden Leben.",
+            "levelUp": [
+                {
+                    "name": "Minimaler Schockwellenschaden",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Maximaler Schockwellenschaden",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/90/60"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    15
+                ],
+                "MaxBase": [
+                    300,
+                    450,
+                    600
+                ],
+                "MinBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentBonusAD": [
+                    0.2
+                ],
+                "TooltipAttackRange": [
+                    75
+                ]
+            },
+            "formulas": {
+                "BonusAD": {
+                    "text": "20% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "300/450/600 (+165% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.65
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "100/150/200 (+55% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Duellant"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01422
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RivenBasicAttack",
+            "probability": 0.34,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RivenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack3",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

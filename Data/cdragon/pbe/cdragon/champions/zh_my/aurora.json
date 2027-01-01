@@ -1,0 +1,848 @@
+{
+    "id": 893,
+    "alias": "Aurora",
+    "name": "极光",
+    "title": "万界巫女",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/893.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 607,
+        "healthPerLevel": 110,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AuroraPassive",
+            "name": "魂灵咒护",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorapassive.png",
+            "ranks": 1,
+            "summary": "极光的技能和普攻伤害能从她造成伤害的敌人身上驱除出灵体。被驱除的灵体会跟随极光并提供治疗。",
+            "description": "使用技能或普攻对敌人造成3次伤害即可对其驱灵，造成1% (+2.7% / 100 法术强度)最大生命值的魔法伤害，如果敌人是英雄，则会解救出一个灵体跟随极光4秒，每秒为她回复3–20 (等级 1–18) (+2% 法术强度)生命值。",
+            "details": "根据极光的等级，对野怪造成的最大生命值魔法伤害的上限为100-270。",
+            "markup": "使用技能或普攻对敌人造成3次伤害即可对其驱灵，造成<magicDamage><number of=\"ProcDamage\" times=\"100\" unit=\"%\">1% (+2.7% / 100 法术强度)</number>最大生命值的魔法伤害</magicDamage>，如果敌人是英雄，则会解救出一个灵体跟随极光<number of=\"SpiritModeDuration\">4</number>秒，每秒为她回复<healing><number of=\"HealCalc\">3–20 (等级 1–18) (+2% 法术强度)</number></healing>生命值。",
+            "values": {
+                "BaseHPDamage": [
+                    0.01
+                ],
+                "BonusMsIncrease": [
+                    0.02
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MSIncrease": [
+                    5
+                ],
+                "MonsterMaxDamage": [
+                    90
+                ],
+                "SpiritModeDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusMSCalc": {
+                    "text": "2% (+1.5% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 法术强度",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "CooldownDuration": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealCalc": {
+                    "text": "3–20 (等级 1–18) (+2% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% 法术强度",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedCalc": {
+                    "text": "5–8.6% (等级 1–18) (+3% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.054,
+                                0.056,
+                                0.058,
+                                0.06,
+                                0.062,
+                                0.064,
+                                0.066,
+                                0.068,
+                                0.07,
+                                0.072,
+                                0.074,
+                                0.076,
+                                0.078,
+                                0.08,
+                                0.082,
+                                0.084,
+                                0.086
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 法术强度",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "ProcDamage": {
+                    "text": "1% (+2.7% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.7% / 100 法术强度",
+                            "values": [
+                                0.00027
+                            ]
+                        }
+                    ]
+                },
+                "{394d1781}": {
+                    "text": "100–270 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270
+                            ]
+                        }
+                    ]
+                },
+                "{406b6e3e}": {
+                    "text": "1% 目标最大生命值 (+0.027% 法术强度 × 目标最大生命值)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "0.027% 法术强度 × 目标最大生命值",
+                            "values": [
+                                0.00027
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1% 目标最大生命值",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AuroraQ",
+            "name": "二重灵咒",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraq.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                900
+            ],
+            "summary": "极光释放一道飞弹，诅咒任何命中的敌人。极光可以重新施放该技能，将激活的诅咒抽回自己身上，伤害沿途命中的敌人。",
+            "description": "朝一个方向释放诅咒能量，对敌人造成45/70/95/120/145 (+40% 法术强度)魔法伤害并施加3.5秒的诅咒效果。\n重新施放：结束诅咒，并将敌人的部分灵体抽回到极光身上，对沿途经过的敌人最多可造成67.5/105/142.5/180/217.5 (+60% 法术强度)魔法伤害（数值基于敌人的已损失生命值）。首次命中后，后续命中的伤害减少至20%。\n当持续时间耗尽时，极光将自动重新施放该技能。",
+            "details": "重施技能对士兵和野怪造成40%伤害。",
+            "markup": "朝一个方向释放诅咒能量，对敌人造成<magicDamage><number of=\"Damage\">45/70/95/120/145 (+40% 法术强度)</number>魔法伤害</magicDamage>并施加<number of=\"MarkDuration\">3.5</number>秒的诅咒效果。<br><br><recast>重新施放：</recast>结束诅咒，并将敌人的部分灵体抽回到极光身上，对沿途经过的敌人最多可造成<magicDamage><number of=\"Q2DamageMax\">67.5/105/142.5/180/217.5 (+60% 法术强度)</number>魔法伤害</magicDamage>（数值基于敌人的已损失生命值）。首次命中后，后续命中的伤害减少至20%。<br><br>当持续时间耗尽时，极光将自动<recast>重新施放</recast>该技能。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "DamageReduction": [
+                    0.2
+                ],
+                "MarkDuration": [
+                    3.5
+                ],
+                "MinionDamageReduction": [
+                    0.1
+                ],
+                "MissingHealthPercentMod": [
+                    0.5
+                ],
+                "Q2BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "Q2MinionMod": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Q2DamageMax": {
+                    "text": "67.5/105/142.5/180/217.5 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                67.5,
+                                105,
+                                142.5,
+                                180,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f7c018c7}": {
+                    "text": "45/70/95/120/145 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AuroraQ",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "AuroraQReturnMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuroraW",
+            "name": "跨越两界",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 魔力",
+            "range": [
+                700
+            ],
+            "summary": "极光朝她选定方向跳跃，在着陆后进入灵界，在短时间内进入隐形状态并获得移速加成。",
+            "description": "朝选定方向跳跃。落地时，进入灵界，在接下来的1/1.15/1.3/1.45/1.6秒内变得隐形，同时进入灵界跃者，获得20/25/30/35/40%移动速度。\n参与击杀/助攻敌方英雄将会重置该技能的冷却时间。",
+            "markup": "朝选定方向跳跃。落地时，进入灵界，在接下来的<number of=\"InvisDuration\">1/1.15/1.3/1.45/1.6</number>秒内变得<keywordStealth>隐形</keywordStealth>，同时进入<keywordMajor>灵界跃者</keywordMajor>，获得<speed><number of=\"MoveSpeedBonus\" unit=\"%\">20/25/30/35/40%</number>移动速度</speed>。<br><br>参与击杀/助攻敌方英雄将会重置该技能的冷却时间。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "持续时间",
+                    "text": "1/1.15/1.3/1.45/1.6"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DashBonusSpeed": [
+                    350
+                ],
+                "InvisDuration": [
+                    1,
+                    1.15,
+                    1.3,
+                    1.45,
+                    1.6
+                ],
+                "JumpDistance": [
+                    300
+                ],
+                "MoveSpeedBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WallCheatDistance": [
+                    450
+                ]
+            },
+            "castTime": 0,
+            "displayRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AuroraE",
+            "name": "灵异逆跃",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorae.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 魔力",
+            "range": [
+                825
+            ],
+            "summary": "极光汇聚灵界，射出一束精神魔法，对敌人造成伤害并施加减速效果，然后极光跳回安全区域。",
+            "description": "汇聚灵界，使灵体能量喷薄而出，对位于其中的敌人造成80/120/160/200/240 (+70% 法术强度)魔法伤害和80%减速效果，在1秒内持续衰减。\n极光在施放后也会向后跳跃一小段距离。",
+            "markup": "汇聚灵界，使灵体能量喷薄而出，对位于其中的敌人造成<magicDamage><number of=\"DamageCalc\">80/120/160/200/240 (+70% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">80%</number><status>减速</status>效果，在<number of=\"SlowDuration\">1</number>秒内持续衰减。<br><br>极光在施放后也会向后跳跃一小段距离。<br>",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "伤害",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "AoELength": [
+                    825
+                ],
+                "AoEWidth": [
+                    175
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "SelfKnockBackDistance": [
+                    250
+                ],
+                "SlowDecay": [
+                    0.85
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160/200/240 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AuroraR",
+            "name": "双界合一",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorar.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                250
+            ],
+            "summary": "极光朝其选定方向跳跃，释放出一道冲击波，对冲击波命中的任何敌人造成伤害和减速效果。随后她生成一片区域，使位于区域内的敌人减速，而极光则可以从区域的一端传送至另一端。",
+            "description": "朝选定方向跳跃。落地时，极光汇聚界域能量，施放出一道灵体能量洪流，对命中的敌人造成175/275/375 (+70% 法术强度)魔法伤害和30%减速效果，持续2秒。\n界域将持续3/3.5/4秒。使极光进入灵界跃者状态3/3.5/4秒，并让她能够从区域边缘跃迁至另一侧边缘。\n尝试进入或离开该区域的敌人都会被减速50%，持续1.5/1.75/2秒。\n极光可以重施此技能以提前结束此效果。",
+            "markup": "朝选定方向跳跃。落地时，极光汇聚界域能量，施放出一道灵体能量洪流，对命中的敌人造成<magicDamage><number of=\"DamageCalc\">175/275/375 (+70% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number><status>减速</status>效果，持续2秒。<br><br>界域将持续<number of=\"AreaDuration\">3/3.5/4</number>秒。使极光进入<keywordMajor>灵界跃者</keywordMajor>状态<number of=\"AreaDuration\">3/3.5/4</number>秒，并让她能够从区域边缘跃迁至另一侧边缘。<br><br>尝试进入或离开该区域的敌人都会被<status>减速</status><number of=\"ExitSlowPercent\" times=\"-100\" unit=\"%\">50%</number>，持续<number of=\"StunDuration\">1.5/1.75/2</number>秒。<br><br>极光可以<recast>重施</recast>此技能以提前结束此效果。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "伤害",
+                    "text": "175/275/375"
+                },
+                {
+                    "name": "持续时间",
+                    "text": "3/3.5/4"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    700
+                ],
+                "AreaDuration": [
+                    3,
+                    3.5,
+                    4
+                ],
+                "BaseDamage": [
+                    175,
+                    275,
+                    375
+                ],
+                "ExitBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "ExitSlowPercent": [
+                    -0.5
+                ],
+                "JumpMaxDistance": [
+                    250
+                ],
+                "JumpMinDistance": [
+                    25
+                ],
+                "MSMultiplier": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "175/275/375 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                275,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AuroraRMissile",
+                    "speed": 700,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "爆发型",
+        "潜行型"
+    ],
+    "since": "14.14",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01304
+        }
+    ],
+    "attack": {
+        "castTime": 0.3002021,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AuroraBasicAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AuroraCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AuroraBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

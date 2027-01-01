@@ -1,0 +1,1261 @@
+{
+    "id": 136,
+    "alias": "AurelionSol",
+    "name": "Aurelion Sol",
+    "title": "făuritorul de stele",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 530,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 0,
+        "selectionRadius": 150
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AurelionSolPassive",
+            "name": "Creatorul cosmosului",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolp.png",
+            "ranks": 1,
+            "summary": "Abilitățile ofensive ale lui Aurelion Sol extrag ''praf de stele'' din inamicii lui, îmbunătățindu-i permanent toate abilitățile.",
+            "description": "Abilitățile ofensive ale lui Aurelion Sol dizolvă inamicii în ''praf de stele'', care îi îmbunătățește abilitățile.\n• ''Suflu de lumină'': exploziile provoacă daune magice în valoare de 0.031% per cumul din viața maximă\n• ''Zbor astral'': @f2.1@% distanță crescută.\n• ''Singularitate'': @f3.1@% zonă mărită și 0.026 per cumul prag de executare bonus.\n• ''Stea căzătoare'' și ''Prăbușirea cerurilor'': @f4.1@% zonă mărită.\nAurelion Sol a obținut ''praf de stele'': @f1@",
+            "markup": "Abilitățile ofensive ale lui Aurelion Sol dizolvă inamicii în <font color='#3458eb'>''praf de stele''</font>, care îi îmbunătățește abilitățile.<li><spellName>''Suflu de lumină''</spellName>: exploziile provoacă <magicDamage>daune magice în valoare de <number of=\"QPassiveScaling\" times=\"100\" unit=\"%\">0.031% per cumul</number> din viața maximă</magicDamage></li><li><spellName>''Zbor astral''</spellName>: @f2.1@% distanță crescută.</li><li><spellName>''Singularitate''</spellName>: @f3.1@% zonă mărită și <scaleHealth><number of=\"EPassiveScalingExecute\">0.026 per cumul</number></scaleHealth> prag de executare bonus.</li><li><spellName>''Stea căzătoare'' și ''Prăbușirea cerurilor''</spellName>: @f4.1@% zonă mărită.</li><br><rules>Aurelion Sol a obținut <font color='#3458eb'>''praf de stele''</font>: <font color='#3458eb'>@f1@</font></rules>",
+            "values": {
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ]
+            },
+            "formulas": {
+                "EPassiveScalingExecute": {
+                    "text": "0.026 per cumul",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.026 per cumul",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteHealthThreshold": {
+                    "text": "5% viața maximă a țintei (+0.026% viața maximă a țintei per cumul)",
+                    "parts": [
+                        {
+                            "by": "stacks*target's health",
+                            "text": "0.026% viața maximă a țintei per cumul",
+                            "values": [
+                                0.00026
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "5% viața maximă a țintei",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QPassiveScaling": {
+                    "text": "0.031% per cumul",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% per cumul",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1",
+                "f3.1",
+                "f4.1",
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AurelionSolQ",
+            "name": "Suflu de lumină",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 mană pe secundă",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol își folosește răsuflarea de dragon timp de câteva secunde, provocându-i daune primului inamic lovit și afectând și inamicii din apropiere, cărora le provoacă daune reduse. Fiecare secundă în care lovește direct un inamic provoacă daune bonus, a căror valoare crește în funcție de ''praful de stele'' obținut. Dacă ținta este un campion, abilitatea strânge ''praf de stele''.",
+            "description": "Aurelion Sol suflă foc de stele până la 3.25/3.25/3.25/3.25/9999 secunde, provocându-le 45/60/75/90/105 (+55% AP) daune magice pe secundă primului inamic lovit și 50% din daune inamicilor din jur.\nFiecare secundă completă de suflu asupra aceluiași inamic provoacă o explozie de 60/70/80/90/100 (+30% AP) daune magice plus 0.031% per cumul din viața maximă și absoarbe 2 ''praf de stele'' dacă inamicul este un campion.",
+            "details": "Raza acestei abilități este 750–920 (Nivel 1–18).\nAnularea acestei abilități în decurs de 0,25 secunde de la folosire va bloca abilitatea timp de 1 secundă.\nCostul minim de mană per folosire este 30/35/40/45/50.\nDaunele procentuale provoacă maximum 300 daune magice împotriva monștrilor din junglă.",
+            "markup": "Aurelion Sol suflă foc de stele până la <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> secunde, provocându-le <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% AP)</number> daune magice</magicDamage> pe secundă primului inamic lovit și <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> din daune inamicilor din jur.<br><br>Fiecare secundă completă de suflu asupra aceluiași inamic provoacă o explozie de <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% AP)</number> daune magice</magicDamage> plus <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% per cumul</number> din viața maximă</magicDamage> și absoarbe <font color='#3458eb'><number of=\"QMassStolen\">2</number> ''praf de stele''</font> dacă inamicul este un campion.",
+            "levelUp": [
+                {
+                    "name": "Cost de Mană",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Daune pe secundă",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Daune explozie",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Durată maximă de pregătire",
+                    "text": "3.25/3.25/3.25/3.25/9999"
+                }
+            ],
+            "values": {
+                "AOEModifier": [
+                    0.5
+                ],
+                "APPerSecond": [
+                    0.55
+                ],
+                "AngularDegreesPerSec": [
+                    180
+                ],
+                "BeamSegments": [
+                    6
+                ],
+                "BeamWidth": [
+                    140
+                ],
+                "BurstAPRatio": [
+                    0.3
+                ],
+                "BurstAfter": [
+                    1
+                ],
+                "DistancePerMass": [
+                    0.375
+                ],
+                "ManaCostPerSecond": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MaxChannelDuration": [
+                    3.25,
+                    3.25,
+                    3.25,
+                    3.25,
+                    9999
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "QMassStolen": [
+                    2
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ],
+                "RankBurstDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "RankDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "WProcCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BurstBonusTrueDamageToChamps": {
+                    "text": "0.031% per cumul",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% per cumul",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                },
+                "BurstDamage": {
+                    "text": "60/70/80/90/100 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "45/60/75/90/105 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "description": "Aurelion Sol suflă foc de stele până la 3.25/3.25/3.25/3.25/9999 secunde, provocându-le 45/60/75/90/105 (+55% AP) daune magice pe secundă primului inamic lovit și 50% din daune inamicilor din jur.\nFiecare secundă completă de suflu asupra aceluiași inamic provoacă o explozie de 60/70/80/90/100 (+30% AP) daune magice plus 0.031% per cumul din viața maximă și absoarbe 4 ''praf de stele'' dacă inamicul este un campion.",
+                    "markup": "Aurelion Sol suflă foc de stele până la <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> secunde, provocându-le <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% AP)</number> daune magice</magicDamage> pe secundă primului inamic lovit și <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> din daune inamicilor din jur.<br><br>Fiecare secundă completă de suflu asupra aceluiași inamic provoacă o explozie de <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% AP)</number> daune magice</magicDamage> plus <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% per cumul</number> din viața maximă</magicDamage> și absoarbe <font color='#3458eb'><number of=\"QMassStolen\">4</number> ''praf de stele''</font> dacă inamicul este un campion."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APPerSecond": [
+                            0.6
+                        ],
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecond": {
+                            "text": "45/60/75/90/105 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aurelion Sol suflă foc de stele până la 3.25/3.25/3.25/3.25/9999 secunde, provocându-le 45/60/75/90/105 (+60% AP) daune magice pe secundă primului inamic lovit și 50% din daune inamicilor din jur.\nFiecare secundă completă de suflu asupra aceluiași inamic provoacă o explozie de 60/70/80/90/100 (+30% AP) daune magice plus 0.031% per cumul din viața maximă și absoarbe 4 ''praf de stele'' dacă inamicul este un campion.",
+                    "markup": "Aurelion Sol suflă foc de stele până la <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> secunde, provocându-le <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+60% AP)</number> daune magice</magicDamage> pe secundă primului inamic lovit și <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> din daune inamicilor din jur.<br><br>Fiecare secundă completă de suflu asupra aceluiași inamic provoacă o explozie de <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% AP)</number> daune magice</magicDamage> plus <magicDamage><number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% per cumul</number> din viața maximă</magicDamage> și absoarbe <font color='#3458eb'><number of=\"QMassStolen\">4</number> ''praf de stele''</font> dacă inamicul este un campion."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3.25
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AurelionSolW",
+            "name": "Zbor astral",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolw1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "range": [
+                1500
+            ],
+            "summary": "Aurelion Sol zboară pe deasupra terenului într-o direcție-țintă. În acest timp, poate folosi alte abilități. ''Suflul de lumină'' nu mai are timp de reactivare sau durată maximă de pregătire și provoacă daune mai mari în timpul zborului.\nTimpul de reactivare rămas al ''Zborului astral'' se reduce de fiecare dată când un campion moare la scurt timp după ce Aurelion Sol i-a provocat daune.\n''Praful de stele'' crește raza maximă a ''Zborului astral''.",
+            "description": "Aurelion Sol zboară într-o direcție. În timpul zborului, ''Suflu de lumină'' nu are timp de reactivare sau durată maximă de pregătire, iar daunele fixe cresc cu 8/9/10/11/12%.\nDoborârile de campioni în decurs de 3 secunde de când le-a provocat daune îi rambursează 90% din timpul de reactivare al acestei abilități.\nRefolosire: încheie zborul mai devreme.",
+            "details": "Folosirea ''Suflu de lumină'' în timpul zborului reduce viteza de zbor cu 50%.\nViteza de zbor este 340 (+100% viteză de mișcare).",
+            "markup": "Aurelion Sol zboară într-o direcție. În timpul zborului, <spellName>''Suflu de lumină''</spellName> nu are timp de reactivare sau durată maximă de pregătire, iar daunele fixe cresc cu <number of=\"TrueDamageBonus\" times=\"100\" unit=\"%\">8/9/10/11/12%</number>.<br><br>Doborârile de campioni în decurs de <number of=\"ResetWindow\">3</number> secunde de când le-a provocat daune îi rambursează <number of=\"TooltipTakedownCooldownMultiplier\" unit=\"%\">90%</number> din timpul de reactivare al acestei abilități.<br><br><recast>Refolosire:</recast> încheie zborul mai devreme.",
+            "levelUp": [
+                {
+                    "name": "Daune magice bonus procentuale",
+                    "text": "8/9/10/11/12%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "BaseCruiseMS": [
+                    340
+                ],
+                "BaseMS": [
+                    340
+                ],
+                "CD": [
+                    22,
+                    20.5,
+                    19,
+                    17.5,
+                    16
+                ],
+                "DistancePerMass": [
+                    7.5
+                ],
+                "FakeCastTime": [
+                    0.375
+                ],
+                "OverrideECastRange": [
+                    1100
+                ],
+                "ResetWindow": [
+                    3
+                ],
+                "TakedownCooldownMultiplier": [
+                    0.1
+                ],
+                "TooltipTakedownCooldownMultiplier": [
+                    90
+                ],
+                "TrueDamageBonus": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "340 (+100% viteză de mișcare)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% viteză de mișcare",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{70212d39}": {
+                    "text": "170 (+50% viteză de mișcare)",
+                    "parts": [
+                        {
+                            "values": [
+                                170
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "50% viteză de mișcare",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{e3ddb2ca}": {
+                    "text": "0.8–1.2 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.823529,
+                                0.847059,
+                                0.870588,
+                                0.894118,
+                                0.917647,
+                                0.941176,
+                                0.964706,
+                                0.988235,
+                                1.01176,
+                                1.03529,
+                                1.05882,
+                                1.08235,
+                                1.10588,
+                                1.12941,
+                                1.15294,
+                                1.17647,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{ffd78035}": {
+                    "text": "340 (+100% viteză de mișcare)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% viteză de mișcare",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.375,
+            "castRange": [
+                1500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AurelionSolE",
+            "name": "Singularitate",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsole.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mană",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol invocă o gaură neagră, provocându-le daune inamicilor și trăgându-i încet spre centru. Această abilitate oferă ''praf de stele'' pentru fiecare inamic care moare în gaura neagră și pentru fiecare secundă în care un campion inamic e blocat în ea. Centrul găurii negre execută inamicii care au sub un anumit procent din viața maximă. ''Praful de stele'' crește atât zona ''Singularității'', cât și pragul de execuție.",
+            "description": "Aurelion Sol invocă o gaură neagră, provocându-le inamicilor 10/16/22/28/34 (+12/13/14/15/16% AP) daune magice pe secundă și trăgându-i spre centru timp de 5 secunde. Inamicii din centru care au sub 5% (+0.026% per cumul) viață maximă mor instantaneu.\nGaura neagră absoarbe ''praf de stele'' când inamicii mor în ea și în fiecare secundă în care un campion inamic se află în interior.",
+            "details": "Raza de folosire a abilității este 750–920 (Nivel 1–18).\nMinionii de pe culoar și monștrii din junglă au 0 viteză de mișcare.\nMonștrii epici nu pot fi executați.\nAbsoarbe 1 ''praf de stele'' pe secundă de la campioni.\nAbsoarbe ''praf de stele'' de la unitățile care mor în gaura neagră:\n• Campioni: 2 ''praf de stele''\n• Monștri epici: 2 ''praf de stele''\n• Monștri mari: 2 ''praf de stele''\n• Minioni de asediu: 2 ''praf de stele''\n• Minioni și monștri mici: 1 ''praf de stele''",
+            "markup": "Aurelion Sol invocă o gaură neagră, provocându-le inamicilor <magicDamage><number of=\"DamagePerSecond\">10/16/22/28/34 (+12/13/14/15/16% AP)</number> daune magice</magicDamage> pe secundă și <status>trăgându-i</status> spre centru timp de <number of=\"Duration\">5</number> secunde. Inamicii din centru care au sub <scaleHealth><number of=\"CurrentExecutionThreshold\" unit=\"%\">5% (+0.026% per cumul)</number> viață maximă</scaleHealth> mor instantaneu.<br><br>Gaura neagră absoarbe <font color='#3458eb'>''praf de stele''</font> când inamicii mor în ea și în fiecare secundă în care un campion inamic se află în interior.",
+            "levelUp": [
+                {
+                    "name": "Daune pe secundă",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "Raport total puterea abilităților",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ChampionCountBonus": [
+                    2
+                ],
+                "ChampionMassPerSecond": [
+                    1
+                ],
+                "DamageAPRatioTT": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageperSecondAPRatio": [
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15,
+                    0.16
+                ],
+                "Duration": [
+                    5
+                ],
+                "EpicMonsterCountBonus": [
+                    2
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "GravityIncPerBreakpoint": [
+                    0
+                ],
+                "GrowthBreakPoint": [
+                    1
+                ],
+                "InnerRadiusAreaPerStack": [
+                    180
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "LargeMinionCountBonus": [
+                    2
+                ],
+                "LargeMonsterCountBonus": [
+                    2
+                ],
+                "MinionMassDeath": [
+                    1
+                ],
+                "NonChampGravity": [
+                    300
+                ],
+                "OuterRadiusAreaPerStack": [
+                    900
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "StartingGravity": [
+                    150
+                ],
+                "StartingInnerRadius": [
+                    120
+                ],
+                "StartingRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "CurrentExecutionThreshold": {
+                    "text": "5 (+0.026 per cumul)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.026 per cumul",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "10/16/22/28/34 (+12/13/14/15/16% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                16,
+                                22,
+                                28,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12/13/14/15/16% AP",
+                            "values": [
+                                0.12,
+                                0.13,
+                                0.14,
+                                0.15,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                },
+                "{57c521f0}": {
+                    "text": "150",
+                    "parts": [
+                        {
+                            "values": [
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{5dfac189}": {
+                    "text": "75625 (+286.48 per cumul)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 per cumul",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                },
+                "{7741d788}": {
+                    "text": "120/130/140/150 (Nivel 1/6/7/8)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                120,
+                                120,
+                                120,
+                                120,
+                                130,
+                                140,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{94f76880}": {
+                    "text": "15125 (+57.3 per cumul)",
+                    "parts": [
+                        {
+                            "values": [
+                                15125
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "57.3 per cumul",
+                            "values": [
+                                57.2958
+                            ]
+                        }
+                    ]
+                },
+                "{b0a79c98}": {
+                    "text": "275 (+1 per cumul)",
+                    "parts": [
+                        {
+                            "values": [
+                                275
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 per cumul",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "ChampionCountBonus": [
+                            4
+                        ],
+                        "ChampionMassPerSecond": [
+                            2
+                        ],
+                        "LargeMinionCountBonus": [
+                            4
+                        ],
+                        "LargeMonsterCountBonus": [
+                            4
+                        ],
+                        "MinionMassDeath": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.2,
+            "missiles": [
+                {
+                    "spell": "AurelionSolE",
+                    "speed": 2500000,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AurelionSolR",
+            "name": "Stea căzătoare / Prăbușirea cerurilor",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolr1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                1250
+            ],
+            "summary": "''Stea căzătoare'': Aurelion Sol face o stea să se prăbușească pe pământ. Impactul ei provoacă daune magice și amețește inamicii loviți, oferind ''praf de stele'' pentru fiecare inamic lovit. Când strânge suficient ''praf de stele'', următoarea ''Stea căzătoare'' a lui Aurelion Sol se transformă în ''Prăbușirea cerurilor''.\n''Prăbușirea cerurilor'': Aurelion Sol trage de pe cer o stea uriașă care are o zonă de impact mai mare și provoacă mai multe daune, aruncând inamicii în sus în loc să-i amețească. Apoi, de la marginea zonei de impact se răspândește o undă de șoc care provoacă daune și încetinește inamicii loviți. ''Praful de stele'' crește zona de impact atât pentru ''Steaua căzătoare'', cât și pentru ''Prăbușirea cerurilor''.",
+            "description": "Aurelion Sol culege o stea de pe cer și o izbește de pământ, provocând 150/250/350 (+75% AP) daune magice, amețind inamicii timp de 1 secundă și absorbind 5 ''praf de stele'' pentru fiecare campion lovit.\nDacă adună 75 ''praf de stele'', transformă următoarea ''Stea căzătoare'' în ''Prăbușirea cerurilor''.\n''Prăbușirea cerurilor'': Aurelion Sol trage o constelație plină de furie din cosmos, provocând 187.5/312.5/437.5 (+93.75% AP) daune magice într-o zonă mai mare, aruncând în sus inamicii loviți timp de 1 secundă și dezlănțuind o undă de șoc uriașă care le provoacă 135/225/315 (+67.5% AP) daune magice inamicilor și monștrilor epici și încetinește toți inamicii loviți cu 50% timp de 1 secundă.",
+            "details": "''Praf de stele'' adunat pentru ''Prăbușirea cerurilor'': @f1@/75.",
+            "markup": "Aurelion Sol culege o stea de pe cer și o izbește de pământ, provocând <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% AP)</number> daune magice</magicDamage>, <status>amețind</status> inamicii timp de <number of=\"StunDuration\">1</number> secundă și absorbind <font color='#3458eb'><number of=\"MassStolen\">5</number> ''praf de stele''</font> pentru fiecare campion lovit.<br><br>Dacă adună <font color='#3458eb'><number of=\"CalamityStacks\">75</number> ''praf de stele''</font>, transformă următoarea <spellName>''Stea căzătoare''</spellName> în <spellName>''Prăbușirea cerurilor''</spellName>.<br><br><spellName>''Prăbușirea cerurilor''</spellName>: Aurelion Sol trage o constelație plină de furie din cosmos, provocând <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% AP)</number> daune magice</magicDamage> într-o zonă mai mare, <status>aruncând în sus</status> inamicii loviți timp de <number of=\"StunDuration\">1</number> secundă și dezlănțuind o undă de șoc uriașă care le provoacă <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% AP)</number> daune magice</magicDamage> inamicilor și monștrilor epici și <status>încetinește</status> toți inamicii loviți cu <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> timp de 1 secundă.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Daune",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Daune îmbunătățite",
+                    "text": "187.5/312.5/437.5"
+                },
+                {
+                    "name": "Daune undă de șoc",
+                    "text": "135/225/315"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "AreaPerPassiveStack": [
+                    900
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "CalamitySizeBonus": [
+                    2
+                ],
+                "CalamityStacks": [
+                    75
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "MassStolen": [
+                    5
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "R2DamageRatio": [
+                    1.25
+                ],
+                "ShockwaveDamageRatio": [
+                    0.9
+                ],
+                "ShockwaveSlow": [
+                    0.5
+                ],
+                "SkiesDescendStartingRadius": [
+                    550
+                ],
+                "StartingRadius": [
+                    275
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "150/250/350 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "R2Damage": {
+                    "text": "187.5/312.5/437.5 (+93.75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                187.5,
+                                312.5,
+                                437.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "93.75% AP",
+                            "values": [
+                                0.9375
+                            ]
+                        }
+                    ]
+                },
+                "ShockwaveDamage": {
+                    "text": "135/225/315 (+67.5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                225,
+                                315
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "67.5% AP",
+                            "values": [
+                                0.675
+                            ]
+                        }
+                    ]
+                },
+                "{1d7ce9ef}": {
+                    "text": "75625 (+286.48 per cumul)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 per cumul",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "MassStolen": [
+                            10
+                        ]
+                    },
+                    "description": "Aurelion Sol culege o stea de pe cer și o izbește de pământ, provocând 150/250/350 (+75% AP) daune magice, amețind inamicii timp de 1 secundă și absorbind 10 ''praf de stele'' pentru fiecare campion lovit.\nDacă adună 75 ''praf de stele'', transformă următoarea ''Stea căzătoare'' în ''Prăbușirea cerurilor''.\n''Prăbușirea cerurilor'': Aurelion Sol trage o constelație plină de furie din cosmos, provocând 187.5/312.5/437.5 (+93.75% AP) daune magice într-o zonă mai mare, aruncând în sus inamicii loviți timp de 1 secundă și dezlănțuind o undă de șoc uriașă care le provoacă 135/225/315 (+67.5% AP) daune magice inamicilor și monștrilor epici și încetinește toți inamicii loviți cu 50% timp de 1 secundă.",
+                    "markup": "Aurelion Sol culege o stea de pe cer și o izbește de pământ, provocând <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% AP)</number> daune magice</magicDamage>, <status>amețind</status> inamicii timp de <number of=\"StunDuration\">1</number> secundă și absorbind <font color='#3458eb'><number of=\"MassStolen\">10</number> ''praf de stele''</font> pentru fiecare campion lovit.<br><br>Dacă adună <font color='#3458eb'><number of=\"CalamityStacks\">75</number> ''praf de stele''</font>, transformă următoarea <spellName>''Stea căzătoare''</spellName> în <spellName>''Prăbușirea cerurilor''</spellName>.<br><br><spellName>''Prăbușirea cerurilor''</spellName>: Aurelion Sol trage o constelație plină de furie din cosmos, provocând <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% AP)</number> daune magice</magicDamage> într-o zonă mai mare, <status>aruncând în sus</status> inamicii loviți timp de <number of=\"StunDuration\">1</number> secundă și dezlănțuind o undă de șoc uriașă care le provoacă <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% AP)</number> daune magice</magicDamage> inamicilor și monștrilor epici și <status>încetinește</status> toți inamicii loviți cu <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> timp de 1 secundă."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AurelionSolR",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2Missile",
+                    "movement": "time",
+                    "travelTime": 2,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2SFXMissile",
+                    "movement": "time",
+                    "travelTime": 3,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolRMissile",
+                    "movement": "time",
+                    "travelTime": 1.25,
+                    "castRange": [
+                        400000
+                    ]
+                }
+            ],
+            "castRange": [
+                1250
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00877
+        }
+    ],
+    "attack": {
+        "castTime": 0.24533333,
+        "missileSpeed": 4000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AurelionSolBasicAttack",
+            "probability": 1,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        },
+        {
+            "kind": "critical",
+            "spell": "AurelionSolCritAttack",
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

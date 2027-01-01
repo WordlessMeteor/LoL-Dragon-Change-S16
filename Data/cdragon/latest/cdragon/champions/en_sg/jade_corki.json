@@ -1,0 +1,680 @@
+{
+    "id": 60042,
+    "alias": "Jade_Corki",
+    "name": "Corki",
+    "title": "The Daring Bombardier",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60042.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51.2,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 457,
+        "healthPerLevel": 82,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 280,
+        "manaPerLevel": 37,
+        "manaRegen": 1.41,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_CorkiPassive",
+            "name": "Hextech Shrapnel Shells",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_rapidreload.png",
+            "ranks": 1,
+            "summary": "Corki's basic attacks deal bonus true damage to minions, monsters, and champions.",
+            "description": "Corki's basic attacks deal additional 10% AD true damage (does not affect structures).",
+            "markup": "Corki's basic attacks deal additional <trueDamage><number of=\"Damage\">10% AD</number> true damage</trueDamage> (does not affect structures).",
+            "values": {
+                "AttackConversion": [
+                    0.2
+                ],
+                "BonusMS": [
+                    0.4
+                ],
+                "InitialCD": [
+                    10
+                ],
+                "PackageDuration": [
+                    45
+                ],
+                "SubsequentCD": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "10% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10% AD",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_CorkiQ",
+            "name": "Phosphorus Bomb",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_phosphorusbomb.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Corki fires a bomb, damaging and revealing enemies around the blast.",
+            "description": "Corki fires a bomb, dealing 80/130/180/230/280 (+50% AP) magic damage. The area and champions hit are revealed for 6 seconds.",
+            "details": "The reveal does not remove Invisibility.",
+            "markup": "Corki fires a bomb, dealing <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+50% AP)</number> magic damage</magicDamage>. The area and champions hit are revealed for <number of=\"RevealDuration\">6</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_CorkiW",
+            "name": "Valkyrie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_valkyrie.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23,
+                20,
+                17,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Corki surges to target location, dropping bombs that create a trail of destruction for opponents who remain in the fire.",
+            "description": "Corki surges to target location, dealing 60/90/120/150/180 (+20% AP) magic damage per second to enemies in the fire left along his path.",
+            "markup": "<mainText>Corki surges to target location, dealing <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+20% AP)</number> magic damage </magicDamage>per second to enemies in the fire left along his path.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Damage Over Time",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "26/23/20/17/14"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MaxRange": [
+                    800
+                ],
+                "MaximumTicks": [
+                    5
+                ],
+                "MinRange": [
+                    300
+                ],
+                "TickAmount": [
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_CorkiE",
+            "name": "Gatling Gun",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_gatlinggun.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Corki's gatling gun rapidly fires in a cone in front of him, dealing damage and reducing enemy armor.",
+            "description": "Corki's gatling gun fires in a cone in front of him for 4 seconds, dealing 20/32/44/56/68 (+40% bonus AD) physical damage and reducing 2/4/6/8/10 armor per second. The armor reduction stacks and lasts 2 seconds. (Maximum damage: 80/128/176/224/272 (+160% bonus AD))",
+            "markup": "Corki's gatling gun fires in a cone in front of him for <number of=\"ActiveDuration\">4</number> seconds, dealing <physicalDamage><number of=\"{5f73bdfe}\">20/32/44/56/68 (+40% bonus AD)</number> physical damage</physicalDamage> and <status>reducing <number of=\"ArmorMod\" times=\"-1\">2/4/6/8/10</number> armor</status> per second. The armor reduction stacks and lasts <number of=\"ShredDuration\">2</number> seconds. (Maximum damage: <physicalDamage><number of=\"{442d07f7}\">80/128/176/224/272 (+160% bonus AD)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "20/32/44/56/68"
+                },
+                {
+                    "name": "Armor Reduction",
+                    "text": "2/4/6/8/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADperSecond": [
+                    0.4
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "ArmorMod": [
+                    -2,
+                    -4,
+                    -6,
+                    -8,
+                    -10
+                ],
+                "BaseDPS": [
+                    20,
+                    32,
+                    44,
+                    56,
+                    68
+                ],
+                "ShredDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "{442d07f7}": {
+                    "text": "80/128/176/224/272 (+160% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                128,
+                                176,
+                                224,
+                                272
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% bonus AD",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "{5f73bdfe}": {
+                    "text": "20/32/44/56/68 (+40% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                32,
+                                44,
+                                56,
+                                68
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% bonus AD",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_CorkiR",
+            "name": "Missile Barrage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_missilebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                1.2
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "charges": [
+                7
+            ],
+            "recharge": [
+                12,
+                10,
+                8
+            ],
+            "range": [
+                1225
+            ],
+            "summary": "Corki fires a missile toward his target location that explodes on impact, dealing damage to enemies in an area. Some missiles will be a Big One, dealing extra damage.",
+            "description": "Corki fires a missile toward his targeted location that will collide with the first enemy it hits. Each missile deals 120/190/260 (+20% AD) (+30% AP) magic damage in an area.\nThis Ability has 7 charges (12/10/8 second refresh).\nEvery 3rd missile will be a Big One, dealing 180/285/390 (+30% AD) (+45% AP) magic damage instead.",
+            "markup": "Corki fires a missile toward his targeted location that will collide with the first enemy it hits. Each missile deals <magicDamage><number of=\"TotalDamage\">120/190/260 (+20% AD) (+30% AP)</number> magic damage</magicDamage> in an area.<br><br>This Ability has <number of=\"MaxAmmoTooltip\">7</number> charges (12/10/8 second refresh).<br><br>Every 3rd missile will be a Big One, dealing <magicDamage><number of=\"{ee130656}\">180/285/390 (+30% AD) (+45% AP)</number> magic damage</magicDamage> instead.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "120/190/260"
+                },
+                {
+                    "name": "Recharge Time",
+                    "text": "12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    120,
+                    190,
+                    260
+                ],
+                "MaxAmmoTooltip": [
+                    7
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/190/260 (+20% AD) (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                190,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{ee130656}": {
+                    "text": "180/285/390 (+30% AD) (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                285,
+                                390
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% AD",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_CorkiR_Missile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1225
+                    ]
+                },
+                {
+                    "spell": "Jade_CorkiR_Missile2",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1225
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1225
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Auto-attack",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.17614695,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_CorkiBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.18,
+            "totalTime": 1.553,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_CorkiCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_CorkiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

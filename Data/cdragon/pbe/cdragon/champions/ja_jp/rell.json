@@ -1,0 +1,1001 @@
+{
+    "id": 526,
+    "alias": "Rell",
+    "name": "レル",
+    "title": "鋼鉄の乙女",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/526.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 104,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.8,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 315,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RellP",
+            "name": "革新の鬨",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellp.png",
+            "ranks": 1,
+            "range": [
+                1500
+            ],
+            "summary": "通常攻撃またはスキルを命中させると追加で魔法ダメージを与え、対象から物理防御と魔法防御を奪う。",
+            "description": "通常攻撃またはスキルを命中させると、5秒間、対象から物理防御を3%、魔法防御を3%奪う(最大15%)。通常攻撃時効果で5% 物理防御 (+5% 魔法防御)の魔法ダメージを与える。",
+            "details": "最低でも1.5–3 (レベル 1–18)は奪える。ミニオンおよびエピックジャングルモンスターからは奪えない。",
+            "markup": "通常攻撃またはスキルを命中させると、<number of=\"ShredDuration\">5</number>秒間、対象から<scaleArmor>物理防御を<number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number></scaleArmor>、<scaleMR>魔法防御を<number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number></scaleMR>奪う(最大<number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>)。通常攻撃時効果で<magicDamage><number of=\"OnHitDamage\">5% 物理防御 (+5% 魔法防御)</number>の魔法ダメージ</magicDamage>を与える。",
+            "values": {
+                "MaxPercentTooltipOnly": [
+                    15
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "RefreshDuration": [
+                    3.5
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "StealPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "5% 物理防御 (+5% 魔法防御)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "5% 物理防御",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "5% 魔法防御",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StealFloor": {
+                    "text": "1.5–3 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.58824,
+                                1.67647,
+                                1.76471,
+                                1.85294,
+                                1.94118,
+                                2.02941,
+                                2.11765,
+                                2.20588,
+                                2.29412,
+                                2.38235,
+                                2.47059,
+                                2.55882,
+                                2.64706,
+                                2.73529,
+                                2.82353,
+                                2.91176,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "通常攻撃またはスキルを命中させると、5秒間、対象から物理防御を2%、魔法防御を2%奪う(最大15%)。通常攻撃時効果で5% 物理防御 (+5% 魔法防御)の魔法ダメージを与える。",
+                    "markup": "通常攻撃またはスキルを命中させると、<number of=\"ShredDuration\">5</number>秒間、対象から<scaleArmor>物理防御を<number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number></scaleArmor>、<scaleMR>魔法防御を<number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number></scaleMR>奪う(最大<number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>)。通常攻撃時効果で<magicDamage><number of=\"OnHitDamage\">5% 物理防御 (+5% 魔法防御)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castRange": [
+                1500
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RellQ",
+            "name": "破鋼撃",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellq.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                600
+            ],
+            "summary": "直線上のユニットに魔法ダメージを与え、対象のシールドを破壊してスタンさせる。",
+            "description": "ランスを突き出して、対象を0.65秒間スタンさせ、シールドをすべて破壊し、60/100/140/180/220 (+60% 魔力)の魔法ダメージを与える。",
+            "details": "モンスターのシールドは破壊しない。",
+            "markup": "ランスを突き出して、対象を<number of=\"StunDuration\">0.65</number>秒間<status>スタン</status>させ、<shield>シールド</shield>をすべて破壊し、<magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "11/10.5/10/9.5/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "StunDuration": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RellW_Dismount",
+            "name": "フェロマンシー: 装着",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                450
+            ],
+            "summary": "騎馬形態: 「騎馬解除」をして、鎧をまとって突撃し、敵をノックアップさせて大量のシールドを獲得する。騎馬解除中は物理防御、魔法防御、攻撃速度、射程距離が増加するが、移動速度が低下する。\n騎馬解除中: 鋼鉄の馬を形成して「騎馬形態」となり、瞬間的に移動速度が増加して、次に通常攻撃を行った敵をノックアップさせる。",
+            "description": "自動効果 - 騎馬の俊足: 騎乗中は移動速度が20/25/30/35/40増加する。\n発動効果 - 「フェロマンシー: 装着」: 騎馬を解除して跳躍し、敵をノックアップさせて、60/90/120/150/180 (+60% 魔力)の魔法ダメージを与える。自身は耐久値20/40/60/80/100 (+11% 最大体力)のシールドを獲得する。このシールドは再度騎乗するまで持続する。\nその後、鎧身形態となって魔法防御と物理防御が15%、攻撃速度が20%、射程距離が75増加する。鎧身形態中は「フェロマンシー: 騎馬」を使用できる。",
+            "details": "発動効果 - 「フェロマンシー: 騎馬」: 騎乗して、少しの間だけ移動速度が30%増加する。増加した移動速度は徐々に元に戻る。3.5秒以内に行う次の通常攻撃で、敵をノックアップさせて自身の背後に放り投げ、追加で10/25/40/55/70 (+40% 魔力)の魔法ダメージを与える。",
+            "markup": "<spellPassive>自動効果 - 騎馬の俊足</spellPassive>: 騎乗中は<speed>移動速度が<number of=\"MountedMoveSpeed\">20/25/30/35/40</number></speed>増加する。<br><br><spellActive>発動効果 - 「フェロマンシー: 装着」: </spellActive>騎馬を解除して跳躍し、敵を<status>ノックアップ</status>させて、<magicDamage><number of=\"DismountDamage\">60/90/120/150/180 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。自身は<shield>耐久値<number of=\"Shield\">20/40/60/80/100 (+11% 最大体力)</number>のシールド</shield>を獲得する。このシールドは再度騎乗するまで持続する。<br><br>その後、鎧身形態となって<scaleMR>魔法防御</scaleMR>と<scaleArmor>物理防御が<number of=\"ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number></scaleArmor>、<attackSpeed>攻撃速度が<number of=\"DismountedASBoost\" times=\"100\" unit=\"%\">20%</number></attackSpeed>、射程距離が<number of=\"DismountedRangeBoost\">75</number>増加する。鎧身形態中は<spellName>「フェロマンシー: 騎馬」</spellName>を使用できる。",
+            "levelUp": [
+                {
+                    "name": "騎馬解除時ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "シールド量",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "放り投げダメージ",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "自動効果による増加移動速度",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "CrashDownDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CrashDownKnockupDuration": [
+                    0.4
+                ],
+                "CrashDownStunDuration": [
+                    0.8
+                ],
+                "DismountedASBoost": [
+                    0.2
+                ],
+                "DismountedRangeBoost": [
+                    75
+                ],
+                "FlipBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "FlipKnockupDuration": [
+                    0.4
+                ],
+                "FlipStunDuration": [
+                    0.6
+                ],
+                "MountUpDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "MountUpSpeed": [
+                    0.3
+                ],
+                "MountUpSpeedDuration": [
+                    3.5
+                ],
+                "MountedMoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ResistanceIncrease": [
+                    0.15
+                ],
+                "ShieldBase": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "ShieldHealthRatio": [
+                    0.11
+                ],
+                "SlideDistance": [
+                    320
+                ]
+            },
+            "formulas": {
+                "DismountDamage": {
+                    "text": "60/90/120/150/180 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "FlipDamage": {
+                    "text": "10/25/40/55/70 (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Shield": {
+                    "text": "20/40/60/80/100 (+11% 最大体力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "11% 最大体力",
+                            "values": [
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "{a71a11d7}": {
+                    "text": "2 × 経過時間",
+                    "parts": [
+                        {
+                            "by": "elapsed",
+                            "text": "2 × 経過時間",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "RellW_MountUp",
+                    "name": "フェロマンシー: 騎馬",
+                    "icon": "game/assets/characters/rell/hud/icons2d/rellmount.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "騎馬形態: 「騎馬解除」をして、鎧をまとって突撃し、敵をノックアップさせて大量のシールドを獲得する。騎馬解除中は物理防御、魔法防御、攻撃速度、射程距離が増加するが、移動速度が低下する。\n騎馬解除中: 鋼鉄の馬を形成して「騎馬形態」となり、瞬間的に移動速度が増加して、次に通常攻撃を行った敵をノックアップさせる。",
+                    "description": "自動効果 - 非騎乗時の忍耐力: 騎乗していない間は魔法防御と物理防御が15%、攻撃速度が20%、射程距離が75増加する。\n発動効果 - 「フェロマンシー: 騎馬」: 騎乗して、少しの間だけ移動速度が30%増加する。増加した移動速度は徐々に元に戻る。3.5秒以内に行う次の通常攻撃で、敵をノックアップさせて自身の背後に放り投げ、追加で10/25/40/55/70 (+40% 魔力)の魔法ダメージを与える。\nその後、騎馬形態となり、移動速度が20/25/30/35/40増加する。騎乗中は「フェロマンシー: 装着」を使用できる。",
+                    "details": "発動効果 - 「フェロマンシー: 装着」: 騎馬を解除して跳躍し、敵をノックアップさせて、60/90/120/150/180 (+60% 魔力)の魔法ダメージを与える。自身は耐久値20/40/60/80/100 (+11% 最大体力)のシールドを獲得する。このシールドは再度騎乗するまで持続する。",
+                    "markup": "<spellPassive>自動効果 - 非騎乗時の忍耐力</spellPassive>: 騎乗していない間は<scaleMR>魔法防御</scaleMR>と<scaleArmor>物理防御が<number of=\"RellW_Dismount:ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number></scaleArmor>、<attackSpeed>攻撃速度が<number of=\"RellW_Dismount:DismountedASBoost\" times=\"100\" unit=\"%\">20%</number></attackSpeed>、射程距離が<number of=\"RellW_Dismount:DismountedRangeBoost\">75</number>増加する。<br><br><spellActive>発動効果 - 「フェロマンシー: 騎馬」:</spellActive> 騎乗して、少しの間だけ<speed>移動速度が<number of=\"RellW_Dismount:MountUpSpeed\" times=\"100\" unit=\"%\">30%</number></speed>増加する。増加した移動速度は徐々に元に戻る。<number of=\"RellW_Dismount:MountUpSpeedDuration\">3.5</number>秒以内に行う次の通常攻撃で、敵を<status>ノックアップ</status>させて自身の背後に放り投げ、追加で<magicDamage><number of=\"RellW_Dismount:FlipDamage\">10/25/40/55/70 (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>その後、騎馬形態となり、<speed>移動速度が<number of=\"RellW_Dismount:MountedMoveSpeed\">20/25/30/35/40</number></speed>増加する。騎乗中は<spellName>「フェロマンシー: 装着」</spellName>を使用できる。",
+                    "levelUp": [
+                        {
+                            "name": "放り投げダメージ",
+                            "text": "10/25/40/55/70"
+                        },
+                        {
+                            "name": "自動効果による増加移動速度",
+                            "text": "20/25/30/35/40"
+                        },
+                        {
+                            "name": "騎馬解除時ダメージ",
+                            "text": "60/90/120/150/180"
+                        },
+                        {
+                            "name": "シールド量",
+                            "text": "20/40/60/80/100"
+                        }
+                    ],
+                    "values": {
+                        "CrashDownTooltip": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ],
+                        "FlipAttackTooltip": [
+                            10,
+                            25,
+                            40,
+                            55,
+                            70
+                        ],
+                        "HasteTooltip": [
+                            0.3
+                        ],
+                        "MoveSpeedTooltip": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "ShieldBaseTooltip": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ]
+                    },
+                    "formulas": {
+                        "RellW_Dismount:DismountedASBoost": {
+                            "text": "0.2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:DismountedRangeBoost": {
+                            "text": "75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:FlipDamage": {
+                            "text": "10/25/40/55/70 (+40% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        25,
+                                        40,
+                                        55,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeed": {
+                            "text": "0.3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeedDuration": {
+                            "text": "3.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountedMoveSpeed": {
+                            "text": "20/25/30/35/40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:ResistanceIncrease": {
+                            "text": "0.15",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a71a11d7}": {
+                            "text": "2 × 経過時間",
+                            "parts": [
+                                {
+                                    "by": "elapsed",
+                                    "text": "2 × 経過時間",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "displayRange": [
+                450
+            ],
+            "targeting": "clampedArea"
+        },
+        {
+            "slot": "E",
+            "spell": "RellE",
+            "name": "重槍突貫",
+            "icon": "game/assets/characters/rell/hud/icons2d/relle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                1200
+            ],
+            "summary": "自動効果: 非戦闘時の移動速度が増加する。\n発動効果: 自身と味方1体の移動速度が徐々に増加する。敵またはお互いの方向に移動する場合、この増加量は2倍になる。次の通常攻撃で爆発を引き起こし、魔法ダメージを与える。",
+            "description": "レルと味方1体が突撃し、3秒間、移動速度が15%増加する。敵チャンピオンまたはお互いの方を向いている場合は、この増加移動速度が30%に増加する。次の通常攻撃または範囲内の「破鋼撃」が爆発し、最大体力の5/5.5/6/6.5/7% (+3% / 100 魔力)の魔法ダメージを与える。",
+            "details": "ジャングルモンスターと建造物に対するダメージは150–300 (レベル 1–18)が上限となる。",
+            "markup": "レルと味方1体が突撃し、<number of=\"Duration\">3</number>秒間、<speed>移動速度が<number of=\"MinMS\" times=\"100\" unit=\"%\">15%</number></speed>増加する。敵チャンピオンまたはお互いの方を向いている場合は、この増加移動速度が<speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">30%</number></speed>に増加する。次の通常攻撃または範囲内の<spellName>「破鋼撃」</spellName>が爆発し、<magicDamage>最大体力の<number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7% (+3% / 100 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "EmpowermentBuffer": [
+                    2
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "MSModPhase1": [
+                    1
+                ],
+                "MaxMS": [
+                    0.3
+                ],
+                "MinMS": [
+                    0.15
+                ],
+                "PassiveMSCombatPenalty": [
+                    0.5
+                ],
+                "PercentHealthDamage": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "Phase2Start": [
+                    0
+                ],
+                "Phase3Start": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamageCalc": {
+                    "text": "5/5.5/6/6.5/7% (+3% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 魔力",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamageCap": {
+                    "text": "150–300 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                158.824,
+                                167.647,
+                                176.471,
+                                185.294,
+                                194.118,
+                                202.941,
+                                211.765,
+                                220.588,
+                                229.412,
+                                238.235,
+                                247.059,
+                                255.882,
+                                264.706,
+                                273.529,
+                                282.353,
+                                291.176,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RellE_Ready",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RellE_Target1",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RellR",
+            "name": "磁気嵐流",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                200
+            ],
+            "summary": "猛烈な磁場を発生させ、周囲の敵を自身の方向に引き寄せる。その後も少しの間、継続的に周囲の敵を自身の方向に引き付け、効果時間をかけて魔法ダメージを与える。",
+            "description": "猛烈な磁場を発生させ、周囲の敵を自身の方向に引き寄せる。その後も継続的に周囲の敵を自身の方向に引き付け、2秒間かけて150/250/350 (+110% 魔力)の魔法ダメージを与える。",
+            "markup": "猛烈な磁場を発生させ、周囲の敵を自身の方向に<status>引き寄せる</status>。その後も継続的に周囲の敵を自身の方向に<status>引き付け</status>、<number of=\"Duration\">2</number>秒間かけて<magicDamage><number of=\"TotalDamage\">150/250/350 (+110% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    75,
+                    125,
+                    175
+                ],
+                "Duration": [
+                    2
+                ],
+                "GravityForce": [
+                    300
+                ],
+                "GravityHorizon": [
+                    225
+                ],
+                "GravityRadius": [
+                    375
+                ],
+                "InitialRadius": [
+                    425
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "75/125/175 (+55% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔力",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+110% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 魔力",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "行動妨害",
+        "イニシエーター"
+    ],
+    "since": "10.25",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0181
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RellBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "RellCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "RellBasicAttack2",
+            "probability": 0,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

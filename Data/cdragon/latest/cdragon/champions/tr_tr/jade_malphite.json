@@ -1,0 +1,574 @@
+{
+    "id": 60054,
+    "alias": "Jade_Malphite",
+    "name": "Malphite",
+    "title": "Yektaş'tan Kopan Parça",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60054.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 513,
+        "healthPerLevel": 90,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MalphiteShield",
+            "name": "Granit Kalkan",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_graniteshield.png",
+            "ranks": 1,
+            "summary": "Malphite hasar soğuran bir kaya katmanıyla korunur. Malphite yakın zamanda isabet almazsa bu etki yenilenir.",
+            "description": "Malphite 10 saniye boyunca hasar almadığında 10% azami can Hasar soğuran kayadan bir kalkan oluşturur.",
+            "markup": "Malphite <number of=\"PassiveCooldown\">10</number> saniye boyunca hasar almadığında <shield><number of=\"TotalShield\">10% azami can</number> Hasar</shield> soğuran kayadan bir kalkan oluşturur.",
+            "values": {
+                "PassiveCooldown": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "10% azami can",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% azami can",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MalphiteSeismicShard",
+            "name": "Sismik Parça",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_seismicshard.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Malphite ilkel element büyüsünü kullanarak rakibine yerden bir kaya parçası gönderir. Parça rakibe çarptığında hasar verir ve ondan hareket hızı çalar.",
+            "description": "70/120/170/220/270 (+60% YG) Büyü Hasarı verir ve hedeften 4 saniyeliğine %14/17/20/23/26 Hareket Hızı çalar.",
+            "markup": "<magicDamage><number of=\"QDamageCalc\">70/120/170/220/270 (+60% YG)</number> Büyü Hasarı</magicDamage> verir ve hedeften <number of=\"SlowDuration\">4</number> saniyeliğine <speed>%<number of=\"SpeedSteal\">14/17/20/23/26</number> Hareket Hızı</speed> çalar.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "14/17/20/23/26%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "SlowDuration": [
+                    4
+                ],
+                "SpeedSteal": [
+                    14,
+                    17,
+                    20,
+                    23,
+                    26
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/120/170/220/270 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MalphiteSeismicShard",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "minSpeed": 1200,
+                    "maxSpeed": 1200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MalphiteObduracy",
+            "name": "Gaddar Darbe",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_brutalstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "summary": "Malphite çok güçlü darbeler indirmeye başlayarak önündeki bütün birimlere hasar verir. Gaddar Darbe'yi etkinleştirmek zırhını ve saldırı gücünü kısa süreliğine büyük ölçüde arttırır.",
+            "description": "Pasif: Malphite'ın normal saldırıları hedefinin yakınındaki birimlere saldırı gücünün %30/38/46/54/62 kadarına eşdeğer miktarda hasar verir.\nAktif: Malphite'ın zırhı ve saldırı gücü 6 saniyeliğine %20/25/30/35/40 artar.",
+            "markup": "<spellPassive>Pasif: </spellPassive>Malphite'ın normal saldırıları hedefinin yakınındaki birimlere <physicalDamage>saldırı gücünün</physicalDamage> %<number of=\"Jade_MalphiteObduracyPercentDamage\" times=\"100\">30/38/46/54/62</number> kadarına eşdeğer miktarda hasar verir.<br><br><spellActive>Aktif: </spellActive>Malphite'ın <scaleArmor>zırhı</scaleArmor> ve <physicalDamage>saldırı gücü</physicalDamage> <number of=\"BuffDuration\">6</number> saniyeliğine %<number of=\"ArmorBonus\" times=\"100\">20/25/30/35/40</number> artar.",
+            "levelUp": [
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Biçme Miktarı",
+                    "text": "30/38/46/54/62%"
+                },
+                {
+                    "name": "İlave SG Yüzdesi",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Ek Zırh",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "ADBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ArmorBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Jade_MalphiteObduracyPercentDamage": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MalphiteLandslide",
+            "name": "Yeri Sars",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_groundslam.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "summary": "Malphite'ın yere vurarak gönderdiği şok dalgası zırhına bağlı olarak büyü hasarı verir ve rakiplerin saldırı hızını kısa süreliğine azaltır.",
+            "description": "Malphite yeri sarsarak çevresindeki rakiplere 60/100/140/180/220 (+20% YG) (+30% Zırh) Büyü Hasarı verir ve onların saldırı hızını 3 saniyeliğine %30/35/40/45/50 azaltır.\nBu yeteneğin hasarı Malphite'ın zırhının %30 kadarına eşdeğer miktarda artar.",
+            "markup": "Malphite yeri sarsarak çevresindeki rakiplere <magicDamage><number of=\"EDamageCalc\">60/100/140/180/220 (+20% YG) (+30% Zırh)</number> Büyü Hasarı</magicDamage> verir ve onların saldırı hızını <number of=\"Duration\">3</number> saniyeliğine %<number of=\"ASReduction\" times=\"-100\">30/35/40/45/50</number> azaltır.<br><br>Bu yeteneğin hasarı Malphite'ın zırhının %<number of=\"ArmorScaling_Jade\" times=\"100\">30</number> kadarına eşdeğer miktarda artar.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Saldırı Hızı Azaltma",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APScaling_Jade": [
+                    0.2
+                ],
+                "ASReduction": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "ArmorScaling_Jade": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/100/140/180/220 (+20% YG) (+30% Zırh)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% YG",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30% Zırh",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MalphiteUFSlash",
+            "name": "Önlenemez Güç",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_unstoppableforce.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Malphite belli bir konuma hiddetle hücum ederek rakiplere hasar verir ve onları havaya savurur.",
+            "description": "Malphite hedef alana hücum ederek 200/300/400 (+100% YG) Büyü Hasarı verir ve rakipleri 1.5 saniyeliğine havaya savurur.",
+            "markup": "Malphite hedef alana hücum ederek <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% YG)</number> Büyü Hasarı</magicDamage> verir ve rakipleri <number of=\"KnockupDuration\">1.5</number> saniyeliğine havaya <status>savurur</status>.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Çatışma Başlatma",
+        "Kitle Kontrolü"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MalphiteBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MalphiteCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MalphiteBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

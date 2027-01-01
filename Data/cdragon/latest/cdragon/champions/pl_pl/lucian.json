@@ -1,0 +1,925 @@
+{
+    "id": 236,
+    "alias": "Lucian",
+    "name": "Lucian",
+    "title": "Kleryk Broni",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/236.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 28,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 641,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 43,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LucianPassive",
+            "name": "Miotacz Światła",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_passive.png",
+            "ranks": 1,
+            "summary": "Za każdym razem, gdy Lucian użyje umiejętności, jego następny atak będzie podwójnym strzałem. Kiedy Lucian otrzymuje leczenie lub zostaje osłonięty tarczą przez innego sojusznika, lub kiedy pobliski wrogi bohater zostaje unieruchomiony, jego 2 następne ataki podstawowe zadają dodatkowe obrażenia magiczne.",
+            "description": "Następny atak Luciana w ciągu 3.5 sek. po użyciu umiejętności wystrzeli dwa pociski. Drugi strzał zadaje celowi 50/55/60% (Poziom 1/7/13) obrażeń od ataku pkt. obrażeń fizycznych. Obrażenia zostają zwiększone do 100% obrażeń od ataku pkt., jeśli celem jest stwór.\nCzujność: Kiedy Lucian jest leczony lub osłaniany tarczą bezpośrednio przez innego sojusznika albo kiedy pobliski wrogi bohater zostaje unieruchomiony, pistolety Luciana stają się przeładowane energią, dzięki czemu następująca liczba jego kolejnych ataków podstawowych: 2 zadaje dodatkowo 5 (+15% obrażeń od ataku) pkt. obrażeń magicznych.",
+            "details": "Czujność może zgromadzić maksymalnie następującą liczbę wzmocnionych ataków podstawowych: 4.",
+            "markup": "Następny atak Luciana w ciągu <number of=\"PassiveDuration\">3.5</number> sek. po użyciu umiejętności wystrzeli dwa pociski. Drugi strzał zadaje celowi <physicalDamage><number of=\"TotalDamage\">50/55/60% (Poziom 1/7/13) obrażeń od ataku</number> pkt. obrażeń fizycznych</physicalDamage>. Obrażenia zostają zwiększone do <physicalDamage><number of=\"MinionDamage\">100% obrażeń od ataku</number></physicalDamage> pkt., jeśli celem jest stwór.<br><br><attention>Czujność: </attention>Kiedy Lucian jest leczony lub osłaniany tarczą bezpośrednio przez innego sojusznika albo kiedy pobliski wrogi bohater zostaje <status>unieruchomiony</status>, pistolety Luciana stają się <keywordMajor>przeładowane</keywordMajor> energią, dzięki czemu następująca liczba jego kolejnych ataków podstawowych: <number of=\"NumAuto\">2</number> zadaje dodatkowo <magicDamage><number of=\"PassiveTotalDamage\">5 (+15% obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "values": {
+                "CCRange": [
+                    1000
+                ],
+                "MaxAutos": [
+                    4
+                ],
+                "NumAuto": [
+                    2
+                ],
+                "OnhitPassiveDuration": [
+                    6
+                ],
+                "PassiveDamageBase": [
+                    5
+                ],
+                "PassiveDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "87.5/96.25/105% (Poziom 1/7/13) obrażeń od ataku (+50/55/60% (Poziom 1/7/13) obrażeń od ataku × dodatkowe obrażenia trafienia krytycznego)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "87.5/96.25/105% (Poziom 1/7/13) obrażeń od ataku",
+                            "levels": [
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "50/55/60% (Poziom 1/7/13) obrażeń od ataku × dodatkowe obrażenia trafienia krytycznego",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinionCritDamage": {
+                    "text": "175% obrażeń od ataku (+100% obrażeń od ataku × dodatkowe obrażenia trafienia krytycznego)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "175% obrażeń od ataku",
+                            "values": [
+                                1.75
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% obrażeń od ataku × dodatkowe obrażenia trafienia krytycznego",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "100% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveTotalDamage": {
+                    "text": "5 (+15% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% obrażeń od ataku",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/55/60% (Poziom 1/7/13) obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/55/60% (Poziom 1/7/13) obrażeń od ataku",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LucianPAttributionMissile",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPAttributionMissile2",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveAttack",
+                    "speed": 2800,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShot",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShotDummy",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LucianQ",
+            "name": "Przebijające Światło",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                48,
+                56,
+                64,
+                72,
+                80
+            ],
+            "costText": "48/56/64/72/80 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Lucian wystrzeliwuje wiązkę światła, która przebija cel.",
+            "description": "Lucian wystrzeliwuje wiązkę światła, zadając 90/130/170/210/250 (+100% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych.",
+            "details": "Czas rzucenia tej umiejętności skraca się wraz z poziomem Luciana.",
+            "markup": "Lucian wystrzeliwuje wiązkę światła, zadając <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+100% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.<br>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "48/56/64/72/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "Range": [
+                    1000
+                ],
+                "Width": [
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+100% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LucianW",
+            "name": "Płomienny Wybuch",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Lucian wystrzeliwuje pocisk, który wybucha w kształcie gwiazdy, oznaczając i na chwilę ujawniając wrogów. Lucian zyskuje prędkość ruchu, atakując oznaczonych wrogów.",
+            "description": "Lucian wystrzeliwuje pocisk, który wybucha po osiągnięciu maks. zasięgu lub po trafieniu pierwszego wroga na swojej drodze, zadając 75/110/145/180/215 (+90% mocy umiejętności) pkt. obrażeń magicznych, na krótką chwilę ujawniając wrogów i oznaczając ich na 6 sek.\nGdy Lucian lub sojusznik zada obrażenia oznaczonemu wrogowi, Lucian zyskuje 60/65/70/75/80 jedn. prędkości ruchu na 1 sek. Sojusznicy, którzy aktywują ten efekt, dodatkowo zapewnią Lucianowi Czujność.",
+            "markup": "Lucian wystrzeliwuje pocisk, który wybucha po osiągnięciu maks. zasięgu lub po trafieniu pierwszego wroga na swojej drodze, zadając <magicDamage><number of=\"TotalDamage\">75/110/145/180/215 (+90% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>, na krótką chwilę ujawniając wrogów i oznaczając ich na 6 sek.<br><br>Gdy Lucian lub sojusznik zada obrażenia oznaczonemu wrogowi, Lucian zyskuje <speed><number of=\"MoveSpeedAmount\">60/65/70/75/80</number> jedn. prędkości ruchu</speed> na 1 sek. Sojusznicy, którzy aktywują ten efekt, dodatkowo zapewnią Lucianowi <attention>Czujność</attention>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "BuffDuration": [
+                    1
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "DebuffMarkerDuration": [
+                    1
+                ],
+                "ImpactRangeCheck": [
+                    700
+                ],
+                "MoveSpeedAmount": [
+                    60,
+                    65,
+                    70,
+                    75,
+                    80
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/110/145/180/215 (+90% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% mocy umiejętności",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LucianWMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LucianE",
+            "name": "Bezwzględny Pościg",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15.5,
+                15,
+                14.5,
+                14
+            ],
+            "cost": [
+                32,
+                24,
+                16,
+                8,
+                0
+            ],
+            "costText": "32/24/16/8/0 Mana",
+            "range": [
+                445
+            ],
+            "summary": "Lucian podbiega na krótki dystans. Ataki Miotaczem Światła zmniejszają czas odnowienia Bezwzględnego Pościgu.",
+            "description": "Lucian doskakuje.\nCzas odnowienia skraca się o 1 sek., ilekroć Lucian trafia wroga Miotaczem Światła (2 sek. w przypadku trafienia bohaterów).",
+            "details": "Lucian może używać innych umiejętności podczas doskoku.",
+            "markup": "Lucian doskakuje.<br><br>Czas odnowienia skraca się o <number of=\"CDRefundBase\">1</number> sek., ilekroć Lucian trafia wroga <spellName>Miotaczem Światła</spellName> (<number of=\"CDRefundChampion\">2</number> sek. w przypadku trafienia bohaterów).",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "16/15.5/15/14.5/14"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "32/24/16/8/0"
+                }
+            ],
+            "values": {
+                "CDRefundBase": [
+                    1
+                ],
+                "CDRefundChampion": [
+                    2
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxDistance": [
+                    425
+                ],
+                "MinDistance": [
+                    200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                445
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LucianR",
+            "name": "Rzeź",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1400
+            ],
+            "summary": "Lucian ostrzeliwuje wroga gradem kul.",
+            "description": "Lucian szybko wystrzeliwuje następującą liczbę pocisków: 22 (+22 × szansa na trafienie krytyczne) w wybranym kierunku przez 3 sek. lub do ponownego użycia. Każdy pocisk zadaje 15/30/45 (+25% obrażeń od ataku) (+15% mocy umiejętności) pkt. obrażeń fizycznych pierwszemu trafionemu wrogowi.\nLucian w trakcie strzelania może użyć Bezwzględnego Pościgu.\nCałkowite obrażenia: 330/660/990 (+550% obrażeń od ataku) (+330% mocy umiejętności) (+330/660/990 × szansa na trafienie krytyczne) (+550% obrażeń od ataku × szansa na trafienie krytyczne) (+330% mocy umiejętności × szansa na trafienie krytyczne) pkt. obrażeń fizycznych",
+            "details": "Liczba strzałów skaluje się z szansą i obrażeniami trafienia krytycznego z 100% skuteczności.\nZadaje 200% obrażeń stworom.",
+            "markup": "Lucian szybko wystrzeliwuje następującą liczbę pocisków: <keywordMajor><number of=\"TotalNumShots\">22 (+22 × szansa na trafienie krytyczne)</number></keywordMajor> w wybranym kierunku przez <number of=\"Duration\">3</number> sek. lub do <recast>ponownego użycia</recast>. Każdy pocisk zadaje <physicalDamage><number of=\"DamagePerBullet\">15/30/45 (+25% obrażeń od ataku) (+15% mocy umiejętności)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu wrogowi.<br><br>Lucian w trakcie strzelania może użyć <spellName>Bezwzględnego Pościgu</spellName>.<br><br>Całkowite obrażenia: <physicalDamage><number of=\"TotalDamage\">330/660/990 (+550% obrażeń od ataku) (+330% mocy umiejętności) (+330/660/990 × szansa na trafienie krytyczne) (+550% obrażeń od ataku × szansa na trafienie krytyczne) (+330% mocy umiejętności × szansa na trafienie krytyczne)</number> pkt. obrażeń fizycznych</physicalDamage><br>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    30,
+                    45
+                ],
+                "CritValueMod": [
+                    1
+                ],
+                "DamageADRatio": [
+                    0.25
+                ],
+                "DamageAPRatio": [
+                    0.15
+                ],
+                "Duration": [
+                    3
+                ],
+                "NumShots": [
+                    22
+                ],
+                "PercentDamageAmpToMinions": [
+                    200
+                ],
+                "RangeCheck": [
+                    1050
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "DamagePerBullet": {
+                    "text": "15/30/45 (+25% obrażeń od ataku) (+15% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% obrażeń od ataku",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% mocy umiejętności",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "330/660/990 (+550% obrażeń od ataku) (+330% mocy umiejętności) (+330/660/990 × szansa na trafienie krytyczne) (+550% obrażeń od ataku × szansa na trafienie krytyczne) (+330% mocy umiejętności × szansa na trafienie krytyczne)",
+                    "parts": [
+                        {
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "550% obrażeń od ataku",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-550% obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                -5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "1100% obrażeń od ataku × szansa na trafienie krytyczne",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "330% mocy umiejętności",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-330% mocy umiejętności × szansa na trafienie krytyczne",
+                            "values": [
+                                -3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "660% mocy umiejętności × szansa na trafienie krytyczne",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-330/-660/-990 × szansa na trafienie krytyczne",
+                            "values": [
+                                -330,
+                                -660,
+                                -990
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "660/1320/1980 × szansa na trafienie krytyczne",
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumShots": {
+                    "text": "22 (+22 × szansa na trafienie krytyczne)",
+                    "parts": [
+                        {
+                            "values": [
+                                22
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22 × szansa na trafienie krytyczne",
+                            "values": [
+                                -22
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44 × szansa na trafienie krytyczne",
+                            "values": [
+                                22
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LucianRMissile",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "LucianRMissileOffhand",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1400
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilny",
+        "Obrażenia eksplozywne"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0393
+        }
+    ],
+    "attack": {
+        "castTime": 0.23510972,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LucianBasicAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack2",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "LucianBasicAttack2",
+            "probability": 1,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

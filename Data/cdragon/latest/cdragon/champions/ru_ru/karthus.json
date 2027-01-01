@@ -1,0 +1,641 @@
+{
+    "id": 30,
+    "alias": "Karthus",
+    "name": "Картус",
+    "title": "Певец смерти",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/30.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 450,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 46,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 467,
+        "manaPerLevel": 31,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KarthusDeathDefied",
+            "name": "Победа над смертью",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_passive.png",
+            "ranks": 1,
+            "summary": "После смерти Картус приобретает форму духа, которая позволяет ему продолжать использовать заклинания.",
+            "description": "Когда Картус погибает, он может использовать свои умения без затрат в течение 7 сек.",
+            "markup": "Когда Картус погибает, он может использовать свои умения без затрат в течение <number of=\"PassiveDuration\">7</number> сек.",
+            "values": {
+                "PassiveDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveDuration": [
+                            5
+                        ]
+                    },
+                    "description": "Когда Картус погибает, он может использовать свои умения без затрат в течение 5 сек.",
+                    "markup": "Когда Картус погибает, он может использовать свои умения без затрат в течение <number of=\"PassiveDuration\">5</number> сек."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveDuration": [
+                            5
+                        ]
+                    },
+                    "description": "Когда Картус погибает, он может использовать свои умения без затрат в течение 5 сек.",
+                    "markup": "Когда Картус погибает, он может использовать свои умения без затрат в течение <number of=\"PassiveDuration\">5</number> сек."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KarthusLayWasteA1",
+            "name": "Опустошение",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_q.png",
+            "ranks": 5,
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 Мана",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                1
+            ],
+            "range": [
+                875
+            ],
+            "summary": "Картус производит отложенный взрыв в указанном месте, нанося урон всем ближайшим врагам. Изолированные враги получают больше урона.",
+            "description": "Картус создает магический взрыв, который наносит 40/59/78/97/116 (+35% силы умений) магического урона. Если взрыв поражает только одного врага, он наносит 80/118/156/194/232 (+70% силы умений) магического урона.",
+            "markup": "Картус создает магический взрыв, который наносит <magicDamage><number of=\"QDamage\">40/59/78/97/116 (+35% силы умений)</number> магического урона</magicDamage>. Если взрыв поражает только одного врага, он наносит <magicDamage><number of=\"QSingleTargetDamage\">80/118/156/194/232 (+70% силы умений)</number> магического урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/59/78/97/116"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    59,
+                    78,
+                    97,
+                    116
+                ],
+                "MonsterMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "40/59/78/97/116 (+35% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                59,
+                                78,
+                                97,
+                                116
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% силы умений",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QSingleTargetDamage": {
+                    "text": "80/118/156/194/232 (+70% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                118,
+                                156,
+                                194,
+                                232
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                875
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KarthusWallOfPain",
+            "name": "Стена боли",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Картус создает энергетический барьер, который замедляет проходящих сквозь него врагов и уменьшает их сопротивление магии на некоторое время.",
+            "description": "Картус создает стену на 5 сек. Враги, проходящие сквозь нее, теряют 25% сопр. магии на 5 сек. и замедляются на 40/50/60/70/80% (эффект ослабевает в течение времени действия).",
+            "markup": "Картус создает стену на <number of=\"WallDuration\">5</number> сек. Враги, проходящие сквозь нее, теряют <scaleMR><number of=\"MagicResistShred\" unit=\"%\">25%</number> сопр. магии</scaleMR> на <number of=\"DebuffDuration\">5</number> сек. и <status>замедляются</status> на <number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number> (эффект ослабевает в течение времени действия).",
+            "levelUp": [
+                {
+                    "name": "Ширина барьера",
+                    "text": "800/900/1000/1100/1200"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    5
+                ],
+                "MagicResistShred": [
+                    25
+                ],
+                "SlowPercent": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "TT_WallWidth": [
+                    800,
+                    900,
+                    1000,
+                    1100,
+                    1200
+                ],
+                "WallDuration": [
+                    5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KarthusDefile",
+            "name": "Осквернение",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                30,
+                42,
+                54,
+                66,
+                78
+            ],
+            "costText": "30/42/54/66/78 маны в секунду",
+            "range": [
+                550
+            ],
+            "summary": "Картус пассивно высасывает жизненную энергию из убитых им врагов, восстанавливая себе ману при каждом убийстве. Или же вместо этого он может окружить себя душами своих жертв, которые наносят урон ближайшим врагам, но быстро расходуют его ману.",
+            "description": "Пассивно: убивая бойца, Картус восстанавливает 10/20/30/40/50 ед. маны.\nВключено: Картус создает вокруг себя ауру смерти, нанося 30/50/70/90/110 (+20% силы умений) ед. маг. урона в секунду врагам поблизости.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> убивая бойца, Картус восстанавливает <scaleMana><number of=\"ManaRestoreOnKill\">10/20/30/40/50</number> ед. маны</scaleMana>.<br><br><toggle>Включено:</toggle> Картус создает вокруг себя ауру смерти, нанося <magicDamage><number of=\"TotalDPS\">30/50/70/90/110 (+20% силы умений)</number> ед. маг. урона</magicDamage> в секунду врагам поблизости.",
+            "levelUp": [
+                {
+                    "name": "Урон в секунду",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Восстановление маны",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "30/42/54/66/78"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.2
+                ],
+                "DamagePerSecond": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "ManaRestoreOnKill": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDPS": {
+                    "text": "30/50/70/90/110 (+20% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% силы умений",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{57456bbc}": {
+                    "text": "7.5/12.5/17.5/22.5/27.5 (+5% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                12.5,
+                                17.5,
+                                22.5,
+                                27.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% силы умений",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KarthusFallenOne",
+            "name": "Реквием",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                10000
+            ],
+            "summary": "Картус читает заклинание в течение 3 секунд, после чего наносит урон всем вражеским чемпионам.",
+            "description": "Картус читает заклинание в течение 3 сек., после чего наносит 200/350/500 (+70% силы умений) магического урона всем вражеским чемпионам независимо от расстояния.",
+            "markup": "Картус читает заклинание в течение 3 сек., после чего наносит <magicDamage><number of=\"TotalDamage\">200/350/500 (+70% силы умений)</number> магического урона</magicDamage> всем вражеским чемпионам независимо от расстояния.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    200,
+                    350,
+                    500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+70% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            350,
+                            550,
+                            750
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/550/750 (+90% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        550,
+                                        750
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% силы умений",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Картус читает заклинание в течение 3 сек., после чего наносит 350/550/750 (+90% силы умений) магического урона всем вражеским чемпионам независимо от расстояния.",
+                    "markup": "Картус читает заклинание в течение 3 сек., после чего наносит <magicDamage><number of=\"TotalDamage\">350/550/750 (+90% силы умений)</number> магического урона</magicDamage> всем вражеским чемпионам независимо от расстояния."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "УпП",
+        "Стаб. урон"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00702
+        }
+    ],
+    "attack": {
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KarthusBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "KarthusCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "KarthusBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

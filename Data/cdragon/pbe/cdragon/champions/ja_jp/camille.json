@@ -1,0 +1,829 @@
+{
+    "id": 164,
+    "alias": "Camille",
+    "name": "カミール",
+    "title": "スチールシャドウ",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/164.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 375,
+        "manaPerLevel": 52,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 280,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CamillePassive",
+            "name": "アダプティブディフェンス",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_passive.png",
+            "ranks": 1,
+            "summary": "敵チャンピオンに通常攻撃すると、その敵の主なダメージの種類(物理または魔法)に応じて、少しの間だけ自身の最大体力の一定割合にあたるシールドを獲得する。",
+            "description": "敵チャンピオンに通常攻撃を行うと、その敵チャンピオンの主なダメージの種類(物理または魔法)に応じて、2秒間、耐久値10/15/20% (レベル 1/7/13) 最大体力のシールドを獲得する。このシールドのクールダウンは14/11/8 (レベル 1/7/13)秒。",
+            "markup": "敵チャンピオンに通常攻撃を行うと、その敵チャンピオンの主なダメージの種類(<physicalDamage>物理</physicalDamage>または<magicDamage>魔法</magicDamage>)に応じて、<number of=\"ShieldDuration\">2</number>秒間、<shield>耐久値<number of=\"ShieldAmount\">10/15/20% (レベル 1/7/13) 最大体力</number>のシールド</shield>を獲得する。このシールドのクールダウンは<number of=\"PassiveCooldown\">14/11/8 (レベル 1/7/13)</number>秒。",
+            "values": {
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "14/11/8 (レベル 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAmount": {
+                    "text": "10/15/20% (レベル 1/7/13) 最大体力",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/15/20% (レベル 1/7/13) 最大体力",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "CamilleQ",
+            "name": "プレシジョンプロトコル",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 マナ",
+            "range": [
+                325
+            ],
+            "summary": "次の通常攻撃が追加ダメージを与え、移動速度が増加する。このスキルは少しの間だけ再発動することが可能で、再発動までの間に一定の間隔を置くと追加ダメージが大きく増加する。",
+            "description": "次の通常攻撃が20/25/30/35/40% 攻撃力の追加物理ダメージを与え、1秒間、移動速度が25/30/35/40/45%上昇する。このスキルは3.5秒以内なら再発動できる。\n再発動による通常攻撃が最初の攻撃から1.5秒以上経過してから命中した場合、追加ダメージが増加して40/50/60/70/80% 攻撃力になり、攻撃ダメージの40–108% (レベル 1–18)が確定ダメージに変わる。\nこのスキルはダメージを与えた際にスキル命中時効果を発動する。",
+            "markup": "次の通常攻撃が<physicalDamage><number of=\"BonusDamage\">20/25/30/35/40% 攻撃力</number>の追加物理ダメージ</physicalDamage>を与え、<number of=\"MSDuration\">1</number>秒間、<speed>移動速度が<number of=\"MSBonus\" times=\"100\" unit=\"%\">25/30/35/40/45%</number></speed>上昇する。このスキルは<number of=\"QTotalRecastTime\">3.5</number>秒以内なら<recast>再発動</recast>できる。<br><br><recast>再発動</recast>による通常攻撃が最初の攻撃から<number of=\"QRampUpTime\">1.5</number>秒以上経過してから命中した場合、追加ダメージが増加して<physicalDamage><number of=\"EmpoweredBonusDamage\">40/50/60/70/80% 攻撃力</number></physicalDamage>になり、攻撃ダメージの<number of=\"DamageConversionPercentage\" times=\"100\" unit=\"%\">40–108% (レベル 1–18)</number>が<trueDamage>確定ダメージ</trueDamage>に変わる。<br><br><rules>このスキルはダメージを与えた際にスキル命中時効果を発動する。</rules>",
+            "levelUp": [
+                {
+                    "name": "合計攻撃力反映率",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "BonusAARange": [
+                    50
+                ],
+                "MSBonus": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "MSDuration": [
+                    1
+                ],
+                "Q2Duration": [
+                    2
+                ],
+                "QEmpoweredAmp": [
+                    2
+                ],
+                "QRampUpTime": [
+                    1.5
+                ],
+                "QTotalRecastTime": [
+                    3.5
+                ],
+                "TADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "20/25/30/35/40% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% 攻撃力",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamageConversionPercentage": {
+                    "text": "40–108% (レベル 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.44,
+                                0.48,
+                                0.52,
+                                0.56,
+                                0.6,
+                                0.64,
+                                0.68,
+                                0.72,
+                                0.76,
+                                0.8,
+                                0.84,
+                                0.88,
+                                0.92,
+                                0.96,
+                                1,
+                                1.04,
+                                1.08
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredBonusDamage": {
+                    "text": "40/50/60/70/80% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/50/60/70/80% 攻撃力",
+                            "values": [
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CamilleW",
+            "name": "タクティカルスイープ",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                610
+            ],
+            "summary": "少し間を置いてから扇状の範囲に攻撃を行ってダメージを与える。攻撃範囲の外側半分にいた敵ユニットにはスロウ効果と追加ダメージを与え、また同時に自身を回復する。",
+            "description": "チャージしてから斬撃を放ち、60/85/110/135/160 (+60% 増加攻撃力)の物理ダメージを与える。\n攻撃範囲の外側半分にいた敵には80%のスロウ効果を付与する。この効果は2秒間かけて減衰する。さらに対象の最大体力の7/7.5/8/8.5/9% (+2.5% / 100 増加攻撃力)にあたる追加物理ダメージを与えて、敵チャンピオンに与えた追加ダメージの100%にあたる体力を回復する。",
+            "details": "エピック以外のジャングルモンスターには、このスキルの与ダメージが50%低下する。\nジャングルモンスターに対する最大体力ダメージは300が上限。",
+            "markup": "チャージしてから斬撃を放ち、<physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br>攻撃範囲の外側半分にいた敵には<number of=\"SlowPercentage\" unit=\"%\">80%</number>の<status>スロウ効果</status>を付与する。この効果は<number of=\"SlowDuration\">2</number>秒間かけて減衰する。さらに<physicalDamage>対象の最大体力の<number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+2.5% / 100 増加攻撃力)</number>にあたる追加物理ダメージ</physicalDamage>を与えて、敵チャンピオンに与えた追加ダメージの<healing><number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number></healing>にあたる体力を回復する。",
+            "levelUp": [
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "最大体力ダメージ",
+                    "text": "7/7.5/8/8.5/9%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "ADRequiredFor1PercentDamage": [
+                    40
+                ],
+                "ADRequiredTooltipOnly": [
+                    0.00025
+                ],
+                "BADRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BlastLength": [
+                    650
+                ],
+                "ChargeDuration": [
+                    0.75
+                ],
+                "ConeAngle": [
+                    35
+                ],
+                "MonsterDamageReduction": [
+                    50
+                ],
+                "OuterConeHealingRatio": [
+                    100
+                ],
+                "OuterConeMaxHPDamage": [
+                    0.07,
+                    0.075,
+                    0.08,
+                    0.085,
+                    0.09
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercentage": [
+                    80
+                ]
+            },
+            "formulas": {
+                "BaseDamageTotal": {
+                    "text": "60/85/110/135/160 (+60% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 増加攻撃力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealthDamageCap": {
+                    "text": "300",
+                    "parts": [
+                        {
+                            "values": [
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "OuterEdgeTooltip": {
+                    "text": "7/7.5/8/8.5/9% (+2.5% / 100 増加攻撃力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 増加攻撃力",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRequiredTooltipOnly": [
+                            0.0003
+                        ]
+                    },
+                    "formulas": {
+                        "OuterEdgeTooltip": {
+                            "text": "7/7.5/8/8.5/9% (+3% / 100 増加攻撃力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085,
+                                        0.09
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 増加攻撃力",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "チャージしてから斬撃を放ち、60/85/110/135/160 (+60% 増加攻撃力)の物理ダメージを与える。\n攻撃範囲の外側半分にいた敵には80%のスロウ効果を付与する。この効果は2秒間かけて減衰する。さらに対象の最大体力の7/7.5/8/8.5/9% (+3% / 100 増加攻撃力)にあたる追加物理ダメージを与えて、敵チャンピオンに与えた追加ダメージの100%にあたる体力を回復する。",
+                    "markup": "チャージしてから斬撃を放ち、<physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br>攻撃範囲の外側半分にいた敵には<number of=\"SlowPercentage\" unit=\"%\">80%</number>の<status>スロウ効果</status>を付与する。この効果は<number of=\"SlowDuration\">2</number>秒間かけて減衰する。さらに<physicalDamage>対象の最大体力の<number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+3% / 100 増加攻撃力)</number>にあたる追加物理ダメージ</physicalDamage>を与えて、敵チャンピオンに与えた追加ダメージの<healing><number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number></healing>にあたる体力を回復する。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CamilleE",
+            "name": "フックショット",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 マナ",
+            "range": [
+                800
+            ],
+            "summary": "壁に飛びついてから跳躍して、着地時に敵チャンピオンをノックアップする。",
+            "description": "地形に貼り付くフックショットを発射して、自身をそこまで引き寄せ、その後1秒間このスキルを再発動できる。\n再発動: 壁を蹴って跳躍し、最初に命中した敵チャンピオンのところに着地する。着地すると5秒間、攻撃速度が40/45/50/55/60%上昇し、周囲の敵に60/90/120/150/180 (+75% 増加攻撃力)の物理ダメージを与えつつ、敵チャンピオンを0.75秒間スタンさせる。敵チャンピオンに向かって跳躍した時は移動距離が2倍に伸びる。",
+            "markup": "地形に貼り付くフックショットを発射して、自身をそこまで引き寄せ、その後1秒間このスキルを<recast>再発動</recast>できる。<br><br><recast>再発動:</recast> 壁を蹴って跳躍し、最初に命中した敵チャンピオンのところに着地する。着地すると<number of=\"ASDuration\">5</number>秒間、<attackSpeed>攻撃速度が<number of=\"ASBuff\" times=\"100\" unit=\"%\">40/45/50/55/60%</number></attackSpeed>上昇し、周囲の敵に<physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+75% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えつつ、敵チャンピオンを<number of=\"KnockupDuration\">0.75</number>秒間<status>スタン</status>させる。敵チャンピオンに向かって跳躍した時は移動距離が2倍に伸びる。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "ASBuff": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BADRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "E2LongDashRange": [
+                    800
+                ],
+                "E2ShortDashRange": [
+                    400
+                ],
+                "ECollisionRange": [
+                    130
+                ],
+                "EMinionMonsterGhostDuration": [
+                    3
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "WallHangDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+75% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 増加攻撃力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "CamilleELeftMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleEMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleERightMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CamilleR",
+            "name": "ヘクステック・アルティメイタム",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                475
+            ],
+            "summary": "指定した敵チャンピオンに向かってダッシュして、対象を一定エリア内に閉じ込める。さらに通常攻撃がその対象に追加魔法ダメージを与えるようになる。",
+            "description": "少しの間対象指定されなくなり、敵チャンピオンに向かって跳躍してスキルの詠唱を阻止し、その敵チャンピオンを2.5/3.25/4秒間、いかなる手段をもってしても外に出られないエリアに閉じ込める。近くにいる他の敵ユニットはノックバックされる。閉じ込められた敵ユニットに対する通常攻撃は、現在体力の4/6/8%の追加魔法ダメージを与える。",
+            "details": "このスキルは自身がエリア外に出るとその時点で終了する。",
+            "markup": "少しの間対象指定されなくなり、敵チャンピオンに向かって跳躍してスキルの詠唱を阻止し、その敵チャンピオンを<number of=\"RDuration\">2.5/3.25/4</number>秒間、いかなる手段をもってしても外に出られないエリアに閉じ込める。近くにいる他の敵ユニットは<status>ノックバック</status>される。閉じ込められた敵ユニットに対する通常攻撃は、<magicDamage>現在体力の<number of=\"RPercentCurrentHPDamage\" unit=\"%\">4/6/8%</number>の追加魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "現在体力ダメージ",
+                    "text": "4/6/8%"
+                },
+                {
+                    "name": "効果時間",
+                    "text": "2.5/3.25/4"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RCircleRadius": [
+                    425
+                ],
+                "RDuration": [
+                    2.5,
+                    3.25,
+                    4
+                ],
+                "ROnHitDamage": [
+                    0
+                ],
+                "RPercentCurrentHPDamage": [
+                    4,
+                    6,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "ダイブ",
+        "デュエリスト"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02267
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CamilleBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.552,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "CamilleCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack3",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

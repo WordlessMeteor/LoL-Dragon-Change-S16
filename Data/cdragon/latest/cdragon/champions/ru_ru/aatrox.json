@@ -1,0 +1,829 @@
+{
+    "id": 266,
+    "alias": "Aatrox",
+    "name": "Атрокс",
+    "title": "Клинок даркинов",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/266.png",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 38,
+        "armorPerLevel": 4.8,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 114,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AatroxPassive",
+            "name": "Стойка разрушителя",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Периодически следующая автоатака Атрокса дополнительно наносит магический урон в зависимости от максимального запаса здоровья цели и лечит его.",
+            "description": "Автоатаки Атрокса дополнительно наносят магический урон в размере 4–10% (Уровень 1–18) от максимального запаса здоровья цели и восстанавливают ему здоровье в размере 100% от нанесенного урона (эффективность лечения против миньонов – 25%). Перезарядка эффекта – 22–10 (Уровень 1–18) сек.\nПри поражении чемпионов и больших лесных монстров автоатаками и умениями перезарядка этого эффекта сокращается на 2 сек. Попадания краем Клинка даркинов сокращают перезарядку на 4 сек.",
+            "details": "Наносит не более 100–320 (Уровень 1–18) ед. урона монстрам.\nПри поражении нескольких целей одним умением перезарядка сокращается лишь раз.",
+            "markup": "Автоатаки Атрокса дополнительно наносят <magicDamage>магический урон в размере <number of=\"PDamage\" times=\"100\" unit=\"%\">4–10% (Уровень 1–18)</number> от максимального запаса здоровья</magicDamage> цели и восстанавливают ему <healing>здоровье в размере <number of=\"PHealingRatio\" times=\"100\" unit=\"%\">100%</number> от нанесенного урона</healing> (эффективность лечения против миньонов – <number of=\"PHealingMinionMod\" times=\"100\" unit=\"%\">25%</number>). Перезарядка эффекта – <number of=\"PCooldown\">22–10 (Уровень 1–18)</number> сек.<br><br>При поражении чемпионов и больших лесных монстров автоатаками и умениями перезарядка этого эффекта сокращается на 2 сек. Попадания краем <spellName>Клинка даркинов</spellName> сокращают перезарядку на 4 сек.",
+            "values": {
+                "PBonusAARange": [
+                    50
+                ],
+                "PChargeRate": [
+                    2
+                ],
+                "PDamageTADBonusLevel1": [
+                    0.15
+                ],
+                "PDamageTADBonusLevel18": [
+                    0.25
+                ],
+                "PDebuffDuration": [
+                    3
+                ],
+                "PHealShieldReduction": [
+                    0.4
+                ],
+                "PHealingMinionMod": [
+                    0.25
+                ],
+                "PHealingRatio": [
+                    1
+                ],
+                "PStructureCap": [
+                    100
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCap": {
+                    "text": "100–320 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                112.941,
+                                125.882,
+                                138.824,
+                                151.765,
+                                164.706,
+                                177.647,
+                                190.588,
+                                203.529,
+                                216.471,
+                                229.412,
+                                242.353,
+                                255.294,
+                                268.235,
+                                281.176,
+                                294.118,
+                                307.059,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "PCooldown": {
+                    "text": "22–10 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                21.2941,
+                                20.5882,
+                                19.8824,
+                                19.1765,
+                                18.4706,
+                                17.7647,
+                                17.0588,
+                                16.3529,
+                                15.6471,
+                                14.9412,
+                                14.2353,
+                                13.5294,
+                                12.8235,
+                                12.1176,
+                                11.4118,
+                                10.7059,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "PDamage": {
+                    "text": "4–10% (Уровень 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.0435294,
+                                0.0470588,
+                                0.0505882,
+                                0.0541176,
+                                0.0576471,
+                                0.0611765,
+                                0.0647059,
+                                0.0682353,
+                                0.0717647,
+                                0.0752941,
+                                0.0788235,
+                                0.0823529,
+                                0.0858824,
+                                0.0894118,
+                                0.0929412,
+                                0.0964706,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AatroxQ",
+            "name": "Клинок даркинов",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                25000
+            ],
+            "summary": "Атрокс бьет мечом сверху вниз, нанося физический урон. Он может ударить три раза, и каждый раз область поражения будет меняться.",
+            "description": "Атрокс бьет своим мечом, нанося 10/25/40/55/70 (+60/67.5/75/82.5/90% силы атаки) физического урона. Если цель находится на краю области поражения, она ненадолго подбрасывается, а урон по ней увеличивается до 17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% силы атаки). Это умение можно дважды применить повторно - при каждом повторном применении область поражения меняет форму, а урон увеличивается на 25%.",
+            "details": "Наносит 55/60/65/70% (Уровень 1/6/11/16) ед. урона миньонам.\nПродолжительность подбрасывания монстров увеличена вдвое, и умение дополнительно наносит им 25 ед. урона.",
+            "markup": "Атрокс бьет своим мечом, нанося <physicalDamage><number of=\"QDamage\">10/25/40/55/70 (+60/67.5/75/82.5/90% силы атаки)</number> физического урона</physicalDamage>. Если цель находится на краю области поражения, она ненадолго <status>подбрасывается</status>, а урон по ней увеличивается до <physicalDamage><number of=\"QEdgeDamage\">17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% силы атаки)</number></physicalDamage>. Это умение можно дважды <recast>применить повторно</recast> - при каждом повторном применении область поражения меняет форму, а урон увеличивается на 25%.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "Урон",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Коэффициент общей силы атаки",
+                    "text": "60/67.5/75/82.5/90%"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "QExtensionTime": [
+                    4
+                ],
+                "QKnockupDuration": [
+                    0.25
+                ],
+                "QMonsterBonus": [
+                    25
+                ],
+                "QRampBonus": [
+                    0.25
+                ],
+                "QSweetSpotBonus": [
+                    0.75
+                ],
+                "QTotalADRatio": [
+                    0.6,
+                    0.675,
+                    0.75,
+                    0.825,
+                    0.9
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+60/67.5/75/82.5/90% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60/67.5/75/82.5/90% силы атаки",
+                            "values": [
+                                0.6,
+                                0.675,
+                                0.75,
+                                0.825,
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "QEdgeDamage": {
+                    "text": "17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                43.75,
+                                70,
+                                96.25,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105/118.13/131.25/144.38/157.5% силы атаки",
+                            "values": [
+                                1.05,
+                                1.18125,
+                                1.3125,
+                                1.44375,
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "QMinionDamage": {
+                    "text": "55/60/65/70% (Уровень 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "W",
+            "spell": "AatroxW",
+            "name": "Проклятые цепи",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                825
+            ],
+            "summary": "Атрокс бьет по земле, нанося урон первому пораженному врагу. Если чемпионы или большие монстры не покинут область действия, то будут притянуты к ее центру и снова получат урон.",
+            "description": "Атрокс выпускает цепь, замедляя первого пораженного врага на 25/27.5/30/32.5/35% на 1.5 сек. и нанося ему 30/40/50/60/70 (+40% силы атаки) ед. физического урона. Если пораженные чемпионы или большие лесные монстры не покидают область действия в течение 1.5 сек., они притягиваются в ее центр и снова получают такой же урон.",
+            "details": "Наносит двойной урон миньонам.",
+            "markup": "Атрокс выпускает цепь, <status>замедляя</status> первого пораженного врага на <number of=\"WSlowPercentage\" times=\"-100\" unit=\"%\">25/27.5/30/32.5/35%</number> на <number of=\"WSlowDuration\">1.5</number> сек. и нанося ему <physicalDamage><number of=\"WDamage\">30/40/50/60/70 (+40% силы атаки)</number> ед. физического урона</physicalDamage>. Если пораженные чемпионы или большие лесные монстры не покидают область действия в течение <number of=\"WSlowDuration\">1.5</number> сек., они <status>притягиваются</status> в ее центр и снова получают такой же урон.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Урон",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "25/27.5/30/32.5/35%"
+                }
+            ],
+            "values": {
+                "WBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "WBonusADRatio": [
+                    0.4
+                ],
+                "WSlowDuration": [
+                    1.5
+                ],
+                "WSlowPercentage": [
+                    -0.25,
+                    -0.275,
+                    -0.3,
+                    -0.325,
+                    -0.35
+                ],
+                "WTotalADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "30/40/50/60/70 (+40% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% силы атаки",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AatroxW",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AatroxE",
+            "name": "Темный рывок",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                25000
+            ],
+            "summary": "Атрокс пассивно восстанавливает себе здоровье при нанесении урона вражеским чемпионам. При активации он совершает рывок в выбранном направлении.",
+            "description": "Пассивно: Атрокс лечится на 16% (+1.3% / 100 доп. здоровья) от урона, который он наносит чемпионам.\nАктивно: Атрокс совершает рывок. Он может активировать это умение при применении других умений.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> Атрокс лечится на <lifeSteal><number of=\"TotalEVamp\" times=\"100\" unit=\"%\">16% (+1.3% / 100 доп. здоровья)</number></lifeSteal> от урона, который он наносит чемпионам.<br><br><spellActive>Активно:</spellActive> Атрокс совершает рывок. Он может активировать это умение при применении других умений.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "EBaseRechargeTime": [
+                    26,
+                    22,
+                    18,
+                    14,
+                    10
+                ],
+                "EBonusAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "EDashSpeed": [
+                    800
+                ],
+                "EDuration": [
+                    1.5
+                ],
+                "EMaxRange": [
+                    300
+                ],
+                "EMinRange": [
+                    75
+                ],
+                "EResistancePerAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ESpellVamp": [
+                    16
+                ],
+                "ESpellVampEmpowered": [
+                    16
+                ],
+                "EVampHPRatio": [
+                    0.013
+                ]
+            },
+            "formulas": {
+                "TotalEVamp": {
+                    "text": "16% (+1.3% / 100 доп. здоровья)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.3% / 100 доп. здоровья",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EBaseRechargeTime": [
+                            22,
+                            19,
+                            16,
+                            13,
+                            10
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AatroxR",
+            "name": "Губитель мира",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                25000
+            ],
+            "summary": "Атрокс принимает демоническую форму, пугая ближайших вражеских миньонов, а также увеличивая свою силу атаки, принимаемое лечение и скорость передвижения. Если он зарабатывает убийство или содействие, продолжительность эффекта увеличивается.",
+            "description": "Атрокс принимает свою истинную демоническую форму, пугая миньонов поблизости на 3 сек. и получая 60/80/100% скорости передвижения (эффект пропадает в течение 10 сек.). Кроме того, он получает 20/30/40% силы атаки и увеличивает эффективность самолечения на 50/75/100% до конца действия умения.\nУбийства и содействия увеличивают продолжительность действия этого эффекта на 5 сек. и снова дают прибавку к скорости передвижения.",
+            "details": "Максимальная продолжительность действия - 10 сек.",
+            "markup": "Атрокс принимает свою истинную демоническую форму, <status>пугая</status> миньонов поблизости на <number of=\"RMinionFearDuration\">3</number> сек. и получая <speed><number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number> скорости передвижения</speed> (эффект пропадает в течение <number of=\"RDuration\">10</number> сек.). Кроме того, он получает <scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">20/30/40%</number> силы атаки</scaleAD> и увеличивает эффективность <healing>самолечения на <number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number></healing> до конца действия умения.<br><br>Убийства и содействия увеличивают продолжительность действия этого эффекта на <number of=\"RExtension\">5</number> сек. и снова дают прибавку к <speed>скорости передвижения</speed>.",
+            "levelUp": [
+                {
+                    "name": "Увеличение общей силы атаки",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Увеличение лечения",
+                    "text": "50/75/100%"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "60/80/100%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBonusADRange": [
+                    75
+                ],
+                "RChampionFearDuration": [
+                    1
+                ],
+                "RDuration": [
+                    10
+                ],
+                "RERechargeBonus": [
+                    0.5
+                ],
+                "RExtension": [
+                    5
+                ],
+                "RFXExtraDuration": [
+                    0.6
+                ],
+                "RFearRadius": [
+                    600
+                ],
+                "RHealingAmp": [
+                    0.5,
+                    0.75,
+                    1
+                ],
+                "RMinionFearDuration": [
+                    3
+                ],
+                "RMovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "RMovementSpeedBonus": [
+                    0.6,
+                    0.8,
+                    1
+                ],
+                "RPercentBloodWellToBoostToMax": [
+                    0.8
+                ],
+                "RSpeedMinDuration": [
+                    3
+                ],
+                "RTotalADAmp": [
+                    0.2,
+                    0.3,
+                    0.4
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RTotalADAmp": [
+                            0.3,
+                            0.425,
+                            0.55
+                        ]
+                    },
+                    "description": "Атрокс принимает свою истинную демоническую форму, пугая миньонов поблизости на 3 сек. и получая 60/80/100% скорости передвижения (эффект пропадает в течение 10 сек.). Кроме того, он получает 30/42.5/55% силы атаки и увеличивает эффективность самолечения на 50/75/100% до конца действия умения.\nУбийства и содействия увеличивают продолжительность действия этого эффекта на 5 сек. и снова дают прибавку к скорости передвижения.",
+                    "markup": "Атрокс принимает свою истинную демоническую форму, <status>пугая</status> миньонов поблизости на <number of=\"RMinionFearDuration\">3</number> сек. и получая <speed><number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number> скорости передвижения</speed> (эффект пропадает в течение <number of=\"RDuration\">10</number> сек.). Кроме того, он получает <scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">30/42.5/55%</number> силы атаки</scaleAD> и увеличивает эффективность <healing>самолечения на <number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number></healing> до конца действия умения.<br><br>Убийства и содействия увеличивают продолжительность действия этого эффекта на <number of=\"RExtension\">5</number> сек. и снова дают прибавку к <speed>скорости передвижения</speed>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Стаб. урон",
+        "Самолечение"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "AatroxCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxPassiveAttack",
+            "castTime": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

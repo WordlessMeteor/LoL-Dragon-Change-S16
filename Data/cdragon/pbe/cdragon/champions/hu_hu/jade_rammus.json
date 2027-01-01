@@ -1,0 +1,549 @@
+{
+    "id": 60033,
+    "alias": "Jade_Rammus",
+    "name": "Rammus",
+    "title": "A páncélos",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60033.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.8,
+        "attackDamage": 53.5,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 86,
+        "healthRegen": 1.51,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 288,
+        "manaPerLevel": 33,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RammusPassive",
+            "name": "Tüskés páncél",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scavengearmor.png",
+            "ranks": 1,
+            "summary": "Ahogy a páncélja megerősödik, Rammus sebzése is nagyobb lesz, mivel a páncélértékének egy részét sebzéssé alakítja.",
+            "description": "Rammus a páncélja 25%-át sebzéssé alakítja.\nBónusz sebzés: @f1@",
+            "markup": "Rammus a páncélja <number of=\"ArmorRatio\" times=\"100\" unit=\"%\">25%</number>-át <physicalDamage>sebzéssé</physicalDamage> alakítja.<br><br><physicalDamage>Bónusz sebzés: @f1@</physicalDamage>",
+            "values": {
+                "ArmorRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "DamageIncrease": {
+                    "text": "25% páncél",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "25% páncél",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RammusQ",
+            "name": "Erőlabda",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Rammus labdaként felgyorsulva közelít ellenfeleihez, majd sebzést okoz, és lelassítja az eltalált ellenfeleket.",
+            "description": "Rammus labdaként felgyorsulva 7 másodpercig száguld az ellenfelei felé, majd ütközéskor 100/150/200/250/300 (+100% varázserő) varázssebzést okoz a közeli célpontoknak, és 3 másodpercig 20/25/30/35/40%-kal lassítja őket.\nAz újraaktiválás megszünteti ezt a hatást.",
+            "details": "ok",
+            "markup": "Rammus labdaként felgyorsulva <number of=\"Duration\">7</number> másodpercig száguld az ellenfelei felé, majd ütközéskor <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% varázserő)</number> varázssebzést</magicDamage> okoz a közeli célpontoknak, és <number of=\"SlowDuration\">3</number> másodpercig <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number>-kal <status>lassítja</status> őket.<br><br>Az <recast>újraaktiválás</recast> megszünteti ezt a hatást.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AOEDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "MoveSpeedMod": [
+                    0.03
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                8
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RammusW",
+            "name": "Védekező póz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Rammus védekező állást vesz fel, ami jelentősen megnöveli a páncélját és a varázsellenállását, valamint megsebzi az őt megtámadó ellenfeleket.",
+            "description": "Rammus 6 másodpercre védekező állást vesz fel, így 40/60/80/100/120 egységgel növeli a páncélját és a varázsellenállását, továbbá a támadásokat 15/25/35/45/55 (+10% páncél) varázssebzéssel viszonozza.\nAz újraaktiválás megszünteti ezt a hatást.",
+            "details": "ok",
+            "markup": "Rammus <number of=\"Duration\">6</number> másodpercre védekező állást vesz fel, így <number of=\"Armour\">40/60/80/100/120</number> egységgel növeli a <scaleArmor>páncélját</scaleArmor> és a <scaleMR>varázsellenállását</scaleMR>, továbbá a támadásokat <magicDamage><number of=\"TotalDamage\">15/25/35/45/55 (+10% páncél)</number> varázssebzéssel</magicDamage> viszonozza.<br><br>Az <recast>újraaktiválás</recast> megszünteti ezt a hatást.",
+            "levelUp": [
+                {
+                    "name": "Sebzés visszatéréskor",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Bónusz páncél",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Bónusz varázsellenállás",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "Armour": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "Duration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/25/35/45/55 (+10% páncél)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% páncél",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RammusE",
+            "name": "Felbőszítés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Rammus felbőszít egy ellenséges hőst vagy egységet, így az folyamatosan támadja Rammus kemény páncélját, és átmenetileg veszít a páncélértékéből.",
+            "description": "Rammus felbőszít egy ellenséges hőst vagy szörnyet, így az meggondolatlan támadást indít ellene, aminek következtében 10/15/20/25/30 egységgel csökken a páncélja, és 1/1.5/2/2.5/3 másodpercig kénytelen harcba bocsátkozni Rammusszal.",
+            "details": "ok",
+            "markup": "<mainText>Rammus <status>felbőszít</status> egy ellenséges hőst vagy szörnyet, így az meggondolatlan támadást indít ellene, aminek következtében <number of=\"ArmourReduction\" times=\"-1\">10/15/20/25/30</number> egységgel csökken a páncélja, és <number of=\"Duration\">1/1.5/2/2.5/3</number> másodpercig kénytelen harcba bocsátkozni Rammusszal.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Időtartam",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Páncélcsökkentés",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "Duration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RammusR",
+            "name": "Földrengés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Rammus a földben végigpulzáló, pusztító hullámokat hoz létre, amelyek sebzést okoznak a közeli egységeknek és építményeknek.",
+            "description": "Rammus földmozgást idéz elő maga alatt, amely 8 másodpercig másodpercenként 65/130/195 (+30% varázserő) varázssebzést okoz a közelben tartózkodó ellenfeleknek és építményeknek.",
+            "details": "ok",
+            "markup": "Rammus földmozgást idéz elő maga alatt, amely <number of=\"Duration\">8</number> másodpercig másodpercenként <magicDamage><number of=\"TotalDamage\">65/130/195 (+30% varázserő)</number> varázssebzést</magicDamage> okoz a közelben tartózkodó ellenfeleknek és építményeknek.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "65/130/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    130,
+                    195
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/130/195 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                130,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Tömegirányítás"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,829 @@
+{
+    "id": 429,
+    "alias": "Kalista",
+    "name": "Kalista",
+    "title": "İntikam Mızrağı",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/429.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 5.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4.75,
+        "attackRange": 525,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 4.5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 560,
+        "healthPerLevel": 114,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 45,
+        "manaRegen": 1.26,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KalistaPassiveBuff",
+            "name": "Üstün Denge",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_passive.png",
+            "ranks": 1,
+            "summary": "Kalista, normal saldırı veya Delici için hazırlanırken hareket komutu verilirse, saldırısını yaptığında o yöne doğru kısa bir mesafeyi atılarak geçer.",
+            "description": "Kalista saldırısını hazırlayıp mızrağını fırlattıktan sonra hareket komutu verilirse o yöne doğru atılır.\nAyrıca Kalista oyuna bir Kara Kargı'yla başlar ve takım arkadaşlarından birine kalıcı olarak bağlanarak onun Yeminli'si olur.",
+            "details": "Kalista'nın saldırıları iptal edilemez.\nAtılma mesafesi, giyilen çizmeye bağlı olarak artar.",
+            "markup": "Kalista saldırısını hazırlayıp mızrağını fırlattıktan sonra hareket komutu verilirse o yöne doğru atılır.<br><br>Ayrıca Kalista oyuna bir Kara Kargı'yla başlar ve takım arkadaşlarından birine kalıcı olarak bağlanarak onun <keywordMajor>Yeminli</keywordMajor>'si olur.",
+            "values": {
+                "DashSpeedDivisor": [
+                    1.5
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "ModesASCap": [
+                    6
+                ],
+                "ModesAStoADRatio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "MoveSpeedMultiplier": {
+                    "text": "0.28 (+0.2% Hareket Hızı)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "0.2% Hareket Hızı",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "{091295b4}": {
+                    "text": "1 × Saldırı Hızı",
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "1 × Saldırı Hızı",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{5728f7e1}": {
+                    "text": "-420% (+70% × Saldırı Hızı)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -4.2
+                            ]
+                        },
+                        {
+                            "by": "attack speed",
+                            "text": "70% × Saldırı Hızı",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{c3169619}": {
+                    "text": "1.5 (+1.5 × ilave Saldırı Hızı)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.5 × ilave Saldırı Hızı",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Kalista saldırısını hazırlayıp mızrağını fırlattıktan sonra hareket komutu verilirse o yöne doğru atılır.\nAyrıca Kalista oyuna bir Kara Kargı'yla başlar ve takım arkadaşlarından birine kalıcı olarak bağlanarak onun Yeminli'si olur.\nKalista'nın saldırı hızı en fazla 6 olabilir. Bu sınırın üstündeki saldırı hızı ilaveleri saldırı gücüne dönüştürülür (Mevcut: @f1.0@).",
+                    "markup": "Kalista saldırısını hazırlayıp mızrağını fırlattıktan sonra hareket komutu verilirse o yöne doğru atılır.<br><br>Ayrıca Kalista oyuna bir Kara Kargı'yla başlar ve takım arkadaşlarından birine kalıcı olarak bağlanarak onun <keywordMajor>Yeminli</keywordMajor>'si olur.<br><br><buffedStat>Kalista'nın <attackSpeed>saldırı hızı</attackSpeed> en fazla <number of=\"ModesASCap\">6</number> olabilir. Bu sınırın üstündeki <attackSpeed>saldırı hızı</attackSpeed> ilaveleri <physicalDamage>saldırı gücüne</physicalDamage> dönüştürülür (Mevcut: <physicalDamage>@f1.0@</physicalDamage>).</buffedStat>"
+                },
+                "URF": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Kalista saldırısını hazırlayıp mızrağını fırlattıktan sonra hareket komutu verilirse o yöne doğru atılır.\nAyrıca Kalista oyuna bir Kara Kargı'yla başlar ve takım arkadaşlarından birine kalıcı olarak bağlanarak onun Yeminli'si olur.\nKalista'nın saldırı hızı en fazla 6 olabilir. Bu sınırın üstündeki saldırı hızı ilaveleri saldırı gücüne dönüştürülür (Mevcut: @f1.0@).",
+                    "markup": "Kalista saldırısını hazırlayıp mızrağını fırlattıktan sonra hareket komutu verilirse o yöne doğru atılır.<br><br>Ayrıca Kalista oyuna bir Kara Kargı'yla başlar ve takım arkadaşlarından birine kalıcı olarak bağlanarak onun <keywordMajor>Yeminli</keywordMajor>'si olur.<br><br><buffedStat>Kalista'nın <attackSpeed>saldırı hızı</attackSpeed> en fazla <number of=\"ModesASCap\">6</number> olabilir. Bu sınırın üstündeki <attackSpeed>saldırı hızı</attackSpeed> ilaveleri <physicalDamage>saldırı gücüne</physicalDamage> dönüştürülür (Mevcut: <physicalDamage>@f1.0@</physicalDamage>).</buffedStat>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KalistaAltarOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPAltarBuff",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "KalistaPInvocation",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaPassiveDashTargeter",
+                    "width": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KalistaMysticShot",
+            "name": "Delici",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Kalista'nın fırlattığı mızrak, hızla ilerleyerek katlettiği rakiplerin içinden geçer.",
+            "description": "Kalista isabet alan ilk rakibe 10/75/140/205/270 (+105% SG) Fiziksel Hasar veren bir mızrak fırlatır. Bu bir rakibi katlederse mızrak ilerlemeye devam ederek Ciğerini Sök yüklerini isabet alan bir sonraki hedefe uygular.\nKalista bu yeteneği kullandıktan sonra Üstün Denge yeteneğini kullanarak atılabilir.",
+            "markup": "Kalista isabet alan ilk rakibe <physicalDamage><number of=\"TotalDamage\">10/75/140/205/270 (+105% SG)</number> Fiziksel Hasar</physicalDamage> veren bir mızrak fırlatır. Bu bir rakibi katlederse mızrak ilerlemeye devam ederek <spellName>Ciğerini Sök</spellName> yüklerini isabet alan bir sonraki hedefe uygular.<br><br>Kalista bu yeteneği kullandıktan sonra <spellName>Üstün Denge</spellName> yeteneğini kullanarak atılabilir.",
+            "levelUp": [
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "10/75/140/205/270"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    75,
+                    140,
+                    205,
+                    270
+                ],
+                "TotalADRatio": [
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/75/140/205/270 (+105% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                75,
+                                140,
+                                205,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% SG",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KalistaMysticShotMisTrue",
+                    "speed": 2400,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KalistaMysticShotMissile",
+                    "speed": 3000,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KalistaW",
+            "name": "Gözcü",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30
+            ],
+            "costText": "Bedelsiz",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "range": [
+                5000
+            ],
+            "summary": "Kalista, Yeminli takım arkadaşıyla aynı hedefe saldırdığında ilave hasar kazanır.\nEtkinleştirerek, bir hat boyunca devriye gezen ve önündeki alanı açığa çıkaran bir ruh gönderebilirsin.",
+            "description": "Pasif: Kalista, Yeminli takım arkadaşıyla aynı hedefe saldırdığında hedefin azami canının %10/12/14/16/18 kadarına eşdeğer miktarda büyü hasarı verir. Bu etki hedef başına 10 saniyelik bir bekleme süresine sahiptir ve şampiyonlar dışındaki birimlere en fazla 100/125/150/175/200 Hasar verebilir.\nAktif: Kalista hedef bölgede üç tur boyunca gezen gözcü bir hayalet gönderir. Tespit edilen şampiyonlar 4 saniyeliğine açığa çıkar. Bu yetenek 2 yüke sahiptir (90/80/70/60/50 saniye yenilenme süresi).",
+            "markup": "<spellPassive>Pasif:</spellPassive> Kalista, <keywordMajor>Yeminli</keywordMajor> takım arkadaşıyla aynı hedefe saldırdığında hedefin <magicDamage>azami canının %<number of=\"MaxHealthDamage\" times=\"100\">10/12/14/16/18</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir. Bu etki hedef başına <number of=\"PerTargetCooldown\">10</number> saniyelik bir bekleme süresine sahiptir ve şampiyonlar dışındaki birimlere en fazla <number of=\"MaximumMonsterDamage\">100/125/150/175/200</number> Hasar verebilir.<br><br><spellPassive>Aktif:</spellPassive> Kalista hedef bölgede üç tur boyunca gezen gözcü bir hayalet gönderir. Tespit edilen şampiyonlar 4 saniyeliğine açığa çıkar. Bu yetenek 2 yüke sahiptir (<number of=\"AmmoRechargeTooltip\">90/80/70/60/50</number> saniye yenilenme süresi).",
+            "levelUp": [
+                {
+                    "name": "Azami Can Hasarı",
+                    "text": "10/12/14/16/18%"
+                },
+                {
+                    "name": "Cephane Yenileme",
+                    "text": "90/80/70/60/50"
+                },
+                {
+                    "name": "Canavar Hasar Sınırı",
+                    "text": "100/125/150/175/200"
+                }
+            ],
+            "values": {
+                "AmmoRechargeTooltip": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "MaximumMonsterDamage": [
+                    100,
+                    125,
+                    150,
+                    175,
+                    200
+                ],
+                "PerTargetCooldown": [
+                    10
+                ],
+                "ProcDamage": [
+                    0
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "KalistaWAllyPassive",
+                    "speed": 20,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KalistaExpungeWrapper",
+            "name": "Ciğerini Sök",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_e.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Saldırılar, fırlatılan mızrakların hedefe saplanıp kalmasına neden olur. Etkinleştirerek mızrakları rakibinden sökebilirsin. Bu esnada rakip yavaşlatılır ve artan hasara maruz kalır.",
+            "description": "Pasif: Kalista'nın mızrakları 4 saniye boyunca hedefte saplı kalır ve sınırsız yük biriktirebilir.\nAktif: Kalista yakınındaki rakiplerin üstündeki mızrakları sökerek 5/15/25/35/45 (+70% SG) (+65% YG) artı ilkinden sonraki her mızrak başına 7/14/21/28/35 (+20/27.5/35/42.5/50% SG) (+50% YG) Fiziksel Hasar almalarını sağlar. İsabet alan rakipleri 2 saniyeliğine 10/18/26/34/42% (+5% / 100 YG) yavaşlatır.\nBu yetenek en az bir hedefi katlederse bekleme süresi sıfırlanır ve 10/15/20/25/30 Mana iade edilir.",
+            "details": "Bu yetenek destansı orman canavarlarına %50 Hasar verir.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Kalista'nın mızrakları 4 saniye boyunca hedefte saplı kalır ve sınırsız yük biriktirebilir.<br><br><spellActive>Aktif:</spellActive> Kalista yakınındaki rakiplerin üstündeki mızrakları sökerek <physicalDamage><number of=\"NormalDamage\">5/15/25/35/45 (+70% SG) (+65% YG)</number></physicalDamage> artı ilkinden sonraki her mızrak başına <physicalDamage><number of=\"AdditionalDamage\">7/14/21/28/35 (+20/27.5/35/42.5/50% SG) (+50% YG)</number> Fiziksel Hasar</physicalDamage> almalarını sağlar. İsabet alan rakipleri <number of=\"SlowDuration\">2</number> saniyeliğine <attention><number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">10/18/26/34/42% (+5% / 100 YG)</number></attention> <status>yavaşlatır</status>.<br><br>Bu yetenek en az bir hedefi katlederse bekleme süresi sıfırlanır ve <scaleMana><number of=\"ManaRefund\">10/15/20/25/30</number> Mana</scaleMana> iade edilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Yük başına Hasar",
+                    "text": "7/14/21/28/35"
+                },
+                {
+                    "name": "Yük Başına SG Oranı",
+                    "text": "20/27.5/35/42.5/50%"
+                },
+                {
+                    "name": "Hareket Hızında Azalma",
+                    "text": "10/18/26/34/42%"
+                },
+                {
+                    "name": "Mana İadesi",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "AdditionalADRatio": [
+                    0.2,
+                    0.275,
+                    0.35,
+                    0.425,
+                    0.5
+                ],
+                "AdditionalAPRatio": [
+                    0.5
+                ],
+                "AdditionalBaseDamage": [
+                    7,
+                    14,
+                    21,
+                    28,
+                    35
+                ],
+                "BaseADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "EpicMonsterDamageMod": [
+                    0.5
+                ],
+                "FakedCooldown": [
+                    10,
+                    9.5,
+                    9,
+                    8.5,
+                    8
+                ],
+                "ManaRefund": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MaxSpears": [
+                    254
+                ],
+                "SlowAPRatio": [
+                    0.0005
+                ],
+                "SlowAmount": [
+                    0.1,
+                    0.18,
+                    0.26,
+                    0.34,
+                    0.42
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "7/14/21/28/35 (+20/27.5/35/42.5/50% SG) (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                14,
+                                21,
+                                28,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/27.5/35/42.5/50% SG",
+                            "values": [
+                                0.2,
+                                0.275,
+                                0.35,
+                                0.425,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "NormalDamage": {
+                    "text": "5/15/25/35/45 (+70% SG) (+65% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% SG",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% YG",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "10/18/26/34/42% (+5% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.18,
+                                0.26,
+                                0.34,
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 YG",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaExpungeParticle",
+                    "speed": 3000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KalistaRx",
+            "name": "Ecelin Çağrısı",
+            "icon": "game/assets/characters/kalista/hud/icons2d/kalista_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Kalista, Yeminli takım arkadaşını yanına ışınlar. Işınlanan şampiyon, bir konuma doğru atılarak rakip şampiyonları geriye savurabilir.",
+            "description": "Kalista Yeminli takım arkadaşına zamanı durdurma etkisi uygular ve en fazla 4 saniyeliğine onu kendisine doğru çeker. Yeminli takım arkadaşı hedef konuma tıklayarak kendini fırlattığında isabet ettiği ilk şampiyonda durur ve yakınındaki tüm rakipleri geri savurur. Yeminli takım arkadaşı bir şampiyona isabet ederse, rakipten azami saldırı menzili uzaklığındaki bir konuma yerleştirilir.",
+            "markup": "Kalista <keywordMajor>Yeminli</keywordMajor> takım arkadaşına zamanı durdurma etkisi uygular ve en fazla 4 saniyeliğine onu kendisine doğru çeker. <keywordMajor>Yeminli</keywordMajor> takım arkadaşı hedef konuma tıklayarak kendini fırlattığında isabet ettiği ilk şampiyonda durur ve yakınındaki tüm rakipleri <status>geri savurur</status>. <keywordMajor>Yeminli</keywordMajor> takım arkadaşı bir şampiyona isabet ederse, rakipten azami saldırı menzili uzaklığındaki bir konuma yerleştirilir.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "160/140/120"
+                },
+                {
+                    "name": "Havaya Savurma Süresi",
+                    "text": "1/1.5/2"
+                }
+            ],
+            "values": {
+                "KnockupDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KalistaRAlly",
+                    "speed": 700,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KalistaRMis",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Hareketli",
+        "Normal Saldırı"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01843
+        }
+    ],
+    "attack": {
+        "castTime": 0.518732,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KalistaBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "KalistaCritAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "KalistaBasicAttack",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

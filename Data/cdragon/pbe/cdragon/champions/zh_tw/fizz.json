@@ -1,0 +1,888 @@
+{
+    "id": 105,
+    "alias": "Fizz",
+    "name": "飛斯",
+    "title": "深海頑童",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/105.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 640,
+        "healthPerLevel": 106,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 317,
+        "manaPerLevel": 52,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FizzPassive",
+            "name": "靈巧海族",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_p.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                600
+            ],
+            "summary": "飛斯在移動時可以穿過單位，且從所有來源所受到的傷害都會減免一個固定數值",
+            "description": "飛斯進入鬼步狀態並減少承受 4 (+1% 魔法攻擊) 所有來源的傷害。",
+            "details": "無視碰撞的單位可以穿越其他單位。\n對野怪的傷害減免調整至14 (+1% 魔法攻擊)。\n傷害減免的比例不能超過50%。",
+            "markup": "飛斯進入鬼步狀態並減少承受 <number of=\"DamageReductionCalc\">4 (+1% 魔法攻擊)</number> 所有來源的傷害。",
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "DamageReduction": [
+                    4
+                ],
+                "DamageReductionMax": [
+                    0.5
+                ],
+                "MonsterDamageReduction": [
+                    14
+                ]
+            },
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4 (+1% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% 魔法攻擊",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageReductionCalc": {
+                    "text": "14 (+1% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                14
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% 魔法攻擊",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "FizzQ",
+            "name": "現撈海膽",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                550
+            ],
+            "summary": "飛斯衝向目標，造成魔法傷害並附加攻擊命中效果。",
+            "description": "飛斯衝刺並穿過一名敵人，同時造成　100% 物理攻擊　物理傷害加上　10/25/40/55/70 (+55% 魔法攻擊)　魔法傷害。",
+            "details": "這個技能會附加命中效果。",
+            "markup": "飛斯衝刺並穿過一名敵人，同時造成　<physicalDamage><number of=\"TotalDamage\">100% 物理攻擊</number>　物理傷害</physicalDamage>加上　<magicDamage><number of=\"QDamage\">10/25/40/55/70 (+55% 魔法攻擊)</number>　魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+55% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔法攻擊",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FizzW",
+            "name": "海神三叉戟",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                30,
+                40,
+                50,
+                60,
+                70
+            ],
+            "costText": "30/40/50/60/70 魔力",
+            "range": [
+                600
+            ],
+            "summary": "飛斯的攻擊使目標流血，隨時間造成魔法傷害。飛斯可以加強他下一次的攻擊，造成額外魔法傷害，並在短時間內強化他後續的攻擊。",
+            "description": "被動：飛斯的攻擊會使他的敵人流血，在 3 秒內持續造成共 30/45/60/75/90 (+25% 魔法攻擊) 魔法傷害。\n主動：飛斯的下次攻擊造成額外 50/75/100/125/150 (+45% 魔法攻擊) 魔法傷害。如果這次攻擊將目標擊殺，那麼飛斯會返還 30/40/50/60/70 魔力並使這個技能的冷卻時間縮短為 1 秒。如果這次攻擊未能造成擊殺，那麼飛斯的攻擊會造成額外 20/25/30/35/40 (+30% 魔法攻擊) 魔法傷害，持續 5 秒。",
+            "details": "普攻對野怪造成90額外傷害。\n普攻對建築造成50%傷害。",
+            "markup": "<spellPassive>被動</spellPassive>：飛斯的攻擊會使他的敵人流血，在 <number of=\"BleedDuration\">3</number> 秒內持續造成共 <magicDamage><number of=\"DoTDamage\">30/45/60/75/90 (+25% 魔法攻擊)</number> 魔法傷害</magicDamage>。<br><br><spellActive>主動</spellActive>：飛斯的下次攻擊造成額外 <magicDamage><number of=\"ActiveDamage\">50/75/100/125/150 (+45% 魔法攻擊)</number> 魔法傷害</magicDamage>。如果這次攻擊將目標擊殺，那麼飛斯會返還 <scaleMana><number of=\"OnKillManaRefund\">30/40/50/60/70</number> 魔力</scaleMana>並使這個技能的冷卻時間縮短為 <number of=\"OnKillNewCooldown\">1</number> 秒。如果這次攻擊未能造成擊殺，那麼飛斯的攻擊會造成額外 <magicDamage><number of=\"OnHitBuffDamage\">20/25/30/35/40 (+30% 魔法攻擊)</number> 魔法傷害</magicDamage>，持續 <number of=\"OnHitBuffDuration\">5</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "被動傷害",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "主動傷害",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "命中傷害",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "返還魔力",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "ActiveRatio": [
+                    0.45
+                ],
+                "BleedDuration": [
+                    3
+                ],
+                "BonusMonsterDamage": [
+                    90
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DoTRatio": [
+                    0.25
+                ],
+                "DoTTicksPerSecond": [
+                    2
+                ],
+                "OnHitBuffBaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "OnHitBuffDuration": [
+                    5
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "OnKillManaRefund": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "OnKillNewCooldown": [
+                    1
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "TurretMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+45% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔法攻擊",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/45/60/75/90 (+25% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔法攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "OnHitBuffDamage": {
+                    "text": "20/25/30/35/40 (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "70/90/110/130/150 (+45% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% 魔法攻擊",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：飛斯的攻擊會使他的敵人流血，在 3 秒內持續造成共 30/45/60/75/90 (+25% 魔法攻擊) 魔法傷害。\n主動：飛斯的下次攻擊造成額外 70/90/110/130/150 (+45% 魔法攻擊) 魔法傷害。如果這次攻擊將目標擊殺，那麼飛斯會返還 30/40/50/60/70 魔力並使這個技能的冷卻時間縮短為 1 秒。如果這次攻擊未能造成擊殺，那麼飛斯的攻擊會造成額外 20/25/30/35/40 (+30% 魔法攻擊) 魔法傷害，持續 5 秒。",
+                    "markup": "<spellPassive>被動</spellPassive>：飛斯的攻擊會使他的敵人流血，在 <number of=\"BleedDuration\">3</number> 秒內持續造成共 <magicDamage><number of=\"DoTDamage\">30/45/60/75/90 (+25% 魔法攻擊)</number> 魔法傷害</magicDamage>。<br><br><spellActive>主動</spellActive>：飛斯的下次攻擊造成額外 <magicDamage><number of=\"ActiveDamage\">70/90/110/130/150 (+45% 魔法攻擊)</number> 魔法傷害</magicDamage>。如果這次攻擊將目標擊殺，那麼飛斯會返還 <scaleMana><number of=\"OnKillManaRefund\">30/40/50/60/70</number> 魔力</scaleMana>並使這個技能的冷卻時間縮短為 <number of=\"OnKillNewCooldown\">1</number> 秒。如果這次攻擊未能造成擊殺，那麼飛斯的攻擊會造成額外 <magicDamage><number of=\"OnHitBuffDamage\">20/25/30/35/40 (+30% 魔法攻擊)</number> 魔法傷害</magicDamage>，持續 <number of=\"OnHitBuffDuration\">5</number> 秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FizzE",
+            "name": "愛玩小飛 / 調皮小飛",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                75,
+                80,
+                85,
+                90,
+                95
+            ],
+            "costText": "75/80/85/90/95 魔力",
+            "range": [
+                400
+            ],
+            "summary": "飛斯跳到空中，利用他的三叉戟優雅的降落並變得無法被指定。飛斯處於這個姿態的時候，可以選擇直擊地面或是擊地前再次跳躍。",
+            "description": "飛斯跳上他的三叉戟，變為無法指定狀態 0.75 秒，之後對附近敵人造成 80/130/180/230/280 (+95% 魔法攻擊) 魔法傷害，並緩速他們 40/45/50/55/60%，持續 2 秒。\n飛斯可在無法指定期間重新施放此技能以再度衝刺，這會使該效果提早結束，在較小的區域內造成傷害，且不會緩速敵人。",
+            "markup": "飛斯跳上他的三叉戟，變為無法指定狀態 0.75 秒，之後對附近敵人造成 <magicDamage><number of=\"EDamage\">80/130/180/230/280 (+95% 魔法攻擊)</number> 魔法傷害</magicDamage>，並<status>緩速</status>他們 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number>，持續 <number of=\"SlowDuration\">2</number> 秒。<br><br>飛斯可在無法指定期間<recast>重新施放</recast>此技能以再度衝刺，這會使該效果提早結束，在較小的區域內造成傷害，且不會<status>緩速</status>敵人。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "75/80/85/90/95"
+                },
+                {
+                    "name": "傷害",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "緩速",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "80/130/180/230/280 (+95% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% 魔法攻擊",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "飛斯跳上他的三叉戟，變為無法指定狀態 0.75 秒，之後對附近敵人造成 80/130/180/230/280 (+95% 魔法攻擊) 魔法傷害，並緩速他們 50/55/60/65/70%，持續 2 秒。\n飛斯可在無法指定期間重新施放此技能以再度衝刺，這會使該效果提早結束，在較小的區域內造成傷害，且不會緩速敵人。",
+                    "markup": "飛斯跳上他的三叉戟，變為無法指定狀態 0.75 秒，之後對附近敵人造成 <magicDamage><number of=\"EDamage\">80/130/180/230/280 (+95% 魔法攻擊)</number> 魔法傷害</magicDamage>，並<status>緩速</status>他們 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number>，持續 <number of=\"SlowDuration\">2</number> 秒。<br><br>飛斯可在無法指定期間<recast>重新施放</recast>此技能以再度衝刺，這會使該效果提早結束，在較小的區域內造成傷害，且不會<status>緩速</status>敵人。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FizzR",
+            "name": "海之霸主",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1300
+            ],
+            "summary": "飛斯向前丟出一條魚，黏到任何接觸的敵方英雄上，並緩速目標。在短暫延遲之後，鯊魚從地面上衝出，擊飛目標並擊退周遭敵人。被擊中的敵人都會受到魔法傷害且被緩速。",
+            "description": "飛斯發射一條小魚，依附在第一個碰觸到的敵方英雄身上，附加真視視野和緩速，緩速幅度為 40% 到 80%，根據小魚在依附單位前移動的距離而定。\n在2 秒後，一頭巨鯊會從目標腳下出現，擊飛小魚依附的目標 1 秒，擊退其它單位，並根據小魚在依附單位前移動的距離造成 180/300/420 (+60% 魔法攻擊) 到 270/450/630 (+90% 魔法攻擊) 魔法傷害。",
+            "markup": "飛斯發射一條小魚，依附在第一個碰觸到的敵方英雄身上，附加<keywordStealth>真視</keywordStealth>視野和<status>緩速</status>，緩速幅度為 40% 到 80%，根據小魚在依附單位前移動的距離而定。<br><br>在<number of=\"DetonationTime\">2</number> 秒後，一頭巨鯊會從目標腳下出現，<status>擊飛</status>小魚依附的目標 1 秒，<status>擊退</status>其它單位，並根據小魚在依附單位前移動的距離造成 <magicDamage><number of=\"SmallSharkDamage\">180/300/420 (+60% 魔法攻擊)</number> 到 <number of=\"BigSharkDamage\">270/450/630 (+90% 魔法攻擊)</number> 魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "小型鯊魚傷害",
+                    "text": "180/300/420"
+                },
+                {
+                    "name": "中型鯊魚傷害",
+                    "text": "225/375/525"
+                },
+                {
+                    "name": "大型鯊魚傷害",
+                    "text": "270/450/630"
+                }
+            ],
+            "values": {
+                "BigFishSize": [
+                    450
+                ],
+                "DetonationTime": [
+                    2
+                ],
+                "LargeDamageMulti": [
+                    1.5
+                ],
+                "MaxDistance": [
+                    1300
+                ],
+                "MidDamageMulti": [
+                    1.25
+                ],
+                "MidFishSize": [
+                    325
+                ],
+                "MissileWidthTiers": [
+                    80,
+                    120,
+                    160
+                ],
+                "SlowAmount": [
+                    60
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAPRatio": [
+                    0.6
+                ],
+                "SmallDamage": [
+                    180,
+                    300,
+                    420
+                ],
+                "SmallFishSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "BigSharkDamage": {
+                    "text": "270/450/630 (+90% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                270,
+                                450,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔法攻擊",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "SmallSharkDamage": {
+                    "text": "180/300/420 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                300,
+                                420
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{262c3c02}": {
+                    "text": "225/375/525 (+75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔法攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "FizzRMissile",
+                    "speed": 1300,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "爆發",
+        "高機動性"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02374
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "FizzWBasicAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

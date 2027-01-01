@@ -1,0 +1,1187 @@
+{
+    "id": 17,
+    "alias": "Teemo",
+    "name": "티모",
+    "title": "날쌘 정찰병",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/17.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 615,
+        "healthPerLevel": 104,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 334,
+        "manaPerLevel": 25,
+        "manaRegen": 1.92,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TeemoPassive",
+            "name": "유격 전투",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemopassive.png",
+            "ranks": 1,
+            "summary": "티모가 아무 행동도 하지 않고 잠시 서 있으면 무기한 투명 상태가 됩니다. 수풀 속에서는 이동 중에도 투명 상태에 돌입해 유지할 수 있습니다. 투명 상태에서 벗어나면 기습공격 효과를 얻어 몇 초간 공격 속도가 증가합니다.",
+            "description": "티모가 1.5초 동안 피해를 입지 않고 가만히 있으면 다시 이동할 때까지 투명 상태가 됩니다. 수풀 속에서는 이동 중에도 투명 상태를 유지할 수 있습니다.\n투명 상태에서 벗어나면 5초 동안 티모의 공격 속도가 20/40/60/80% (레벨 1/5/10/15) 상승합니다.",
+            "details": "투명 상태의 유닛은 포탑이나 절대 시야로만 모습이 드러납니다.",
+            "markup": "티모가 <number of=\"StealthCooldownDuration\">1.5</number>초 동안 피해를 입지 않고 가만히 있으면 다시 이동할 때까지 <keywordStealth>투명</keywordStealth> 상태가 됩니다. 수풀 속에서는 이동 중에도 <keywordStealth>투명</keywordStealth> 상태를 유지할 수 있습니다.<br><br><keywordStealth>투명</keywordStealth> 상태에서 벗어나면 <number of=\"AttackSpeedDuration\">5</number>초 동안 티모의 <attackSpeed>공격 속도가 <number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">20/40/60/80% (레벨 1/5/10/15)</number></attackSpeed> 상승합니다.",
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "StealthCooldownDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "20/40/60/80% (레벨 1/5/10/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "TeemoQ",
+            "name": "실명 다트",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemoq.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 마나",
+            "range": [
+                680
+            ],
+            "summary": "강력한 독으로 적의 시야를 가리고 피해를 입힙니다. 지속시간 동안 대상을 실명시킵니다.",
+            "description": "티모가 다트를 날려 대상을 2/2.25/2.5/2.75/3초 동안 실명시키고 80/125/170/215/260 (+70% 주문력)의 마법 피해를 입힙니다.",
+            "details": "미니언과 정글 몬스터는 200% 더 오래 실명합니다.",
+            "markup": "티모가 다트를 날려 대상을 <number of=\"BlindDuration\">2/2.25/2.5/2.75/3</number>초 동안 <status>실명</status>시키고 <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "소모값 마나",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "지속시간",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "피해량",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "MinionMonsterDurationMod": [
+                    2
+                ],
+                "MissChance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{0f87e4ba}": {
+                    "text": "4/4.5/5/5.5/6",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                4.5,
+                                5,
+                                5.5,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BlindDuration": [
+                            1.5,
+                            1.75,
+                            2,
+                            2.25,
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "{0f87e4ba}": {
+                            "text": "3/3.5/4/4.5/5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        3.5,
+                                        4,
+                                        4.5,
+                                        5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "티모가 다트를 날려 대상을 1.5/1.75/2/2.25/2.5초 동안 실명시키고 80/125/170/215/260 (+70% 주문력)의 마법 피해를 입힙니다.",
+                    "markup": "티모가 다트를 날려 대상을 <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number>초 동안 <status>실명</status>시키고 <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TeemoW",
+            "name": "신속한 이동",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemow.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                20
+            ],
+            "summary": "티모의 이동 속도가 증가합니다. 포탑이나 적 챔피언에게 공격받으면 효과가 중단됩니다. 티모는 짧은 시간 공격당하지 않으면 다시 이동 속도 증가 효과를 얻을 수 있습니다.",
+            "description": "기본 지속 효과: 티모가 챔피언 또는 포탑에게 5초 동안 공격을 당하지 않았다면 이동 속도가 12/16/20/24/28% 증가합니다.\n사용 시: 티모가 전력으로 질주하여 3초 동안 이동 속도가 24/32/40/48/56% 증가합니다. 이 효과는 공격당해도 사라지지 않습니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 티모가 챔피언 또는 포탑에게 <number of=\"PassiveCooldownOnDamageTaken\">5</number>초 동안 공격을 당하지 않았다면 <speed>이동 속도가 <number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">12/16/20/24/28%</number></speed> 증가합니다.<br><br><spellActive>사용 시:</spellActive> 티모가 전력으로 질주하여 <number of=\"ActiveMoveSpeedBuffDuration\">3</number>초 동안 <speed>이동 속도가 <number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">24/32/40/48/56%</number></speed> 증가합니다. 이 효과는 공격당해도 사라지지 않습니다.",
+            "levelUp": [
+                {
+                    "name": "기본 지속 효과 이동 속도",
+                    "text": "12/16/20/24/28%"
+                },
+                {
+                    "name": "사용 시 이동 속도",
+                    "text": "24/32/40/48/56%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.24,
+                    0.32,
+                    0.4,
+                    0.48,
+                    0.56
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.12,
+                    0.16,
+                    0.2,
+                    0.24,
+                    0.28
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "TeemoE",
+            "name": "맹독 다트",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemoe.png",
+            "ranks": 5,
+            "costText": "기본 지속 효과",
+            "range": [
+                680
+            ],
+            "summary": "티모의 기본 공격 적중 시 적은 중독되어 4초 동안 매초 피해를 입습니다. 기본 공격을 맞힐 때마다 독 피해도 같이 들어갑니다.",
+            "description": "기본 지속 효과: 티모의 기본 공격 적중 시 중독 효과가 적용되어 추가로 9/23/37/51/65 (+30% 주문력) (+5% 추가 공격력)의 마법 피해를 입히고 4초에 걸쳐 24/48/72/96/120 (+40% 주문력) (+10% 추가 공격력)의 마법 피해를 입힙니다.",
+            "details": "이 독은 정글 몬스터에게 160%의 피해를 입힙니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 티모의 기본 공격  <OnHit>적중 시</OnHit> 중독 효과가 적용되어 추가로 <magicDamage><number of=\"ImpactCalculatedDamage\">9/23/37/51/65 (+30% 주문력) (+5% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"PoisonDuration\">4</number>초에 걸쳐 <magicDamage><number of=\"TotalDotDamage\">24/48/72/96/120 (+40% 주문력) (+10% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "명중 시 피해",
+                    "text": "9/23/37/51/65"
+                },
+                {
+                    "name": "초당 피해량",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    9,
+                    23,
+                    37,
+                    51,
+                    65
+                ],
+                "ImpactBonusADRatio": [
+                    0.05
+                ],
+                "MonsterMod": [
+                    1.6
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickBonusADRatio": [
+                    0.025
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "9/23/37/51/65 (+30% 주문력) (+5% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                9,
+                                23,
+                                37,
+                                51,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% 추가 공격력",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% 주문력) (+2.5% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% 추가 공격력",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% 주문력) (+10% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% 추가 공격력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{8b70cfd6}": {
+                    "text": "14.4/36.8/59.2/81.6/104 (+48% 주문력) (+8% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                14.4,
+                                36.8,
+                                59.2,
+                                81.6,
+                                104
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% 주문력",
+                            "values": [
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "8% 추가 공격력",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{938cba49}": {
+                    "text": "9.6/19.2/28.8/38.4/48 (+16% 주문력) (+4% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                9.6,
+                                19.2,
+                                28.8,
+                                38.4,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% 주문력",
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% 추가 공격력",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ImpactBonusADRatio": [
+                            0.1
+                        ],
+                        "TickBonusADRatio": [
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "ImpactCalculatedDamage": {
+                            "text": "9/23/37/51/65 (+30% 주문력) (+10% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9,
+                                        23,
+                                        37,
+                                        51,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 주문력",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% 추가 공격력",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TickCalculatedDamage": {
+                            "text": "6/12/18/24/30 (+10% 주문력) (+5% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        12,
+                                        18,
+                                        24,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% 주문력",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% 추가 공격력",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDotDamage": {
+                            "text": "24/48/72/96/120 (+40% 주문력) (+20% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% 추가 공격력",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{8b70cfd6}": {
+                            "text": "14.4/36.8/59.2/81.6/104 (+48% 주문력) (+16% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14.4,
+                                        36.8,
+                                        59.2,
+                                        81.6,
+                                        104
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "48% 주문력",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "16% 추가 공격력",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "{938cba49}": {
+                            "text": "9.6/19.2/28.8/38.4/48 (+16% 주문력) (+8% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9.6,
+                                        19.2,
+                                        28.8,
+                                        38.4,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "16% 주문력",
+                                    "values": [
+                                        0.16
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% 추가 공격력",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 티모의 기본 공격 적중 시 중독 효과가 적용되어 추가로 9/23/37/51/65 (+30% 주문력) (+10% 추가 공격력)의 마법 피해를 입히고 4초에 걸쳐 24/48/72/96/120 (+40% 주문력) (+20% 추가 공격력)의 마법 피해를 입힙니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 티모의 기본 공격  <OnHit>적중 시</OnHit> 중독 효과가 적용되어 추가로 <magicDamage><number of=\"ImpactCalculatedDamage\">9/23/37/51/65 (+30% 주문력) (+10% 추가 공격력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"PoisonDuration\">4</number>초에 걸쳐 <magicDamage><number of=\"TotalDotDamage\">24/48/72/96/120 (+40% 주문력) (+20% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다."
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "TeemoEAttack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "TeemoECrit",
+                    "speed": 1500,
+                    "castRange": [
+                        200
+                    ]
+                },
+                {
+                    "spell": "TeemoEDot",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TeemoR",
+            "name": "유독성 함정",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemor.png",
+            "ranks": 3,
+            "cooldown": [
+                0.25
+            ],
+            "cost": [
+                75,
+                55,
+                35
+            ],
+            "costText": "75/55/35 마나",
+            "charges": [
+                3,
+                4,
+                5
+            ],
+            "recharge": [
+                35,
+                30,
+                25
+            ],
+            "range": [
+                600,
+                750,
+                900
+            ],
+            "summary": "티모가 가방에 있던 버섯을 사용하여 폭발성 독 함정을 던집니다. 적이 함정을 밟으면 독 구름이 퍼져 나와 몇 초에 걸쳐 적의 이동 속도를 늦추고 피해를 입힙니다. 버섯 위에 새 버섯을 던져서 튕기면 더 멀리까지 함정을 설치할 수 있습니다.",
+            "description": "티모가 밟으면 폭발하는 버섯 함정을 던집니다. 함정은 4초 동안 30/40/50% 둔화시키고 200/325/450 (+50% 주문력)의 마법 피해를 입히며 적의 모습을 드러냅니다.\n함정은 5분 동안 은신 상태로 유지됩니다. 버섯 위에 또 버섯을 던지면 튕긴 후 자리에 떨어집니다. 이 스킬은 3/4/5회까지 충전됩니다. (35/30/25초마다 충전)",
+            "markup": "티모가 밟으면 폭발하는 버섯 함정을 던집니다. 함정은 <number of=\"DebuffDuration\">4</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> <status>둔화</status>시키고 <magicDamage><number of=\"TotalDamage\">200/325/450 (+50% 주문력)</number>의 마법 피해</magicDamage>를 입히며 적의 모습을 드러냅니다.<br><br>함정은 <number of=\"MushroomDuration\">5</number>분 동안 은신 상태로 유지됩니다. 버섯 위에 또 버섯을 던지면 튕긴 후 자리에 떨어집니다. 이 스킬은 3/4/5회까지 충전됩니다. (35/30/25초마다 충전)<br>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "둔화",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "던지기 사거리",
+                    "text": "600/750/900"
+                },
+                {
+                    "name": "최대 튕기는 거리",
+                    "text": "360/440/550"
+                },
+                {
+                    "name": "최대 덫 개수",
+                    "text": "3/4/5"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "75/55/35"
+                }
+            ],
+            "values": {
+                "APRatioPerTick": [
+                    0.5
+                ],
+                "ArmTime": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "ExplosionRadius": [
+                    450
+                ],
+                "MaxAmmo": [
+                    3,
+                    4,
+                    5
+                ],
+                "MaxBounceDistance": [
+                    360,
+                    440,
+                    550
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinTossDistanceBounceThreshold": [
+                    220,
+                    500,
+                    500
+                ],
+                "MushroomDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ],
+                "TriggerRadius": [
+                    160
+                ],
+                "VisionRadius": [
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            180,
+                            290,
+                            400
+                        ],
+                        "MushroomDuration": [
+                            3
+                        ],
+                        "SlowAmount": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "180/290/400 (+40% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        290,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "티모가 밟으면 폭발하는 버섯 함정을 던집니다. 함정은 4초 동안 20% 둔화시키고 180/290/400 (+40% 주문력)의 마법 피해를 입히며 적의 모습을 드러냅니다.\n함정은 3분 동안 은신 상태로 유지됩니다. 버섯 위에 또 버섯을 던지면 튕긴 후 자리에 떨어집니다. 이 스킬은 3/4/5회까지 충전됩니다. (35/30/25초마다 충전)",
+                    "markup": "티모가 밟으면 폭발하는 버섯 함정을 던집니다. 함정은 <number of=\"DebuffDuration\">4</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">20%</number> <status>둔화</status>시키고 <magicDamage><number of=\"TotalDamage\">180/290/400 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입히며 적의 모습을 드러냅니다.<br><br>함정은 <number of=\"MushroomDuration\">3</number>분 동안 은신 상태로 유지됩니다. 버섯 위에 또 버섯을 던지면 튕긴 후 자리에 떨어집니다. 이 스킬은 3/4/5회까지 충전됩니다. (35/30/25초마다 충전)<br>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.45
+                        ],
+                        "BaseDamage": [
+                            150,
+                            250,
+                            350
+                        ],
+                        "SlowAmount": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/250/350 (+45% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% 주문력",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "티모가 밟으면 폭발하는 버섯 함정을 던집니다. 함정은 4초 동안 20/30/40% 둔화시키고 150/250/350 (+45% 주문력)의 마법 피해를 입히며 적의 모습을 드러냅니다.\n함정은 5분 동안 은신 상태로 유지됩니다. 버섯 위에 또 버섯을 던지면 튕긴 후 자리에 떨어집니다. 이 스킬은 3/4/5회까지 충전됩니다. (35/30/25초마다 충전)",
+                    "markup": "티모가 밟으면 폭발하는 버섯 함정을 던집니다. 함정은 <number of=\"DebuffDuration\">4</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">20/30/40%</number> <status>둔화</status>시키고 <magicDamage><number of=\"TotalDamage\">150/250/350 (+45% 주문력)</number>의 마법 피해</magicDamage>를 입히며 적의 모습을 드러냅니다.<br><br>함정은 <number of=\"MushroomDuration\">5</number>분 동안 은신 상태로 유지됩니다. 버섯 위에 또 버섯을 던지면 튕긴 후 자리에 떨어집니다. 이 스킬은 3/4/5회까지 충전됩니다. (35/30/25초마다 충전)<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            180,
+                            290,
+                            400
+                        ],
+                        "MushroomDuration": [
+                            3
+                        ],
+                        "SlowAmount": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "180/290/400 (+40% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        290,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "티모가 밟으면 폭발하는 버섯 함정을 던집니다. 함정은 4초 동안 20% 둔화시키고 180/290/400 (+40% 주문력)의 마법 피해를 입히며 적의 모습을 드러냅니다.\n함정은 3분 동안 은신 상태로 유지됩니다. 버섯 위에 또 버섯을 던지면 튕긴 후 자리에 떨어집니다. 이 스킬은 3/4/5회까지 충전됩니다. (35/30/25초마다 충전)",
+                    "markup": "티모가 밟으면 폭발하는 버섯 함정을 던집니다. 함정은 <number of=\"DebuffDuration\">4</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">20%</number> <status>둔화</status>시키고 <magicDamage><number of=\"TotalDamage\">180/290/400 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입히며 적의 모습을 드러냅니다.<br><br>함정은 <number of=\"MushroomDuration\">3</number>분 동안 은신 상태로 유지됩니다. 버섯 위에 또 버섯을 던지면 튕긴 후 자리에 떨어집니다. 이 스킬은 3/4/5회까지 충전됩니다. (35/30/25초마다 충전)<br>"
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.45
+                        ],
+                        "BaseDamage": [
+                            200,
+                            300,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "200/300/400 (+45% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        300,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% 주문력",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "티모가 밟으면 폭발하는 버섯 함정을 던집니다. 함정은 4초 동안 30/40/50% 둔화시키고 200/300/400 (+45% 주문력)의 마법 피해를 입히며 적의 모습을 드러냅니다.\n함정은 5분 동안 은신 상태로 유지됩니다. 버섯 위에 또 버섯을 던지면 튕긴 후 자리에 떨어집니다. 이 스킬은 3/4/5회까지 충전됩니다. (35/30/25초마다 충전)",
+                    "markup": "티모가 밟으면 폭발하는 버섯 함정을 던집니다. 함정은 <number of=\"DebuffDuration\">4</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> <status>둔화</status>시키고 <magicDamage><number of=\"TotalDamage\">200/300/400 (+45% 주문력)</number>의 마법 피해</magicDamage>를 입히며 적의 모습을 드러냅니다.<br><br>함정은 <number of=\"MushroomDuration\">5</number>분 동안 은신 상태로 유지됩니다. 버섯 위에 또 버섯을 던지면 튕긴 후 자리에 떨어집니다. 이 스킬은 3/4/5회까지 충전됩니다. (35/30/25초마다 충전)<br>"
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            12
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TeemoRTrap",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                600,
+                750,
+                900
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "지속 피해",
+        "은신"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02106
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

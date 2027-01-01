@@ -1,0 +1,788 @@
+{
+    "id": 103,
+    "alias": "Ahri",
+    "name": "Ари",
+    "title": "Девятихвостая лиса",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 21,
+        "armorPerLevel": 4.2,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AhriPassive",
+            "name": "Похищение сущности",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_passive.png",
+            "ranks": 1,
+            "summary": "Ари лечится, когда убивает 9 миньонов или монстров.\nПоучаствовав в убийстве чемпиона, она восстанавливает себе еще больше здоровья.",
+            "description": "Убивая миньонов и монстров, Ари получает фрагменты сущности. Накопив 9 фрагментов, она поглощает их и восстанавливает себе 35–95 (Уровень 1–18) (+20% силы умений) здоровья.\nЕсли вражеский чемпион погибает в течение 3 сек. после того, как Ари нанесла ему урон, она поглощает его сущность и восстанавливает себе 75–165 (Уровень 1–18) (+30% силы умений) здоровья.",
+            "markup": "Убивая миньонов и монстров, Ари получает фрагменты сущности. Накопив <number of=\"MaxStacks\">9</number> фрагментов, она поглощает их и <healing>восстанавливает себе <number of=\"MinionHeal\">35–95 (Уровень 1–18) (+20% силы умений)</number> здоровья</healing>.<br><br>Если вражеский чемпион погибает в течение <number of=\"TakedownWindow\">3</number> сек. после того, как Ари нанесла ему урон, она поглощает его сущность и <healing>восстанавливает себе <number of=\"ChampionHeal\">75–165 (Уровень 1–18) (+30% силы умений)</number> здоровья</healing>.",
+            "values": {
+                "MaxStacks": [
+                    9
+                ],
+                "TakedownWindow": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "75–165 (Уровень 1–18) (+30% силы умений)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80.2941,
+                                85.5882,
+                                90.8824,
+                                96.1765,
+                                101.471,
+                                106.765,
+                                112.059,
+                                117.353,
+                                122.647,
+                                127.941,
+                                133.235,
+                                138.529,
+                                143.824,
+                                149.118,
+                                154.412,
+                                159.706,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionHeal": {
+                    "text": "35–95 (Уровень 1–18) (+20% силы умений)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.5294,
+                                42.0588,
+                                45.5882,
+                                49.1176,
+                                52.6471,
+                                56.1765,
+                                59.7059,
+                                63.2353,
+                                66.7647,
+                                70.2941,
+                                73.8235,
+                                77.3529,
+                                80.8824,
+                                84.4118,
+                                87.9412,
+                                91.4706,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% силы умений",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AhriPassiveMissile",
+                    "movement": "accelerating",
+                    "speed": 1800,
+                    "minSpeed": 1200,
+                    "maxSpeed": 8000,
+                    "acceleration": 800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AhriQ",
+            "name": "Сфера обмана",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                55,
+                65,
+                75,
+                85,
+                95
+            ],
+            "costText": "55/65/75/85/95 Мана",
+            "range": [
+                970
+            ],
+            "summary": "Ари запускает сферу, которая наносит магический урон всем врагам на своем пути, пока летит от Ари, и чистый урон по пути назад.",
+            "description": "Ари выпускает сферу, которая наносит 35/60/85/110/135 (+50% силы умений) магического урона всем врагам на своем пути, пока летит от Ари, и 35/60/85/110/135 (+50% силы умений) чистого урона по пути назад.",
+            "markup": "Ари выпускает сферу, которая наносит <magicDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% силы умений)</number> магического урона</magicDamage> всем врагам на своем пути, пока летит от Ари, и <trueDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% силы умений)</number> чистого урона</trueDamage> по пути назад.",
+            "levelUp": [
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "55/65/75/85/95"
+                },
+                {
+                    "name": "Урон",
+                    "text": "35/60/85/110/135"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+50% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriQMissile",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 100,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "AhriQReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 60,
+                    "width": 100,
+                    "minSpeed": 60,
+                    "maxSpeed": 2600,
+                    "acceleration": 1900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AhriW",
+            "name": "Лисий огонь",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Мана",
+            "range": [
+                700
+            ],
+            "summary": "Ари ненадолго ускоряется и выпускает три огонька, которые нацеливаются на ближайших врагов и атакуют их.",
+            "description": "Ари выпускает 3 огонька, которые стремятся к ближайшим врагам и наносят им 40/60/80/100/120 (+40% силы умений) магического урона (все огоньки после первого наносят 16/24/32/40/48 (+16% силы умений) урона). Также она получает 40% скорости передвижения (эффект пропадает в течение 2 сек.).",
+            "details": "Приоритеты в выборе целей для огоньков: сначала чемпионы, пораженные умением Очарование, потом враги, которых атаковала Ари, а затем другие чемпионы. Миньоны, у которых осталось менее 20% здоровья, получают 200% урона.",
+            "markup": "Ари выпускает 3 огонька, которые стремятся к ближайшим врагам и наносят им <magicDamage><number of=\"SingleFireDamage\">40/60/80/100/120 (+40% силы умений)</number> магического урона</magicDamage> (все огоньки после первого наносят <magicDamage><number of=\"MultiFireDamage\">16/24/32/40/48 (+16% силы умений)</number> урона</magicDamage>). Также она получает <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">40%</number> скорости передвижения</speed> (эффект пропадает в течение <number of=\"MovementSpeedDuration\">2</number> сек.).",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AcquisitionRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusAcquisitionRange": [
+                    725
+                ],
+                "FlameDuration": [
+                    2.5
+                ],
+                "InitialDelay": [
+                    0.25
+                ],
+                "MinionBonusDamageMultiplier": [
+                    2
+                ],
+                "MinionBonusDamageThreshold": [
+                    0.2
+                ],
+                "MovementSpeed": [
+                    0.4
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "OrbitRadius": [
+                    150
+                ],
+                "RepeatDamageMod": [
+                    0.4
+                ],
+                "SecondaryDelay": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "MultiFireDamage": {
+                    "text": "16/24/32/40/48 (+16% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                24,
+                                32,
+                                40,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% силы умений",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "SingleFireDamage": {
+                    "text": "40/60/80/100/120 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriWDamageMissile",
+                    "movement": "variable",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AhriWMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AhriE",
+            "name": "Очарование",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Мана",
+            "range": [
+                975
+            ],
+            "summary": "Ари посылает воздушный поцелуй, который наносит магический урон и очаровывает врага, мгновенно останавливая умения перемещения и заставляя его завороженно идти по направлению к ней.",
+            "description": "Ари посылает воздушный поцелуй, который очаровывает первого пораженного врага на 1.2/1.35/1.5/1.65/1.8 сек. и наносит ему 80/120/160/200/240 (+85% силы умений) магического урона.",
+            "details": "Это умение сбивает с ног врагов.",
+            "markup": "Ари посылает воздушный поцелуй, который <status>очаровывает</status> первого пораженного врага на <number of=\"CharmDuration\">1.2/1.35/1.5/1.65/1.8</number> сек. и наносит ему <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+85% силы умений)</number> магического урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Продолжительность",
+                    "text": "1.2/1.35/1.5/1.65/1.8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CharmDuration": [
+                    1.2,
+                    1.35,
+                    1.5,
+                    1.65,
+                    1.8
+                ],
+                "SlowPercent": [
+                    -0.65
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+85% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% силы умений",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriEMissile",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AhriR",
+            "name": "Призрачный рывок",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                450
+            ],
+            "summary": "Ари совершает рывок вперед и стреляет молниями душ, нанося урон врагам поблизости. Призрачный рывок можно использовать до 3 раз до перезарядки умения. Количество применений увеличивается, когда Ари участвует в убийстве вражеских чемпионов.",
+            "description": "Ари совершает рывок, выпуская 3 молнии душ в ближайших врагов (приоритет отдается чемпионам). Каждая молния наносит 75/125/175 (+35% силы умений) магического урона. Призрачный рывок можно повторно применить до 2 раз в течение 15 сек.\nЕсли во время действия эффекта Ари поглощает сущность чемпиона при помощи Похищения сущности, она получает возможность еще раз применить Призрачный рывок (максимум доступных применений – 3), а период повторной активации продлевается на величину вплоть до 10 сек.",
+            "markup": "Ари совершает рывок, выпуская <number of=\"RMaxTargetsPerCast\">3</number> молнии душ в ближайших врагов (приоритет отдается чемпионам). Каждая молния наносит <magicDamage><number of=\"RCalculatedDamage\">75/125/175 (+35% силы умений)</number> магического урона</magicDamage>. <spellName>Призрачный рывок</spellName> можно <recast>повторно применить</recast> до 2 раз в течение <number of=\"RRecastWindow\">15</number> сек.<br><br>Если во время действия эффекта Ари поглощает сущность чемпиона при помощи <spellName>Похищения сущности</spellName>, она получает возможность еще раз применить <spellName>Призрачный рывок</spellName> (максимум доступных применений – <number of=\"RMaxCasts\">3</number>), а период повторной активации продлевается на величину вплоть до <number of=\"PDurationExtension\">10</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "PDurationExtension": [
+                    10
+                ],
+                "RAPCoefficient": [
+                    0.35
+                ],
+                "RAcquisitionRange": [
+                    600
+                ],
+                "RBaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "RBaseDashSpeed": [
+                    1200
+                ],
+                "RDashCooldown": [
+                    1
+                ],
+                "RDashDistance": [
+                    500
+                ],
+                "RMaxCasts": [
+                    3
+                ],
+                "RMaxTargetsPerCast": [
+                    3
+                ],
+                "RRecastWindow": [
+                    15
+                ],
+                "RResetCasts": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "75/125/175 (+35% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% силы умений",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RResetCasts": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriRMissile",
+                    "speed": 1400,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Подвижность",
+        "Взрывной"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.05168
+        }
+    ],
+    "attack": {
+        "castTime": 0.2994012,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AhriBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AhriCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AhriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

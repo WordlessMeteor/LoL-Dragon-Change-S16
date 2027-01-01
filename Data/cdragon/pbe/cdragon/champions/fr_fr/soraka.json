@@ -1,0 +1,843 @@
+{
+    "id": 16,
+    "alias": "Soraka",
+    "name": "Soraka",
+    "title": "Enfant des étoiles",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/16.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 5,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.14,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 44.2,
+        "critDamage": 2,
+        "health": 605,
+        "healthPerLevel": 88,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 425,
+        "manaPerLevel": 40,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Consecration_Self",
+            "name": "Salut",
+            "icon": "game/assets/characters/soraka/hud/icons2d/soraka_passive.png",
+            "ranks": 1,
+            "range": [
+                2500
+            ],
+            "summary": "Soraka court plus vite en direction des alliés affaiblis à proximité.",
+            "description": "Soraka gagne +90% de vitesse de déplacement en direction des champions alliés qui ont moins de 40% de leurs PV.",
+            "details": "Les alliés doivent être à moins de 2500 unités de distance de Soraka.",
+            "markup": "Soraka gagne <speed>+<number of=\"MovementSpeed\" times=\"100\" unit=\"%\">90%</number> de vitesse de déplacement</speed> en direction des champions alliés qui ont moins de <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">40%</number> de leurs PV.",
+            "values": {
+                "HealthThreshold": [
+                    0.4
+                ],
+                "MovementSpeed": [
+                    0.9
+                ]
+            },
+            "castRange": [
+                2500
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SorakaQ",
+            "name": "Appel de l'étoile",
+            "icon": "game/assets/characters/soraka/hud/icons2d/soraka_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                810
+            ],
+            "summary": "Une étoile s'abat à l'endroit ciblé, infligeant des dégâts magiques et ralentissant les ennemis. Si un champion ennemi est touché par Appel de l'étoile, Soraka récupère des PV.",
+            "description": "Soraka fait tomber une étoile, infligeant 85/120/155/190/225 (+35% AP) pts de dégâts magiques et ralentissant de 30% pendant 1.5 sec.\nToucher un champion octroie Rajeunissement à Soraka, ce qui lui rend 60/75/90/105/120 (+30% AP) PV en 2.5 sec et lui octroie +20/22.5/25/27.5/30% de vitesse de déplacement (ce bonus diminue sur la même durée).",
+            "markup": "Soraka fait tomber une étoile, infligeant <magicDamage><number of=\"TotalDamage\">85/120/155/190/225 (+35% AP)</number> pts de dégâts magiques</magicDamage> et <status>ralentissant</status> de <number of=\"MoveSpeedSlow\" times=\"100\" unit=\"%\">30%</number> pendant <number of=\"SlowDuration\">1.5</number> sec. <br><br>Toucher un champion octroie <keywordMajor>Rajeunissement</keywordMajor> à Soraka, ce qui lui rend <healing><number of=\"TotalHot\">60/75/90/105/120 (+30% AP)</number> PV</healing> en <number of=\"HotDuration\">2.5</number> sec et lui octroie <speed>+<number of=\"MoveSpeedHaste\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> de vitesse de déplacement</speed> (ce bonus diminue sur la même durée).",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "85/120/155/190/225"
+                },
+                {
+                    "name": "PV rendus (Rajeunissement)",
+                    "text": "60/75/90/105/120"
+                },
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    120,
+                    155,
+                    190,
+                    225
+                ],
+                "BaseHoT": [
+                    60,
+                    75,
+                    90,
+                    105,
+                    120
+                ],
+                "HealAPRatio": [
+                    0.3
+                ],
+                "HotDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2.5
+                ],
+                "MoveSpeedHaste": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "MoveSpeedSlow": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/120/155/190/225 (+35% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                120,
+                                155,
+                                190,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "TotalHot": {
+                    "text": "60/75/90/105/120 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseHoT": [
+                            75,
+                            90,
+                            105,
+                            120,
+                            135
+                        ],
+                        "HealAPRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHot": {
+                            "text": "75/90/105/120/135 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        90,
+                                        105,
+                                        120,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Soraka fait tomber une étoile, infligeant 85/120/155/190/225 (+35% AP) pts de dégâts magiques et ralentissant de 30% pendant 1.5 sec.\nToucher un champion octroie Rajeunissement à Soraka, ce qui lui rend 75/90/105/120/135 (+40% AP) PV en 2.5 sec et lui octroie +20/22.5/25/27.5/30% de vitesse de déplacement (ce bonus diminue sur la même durée).",
+                    "markup": "Soraka fait tomber une étoile, infligeant <magicDamage><number of=\"TotalDamage\">85/120/155/190/225 (+35% AP)</number> pts de dégâts magiques</magicDamage> et <status>ralentissant</status> de <number of=\"MoveSpeedSlow\" times=\"100\" unit=\"%\">30%</number> pendant <number of=\"SlowDuration\">1.5</number> sec. <br><br>Toucher un champion octroie <keywordMajor>Rajeunissement</keywordMajor> à Soraka, ce qui lui rend <healing><number of=\"TotalHot\">75/90/105/120/135 (+40% AP)</number> PV</healing> en <number of=\"HotDuration\">2.5</number> sec et lui octroie <speed>+<number of=\"MoveSpeedHaste\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> de vitesse de déplacement</speed> (ce bonus diminue sur la même durée)."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseHoT": [
+                            80,
+                            110,
+                            140,
+                            170,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHot": {
+                            "text": "80/110/140/170/200 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        110,
+                                        140,
+                                        170,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Soraka fait tomber une étoile, infligeant 85/120/155/190/225 (+35% AP) pts de dégâts magiques et ralentissant de 30% pendant 1.5 sec.\nToucher un champion octroie Rajeunissement à Soraka, ce qui lui rend 80/110/140/170/200 (+30% AP) PV en 2.5 sec et lui octroie +20/22.5/25/27.5/30% de vitesse de déplacement (ce bonus diminue sur la même durée).",
+                    "markup": "Soraka fait tomber une étoile, infligeant <magicDamage><number of=\"TotalDamage\">85/120/155/190/225 (+35% AP)</number> pts de dégâts magiques</magicDamage> et <status>ralentissant</status> de <number of=\"MoveSpeedSlow\" times=\"100\" unit=\"%\">30%</number> pendant <number of=\"SlowDuration\">1.5</number> sec. <br><br>Toucher un champion octroie <keywordMajor>Rajeunissement</keywordMajor> à Soraka, ce qui lui rend <healing><number of=\"TotalHot\">80/110/140/170/200 (+30% AP)</number> PV</healing> en <number of=\"HotDuration\">2.5</number> sec et lui octroie <speed>+<number of=\"MoveSpeedHaste\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> de vitesse de déplacement</speed> (ce bonus diminue sur la même durée)."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseHoT": [
+                            75,
+                            90,
+                            105,
+                            120,
+                            135
+                        ],
+                        "HealAPRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHot": {
+                            "text": "75/90/105/120/135 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        90,
+                                        105,
+                                        120,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Soraka fait tomber une étoile, infligeant 85/120/155/190/225 (+35% AP) pts de dégâts magiques et ralentissant de 30% pendant 1.5 sec.\nToucher un champion octroie Rajeunissement à Soraka, ce qui lui rend 75/90/105/120/135 (+40% AP) PV en 2.5 sec et lui octroie +20/22.5/25/27.5/30% de vitesse de déplacement (ce bonus diminue sur la même durée).",
+                    "markup": "Soraka fait tomber une étoile, infligeant <magicDamage><number of=\"TotalDamage\">85/120/155/190/225 (+35% AP)</number> pts de dégâts magiques</magicDamage> et <status>ralentissant</status> de <number of=\"MoveSpeedSlow\" times=\"100\" unit=\"%\">30%</number> pendant <number of=\"SlowDuration\">1.5</number> sec. <br><br>Toucher un champion octroie <keywordMajor>Rajeunissement</keywordMajor> à Soraka, ce qui lui rend <healing><number of=\"TotalHot\">75/90/105/120/135 (+40% AP)</number> PV</healing> en <number of=\"HotDuration\">2.5</number> sec et lui octroie <speed>+<number of=\"MoveSpeedHaste\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> de vitesse de déplacement</speed> (ce bonus diminue sur la même durée)."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SorakaQMissile",
+                    "speed": 1100,
+                    "width": 1,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "SorakaQReturnMissile",
+                    "speed": 1400,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                810
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SorakaW",
+            "name": "Infusion astrale",
+            "icon": "game/assets/characters/soraka/hud/icons2d/soraka_w.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "10% des PV max, 40/45/50/55/60 pts de mana",
+            "range": [
+                550
+            ],
+            "summary": "Soraka sacrifie une partie de ses PV pour soigner un autre champion allié.",
+            "description": "Soraka rend 90/110/130/150/170 (+50% AP) PV à un autre champion allié.\nSi Soraka est affectée par Rajeunissement, le coût en PV est réduit de 80/85/90/95/100% et la cible gagne Rajeunissement pendant 2.5 sec.",
+            "details": "Cette compétence ne peut pas être utilisée si Soraka a moins de 5% PV max PV.",
+            "markup": "Soraka rend <healing><number of=\"TotalHeal\">90/110/130/150/170 (+50% AP)</number> PV</healing> à un autre champion allié.<br><br>Si Soraka est affectée par <keywordMajor>Rajeunissement</keywordMajor>, le coût en PV est réduit de <number of=\"PercentHealthCostRefund\" times=\"100\" unit=\"%\">80/85/90/95/100%</number> et la cible gagne <keywordMajor>Rajeunissement</keywordMajor> pendant <number of=\"SorakaQ:HotDuration\">2.5</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Soins",
+                    "text": "90/110/130/150/170"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Réduction du coût en PV",
+                    "text": "80/85/90/95/100%"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    90,
+                    110,
+                    130,
+                    150,
+                    170
+                ],
+                "MinimumPercentHealth": [
+                    0.05
+                ],
+                "PercentHealthCost": [
+                    0.1
+                ],
+                "PercentHealthCostRefund": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ]
+            },
+            "formulas": {
+                "MinimumHealth": {
+                    "text": "5% PV max",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% PV max",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "SorakaQ:HotDuration": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "90/110/130/150/170 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                110,
+                                130,
+                                150,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PercentHealthCost": [
+                            0.05
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "PercentHealthCost": [
+                            0.05
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SorakaE",
+            "name": "Équinoxe",
+            "icon": "game/assets/characters/soraka/hud/icons2d/soraka_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Crée une zone qui réduit au silence tous les ennemis s'y trouvant. Quand la zone disparaît, tous les ennemis qui s'y trouvent encore sont immobilisés.",
+            "description": "Soraka crée un champ d'étoiles qui inflige 70/95/120/145/170 (+40% AP) pts de dégâts magiques aux champions. Le champ persiste pendant 1.5 sec, réduisant au silence les ennemis qui s'y trouvent. Quand la zone disparaît, les champions qui s'y trouvaient sont immobilisés pendant 1/1.25/1.5/1.75/2 sec et subissent 70/95/120/145/170 (+40% AP) pts de dégâts magiques.",
+            "markup": "Soraka crée un champ d'étoiles qui inflige <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+40% AP)</number> pts de dégâts magiques</magicDamage> aux champions. Le champ persiste pendant <number of=\"RootDelay\">1.5</number> sec, <status>réduisant au silence</status> les ennemis qui s'y trouvent. Quand la zone disparaît, les champions qui s'y trouvaient sont <status>immobilisés</status> pendant <number of=\"RootDuration\">1/1.25/1.5/1.75/2</number> sec et subissent <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+40% AP)</number> pts de dégâts magiques</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Durée de l'immobilisation",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "RootDelay": [
+                    1.5
+                ],
+                "RootDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                875
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SorakaR",
+            "name": "Souhait",
+            "icon": "game/assets/characters/soraka/hud/icons2d/soraka_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Soraka remplit ses alliés d'espoir, ce qui rend immédiatement des PV à tous les champions alliés et à elle-même.",
+            "description": "Soraka fait appel à des pouvoirs divins pour rendre 150/250/350 (+50% AP) PV à tous les champions alliés, où qu'ils soient. Les soins sont augmentés à 225/375/525 (+75% AP) sur les cibles qui ont moins de 40% de leurs PV.",
+            "markup": "Soraka fait appel à des pouvoirs divins pour rendre <healing><number of=\"HealingCalc\">150/250/350 (+50% AP)</number> PV</healing> à tous les champions alliés, où qu'ils soient. Les soins sont augmentés à <healing><number of=\"AmpedHealing\">225/375/525 (+75% AP)</number></healing> sur les cibles qui ont moins de 40% de leurs PV.",
+            "levelUp": [
+                {
+                    "name": "Soins",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    150,
+                    250,
+                    350
+                ],
+                "HealingAmpForLowHealthAllies": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AmpedHealing": {
+                    "text": "225/375/525 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "HealingCalc": {
+                    "text": "150/250/350 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Protection d'allié",
+        "Contrôle de foule"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0223
+        }
+    ],
+    "attack": {
+        "castTime": 0.2992,
+        "missileSpeed": 1000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SorakaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "SorakaCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "SorakaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

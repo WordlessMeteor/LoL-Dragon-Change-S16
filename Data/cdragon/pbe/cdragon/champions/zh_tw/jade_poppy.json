@@ -1,0 +1,658 @@
+{
+    "id": 60078,
+    "alias": "Jade_Poppy",
+    "name": "波比",
+    "title": "鋼鐵使者",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60078.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 26,
+        "armorPerLevel": 4,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.35,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 504,
+        "healthPerLevel": 81,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 215,
+        "manaPerLevel": 30,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PoppyPassive",
+            "name": "勇者無畏",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_valiantfighter.png",
+            "ranks": 1,
+            "summary": "波比受到傷害時，超過她當前生命一定比例的部分會減少。",
+            "description": "波比絕對會奮戰到底。所有對她造成的傷害，只要超過她當前生命10%，其傷害便減少50%。來自防禦塔的傷害不受影響。",
+            "markup": "波比絕對會奮戰到底。所有對她造成的傷害，只要超過她當前生命<number of=\"HealthThreshold\" times=\"100\" unit=\"%\">10%</number>，其傷害便減少<number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number>。來自防禦塔的傷害不受影響。",
+            "values": {
+                "DamageReduction": [
+                    0.5
+                ],
+                "HealthThreshold": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PoppyQ",
+            "name": "毀滅重擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydevastatingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 魔力",
+            "range": [
+                430
+            ],
+            "summary": "波比的下一次普攻會重擊對手，根據目標最大生命造成額外傷害。",
+            "description": "波比的下一次普攻會造成20/40/60/80/100 (+100% 物理攻擊) (+60% 魔法攻擊) + 8%最大生命的魔法傷害。",
+            "details": "「毀滅重擊」的傷害上限為75/150/225/300/375 (+100% 物理攻擊) (+60% 魔法攻擊)。\n來自魔法彎刀的傷害會轉化為魔法傷害。\n可以造成20/40/60/80/100 (+200% 物理攻擊) (+60% 魔法攻擊)暴擊傷害(上限為75/150/225/300/375 (+200% 物理攻擊) (+60% 魔法攻擊))。",
+            "markup": "波比的下一次普攻會造成<magicDamage><number of=\"FlatDamageCalc\">20/40/60/80/100 (+100% 物理攻擊) (+60% 魔法攻擊)</number> + <number of=\"HealthRatio\" times=\"100\" unit=\"%\">8%</number>最大生命的魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "額外傷害",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "最大傷害",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "HealthDamageCap": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "HealthRatio": [
+                    0.08
+                ],
+                "TotalADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "20/40/60/80/100 (+100% 物理攻擊) (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "8% 目標最大生命",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "8% 目標最大生命",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{4703f6f4}": {
+                    "text": "75/150/225/300/375 (+200% 物理攻擊) (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{c8693ea4}": {
+                    "text": "75/150/225/300/375 (+100% 物理攻擊) (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{dfd66c3f}": {
+                    "text": "20/40/60/80/100 (+200% 物理攻擊) (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PoppyW",
+            "name": "蒂瑪西亞楷模",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydefenseofdemacia.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "summary": "被動：波比受到或造成普攻傷害時，她的物防和物攻會提升，效果可累加。主動：波比獲得蒂瑪西亞光輝的最大層數並提升跑速。",
+            "description": "被動：波比造成或受到物理傷害時，獲得1.5/2/2.5/3/3.5物防和物攻，持續5秒。此效果可累加10層。\n主動：波比獲得蒂瑪西亞楷模的最大層數，且跑速提升17/19/21/23/25%，持續5秒。",
+            "markup": "<spellPassive>被動：</spellPassive>波比造成或受到物理傷害時，獲得<number of=\"BonusStats\">1.5/2/2.5/3/3.5</number><scaleArmor>物防</scaleArmor>和<scaleAD>物攻</scaleAD>，持續<number of=\"PassiveDuration\">5</number>秒。此效果可累加<number of=\"MaxStacks\">10</number>層。<br><br><spellActive>主動：</spellActive>波比獲得蒂瑪西亞楷模的最大層數，且跑速提升<number of=\"Speed\" times=\"100\" unit=\"%\">17/19/21/23/25%</number>，持續<number of=\"ActiveDuration\">5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "物防和物攻",
+                    "text": "1.5/2/2.5/3/3.5"
+                },
+                {
+                    "name": "最高跑速",
+                    "text": "17/19/21/23/25%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    5
+                ],
+                "BonusStats": [
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveDuration": [
+                    5
+                ],
+                "Speed": [
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PoppyE",
+            "name": "英勇衝鋒",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_heroiccharge.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                525
+            ],
+            "summary": "波比衝向敵軍並將其推向遠方。初次衝擊會造成少量傷害，如果該目標撞到地形，將會受到大量傷害並被暈眩。",
+            "description": "波比衝向敵軍，造成50/75/100/125/150 (+40% 魔法攻擊)魔法傷害並將其推行一小段距離。如果撞上地形，她的目標會受到額外75/125/175/225/275 (+40% 魔法攻擊)魔法傷害，並暈眩1.5秒。",
+            "markup": "波比衝向敵軍，造成<magicDamage><number of=\"InitialDamageCalc\">50/75/100/125/150 (+40% 魔法攻擊)</number>魔法傷害</magicDamage>並將其推行一小段距離。如果撞上地形，她的目標會受到額外<magicDamage><number of=\"{f846fa4d}\">75/125/175/225/275 (+40% 魔法攻擊)</number>魔法傷害</magicDamage>，並<status>暈眩</status><number of=\"StunDuration\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "起始傷害",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "擊牆傷害",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    1600
+                ],
+                "EnemyPushSpeed": [
+                    1400
+                ],
+                "InitialDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "WallDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "50/75/100/125/150 (+40% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{f846fa4d}": {
+                    "text": "75/125/175/225/275 (+40% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PoppyR",
+            "name": "外交豁免",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_diplomaticimmunity.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                900
+            ],
+            "summary": "波比專注鎖定一名敵方英雄，對其造成更高的傷害。波比不會受到目標以外敵軍的任何傷害和技能影響。",
+            "description": "波比鎖定她最重要的敵人。在6/7/8秒內，波比對其造成20/30/40%額外傷害，且免疫所有其他敵軍的傷害。",
+            "markup": "波比鎖定她最重要的敵人。在<number of=\"Duration\">6/7/8</number>秒內，波比對其造成<number of=\"DamageMulti\" unit=\"%\">20/30/40%</number>額外傷害，且<status>免疫</status>所有其他敵軍的傷害。",
+            "levelUp": [
+                {
+                    "name": "持續時間",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "額外傷害",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "DamageMulti": [
+                    20,
+                    30,
+                    40
+                ],
+                "Duration": [
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ]
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "耐戰型",
+        "後排切入"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

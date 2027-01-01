@@ -1,0 +1,829 @@
+{
+    "id": 164,
+    "alias": "Camille",
+    "name": "Camille",
+    "title": "Bóng Thép",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/164.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 375,
+        "manaPerLevel": 52,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 280,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CamillePassive",
+            "name": "Thích Ứng Phòng Ngự",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_passive.png",
+            "ranks": 1,
+            "summary": "Đòn đánh lên tướng giúp tạo lá chắn tỉ lệ theo máu tối đa của Camille dựa trên loại sát thương của mục tiêu (Vật lý hoặc Phép) trong một khoảng thời gian ngắn.",
+            "description": "Đòn đánh của Camille lên tướng giúp tạo 10/15/20% (Cấp độ 1/7/13) Máu tối đa Lá Chắn dựa trên loại sát thương của mục tiêu (Vật lý hoặc Phép thuật) trong 2 giây. Hiệu ứng này có Hồi chiêu là 14/11/8 (Cấp độ 1/7/13) giây.",
+            "markup": "Đòn đánh của Camille lên tướng giúp tạo <shield><number of=\"ShieldAmount\">10/15/20% (Cấp độ 1/7/13) Máu tối đa</number> Lá Chắn</shield> dựa trên loại sát thương của mục tiêu (<physicalDamage>Vật lý</physicalDamage> hoặc <magicDamage>Phép thuật</magicDamage>) trong <number of=\"ShieldDuration\">2</number> giây. Hiệu ứng này có Hồi chiêu là <number of=\"PassiveCooldown\">14/11/8 (Cấp độ 1/7/13)</number> giây.",
+            "values": {
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "14/11/8 (Cấp độ 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAmount": {
+                    "text": "10/15/20% (Cấp độ 1/7/13) Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/15/20% (Cấp độ 1/7/13) Máu tối đa",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "CamilleQ",
+            "name": "Giao Thức Chuẩn Xác",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Năng Lượng",
+            "range": [
+                325
+            ],
+            "summary": "Đòn đánh kế của Camille gây thêm sát thương và tăng Tốc độ Di chuyển. Kỹ năng này có thể tái sử dụng sau chốc lát, gây thêm nhiều sát thương nếu Camille ngừng lại một chút giữa hai đòn tấn công.",
+            "description": "Đòn đánh kế của Camille gây thêm 20/25/30/35/40% SMCK sát thương vật lý và cho cô 25/30/35/40/45% Tốc độ Di chuyển trong 1 giây. Kỹ năng này có thể Tái kích hoạt trong vòng 3.5 giây tới.\nNếu Đòn Tái kích hoạt được tung ra sau ít nhất 1.5 giây tính từ đòn đánh thứ nhất, sát thương cộng thêm sẽ tăng lên 40/50/60/70/80% SMCK và 40–108% (Cấp độ 1–18) sát thương Đòn đánh sẽ được chuyển hóa thành sát thương chuẩn.\nKỹ năng này kích hoạt hiệu ứng kỹ năng khi gây sát thương",
+            "markup": "Đòn đánh kế của Camille gây thêm <physicalDamage><number of=\"BonusDamage\">20/25/30/35/40% SMCK</number> sát thương vật lý</physicalDamage> và cho cô <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">25/30/35/40/45%</number> Tốc độ Di chuyển</speed> trong <number of=\"MSDuration\">1</number> giây. Kỹ năng này có thể <recast>Tái kích hoạt</recast> trong vòng <number of=\"QTotalRecastTime\">3.5</number> giây tới.<br><br>Nếu Đòn <recast>Tái kích hoạt</recast> được tung ra sau ít nhất <number of=\"QRampUpTime\">1.5</number> giây tính từ đòn đánh thứ nhất, sát thương cộng thêm sẽ tăng lên <physicalDamage><number of=\"EmpoweredBonusDamage\">40/50/60/70/80% SMCK</number></physicalDamage> và <number of=\"DamageConversionPercentage\" times=\"100\" unit=\"%\">40–108% (Cấp độ 1–18)</number> sát thương Đòn đánh sẽ được chuyển hóa thành <trueDamage>sát thương chuẩn</trueDamage>.<br><br><rules>Kỹ năng này kích hoạt hiệu ứng kỹ năng khi gây sát thương</rules>",
+            "levelUp": [
+                {
+                    "name": "Tỉ lệ Tổng SMCK",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "BonusAARange": [
+                    50
+                ],
+                "MSBonus": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "MSDuration": [
+                    1
+                ],
+                "Q2Duration": [
+                    2
+                ],
+                "QEmpoweredAmp": [
+                    2
+                ],
+                "QRampUpTime": [
+                    1.5
+                ],
+                "QTotalRecastTime": [
+                    3.5
+                ],
+                "TADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "20/25/30/35/40% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% SMCK",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamageConversionPercentage": {
+                    "text": "40–108% (Cấp độ 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.44,
+                                0.48,
+                                0.52,
+                                0.56,
+                                0.6,
+                                0.64,
+                                0.68,
+                                0.72,
+                                0.76,
+                                0.8,
+                                0.84,
+                                0.88,
+                                0.92,
+                                0.96,
+                                1,
+                                1.04,
+                                1.08
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredBonusDamage": {
+                    "text": "40/50/60/70/80% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/50/60/70/80% SMCK",
+                            "values": [
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CamilleW",
+            "name": "Đá Quét Chiến Thuật",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "range": [
+                610
+            ],
+            "summary": "Camille quét theo hình nón sau một khoảng trễ, gây sát thương. Kẻ địch ở nửa ngoài vùng quét bị làm chậm và chịu thêm sát thương, đồng thời Camille được hồi máu.",
+            "description": "Camille vận sức và đá quét, gây 60/85/110/135/160 (+60% SMCK cộng thêm) sát thương vật lý.\nKẻ địch ở nửa ngoài vùng quét bị Làm Chậm đi 80% giảm dần trong 2 giây, chúng cũng sẽ chịu thêm sát thương vật lý tương đương 7/7.5/8/8.5/9% (+2.5% / 100 SMCK cộng thêm) Máu tối đa. Camille hồi lại Máu tương đương 100% sát thương cộng thêm gây ra lên tướng.",
+            "details": "Kỹ Năng này gây ít đi 50% sát thương lên quái rừng thường.\nSát thương máu tối đa lên quái trừng bị giới hạn ở 300.",
+            "markup": "Camille vận sức và đá quét, gây <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>.<br><br>Kẻ địch ở nửa ngoài vùng quét bị <status>Làm Chậm</status> đi <number of=\"SlowPercentage\" unit=\"%\">80%</number> giảm dần trong <number of=\"SlowDuration\">2</number> giây, chúng cũng sẽ chịu thêm <physicalDamage>sát thương vật lý tương đương <number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+2.5% / 100 SMCK cộng thêm)</number> Máu tối đa</physicalDamage>. Camille hồi lại <healing>Máu tương đương <number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number> sát thương cộng thêm gây ra lên tướng</healing>.",
+            "levelUp": [
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Sát thương máu tối đa",
+                    "text": "7/7.5/8/8.5/9%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "ADRequiredFor1PercentDamage": [
+                    40
+                ],
+                "ADRequiredTooltipOnly": [
+                    0.00025
+                ],
+                "BADRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BlastLength": [
+                    650
+                ],
+                "ChargeDuration": [
+                    0.75
+                ],
+                "ConeAngle": [
+                    35
+                ],
+                "MonsterDamageReduction": [
+                    50
+                ],
+                "OuterConeHealingRatio": [
+                    100
+                ],
+                "OuterConeMaxHPDamage": [
+                    0.07,
+                    0.075,
+                    0.08,
+                    0.085,
+                    0.09
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercentage": [
+                    80
+                ]
+            },
+            "formulas": {
+                "BaseDamageTotal": {
+                    "text": "60/85/110/135/160 (+60% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% SMCK cộng thêm",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealthDamageCap": {
+                    "text": "300",
+                    "parts": [
+                        {
+                            "values": [
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "OuterEdgeTooltip": {
+                    "text": "7/7.5/8/8.5/9% (+2.5% / 100 SMCK cộng thêm)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 SMCK cộng thêm",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRequiredTooltipOnly": [
+                            0.0003
+                        ]
+                    },
+                    "formulas": {
+                        "OuterEdgeTooltip": {
+                            "text": "7/7.5/8/8.5/9% (+3% / 100 SMCK cộng thêm)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085,
+                                        0.09
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 SMCK cộng thêm",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Camille vận sức và đá quét, gây 60/85/110/135/160 (+60% SMCK cộng thêm) sát thương vật lý.\nKẻ địch ở nửa ngoài vùng quét bị Làm Chậm đi 80% giảm dần trong 2 giây, chúng cũng sẽ chịu thêm sát thương vật lý tương đương 7/7.5/8/8.5/9% (+3% / 100 SMCK cộng thêm) Máu tối đa. Camille hồi lại Máu tương đương 100% sát thương cộng thêm gây ra lên tướng.",
+                    "markup": "Camille vận sức và đá quét, gây <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>.<br><br>Kẻ địch ở nửa ngoài vùng quét bị <status>Làm Chậm</status> đi <number of=\"SlowPercentage\" unit=\"%\">80%</number> giảm dần trong <number of=\"SlowDuration\">2</number> giây, chúng cũng sẽ chịu thêm <physicalDamage>sát thương vật lý tương đương <number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+3% / 100 SMCK cộng thêm)</number> Máu tối đa</physicalDamage>. Camille hồi lại <healing>Máu tương đương <number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number> sát thương cộng thêm gây ra lên tướng</healing>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CamilleE",
+            "name": "Bắn Dây Móc",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Năng Lượng",
+            "range": [
+                800
+            ],
+            "summary": "Camille đu đến chỗ tường, rồi nhảy khỏi đó và hất tung tướng địch khi chạm đất.",
+            "description": "Camille bắn dây móc vào địa hình, kéo cô tới vị trí đó trong 1 giây và cho phép Tái Kích Hoạt Kỹ Năng này.\nTái Kích Hoạt: Camille nhảy khỏi tường, đâm vào tướng địch đầu tiên trúng phải. Khi chạm đất, cô được tăng 40/45/50/55/60% Tốc Độ Đánh trong 5 giây, gây 60/90/120/150/180 (+75% SMCK cộng thêm) sát thương vật lý lên kẻ địch ở gần, và Làm Choáng tướng địch trong 0.75 giây. Lướt về phía tướng địch sẽ tăng tầm bay gấp đôi.",
+            "markup": "Camille bắn dây móc vào địa hình, kéo cô tới vị trí đó trong 1 giây và cho phép <recast>Tái Kích Hoạt</recast> Kỹ Năng này.<br><br><recast>Tái Kích Hoạt:</recast> Camille nhảy khỏi tường, đâm vào tướng địch đầu tiên trúng phải. Khi chạm đất, cô được tăng <attackSpeed><number of=\"ASBuff\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"ASDuration\">5</number> giây, gây <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+75% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> lên kẻ địch ở gần, và <status>Làm Choáng</status> tướng địch trong <number of=\"KnockupDuration\">0.75</number> giây. Lướt về phía tướng địch sẽ tăng tầm bay gấp đôi.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "ASBuff": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BADRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "E2LongDashRange": [
+                    800
+                ],
+                "E2ShortDashRange": [
+                    400
+                ],
+                "ECollisionRange": [
+                    130
+                ],
+                "EMinionMonsterGhostDuration": [
+                    3
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "WallHangDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+75% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% SMCK cộng thêm",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "CamilleELeftMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleEMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleERightMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CamilleR",
+            "name": "Tối Hậu Thư",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                475
+            ],
+            "summary": "Camille lướt tới tướng chỉ định, nhốt chúng trong một khu vực. Cô cũng gây thêm sát thương phép trên đòn đánh lên mục tiêu.",
+            "description": "Camille trở nên không thể chỉ định trong thoáng chốc và nhảy vào một tướng địch, nhốt chúng trong một khu vực không thể thoát khỏi bằng bất kỳ cách nào trong 2.5/3.25/4 giây. Kẻ địch khác gần đó bị Hất Văng đi. Đòn đánh lên kẻ địch bị bắt gây thêm sát thương phép tương đương 4/6/8% Máu hiện tại.",
+            "details": "Kỹ năng này sẽ kết thúc nếu Camille rời khỏi khu vực.",
+            "markup": "Camille trở nên không thể chỉ định trong thoáng chốc và nhảy vào một tướng địch, nhốt chúng trong một khu vực không thể thoát khỏi bằng bất kỳ cách nào trong <number of=\"RDuration\">2.5/3.25/4</number> giây. Kẻ địch khác gần đó bị <status>Hất Văng</status> đi. Đòn đánh lên kẻ địch bị bắt gây thêm <magicDamage>sát thương phép tương đương <number of=\"RPercentCurrentHPDamage\" unit=\"%\">4/6/8%</number> Máu hiện tại</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương máu hiện tại",
+                    "text": "4/6/8%"
+                },
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "2.5/3.25/4"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RCircleRadius": [
+                    425
+                ],
+                "RDuration": [
+                    2.5,
+                    3.25,
+                    4
+                ],
+                "ROnHitDamage": [
+                    0
+                ],
+                "RPercentCurrentHPDamage": [
+                    4,
+                    6,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Băng Vào",
+        "Song Đấu"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02267
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CamilleBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.552,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "CamilleCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack3",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

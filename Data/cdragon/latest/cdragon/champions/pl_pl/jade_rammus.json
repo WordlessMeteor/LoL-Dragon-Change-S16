@@ -1,0 +1,554 @@
+{
+    "id": 60033,
+    "alias": "Jade_Rammus",
+    "name": "Rammus",
+    "title": "Pancerznik",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60033.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.8,
+        "attackDamage": 53.5,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 86,
+        "healthRegen": 1.51,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 288,
+        "manaPerLevel": 33,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RammusPassive",
+            "name": "Kolczasta Skorupa",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scavengearmor.png",
+            "ranks": 1,
+            "summary": "Rammus utwardza swoją skorupę, zwiększając swoje obrażenia poprzez zamienienie części pancerza na obrażenia od ataku.",
+            "description": "Rammus zamienia 25% swojego pancerza na obrażenia od ataku.\nDodatkowe obrażenia od ataku: @f1@ pkt.",
+            "markup": "Rammus zamienia <number of=\"ArmorRatio\" times=\"100\" unit=\"%\">25%</number> swojego pancerza na <physicalDamage>obrażenia od ataku</physicalDamage>.<br><br><physicalDamage>Dodatkowe obrażenia od ataku: @f1@ pkt.</physicalDamage>",
+            "values": {
+                "ArmorRatio": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "DamageIncrease": {
+                    "text": "25% pancerza",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "25% pancerza",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RammusQ",
+            "name": "Kula Mocy",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Rammus zwija się w kulę i uderza we wrogów, zadając obrażenia i spowalniając trafione cele.",
+            "description": "Rammus zwija się w kulę i pędzi w stronę swoich wrogów przez 7 sek. Uderza w nich, zadając 100/150/200/250/300 (+100% mocy umiejętności) pkt. obrażeń magicznych pobliskim wrogom przy zderzeniu i spowalniając ich o 20/25/30/35/40% na 3 sek.\nPonowne użycie usuwa ten efekt.",
+            "details": "OK",
+            "markup": "Rammus zwija się w kulę i pędzi w stronę swoich wrogów przez <number of=\"Duration\">7</number> sek. Uderza w nich, zadając <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pobliskim wrogom przy zderzeniu i <status>spowalniając</status> ich o <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20/25/30/35/40%</number> na <number of=\"SlowDuration\">3</number> sek.<br><br><recast>Ponowne użycie</recast> usuwa ten efekt.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "AOEDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "MoveSpeedMod": [
+                    0.03
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                8
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RammusW",
+            "name": "Kula Obronna",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Rammus przyjmuje postawę obronną, znacznie zwiększając swój pancerz i odporność na magię, jednocześnie odbijając obrażenia.",
+            "description": "Rammus przyjmuje postawę obronną na 6 sek. Jego pancerz i odporność na magię wzrastają o 40/60/80/100/120 pkt. Dodatkowo Rammus odbija 15/25/35/45/55 (+10% pancerza) pkt. obrażeń magicznych we wrogów, którzy go zaatakują.\nPonowne użycie usuwa ten efekt.",
+            "details": "OK",
+            "markup": "Rammus przyjmuje postawę obronną na <number of=\"Duration\">6</number> sek. Jego <scaleArmor>pancerz</scaleArmor> i <scaleMR>odporność na magię</scaleMR> wzrastają o <number of=\"Armour\">40/60/80/100/120</number> pkt. Dodatkowo Rammus odbija <magicDamage><number of=\"TotalDamage\">15/25/35/45/55 (+10% pancerza)</number> pkt. obrażeń magicznych</magicDamage> we wrogów, którzy go zaatakują.<br><br><recast>Ponowne użycie</recast> usuwa ten efekt.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia przy powrocie",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Premia do pancerza",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Premia do odporności na magię",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "Armour": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BaseDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "Duration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/25/35/45/55 (+10% pancerza)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% pancerza",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RammusE",
+            "name": "Przebijająca Prowokacja",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Rammus prowokuje wrogiego bohatera lub potwora do ryzykownego ataku na jego twardą skorupę, tymczasowo zmniejszając jego pancerz.",
+            "description": "Rammus prowokuje wrogiego bohatera lub potwora do ryzykownego ataku, osłabiając jego pancerz o 10/15/20/25/30 pkt. oraz zmuszając do atakowania Rammusa przez 1/1.5/2/2.5/3 sek.",
+            "details": "OK",
+            "markup": "<mainText>Rammus <status>prowokuje</status> wrogiego bohatera lub potwora do ryzykownego ataku, osłabiając jego pancerz o <number of=\"ArmourReduction\" times=\"-1\">10/15/20/25/30</number> pkt. oraz zmuszając do atakowania Rammusa przez <number of=\"Duration\">1/1.5/2/2.5/3</number> sek.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Czas działania",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Koszt many",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Redukcja pancerza",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "Duration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RammusR",
+            "name": "Wstrząsy",
+            "icon": "game/assets/ux/jade/s3icons/samesized/rammus_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Rammus wywołuje pulsujące przez ziemię fale zniszczenia, zadając obrażenia jednostkom i budowlom w jego pobliżu.",
+            "description": "Rammus wywołuje wstrząsy zadające co sekundę 65/130/195 (+30% mocy umiejętności) pkt. obrażeń magicznych pobliskim jednostkom i budowlom. Efekt ten utrzymuje się przez 8 sek.",
+            "details": "OK",
+            "markup": "Rammus wywołuje wstrząsy zadające co sekundę <magicDamage><number of=\"TotalDamage\">65/130/195 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pobliskim jednostkom i budowlom. Efekt ten utrzymuje się przez <number of=\"Duration\">8</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "65/130/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    130,
+                    195
+                ],
+                "Duration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/130/195 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                130,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilny",
+        "Kontrola tłumu"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

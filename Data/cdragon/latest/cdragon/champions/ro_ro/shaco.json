@@ -1,0 +1,1561 @@
+{
+    "id": 35,
+    "alias": "Shaco",
+    "name": "Shaco",
+    "title": "bufonul demonic",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/35.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 297,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.07,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ShacoPassive",
+            "name": "Lovitură pe la spate",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "Atacurile de bază și ''Otrava pe două cuțite'' ale lui Shaco provoacă daune suplimentare când atacă din spate.",
+            "description": "Când atacă inamicii care stau cu spatele la el:\n• atacurile lui Shaco provoacă 20–35 (Nivel 1–18) (+20% AD bonus) daune fizice suplimentare și pot lovi critic;\n• ''Otravă pe două cuțite'' provoacă încă 15–30 (Nivel 1–18) (+10% AP) (+10% AD bonus) daune magice, care cresc la 22.5–45 (Nivel 1–18) (+15% AP) (+15% AD bonus) daune magice dacă ținta are sub 30% viață.",
+            "markup": "Când atacă inamicii care stau cu spatele la el:<li>atacurile lui Shaco provoacă <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Nivel 1–18) (+20% AD bonus)</number> daune fizice suplimentare </physicalDamage> și pot lovi critic;<li><spellName>''Otravă pe două cuțite''</spellName> provoacă încă <magicDamage><number of=\"ShivDamage\">15–30 (Nivel 1–18) (+10% AP) (+10% AD bonus)</number> daune magice</magicDamage>, care cresc la <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Nivel 1–18) (+15% AP) (+15% AD bonus)</number> daune magice</magicDamage> dacă ținta are sub 30% viață.",
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackBonusADRatio": [
+                    0.2
+                ],
+                "CloneMult": [
+                    0.75
+                ],
+                "MonsterCritMod": [
+                    2
+                ],
+                "PerUnitCD": [
+                    3
+                ],
+                "ShivExecuteDamagePercent": [
+                    1.5
+                ],
+                "ShivSlowAmount": [
+                    -0.4
+                ],
+                "ShredDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicAttackDamage": {
+                    "text": "20–35 (Nivel 1–18) (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageTooltip": {
+                    "text": "200% AD (+40% AP) (+100% AD × daune bonus din lovitură critică)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% AD",
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% AD × daune bonus din lovitură critică",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamage": {
+                    "text": "15–30 (Nivel 1–18) (+10% AP) (+10% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15.8824,
+                                16.7647,
+                                17.6471,
+                                18.5294,
+                                19.4118,
+                                20.2941,
+                                21.1765,
+                                22.0588,
+                                22.9412,
+                                23.8235,
+                                24.7059,
+                                25.5882,
+                                26.4706,
+                                27.3529,
+                                28.2353,
+                                29.1176,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% AD bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamageExecute": {
+                    "text": "22.5–45 (Nivel 1–18) (+15% AP) (+15% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22.5,
+                                23.8235,
+                                25.1471,
+                                26.4706,
+                                27.7941,
+                                29.1176,
+                                30.4412,
+                                31.7647,
+                                33.0882,
+                                34.4118,
+                                35.7353,
+                                37.0588,
+                                38.3824,
+                                39.7059,
+                                41.0294,
+                                42.3529,
+                                43.6765,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% AD bonus",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (Nivel 1–18) (+40% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% AD bonus",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Când atacă inamicii care stau cu spatele la el:\n• atacurile lui Shaco provoacă 20–35 (Nivel 1–18) (+40% AD bonus) daune fizice suplimentare și pot lovi critic;\n• ''Otravă pe două cuțite'' provoacă încă 15–30 (Nivel 1–18) (+10% AP) (+10% AD bonus) daune magice, care cresc la 22.5–45 (Nivel 1–18) (+15% AP) (+15% AD bonus) daune magice dacă ținta are sub 30% viață.",
+                    "markup": "Când atacă inamicii care stau cu spatele la el:<li>atacurile lui Shaco provoacă <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Nivel 1–18) (+40% AD bonus)</number> daune fizice suplimentare </physicalDamage> și pot lovi critic;<li><spellName>''Otravă pe două cuțite''</spellName> provoacă încă <magicDamage><number of=\"ShivDamage\">15–30 (Nivel 1–18) (+10% AP) (+10% AD bonus)</number> daune magice</magicDamage>, care cresc la <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Nivel 1–18) (+15% AP) (+15% AD bonus)</number> daune magice</magicDamage> dacă ținta are sub 30% viață."
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (Nivel 1–18) (+40% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% AD bonus",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Când atacă inamicii care stau cu spatele la el:\n• atacurile lui Shaco provoacă 20–35 (Nivel 1–18) (+40% AD bonus) daune fizice suplimentare și pot lovi critic;\n• ''Otravă pe două cuțite'' provoacă încă 15–30 (Nivel 1–18) (+10% AP) (+10% AD bonus) daune magice, care cresc la 22.5–45 (Nivel 1–18) (+15% AP) (+15% AD bonus) daune magice dacă ținta are sub 30% viață.",
+                    "markup": "Când atacă inamicii care stau cu spatele la el:<li>atacurile lui Shaco provoacă <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Nivel 1–18) (+40% AD bonus)</number> daune fizice suplimentare </physicalDamage> și pot lovi critic;<li><spellName>''Otravă pe două cuțite''</spellName> provoacă încă <magicDamage><number of=\"ShivDamage\">15–30 (Nivel 1–18) (+10% AP) (+10% AD bonus)</number> daune magice</magicDamage>, care cresc la <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Nivel 1–18) (+15% AP) (+15% AD bonus)</number> daune magice</magicDamage> dacă ținta are sub 30% viață."
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (Nivel 1–18) (+40% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% AD bonus",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Când atacă inamicii care stau cu spatele la el:\n• atacurile lui Shaco provoacă 20–35 (Nivel 1–18) (+40% AD bonus) daune fizice suplimentare și pot lovi critic;\n• ''Otravă pe două cuțite'' provoacă încă 15–30 (Nivel 1–18) (+10% AP) (+10% AD bonus) daune magice, care cresc la 22.5–45 (Nivel 1–18) (+15% AP) (+15% AD bonus) daune magice dacă ținta are sub 30% viață.",
+                    "markup": "Când atacă inamicii care stau cu spatele la el:<li>atacurile lui Shaco provoacă <physicalDamage><number of=\"BasicAttackDamage\">20–35 (Nivel 1–18) (+40% AD bonus)</number> daune fizice suplimentare </physicalDamage> și pot lovi critic;<li><spellName>''Otravă pe două cuțite''</spellName> provoacă încă <magicDamage><number of=\"ShivDamage\">15–30 (Nivel 1–18) (+10% AP) (+10% AD bonus)</number> daune magice</magicDamage>, care cresc la <magicDamage><number of=\"ShivDamageExecute\">22.5–45 (Nivel 1–18) (+15% AP) (+15% AD bonus)</number> daune magice</magicDamage> dacă ținta are sub 30% viață."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Deceive",
+            "name": "Amăgire",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                400
+            ],
+            "summary": "Shaco devine invizibil și se teleportează în locația-țintă.\nCât timp este invizibil, primul său atac este îmbunătățit, provocând daune bonus și lovind critic dacă atacă din spate.",
+            "description": "Shaco se teleportează și devine invizibil timp de 2.5/2.75/3/3.25/3.5 secunde. Dacă folosește ''Clovn în cutie'' sau ''Halucinație'' nu devine vizibil.\nUrmătorul atac al lui Shaco cât timp este invizibil provoacă încă 25/35/45/55/65 (+60% AD bonus) daune fizice. Dacă lovește din spate, acest atac lovește și critic, provocând 160% daune.",
+            "details": "Daunele bonus la atac pot lovi critic.\nUnitățile invizibile nu pot fi dezvăluite decât de turnuri sau prin ''viziune supranaturală''.",
+            "markup": "Shaco se teleportează și devine <keywordStealth>invizibil</keywordStealth> timp de <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> secunde. Dacă folosește ''<spellName>Clovn în cutie</spellName>'' sau ''<spellName>Halucinație</spellName>'' nu devine <keywordStealth>vizibil</keywordStealth>.<br><br>Următorul atac al lui Shaco cât timp este <keywordStealth>invizibil</keywordStealth> provoacă încă <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+60% AD bonus)</number> daune fizice</physicalDamage>. Dacă lovește din spate, acest atac lovește și critic, provocând <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> daune.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "Durată mascare prezență",
+                    "text": "2.5/2.75/3/3.25/3.5"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "13/12.5/12/11.5/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "CDRefund": [
+                    2.5
+                ],
+                "ExtraAATime": [
+                    0.25
+                ],
+                "NonCritBackstabMod": [
+                    0.6
+                ],
+                "PseudoCastTime": [
+                    0.125
+                ],
+                "StealthDuration": [
+                    2.5,
+                    2.75,
+                    3,
+                    3.25,
+                    3.5
+                ]
+            },
+            "formulas": {
+                "QCritDamageMod": {
+                    "text": "160%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "120%",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/35/45/55/65 (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% AD bonus",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco se teleportează și devine invizibil timp de 2.5/2.75/3/3.25/3.5 secunde. Dacă folosește ''Clovn în cutie'' sau ''Halucinație'' nu devine vizibil.\nUrmătorul atac al lui Shaco cât timp este invizibil provoacă încă 25/35/45/55/65 (+85% AD bonus) daune fizice. Dacă lovește din spate, acest atac lovește și critic, provocând 160% daune.",
+                    "markup": "Shaco se teleportează și devine <keywordStealth>invizibil</keywordStealth> timp de <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> secunde. Dacă folosește ''<spellName>Clovn în cutie</spellName>'' sau ''<spellName>Halucinație</spellName>'' nu devine <keywordStealth>vizibil</keywordStealth>.<br><br>Următorul atac al lui Shaco cât timp este <keywordStealth>invizibil</keywordStealth> provoacă încă <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% AD bonus)</number> daune fizice</physicalDamage>. Dacă lovește din spate, acest atac lovește și critic, provocând <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> daune."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            45,
+                            65,
+                            85,
+                            105,
+                            125
+                        ],
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "45/65/85/105/125 (+85% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        65,
+                                        85,
+                                        105,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% AD bonus",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco se teleportează și devine invizibil timp de 2.5/2.75/3/3.25/3.5 secunde. Dacă folosește ''Clovn în cutie'' sau ''Halucinație'' nu devine vizibil.\nUrmătorul atac al lui Shaco cât timp este invizibil provoacă încă 45/65/85/105/125 (+85% AD bonus) daune fizice. Dacă lovește din spate, acest atac lovește și critic, provocând 160% daune.",
+                    "markup": "Shaco se teleportează și devine <keywordStealth>invizibil</keywordStealth> timp de <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> secunde. Dacă folosește ''<spellName>Clovn în cutie</spellName>'' sau ''<spellName>Halucinație</spellName>'' nu devine <keywordStealth>vizibil</keywordStealth>.<br><br>Următorul atac al lui Shaco cât timp este <keywordStealth>invizibil</keywordStealth> provoacă încă <physicalDamage><number of=\"TotalDamage\">45/65/85/105/125 (+85% AD bonus)</number> daune fizice</physicalDamage>. Dacă lovește din spate, acest atac lovește și critic, provocând <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> daune."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% AD bonus",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Shaco se teleportează și devine invizibil timp de 2.5/2.75/3/3.25/3.5 secunde. Dacă folosește ''Clovn în cutie'' sau ''Halucinație'' nu devine vizibil.\nUrmătorul atac al lui Shaco cât timp este invizibil provoacă încă 25/35/45/55/65 (+85% AD bonus) daune fizice. Dacă lovește din spate, acest atac lovește și critic, provocând 160% daune.",
+                    "markup": "Shaco se teleportează și devine <keywordStealth>invizibil</keywordStealth> timp de <number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number> secunde. Dacă folosește ''<spellName>Clovn în cutie</spellName>'' sau ''<spellName>Halucinație</spellName>'' nu devine <keywordStealth>vizibil</keywordStealth>.<br><br>Următorul atac al lui Shaco cât timp este <keywordStealth>invizibil</keywordStealth> provoacă încă <physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% AD bonus)</number> daune fizice</physicalDamage>. Dacă lovește din spate, acest atac lovește și critic, provocând <number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number> daune."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "JackInTheBox",
+            "name": "Clovn în cutie",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                65,
+                60,
+                55,
+                50
+            ],
+            "costText": "70/65/60/55/50 Mană",
+            "range": [
+                500
+            ],
+            "summary": "Shaco creează un ''Clovn în cutie'' ascuns. Când e declanșat, acesta terifiază și atacă inamicii din jur.",
+            "description": "Shaco creează o capcană care își maschează prezența după 2 secunde și rezistă timp de 40 (+10% AP) secunde. Capcana se activează când se apropie de ea un inamic sau când este dezvăluită și terifiază campionii inamici din apropiere timp de 0.5/0.75/1/1.25/1.5 secunde sau 2 secunde în cazul minionilor și monștrilor din junglă.\nDupă activare, capcana țintește toți inamicii din apropiere timp de 5 secunde, provocându-le 10/15/20/25/30 (+10% AP) daune magice sau 25/40/55/70/85 (+15% AP) daune dacă trag spre o singură țintă.\nAtacurile ''Clovnului în cutie'' provoacă 20/35/50/65/80 daune suplimentare împotriva monștrilor.",
+            "markup": "Shaco creează o capcană care își maschează prezența după <number of=\"ArmTime\">2</number> secunde și rezistă timp de <number of=\"TrapDuration\">40 (+10% AP)</number> secunde. Capcana se activează când se apropie de ea un inamic sau când este dezvăluită și <status>terifiază</status> campionii inamici din apropiere timp de <number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number> secunde sau <number of=\"MinionFearDuration\">2</number> secunde în cazul minionilor și monștrilor din junglă.<br><br>După activare, capcana țintește toți inamicii din apropiere timp de 5 secunde, provocându-le <magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% AP)</number> daune magice</magicDamage> sau <magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% AP)</number> daune</magicDamage> dacă trag spre o singură țintă.<br><br>Atacurile ''Clovnului în cutie'' provoacă <magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage> daune suplimentare împotriva monștrilor.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Daune",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Daune bonus împotriva monștrilor",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Durată a terifierii",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/65/60/55/50"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmTime": [
+                    2
+                ],
+                "BoxDuration": [
+                    40
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinionFearDuration": [
+                    2
+                ],
+                "MonsterBonusDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "STBaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "WAoEAPRatio": [
+                    0.1
+                ],
+                "WSingleTargetAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/15/20/25/30 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/40/55/70/85 (+15% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TrapDuration": {
+                    "text": "40 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "FearDuration": [
+                            0.5,
+                            0.625,
+                            0.75,
+                            0.875,
+                            1
+                        ],
+                        "MaxTraps": [
+                            6
+                        ]
+                    },
+                    "description": "Shaco creează o capcană care își maschează prezența după 2 secunde și rezistă timp de 40 (+10% AP) secunde. Capcana se activează când se apropie de ea un inamic sau când este dezvăluită și terifiază campionii inamici din apropiere timp de 0.5/0.625/0.75/0.875/1 secunde sau 2 secunde în cazul minionilor și monștrilor din junglă.\nDupă activare, capcana țintește toți inamicii din apropiere timp de 5 secunde, provocându-le 10/15/20/25/30 (+10% AP) daune magice sau 25/40/55/70/85 (+15% AP) daune dacă trag spre o singură țintă.\nAtacurile ''Clovnului în cutie'' provoacă 20/35/50/65/80 daune suplimentare împotriva monștrilor.",
+                    "markup": "Shaco creează o capcană care își maschează prezența după <number of=\"ArmTime\">2</number> secunde și rezistă timp de <number of=\"TrapDuration\">40 (+10% AP)</number> secunde. Capcana se activează când se apropie de ea un inamic sau când este dezvăluită și <status>terifiază</status> campionii inamici din apropiere timp de <number of=\"FearDuration\">0.5/0.625/0.75/0.875/1</number> secunde sau <number of=\"MinionFearDuration\">2</number> secunde în cazul minionilor și monștrilor din junglă.<br><br>După activare, capcana țintește toți inamicii din apropiere timp de 5 secunde, provocându-le <magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% AP)</number> daune magice</magicDamage> sau <magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% AP)</number> daune</magicDamage> dacă trag spre o singură țintă.<br><br>Atacurile ''Clovnului în cutie'' provoacă <magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage> daune suplimentare împotriva monștrilor."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TwoShivPoison",
+            "name": "Otravă pe două cuțite",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mană",
+            "range": [
+                625
+            ],
+            "summary": "''Cuțitele'' lui Shaco otrăvesc pasiv țintele la impact, încetinindu-le. Le poate arunca spre ținte pentru a le provoca daune și a le otrăvi. ''Cuțitul'' aruncat provoacă daune bonus, dacă ținta are sub 30% viață.",
+            "description": "Pasivă: cât timp abilitatea este gata de folosire, atacurile lui Shaco încetinesc ținta cu 20/22.5/25/27.5/30% timp de 2 secunde.\nActivă: Shaco aruncă un cuțit care provoacă 70/95/120/145/170 (+60% AP) (+80% AD bonus) daune magice și încetinește ținta cu 20/22.5/25/27.5/30% timp de 3 secunde. Dacă ținta are sub 30% viață, cuțitul provoacă 105/142.5/180/217.5/255 (+90% AP) (+120% AD bonus) daune.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> cât timp abilitatea este gata de folosire, atacurile lui Shaco <status>încetinesc</status> ținta cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> timp de <number of=\"SlowDurationPassive\">2</number> secunde.<br><br><spellActive>Activă:</spellActive> Shaco aruncă un cuțit care provoacă <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% AP) (+80% AD bonus)</number> daune magice</magicDamage> și <status>încetinește</status> ținta cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> timp de <number of=\"SlowDurationActive\">3</number> secunde. Dacă ținta are sub <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> viață, cuțitul provoacă <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% AP) (+120% AD bonus)</number> daune</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "ExecuteDamagePercent": [
+                    1.5
+                ],
+                "ExecuteHealthThreshold": [
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.225,
+                    -0.25,
+                    -0.275,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+60% AP) (+80% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% AD bonus",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalExecuteDamage": {
+                    "text": "105/142.5/180/217.5/255 (+90% AP) (+120% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                142.5,
+                                180,
+                                217.5,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% AD bonus",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% AP) (+100% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% AP) (+150% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% AD bonus",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: cât timp abilitatea este gata de folosire, atacurile lui Shaco încetinesc ținta cu 20/22.5/25/27.5/30% timp de 2 secunde.\nActivă: Shaco aruncă un cuțit care provoacă 70/95/120/145/170 (+60% AP) (+100% AD bonus) daune magice și încetinește ținta cu 20/22.5/25/27.5/30% timp de 3 secunde. Dacă ținta are sub 30% viață, cuțitul provoacă 105/142.5/180/217.5/255 (+90% AP) (+150% AD bonus) daune.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> cât timp abilitatea este gata de folosire, atacurile lui Shaco <status>încetinesc</status> ținta cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> timp de <number of=\"SlowDurationPassive\">2</number> secunde.<br><br><spellActive>Activă:</spellActive> Shaco aruncă un cuțit care provoacă <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% AP) (+100% AD bonus)</number> daune magice</magicDamage> și <status>încetinește</status> ținta cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> timp de <number of=\"SlowDurationActive\">3</number> secunde. Dacă ținta are sub <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> viață, cuțitul provoacă <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% AP) (+150% AD bonus)</number> daune</magicDamage>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+50% AP) (+100% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+75% AP) (+150% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% AD bonus",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: cât timp abilitatea este gata de folosire, atacurile lui Shaco încetinesc ținta cu 20/22.5/25/27.5/30% timp de 2 secunde.\nActivă: Shaco aruncă un cuțit care provoacă 70/95/120/145/170 (+50% AP) (+100% AD bonus) daune magice și încetinește ținta cu 20/22.5/25/27.5/30% timp de 3 secunde. Dacă ținta are sub 30% viață, cuțitul provoacă 105/142.5/180/217.5/255 (+75% AP) (+150% AD bonus) daune.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> cât timp abilitatea este gata de folosire, atacurile lui Shaco <status>încetinesc</status> ținta cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> timp de <number of=\"SlowDurationPassive\">2</number> secunde.<br><br><spellActive>Activă:</spellActive> Shaco aruncă un cuțit care provoacă <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+50% AP) (+100% AD bonus)</number> daune magice</magicDamage> și <status>încetinește</status> ținta cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> timp de <number of=\"SlowDurationActive\">3</number> secunde. Dacă ținta are sub <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> viață, cuțitul provoacă <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+75% AP) (+150% AD bonus)</number> daune</magicDamage>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% AP) (+100% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% AP) (+150% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% AD bonus",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: cât timp abilitatea este gata de folosire, atacurile lui Shaco încetinesc ținta cu 20/22.5/25/27.5/30% timp de 2 secunde.\nActivă: Shaco aruncă un cuțit care provoacă 70/95/120/145/170 (+60% AP) (+100% AD bonus) daune magice și încetinește ținta cu 20/22.5/25/27.5/30% timp de 3 secunde. Dacă ținta are sub 30% viață, cuțitul provoacă 105/142.5/180/217.5/255 (+90% AP) (+150% AD bonus) daune.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> cât timp abilitatea este gata de folosire, atacurile lui Shaco <status>încetinesc</status> ținta cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> timp de <number of=\"SlowDurationPassive\">2</number> secunde.<br><br><spellActive>Activă:</spellActive> Shaco aruncă un cuțit care provoacă <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% AP) (+100% AD bonus)</number> daune magice</magicDamage> și <status>încetinește</status> ținta cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number> timp de <number of=\"SlowDurationActive\">3</number> secunde. Dacă ținta are sub <number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number> viață, cuțitul provoacă <magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% AP) (+150% AD bonus)</number> daune</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HallucinateFull",
+            "name": "Halucinație",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                200
+            ],
+            "summary": "Shaco își creează o copie care apare lângă el și poate ataca inamicii aflați în apropiere. (Provoacă daune reduse împotriva turnurilor.) Când moare, copia explodează, lăsând în urmă trei mici ''Clovni în cutie'' și provocându-le daune inamicilor din apropiere.",
+            "description": "Shaco dispare pentru scurt timp, apoi reapare alături de o clonă care rezistă 18 secunde și explodează când moare, provocând 150/225/300 (+70% AP) daune magice și lăsând în urmă trei mici ''Clovni în cutie'' care se declanșează imediat. Clona provoacă 60% din daunele lui Shaco și suferă cu 50% mai multe daune.\n''Clovnii în cutie'' provoacă 10/20/30 (+10% AP) daune magice sau 25/50/75 (+15% AP) daune magice dacă țintesc un singur inamic și terifiază inamicii timp de 1 secundă.",
+            "details": "Clona poate fi controlată folosind tasta Alt și clic dreapta sau prin refolosirea abilității.",
+            "markup": "Shaco dispare pentru scurt timp, apoi reapare alături de o clonă care rezistă <number of=\"CloneLifetime\">18</number> secunde și explodează când moare, provocând <magicDamage><number of=\"ExplosionTotalDamage\">150/225/300 (+70% AP)</number> daune magice</magicDamage> și lăsând în urmă trei mici <spellName>''Clovni în cutie''</spellName> care se declanșează imediat. Clona provoacă <number of=\"CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number> din daunele lui Shaco și suferă cu <number of=\"CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number> mai multe daune.<br><br><spellName>''Clovnii în cutie''</spellName> provoacă <magicDamage><number of=\"AoEDamage\">10/20/30 (+10% AP)</number> daune magice</magicDamage> sau <magicDamage><number of=\"STDamage\">25/50/75 (+15% AP)</number> daune magice</magicDamage> dacă țintesc un singur inamic și <status>terifiază</status> inamicii timp de <number of=\"BoxFearDuration\">1</number> secundă.<br>",
+            "levelUp": [
+                {
+                    "name": "Daune la moarte",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Daune mini-clovni",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    20,
+                    30
+                ],
+                "BoxArmTime": [
+                    2
+                ],
+                "BoxFearDuration": [
+                    1
+                ],
+                "BoxLifetime": [
+                    6
+                ],
+                "CloneAADamagePercent": [
+                    0.6
+                ],
+                "CloneIncomingDamagePercent": [
+                    0.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "STBaseDamage": [
+                    25,
+                    50,
+                    75
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/20/30 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionTotalDamage": {
+                    "text": "150/225/300 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/50/75 (+15% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "HallucinateGuide",
+                    "name": "Comandă: Halucinație",
+                    "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "Fără cost",
+                    "range": [
+                        20000
+                    ],
+                    "description": "Shaco îi poruncește clonei sale să meargă într-un anumit loc sau să atace un inamic-țintă.\nClona rezistă maximum 18 secunde și explodează când moare, provocându-le 150/225/300 (+70% AP) daune magice inamicilor din apropiere și lăsând în urmă trei mici ''Clovni în cutie''.\n• ''Clovnii în cutie'' provoacă 10/20/30 (+10% AP) daune magice sau 25/50/75 (+15% AP) daune magice dacă atacă un singur inamic și terifiază inamicii timp de 1 sec.\n• Clona provoacă 60% din daunele lui Shaco și suferă daune cu 50% mai mari.\nClona poate fi controlată ținând apăsată tasta Alt și folosind butonul drept al mouse-ului.",
+                    "markup": "Shaco îi poruncește clonei sale să meargă într-un anumit loc sau să atace un inamic-țintă.<br><br>Clona rezistă maximum <number of=\"HallucinateFull:CloneLifetime\">18</number> secunde și explodează când moare, provocându-le <magicDamage><number of=\"HallucinateFull:ExplosionTotalDamage\">150/225/300 (+70% AP)</number> daune magice</magicDamage> inamicilor din apropiere și lăsând în urmă trei mici <spellName>''Clovni în cutie''</spellName>.<ul><li>''Clovnii în cutie'' provoacă <magicDamage><number of=\"HallucinateFull:AoEDamage\">10/20/30 (+10% AP)</number> daune magice</magicDamage> sau <magicDamage><number of=\"HallucinateFull:STDamage\">25/50/75 (+15% AP)</number> daune magice</magicDamage> dacă atacă un singur inamic și <status>terifiază</status> inamicii timp de <number of=\"HallucinateFull:BoxFearDuration\">1</number> sec.</li><li>Clona provoacă <number of=\"HallucinateFull:CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number> din daunele lui Shaco și suferă daune cu <number of=\"HallucinateFull:CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number> mai mari.</li></ul><br>Clona poate fi controlată ținând apăsată tasta Alt și folosind butonul drept al mouse-ului.",
+                    "formulas": {
+                        "HallucinateFull:AoEDamage": {
+                            "text": "10/20/30 (+10% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% AP",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:BoxFearDuration": {
+                            "text": "1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneAADamagePercent": {
+                            "text": "0.6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:ExplosionTotalDamage": {
+                            "text": "150/225/300 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:STDamage": {
+                            "text": "25/50/75 (+15% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% AP",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Camuflare",
+        "Invocare"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02244
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,682 @@
+{
+    "id": 60012,
+    "alias": "Jade_Alistar",
+    "name": "Alistar",
+    "title": "Minotaur",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60012.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 3.5,
+        "attackDamage": 58.649998,
+        "attackDamagePerLevel": 3.62,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 544,
+        "healthPerLevel": 102,
+        "healthRegen": 1.62,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AlistarPassive",
+            "name": "Tratowanie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_colossalstrength.png",
+            "ranks": 1,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                365
+            ],
+            "summary": "Za każdym razem, gdy Alistar użyje zaklęcia, przez kilka sekund Tratuje pobliskie jednostki i wieże, zadając obrażenia jednostkom, po których przejdzie.",
+            "description": "Po użyciu umiejętności Alistar przenika przez jednostki i przez 3 sek. zadaje pobliskim wrogim jednostkom i budowlom 21–72 (Poziom 1–18) (+30% mocy umiejętności) pkt. obrażeń magicznych.",
+            "details": "Przenikanie pozwala na unikanie zderzania się z innymi jednostkami.\nZadaje 200% obrażeń stworom i potworom.",
+            "markup": "Po użyciu umiejętności Alistar <status>przenika</status> przez jednostki i przez <number of=\"Duration\">3</number> sek. zadaje pobliskim wrogim jednostkom i budowlom <magicDamage><number of=\"{9ce452fe}\">21–72 (Poziom 1–18) (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "values": {
+                "APRatio": [
+                    0.1
+                ],
+                "Duration": [
+                    3
+                ],
+                "MinionMonsterDamageMod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "7–24 (Poziom 1–18) (+10% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% mocy umiejętności",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{9ce452fe}": {
+                    "text": "21–72 (Poziom 1–18) (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                24,
+                                27,
+                                30,
+                                33,
+                                36,
+                                39,
+                                42,
+                                45,
+                                48,
+                                51,
+                                54,
+                                57,
+                                60,
+                                63,
+                                66,
+                                69,
+                                72
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                365
+            ],
+            "displayRange": [
+                365
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AlistarQ",
+            "name": "Zmiażdżenie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_pulverize.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                365
+            ],
+            "summary": "Alistar uderza w ziemię, zadając obrażenia wszystkim pobliskim wrogom i wyrzucając ich w powietrze. Po wylądowaniu wrogowie zostają ogłuszeni.",
+            "description": "Alistar uderza w ziemię, podrzucając wrogów na 1.5 sek. i zadając im 60/105/150/195/240 (+80% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "Alistar uderza w ziemię, <status>podrzucając</status> wrogów na <number of=\"KnockupDuration\">1.5</number> sek. i zadając im <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AoERadius": [
+                    375
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                365
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AlistarW",
+            "name": "Z Byka",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_headbutt.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Alistar taranuje przeciwnika głową, zadając mu obrażenia i odrzucając do tyłu.",
+            "description": "Alistar taranuje wroga, odrzucając go i zadając mu 55/110/165/220/275 (+100% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "Alistar taranuje wroga, <status>odrzucając</status> <status>go</status> i zadając mu <magicDamage><number of=\"TotalDamage\">55/110/165/220/275 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "DashSpeed": [
+                    1200
+                ],
+                "KnockBackDistance": [
+                    700
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/110/165/220/275 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                110,
+                                165,
+                                220,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AlistarE",
+            "name": "Triumfalny Ryk",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_triumphantroar.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                575
+            ],
+            "summary": "Alistar wznosi okrzyk bojowy, który przywraca zdrowie jemu i pobliskim sojusznikom. Śmierć pobliskich wrogów skraca czas odnowienia.",
+            "description": "Alistar ryczy, przywracając 60/90/120/150/180 (+25% mocy umiejętności) pkt. zdrowia sobie i 45/67.5/90/112.5/135 (+18.75% mocy umiejętności) pkt. zdrowia pobliskim sojusznikom.\nŚmierci pobliskich wrogów skracają czas odnowienia tej umiejętności o 2 sek.",
+            "markup": "Alistar ryczy, przywracając <healing><number of=\"TotalHeal\">60/90/120/150/180 (+25% mocy umiejętności)</number> pkt. zdrowia</healing> sobie i <healing><number of=\"AllyHeal\">45/67.5/90/112.5/135 (+18.75% mocy umiejętności)</number> pkt. zdrowia</healing> pobliskim sojusznikom.<br><br>Śmierci pobliskich wrogów skracają czas odnowienia tej umiejętności o <number of=\"NearbyDeathCDR\">2</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Leczenie",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "AllyHealMod": [
+                    0.75
+                ],
+                "BaseHealAmount": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "NearbyDeathCDR": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AllyHeal": {
+                    "text": "45/67.5/90/112.5/135 (+18.75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                67.5,
+                                90,
+                                112.5,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "18.75% mocy umiejętności",
+                            "values": [
+                                0.1875
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "60/90/120/150/180 (+25% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% mocy umiejętności",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                575
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AlistarR",
+            "name": "Niezłomna Wola",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_ferocioushowl.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Alistar ryczy dziko, zyskując dodatkowe obrażenia, usuwając wszystkie działające na niego efekty kontroli tłumu i zmniejszając wszystkie otrzymane obrażenia podczas działania umiejętności.",
+            "description": "Alistar natychmiastowo oczyszcza się ze wszystkich efektów osłabiających, zyskuje 60/75/90 pkt. obrażeń od ataku i zmniejsza otrzymywane obrażenia o 50/60/70% na 7 sek.",
+            "markup": "Alistar natychmiastowo oczyszcza się ze wszystkich efektów <status>osłabiających</status>, zyskuje <physicalDamage><number of=\"BonusDamage\">60/75/90</number> pkt. obrażeń od ataku</physicalDamage> i zmniejsza otrzymywane obrażenia o <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> na <number of=\"RDuration\">7</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia od ataku",
+                    "text": "60/75/90"
+                },
+                {
+                    "name": "Zmniejszenie obrażeń",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    60,
+                    75,
+                    90
+                ],
+                "RDamageReduction": [
+                    50,
+                    60,
+                    70
+                ],
+                "RDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RDamageReduction": [
+                            50,
+                            60,
+                            70
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "RDuration": [
+                            3.5
+                        ]
+                    },
+                    "description": "Alistar natychmiastowo oczyszcza się ze wszystkich efektów osłabiających, zyskuje 60/75/90 pkt. obrażeń od ataku i zmniejsza otrzymywane obrażenia o 50/60/70% na 3.5 sek.",
+                    "markup": "Alistar natychmiastowo oczyszcza się ze wszystkich efektów <status>osłabiających</status>, zyskuje <physicalDamage><number of=\"BonusDamage\">60/75/90</number> pkt. obrażeń od ataku</physicalDamage> i zmniejsza otrzymywane obrażenia o <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> na <number of=\"RDuration\">3.5</number> sek."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Kontrola tłumu",
+        "Inicjator"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AlistarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AlistarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AlistarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

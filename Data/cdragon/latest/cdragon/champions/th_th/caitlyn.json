@@ -1,0 +1,987 @@
+{
+    "id": 51,
+    "alias": "Caitlyn",
+    "name": "Caitlyn",
+    "title": "นายอำเภอแห่งพิลโทเวอร์",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/51.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 650,
+        "attackSpeed": 0.681,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 107,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 315,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CaitlynPassive",
+            "name": "Headshot",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynp.png",
+            "ranks": 1,
+            "summary": "ทุก ๆ การโจมตีปกติครบจำนวนหนึ่ง หรือการโจมตีใส่เป้าหมายที่เธอทำให้ติดกับดักหรือโดนตาข่าย Caitlyn จะยิงที่หัวของศัตรู สร้างโบนัสความเสียหายที่จะรุนแรงขึ้นตามโอกาสคริติคอลของเธอ ระยะของการยิงที่หัวศัตรูของ Caitlyn จะไกลขึ้นสองเท่ากับศัตรูที่ติดกับดักหรือโดนตาข่าย",
+            "description": "ทุก ๆ การโจมตี 5 ครั้ง Caitlyn จะเล็งยิงหัว การโจมตีขณะที่อยู่ในพุ่มไม้จะนับเป็น 2 ครั้ง สำหรับเอฟเฟกต์เล็งยิงหัว\nการเล็งยิงหัวจะสร้างความเสียหายกายภาพเพิ่มเติม 60/70/80% (เลเวล 1/7/13) พลังโจมตี (+80% พลังโจมตี × โอกาสคริติคอล) หน่วย พวกมันจะมีระยะเพิ่มขึ้นเป็นสองเท่ากับศัตรูที่ได้รับผล 90 Caliber Net และ Yordle Snap Trap การเล็งยิงหัวศัตรูที่ได้รับผล Yordle Snap Trap จะสร้างความเสียหายกายภาพเพิ่มขึ้น 35/80/125/170/215 (+30% โบนัสพลังโจมตี) หน่วย",
+            "details": "ความเสียหายของการยิงที่หัวจะเพิ่มขึ้นตามเลเวล โอกาสคริติคอล และความเสียหายคริติคอล\nการยิงที่หัวจะสร้างความเสียหายกายภาพเพิ่มเติม 50/40/30% (เลเวล 1/7/13) พลังโจมตี หน่วยกับยูนิตที่ไม่ใช่แชมเปี้ยน\nความเสียหายที่เพิ่มขึ้นจากกับดักจะเพิ่มขึ้นตามเลเวล Yordle Snap Trap",
+            "markup": "ทุก ๆ การโจมตี <number of=\"AttacksPerHeadshot\">5</number> ครั้ง Caitlyn จะเล็ง<keywordMajor>ยิงหัว</keywordMajor> การโจมตีขณะที่อยู่ในพุ่มไม้จะนับเป็น <number of=\"BrushAttackTotal\">2</number> ครั้ง สำหรับเอฟเฟกต์เล็ง<keywordMajor>ยิงหัว</keywordMajor><br><br>การเล็ง<keywordMajor>ยิงหัว</keywordMajor>จะสร้าง<physicalDamage>ความเสียหายกายภาพเพิ่มเติม <number of=\"HeadShotBonusDamage\">60/70/80% (เลเวล 1/7/13) พลังโจมตี (+80% พลังโจมตี × โอกาสคริติคอล)</number> หน่วย</physicalDamage> พวกมันจะมีระยะเพิ่มขึ้นเป็นสองเท่ากับศัตรูที่ได้รับผล <spellName>90 Caliber Net</spellName> และ <spellName>Yordle Snap Trap</spellName> การเล็ง<keywordMajor>ยิงหัว</keywordMajor>ศัตรูที่ได้รับผล <spellName>Yordle Snap Trap</spellName> จะสร้าง<physicalDamage>ความเสียหายกายภาพเพิ่มขึ้น <number of=\"CaitlynW:HeadShotBonusDamage\">35/80/125/170/215 (+30% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>",
+            "values": {
+                "AttacksPerHeadshot": [
+                    5
+                ],
+                "BrushStackBonus": [
+                    1
+                ],
+                "CriticalStrikeScaling": [
+                    0.8
+                ],
+                "TowerCap": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "BrushAttackTotal": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "CaitlynW:HeadShotBonusDamage": {
+                    "text": "35/80/125/170/215 (+30% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                80,
+                                125,
+                                170,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% โบนัสพลังโจมตี",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HeadShotBonusDamage": {
+                    "text": "60/70/80% (เลเวล 1/7/13) พลังโจมตี (+80% พลังโจมตี × โอกาสคริติคอล)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/70/80% (เลเวล 1/7/13) พลังโจมตี",
+                            "levels": [
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-80% พลังโจมตี × โอกาสคริติคอล",
+                            "values": [
+                                -0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "160% พลังโจมตี × โอกาสคริติคอล",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "HeadShotMinionBonusDamage": {
+                    "text": "50/40/30% (เลเวล 1/7/13) พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/40/30% (เลเวล 1/7/13) พลังโจมตี",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{42962485}": {
+                    "text": "110% พลังโจมตี (+80% พลังโจมตี × โอกาสคริติคอล)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110% พลังโจมตี",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-80% พลังโจมตี × โอกาสคริติคอล",
+                            "values": [
+                                -0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "160% พลังโจมตี × โอกาสคริติคอล",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "CaitlynPassiveMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "CaitlynQ",
+            "name": "Piltover Peacemaker",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 มานา",
+            "range": [
+                1250
+            ],
+            "summary": "Caitlyn เร่งการทำงานของปืนยาวของเธอขึ้นมาในช่วง 1 วินาที เพื่อยิงกระสุนทะลุทะลวงสร้างความเสียหายทางกายภาพ (เป้าหมายที่โดนทีหลัง จะรับความเสียหายน้อยลง)",
+            "description": "Caitlyn ยกปืนไรเฟิลขึ้นมาเล็งเพื่อยิงกระสุนทะลุทะลวง สร้างความเสียหายกายภาพ 50/95/140/185/230 (+125/145/165/185/205% พลังโจมตี) หน่วย หลังจากที่ยิงโดนศัตรูตัวแรก มันจะขยายกว้างขึ้นและสร้างความเสียหายกายภาพ 30/57/84/111/138 (+75/87/99/111/123% พลังโจมตี) หน่วย\nศัตรูที่ถูกเผยตัวโดย Yordle Snap Trap จะได้รับความเสียหายเต็มจำนวนเสมอ",
+            "markup": "Caitlyn ยกปืนไรเฟิลขึ้นมาเล็งเพื่อยิงกระสุนทะลุทะลวง สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"InitialDamage\">50/95/140/185/230 (+125/145/165/185/205% พลังโจมตี)</number> หน่วย</physicalDamage> หลังจากที่ยิงโดนศัตรูตัวแรก มันจะขยายกว้างขึ้นและสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"SecondaryDamage\">30/57/84/111/138 (+75/87/99/111/123% พลังโจมตี)</number> หน่วย</physicalDamage><br><br>ศัตรูที่ถูกเผยตัวโดย <spellName>Yordle Snap Trap</spellName> จะได้รับความเสียหายเต็มจำนวนเสมอ",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "50/95/140/185/230"
+                },
+                {
+                    "name": "อัตราส่วนพลังโจมตีทั้งหมด",
+                    "text": "125/145/165/185/205%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    95,
+                    140,
+                    185,
+                    230
+                ],
+                "SecondaryMult": [
+                    0.6
+                ],
+                "tADRatio": [
+                    1.25,
+                    1.45,
+                    1.65,
+                    1.85,
+                    2.05
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/95/140/185/230 (+125/145/165/185/205% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                95,
+                                140,
+                                185,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "125/145/165/185/205% พลังโจมตี",
+                            "values": [
+                                1.25,
+                                1.45,
+                                1.65,
+                                1.85,
+                                2.05
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "30/57/84/111/138 (+75/87/99/111/123% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                57,
+                                84,
+                                111,
+                                138
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75/87/99/111/123% พลังโจมตี",
+                            "values": [
+                                0.75,
+                                0.87,
+                                0.99,
+                                1.11,
+                                1.23
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "tADRatio": [
+                            1.25,
+                            1.4,
+                            1.55,
+                            1.7,
+                            1.85
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "50/95/140/185/230 (+125/140/155/170/185% พลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "125/140/155/170/185% พลังโจมตี",
+                                    "values": [
+                                        1.25,
+                                        1.4,
+                                        1.55,
+                                        1.7,
+                                        1.85
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryDamage": {
+                            "text": "30/57/84/111/138 (+75/84/93/102/111% พลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        57,
+                                        84,
+                                        111,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "75/84/93/102/111% พลังโจมตี",
+                                    "values": [
+                                        0.75,
+                                        0.84,
+                                        0.93,
+                                        1.02,
+                                        1.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Caitlyn ยกปืนไรเฟิลขึ้นมาเล็งเพื่อยิงกระสุนทะลุทะลวง สร้างความเสียหายกายภาพ 50/95/140/185/230 (+125/140/155/170/185% พลังโจมตี) หน่วย หลังจากที่ยิงโดนศัตรูตัวแรก มันจะขยายกว้างขึ้นและสร้างความเสียหายกายภาพ 30/57/84/111/138 (+75/84/93/102/111% พลังโจมตี) หน่วย\nศัตรูที่ถูกเผยตัวโดย Yordle Snap Trap จะได้รับความเสียหายเต็มจำนวนเสมอ",
+                    "markup": "Caitlyn ยกปืนไรเฟิลขึ้นมาเล็งเพื่อยิงกระสุนทะลุทะลวง สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"InitialDamage\">50/95/140/185/230 (+125/140/155/170/185% พลังโจมตี)</number> หน่วย</physicalDamage> หลังจากที่ยิงโดนศัตรูตัวแรก มันจะขยายกว้างขึ้นและสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"SecondaryDamage\">30/57/84/111/138 (+75/84/93/102/111% พลังโจมตี)</number> หน่วย</physicalDamage><br><br>ศัตรูที่ถูกเผยตัวโดย <spellName>Yordle Snap Trap</spellName> จะได้รับความเสียหายเต็มจำนวนเสมอ"
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatio": [
+                            1.25,
+                            1.4,
+                            1.55,
+                            1.7,
+                            1.85
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "50/95/140/185/230 (+125/140/155/170/185% พลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "125/140/155/170/185% พลังโจมตี",
+                                    "values": [
+                                        1.25,
+                                        1.4,
+                                        1.55,
+                                        1.7,
+                                        1.85
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryDamage": {
+                            "text": "30/57/84/111/138 (+75/84/93/102/111% พลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        57,
+                                        84,
+                                        111,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "75/84/93/102/111% พลังโจมตี",
+                                    "values": [
+                                        0.75,
+                                        0.84,
+                                        0.93,
+                                        1.02,
+                                        1.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Caitlyn ยกปืนไรเฟิลขึ้นมาเล็งเพื่อยิงกระสุนทะลุทะลวง สร้างความเสียหายกายภาพ 50/95/140/185/230 (+125/140/155/170/185% พลังโจมตี) หน่วย หลังจากที่ยิงโดนศัตรูตัวแรก มันจะขยายกว้างขึ้นและสร้างความเสียหายกายภาพ 30/57/84/111/138 (+75/84/93/102/111% พลังโจมตี) หน่วย\nศัตรูที่ถูกเผยตัวโดย Yordle Snap Trap จะได้รับความเสียหายเต็มจำนวนเสมอ",
+                    "markup": "Caitlyn ยกปืนไรเฟิลขึ้นมาเล็งเพื่อยิงกระสุนทะลุทะลวง สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"InitialDamage\">50/95/140/185/230 (+125/140/155/170/185% พลังโจมตี)</number> หน่วย</physicalDamage> หลังจากที่ยิงโดนศัตรูตัวแรก มันจะขยายกว้างขึ้นและสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"SecondaryDamage\">30/57/84/111/138 (+75/84/93/102/111% พลังโจมตี)</number> หน่วย</physicalDamage><br><br>ศัตรูที่ถูกเผยตัวโดย <spellName>Yordle Snap Trap</spellName> จะได้รับความเสียหายเต็มจำนวนเสมอ"
+                }
+            },
+            "castTime": 0.625,
+            "missiles": [
+                {
+                    "spell": "CaitlynQ",
+                    "speed": 2200,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "CaitlynQ2",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CaitlynW",
+            "name": "Yordle Snap Trap",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynw.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 มานา",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                26,
+                22,
+                18,
+                14,
+                10
+            ],
+            "range": [
+                800
+            ],
+            "summary": "Caitlyn วางกับดัก เมื่อกับดักทำงาน มันจะแสดงตัวและหยุดการเคลื่อนที่ของแชมเปี้ยนศัตรูที่เหยียบเป็นเวลา 1.5 วินาที และทำให้ Caitlyn ได้รับ Headshot แบบเสริมพลัง",
+            "description": "Caitlyn วางกับดักที่จะตรึงแชมเปี้ยนศัตรูที่เหยียบมันเป็นเวลา 1.5 วินาที และได้รับ True Sight บนตัวพวกเขาเป็นเวลา 3 วินาที กับดักจะอยู่ได้นาน 30/35/40/45/50 วินาที และสามารถวางกับดักพร้อมกันได้สูงสุด 3/3/4/4/5 อัน สกิลนี้สามารถเก็บสะสมได้ 3/3/4/4/5 ชาร์จ (รีเฟรช 26/22/18/14/10 วินาที)\nเป้าหมายที่ถูกตรึงจากสกิลนี้จะได้รับความเสียหายกายภาพเพิ่มเติม 35/80/125/170/215 (+30% โบนัสพลังโจมตี) หน่วยจาก Headshot",
+            "markup": "Caitlyn วางกับดักที่จะ<status>ตรึง</status>แชมเปี้ยนศัตรูที่เหยียบมันเป็นเวลา <number of=\"RootDuration\">1.5</number> วินาที และได้รับ <keywordStealth>True Sight</keywordStealth> บนตัวพวกเขาเป็นเวลา 3 วินาที กับดักจะอยู่ได้นาน <number of=\"TrapDuration\">30/35/40/45/50</number> วินาที และสามารถวางกับดักพร้อมกันได้สูงสุด <number of=\"MaximumTraps\">3/3/4/4/5</number> อัน สกิลนี้สามารถเก็บสะสมได้ <number of=\"MaximumCharges\">3/3/4/4/5</number> ชาร์จ (รีเฟรช 26/22/18/14/10 วินาที)<br><br>เป้าหมายที่ถูกตรึงจากสกิลนี้จะได้รับ<physicalDamage>ความเสียหายกายภาพเพิ่มเติม <number of=\"HeadShotBonusDamage\">35/80/125/170/215 (+30% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>จาก <keywordMajor>Headshot</keywordMajor>",
+            "levelUp": [
+                {
+                    "name": "โบนัสความเสียหาย Headshot ในการยิงศัตรูที่ติดกับดักอยู่",
+                    "text": "35/80/125/170/215"
+                },
+                {
+                    "name": "ระยะเวลารีชาร์จ",
+                    "text": "26/22/18/14/10"
+                },
+                {
+                    "name": "จำนวนกับดักสูงสุด",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "ระยะเวลาของกับดัก",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    35,
+                    80,
+                    125,
+                    170,
+                    215
+                ],
+                "MaximumCharges": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MaximumTraps": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "TrapDuration": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ]
+            },
+            "formulas": {
+                "HeadShotBonusDamage": {
+                    "text": "35/80/125/170/215 (+30% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                80,
+                                125,
+                                170,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% โบนัสพลังโจมตี",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CaitlynE",
+            "name": "90 Caliber Net",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlyne.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 มานา",
+            "range": [
+                750
+            ],
+            "summary": "Caitlyn ยิงตาข่ายอันใหญ่ เพื่อลดความเร็วศัตรู แรงดีดจะผลัก Caitlyn ให้ถอยหลังกลับ",
+            "description": "Caitlyn ยิงตาข่าย พร้อมทำให้เธอกระเด็นถอยหลัง ตาข่ายจะสโลว์เป้าหมายแรกที่โดน 50% เป็นเวลา 1 วินาทีและสร้างความเสียหายเวท 80/130/180/230/280 (+80% พลังเวท) หน่วย",
+            "markup": "Caitlyn ยิงตาข่าย พร้อมทำให้เธอกระเด็นถอยหลัง ตาข่ายจะ<status>สโลว์</status>เป้าหมายแรกที่โดน <number of=\"SlowAmount\" unit=\"%\">50%</number> เป็นเวลา <number of=\"SlowDuration\">1</number> วินาทีและสร้าง<magicDamage>ความเสียหายเวท <number of=\"NetDamage\">80/130/180/230/280 (+80% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    50
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "NetDamage": {
+                    "text": "80/130/180/230/280 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "CaitlynEMissile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CaitlynR",
+            "name": "Ace in the Hole",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynr.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                3500
+            ],
+            "summary": "Caitlyn ใช้เวลาเล็งกระสุนสังหาร สร้างความเสียหายมหาศาลกับเป้าหมายเดี่ยวในระยะไกลมาก แต่แชมเปี้ยนของศัตรู สามารถเข้ามาขวางกระสุนให้พรรคพวกได้",
+            "description": "Caitlyn ใช้เวลาเล็กน้อยเพื่อทำการเล็งจุดสำคัญ จากนั้นเธอจะยิงกระสุนที่สร้างความเสียหายกายภาพ 300/475/650 (+100% โบนัสพลังโจมตี) (+90/142.5/195 × โอกาสคริติคอล) (+30% โบนัสพลังโจมตี × โอกาสคริติคอล) หน่วย แต่แชมเปี้ยนศัตรูคนอื่นสามารถเข้ามาขวางกระสุนแทนได้ สกิลนี้จะมอบ True Sight ให้กับเป้าหมายขณะที่กำลังเล็งยิง\nความเสียหายจะสเกลตามโอกาสคริติคอลและความเสียหายคริติคอลของ Caitlyn",
+            "markup": "Caitlyn ใช้เวลาเล็กน้อยเพื่อทำการเล็งจุดสำคัญ จากนั้นเธอจะยิงกระสุนที่สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"RTotalDamage\">300/475/650 (+100% โบนัสพลังโจมตี) (+90/142.5/195 × โอกาสคริติคอล) (+30% โบนัสพลังโจมตี × โอกาสคริติคอล)</number> หน่วย</physicalDamage> แต่แชมเปี้ยนศัตรูคนอื่นสามารถเข้ามาขวางกระสุนแทนได้ สกิลนี้จะมอบ <keywordStealth>True Sight</keywordStealth> ให้กับเป้าหมายขณะที่กำลังเล็งยิง<br><br><rules>ความเสียหายจะสเกลตามโอกาสคริติคอลและความเสียหายคริติคอลของ Caitlyn</rules>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "300/475/650"
+                }
+            ],
+            "values": {
+                "CriticalStrikeModifier": [
+                    0.3
+                ],
+                "RADRatio": [
+                    1
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ]
+            },
+            "formulas": {
+                "RTotalDamage": {
+                    "text": "300/475/650 (+100% โบนัสพลังโจมตี) (+90/142.5/195 × โอกาสคริติคอล) (+30% โบนัสพลังโจมตี × โอกาสคริติคอล)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-30% โบนัสพลังโจมตี × โอกาสคริติคอล",
+                            "values": [
+                                -0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "60% โบนัสพลังโจมตี × โอกาสคริติคอล",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-90/-142.5/-195 × โอกาสคริติคอล",
+                            "values": [
+                                -90,
+                                -142.5,
+                                -195
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "180/285/390 × โอกาสคริติคอล",
+                            "values": [
+                                90,
+                                142.5,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "CaitlynRMissile",
+                    "speed": 3200,
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3500
+            ],
+            "isChannel": true,
+            "canCancelChannel": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "โจมตีปกติ",
+        "ความเสียหายฉับพลัน"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.05929
+        }
+    ],
+    "attack": {
+        "castTime": 0.26003426,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CaitlynBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "CaitlynCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

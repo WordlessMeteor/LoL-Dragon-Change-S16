@@ -1,0 +1,551 @@
+{
+    "id": 60053,
+    "alias": "Jade_Blitzcrank",
+    "name": "Блицкранк",
+    "title": "Великий паровой голем",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60053.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.16,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 95,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BlitzcrankManaBarrierIcon",
+            "name": "Щит маны",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_manabarrier.png",
+            "ranks": 1,
+            "summary": "Перед получением урона при низком здоровье Блицкранк получает щит прочностью в долю текущ. маны. Эффект имеет перезарядку.",
+            "description": "Перед получением урона при здоровье ниже 20% Блицкранк получает щит прочностью 50% от текущ. маны на 10 сек. Щит маны срабатывает не чаще раза в 90 сек.",
+            "markup": "Перед получением урона при здоровье ниже <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">20%</number> Блицкранк получает <shield>щит</shield> прочностью <number of=\"ManaRatio\" times=\"100\" unit=\"%\">50%</number> от текущ. маны на <number of=\"ShieldDuration\">10</number> сек. <spellName>Щит маны</spellName> срабатывает не чаще раза в <number of=\"Cooldown\">90</number> сек.",
+            "values": {
+                "Cooldown": [
+                    90
+                ],
+                "HealthThreshold": [
+                    0.2
+                ],
+                "ManaRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "MaxHealthThreshold": {
+                    "text": "20% макс. здоровья",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "20% макс. здоровья",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BlitzcrankRocketGrab",
+            "name": "Ракетный захват",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_rocketgrab.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                140
+            ],
+            "costText": "140 Мана",
+            "range": [
+                1025
+            ],
+            "summary": "Блицкранк выстреливает правой рукой, притягивая первого пораженного врага к себе и нанося ему урон.",
+            "description": "Блицкранк выпускает правую руку, нанося 60/120/180/240/300 (+100% силы умений) магического урона, оглушая цель и притягивая ее к себе.",
+            "markup": "Блицкранк выпускает правую руку, нанося <magicDamage><number of=\"TotalDamage\">60/120/180/240/300 (+100% силы умений)</number> магического урона</magicDamage>, <status>оглушая</status> цель и <status>притягивая</status> ее к себе.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/120/180/240/300 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BlitzcrankRocketGrabMissile",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BlitzcrankOverdrive",
+            "name": "Перегрузка",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_overdrive.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Мана",
+            "range": [
+                1
+            ],
+            "summary": "Блицкранк перегружает себя, получая большой бонус к скорости передвижения и атаки.",
+            "description": "Блицкранк перегружает себя, на 8 сек. повышая свою скорость передвижения на 16/20/24/28/32% и скорость атаки на 30/38/46/54/62%.",
+            "markup": "Блицкранк перегружает себя, на <number of=\"Duration\">8</number> сек. повышая свою <speed>скорость передвижения</speed> на <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">16/20/24/28/32%</number> и <attackSpeed>скорость атаки</attackSpeed> на <number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/38/46/54/62%</number>.",
+            "levelUp": [
+                {
+                    "name": "Скорость передвижения",
+                    "text": "16/20/24/28/32%"
+                },
+                {
+                    "name": "Скорость атаки",
+                    "text": "30/38/46/54/62%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ],
+                "Duration": [
+                    8
+                ],
+                "MoveSpeedMod": [
+                    0.16,
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BlitzcrankPowerFist",
+            "name": "Силовой кулак",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_powerfist.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Мана",
+            "range": [
+                300
+            ],
+            "summary": "Блицкранк заряжает кулак энергией, чтобы нанести доп. урон и подбросить противника в воздух при следующей атаке.",
+            "description": "Блицкранк заряжает свой кулак, и его следующая автоатака дополнительно наносит 200% силы атаки ед. физ. урона и подбрасывает цель.",
+            "markup": "Блицкранк заряжает свой кулак, и его следующая автоатака дополнительно наносит <physicalDamage><number of=\"TotalDamage\">200% силы атаки</number> ед. физ. урона</physicalDamage> и <status>подбрасывает</status> цель.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200% силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% силы атаки",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BlitzcrankStaticField",
+            "name": "Статическое поле",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_staticfield.png",
+            "ranks": 3,
+            "cooldown": [
+                40
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Мана",
+            "range": [
+                600
+            ],
+            "summary": "Блицкранк пассивно бьет молниями в случайного врага неподалеку раз в несколько секунд. При активации умения наносит урон врагам поблизости и ненадолго накладывает на них безмолвие.",
+            "description": "Пассивно: Блицкранк бьет молниями в случ. врага поблизости, нанося 100/200/300 (+20% силы умений) ед. маг. урона раз в 2.5 сек.\nАктивно: наносит 150/275/400 (+100% силы умений) ед. маг. урона и накладывает безмолвие на врагов поблизости на 0.5 сек. Во время перезарядки Статического поля его пасс. эффект не действует.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> Блицкранк бьет молниями в случ. врага поблизости, нанося <magicDamage><number of=\"PassiveDamage\">100/200/300 (+20% силы умений)</number> ед. маг. урона</magicDamage> раз в <number of=\"PassiveHitRate\">2.5</number> сек.<br><br><spellActive>Активно:</spellActive> наносит <magicDamage><number of=\"ActiveDamage\">150/275/400 (+100% силы умений)</number> ед. маг. урона</magicDamage> и накладывает <status>безмолвие</status> на врагов поблизости на <number of=\"SilenceDuration\">0.5</number> сек. Во время перезарядки Статического поля его пасс. эффект не действует.",
+            "levelUp": [
+                {
+                    "name": "Урон от молний",
+                    "text": "100/200/300"
+                },
+                {
+                    "name": "Базовый урон активного эффекта",
+                    "text": "150/275/400"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveBaseDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "ActiveRange": [
+                    600
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "PassiveHitRate": [
+                    2.5
+                ],
+                "SilenceDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "150/275/400 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "100/200/300 (+20% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% силы умений",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Инициатор",
+        "Контроль"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BlitzcrankBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BlitzcrankCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BlitzcrankBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

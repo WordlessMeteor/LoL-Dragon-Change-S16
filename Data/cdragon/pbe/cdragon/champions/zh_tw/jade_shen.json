@@ -1,0 +1,711 @@
+{
+    "id": 60098,
+    "alias": "Jade_Shen",
+    "name": "慎",
+    "title": "暮光之眼",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60098.png",
+    "resource": "能量",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 19,
+        "armorPerLevel": 4,
+        "attackDamage": 57.875,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 175,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShenPassive",
+            "name": "氣合斬",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_kistrike.png",
+            "ranks": 1,
+            "cooldown": [
+                11
+            ],
+            "summary": "每隔一定時間，慎的下一次普攻會造成額外傷害。慎普攻士兵、野怪或英雄時，「氣勁打擊」冷卻時間會減少。",
+            "description": "每隔9秒，慎的下一次普攻會回復10/20/30 (等級 1/7/13)能量，並額外造成8–76 (等級 1–18) (+10% 額外生命)魔法傷害。每當慎普攻士兵、野怪或英雄時，慎的被動技能冷卻時間會減少1秒。",
+            "markup": "每隔<number of=\"PassiveCooldown\">9</number>秒，慎的下一次普攻會回復<number of=\"{f1de9730}\">10/20/30 (等級 1/7/13)</number>能量，並額外造成<magicDamage><number of=\"{5abc5b7f}\">8–76 (等級 1–18) (+10% 額外生命)</number>魔法傷害</magicDamage>。每當慎普攻士兵、野怪或英雄時，慎的被動技能冷卻時間會減少<number of=\"CooldownReduction\">1</number>秒。",
+            "values": {
+                "CooldownReduction": [
+                    1
+                ],
+                "HealthPercentDamageMod": [
+                    0.1
+                ],
+                "PassiveCooldown": [
+                    9
+                ]
+            },
+            "formulas": {
+                "{5abc5b7f}": {
+                    "text": "8–76 (等級 1–18) (+10% 額外生命)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                12,
+                                16,
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60,
+                                64,
+                                68,
+                                72,
+                                76
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% 額外生命",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{f1de9730}": {
+                    "text": "10/20/30 (等級 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShenQ",
+            "name": "利刃",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_vorpalblade.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 能量",
+            "range": [
+                475
+            ],
+            "summary": "對目標單位造成傷害並吸取其生命，普攻該目標的友軍會獲得治療。",
+            "description": "慎投擲一把利刃，對目標單位造成60/100/140/180/220 (+60% 魔法攻擊)魔法傷害，並標記目標5秒。友方對此目標施放的技能和普攻會在3秒內為其回復6/10/14/18/22 (+1.5% 最大生命)生命。以此技能擊殺敵軍則改為立即回復2/3.33/4.67/6/7.33 (+0.5% 最大生命)生命。",
+            "markup": "慎投擲一把利刃，對目標單位造成<magicDamage><number of=\"{bea6a524}\">60/100/140/180/220 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>，並標記目標<number of=\"MarkDuration_Jade\">5</number>秒。友方對此目標施放的技能和普攻會在<number of=\"HealDuration_Jade\">3</number>秒內為其回復<healing><number of=\"{3a1fcf2b}\">6/10/14/18/22 (+1.5% 最大生命)</number></healing>生命。以此技能擊殺敵軍則改為立即回復<healing><number of=\"{01153b5e}\">2/3.33/4.67/6/7.33 (+0.5% 最大生命)</number>生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "基礎治療量",
+                    "text": "6/10/14/18/22"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "APRatio_Jade": [
+                    0.6
+                ],
+                "BaseDamage_Jade": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BaseHealAmount_Jade": [
+                    6,
+                    10,
+                    14,
+                    18,
+                    22
+                ],
+                "HealDuration_Jade": [
+                    3
+                ],
+                "HealthPercentBonus_Jade": [
+                    0.015
+                ],
+                "InstantHealMod": [
+                    0.33333
+                ],
+                "MarkDuration_Jade": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{01153b5e}": {
+                    "text": "2/3.33/4.67/6/7.33 (+0.5% 最大生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.99998,
+                                3.3333,
+                                4.66662,
+                                5.99994,
+                                7.33326
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "0.5% 最大生命",
+                            "values": [
+                                0.00499995
+                            ]
+                        }
+                    ]
+                },
+                "{3a1fcf2b}": {
+                    "text": "6/10/14/18/22 (+1.5% 最大生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10,
+                                14,
+                                18,
+                                22
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1.5% 最大生命",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "{bea6a524}": {
+                    "text": "60/100/140/180/220 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShenQ",
+                    "speed": 1500,
+                    "castRange": [
+                        475
+                    ]
+                }
+            ],
+            "castRange": [
+                475
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShenW",
+            "name": "佯攻",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_feint.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 能量",
+            "range": [
+                20
+            ],
+            "summary": "慎賦予自身護盾，吸收數秒內受到的傷害。",
+            "description": "慎賦予自身60/100/140/180/220 (+60% 魔法攻擊)護盾，持續3秒。在此技能持續時間內，他的普攻會額外使氣勁打擊的冷卻時間減少1秒。",
+            "markup": "慎賦予自身<shield><number of=\"TotalShieldAmount\">60/100/140/180/220 (+60% 魔法攻擊)</number>護盾</shield>，持續<number of=\"ShieldDuration\">3</number>秒。在此技能持續時間內，他的普攻會額外使<keywordMajor>氣勁打擊</keywordMajor>的冷卻時間減少<number of=\"PassiveCooldownReduction\">1</number>秒。",
+            "levelUp": [
+                {
+                    "name": "已阻擋的傷害",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APShieldMod": [
+                    0.6
+                ],
+                "BaseShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "PassiveCooldownReduction": [
+                    1
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalShieldAmount": {
+                    "text": "60/100/140/180/220 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShenE",
+            "name": "影襲",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_shadowdash.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 能量",
+            "range": [
+                575
+            ],
+            "summary": "慎迅速衝向指定位置，嘲諷路徑上的敵方英雄並造成少量傷害。",
+            "description": "慎衝刺，嘲諷敵軍1.5秒，並在碰撞到敵方英雄時造成50/85/120/155/190 (+50% 魔法攻擊)魔法傷害。被嘲諷的英雄會被迫普攻慎，造成的物理傷害降低50%。每命中一名英雄，回復40能量。",
+            "markup": "慎衝刺，<status>嘲諷</status>敵軍<number of=\"TauntDuration\">1.5</number>秒，並在碰撞到敵方英雄時造成<magicDamage><number of=\"{05bf97a8}\">50/85/120/155/190 (+50% 魔法攻擊)</number>魔法傷害</magicDamage>。<status>被嘲諷</status>的英雄會被迫普攻慎，造成的物理傷害降低<number of=\"PhysDamageReductionRatio\" times=\"100\" unit=\"%\">50%</number>。每命中一名英雄，回復<keywordMajor><number of=\"EnergyRestore\">40</number>能量</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "輸出傷害",
+                    "text": "50/85/120/155/190"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "CollisionPadding": [
+                    15
+                ],
+                "DashBonusSpeed": [
+                    800
+                ],
+                "EndRadius": [
+                    200
+                ],
+                "EnergyRestore": [
+                    40
+                ],
+                "MaximumDistance": [
+                    575
+                ],
+                "MinimumDistance": [
+                    300
+                ],
+                "PhysDamageReductionRatio": [
+                    0.5
+                ],
+                "StartRadius": [
+                    150
+                ],
+                "TauntDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{05bf97a8}": {
+                    "text": "50/85/120/155/190 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                575
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShenR",
+            "name": "並肩作戰",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_standunited.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "慎用護盾保護友方英雄免於受到傷害，並在稍後傳送到目標位置。",
+            "description": "慎為一名友方英雄賦予250/550/850 (+135% 魔法攻擊)護盾，持續5秒。在引導3秒後，慎會傳送到友軍的位置。",
+            "markup": "慎為一名友方英雄賦予<shield><number of=\"TotalShield\">250/550/850 (+135% 魔法攻擊)</number>護盾</shield>，持續<number of=\"ShieldDuration\">5</number>秒。在引導<number of=\"ChannelDuration\">3</number>秒後，慎會傳送到友軍的位置。",
+            "levelUp": [
+                {
+                    "name": "護盾值",
+                    "text": "250/550/850"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "ArrivalCheckRadiusInvisible": [
+                    600
+                ],
+                "ArrivalCheckRadiusVisible": [
+                    2000
+                ],
+                "ArrivalPersonalSpace": [
+                    175
+                ],
+                "BaseShieldAmount": [
+                    250,
+                    550,
+                    850
+                ],
+                "ChannelDuration": [
+                    3
+                ],
+                "ShieldAPRatio": [
+                    1.35
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "250/550/850 (+135% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                550,
+                                850
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "135% 魔法攻擊",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                25000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "團隊守護",
+        "決鬥者"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShenBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.26666,
+            "totalTime": 1.536
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShenBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

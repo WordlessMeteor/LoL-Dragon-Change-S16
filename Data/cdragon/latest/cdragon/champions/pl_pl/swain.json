@@ -1,0 +1,1127 @@
+{
+    "id": 50,
+    "alias": "Swain",
+    "name": "Swain",
+    "title": "Wielki Generał Noxusu",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/50.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 99,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 34,
+        "magicResistPerLevel": 1.55,
+        "mana": 400,
+        "manaPerLevel": 29,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SwainPassive",
+            "name": "Krwiożercze Stado",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_p.png",
+            "ranks": 1,
+            "range": [
+                1150
+            ],
+            "description": "Swain zyskuje Skrawek Duszy dzięki Wizji Imperium, Nigdyruchowi i śmierciom wrogich bohaterów. Skrawek Duszy przywraca Swainowi 6% maksymalnego zdrowia i na stałe przyznaje mu 15 pkt. maksymalnego zdrowia.\nZebrane Skrawki Duszy: @f1@\nCałkowite zyskane zdrowie: 15 za ładunek pkt.",
+            "markup": "Swain zyskuje <font color='#FF3F3F' size='18'>Skrawek Duszy</font> dzięki <spellName>Wizji Imperium</spellName>, <spellName>Nigdyruchowi</spellName> i śmierciom wrogich bohaterów. <font color='#FF3F3F' size='18'>Skrawek Duszy</font> przywraca Swainowi <healing><number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number> maksymalnego zdrowia</healing> i na stałe przyznaje mu <healing><number of=\"HealthIncrement\">15</number> pkt. maksymalnego zdrowia</healing>.<br><br>Zebrane Skrawki Duszy: @f1@<br>Całkowite zyskane zdrowie: <scaleHealth><number of=\"MaxHealthGained\">15 za ładunek</number> pkt.</scaleHealth>",
+            "values": {
+                "HealthIncrement": [
+                    15
+                ],
+                "SoulCollectionRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "MaxHealthGained": {
+                    "text": "15 za ładunek",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "15 za ładunek",
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealCalculated": {
+                    "text": "600% / 100 maksymalnego zdrowia",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "600% / 100 maksymalnego zdrowia",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealPercent": {
+                    "text": "6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealthIncrement": [
+                            12
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthGained": {
+                            "text": "12 za ładunek",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "12 za ładunek",
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Swain zyskuje Skrawek Duszy dzięki Wizji Imperium, Nigdyruchowi i śmierciom wrogich bohaterów. Skrawek Duszy przywraca Swainowi 6% maksymalnego zdrowia i na stałe przyznaje mu 12 pkt. maksymalnego zdrowia.\nZebrane Skrawki Duszy: @f1@\nCałkowite zyskane zdrowie: 12 za ładunek pkt.",
+                    "markup": "Swain zyskuje <font color='#FF3F3F' size='18'>Skrawek Duszy</font> dzięki <spellName>Wizji Imperium</spellName>, <spellName>Nigdyruchowi</spellName> i śmierciom wrogich bohaterów. <font color='#FF3F3F' size='18'>Skrawek Duszy</font> przywraca Swainowi <healing><number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number> maksymalnego zdrowia</healing> i na stałe przyznaje mu <healing><number of=\"HealthIncrement\">12</number> pkt. maksymalnego zdrowia</healing>.<br><br>Zebrane Skrawki Duszy: @f1@<br>Całkowite zyskane zdrowie: <scaleHealth><number of=\"MaxHealthGained\">12 za ładunek</number> pkt.</scaleHealth>"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castRange": [
+                1150
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SwainQ",
+            "name": "Ręka Śmierci",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Swain wystrzeliwuje kilka pocisków nieziemskiej mocy, które przebijają się przez wrogów. Wrogowie otrzymują więcej obrażeń za każdy pocisk, który ich trafi.",
+            "description": "Swain wystrzeliwuje 5 pocisków nieziemskiej mocy, zadając 60/90/120/150/180 (+45% mocy umiejętności) pkt. obrażeń magicznych plus 15/22.5/30/37.5/45 (+11.25% mocy umiejętności) pkt. obrażeń magicznych za każdy kolejny trafiony pocisk (maks. 120/180/240/300/360 (+90% mocy umiejętności) pkt. obrażeń magicznych).",
+            "markup": "Swain wystrzeliwuje 5 pocisków nieziemskiej mocy, zadając <magicDamage><number of=\"InitialDamage\">60/90/120/150/180 (+45% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> plus <magicDamage><number of=\"ExtraBoltDamage\">15/22.5/30/37.5/45 (+11.25% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> za każdy kolejny trafiony pocisk (maks. <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+90% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Obrażenia od pocisku",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BoundaryCheckRange": [
+                    725
+                ],
+                "ExtraBoltRatio": [
+                    0.25
+                ],
+                "FirstBoltAPRatio": [
+                    0.45
+                ],
+                "MaxDamageMultiTOOLTIP": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExtraBoltDamage": {
+                    "text": "15/22.5/30/37.5/45 (+11.25% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "11.25% mocy umiejętności",
+                            "values": [
+                                0.1125
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+45% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% mocy umiejętności",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+90% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% mocy umiejętności",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SwainW",
+            "name": "Wizja Imperium",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "summary": "Swain otwiera oko demona, które zadaje obrażenia i spowalnia wrogów. Trafieni bohaterowi zostają ujawnieni i dają Swainowi Skrawek Duszy.",
+            "description": "Swain otwiera demoniczne oko, odkrywając wybrany obszar na 1,5 sek. Następnie zadaje 70/115/160/205/250 (+60% mocy umiejętności) pkt. obrażeń magicznych i spowalnia o 50% na 1.5 sek.\nTrafieni bohaterowie zapewniają Swainowi Skrawek Duszy i zostają ujawnieni na 6 sek.",
+            "details": "Zadaje 35/57.5/80/102.5/125 (+30% mocy umiejętności) pkt. obrażeń stworom.",
+            "markup": "Swain otwiera demoniczne oko, odkrywając wybrany obszar na 1,5 sek. Następnie zadaje <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalnia</status> o <number of=\"Slow\" times=\"-100\" unit=\"%\">50%</number> na <number of=\"SlowDuration\">1.5</number> sek.<br><br>Trafieni bohaterowie zapewniają Swainowi <font color='#FF3F3F' size='18'>Skrawek Duszy</font> i zostają ujawnieni na <number of=\"RevealDuration\">6</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Zasięg",
+                    "text": "5500/6000/6500/7000/7500"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "EffectRadius": [
+                    325
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RevealDuration": [
+                    6
+                ],
+                "Slow": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    420
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "35/57.5/80/102.5/125 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                57.5,
+                                80,
+                                102.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "displayRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SwainE",
+            "name": "Nigdyruch",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Swain wystrzeliwuje do przodu falę demonicznej mocy. Następnie wraca ona do Swaina i unieruchamia trafionych wrogów. Wówczas może on przyciągnąć wszystkich usidlonych bohaterów bliżej. Ta umiejętność ma krótszy czas odnowienia podczas Demonicznego Wzejścia.",
+            "description": "Swain posyła falę demonicznej mocy, która do niego wraca i eksploduje przy trafieniu pierwszego wroga, zadając 90/130/170/210/250 (+70% mocy umiejętności) pkt. obrażeń magicznych i unieruchamiając wrogów na obszarze na 1.5 sek.\nUnieruchomienie wrogiego bohatera pozwala Swainowi ponownie aktywować tę umiejętność, aby przyciągnąć wszystkich wrogich bohaterów unieruchomionych przez Nigdyruch i uzyskać Skrawek Duszy za każdego z nich.",
+            "details": "Nigdyruch tymczasowo pozwala widzieć unieruchomionych bohaterów.",
+            "markup": "Swain posyła falę demonicznej mocy, która do niego wraca i eksploduje przy trafieniu pierwszego wroga, zadając <magicDamage><number of=\"SecondaryDamage\">90/130/170/210/250 (+70% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>unieruchamiając</status> wrogów na obszarze na <number of=\"RootDuration\">1.5</number> sek.<br><br><status>Unieruchomienie</status> wrogiego bohatera pozwala Swainowi ponownie aktywować tę umiejętność, aby przyciągnąć wszystkich wrogich bohaterów <status>unieruchomionych</status> przez <spellName>Nigdyruch</spellName> i uzyskać <font color='#FF3F3F' size='18'>Skrawek Duszy</font> za każdego z nich.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    0.2
+                ],
+                "E2Damage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "E2Ratio": [
+                    0.7
+                ],
+                "ExplosionRadius": [
+                    205
+                ],
+                "PullDistance": [
+                    290
+                ],
+                "RootDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "SecondaryDamage": {
+                    "text": "90/130/170/210/250 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SwainE2",
+                    "name": "Nigdyruch",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_e2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "range": [
+                        1150
+                    ],
+                    "description": "Przyciągnij wszystkich bohaterów unieruchomionych przez Nigdyruch w swoją stronę, zyskując Skrawek Duszy za każdego z nich.",
+                    "markup": "Przyciągnij wszystkich bohaterów <status>unieruchomionych</status> przez <spellName>Nigdyruch</spellName> w swoją stronę, zyskując <font color='#FF3F3F' size='18'>Skrawek Duszy</font> za każdego z nich.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SwainE",
+                            "movement": "accelerating",
+                            "speed": 1125,
+                            "width": 85,
+                            "minSpeed": 1125,
+                            "maxSpeed": 1800,
+                            "acceleration": 1125,
+                            "castRange": [
+                                850
+                            ]
+                        },
+                        {
+                            "spell": "SwainEReturnMissile",
+                            "movement": "accelerating",
+                            "speed": 2000,
+                            "width": 90,
+                            "minSpeed": 2000,
+                            "maxSpeed": 2800,
+                            "acceleration": 2000,
+                            "castRange": [
+                                1600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1150
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SwainE",
+                    "movement": "accelerating",
+                    "speed": 1125,
+                    "width": 85,
+                    "minSpeed": 1125,
+                    "maxSpeed": 1800,
+                    "acceleration": 1125,
+                    "castRange": [
+                        850
+                    ]
+                },
+                {
+                    "spell": "SwainEReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 2000,
+                    "maxSpeed": 2800,
+                    "acceleration": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SwainR",
+            "name": "Demoniczne Wzejście",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Swain przeobraża się w demona i wysysa zdrowie pobliskich wrogich bohaterów, stworów i neutralnych potworów. Swain może rzucić Rozbłysk Demona, aby zdziesiątkować i spowolnić pobliskich wrogów przy pomocy eksplozji płomieni duszy. Ta forma jest nieograniczona czasowo, dopóki Swain wysysa wrogich bohaterów.",
+            "description": "Swain uwalnia demona, zadając 15/25/35 (+4% mocy umiejętności) pkt. obrażeń magicznych i wysysając 15/30/45 (+5% mocy umiejętności) (+1.5% dodatkowego zdrowia) pkt. zdrowia na sekundę wrogom w zasięgu. Jego demoniczna energia wyczerpuje się z czasem, ale można ją ładować w nieskończoność, wysysając wrogich bohaterów, a udział w zabójstwie zregeneruje ją do maksimum.\nPo 2 sek. i co każde kolejne 8 sek. po przemianie Swain może rzucić Rozbłysk Demona, który zadaje 150/250/350 (+40% mocy umiejętności) pkt. obrażeń magicznych i spowalnia wrogów o 50%, zanikające w ciągu 1.5 sek.",
+            "details": "Leczenie przeciwko jednostkom niebędącymi bohaterami zostaje zmniejszone do 10%.\nZużywa 10 pkt. demonicznej energii na sekundę. Po 5 sek. wartość ta wzrasta do 15 pkt.\nPrzywraca 20 pkt. demonicznej energii na sekundę, wysysając wrogich bohaterów.",
+            "markup": "Swain uwalnia demona, zadając <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i wysysając <healing><number of=\"HealingCalc\">15/30/45 (+5% mocy umiejętności) (+1.5% dodatkowego zdrowia)</number> pkt. zdrowia</healing> na sekundę wrogom w zasięgu. Jego demoniczna energia wyczerpuje się z czasem, ale można ją ładować w nieskończoność, wysysając wrogich bohaterów, a udział w zabójstwie zregeneruje ją do maksimum.<br><br>Po <number of=\"DemonflareCastDelay\">2</number> sek. i co każde kolejne <number of=\"DemonflareCooldownTooltip\">8</number> sek. po przemianie Swain może rzucić <spellName>Rozbłysk Demona</spellName>, który zadaje <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalnia</status> wrogów o <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number>, zanikające w ciągu <number of=\"DemonflareSlowDuration\">1.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia wysysania",
+                    "text": "15/25/35"
+                },
+                {
+                    "name": "Leczenie wysysania",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "Obrażenia Rozbłysku Demona",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "AmpTime": [
+                    5
+                ],
+                "BasePercentHealthSteal": [
+                    0
+                ],
+                "DamageAPRatio": [
+                    0.04
+                ],
+                "DamagePerSecond": [
+                    15,
+                    25,
+                    35
+                ],
+                "DegenAmpAmount": [
+                    15
+                ],
+                "DemonPowerDegen": [
+                    10
+                ],
+                "DemonPowerMax": [
+                    50
+                ],
+                "DemonPowerRegen": [
+                    20
+                ],
+                "DemonflareCastDelay": [
+                    2
+                ],
+                "DemonflareCooldownTooltip": [
+                    8
+                ],
+                "DemonflareDamageBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "DemonflareDamageRatio": [
+                    0.4
+                ],
+                "DemonflareSlowAmount": [
+                    0.5
+                ],
+                "DemonflareSlowDuration": [
+                    1.5
+                ],
+                "DotDuration": [
+                    0
+                ],
+                "HealAPRatio": [
+                    0.05
+                ],
+                "HealHPRatio": [
+                    0.015
+                ],
+                "HealPerSecond": [
+                    15,
+                    30,
+                    45
+                ],
+                "MaxDemonflareCast": [
+                    100
+                ],
+                "MinDamage": [
+                    0
+                ],
+                "MinionMonsterHealReduction": [
+                    0.1
+                ],
+                "TicksPerSecond": [
+                    0
+                ],
+                "TimeBetweenTicks": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "15/25/35 (+4% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% mocy umiejętności",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "DemonflareDamageTotal": {
+                    "text": "150/250/350 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "HealingCalc": {
+                    "text": "15/30/45 (+5% mocy umiejętności) (+1.5% dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% mocy umiejętności",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.5% dodatkowego zdrowia",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "MinionMonsterHeal": {
+                    "text": "1.5/3/4.5 (+0.5% mocy umiejętności) (+0.15% dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5,
+                                3,
+                                4.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% mocy umiejętności",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.15% dodatkowego zdrowia",
+                            "values": [
+                                0.0015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DegenAmpAmount": [
+                            20
+                        ],
+                        "DemonPowerDegen": [
+                            15
+                        ],
+                        "DemonPowerRegen": [
+                            25
+                        ],
+                        "HealHPRatio": [
+                            0.01
+                        ],
+                        "HealPerSecond": [
+                            10,
+                            15,
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingCalc": {
+                            "text": "10/15/20 (+5% mocy umiejętności) (+1% dodatkowego zdrowia)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% mocy umiejętności",
+                                    "values": [
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "1% dodatkowego zdrowia",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionMonsterHeal": {
+                            "text": "1/1.5/2 (+0.5% mocy umiejętności) (+0.1% dodatkowego zdrowia)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.5% mocy umiejętności",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.1% dodatkowego zdrowia",
+                                    "values": [
+                                        0.001
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Swain uwalnia demona, zadając 15/25/35 (+4% mocy umiejętności) pkt. obrażeń magicznych i wysysając 10/15/20 (+5% mocy umiejętności) (+1% dodatkowego zdrowia) pkt. zdrowia na sekundę wrogom w zasięgu. Jego demoniczna energia wyczerpuje się z czasem, ale można ją ładować w nieskończoność, wysysając wrogich bohaterów, a udział w zabójstwie zregeneruje ją do maksimum.\nPo 2 sek. i co każde kolejne 8 sek. po przemianie Swain może rzucić Rozbłysk Demona, który zadaje 150/250/350 (+40% mocy umiejętności) pkt. obrażeń magicznych i spowalnia wrogów o 50%, zanikające w ciągu 1.5 sek.",
+                    "markup": "Swain uwalnia demona, zadając <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i wysysając <healing><number of=\"HealingCalc\">10/15/20 (+5% mocy umiejętności) (+1% dodatkowego zdrowia)</number> pkt. zdrowia</healing> na sekundę wrogom w zasięgu. Jego demoniczna energia wyczerpuje się z czasem, ale można ją ładować w nieskończoność, wysysając wrogich bohaterów, a udział w zabójstwie zregeneruje ją do maksimum.<br><br>Po <number of=\"DemonflareCastDelay\">2</number> sek. i co każde kolejne <number of=\"DemonflareCooldownTooltip\">8</number> sek. po przemianie Swain może rzucić <spellName>Rozbłysk Demona</spellName>, który zadaje <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalnia</status> wrogów o <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number>, zanikające w ciągu <number of=\"DemonflareSlowDuration\">1.5</number> sek."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "SwainRSoulFlare",
+                    "name": "Rozbłysk Demona",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        8
+                    ],
+                    "costText": "Darmowa",
+                    "range": [
+                        700
+                    ],
+                    "description": "Swain wyzwala eksplozję płomieni duszy, która zadaje 150/250/350 (+40% mocy umiejętności) pkt. obrażeń magicznych i spowalnia wrogów o 50%. Efekt ten zmniejsza się w ciągu 1.5 sek.",
+                    "markup": "Swain wyzwala eksplozję płomieni duszy, która zadaje <magicDamage><number of=\"SwainR:DemonflareDamageTotal\">150/250/350 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>  i <status>spowalnia</status> wrogów o <number of=\"SwainR:DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number>. Efekt ten zmniejsza się w ciągu <number of=\"SwainR:DemonflareSlowDuration\">1.5</number> sek.",
+                    "formulas": {
+                        "SwainR:DemonflareDamageTotal": {
+                            "text": "150/250/350 (+40% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% mocy umiejętności",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowAmount": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowDuration": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        1100
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Mag bitewny",
+        "Samoleczenie"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01623
+        }
+    ],
+    "attack": {
+        "castTime": 0.224,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SwainBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

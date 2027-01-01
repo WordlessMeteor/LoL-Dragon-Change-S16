@@ -1,0 +1,808 @@
+{
+    "id": 2,
+    "alias": "Olaf",
+    "name": "Όλαφ",
+    "title": "ο Μπερζέρκερ",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.7,
+        "attackRange": 125,
+        "attackSpeed": 0.72,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 119,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 316,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OlafBerzerkerRage",
+            "name": "Οργή του Αφιονισμένου",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafp.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "Ο Όλαφ αποκτά Ταχύτητα Επίθεσης και Αρπαγή Ζωής ανάλογα με τη Ζωή που του λείπει.",
+            "description": "Ο Όλαφ αποκτά έως και 50–100% (Επίπεδο 1–18) Ταχύτητα Επίθεσης και 8–25% (Επίπεδο 1–18) Αρπαγή Ζωής, ανάλογα με τη Ζωή που του λείπει.",
+            "details": "Μεγιστοποιείται όταν η Ζωή φτάνει στο 30%",
+            "markup": "Ο Όλαφ αποκτά έως και <attackSpeed><number of=\"MaxAttackSpeed\" times=\"100\" unit=\"%\">50–100% (Επίπεδο 1–18)</number> Ταχύτητα Επίθεσης</attackSpeed> και <number of=\"MaxLifeSteal\" times=\"100\" unit=\"%\">8–25% (Επίπεδο 1–18)</number> Αρπαγή Ζωής, ανάλογα με τη Ζωή που του λείπει.",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.009
+                ],
+                "MaxStatsThreshold": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxAttackSpeed": {
+                    "text": "50–100% (Επίπεδο 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.521176,
+                                0.543382,
+                                0.566618,
+                                0.590882,
+                                0.616176,
+                                0.6425,
+                                0.669853,
+                                0.698235,
+                                0.727647,
+                                0.758088,
+                                0.789559,
+                                0.822059,
+                                0.855588,
+                                0.890147,
+                                0.925735,
+                                0.962353,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaxLifeSteal": {
+                    "text": "8–25% (Επίπεδο 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0872,
+                                0.09475,
+                                0.10265,
+                                0.1109,
+                                0.1195,
+                                0.12845,
+                                0.13775,
+                                0.1474,
+                                0.1574,
+                                0.16775,
+                                0.17845,
+                                0.1895,
+                                0.2009,
+                                0.21265,
+                                0.22475,
+                                0.2372,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "OlafAxeThrowCast",
+            "name": "Τσεκούρωμα",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafq.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Μάνα",
+            "range": [
+                1000
+            ],
+            "summary": "Ο Όλαφ πετάει ένα τσεκούρι στο έδαφος σε μια στοχευμένη περιοχή, το οποίο προκαλεί ζημιά στους εχθρούς που διαπερνά και μειώνει τη Θωράκιση και την Ταχύτητα Κίνησής τους. Αν ο Όλαφ σηκώσει το τσεκούρι, ο Χρόνος Επαναφόρτισης της ικανότητας μηδενίζεται.",
+            "description": "Ο Όλαφ ρίχνει ένα τσεκούρι, προκαλώντας 70/120/170/220/270 (+100% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά και Επιβραδύνοντας κατά 30/35/40/45/50% για έως και 3 δευτ. (ανάλογα με την απόσταση που διανύθηκε). Οι Ήρωες που χτυπά χάνουν 20% Θωράκιση για 4 δευτ.\nΑν ο Όλαφ σηκώσει το τσεκούρι, ο Χρόνος Επαναφόρτισης της Ικανότητας μειώνεται στα 2.5 δευτ. ή επαναφέρεται πλήρως εάν έχουν περάσει 2.5 δευτ.",
+            "details": "Προκαλεί 20/45/70/95/120 μπόνους ζημιά σε τέρατα.",
+            "markup": "Ο Όλαφ ρίχνει ένα τσεκούρι, προκαλώντας <physicalDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> και <status>Επιβραδύνοντας</status> κατά <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> για έως και <number of=\"MaxSlowDuration\">3</number> δευτ. (ανάλογα με την απόσταση που διανύθηκε). Οι Ήρωες που χτυπά χάνουν <scaleArmor><number of=\"ShredAmount\" times=\"100\" unit=\"%\">20%</number> Θωράκιση</scaleArmor> για <number of=\"DebuffDuration\">4</number> δευτ.<br><br>Αν ο Όλαφ σηκώσει το τσεκούρι, ο Χρόνος Επαναφόρτισης της Ικανότητας μειώνεται στα <number of=\"TooltipCDRefund\">2.5</number> δευτ. ή επαναφέρεται πλήρως εάν έχουν περάσει <number of=\"TooltipCDRefund\">2.5</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Ζημιά σε τέρατα",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxSlowDistance": [
+                    800
+                ],
+                "MaxSlowDuration": [
+                    3
+                ],
+                "MinSlowDistance": [
+                    400
+                ],
+                "MinSlowDuration": [
+                    1
+                ],
+                "MinimumCooldown": [
+                    2.5
+                ],
+                "MinimumRange": [
+                    425
+                ],
+                "MonsterDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "ShredAmount": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TooltipCDRefund": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+100% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "OlafAxeThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "OlafAxeThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OlafFrenziedStrikes",
+            "name": "Σφίξε Τα Δόντια",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafw.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Μάνα",
+            "range": [
+                700
+            ],
+            "summary": "Ο Όλαφ αυξάνει την Ταχύτητα Επίθεσής του και αποκτά Ασπίδα.",
+            "description": "Ο Όλαφ αποκτά 40/50/60/70/80% Ταχύτητα Επίθεσης για 5 δευτ. και Ασπίδα 10/40/70/100/130 συν 17.5% της Ζωής που του λείπει (έως και το πολύ 10/40/70/100/130 (+12.25% μέγιστης Ζωής) Ασπίδα κάτω από 30% Ζωή) για 2.5 δευτ.",
+            "markup": "Ο Όλαφ αποκτά <attackSpeed><number of=\"Attackspeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> Ταχύτητα Επίθεσης</attackSpeed> για <number of=\"Duration\">5</number> δευτ. και <shield>Ασπίδα <number of=\"BaseShield\">10/40/70/100/130</number> συν <number of=\"ShieldPercMissingHP\" times=\"100\" unit=\"%\">17.5%</number> της Ζωής που του λείπει (έως και το πολύ <number of=\"MaxShieldCalc\">10/40/70/100/130 (+12.25% μέγιστης Ζωής)</number> Ασπίδα κάτω από <number of=\"ThresholdForMax\" times=\"100\" unit=\"%\">30%</number> Ζωή)</shield> για <number of=\"ShieldDuration\">2.5</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ταχύτητα Επίθεσης",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Βασική Ασπίδα",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "Attackspeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "BaseShield": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "Duration": [
+                    5
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldPercMissingHP": [
+                    0.175
+                ],
+                "ThresholdForMax": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxShieldCalc": {
+                    "text": "10/40/70/100/130 (+12.25% μέγιστης Ζωής)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.25% μέγιστης Ζωής",
+                            "values": [
+                                0.1225
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "10/40/70/100/130 (+17.5% Ζωής που λείπει)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "missing health",
+                            "text": "17.5% Ζωής που λείπει",
+                            "values": [
+                                0.175
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OlafRecklessStrike",
+            "name": "Παράτολμο Χτύπημα",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafe.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Κοστίζει 28/46/64/82/100 (+20% Ζημιάς Επίθεσης) Ζωή",
+            "range": [
+                325
+            ],
+            "summary": "Ο Όλαφ επιτίθεται με τόση δύναμη που προκαλεί Πραγματική Ζημιά στον στόχο, αλλά και στον εαυτό του και αναπληρώνει το κόστος σε Ζωή αν καταστρέψει το στόχο.",
+            "description": "Ο Όλαφ επιτίθεται μανιασμένα με τα τσεκούρια του και προκαλεί 70/115/160/205/250 (+50% Ζημιάς Επίθεσης) Πραγματική Ζημιά. Αν ο αντίπαλος πεθάνει, το κόστος επιστρέφεται.\nΟι επιθέσεις μειώνουν τον Χρόνο Επαναφόρτισης αυτής της ικανότητας κατά 1 δευτερόλεπτο και κατά 2 δευτερόλεπτα όταν επιτίθεται σε τέρατα.",
+            "details": "Ο χρόνος χρήσης προσαρμόζεται ανάλογα με την μπόνους Ταχύτητα Επίθεσης.",
+            "markup": "Ο Όλαφ επιτίθεται μανιασμένα με τα τσεκούρια του και προκαλεί <trueDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% Ζημιάς Επίθεσης)</number> Πραγματική Ζημιά</trueDamage>. Αν ο αντίπαλος πεθάνει, το κόστος επιστρέφεται. <br><br>Οι επιθέσεις μειώνουν τον Χρόνο Επαναφόρτισης αυτής της ικανότητας κατά 1 δευτερόλεπτο και κατά 2 δευτερόλεπτα όταν επιτίθεται σε τέρατα.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseHealthCost": [
+                    28,
+                    46,
+                    64,
+                    82,
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    125
+                ],
+                "Cast_Time_Base": [
+                    0.25
+                ],
+                "Cast_Time_Min": [
+                    0.175
+                ],
+                "ChampionRefresh": [
+                    1
+                ],
+                "HealthCostADRatio": [
+                    0.2
+                ],
+                "HealthCostPercent": [
+                    0.4
+                ],
+                "MonsterRefresh": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthCostCalc": {
+                    "text": "28/46/64/82/100 (+20% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% Ζημιάς Επίθεσης",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% Ζημιάς Επίθεσης",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{fcf1daee}": {
+                    "text": "28/46/64/82/100 (+20% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% Ζημιάς Επίθεσης",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OlafRagnarok",
+            "name": "Ράγκναροκ",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "summary": "Ο Όλαφ αποκτά παθητικά αυξημένη Θωράκιση και Αντίσταση Μαγείας. Μπορεί να ενεργοποιήσει αυτήν την ικανότητα για να γίνει άτρωτος στις ακινητοποιήσεις για όσο χρόνο επιτίθεται.",
+            "description": "Παθητική: Ο Όλαφ αποκτά 10/15/20 Θωράκιση και 10/15/20 Αντίσταση Μαγείας.\nΕνεργή: Ο Όλαφ απαλλάσσεται από όλες τις επιδράσεις Ακινητοποίησης και Εξουδετέρωσης στον εαυτό του και δεν μπορεί να επηρεαστεί από αυτές για τα επόμενα 3 δευτ. Όσο είναι ενεργή, ο Όλαφ αποκτά Ζημιά Επίθεσης 10/20/30 (+25% Ζημιάς Επίθεσης). Όταν χτυπά έναν Ήρωα με επίθεση ή το Παράτολμο Χτύπημα, η διάρκεια παρατείνεται κατά 2.5 δευτ.\nΕπιπλέον, ο Όλαφ αποκτά Ταχύτητα Κίνησης 20/45/70% όταν κινείται προς αντίπαλους Ήρωες για 1 δευτ.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Ο Όλαφ αποκτά <scaleArmor><number of=\"Resists\">10/15/20</number> Θωράκιση</scaleArmor> και <scaleMR><number of=\"Resists\">10/15/20</number> Αντίσταση Μαγείας</scaleMR>.<br><br><spellActive>Ενεργή: </spellActive>Ο Όλαφ απαλλάσσεται από όλες τις επιδράσεις <status>Ακινητοποίησης</status> και <status>Εξουδετέρωσης</status> στον εαυτό του και δεν μπορεί να επηρεαστεί από αυτές για τα επόμενα <number of=\"Duration\">3</number> δευτ. Όσο είναι ενεργή, ο Όλαφ αποκτά <scaleAD>Ζημιά Επίθεσης <number of=\"AD\">10/20/30 (+25% Ζημιάς Επίθεσης)</number></scaleAD>. Όταν χτυπά έναν Ήρωα με επίθεση ή το <spellName>Παράτολμο Χτύπημα</spellName>, η διάρκεια παρατείνεται κατά <number of=\"DurationExtension\">2.5</number> δευτ.<br><br>Επιπλέον, ο Όλαφ αποκτά <speed>Ταχύτητα Κίνησης <number of=\"Haste\" times=\"100\" unit=\"%\">20/45/70%</number></speed> όταν κινείται προς αντίπαλους Ήρωες για <number of=\"HasteDuration\">1</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Θωράκιση και Αντίσταση Μαγείας",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "Ζημιά Επίθεσης",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "Ταχύτητα Κίνησης",
+                    "text": "20/45/70"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "DurationExtension": [
+                    2.5
+                ],
+                "FlatAD": [
+                    10,
+                    20,
+                    30
+                ],
+                "Haste": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "PercentTotalADAmp": [
+                    0.25
+                ],
+                "Resists": [
+                    10,
+                    15,
+                    20
+                ]
+            },
+            "formulas": {
+                "AD": {
+                    "text": "10/20/30 (+25% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% Ζημιάς Επίθεσης",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OlafRagnarokPassiveBuff",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Μονομαχία",
+        "Αυτοθεραπεία"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

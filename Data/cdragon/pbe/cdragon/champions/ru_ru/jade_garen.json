@@ -1,0 +1,603 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "Гарен",
+    "title": "Мощь Демасии",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "Упорство",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "Если Гарен не получает урона и не подвергается действию вражеских умений в течение некоторого времени, он начинает восстанавливать часть от своего общего запаса здоровья каждую секунду.",
+            "description": "Если Гарен не получает урона и не поражается вражескими умениями в течение 9 сек., он восстанавливает 0.5% макс. здоровья здоровья раз в секунду. Наносимый миньонами урон не прерывает действие Упорства.",
+            "markup": "Если Гарен не получает урона и не поражается вражескими умениями в течение <number of=\"DamageTimer\">9</number> сек., он <healing>восстанавливает <number of=\"{ee20c691}\">0.5% макс. здоровья</number></healing> здоровья раз в секунду. Наносимый миньонами урон не прерывает действие <spellName>Упорства</spellName>.",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% макс. здоровья",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% макс. здоровья",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "Решающий удар",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                300
+            ],
+            "summary": "Гарен избавляется ото всех замедляющих эффектов, и его скорость передвижения увеличивается. Его следующая автоатака поражает слабое место цели, заставляя ее замолчать и нанося ей дополнительный урон.",
+            "description": "Гарен снимает с себя все эффекты замедления и получает 35% скор. передвижения на 1.5/2.25/3/3.75/4.5 сек.\nСледующая автоатака Гарена наносит 30/55/80/105/130 (+140% силы атаки) ед. физ. урона и накладывает на цель безмолвие на 1.5/1.75/2/2.25/2.5 сек.",
+            "markup": "Гарен снимает с себя все эффекты замедления и получает <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> скор. передвижения</speed> на <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number> сек.<br><br>Следующая автоатака Гарена наносит <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% силы атаки)</number> ед. физ. урона</physicalDamage> и накладывает на цель <status>безмолвие</status> на <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Продолжительность ускорения",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "Продолжительность безмолвия",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% силы атаки",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "Храбрость",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "Без стоимости",
+            "summary": "Гарен пассивно получает больший прирост доп. брони и сопр. магии.\nАктивно: Гарен временно снижает получаемый урон и получает стойкость.",
+            "description": "Пассивно: доп. броня и сопр. магии Гарена растут на 30%.\nАктивно: Гарен на 2/3/4/5/6 сек. получает щит, снижающий получаемый урон на 30% и дающий 30% снижение длительности эффектов контроля.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> доп. <scaleArmor>броня</scaleArmor> и <scaleMR>сопр. магии</scaleMR> Гарена растут на <number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number>.<br><br><spellActive>Активно:</spellActive> Гарен на <number of=\"BuffDuration\">2/3/4/5/6</number> сек. получает щит, снижающий получаемый урон на <number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number> и дающий <number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number> снижение длительности эффектов контроля.",
+            "levelUp": [
+                {
+                    "name": "Продолжительность",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "Вердикт",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                325
+            ],
+            "summary": "Гарен быстро вращается на месте с мечом в руках, нанося физический урон врагам поблизости.",
+            "description": "Гарен быстро вращается на месте с мечом в руках 3 сек., раз в секунду нанося 20/45/70/95/120 (+80/90/100/110/120% силы атаки) ед. физ. урона врагам поблизости (макс. урон: 60/135/210/285/360 (+240/270/300/330/360% силы атаки) ед.).",
+            "details": "Вращаясь, Гарен может перемещаться сквозь бойцов, передвигаясь при этом на 20% медленнее.\nВердикт может наносить крит. урон (40/45/50/55/60% силы атаки (+80/90/100/110/120% силы атаки × доп. критический урон) доп. урона в секунду).\nВердикт наносит 75% урона миньонам и монстрам.",
+            "markup": "Гарен быстро вращается на месте с мечом в руках <number of=\"Duration\">3</number> сек., раз в секунду нанося <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% силы атаки)</number> ед. физ. урона</physicalDamage> врагам поблизости (макс. урон: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% силы атаки)</number></physicalDamage> ед.).",
+            "levelUp": [
+                {
+                    "name": "Базовый урон в секунду",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Сумм. урон от силы атаки",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% силы атаки",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% силы атаки",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% силы атаки (+80/90/100/110/120% силы атаки × доп. критический урон)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% силы атаки",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% силы атаки × доп. критический урон",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "Отмена Вердикта",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "Без стоимости",
+                    "description": "Гарен прекращает применять это умение.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "Правосудие Демасии",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "Без стоимости",
+            "summary": "Гарен призывает мощь Демасии, чтобы казнить вражеского чемпиона.",
+            "description": "Гарен призывает мощь Демасии, чтобы казнить вражеского чемпиона, нанося 175/350/525 ед. маг. урона плюс 1 ед. урона за каждые 3.5/3/2.5 недост. здоровья врага.",
+            "markup": "Гарен призывает мощь Демасии, чтобы казнить вражеского чемпиона, нанося <magicDamage><number of=\"BaseDamage\">175/350/525</number> ед. маг. урона</magicDamage> плюс 1 ед. урона за каждые <number of=\"ExecuteDamage\">3.5/3/2.5</number> недост. здоровья врага.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Урон от недостающего здоровья",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Живучесть",
+        "Стаб. урон"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

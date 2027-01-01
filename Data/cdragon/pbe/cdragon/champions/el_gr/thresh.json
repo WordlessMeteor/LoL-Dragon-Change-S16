@@ -1,0 +1,1010 @@
+{
+    "id": 412,
+    "alias": "Thresh",
+    "name": "Θρες",
+    "title": "ο Δεσμοφύλακας των Ψυχών",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/412.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 33,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.2,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 36,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 120,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.55,
+        "mana": 274,
+        "manaPerLevel": 44,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ThreshPassiveSouls",
+            "name": "Καταδίκη",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_passive.png",
+            "ranks": 1,
+            "summary": "Ο Θρες μπορεί να μαζέψει τις ψυχές των εχθρών που πεθαίνουν κοντά του, κάτι που του δίνει μόνιμα Θωράκιση και Ισχύ Ικανότητας.",
+            "description": "Ο Θρες συλλέγει τις Ψυχές των νεκρών εχθρών του περνώντας από κοντά τους. Κάθε Ψυχή τού δίνει 1 Θωράκιση και 1 Ισχύ Ικανότητας.",
+            "details": "Τρέχοντα μπόνους Ψυχών: 1 ανά στοίβα Ισχύς Ικανότητας, 1 ανά στοίβα Θωράκιση\nΟι Ήρωες και οι μεγάλοι υπηρέτες πάντα αφήνουν πίσω τους μια Ψυχή, ενώ οι μικροί υπηρέτες και τα τέρατα της Ζούγκλας αφήνουν μια Ψυχή μόνο σε ορισμένες περιστάσεις. Τα επικά τέρατα της Ζούγκλας αφήνουν δύο Ψυχές.",
+            "markup": "Ο Θρες συλλέγει τις <keywordMajor>Ψυχές</keywordMajor> των νεκρών εχθρών του περνώντας από κοντά τους. Κάθε <keywordMajor>Ψυχή</keywordMajor> τού δίνει <scaleArmor><number of=\"StatValuePerSoul\">1</number> Θωράκιση</scaleArmor> και <scaleAP><number of=\"StatValuePerSoul\">1</number> Ισχύ Ικανότητας</scaleAP>.",
+            "values": {
+                "SoulsToGainOnPickUp": [
+                    1
+                ],
+                "StatValuePerSoul": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CurrentSoulBonus": {
+                    "text": "1 ανά στοίβα",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 ανά στοίβα",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "BRAWL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "NEXUSBLITZ": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ONEFORALL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ULTBOOK": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ThreshQ",
+            "name": "Θανατική Καταδίκη",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q.png",
+            "ranks": 5,
+            "cooldown": [
+                19,
+                16.5,
+                14,
+                11.5,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Μάνα",
+            "range": [
+                1075
+            ],
+            "summary": "Ο Θρες αιχμαλωτίζει έναν εχθρό στις αλυσίδες και τον τραβά προς το μέρος του. Η ενεργοποίηση αυτής της ικανότητας για δεύτερη φορά τραβά τον Θρες προς τον εχθρό.",
+            "description": "Ο Θρες πετά το δρεπάνι του, προκαλώντας Ακινητοποίηση στην πρώτη μονάδα που χτυπά και Τραβώντας την προς τον Θρες για 1.5 δευτ. Το δρεπάνι προκαλεί 100/150/200/250/300 (+90% Ισχύος Ικανότητας) Μαγική Ζημιά και επίσης δίνει Ενόραση για όλη τη διάρκεια της ικανότητας.\nΟ Θρες μπορεί να κάνει Νέα Χρήση αυτής της ικανότητας για να τραβήξει τον εαυτό του προς τον εχθρό.\nΑν αυτή η ικανότητα χτυπήσει έναν εχθρό, ο Χρόνος Επαναφόρτισής της μειώνεται κατά 2 δευτ.",
+            "markup": "Ο Θρες πετά το δρεπάνι του, προκαλώντας <status>Ακινητοποίηση</status> στην πρώτη μονάδα που χτυπά και <status>Τραβώντας</status> την προς τον Θρες για <number of=\"TauntLength\">1.5</number> δευτ. Το δρεπάνι προκαλεί <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και επίσης δίνει <keywordStealth>Ενόραση</keywordStealth> για όλη τη διάρκεια της ικανότητας.<br><br>Ο Θρες μπορεί να κάνει <recast>Νέα Χρήση</recast> αυτής της ικανότητας για να τραβήξει τον εαυτό του προς τον εχθρό.<br><br>Αν αυτή η ικανότητα χτυπήσει έναν εχθρό, ο Χρόνος Επαναφόρτισής της μειώνεται κατά <number of=\"HitBonusCooldown\">2</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "19/16.5/14/11.5/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "HitBonusCooldown": [
+                    2
+                ],
+                "SlowPercent": [
+                    75
+                ],
+                "TauntLength": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% Ισχύος Ικανότητας",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200/250/300 (+130% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% Ισχύος Ικανότητας",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ο Θρες πετά το δρεπάνι του, προκαλώντας Ακινητοποίηση στην πρώτη μονάδα που χτυπά και Τραβώντας την προς τον Θρες για 1.5 δευτ. Το δρεπάνι προκαλεί 100/150/200/250/300 (+130% Ισχύος Ικανότητας) Μαγική Ζημιά και επίσης δίνει Ενόραση για όλη τη διάρκεια της ικανότητας.\nΟ Θρες μπορεί να κάνει Νέα Χρήση αυτής της ικανότητας για να τραβήξει τον εαυτό του προς τον εχθρό.\nΑν αυτή η ικανότητα χτυπήσει έναν εχθρό, ο Χρόνος Επαναφόρτισής της μειώνεται κατά 2 δευτ.",
+                    "markup": "Ο Θρες πετά το δρεπάνι του, προκαλώντας <status>Ακινητοποίηση</status> στην πρώτη μονάδα που χτυπά και <status>Τραβώντας</status> την προς τον Θρες για <number of=\"TauntLength\">1.5</number> δευτ. Το δρεπάνι προκαλεί <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+130% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και επίσης δίνει <keywordStealth>Ενόραση</keywordStealth> για όλη τη διάρκεια της ικανότητας.<br><br>Ο Θρες μπορεί να κάνει <recast>Νέα Χρήση</recast> αυτής της ικανότητας για να τραβήξει τον εαυτό του προς τον εχθρό.<br><br>Αν αυτή η ικανότητα χτυπήσει έναν εχθρό, ο Χρόνος Επαναφόρτισής της μειώνεται κατά <number of=\"HitBonusCooldown\">2</number> δευτ."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "ThreshQLeap",
+                    "name": "Θανάσιμο Άλμα",
+                    "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q3.png",
+                    "ranks": 5,
+                    "range": [
+                        975
+                    ],
+                    "description": "Ο Θρες προσεγγίζει το κακόμοιρο θύμα του.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "ThreshQMissile",
+                            "speed": 1900,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "ThreshQPullMissile",
+                            "speed": 1000,
+                            "width": 85,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        975
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "ThreshQMissile",
+                    "speed": 1900,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "ThreshQPullMissile",
+                    "speed": 1000,
+                    "width": 85,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ThreshW",
+            "name": "Σκοτεινό Πέρασμα",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_w.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Μάνα",
+            "range": [
+                950
+            ],
+            "summary": "Ο Θρες πετάει ένα φανάρι που προστατεύει τους κοντινούς σύμμαχους Ήρωες από τη ζημιά. Οι σύμμαχοι μπορούν να κάνουν κλικ στο φανάρι για να εφορμήσουν προς τον Θρες.",
+            "description": "Ο Θρες πετά το φανάρι του, δίνοντας τη δυνατότητα σε έναν σύμμαχο να κάνει κλικ επάνω του για να εφορμήσει προς τον Θρες.\nΤο φανάρι δίνει επίσης 50/70/90/110/130 (+2 ανά στοίβα) Ασπίδα για 4 δευτερόλεπτα στον Θρες και στον πρώτο σύμμαχο Ήρωα που θα έρθει σε επαφή με το φανάρι.",
+            "details": "Η Ασπίδα προσαρμόζεται ανάλογα με τον αριθμό των Ψυχών που έχουν συλλεχθεί. Ο Θρες μπορεί να χρησιμοποιήσει το Φανάρι για να μαζέψει Ψυχές.",
+            "markup": "Ο Θρες πετά το φανάρι του, δίνοντας τη δυνατότητα σε έναν σύμμαχο να κάνει κλικ επάνω του για να εφορμήσει προς τον Θρες.<br><br>Το φανάρι δίνει επίσης <shield><number of=\"TotalShield\">50/70/90/110/130 (+2 ανά στοίβα)</number> Ασπίδα</shield> για <number of=\"ShieldDuration\">4</number> δευτερόλεπτα στον Θρες και στον πρώτο σύμμαχο Ήρωα που θα έρθει σε επαφή με το φανάρι.",
+            "levelUp": [
+                {
+                    "name": "Αντοχή Ασπίδας",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseShieldValue": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "LanternDuration": [
+                    6
+                ],
+                "ShieldDuration": [
+                    4
+                ],
+                "ShieldPerSoul": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "50/70/90/110/130 (+2 ανά στοίβα)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "2 ανά στοίβα",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ThreshWLanternOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "ThreshWLanternReturn",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ThreshE",
+            "name": "Μαστίγωμα",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.25,
+                11.5,
+                10.75,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Μάνα",
+            "range": [
+                500
+            ],
+            "summary": "Οι επιθέσεις του Θρες ανανεώνονται, προκαλώντας περισσότερη ζημιά όσο περισσότερο περιμένει μεταξύ των επιθέσεων. Όταν ενεργοποιείται, ο Θρες περιστρέφει την αλυσίδα του, πετώντας προς την κατεύθυνση του χτυπήματος όλους τους εχθρούς που πετυχαίνει.",
+            "description": "Παθητική: Οι επιθέσεις του Θρες κάνουν περισσότερη ζημιά, ανάλογα με τον χρόνο που έχει περάσει από την προηγούμενη επίθεσή του. Προκαλούν από 1.7 ανά στοίβα έως 90/120/150/180/210% Ζημιάς Επίθεσης (+1.7 ανά στοίβα) Μαγική Ζημιά.\nΕνεργή: Ο Θρες τινάζει τις αλυσίδες του, Τραβώντας ή Σπρώχνοντας τους εχθρούς προς την κατεύθυνση του τινάγματος. Οι εχθροί που πετυχαίνει Επιβραδύνονται κατά 20/25/30/35/40% για 1 δευτ. και δέχονται 65/110/155/200/245 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "details": "Η ζημιά της παθητικής προσαρμόζεται ανάλογα με τον αριθμό των ψυχών που έχουν συλλεχθεί.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Οι επιθέσεις του Θρες κάνουν περισσότερη ζημιά, ανάλογα με τον χρόνο που έχει περάσει από την προηγούμενη επίθεσή του. Προκαλούν από <magicDamage><number of=\"PAttackDamageMin\">1.7 ανά στοίβα</number></magicDamage> έως <magicDamage><number of=\"PAttackDamageMax\">90/120/150/180/210% Ζημιάς Επίθεσης (+1.7 ανά στοίβα)</number> Μαγική Ζημιά</magicDamage>.<br><br><spellActive>Ενεργή:</spellActive> Ο Θρες τινάζει τις αλυσίδες του, <status>Τραβώντας</status> ή <status>Σπρώχνοντας</status> τους εχθρούς προς την κατεύθυνση του τινάγματος. Οι εχθροί που πετυχαίνει <status>Επιβραδύνονται</status> κατά <number of=\"ActiveSlowPercentage\" unit=\"%\">20/25/30/35/40%</number> για <number of=\"SlowDuration\">1</number> δευτ. και δέχονται <magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά Παθητικής",
+                    "text": "90/120/150/180/210%"
+                },
+                {
+                    "name": "Ενεργή ζημιά",
+                    "text": "65/110/155/200/245"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "13/12.25/11.5/10.75/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ActiveBaseDamage": [
+                    65,
+                    110,
+                    155,
+                    200,
+                    245
+                ],
+                "ActiveSlowPercentage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "DmgPerSoul": [
+                    1.7
+                ],
+                "FullChargeDuration": [
+                    10
+                ],
+                "Icon1ThresholdPercentage": [
+                    0.3
+                ],
+                "Icon2ThresholdPercentage": [
+                    0.6
+                ],
+                "Icon3ThresholdPercentage": [
+                    0.975
+                ],
+                "PassiveADRatio": [
+                    90,
+                    120,
+                    150,
+                    180,
+                    210
+                ],
+                "PassiveADRatioTT": [
+                    0.9,
+                    1.2,
+                    1.5,
+                    1.8,
+                    2.1
+                ],
+                "PassiveDmgPerSoul": [
+                    1.5
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "PAttackDamageMax": {
+                    "text": "90/120/150/180/210% Ζημιάς Επίθεσης (+1.7 ανά στοίβα)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "90/120/150/180/210% Ζημιάς Επίθεσης",
+                            "values": [
+                                0.9,
+                                1.2,
+                                1.5,
+                                1.8,
+                                2.1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1.7 ανά στοίβα",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "PAttackDamageMin": {
+                    "text": "1.7 ανά στοίβα",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1.7 ανά στοίβα",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/110/155/200/245 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                110,
+                                155,
+                                200,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "FullChargeDuration": [
+                            5
+                        ],
+                        "PassiveADRatio": [
+                            100,
+                            150,
+                            200,
+                            250,
+                            300
+                        ],
+                        "PassiveADRatioTT": [
+                            1,
+                            1.5,
+                            2,
+                            2.5,
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "PAttackDamageMax": {
+                            "text": "100/150/200/250/300% Ζημιάς Επίθεσης (+1.7 ανά στοίβα)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "100/150/200/250/300% Ζημιάς Επίθεσης",
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2,
+                                        2.5,
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "1.7 ανά στοίβα",
+                                    "values": [
+                                        1.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+90% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Παθητική: Οι επιθέσεις του Θρες κάνουν περισσότερη ζημιά, ανάλογα με τον χρόνο που έχει περάσει από την προηγούμενη επίθεσή του. Προκαλούν από 1.7 ανά στοίβα έως 100/150/200/250/300% Ζημιάς Επίθεσης (+1.7 ανά στοίβα) Μαγική Ζημιά.\nΕνεργή: Ο Θρες τινάζει τις αλυσίδες του, Τραβώντας ή Σπρώχνοντας τους εχθρούς προς την κατεύθυνση του τινάγματος. Οι εχθροί που πετυχαίνει Επιβραδύνονται κατά 20/25/30/35/40% για 1 δευτ. και δέχονται 65/110/155/200/245 (+90% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+                    "markup": "<spellPassive>Παθητική:</spellPassive> Οι επιθέσεις του Θρες κάνουν περισσότερη ζημιά, ανάλογα με τον χρόνο που έχει περάσει από την προηγούμενη επίθεσή του. Προκαλούν από <magicDamage><number of=\"PAttackDamageMin\">1.7 ανά στοίβα</number></magicDamage> έως <magicDamage><number of=\"PAttackDamageMax\">100/150/200/250/300% Ζημιάς Επίθεσης (+1.7 ανά στοίβα)</number> Μαγική Ζημιά</magicDamage>.<br><br><spellActive>Ενεργή:</spellActive> Ο Θρες τινάζει τις αλυσίδες του, <status>Τραβώντας</status> ή <status>Σπρώχνοντας</status> τους εχθρούς προς την κατεύθυνση του τινάγματος. Οι εχθροί που πετυχαίνει <status>Επιβραδύνονται</status> κατά <number of=\"ActiveSlowPercentage\" unit=\"%\">20/25/30/35/40%</number> για <number of=\"SlowDuration\">1</number> δευτ. και δέχονται <magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+90% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>."
+                }
+            },
+            "castTime": 0.3889,
+            "missiles": [
+                {
+                    "spell": "ThreshEMissile1",
+                    "speed": 2000,
+                    "width": 110,
+                    "castRange": [
+                        1075
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ThreshRPenta",
+            "name": "Το Κουτί",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                450
+            ],
+            "summary": "Μια φυλακή από τείχη που προκαλούν επιβράδυνση και ζημιά αν καταστραφούν.",
+            "description": "Ο Θρες δημιουργεί γύρω του μια φυλακή από άυλα τείχη, Επιβραδύνοντας τους Ήρωες κατά 99% για 2 δευτ. και προκαλώντας 200/350/500 (+100% Ισχύος Ικανότητας) Μαγική Ζημιά. Τα τείχη σπάνε μετά από μία σύγκρουση. Όταν ένα τείχος σπάσει, οι υπόλοιπες συγκρούσεις δεν προκαλούν ζημιά και Επιβραδύνουν για τη μισή χρονική διάρκεια.",
+            "markup": "Ο Θρες δημιουργεί γύρω του μια φυλακή από άυλα τείχη, <status>Επιβραδύνοντας</status> τους Ήρωες κατά <number of=\"SlowAmount\" unit=\"%\">99%</number> για <number of=\"SlowDuration\">2</number> δευτ. και προκαλώντας <magicDamage><number of=\"TotalDamage\">200/350/500 (+100% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>. Τα τείχη σπάνε μετά από μία σύγκρουση. Όταν ένα τείχος σπάσει, οι υπόλοιπες συγκρούσεις δεν προκαλούν ζημιά και <status>Επιβραδύνουν</status> για τη μισή χρονική διάρκεια.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    200,
+                    350,
+                    500
+                ],
+                "SlowAmount": [
+                    99
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "ThreshRCageRadius": [
+                    400
+                ],
+                "ThreshRWallLength": [
+                    470.228
+                ],
+                "ThreshRWallThickness": [
+                    30
+                ],
+                "WallDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ],
+                        "Damage": [
+                            350,
+                            500,
+                            650
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/500/650 (+130% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        500,
+                                        650
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% Ισχύος Ικανότητας",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ο Θρες δημιουργεί γύρω του μια φυλακή από άυλα τείχη, Επιβραδύνοντας τους Ήρωες κατά 99% για 2 δευτ. και προκαλώντας 350/500/650 (+130% Ισχύος Ικανότητας) Μαγική Ζημιά. Τα τείχη σπάνε μετά από μία σύγκρουση. Όταν ένα τείχος σπάσει, οι υπόλοιπες συγκρούσεις δεν προκαλούν ζημιά και Επιβραδύνουν για τη μισή χρονική διάρκεια.",
+                    "markup": "Ο Θρες δημιουργεί γύρω του μια φυλακή από άυλα τείχη, <status>Επιβραδύνοντας</status> τους Ήρωες κατά <number of=\"SlowAmount\" unit=\"%\">99%</number> για <number of=\"SlowDuration\">2</number> δευτ. και προκαλώντας <magicDamage><number of=\"TotalDamage\">350/500/650 (+130% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>. Τα τείχη σπάνε μετά από μία σύγκρουση. Όταν ένα τείχος σπάσει, οι υπόλοιπες συγκρούσεις δεν προκαλούν ζημιά και <status>Επιβραδύνουν</status> για τη μισή χρονική διάρκεια."
+                }
+            },
+            "castTime": 0.45,
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Πρώτος στη Μάχη",
+        "Προστασία συμμάχου"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.06745
+        }
+    ],
+    "attack": {
+        "castTime": 0.38333333
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ThreshBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "ThreshBasicAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1M",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1S",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1SFast"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2M",
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

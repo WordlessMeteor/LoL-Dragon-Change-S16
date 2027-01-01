@@ -1,0 +1,689 @@
+{
+    "id": 60104,
+    "alias": "Jade_Graves",
+    "name": "格雷福斯",
+    "title": "法外狂徒",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60104.png",
+    "resource": "法力",
+    "stats": {
+        "armor": 22.2,
+        "armorPerLevel": 3.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 494,
+        "healthPerLevel": 84,
+        "healthRegen": 1.24,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GravesPassive",
+            "name": "纯爷们",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravestruegrit.png",
+            "ranks": 1,
+            "summary": "格雷福斯在战斗状态逗留得越久，就会获得越多护甲与魔法抗性。",
+            "description": "格雷福斯每在战斗状态逗留一秒，就会获得1/2/3 (等级 1/7/13)额外护甲和魔法抗性(可叠加10层)。\n如果格雷福斯在前3秒中造成或受到伤害，就会被视为处于战斗状态。",
+            "markup": "格雷福斯每在战斗状态逗留一秒，就会获得<number of=\"{90aa99bc}\">1/2/3 (等级 1/7/13)</number>额外<scaleArmor>护甲</scaleArmor>和<scaleMR>魔法抗性</scaleMR>(可叠加<number of=\"PassiveMaxStacks\">10</number>层)。<br><br>如果格雷福斯在前<number of=\"BuffDuration\">3</number>秒中造成或受到伤害，就会被视为处于战斗状态。",
+            "values": {
+                "BuffDuration": [
+                    3
+                ],
+                "PassiveMaxStacks": [
+                    10
+                ]
+            },
+            "formulas": {
+                "{90aa99bc}": {
+                    "text": "1/2/3 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GravesQ",
+            "name": "大号铅弹",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravesbuckshot.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 法力",
+            "range": [
+                925
+            ],
+            "summary": "格雷福斯对一个锥形范围射出3枚子弹，对它们途经的所有敌人造成伤害。",
+            "description": "格雷福斯对一个锥形范围射出3枚子弹，每枚子弹对它途经的所有敌人造成60/95/130/165/200 (+80% 额外攻击力)物理伤害。被多枚子弹命中的敌人会从每枚额外子弹中受到21/33.25/45.5/57.75/70 (+28% 额外攻击力)伤害。",
+            "details": "“镗！镗！镗！砰！”",
+            "markup": "格雷福斯对一个锥形范围射出3枚子弹，每枚子弹对它途经的所有敌人造成<physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+80% 额外攻击力)</number>物理伤害</physicalDamage>。被多枚子弹命中的敌人会从每枚额外子弹中受到<physicalDamage><number of=\"ReducedDamage\">21/33.25/45.5/57.75/70 (+28% 额外攻击力)</number>伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "FirstADRatio": [
+                    0.8
+                ],
+                "MultiHitPenalty": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "21/33.25/45.5/57.75/70 (+28% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                21,
+                                33.25,
+                                45.5,
+                                57.75,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "28% 额外攻击力",
+                            "values": [
+                                0.28
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+80% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 额外攻击力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesQ_Attack",
+                    "speed": 2000,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesQ_SoundMissile",
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GravesW",
+            "name": "烟幕弹",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravessmokegrenade.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 法力",
+            "range": [
+                950
+            ],
+            "summary": "格雷福斯朝目标区域掷出一颗烟幕弹。如果敌人处在烟幕之中，则其视野和移动速度会被降低。",
+            "description": "在碰撞时造成60/110/160/210/260 (+60% 法术强度)魔法伤害并生成一团持续4秒的烟幕。烟幕中的敌人们会受到15/20/25/30/35%减速并且视野半径也会降低。",
+            "markup": "在碰撞时造成<magicDamage><number of=\"ImpactDamage\">60/110/160/210/260 (+60% 法术强度)</number>魔法伤害</magicDamage>并生成一团持续<number of=\"SmokeDuration\">4</number>秒的烟幕。烟幕中的敌人们会受到<number of=\"MovementSpeedMod\" times=\"-1\" unit=\"%\">15/20/25/30/35%</number><status>减速</status>并且视野半径也会降低。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "减速幅度",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "MovementSpeedMod": [
+                    -15,
+                    -20,
+                    -25,
+                    -30,
+                    -35
+                ],
+                "SmokeBombSlowTime": [
+                    0.5
+                ],
+                "SmokeDuration": [
+                    4
+                ],
+                "SmokeRadius": [
+                    300
+                ]
+            },
+            "formulas": {
+                "ImpactDamage": {
+                    "text": "60/110/160/210/260 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesW_Boom",
+                    "speed": 1500,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GravesE",
+            "name": "快速拔枪",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravesquickdraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 法力",
+            "range": [
+                425
+            ],
+            "summary": "格雷福斯向前冲刺，获得一层持续数秒的攻击速度加成。格雷福斯的每次未被闪避的普通攻击，都会缩短这个技能的冷却时间。",
+            "description": "向前冲刺，从而获得持续4秒的30/40/50/60/70%攻击速度提升。每次未被闪避的普通攻击，都会缩短快速拔枪1秒冷却时间。",
+            "markup": "向前冲刺，从而获得持续<number of=\"BuffDuration\">4</number>秒的<attackSpeed><number of=\"ASIncrease\" times=\"100\" unit=\"%\">30/40/50/60/70%</number>攻击速度提升</attackSpeed>。每次未被闪避的普通攻击，都会缩短<spellName>快速拔枪</spellName><number of=\"CooldownPerHit\">1</number>秒冷却时间。",
+            "levelUp": [
+                {
+                    "name": "攻击速度",
+                    "text": "30/40/50/60/70%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "ASIncrease": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CooldownPerHit": [
+                    1
+                ],
+                "DashMovespeed": [
+                    850
+                ],
+                "MaxDistance": [
+                    425
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GravesR",
+            "name": "终极爆弹",
+            "icon": "game/assets/ux/jade/s3icons/samesized/graveshighnoon.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                1000
+            ],
+            "summary": "格雷福斯射出一枚爆弹，来对它命中和途经的敌人们造成大量伤害。在命中一名英雄或者达到它的最大射程之后，爆弹会爆炸，并对锥形范围内的敌人造成伤害。",
+            "description": "射出一枚爆破弹，来对它命中和途经的敌人们造成250/350/450 (+140% 额外攻击力)物理伤害。在命中一名英雄或者达到它的最大射程之后，爆弹会爆炸，并对锥形范围内的敌人造成140/230/320 (+100% 额外攻击力)物理伤害。",
+            "markup": "射出一枚爆破弹，来对它命中和途经的敌人们造成<physicalDamage><number of=\"Damage\">250/350/450 (+140% 额外攻击力)</number>物理伤害</physicalDamage>。在命中一名英雄或者达到它的最大射程之后，爆弹会爆炸，并对锥形范围内的敌人造成<physicalDamage><number of=\"FalloffDamage\">140/230/320 (+100% 额外攻击力)</number>物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "主体伤害",
+                    "text": "250/350/450"
+                },
+                {
+                    "name": "锥形伤害",
+                    "text": "140/230/320"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "BulletADRatio": [
+                    1.4
+                ],
+                "ConeADRatio": [
+                    1
+                ],
+                "RBaseDamage": [
+                    250,
+                    350,
+                    450
+                ],
+                "RFalloffDamage": [
+                    140,
+                    230,
+                    320
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "250/350/450 (+140% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                350,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% 额外攻击力",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "FalloffDamage": {
+                    "text": "140/230/320 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                230,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesR_FxMissile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesR_FxMissile2",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesR_Shot",
+                    "speed": 2100,
+                    "width": 100,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "爆发",
+        "普攻"
+    ],
+    "attack": {
+        "castTime": 0.2,
+        "missileSpeed": 3000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GravesBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GravesCritAttack",
+            "spellSpeed": 3400,
+            "missileSpeed": 3400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GravesBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

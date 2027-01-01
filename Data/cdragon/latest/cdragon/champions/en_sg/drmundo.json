@@ -1,0 +1,842 @@
+{
+    "id": 36,
+    "alias": "DrMundo",
+    "name": "Dr. Mundo",
+    "title": "the Madman of Zaun",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/36.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 29,
+        "magicResistPerLevel": 2.3,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DrMundoP",
+            "name": "Goes Where He Pleases",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_p.png",
+            "ranks": 1,
+            "summary": "Dr. Mundo resists the first Immobilizing effect that hits him, instead losing Health and dropping a chemical cannister nearby. Dr. Mundo can pick it up by walking over it, restoring Health and reducing this Ability's Cooldown.\nDr. Mundo also has significantly increased Health regeneration.",
+            "description": "Dr. Mundo resists the first Immobilizing effect that hits him, instead losing 4% current Health and dropping a chemical cannister nearby for 7 seconds. Moving over it reduces this Ability's Cooldown by 15 seconds and restores 4% max Health. Enemy champions moving over the cannister destroy it.\nDr. Mundo regenerates 0.4–2.3% (level 1–18) max Health every 5 seconds.",
+            "markup": "Dr. Mundo resists the first <status>Immobilizing</status> effect that hits him, instead losing <healing><number of=\"CurrentHealthLoss\" times=\"100\" unit=\"%\">4%</number> current Health</healing> and dropping a chemical cannister nearby for <number of=\"CannisterGroundDuration\">7</number> seconds. Moving over it reduces this Ability's Cooldown by <number of=\"PassiveCooldownRefund\">15</number> seconds and restores <healing><number of=\"MaxHealthGain\" times=\"100\" unit=\"%\">4%</number> max Health</healing>. Enemy champions moving over the cannister destroy it.<br><br>Dr. Mundo regenerates <healing><number of=\"MaxHealthRegen\" times=\"100\" unit=\"%\">0.4–2.3% (level 1–18)</number> max Health</healing> every 5 seconds.",
+            "values": {
+                "CannisterDistanceAway": [
+                    525
+                ],
+                "CannisterGroundDuration": [
+                    7
+                ],
+                "CannisterMaxAngle": [
+                    70
+                ],
+                "CannisterPickupRadius": [
+                    115
+                ],
+                "CurrentHealthLoss": [
+                    0.04
+                ],
+                "MaxHealthGain": [
+                    0.04
+                ],
+                "PassiveCooldownRefund": [
+                    15
+                ],
+                "VFXLineIndicatorRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "MaxHealthRegen": {
+                    "text": "0.4–2.3% (level 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.004,
+                                0.0045,
+                                0.005,
+                                0.0055,
+                                0.006,
+                                0.0065,
+                                0.0075,
+                                0.0085,
+                                0.0095,
+                                0.0105,
+                                0.0115,
+                                0.0125,
+                                0.014,
+                                0.0155,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "60/51/42/33/24/15 (level 1/3/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                60,
+                                51,
+                                51,
+                                51,
+                                42,
+                                42,
+                                42,
+                                33,
+                                33,
+                                33,
+                                24,
+                                24,
+                                24,
+                                15,
+                                15,
+                                15,
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "DrMundoPObjectMissile",
+                    "speed": 400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "DrMundoQ",
+            "name": "Infected Bonesaw",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "50/60/70/80/90 Health",
+            "range": [
+                975
+            ],
+            "summary": "Dr. Mundo throws an infected bonesaw, dealing damage to the first enemy hit based on their current health and slowing them.",
+            "description": "Dr. Mundo hurls his bonesaw, dealing 20/22.5/25/27.5/30% current Health magic damage to the first enemy hit and Slowing them by 40% for 2 seconds.\nIf the bonesaw hits a champion or monster, Dr. Mundo restores 50/60/70/80/90 Health. If it hits a non-champion or non-monster, Dr. Mundo instead restores 25/30/35/40/45 Health.",
+            "details": "Deals a minimum of 80/130/180/230/280 magic damage, and a maximum of 250/325/400/475/550 magic damage to jungle monsters.",
+            "markup": "Dr. Mundo hurls his bonesaw, dealing <magicDamage><number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> current Health magic damage</magicDamage> to the first enemy hit and <status>Slowing</status> them by <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> for <number of=\"SlowDuration\">2</number> seconds.<br><br>If the bonesaw hits a champion or monster, Dr. Mundo restores <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number> Health</healing>. If it hits a non-champion or non-monster, Dr. Mundo instead restores <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number> Health</healing>.",
+            "levelUp": [
+                {
+                    "name": "Current Health Damage",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Minimum Damage",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Monster Damage Cap",
+                    "text": "250/325/400/475/550"
+                },
+                {
+                    "name": "Health Cost",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "CurrentHealthDamage": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthRefundOnHitChampionMonsterPercent": [
+                    1
+                ],
+                "HealthRefundOnHitMinionPercent": [
+                    0.5
+                ],
+                "MaximumMonsterDamage": [
+                    250,
+                    325,
+                    400,
+                    475,
+                    550
+                ],
+                "MinimumDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthRestoreOnHitChampionMonster": {
+                    "text": "50/60/70/80/90",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "HealthRestoreOnHitMinion": {
+                    "text": "25/30/35/40/45",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "DrMundoQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DrMundoW",
+            "name": "Heart Zapper",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "costText": "8% Current Health",
+            "range": [
+                325
+            ],
+            "summary": "Dr. Mundo electrocutes himself, dealing persistent damage to nearby enemies and storing a portion of damage he takes. At the end of the duration or on Recast, Dr. Mundo deals a burst of damage to nearby enemies. If the burst hit an enemy, he heals a percentage of the stored damage.",
+            "description": "Dr. Mundo charges up a defibrilator, dealing 20/35/50/65/80 magic damage each second for up to 3 seconds to nearby enemies. Additionally he stores 80–95% (level 1–18) of damage taken for the first 0.75 seconds and 25% for the remaining duration as gray health and can Recast.\nRecast: Detonate the defibrilator, dealing 20/35/50/65/80 (+7% bonus health) magic damage to nearby enemies. If this hits at least one champion, Dr. Mundo restores 100% of gray health, otherwise he instead restores 50% of gray health.",
+            "markup": "Dr. Mundo charges up a defibrilator, dealing <magicDamage><number of=\"DamagePerTick\" times=\"4\">20/35/50/65/80</number> magic damage</magicDamage> each second for up to <number of=\"Duration\">3</number> seconds to nearby enemies. Additionally he stores <number of=\"GrayHealthStorageInitial\" times=\"100\" unit=\"%\">80–95% (level 1–18)</number> of damage taken for the first <number of=\"GrayHealthInitialDuration\">0.75</number> seconds and <number of=\"GrayHealthStorage\" times=\"100\" unit=\"%\">25%</number> for the remaining duration as gray health and can <recast>Recast</recast>.<br><br><recast>Recast:</recast> Detonate the defibrilator, dealing <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+7% bonus health)</number> magic damage</magicDamage> to nearby enemies. If this hits at least one champion, Dr. Mundo restores <healing><number of=\"GrayHealthBigMod\" times=\"100\" unit=\"%\">100%</number> of gray health</healing>, otherwise he instead restores <healing><number of=\"GrayHealthSmallMod\" times=\"100\" unit=\"%\">50%</number> of gray health</healing>.",
+            "levelUp": [
+                {
+                    "name": "Damage per Tick",
+                    "text": "5/8.75/12.5/16.25/20"
+                },
+                {
+                    "name": "Recast Damage",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "CurrentHealthCost": [
+                    0.08
+                ],
+                "DamagePerTick": [
+                    5,
+                    8.75,
+                    12.5,
+                    16.25,
+                    20
+                ],
+                "Duration": [
+                    3
+                ],
+                "GrayHealthBigMod": [
+                    1
+                ],
+                "GrayHealthInitialDuration": [
+                    0.75
+                ],
+                "GrayHealthSmallMod": [
+                    0.5
+                ],
+                "GrayHealthStorage": [
+                    0.25
+                ],
+                "RecastBaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "SecondCastLockout": [
+                    0.5
+                ],
+                "SecondCastRange": [
+                    325
+                ]
+            },
+            "formulas": {
+                "GrayHealthStorageInitial": {
+                    "text": "80–95% (level 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.808824,
+                                0.817647,
+                                0.826471,
+                                0.835294,
+                                0.844118,
+                                0.852941,
+                                0.861765,
+                                0.870588,
+                                0.879412,
+                                0.888235,
+                                0.897059,
+                                0.905882,
+                                0.914706,
+                                0.923529,
+                                0.932353,
+                                0.941176,
+                                0.95
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+7% bonus health)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "7% bonus health",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "DrMundoE",
+            "name": "Blunt Force Trauma",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "10/25/40/55/70 Health",
+            "summary": "Passive - Dr. Mundo gains bonus Attack Damage, increasing based on his max Health.\nActive - Dr. Mundo slams his “medical” bag into an enemy, dealing additional damage based on his missing Health. If the enemy dies they are swatted away, dealing damage to enemies they pass through.",
+            "description": "Passive: Dr Mundo gains 2/2.3/2.6/2.9/3.2% max health Attack Damage.\nActive: Dr Mundo violently swings his \"medical\" bag, causing his next Attack to deal an additional 5/15/25/35/45 (+5% bonus health) physical damage, increased by up to 40% based on his missing Health. If the enemy is killed, Mundo swats them away, dealing 5/15/25/35/45 (+5% bonus health) physical damage to enemies they pass through.",
+            "details": "The bonuses from the passive reach their maximum at 70% missing Health.\nDeals 140% damage to minions. Deals 140% damage to jungle monsters.",
+            "markup": "<spellPassive>Passive:</spellPassive> Dr Mundo gains <physicalDamage><number of=\"PassiveBonusAD\">2/2.3/2.6/2.9/3.2% max health</number> Attack Damage</physicalDamage>.<br><br><spellActive>Active:</spellActive> Dr Mundo violently swings his \"medical\" bag, causing his next Attack to deal an additional <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% bonus health)</number> physical damage</physicalDamage>, increased by up to <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number> based on his missing Health. If the enemy is killed, Mundo swats them away, dealing <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% bonus health)</number> physical damage</physicalDamage> to enemies they pass through.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "9/8.25/7.5/6.75/6"
+                },
+                {
+                    "name": "Base Damage",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Health Cost",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Health Into Attack Damage",
+                    "text": "2/2.3/2.6/2.9/3.2%"
+                }
+            ],
+            "values": {
+                "AttackOverrideDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BonusHealthRatio": [
+                    0.05
+                ],
+                "FlatHealthCost": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "HealthToADRatio": [
+                    2,
+                    2.3,
+                    2.6,
+                    2.9,
+                    3.2
+                ],
+                "MaxDamageAmp": [
+                    1.4
+                ],
+                "MaxMissingHealthThreshold": [
+                    0.7
+                ],
+                "MinionMod": [
+                    1.4
+                ],
+                "MissileDistance": [
+                    800
+                ],
+                "MonsterMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "5/15/25/35/45 (+5% bonus health)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% bonus health",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageAmpTooltip": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusAD": {
+                    "text": "2/2.3/2.6/2.9/3.2% max health",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "2/2.3/2.6/2.9/3.2% max health",
+                            "values": [
+                                0.02,
+                                0.023,
+                                0.026,
+                                0.029,
+                                0.032
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusHealthRatio": [
+                            0.04
+                        ],
+                        "HealthToADRatio": [
+                            1.5,
+                            1.8,
+                            2.1,
+                            2.4,
+                            2.7
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalDamage": {
+                            "text": "5/15/25/35/45 (+4% bonus health)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        15,
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "4% bonus health",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveBonusAD": {
+                            "text": "1.5/1.8/2.1/2.4/2.7% max health",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "1.5/1.8/2.1/2.4/2.7% max health",
+                                    "values": [
+                                        0.015,
+                                        0.018,
+                                        0.021,
+                                        0.024,
+                                        0.027
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive: Dr Mundo gains 1.5/1.8/2.1/2.4/2.7% max health Attack Damage.\nActive: Dr Mundo violently swings his \"medical\" bag, causing his next Attack to deal an additional 5/15/25/35/45 (+4% bonus health) physical damage, increased by up to 40% based on his missing Health. If the enemy is killed, Mundo swats them away, dealing 5/15/25/35/45 (+4% bonus health) physical damage to enemies they pass through.",
+                    "markup": "<spellPassive>Passive:</spellPassive> Dr Mundo gains <physicalDamage><number of=\"PassiveBonusAD\">1.5/1.8/2.1/2.4/2.7% max health</number> Attack Damage</physicalDamage>.<br><br><spellActive>Active:</spellActive> Dr Mundo violently swings his \"medical\" bag, causing his next Attack to deal an additional <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% bonus health)</number> physical damage</physicalDamage>, increased by up to <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number> based on his missing Health. If the enemy is killed, Mundo swats them away, dealing <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% bonus health)</number> physical damage</physicalDamage> to enemies they pass through."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DrMundoR",
+            "name": "Maximum Dosage",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "No Cost",
+            "range": [
+                20
+            ],
+            "summary": "Dr. Mundo pumps himself with chemicals, instantly healing a percent of his missing Health. He then gains Move Speed and regenerates a portion of his maximum Health over a long duration.",
+            "description": "Dr. Mundo pumps himself with chemicals, gaining 15/20/25% of his missing Health as max Health, 15/25/35% Move Speed, and regenerating 20/40/60% max Health over 10 seconds.\nAt Rank 3, both healing effects are increased by an additional 5% per nearby enemy champion.",
+            "markup": "Dr. Mundo pumps himself with chemicals, gaining <healing><number of=\"MissingHealthHeal\" times=\"100\" unit=\"%\">15/20/25%</number> of his missing Health as max Health</healing>, <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">15/25/35%</number> Move Speed</speed>, and regenerating <healing><number of=\"MaxHealthHoT\" times=\"100\" unit=\"%\">20/40/60%</number> max Health</healing> over <number of=\"Duration\">10</number> seconds.<br><br>At Rank 3, both healing effects are increased by an additional <number of=\"BonusPerNearbyChampion\" times=\"100\" unit=\"%\">5%</number> per nearby enemy champion.",
+            "levelUp": [
+                {
+                    "name": "Bonus Health",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "15/25/35%"
+                },
+                {
+                    "name": "Max Health %",
+                    "text": "20/40/60%"
+                }
+            ],
+            "values": {
+                "BonusPerNearbyChampion": [
+                    0.05
+                ],
+                "Duration": [
+                    10
+                ],
+                "MaxHealthHoT": [
+                    0.2,
+                    0.4,
+                    0.6
+                ],
+                "MissingHealthHeal": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "SpeedBoostAmount": [
+                    0.15,
+                    0.25,
+                    0.35
+                ],
+                "TakedownDurationExtension": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Durable",
+        "Self Healing"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01702
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttackTower",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

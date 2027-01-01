@@ -1,0 +1,838 @@
+{
+    "id": 114,
+    "alias": "Fiora",
+    "name": "Фиора",
+    "title": "Бесподобный дуэлянт",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/114.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FioraPassive",
+            "name": "Танец дуэлянта",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_p.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "Фиора определила слабое место этого чемпиона. Поразив слабое место, она восстановит здоровье, а ее скорость передвижения увеличится.",
+            "description": "Фиора определяет слабые места вражеских чемпионов. При поражении слабого места с помощью автоатаки или умения Фиора дополнительно наносит цели чистый урон в размере 3% (+4% / 100 доп. силы атаки) от максимального запаса здоровья, а сама получает 30/40/50% скорости передвижения (уменьшается в течение 2 сек.) и восстанавливает себе 35–100 (Уровень 1–18) здоровья.\nФиора определяет новое слабое место через 15 сек. или после поражения предыдущего.",
+            "markup": "Фиора определяет <keywordMajor>слабые места</keywordMajor> вражеских чемпионов. При поражении <keywordMajor>слабого места</keywordMajor> с помощью автоатаки или умения Фиора дополнительно наносит цели <trueDamage>чистый урон в размере <number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">3% (+4% / 100 доп. силы атаки)</number> от максимального запаса здоровья</trueDamage>, а сама получает <speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number> скорости передвижения</speed> (уменьшается в течение <number of=\"MovementSpeedDuration\">2</number> сек.) и восстанавливает себе <healing><number of=\"PassiveHealAmount\">35–100 (Уровень 1–18)</number> здоровья</healing>.<br><br>Фиора определяет новое <keywordMajor>слабое место</keywordMajor> через 15 сек. или после поражения предыдущего.",
+            "values": {
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "PassiveDamageADRatio": [
+                    0.0004
+                ],
+                "PassiveDamageBase": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "FioraR:PercentMS": {
+                    "text": "0.3/0.4/0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamageTotal": {
+                    "text": "3% (+4% / 100 доп. силы атаки)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 доп. силы атаки",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealAmount": {
+                    "text": "35–100 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.8235,
+                                42.6471,
+                                46.4706,
+                                50.2941,
+                                54.1176,
+                                57.9412,
+                                61.7647,
+                                65.5882,
+                                69.4118,
+                                73.2353,
+                                77.0588,
+                                80.8824,
+                                84.7059,
+                                88.5294,
+                                92.3529,
+                                96.1765,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "RDamageTotal": {
+                    "text": "12% (+16% / 100 доп. силы атаки)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 доп. силы атаки",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveDamageADRatio": [
+                            0.0002
+                        ],
+                        "PassiveDamageBase": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveDamageTotal": {
+                            "text": "2% (+2% / 100 доп. силы атаки)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 доп. силы атаки",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "RDamageTotal": {
+                            "text": "8% (+8% / 100 доп. силы атаки)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 доп. силы атаки",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Фиора определяет слабые места вражеских чемпионов. При поражении слабого места с помощью автоатаки или умения Фиора дополнительно наносит цели чистый урон в размере 2% (+2% / 100 доп. силы атаки) от максимального запаса здоровья, а сама получает 30/40/50% скорости передвижения (уменьшается в течение 2 сек.) и восстанавливает себе 35–100 (Уровень 1–18) здоровья.\nФиора определяет новое слабое место через 15 сек. или после поражения предыдущего.",
+                    "markup": "Фиора определяет <keywordMajor>слабые места</keywordMajor> вражеских чемпионов. При поражении <keywordMajor>слабого места</keywordMajor> с помощью автоатаки или умения Фиора дополнительно наносит цели <trueDamage>чистый урон в размере <number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">2% (+2% / 100 доп. силы атаки)</number> от максимального запаса здоровья</trueDamage>, а сама получает <speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number> скорости передвижения</speed> (уменьшается в течение <number of=\"MovementSpeedDuration\">2</number> сек.) и восстанавливает себе <healing><number of=\"PassiveHealAmount\">35–100 (Уровень 1–18)</number> здоровья</healing>.<br><br>Фиора определяет новое <keywordMajor>слабое место</keywordMajor> через 15 сек. или после поражения предыдущего."
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "FioraQ",
+            "name": "Выпад",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_q.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Мана",
+            "summary": "Фиора делает выпад в указанном направлении и поражает ближайшего врага, нанося ему физический урон и накладывая эффекты при попадании.",
+            "description": "Фиора делает выпад в выбранном направлении и поражает ближайшего врага, тотем или строение, нанося цели 70/80/90/100/110 (+90/95/100/105/110% доп. силы атаки) физического урона. Этот удар ставит в приоритет слабые места и врагов, которых можно убить.\nЕсли Фиора поражает врага, перезарядка этого умения сокращается на 50%.",
+            "details": "Удар накладывает эффекты при попадании.",
+            "markup": "Фиора делает выпад в выбранном направлении и поражает ближайшего врага, тотем или строение, нанося цели <physicalDamage><number of=\"TotalDamage\">70/80/90/100/110 (+90/95/100/105/110% доп. силы атаки)</number> физического урона</physicalDamage>. Этот удар ставит в приоритет <keywordMajor>слабые места</keywordMajor> и врагов, которых можно убить.<br><br>Если Фиора поражает врага, перезарядка этого умения сокращается на <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "Коэффициент от доп. силы атаки",
+                    "text": "90/95/100/105/110%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "CDRefundPercent": [
+                    0.5
+                ],
+                "Damage": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "bADRatio": [
+                    0.9,
+                    0.95,
+                    1,
+                    1.05,
+                    1.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/80/90/100/110 (+90/95/100/105/110% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                80,
+                                90,
+                                100,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90/95/100/105/110% доп. силы атаки",
+                            "values": [
+                                0.9,
+                                0.95,
+                                1,
+                                1.05,
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            55,
+                            65,
+                            75,
+                            85,
+                            95
+                        ],
+                        "bADRatio": [
+                            0.7,
+                            0.75,
+                            0.8,
+                            0.85,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/65/75/85/95 (+70/75/80/85/90% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        65,
+                                        75,
+                                        85,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70/75/80/85/90% доп. силы атаки",
+                                    "values": [
+                                        0.7,
+                                        0.75,
+                                        0.8,
+                                        0.85,
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Фиора делает выпад в выбранном направлении и поражает ближайшего врага, тотем или строение, нанося цели 55/65/75/85/95 (+70/75/80/85/90% доп. силы атаки) физического урона. Этот удар ставит в приоритет слабые места и врагов, которых можно убить.\nЕсли Фиора поражает врага, перезарядка этого умения сокращается на 50%.",
+                    "markup": "Фиора делает выпад в выбранном направлении и поражает ближайшего врага, тотем или строение, нанося цели <physicalDamage><number of=\"TotalDamage\">55/65/75/85/95 (+70/75/80/85/90% доп. силы атаки)</number> физического урона</physicalDamage>. Этот удар ставит в приоритет <keywordMajor>слабые места</keywordMajor> и врагов, которых можно убить.<br><br>Если Фиора поражает врага, перезарядка этого умения сокращается на <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FioraW",
+            "name": "Парирование",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_w.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Мана",
+            "range": [
+                750
+            ],
+            "summary": "В течение короткого времени Фиора парирует весь входящий урон и игнорирует эффекты контроля, а затем совершает атаку в выбранном направлении. Атака уменьшает скорость передвижения пораженного чемпиона или оглушает его, если Фиора отражает обездвиживающий эффект контроля.",
+            "description": "Фиора парирует весь входящий урон, а также нейтрализующие и отрицательные эффекты в течение 0.75 сек., после чего совершает атаку. Атака наносит 110/150/190/230/270 (+100% силы умений) магического урона первому пораженному чемпиону, а также замедляет его на 50% и уменьшает его скорость атаки на 25% на 2 сек. Если Фиора отражает обездвиживающий эффект, враг оглушается, а не замедляется.",
+            "markup": "Фиора парирует весь входящий урон, а также нейтрализующие и отрицательные эффекты в течение <number of=\"ParryDuration\">0.75</number> сек., после чего совершает атаку. Атака наносит <magicDamage><number of=\"StabDamage\">110/150/190/230/270 (+100% силы умений)</number> магического урона</magicDamage> первому пораженному чемпиону, а также <status>замедляет</status> его на <number of=\"MSSlowPercent\" times=\"-100\" unit=\"%\">50%</number> и уменьшает его <attackSpeed>скорость атаки на <number of=\"AttackSlowPercent\" times=\"-100\" unit=\"%\">25%</number></attackSpeed> на <number of=\"CCDuration\">2</number> сек. Если Фиора отражает <status>обездвиживающий</status> эффект, враг <status>оглушается</status>, а не <status>замедляется</status>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "AttackSlowPercent": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "BigBlockPercent": [
+                    0.15
+                ],
+                "CCDuration": [
+                    2
+                ],
+                "MSSlowPercent": [
+                    -0.5
+                ],
+                "ParryDuration": [
+                    0.75
+                ],
+                "SmallBlockPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "StabDamage": {
+                    "text": "110/150/190/230/270 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "FioraWMissile",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                },
+                {
+                    "spell": "FioraWMissile2",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FioraE",
+            "name": "Мастер клинка",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                425
+            ],
+            "summary": "Скорость атаки Фиоры увеличивается на две следующие автоатаки. Первая автоатака уменьшает скорость передвижения цели, а вторая наносит критический урон.",
+            "description": "Фиора получает 50/60/70/80/90% скорости атаки на две следующие автоатаки. Первая автоатака замедляет цель на 30% на 1 сек. Вторая автоатака всегда бьет критически, нанося 160/170/180/190/200% урона.",
+            "markup": "Фиора получает <attackSpeed><number of=\"ASPercent\" times=\"100\" unit=\"%\">50/60/70/80/90%</number> скорости атаки</attackSpeed> на две следующие автоатаки. Первая автоатака <status>замедляет</status> цель на <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> на <number of=\"SlowDuration\">1</number> сек. Вторая автоатака всегда бьет критически, нанося <physicalDamage><number of=\"AttackTwoPercentTAD\" times=\"100\" unit=\"%\">160/170/180/190/200%</number> урона</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Критический урон",
+                    "text": "160/170/180/190/200%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Скорость атаки",
+                    "text": "50/60/70/80/90%"
+                }
+            ],
+            "values": {
+                "ASPercent": [
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9
+                ],
+                "AttackOnePercentTAD": [
+                    1
+                ],
+                "AttackTwoPercentTAD": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FioraR",
+            "name": "Дерзкий вызов",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                500
+            ],
+            "summary": "Фиора определяет четыре слабых места чемпиона. При этом, когда она находится рядом с целью, ее скорость передвижения увеличивается. Если Фиора поражает все четыре слабых места цели или поражает хотя бы одно из них до того, как цель умрет, вокруг врага на несколько секунд возникает область, восстанавливающая здоровье Фиоре и ее союзникам.",
+            "description": "Пассивно: прибавка к скорости передвижения умения Танец дуэлянта увеличена до 30/40/50%.\nАктивно: Фиора определяет все четыре слабых места чемпиона и может нанести ему чистый урон в размере до 12% (+16% / 100 доп. силы атаки) от максимального запаса здоровья. Кроме того, находясь рядом с целью, она получает прибавку к скорости передвижения от умения Танец дуэлянта.\nЕсли Фиора поражает все четыре слабых места в течение 8 сек. или если цель умирает после поражения хотя бы одного слабого места, Фиора восстанавливает 80/105/130 (+70% доп. силы атаки) здоровья в секунду окружающим союзным чемпионам в течение 5 сек.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> прибавка к <speed>скорости передвижения</speed> умения <spellName>Танец дуэлянта</spellName> увеличена до <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>.<br><br><spellActive>Активно:</spellActive> Фиора определяет все четыре <keywordMajor>слабых места</keywordMajor> чемпиона и может нанести ему <trueDamage>чистый урон в размере до <number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">12% (+16% / 100 доп. силы атаки)</number> от максимального запаса здоровья</trueDamage>. Кроме того, находясь рядом с целью, она получает прибавку к <speed>скорости передвижения</speed> от умения <spellName>Танец дуэлянта</spellName>.<br><br>Если Фиора поражает все четыре <keywordMajor>слабых места</keywordMajor> в течение <number of=\"MarkDuration\">8</number> сек. или если цель умирает после поражения хотя бы одного слабого места, Фиора восстанавливает <healing><number of=\"HealPerSecondCalc\">80/105/130 (+70% доп. силы атаки)</number> здоровья в секунду</healing> окружающим союзным чемпионам в течение <number of=\"HealDuration\">5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "110/90/70"
+                },
+                {
+                    "name": "Увеличение скорости передвижения",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Восстановление здоровья в секунду",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "HealDuration": [
+                    5
+                ],
+                "HealDurationExtension": [
+                    1
+                ],
+                "HealPerSecond": [
+                    80,
+                    105,
+                    130
+                ],
+                "HealRingRadius": [
+                    600
+                ],
+                "MSRingRadius": [
+                    500
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinHealDuration": [
+                    0
+                ],
+                "PassiveAS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "PercentMS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "Ratio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "FioraPassive:RDamageTotal": {
+                    "text": "12% (+16% / 100 доп. силы атаки)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 доп. силы атаки",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                },
+                "HealPerSecondCalc": {
+                    "text": "80/105/130 (+70% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% доп. силы атаки",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "FioraPassive:RDamageTotal": {
+                            "text": "8% (+8% / 100 доп. силы атаки)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 доп. силы атаки",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Пассивно: прибавка к скорости передвижения умения Танец дуэлянта увеличена до 30/40/50%.\nАктивно: Фиора определяет все четыре слабых места чемпиона и может нанести ему чистый урон в размере до 8% (+8% / 100 доп. силы атаки) от максимального запаса здоровья. Кроме того, находясь рядом с целью, она получает прибавку к скорости передвижения от умения Танец дуэлянта.\nЕсли Фиора поражает все четыре слабых места в течение 8 сек. или если цель умирает после поражения хотя бы одного слабого места, Фиора восстанавливает 80/105/130 (+70% доп. силы атаки) здоровья в секунду окружающим союзным чемпионам в течение 5 сек.",
+                    "markup": "<spellPassive>Пассивно:</spellPassive> прибавка к <speed>скорости передвижения</speed> умения <spellName>Танец дуэлянта</spellName> увеличена до <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>.<br><br><spellActive>Активно:</spellActive> Фиора определяет все четыре <keywordMajor>слабых места</keywordMajor> чемпиона и может нанести ему <trueDamage>чистый урон в размере до <number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">8% (+8% / 100 доп. силы атаки)</number> от максимального запаса здоровья</trueDamage>. Кроме того, находясь рядом с целью, она получает прибавку к <speed>скорости передвижения</speed> от умения <spellName>Танец дуэлянта</spellName>.<br><br>Если Фиора поражает все четыре <keywordMajor>слабых места</keywordMajor> в течение <number of=\"MarkDuration\">8</number> сек. или если цель умирает после поражения хотя бы одного слабого места, Фиора восстанавливает <healing><number of=\"HealPerSecondCalc\">80/105/130 (+70% доп. силы атаки)</number> здоровья в секунду</healing> окружающим союзным чемпионам в течение <number of=\"HealDuration\">5</number> сек."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Дуэлянт",
+        "Подвижность"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02072
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,865 @@
+{
+    "id": 223,
+    "alias": "TahmKench",
+    "name": "Tahm Kench",
+    "title": "A Folyó Királya",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/223.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 4.7,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 325,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TahmKenchPassive",
+            "name": "Ízelítő",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchp.png",
+            "ranks": 1,
+            "summary": "Tahm Kench támadásait tovább erősíti nem éppen lebecsülendő testtömege: a sebzése a teljes életerővel arányos mértékben nő. Az ellenséges hősöknek okozott sebzés Ízelítő jelzőket halmoz a célpontra. Három jelző elérésekor Bekebelezheti az adott hőst.",
+            "description": "A támadások 5–95 (Szint 1–18) (+4% bónusz életerő) (+0.0125% varázserő × bónusz életerő) bónusz varázssebzést okoznak. A hősökre 5 másodpercig tartó Ízelítő jelzőket helyeznek, legfeljebb 3 alkalommal.\n3 jelző elérése esetén a Nyelvcsapás és a Lakoma erősebb hatást fejt ki az adott hősön.",
+            "details": "A arány 1.25% minden 100 bónusz után",
+            "markup": "A támadások <magicDamage><number of=\"TotalDamage\">5–95 (Szint 1–18) (+4% bónusz életerő) (+0.0125% varázserő × bónusz életerő)</number> bónusz varázssebzést</magicDamage> okoznak. A hősökre <number of=\"Duration\">5</number> másodpercig tartó <spellName>Ízelítő</spellName> jelzőket helyeznek, legfeljebb <number of=\"MaxStacks\">3</number> alkalommal.<br><br><number of=\"MaxStacks\">3</number> jelző elérése esetén a <spellName>Nyelvcsapás</spellName> és a <font color='#0bf7de'>Lakoma</font> erősebb hatást fejt ki az adott hősön.",
+            "values": {
+                "APRatioPer100BonusHP": [
+                    0.0125
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "PerStackDecayTimer": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "5–95 (Szint 1–18) (+4% bónusz életerő) (+0.0125% varázserő × bónusz életerő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% varázserő × bónusz életerő",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% bónusz életerő",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TahmKenchQ",
+            "name": "Nyelvcsapás",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                46,
+                42,
+                38,
+                34
+            ],
+            "costText": "50/46/42/38/34 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Tahm Kench lecsap a nyelvével, amivel megsebzi és lelassítja az első eltalált ellenfelet. Ha a célpont egy hős, gyógyítja is magát.\nEgy Ízelítő jelzőt alkalmaz az ellenséges hősökre. Ha a hősön már 3 Ízelítő jelző van, felhasználja a jelzőket, és elkábítja a hőst.",
+            "description": "75/120/165/210/255 (+100% varázserő) varázssebzést okoz az első eltalált ellenfélnek, és 2 másodpercre 50%-kal lelassítja őt.\nA hősök elleni találatokkal Tahm visszanyer 10/20/30/40/50 + a hiányzó életereje 5/5.5/6/6.5/7%-ával egyenlő életerőt, valamint egy Ízelítő jelzőt alkalmaz a célpontra, amely 5–95 (Szint 1–18) (+4% bónusz életerő) (+0.0125% varázserő × bónusz életerő) további varázssebzést okoz. Ha a hősön már 3 Ízelítő jelző van, 1.5 másodpercre elkábítja őt, és felhasználja a jelzőket.\nHa akkor aktiválod a Lakomát, amikor még nem érte el a nyelv a célpontot, távolról is magadhoz ránthatod, és lenyelheted a 3 Ízelítő jelzővel rendelkező hősöket.",
+            "details": "A Nyelvcsapás hatótávja Tahm Kench méretével nő.",
+            "markup": "<magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+100% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek, és <number of=\"SlowDuration\">2</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>-kal <status>lelassítja</status> őt. <br><br>A hősök elleni találatokkal Tahm visszanyer <healing><number of=\"BaseHeal\">10/20/30/40/50</number> + a hiányzó életereje <number of=\"PercentHealthHealing\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7%</number>-ával egyenlő életerőt</healing>, valamint egy <spellName>Ízelítő</spellName> jelzőt alkalmaz a célpontra, amely <magicDamage><number of=\"TahmKenchPassive:TotalDamage\">5–95 (Szint 1–18) (+4% bónusz életerő) (+0.0125% varázserő × bónusz életerő)</number> további varázssebzést</magicDamage> okoz. Ha a hősön már 3 <spellName>Ízelítő</spellName> jelző van, <number of=\"StunDuration\">1.5</number> másodpercre <status>elkábítja</status> őt, és felhasználja a jelzőket.<br><br>Ha akkor aktiválod a <font color='#0bf7de'>Lakomát</font>, amikor még nem érte el a nyelv a célpontot, távolról is magadhoz ránthatod, és lenyelheted a 3 <spellName>Ízelítő</spellName> jelzővel rendelkező hősöket.",
+            "levelUp": [
+                {
+                    "name": "Alapsebzés",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Gyógyítás",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Hiányzó életerővel arányos gyógyítás",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/46/42/38/34"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "BaseHeal": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "PercentHealthHealing": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TahmKenchPassive:TotalDamage": {
+                    "text": "5–95 (Szint 1–18) (+4% bónusz életerő) (+0.0125% varázserő × bónusz életerő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% varázserő × bónusz életerő",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% bónusz életerő",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TahmKenchQ",
+                    "speed": 2800,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TahmKenchW",
+            "name": "Mélységi merülés",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchw.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Mana",
+            "range": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "summary": "Elmerül a mélybe, majd a kijelölt ponton jelenik meg újra, megsebezve és fellökve a területen tartózkodó közeli ellenfeleket.",
+            "description": "Elmerül a mélybe, majd a kijelölt ponton jelenik meg újra, amivel egy területen 100/135/170/205/240 (+150% varázserő) varázssebzést okoz a közeli ellenfeleknek, és 1 másodpercre fellöki őket. Ha legalább egy ellenséges hőst eltalál, visszakapja a töltési idő és a manaköltség 40/42.5/45/47.5/50%-át.\nA Lakomával felfalt szövetségeseket is magával viheti így, de dönthetnek úgy, hogy idő előtt „kiszállnak”.",
+            "details": "Az ellenfelek a varázslás 0.75. másodpercéig nem látják, merre tartasz.\n– Fiacskám, a világ egy nagy folyó, és én vagyok a királya. Nincs táj, ahol még nem jártam. Nincs oly vidék, amelyet nem láttam.",
+            "markup": "Elmerül a mélybe, majd a kijelölt ponton jelenik meg újra, amivel egy területen <magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+150% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek, és <number of=\"KnockUpDuration\">1</number> másodpercre <status>fellöki</status> őket. Ha legalább egy ellenséges hőst eltalál, visszakapja a töltési idő és a <scaleMana>manaköltség</scaleMana> <number of=\"ChampRefund\" times=\"100\" unit=\"%\">40/42.5/45/47.5/50%</number>-át. <br><br>A <font color='#0bf7de'>Lakomával</font> felfalt szövetségeseket is magával viheti így, de dönthetnek úgy, hogy idő előtt „kiszállnak”.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "Hatótáv",
+                    "text": "1000/1050/1100/1150/1200"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/75/90/105/120"
+                },
+                {
+                    "name": "Visszanyert töltési idő",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "AoEDelayFromChannelStart": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "ChampRefund": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "ChannelTime": [
+                    1.35
+                ],
+                "EnemyWarningDelayFromChannelStart": [
+                    0.75
+                ],
+                "KnockUpDuration": [
+                    1
+                ],
+                "TotalTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+150% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% varázserő",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.35
+            ],
+            "castRange": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TahmKenchE",
+            "name": "Vastag bőr",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenche.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                2400
+            ],
+            "summary": "Passzív: Tahm Kench eltárolja az elszenvedett sebzés egy részét, és harcon kívül ekkora mennyiségben visszagyógyul.\nAktív: minden tárolt sebzést ideiglenes pajzzsá alakít.",
+            "description": "Passzív: a Vastag bőr képesség eltárolja a Tahm Kenchet érő sebzés 15/23/31/39/47%-át, ami 42/44/46/48/50%-ra növekszik, ha legalább 2 ellenséges hős van a közelben. Ha Kench 4 másodpercen keresztül nem szenved el sebzést, gyorsan felhasználja a Vastag bőrrel tárolt sebzést, és a teljes értékből 60–100% (Szint 1–18) mennyiséget életerőként nyer vissza.\nAktív: a Vastag bőrrel tárolt összes sebzést egy 2.5 másodpercig aktív pajzzsá alakítja.",
+            "details": "A szürke életerő maximális értéke 300% maximális életerő",
+            "markup": "<passive>Passzív:</passive> a <spellName>Vastag bőr</spellName> képesség eltárolja a Tahm Kenchet érő sebzés <number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">15/23/31/39/47%</number>-át, ami <number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number>-ra növekszik, ha legalább <number of=\"EnhancedThreshold\">2</number> ellenséges hős van a közelben. Ha Kench <number of=\"OOCTimer\">4</number> másodpercen keresztül nem szenved el sebzést, gyorsan felhasználja a <spellName>Vastag bőrrel</spellName> tárolt sebzést, és a teljes értékből <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (Szint 1–18)</number> mennyiséget életerőként nyer vissza.<br><br><active>Aktív:</active> a <spellName>Vastag bőrrel</spellName> tárolt összes sebzést egy <number of=\"ShieldDuration\">2.5</number> másodpercig aktív <shield>pajzzsá</shield> alakítja.",
+            "levelUp": [
+                {
+                    "name": "% sebzés a Vastag bőr tartalékába",
+                    "text": "15/23/31/39/47%"
+                },
+                {
+                    "name": "Megnövelt százalékos sebzés a Vastag bőr tartalékába",
+                    "text": "42/44/46/48/50%"
+                }
+            ],
+            "values": {
+                "EnhancedThreshold": [
+                    2
+                ],
+                "GreyHealthRatio": [
+                    0.15,
+                    0.23,
+                    0.31,
+                    0.39,
+                    0.47
+                ],
+                "GreyHealthRatioEnhanced": [
+                    0.42,
+                    0.44,
+                    0.46,
+                    0.48,
+                    0.5
+                ],
+                "MaxHPHealRatio": [
+                    0.1
+                ],
+                "OOCTimer": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ThresholdRadius": [
+                    2400
+                ]
+            },
+            "formulas": {
+                "GreyHealthHealingRatio": {
+                    "text": "60–100% (Szint 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.6,
+                                0.623529,
+                                0.647059,
+                                0.670588,
+                                0.694118,
+                                0.717647,
+                                0.741176,
+                                0.764706,
+                                0.788235,
+                                0.811765,
+                                0.835294,
+                                0.858824,
+                                0.882353,
+                                0.905882,
+                                0.929412,
+                                0.952941,
+                                0.976471,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "GreyHealthMaximum": {
+                    "text": "300% maximális életerő",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "300% maximális életerő",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GreyHealthRatio": [
+                            0.23,
+                            0.29,
+                            0.35,
+                            0.41,
+                            0.47
+                        ],
+                        "OOCTimer": [
+                            2
+                        ]
+                    },
+                    "description": "Passzív: a Vastag bőr képesség eltárolja a Tahm Kenchet érő sebzés 23/29/35/41/47%-át, ami 42/44/46/48/50%-ra növekszik, ha legalább 2 ellenséges hős van a közelben. Ha Kench 2 másodpercen keresztül nem szenved el sebzést, gyorsan felhasználja a Vastag bőrrel tárolt sebzést, és a teljes értékből 60–100% (Szint 1–18) mennyiséget életerőként nyer vissza.\nAktív: a Vastag bőrrel tárolt összes sebzést egy 2.5 másodpercig aktív pajzzsá alakítja.",
+                    "markup": "<passive>Passzív:</passive> a <spellName>Vastag bőr</spellName> képesség eltárolja a Tahm Kenchet érő sebzés <number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">23/29/35/41/47%</number>-át, ami <number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number>-ra növekszik, ha legalább <number of=\"EnhancedThreshold\">2</number> ellenséges hős van a közelben. Ha Kench <number of=\"OOCTimer\">2</number> másodpercen keresztül nem szenved el sebzést, gyorsan felhasználja a <spellName>Vastag bőrrel</spellName> tárolt sebzést, és a teljes értékből <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (Szint 1–18)</number> mennyiséget életerőként nyer vissza.<br><br><active>Aktív:</active> a <spellName>Vastag bőrrel</spellName> tárolt összes sebzést egy <number of=\"ShieldDuration\">2.5</number> másodpercig aktív <shield>pajzzsá</shield> alakítja."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                2400
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TahmKenchRWrapper",
+            "name": "Lakoma",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchrwrapper.png",
+            "ranks": 3,
+            "cost": [
+                100
+            ],
+            "costText": "100 mana",
+            "range": [
+                25000
+            ],
+            "summary": "Tahm Kench lenyel egy hőst néhány másodpercre. Az ellenfeleknek varázssebzést okoz, a szövetségeseket pedig pajzzsal védi.",
+            "description": "Tahm Kench néhány másodpercre lenyel egy hőst. A képesség újraaktiválásával kiköpi a célpontot.\nEllenséges hősök: csak akkor kebelezhetők be, ha az Ízelítő 3 jelzője van rajtuk. Legfeljebb 3 másodpercre lenyeli a célpontot, és 100/250/400 (+ a célpont maximális életerejének 15% (+7% / 100 varázserő)-ával egyenlő) varázssebzést okoz neki. Tahm Kench 40%-kal lelassul, és röghöz kötött lesz a hatás időtartama alatt.\nSzövetséges hősök: legfeljebb 3 másodpercre lenyeli a szövetségest, és 650/800/950 (+100% varázserő) erejű pajzsot biztosít neki, amely a kiköpést követően fokozatosan megszűnik. A szövetségesek dönthetnek úgy, hogy idő előtt kijönnek. Tahm Kench röghöz kötött lesz a hatás időtartama alatt, de képes elsütni Mélységi merülés varázslatát, és 3 másodpercre 60% mozgási sebességre tesz szert.",
+            "details": "A szövetségesek az életerősávod mellett látják, ha a varázslat elérhető (az ellenfelek nem).\nA pajzs ereje másodpercenként 200 értékkel csökken.",
+            "markup": "Tahm Kench néhány másodpercre lenyel egy hőst. A képesség <recast>újraaktiválásával</recast> kiköpi a célpontot.<br><br><specialRules>Ellenséges hősök:</specialRules> csak akkor kebelezhetők be, ha az <spellName>Ízelítő</spellName> 3 jelzője van rajtuk. Legfeljebb <number of=\"EnemyDuration\">3</number> másodpercre lenyeli a célpontot, és <magicDamage><number of=\"BaseDamage\">100/250/400</number> (+ a célpont maximális életerejének <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">15% (+7% / 100 varázserő)</number>-ával egyenlő) varázssebzést</magicDamage> okoz neki. Tahm Kench <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>-kal <status>lelassul</status>, és <keywordName>röghöz kötött</keywordName> lesz a hatás időtartama alatt.<br><br><specialRules>Szövetséges hősök:</specialRules> legfeljebb <number of=\"AllyDuration\">3</number> másodpercre lenyeli a szövetségest, és <shield><number of=\"TotalShield\">650/800/950 (+100% varázserő)</number> erejű pajzsot</shield> biztosít neki, amely a kiköpést követően fokozatosan megszűnik. A szövetségesek dönthetnek úgy, hogy idő előtt kijönnek. Tahm Kench <status>röghöz kötött</status> lesz a hatás időtartama alatt, de képes elsütni <keywordName>Mélységi merülés</keywordName> varázslatát, és <number of=\"AllyDuration\">3</number> másodpercre <speed><number of=\"AllySpeedAmount\" times=\"100\" unit=\"%\">60%</number> mozgási sebességre</speed> tesz szert.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "Pajzserő",
+                    "text": "650/800/950"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AllyDuration": [
+                    3
+                ],
+                "AllySpeedAmount": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    100,
+                    250,
+                    400
+                ],
+                "BasePercentHPDamage": [
+                    0.15
+                ],
+                "BaseShield": [
+                    650,
+                    800,
+                    950
+                ],
+                "CastTime": [
+                    0.25
+                ],
+                "DataCooldown": [
+                    120,
+                    100,
+                    80
+                ],
+                "DataManaCost": [
+                    100
+                ],
+                "EnemyDuration": [
+                    3
+                ],
+                "MinimumAllyDuration": [
+                    1
+                ],
+                "ShieldDecayPerSecond": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SpitOutRangeAlly": [
+                    300
+                ],
+                "SpitOutRangeEnemy": [
+                    300
+                ]
+            },
+            "formulas": {
+                "CDCalc": {
+                    "text": "120/100/80",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                100,
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "15% (+7% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% / 100 varázserő",
+                            "values": [
+                                0.0007
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "650/800/950 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                650,
+                                800,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "TahmKenchR2",
+                    "name": "Felöklendezés",
+                    "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchr2.png",
+                    "ranks": 3,
+                    "range": [
+                        300
+                    ],
+                    "summary": "Tahm Kench kiköpi a Lakomával lenyelt célpontot.",
+                    "description": "Tahm Kench kiköpi a Lakomával lenyelt célpontot.",
+                    "castTime": 0,
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Tömegirányítás",
+        "Oltalmazó"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01248
+        },
+        {
+            "position": "TOP",
+            "share": 0.01023
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TahmKenchBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.38,
+            "totalTime": 1.519
+        },
+        {
+            "kind": "critical",
+            "spell": "TahmKenchCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

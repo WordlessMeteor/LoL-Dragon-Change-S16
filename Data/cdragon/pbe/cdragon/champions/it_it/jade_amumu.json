@@ -1,0 +1,618 @@
+{
+    "id": 60032,
+    "alias": "Jade_Amumu",
+    "name": "Amumu",
+    "title": "La mummia triste",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60032.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 50.8,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.18,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 556,
+        "healthPerLevel": 84,
+        "healthRegen": 1.66,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AmumuP",
+            "name": "Tocco maledetto",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_corpseexplosion.png",
+            "ranks": 1,
+            "summary": "Gli attacchi di Amumu riducono la resistenza magica del bersaglio.",
+            "description": "Gli attacchi base di Amumu riducono la resistenza magica del bersaglio di 15/20/25 (Livello 1/7/13) per 4 secondo/i.",
+            "markup": "Gli attacchi base di Amumu riducono la <scaleMR>resistenza magica del bersaglio di <number of=\"{46da6601}\">15/20/25 (Livello 1/7/13)</number></scaleMR> per <number of=\"DebuffDuration\">4</number> secondo/i.",
+            "values": {
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{46da6601}": {
+                    "text": "15/20/25 (Livello 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AmumuBandageToss",
+            "name": "Lancio della bendatura",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_bandageflinger.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "recharge": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "range": [
+                1100
+            ],
+            "summary": "Amumu lancia una benda appiccicosa a un bersaglio, stordendolo e danneggiandolo mentre si avvicina a esso.",
+            "description": "Amumu lancia una benda, tirandosi verso il primo nemico colpito, stordendolo per 1 secondo/i e infliggendo 80/130/180/230/280 (+70% potere magico) danni magici.",
+            "markup": "Amumu lancia una benda, tirandosi verso il primo nemico colpito, <status>stordendolo</status> per <number of=\"StunDuration\">1</number> secondo/i e infliggendo <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+70% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Costo in mana",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AmumuSadMummyBandageToss",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AmumuAuraofDespair",
+            "name": "Disperazione",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_auraofdespair.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 Mana al secondo",
+            "range": [
+                300
+            ],
+            "summary": "Sopraffatti dall'angoscia, i nemici nelle vicinanze perdono una percentuale della loro salute massima ogni secondo.",
+            "description": "Attiva/disattiva: Amumu inizia a piangere, infliggendo 8/12/16/20/24 più un 1.5/1.8/2.1/2.4/2.7% (+1% / 100 potere magico) della sua salute massima in danni magici ai nemici vicini ogni secondo.",
+            "markup": "<toggle>Attiva/disattiva:</toggle> Amumu inizia a piangere, infliggendo <magicDamage><number of=\"BaseDamage\">8/12/16/20/24</number> più un <number of=\"TotalHealthDamage\" unit=\"%\">1.5/1.8/2.1/2.4/2.7% (+1% / 100 potere magico)</number> della sua salute massima in danni magici</magicDamage> ai nemici vicini ogni secondo.",
+            "levelUp": [
+                {
+                    "name": "Danni base",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "Danni % salute",
+                    "text": "1.5/1.8/2.1/2.4/2.7%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "HealthDamage": [
+                    1.5,
+                    1.8,
+                    2.1,
+                    2.4,
+                    2.7
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "1.5/1.8/2.1/2.4/2.7 (+1% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5,
+                                1.8,
+                                2.1,
+                                2.4,
+                                2.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% potere magico",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{c8e45bc3}": {
+                    "text": "8/12/16/20/24",
+                    "parts": [
+                        {
+                            "values": [
+                                8,
+                                12,
+                                16,
+                                20,
+                                24
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AmumuTantrum",
+            "name": "Collera",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_tantrum.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Riduce permanentemente i danni fisici subiti da Amumu. Amumu può scatenare la sua rabbia infliggendo danni a tutti i nemici circostanti. Ogni volta che Amumu viene colpito, il tempo di ricarica di Collera si riduce.",
+            "description": "Passiva: Amumu subisce 2/4/6/8/10 danni fisici in meno.\nAttiva: Amumu infligge 75/100/125/150/175 (+50% potere magico) danni magici alle unità circostanti. Ogni volta che Amumu viene colpito, il tempo di ricarica di Collera si riduce di 0.5 secondo/i.",
+            "markup": "<spellPassive>Passiva:</spellPassive> Amumu subisce <number of=\"PassiveDamageReduction\">2/4/6/8/10</number> danni fisici in meno.<br><br><spellActive>Attiva:</spellActive> Amumu infligge <magicDamage><number of=\"TantrumDamage\">75/100/125/150/175 (+50% potere magico)</number> danni magici</magicDamage> alle unità circostanti.  Ogni volta che Amumu viene colpito, il tempo di ricarica di Collera si riduce di <number of=\"CooldownReduction\">0.5</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni ridotti",
+                    "text": "2/4/6/8/10"
+                },
+                {
+                    "name": "Danni",
+                    "text": "75/100/125/150/175"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    100,
+                    125,
+                    150,
+                    175
+                ],
+                "CooldownReduction": [
+                    0.5
+                ],
+                "PassiveDamageReduction": [
+                    2,
+                    4,
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "formulas": {
+                "TantrumDamage": {
+                    "text": "75/100/125/150/175 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                100,
+                                125,
+                                150,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AmumuCurseoftheSadMummy",
+            "name": "Maledizione della mummia triste",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_bandaidthingy.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                145,
+                120
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Amumu avvolge i nemici nelle vicinanze con le sue bende, applicando la sua maledizione, danneggiandoli e stordendoli.",
+            "description": "Amumu intrappola le unità nemiche circostanti, infliggendo 150/250/350 (+80% potere magico) danni magici e impedendo loro di attaccare e muoversi per 2 secondo/i.",
+            "markup": "Amumu intrappola le unità nemiche circostanti, infliggendo <magicDamage><number of=\"RCalculatedDamage\">150/250/350 (+80% potere magico)</number> danni magici</magicDamage> e impedendo loro di attaccare e muoversi per <number of=\"DebuffDuration\">2</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "170/145/120"
+                },
+                {
+                    "name": "Costo in mana",
+                    "text": "100/150/200"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    2
+                ],
+                "RCoefficient": [
+                    0.8
+                ],
+                "RDamage": [
+                    150,
+                    250,
+                    350
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "150/250/350 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Effetti di controllo",
+        "Iniziatore"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AmumuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AmumuCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AmumuBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

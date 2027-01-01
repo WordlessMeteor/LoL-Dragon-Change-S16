@@ -1,0 +1,1131 @@
+{
+    "id": 876,
+    "alias": "Lillia",
+    "name": "Lillia",
+    "title": "บุปผาเอียงอาย",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/876.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 325,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 605,
+        "healthPerLevel": 105,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 330,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LilliaP",
+            "name": "Dream-Laden Bough",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_passive.png",
+            "ranks": 1,
+            "summary": "การโจมตีใส่แชมเปี้ยนศัตรูหรือสัตว์ป่าด้วยสกิลจะสร้างความเสียหายแบบช่วงเวลาเพิ่มเติมจากพลังชีวิตสูงสุดของเป้าหมาย",
+            "description": "สกิลของ Lillia จะทำให้ศัตรูติดเอฟเฟกต์ Dream Dust ซึ่งจะสร้างความเสียหายเวท จากพลังชีวิตสูงสุด 5% (+1.25% / 100 พลังเวท) ในช่วงเวลา 3 วินาที Lillia จะฟื้นฟูพลังชีวิต 39 (+15% พลังเวท) หน่วย ในช่วงเวลาเดียวกันเมื่อต่อสู้กับมอนสเตอร์ป่าขนาดใหญ่ และฟื้นฟูพลังชีวิต 6–90 (เลเวล 1–18) (+30% พลังเวท) หน่วย เมื่อต่อสู้กับแชมเปี้ยน",
+            "details": "Dream Dust สร้างความเสียหายสูงสุด 70–180 (เลเวล 1–18) หน่วยตลอดระยะเวลาที่ต่อสู้กับสัตว์ป่า\nDream Dust ฮีล 15% ต่อเป้าหมายถัดมา\nDream Dust สามารถฮีลจากสัตว์ป่าได้ทีละตัว",
+            "markup": "สกิลของ Lillia จะทำให้ศัตรูติดเอฟเฟกต์ <keywordMajor>Dream Dust</keywordMajor> ซึ่งจะสร้าง<magicDamage>ความเสียหายเวท จากพลังชีวิตสูงสุด <number of=\"DotPercentTooltip\" times=\"100\" unit=\"%\">5% (+1.25% / 100 พลังเวท)</number> </magicDamage>ในช่วงเวลา <number of=\"Duration\">3</number> วินาที Lillia จะฟื้นฟู<healing>พลังชีวิต <number of=\"MonsterHealTT\">39 (+15% พลังเวท)</number> หน่วย</healing> ในช่วงเวลาเดียวกันเมื่อต่อสู้กับมอนสเตอร์ป่าขนาดใหญ่ และฟื้นฟู<healing>พลังชีวิต <number of=\"ChampionHealTT\">6–90 (เลเวล 1–18) (+30% พลังเวท)</number> หน่วย</healing> เมื่อต่อสู้กับแชมเปี้ยน",
+            "values": {
+                "ChampionHealingPercent": [
+                    1
+                ],
+                "DotDamagePercent": [
+                    5
+                ],
+                "DotTicks": [
+                    6
+                ],
+                "Duration": [
+                    3
+                ],
+                "LargeMonsterHealMod": [
+                    1.5
+                ],
+                "MonsterHealingPercent": [
+                    0.25
+                ],
+                "MultiHealMod": [
+                    0.15
+                ],
+                "SmallMonsterHealMod": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "1–15 (เลเวล 1–18) (+5% พลังเวท)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.59294,
+                                2.21471,
+                                2.86529,
+                                3.54471,
+                                4.25294,
+                                4.99,
+                                5.75588,
+                                6.55059,
+                                7.37412,
+                                8.22647,
+                                9.10765,
+                                10.0176,
+                                10.9565,
+                                11.9241,
+                                12.9206,
+                                13.9459,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% พลังเวท",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "ChampionHealTT": {
+                    "text": "6–90 (เลเวล 1–18) (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                9.55765,
+                                13.2882,
+                                17.1918,
+                                21.2682,
+                                25.5176,
+                                29.94,
+                                34.5353,
+                                39.3035,
+                                44.2447,
+                                49.3588,
+                                54.6459,
+                                60.1059,
+                                65.7388,
+                                71.5447,
+                                77.5235,
+                                83.6753,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DotPercentTooltip": {
+                    "text": "5% (+1.25% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.25% / 100 พลังเวท",
+                            "values": [
+                                0.000125
+                            ]
+                        }
+                    ]
+                },
+                "DotPercentTotal": {
+                    "text": "500% (+125% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% / 100 พลังเวท",
+                            "values": [
+                                0.0125
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "70–180 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                76.4706,
+                                82.9412,
+                                89.4118,
+                                95.8824,
+                                102.353,
+                                108.824,
+                                115.294,
+                                121.765,
+                                128.235,
+                                134.706,
+                                141.176,
+                                147.647,
+                                154.118,
+                                160.588,
+                                167.059,
+                                173.529,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealTT": {
+                    "text": "39 (+15% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                39
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% พลังเวท",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{395ffd44}": {
+                    "text": "1.63 (+0.625% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.625
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.625% พลังเวท",
+                            "values": [
+                                0.00625
+                            ]
+                        }
+                    ]
+                },
+                "{7969ffc2}": {
+                    "text": "9.75 (+3.75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.75% พลังเวท",
+                            "values": [
+                                0.0375
+                            ]
+                        }
+                    ]
+                },
+                "{b5d0316f}": {
+                    "text": "6.5 (+2.5% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                6.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% พลังเวท",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DotDamagePercent": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "DotPercentTooltip": {
+                            "text": "3% (+1.25% / 100 พลังเวท)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.25% / 100 พลังเวท",
+                                    "values": [
+                                        0.000125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DotPercentTotal": {
+                            "text": "300% (+125% / 100 พลังเวท)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "125% / 100 พลังเวท",
+                                    "values": [
+                                        0.0125
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "สกิลของ Lillia จะทำให้ศัตรูติดเอฟเฟกต์ Dream Dust ซึ่งจะสร้างความเสียหายเวท จากพลังชีวิตสูงสุด 3% (+1.25% / 100 พลังเวท) ในช่วงเวลา 3 วินาที Lillia จะฟื้นฟูพลังชีวิต 39 (+15% พลังเวท) หน่วย ในช่วงเวลาเดียวกันเมื่อต่อสู้กับมอนสเตอร์ป่าขนาดใหญ่ และฟื้นฟูพลังชีวิต 6–90 (เลเวล 1–18) (+30% พลังเวท) หน่วย เมื่อต่อสู้กับแชมเปี้ยน",
+                    "markup": "สกิลของ Lillia จะทำให้ศัตรูติดเอฟเฟกต์ <keywordMajor>Dream Dust</keywordMajor> ซึ่งจะสร้าง<magicDamage>ความเสียหายเวท จากพลังชีวิตสูงสุด <number of=\"DotPercentTooltip\" times=\"100\" unit=\"%\">3% (+1.25% / 100 พลังเวท)</number> </magicDamage>ในช่วงเวลา <number of=\"Duration\">3</number> วินาที Lillia จะฟื้นฟู<healing>พลังชีวิต <number of=\"MonsterHealTT\">39 (+15% พลังเวท)</number> หน่วย</healing> ในช่วงเวลาเดียวกันเมื่อต่อสู้กับมอนสเตอร์ป่าขนาดใหญ่ และฟื้นฟู<healing>พลังชีวิต <number of=\"ChampionHealTT\">6–90 (เลเวล 1–18) (+30% พลังเวท)</number> หน่วย</healing> เมื่อต่อสู้กับแชมเปี้ยน"
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "LilliaQ",
+            "name": "Blooming Blows",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 มานา",
+            "range": [
+                450
+            ],
+            "summary": "Lillia ได้รับความเร็วเคลื่อนที่แบบติดตัวที่สามารถสแตคได้เมื่อโจมตีศัตรูด้วยสกิล เธอสามารถกดใช้สกิลนี้เพื่อสร้างความเสียหายเวทให้กับศัตรูที่อยู่รอบข้าง และสร้างความเสียหายจริงเพิ่มตรงขอบนอก",
+            "description": "ติดตัว: โจมตีศัตรูด้วยสกิลจะได้รับความเร็วเคลื่อนที่ 3/4/5/6/7% (+3% / 100 พลังเวท) เป็นเวลา 6.5 วินาที สามารถสแตคได้สูงสุด 4 ครั้ง\nกดใช้: Lillia ควงไม้คทารอบตัวเธอ สร้างความเสียหายเวท 35/45/55/65/75 (+35% พลังเวท) หน่วย รวมถึงความเสียหายจริงเพิ่มเติม 35/45/55/65/75 (+35% พลังเวท) หน่วย แก่ศัตรูที่อยู่ตรงขอบนอก",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> โจมตีศัตรูด้วยสกิลจะได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"PranceSpeed\" times=\"100\" unit=\"%\">3/4/5/6/7% (+3% / 100 พลังเวท)</number> </speed>เป็นเวลา <number of=\"PranceDuration\">6.5</number> วินาที สามารถสแตคได้สูงสุด <number of=\"PranceMaxStacks\">4</number> ครั้ง<br><br><spellActive>กดใช้:</spellActive> Lillia ควงไม้คทารอบตัวเธอ สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">35/45/55/65/75 (+35% พลังเวท)</number> หน่วย</magicDamage> รวมถึง<trueDamage>ความเสียหายจริงเพิ่มเติม <number of=\"BonusTrueDamage\">35/45/55/65/75 (+35% พลังเวท)</number> หน่วย</trueDamage> แก่ศัตรูที่อยู่ตรงขอบนอก",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "6/5.5/5/4.5/4"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "ความเสียหายเวท",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "ความเสียหายจริง",
+                    "text": "35/45/55/65/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "CAST_VARS": [
+                    0
+                ],
+                "FlatDamageBase": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "FlatDamageTrue": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "MaximumRadius": [
+                    485
+                ],
+                "MinimumRadius": [
+                    225
+                ],
+                "MinionDamageMod": [
+                    1
+                ],
+                "PRANCE_VARS": [
+                    0
+                ],
+                "PranceBonusPerStack": [
+                    0.03,
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "PranceDuration": [
+                    6.5
+                ],
+                "PranceFalloffTime": [
+                    1
+                ],
+                "PranceMaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusTrueDamage": {
+                    "text": "35/45/55/65/75 (+35% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% พลังเวท",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "PranceSpeed": {
+                    "text": "3/4/5/6/7% (+3% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 พลังเวท",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "35/45/55/65/75 (+35% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% พลังเวท",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.3
+                        ],
+                        "PranceBonusPerStack": [
+                            0.02,
+                            0.03,
+                            0.04,
+                            0.05,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "BonusTrueDamage": {
+                            "text": "35/45/55/65/75 (+30% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% พลังเวท",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "PranceSpeed": {
+                            "text": "2/3/4/5/6% (+3% / 100 พลังเวท)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.03,
+                                        0.04,
+                                        0.05,
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 พลังเวท",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "35/45/55/65/75 (+30% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% พลังเวท",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: โจมตีศัตรูด้วยสกิลจะได้รับความเร็วเคลื่อนที่ 2/3/4/5/6% (+3% / 100 พลังเวท) เป็นเวลา 6.5 วินาที สามารถสแตคได้สูงสุด 4 ครั้ง\nกดใช้: Lillia ควงไม้คทารอบตัวเธอ สร้างความเสียหายเวท 35/45/55/65/75 (+30% พลังเวท) หน่วย รวมถึงความเสียหายจริงเพิ่มเติม 35/45/55/65/75 (+30% พลังเวท) หน่วย แก่ศัตรูที่อยู่ตรงขอบนอก",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> โจมตีศัตรูด้วยสกิลจะได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"PranceSpeed\" times=\"100\" unit=\"%\">2/3/4/5/6% (+3% / 100 พลังเวท)</number> </speed>เป็นเวลา <number of=\"PranceDuration\">6.5</number> วินาที สามารถสแตคได้สูงสุด <number of=\"PranceMaxStacks\">4</number> ครั้ง<br><br><spellActive>กดใช้:</spellActive> Lillia ควงไม้คทารอบตัวเธอ สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">35/45/55/65/75 (+30% พลังเวท)</number> หน่วย</magicDamage> รวมถึง<trueDamage>ความเสียหายจริงเพิ่มเติม <number of=\"BonusTrueDamage\">35/45/55/65/75 (+30% พลังเวท)</number> หน่วย</trueDamage> แก่ศัตรูที่อยู่ตรงขอบนอก"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LilliaW",
+            "name": "Watch Out! Eep!",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                500
+            ],
+            "summary": "Lillia สร้างความเสียหายในพื่นที่ใกล้เคียง และสร้างความเสียหายอย่างหนักให้กับศัตรูที่อยู่ตรงกลาง",
+            "description": "Lillia ฟาดลงมาอย่างแรง สร้างความเสียหายเวท 80/100/120/140/160 (+35% พลังเวท) หน่วย ศัตรูที่อยู่จุดศูนย์กลางจะได้รับความเสียหาย 240/300/360/420/480 (+105% พลังเวท) หน่วยแทน",
+            "details": "Lillia ไม่สามารถพุ่งผ่านสิ่งกีดขวางด้วยสกิลนี้ได้\nสร้างความเสียหายน้อยลง 50% เมื่อเป้าหมายเป็นมินเนี่ยน",
+            "markup": "Lillia ฟาดลงมาอย่างแรง สร้างความเสียหายเวท <magicDamage><number of=\"FlatDamage\">80/100/120/140/160 (+35% พลังเวท)</number> หน่วย</magicDamage> ศัตรูที่อยู่จุดศูนย์กลางจะได้รับความเสียหาย <magicDamage><number of=\"FlatDamageSweetSpot\">240/300/360/420/480 (+105% พลังเวท)</number> หน่วย</magicDamage>แทน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/100/120/140/160"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AnimRangeCutoff": [
+                    300
+                ],
+                "FlatDamageBase": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "LandingOffset": [
+                    150
+                ],
+                "MaxSpeed": [
+                    500
+                ],
+                "MaximumCastTime": [
+                    0.75
+                ],
+                "MaximumDistance": [
+                    700
+                ],
+                "MinimumCastTime": [
+                    0.6
+                ],
+                "MinimumDistance": [
+                    500
+                ],
+                "MinimumRadius": [
+                    250
+                ],
+                "MinionDamageMod": [
+                    0.5
+                ],
+                "SweetSpotBonus": [
+                    3
+                ],
+                "SweetSpotRadius": [
+                    65
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "80/100/120/140/160 (+35% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% พลังเวท",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamageSweetSpot": {
+                    "text": "240/300/360/420/480 (+105% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                300,
+                                360,
+                                420,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% พลังเวท",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LilliaE",
+            "name": "Swirlseed",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 มานา",
+            "range": [
+                700
+            ],
+            "summary": "Lillia เหวี่ยงเมล็ดที่จะสร้างความเสียหายและสโลว์ศัตรูที่โดน หากเมล็ดไม่กระทบกับอะไรเลย มันจะกลิ้งต่อไปเรื่อย ๆ จนกระทั่งชนกับกำแพงหรือเป้าหมาย",
+            "description": "Lillia เหวี่ยงม้วนเมล็ดลงมา สร้างความเสียหายเวท 60/85/110/135/160 (+50% พลังเวท) หน่วย ให้กับศัตรูที่โดน เปิดเผยตำแหน่งและสโลว์ศัตรู 40% เป็นเวลา 3 วินาที หากเมล็ดไม่กระทบกับศัตรู มันจะกลิ้งต่อไปเรื่อย ๆ จนกระทั่งชนกับยูนิตศัตรูหรือกำแพง",
+            "markup": "Lillia เหวี่ยงม้วนเมล็ดลงมา สร้างความเสียหายเวท <magicDamage><number of=\"ImpactDamageTotal\">60/85/110/135/160 (+50% พลังเวท)</number> หน่วย</magicDamage> ให้กับศัตรูที่โดน เปิดเผยตำแหน่งและ<status>สโลว์</status>ศัตรู <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> เป็นเวลา <number of=\"SlowDuration\">3</number> วินาที หากเมล็ดไม่กระทบกับศัตรู มันจะกลิ้งต่อไปเรื่อย ๆ จนกระทั่งชนกับยูนิตศัตรูหรือกำแพง",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AnimCutoffRange": [
+                    350
+                ],
+                "BounceRange": [
+                    25000
+                ],
+                "HitboxLength": [
+                    200
+                ],
+                "HitboxWidth": [
+                    350
+                ],
+                "ImpactDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "ImpactRangeCheck": [
+                    115
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ImpactDamageTotal": {
+                    "text": "60/85/110/135/160 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "LilliaE",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LilliaERollingMissile",
+                    "speed": 1150,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LilliaR",
+            "name": "Lilting Lullaby",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                1600
+            ],
+            "summary": "Lillia สาปศัตรูทุกตัวที่ติดเอฟเฟกต์ของ Dream Dust ให้ง่วงนอนก่อนที่จะหลับไปในที่สุด ศัตรูเหล่านั้นจะได้รับความเสียหายเพิ่มขึ้นเมื่อถูกบังคับให้ตื่น",
+            "description": "Lillia สาปแชมเปี้ยนศัตรูทุกตัวที่ติดเอฟเฟกต์ของ Dream Dust ให้ง่วงนอนเป็นเวลา 1.5 วินาที หลังจากนั้นพวกเขาจะหลับเป็นเวลา 2.5/2.75/3 วินาที\nพวกเขาจะได้รับความเสียหายเวทเพิ่มขึ้น 100/150/200 (+40% พลังเวท) หน่วยเมื่อถูกปลุกด้วยความเสียหาย",
+            "details": "ยูนิตที่ง่วงนอนจะถูกสโลว์ตลอดช่วงระยะเวลา และจะหลับไปในที่สุด\nยูนิตที่หลับอยู่จะไม่สามารถเคลื่อนที่ หรือทำอะไรได้จนกระทั่งได้รับความเสียหายจากศัตรู ที่ไม่ใช่ความเสียหายแบบช่วงเวลา",
+            "markup": "Lillia สาปแชมเปี้ยนศัตรูทุกตัวที่ติดเอฟเฟกต์ของ <keywordMajor>Dream Dust</keywordMajor> ให้<status>ง่วงนอน</status>เป็นเวลา <number of=\"DrowsyDuration\">1.5</number> วินาที หลังจากนั้นพวกเขาจะ<status>หลับ</status>เป็นเวลา <number of=\"SleepDuration\">2.5/2.75/3</number> วินาที<br><br>พวกเขาจะได้รับความเสียหายเวทเพิ่มขึ้น <magicDamage><number of=\"TotalDamage\">100/150/200 (+40% พลังเวท)</number> หน่วย</magicDamage>เมื่อถูกปลุกด้วยความเสียหาย",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "ความเสียหายจากการปลุก",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "ระยะเวลา",
+                    "text": "2.5/2.75/3"
+                }
+            ],
+            "values": {
+                "BreakDamageBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "DrowsyDuration": [
+                    1.5
+                ],
+                "ImpactDamage": [
+                    25
+                ],
+                "InitialSlow": [
+                    -0.1
+                ],
+                "SleepDuration": [
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "SlowIncrement": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+40% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "LilliaR",
+                    "movement": "time",
+                    "width": 100,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        1600
+                    ]
+                },
+                {
+                    "spell": "LilliaRExpungeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        19500
+                    ]
+                },
+                {
+                    "spell": "LilliaRExpungeMissileTwo",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        19500
+                    ]
+                }
+            ],
+            "castRange": [
+                1600
+            ],
+            "displayRange": [
+                1600
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "คล่องตัวสูง",
+        "ความเสียหายต่อเนื่อง"
+    ],
+    "since": "10.15",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0239
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LilliaBasicAttack1",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.7,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LilliaCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.7,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LilliaBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LilliaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

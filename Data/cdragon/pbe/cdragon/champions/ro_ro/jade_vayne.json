@@ -1,0 +1,637 @@
+{
+    "id": 60067,
+    "alias": "Jade_Vayne",
+    "name": "Vayne",
+    "title": "ucigașa întunericului",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60067.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 16.7,
+        "armorPerLevel": 3.4,
+        "attackDamage": 53.25,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 442,
+        "healthPerLevel": 83,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VaynePassive",
+            "name": "Ucigașa întunericului",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_nighthunter.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "Vayne îi vânează fără milă pe răufăcători. Când se îndreaptă către un campion inamic, primește viteză de mișcare bonus.",
+            "description": "Vayne îi vânează fără milă pe răufăcători. Când se îndreaptă către un campion inamic, primește 30 viteză de mișcare bonus.",
+            "markup": "Vayne îi vânează fără milă pe răufăcători. Când se îndreaptă către un campion inamic, primește <speed><number of=\"MovementSpeed\">30</number> viteză de mișcare</speed> bonus.",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VayneQ",
+            "name": "Tumbă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_tumble.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mană",
+            "range": [
+                300
+            ],
+            "summary": "Vayne face o tumbă, încercând să se plaseze cât mai bine pentru următoarea lovitură. Următorul ei atac provoacă daune bonus.",
+            "description": "Se rostogolește pe o distanță scurtă. Următorul atac de bază din următoarele 7 secunde provoacă 30/35/40/45/50% AD daune fizice bonus.",
+            "markup": "Se rostogolește pe o distanță scurtă. Următorul atac de bază din următoarele <number of=\"BuffDuration\">7</number> secunde provoacă <physicalDamage><number of=\"{7f17b837}\">30/35/40/45/50% AD</number> daune fizice bonus</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "Raport daune din atac",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "Cooldown": [
+                    6,
+                    5,
+                    4,
+                    3,
+                    2
+                ],
+                "ScalingDamage": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "scalingDamageUlt": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "500 (+100% viteză de mișcare)",
+                    "parts": [
+                        {
+                            "values": [
+                                500
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% viteză de mișcare",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{7f17b837}": {
+                    "text": "30/35/40/45/50% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30/35/40/45/50% AD",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_Attack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VayneW",
+            "name": "Fulgere argintii",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_silveredbolts.png",
+            "ranks": 5,
+            "costText": "Pasivă",
+            "range": [
+                750
+            ],
+            "summary": "Vârfurile săgeților lui Vayne sunt forjate dintr-un metal rar, toxic pentru toate creaturile malefice. La fiecare trei atacuri sau abilități consecutive împotriva aceleiași ținte, aceasta suferă daune reale în valoare de un procent din viața sa maximă.",
+            "description": "După fiecare trei atacuri sau abilități consecutive împotriva unui inamic, provoacă daune reale în valoare de 20/30/40/50/60 plus 4/5/6/7/8% din viața maximă a inamicului. (Maximum: 200 daune împotriva monștrilor)",
+            "markup": "După fiecare trei atacuri sau abilități consecutive împotriva unui inamic, provoacă <trueDamage>daune reale</trueDamage> în valoare de <number of=\"BaseDamage\">20/30/40/50/60</number> plus <number of=\"MaxHealthRatio\" times=\"100\" unit=\"%\">4/5/6/7/8%</number> din viața maximă a inamicului. (Maximum: <number of=\"MonsterDamageCap\">200</number> daune împotriva monștrilor)",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Daune din viața maximă",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MonsterDamageCap": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/30/40/50/60 (+4/5/6/7/8% viața maximă a țintei)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "4/5/6/7/8% viața maximă a țintei",
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VayneE",
+            "name": "Condamnare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_condemn.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mană",
+            "range": [
+                550
+            ],
+            "summary": "Vayne trage o săgeată uriașă spre țintă, provocându-i daune țintei și proiectând-o în spate. Dacă ținta lovită intră în coliziune cu terenul, suferă daune bonus și e amețită.",
+            "description": "Trage un proiectil care provoacă 45/80/115/150/185 (+50% AD bonus) daune fizice și aruncă inamicul în spate. Inamicii care intră în coliziune cu terenul suferă 45/80/115/150/185 (+50% AD bonus) daune fizice suplimentare și sunt amețiți timp de 1.5 secunde.",
+            "markup": "Trage un proiectil care provoacă <physicalDamage><number of=\"TotalDamage\">45/80/115/150/185 (+50% AD bonus)</number> daune fizice</physicalDamage> și aruncă inamicul în spate. Inamicii care intră în coliziune cu terenul suferă <physicalDamage><number of=\"{d1c3872a}\">45/80/115/150/185 (+50% AD bonus)</number> daune fizice suplimentare</physicalDamage> și sunt <status>amețiți</status> timp de <number of=\"StunDuration\">1.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Daune de bază",
+                    "text": "45/80/115/150/185"
+                }
+            ],
+            "values": {
+                "FirstHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "SecondHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "45/80/115/150/185 (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{d1c3872a}": {
+                    "text": "45/80/115/150/185 (+50% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% AD bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneE_Missile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VayneR",
+            "name": "Moment final",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_inquisition.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mană",
+            "range": [
+                1
+            ],
+            "summary": "Vayne se pregătește pentru o luptă extraordinară. Are daune din atac mai mari, e invizibilă în timpul ''Tumbelor'', iar bonusul de viteză de mișcare primit din ''Vânătorul nocturn'' crește semnificativ.",
+            "description": "Pregătindu-se pentru o confruntare epică, Vayne primește 25/40/55 daune bonus din atac timp de 8/10/12 secunde. Cât timp abilitatea este activă, ''Tumba'' oferă invizibilitate timp de 1 secunde, iar bonusul de viteză de mișcare al ''Vânătorului nopții'' crește la 90.",
+            "details": "Unitățile invizibile nu pot fi dezvăluite decât de turnuri sau prin ''viziune supranaturală''.",
+            "markup": "Pregătindu-se pentru o confruntare epică, Vayne primește <physicalDamage><number of=\"ADMod\">25/40/55</number> daune bonus din atac</physicalDamage> timp de <number of=\"Duration\">8/10/12</number> secunde. Cât timp abilitatea este activă, ''Tumba'' oferă <keywordStealth>invizibilitate</keywordStealth> timp de <number of=\"InvisibilityDuration\">1</number> secunde, iar bonusul de <speed>viteză de mișcare</speed> al <spellName>''Vânătorului nopții''</spellName> crește la <number of=\"UltimateMovementSpeed\">90</number>.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Durată",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "Daune din atac",
+                    "text": "25/40/55"
+                }
+            ],
+            "values": {
+                "ADMod": [
+                    25,
+                    40,
+                    55
+                ],
+                "Duration": [
+                    8,
+                    10,
+                    12
+                ],
+                "InvisibilityDuration": [
+                    1
+                ],
+                "UltimateMovementSpeed": [
+                    90
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_VayneR_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Camuflare"
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

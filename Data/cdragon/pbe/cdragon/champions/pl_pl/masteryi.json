@@ -1,0 +1,1036 @@
+{
+    "id": 11,
+    "alias": "MasterYi",
+    "name": "Master Yi",
+    "title": "Szermierz Wuju",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/11.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 251,
+        "manaPerLevel": 42,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MasterYiPassive",
+            "name": "Podwójne Uderzenie",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_passive1.png",
+            "ranks": 1,
+            "summary": "Co parę ataków podstawowych z rzędu Master Yi uderza podwójnie.",
+            "description": "Master Yi uderzy podwójnie co następującą liczbę ataków: 4. Dodatkowy atak zadaje 50% obrażeń od ataku pkt. obrażeń fizycznych.",
+            "details": "Drugie uderzenie jest traktowane jako zwykły atak. Może ono trafić krytycznie i nakłada efekty przy trafieniu.",
+            "markup": "Master Yi uderzy podwójnie co następującą liczbę ataków: <number of=\"AttackCount\">4</number>. Dodatkowy atak zadaje <physicalDamage><number of=\"TotalDamage\">50% obrażeń od ataku</number> pkt. obrażeń fizycznych</physicalDamage>.",
+            "values": {
+                "AttackCount": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AlphaStrike",
+            "name": "Cios Alfa",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_q.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19.5,
+                19,
+                18.5,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Master Yi teleportuje się po polu bitwy z niewiarygodną szybkością, zadając obrażenia fizyczne wielu jednostkom na swej drodze. Nie można go wtedy obrać za cel. Cios Alfa może trafić krytycznie i zadaje dodatkowe obrażenia fizyczne potworom. Ataki podstawowe skracają czas odnowienia Ciosu Alfa.",
+            "description": "Master Yi staje się niemożliwy do obrania za cel i teleportuje się, by szybko wymierzyć ciosy wrogom w pobliżu swojego celu, zadając 20/40/60/80/100 (+60% obrażeń od ataku) pkt. obrażeń fizycznych wszystkim trafionym wrogom po uderzeniu ich 4 razy.\nJeżeli w pobliżu nie ma innych celów, ta umiejętność może wielokrotnie trafić tego samego wroga, zadając 25% obrażeń przy kolejnych uderzeniach (5/10/15/20/25 (+15% obrażeń od ataku)). Pojedynczy cel może otrzymać maks. 35/70/105/140/175 (+105% obrażeń od ataku) pkt. obrażeń fizycznych.",
+            "details": "Nakłada efekty przy trafieniu, które zadają 75% obrażeń. Obrażenia kolejnych uderzeń zostają zmniejszone do 25% tej wartości.\nUmiejętność może trafić krytycznie, zadając dodatkowo 20/40/60/80/100 (+60% obrażeń od ataku) pkt. obrażeń fizycznych. Obrażenia kolejnych uderzeń zostają zmniejszone do 25% tej wartości, przy czym pojedynczy cel może otrzymać maks. 70/140/210/280/350 (+210% obrażeń od ataku) pkt. obrażeń fizycznych.\nPotwory z dżungli otrzymują 60/85/110/135/160 pkt. dodatkowych obrażeń za każde uderzenie.\nAtaki skracają czas odnowienia tej umiejętności o 1 sek.\nCios Alfa nie skraca swojego czasu odnowienia ani nie kumuluje efektów przy trafieniu umiejętności Podwójne Uderzenie.\nMaster Yi po użyciu pojawi się przy swoim pierwotnym celu.",
+            "markup": "Master Yi staje się niemożliwy do obrania za cel i teleportuje się, by szybko wymierzyć ciosy wrogom w pobliżu swojego celu, zadając <physicalDamage><number of=\"TotalDamage\">20/40/60/80/100 (+60% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> wszystkim trafionym wrogom po uderzeniu ich <number of=\"AlphaStrikeBounces\">4</number> razy. <br><br>Jeżeli w pobliżu nie ma innych celów, ta umiejętność może wielokrotnie trafić tego samego wroga, zadając <number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number> obrażeń przy kolejnych uderzeniach (<physicalDamage><number of=\"SubesquentDamage\">5/10/15/20/25 (+15% obrażeń od ataku)</number></physicalDamage>). Pojedynczy cel może otrzymać maks. <physicalDamage><number of=\"SingleTotalDamage\">35/70/105/140/175 (+105% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Dodatkowe obrażenia przeciwko potworom",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "20/19.5/19/18.5/18"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AlphaStrikeBounces": [
+                    4
+                ],
+                "AttackDamageRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "BaseOnHitMultiplier": [
+                    0.75
+                ],
+                "BasicAttackCDR": [
+                    1
+                ],
+                "BonusCritDamageRatio": [
+                    1
+                ],
+                "BonusMonsterDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "SubsequentHitMultiplier": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritBonus": {
+                    "text": "20/40/60/80/100 (+60% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                -20,
+                                -40,
+                                -60,
+                                -80,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-60% obrażeń od ataku",
+                            "values": [
+                                -0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "120% obrażeń od ataku",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "40/80/120/160/200",
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "SingleCritTotalDamage": {
+                    "text": "70/140/210/280/350 (+210% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% obrażeń od ataku",
+                            "values": [
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "70/140/210/280/350",
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "SingleTotalDamage": {
+                    "text": "35/70/105/140/175 (+105% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% obrażeń od ataku",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "SubesquentDamage": {
+                    "text": "5/10/15/20/25 (+15% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% obrażeń od ataku",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/40/60/80/100 (+60% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% obrażeń od ataku",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{b0f66055}": {
+                    "text": "5/10/15/20/25 (+15% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                -5,
+                                -10,
+                                -15,
+                                -20,
+                                -25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-15% obrażeń od ataku",
+                            "values": [
+                                -0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "30% obrażeń od ataku",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10/20/30/40/50",
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackDamageRatio": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            20,
+                            45,
+                            70,
+                            95,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "CritBonus": {
+                            "text": "20/45/70/95/120 (+40% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -20,
+                                        -45,
+                                        -70,
+                                        -95,
+                                        -120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-40% obrażeń od ataku",
+                                    "values": [
+                                        -0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "80% obrażeń od ataku",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "40/90/140/190/240",
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleCritTotalDamage": {
+                            "text": "70/157.5/245/332.5/420 (+140% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "140% obrażeń od ataku",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "70/157.5/245/332.5/420",
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleTotalDamage": {
+                            "text": "35/78.75/122.5/166.25/210 (+70% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70% obrażeń od ataku",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "SubesquentDamage": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10% obrażeń od ataku",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "20/45/70/95/120 (+40% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% obrażeń od ataku",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b0f66055}": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -5,
+                                        -11.25,
+                                        -17.5,
+                                        -23.75,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-10% obrażeń od ataku",
+                                    "values": [
+                                        -0.1
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "20% obrażeń od ataku",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "10/22.5/35/47.5/60",
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Master Yi staje się niemożliwy do obrania za cel i teleportuje się, by szybko wymierzyć ciosy wrogom w pobliżu swojego celu, zadając 20/45/70/95/120 (+40% obrażeń od ataku) pkt. obrażeń fizycznych wszystkim trafionym wrogom po uderzeniu ich 4 razy.\nJeżeli w pobliżu nie ma innych celów, ta umiejętność może wielokrotnie trafić tego samego wroga, zadając 25% obrażeń przy kolejnych uderzeniach (5/11.25/17.5/23.75/30 (+10% obrażeń od ataku)). Pojedynczy cel może otrzymać maks. 35/78.75/122.5/166.25/210 (+70% obrażeń od ataku) pkt. obrażeń fizycznych.",
+                    "markup": "Master Yi staje się niemożliwy do obrania za cel i teleportuje się, by szybko wymierzyć ciosy wrogom w pobliżu swojego celu, zadając <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+40% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> wszystkim trafionym wrogom po uderzeniu ich <number of=\"AlphaStrikeBounces\">4</number> razy. <br><br>Jeżeli w pobliżu nie ma innych celów, ta umiejętność może wielokrotnie trafić tego samego wroga, zadając <number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number> obrażeń przy kolejnych uderzeniach (<physicalDamage><number of=\"SubesquentDamage\">5/11.25/17.5/23.75/30 (+10% obrażeń od ataku)</number></physicalDamage>). Pojedynczy cel może otrzymać maks. <physicalDamage><number of=\"SingleTotalDamage\">35/78.75/122.5/166.25/210 (+70% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AlphaStrikeBounce",
+                    "movement": "time",
+                    "travelTime": 0.18,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissile",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissileReturn",
+                    "movement": "time",
+                    "travelTime": 0.15,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "MasterYi_Q_Reposition",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Meditate",
+            "name": "Medytacja",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 pkt. many (+ 6% maksymalnej many na sek.)",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi skupia się, dzięki czemu leczy się oraz przez pewien czas otrzymuje mniejsze obrażenia. Dodatkowo Master Yi otrzyma ładunki Podwójnego Uderzenia oraz zatrzyma pozostały czas działania Stylu Wuju i Nieśmiertelnego za każdą sekundę skupienia.",
+            "description": "Master Yi koncentruje się, przywracając sobie 120/200/280/360/440 (+100% mocy umiejętności) pkt. zdrowia w ciągu 4 sek. Efekt leczenia jest zwiększony do maksymalnie 100%, zależnie od brakującego zdrowia Mastera Yi.\nPodczas koncentracji i przez 0.5 sek. później otrzymywane przez niego obrażenia zostają obniżone o 70%, a obniżenie spada do 45/47.5/50/52.5/55% po pierwszych 0.5 sek.",
+            "details": "Master Yi otrzyma ładunki Podwójnego Uderzenia.\nEfekt zmniejszenia obrażeń jest w połowie tak skuteczny przeciwko wieżom.",
+            "markup": "Master Yi koncentruje się, przywracając sobie <healing><number of=\"TotalHeal\">120/200/280/360/440 (+100% mocy umiejętności)</number> pkt. zdrowia</healing> w ciągu <number of=\"HealDuration\">4</number> sek. Efekt leczenia jest zwiększony do maksymalnie <number of=\"MaxMissingHealthPercent\" times=\"100\" unit=\"%\">100%</number>, zależnie od brakującego zdrowia Mastera Yi.<br><br>Podczas koncentracji i przez <number of=\"DRLinger\">0.5</number> sek. później otrzymywane przez niego obrażenia zostają obniżone o <number of=\"InitialDR\" times=\"100\" unit=\"%\">70%</number>, a obniżenie spada do <number of=\"DamageReduction\" times=\"100\" unit=\"%\">45/47.5/50/52.5/55%</number> po pierwszych <number of=\"InitialExtraDRDuration\">0.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Przywrócone zdrowie",
+                    "text": "120/200/280/360/440"
+                },
+                {
+                    "name": "Zmniejszenie obrażeń",
+                    "text": "45/47.5/50/52.5/55%"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    120,
+                    200,
+                    280,
+                    360,
+                    440
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DRLinger": [
+                    0.5
+                ],
+                "DamageReduction": [
+                    0.45,
+                    0.475,
+                    0.5,
+                    0.525,
+                    0.55
+                ],
+                "DamageReductionTowerMod": [
+                    0.5
+                ],
+                "HealDuration": [
+                    4
+                ],
+                "InitialExtraDR": [
+                    0.25,
+                    0.225,
+                    0.2,
+                    0.175,
+                    0.15
+                ],
+                "InitialExtraDRDuration": [
+                    0.5
+                ],
+                "MaxMissingHealthPercent": [
+                    1
+                ],
+                "PercentManaCostPerSecond": [
+                    0.06
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "InitialDR": {
+                    "text": "70%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "120/200/280/360/440 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280,
+                                360,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WujuStyle",
+            "name": "Styl Wuju",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Darmowa",
+            "range": [
+                20
+            ],
+            "summary": "Sprawia, że ataki podstawowe zadają dodatkowe nieuchronne obrażenia.",
+            "description": "Ataki Mastera Yi zadają dodatkowo 20/25/30/35/40 (+35% dodatkowych obrażeń od ataku) pkt. obrażeń nieuchronnych przez 5 sek.",
+            "details": "Czas działania umiejętności Styl Wuju zostaje wstrzymany na czas trwania umiejętności Cios Alfa i Medytacja.",
+            "markup": "Ataki Mastera Yi zadają dodatkowo <trueDamage><number of=\"TotalDamage\">20/25/30/35/40 (+35% dodatkowych obrażeń od ataku)</number> pkt. obrażeń nieuchronnych</trueDamage> przez <number of=\"Duration\">5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "Duration": [
+                    5
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/25/30/35/40 (+35% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "15/20/25/30/35 (+20% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ataki Mastera Yi zadają dodatkowo 15/20/25/30/35 (+20% dodatkowych obrażeń od ataku) pkt. obrażeń nieuchronnych przez 5 sek.",
+                    "markup": "Ataki Mastera Yi zadają dodatkowo <trueDamage><number of=\"TotalDamage\">15/20/25/30/35 (+20% dodatkowych obrażeń od ataku)</number> pkt. obrażeń nieuchronnych</trueDamage> przez <number of=\"Duration\">5</number> sek."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Highlander",
+            "name": "Nieśmiertelny",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_r.png",
+            "ranks": 3,
+            "cooldown": [
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Master Yi porusza się z niezrównaną zręcznością, co chwilowo zwiększa jego prędkość ruchu i prędkość ataku oraz całkowicie uodparnia go na efekty spowalniające. Gdy umiejętność jest aktywna, zabójstwa bohaterów i asysty wydłużają czas działania Nieśmiertelnego. Biernie skraca czas odnowienia innych umiejętności przy zabójstwach lub asystach.",
+            "description": "Biernie: Udziały w zabójstwach bohaterów skracają czas odnowienia podstawowych umiejętności Mastera Yi o 70%.\nUżycie: Master Yi wchodzi w trans, zyskując 40/50/60% prędkości ruchu, 25/45/65% prędkości ataku i całkowitą odporność na spowolnienia na 7 sek. Udziały w zabójstwach bohaterów wydłużają czas działania tej umiejętności o 7 sek.",
+            "details": "Czas działania umiejętności Nieśmiertelny zostaje wstrzymany na czas trwania umiejętności Cios Alfa i Medytacja.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Udziały w zabójstwach bohaterów skracają czas odnowienia podstawowych umiejętności Mastera Yi o <number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">70%</number>.<br><br><spellActive>Użycie:</spellActive> Master Yi wchodzi w trans, zyskując <speed><number of=\"RMSBonus\" unit=\"%\">40/50/60%</number> prędkości ruchu</speed>, <attackSpeed><number of=\"RASBonus\" unit=\"%\">25/45/65%</number> prędkości ataku</attackSpeed> i całkowitą odporność na <status>spowolnienia</status> na <number of=\"RDuration\">7</number> sek. Udziały w zabójstwach bohaterów wydłużają czas działania tej umiejętności o <number of=\"RKillAssistExtension\">7</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Prędkość ataku",
+                    "text": "25/45/65%"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    25,
+                    45,
+                    65
+                ],
+                "RCooldownRefund": [
+                    0.7
+                ],
+                "RDuration": [
+                    7
+                ],
+                "RKillAssistExtension": [
+                    7
+                ],
+                "RMSBonus": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RCooldownRefund": [
+                            0.5
+                        ],
+                        "RDuration": [
+                            5
+                        ],
+                        "RKillAssistExtension": [
+                            5
+                        ]
+                    },
+                    "description": "Biernie: Udziały w zabójstwach bohaterów skracają czas odnowienia podstawowych umiejętności Mastera Yi o 50%.\nUżycie: Master Yi wchodzi w trans, zyskując 40/50/60% prędkości ruchu, 25/45/65% prędkości ataku i całkowitą odporność na spowolnienia na 5 sek. Udziały w zabójstwach bohaterów wydłużają czas działania tej umiejętności o 5 sek.",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Udziały w zabójstwach bohaterów skracają czas odnowienia podstawowych umiejętności Mastera Yi o <number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">50%</number>.<br><br><spellActive>Użycie:</spellActive> Master Yi wchodzi w trans, zyskując <speed><number of=\"RMSBonus\" unit=\"%\">40/50/60%</number> prędkości ruchu</speed>, <attackSpeed><number of=\"RASBonus\" unit=\"%\">25/45/65%</number> prędkości ataku</attackSpeed> i całkowitą odporność na <status>spowolnienia</status> na <number of=\"RDuration\">5</number> sek. Udziały w zabójstwach bohaterów wydłużają czas działania tej umiejętności o <number of=\"RKillAssistExtension\">5</number> sek."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Atak podstawowy",
+        "Hiperprowadzący"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02518
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

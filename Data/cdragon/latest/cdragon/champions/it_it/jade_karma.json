@@ -1,0 +1,712 @@
+{
+    "id": 60043,
+    "alias": "Jade_Karma",
+    "name": "Karma",
+    "title": "L'illuminata",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60043.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 425,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 496,
+        "healthPerLevel": 86,
+        "healthRegen": 1.05,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KarmaPassive",
+            "name": "Fuoco interiore",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmainnerflame_jade34.png",
+            "ranks": 1,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Karma ottiene potere magico in base alla sua salute mancante.",
+            "description": "Karma ottiene fino a 30/50/70/90/110/130 (Livello 1/3/6/9/12/15) potere magico in base alla sua salute mancante.",
+            "markup": "Karma ottiene fino a <scaleAP><number of=\"APMultiplier\">30/50/70/90/110/130 (Livello 1/3/6/9/12/15)</number> potere magico</scaleAP> in base alla sua salute mancante.",
+            "formulas": {
+                "APMultiplier": {
+                    "text": "30/50/70/90/110/130 (Livello 1/3/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                50,
+                                50,
+                                50,
+                                70,
+                                70,
+                                70,
+                                90,
+                                90,
+                                90,
+                                110,
+                                110,
+                                110,
+                                130,
+                                130,
+                                130,
+                                130
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KarmaQ",
+            "name": "Onda divina",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmaheavenlywave_jade34.png",
+            "ranks": 6,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90,
+                95
+            ],
+            "costText": "70/75/80/85/90/95 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Karma scaglia lame nascoste dai suoi ventagli, infliggendo danni ai nemici in un'area a cono.\nMantra: Onda divina cura anche gli alleati nell'area a cono in base alla loro salute mancante.",
+            "description": "Karma scaglia lame nascoste dai suoi ventagli, infliggendo 85/125/165/205/245/285 (+60% potere magico) danni magici ai nemici in un'area a cono.\nMantra: Onda divina inoltre cura gli alleati nell'area a cono di 50/70/90/110/130/150 più 5% (+2% / 100 potere magico) della loro salute mancante.",
+            "markup": "Karma scaglia lame nascoste dai suoi ventagli, infliggendo <magicDamage><number of=\"TotalDamage\">85/125/165/205/245/285 (+60% potere magico)</number> danni magici</magicDamage> ai nemici in un'area a cono.<br><br><keywordMajor>Mantra:</keywordMajor> <spellName>Onda divina</spellName> inoltre <healing>cura</healing> gli alleati nell'area a cono di <healing><number of=\"BaseHealth\">50/70/90/110/130/150</number> più <number of=\"{79bb037f}\" times=\"100\" unit=\"%\">5% (+2% / 100 potere magico)</number></healing> della loro <scaleHealth>salute mancante</scaleHealth>.",
+            "levelUp": [
+                {
+                    "name": "Danni base",
+                    "text": "85/125/165/205/245/285"
+                },
+                {
+                    "name": "Guarigione",
+                    "text": "50/70/90/110/130/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245,
+                    285
+                ],
+                "BaseHealingPercent": [
+                    5
+                ],
+                "BaseHealth": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130,
+                    150
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "HealingAPRatio": [
+                    0.02
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/125/165/205/245/285 (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{79bb037f}": {
+                    "text": "5% (+2% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 potere magico",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KarmaQMissileTemp",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_KarmaQSoundMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KarmaW",
+            "name": "Legame spirituale",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmaspiritbond_jade34.png",
+            "ranks": 6,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                65,
+                75,
+                85,
+                95,
+                105,
+                115
+            ],
+            "costText": "65/75/85/95/105/115 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Karma crea un raggio tra sé e un'altra unità. Gli alleati collegati si muovono più velocemente mentre i nemici collegati sono rallentati. Il raggio infligge danni ai nemici e applica la stessa modifica alla velocità di movimento a qualsiasi campione che attraversa.\nMantra: Karma rafforza il legame per aumentare l'effetto della velocità di movimento.",
+            "description": "Karma crea un raggio tra sé e un'altra unità per un massimo di 5 secondi. Gli alleati collegati, compresa se stessa, ottengono 15/16/17/18/19/20% velocità di movimento. I nemici collegati sono rallentati di un 15/16/17/18/19/20%.\nIl raggio infligge 100/140/180/220/260/300 (+70% potere magico) danni magici a tutti i nemici che tocca. I campioni alleati e nemici attraversati dal raggio ricevono la stessa modifica alla velocità di movimento di quelli collegati.\nMantra: Karma rafforza il legame, aumentando i modificatori di velocità di movimento a 30/32/34/36/38/40%.",
+            "details": "Il raggio si interrompe se il bersaglio collegato va in furtività.",
+            "markup": "Karma crea un raggio tra sé e un'altra unità per un massimo di <number of=\"Duration\">5</number> secondi. Gli alleati collegati, compresa se stessa, ottengono <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">15/16/17/18/19/20%</number> velocità di movimento</speed>. I nemici collegati sono <status>rallentati</status> di un <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">15/16/17/18/19/20%</number>.<br><br>Il raggio infligge <magicDamage><number of=\"TotalDamage\">100/140/180/220/260/300 (+70% potere magico)</number> danni magici</magicDamage> a tutti i nemici che tocca. I campioni alleati e nemici attraversati dal raggio ricevono la stessa modifica alla velocità di movimento di quelli collegati.<br><br><keywordMajor>Mantra:</keywordMajor> Karma rafforza il legame, aumentando i modificatori di velocità di movimento a <number of=\"{6c9d3064}\" times=\"100\" unit=\"%\">30/32/34/36/38/40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Danni base",
+                    "text": "100/140/180/220/260/300"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "15/16/17/18/19/20%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "15/14/13/12/11/10"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "65/75/85/95/105/115"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    100,
+                    140,
+                    180,
+                    220,
+                    260,
+                    300
+                ],
+                "CooldownToRestore": [
+                    7.5,
+                    7,
+                    6.5,
+                    6,
+                    5.5,
+                    5
+                ],
+                "Duration": [
+                    5
+                ],
+                "LineDuration": [
+                    3
+                ],
+                "ManaToRestore": [
+                    35,
+                    37.5,
+                    40,
+                    42.5,
+                    45,
+                    47.5
+                ],
+                "MantraMultiplier": [
+                    2
+                ],
+                "MoveSpeedMod": [
+                    0.15,
+                    0.16,
+                    0.17,
+                    0.18,
+                    0.19,
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/140/180/220/260/300 (+70% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180,
+                                220,
+                                260,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{6c9d3064}": {
+                    "text": "30/32/34/36/38/40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.32,
+                                0.34,
+                                0.36,
+                                0.38,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KarmaE",
+            "name": "Scudo dell'anima",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmasoulshield_jade34.png",
+            "ranks": 6,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "70/80/90/100/110/120 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Karma evoca su un alleato bersaglio uno scudo protettivo che assorbe i danni in arrivo.\nMantra: oltre a lanciare lo scudo, dell'energia si irradia dallo scudo, infliggendo danni ai nemici intorno al suo bersaglio.",
+            "description": "Karma evoca uno scudo protettivo che assorbe 80/120/160/200/240/280 (+80% potere magico) danni per 5 secondo/i.\nMantra: dell'energia si irradia dallo scudo, infliggendo 80/120/160/200/240/280 (+80% potere magico) danni magici alle unità nemiche intorno al suo bersaglio.",
+            "markup": "Karma evoca uno <shield>scudo</shield> protettivo che assorbe <shield><number of=\"TotalShield\">80/120/160/200/240/280 (+80% potere magico)</number> danni</shield> per <number of=\"Duration\">5</number> secondo/i.<br><br><keywordMajor>Mantra:</keywordMajor> dell'energia si irradia dallo scudo, infliggendo <magicDamage><number of=\"TotalShield\">80/120/160/200/240/280 (+80% potere magico)</number> danni magici</magicDamage> alle unità nemiche intorno al suo bersaglio.",
+            "levelUp": [
+                {
+                    "name": "Quantità scudo",
+                    "text": "80/120/160/200/240/280"
+                },
+                {
+                    "name": "Danni base",
+                    "text": "80/120/160/200/240/280"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "70/80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    500
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240,
+                    280
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "80/120/160/200/240/280 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KarmaR",
+            "name": "Mantra",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmamantra_jade34.png",
+            "ranks": 3,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "Nessun costo",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                30,
+                25,
+                20
+            ],
+            "range": [
+                1100
+            ],
+            "summary": "Karma potenzia la sua prossima abilità con un effetto bonus. Mantra è disponibile al livello 1 e non richiede punti abilità.",
+            "description": "Karma potenzia la sua prossima abilità con un effetto bonus. Karma ottiene una carica ogni 30/25/20 (Livello 1/7/13) secondi, fino a un massimo di 2.\nLa frequenza di aggiornamento viene ridotta dalla riduzione ricarica.",
+            "markup": "Karma potenzia la sua prossima abilità con un effetto bonus. Karma ottiene una carica ogni <attention><number of=\"{3a1c6d59}\">30/25/20 (Livello 1/7/13)</number></attention> secondi, fino a un massimo di 2.<br><br>La frequenza di aggiornamento viene ridotta dalla riduzione ricarica.",
+            "levelUp": [
+                {
+                    "name": "Tempo di ricarica",
+                    "text": "30/25/20"
+                }
+            ],
+            "formulas": {
+                "{3a1c6d59}": {
+                    "text": "30/25/20 (Livello 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KarmaR",
+                    "speed": 1300,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Protezione alleato",
+        "Effetto ad area"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.25833333,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KarmaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KarmaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KarmaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

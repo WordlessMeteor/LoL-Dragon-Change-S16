@@ -1,0 +1,658 @@
+{
+    "id": 60078,
+    "alias": "Jade_Poppy",
+    "name": "Poppy",
+    "title": "A Embaixadora de Ferro",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60078.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 26,
+        "armorPerLevel": 4,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.35,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 504,
+        "healthPerLevel": 81,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 215,
+        "manaPerLevel": 30,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PoppyPassive",
+            "name": "Lutadora Valente",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_valiantfighter.png",
+            "ranks": 1,
+            "summary": "O dano sofrido por Poppy que exceder uma parte de sua Vida atual será reduzido.",
+            "description": "A Poppy não vai desistir sem lutar. Todo o dano que ela sofre e que excede 10% da sua Vida atual é reduzido em 50%. O dano de estruturas não é afetado.",
+            "markup": "A Poppy não vai desistir sem lutar. Todo o dano que ela sofre e que excede <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">10%</number> da sua Vida atual é reduzido em <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number>. O dano de estruturas não é afetado.",
+            "values": {
+                "DamageReduction": [
+                    0.5
+                ],
+                "HealthThreshold": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PoppyQ",
+            "name": "Golpe Devastador",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydevastatingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                430
+            ],
+            "summary": "O próximo Ataque de Poppy esmaga o oponente, causando dano adicional com base na Vida máxima do alvo.",
+            "description": "O próximo Ataque de Poppy causa 20/40/60/80/100 (+100% DdA) (+60% PdH) + 8% da Vida máxima como Dano Mágico.",
+            "details": "O dano de Golpe Devastador é limitado a 75/150/225/300/375 (+100% DdA) (+60% PdH).\nO dano de Lâmina Arcana é convertido em Dano Mágico.\nPode causar Acerto Crítico de 20/40/60/80/100 (+200% DdA) (+60% PdH) de dano (limitado a 75/150/225/300/375 (+200% DdA) (+60% PdH)).",
+            "markup": "O próximo Ataque de Poppy causa <magicDamage><number of=\"FlatDamageCalc\">20/40/60/80/100 (+100% DdA) (+60% PdH)</number> + <number of=\"HealthRatio\" times=\"100\" unit=\"%\">8%</number> da Vida máxima como Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano adicional",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Dano máximo",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "HealthDamageCap": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "HealthRatio": [
+                    0.08
+                ],
+                "TotalADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "20/40/60/80/100 (+100% DdA) (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DdA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "8% Vida máxima do alvo",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "8% Vida máxima do alvo",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{4703f6f4}": {
+                    "text": "75/150/225/300/375 (+200% DdA) (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% DdA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{c8693ea4}": {
+                    "text": "75/150/225/300/375 (+100% DdA) (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DdA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{dfd66c3f}": {
+                    "text": "20/40/60/80/100 (+200% DdA) (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% DdA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PoppyW",
+            "name": "Virtude de Demacia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydefenseofdemacia.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "summary": "Passivo: quando Poppy sofre ou causa dano com um Ataque básico, ela recebe um aumento de Armadura e de dano que pode acumular. Ativo: Poppy recebe o máximo de acúmulos de Virtude de Demacia e aumento na Velocidade de Movimento.",
+            "description": "Passivo: Poppy recebe 1.5/2/2.5/3/3.5 de Armadura e Dano de Ataque por 5s sempre que causa ou sofre dano de Ataque. O efeito pode acumular 10 vezes.\nAtivo: Poppy recebe o máximo de acúmulos de Virtude de Demacia e sua Velocidade de Movimento aumenta em 17/19/21/23/25% por 5s.",
+            "markup": "<spellPassive>Passivo:</spellPassive> Poppy recebe <number of=\"BonusStats\">1.5/2/2.5/3/3.5</number> de <scaleArmor>Armadura</scaleArmor> e <scaleAD>Dano de Ataque</scaleAD> por <number of=\"PassiveDuration\">5</number>s sempre que causa ou sofre dano de Ataque. O efeito pode acumular <number of=\"MaxStacks\">10</number> vezes.<br><br><spellActive>Ativo:</spellActive> Poppy recebe o máximo de acúmulos de Virtude de Demacia e sua Velocidade de Movimento aumenta em <number of=\"Speed\" times=\"100\" unit=\"%\">17/19/21/23/25%</number> por <number of=\"ActiveDuration\">5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Armadura e Dano de Ataque",
+                    "text": "1.5/2/2.5/3/3.5"
+                },
+                {
+                    "name": "Velocidade de Movimento máxima",
+                    "text": "17/19/21/23/25%"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    5
+                ],
+                "BonusStats": [
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveDuration": [
+                    5
+                ],
+                "Speed": [
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PoppyE",
+            "name": "Investida Heroica",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_heroiccharge.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Poppy causa dano a um inimigo e o carrega para a frente. O impacto inicial causa uma pequena quantidade de dano e, se o alvo colidir com um terreno, sofrerá uma quantidade alta de dano e será Atordoado.",
+            "description": "Poppy causa 50/75/100/125/150 (+40% PdH) de Dano Mágico a um inimigo e o empurra por uma curta distância. Se colidir com um terreno, o alvo sofre 75/125/175/225/275 (+40% PdH) de Dano Mágico adicional e fica Atordoado por 1.5s.",
+            "markup": "Poppy causa <magicDamage><number of=\"InitialDamageCalc\">50/75/100/125/150 (+40% PdH)</number> de Dano Mágico</magicDamage> a um inimigo e o empurra por uma curta distância. Se colidir com um terreno, o alvo sofre <magicDamage><number of=\"{f846fa4d}\">75/125/175/225/275 (+40% PdH)</number> de Dano Mágico</magicDamage> adicional e fica <status>Atordoado</status> por <number of=\"StunDuration\">1.5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano inicial",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Dano da parede",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    1600
+                ],
+                "EnemyPushSpeed": [
+                    1400
+                ],
+                "InitialDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "WallDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "50/75/100/125/150 (+40% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PdH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{f846fa4d}": {
+                    "text": "75/125/175/225/275 (+40% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PdH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PoppyR",
+            "name": "Imunidade Diplomática",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_diplomaticimmunity.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Poppy foca intensamente em um único Campeão inimigo, causando dano aumentado a ele. Poppy fica imune a qualquer dano e Habilidade de inimigos que não sejam o alvo dela.",
+            "description": "Poppy isola seu inimigo mais importante. Por 6/7/8s, Poppy causa 20/30/40% a mais de dano a ele e fica Imune a todos os outros inimigos.",
+            "markup": "Poppy isola seu inimigo mais importante. Por <number of=\"Duration\">6/7/8</number>s, Poppy causa <number of=\"DamageMulti\" unit=\"%\">20/30/40%</number> a mais de dano a ele e fica <status>Imune</status> a todos os outros inimigos.",
+            "levelUp": [
+                {
+                    "name": "Duração",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "Dano adicional",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "DamageMulti": [
+                    20,
+                    30,
+                    40
+                ],
+                "Duration": [
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ]
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Durável",
+        "Investida"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

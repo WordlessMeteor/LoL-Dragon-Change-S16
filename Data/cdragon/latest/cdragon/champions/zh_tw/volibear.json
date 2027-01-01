@@ -1,0 +1,1230 @@
+{
+    "id": 106,
+    "alias": "Volibear",
+    "name": "弗力貝爾",
+    "title": "無情風暴",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/106.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.7,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 104,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 70,
+        "manaRegen": 1.25,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VolibearP",
+            "name": "無情風暴",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_p.png",
+            "ranks": 1,
+            "summary": "弗力貝爾的攻擊與技能會提供攻擊速度，並最終讓他的普攻可以對附近的敵人造成額外魔法傷害。",
+            "description": "弗力貝爾在每次造成傷害時都會獲得5% (+4% / 100 魔法攻擊)攻速，持續6秒，最多可累加5層。\n堆滿5層時，弗力貝爾的雙爪會激蕩閃電，使他的普攻對目標及最近的4名敵軍造成額外11–60 (等級 1–18) (+45% 魔法攻擊) (+20% 額外物理攻擊)魔法傷害。",
+            "markup": "弗力貝爾在每次造成傷害時都會獲得<attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 魔法攻擊)</number>攻速</attackSpeed>，持續<number of=\"BuffDuration\">6</number>秒，最多可累加5層。<br><br>堆滿5層時，弗力貝爾的雙爪會激蕩閃電，使他的普攻對目標及最近的4名敵軍造成額外<magicDamage><number of=\"ChainLightningDamage\">11–60 (等級 1–18) (+45% 魔法攻擊) (+20% 額外物理攻擊)</number>魔法傷害</magicDamage>。",
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BounceCounterMax": [
+                    5
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "PAttackSpeed": [
+                    0.05
+                ],
+                "PDamageRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "AttackSpeedCalc": {
+                    "text": "5% (+4% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 魔法攻擊",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "ChainLightningDamage": {
+                    "text": "11–60 (等級 1–18) (+45% 魔法攻擊) (+20% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                11,
+                                12,
+                                13,
+                                15,
+                                17,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔法攻擊",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 額外物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "ChainLightningDamage": {
+                            "text": "11–60 (等級 1–18) (+35% 魔法攻擊) (+20% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        11,
+                                        12,
+                                        13,
+                                        15,
+                                        17,
+                                        19,
+                                        22,
+                                        25,
+                                        28,
+                                        31,
+                                        34,
+                                        37,
+                                        40,
+                                        44,
+                                        48,
+                                        52,
+                                        56,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% 魔法攻擊",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% 額外物理攻擊",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "弗力貝爾在每次造成傷害時都會獲得5% (+4% / 100 魔法攻擊)攻速，持續6秒，最多可累加5層。\n堆滿5層時，弗力貝爾的雙爪會激蕩閃電，使他的普攻對目標及最近的4名敵軍造成額外11–60 (等級 1–18) (+35% 魔法攻擊) (+20% 額外物理攻擊)魔法傷害。",
+                    "markup": "弗力貝爾在每次造成傷害時都會獲得<attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 魔法攻擊)</number>攻速</attackSpeed>，持續<number of=\"BuffDuration\">6</number>秒，最多可累加5層。<br><br>堆滿5層時，弗力貝爾的雙爪會激蕩閃電，使他的普攻對目標及最近的4名敵軍造成額外<magicDamage><number of=\"ChainLightningDamage\">11–60 (等級 1–18) (+35% 魔法攻擊) (+20% 額外物理攻擊)</number>魔法傷害</magicDamage>。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VolibearQ",
+            "name": "雷霆貫擊",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                300
+            ],
+            "summary": "弗力貝爾向敵人移動時獲得跑速，暈眩並傷害他第一個攻擊的敵人。",
+            "description": "弗力貝爾獲得 12/15.5/19/22.5/26% 跑速，在朝著敵方英雄時加倍至 24/31/38/45/52%，持續 4 秒。在啟動時，弗力貝爾的下次攻擊會造成 10/20/30/40/50 (+100% 物理攻擊) (+160% 額外物理攻擊) 物理傷害並使目標暈眩1 秒。\n如果在弗力貝爾對一個目標造成暈眩效果前被敵人硬控場的話，他會進入狂怒狀態，此技能會提前結束並刷新它的冷卻時間。",
+            "details": "弗力貝爾此次普攻增加25攻擊距離。",
+            "markup": "弗力貝爾獲得 <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> 跑速</speed>，在朝著敵方英雄時加倍至 <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed>，持續 <number of=\"Duration\">4</number> 秒。在啟動時，弗力貝爾的下次攻擊會造成 <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% 物理攻擊) (+160% 額外物理攻擊)</number> 物理傷害</physicalDamage>並使目標<status>暈眩</status><number of=\"StunDuration\">1</number> 秒。<br><br>如果在弗力貝爾對一個目標造成<status>暈眩</status>效果前被敵人<status>硬控場</status>的話，他會進入狂怒狀態，此技能會提前結束並刷新它的冷卻時間。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "跑速",
+                    "text": "12/15.5/19/22.5/26%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusADRatio": [
+                    1.6
+                ],
+                "BonusRange": [
+                    25
+                ],
+                "CDReset": [
+                    0
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxSpeed": [
+                    0.24,
+                    0.31,
+                    0.38,
+                    0.45,
+                    0.52
+                ],
+                "MinSpeed": [
+                    0.12,
+                    0.155,
+                    0.19,
+                    0.225,
+                    0.26
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ADRatioTooltip": {
+                    "text": "160% 額外物理攻擊",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "160% 額外物理攻擊",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "10/20/30/40/50 (+100% 物理攻擊) (+160% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% 額外物理攻擊",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSpeedCalc": {
+                    "text": "24/31/38/45/52%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.31,
+                                0.38,
+                                0.45,
+                                0.52
+                            ]
+                        }
+                    ]
+                },
+                "MinSpeedCalc": {
+                    "text": "12/15.5/19/22.5/26%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.155,
+                                0.19,
+                                0.225,
+                                0.26
+                            ]
+                        }
+                    ]
+                },
+                "{10404951}": {
+                    "text": "10/20/30/40/50 (+160% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% 額外物理攻擊",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioTooltip": {
+                            "text": "100% 額外物理攻擊",
+                            "parts": [
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 額外物理攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "CalculatedDamage": {
+                            "text": "10/20/30/40/50 (+100% 物理攻擊) (+100% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% 物理攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 額外物理攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "{10404951}": {
+                            "text": "10/20/30/40/50 (+100% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 額外物理攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "弗力貝爾獲得 12/15.5/19/22.5/26% 跑速，在朝著敵方英雄時加倍至 24/31/38/45/52%，持續 4 秒。在啟動時，弗力貝爾的下次攻擊會造成 10/20/30/40/50 (+100% 物理攻擊) (+100% 額外物理攻擊) 物理傷害並使目標暈眩1 秒。\n如果在弗力貝爾對一個目標造成暈眩效果前被敵人硬控場的話，他會進入狂怒狀態，此技能會提前結束並刷新它的冷卻時間。",
+                    "markup": "弗力貝爾獲得 <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> 跑速</speed>，在朝著敵方英雄時加倍至 <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed>，持續 <number of=\"Duration\">4</number> 秒。在啟動時，弗力貝爾的下次攻擊會造成 <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% 物理攻擊) (+100% 額外物理攻擊)</number> 物理傷害</physicalDamage>並使目標<status>暈眩</status><number of=\"StunDuration\">1</number> 秒。<br><br>如果在弗力貝爾對一個目標造成<status>暈眩</status>效果前被敵人<status>硬控場</status>的話，他會進入狂怒狀態，此技能會提前結束並刷新它的冷卻時間。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VolibearW",
+            "name": "狂熊撕咬",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 魔力",
+            "range": [
+                325
+            ],
+            "summary": "弗力貝爾傷害一名敵人，附加命中效果並標記敵人。再次對一個目標施展這個技能會造成額外傷害並治療弗力貝爾。",
+            "description": "弗力貝爾猛擊一名敵人，造成 5/30/55/80/105 (+110% 物理攻擊) (+6% 額外生命) 物理傷害，並標記目標 8 秒。\n如果對一名帶有標記的目標施放此技能，此技能的傷害會提升至 7.5/45/82.5/120/157.5 (+165% 物理攻擊) (+1.25/7.5/13.75/20/26.25% 額外物理攻擊) (+9% 額外生命) (+0.275% 物理攻擊 × 額外物理攻擊) (+0.015% 額外物理攻擊 × 額外生命)，且弗力貝爾會回復 20/35/50/65/80 生命加上 8/11/14/17/20% 失去生命。",
+            "details": "強化傷害取決於 (傷害倍率：150% + 25%)\n這項技能可附加命中效果。\n對士兵和野怪普攻所產生的治療效果只有50%",
+            "markup": "弗力貝爾猛擊一名敵人，造成 <physicalDamage><number of=\"TotalDamage\">5/30/55/80/105 (+110% 物理攻擊) (+6% 額外生命)</number> 物理傷害</physicalDamage>，並標記目標 <number of=\"MarkDuration\">8</number> 秒。<br><br>如果對一名帶有標記的目標施放此技能，此技能的傷害會提升至 <physicalDamage><number of=\"EmpoweredDamage\">7.5/45/82.5/120/157.5 (+165% 物理攻擊) (+1.25/7.5/13.75/20/26.25% 額外物理攻擊) (+9% 額外生命) (+0.275% 物理攻擊 × 額外物理攻擊) (+0.015% 額外物理攻擊 × 額外生命)</number></physicalDamage>，且弗力貝爾會回復 <healing><number of=\"BaseHeal\">20/35/50/65/80</number> 生命加上 <number of=\"PercentMissingHealthHealingRatio\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> 失去生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "5/30/55/80/105"
+                },
+                {
+                    "name": "基礎治療量",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "已失去生命百分比",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    30,
+                    55,
+                    80,
+                    105
+                ],
+                "BaseHeal": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BonusHealthRatio": [
+                    0.06
+                ],
+                "HealPercent": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinionAndMonsterMod": [
+                    0.5
+                ],
+                "W2BonusADDamageMultiplier": [
+                    0.0025
+                ],
+                "W2DamageMultiplier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "7.5/45/82.5/120/157.5 (+165% 物理攻擊) (+1.25/7.5/13.75/20/26.25% 額外物理攻擊) (+9% 額外生命) (+0.275% 物理攻擊 × 額外物理攻擊) (+0.015% 額外物理攻擊 × 額外生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                45,
+                                82.5,
+                                120,
+                                157.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "165% 物理攻擊",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus ad",
+                            "text": "0.275% 物理攻擊 × 額外物理攻擊",
+                            "values": [
+                                0.00275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.25/7.5/13.75/20/26.25% 額外物理攻擊",
+                            "values": [
+                                0.0125,
+                                0.075,
+                                0.1375,
+                                0.2,
+                                0.2625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus health",
+                            "text": "0.015% 額外物理攻擊 × 額外生命",
+                            "values": [
+                                0.00015
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "9% 額外生命",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentMissingHealthHealingRatio": {
+                    "text": "8/11/14/17/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "5/30/55/80/105 (+110% 物理攻擊) (+6% 額外生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                30,
+                                55,
+                                80,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% 物理攻擊",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% 額外生命",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VolibearE",
+            "name": "蒼穹裂隙",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                1200
+            ],
+            "summary": "弗力貝爾在目標地點召喚一束閃電，對敵人造成傷害和緩速，如果弗力貝爾身處爆炸半徑內，則會獲得一個護盾。",
+            "description": "弗力貝爾召喚會發射閃電的雷電雲，造成 80/110/140/170/200 (+70% 魔法攻擊) 加上 11/12/13/14/15% 最大生命魔法傷害，並緩速 40%，持續 2 秒。\n如果弗力貝爾位於引爆區域內，則獲得75% 魔法攻擊 加上 14% 最大生命護盾，持續 3 秒。",
+            "details": "對非英雄單位的傷害最大值為 150/265/380/495/610 (+70% 魔法攻擊)。",
+            "markup": "弗力貝爾召喚會發射閃電的雷電雲，造成 <magicDamage><number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% 魔法攻擊)</number> 加上 <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> 最大生命魔法傷害</magicDamage>，並<status>緩速</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>，持續 <number of=\"SlowDuration\">2</number> 秒。<br><br>如果弗力貝爾位於引爆區域內，則獲得<shield><number of=\"ShieldAPRatioTooltip\">75% 魔法攻擊</number> 加上 <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">14%</number> 最大生命護盾</shield>，持續 <number of=\"ShieldDuration\">3</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "百分比傷害",
+                    "text": "11/12/13/14/15%"
+                },
+                {
+                    "name": "對野怪最大傷害",
+                    "text": "150/265/380/495/610"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCapBase": [
+                    150,
+                    265,
+                    380,
+                    495,
+                    610
+                ],
+                "PercentDamage": [
+                    0.11,
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15
+                ],
+                "ShieldAPRatio": [
+                    0.75
+                ],
+                "ShieldAmount": [
+                    0.14
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "APRatioTooltip": {
+                    "text": "70% 魔法攻擊",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "80/110/140/170/200 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150/265/380/495/610 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                265,
+                                380,
+                                495,
+                                610
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAPRatioTooltip": {
+                    "text": "75% 魔法攻擊",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% 魔法攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "75% 魔法攻擊 (+14% 最大生命)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% 魔法攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "14% 最大生命",
+                            "values": [
+                                0.14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "80/110/140/170/200 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShieldAmount": [
+                            0.11
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValue": {
+                            "text": "75% 魔法攻擊 (+11% 最大生命)",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "75% 魔法攻擊",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "11% 最大生命",
+                                    "values": [
+                                        0.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "弗力貝爾召喚會發射閃電的雷電雲，造成 80/110/140/170/200 (+70% 魔法攻擊) 加上 11/12/13/14/15% 最大生命魔法傷害，並緩速 40%，持續 2 秒。\n如果弗力貝爾位於引爆區域內，則獲得75% 魔法攻擊 加上 11% 最大生命護盾，持續 3 秒。",
+                    "markup": "弗力貝爾召喚會發射閃電的雷電雲，造成 <magicDamage><number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% 魔法攻擊)</number> 加上 <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> 最大生命魔法傷害</magicDamage>，並<status>緩速</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>，持續 <number of=\"SlowDuration\">2</number> 秒。<br><br>如果弗力貝爾位於引爆區域內，則獲得<shield><number of=\"ShieldAPRatioTooltip\">75% 魔法攻擊</number> 加上 <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">11%</number> 最大生命護盾</shield>，持續 <number of=\"ShieldDuration\">3</number> 秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VolibearR",
+            "name": "風暴使者",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                135,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                550
+            ],
+            "summary": "弗力貝爾躍向指定地點，對身下的敵人造成傷害並對之造成緩速，同時自身獲得額外生命。在他著陸點附近的敵方防禦塔將暫時被封鎖。",
+            "description": "弗力貝爾轉換形態並躍起，獲得175/350/525生命和50攻擊距離，持續12秒。\n在落地時，弗力貝爾震碎地面，限制附近的敵方防禦塔2/3/4秒，並對其造成300/500/700 (+125% 魔法攻擊) (+250% 額外物理攻擊)物理傷害。附近的敵人會被緩速50%，緩速效果會在1秒內衰減至失效。被弗力貝爾直接壓住的敵人們會受到 300/500/700 (+125% 魔法攻擊) (+250% 額外物理攻擊)物理傷害。",
+            "markup": "弗力貝爾轉換形態並躍起，獲得<healing><number of=\"HealthAmount\">175/350/525</number>生命</healing>和<number of=\"BonusAttackRange\">50</number>攻擊距離，持續<number of=\"TransformDuration\">12</number>秒。<br><br>在落地時，弗力貝爾震碎地面，<status>限制</status>附近的敵方防禦塔<number of=\"TowerDisableDuration\">2/3/4</number>秒，並對其造成<physicalDamage><number of=\"TowerDamageTooltip\">300/500/700 (+125% 魔法攻擊) (+250% 額外物理攻擊)</number>物理傷害</physicalDamage>。附近的敵人會被<status>緩速</status><number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>，緩速效果會在1秒內衰減至失效。被弗力貝爾直接壓住的敵人們會受到 <physicalDamage><number of=\"SweetSpotDamageTooltip\">300/500/700 (+125% 魔法攻擊) (+250% 額外物理攻擊)</number>物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "額外生命",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "防禦塔無效持續時間",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "160/135/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.25
+                ],
+                "BonusAttackRange": [
+                    50
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "HealthAmount": [
+                    175,
+                    350,
+                    525
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SweetSpotDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDisableDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "TransformDuration": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ADRatio": {
+                    "text": "250% 額外物理攻擊",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "250% 額外物理攻擊",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "APRatioTooltip": {
+                    "text": "125% 魔法攻擊",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "125% 魔法攻擊",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "SweetSpotDamageTooltip": {
+                    "text": "300/500/700 (+125% 魔法攻擊) (+250% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 魔法攻擊",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% 額外物理攻擊",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamageTooltip": {
+                    "text": "300/500/700 (+125% 魔法攻擊) (+250% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 魔法攻擊",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% 額外物理攻擊",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{4402b0fa}": {
+                    "text": "300/500/700 (+125% 魔法攻擊) (+250% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 魔法攻擊",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% 額外物理攻擊",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{d9a2963e}": {
+                    "text": "175/350/525",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "決鬥者",
+        "耐戰型"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02048
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VolibearBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "VolibearCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttackTower",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

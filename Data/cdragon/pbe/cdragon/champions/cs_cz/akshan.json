@@ -1,0 +1,1557 @@
+{
+    "id": 166,
+    "alias": "Akshan",
+    "name": "Akshan",
+    "title": "Zběhlý strážce",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/166.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 26,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.4,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AkshanPassive",
+            "name": "Nečestný boj",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_p.png",
+            "ranks": 1,
+            "summary": "Každý třetí zásah Akshaných útoků a schopností způsobí bonusové poškození, a byl-li cílem šampion, získá Akshan navíc štít.\nKdyž Akshan zaútočí, provede navíc dodatečný útok způsobující snížené poškození. Pokud tento dodatečný útok zruší, získá místo toho bonus k rychlosti pohybu.",
+            "description": "Po provedení útoku vystřelí Akshan další střelu, která způsobí 50% ÚP bodů fyzického poškození. Tento výstřel může zrušit a získat místo něj 20–75 (Úroveň 1–18) (+20–75 (Úroveň 1–18) × bonusová rychlost útoků) k rychlosti pohybu, tento bonus během 1 sek. postupně odezní.\nKaždý třetí zásah útokem nebo schopností způsobí dodatečných 15/40/80/150 (Úroveň 1/6/11/16) (+60% SS) bodů magického poškození. Při použití proti šampionům získá Akshan navíc na 2 sek. štít o síle 40–280 (Úroveň 1–18) (+35% bonusového ÚP) bodů (přebíjecí doba 16/12/8/4 (Úroveň 1/6/11/16) sek.).",
+            "details": "Druhý útok může způsobit kritický zásah s 100% účinností.\nPoskokům způsobí druhý útok vždy 100% poškození.\nDo bonusu k rychlosti pohybu z prvního útoku se započítává 100 % rychlosti útoků.",
+            "markup": "Po provedení útoku vystřelí Akshan další střelu, která způsobí <physicalDamage><number of=\"SecondAutoDamage\">50% ÚP</number> bodů fyzického poškození</physicalDamage>. Tento výstřel může zrušit a získat místo něj <speed><number of=\"ASModdedMS\">20–75 (Úroveň 1–18) (+20–75 (Úroveň 1–18) × bonusová rychlost útoků)</number> k rychlosti pohybu</speed>, tento bonus během <number of=\"HasteDuration\">1</number> sek. postupně odezní.<br><br>Každý třetí zásah útokem nebo schopností způsobí dodatečných <magicDamage><number of=\"PassiveProcDamage\">15/40/80/150 (Úroveň 1/6/11/16) (+60% SS)</number> bodů magického poškození</magicDamage>. Při použití proti šampionům získá Akshan navíc na <number of=\"ShieldDuration\">2</number> sek. <shield>štít o síle <number of=\"TotalShieldAmount\">40–280 (Úroveň 1–18) (+35% bonusového ÚP)</number> bodů</shield> (přebíjecí doba <number of=\"PassiveCooldown\">16/12/8/4 (Úroveň 1/6/11/16)</number> sek.).<br><br>",
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "DebuffDuration": [
+                    4.5
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "SecondAutoADRatio": [
+                    0.5
+                ],
+                "SecondAutoCritRatio": [
+                    1
+                ],
+                "SecondAutoFlexedAttackRange": [
+                    200
+                ],
+                "ShieldBADRatio": [
+                    0.35
+                ],
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ASModdedMS": {
+                    "text": "20–75 (Úroveň 1–18) (+20–75 (Úroveň 1–18) × bonusová rychlost útoků)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "20–75 (Úroveň 1–18) × bonusová rychlost útoků",
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "MS": {
+                    "text": "20–75 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "16/12/8/4 (Úroveň 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                4,
+                                4,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveProcDamage": {
+                    "text": "15/40/80/150 (Úroveň 1/6/11/16) (+60% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                80,
+                                80,
+                                80,
+                                80,
+                                80,
+                                150,
+                                150,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SecondAutoDamage": {
+                    "text": "50% ÚP",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldAmount": {
+                    "text": "40–280 (Úroveň 1–18) (+35% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                50.1647,
+                                60.8235,
+                                71.9765,
+                                83.6235,
+                                95.7647,
+                                108.4,
+                                121.529,
+                                135.153,
+                                149.271,
+                                163.882,
+                                178.988,
+                                194.588,
+                                210.682,
+                                227.271,
+                                244.353,
+                                261.929,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% bonusového ÚP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{82593567}": {
+                    "text": "100% ÚP",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AkshanPassiveAttack",
+                    "speed": 5000,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AkshanQ",
+            "name": "Pomstyrang",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Akshan hodí bumerang, který způsobí poškození při letu od něj i při svém návratu. S každým zasaženým nepřítelem se prodlouží jeho dosah.",
+            "description": "Akshan hodí bumerang, který způsobí 45/75/105/135/165 (+70% bonusového ÚP) bodů fyzického poškození a s každým zasaženým nepřítelem prodlouží svůj dosah.\nKdyž Akshan zasáhne nějakého šampiona, získá 20% (+5% / 100 SS) k rychlosti pohybu, tento bonus během 1 sek. postupně odezní.",
+            "details": "Jiným jednotkám než šampionům způsobuje tato schopnost 40/50/60/70/80% poškození. Zasažení nepřátelé budou na chvíli odhaleni.",
+            "markup": "Akshan hodí bumerang, který způsobí <physicalDamage><number of=\"FinalDamage\">45/75/105/135/165 (+70% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a s každým zasaženým nepřítelem prodlouží svůj dosah.<br><br>Když Akshan zasáhne nějakého šampiona, získá <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">20% (+5% / 100 SS)</number> k rychlosti pohybu</speed>, tento bonus během <number of=\"HasteDuration\">1</number> sek. postupně odezní.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Procento poškození poskokům",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "ExtensionDistance": [
+                    500
+                ],
+                "HasteAPRatio": [
+                    0.0005
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "HasteValue": [
+                    0.2
+                ],
+                "RevealDuration": [
+                    1
+                ],
+                "SecondaryTargetDamage": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "45/75/105/135/165 (+70% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% bonusového ÚP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHaste": {
+                    "text": "20% (+5% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 SS",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            55,
+                            95,
+                            135,
+                            175,
+                            215
+                        ],
+                        "HasteValue": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "55/95/135/175/215 (+90% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        95,
+                                        135,
+                                        175,
+                                        215
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% bonusového ÚP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHaste": {
+                            "text": "40% (+5% / 100 SS)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 SS",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akshan hodí bumerang, který způsobí 55/95/135/175/215 (+90% bonusového ÚP) bodů fyzického poškození a s každým zasaženým nepřítelem prodlouží svůj dosah.\nKdyž Akshan zasáhne nějakého šampiona, získá 40% (+5% / 100 SS) k rychlosti pohybu, tento bonus během 1 sek. postupně odezní.",
+                    "markup": "Akshan hodí bumerang, který způsobí <physicalDamage><number of=\"FinalDamage\">55/95/135/175/215 (+90% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a s každým zasaženým nepřítelem prodlouží svůj dosah.<br><br>Když Akshan zasáhne nějakého šampiona, získá <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">40% (+5% / 100 SS)</number> k rychlosti pohybu</speed>, tento bonus během <number of=\"HasteDuration\">1</number> sek. postupně odezní."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkshanQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanQMissileReturn",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AkshanW",
+            "name": "Lovec padouchů",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                14,
+                10,
+                6,
+                2
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Akshan pasivně označuje nepřátelské šampiony, kteří zabijí jeho spojenecké šampiony, jako padouchy. Pokud Akshan některého padoucha zabije, oživí tím spojence, které tento nepřítel zabil, získá bonusové zlaťáky a odstraní všechny zbývající značky.\nAktivací této schopnosti se Akshan zakamufluje a při přesunu směrem k padouchům získá bonus k rychlosti pohybu a regeneraci many. Pokud není Akshan v křoví nebo poblíž terénní překážky, rychle o svou kamufláž přijde.",
+            "description": "Pasivní efekt: Z nepřátelského šampiona, který zabije Akshanova spojence, se na 60 sek. stane padouch. Když zemře padouch během 3 sek. od chvíle, kdy mu Akshan způsobí libovolné poškození, získá Akshan 100 zlaťáků, oživí spojence, které tento šampion zabil, a ostatní nepřátelé přijdou o své označení padouchů.\nAktivace: Akshan se zakamufluje. Za běžných okolností působí tento efekt 2 sek., v blízkosti zdí a křoví je však neomezený. Když je Akshan tímto způsobem zakamuflovaný, při přesunu směrem k padouchům navíc získá 80/90/100/110/120 k rychlosti pohybu a 12% k regeneraci chybějící many.",
+            "details": "Zakamuflované jednotky nelze spatřit, dokud do jejich detekčního okruhu nevstoupí nepřátelský šampion.\nKdyž je tato schopnost aktivní, vidí Akshan stopy vedoucí k padouchům.\nEfekt při zabití padoucha se spustí, jen když je Akshan naživu.\nCelkem získané zlaťáky: @f2@",
+            "markup": "<spellPassive>Pasivní efekt</spellPassive>: Z nepřátelského šampiona, který zabije Akshanova spojence, se na <number of=\"VengeanceDuration\">60</number> sek. stane <keywordMajor>padouch</keywordMajor>. Když zemře <keywordMajor>padouch</keywordMajor> během <number of=\"RecentlyDamagedWindow\">3</number> sek. od chvíle, kdy mu Akshan způsobí libovolné poškození, získá Akshan <number of=\"GoldReward\">100</number> zlaťáků, oživí spojence, které tento šampion zabil, a ostatní nepřátelé přijdou o své označení <keywordMajor>padouchů</keywordMajor>.<br><br><spellActive>Aktivace</spellActive>: Akshan se <keywordStealth>zakamufluje</keywordStealth>. Za běžných okolností působí tento efekt <number of=\"WallGracePeriod\">2</number> sek., v blízkosti zdí a křoví je však neomezený. Když je Akshan tímto způsobem <keywordStealth>zakamuflovaný</keywordStealth>, při přesunu směrem k <keywordMajor>padouchům</keywordMajor> navíc získá <speed><number of=\"MSValue\">80/90/100/110/120</number> k rychlosti pohybu</speed> a <scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> k regeneraci chybějící many</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "18/14/10/6/2"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "40/30/20/10/0"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "DeathTimer": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldReward": [
+                    100
+                ],
+                "MSValue": [
+                    80,
+                    90,
+                    100,
+                    110,
+                    120
+                ],
+                "MissingManaRegen": [
+                    0.12
+                ],
+                "PassiveSecondAutoRatio": [
+                    0.46,
+                    0.52,
+                    0.58,
+                    0.64,
+                    0.7
+                ],
+                "PassiveWallRange": [
+                    175
+                ],
+                "RecentlyDamagedWindow": [
+                    3
+                ],
+                "ReviveHealthPercent": [
+                    1
+                ],
+                "ShredValue": [
+                    15,
+                    17.5,
+                    20,
+                    22.5,
+                    25
+                ],
+                "StealthDetectionRange": [
+                    800
+                ],
+                "VFXTrailSpeed": [
+                    3
+                ],
+                "VengeanceDuration": [
+                    60
+                ],
+                "WallGracePeriod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "SecondAutoDamage": {
+                    "text": "46/52/58/64/70% ÚP",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "46/52/58/64/70% ÚP",
+                            "values": [
+                                0.46,
+                                0.52,
+                                0.58,
+                                0.64,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "Pasivní efekt: Z nepřátelského šampiona, který zabije Akshanova spojence, se na 10 sek. stane padouch. Když zemře padouch během 3 sek. od chvíle, kdy mu Akshan způsobí libovolné poškození, získá Akshan 100 zlaťáků, oživí spojence, které tento šampion zabil, a ostatní nepřátelé přijdou o své označení padouchů.\nAktivace: Akshan se zakamufluje. Za běžných okolností působí tento efekt 2 sek., v blízkosti zdí a křoví je však neomezený. Když je Akshan tímto způsobem zakamuflovaný, při přesunu směrem k padouchům navíc získá 80/90/100/110/120 k rychlosti pohybu a 12% k regeneraci chybějící many.",
+                    "markup": "<spellPassive>Pasivní efekt</spellPassive>: Z nepřátelského šampiona, který zabije Akshanova spojence, se na <number of=\"VengeanceDuration\">10</number> sek. stane <keywordMajor>padouch</keywordMajor>. Když zemře <keywordMajor>padouch</keywordMajor> během <number of=\"RecentlyDamagedWindow\">3</number> sek. od chvíle, kdy mu Akshan způsobí libovolné poškození, získá Akshan <number of=\"GoldReward\">100</number> zlaťáků, oživí spojence, které tento šampion zabil, a ostatní nepřátelé přijdou o své označení <keywordMajor>padouchů</keywordMajor>.<br><br><spellActive>Aktivace</spellActive>: Akshan se <keywordStealth>zakamufluje</keywordStealth>. Za běžných okolností působí tento efekt <number of=\"WallGracePeriod\">2</number> sek., v blízkosti zdí a křoví je však neomezený. Když je Akshan tímto způsobem <keywordStealth>zakamuflovaný</keywordStealth>, při přesunu směrem k <keywordMajor>padouchům</keywordMajor> navíc získá <speed><number of=\"MSValue\">80/90/100/110/120</number> k rychlosti pohybu</speed> a <scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> k regeneraci chybějící many</scaleMana>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ],
+                        "GoldReward": [
+                            200
+                        ],
+                        "ReviveHealthPercent": [
+                            0.6
+                        ],
+                        "StealthDetectionRange": [
+                            600
+                        ]
+                    },
+                    "description": "Pasivní efekt: Z nepřátelského šampiona, který zabije Akshanova spojence, se na 60 sek. stane padouch. Když zemře padouch během 3 sek. od chvíle, kdy mu Akshan způsobí libovolné poškození, získá Akshan a jeho partner 200 zlaťáků a odstraní všechna ostatní označení padouchů.\nAktivace: Akshan se zakamufluje. Za běžných okolností působí tento efekt 2 sek., v blízkosti zdí a křoví je však neomezený. Když je Akshan tímto způsobem zakamuflovaný, při přesunu směrem k padouchům navíc získá 80/90/100/110/120 k rychlosti pohybu a 12% k regeneraci chybějící many.",
+                    "markup": "<spellPassive>Pasivní efekt</spellPassive>: Z nepřátelského šampiona, který zabije Akshanova spojence, se na <number of=\"VengeanceDuration\">60</number> sek. stane <keywordMajor>padouch</keywordMajor>. Když zemře <keywordMajor>padouch</keywordMajor> během <number of=\"RecentlyDamagedWindow\">3</number> sek. od chvíle, kdy mu Akshan způsobí libovolné poškození, získá Akshan a jeho partner <number of=\"GoldReward\">200</number> zlaťáků a odstraní všechna ostatní označení <keywordMajor>padouchů</keywordMajor>.<br><br><spellActive>Aktivace</spellActive>: Akshan se <keywordStealth>zakamufluje</keywordStealth>. Za běžných okolností působí tento efekt <number of=\"WallGracePeriod\">2</number> sek., v blízkosti zdí a křoví je však neomezený. Když je Akshan tímto způsobem <keywordStealth>zakamuflovaný</keywordStealth>, při přesunu směrem k <keywordMajor>padouchům</keywordMajor> navíc získá <speed><number of=\"MSValue\">80/90/100/110/120</number> k rychlosti pohybu</speed> a <scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> k regeneraci chybějící many</scaleMana>."
+                },
+                "KIWI": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "Pasivní efekt: Z nepřátelského šampiona, který zabije Akshanova spojence, se na 10 sek. stane padouch. Když zemře padouch během 3 sek. od chvíle, kdy mu Akshan způsobí libovolné poškození, získá Akshan 100 zlaťáků, oživí spojence, které tento šampion zabil, a ostatní nepřátelé přijdou o své označení padouchů.\nAktivace: Akshan se zakamufluje. Za běžných okolností působí tento efekt 2 sek., v blízkosti zdí a křoví je však neomezený. Když je Akshan tímto způsobem zakamuflovaný, při přesunu směrem k padouchům navíc získá 80/90/100/110/120 k rychlosti pohybu a 12% k regeneraci chybějící many.",
+                    "markup": "<spellPassive>Pasivní efekt</spellPassive>: Z nepřátelského šampiona, který zabije Akshanova spojence, se na <number of=\"VengeanceDuration\">10</number> sek. stane <keywordMajor>padouch</keywordMajor>. Když zemře <keywordMajor>padouch</keywordMajor> během <number of=\"RecentlyDamagedWindow\">3</number> sek. od chvíle, kdy mu Akshan způsobí libovolné poškození, získá Akshan <number of=\"GoldReward\">100</number> zlaťáků, oživí spojence, které tento šampion zabil, a ostatní nepřátelé přijdou o své označení <keywordMajor>padouchů</keywordMajor>.<br><br><spellActive>Aktivace</spellActive>: Akshan se <keywordStealth>zakamufluje</keywordStealth>. Za běžných okolností působí tento efekt <number of=\"WallGracePeriod\">2</number> sek., v blízkosti zdí a křoví je však neomezený. Když je Akshan tímto způsobem <keywordStealth>zakamuflovaný</keywordStealth>, při přesunu směrem k <keywordMajor>padouchům</keywordMajor> navíc získá <speed><number of=\"MSValue\">80/90/100/110/120</number> k rychlosti pohybu</speed> a <scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number> k regeneraci chybějící many</scaleMana>."
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.5,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5500
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AkshanE",
+            "name": "Hrdinské zhoupnutí",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Akshan vystřelí kotvu na terénní překážku, zhoupne se podél ní, a dokud se lana nepustí, střílí opakovaně po nejbližším nepříteli. Může seskočit i předčasně, a jestliže se srazí se šampionem či terénní překážkou, zhoupnutí skončí.",
+            "description": "První seslání: Akshan vystřelí kotvu, která se zachytí o první zasažený prvek terénu.\nDruhé seslání: Akshan se zhoupne kolem terénu, přičemž opakovaně střílí po nejbližším nepříteli a každou střelou mu způsobí 12/21/30/39/48 (+25% ÚP) (+3.6/6.3/9/11.7/14.4 × bonusová rychlost útoků) (+7.5% ÚP × bonusová rychlost útoků) bodů fyzického poškození.\nTřetí seslání: Akshan se lana pustí a vypálí poslední výstřel.\nPři srážce s nepřátelským šampionem nebo terénem ukončí zhoupnutí předčasně.\nLikvidacemi šampionů se obnovuje přebíjecí doba této schopnosti.",
+            "details": "Akshan se při střelbě zaměřuje primárně na šampiony označené Nečestným bojem.\nPoškození je zvýšené o 30% bonusové rychlosti útoků.\nPři útocích se aplikují efekty při zásahu a při útoku s 30% účinností.\nÚtoky mohou způsobit kritický zásah ve výši 18/31.5/45/58.5/72 (+37.5% ÚP) (+5.4/9.45/13.5/17.55/21.6 × bonusová rychlost útoků) (+11.25% ÚP × bonusová rychlost útoků) bodů fyzického poškození.",
+            "markup": "<spellActive>První seslání:</spellActive> Akshan vystřelí kotvu, která se zachytí o první zasažený prvek terénu.<br><br><spellActive>Druhé seslání:</spellActive> Akshan se zhoupne kolem terénu, přičemž opakovaně střílí po nejbližším nepříteli a každou střelou mu způsobí <physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+25% ÚP) (+3.6/6.3/9/11.7/14.4 × bonusová rychlost útoků) (+7.5% ÚP × bonusová rychlost útoků)</number> bodů fyzického poškození</physicalDamage>.<br><br><spellActive>Třetí seslání:</spellActive> Akshan se lana pustí a vypálí poslední výstřel.<br><br>Při srážce s nepřátelským šampionem nebo terénem ukončí zhoupnutí předčasně.<br><br>Likvidacemi šampionů se obnovuje přebíjecí doba této schopnosti.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "12/21/30/39/48"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "AnchorLifetime": [
+                    3
+                ],
+                "AttackFrequency": [
+                    0.2
+                ],
+                "AttackSpeedCoefficient": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    12,
+                    21,
+                    30,
+                    39,
+                    48
+                ],
+                "CritDamageMod": [
+                    0.5
+                ],
+                "DistanceShiftTowardsWall": [
+                    175
+                ],
+                "E3LockoutDuration": [
+                    0.5
+                ],
+                "EdgeToEdgeCollisionRadius": [
+                    50
+                ],
+                "MinJumpbackDistance": [
+                    250
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "ResetCooldownToSet": [
+                    0.5
+                ],
+                "SpinDuration": [
+                    25000
+                ],
+                "TimeToCastE2": [
+                    2
+                ]
+            },
+            "formulas": {
+                "CriticalCalc": {
+                    "text": "18/31.5/45/58.5/72 (+37.5% ÚP) (+5.4/9.45/13.5/17.55/21.6 × bonusová rychlost útoků) (+11.25% ÚP × bonusová rychlost útoků)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12.5% ÚP",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "3.75% ÚP × bonusová rychlost útoků",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed*crit damage",
+                            "text": "7.5% ÚP × bonusová rychlost útoků",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "25% ÚP",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.8/3.15/4.5/5.85/7.2 × bonusová rychlost útoků",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed*crit damage",
+                            "text": "3.6/6.3/9/11.7/14.4 × bonusová rychlost útoků",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "12/21/30/39/48",
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        }
+                    ]
+                },
+                "DamageToDeal": {
+                    "text": "12/21/30/39/48 (+25% ÚP) (+3.6/6.3/9/11.7/14.4 × bonusová rychlost útoků) (+7.5% ÚP × bonusová rychlost útoků)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                21,
+                                30,
+                                39,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% ÚP",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "7.5% ÚP × bonusová rychlost útoků",
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "3.6/6.3/9/11.7/14.4 × bonusová rychlost útoků",
+                            "values": [
+                                3.6,
+                                6.3,
+                                9,
+                                11.7,
+                                14.4
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.225
+                        ],
+                        "EdgeToEdgeCollisionRadius": [
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalCalc": {
+                            "text": "18/31.5/45/58.5/72 (+33.75% ÚP) (+5.4/9.45/13.5/17.55/21.6 × bonusová rychlost útoků) (+10.13% ÚP × bonusová rychlost útoků)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "11.25% ÚP",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "3.38% ÚP × bonusová rychlost útoků",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed*crit damage",
+                                    "text": "6.75% ÚP × bonusová rychlost útoků",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "22.5% ÚP",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "1.8/3.15/4.5/5.85/7.2 × bonusová rychlost útoků",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed*crit damage",
+                                    "text": "3.6/6.3/9/11.7/14.4 × bonusová rychlost útoků",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "12/21/30/39/48",
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamageToDeal": {
+                            "text": "12/21/30/39/48 (+22.5% ÚP) (+3.6/6.3/9/11.7/14.4 × bonusová rychlost útoků) (+6.75% ÚP × bonusová rychlost útoků)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        21,
+                                        30,
+                                        39,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "22.5% ÚP",
+                                    "values": [
+                                        0.225
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "6.75% ÚP × bonusová rychlost útoků",
+                                    "values": [
+                                        0.0675
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "3.6/6.3/9/11.7/14.4 × bonusová rychlost útoků",
+                                    "values": [
+                                        3.6,
+                                        6.3,
+                                        9,
+                                        11.7,
+                                        14.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "První seslání: Akshan vystřelí kotvu, která se zachytí o první zasažený prvek terénu.\nDruhé seslání: Akshan se zhoupne kolem terénu, přičemž opakovaně střílí po nejbližším nepříteli a každou střelou mu způsobí 12/21/30/39/48 (+22.5% ÚP) (+3.6/6.3/9/11.7/14.4 × bonusová rychlost útoků) (+6.75% ÚP × bonusová rychlost útoků) bodů fyzického poškození.\nTřetí seslání: Akshan se lana pustí a vypálí poslední výstřel.\nPři srážce s nepřátelským šampionem nebo terénem ukončí zhoupnutí předčasně.\nLikvidacemi šampionů se obnovuje přebíjecí doba této schopnosti.",
+                    "markup": "<spellActive>První seslání:</spellActive> Akshan vystřelí kotvu, která se zachytí o první zasažený prvek terénu.<br><br><spellActive>Druhé seslání:</spellActive> Akshan se zhoupne kolem terénu, přičemž opakovaně střílí po nejbližším nepříteli a každou střelou mu způsobí <physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+22.5% ÚP) (+3.6/6.3/9/11.7/14.4 × bonusová rychlost útoků) (+6.75% ÚP × bonusová rychlost útoků)</number> bodů fyzického poškození</physicalDamage>.<br><br><spellActive>Třetí seslání:</spellActive> Akshan se lana pustí a vypálí poslední výstřel.<br><br>Při srážce s nepřátelským šampionem nebo terénem ukončí zhoupnutí předčasně.<br><br>Likvidacemi šampionů se obnovuje přebíjecí doba této schopnosti."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AkshanEAttack",
+                    "speed": 3000,
+                    "width": 60,
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "AkshanEMissile",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalCounterClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "AkshanR",
+            "name": "Zasloužený trest",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2500
+            ],
+            "summary": "Akshan se zaměří na nepřátelského šampiona a začne si vkládat do zbraně náboje. Po uvolnění vystřelí všechny nabité projektily a prvnímu zasaženému šampionovi, poskokovi nebo budově způsobí poškození odvíjející se od chybějícího zdraví.",
+            "description": "Akshan se zaměří na šampiona a až 2.5 sek. bude nabíjet svou zbraň, čímž si do ní uloží až 5/6/7 náboje/ů.\nOpětovné seslání: Akshan vypálí nastřádané náboje, z nichž každý způsobí prvnímu zasaženému nepříteli nebo budově nejméně 25/35/45 (+15% ÚP) (+7.5/10.5/13.5 × šance na kritický zásah) (+4.5% ÚP × šance na kritický zásah) bodů fyzického poškození, tato hodnota se v závislosti na chybějícím zdraví může zvýšit až na 75/105/135 (+45% ÚP) (+22.5/31.5/40.5 × šance na kritický zásah) (+13.5% ÚP × šance na kritický zásah) bodů fyzického poškození.",
+            "details": "Kulky popravují poskoky a aplikují efekty při zásahu a při útoku s 30% účinností poškození a také léčení útoky s plnou účinností.\nPoškození kulkami se odvíjí od šance na kritický zásah a kritického poškození s 30% účinností.",
+            "markup": "Akshan se zaměří na šampiona a až <number of=\"ChannelDuration\">2.5</number> sek. bude nabíjet svou zbraň, čímž si do ní uloží až <number of=\"NumberOfBullets\">5/6/7</number> náboje/ů.<br><br><recast>Opětovné seslání:</recast> Akshan vypálí nastřádané náboje, z nichž každý způsobí prvnímu zasaženému nepříteli nebo budově nejméně <physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+15% ÚP) (+7.5/10.5/13.5 × šance na kritický zásah) (+4.5% ÚP × šance na kritický zásah)</number> bodů fyzického poškození</physicalDamage>, tato hodnota se v závislosti na chybějícím zdraví může zvýšit až na <physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+45% ÚP) (+22.5/31.5/40.5 × šance na kritický zásah) (+13.5% ÚP × šance na kritický zásah)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Maximální počet střel",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "25/35/45"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "BonusDamage": [
+                    25,
+                    35,
+                    45
+                ],
+                "CastTimePerBullet": [
+                    0.15
+                ],
+                "ChannelDuration": [
+                    2.5
+                ],
+                "CritDamageMod": [
+                    0.3
+                ],
+                "GraceCooldown": [
+                    5
+                ],
+                "MaxIncrease": [
+                    3
+                ],
+                "MinimumChannelDuration": [
+                    0.5
+                ],
+                "NumberOfBullets": [
+                    5,
+                    6,
+                    7
+                ],
+                "OnHitRatio": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "DamagePerBulletWithCrit": {
+                    "text": "25/35/45 (+15% ÚP) (+7.5/10.5/13.5 × šance na kritický zásah) (+4.5% ÚP × šance na kritický zásah)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% ÚP",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-4.5% ÚP × šance na kritický zásah",
+                            "values": [
+                                -0.045
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "9% ÚP × šance na kritický zásah",
+                            "values": [
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-7.5/-10.5/-13.5 × šance na kritický zásah",
+                            "values": [
+                                -7.5,
+                                -10.5,
+                                -13.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "15/21/27 × šance na kritický zásah",
+                            "values": [
+                                7.5,
+                                10.5,
+                                13.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerBullet": {
+                    "text": "75/105/135 (+45% ÚP) (+22.5/31.5/40.5 × šance na kritický zásah) (+13.5% ÚP × šance na kritický zásah)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "45% ÚP",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-13.5% ÚP × šance na kritický zásah",
+                            "values": [
+                                -0.135
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "27% ÚP × šance na kritický zásah",
+                            "values": [
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22.5/-31.5/-40.5 × šance na kritický zásah",
+                            "values": [
+                                -22.5,
+                                -31.5,
+                                -40.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "45/63/81 × šance na kritický zásah",
+                            "values": [
+                                22.5,
+                                31.5,
+                                40.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerBulletWithCrit": {
+                            "text": "25/35/45 (+20% ÚP) (+7.5/10.5/13.5 × šance na kritický zásah) (+6% ÚP × šance na kritický zásah)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "20% ÚP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-6% ÚP × šance na kritický zásah",
+                                    "values": [
+                                        -0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "12% ÚP × šance na kritický zásah",
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-7.5/-10.5/-13.5 × šance na kritický zásah",
+                                    "values": [
+                                        -7.5,
+                                        -10.5,
+                                        -13.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "15/21/27 × šance na kritický zásah",
+                                    "values": [
+                                        7.5,
+                                        10.5,
+                                        13.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamagePerBullet": {
+                            "text": "75/105/135 (+60% ÚP) (+22.5/31.5/40.5 × šance na kritický zásah) (+18% ÚP × šance na kritický zásah)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "60% ÚP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-18% ÚP × šance na kritický zásah",
+                                    "values": [
+                                        -0.18
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "36% ÚP × šance na kritický zásah",
+                                    "values": [
+                                        0.18
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22.5/-31.5/-40.5 × šance na kritický zásah",
+                                    "values": [
+                                        -22.5,
+                                        -31.5,
+                                        -40.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "45/63/81 × šance na kritický zásah",
+                                    "values": [
+                                        22.5,
+                                        31.5,
+                                        40.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akshan se zaměří na šampiona a až 2.5 sek. bude nabíjet svou zbraň, čímž si do ní uloží až 5/6/7 náboje/ů.\nOpětovné seslání: Akshan vypálí nastřádané náboje, z nichž každý způsobí prvnímu zasaženému nepříteli nebo budově nejméně 25/35/45 (+20% ÚP) (+7.5/10.5/13.5 × šance na kritický zásah) (+6% ÚP × šance na kritický zásah) bodů fyzického poškození, tato hodnota se v závislosti na chybějícím zdraví může zvýšit až na 75/105/135 (+60% ÚP) (+22.5/31.5/40.5 × šance na kritický zásah) (+18% ÚP × šance na kritický zásah) bodů fyzického poškození.",
+                    "markup": "Akshan se zaměří na šampiona a až <number of=\"ChannelDuration\">2.5</number> sek. bude nabíjet svou zbraň, čímž si do ní uloží až <number of=\"NumberOfBullets\">5/6/7</number> náboje/ů.<br><br><recast>Opětovné seslání:</recast> Akshan vypálí nastřádané náboje, z nichž každý způsobí prvnímu zasaženému nepříteli nebo budově nejméně <physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+20% ÚP) (+7.5/10.5/13.5 × šance na kritický zásah) (+6% ÚP × šance na kritický zásah)</number> bodů fyzického poškození</physicalDamage>, tato hodnota se v závislosti na chybějícím zdraví může zvýšit až na <physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+60% ÚP) (+22.5/31.5/40.5 × šance na kritický zásah) (+18% ÚP × šance na kritický zásah)</number> bodů fyzického poškození</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.5
+            ],
+            "missiles": [
+                {
+                    "spell": "AkshanRAmmo",
+                    "movement": "circle",
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanRMissile",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Mobilní",
+        "Neviditelnost"
+    ],
+    "since": "11.15",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01639
+        }
+    ],
+    "attack": {
+        "castTime": 0.20898642,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AkshanBasicAttack",
+            "castTime": 0.2,
+            "totalTime": 1.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "AkshanCritAttack",
+            "spellSpeed": 20,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack2",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack3",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,838 @@
+{
+    "id": 114,
+    "alias": "Fiora",
+    "name": "Fiora",
+    "title": "the Grand Duelist",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/114.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FioraPassive",
+            "name": "Duelist's Dance",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_p.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "Fiora telah mengungkap Vital pada Champion ini. Jika dia mengenai Vital, Fiora memulihkan Health dan mendapatkan Move Speed.",
+            "description": "Fiora mengidentifikasi vital pada champion musuh. Melakukan hit pada Vital dengan Serangan atau Ability menghasilkan tambahan 3% (+4% / 100 AD bonus) true damage dari Health maksimum, memberi Fiora 30/40/50% Move Speed yang berkurang selama 2 detik, dan memulihkan 35–100 (Level 1–18) Health.\nFiora mengungkap Vital setelah 15 detik atau sesudah menyerang salah satu.",
+            "markup": "Fiora mengidentifikasi <keywordMajor>vital</keywordMajor> pada champion musuh. Melakukan hit pada <keywordMajor>Vital</keywordMajor> dengan Serangan atau Ability menghasilkan tambahan <trueDamage><number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">3% (+4% / 100 AD bonus)</number> true damage dari Health maksimum</trueDamage>, memberi Fiora <speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number> Move Speed</speed> yang berkurang selama <number of=\"MovementSpeedDuration\">2</number> detik, dan memulihkan <healing><number of=\"PassiveHealAmount\">35–100 (Level 1–18)</number> Health</healing>.<br><br>Fiora mengungkap <keywordMajor>Vital</keywordMajor> setelah 15 detik atau sesudah menyerang salah satu.",
+            "values": {
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "PassiveDamageADRatio": [
+                    0.0004
+                ],
+                "PassiveDamageBase": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "FioraR:PercentMS": {
+                    "text": "0.3/0.4/0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamageTotal": {
+                    "text": "3% (+4% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 AD bonus",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealAmount": {
+                    "text": "35–100 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.8235,
+                                42.6471,
+                                46.4706,
+                                50.2941,
+                                54.1176,
+                                57.9412,
+                                61.7647,
+                                65.5882,
+                                69.4118,
+                                73.2353,
+                                77.0588,
+                                80.8824,
+                                84.7059,
+                                88.5294,
+                                92.3529,
+                                96.1765,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "RDamageTotal": {
+                    "text": "12% (+16% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 AD bonus",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveDamageADRatio": [
+                            0.0002
+                        ],
+                        "PassiveDamageBase": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveDamageTotal": {
+                            "text": "2% (+2% / 100 AD bonus)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 AD bonus",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "RDamageTotal": {
+                            "text": "8% (+8% / 100 AD bonus)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 AD bonus",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Fiora mengidentifikasi vital pada champion musuh. Melakukan hit pada Vital dengan Serangan atau Ability menghasilkan tambahan 2% (+2% / 100 AD bonus) true damage dari Health maksimum, memberi Fiora 30/40/50% Move Speed yang berkurang selama 2 detik, dan memulihkan 35–100 (Level 1–18) Health.\nFiora mengungkap Vital setelah 15 detik atau sesudah menyerang salah satu.",
+                    "markup": "Fiora mengidentifikasi <keywordMajor>vital</keywordMajor> pada champion musuh. Melakukan hit pada <keywordMajor>Vital</keywordMajor> dengan Serangan atau Ability menghasilkan tambahan <trueDamage><number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">2% (+2% / 100 AD bonus)</number> true damage dari Health maksimum</trueDamage>, memberi Fiora <speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number> Move Speed</speed> yang berkurang selama <number of=\"MovementSpeedDuration\">2</number> detik, dan memulihkan <healing><number of=\"PassiveHealAmount\">35–100 (Level 1–18)</number> Health</healing>.<br><br>Fiora mengungkap <keywordMajor>Vital</keywordMajor> setelah 15 detik atau sesudah menyerang salah satu."
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "FioraQ",
+            "name": "Lunge",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_q.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "summary": "Fiora melakukan lunge ke arah tertentu dan menusuk musuh di sekitar, menghasilkan physical damage dan menerapkan efek on-hit.",
+            "description": "Fiora melakukan lunge ke arah tertentu dan menusuk musuh, ward, atau bangunan terdekat, menghasilkan 70/80/90/100/110 (+90/95/100/105/110% AD bonus) physical damage. Serangan akan memprioritaskan Vital dan musuh yang akan di-kill.\nJika Fiora menyerang musuh, Cooldown Ability ini akan dikurangi sebesar 50%.",
+            "details": "Serangan menerapkan Efek On-Hit.",
+            "markup": "Fiora melakukan lunge ke arah tertentu dan menusuk musuh, ward, atau bangunan terdekat, menghasilkan <physicalDamage><number of=\"TotalDamage\">70/80/90/100/110 (+90/95/100/105/110% AD bonus)</number> physical damage</physicalDamage>. Serangan akan memprioritaskan <keywordMajor>Vital</keywordMajor> dan musuh yang akan di-kill.<br><br>Jika Fiora menyerang musuh, Cooldown Ability ini akan dikurangi sebesar <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "Rasio AD Bonus",
+                    "text": "90/95/100/105/110%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "CDRefundPercent": [
+                    0.5
+                ],
+                "Damage": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "bADRatio": [
+                    0.9,
+                    0.95,
+                    1,
+                    1.05,
+                    1.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/80/90/100/110 (+90/95/100/105/110% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                80,
+                                90,
+                                100,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90/95/100/105/110% AD bonus",
+                            "values": [
+                                0.9,
+                                0.95,
+                                1,
+                                1.05,
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            55,
+                            65,
+                            75,
+                            85,
+                            95
+                        ],
+                        "bADRatio": [
+                            0.7,
+                            0.75,
+                            0.8,
+                            0.85,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/65/75/85/95 (+70/75/80/85/90% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        65,
+                                        75,
+                                        85,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70/75/80/85/90% AD bonus",
+                                    "values": [
+                                        0.7,
+                                        0.75,
+                                        0.8,
+                                        0.85,
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Fiora melakukan lunge ke arah tertentu dan menusuk musuh, ward, atau bangunan terdekat, menghasilkan 55/65/75/85/95 (+70/75/80/85/90% AD bonus) physical damage. Serangan akan memprioritaskan Vital dan musuh yang akan di-kill.\nJika Fiora menyerang musuh, Cooldown Ability ini akan dikurangi sebesar 50%.",
+                    "markup": "Fiora melakukan lunge ke arah tertentu dan menusuk musuh, ward, atau bangunan terdekat, menghasilkan <physicalDamage><number of=\"TotalDamage\">55/65/75/85/95 (+70/75/80/85/90% AD bonus)</number> physical damage</physicalDamage>. Serangan akan memprioritaskan <keywordMajor>Vital</keywordMajor> dan musuh yang akan di-kill.<br><br>Jika Fiora menyerang musuh, Cooldown Ability ini akan dikurangi sebesar <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FioraW",
+            "name": "Riposte",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_w.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Fiora menangkis semua damage dan efek crowd control yang masuk selama beberapa saat, lalu menusuk ke arah tertentu. Tusukan ini akan memberikan efek slow pada champion musuh pertama yang kena, atau menerapkan stun jika Fiora menangkis efek immobilize dengan ability ini.",
+            "description": "Fiora menangkis semua damage, crowd control, dan efek negatif yang akan datang selama 0.75 detik, lalu menusuk. Tusukan menghasilkan 110/150/190/230/270 (+100% AP) magic damage ke champion pertama yang kena dan menerapkan Slow Move Speed sebesar 50% dan Attack Speed sebesar 25% selama 2 detik. Jika Fiora menangkis efek Immobilize, musuh yang tertusuk akan terkena Stun alih-alih terkena Slow.",
+            "markup": "Fiora menangkis semua damage, crowd control, dan efek negatif yang akan datang selama <number of=\"ParryDuration\">0.75</number> detik, lalu menusuk. Tusukan menghasilkan <magicDamage><number of=\"StabDamage\">110/150/190/230/270 (+100% AP)</number> magic damage</magicDamage> ke champion pertama yang kena dan menerapkan <status>Slow</status> <speed>Move Speed</speed> sebesar <number of=\"MSSlowPercent\" times=\"-100\" unit=\"%\">50%</number><attackSpeed> dan Attack Speed sebesar <number of=\"AttackSlowPercent\" times=\"-100\" unit=\"%\">25%</number> </attackSpeed> selama <number of=\"CCDuration\">2</number> detik. Jika Fiora menangkis efek <status>Immobilize</status>, musuh yang tertusuk akan terkena <status>Stun</status> alih-alih terkena <status>Slow</status>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "AttackSlowPercent": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "BigBlockPercent": [
+                    0.15
+                ],
+                "CCDuration": [
+                    2
+                ],
+                "MSSlowPercent": [
+                    -0.5
+                ],
+                "ParryDuration": [
+                    0.75
+                ],
+                "SmallBlockPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "StabDamage": {
+                    "text": "110/150/190/230/270 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "FioraWMissile",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                },
+                {
+                    "spell": "FioraWMissile2",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FioraE",
+            "name": "Bladework",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                425
+            ],
+            "summary": "Attack speed Fiora ditingkatkan untuk dua serangan berikutnya. Serangan pertama akan memberikan efek slow pada target dan serangan kedua akan menghasilkan critical strike.",
+            "description": "Fiora mendapatkan 50/60/70/80/90% Attack Speed untuk dua Serangan berikutnya. Serangan pertama menerapkan Slow sebesar 30% selama 1 detik. Serangan kedua akan selalu menghasilkan critical strike dengan 160/170/180/190/200% damage.",
+            "markup": "Fiora mendapatkan <attackSpeed><number of=\"ASPercent\" times=\"100\" unit=\"%\">50/60/70/80/90%</number> Attack Speed</attackSpeed> untuk dua Serangan berikutnya. Serangan pertama menerapkan <status>Slow</status> sebesar <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> selama <number of=\"SlowDuration\">1</number> detik. Serangan kedua akan selalu menghasilkan critical strike dengan <physicalDamage><number of=\"AttackTwoPercentTAD\" times=\"100\" unit=\"%\">160/170/180/190/200%</number> damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Critical Strike Damage",
+                    "text": "160/170/180/190/200%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Attack Speed",
+                    "text": "50/60/70/80/90%"
+                }
+            ],
+            "values": {
+                "ASPercent": [
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9
+                ],
+                "AttackOnePercentTAD": [
+                    1
+                ],
+                "AttackTwoPercentTAD": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FioraR",
+            "name": "Grand Challenge",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Fiora mengungkap keempat Vital pada champion musuh dan mendapatkan Move Speed saat berada di dekatnya. Jika Fiora menghantam keempat Vital atau jika target mati setelah ia menghantam setidaknya 1 Vital, Fiora dan sekutunya di area tersebut akan menerima heal selama beberapa detik berikutnya.",
+            "description": "Pasif: Duelist's Dance Move Speed bonus meningkat sebesar 30/40/50%.\nAktif: Fiora mengungkap keempat Vital pada champion untuk maksimum 12% (+16% / 100 AD bonus) true damage Health maksimum dan mendapatkan Duelist's Dance Move Speed bonus saat berada di dekat target.\nJika Fiora menyerang semua Vital dalam waktu 8 detik, atau jika target mati setelah dia mengenai setidaknya satu Vital, Fiora akan memulihkan 80/105/130 (+70% AD bonus) Health per detik untuk champion sekutu di sekitar selama 5.",
+            "markup": "<spellPassive>Pasif:</spellPassive> <spellName>Duelist's Dance</spellName> <speed>Move Speed</speed> bonus meningkat sebesar <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>.<br><br><spellActive>Aktif:</spellActive> Fiora mengungkap keempat <keywordMajor>Vital</keywordMajor> pada champion untuk maksimum <trueDamage><number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">12% (+16% / 100 AD bonus)</number> true damage Health maksimum</trueDamage> dan mendapatkan <spellName>Duelist's Dance</spellName> <speed>Move Speed</speed> bonus saat berada di dekat target.<br><br>Jika Fiora menyerang semua <keywordMajor>Vital</keywordMajor> dalam waktu <number of=\"MarkDuration\">8</number> detik, atau jika target mati setelah dia mengenai setidaknya satu Vital, Fiora akan memulihkan <healing><number of=\"HealPerSecondCalc\">80/105/130 (+70% AD bonus)</number> Health per detik</healing> untuk champion sekutu di sekitar selama <number of=\"HealDuration\">5</number>.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "110/90/70"
+                },
+                {
+                    "name": "Move Speed Duelist",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Heal Per Detik",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "HealDuration": [
+                    5
+                ],
+                "HealDurationExtension": [
+                    1
+                ],
+                "HealPerSecond": [
+                    80,
+                    105,
+                    130
+                ],
+                "HealRingRadius": [
+                    600
+                ],
+                "MSRingRadius": [
+                    500
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinHealDuration": [
+                    0
+                ],
+                "PassiveAS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "PercentMS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "Ratio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "FioraPassive:RDamageTotal": {
+                    "text": "12% (+16% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 AD bonus",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                },
+                "HealPerSecondCalc": {
+                    "text": "80/105/130 (+70% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% AD bonus",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "FioraPassive:RDamageTotal": {
+                            "text": "8% (+8% / 100 AD bonus)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 AD bonus",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Duelist's Dance Move Speed bonus meningkat sebesar 30/40/50%.\nAktif: Fiora mengungkap keempat Vital pada champion untuk maksimum 8% (+8% / 100 AD bonus) true damage Health maksimum dan mendapatkan Duelist's Dance Move Speed bonus saat berada di dekat target.\nJika Fiora menyerang semua Vital dalam waktu 8 detik, atau jika target mati setelah dia mengenai setidaknya satu Vital, Fiora akan memulihkan 80/105/130 (+70% AD bonus) Health per detik untuk champion sekutu di sekitar selama 5.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> <spellName>Duelist's Dance</spellName> <speed>Move Speed</speed> bonus meningkat sebesar <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>.<br><br><spellActive>Aktif:</spellActive> Fiora mengungkap keempat <keywordMajor>Vital</keywordMajor> pada champion untuk maksimum <trueDamage><number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">8% (+8% / 100 AD bonus)</number> true damage Health maksimum</trueDamage> dan mendapatkan <spellName>Duelist's Dance</spellName> <speed>Move Speed</speed> bonus saat berada di dekat target.<br><br>Jika Fiora menyerang semua <keywordMajor>Vital</keywordMajor> dalam waktu <number of=\"MarkDuration\">8</number> detik, atau jika target mati setelah dia mengenai setidaknya satu Vital, Fiora akan memulihkan <healing><number of=\"HealPerSecondCalc\">80/105/130 (+70% AD bonus)</number> Health per detik</healing> untuk champion sekutu di sekitar selama <number of=\"HealDuration\">5</number>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Duelist",
+        "Mobile"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02072
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

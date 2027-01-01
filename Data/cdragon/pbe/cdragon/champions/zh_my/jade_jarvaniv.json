@@ -1,0 +1,647 @@
+{
+    "id": 60059,
+    "alias": "Jade_JarvanIV",
+    "name": "嘉文四世",
+    "title": "蒂玛西亚楷模",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60059.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21.6,
+        "armorPerLevel": 3,
+        "attackDamage": 53.4,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 510,
+        "healthPerLevel": 90,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JarvanIVMartialCadence",
+            "name": "战争律动",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_martialcadence.png",
+            "ranks": 1,
+            "summary": "嘉文的第一次普攻将会根据敌方现在的生命对他们造成额外物理伤害。此效果在数秒内，无法对同个敌人再次使用。",
+            "description": "对敌人的首次普攻会造成相当于其当前生命值6/8/10% (等级 1/7/13)的额外物理伤害（最多：400点伤害）。此效果在6秒内无法重复作用于同一敌人。",
+            "markup": "对敌人的首次普攻会造成相当于其当前生命值<number of=\"{35fa703b}\" unit=\"%\">6/8/10% (等级 1/7/13)</number>的额外<physicalDamage>物理伤害</physicalDamage>（最多：<number of=\"MaximumCadenceDamage\">400</number>点伤害）。此效果在<number of=\"Cooldown\">6</number>秒内无法重复作用于同一敌人。",
+            "values": {
+                "Cooldown": [
+                    6
+                ],
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ]
+            },
+            "formulas": {
+                "CurrentHealthDamage": {
+                    "text": "0.06/0.08/0.1 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{35fa703b}": {
+                    "text": "6/8/10 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JarvanIVDragonStrike",
+            "name": "灭龙一击",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_dragonstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 魔力",
+            "range": [
+                770
+            ],
+            "summary": "嘉文四世延伸长枪，对路径上的所有敌人造成物理伤害并降低其物理防御。如果长枪碰到他的战旗，会将嘉文四世拉到“帝国战旗”的所在位置，并击飞沿途经过的敌人。",
+            "description": "延伸嘉文四世的长枪，造成70/115/160/205/250 (+120% 额外攻击力)物理伤害，并使所有命中的敌人降低10/14/18/22/26%物理防御，持续3秒。\n如果长枪碰到帝国战旗，会将嘉文四世拉到“帝国战旗”的所在位置，并击飞沿途经过的敌人。",
+            "markup": "延伸嘉文四世的长枪，造成<physicalDamage><number of=\"TotalDamage\">70/115/160/205/250 (+120% 额外攻击力)</number>物理伤害</physicalDamage>，并使所有命中的敌人降低<number of=\"ArmorShredPercent\" unit=\"%\">10/14/18/22/26%</number>物理防御，持续<number of=\"ArmorShredDuration\">3</number>秒。<br><br>如果长枪碰到<spellName>帝国战旗</spellName>，会将嘉文四世拉到“帝国战旗”的所在位置，并<status>击飞</status>沿途经过的敌人。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "物理防御降低",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ArmorShredDuration": [
+                    3
+                ],
+                "ArmorShredPercent": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+120% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% 额外攻击力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JarvanIVGoldenAegis",
+            "name": "光盾庇护",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_goldenaegis.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 魔力",
+            "range": [
+                500
+            ],
+            "summary": "嘉文四世呼唤蒂玛西亚上古王者的灵魂，为自身提供一道护盾，并减速附近的敌人。",
+            "description": "短暂获得一道护盾，可吸收最多50/90/130/170/210（每有一名附近敌方英雄额外吸收20/25/30/35/40伤害）伤害，持续5秒，并使周围敌人减速15/20/25/30/35%，持续2秒。",
+            "markup": "短暂获得一道<shield>护盾</shield>，可吸收最多<number of=\"ShieldAmount\">50/90/130/170/210</number>（每有一名附近敌方英雄额外吸收<number of=\"ShieldBonus\">20/25/30/35/40</number>伤害）伤害，持续<number of=\"ShieldDuration\">5</number>秒，并使周围敌人<status>减速</status><number of=\"SlowAmount\" unit=\"%\">15/20/25/30/35%</number>，持续<number of=\"SlowDuration\">2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "额外护盾量",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "缓速",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ShieldAmount": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "ShieldBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ShieldDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JarvanIVDemacianStandard",
+            "name": "帝国战旗",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_demacianstandard.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 魔力",
+            "range": [
+                860
+            ],
+            "summary": "嘉文四世肩负着蒂玛西亚的荣耀，被动获得额外攻速和物理防御。激活“帝国战旗”后，嘉文四世可以放置一面蒂玛西亚战旗，在命中时造成魔法伤害，并为附近友方英雄提供攻击速度。",
+            "description": "被动：获得10/13/16/19/22%攻击速度和10/13/16/19/22物理防御。\n主动：朝附近区域投掷一面帝国战旗，对敌人造成60/105/150/195/240 (+80% 法术强度)魔法伤害。战旗持续8秒，并为附近友方英雄提供10/13/16/19/22%攻击速度。",
+            "markup": "<spellPassive>被动：</spellPassive>获得<attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/13/16/19/22%</number>攻击速度</attackSpeed>和<scaleArmor><number of=\"PassiveArmor\">10/13/16/19/22</number>物理防御</scaleArmor>。<br><br><spellActive>主动：</spellActive>朝附近区域投掷一面<spellName>帝国战旗</spellName>，对敌人造成<magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% 法术强度)</number>魔法伤害</magicDamage>。<spellName>战旗</spellName>持续8秒，并为附近友方英雄提供<attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/13/16/19/22%</number>攻击速度</attackSpeed>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "10/13/16/19/22%"
+                },
+                {
+                    "name": "物理防御",
+                    "text": "10/13/16/19/22"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "PassiveArmor": [
+                    10,
+                    13,
+                    16,
+                    19,
+                    22
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JarvanIVCataclysm",
+            "name": "浩劫降临",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_cataclysm.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 魔力",
+            "range": [
+                650
+            ],
+            "summary": "嘉文四世英勇地跳到目标身上，以强大力量改变周围地形并生成一个竞技场。",
+            "description": "英勇地跃向一名敌方英雄，造成200/325/450 (+150% 额外攻击力)物理伤害，并在目标周围形成一个不可通行的环形障碍带，持续3.5秒。\n重施技能会使环形障碍带坍塌。",
+            "markup": "英勇地跃向一名敌方英雄，造成<physicalDamage><number of=\"DamageCalc\">200/325/450 (+150% 额外攻击力)</number>物理伤害</physicalDamage>，并在目标周围形成一个不可通行的环形障碍带，持续<number of=\"WallDuration\">3.5</number>秒。<br><br><recast>重施技能</recast>会使环形障碍带坍塌。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/105/90"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+150% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 额外攻击力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "深潜",
+        "控制型"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

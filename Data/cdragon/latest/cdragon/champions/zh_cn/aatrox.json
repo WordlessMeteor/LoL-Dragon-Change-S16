@@ -1,0 +1,829 @@
+{
+    "id": 266,
+    "alias": "Aatrox",
+    "name": "亚托克斯",
+    "title": "暗裔剑魔",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/266.png",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 38,
+        "armorPerLevel": 4.8,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 114,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AatroxPassive",
+            "name": "赐死剑气",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "每过一段时间，亚托克斯的下次普攻会造成额外魔法伤害，并治疗亚托克斯，治疗量基于目标的最大生命值。",
+            "description": "亚托克斯的攻击造成额外的4–10% (等级 1–18)最大生命值魔法伤害并回复100%实际伤害值的生命值，对小兵时降低至25%。这个效果有22–10 (等级 1–18)秒冷却时间。\n对英雄和大型野怪进行的攻击和技能会使这个效果的冷却时间缩短2秒。用暗裔利刃的边缘命中时会使这个效果的冷却时间缩短4秒。",
+            "details": "对野怪最多造成100–320 (等级 1–18)伤害。\n用技能命中多个目标时也仅会缩短一次冷却时间。",
+            "markup": "亚托克斯的攻击造成额外的<magicDamage><number of=\"PDamage\" times=\"100\" unit=\"%\">4–10% (等级 1–18)</number>最大生命值魔法伤害</magicDamage>并回复<healing><number of=\"PHealingRatio\" times=\"100\" unit=\"%\">100%</number>实际伤害值的生命值</healing>，对小兵时降低至<number of=\"PHealingMinionMod\" times=\"100\" unit=\"%\">25%</number>。这个效果有<number of=\"PCooldown\">22–10 (等级 1–18)</number>秒冷却时间。<br><br>对英雄和大型野怪进行的攻击和技能会使这个效果的冷却时间缩短2秒。用<spellName>暗裔利刃</spellName>的边缘命中时会使这个效果的冷却时间缩短4秒。",
+            "values": {
+                "PBonusAARange": [
+                    50
+                ],
+                "PChargeRate": [
+                    2
+                ],
+                "PDamageTADBonusLevel1": [
+                    0.15
+                ],
+                "PDamageTADBonusLevel18": [
+                    0.25
+                ],
+                "PDebuffDuration": [
+                    3
+                ],
+                "PHealShieldReduction": [
+                    0.4
+                ],
+                "PHealingMinionMod": [
+                    0.25
+                ],
+                "PHealingRatio": [
+                    1
+                ],
+                "PStructureCap": [
+                    100
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCap": {
+                    "text": "100–320 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                112.941,
+                                125.882,
+                                138.824,
+                                151.765,
+                                164.706,
+                                177.647,
+                                190.588,
+                                203.529,
+                                216.471,
+                                229.412,
+                                242.353,
+                                255.294,
+                                268.235,
+                                281.176,
+                                294.118,
+                                307.059,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "PCooldown": {
+                    "text": "22–10 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                21.2941,
+                                20.5882,
+                                19.8824,
+                                19.1765,
+                                18.4706,
+                                17.7647,
+                                17.0588,
+                                16.3529,
+                                15.6471,
+                                14.9412,
+                                14.2353,
+                                13.5294,
+                                12.8235,
+                                12.1176,
+                                11.4118,
+                                10.7059,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "PDamage": {
+                    "text": "4–10% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.0435294,
+                                0.0470588,
+                                0.0505882,
+                                0.0541176,
+                                0.0576471,
+                                0.0611765,
+                                0.0647059,
+                                0.0682353,
+                                0.0717647,
+                                0.0752941,
+                                0.0788235,
+                                0.0823529,
+                                0.0858824,
+                                0.0894118,
+                                0.0929412,
+                                0.0964706,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AatroxQ",
+            "name": "暗裔利刃",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "无消耗",
+            "range": [
+                25000
+            ],
+            "summary": "亚托克斯向下猛砸他的巨剑，并造成物理伤害。他可以挥击三次，每次都有一个不同的范围效果。",
+            "description": "亚托克斯猛砸他的巨剑，造成10/25/40/55/70 (+60/67.5/75/82.5/90% 攻击力)物理伤害。如果敌人被边缘命中，还会被暂时击飞并转而受到17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% 攻击力)伤害。这个技能可以再次施放两段，每段都会改变形状并比上一段多造成25%伤害。",
+            "details": "对小兵造成55/60/65/70% (等级 1/6/11/16)伤害。\n对野怪的击飞时长翻倍并且它造成25额外伤害。",
+            "markup": "亚托克斯猛砸他的巨剑，造成<physicalDamage><number of=\"QDamage\">10/25/40/55/70 (+60/67.5/75/82.5/90% 攻击力)</number>物理伤害</physicalDamage>。如果敌人被边缘命中，还会被暂时<status>击飞</status>并转而受到<physicalDamage><number of=\"QEdgeDamage\">17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% 攻击力)</number>伤害</physicalDamage>。这个技能可以<recast>再次施放</recast>两段，每段都会改变形状并比上一段多造成25%伤害。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "伤害",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "总攻击力收益",
+                    "text": "60/67.5/75/82.5/90%"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "QExtensionTime": [
+                    4
+                ],
+                "QKnockupDuration": [
+                    0.25
+                ],
+                "QMonsterBonus": [
+                    25
+                ],
+                "QRampBonus": [
+                    0.25
+                ],
+                "QSweetSpotBonus": [
+                    0.75
+                ],
+                "QTotalADRatio": [
+                    0.6,
+                    0.675,
+                    0.75,
+                    0.825,
+                    0.9
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+60/67.5/75/82.5/90% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60/67.5/75/82.5/90% 攻击力",
+                            "values": [
+                                0.6,
+                                0.675,
+                                0.75,
+                                0.825,
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "QEdgeDamage": {
+                    "text": "17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                43.75,
+                                70,
+                                96.25,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105/118.13/131.25/144.38/157.5% 攻击力",
+                            "values": [
+                                1.05,
+                                1.18125,
+                                1.3125,
+                                1.44375,
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "QMinionDamage": {
+                    "text": "55/60/65/70% (等级 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "W",
+            "spell": "AatroxW",
+            "name": "恶火束链",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "costText": "无消耗",
+            "range": [
+                825
+            ],
+            "summary": "亚托克斯猛砸地面，对命中的第一个敌人造成伤害。英雄和大型野怪需要快速离开被影响的区域，否则就会被拖拽到中心并再次受到伤害。",
+            "description": "亚托克斯发射一道锁链，对命中的第一个敌人造成持续 1.5秒的25/27.5/30/32.5/35%减速和30/40/50/60/70 (+40% 攻击力)物理伤害。英雄和大型野怪需要在1.5秒内离开被影响的区域，否则就会被拖拽回中心并再次受到等额伤害。",
+            "details": "对小兵造成双倍伤害。",
+            "markup": "亚托克斯发射一道锁链，对命中的第一个敌人造成持续 <number of=\"WSlowDuration\">1.5</number>秒的<number of=\"WSlowPercentage\" times=\"-100\" unit=\"%\">25/27.5/30/32.5/35%</number><status>减速</status>和<physicalDamage><number of=\"WDamage\">30/40/50/60/70 (+40% 攻击力)</number>物理伤害</physicalDamage>。英雄和大型野怪需要在<number of=\"WSlowDuration\">1.5</number>秒内离开被影响的区域，否则就会被<status>拖拽</status>回中心并再次受到等额伤害。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "伤害",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "减速",
+                    "text": "25/27.5/30/32.5/35%"
+                }
+            ],
+            "values": {
+                "WBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "WBonusADRatio": [
+                    0.4
+                ],
+                "WSlowDuration": [
+                    1.5
+                ],
+                "WSlowPercentage": [
+                    -0.25,
+                    -0.275,
+                    -0.3,
+                    -0.325,
+                    -0.35
+                ],
+                "WTotalADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "30/40/50/60/70 (+40% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% 攻击力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AatroxW",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AatroxE",
+            "name": "暗影冲决",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "costText": "无消耗",
+            "range": [
+                25000
+            ],
+            "summary": "被动效果：亚托克斯会在对敌方英雄造成伤害时治疗自身。主动效果：他会朝一个方向突进。",
+            "description": "被动：亚托克斯获得治疗效果，相当于他对英雄造成的16% (+1.3% / 100 额外生命值)伤害。\n主动：亚托克斯突进。他可以在其它技能的前摇阶段使用这个技能。",
+            "markup": "<spellPassive>被动：</spellPassive>亚托克斯获得治疗效果，相当于他对英雄造成的<lifeSteal><number of=\"TotalEVamp\" times=\"100\" unit=\"%\">16% (+1.3% / 100 额外生命值)</number></lifeSteal>伤害。<br><br><spellActive>主动：</spellActive>亚托克斯突进。他可以在其它技能的前摇阶段使用这个技能。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "EBaseRechargeTime": [
+                    26,
+                    22,
+                    18,
+                    14,
+                    10
+                ],
+                "EBonusAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "EDashSpeed": [
+                    800
+                ],
+                "EDuration": [
+                    1.5
+                ],
+                "EMaxRange": [
+                    300
+                ],
+                "EMinRange": [
+                    75
+                ],
+                "EResistancePerAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ESpellVamp": [
+                    16
+                ],
+                "ESpellVampEmpowered": [
+                    16
+                ],
+                "EVampHPRatio": [
+                    0.013
+                ]
+            },
+            "formulas": {
+                "TotalEVamp": {
+                    "text": "16% (+1.3% / 100 额外生命值)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.3% / 100 额外生命值",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EBaseRechargeTime": [
+                            22,
+                            19,
+                            16,
+                            13,
+                            10
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AatroxR",
+            "name": "大灭",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "无消耗",
+            "range": [
+                25000
+            ],
+            "summary": "亚托克斯现出他的恶魔形态，恐惧附近的敌方小兵，并获得攻击力、治疗效果提升、以及移动速度。如果他参与了一次击杀，这个效果就会延长。",
+            "description": "亚托克斯显现他真正的恶魔形态，恐惧附近的小兵3秒并获得在 10秒里持续衰减的60/80/100%移动速度。在此期间，他还会获得20/30/40%攻击力并提升50/75/100%自我治疗效果。\n参与击杀英雄后会使这个效果的持续时间延长5秒并刷新移动速度效果。",
+            "details": "持续时间最多只会提升到10秒。",
+            "markup": "亚托克斯显现他真正的恶魔形态，<status>恐惧</status>附近的小兵<number of=\"RMinionFearDuration\">3</number>秒并获得在 <number of=\"RDuration\">10</number>秒里持续衰减的<speed><number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number>移动速度</speed>。在此期间，他还会获得<scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">20/30/40%</number>攻击力</scaleAD>并提升<healing><number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number>自我治疗效果</healing>。<br><br>参与击杀英雄后会使这个效果的持续时间延长<number of=\"RExtension\">5</number>秒并刷新<speed>移动速度</speed>效果。",
+            "levelUp": [
+                {
+                    "name": "总攻击力提升",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "治疗效果提升",
+                    "text": "50/75/100%"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "60/80/100%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBonusADRange": [
+                    75
+                ],
+                "RChampionFearDuration": [
+                    1
+                ],
+                "RDuration": [
+                    10
+                ],
+                "RERechargeBonus": [
+                    0.5
+                ],
+                "RExtension": [
+                    5
+                ],
+                "RFXExtraDuration": [
+                    0.6
+                ],
+                "RFearRadius": [
+                    600
+                ],
+                "RHealingAmp": [
+                    0.5,
+                    0.75,
+                    1
+                ],
+                "RMinionFearDuration": [
+                    3
+                ],
+                "RMovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "RMovementSpeedBonus": [
+                    0.6,
+                    0.8,
+                    1
+                ],
+                "RPercentBloodWellToBoostToMax": [
+                    0.8
+                ],
+                "RSpeedMinDuration": [
+                    3
+                ],
+                "RTotalADAmp": [
+                    0.2,
+                    0.3,
+                    0.4
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RTotalADAmp": [
+                            0.3,
+                            0.425,
+                            0.55
+                        ]
+                    },
+                    "description": "亚托克斯显现他真正的恶魔形态，恐惧附近的小兵3秒并获得在 10秒里持续衰减的60/80/100%移动速度。在此期间，他还会获得30/42.5/55%攻击力并提升50/75/100%自我治疗效果。\n参与击杀英雄后会使这个效果的持续时间延长5秒并刷新移动速度效果。",
+                    "markup": "亚托克斯显现他真正的恶魔形态，<status>恐惧</status>附近的小兵<number of=\"RMinionFearDuration\">3</number>秒并获得在 <number of=\"RDuration\">10</number>秒里持续衰减的<speed><number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number>移动速度</speed>。在此期间，他还会获得<scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">30/42.5/55%</number>攻击力</scaleAD>并提升<healing><number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number>自我治疗效果</healing>。<br><br>参与击杀英雄后会使这个效果的持续时间延长<number of=\"RExtension\">5</number>秒并刷新<speed>移动速度</speed>效果。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "持续伤害",
+        "自我治疗"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "AatroxCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxPassiveAttack",
+            "castTime": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

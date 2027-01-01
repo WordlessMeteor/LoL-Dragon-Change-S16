@@ -1,0 +1,925 @@
+{
+    "id": 236,
+    "alias": "Lucian",
+    "name": "Lucian",
+    "title": "Kẻ Thanh Trừng",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/236.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 28,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 641,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 43,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LucianPassive",
+            "name": "Xạ Thủ Ánh Sáng",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_passive.png",
+            "ranks": 1,
+            "summary": "Mỗi khi Lucian sử dụng kỹ năng, đòn đánh tiếp theo của anh sẽ bắn hai phát đạn Khi nhận được hồi máu hay tạo lá chắn từ đồng minh, hoặc khi một tướng địch gần đó bị làm bất động, hai đòn đánh tiếp theo của Lucian gây thêm sát thương phép.",
+            "description": "Sau khi sử dụng một Kỹ Năng, Đòn Đánh tiếp theo trong vòng 3.5 giây của Lucian sẽ bắn ra hai phát. Phát bắn thứ hai gây 50/55/60% (Cấp độ 1/7/13) SMCK sát thương vật lý lên mục tiêu, tăng lên thành 100% SMCK đối với lính.\nVệ Binh: Khi Lucian nhận được hồi máu hay tạo lá chắn trực tiếp từ đồng minh, hoặc khi một Tướng địch gần đó bị làm Bất Động, khẩu súng của anh ấy sẽ Sạc Đầy năng lượng ánh sáng, khiến 2 đòn đánh tiếp theo gây thêm 5 (+15% SMCK) sát thương phép.",
+            "details": "Vệ Binh có thể tích trữ tối đa 4 đòn đánh cơ bản được cường hóa.",
+            "markup": "Sau khi sử dụng một Kỹ Năng, Đòn Đánh tiếp theo trong vòng <number of=\"PassiveDuration\">3.5</number> giây của Lucian sẽ bắn ra hai phát. Phát bắn thứ hai gây <physicalDamage><number of=\"TotalDamage\">50/55/60% (Cấp độ 1/7/13) SMCK</number> sát thương vật lý</physicalDamage> lên mục tiêu, tăng lên thành <physicalDamage><number of=\"MinionDamage\">100% SMCK</number></physicalDamage> đối với lính.<br><br><attention>Vệ Binh: </attention>Khi Lucian nhận được hồi máu hay tạo lá chắn trực tiếp từ đồng minh, hoặc khi một Tướng địch gần đó bị làm <status>Bất Động</status>, khẩu súng của anh ấy sẽ <keywordMajor>Sạc Đầy</keywordMajor> năng lượng ánh sáng, khiến <number of=\"NumAuto\">2</number> đòn đánh tiếp theo gây thêm <magicDamage><number of=\"PassiveTotalDamage\">5 (+15% SMCK)</number> sát thương phép</magicDamage>.",
+            "values": {
+                "CCRange": [
+                    1000
+                ],
+                "MaxAutos": [
+                    4
+                ],
+                "NumAuto": [
+                    2
+                ],
+                "OnhitPassiveDuration": [
+                    6
+                ],
+                "PassiveDamageBase": [
+                    5
+                ],
+                "PassiveDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "87.5/96.25/105% (Cấp độ 1/7/13) SMCK (+50/55/60% (Cấp độ 1/7/13) SMCK × Sát Thương Chí Mạng cộng thêm)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "87.5/96.25/105% (Cấp độ 1/7/13) SMCK",
+                            "levels": [
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.875,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                0.9625,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "50/55/60% (Cấp độ 1/7/13) SMCK × Sát Thương Chí Mạng cộng thêm",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinionCritDamage": {
+                    "text": "175% SMCK (+100% SMCK × Sát Thương Chí Mạng cộng thêm)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "175% SMCK",
+                            "values": [
+                                1.75
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% SMCK × Sát Thương Chí Mạng cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "100% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveTotalDamage": {
+                    "text": "5 (+15% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% SMCK",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/55/60% (Cấp độ 1/7/13) SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/55/60% (Cấp độ 1/7/13) SMCK",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LucianPAttributionMissile",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPAttributionMissile2",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveAttack",
+                    "speed": 2800,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShot",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "LucianPassiveShotDummy",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LucianQ",
+            "name": "Tia Sáng Xuyên Thấu",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                48,
+                56,
+                64,
+                72,
+                80
+            ],
+            "costText": "48/56/64/72/80 Năng Lượng",
+            "range": [
+                500
+            ],
+            "summary": "Lucian bắn ra một tia sáng xuyên thấu qua mục tiêu.",
+            "description": "Lucian bắn một tia sáng xuyên thấu, gây 90/130/170/210/250 (+100% SMCK cộng thêm) sát thương vật lý.",
+            "details": "Thời gian thi triển Kỹ năng này giảm đi theo cấp của Lucian.",
+            "markup": "Lucian bắn một tia sáng xuyên thấu, gây <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+100% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>.<br>",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "48/56/64/72/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "Range": [
+                    1000
+                ],
+                "Width": [
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LucianW",
+            "name": "Tia Sáng Rực Cháy",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                900
+            ],
+            "summary": "Lucian bắn ra một viên đạn phát nổ thành hình sao, đánh dấu và làm lộ diện kẻ địch. Lucian được tăng Tốc độ Di chuyển về phía kẻ địch bị đánh dấu.",
+            "description": "Lucian bắn ra một viên đạn, sẽ phát nổ khi trúng kẻ địch đầu tiên hoặc khi bay hết tầm, gây 75/110/145/180/215 (+90% SMPT) sát thương phép, làm lộ diện kẻ địch và đánh dấu chúng trong 6 giây.\nKhi Lucian hoặc một đồng minh gây sát thương lên kẻ địch bị đánh dấu, Lucian được tăng 60/65/70/75/80 Tốc Độ Di Chuyển trong 1 giây. Đồng minh kích hoạt hiệu ứng này cũng sẽ giúp Lucian nhận được Vệ Binh.",
+            "markup": "Lucian bắn ra một viên đạn, sẽ phát nổ khi trúng kẻ địch đầu tiên hoặc khi bay hết tầm, gây <magicDamage><number of=\"TotalDamage\">75/110/145/180/215 (+90% SMPT)</number> sát thương phép</magicDamage>, làm lộ diện kẻ địch và đánh dấu chúng trong 6 giây.<br><br>Khi Lucian hoặc một đồng minh gây sát thương lên kẻ địch bị đánh dấu, Lucian được tăng <speed><number of=\"MoveSpeedAmount\">60/65/70/75/80</number> Tốc Độ Di Chuyển</speed> trong 1 giây. Đồng minh kích hoạt hiệu ứng này cũng sẽ giúp Lucian nhận được <attention>Vệ Binh</attention>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "BuffDuration": [
+                    1
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "DebuffMarkerDuration": [
+                    1
+                ],
+                "ImpactRangeCheck": [
+                    700
+                ],
+                "MoveSpeedAmount": [
+                    60,
+                    65,
+                    70,
+                    75,
+                    80
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/110/145/180/215 (+90% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SMPT",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LucianWMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LucianE",
+            "name": "Truy Cùng Diệt Tận",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15.5,
+                15,
+                14.5,
+                14
+            ],
+            "cost": [
+                32,
+                24,
+                16,
+                8,
+                0
+            ],
+            "costText": "32/24/16/8/0 Năng Lượng",
+            "range": [
+                445
+            ],
+            "summary": "Lucian lướt đi một đoạn ngắn. Các đòn tấn công từ nội tại Xạ Thủ Ánh Sáng sẽ giảm thời gian hồi của Truy Cùng Diệt Tận.",
+            "description": "Lucian lướt đi.\nHồi Chiêu được giảm đi 1 giây mỗi khi Lucian đánh trúng một kẻ địch bằng Xạ Thủ Ánh Sáng (giảm 2 giây đối với tướng).",
+            "details": "Lucian có thể sử dụng các Kỹ năng khác trong khi lướt.",
+            "markup": "Lucian lướt đi.<br><br>Hồi Chiêu được giảm đi <number of=\"CDRefundBase\">1</number> giây mỗi khi Lucian đánh trúng một kẻ địch bằng <spellName>Xạ Thủ Ánh Sáng</spellName> (giảm <number of=\"CDRefundChampion\">2</number> giây đối với tướng).",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "16/15.5/15/14.5/14"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "32/24/16/8/0"
+                }
+            ],
+            "values": {
+                "CDRefundBase": [
+                    1
+                ],
+                "CDRefundChampion": [
+                    2
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxDistance": [
+                    425
+                ],
+                "MinDistance": [
+                    200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                445
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LucianR",
+            "name": "Thanh Trừng",
+            "icon": "game/assets/characters/lucian/hud/icons2d/lucian_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                1400
+            ],
+            "summary": "Lucian phóng thích ra một luồng đạn từ vũ khí của mình.",
+            "description": "Lucian liên tục bắn ra 22 (+22 × Tỉ Lệ Chí Mạng) phát đạn theo hướng chỉ định trong 3 giây hoặc cho đến khi anh Tái Kích Hoạt. Mỗi viên đạn gây 15/30/45 (+25% SMCK) (+15% SMPT) sát thương vật lý lên kẻ địch đầu tiên trúng chiêu.\nKhi xả đạn, Lucian có thể sử dụng Truy Cùng Diệt Tận.\nTổng Sát Thương: 330/660/990 (+550% SMCK) (+330% SMPT) (+330/660/990 × Tỉ Lệ Chí Mạng) (+550% SMCK × Tỉ Lệ Chí Mạng) (+330% SMPT × Tỉ Lệ Chí Mạng) sát thương vật lý",
+            "details": "Số phát đạn tăng theo Tỉ Lệ Chí Mạng và Sát Thương Chí Mạng của Lucian với 100% hiệu lực.\nGây 200% sát thương lên lính.",
+            "markup": "Lucian liên tục bắn ra <keywordMajor><number of=\"TotalNumShots\">22 (+22 × Tỉ Lệ Chí Mạng)</number></keywordMajor> phát đạn theo hướng chỉ định trong <number of=\"Duration\">3</number> giây hoặc cho đến khi anh <recast>Tái Kích Hoạt</recast>. Mỗi viên đạn gây <physicalDamage><number of=\"DamagePerBullet\">15/30/45 (+25% SMCK) (+15% SMPT)</number> sát thương vật lý</physicalDamage> lên kẻ địch đầu tiên trúng chiêu.<br><br>Khi xả đạn, Lucian có thể sử dụng <spellName>Truy Cùng Diệt Tận</spellName>.<br><br>Tổng Sát Thương: <physicalDamage><number of=\"TotalDamage\">330/660/990 (+550% SMCK) (+330% SMPT) (+330/660/990 × Tỉ Lệ Chí Mạng) (+550% SMCK × Tỉ Lệ Chí Mạng) (+330% SMPT × Tỉ Lệ Chí Mạng)</number> sát thương vật lý</physicalDamage><br>",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    30,
+                    45
+                ],
+                "CritValueMod": [
+                    1
+                ],
+                "DamageADRatio": [
+                    0.25
+                ],
+                "DamageAPRatio": [
+                    0.15
+                ],
+                "Duration": [
+                    3
+                ],
+                "NumShots": [
+                    22
+                ],
+                "PercentDamageAmpToMinions": [
+                    200
+                ],
+                "RangeCheck": [
+                    1050
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "DamagePerBullet": {
+                    "text": "15/30/45 (+25% SMCK) (+15% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% SMCK",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SMPT",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "330/660/990 (+550% SMCK) (+330% SMPT) (+330/660/990 × Tỉ Lệ Chí Mạng) (+550% SMCK × Tỉ Lệ Chí Mạng) (+330% SMPT × Tỉ Lệ Chí Mạng)",
+                    "parts": [
+                        {
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "550% SMCK",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-550% SMCK × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -5.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "1100% SMCK × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                5.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "330% SMPT",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-330% SMPT × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -3.3
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "660% SMPT × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                3.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-330/-660/-990 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -330,
+                                -660,
+                                -990
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "660/1320/1980 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                330,
+                                660,
+                                990
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumShots": {
+                    "text": "22 (+22 × Tỉ Lệ Chí Mạng)",
+                    "parts": [
+                        {
+                            "values": [
+                                22
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -22
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                22
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LucianRMissile",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "LucianRMissileOffhand",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1400
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Cơ Động",
+        "Dồn Sát Thương"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0393
+        }
+    ],
+    "attack": {
+        "castTime": 0.23510972,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LucianBasicAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "LucianCritAttack2",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "LucianBasicAttack2",
+            "probability": 1,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

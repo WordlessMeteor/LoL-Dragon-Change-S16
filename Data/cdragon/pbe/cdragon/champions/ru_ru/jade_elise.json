@@ -1,0 +1,1144 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "Элиза",
+    "title": "Королева пауков",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "Королева пауков",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "Человеческая форма: при попадании умением копит спящих паучков. Форма паука: автоатаки наносят доп. маг. урон, паучки атакуют вместе с Элизой.",
+            "description": "Человеческая форма: при попадании умением копит спящих паучков (макс. 2/3/4/5).\nФорма: автоатаки дополнительно наносят 10/20/30/40 (+30% силы умений) ед. маг. урона. Паучки атакуют врагов поблизости. Каждый наносит 10/20/30/40 (+10% силы умений) ед. физ. урона.",
+            "details": "У паучков 90–260 (Уровень 1–18) здоровья, 30/50/70/90 брони и 50/70/90/110 сопр. магии, они получают 75% урона по площади.",
+            "markup": "<keywordMajor>Человеческая форма</keywordMajor>: при попадании умением копит спящих <keywordMajor>паучков</keywordMajor> (макс. <scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus>).<br><br><keywordMajor>Форма</keywordMajor>: автоатаки дополнительно наносят <magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% силы умений)</number> ед. маг. урона</magicDamage>. <keywordMajor>Паучки</keywordMajor> атакуют врагов поблизости. Каждый наносит <physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% силы умений)</number> ед. физ. урона</physicalDamage>.",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% силы умений",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "Нейротоксин / Ядовитый укус",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Мана",
+            "range": [
+                615
+            ],
+            "summary": "Человеческая форма: урон зависит от тек. здоровья врага. Форма паука: прыгает к врагу, нанося урон, зависящий от его недост. здоровья.",
+            "description": "Человеческая форма: плюется ядом, нанося маг. урон в размере 40/80/120/160/200 ед. плюс 8% (+3% / 100 силы умений) от тек. здоровья цели. Может нанести монстрам не более 60/120/180/240/300 ед. урона, зависящего от здоровья.",
+            "details": "Форма паука: прыгает к врагу, нанося маг. урон в размере 60/110/160/210/260 ед. плюс 8% (+3% / 100 силы умений) от недост. здоровья цели. Может нанести монстрам не более 60/120/180/240/300 ед. урона, зависящего от здоровья.",
+            "markup": "<keywordMajor>Человеческая форма</keywordMajor>: плюется ядом, нанося <magicDamage>маг. урон в размере <number of=\"BaseDamage\">40/80/120/160/200</number> ед. плюс <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 силы умений)</number> от тек. здоровья цели</magicDamage>. Может нанести монстрам не более <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> ед. урона, зависящего от здоровья.",
+            "levelUp": [
+                {
+                    "name": "Урон от Нейротоксина",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Макс. урон монстрам от Нейротоксина",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Затраты маны",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "Урон от Ядовитого укуса",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Макс. урон монстрам от Ядовитого укуса",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 силы умений)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 силы умений",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% текущего здоровья цели) (+0.03% силы умений × текущего здоровья цели)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% силы умений × текущего здоровья цели",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% текущего здоровья цели",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "Ядовитый укус / Нейротоксин",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "Прыгает к врагу, нанося урон, зависящий от его недост. здоровья.",
+                    "description": "Форма паука: прыгает к врагу, нанося маг. урон в размере 60/110/160/210/260 ед. плюс 8% (+3% / 100 силы умений) от недост. здоровья цели. Может нанести монстрам не более 60/120/180/240/300 ед. урона, зависящего от здоровья.",
+                    "details": "Человеческая форма: плюется ядом, нанося маг. урон в размере 40/80/120/160/200 ед. плюс 8% (+3% / 100 силы умений) от тек. здоровья цели. Может нанести монстрам не более 60/120/180/240/300 ед. урона, зависящего от здоровья.",
+                    "markup": "<keywordMajor>Форма паука</keywordMajor>: прыгает к врагу, нанося <magicDamage>маг. урон в размере <number of=\"BaseDamage\">60/110/160/210/260</number> ед. плюс <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 силы умений)</number> от недост. здоровья цели</magicDamage>. Может нанести монстрам не более <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> ед. урона, зависящего от здоровья.",
+                    "levelUp": [
+                        {
+                            "name": "Урон от Нейротоксина",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "Макс. урон монстрам от Нейротоксина",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "Затраты маны",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "Урон от Ядовитого укуса",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "Макс. урон монстрам от Ядовитого укуса",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 силы умений)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 силы умений",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% недостающего здоровья цели) (+0.03% силы умений × недостающего здоровья цели)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% силы умений × недостающего здоровья цели",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% недостающего здоровья цели",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "Взрывоопасный паучок / Паучье бешенство",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Мана",
+            "range": [
+                950
+            ],
+            "summary": "Выпускает взрывоопасного паучка, преследующего врагов поблизости.",
+            "description": "Человеческая форма: призывает взрывоопасного паучка, преследующего врагов поблизости, взрывающегося при столкновении с ними или через 3 сек. и наносящего 75/125/175/225/275 (+80% силы умений) ед. маг. урона.",
+            "details": "Форма паука Пассивно: паучки получают 5/10/15/20/25% скорости атаки.\nАктивно: Элиза и ее паучки получают 60/80/100/120/140% скорости атаки на 3 сек. Во время бешенства автоатаки Элизы и паучков восстанавливают ей 4 (+4% силы умений) здоровья.",
+            "markup": "<keywordMajor>Человеческая форма</keywordMajor>: призывает взрывоопасного паучка, преследующего врагов поблизости, взрывающегося при столкновении с ними или через <number of=\"TimeToExplode\">3</number> сек. и наносящего <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% силы умений)</number> ед. маг. урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон взрывоопасного паучка",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Затраты маны на Взрывоопасного паучка",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Повышение скорости атаки паучков (пасс.)",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Скорость атаки от Паучьего бешенства",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "Паучье бешенство",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Паучки пассивно получают скорость атаки. При применении умения Элиза и ее паучки получают скорость атаки; она исцеляется, когда они атакуют.",
+                    "description": "Форма паука Пассивно: паучки получают 5/10/15/20/25% скорости атаки.\nАктивно: Элиза и ее паучки получают 60/80/100/120/140% скорости атаки на 3 сек. Во время бешенства автоатаки Элизы и паучков восстанавливают ей 4 (+4% силы умений) здоровья.",
+                    "details": "Человеческая форма: призывает взрывоопасного паучка, преследующего врагов поблизости, взрывающегося при столкновении с ними или через 3 сек. и наносящего 75/125/175/225/275 (+80% силы умений) ед. маг. урона.",
+                    "markup": "<keywordMajor>Форма паука</keywordMajor> <spellPassive>Пассивно:</spellPassive> <keywordMajor>паучки</keywordMajor> получают <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> скорости атаки</attackSpeed>.<br><br><spellActive>Активно:</spellActive> Элиза и ее <keywordMajor>паучки</keywordMajor> получают <attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number> скорости атаки</attackSpeed> на <number of=\"SpiderWDuration\">3</number> сек. Во время бешенства автоатаки Элизы и паучков восстанавливают ей <healing><number of=\"TotalHealing\">4 (+4% силы умений)</number> здоровья</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "Урон взрывоопасного паучка",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "Затраты маны на Взрывоопасного паучка",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "Повышение скорости атаки паучков (пасс.)",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "Скорость атаки от Паучьего бешенства",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% силы умений",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "Кокон / Спуск",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Мана",
+            "range": [
+                1075
+            ],
+            "summary": "Выпускает паутину, оглушая 1-го пораженного врага и раскрывая его, если он видим.",
+            "description": "Человеческая форма: выпускает паутину, оглушающую цель на 1.5 сек. и раскрывающую ее.",
+            "details": "Кокон не раскрывает невидимых бойцов.",
+            "markup": "<keywordMajor>Человеческая форма</keywordMajor>: выпускает паутину, <status>оглушающую</status> цель на <number of=\"HumanEDuration\">1.5</number> сек. и <status>раскрывающую</status> ее.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка Кокона",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Перезарядка Спуска",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "Спуск / Кокон",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "Элиза и ее паучки поднимаются в воздух, получая недосягаемость, а затем обрушиваются на указанного врага.",
+                    "description": "Форма паука: вместе с паучками поднимается в воздух, получая недосягаемость и раскрывая врагов поблизости. При повт. применении обрушивается на выбранного врага.",
+                    "details": "Человеческая форма: выпускает паутину, оглушающую цель на 1.5 сек. и раскрывающую ее.",
+                    "markup": "<keywordMajor>Форма паука</keywordMajor>: вместе с <keywordMajor>паучками</keywordMajor> поднимается в воздух, получая недосягаемость и раскрывая врагов поблизости. При <recast>повт. применении</recast> обрушивается на выбранного врага.",
+                    "levelUp": [
+                        {
+                            "name": "Перезарядка Кокона",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "Перезарядка Спуска",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "Форма паука",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Превращается в паука – атакует в ближнем бою, получает скорость передвижения и новые умения, призывает спящих паучков.",
+            "description": "Принимает форму паука – атакует в ближнем бою, дополнительно нанося 10/20/30/40 (+30% силы умений) ед. маг. урона при попадании, и призывает спящих паучков, каждый из которых при атаке наносит 10/20/30/40 (+10% силы умений) ед. физ. урона.",
+            "details": "Возвращается в человеческую форму. Паучки становятся спящими.",
+            "markup": "Принимает <keywordMajor>форму паука</keywordMajor> – атакует в ближнем бою, дополнительно нанося <magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% силы умений)</number> ед. маг. урона</magicDamage> при попадании, и призывает спящих <keywordMajor>паучков</keywordMajor>, каждый из которых при атаке наносит <physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% силы умений)</number> ед. физ. урона</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Сила атаки в форме паука",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Сила атаки паучка",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Макс. паучков",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "Броня паучка",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "Сопротивление магии паучка",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% силы умений",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "Человеческая форма",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "Возвращается в человеческую форму и сохраняет паучков до следующей смены формы.",
+                    "description": "Возвращается в человеческую форму. Паучки становятся спящими.",
+                    "details": "Принимает форму паука – атакует в ближнем бою, дополнительно нанося 10/20/30/40 (+30% силы умений) ед. маг. урона при попадании, и призывает спящих паучков, каждый из которых при атаке наносит 10/20/30/40 (+10% силы умений) ед. физ. урона.",
+                    "markup": "Возвращается в <keywordMajor>человеческую форму</keywordMajor>. <keywordMajor>Паучки</keywordMajor> становятся спящими.",
+                    "levelUp": [
+                        {
+                            "name": "Сила атаки в форме паука",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Сила атаки паучка",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Макс. паучков",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "Броня паучка",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "Сопротивление магии паучка",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Смена формы",
+        "Взрывной"
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

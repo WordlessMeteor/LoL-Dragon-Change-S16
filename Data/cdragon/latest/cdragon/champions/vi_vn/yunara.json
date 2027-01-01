@@ -1,0 +1,1145 @@
+{
+    "id": 804,
+    "alias": "Yunara",
+    "name": "Yunara",
+    "title": "Bất Phá Tín Niệm",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/804.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 575,
+        "attackSpeed": 0.65,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.65,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 275,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 325,
+        "selectionHeight": 125,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YunaraPassive",
+            "name": "Thệ Ước Khởi Nguyên",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_passive.png",
+            "ranks": 1,
+            "summary": "Đòn Đánh Chí Mạng của Yunara gây thêm sát thương phép.",
+            "description": "Đòn Đánh Chí Mạng của Yunara gây thêm 10% (+10% / 100 SMPT) sát thương phép.",
+            "markup": "Đòn Đánh Chí Mạng của Yunara gây thêm <magicDamage><number of=\"Calc_Damage_Amp\" times=\"100\" unit=\"%\">10% (+10% / 100 SMPT)</number> sát thương phép</magicDamage>.",
+            "formulas": {
+                "Calc_Damage_Amp": {
+                    "text": "10% (+10% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% / 100 SMPT",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YunaraQ",
+            "name": "Kết Linh Thành Châu",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_q.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 Năng Lượng",
+            "summary": "Yunara nhận Tốc Độ Đánh, sát thương cộng thêm Trên Đòn Đánh và Đòn Đánh sẽ lan sang các kẻ địch ở gần.",
+            "description": "Nội Tại: Yunara gây 3/8/13/18/23 (+20% SMPT) sát thương phép Trên Đòn Đánh và tích 1 Khai Phóng (2 Khai Phóng đối với tướng).\nKích Hoạt: Yunara tiêu hao 8 Khai Phóng và nhận 20/30/40/50/60% Tốc Độ Đánh trong 5 giây, đồng thời gây thêm 3/8/13/18/23 (+20% SMPT) sát thương phép Trên Đòn Đánh. Trong thời gian này, Đòn Đánh của cô lan sang các kẻ địch ở gần, gây 30% SMCK sát thương vật lý lên chúng.\nTrạng Thái Siêu Phàm: Kỹ Năng này ngay lập tức được kích hoạt trong 15 giây.",
+            "details": "Đòn Đánh Lan có thể Chí Mạng và áp dụng các hiệu ứng Trên Đòn Đánh với 30% hiệu lực. Sát thương từ các Đòn Đánh lan gây 250% sát thương lên lính còn dưới 30% Máu.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Yunara gây <magicDamage><number of=\"Calc_Passive_Damage\">3/8/13/18/23 (+20% SMPT)</number> sát thương phép</magicDamage> <OnHit> Trên Đòn Đánh</OnHit> và tích <evolve><number of=\"Resource_Nonchampion\">1</number> Khai Phóng</evolve> (<evolve><number of=\"Resource_Champion\">2</number> Khai Phóng</evolve> đối với tướng).<br><br><spellPassive>Kích Hoạt</spellPassive>: Yunara tiêu hao <evolve><number of=\"Resource_Max\">8</number> Khai Phóng</evolve> và nhận <attackSpeed><number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"Buff_Duration\">5</number> giây, đồng thời gây thêm <magicDamage><number of=\"Calc_Damage\">3/8/13/18/23 (+20% SMPT)</number> sát thương phép</magicDamage> <OnHit> Trên Đòn Đánh</OnHit>. Trong thời gian này, Đòn Đánh của cô lan sang các kẻ địch ở gần, gây <physicalDamage><number of=\"Calc_Damage_Spread\">30% SMCK</number> sát thương vật lý</physicalDamage> lên chúng.<br><br><keywordMajor>Trạng Thái Siêu Phàm</keywordMajor>: Kỹ Năng này ngay lập tức được kích hoạt trong <number of=\"YunaraR:Buff_Duration\">15</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Nội Tại - Sát Thương Trên Đòn Đánh",
+                    "text": "3/8/13/18/23"
+                },
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Kích Hoạt - Sát Thương Trên Đòn Đánh",
+                    "text": "3/8/13/18/23"
+                }
+            ],
+            "values": {
+                "Attack_Speed": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "Buff_Duration": [
+                    5
+                ],
+                "Damage": [
+                    3,
+                    8,
+                    13,
+                    18,
+                    23
+                ],
+                "Damage_Passive": [
+                    3,
+                    8,
+                    13,
+                    18,
+                    23
+                ],
+                "Resource_Champion": [
+                    2
+                ],
+                "Resource_Duration": [
+                    6
+                ],
+                "Resource_Loss": [
+                    1
+                ],
+                "Resource_Loss_Interval": [
+                    0.5
+                ],
+                "Resource_Max": [
+                    8
+                ],
+                "Resource_Nonchampion": [
+                    1
+                ],
+                "Spread_AD_Ratio": [
+                    0.3
+                ],
+                "Spread_Lifesteal_Efficacy": [
+                    1
+                ],
+                "Spread_Onhit_Efficacy": [
+                    0.3
+                ],
+                "Spread_Radius": [
+                    300
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "20/30/40/50/60%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage": {
+                    "text": "3/8/13/18/23 (+20% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                8,
+                                13,
+                                18,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Spread": {
+                    "text": "30% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% SMCK",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Minion_Execute_Amp": {
+                    "text": "250%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Minion_Execute_Threshold": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Passive_Damage": {
+                    "text": "3/8/13/18/23 (+20% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                8,
+                                13,
+                                18,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:Buff_Duration": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YunaraQBounceCritMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "YunaraQBounceMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YunaraW",
+            "name": "Niệm Châu Phán Quyết | Hồ Quang Hủy Diệt",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                1150
+            ],
+            "summary": "Yunara tung ra một chuỗi hạt nguyện xoay tròn gây sát thương và làm chậm kẻ địch. Khi đang ở trong Trạng Thái Siêu Phàm, thay vào đó cô bắn ra một luồng tia laser gây sát thương và làm chậm kẻ địch.",
+            "description": "Yunara tung ra một chuỗi hạt nguyện xoay tròn gây 55/95/135/175/215 (+50% SMPT) (+85% SMCK cộng thêm) sát thương phép và Làm Chậm kẻ địch đi 99%, giảm dần trong 1.5 giây. Chuỗi tràng hạt gây thêm 33/57/81/105/129 (+30% SMPT) (+51% SMCK cộng thêm) sát thương phép mỗi giây.\nTrạng Thái Siêu Phàm - Hồ Quang Hủy Diệt: Yunara bắn ra một tia laser gây 160/320/480 (+75% SMPT) (+120% SMCK cộng thêm) sát thương phép và Làm Chậm kẻ địch đi 99%, giảm dần trong 1 giây.",
+            "details": "Thời gian thi triển tăng theo Tốc Độ Đánh vĩnh viễn (@f3.0@% / 100%). Niệm Châu Phán Quyết gây 50/75/100% (Cấp độ 1/9/13) sát thương lên lính và sát thương mỗi đợt của kỹ năng sẽ hành quyết lính thấp máu. Hồ Quang Hủy Diệt được hưởng lợi ích như một Chiêu Cuối.",
+            "markup": "Yunara tung ra một chuỗi hạt nguyện xoay tròn gây <magicDamage><number of=\"Calc_Damage_Initial\">55/95/135/175/215 (+50% SMPT) (+85% SMCK cộng thêm)</number> sát thương phép</magicDamage> và <status>Làm Chậm kẻ địch đi <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">99%</number>, giảm dần trong <number of=\"Slow_Duration\">1.5</number> giây.</status> Chuỗi tràng hạt gây thêm <magicDamage><number of=\"Calc_Damage_Per_Second\">33/57/81/105/129 (+30% SMPT) (+51% SMCK cộng thêm)</number> sát thương phép</magicDamage> mỗi giây.<br><br><keywordMajor>Trạng Thái Siêu Phàm - Hồ Quang Hủy Diệt</keywordMajor>: Yunara bắn ra một tia laser gây <magicDamage><number of=\"YunaraR:Calc_RW_Damage\">160/320/480 (+75% SMPT) (+120% SMCK cộng thêm)</number> sát thương phép</magicDamage> và <status>Làm Chậm kẻ địch đi <number of=\"YunaraR:Calc_RW_Slow_Amount\" times=\"100\" unit=\"%\">99%</number>, giảm dần trong <number of=\"YunaraR:RW_Slow_Duration\">1</number> giây.</status>",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "55/95/135/175/215"
+                },
+                {
+                    "name": "Sát thương mỗi giây",
+                    "text": "33/57/81/105/129"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.85
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap_Empowered": [
+                    100
+                ],
+                "Cast_Time_Base": [
+                    0.45
+                ],
+                "Cast_Time_Base_Empowered": [
+                    0.6
+                ],
+                "Cast_Time_Min": [
+                    0.225
+                ],
+                "Cast_Time_Min_Empowered": [
+                    0.45
+                ],
+                "DPS_Modifier": [
+                    0.6
+                ],
+                "Damage": [
+                    55,
+                    95,
+                    135,
+                    175,
+                    215
+                ],
+                "Linger_Duration": [
+                    1
+                ],
+                "Minion_Execute_Tick_Count": [
+                    6
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Initial": {
+                    "text": "55/95/135/175/215 (+50% SMPT) (+85% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                135,
+                                175,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% SMCK cộng thêm",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Per_Second": {
+                    "text": "33/57/81/105/129 (+30% SMPT) (+51% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                33,
+                                57,
+                                81,
+                                105,
+                                129
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "51% SMCK cộng thêm",
+                            "values": [
+                                0.51
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Minion_Damage_Mod": {
+                    "text": "50/75/100% (Cấp độ 1/9/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "99%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.99
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:Calc_RW_Damage": {
+                    "text": "160/320/480 (+75% SMPT) (+120% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                320,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SMPT",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% SMCK cộng thêm",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:Calc_RW_Slow_Amount": {
+                    "text": "99%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.99
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:RW_Slow_Duration": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{669adf33}": {
+                    "text": "27.5–55/47.5–95/67.5–135/87.5–175/107.5–215 (Cấp độ 1–18) (+25/37.5/50% (Cấp độ 1/9/13) SMPT) (+42.5/63.75/85% (Cấp độ 1/9/13) SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    41.25,
+                                    41.25,
+                                    41.25,
+                                    41.25,
+                                    55,
+                                    55,
+                                    55,
+                                    55,
+                                    55,
+                                    55
+                                ],
+                                [
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    71.25,
+                                    71.25,
+                                    71.25,
+                                    71.25,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95
+                                ],
+                                [
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    101.25,
+                                    101.25,
+                                    101.25,
+                                    101.25,
+                                    135,
+                                    135,
+                                    135,
+                                    135,
+                                    135,
+                                    135
+                                ],
+                                [
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    131.25,
+                                    131.25,
+                                    131.25,
+                                    131.25,
+                                    175,
+                                    175,
+                                    175,
+                                    175,
+                                    175,
+                                    175
+                                ],
+                                [
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    161.25,
+                                    161.25,
+                                    161.25,
+                                    161.25,
+                                    215,
+                                    215,
+                                    215,
+                                    215,
+                                    215,
+                                    215
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25/37.5/50% (Cấp độ 1/9/13) SMPT",
+                            "levels": [
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.375,
+                                0.375,
+                                0.375,
+                                0.375,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "42.5/63.75/85% (Cấp độ 1/9/13) SMCK cộng thêm",
+                            "levels": [
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.6375,
+                                0.6375,
+                                0.6375,
+                                0.6375,
+                                0.85,
+                                0.85,
+                                0.85,
+                                0.85,
+                                0.85,
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f3.0"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "YunaraW",
+                    "speed": 2150,
+                    "width": 60,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YunaraE",
+            "name": "Tịnh Hồn Vũ Ảnh | Cực Tốc Di Hình",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "summary": "Yunara nhận Tốc Độ Di Chuyển và có thể Đi Xuyên Vật Thể. Khi ở trong trạng thái Siêu Phàm, thay vào đó cô sẽ lướt theo hướng chỉ định.",
+            "description": "Yunara nhận 30/35/40/45/50% Tốc Độ Di Chuyển, tăng thêm thành 45/52.5/60/67.5/75% Tốc Độ Di Chuyển khi di chuyển về phía tướng địch, trong 1.5 giây.\nTrạng Thái Siêu Phàm - Cực Tốc Di Hình: Yunara lướt theo hướng chỉ định.",
+            "details": "Tịnh Hồn Vũ Ảnh cho Yunara khả năng Đi Xuyên Vật Thể. Cực Tốc Di Hình được hưởng lợi ích như một Chiêu Cuối.",
+            "markup": "Yunara nhận <speed><number of=\"Calc_Move_Speed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> Tốc Độ Di Chuyển</speed>, tăng thêm thành <speed><number of=\"Calc_Move_Speed_Enhanced\" times=\"100\" unit=\"%\">45/52.5/60/67.5/75%</number> Tốc Độ Di Chuyển</speed> khi di chuyển về phía tướng địch, trong <number of=\"Buff_Duration\">1.5</number> giây.<br><br><keywordMajor>Trạng Thái Siêu Phàm - Cực Tốc Di Hình</keywordMajor>: Yunara lướt theo hướng chỉ định.",
+            "levelUp": [
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Tốc Độ Tối Đa",
+                    "text": "45/52.5/60/67.5/75%"
+                }
+            ],
+            "values": {
+                "Buff_Duration": [
+                    1.5
+                ],
+                "Move_Speed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "Move_Speed_Modifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Move_Speed": {
+                    "text": "30/35/40/45/50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Move_Speed_Enhanced": {
+                    "text": "45/52.5/60/67.5/75%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.45,
+                                0.525,
+                                0.6,
+                                0.675,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "Move_Speed": [
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Move_Speed": {
+                            "text": "40/45/50/55/60%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4,
+                                        0.45,
+                                        0.5,
+                                        0.55,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Move_Speed_Enhanced": {
+                            "text": "60/67.5/75/82.5/90%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6,
+                                        0.675,
+                                        0.75,
+                                        0.825,
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yunara nhận 40/45/50/55/60% Tốc Độ Di Chuyển, tăng thêm thành 60/67.5/75/82.5/90% Tốc Độ Di Chuyển khi di chuyển về phía tướng địch, trong 1.5 giây.\nTrạng Thái Siêu Phàm - Cực Tốc Di Hình: Yunara lướt theo hướng chỉ định.",
+                    "markup": "Yunara nhận <speed><number of=\"Calc_Move_Speed\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> Tốc Độ Di Chuyển</speed>, tăng thêm thành <speed><number of=\"Calc_Move_Speed_Enhanced\" times=\"100\" unit=\"%\">60/67.5/75/82.5/90%</number> Tốc Độ Di Chuyển</speed> khi di chuyển về phía tướng địch, trong <number of=\"Buff_Duration\">1.5</number> giây.<br><br><keywordMajor>Trạng Thái Siêu Phàm - Cực Tốc Di Hình</keywordMajor>: Yunara lướt theo hướng chỉ định."
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "R",
+            "spell": "YunaraR",
+            "name": "Phá Ngã Đăng Thần",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "summary": "Yunara tiến vào Trạng Thái Siêu Phàm và các Kỹ Năng cơ bản của cô được nâng cấp.",
+            "description": "Yunara tiến vào Trạng Thái Siêu Phàm trong 15 giây, cường hóa các kỹ năng cơ bản trong suốt thời gian đó.",
+            "markup": "Yunara tiến vào <keywordMajor>Trạng Thái Siêu Phàm</keywordMajor> trong <number of=\"Buff_Duration\">15</number> giây, cường hóa các kỹ năng cơ bản trong suốt thời gian đó.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "100/90/80"
+                },
+                {
+                    "name": "Hồ Quang Hủy Diệt | Sát Thương",
+                    "text": "160/320/480"
+                },
+                {
+                    "name": "Cực Tốc Di Hình | Tốc Độ Lướt Tới",
+                    "text": "1350/1500/1650"
+                }
+            ],
+            "values": {
+                "Buff_Duration": [
+                    15
+                ],
+                "RE_Dash_Speed": [
+                    1350,
+                    1500,
+                    1650
+                ],
+                "RW_ADRatio": [
+                    1.2
+                ],
+                "RW_APRatio": [
+                    0.75
+                ],
+                "RW_CDR": [
+                    0.8
+                ],
+                "RW_Damage_Base": [
+                    160,
+                    320,
+                    480
+                ],
+                "RW_Slow_Amount": [
+                    0.99
+                ],
+                "RW_Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_RW_Cooldown_Reduction": {
+                    "text": "80%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_RW_Damage": {
+                    "text": "160/320/480 (+75% SMPT) (+120% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                320,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SMPT",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% SMCK cộng thêm",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_RW_Slow_Amount": {
+                    "text": "99%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.99
+                            ]
+                        }
+                    ]
+                },
+                "{42964db5}": {
+                    "text": "1350/1500/1650",
+                    "parts": [
+                        {
+                            "values": [
+                                1350,
+                                1500,
+                                1650
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2
+    },
+    "tags": [
+        "Dùng Đòn Đánh Thường",
+        "Sát Thương Lâu Dài"
+    ],
+    "since": "15.14",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.05038
+        }
+    ],
+    "attack": {
+        "castTime": 0.250075,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YunaraBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.538,
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraCritAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraQCrit",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraQCrit2",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        },
+        {
+            "kind": "extra",
+            "spell": "YunaraBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "YunaraQAttack",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        },
+        {
+            "kind": "extra",
+            "spell": "YunaraQAttack2",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,693 @@
+{
+    "id": 75,
+    "alias": "Nasus",
+    "name": "Nasus",
+    "title": "a homokdűnék őre",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/75.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 34,
+        "armorPerLevel": 4.7,
+        "attackDamage": 67,
+        "attackDamagePerLevel": 4.1,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.48,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 109,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 326,
+        "manaPerLevel": 62,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NasusPassive",
+            "name": "Lélekfaló",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_passive.png",
+            "ranks": 1,
+            "summary": "Nasus elszívja ellenfele spirituális energiáját, amivel bónusz életlopást nyer.",
+            "description": "Nasus további 10/15/20% (Szint 1/7/13) életlopással rendelkezik.",
+            "markup": "Nasus további <number of=\"LifestealTooltip\" unit=\"%\">10/15/20% (Szint 1/7/13)</number> életlopással rendelkezik.",
+            "formulas": {
+                "LifestealTooltip": {
+                    "text": "10/15/20 (Szint 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NasusQ",
+            "name": "Szipolycsapás",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7.5,
+                6.5,
+                5.5,
+                4.5,
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                255
+            ],
+            "summary": "Nasus lecsap az áldozatára, sebzést okoz neki, és ha megöli a célpontját, növeli a jövőbeni Szipolycsapásai erejét.",
+            "description": "Nasus következő támadása 30/50/70/90/110 (+100% sebzés) (+1 jelzőnként) fizikai sebzést okoz. Ha ez a támadás öl meg egy ellenfelet, a sebzése tartósan nagyobb lesz 4 egységgel, ami hősök, nagy minionok és nagy dzsungelszörnyek esetében 10 egységre nő.",
+            "details": "Ez a képesség sebzés esetén aktiválja a varázslati hatásokat.\nEz a képesség kritikus csapást okozhat 60/100/140/180/220 (+200% sebzés) (+1 jelzőnként) fizikai sebzés formájában.",
+            "markup": "Nasus következő támadása <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% sebzés) (+1 jelzőnként)</number> fizikai sebzést</physicalDamage> okoz. Ha ez a támadás öl meg egy ellenfelet, a sebzése tartósan nagyobb lesz <number of=\"BasicStacks\">4</number> egységgel, ami hősök, nagy minionok és nagy dzsungelszörnyek esetében <number of=\"BigStacks\">10</number> egységre nő.",
+            "levelUp": [
+                {
+                    "name": "Alapsebzés",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "7.5/6.5/5.5/4.5/3.5"
+                }
+            ],
+            "values": {
+                "BasicStacks": [
+                    4
+                ],
+                "BigStacks": [
+                    10
+                ],
+                "BonusDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "BuffDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "60/100/140/180/220 (+200% sebzés) (+1 jelzőnként)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "60/100/140/180/220",
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 jelzőnként",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70/90/110 (+100% sebzés) (+1 jelzőnként)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 jelzőnként",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "Nasus következő támadása 30/50/70/90/110 (+100% sebzés) (+1 jelzőnként) fizikai sebzést okoz. Ha ez a támadás öl meg egy ellenfelet, a sebzése tartósan nagyobb lesz 6 egységgel, ami hősök, nagy minionok és nagy dzsungelszörnyek esetében 24 egységre nő.",
+                    "markup": "Nasus következő támadása <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% sebzés) (+1 jelzőnként)</number> fizikai sebzést</physicalDamage> okoz. Ha ez a támadás öl meg egy ellenfelet, a sebzése tartósan nagyobb lesz <number of=\"BasicStacks\">6</number> egységgel, ami hősök, nagy minionok és nagy dzsungelszörnyek esetében <number of=\"BigStacks\">24</number> egységre nő."
+                },
+                "KIWI": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "Nasus következő támadása 30/50/70/90/110 (+100% sebzés) (+1 jelzőnként) fizikai sebzést okoz. Ha ez a támadás öl meg egy ellenfelet, a sebzése tartósan nagyobb lesz 6 egységgel, ami hősök, nagy minionok és nagy dzsungelszörnyek esetében 24 egységre nő.",
+                    "markup": "Nasus következő támadása <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% sebzés) (+1 jelzőnként)</number> fizikai sebzést</physicalDamage> okoz. Ha ez a támadás öl meg egy ellenfelet, a sebzése tartósan nagyobb lesz <number of=\"BasicStacks\">6</number> egységgel, ami hősök, nagy minionok és nagy dzsungelszörnyek esetében <number of=\"BigStacks\">24</number> egységre nő."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                255
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NasusW",
+            "name": "Sorvasztás",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Nasus megöregít egy ellenséges hőst, így egy időre lecsökkenti annak mozgási és támadási sebességét.",
+            "description": "Nasus megöregít egy hőst, így 35%-kal lassítja, ami 5 másodperc alatt 47/59/71/83/95%-ig fokozódik. Emellett a támadási sebesség is a lassítás 75%-ával csökken.",
+            "markup": "Nasus megöregít egy hőst, így <number of=\"SlowBase\" unit=\"%\">35%</number>-kal <status>lassítja</status>, ami <number of=\"Duration\">5</number> másodperc alatt <number of=\"MaxSlowTooltipOnly\" unit=\"%\">47/59/71/83/95%</number>-ig fokozódik. Emellett a <attackSpeed>támadási sebesség</attackSpeed> is a <status>lassítás</status> <number of=\"AttackSpeedSlowMult\" times=\"100\" unit=\"%\">75%</number>-ával csökken.",
+            "levelUp": [
+                {
+                    "name": "Maximális lassítás",
+                    "text": "47/59/71/83/95%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "AttackSpeedSlowMult": [
+                    0.75
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxSlowTooltipOnly": [
+                    47,
+                    59,
+                    71,
+                    83,
+                    95
+                ],
+                "SlowBase": [
+                    35
+                ],
+                "SlowPerTick": [
+                    3,
+                    6,
+                    9,
+                    12,
+                    15
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NasusE",
+            "name": "Lélektűz",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Nasus léleklángot varázsol egy pontra, amely minden ott álló ellenségnek sebzést okoz, és csökkenti azok páncélját.",
+            "description": "Nasus léleklángot gyújt, amivel 50/80/110/140/170 (+60% varázserő) varázssebzést okoz. A területen lévő ellenfelek 30/35/40/45/50% páncélt veszítenek, és 5 másodperc alatt 50/80/110/140/170 (+60% varázserő) varázssebzést szenvednek el.",
+            "markup": "Nasus léleklángot gyújt, amivel <magicDamage><number of=\"InitialDamage\">50/80/110/140/170 (+60% varázserő)</number> varázssebzést</magicDamage> okoz. A területen lévő ellenfelek <scaleArmor><number of=\"ArmorShredPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> páncélt</scaleArmor> veszítenek, és <number of=\"Duration\">5</number> másodperc alatt <magicDamage><number of=\"TotalDotDamage\">50/80/110/140/170 (+60% varázserő)</number> varázssebzést</magicDamage> szenvednek el.",
+            "levelUp": [
+                {
+                    "name": "Kezdeti sebzés",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Másodpercenkénti sebzés",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "Páncélcsökkentés %",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "ArmorShredPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "DamagePerTick": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "Duration": [
+                    5
+                ],
+                "InitialHitDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "50/80/110/140/170 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NasusR",
+            "name": "A sivatag bosszúja",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Nasus hatalmas homokvihart szabadít el, amely letaglózza a közelben tartózkodó ellenfeleket. A vihar tombolása alatt megnő az életereje és a támadási hatótávja, ezenkívül megsebzi a közelben lévő ellenfeleket, lecsökken a Szipolycsapás töltési ideje, valamint bónusz páncélt és varázsellenállást kap.",
+            "description": "Nasus 15 másodpercre felerősödik a homokviharban, a maximális életereje 300/450/600, a páncélja és varázsellenállása pedig 40/55/70 ponttal nő.\nAmíg a vihar tombol, addig a közelben tartózkodó ellenfelek a maximális életerejük 3/4/5% (+1% / 100 varázserő)-ával egyenlő varázssebzést szenvednek el másodpercenként, a Szipolycsapás töltési ideje pedig 50%-kal csökken.",
+            "details": "A vihar másodpercenként legfeljebb 240 sebzést okoz.",
+            "markup": "Nasus 15 másodpercre felerősödik a homokviharban, a <healing>maximális életereje <number of=\"BonusHealth\">300/450/600</number></healing>, a <scaleArmor>páncélja</scaleArmor> és <scaleMR>varázsellenállása</scaleMR> pedig <number of=\"InitialResistGain\">40/55/70</number> ponttal nő.<br><br>Amíg a vihar tombol, addig a közelben tartózkodó ellenfelek a <magicDamage>maximális életerejük <number of=\"DamageCalc\" times=\"100\" unit=\"%\">3/4/5% (+1% / 100 varázserő)</number>-ával egyenlő varázssebzést</magicDamage> szenvednek el másodpercenként, a <spellName>Szipolycsapás</spellName> töltési ideje pedig <number of=\"QCDR\" times=\"100\" unit=\"%\">50%</number>-kal csökken.",
+            "levelUp": [
+                {
+                    "name": "Bónusz életerő",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Maximális életerő százaléka",
+                    "text": "3/4/5%"
+                },
+                {
+                    "name": "Bónusz páncél és varázsellenállás",
+                    "text": "40/55/70"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AOEDamagePercent": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseAoERadius": [
+                    376
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "Duration": [
+                    15
+                ],
+                "InitialResistGain": [
+                    40,
+                    55,
+                    70
+                ],
+                "MaxDamageCap": [
+                    240
+                ],
+                "MinAoERadius": [
+                    400
+                ],
+                "QCDR": [
+                    0.5
+                ],
+                "SizeIncreasePercent": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "3/4/5% (+1% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 varázserő",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Szívós",
+        "Szuperlövész"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01618
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NasusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "NasusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NasusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

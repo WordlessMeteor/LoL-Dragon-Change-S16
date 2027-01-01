@@ -1,0 +1,811 @@
+{
+    "id": 104,
+    "alias": "Graves",
+    "name": "Graves",
+    "title": "Kẻ Ngoài Vòng Pháp Luật",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/104.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "armor": 33,
+        "armorPerLevel": 4.6,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 425,
+        "attackSpeed": 0.475,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.49,
+        "collisionRadius": 10,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 106,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 325,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GravesPassive",
+            "name": "Vận Mệnh Thay Đổi",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesp.png",
+            "ranks": 1,
+            "summary": "Khẩu shotgun của Graves có một vài điểm đặc biệt. Graves phải nạp lại khi bắn hết đạn. Phát bắn sẽ bắn ra 4 viên đạn và không thể xuyên qua mục tiêu. Những mục tiêu không phải tướng khi dính nhiều đạn cùng lúc sẽ bị đẩy lùi.",
+            "description": "Đòn đánh của Graves có một vài điểm đặc biệt:\n• Nó chỉ có thể bắn hai Viên Đạn trước khi phải nạp lại. Tốc độ Đánh sẽ giúp giảm một chút thời gian nạp đạn, nhưng thời gian giữa hai phát bắn sẽ giảm đáng kể.\n• Mỗi Đòn đánh sẽ bắn ra 4 viên đạn. Viên đầu tiên lên kẻ địch gây 70–100% (Cấp độ 1–18) SMCK sát thương vật lý, và những viên sau đó gây 23.31–33.3% (Cấp độ 1–18) SMCK mỗi viên. Thay vì hiệu ứng Chí mạng như bình thường, đòn Chí mạng sẽ bắn ra 6 viên và gây thêm 50% sát thương. Các Công Trình chịu ít hơn 25% sát thương.\n• Các viên đạn sẽ dừng lại khi trúng phải mục tiêu đầu tiên. Đơn vị không phải tướng khi trúng nhiều đạn sẽ bị Đẩy Lùi.",
+            "markup": "Đòn đánh của Graves có một vài điểm đặc biệt:<br><li>Nó chỉ có thể bắn hai <keywordMajor>Viên Đạn</keywordMajor> trước khi phải nạp lại. <attackSpeed>Tốc độ Đánh</attackSpeed> sẽ giúp giảm một chút thời gian nạp đạn, nhưng thời gian giữa hai phát bắn sẽ giảm đáng kể.<li>Mỗi Đòn đánh sẽ bắn ra 4 viên đạn. Viên đầu tiên lên kẻ địch gây <physicalDamage><number of=\"SingleBulletDamage\">70–100% (Cấp độ 1–18) SMCK</number> sát thương vật lý</physicalDamage>, và những viên sau đó gây <physicalDamage><number of=\"MultiBulletDamage\">23.31–33.3% (Cấp độ 1–18) SMCK</number></physicalDamage> mỗi viên. Thay vì hiệu ứng Chí mạng như bình thường, đòn Chí mạng sẽ bắn ra 6 viên và gây thêm <number of=\"CritDamageMult\" times=\"100\" unit=\"%\">50%</number> sát thương. Các Công Trình chịu ít hơn <number of=\"StructureDamageReduction\" times=\"100\" unit=\"%\">25%</number> sát thương.<li>Các viên đạn sẽ dừng lại khi trúng phải mục tiêu đầu tiên. Đơn vị không phải tướng khi trúng nhiều đạn sẽ bị <status>Đẩy Lùi</status>.",
+            "values": {
+                "CritDamageRatio": [
+                    0.5
+                ],
+                "StructureDamageReduction": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritDamageMult": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "100%",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MultiBulletDamage": {
+                    "text": "23.31–33.3% (Cấp độ 1–18) SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "23.31–33.3% (Cấp độ 1–18) SMCK",
+                            "levels": [
+                                0.233101,
+                                0.236862,
+                                0.240888,
+                                0.245179,
+                                0.249734,
+                                0.254553,
+                                0.259637,
+                                0.264986,
+                                0.270599,
+                                0.276476,
+                                0.282618,
+                                0.289025,
+                                0.295695,
+                                0.302631,
+                                0.309831,
+                                0.317295,
+                                0.325024,
+                                0.333017
+                            ]
+                        }
+                    ]
+                },
+                "SingleBulletDamage": {
+                    "text": "70–100% (Cấp độ 1–18) SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "70–100% (Cấp độ 1–18) SMCK",
+                            "levels": [
+                                0.700002,
+                                0.711298,
+                                0.723388,
+                                0.736272,
+                                0.749951,
+                                0.764424,
+                                0.779691,
+                                0.795753,
+                                0.812609,
+                                0.830259,
+                                0.848703,
+                                0.867942,
+                                0.887974,
+                                0.908801,
+                                0.930423,
+                                0.952838,
+                                0.976048,
+                                1.00005
+                            ]
+                        }
+                    ]
+                },
+                "{549cda4d}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GravesQLineSpell",
+            "name": "Đạn Xuyên Mục Tiêu",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Năng Lượng",
+            "range": [
+                925
+            ],
+            "summary": "Graves bắn ra một viên đạn sẽ nổ sau 1 giây, hoặc sau khi va phải địa hình.",
+            "description": "Graves bắn ra bọc thuốc súng gây 50/75/100/125/150 (+55% SMCK cộng thêm) sát thương vật lý. Sau 1 giây hoặc khi va chạm với địa hình, nó phát nổ, gây 80/125/170/215/260 (+45/60/75/90/105% SMCK cộng thêm) sát thương vật lý lên tất cả kẻ địch nằm trên đường đi của bọc thuốc súng cũng như gần vụ nổ.",
+            "markup": "Graves bắn ra bọc thuốc súng gây <physicalDamage><number of=\"TotalDamage\">50/75/100/125/150 (+55% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>. Sau 1 giây hoặc khi va chạm với địa hình, nó phát nổ, gây <physicalDamage><number of=\"TotalDetonationDamage\">80/125/170/215/260 (+45/60/75/90/105% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> lên tất cả kẻ địch nằm trên đường đi của bọc thuốc súng cũng như gần vụ nổ.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Sát thương Phát nổ",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Tỷ lệ sát thương vật lý khi nổ",
+                    "text": "45/60/75/90/105%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BaseDetonationDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "FirstADRatio": [
+                    0.55
+                ],
+                "TerrainCollisionDelay": [
+                    0.2
+                ],
+                "bADDetonationRatio": [
+                    0.45,
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+55% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% SMCK cộng thêm",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDetonationDamage": {
+                    "text": "80/125/170/215/260 (+45/60/75/90/105% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45/60/75/90/105% SMCK cộng thêm",
+                            "values": [
+                                0.45,
+                                0.6,
+                                0.75,
+                                0.9,
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesQLineMis",
+                    "speed": 3000,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GravesQReturn",
+                    "speed": 1600,
+                    "width": 100,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GravesQZoneMis",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 40,
+                    "minSpeed": 500,
+                    "maxSpeed": 2800,
+                    "acceleration": -2500,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GravesSmokeGrenade",
+            "name": "Bom Mù",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesw.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                24,
+                22,
+                20,
+                18
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Năng Lượng",
+            "range": [
+                950
+            ],
+            "summary": "Graves bắn một bọc khói vào khu vực chỉ định, tạo ra một đám mù làm giảm tầm nhìn. Kẻ địch trúng bọc khói chịu sát thương phép và bị giảm Tốc độ Di chuyển trong thoáng chốc.",
+            "description": "Graves tạo ra một đám khói đen trong 4 giây, Làm Chậm kẻ địch bên trong đi 50% và chặn tầm nhìn của chúng ra bên ngoài khu vực. Cú va chạm ban đầu gây 60/110/160/210/260 (+60% SMPT) sát thương phép.",
+            "markup": "Graves tạo ra một đám khói đen trong 4 giây, <status>Làm Chậm</status> kẻ địch bên trong đi <number of=\"SlowAmount\" unit=\"%\">50%</number> và chặn tầm nhìn của chúng ra bên ngoài khu vực. Cú va chạm ban đầu gây <magicDamage><number of=\"ImpactDamage\">60/110/160/210/260 (+60% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "SlowAmount": [
+                    50
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SmokeDuration": [
+                    4
+                ],
+                "SmokeRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "ImpactDamage": {
+                    "text": "60/110/160/210/260 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesSmokeGrenadeBoom",
+                    "speed": 1500,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GravesMove",
+            "name": "Rút Súng Nhanh",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravese.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "range": [
+                425
+            ],
+            "summary": "Graves lướt về phía trước, nhận thêm Giáp và Kháng Phép trong vài giây. Nếu lướt về phía tướng địch, Graves được hai điểm Lì Đòn. Đòn đánh thường trúng kẻ địch sẽ giảm thời gian hồi của kỹ năng này và làm mới thời gian tăng chống chịu.",
+            "description": "Graves lướt đi và nạp lại 1 Viên Đạn. Đồng thời, nhận 1 cộng dồn trong 4 giây (tối đa 8 cộng dồn) hoặc 2 cộng dồn nếu như lướt về phía tướng địch. Cộng dồn sẽ cho 7/10/13/16/19 Giáp và 3.5/5/6.5/8/9.5 Kháng Phép. Các cộng dồn sẽ được làm mới khi gây sát thương lên mục tiêu không phải lính.\nMỗi viên đạn từ Đòn đánh của Graves sẽ giảm Hồi Chiêu của Kỹ Năng này đi 0.5 giây.",
+            "markup": "Graves lướt đi và nạp lại 1 <keywordMajor>Viên Đạn</keywordMajor>. Đồng thời, nhận 1 cộng dồn trong <number of=\"BuffDuration\">4</number> giây (tối đa <number of=\"MaxStacks\">8</number> cộng dồn) hoặc 2 cộng dồn nếu như lướt về phía tướng địch. Cộng dồn sẽ cho <scaleArmor><number of=\"ArmorPerStack\">7/10/13/16/19</number> Giáp</scaleArmor> và <scaleMR><number of=\"MRGrant\">3.5/5/6.5/8/9.5</number> Kháng Phép</scaleMR>. Các cộng dồn sẽ được làm mới khi gây sát thương lên mục tiêu không phải lính.<br><br>Mỗi viên đạn từ Đòn đánh của Graves sẽ giảm Hồi Chiêu của Kỹ Năng này đi <number of=\"CooldownPerHit\">0.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Giáp",
+                    "text": "7/10/13/16/19"
+                },
+                {
+                    "name": "Kháng Phép",
+                    "text": "3.5/5/6.5/8/9.5"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "ArmorPerStack": [
+                    7,
+                    10,
+                    13,
+                    16,
+                    19
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CooldownPerHit": [
+                    0.5
+                ],
+                "DashAngle": [
+                    60
+                ],
+                "DashMaxDistance": [
+                    375
+                ],
+                "DashMinDistance": [
+                    275
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "MRGrantPercent": [
+                    0.5
+                ],
+                "MaxStacks": [
+                    8
+                ]
+            },
+            "formulas": {
+                "MRGrant": {
+                    "text": "3.5/5/6.5/8/9.5",
+                    "parts": [
+                        {
+                            "values": [
+                                3.5,
+                                5,
+                                6.5,
+                                8,
+                                9.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GravesChargeShot",
+            "name": "Đạn Nổ Thần Công",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                1000
+            ],
+            "summary": "Graves bắn một viên đạn cực mạnh gây sát thương khủng lên mục tiêu đầu tiên trúng phải. Sau khi trúng một tướng hoặc bay hết tầm xa, viên đạn phát nổ gây sát thương theo hình nón.",
+            "description": "Graves bắn ra một đạn nổ cực mạnh, khiến cho bản thân bị đẩy lùi về sau. Viên đạn sẽ gây 275/425/575 (+150% SMCK cộng thêm) sát thương vật lý lên kẻ địch đầu tiên trúng phải. Sau khi trúng vào tướng địch hoặc đến cuối đường đạn, viên đạn sẽ phát nổ theo hình nón, gây 200/320/440 (+120% SMCK cộng thêm) sát thương vật lý.",
+            "markup": "Graves bắn ra một đạn nổ cực mạnh, khiến cho bản thân bị đẩy lùi về sau. Viên đạn sẽ gây <physicalDamage><number of=\"Damage\">275/425/575 (+150% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> lên kẻ địch đầu tiên trúng phải. Sau khi trúng vào tướng địch hoặc đến cuối đường đạn, viên đạn sẽ phát nổ theo hình nón, gây <physicalDamage><number of=\"FalloffDamage\">200/320/440 (+120% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương chính",
+                    "text": "275/425/575"
+                },
+                {
+                    "name": "Sát thương phụ",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    275,
+                    425,
+                    575
+                ],
+                "RFalloffDamage": [
+                    200,
+                    320,
+                    440
+                ],
+                "RKnockbackDistance": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "275/425/575 (+150% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                275,
+                                425,
+                                575
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% SMCK cộng thêm",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "FalloffDamage": {
+                    "text": "200/320/440 (+120% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% SMCK cộng thêm",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesChargeShotFxMissile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "GravesChargeShotFxMissile2",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "GravesChargeShotShot",
+                    "speed": 2100,
+                    "width": 100,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Dồn Sát Thương",
+        "Dùng Đòn Đánh Thường"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03395
+        }
+    ],
+    "attack": {
+        "castTime": 0.010526316,
+        "missileSpeed": 3000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GravesBasicAttack",
+            "probability": 1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "GravesCritAttack",
+            "spellSpeed": 3400,
+            "missileSpeed": 3400
+        },
+        {
+            "kind": "extra",
+            "spell": "GravesBasicAttackSpread",
+            "spellSpeed": 3800,
+            "missileSpeed": 3800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

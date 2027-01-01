@@ -1,0 +1,1321 @@
+{
+    "id": 897,
+    "alias": "KSante",
+    "name": "K'Sante",
+    "title": "der Stolz von Nazumah",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/897.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 625,
+        "healthPerLevel": 120,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.1,
+        "mana": 320,
+        "manaPerLevel": 60,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 225,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KSanteP",
+            "name": "Furchtloser Instinkt",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_p.png",
+            "ranks": 1,
+            "summary": "K'Santes Fähigkeiten markieren Ziele, die bei seinem nächsten Angriff erhöhten Schaden erleiden.\nKeine Zurückhaltung: K'Sante verursacht mit all seinen Angriffen und Fähigkeiten erhöhten Schaden.",
+            "description": "K'Santes schadensverursachende Fähigkeiten markieren getroffene Gegner. Einen markierten Gegner anzugreifen, verursacht 12 plus normalen Schaden in Höhe von 1–2% (Stufe 1–18) des maximalen Lebens. Die Markierung wird danach aufgelöst.\nKeine Zurückhaltung: K'Santes Angriffe, Fähigkeiten und sein Passiv verursachen normalen Schaden in Höhe von 1% (+1% / 100 zusätzliche Rüstung) (+1% / 100 zusätzliche Magieresistenz) des maximalen Lebens.",
+            "details": "Der Schaden gegen Vasallen beträgt mindestens 15–100 (abhängig von der Stufe).\nDer Schaden gegen Monster beträgt maximal 20–105 (abhängig von der Stufe).",
+            "markup": "K'Santes schadensverursachende Fähigkeiten markieren getroffene Gegner. Einen markierten Gegner anzugreifen, verursacht <physicalDamage><number of=\"FlatDamage\">12</number> plus normalen Schaden</physicalDamage> in Höhe von <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">1–2% (Stufe 1–18)</number> des maximalen Lebens. Die Markierung wird danach aufgelöst.<br><br><keywordMajor>Keine Zurückhaltung</keywordMajor>: K'Santes Angriffe, Fähigkeiten und sein Passiv verursachen normalen Schaden in Höhe von <number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1% (+1% / 100 zusätzliche Rüstung) (+1% / 100 zusätzliche Magieresistenz)</number> des maximalen Lebens.",
+            "values": {
+                "ArmorMRMultiplier": [
+                    0.002
+                ],
+                "BonusRange": [
+                    0
+                ],
+                "FlatDamage": [
+                    12
+                ],
+                "MarkDamagePercentMax": [
+                    0.02
+                ],
+                "MarkDamagePercentMin": [
+                    0.01
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamagePercentBase": [
+                    0.01
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0001
+                ],
+                "PassiveStartingDamage": [
+                    0.0035
+                ],
+                "RecoveryPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamagePercent": {
+                    "text": "1% (+1% / 100 zusätzliche Rüstung) (+1% / 100 zusätzliche Magieresistenz)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "1% / 100 zusätzliche Rüstung",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "1% / 100 zusätzliche Magieresistenz",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "1–2% (Stufe 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0105882,
+                                0.0111765,
+                                0.0117647,
+                                0.0123529,
+                                0.0129412,
+                                0.0135294,
+                                0.0141176,
+                                0.0147059,
+                                0.0152941,
+                                0.0158824,
+                                0.0164706,
+                                0.0170588,
+                                0.0176471,
+                                0.0182353,
+                                0.0188235,
+                                0.0194118,
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{281dd874}": {
+                    "text": "10/13/16/19% (Stufe 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.19,
+                                0.19,
+                                0.19
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MarkDamagePercentMax": [
+                            0.03
+                        ],
+                        "MarkDamagePercentMin": [
+                            0.02
+                        ],
+                        "MaxHealthDamagePercentBase": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthDamagePercent": {
+                            "text": "1.5% (+1% / 100 zusätzliche Rüstung) (+1% / 100 zusätzliche Magieresistenz)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "1% / 100 zusätzliche Rüstung",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "1% / 100 zusätzliche Magieresistenz",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthDamage": {
+                            "text": "2–3% (Stufe 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.02,
+                                        0.0205882,
+                                        0.0211765,
+                                        0.0217647,
+                                        0.0223529,
+                                        0.0229412,
+                                        0.0235294,
+                                        0.0241176,
+                                        0.0247059,
+                                        0.0252941,
+                                        0.0258824,
+                                        0.0264706,
+                                        0.0270588,
+                                        0.0276471,
+                                        0.0282353,
+                                        0.0288235,
+                                        0.0294118,
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Santes schadensverursachende Fähigkeiten markieren getroffene Gegner. Einen markierten Gegner anzugreifen, verursacht 12 plus normalen Schaden in Höhe von 2–3% (Stufe 1–18) des maximalen Lebens. Die Markierung wird danach aufgelöst.\nKeine Zurückhaltung: K'Santes Angriffe, Fähigkeiten und sein Passiv verursachen normalen Schaden in Höhe von 1.5% (+1% / 100 zusätzliche Rüstung) (+1% / 100 zusätzliche Magieresistenz) des maximalen Lebens.",
+                    "markup": "K'Santes schadensverursachende Fähigkeiten markieren getroffene Gegner. Einen markierten Gegner anzugreifen, verursacht <physicalDamage><number of=\"FlatDamage\">12</number> plus normalen Schaden</physicalDamage> in Höhe von <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">2–3% (Stufe 1–18)</number> des maximalen Lebens. Die Markierung wird danach aufgelöst.<br><br><keywordMajor>Keine Zurückhaltung</keywordMajor>: K'Santes Angriffe, Fähigkeiten und sein Passiv verursachen normalen Schaden in Höhe von <number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1.5% (+1% / 100 zusätzliche Rüstung) (+1% / 100 zusätzliche Magieresistenz)</number> des maximalen Lebens."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KSanteQ",
+            "name": "Ntofo-Schlag",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                450
+            ],
+            "summary": "K'Sante schlägt zu, beschädigt und verlangsamt Gegner in einer kurzen Linie.\nBei einem Treffer erhält er eine Steigerung „Ntofo-Schlag“. Bei 2 Steigerungen feuert K'Sante eine Schockwelle ab, die Feinde anzieht.\nKeine Zurückhaltung: Abklingzeit wird verringert.",
+            "description": "K'Sante schlägt mit seiner Waffe und verursacht 70/100/130/160/190 (+40% zusätzliche Rüstung) (+40% zusätzliche Magieresistenz) normalen Schaden und verlangsamt Gegner 0.5 Sekunden lang um 80%. Bei einem Treffer erhält er 6 Sekunden lang eine Steigerung von „Ntofo-Schlag“. Bei 2 Steigerungen feuert K'Sante stattdessen eine Schockwelle ab, die Gegner 1 Sekunde lang betäubt und heranzieht.\nKeine Zurückhaltung: Die Abklingzeit ist um 33.33 Sekunde verringert.",
+            "details": "Die Abklingzeit und Ausführungsdauer verringern sich durch zusätzliche Rüstung und Magieresistenz :@f2@ / 120.",
+            "markup": "K'Sante schlägt mit seiner Waffe und verursacht <physicalDamage><number of=\"BaseDamage\">70/100/130/160/190 (+40% zusätzliche Rüstung) (+40% zusätzliche Magieresistenz)</number> normalen Schaden</physicalDamage> und <status>verlangsamt</status> Gegner <number of=\"SlowDuration\">0.5</number> Sekunden lang um <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number>. Bei einem Treffer erhält er <number of=\"RecastWindow\">6</number> Sekunden lang eine Steigerung von „Ntofo-Schlag“. Bei 2 Steigerungen feuert K'Sante stattdessen eine Schockwelle ab, die Gegner <number of=\"StunDuration\">1</number> Sekunde lang <status>betäubt</status> und <status>heranzieht</status>.<br><br><keywordMajor>Keine Zurückhaltung</keywordMajor>: Die Abklingzeit ist um <number of=\"RCooldownReduction\" times=\"100\">33.33</number> Sekunde verringert.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseCD": [
+                    3.5
+                ],
+                "CAST_TIME_AND_COOLDOWN": [
+                    0
+                ],
+                "DefenseCapforCooldown": [
+                    120
+                ],
+                "FlatDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "KnockGrav": [
+                    30
+                ],
+                "KnockupDuration": [
+                    0.65
+                ],
+                "LifetimeMax": [
+                    0.45
+                ],
+                "MaxCastTime": [
+                    0.45
+                ],
+                "MinCD": [
+                    2
+                ],
+                "MinCastTime": [
+                    0.35
+                ],
+                "MinCastTimeQ3": [
+                    0.35
+                ],
+                "MissileOffset": [
+                    0
+                ],
+                "PullDistance": [
+                    300
+                ],
+                "PullDistanceMax": [
+                    400
+                ],
+                "PullDistanceMin": [
+                    100
+                ],
+                "PullSpeed": [
+                    500
+                ],
+                "PullSpeedMax": [
+                    600
+                ],
+                "PullSpeedMin": [
+                    110
+                ],
+                "Q3_VARS": [
+                    0
+                ],
+                "RCooldownReduction": [
+                    0.33333
+                ],
+                "Range": [
+                    700
+                ],
+                "RecastLockoutAO": [
+                    1.25
+                ],
+                "RecastWindow": [
+                    6
+                ],
+                "RectangleLength": [
+                    465
+                ],
+                "RectangleWidth": [
+                    100
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "70/100/130/160/190 (+40% zusätzliche Rüstung) (+40% zusätzliche Magieresistenz)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "40% zusätzliche Rüstung",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "40% zusätzliche Magieresistenz",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{9c9367bc}": {
+                    "text": "2 pro Steigerung",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2 pro Steigerung",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseCD": [
+                            2.75
+                        ],
+                        "FlatDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "40/80/120/160/200 (+40% zusätzliche Rüstung) (+40% zusätzliche Magieresistenz)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "40% zusätzliche Rüstung",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "40% zusätzliche Magieresistenz",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Sante schlägt mit seiner Waffe und verursacht 40/80/120/160/200 (+40% zusätzliche Rüstung) (+40% zusätzliche Magieresistenz) normalen Schaden und verlangsamt Gegner 0.5 Sekunden lang um 80%. Bei einem Treffer erhält er 6 Sekunden lang eine Steigerung von „Ntofo-Schlag“. Bei 2 Steigerungen feuert K'Sante stattdessen eine Schockwelle ab, die Gegner 1 Sekunde lang betäubt und heranzieht.\nKeine Zurückhaltung: Die Abklingzeit ist um 33.33 Sekunde verringert.",
+                    "markup": "K'Sante schlägt mit seiner Waffe und verursacht <physicalDamage><number of=\"BaseDamage\">40/80/120/160/200 (+40% zusätzliche Rüstung) (+40% zusätzliche Magieresistenz)</number> normalen Schaden</physicalDamage> und <status>verlangsamt</status> Gegner <number of=\"SlowDuration\">0.5</number> Sekunden lang um <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number>. Bei einem Treffer erhält er <number of=\"RecastWindow\">6</number> Sekunden lang eine Steigerung von „Ntofo-Schlag“. Bei 2 Steigerungen feuert K'Sante stattdessen eine Schockwelle ab, die Gegner <number of=\"StunDuration\">1</number> Sekunde lang <status>betäubt</status> und <status>heranzieht</status>.<br><br><keywordMajor>Keine Zurückhaltung</keywordMajor>: Die Abklingzeit ist um <number of=\"RCooldownReduction\" times=\"100\">33.33</number> Sekunde verringert."
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "KSanteQ3Missile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KSanteW",
+            "name": "Wegbereiter",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                600
+            ],
+            "summary": "K'Sante lädt sich auf, erleidet verringerten Schaden, springt dann nach vorne und stößt dabei Gegner zurück und betäubt sie.\nKeine Zurückhaltung: Verursachter Schaden wird erhöht, K'Sante stößt aber nicht länger zurück oder betäubt.",
+            "description": "K'Sante hebt seine Waffen und nimmt bis zu 0.4–1 Sekunden lang eine defensive Haltung ein, wodurch er unaufhaltsam wird und eingehenden Schaden um 25% verringert. Dann stürmt er vorwärts, verursacht normalen Schaden in Höhe von 45/85/125/165/205+8% (+2% / 100 zusätzliche Rüstung) (+2% / 100 zusätzliche Magieresistenz) des maximalen Lebens. Er stößt getroffene Gegner zurück und betäubt sie bis zu 0.5–1.75 Sekunden lang (abhängig von der Vorbereitungsdauer).\nKeine Zurückhaltung: Die Abklingzeit dieser Fähigkeit wird zurückgesetzt. Verursacht zusätzlich 10–75% Schaden als normalen Schaden (abhängig von der Aufladezeit), die Schadensreduzierung wird auf 70% erhöht und das Sprungtempo wird erhöht, aber K'Sante stößt nicht länger zurück oder betäubt.",
+            "details": "Maximaler Effekt wird bei 90% Aufladungsdauer erreicht.\nMaximal 180/260/340/420/500 Schaden gegen Monster.",
+            "markup": "K'Sante hebt seine Waffen und nimmt bis zu <number of=\"MinDurationTOOLTIP\">0.4</number>–<number of=\"MaxDuration\">1</number> Sekunden lang eine defensive Haltung ein, wodurch er unaufhaltsam wird und eingehenden Schaden um <number of=\"DamageReduction\" times=\"100\" unit=\"%\">25%</number> verringert. Dann stürmt er vorwärts, verursacht <physicalDamage>normalen Schaden in Höhe von <number of=\"BaseDamage\">45/85/125/165/205</number>+<number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 zusätzliche Rüstung) (+2% / 100 zusätzliche Magieresistenz)</number> des maximalen Lebens</physicalDamage>. Er <status>stößt getroffene Gegner zurück</status> und <status>betäubt</status> sie bis zu <number of=\"MinKnockbackDuration\">0.5</number>–<number of=\"MaxKnockbackDuration\">1.75</number> Sekunden lang (abhängig von der Vorbereitungsdauer).<br><br><keywordMajor>Keine Zurückhaltung</keywordMajor>: Die Abklingzeit dieser Fähigkeit wird zurückgesetzt. Verursacht zusätzlich <number of=\"RDamageIncreaseMin\" times=\"100\">10</number>–<number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number> Schaden als <trueDamage>normalen Schaden</trueDamage> (abhängig von der Aufladezeit), die Schadensreduzierung wird auf <number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number> erhöht und das Sprungtempo wird erhöht, aber K'Sante <status>stößt nicht länger zurück</status> oder <status>betäubt</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "45/85/125/165/205"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AOMinDurationTOOLTIP": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    45,
+                    85,
+                    125,
+                    165,
+                    205
+                ],
+                "DamageReduction": [
+                    0.25
+                ],
+                "DashSpeedAO": [
+                    1800
+                ],
+                "DashSpeedBase": [
+                    1400
+                ],
+                "HexflashBugfixLockout": [
+                    0.35
+                ],
+                "KnockbackDist": [
+                    125
+                ],
+                "KnockbackDistOnTopOfMod": [
+                    0.6
+                ],
+                "KnockbackSpeed": [
+                    800
+                ],
+                "MaxDashBase": [
+                    450
+                ],
+                "MaxDuration": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0002
+                ],
+                "MaxKnockbackDuration": [
+                    1.75
+                ],
+                "MaxMonsterDamage": [
+                    180,
+                    260,
+                    340,
+                    420,
+                    500
+                ],
+                "MinChargeTime": [
+                    0.4
+                ],
+                "MinDashBase": [
+                    100
+                ],
+                "MinDurationTOOLTIP": [
+                    0.4
+                ],
+                "MinKnockbackDuration": [
+                    0.5
+                ],
+                "MinimumMinionDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "RDamageIncreaseMax": [
+                    0.75
+                ],
+                "RDamageIncreaseMin": [
+                    0.1
+                ],
+                "RDamageReduction": [
+                    0.7
+                ],
+                "TimeToFullCharge": [
+                    0.9
+                ],
+                "VictimDashMod": [
+                    1.3
+                ]
+            },
+            "formulas": {
+                "TotalMaxHealthDamage": {
+                    "text": "8% (+2% / 100 zusätzliche Rüstung) (+2% / 100 zusätzliche Magieresistenz)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "2% / 100 zusätzliche Rüstung",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "2% / 100 zusätzliche Magieresistenz",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "DamageReduction": [
+                            0.45
+                        ]
+                    },
+                    "description": "K'Sante hebt seine Waffen und nimmt bis zu 0.4–1 Sekunden lang eine defensive Haltung ein, wodurch er unaufhaltsam wird und eingehenden Schaden um 45% verringert. Dann stürmt er vorwärts, verursacht normalen Schaden in Höhe von 45/85/125/165/205+8% (+2% / 100 zusätzliche Rüstung) (+2% / 100 zusätzliche Magieresistenz) des maximalen Lebens. Er stößt getroffene Gegner zurück und betäubt sie bis zu 0.5–1.75 Sekunden lang (abhängig von der Vorbereitungsdauer).\nKeine Zurückhaltung: Die Abklingzeit dieser Fähigkeit wird zurückgesetzt. Verursacht zusätzlich 10–75% Schaden als normalen Schaden (abhängig von der Aufladezeit), die Schadensreduzierung wird auf 70% erhöht und das Sprungtempo wird erhöht, aber K'Sante stößt nicht länger zurück oder betäubt.",
+                    "markup": "K'Sante hebt seine Waffen und nimmt bis zu <number of=\"MinDurationTOOLTIP\">0.4</number>–<number of=\"MaxDuration\">1</number> Sekunden lang eine defensive Haltung ein, wodurch er unaufhaltsam wird und eingehenden Schaden um <number of=\"DamageReduction\" times=\"100\" unit=\"%\">45%</number> verringert. Dann stürmt er vorwärts, verursacht <physicalDamage>normalen Schaden in Höhe von <number of=\"BaseDamage\">45/85/125/165/205</number>+<number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 zusätzliche Rüstung) (+2% / 100 zusätzliche Magieresistenz)</number> des maximalen Lebens</physicalDamage>. Er <status>stößt getroffene Gegner zurück</status> und <status>betäubt</status> sie bis zu <number of=\"MinKnockbackDuration\">0.5</number>–<number of=\"MaxKnockbackDuration\">1.75</number> Sekunden lang (abhängig von der Vorbereitungsdauer).<br><br><keywordMajor>Keine Zurückhaltung</keywordMajor>: Die Abklingzeit dieser Fähigkeit wird zurückgesetzt. Verursacht zusätzlich <number of=\"RDamageIncreaseMin\" times=\"100\">10</number>–<number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number> Schaden als <trueDamage>normalen Schaden</trueDamage> (abhängig von der Aufladezeit), die Schadensreduzierung wird auf <number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number> erhöht und das Sprungtempo wird erhöht, aber K'Sante <status>stößt nicht länger zurück</status> oder <status>betäubt</status>."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "castRange": [
+                250
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "KSanteE",
+            "name": "Beinarbeit",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                525
+            ],
+            "summary": "K'Sante springt und erhält einen Schild. Wenn du einen Verbündeten anvisierst, rennt K'Sante zu dem Verbündeten mit erhöhter Reichweite und beide erhalten einen Schild.\nKeine Zurückhaltung: Die Abklingzeit wird verringert und das Tempo erhöht.",
+            "description": "K'Sante springt und erhält für 2 Sekunden einen 70/112.5/155/197.5/240 (+13.5% zusätzliches Leben) Schild. Wenn er zu einem Verbündeten springt, ist die zurückgelegte Distanz erheblich erhöht und der Verbündete erhält ebenfalls einen Schild.\nKeine Zurückhaltung: Die Abklingzeit wird um 50% verringert und das Sprungtempo dieser Fähigkeit ist erhöht.",
+            "markup": "K'Sante springt und erhält für <number of=\"ShieldDuration\">2</number> Sekunden einen <shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+13.5% zusätzliches Leben)</number> Schild</shield>. Wenn er zu einem Verbündeten springt, ist die zurückgelegte Distanz erheblich erhöht und der Verbündete erhält ebenfalls einen <shield>Schild</shield>.<br><br><keywordMajor>Keine Zurückhaltung</keywordMajor>: Die Abklingzeit wird um <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> verringert und das Sprungtempo dieser Fähigkeit ist erhöht.",
+            "levelUp": [
+                {
+                    "name": "Schild",
+                    "text": "70/112.5/155/197.5/240"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "AllySpeedAO": [
+                    1400
+                ],
+                "AllySpeedBase": [
+                    1100
+                ],
+                "BASE_FORM": [
+                    0
+                ],
+                "CooldownModAO": [
+                    0.5
+                ],
+                "DashArrivial": [
+                    500
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "FreeTargetRangeAO": [
+                    400
+                ],
+                "FreeTargetRangeBase": [
+                    250
+                ],
+                "FreeTargetSpeedAO": [
+                    1250
+                ],
+                "FreeTargetSpeedBase": [
+                    550
+                ],
+                "ShieldBaseAmountFast": [
+                    70,
+                    112.5,
+                    155,
+                    197.5,
+                    240
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldHealthRatio": [
+                    0.135
+                ],
+                "TargetingForgiveness": [
+                    150
+                ],
+                "ULT_FORM": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/112.5/155/197.5/240 (+13.5% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                112.5,
+                                155,
+                                197.5,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "13.5% zusätzliches Leben",
+                            "values": [
+                                0.135
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% zusätzliches Leben)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% zusätzliches Leben",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Sante springt und erhält für 2 Sekunden einen 70/112.5/155/197.5/240 (+15% zusätzliches Leben) Schild. Wenn er zu einem Verbündeten springt, ist die zurückgelegte Distanz erheblich erhöht und der Verbündete erhält ebenfalls einen Schild.\nKeine Zurückhaltung: Die Abklingzeit wird um 50% verringert und das Sprungtempo dieser Fähigkeit ist erhöht.",
+                    "markup": "K'Sante springt und erhält für <number of=\"ShieldDuration\">2</number> Sekunden einen <shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% zusätzliches Leben)</number> Schild</shield>. Wenn er zu einem Verbündeten springt, ist die zurückgelegte Distanz erheblich erhöht und der Verbündete erhält ebenfalls einen <shield>Schild</shield>.<br><br><keywordMajor>Keine Zurückhaltung</keywordMajor>: Die Abklingzeit wird um <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> verringert und das Sprungtempo dieser Fähigkeit ist erhöht."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% zusätzliches Leben)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% zusätzliches Leben",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Sante springt und erhält für 2 Sekunden einen 70/112.5/155/197.5/240 (+15% zusätzliches Leben) Schild. Wenn er zu einem Verbündeten springt, ist die zurückgelegte Distanz erheblich erhöht und der Verbündete erhält ebenfalls einen Schild.\nKeine Zurückhaltung: Die Abklingzeit wird um 50% verringert und das Sprungtempo dieser Fähigkeit ist erhöht.",
+                    "markup": "K'Sante springt und erhält für <number of=\"ShieldDuration\">2</number> Sekunden einen <shield><number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% zusätzliches Leben)</number> Schild</shield>. Wenn er zu einem Verbündeten springt, ist die zurückgelegte Distanz erheblich erhöht und der Verbündete erhält ebenfalls einen <shield>Schild</shield>.<br><br><keywordMajor>Keine Zurückhaltung</keywordMajor>: Die Abklingzeit wird um <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> verringert und das Sprungtempo dieser Fähigkeit ist erhöht."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                525
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KSanteR",
+            "name": "Keine Zurückhaltung",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                250
+            ],
+            "summary": "K'Sante stößt einen Gegner zurück und schleudert ihn durch jede Wand in seinem Weg. Dann geht K'Sante in die Vollen und stürzt sich auf den Feind, wobei er mehr Schaden, Heilung und veränderte Fähigkeiten auf Kosten einer verringerten Verteidigung erhält.",
+            "description": "K'Sante zerschmettert seine Ntofos, um einen gegnerischen Champion zurückzustoßen, was ihm 80/115/150 normalen Schaden zufügt, und rennt dann hinter ihm her und erhält 15 Sekunden lang Keine Zurückhaltung. Wenn der Gegner gegen eine Wand stößt, wird er durch die Wand zurückgestoßen und K'Sante verursacht erneut 80/115/150 (+5% zusätzliches Leben) normalen Schaden.\nKeine Zurückhaltung: K'Santes Fähigkeiten werden verbessert und er erhält 40/60/80% Angriffstempo, 50% zusätzliche Rüstungsdurchdringung und 20% Omnivampir. Er verliert jedoch 35% maximales Leben, 85% zusätzliche Rüstung und 85% zusätzliche Magieresistenz.",
+            "details": "K'Sante ist unaufhaltsam und hält sein Ziel fest, während er diese Fähigkeit ausführt.",
+            "markup": "K'Sante zerschmettert seine Ntofos, um einen gegnerischen Champion <status>zurückzustoßen</status>, was ihm <physicalDamage><number of=\"BaseDamage\">80/115/150</number> normalen Schaden</physicalDamage> zufügt, und rennt dann hinter ihm her und erhält <number of=\"AllOutDuration\">15</number> Sekunden lang <keywordMajor>Keine Zurückhaltung</keywordMajor>. Wenn der Gegner gegen eine Wand stößt, wird er durch die Wand <status>zurückgestoßen</status> und K'Sante verursacht erneut <physicalDamage><number of=\"TotalDamageSlamDown\">80/115/150 (+5% zusätzliches Leben)</number> normalen Schaden</physicalDamage>.<br><br><keywordMajor>Keine Zurückhaltung</keywordMajor>: K'Santes Fähigkeiten werden verbessert und er erhält <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">40/60/80%</number> Angriffstempo</attackSpeed>, <number of=\"ArmorPenPercent\" times=\"100\" unit=\"%\">50%</number> zusätzliche Rüstungsdurchdringung und <omnivamp><number of=\"Omnivamp\" times=\"100\" unit=\"%\">20%</number> Omnivampir</omnivamp>. Er verliert jedoch <healing><number of=\"HealthLost\" times=\"100\" unit=\"%\">35%</number> maximales Leben</healing>, <scaleArmor><number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number> zusätzliche Rüstung</scaleArmor> und <scaleMR><number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number> zusätzliche Magieresistenz</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "Schaden durch Folgeangriff",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Angriffstempo",
+                    "text": "40/60/80%"
+                }
+            ],
+            "values": {
+                "AfterImageArrivesFirstBySec": [
+                    0.2
+                ],
+                "AllOutDuration": [
+                    15
+                ],
+                "AnimationDashTime": [
+                    0.3
+                ],
+                "ArmorPenPercent": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "AuraOffset": [
+                    200
+                ],
+                "BaseDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "CameraHoldRatioMax": [
+                    0.7
+                ],
+                "CameraHoldRatioMin": [
+                    0.2
+                ],
+                "CarrySpeed": [
+                    1000
+                ],
+                "CarrySpeedNoWall": [
+                    800
+                ],
+                "CarrySpeedRatioMax": [
+                    1700
+                ],
+                "CarrySpeedRatioMin": [
+                    900
+                ],
+                "CarrySpeedUnderstatedNoWall": [
+                    1600
+                ],
+                "CastTime": [
+                    0.35
+                ],
+                "DebugWallExplosions": [
+                    0
+                ],
+                "DefensesLost": [
+                    0.85
+                ],
+                "DelayToStartSlamDown": [
+                    0
+                ],
+                "DistanceRatioMax": [
+                    2000
+                ],
+                "DistanceRatioMin": [
+                    600
+                ],
+                "DistanceTriggerFasterCarrySpeed": [
+                    1400
+                ],
+                "FasterCarrySpeed": [
+                    1500
+                ],
+                "HealthLost": [
+                    0.35
+                ],
+                "InitialAnimHoldMax": [
+                    0.27
+                ],
+                "InitialAnimHoldMin": [
+                    0
+                ],
+                "KSanteLandingOffset": [
+                    250
+                ],
+                "KnockGrav": [
+                    14
+                ],
+                "KsanteAnimLockNoWall": [
+                    0
+                ],
+                "KsanteAnimLockWall": [
+                    1
+                ],
+                "KsanteArrivesFirstBySec": [
+                    1
+                ],
+                "LingeringPerceptionPostStun": [
+                    1.5
+                ],
+                "MOVEMENT_VARS": [
+                    0
+                ],
+                "ManaRegenPercent": [
+                    5
+                ],
+                "MaxSuppressTime": [
+                    10
+                ],
+                "MaxWallCarry": [
+                    25000
+                ],
+                "MaxWallCarrySR": [
+                    5000
+                ],
+                "NoWallStunDuration": [
+                    0.25
+                ],
+                "Omnivamp": [
+                    0.2
+                ],
+                "STAT_CHANGE_VARS": [
+                    0
+                ],
+                "SlamDownStrikeDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "TackleRange": [
+                    300
+                ],
+                "TackleRangeOverstatedNoWall": [
+                    3000
+                ],
+                "TackleSpeed": [
+                    2000
+                ],
+                "TimeToLast": [
+                    0.18
+                ],
+                "VfxInWallPerDistance": [
+                    200
+                ],
+                "VictimCameraZoomMax": [
+                    0.8
+                ],
+                "VictimCameraZoomMin": [
+                    0.5
+                ],
+                "WallBuffer": [
+                    350
+                ],
+                "WallBufferFailCase": [
+                    100
+                ],
+                "WallCheckDist": [
+                    -25
+                ],
+                "WallLookAhead": [
+                    100
+                ],
+                "WallStunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageSlamDown": {
+                    "text": "80/115/150 (+5% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% zusätzliches Leben",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxWallCarry": [
+                            2000
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KSanteREndEarly",
+                    "name": "Keine Zurückhaltung",
+                    "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        1.5
+                    ],
+                    "costText": "Keine Kosten",
+                    "range": [
+                        20
+                    ],
+                    "description": "Reaktivierung: Beendet diese Fähigkeit frühzeitig.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "KSanteRMissile1",
+                            "speed": 2400,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        },
+                        {
+                            "spell": "KSanteRMissile2",
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "KSanteRMissile1",
+                    "speed": 2400,
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "KSanteRMissile2",
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                250
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Zäh",
+        "Duellant"
+    ],
+    "since": "12.21",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02147
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KSanteBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KSanteCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack4",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

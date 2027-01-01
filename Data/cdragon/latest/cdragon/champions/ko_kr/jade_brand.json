@@ -1,0 +1,626 @@
+{
+    "id": 60063,
+    "alias": "Jade_Brand",
+    "name": "브랜드",
+    "title": "타오르는 복수",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60063.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 456,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BrandPassive",
+            "name": "불길",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandblaze.png",
+            "ranks": 1,
+            "summary": "브랜드의 스킬이 대상을 불길로 휘감아, 최대 체력에 비례하는 마법 피해를 입힙니다.",
+            "description": "브랜드의 스킬이 대상을 불길로 휘감아, 4초에 걸쳐 최대 체력의 8%에 해당하는 마법 피해를 입힙니다.",
+            "details": "(몬스터에게는 최대 80의 피해를 입힙니다.)",
+            "markup": "브랜드의 스킬이 대상을 <keywordMajor>불길</keywordMajor>로 휘감아, <number of=\"Duration\">4</number>초에 걸쳐 <magicDamage>최대 체력의 <number of=\"PercentHealthDamage\" times=\"4\" unit=\"%\">8%</number></magicDamage>에 해당하는 마법 피해를 입힙니다.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "MaxDamageVsMonsters": [
+                    80
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BrandQ",
+            "name": "불태우기",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandsear.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                1050
+            ],
+            "summary": "브랜드가 불덩이를 발사하여 마법 피해를 입힙니다. 대상이 불타는 상태라면 기절시킵니다.",
+            "description": "브랜드가 불덩이를 발사하여 80/120/160/200/240 (+65% 주문력)의 마법 피해를 입힙니다.\n불길: 대상이 불타는 상태라면 불태우기가 대상을 2초 동안 기절시킵니다.",
+            "markup": "브랜드가 불덩이를 발사하여 <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+65% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><spellPassive>불길:</spellPassive> 대상이 <keywordMajor>불타는</keywordMajor> 상태라면 <spellName>불태우기</spellName>가 대상을 <number of=\"StunDuration\">2</number>초 동안 <status>기절</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "StunDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+65% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 주문력",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BrandW",
+            "name": "화염 기둥",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpillarofflame.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 마나",
+            "range": [
+                900
+            ],
+            "summary": "잠시 후 목표 지점에 화염 기둥을 생성하여 범위 내의 적 유닛에게 마법 피해를 입힙니다. 불타는 유닛은 추가 피해를 받습니다.",
+            "description": "잠시 후 목표 지점에 화염 기둥을 생성하여 범위 내의 적 유닛에게 75/120/165/210/255 (+60% 주문력)의 마법 피해를 입힙니다.\n불길: 불타는 유닛에게는 화염 기둥이 93.75/150/206.25/262.5/318.75 (+75% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "잠시 후 목표 지점에 화염 기둥을 생성하여 범위 내의 적 유닛에게 <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><spellPassive>불길:</spellPassive> <keywordMajor>불타는</keywordMajor> 유닛에게는 <spellName>화염 기둥</spellName>이 <magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EmpoweredScaling": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+75% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 주문력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BrandE",
+            "name": "발화",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandconflagration.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 마나",
+            "range": [
+                625
+            ],
+            "summary": "브랜드가 대상에게 강력한 폭발을 일으켜 마법 피해를 입힙니다. 대상이 불타는 상태라면 주변 적에게도 발화가 옮겨갑니다.",
+            "description": "브랜드가 대상에게 강력한 폭발을 일으켜 70/105/140/175/210 (+55% 주문력)의 마법 피해를 입힙니다.\n불길: 대상이 불타는 상태라면 주변 적에게도 발화가 옮겨갑니다.",
+            "markup": "<mainText>브랜드가 대상에게 강력한 폭발을 일으켜 <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+55% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><spellPassive>불길:</spellPassive> 대상이 <keywordMajor>불타는</keywordMajor> 상태라면 주변 적에게도 <spellName>발화</spellName>가 옮겨갑니다.</mainText>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.55
+                ],
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+55% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 주문력",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BrandR",
+            "name": "파멸의 불덩이",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpyroclasm.png",
+            "ranks": 3,
+            "cooldown": [
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                750
+            ],
+            "summary": "브랜드가 파괴적인 화염을 발사해, 튕길 때마다 마법 피해를 입힙니다. 대상이 불타는 상태라면 챔피언에게 우선적으로 튕깁니다.",
+            "description": "브랜드가 파괴적인 화염을 발사해, 5번까지 튕기는 동안 각각 150/250/350 (+50% 주문력)의 마법 피해를 입힙니다.\n불길: 대상이 불타는 상태라면 파멸의 불덩이가 챔피언에게 우선적으로 튕깁니다.",
+            "markup": "<mainText>브랜드가 파괴적인 화염을 발사해, <number of=\"Bounces\">5</number>번까지 튕기는 동안 각각 <magicDamage><number of=\"TotalDamage\">150/250/350 (+50% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><spellPassive>불길:</spellPassive> 대상이 <keywordMajor>불타는</keywordMajor> 상태라면 <spellName>파멸의 불덩이</spellName>가 챔피언에게 우선적으로 튕깁니다.</mainText>",
+            "levelUp": [
+                {
+                    "name": "공격당 피해량",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "105/90/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Bounces": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "지속 피해",
+        "광역"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "Yorick",
+    "title": "Der Totengräber",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "Unheiliger Pakt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "Yorick erleidet verringerten Schaden und seine normalen Angriffe verursachen für jeden beschworenen Begleiter zusätzlichen Schaden. Außerdem skalieren Yoricks Ghule mit seinem Angriffsschaden und Leben.",
+            "description": "Yoricks Grundfähigkeiten beschwören Ghule, die 35% AD Angriffsschaden, 35% maximales Leben Leben und 0/40/90/150 (Stufe 1/6/9/12) zusätzliches Lauftempo haben.\nYorick erleidet 5% verringerten Schaden und seine normalen Angriffe verursachen für jeden aktiven Ghul 5% zusätzlichen Schaden.",
+            "details": "Ghoule verlieren pro Sekunde 20% ihres max. Lebens.\nGhoule erleiden 50% Schaden durch Fähigkeiten mit Flächenwirkung.\nGhoule sind immun gegen Verlangsamung.",
+            "markup": "Yoricks Grundfähigkeiten beschwören <keywordMajor>Ghule</keywordMajor>, die <physicalDamage><number of=\"{6a50b248}\">35% AD</number> Angriffsschaden</physicalDamage>, <scaleHealth><number of=\"{1b1dbaeb}\">35% maximales Leben</number> Leben</scaleHealth> und <speed><number of=\"{72c6b852}\">0/40/90/150 (Stufe 1/6/9/12)</number> zusätzliches Lauftempo</speed> haben.<br><br>Yorick erleidet <number of=\"PassiveDamageReductionPerGhoul\" times=\"100\" unit=\"%\">5%</number> verringerten Schaden und seine normalen Angriffe verursachen für jeden aktiven <keywordMajor>Ghul</keywordMajor> <number of=\"PassiveDamageAmpPerGhoul\" times=\"100\" unit=\"%\">5%</number> zusätzlichen Schaden.",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% maximales Leben",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% AD",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (Stufe 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "Omen des Krieges",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "Yoricks nächster Angriff verursacht zusätzlichen Schaden und beschwört einen schemenhaften Ghul erschaffen, der zusätzlichen Schaden verursacht und sich schneller als Yoricks andere Ghule bewegt. Solange er besteht, bewegt sich Yorick ebenfalls schneller.",
+            "description": "Yoricks nächster Angriff verursacht 30/60/90/120/150 (+120% AD) normalen Schaden und beschwört für 5 Sekunden lang einen schemenhaften Ghul.\nSchemenhafte Ghule erhalten 8/16/24/32/40 zusätzlichen Angriffsschaden und 15/20/25/30/35% zusätzliches Lauftempo. Solange der Ghul bestehen bleibt, erhält Yorick außerdem 15/20/25/30/35% Lauftempo.",
+            "details": "30/60/90/120/150 (+240% AD) normaler Schaden, der bei einem kritischen Treffer zugefügt wird",
+            "markup": "Yoricks nächster Angriff verursacht <scaleAD><number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% AD)</number> normalen Schaden</scaleAD> und beschwört für <number of=\"GhoulTime\">5</number> Sekunden lang einen <keywordMajor>schemenhaften Ghul</keywordMajor>.<br><br><keywordMajor>Schemenhafte Ghule</keywordMajor> erhalten <scaleAD><number of=\"BaseSpectralAD\">8/16/24/32/40</number> zusätzlichen Angriffsschaden</scaleAD> und <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> zusätzliches Lauftempo</speed>. Solange der Ghul bestehen bleibt, erhält Yorick außerdem <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> Lauftempo</speed>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Schemenhafter Angriffsschaden",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "Lauftempo",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% AD",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% AD",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "Omen der Pestilenz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick beschwört einen verwesenden Ghul mit einer gewaltigen Explosion, die Gegnern in der Nähe Schaden zufügt und sie verlangsamt. Der verwesende Ghul verlangsamt Gegner in der Nähe.",
+            "description": "Yorick verursacht eine heftige Explosion, die Gegnern im Wirkungsbereich 60/95/130/165/200 (+100% AP) magischen Schaden zufügt, sie 1.5 Sekunden lang um 20/25/30/35/40% verlangsamt und 5 Sekunden lang einen verwesenden Ghul beschwört.\nVerwesende Ghule verlangsamen Gegner in der Nähe um 10/12.5/15/17.5/20%.",
+            "markup": "Yorick verursacht eine heftige Explosion, die Gegnern im Wirkungsbereich <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% AP)</number> magischen Schaden</magicDamage> zufügt, sie <number of=\"ActiveSlowDuration\">1.5</number> Sekunden lang um <number of=\"ActiveSlow\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> <status>verlangsamt</status> und <number of=\"GhoulTime\">5</number> Sekunden lang einen <keywordMajor>verwesenden Ghul</keywordMajor> beschwört.<br><br><keywordMajor>Verwesende Ghule</keywordMajor> <status>verlangsamen</status> Gegner in der Nähe um <number of=\"PersistentSlow\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Anfängliche Verlangsamung",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Andauernde Verlangsamung",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "Omen des Hungers",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick stiehlt seinem Ziel Leben und beschwört einen ausgehungerten Ghul, der es angreift und den so verursachten Schaden benutzt, um Yorick zu heilen.",
+            "description": "Yorick verursacht 55/85/115/145/175 (+100% zusätzlicher Angriffsschaden) magischen Schaden und heilt sich um bis zu 40% des verursachten Schadens. Hinter seinem Ziel erscheint bis zu 5 Sekunden lang ein ausgehungerter Ghul.\nAusgehungerte Ghule heilen Yorick um 40% des Schadens, den sie verursachen. Heilung ist gegen Vasallen nur zu 50% effektiv.",
+            "markup": "Yorick verursacht <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+100% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> und <healing>heilt</healing> sich um bis zu <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> des verursachten Schadens. Hinter seinem Ziel erscheint bis zu <number of=\"GhoulTime\">5</number> Sekunden lang ein <keywordMajor>ausgehungerter Ghul</keywordMajor>.<br><br><keywordMajor>Ausgehungerte Ghule</keywordMajor> heilen Yorick um <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> des Schadens, den sie verursachen. Heilung ist gegen Vasallen nur zu <number of=\"MinionHealEffectiveness\" times=\"100\" unit=\"%\">50%</number> effektiv.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "Omen des Todes",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Yorick beschwört einen Wiedergänger in der Gestalt eines verbündeten Champions. Sollte dieser Champion sterben, während der Wiedergänger besteht, opfert sich der Wiedergänger, um den Verbündeten für kurze Zeit vom Tod zurückzuholen und ihm Zeit für Rache zu gewähren.",
+            "description": "Yorick beschwört einen Wiedergänger als Abbild eines verbündeten Champions, der 45/60/75% des Angriffsschadens des verbündeten Ziels verursacht und 10 Sekunden lang bestehen bleibt. Wenn sein Verbündeter stirbt, während der Wiedergänger aktiv ist, opfert sich der Wiedergänger, um ihn 10 Sekunden lang wiederzubeleben.\nDer Wiedergänger kann gesteuert werden, indem die Alt-Taste bei einem Rechtsklick gehalten oder die Fähigkeit erneut aktiviert wird.",
+            "markup": "Yorick beschwört einen Wiedergänger als Abbild eines verbündeten Champions, der <scaleAD><number of=\"DamagePercent\" times=\"100\" unit=\"%\">45/60/75%</number> des Angriffsschadens des verbündeten Ziels</scaleAD> verursacht und <number of=\"CloneDuration\">10</number> Sekunden lang bestehen bleibt. Wenn sein Verbündeter stirbt, während der Wiedergänger aktiv ist, opfert sich der Wiedergänger, um ihn <number of=\"ReviveDuration\">10</number> Sekunden lang wiederzubeleben.<br><br>Der Wiedergänger kann gesteuert werden, indem die Alt-Taste bei einem Rechtsklick gehalten oder die Fähigkeit erneut aktiviert wird.",
+            "levelUp": [
+                {
+                    "name": "Schadensanteil",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Beschwören",
+        "Duellant"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

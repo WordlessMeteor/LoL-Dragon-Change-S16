@@ -1,0 +1,1114 @@
+{
+    "id": 83,
+    "alias": "Yorick",
+    "name": "Yorick",
+    "title": "Pastor de Almas",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/83.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 114,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YorickPassive",
+            "name": "Pastor de Almas",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_p.png",
+            "ranks": 1,
+            "summary": "La Horda Maldita: Yorick puede invocar trotanieblas para atacar a los enemigos cercanos.",
+            "description": "Yorick erige una tumba por cada 8–2 (Nivel 1–18) enemigos que mueran cerca de él. Los campeones y monstruos grandes siempre dejan una tumba.\nPuedes usar estas tumbas para despertar Trotanieblas con 100–300 (Nivel 1–18) (+15% vida adicional) de Vida y 15–100 (Nivel 1–18) (+20% DA adicional) de Daño de Ataque, hasta 4 en un área.",
+            "details": "Trotanieblas\nInfligen un 50% de daño a las estructuras.\nInfligen un 60% de daño a los monstruos de la jungla.\nReciben un 200% de daño de los ataques de campeones cuerpo a cuerpo.\nReciben 66–32% (Nivel 1–18) de daño de los ataques de área de efecto.\nReciben un 60% de daño de los súbditos del carril.\nReciben un 100% de daño de los monstruos de la jungla.",
+            "markup": "Yorick erige una tumba por cada <number of=\"YorickPassiveSpawnThreshold\">8–2 (Nivel 1–18)</number> enemigos que mueran cerca de él. Los campeones y monstruos grandes siempre dejan una tumba.<br><br>Puedes usar estas tumbas para <spellName>despertar</spellName> <keywordMajor>Trotanieblas</keywordMajor> con <healing><number of=\"YorickPassiveGhoulHealth\">100–300 (Nivel 1–18) (+15% vida adicional)</number> de Vida</healing> y <physicalDamage><number of=\"YorickPassiveGhoulDamage\">15–100 (Nivel 1–18) (+20% DA adicional)</number> de Daño de Ataque</physicalDamage>, hasta <number of=\"YorickPassiveGhoulMax\">4</number> en un área.",
+            "values": {
+                "ARAMPassiveSpawnThreshold": [
+                    5
+                ],
+                "CherryGhoulHPMod": [
+                    0.8
+                ],
+                "GhoulADRatio": [
+                    0.2
+                ],
+                "GhoulHealthRatio": [
+                    0.15
+                ],
+                "GhoulMonsterDamageMod": [
+                    0.6
+                ],
+                "GraveDuration": [
+                    300
+                ],
+                "MeleeAttackDamageModifier": [
+                    2
+                ],
+                "MinionDamageTakenMod": [
+                    0.6
+                ],
+                "MinionMoveBonus": [
+                    40
+                ],
+                "MonsterDamageTakenMod": [
+                    1
+                ],
+                "ProcDamageModifier": [
+                    0.5
+                ],
+                "YorickGhoulDamageReductionVsTowers": [
+                    0.5
+                ],
+                "YorickGhoulLeashRange": [
+                    1600
+                ],
+                "YorickGhoulSpawnDelay": [
+                    1
+                ],
+                "YorickPassiveGhoulMax": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AOEDamageModifier": {
+                    "text": "66–32% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.66,
+                                0.64,
+                                0.62,
+                                0.6,
+                                0.58,
+                                0.56,
+                                0.54,
+                                0.52,
+                                0.5,
+                                0.48,
+                                0.46,
+                                0.44,
+                                0.42,
+                                0.4,
+                                0.38,
+                                0.36,
+                                0.34,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeed": {
+                    "text": "0.08–0.8 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.110494,
+                                0.142471,
+                                0.175929,
+                                0.210871,
+                                0.247294,
+                                0.2852,
+                                0.324588,
+                                0.365459,
+                                0.407812,
+                                0.451647,
+                                0.496965,
+                                0.543765,
+                                0.592047,
+                                0.641812,
+                                0.693059,
+                                0.745788,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulDamage": {
+                    "text": "15–100 (Nivel 1–18) (+20% DA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                18.6,
+                                22.375,
+                                26.325,
+                                30.45,
+                                34.75,
+                                39.225,
+                                43.875,
+                                48.7,
+                                53.7,
+                                58.875,
+                                64.225,
+                                69.75,
+                                75.45,
+                                81.325,
+                                87.375,
+                                93.6,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% DA adicional",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulHealth": {
+                    "text": "100–300 (Nivel 1–18) (+15% vida adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                108.471,
+                                117.353,
+                                126.647,
+                                136.353,
+                                146.471,
+                                157,
+                                167.941,
+                                179.294,
+                                191.059,
+                                203.235,
+                                215.824,
+                                228.824,
+                                242.235,
+                                256.059,
+                                270.294,
+                                284.941,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% vida adicional",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveSpawnThreshold": {
+                    "text": "8–2 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                7,
+                                7,
+                                6,
+                                6,
+                                5,
+                                5,
+                                4,
+                                4,
+                                3,
+                                3,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "YorickGhoulDamageReductionVsTowers": [
+                            0.3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YorickQ",
+            "name": "Extremaunción",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Maná",
+            "summary": "Yorick inflige daño adicional con su siguiente ataque y se cura a sí mismo. Si el objetivo es un campeón o un monstruo grande, o si el objetivo muere, cavará una tumba.",
+            "description": "El siguiente ataque de Yorick inflige 30/50/70/90/110 (+50% DA) de daño físico adicional y restaura 10–68 (Nivel 1–18) más un 6/7/8/9/10% de su Vida faltante, que se reduce en un 50% contra unidades que no sean campeones. Si este ataque impacta a un campeón o monstruo grande, o mata a un objetivo, deja una tumba.\nSi hay 3 o más tumbas cerca y esta habilidad ya se usó, Yorick puede relanzarla para hacer que surjan Trotanieblas de todas las tumbas cercanas.",
+            "details": "Esta habilidad activa efectos de hechizo al infligir daño.",
+            "markup": "El siguiente ataque de Yorick inflige <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+50% DA)</number> de daño físico</physicalDamage> adicional y restaura <healing><number of=\"QHeal\">10–68 (Nivel 1–18)</number> más un <number of=\"MissingHealthRatio\" unit=\"%\">6/7/8/9/10%</number> de su Vida faltante</healing>, que se reduce en un <number of=\"HealReduction\" unit=\"%\">50%</number> contra unidades que no sean campeones. Si este ataque impacta a un campeón o monstruo grande, o mata a un objetivo, deja una tumba.<br><br>Si hay 3 o más tumbas cerca y esta habilidad ya se usó, Yorick puede <recast>relanzarla</recast> para hacer que surjan <keywordMajor>Trotanieblas</keywordMajor> de todas las tumbas cercanas.",
+            "levelUp": [
+                {
+                    "name": "Daño adicional",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Curación",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusDamageAD": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CherryGhoulPassiveSpawnRate": [
+                    8
+                ],
+                "HealReduction": [
+                    50
+                ],
+                "MissingHealthRatio": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/50/70/90/110 (+50% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% DA",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "QHeal": {
+                    "text": "10–68 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                43,
+                                48,
+                                53,
+                                58,
+                                63,
+                                68
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% DA)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% DA",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "El siguiente ataque de Yorick inflige 30/50/70/90/110 (+30% DA) de daño físico adicional y restaura 10–68 (Nivel 1–18) más un 4/5/6/7/8% de su Vida faltante, que se reduce en un 50% contra unidades que no sean campeones. Si este ataque impacta a un campeón o monstruo grande, o mata a un objetivo, deja una tumba.\nSi hay 3 o más tumbas cerca y esta habilidad ya se usó, Yorick puede relanzarla para hacer que surjan Trotanieblas de todas las tumbas cercanas.",
+                    "markup": "El siguiente ataque de Yorick inflige <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% DA)</number> de daño físico</physicalDamage> adicional y restaura <healing><number of=\"QHeal\">10–68 (Nivel 1–18)</number> más un <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> de su Vida faltante</healing>, que se reduce en un <number of=\"HealReduction\" unit=\"%\">50%</number> contra unidades que no sean campeones. Si este ataque impacta a un campeón o monstruo grande, o mata a un objetivo, deja una tumba.<br><br>Si hay 3 o más tumbas cerca y esta habilidad ya se usó, Yorick puede <recast>relanzarla</recast> para hacer que surjan <keywordMajor>Trotanieblas</keywordMajor> de todas las tumbas cercanas."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% DA)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% DA",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "El siguiente ataque de Yorick inflige 30/50/70/90/110 (+30% DA) de daño físico adicional y restaura 10–68 (Nivel 1–18) más un 4/5/6/7/8% de su Vida faltante, que se reduce en un 50% contra unidades que no sean campeones. Si este ataque impacta a un campeón o monstruo grande, o mata a un objetivo, deja una tumba.\nSi hay 3 o más tumbas cerca y esta habilidad ya se usó, Yorick puede relanzarla para hacer que surjan Trotanieblas de todas las tumbas cercanas.",
+                    "markup": "El siguiente ataque de Yorick inflige <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% DA)</number> de daño físico</physicalDamage> adicional y restaura <healing><number of=\"QHeal\">10–68 (Nivel 1–18)</number> más un <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> de su Vida faltante</healing>, que se reduce en un <number of=\"HealReduction\" unit=\"%\">50%</number> contra unidades que no sean campeones. Si este ataque impacta a un campeón o monstruo grande, o mata a un objetivo, deja una tumba.<br><br>Si hay 3 o más tumbas cerca y esta habilidad ya se usó, Yorick puede <recast>relanzarla</recast> para hacer que surjan <keywordMajor>Trotanieblas</keywordMajor> de todas las tumbas cercanas."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YorickQ2",
+                    "name": "Despertar",
+                    "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "costText": "Sin costo",
+                    "range": [
+                        1000
+                    ],
+                    "description": "Yorick conjura trotanieblas con las tumbas cercanas.",
+                    "markup": "Yorick conjura <keywordMajor>trotanieblas</keywordMajor> con las tumbas cercanas.",
+                    "castTime": 0,
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YorickW",
+            "name": "Procesión Oscura",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Yorick invoca alrededor de una zona objetivo un muro destructible que bloquea el movimiento de los enemigos.",
+            "description": "Yorick invoca un muro de espíritus que bloquea el camino de los enemigos, pero no de los aliados. El muro tiene 2/2/3/3/4 de Vida y desaparece después de 4 seg.",
+            "markup": "Yorick invoca un muro de espíritus que bloquea el camino de los enemigos, pero no de los aliados. El muro tiene <healing><number of=\"WallHealthTooltip\">2/2/3/3/4</number> de Vida</healing> y desaparece después de <number of=\"CircleDuration\">4</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Vida",
+                    "text": "2/2/3/3/4"
+                }
+            ],
+            "values": {
+                "CircleDuration": [
+                    4
+                ],
+                "Delay": [
+                    0.75
+                ],
+                "GhoulNumber": [
+                    18
+                ],
+                "HPBonus": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    2
+                ],
+                "WallHealthTooltip": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YorickE",
+            "name": "Niebla del Lamento",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                700
+            ],
+            "summary": "Yorick lanza un glóbulo de Niebla Negra que reduce la armadura, inflige daño, ralentiza y marca a los enemigos. Las unidades invocadas obtienen velocidad de movimiento cuando avanzan hacia los objetivos marcados.",
+            "description": "Yorick lanza un glóbulo de Niebla Negra que inflige 6/6.5/7/7.5/8% (+3% / 100 PH) de su Vida Máxima como daño mágico, ralentiza en 30% durante 1.5 seg y marca a campeones y monstruos durante 4 seg. Los enemigos marcados despiertan tumbas cercanas de forma continua (sin exceder un máximo de 4) y reciben una reducción de Armadura de un 13/16/19/22/25%.\nYorick y sus unidades invocadas obtienen un 18/21/24/27/30% de Velocidad de Movimiento hacia la marca. Los trotanieblas saltarán una vez hacia los enemigos marcados que se alejen de ellos.",
+            "details": "Inflige un mínimo de 70/105/140/175/210 (+100% PH) de daño mágico a los súbditos del carril.\nInflige un máximo de 50/75/100/125/150 (+100% PH) de daño mágico a los monstruos de la jungla.",
+            "markup": "Yorick lanza un glóbulo de Niebla Negra que inflige <magicDamage><number of=\"Calc_HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+3% / 100 PH)</number> de su Vida Máxima como daño mágico</magicDamage>, <status>ralentiza</status> en <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number> durante <number of=\"SlowDuration\">1.5</number> seg y marca a campeones y monstruos durante <number of=\"MarkDuration\">4</number> seg. Los enemigos marcados <spellName>despiertan</spellName> tumbas cercanas de forma continua (sin exceder un máximo de <number of=\"YorickPassive:YorickPassiveGhoulMax\">4</number>) y reciben una <scaleArmor>reducción de Armadura de un <number of=\"ArmorShred\" times=\"100\" unit=\"%\">13/16/19/22/25%</number></scaleArmor>.<br><br>Yorick y sus unidades invocadas obtienen un <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">18/21/24/27/30%</number> de Velocidad de Movimiento</speed> hacia la marca. Los <keywordMajor>trotanieblas</keywordMajor> saltarán una vez hacia los enemigos marcados que se alejen de ellos.",
+            "levelUp": [
+                {
+                    "name": "% Reducción de Armadura",
+                    "text": "13/16/19/22/25%"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "18/21/24/27/30%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Daño de vida máxima",
+                    "text": "6/6.5/7/7.5/8%"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22,
+                    0.25
+                ],
+                "HasteAmount": [
+                    0.18,
+                    0.21,
+                    0.24,
+                    0.27,
+                    0.3
+                ],
+                "HealthAPRatio": [
+                    0.03
+                ],
+                "HealthDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MarkRange": [
+                    1500
+                ],
+                "MinimumMinionDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MonsterMaxDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_HealthDamage": {
+                    "text": "6/6.5/7/7.5/8% (+3% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 PH",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MinimumDamage": {
+                    "text": "70/105/140/175/210 (+100% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MonsterCapDamage": {
+                    "text": "50/75/100/125/150 (+100% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassive:YorickPassiveGhoulMax": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "GhoulBonusDamage": [
+                            0.15
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "YorickEMissile",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YorickR",
+            "name": "Elegía de las Islas",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Yorick invoca a la Dama de la Niebla, que provoca que los ataques de Yorick al objetivo de la Dama inflijan daño adicional. La Dama además convertirá a los enemigos muertos en Seres de Niebla.",
+            "description": "Yorick invoca a la Dama de la Niebla con 1050–3200 (Nivel 1–18) (+60% vida adicional) de Vida y 50/75/100 (+30% DA adicional) de Daño de Ataque mágico más 2/3/4 Trotanieblas. La Dama invoca automáticamente más Trotanieblas de las muertes de enemigos cercanos y marca a los campeones enemigos con sus ataques. Cuando Yorick daña al objetivo de la Dama, infligirá un 2/2.5/3% de daño mágico de la Vida Máxima.\nDespués de 10 seg, Yorick puede relanzar esta habilidad para liberar a la Dama y enviarla al carril más cercano.",
+            "details": "Dama de la Niebla\n30–90 (Nivel 1–18) de Armadura\n30–90 (Nivel 1–18) de Resistencia Mágica\nRecibe un 30% de daño de súbditos de carril",
+            "markup": "Yorick invoca a la <keywordMajor>Dama de la Niebla</keywordMajor> con <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Nivel 1–18) (+60% vida adicional)</number> de Vida</healing> y <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% DA adicional)</number> de Daño de Ataque mágico</magicDamage> más <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>Trotanieblas</keywordMajor>. La <keywordMajor>Dama</keywordMajor> invoca automáticamente más <keywordMajor>Trotanieblas</keywordMajor> de las muertes de enemigos cercanos y marca a los campeones enemigos con sus ataques. Cuando Yorick daña al objetivo de la <keywordMajor>Dama</keywordMajor>, infligirá un <magicDamage><number of=\"RMarkDamagePercent\" unit=\"%\">2/2.5/3%</number> de daño mágico de la Vida Máxima</magicDamage>.<br><br>Después de 10 seg, Yorick puede <recast>relanzar</recast> esta habilidad para liberar a la <keywordMajor>Dama</keywordMajor> y enviarla al carril más cercano.",
+            "levelUp": [
+                {
+                    "name": "Daño de ataque",
+                    "text": "50/75/100"
+                },
+                {
+                    "name": "Daño de Marca",
+                    "text": "2/2.5/3%"
+                },
+                {
+                    "name": "Trotanieblas",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "MaidenADRatio": [
+                    0.3
+                ],
+                "MaidenHealthRatio": [
+                    0.6
+                ],
+                "MinionDamageTakenModifier": [
+                    0.3
+                ],
+                "RBigGhoulBonusAD": [
+                    50,
+                    75,
+                    100
+                ],
+                "RControlTime": [
+                    25000
+                ],
+                "RGhoulNumbers": [
+                    2,
+                    3,
+                    4
+                ],
+                "RMarkDamagePercent": [
+                    2,
+                    2.5,
+                    3
+                ],
+                "RMarkMaxDamage": [
+                    30
+                ],
+                "RRadius": [
+                    700
+                ],
+                "RSummonDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "YorickBigGhoulDamage": {
+                    "text": "50/75/100 (+30% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% DA adicional",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickBigGhoulHealth": {
+                    "text": "1050–3200 (Nivel 1–18) (+60% vida adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1150,
+                                1250,
+                                1350,
+                                1450,
+                                1650,
+                                1850,
+                                2050,
+                                2250,
+                                2450,
+                                2700,
+                                2950,
+                                3200
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "60% vida adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "YorickMaidenResists": {
+                    "text": "30–90 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "RMarkDamagePercent": [
+                            1.5,
+                            1.75,
+                            2
+                        ]
+                    },
+                    "description": "Yorick invoca a la Dama de la Niebla con 1050–3200 (Nivel 1–18) (+60% vida adicional) de Vida y 50/75/100 (+30% DA adicional) de Daño de Ataque mágico más 2/3/4 Trotanieblas. La Dama invoca automáticamente más Trotanieblas de las muertes de enemigos cercanos y marca a los campeones enemigos con sus ataques. Cuando Yorick daña al objetivo de la Dama, infligirá un 1.5/1.75/2% de daño mágico de la Vida Máxima.\nDespués de 10 seg, Yorick puede relanzar esta habilidad para liberar a la Dama y enviarla al carril más cercano.",
+                    "markup": "Yorick invoca a la <keywordMajor>Dama de la Niebla</keywordMajor> con <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Nivel 1–18) (+60% vida adicional)</number> de Vida</healing> y <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% DA adicional)</number> de Daño de Ataque mágico</magicDamage> más <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>Trotanieblas</keywordMajor>. La <keywordMajor>Dama</keywordMajor> invoca automáticamente más <keywordMajor>Trotanieblas</keywordMajor> de las muertes de enemigos cercanos y marca a los campeones enemigos con sus ataques. Cuando Yorick daña al objetivo de la <keywordMajor>Dama</keywordMajor>, infligirá un <magicDamage><number of=\"RMarkDamagePercent\" unit=\"%\">1.5/1.75/2%</number> de daño mágico de la Vida Máxima</magicDamage>.<br><br>Después de 10 seg, Yorick puede <recast>relanzar</recast> esta habilidad para liberar a la <keywordMajor>Dama</keywordMajor> y enviarla al carril más cercano."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocar",
+        "Duelista"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01469
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

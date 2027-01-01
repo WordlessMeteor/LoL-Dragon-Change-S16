@@ -1,0 +1,943 @@
+{
+    "id": 68,
+    "alias": "Rumble",
+    "name": "Rumble",
+    "title": "ภัยพิบัติจักรกล",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/68.png",
+    "resource": "Heat",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.85,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.55,
+        "mana": 150,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RumbleHeatSystem",
+            "name": "Junkyard Titan",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_junkyardtitan1.png",
+            "ranks": 1,
+            "summary": "เมื่อ Rumble ใช้สกิล จะทำให้เขาได้รับค่า Heat มากขึ้น แล้วเมื่อค่า Heat ของเขาถึง 50% เขาจะเข้าสู่ Danger Zone ทำให้สกิลของเขามีความสามารถสูงขึ้น และถ้าหากค่า Heat ของเขาเพิ่มขึ้นจนถึง 100% เขาจะอยู่ในโหมด Overheat ที่จะเพิ่มโบนัสความเร็วโจมตี และการโจมตีปกติของเขาจะมีโบนัสความเสียหายเวทเพิ่มเติม แต่จะทำให้ใช้สกิลไม่ได้เป็นระยะเวลาหนึ่ง",
+            "description": "สกิลของ Rumble จะสะสมความร้อน ในขณะที่มีความร้อนมากกว่า 50 หน่วย เขาจะเข้าสู่โซนอันตราย ซึ่งทำให้สกิลพื้นฐานของเขาได้รับโบนัสเอฟเฟกต์ เมื่อความร้อนถึง 150 หน่วย เขาจะโอเวอร์ฮีทเป็นเวลา 4 วินาที\nขณะโอเวอร์ฮีท Rumble จะถูกใบ้ แต่จะได้รับความเร็วโจมตี 30–100% (เลเวล 1–18) และทำให้การโจมตีสร้างความเสียหายเวทเพิ่มเติม 5–40 (เลเวล 1–18) (+25% พลังเวท) หน่วย บวกกับ 4% ของพลังชีวิตสูงสุด\nเปอร์เซ็นต์ความเสียหายสูงสุดที่ 90–175 (เลเวล 1–18) หน่วยเมื่อใช้กับมอนสเตอร์",
+            "markup": "สกิลของ Rumble จะสะสม<keywordMajor>ความร้อน</keywordMajor> ในขณะที่มี<keywordMajor>ความร้อนมากกว่า <number of=\"DangerZoneHeat\">50</number> หน่วย</keywordMajor> เขาจะเข้าสู่<keywordMajor>โซนอันตราย</keywordMajor> ซึ่งทำให้สกิลพื้นฐานของเขาได้รับโบนัสเอฟเฟกต์ เมื่อ<keywordMajor>ความร้อนถึง <number of=\"OverheatingHeat\">150</number> หน่วย</keywordMajor> เขาจะโอเวอร์ฮีทเป็นเวลา <number of=\"OverheatDuration\">4</number> วินาที <br><br>ขณะโอเวอร์ฮีท Rumble จะถูก<status>ใบ้</status> แต่จะได้<attackSpeed>รับความเร็วโจมตี <number of=\"OverheatAS\" times=\"100\" unit=\"%\">30–100% (เลเวล 1–18)</number></attackSpeed> และทำให้การโจมตีสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"TotalBaseDamage\">5–40 (เลเวล 1–18) (+25% พลังเวท)</number> หน่วย บวกกับ <number of=\"OverheatPercBonusDamage\" times=\"100\" unit=\"%\">4%</number> ของพลังชีวิตสูงสุด</magicDamage><br><br><rules>เปอร์เซ็นต์ความเสียหายสูงสุดที่ <number of=\"MonsterCapScaling\">90–175 (เลเวล 1–18)</number> หน่วยเมื่อใช้กับมอนสเตอร์</rules>",
+            "values": {
+                "DangerZoneHeat": [
+                    50
+                ],
+                "HeatDecayPerS": [
+                    -10
+                ],
+                "MonsterCap": [
+                    80
+                ],
+                "OverheatDuration": [
+                    4
+                ],
+                "OverheatPercBonusDamage": [
+                    0.04
+                ],
+                "OverheatingHeat": [
+                    150
+                ]
+            },
+            "formulas": {
+                "MonsterCapScaling": {
+                    "text": "90–175 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                93.6,
+                                97.375,
+                                101.325,
+                                105.45,
+                                109.75,
+                                114.225,
+                                118.875,
+                                123.7,
+                                128.7,
+                                133.875,
+                                139.225,
+                                144.75,
+                                150.45,
+                                156.325,
+                                162.375,
+                                168.6,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "OverheatAS": {
+                    "text": "30–100% (เลเวล 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.329647,
+                                0.360735,
+                                0.393265,
+                                0.427235,
+                                0.462647,
+                                0.4995,
+                                0.537794,
+                                0.577529,
+                                0.618706,
+                                0.661324,
+                                0.705382,
+                                0.750882,
+                                0.797824,
+                                0.846206,
+                                0.896029,
+                                0.947294,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalBaseDamage": {
+                    "text": "5–40 (เลเวล 1–18) (+25% พลังเวท)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.05882,
+                                9.11765,
+                                11.1765,
+                                13.2353,
+                                15.2941,
+                                17.3529,
+                                19.4118,
+                                21.4706,
+                                23.5294,
+                                25.5882,
+                                27.6471,
+                                29.7059,
+                                31.7647,
+                                33.8235,
+                                35.8824,
+                                37.9412,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% พลังเวท",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RumbleFlameThrower",
+            "name": "Flamespitter",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_flamespitter.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "ความร้อน 20 หน่วย",
+            "range": [
+                600
+            ],
+            "summary": "Rumble จุดไฟทำร้ายศัตรูด้านหน้าเป็นรัศมีรูปกรวย สร้างความเสียหายเวทแก่ศัตรูเป็นเวลา 3 วินาที ในระหว่างที่อยู่ใน Danger Zone สกิลนี้จะสร้างความเสียหายมากยิ่งขึ้น",
+            "description": "Rumble พ่นไฟด้วยปืนพ่นไฟ สร้างความเสียหายเวท 50/75/100/125/150 (+105% พลังเวท) หน่วย บวกกับอีก 6/6.5/7/7.5/8% จากพลังชีวิตสูงสุด เป็นเวลา 3 วินาที และลดลงเป็น 70% เมื่อใช้กับมินเนี่ยน\nโซนอันตราย: ความเสียหายเวทจะเพิ่มเป็น 75/112.5/150/187.5/225 (+157.5% พลังเวท) หน่วย บวกกับอีก 9/9.75/10.5/11.25/12% ตามพลังชีวิตสูงสุด\nเปอร์เซ็นต์ความเสียหายสูงสุดที่ 65–300 (เลเวล 1–18) หน่วยเมื่อใช้กับมอนสเตอร์",
+            "markup": "Rumble พ่นไฟด้วยปืนพ่นไฟ สร้าง<magicDamage>ความเสียหายเวท <number of=\"FlatDamage\">50/75/100/125/150 (+105% พลังเวท)</number> หน่วย บวกกับอีก <number of=\"HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8%</number> จากพลังชีวิตสูงสุด</magicDamage> เป็นเวลา <number of=\"FlamespitterDuration\">3</number> วินาที และลดลงเป็น <attention><number of=\"MinionMod\" times=\"100\" unit=\"%\">70%</number></attention> เมื่อใช้กับมินเนี่ยน<br><br><keywordMajor>โซนอันตราย:</keywordMajor> ความเสียหายเวทจะเพิ่มเป็น <magicDamage><number of=\"EmpoweredDamage\">75/112.5/150/187.5/225 (+157.5% พลังเวท)</number> หน่วย บวกกับอีก <number of=\"EmpoweredHealth\" times=\"100\" unit=\"%\">9/9.75/10.5/11.25/12%</number> ตามพลังชีวิตสูงสุด</magicDamage><br><br><rules>เปอร์เซ็นต์ความเสียหายสูงสุดที่ <number of=\"MonsterCap\">65–300 (เลเวล 1–18)</number> หน่วยเมื่อใช้กับมอนสเตอร์</rules>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "% พลังชีวิตสูงสุด",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BurnDuration": [
+                    0.6
+                ],
+                "DebuffTicks": [
+                    3
+                ],
+                "FlamespitterDuration": [
+                    3
+                ],
+                "HealthDamage": [
+                    0.06,
+                    0.065,
+                    0.07,
+                    0.075,
+                    0.08
+                ],
+                "InitialHeatCost": [
+                    20
+                ],
+                "MinionMod": [
+                    0.7
+                ],
+                "OverheatMulti": [
+                    1.5
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TotalTicks": [
+                    12
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "75/112.5/150/187.5/225 (+157.5% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "157.5% พลังเวท",
+                            "values": [
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredHealth": {
+                    "text": "9/9.75/10.5/11.25/12%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09,
+                                0.0975,
+                                0.105,
+                                0.1125,
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamage": {
+                    "text": "50/75/100/125/150 (+105% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% พลังเวท",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "35/52.5/70/87.5/105 (+73.5% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                52.5,
+                                70,
+                                87.5,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "73.5% พลังเวท",
+                            "values": [
+                                0.735
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "65–300 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                74.9529,
+                                85.3897,
+                                96.3103,
+                                107.715,
+                                119.603,
+                                131.975,
+                                144.831,
+                                158.171,
+                                171.994,
+                                186.301,
+                                201.093,
+                                216.368,
+                                232.126,
+                                248.369,
+                                265.096,
+                                282.306,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RumbleShield",
+            "name": "Scrap Shield",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_scrapshield.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "ความร้อน 20 หน่วย",
+            "range": [
+                20
+            ],
+            "summary": "Rumble สร้างโล่ขึ้นมาป้องกันความเสียหายที่จะได้รับ และทำให้เขาเคลื่อนที่เร็วขึ้น ในระหว่างที่อยู่ใน Danger Zone ความแข็งแกร่งของโล่ และความเร็วเคลื่อนที่จะเพิ่มมากยิ่งขึ้น",
+            "description": "Rumble สร้างบาเรียขึ้นมาและได้รับโล่ป้องกันความเสียหาย 25/55/85/115/145 (+30% พลังเวท) (+4% พลังชีวิตสูงสุด) หน่วย เป็นเวลา 1.5 วินาที และได้รับความเร็วเคลื่อนที่ 10/15/20/25/30% เป็นเวลา 1 วินาที\nโซนอันตราย: บาเรียนี้มอบโล่ป้องกันความเสียหาย 37.5/82.5/127.5/172.5/217.5 (+45% พลังเวท) (+6% พลังชีวิตสูงสุด) หน่วย และความเร็วเคลื่อนที่ 15/22.5/30/37.5/45% แทน",
+            "markup": "Rumble สร้างบาเรียขึ้นมาและได้รับ<shield>โล่ป้องกันความเสียหาย <number of=\"TotalShield\">25/55/85/115/145 (+30% พลังเวท) (+4% พลังชีวิตสูงสุด)</number> หน่วย</shield> เป็นเวลา <number of=\"ShieldDuration\">1.5</number> วินาที และได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></speed> เป็นเวลา <number of=\"MoveSpeedDuration\">1</number> วินาที<br><br><keywordMajor>โซนอันตราย:</keywordMajor> บาเรียนี้มอบ<shield>โล่ป้องกันความเสียหาย <number of=\"EmpoweredShield\">37.5/82.5/127.5/172.5/217.5 (+45% พลังเวท) (+6% พลังชีวิตสูงสุด)</number> หน่วย</shield> และ<speed>ความเร็วเคลื่อนที่ <number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">15/22.5/30/37.5/45%</number> </speed>แทน",
+            "levelUp": [
+                {
+                    "name": "โล่ป้องกันความเสียหาย",
+                    "text": "25/55/85/115/145"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่",
+                    "text": "10/15/20/25/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseShield": [
+                    25,
+                    55,
+                    85,
+                    115,
+                    145
+                ],
+                "HealthShield": [
+                    0.04
+                ],
+                "HeatCost": [
+                    20
+                ],
+                "MoveSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "15/22.5/30/37.5/45%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.225,
+                                0.3,
+                                0.375,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredShield": {
+                    "text": "37.5/82.5/127.5/172.5/217.5 (+45% พลังเวท) (+6% พลังชีวิตสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                37.5,
+                                82.5,
+                                127.5,
+                                172.5,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% พลังเวท",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "25/55/85/115/145 (+30% พลังเวท) (+4% พลังชีวิตสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                55,
+                                85,
+                                115,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RumbleGrenade",
+            "name": "Electro Harpoon",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_electroharpoon.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "ความร้อน 20 หน่วย",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                6
+            ],
+            "range": [
+                850
+            ],
+            "summary": "Rumble ยิงฉมวกออกไปช็อตเป้าหมายของเขา สร้างความเสียหายเวทและสโลว์ความเร็วเคลื่อนที่ของพวกเขา พร้อมทั้งลดค่าต้านทานเวทของพวกเขา Rumble สามารถพกฉมวกได้พร้อมกันสูงสุด 2 อัน ในระหว่างที่อยู่ใน Danger Zone ความเสียหายและอัตราสโลว์จะเพิ่มขึ้น",
+            "description": "Rumble ปล่อยฉมวกไฟฟ้าที่สร้างความเสียหายเวท 55/80/105/130/155 (+50% พลังเวท) หน่วย และสโลว์ศัตรู 15/20/25/30/35% เป็นเวลา 2 วินาที พร้อมทั้งลดค่าต้านทานเวทของศัตรู 10/12/14/16/18% เป็นเวลา 4 วินาที\nหากใช้สกิลโดนศัตรูที่ถูกสโลว์อยู่แล้วจากสกิลนี้ ผลสโลว์จะเพิ่มเป็น 30/40/50/60/70% และลดค่าต้านทานเวทของศัตรู 20/24/28/32/36%\nโซนอันตราย: ฉมวกจะสร้างความเสียหายเวท 82.5/120/157.5/195/232.5 (+75% พลังเวท) หน่วยแทน และผลสโลว์และการลดค่าต้านทานเวทจะเพิ่มเป็น 50%",
+            "markup": "Rumble ปล่อยฉมวกไฟฟ้าที่สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">55/80/105/130/155 (+50% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status>ศัตรู <number of=\"BaseSlowAmount\" unit=\"%\">15/20/25/30/35%</number> เป็นเวลา <number of=\"SlowDuration\">2</number> วินาที พร้อมทั้งลดค่า<scaleMR>ต้านทานเวท</scaleMR>ของศัตรู <number of=\"PercMagicPen\" times=\"100\" unit=\"%\">10/12/14/16/18%</number> เป็นเวลา <number of=\"ShredDuration\">4</number> วินาที<br><br>หากใช้สกิลโดนศัตรูที่ถูก<status>สโลว์</status>อยู่แล้วจากสกิลนี้ ผล<status>สโลว์</status>จะเพิ่มเป็น <number of=\"EmpoweredSlowAmount\" unit=\"%\">30/40/50/60/70%</number> และลดค่า<scaleMR>ต้านทานเวท</scaleMR>ของศัตรู <number of=\"EnhancedMagicPen\" times=\"100\" unit=\"%\">20/24/28/32/36%</number><br><br><keywordMajor>โซนอันตราย:</keywordMajor> ฉมวกจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"EmpDamage\">82.5/120/157.5/195/232.5 (+75% พลังเวท)</number> หน่วย</magicDamage>แทน และผล<status>สโลว์</status>และการลดค่า<scaleMR>ต้านทานเวท</scaleMR>จะเพิ่มเป็น 50%",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "ลดค่าต้านทานเวท",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BaseSlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "EmpoweredSlowAmount": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "EnhancedMagicPen": [
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36
+                ],
+                "FirstCastHeatCost": [
+                    20
+                ],
+                "PercMagicPen": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "SecondCastHeatCost": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "EmpDamage": {
+                    "text": "82.5/120/157.5/195/232.5 (+75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                82.5,
+                                120,
+                                157.5,
+                                195,
+                                232.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% พลังเวท",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RumbleGrenadeMissile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "RumbleGrenadeMissileDangerZone",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RumbleCarpetBomb",
+            "name": "The Equalizer",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                105,
+                80
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                1750
+            ],
+            "summary": "Rumble ยิงจรวดมิสไซต์ออกไป สร้างความเสียหายเวทและสร้างกำแพงไฟขึ้นมา ซึ่งมันจะสร้างความเสียหายและลดความเร็วเคลื่อนที่ศัตรู",
+            "description": "Rumble ปล่อยจรวดออกไปเป็นเส้นตรง สร้างพื้นที่เผาไหม้ที่จะสโลว์ศัตรู 35% และสร้างความเสียหายเวท 120/200/280 (+48% พลังเวท) หน่วยต่อวินาที เป็นเวลา 4.5 วินาที\nRumble สามารถควบคุมทิศทางการวางพื้นที่เผาไหม้ได้ด้วยการคลิกและลากเมาส์ ในขณะที่ร่ายสกิลนี้",
+            "markup": "Rumble ปล่อยจรวดออกไปเป็นเส้นตรง สร้างพื้นที่เผาไหม้ที่จะ<status>สโลว์</status>ศัตรู <number of=\"SlowAmount\" unit=\"%\">35%</number> และสร้าง<magicDamage>ความเสียหายเวท <number of=\"DamagePerSecond\">120/200/280 (+48% พลังเวท)</number> หน่วย</magicDamage>ต่อวินาที เป็นเวลา <number of=\"TrailDuration\">4.5</number> วินาที<br><br>Rumble สามารถควบคุมทิศทางการวางพื้นที่เผาไหม้ได้ด้วยการคลิกและลากเมาส์ ในขณะที่ร่ายสกิลนี้",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายต่อวินาที",
+                    "text": "120/200/280"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "130/105/80"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    120,
+                    200,
+                    280
+                ],
+                "BurnLingerTime": [
+                    1
+                ],
+                "MaxBurnSeconds": [
+                    5
+                ],
+                "NumMissiles": [
+                    6
+                ],
+                "SlowAmount": [
+                    35
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "120/200/280 (+48% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% พลังเวท",
+                            "values": [
+                                0.48
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "540/900/1260 (+216% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                540,
+                                900,
+                                1260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "216% พลังเวท",
+                            "values": [
+                                2.16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RumbleCarpetBombMissile",
+                    "speed": 1600,
+                    "width": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1700
+            ],
+            "displayRange": [
+                1750
+            ],
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ความเสียหายต่อเนื่อง",
+        "นักเวทแนวหน้า"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RumbleBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RumbleCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RumbleBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

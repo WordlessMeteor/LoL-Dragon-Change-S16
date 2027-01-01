@@ -1,0 +1,690 @@
+{
+    "id": 60055,
+    "alias": "Jade_Katarina",
+    "name": "Katarina",
+    "title": "Ác Kiếm",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60055.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.74,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 505,
+        "healthPerLevel": 80,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KatarinaPassive",
+            "name": "Tham Lam",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_voracity2.png",
+            "ranks": 1,
+            "range": [
+                340
+            ],
+            "summary": "Tham gia hạ gục tướng giảm thời gian hồi chiêu của Katarina.",
+            "description": "Tham gia hạ gục tướng giảm thời gian hồi chiêu của Katarina đi 15 giây.",
+            "markup": "Tham gia hạ gục tướng giảm thời gian hồi chiêu của Katarina đi <number of=\"CooldownRefund\">15</number> giây.",
+            "values": {
+                "CooldownRefund": [
+                    15
+                ]
+            },
+            "castRange": [
+                340
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KatarinaQ",
+            "name": "Phi Dao",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_bouncingblade.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                675
+            ],
+            "summary": "Katarina ném một chiếc dao găm nảy từ kẻ địch này sang kẻ địch khác, gây sát thương phép.",
+            "description": "Ném một chiếc dao găm gây 60/85/110/135/160 (+45% SMPT) sát thương phép. Dao găm nảy sang 4 kẻ địch gần nhất, gây ít đi 10% sát thương với mỗi lần nảy.\nKẻ địch trúng chiêu sẽ bị đánh dấu trong 4.25 giây. Đòn đánh thường hoặc kỹ năng của Katarina sẽ tiêu thụ dấu ấn, gây thêm 15/30/45/60/75 (+15% SMPT) sát thương phép.",
+            "markup": "Ném một chiếc dao găm gây <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+45% SMPT)</number></magicDamage> sát thương phép. Dao găm nảy sang <number of=\"MaxBounces\">4</number> kẻ địch gần nhất, gây ít đi <number of=\"DamageFalloff\" times=\"100\" unit=\"%\">10%</number> sát thương với mỗi lần nảy.<br><br>Kẻ địch trúng chiêu sẽ bị đánh dấu trong <number of=\"MarkDuration\">4.25</number> giây. Đòn đánh thường hoặc kỹ năng của Katarina sẽ tiêu thụ dấu ấn, gây thêm <magicDamage><number of=\"{af87ec29}\">15/30/45/60/75 (+15% SMPT)</number></magicDamage> sát thương phép.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Sát Thương Dấu Ấn",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BounceOffset": [
+                    350
+                ],
+                "BounceRadius": [
+                    450
+                ],
+                "DamageFalloff": [
+                    0.1
+                ],
+                "MarkAPRatio": [
+                    0.15
+                ],
+                "MarkDuration": [
+                    4.25
+                ],
+                "MaxBounces": [
+                    4
+                ],
+                "ProcDamage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "QAPRatio": [
+                    0.45
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+45% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SMPT",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{af87ec29}": {
+                    "text": "15/30/45/60/75 (+15% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45,
+                                60,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SMPT",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KatarinaQ",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        675
+                    ]
+                },
+                {
+                    "spell": "Jade_KatarinaQMis",
+                    "movement": "time",
+                    "travelTime": 0.15,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KatarinaW",
+            "name": "Ác Kiếm",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_killerinstincts.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Không Tiêu hao",
+            "summary": "Katarina xoay những lưỡi dao quanh mình, gây sát thương phép lên tất cả kẻ địch trong vùng ảnh hưởng. Nếu đánh trúng Tướng địch, Katarina tăng mạnh tốc độ di chuyển trong thời gian ngắn.",
+            "description": "Xoay dao găm thành vòng tròn, gây 40/75/110/145/180 (+25% SMPT) (+60% SMCK cộng thêm) sát thương phép. Nếu đánh trúng Tướng địch, Katarina được tăng 15/20/25/30/35% Tốc Độ Di Chuyển trong 1 giây.",
+            "markup": "Xoay dao găm thành vòng tròn, gây <number of=\"TotalDamage\">40/75/110/145/180 (+25% SMPT) (+60% SMCK cộng thêm)</number> sát thương phép. Nếu đánh trúng Tướng địch, Katarina được tăng <number of=\"Haste\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> <speed>Tốc Độ Di Chuyển</speed> trong <number of=\"BuffDuration\">1</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "40/75/110/145/180"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "APRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    40,
+                    75,
+                    110,
+                    145,
+                    180
+                ],
+                "BuffDuration": [
+                    1
+                ],
+                "Haste": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "QHealingReductionDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/75/110/145/180 (+25% SMPT) (+60% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                75,
+                                110,
+                                145,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SMPT",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% SMCK cộng thêm",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KatarinaE",
+            "name": "Ám Sát",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_shunpo.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                725
+            ],
+            "summary": "Katarina lập tức di chuyển đến vị trí của mục tiêu và giảm sát thương nhận vào từ kẻ địch trong vài giây. Nếu mục tiêu là kẻ địch, cô ấy sẽ gây sát thương.",
+            "description": "Di chuyển đến vị trí của mục tiêu. Gây 60/85/110/135/160 (+40% SMPT) sát thương phép nếu mục tiêu là kẻ địch.\nSau khi sử dụng Ám Sát, Katarina được giảm 15% sát thương nhận vào trong 1.5 giây.",
+            "markup": "Di chuyển đến vị trí của mục tiêu. Gây <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% SMPT)</number> sát thương phép</magicDamage> nếu mục tiêu là kẻ địch.<br><br>Sau khi sử dụng Ám Sát, Katarina được giảm <number of=\"DamageReduction\" unit=\"%\">15%</number> sát thương nhận vào trong <number of=\"DamageReductionDuration\">1.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "12/10.5/9/7.5/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DamageReduction": [
+                    15
+                ],
+                "DamageReductionDuration": [
+                    1.5
+                ],
+                "EAPRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KatarinaETrail",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KatarinaR",
+            "name": "Bông Sen Tử Thần",
+            "icon": "game/assets/ux/jade/s3icons/samesized/katarina_deathlotus.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                52.5,
+                45
+            ],
+            "costText": "Không Tiêu hao",
+            "range": [
+                550
+            ],
+            "summary": "Katarina tạo thành một cơn lốc phi dao, phóng dao găm với tốc độ vô song vào Tướng địch gần đó, gây lượng sát thương lớn và áp dụng hiệu ứng Vết Thương Sâu.",
+            "description": "Tạo thành một cơn lốc phi dao, phóng dao găm vào 3 Tướng địch gần nhất, gây 400/575/750 (+375% SMCK cộng thêm) (+250% SMPT cộng thêm) sát thương phép trong vòng 2.5 giây. Kẻ địch trúng chiêu sẽ chịu Vết Thương Sâu 50% trong 3 giây.",
+            "details": "Vết Thương Sâu: Giảm hiệu quả của những hiệu ứng Hồi Máu và Hồi Phục.",
+            "markup": "Tạo thành một cơn lốc phi dao, phóng dao găm vào <number of=\"MaxTargets\">3</number> Tướng địch gần nhất, gây <magicDamage><number of=\"{3dd8ef4a}\">400/575/750 (+375% SMCK cộng thêm) (+250% SMPT cộng thêm)</number> sát thương phép</magicDamage> trong vòng <number of=\"ChannelDuration\">2.5</number> giây. Kẻ địch trúng chiêu sẽ chịu <status>Vết Thương Sâu</status> <number of=\"GrievousWoundsAmount\" times=\"100\" unit=\"%\">50%</number> trong <number of=\"GrievousWoundsDuration\">3</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "400/575/750"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "60/52.5/45"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.375
+                ],
+                "APRatio": [
+                    0.25
+                ],
+                "ChannelDuration": [
+                    2.5
+                ],
+                "DamageInstance": [
+                    40,
+                    57.5,
+                    75
+                ],
+                "Duration": [
+                    2.5
+                ],
+                "GrievousWoundsAmount": [
+                    0.5
+                ],
+                "GrievousWoundsDuration": [
+                    3
+                ],
+                "MaxTargets": [
+                    3
+                ],
+                "MaximumHits": [
+                    10
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "40/57.5/75 (+37.5% SMCK cộng thêm) (+25% SMPT cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                57.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "37.5% SMCK cộng thêm",
+                            "values": [
+                                0.375
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "25% SMPT cộng thêm",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{3dd8ef4a}": {
+                    "text": "400/575/750 (+375% SMCK cộng thêm) (+250% SMPT cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                400,
+                                575,
+                                750
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "375% SMCK cộng thêm",
+                            "values": [
+                                3.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "250% SMPT cộng thêm",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KatarinaRMis",
+                    "speed": 1450,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_KatarinaRTrigger",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        11100
+                    ]
+                },
+                {
+                    "spell": "Jade_KatarinaRTriggerSound",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        11100
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Cơ Động",
+        "Dồn Sát Thương"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KatarinaBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KatarinaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KatarinaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

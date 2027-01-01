@@ -1,0 +1,574 @@
+{
+    "id": 60054,
+    "alias": "Jade_Malphite",
+    "name": "マルファイト",
+    "title": "モノリスの欠片",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60054.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 513,
+        "healthPerLevel": 90,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MalphiteShield",
+            "name": "グラナイトシールド",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_graniteshield.png",
+            "ranks": 1,
+            "summary": "ダメージを吸収する岩のシールドを生成する。このシールドはしばらく攻撃を受けずにいると再生する。",
+            "description": "10秒間ダメージを受けずにいると、岩のシールドが発生する。このシールドはダメージを10% 最大体力吸収する。",
+            "markup": "<number of=\"PassiveCooldown\">10</number>秒間ダメージを受けずにいると、岩のシールドが発生する。このシールドは<shield>ダメージを<number of=\"TotalShield\">10% 最大体力</number></shield>吸収する。",
+            "values": {
+                "PassiveCooldown": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "10% 最大体力",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% 最大体力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MalphiteSeismicShard",
+            "name": "サイズミックシャード",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_seismicshard.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 マナ",
+            "range": [
+                625
+            ],
+            "summary": "指定した対象に向かって岩の円盤を転がし、衝突時にダメージを与えて移動速度を奪う。",
+            "description": "対象に70/120/170/220/270 (+60% 魔力)の魔法ダメージを与え、4秒間、対象の移動速度を14/17/20/23/26%奪う。",
+            "markup": "対象に<magicDamage><number of=\"QDamageCalc\">70/120/170/220/270 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">4</number>秒間、対象の<speed>移動速度を<number of=\"SpeedSteal\" unit=\"%\">14/17/20/23/26%</number></speed>奪う。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "14/17/20/23/26%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "SlowDuration": [
+                    4
+                ],
+                "SpeedSteal": [
+                    14,
+                    17,
+                    20,
+                    23,
+                    26
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/120/170/220/270 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MalphiteSeismicShard",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "minSpeed": 1200,
+                    "maxSpeed": 1200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MalphiteObduracy",
+            "name": "ブルータルストライク",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_brutalstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "summary": "通常攻撃の際に対象だけでなく、その周囲にいるユニットにもダメージを与えるようになる。「ブルータルストライク」を発動すると、短時間、物理防御と攻撃力が大幅に増加する。",
+            "description": "自動効果: 通常攻撃が、対象の周囲のユニットに攻撃力の30/38/46/54/62%にあたるダメージを与える。\n発動効果: 6秒間、物理防御と攻撃力が20/25/30/35/40%増加する。",
+            "markup": "<spellPassive>自動効果: </spellPassive>通常攻撃が、対象の周囲のユニットに<physicalDamage>攻撃力</physicalDamage>の<number of=\"Jade_MalphiteObduracyPercentDamage\" times=\"100\" unit=\"%\">30/38/46/54/62%</number>にあたるダメージを与える。<br><br><spellActive>発動効果: </spellActive><number of=\"BuffDuration\">6</number>秒間、<scaleArmor>物理防御</scaleArmor>と<physicalDamage>攻撃力</physicalDamage>が<number of=\"ArmorBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>増加する。",
+            "levelUp": [
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "なぎ払いダメージ量",
+                    "text": "30/38/46/54/62%"
+                },
+                {
+                    "name": "増加攻撃力反映率",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "増加物理防御",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "ADBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ArmorBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Jade_MalphiteObduracyPercentDamage": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MalphiteLandslide",
+            "name": "グラウンドスラム",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_groundslam.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "summary": "地面を強打して衝撃波を起こし、自身の物理防御に応じた魔法ダメージを与える。衝撃波に当たった敵は、攻撃速度が短時間低下する。",
+            "description": "地面をたたきつけて衝撃波を起こし、周囲の敵ユニットに60/100/140/180/220 (+20% 魔力) (+30% 物理防御)の魔法ダメージを与え、攻撃速度を3秒間30/35/40/45/50%低下させる。\nこのスキルは自身の物理防御の30%に相当する追加ダメージを与える。",
+            "markup": "地面をたたきつけて衝撃波を起こし、周囲の敵ユニットに<magicDamage><number of=\"EDamageCalc\">60/100/140/180/220 (+20% 魔力) (+30% 物理防御)</number>の魔法ダメージ</magicDamage>を与え、攻撃速度を<number of=\"Duration\">3</number>秒間<number of=\"ASReduction\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>低下させる。<br><br>このスキルは自身の物理防御の<number of=\"ArmorScaling_Jade\" times=\"100\" unit=\"%\">30%</number>に相当する追加ダメージを与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "攻撃速度低下率",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APScaling_Jade": [
+                    0.2
+                ],
+                "ASReduction": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "ArmorScaling_Jade": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/100/140/180/220 (+20% 魔力) (+30% 物理防御)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30% 物理防御",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MalphiteUFSlash",
+            "name": "アンストッパブル・フォース",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_unstoppableforce.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "指定地点に突進し、衝突した敵ユニットにダメージを与えてノックアップする。",
+            "description": "指定地点に向かって突進し、敵に200/300/400 (+100% 魔力)の魔法ダメージを与えて、1.5秒間ノックアップする。",
+            "markup": "指定地点に向かって突進し、敵に<magicDamage><number of=\"TotalDamage\">200/300/400 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与えて、<number of=\"KnockupDuration\">1.5</number>秒間<status>ノックアップ</status>する。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "イニシエーター",
+        "行動妨害"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MalphiteBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MalphiteCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MalphiteBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

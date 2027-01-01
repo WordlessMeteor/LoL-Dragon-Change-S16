@@ -1,0 +1,798 @@
+{
+    "id": 60266,
+    "alias": "Jade_Aatrox",
+    "name": "Aatrox",
+    "title": "Quỷ Kiếm Darkin",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60266.png",
+    "resource": "Bể Máu",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 17.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 150,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 480,
+        "healthPerLevel": 85,
+        "healthRegen": 1.25,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 75,
+        "manaPerLevel": 45,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AatroxPassive",
+            "name": "Bể Máu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Khi sử dụng kỹ năng tiêu hao Máu, Aatrox tích trữ lượng sát thương tự gây ra vào Bể Máu. Khi chịu sát thương kết liễu, Aatrox rút máu từ Bể Máu để hồi máu trong thời gian ngắn. Ngoài ra, Aatrox nhận thêm 1% Tốc Độ Đánh với mỗi 2% máu tích trữ trong Bể Máu.",
+            "description": "Aatrox tích trữ sát thương tự gây ra từ các kỹ năng của mình vào Bể Máu, nhận thêm 1% Tốc Độ Đánh cho mỗi 2% tích trữ được.\nKhi nhận sát thương kết liễu, Aatrox rút cạn Bể Máu để thoát khỏi cái chết, hồi 35% Năng Lượng tối đa - 135% Năng Lượng tối đa Máu trong 3 giây. 225/200/175/150 (Cấp độ 1/6/11/16) giây Hồi Chiêu.",
+            "details": "Bể Máu của Aatrox giảm đi 2% Năng Lượng tối đa mỗi giây khi ngoài giao tranh.",
+            "markup": "Aatrox tích trữ sát thương tự gây ra từ các kỹ năng của mình vào <keywordMajor>Bể Máu</keywordMajor>, nhận thêm <attackSpeed><number of=\"AttackSpeedGain\" unit=\"%\">1%</number> Tốc Độ Đánh</attackSpeed> cho mỗi <number of=\"SpeedPerBloodWell\" unit=\"%\">2%</number> tích trữ được.<br><br>Khi nhận sát thương kết liễu, Aatrox rút cạn <keywordMajor>Bể Máu</keywordMajor> để thoát khỏi cái chết, hồi <healing><number of=\"{e8933305}\">35% Năng Lượng tối đa</number> - <number of=\"{735c0acf}\">135% Năng Lượng tối đa</number> Máu</healing> trong <number of=\"HealthGainDuration\">3</number> giây. <number of=\"PassiveCooldown\">225/200/175/150 (Cấp độ 1/6/11/16)</number> giây Hồi Chiêu.",
+            "values": {
+                "AttackSpeedGain": [
+                    1
+                ],
+                "DecayRate": [
+                    2
+                ],
+                "HealthGainDuration": [
+                    3
+                ],
+                "SpeedPerBloodWell": [
+                    2
+                ],
+                "TotalPoolPercentage": [
+                    35
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "225/200/175/150 (Cấp độ 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                225,
+                                225,
+                                225,
+                                225,
+                                225,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                175,
+                                175,
+                                175,
+                                175,
+                                175,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{735c0acf}": {
+                    "text": "135% Năng Lượng tối đa",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "135% Năng Lượng tối đa",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                },
+                "{a95da23c}": {
+                    "text": "2% Năng Lượng tối đa",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% Năng Lượng tối đa",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{e8933305}": {
+                    "text": "35% Năng Lượng tối đa",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% Năng Lượng tối đa",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AatroxQ",
+            "name": "Hắc Ám Dung Nhập",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "costText": "Tiêu hao 10% Máu hiện tại (10% Máu hiện tại).",
+            "range": [
+                650
+            ],
+            "summary": "Aatrox bay lên không rồi dậm mạnh xuống vị trí chỉ định, gây sát thương và hất tung kẻ địch ở tâm điểm va chạm.",
+            "description": "Aatrox bay lên không rồi dậm mạnh xuống, gây 70/115/160/205/250 (+60% SMCK cộng thêm) sát thương vật lý lên tất cả kẻ địch xung quanh và Hất Tung các mục tiêu ở tâm điểm va chạm trong 1 giây.",
+            "markup": "Aatrox bay lên không rồi dậm mạnh xuống, gây <physicalDamage><number of=\"QDamage\">70/115/160/205/250 (+60% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> lên tất cả kẻ địch xung quanh và <status>Hất Tung</status> các mục tiêu ở tâm điểm va chạm trong <number of=\"QKnockupDuration\">1</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "QBonusADRatio": [
+                    0.6
+                ],
+                "QDamageRadius": [
+                    310
+                ],
+                "QHealthCostPercent": [
+                    0.1
+                ],
+                "QKnockupDuration": [
+                    1
+                ],
+                "QKnockupRadius": [
+                    190
+                ],
+                "QMaxLeapRange": [
+                    650
+                ]
+            },
+            "formulas": {
+                "HealthCost": {
+                    "text": "10% Máu hiện tại",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "10% Máu hiện tại",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "70/115/160/205/250 (+60% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% SMCK cộng thêm",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "area"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AatroxW",
+            "name": "Khát Máu / Nợ Máu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_w2.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "Không Tiêu Hao",
+            "summary": "Khi bật, mỗi đòn đánh thứ ba liên tiếp, Aatrox gây thêm sát thương nhưng tiêu hao Máu của bản thân. Khi tắt, mỗi đòn đánh thứ ba liên tiếp, Aatrox hồi Máu.",
+            "description": "Bật/Tắt: Aatrox chuyển đổi giữa Khát Máu và Nợ Máu, nhận hiệu ứng cộng thêm sau mỗi đòn đánh thứ ba.\nKhát Máu: Aatrox hồi lại 20/25/30/35/40 (+25% SMCK cộng thêm) Máu, tăng lên 60/75/90/105/120 (+75% SMCK cộng thêm) khi còn dưới 50% Máu.\nNợ Máu: Aatrox gây thêm 60/95/130/165/200 (+100% SMCK cộng thêm) sát thương vật lý và mất 15/23.75/32.5/41.25/50 (+25% SMCK cộng thêm) Máu.",
+            "markup": "<toggle>Bật/Tắt:</toggle> Aatrox chuyển đổi giữa <keywordMajor>Khát Máu</keywordMajor> và <keywordMajor>Nợ Máu</keywordMajor>, nhận hiệu ứng cộng thêm sau mỗi đòn đánh <attention>thứ ba</attention>.<br><br><keywordMajor>Khát Máu: </keywordMajor>Aatrox hồi lại <healing><number of=\"{fc3ca7f8}\">20/25/30/35/40 (+25% SMCK cộng thêm)</number> Máu</healing>, tăng lên <healing><number of=\"{049d8bc1}\">60/75/90/105/120 (+75% SMCK cộng thêm)</number></healing> khi còn dưới <scaleHealth><number of=\"LowHealthPercent\" unit=\"%\">50%</number> Máu</scaleHealth>.<br><br><keywordMajor>Nợ Máu: </keywordMajor>Aatrox gây thêm <physicalDamage><number of=\"WDamage\">60/95/130/165/200 (+100% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và <font color='#FF3300'>mất <number of=\"{10284fb6}\">15/23.75/32.5/41.25/50 (+25% SMCK cộng thêm)</number> Máu</font>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Hồi máu",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "LowHealthPercent": [
+                    50
+                ],
+                "WBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "WBaseHeal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WDamageADRatio": [
+                    1
+                ],
+                "WHealADRatio": [
+                    0.25
+                ],
+                "WLowHealthHealBonus": [
+                    3
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "60/95/130/165/200 (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{049d8bc1}": {
+                    "text": "60/75/90/105/120 (+75% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% SMCK cộng thêm",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{10284fb6}": {
+                    "text": "15/23.75/32.5/41.25/50 (+25% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                23.75,
+                                32.5,
+                                41.25,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% SMCK cộng thêm",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{4e552c11}": {
+                    "text": "60/75/90/105/120 (+75% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% SMCK cộng thêm",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{fc3ca7f8}": {
+                    "text": "20/25/30/35/40 (+25% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% SMCK cộng thêm",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AatroxE",
+            "name": "Lưỡi Kiếm Thống Khổ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Tiêu hao 5% Máu hiện tại (5% Máu hiện tại).",
+            "range": [
+                1000
+            ],
+            "summary": "Aatrox giải phóng sức mạnh từ thanh kiếm của mình, gây sát thương và làm chậm tất cả kẻ địch trúng chiêu.",
+            "description": "Aatrox giải phóng sức mạnh từ thanh kiếm của mình, gây 75/120/165/210/255 (+60% SMPT) (+60% SMCK cộng thêm) sát thương phép lên tất cả kẻ địch trúng chiêu và Làm Chậm chúng đi 40% trong 1.75/2/2.25/2.5/2.75 giây.",
+            "markup": "Aatrox giải phóng sức mạnh từ thanh kiếm của mình, gây <magicDamage><number of=\"EDamage\">75/120/165/210/255 (+60% SMPT) (+60% SMCK cộng thêm)</number> sát thương phép</magicDamage> lên tất cả kẻ địch trúng chiêu và <status>Làm Chậm</status> chúng đi <number of=\"ESlowAmount\" unit=\"%\">40%</number> trong <number of=\"ESlowDuration\">1.75/2/2.25/2.5/2.75</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "1.75/2/2.25/2.5/2.75"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "EAPRatio": [
+                    0.6
+                ],
+                "EBaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EBonusADRatio": [
+                    0.6
+                ],
+                "EHealthCostPercent": [
+                    0.05
+                ],
+                "ESlowAmount": [
+                    40
+                ],
+                "ESlowDuration": [
+                    1.75,
+                    2,
+                    2.25,
+                    2.5,
+                    2.75
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "75/120/165/210/255 (+60% SMPT) (+60% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% SMCK cộng thêm",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "HealthCost": {
+                    "text": "5% Máu hiện tại",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "5% Máu hiện tại",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxEConeMissile",
+                    "speed": 1250,
+                    "width": 40,
+                    "castRange": [
+                        1080
+                    ]
+                },
+                {
+                    "spell": "Jade_AatroxEConeMissile2",
+                    "speed": 1250,
+                    "width": 15,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AatroxR",
+            "name": "Kiếm Đồ Sát",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "costText": "Không Tiêu Hao",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox hút máu của kẻ thù, gây sát thương lên tất cả tướng địch xung quanh, đồng thời tăng Tốc Độ Đánh và Tầm Đánh trong thời gian ngắn.",
+            "description": "Aatrox hút máu của kẻ thù, gây 200/300/400 (+100% SMPT) sát thương phép lên tất cả tướng địch xung quanh, tăng Tốc Độ Đánh thêm 40/50/60% và tăng 175 Tầm Đánh trong 12 giây.",
+            "markup": "Aatrox hút máu của kẻ thù, gây <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% SMPT)</number> sát thương phép</magicDamage> lên tất cả tướng địch xung quanh, tăng <attackSpeed>Tốc Độ Đánh thêm <number of=\"RAttackSpeed\" times=\"100\" unit=\"%\">40/50/60%</number></attackSpeed> và tăng <attention><number of=\"RBonusRange\">175</number> Tầm Đánh</attention> trong <number of=\"RDuration\">12</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RBonusRange": [
+                    175
+                ],
+                "RDuration": [
+                    12
+                ],
+                "RRadius": [
+                    550
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxRHeal",
+                    "speed": 1500,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Sát Thương Lâu Dài",
+        "Hồi Máu Bản Thân"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack"
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack1"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

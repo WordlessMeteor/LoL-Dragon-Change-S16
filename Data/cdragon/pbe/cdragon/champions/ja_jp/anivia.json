@@ -1,0 +1,759 @@
+{
+    "id": 34,
+    "alias": "Anivia",
+    "name": "アニビア",
+    "title": "氷の不死鳥",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/34.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19,
+        "armorPerLevel": 4.1,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.68,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 92,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 495,
+        "manaPerLevel": 45,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RebirthMarker",
+            "name": "再誕",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_p.png",
+            "ranks": 1,
+            "summary": "アニビアは力尽きると、体力が最大の状態で卵に戻る。",
+            "description": "アニビアは力尽きると体力が最大の状態で卵に戻り、物理防御と魔法防御に-40/-25/-10/5/20 (レベル 1/5/8/12/15)の補正がかかる。卵状態のまま6秒経過すると、その時点の状態で復活する。",
+            "markup": "アニビアは力尽きると体力が最大の状態で卵に戻り、<scaleArmor>物理防御</scaleArmor>と<scaleMR>魔法防御</scaleMR>に<Level><number of=\"BonusResists\">-40/-25/-10/5/20 (レベル 1/5/8/12/15)</number></Level>の補正がかかる。卵状態のまま6秒経過すると、その時点の状態で復活する。",
+            "values": {
+                "Cooldown": [
+                    240
+                ]
+            },
+            "formulas": {
+                "BonusResists": {
+                    "text": "-40/-25/-10/5/20 (レベル 1/5/8/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                -40,
+                                -40,
+                                -40,
+                                -40,
+                                -25,
+                                -25,
+                                -25,
+                                -10,
+                                -10,
+                                -10,
+                                -10,
+                                5,
+                                5,
+                                5,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "BonusResistsTooltip": {
+                    "text": "40/25/10/-5/-20 (レベル 1/5/8/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                25,
+                                25,
+                                25,
+                                10,
+                                10,
+                                10,
+                                10,
+                                -5,
+                                -5,
+                                -5,
+                                -20,
+                                -20,
+                                -20,
+                                -20
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "Cooldown": [
+                            60
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "FlashFrost",
+            "name": "フラッシュフロスト",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 マナ",
+            "range": [
+                1075
+            ],
+            "summary": "指定方向に両翼で力強く羽ばたいて、氷の塊を放つ。氷は触れた敵に魔法ダメージと「チルド」を与える。最大距離に達するかこのスキルを再使用すると氷の塊が炸裂して、範囲内の敵にダメージとスタンを与える。",
+            "description": "巨大な氷の塊を発射して50/70/90/110/130 (+25% 魔力)の魔法ダメージを与え、3秒間敵を「チルド」状態にし、20/30/40%のスロウ効果を付与する。最大射程に到達すると氷の塊は炸裂し、敵に1.1/1.2/1.3/1.4/1.5秒間のスタン効果と、60/95/130/165/200 (+45% 魔力)の魔法ダメージを与える。\n氷が飛んでいる最中に再発動すると早めに炸裂させられる。",
+            "markup": "巨大な氷の塊を発射して<magicDamage><number of=\"TotalPassthroughDamage\">50/70/90/110/130 (+25% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">3</number>秒間敵を<keywordMajor>「チルド」</keywordMajor>状態にし、<number of=\"GlacialStorm:SlowAmount\" unit=\"%\">20/30/40%</number>の<status>スロウ効果</status>を付与する。最大射程に到達すると氷の塊は炸裂し、敵に<number of=\"StunDuration\">1.1/1.2/1.3/1.4/1.5</number>秒間の<status>スタン効果</status>と、<magicDamage><number of=\"TotalExplosionDamage\">60/95/130/165/200 (+45% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>氷が飛んでいる最中に<recast>再発動</recast>すると早めに炸裂させられる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "爆発ダメージ",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "スタン効果時間",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ExplosionBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "PassthroughBaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ]
+            },
+            "formulas": {
+                "GlacialStorm:SlowAmount": {
+                    "text": "20/30/40",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "60/95/130/165/200 (+45% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔力",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassthroughDamage": {
+                    "text": "50/70/90/110/130 (+25% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "FlashFrostSpell",
+                    "speed": 950,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Crystallize",
+            "name": "アイスウォール",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "空気中の水分を凝縮して氷の壁をつくり、相手の移動を妨害する。壁は数秒後に溶けて消滅する。",
+            "description": "幅400/500/600/700/800ユニットの氷の壁を作り出す。壁は5秒後に溶けて消滅する。",
+            "markup": "幅<number of=\"WallWidth\">400/500/600/700/800</number>ユニットの氷の壁を作り出す。壁は<number of=\"WallDuration\">5</number>秒後に溶けて消滅する。",
+            "levelUp": [
+                {
+                    "name": "幅",
+                    "text": "400/500/600/700/800"
+                }
+            ],
+            "values": {
+                "ChampPushDistance": [
+                    120
+                ],
+                "NonChampPushDistance": [
+                    250
+                ],
+                "WallChunks": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "WallDuration": [
+                    5
+                ],
+                "WallWidth": [
+                    400,
+                    500,
+                    600,
+                    700,
+                    800
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Frostbite",
+            "name": "フロストバイト",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_e.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                650
+            ],
+            "summary": "翼をはためかせて対象を凍てつく氷柱で攻撃し、ダメージを与える。直前に「フラッシュフロスト」が当たったか、最大範囲の「ブリザード」でダメージを受けた対象には、2倍のダメージを与える。",
+            "description": "敵を凍てつく氷柱で攻撃して、55/80/105/130/155 (+55% 魔力)の魔法ダメージを与える。「チルド」状態の敵には、代わりに110/160/210/260/310 (+110% 魔力)の魔法ダメージを与える。",
+            "markup": "敵を凍てつく氷柱で攻撃して、<magicDamage><number of=\"TotalDamage\">55/80/105/130/155 (+55% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<keywordMajor>「チルド」</keywordMajor>状態の敵には、代わりに<magicDamage><number of=\"EmpoweredDamage\">110/160/210/260/310 (+110% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "55/80/105/130/155"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "110/160/210/260/310 (+110% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 魔力",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+55% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔力",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Frostbite",
+                    "speed": 1600,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GlacialStorm",
+            "name": "ブリザード",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_r.png",
+            "ranks": 3,
+            "cooldown": [
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 + 毎秒35/45/55マナ",
+            "range": [
+                750
+            ],
+            "summary": "指定範囲に激しい吹雪を召喚する。吹雪は範囲内の敵に継続ダメージを与え「チルド」を付与する。",
+            "description": "発動中: 激しい吹雪を召喚し、敵に20/30/40%のスロウ効果を付与し、毎秒30/45/60 (+12.5% 魔力)の魔法ダメージを与える。「ブリザード」は1.5秒かけて効果範囲が拡大する。\n「ブリザード」の効果範囲が最大の時は、対象を「チルド」状態にして30/45/60%のスロウ効果を付与し、毎秒90/135/180 (+37.5% 魔力)の魔法ダメージを与えるようになる。",
+            "details": "吹雪はアニビアとの距離が遠くなりすぎると終了する。",
+            "markup": "<toggle>発動中:</toggle> 激しい吹雪を召喚し、敵に<number of=\"SlowAmount\" unit=\"%\">20/30/40%</number>の<status>スロウ効果</status>を付与し、<magicDamage>毎秒<number of=\"TotalDamagePerSecond\">30/45/60 (+12.5% 魔力)</number>の魔法ダメージ</magicDamage>を与える。「ブリザード」は<number of=\"GrowthTime\">1.5</number>秒かけて効果範囲が拡大する。<br><br>「ブリザード」の効果範囲が最大の時は、対象を<keywordMajor>「チルド」</keywordMajor>状態にして<number of=\"SlowPercentEmpoweredTT\" unit=\"%\">30/45/60%</number>の<status>スロウ効果</status>を付与し、<magicDamage>毎秒<number of=\"EmpoweredDamagePerSecondTooltipOnly\">90/135/180 (+37.5% 魔力)</number>の魔法ダメージ</magicDamage>を与えるようになる。",
+            "levelUp": [
+                {
+                    "name": "毎秒ダメージ",
+                    "text": "30/45/60"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "「チルド」スロウ効果",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "毎秒マナコスト",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "4/3/2"
+                }
+            ],
+            "values": {
+                "AdditionalSlowPercentAtMax": [
+                    0.5
+                ],
+                "BonusMultiplier": [
+                    300
+                ],
+                "ChillDuration": [
+                    1
+                ],
+                "DamagePerSecond": [
+                    30,
+                    45,
+                    60
+                ],
+                "GrowthTime": [
+                    1.5
+                ],
+                "LeashBreak": [
+                    1000
+                ],
+                "LeashWarning": [
+                    1000
+                ],
+                "ManaCostPerSecond": [
+                    35,
+                    45,
+                    55
+                ],
+                "MinCooldown": [
+                    1
+                ],
+                "SlowAmount": [
+                    20,
+                    30,
+                    40
+                ],
+                "SlowDurationAtMaxMultiplier": [
+                    1.5
+                ],
+                "SlowPercentEmpoweredTT": [
+                    30,
+                    45,
+                    60
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamagePerSecondTooltipOnly": {
+                    "text": "90/135/180 (+37.5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "37.5% 魔力",
+                            "values": [
+                                0.375
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedSlow": {
+                    "text": "30/45/60",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePerSecond": {
+                    "text": "30/45/60 (+12.5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12.5% 魔力",
+                            "values": [
+                                0.125
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "範囲効果",
+        "行動妨害"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00978
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AniviaBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "AniviaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "AniviaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1500,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,680 @@
+{
+    "id": 60267,
+    "alias": "Jade_Nami",
+    "name": "Nami",
+    "title": "Nàng Tiên Cá",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60267.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 17,
+        "armorPerLevel": 4,
+        "attackDamage": 51.1,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 439,
+        "healthPerLevel": 74,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 348,
+        "manaPerLevel": 43,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NamiPassive",
+            "name": "Dậy Sóng",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namipassive.png",
+            "ranks": 1,
+            "summary": "Khi Kỹ năng của Nami trúng tướng đồng minh, họ sẽ nhận thêm Tốc độ Di chuyển trong một khoảng ngắn.",
+            "description": "Khi kỹ năng của Nami tung trúng tướng đồng minh, họ được tăng 40 Tốc Độ Di Chuyển trong 1.5 giây.",
+            "markup": "Khi kỹ năng của Nami tung trúng tướng đồng minh, họ được tăng <speed><number of=\"FlatMS\">40</number> Tốc Độ Di Chuyển</speed> trong <number of=\"BuffDuration\">1.5</number> giây.",
+            "values": {
+                "BuffDuration": [
+                    1.5
+                ],
+                "FlatMS": [
+                    40
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NamiQ",
+            "name": "Thủy Ngục",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namiq.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                875
+            ],
+            "summary": "Bắn một cái bong bóng khổng lồ vào điểm đã chọn, gây sát thương và làm choáng tất cả nạn nhân trúng phải.",
+            "description": "Bắn một bong bóng về phía khu vực chỉ định, gây 90/145/200/255/310 (+100% SMPT) sát thương phép lên kẻ địch và làm choáng chúng trong 1.5 giây.",
+            "markup": "Bắn một bong bóng về phía khu vực chỉ định, gây <magicDamage><number of=\"TotalDamageTT\">90/145/200/255/310 (+100% SMPT)</number> sát thương phép</magicDamage> lên kẻ địch và làm choáng chúng trong <number of=\"StunDuration\">1.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "90/145/200/255/310"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    255,
+                    310
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "90/145/200/255/310 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                255,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiQDummyMissile",
+                    "speed": 100,
+                    "width": 5,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.7,
+                    "castRange": [
+                        1625
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NamiW",
+            "name": "Thủy Triều",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namiw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 Năng Lượng",
+            "range": [
+                725
+            ],
+            "summary": "Phóng ra một luồng nước nảy giữa đồng minh và kẻ địch, hồi máu cho đồng minh và gây sát thương lên kẻ địch.",
+            "description": "Phóng ra một luồng nước nảy giữa đồng minh và kẻ địch.\nKhi trúng đồng minh: Hồi 65/95/125/155/185 (+30% SMPT) máu và nảy sang một tướng địch gần đó.\nKhi trúng kẻ địch: Gây 70/110/150/190/230 (+50% SMPT) sát thương phép và nảy sang một tướng đồng minh gần đó.\nChỉ nảy tới mỗi mục tiêu một lần và đánh trúng tối đa 3 mục tiêu. Sát thương bị giảm đi 15% và hồi máu bị giảm đi 15% sau mỗi lần nảy.",
+            "markup": "Phóng ra một luồng nước nảy giữa đồng minh và kẻ địch.<br><br><font color='#CCFF99'>Khi trúng đồng minh: </font><healing>Hồi <number of=\"TotalHeal\">65/95/125/155/185 (+30% SMPT)</number> máu</healing> và nảy sang một tướng địch gần đó.<br><br><font color='#FF9999'>Khi trúng kẻ địch: </font>Gây <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% SMPT)</number> sát thương phép</magicDamage> và nảy sang một tướng đồng minh gần đó.<br><br>Chỉ nảy tới mỗi mục tiêu một lần và đánh trúng tối đa <number of=\"MaxTargets\">3</number> mục tiêu. Sát thương bị giảm đi <number of=\"BounceScaling\" times=\"100\" unit=\"%\">15%</number> và hồi máu bị giảm đi <number of=\"HealBounceScaling\" times=\"100\" unit=\"%\">15%</number> sau mỗi lần nảy.",
+            "levelUp": [
+                {
+                    "name": "Hồi Máu",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BaseHeal": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BounceScaling": [
+                    0.15
+                ],
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "HealAPRatio": [
+                    0.3
+                ],
+                "HealBounceScaling": [
+                    0.15
+                ],
+                "MaxTargets": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "65/95/125/155/185 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiWAlly",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWEnemy",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWMissileAlly",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWMissileEnemy",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NamiE",
+            "name": "Ước Nguyện Tiên Cá",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namie.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Năng Lượng",
+            "range": [
+                800
+            ],
+            "summary": "Cường hóa một tướng đồng minh trong thoáng chốc. Các đòn đánh thường và phép của đồng minh gây thêm sát thương phép và làm chậm mục tiêu.",
+            "description": "Cường hóa một tướng đồng minh trong 6 giây hoặc trong 3 đòn đánh. Đòn đánh cơ bản của đồng minh đó gây thêm 25/40/55/70/85 (+20% SMPT) sát thương phép và Làm Chậm mục tiêu đi 15/20/25/30/35% trong 1 giây.",
+            "markup": "Cường hóa một tướng đồng minh trong <number of=\"BuffDuration\">6</number> giây hoặc trong <number of=\"HitCount\">3</number> đòn đánh. Đòn đánh cơ bản của đồng minh đó gây thêm <magicDamage><number of=\"TotalDamage\">25/40/55/70/85 (+20% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> mục tiêu đi <number of=\"BaseSlow\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> trong <number of=\"SlowDuration\">1</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BaseSlow": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamageRatio": [
+                    0.2
+                ],
+                "HitCount": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+20% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NamiR",
+            "name": "Sóng Thần",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                2550
+            ],
+            "summary": "Triệu hồi một cơn Sóng Thần khổng lồ hất văng lên không, làm chậm, và sát thương tất cả kẻ địch trúng phải.",
+            "description": "Triệu hồi một Sóng Thần từ vị trí của Nami.\nSóng Thần Hất Tung kẻ địch và Làm Chậm chúng đi 50/60/70%, gây 150/250/350 (+70% SMPT) sát thương phép. Thời gian duy trì Làm Chậm tăng theo quãng đường mà Sóng Thần đã di chuyển, tối thiểu 2 giây và tối đa 4 giây.",
+            "markup": "Triệu hồi một <spellName>Sóng Thần</spellName> từ vị trí của Nami. <br><br><spellName>Sóng Thần</spellName> <status>Hất Tung</status> kẻ địch và <status>Làm Chậm</status> chúng đi <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number>, gây <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% SMPT)</number> sát thương phép</magicDamage>. Thời gian duy trì <status>Làm Chậm</status> tăng theo quãng đường mà <spellName>Sóng Thần</spellName> đã di chuyển, tối thiểu <number of=\"MinSlowDuration\">2</number> giây và tối đa <number of=\"MaxSlowDuration\">4</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "50/60/70%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DistToSlowRatio": [
+                    0.002
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "MaxSlowDuration": [
+                    4
+                ],
+                "MinSlowDuration": [
+                    2
+                ],
+                "PassiveUpdateAreaLength": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiRMissile",
+                    "speed": 850,
+                    "width": 250,
+                    "castRange": [
+                        2750
+                    ]
+                }
+            ],
+            "castRange": [
+                2200
+            ],
+            "displayRange": [
+                2550
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Bảo Hộ Đồng Đội",
+        "Khống Chế"
+    ],
+    "attack": {
+        "castTime": 0.2795031,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NamiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NamiCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NamiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

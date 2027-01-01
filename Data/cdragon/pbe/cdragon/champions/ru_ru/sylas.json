@@ -1,0 +1,787 @@
+{
+    "id": 517,
+    "alias": "Sylas",
+    "name": "Сайлас",
+    "title": "Сбросивший оковы",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/517.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 5.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.645,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.645,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 122,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.55,
+        "mana": 400,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SylasPassive",
+            "name": "Петрицитовый вихрь",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasp.png",
+            "ranks": 1,
+            "range": [
+                300
+            ],
+            "summary": "После применения умения Сайлас получает заряд Петрицитового вихря. При автоатаках Сайлас поглощает заряды и раскручивает заряженные цепи, нанося дополнительный магический урон пораженным врагам. Когда у Сайласа есть заряд Петрицитового вихря, его скорость атаки увеличивается.",
+            "description": "После применения умения Сайлас получает заряд (максимум зарядов - 3). Автоатаки Сайласа расходуют заряды, создавая вихрь из цепей, который наносит 130% силы атаки (+30% силы умений) магического урона основной цели и 40% силы атаки (+20% силы умений) магического урона другим врагам поблизости.\nПока у Сайласа есть хотя бы один заряд, его скорость атаки увеличена на 125%.",
+            "details": "После применения умения Сайлас получает заряд (максимум зарядов – 3). Автоатаки Сайласа расходуют заряды, создавая вихрь из цепей, который наносит 130% силы атаки (+30% силы умений) ед. магического урона основной цели и 40% силы атаки (+20% силы умений) ед. магического урона другим врагам поблизости.\nПока у Сайласа есть хотя бы один заряд, его скорость атаки увеличена на 125%.\nУсиленные атаки добивают миньонов с низким уровнем здоровья.\nНаносит 115% урона монстрам.",
+            "markup": "После применения умения Сайлас получает заряд (максимум зарядов - <number of=\"PassiveCharges\">3</number>). Автоатаки Сайласа расходуют заряды, создавая вихрь из цепей, который наносит <magicDamage><number of=\"PassiveDamage\">130% силы атаки (+30% силы умений)</number> магического урона</magicDamage> основной цели и <magicDamage><number of=\"PassiveAoEDamage\">40% силы атаки (+20% силы умений)</number> магического урона</magicDamage> другим врагам поблизости.<br><br>Пока у Сайласа есть хотя бы один заряд, его <attackSpeed>скорость атаки увеличена на <number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">125%</number></attackSpeed>.",
+            "values": {
+                "AoE": [
+                    300
+                ],
+                "CheatingThreshold": [
+                    25
+                ],
+                "MonsterDamageMulti": [
+                    1.15
+                ],
+                "PassiveAttackSpeed": [
+                    1.25
+                ],
+                "PassiveCharges": [
+                    3
+                ],
+                "PassiveDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PassiveAoEDamage": {
+                    "text": "40% силы атаки (+20% силы умений)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% силы атаки",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% силы умений",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "130% силы атаки (+30% силы умений)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "130% силы атаки",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "displayRange": [
+                300
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "SylasQ",
+            "name": "Удар цепями",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Мана",
+            "range": [
+                775
+            ],
+            "summary": "Сайлас бьет цепями, перекрещивая их в выбранном месте. Цепи наносят урон и замедляют врагов.\nПосле задержки в месте пересечения происходит взрыв магической энергии, который наносит урон.",
+            "description": "Сайлас бьет своими цепями, нанося врагам 40/60/80/100/120 (+40% силы умений) магического урона и замедляя их на 15/20/25/30/35% на 1.5 сек. Место, где скрещиваются цепи, взрывается, нанося еще 60/115/170/225/280 (+80% силы умений) магического урона.",
+            "details": "Взрыв наносит 40% урона миньонам.",
+            "markup": "Сайлас бьет своими цепями, нанося врагам <magicDamage><number of=\"Damage\">40/60/80/100/120 (+40% силы умений)</number> магического урона</magicDamage> и <status>замедляя</status> их на <number of=\"SlowAmountCalc\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> на <number of=\"SlowDuration\">1.5</number> сек. Место, где скрещиваются цепи, взрывается, нанося еще <magicDamage><number of=\"ExplosionDamage\">60/115/170/225/280 (+80% силы умений)</number> магического урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Урон от взрыва",
+                    "text": "60/115/170/225/280"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio1": [
+                    0.4
+                ],
+                "APRatio2": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DetonationDelay": [
+                    0.6
+                ],
+                "ExplosionBaseDamage": [
+                    60,
+                    115,
+                    170,
+                    225,
+                    280
+                ],
+                "MinionMod": [
+                    0.4
+                ],
+                "MonsterMod": [
+                    1
+                ],
+                "Q2AoE": [
+                    180
+                ],
+                "SlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "40/60/80/100/120 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionDamage": {
+                    "text": "60/115/170/225/280 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                115,
+                                170,
+                                225,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountCalc": {
+                    "text": "15/20/25/30/35%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "SylasQ",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                775
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SylasW",
+            "name": "Убийца королей",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Мана",
+            "summary": "Сайлас совершает рывок к врагу и наносит ему урон. Если цель - чемпион, Сайлас также восстанавливает себе здоровье.",
+            "description": "Сайлас делает выпад к врагу, нанося ему 75/110/145/180/215 (+60% силы умений) магического урона. Если цель - чемпион, Сайлас восстанавливает себе от 20/40/60/80/100 (+30% силы умений) (+5% доп. здоровья) до 40/80/120/160/200 (+60% силы умений) (+10% доп. здоровья) здоровья в зависимости от своего недостающего здоровья (максимальная эффективность лечения достигается при 40% здоровья).",
+            "markup": "Сайлас делает выпад к врагу, нанося ему <magicDamage><number of=\"MinDamage\">75/110/145/180/215 (+60% силы умений)</number> магического урона</magicDamage>. Если цель - чемпион, Сайлас восстанавливает себе <healing>от <number of=\"MinHealing\">20/40/60/80/100 (+30% силы умений) (+5% доп. здоровья)</number> до <number of=\"MaxHealing\">40/80/120/160/200 (+60% силы умений) (+10% доп. здоровья)</number> здоровья</healing> в зависимости от своего недостающего здоровья (максимальная эффективность лечения достигается при <number of=\"MaxExecuteThreshold\" times=\"100\" unit=\"%\">40%</number> здоровья).",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "Лечение",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "HealMinAPRatio": [
+                    0.3
+                ],
+                "HealMinHPRatio": [
+                    0.05
+                ],
+                "Healing": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "MaxExecuteThreshold": [
+                    0.4
+                ],
+                "MaxHealingPercentAmp": [
+                    2
+                ]
+            },
+            "formulas": {
+                "MaxHealing": {
+                    "text": "40/80/120/160/200 (+60% силы умений) (+10% доп. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% доп. здоровья",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "75/110/145/180/215 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinHealing": {
+                    "text": "20/40/60/80/100 (+30% силы умений) (+5% доп. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% доп. здоровья",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SylasE",
+            "name": "Побег/Пленение",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylase.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Мана",
+            "summary": "Сайлас совершает рывок в выбранное место. Применив умение повторно, он выпускает свои цепи и притягивает себя к пораженному врагу.",
+            "description": "Сайлас совершает быстрый рывок, после чего может повторно применить умение в течение 3.5 сек.\nПовторное применение: Сайлас выстреливает цепями и притягивается к первому пораженному врагу, нанося 80/130/180/230/280 (+80% силы умений) магического урона и подбрасывая его на 0.5 сек.",
+            "markup": "Сайлас совершает быстрый рывок, после чего может <recast>повторно применить</recast> умение в течение 3.5 сек.<br><br><recast>Повторное применение:</recast> Сайлас выстреливает цепями и притягивается к первому пораженному врагу, нанося <magicDamage><number of=\"Damage\">80/130/180/230/280 (+80% силы умений)</number> магического урона</magicDamage> и <status>подбрасывая</status> его на <number of=\"KnockUpDuration\">0.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "KnockUpDuration": [
+                    0.5
+                ],
+                "PullDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/130/180/230/280 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SylasE",
+                    "speed": 1600,
+                    "width": 60
+                },
+                {
+                    "spell": "SylasE2",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 60,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SylasR",
+            "name": "Похищение силы",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasr.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                55,
+                30
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Мана",
+            "range": [
+                950
+            ],
+            "summary": "Сайлас похищает абсолютное умение врага и может его применить.",
+            "description": "Сайлас грабит вражеского чемпиона, получая возможность применить копию его абсолютного умения. Уровень похищенного умения соответствует уровню абсолютного умения Сайласа, а сила зависит от его показателей.\nПосле похищения умения Сайлас не может ограбить того же врага в течение периода, равного 200% от времени перезарядки его умения (ускорение умений Сайласа уменьшает этот период; минимальный период - 40 сек.).",
+            "details": "Сайлас превращает негибридные коэффициенты силы атаки в коэффициенты силы умений. 0.4 силы умений = 1 дополнительной силы атаки; 0.6 силы умений = 1 общей силы атаки.",
+            "markup": "Сайлас грабит вражеского чемпиона, получая возможность применить копию его абсолютного умения. Уровень похищенного умения соответствует уровню абсолютного умения Сайласа, а сила зависит от его показателей.<br><br>После похищения умения Сайлас не может ограбить того же врага в течение периода, равного <number of=\"PerTargetCooldown\" unit=\"%\">200%</number> от времени перезарядки его умения (ускорение умений Сайласа уменьшает этот период; минимальный период - <number of=\"MinimumEnemyCooldown\">40</number> сек.).",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "80/55/30"
+                }
+            ],
+            "values": {
+                "EnemyCooldownPercent": [
+                    2
+                ],
+                "EnemyCooldownTooltip": [
+                    200
+                ],
+                "MinimumEnemyCooldown": [
+                    40
+                ],
+                "UltHoldDuration": [
+                    90
+                ]
+            },
+            "formulas": {
+                "PerTargetCooldown": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SylasR",
+                    "speed": 2200,
+                    "width": 100,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Дуэлянт",
+        "Боевой маг"
+    ],
+    "since": "9.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03249
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.03007
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SylasBasicAttack",
+            "probability": 1,
+            "castTime": 0.26,
+            "totalTime": 1.55,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SylasCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SylasBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

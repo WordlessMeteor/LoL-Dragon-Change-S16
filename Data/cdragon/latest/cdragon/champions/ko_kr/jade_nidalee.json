@@ -1,0 +1,1095 @@
+{
+    "id": 60076,
+    "alias": "Jade_Nidalee",
+    "name": "니달리",
+    "title": "야성의 사냥꾼",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60076.png",
+    "resource": "마나",
+    "stats": {
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 52.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 525,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 90,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 265,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 120,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NidaleeProwl",
+            "name": "수풀 배회",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_ontheprowl.png",
+            "ranks": 1,
+            "range": [
+                1400
+            ],
+            "summary": "수풀을 통과해 이동하면 니달리의 이동 속도가 증가합니다.",
+            "description": "수풀을 통과해 이동하면 니달리의 이동 속도가 2초 동안 15% 증가합니다.",
+            "markup": "수풀을 통과해 이동하면 니달리의 이동 속도가 <number of=\"MoveSpeedDuration\">2</number>초 동안 <speed><number of=\"BrushMoveSpeed\" times=\"100\" unit=\"%\">15%</number></speed> 증가합니다.",
+            "values": {
+                "BrushMoveSpeed": [
+                    0.15
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ]
+            },
+            "castRange": [
+                1400
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NidaleeJavelinToss",
+            "name": "창 투척 / 숨통 끊기",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_javelinthrow.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 마나",
+            "range": [
+                1500
+            ],
+            "summary": "인간 형태일 때는 니달리가 대상에게 가시 달린 창을 던집니다. 창은 날아간 거리에 비례해 피해량이 증가합니다. 쿠거 형태일 때는 다음 기본 공격 시 대상에게 치명적인 일격을 가해, 대상의 체력이 낮을수록 더 큰 피해를 입힙니다.",
+            "description": "인간 형태: 니달리가 창을 던져, 대상과의 거리에 따라 55/95/140/185/230 (+65% 주문력)~137.5/237.5/350/462.5/575 (+162.5% 주문력)의 마법 피해를 입힙니다.\n쿠거 형태: 니달리의 다음 기본 공격이 대상의 잃은 체력에 비례해 40/70/100 (+100% 공격력)~120/210/300 (+300% 공격력)의 물리 피해를 입힙니다.",
+            "markup": "<keywordMajor>인간 형태:</keywordMajor> 니달리가 창을 던져, 대상과의 거리에 따라 <magicDamage><number of=\"{d2b61fd4}\">55/95/140/185/230 (+65% 주문력)</number></magicDamage>~<magicDamage><number of=\"MaxDamage\">137.5/237.5/350/462.5/575 (+162.5% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><keywordMajor>쿠거 형태:</keywordMajor> 니달리의 다음 기본 공격이 대상의 잃은 체력에 비례해 <physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage\">40/70/100 (+100% 공격력)</number></physicalDamage>~<physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:{ee8e64b1}\">120/210/300 (+300% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "창 마나 소모량",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "피해량",
+                    "text": "55/95/140/185/230"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "Damage": [
+                    55,
+                    95,
+                    140,
+                    185,
+                    230
+                ],
+                "MaxDamageMultiplier": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage": {
+                    "text": "40/70/100 (+100% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Jade_NidaleeAspectOfTheCougar:{ee8e64b1}": {
+                    "text": "120/210/300 (+300% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "300% 공격력",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "137.5/237.5/350/462.5/575 (+162.5% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                137.5,
+                                237.5,
+                                350,
+                                462.5,
+                                575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "162.5% 주문력",
+                            "values": [
+                                1.625
+                            ]
+                        }
+                    ]
+                },
+                "{d2b61fd4}": {
+                    "text": "55/95/140/185/230 (+65% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                140,
+                                185,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 주문력",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_NidaleeTakedown",
+                    "name": "창 투척 / 숨통 끊기",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_takedown.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "range": [
+                        500
+                    ],
+                    "summary": "인간 형태일 때는 니달리가 대상에게 가시 달린 창을 던집니다. 창은 날아간 거리에 비례해 피해량이 증가합니다. 쿠거 형태일 때는 다음 기본 공격 시 대상에게 치명적인 일격을 가해, 대상의 체력이 낮을수록 더 큰 피해를 입힙니다.",
+                    "description": "쿠거 형태: 니달리의 다음 기본 공격이 대상의 잃은 체력에 비례해 40/70/100 (+100% 공격력)~120/210/300 (+300% 공격력)의 물리 피해를 입힙니다.\n인간 형태: 니달리가 창을 던져, 대상과의 거리에 따라 55/95/140/185/230 (+65% 주문력)~137.5/237.5/350/462.5/575 (+162.5% 주문력)의 마법 피해를 입힙니다.",
+                    "markup": "<keywordMajor>쿠거 형태: </keywordMajor>니달리의 다음 기본 공격이 대상의 잃은 체력에 비례해 <physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage\">40/70/100 (+100% 공격력)</number></physicalDamage>~<physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:{ee8e64b1}\">120/210/300 (+300% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br><keywordMajor>인간 형태:</keywordMajor> 니달리가 창을 던져, 대상과의 거리에 따라 <magicDamage><number of=\"Jade_NidaleeJavelinToss:{d2b61fd4}\">55/95/140/185/230 (+65% 주문력)</number></magicDamage>~<magicDamage><number of=\"Jade_NidaleeJavelinToss:MaxDamage\">137.5/237.5/350/462.5/575 (+162.5% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage": {
+                            "text": "40/70/100 (+100% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        70,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeAspectOfTheCougar:{ee8e64b1}": {
+                            "text": "120/210/300 (+300% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        210,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "300% 공격력",
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeJavelinToss:MaxDamage": {
+                            "text": "137.5/237.5/350/462.5/575 (+162.5% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        137.5,
+                                        237.5,
+                                        350,
+                                        462.5,
+                                        575
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "162.5% 주문력",
+                                    "values": [
+                                        1.625
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeJavelinToss:{d2b61fd4}": {
+                            "text": "55/95/140/185/230 (+65% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 주문력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        500
+                    ],
+                    "targeting": "self",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NidaleeJavelinToss",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1500
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NidaleeBushwhack",
+            "name": "매복 덫 / 급습",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_bushwhack.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 마나",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                900
+            ],
+            "summary": "인간 형태일 때는 니달리가 방심한 적을 노려 피해를 입히는 덫을 설치합니다. 덫은 발동 시 대상에게 피해를 입히고, 위치를 드러내며, 방어력 및 마법 저항력을 감소시킵니다. 쿠거 형태일 때는 전방을 급습하여, 착지할 때 소량의 피해를 입힙니다.",
+            "description": "인간 형태: 니달리가 덫을 설치합니다. 덫은 대상에게 2.5초에 걸쳐 80/125/170/215/260 (+40% 주문력)의 마법 피해를 입히고, 위치를 드러내며, 12초 동안 방어력과 마법 저항력을 20/25/30/35/40% 감소시킵니다. 덫은 4분간 유지됩니다.\n쿠거 형태: 니달리가 전방으로 도약해, 주변 적에게 125/175/225 (+40% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "<keywordMajor>인간 형태: </keywordMajor>니달리가 덫을 설치합니다. 덫은 대상에게 <number of=\"DamageDuration\">2.5</number>초에 걸쳐 <magicDamage><number of=\"DamagePerSecond\">80/125/170/215/260 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입히고, 위치를 드러내며, <number of=\"ShredDuration\">12</number>초 동안 <scaleArmor>방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>을 <number of=\"ResistDecreases\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> <status>감소</status>시킵니다. 덫은 <number of=\"TrapDurationMins\">4</number>분간 유지됩니다.<br><br><keywordMajor>쿠거 형태: </keywordMajor>니달리가 전방으로 도약해, 주변 적에게 <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalPounceDamage\">125/175/225 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "덫 피해량",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "함정 방어력/마법 저항력 감소량",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DamageDuration": [
+                    2.5
+                ],
+                "DamagePerSecondData": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "ResistDecreases": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ShredDuration": [
+                    12
+                ],
+                "TrapDurationMins": [
+                    4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "80/125/170/215/260 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTick": {
+                    "text": "20/31.25/42.5/53.75/65 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                31.25,
+                                42.5,
+                                53.75,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "Jade_NidaleeAspectOfTheCougar:TotalPounceDamage": {
+                    "text": "125/175/225 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_NidaleePounce",
+                    "name": "매복 덫 / 급습",
+                    "icon": "game/assets/characters/nidalee/hud/icons2d/nidalee_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        3.5
+                    ],
+                    "costText": "소모값 없음",
+                    "range": [
+                        400
+                    ],
+                    "summary": "인간 형태일 때는 니달리가 방심한 적을 노려 피해를 입히는 덫을 설치합니다. 덫은 발동 시 대상에게 피해를 입히고, 위치를 드러내며, 방어력 및 마법 저항력을 감소시킵니다. 쿠거 형태일 때는 전방을 급습하여, 착지할 때 소량의 피해를 입힙니다.",
+                    "description": "쿠거 형태: 니달리가 전방으로 도약해, 주변 적에게 125/175/225 (+40% 주문력)의 마법 피해를 입힙니다.\n인간 형태: 니달리가 덫을 설치합니다. 덫은 대상에게 2.5초에 걸쳐 80/125/170/215/260 (+40% 주문력)의 마법 피해를 입히고, 위치를 드러내며, 12초 동안 방어력과 마법 저항력을 20/25/30/35/40% 감소시킵니다.",
+                    "markup": "<keywordMajor>쿠거 형태: </keywordMajor>니달리가 전방으로 도약해, 주변 적에게 <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalPounceDamage\">125/175/225 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><keywordMajor>인간 형태: </keywordMajor>니달리가 덫을 설치합니다. 덫은 대상에게 <number of=\"Jade_NidaleeBushwhack:DamageDuration\">2.5</number>초에 걸쳐 <magicDamage><number of=\"Jade_NidaleeBushwhack:DamagePerSecond\">80/125/170/215/260 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입히고, 위치를 드러내며, <number of=\"Jade_NidaleeBushwhack:ShredDuration\">12</number>초 동안 <scaleArmor>방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>을 <number of=\"Jade_NidaleeBushwhack:ResistDecreases\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> <status>감소</status>시킵니다.",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalPounceDamage": {
+                            "text": "125/175/225 (+40% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        175,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:DamageDuration": {
+                            "text": "2.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:DamagePerSecond": {
+                            "text": "80/125/170/215/260 (+40% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:ResistDecreases": {
+                            "text": "0.2/0.25/0.3/0.35/0.4",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.35,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:ShredDuration": {
+                            "text": "12",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "targeting": "area",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NidaleePrimalSurge",
+            "name": "태고의 생명력 / 할퀴기",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_primalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                80,
+                100,
+                120,
+                140
+            ],
+            "costText": "60/80/100/120/140 마나",
+            "range": [
+                575
+            ],
+            "summary": "인간 형태일 때는 니달리가 쿠거의 영혼을 끌어내어, 아군의 체력을 회복시키고 잠시 공격 속도를 부여합니다. 쿠거 형태일 때는 전방의 적을 발톱으로 빠르게 공격합니다.",
+            "description": "인간 형태: 니달리가 아군 챔피언의 체력을 50/85/120/155/190 (+70% 주문력)만큼 회복시키고, 7초 동안 20/30/40/50/60%의 공격 속도를 부여합니다.\n쿠거 형태: 니달리가 전방의 적을 발톱으로 공격해 150/225/300 (+60% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "<keywordMajor>인간 형태: </keywordMajor>니달리가 아군 챔피언의 체력을 <healing><number of=\"TotalHealing\">50/85/120/155/190 (+70% 주문력)</number></healing>만큼 회복시키고, <number of=\"ASDuration\">7</number>초 동안 <attackSpeed><number of=\"BonusAS\" times=\"100\" unit=\"%\">20/30/40/50/60%</number>의 공격 속도</attackSpeed>를 부여합니다.<br><br><keywordMajor>쿠거 형태: </keywordMajor>니달리가 전방의 적을 발톱으로 공격해 <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage\">150/225/300 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "태고의 생명력 치유량",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "태고의 생명력 공격 속도",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "태고의 생명력 마나 소모량",
+                    "text": "60/80/100/120/140"
+                }
+            ],
+            "values": {
+                "ASDuration": [
+                    7
+                ],
+                "BaseHeal": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "BonusAS": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage": {
+                    "text": "150/225/300 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "50/85/120/155/190 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_NidaleeSwipe",
+                    "name": "태고의 생명력 / 할퀴기",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_swipe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        350
+                    ],
+                    "summary": "인간 형태일 때는 니달리가 쿠거의 영혼을 끌어내어, 아군의 체력을 회복시키고 잠시 공격 속도를 부여합니다. 쿠거 형태일 때는 전방의 적을 발톱으로 빠르게 공격합니다.",
+                    "description": "쿠거 형태: 니달리가 전방의 적을 발톱으로 공격해 150/225/300 (+60% 주문력)의 마법 피해를 입힙니다.\n인간 형태: 니달리가 아군 챔피언의 체력을 50/85/120/155/190 (+70% 주문력)만큼 회복시키고, 7초 동안 20/30/40/50/60%의 공격 속도를 부여합니다.",
+                    "markup": "<keywordMajor>쿠거 형태: </keywordMajor>니달리가 전방의 적을 발톱으로 공격해 <magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage\">150/225/300 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><keywordMajor>인간 형태: </keywordMajor>니달리가 아군 챔피언의 체력을 <healing><number of=\"Jade_NidaleePrimalSurge:TotalHealing\">50/85/120/155/190 (+70% 주문력)</number></healing>만큼 회복시키고, <number of=\"Jade_NidaleePrimalSurge:ASDuration\">7</number>초 동안 <attackSpeed><number of=\"Jade_NidaleePrimalSurge:BonusAS\" times=\"100\" unit=\"%\">20/30/40/50/60%</number>의 공격 속도</attackSpeed>를 부여합니다.",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage": {
+                            "text": "150/225/300 (+60% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 주문력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:ASDuration": {
+                            "text": "7",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:BonusAS": {
+                            "text": "0.2/0.3/0.4/0.5/0.6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.3,
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:TotalHealing": {
+                            "text": "50/85/120/155/190 (+70% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        85,
+                                        120,
+                                        155,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 주문력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        350
+                    ],
+                    "targeting": "cone",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                575
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NidaleeAspectOfTheCougar",
+            "name": "쿠거의 상",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_aspectofthecougar.png",
+            "ranks": 3,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "니달리가 쿠거로 변신하여 새로운 스킬을 사용할 수 있게 되고 이동 속도가 증가합니다.",
+            "description": "인간 형태: 니달리가 사나운 쿠거로 변신해, 20의 이동 속도를 얻고 기본 스킬이 숨통 끊기, 급습, 할퀴기로 바뀝니다.\n쿠거 형태: 니달리가 인간 형태로 돌아옵니다.",
+            "markup": "<keywordMajor>인간 형태: </keywordMajor>니달리가 사나운 쿠거로 변신해, <speed><number of=\"CougarMoveSpeed\">20</number>의 이동 속도</speed>를 얻고 기본 스킬이 <spellName>숨통 끊기</spellName>, <spellName>급습</spellName>, <spellName>할퀴기</spellName>로 바뀝니다.<br><br><keywordMajor>쿠거 형태: </keywordMajor>니달리가 인간 형태로 돌아옵니다.",
+            "levelUp": [
+                {
+                    "name": "숨통 끊기 피해량",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "급습 피해량",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "할퀴기 피해량",
+                    "text": "150/225/300"
+                }
+            ],
+            "values": {
+                "CougarMoveSpeed": [
+                    20
+                ],
+                "PounceAPRatio": [
+                    0.4
+                ],
+                "PounceDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "SwipeADRatio": [
+                    0.7
+                ],
+                "SwipeAPRatio": [
+                    0.6
+                ],
+                "SwipeDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "TakedownADRatio": [
+                    1
+                ],
+                "TakedownBaseDamage": [
+                    40,
+                    70,
+                    100
+                ],
+                "TakedownMaxDamageMultiplier": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalPounceDamage": {
+                    "text": "125/175/225 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalSwipeDamage": {
+                    "text": "150/225/300 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalTakedownDamage": {
+                    "text": "40/70/100 (+100% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{ee8e64b1}": {
+                    "text": "120/210/300 (+300% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "300% 공격력",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "변신",
+        "기동력"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.29850745,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NidaleeBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NidaleeCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NidaleeCougarCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeCougarBasicAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeCougarBasicAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

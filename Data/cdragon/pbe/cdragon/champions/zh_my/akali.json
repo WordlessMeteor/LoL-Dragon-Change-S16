@@ -1,0 +1,1762 @@
+{
+    "id": 84,
+    "alias": "Akali",
+    "name": "阿卡莉",
+    "title": "只影刺客",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/84.png",
+    "resource": "能量",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 119,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 37,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AkaliP",
+            "name": "刺客印记",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_p.png",
+            "ranks": 1,
+            "summary": "对敌方英雄造成技能伤害时会在其周围创造一个能量环印。离开环印范围将强化阿卡莉的下一次普攻，使其提升攻击距离与伤害。",
+            "description": "阿卡莉使用技能命中敌方英雄时会在其周围创造一个持续 4 秒的能量环印，并在朝着圆环移动时获得 30/40/50/60% (等级 1/6/11/16) 移动速度。穿过环印会使下次普攻获得双倍攻击距离，并造成额外 35–182 (等级 1–18) (+55% 法术强度) (+60% 额外攻击力) 魔法伤害。",
+            "details": "一旦阿卡莉穿过环印，她会在向敌人移动时获得 移动速度。",
+            "markup": "阿卡莉使用技能命中敌方英雄时会在其周围创造一个持续 4 秒的能量环印，并在朝着圆环移动时获得 <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (等级 1/6/11/16)</number> 移动速度</speed>。穿过环印会使下次普攻获得双倍攻击距离，并造成额外 <magicDamage><number of=\"Damage\">35–182 (等级 1–18) (+55% 法术强度) (+60% 额外攻击力)</number> 魔法伤害</magicDamage>。",
+            "values": {
+                "Level1MS": [
+                    0.3
+                ],
+                "MSAdditionalBonusAtThreshold": [
+                    0.1
+                ],
+                "MSBonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "PassiveAPRatio": [
+                    0.55
+                ],
+                "PassiveBADRatio": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "35–182 (等级 1–18) (+55% 法术强度) (+60% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38,
+                                41,
+                                44,
+                                47,
+                                50,
+                                53,
+                                62,
+                                71,
+                                80,
+                                89,
+                                98,
+                                107,
+                                122,
+                                137,
+                                152,
+                                167,
+                                182
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 法术强度",
+                            "values": [
+                                0.55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 额外攻击力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "EnergyRestore": {
+                    "text": "0",
+                    "parts": []
+                },
+                "PassiveSpeedBonus": {
+                    "text": "30/40/50/60% (等级 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (等级 1–18) (+65% 法术强度) (+60% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 法术强度",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 额外攻击力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "阿卡莉使用技能命中敌方英雄时会在其周围创造一个持续 4 秒的能量环印，并在朝着圆环移动时获得 30/40/50/60% (等级 1/6/11/16) 移动速度。穿过环印会使下次普攻获得双倍攻击距离，并造成额外 35–182 (等级 1–18) (+65% 法术强度) (+60% 额外攻击力) 魔法伤害。",
+                    "markup": "阿卡莉使用技能命中敌方英雄时会在其周围创造一个持续 4 秒的能量环印，并在朝着圆环移动时获得 <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (等级 1/6/11/16)</number> 移动速度</speed>。穿过环印会使下次普攻获得双倍攻击距离，并造成额外 <magicDamage><number of=\"Damage\">35–182 (等级 1–18) (+65% 法术强度) (+60% 额外攻击力)</number> 魔法伤害</magicDamage>。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "Level1MS": [
+                            0.4
+                        ],
+                        "MSAdditionalBonusAtThreshold": [
+                            0.15
+                        ],
+                        "PassiveAPRatio": [
+                            0.65
+                        ],
+                        "PassiveBADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (等级 1–18) (+65% 法术强度) (+70% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 法术强度",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% 额外攻击力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveSpeedBonus": {
+                            "text": "40/55/70/85% (等级 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.85,
+                                        0.85,
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "阿卡莉使用技能命中敌方英雄时会在其周围创造一个持续 4 秒的能量环印，并在朝着圆环移动时获得 40/55/70/85% (等级 1/6/11/16) 移动速度。穿过环印会使下次普攻获得双倍攻击距离，并造成额外 35–182 (等级 1–18) (+65% 法术强度) (+70% 额外攻击力) 魔法伤害。",
+                    "markup": "阿卡莉使用技能命中敌方英雄时会在其周围创造一个持续 4 秒的能量环印，并在朝着圆环移动时获得 <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">40/55/70/85% (等级 1/6/11/16)</number> 移动速度</speed>。穿过环印会使下次普攻获得双倍攻击距离，并造成额外 <magicDamage><number of=\"Damage\">35–182 (等级 1–18) (+65% 法术强度) (+70% 额外攻击力)</number> 魔法伤害</magicDamage>。"
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (等级 1–18) (+65% 法术强度) (+60% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 法术强度",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 额外攻击力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "阿卡莉使用技能命中敌方英雄时会在其周围创造一个持续 4 秒的能量环印，并在朝着圆环移动时获得 30/40/50/60% (等级 1/6/11/16) 移动速度。穿过环印会使下次普攻获得双倍攻击距离，并造成额外 35–182 (等级 1–18) (+65% 法术强度) (+60% 额外攻击力) 魔法伤害。",
+                    "markup": "阿卡莉使用技能命中敌方英雄时会在其周围创造一个持续 4 秒的能量环印，并在朝着圆环移动时获得 <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (等级 1/6/11/16)</number> 移动速度</speed>。穿过环印会使下次普攻获得双倍攻击距离，并造成额外 <magicDamage><number of=\"Damage\">35–182 (等级 1–18) (+65% 法术强度) (+60% 额外攻击力)</number> 魔法伤害</magicDamage>。"
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "AkaliQ",
+            "name": "落掷苦无",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_q.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                110,
+                100,
+                90,
+                80,
+                70
+            ],
+            "costText": "110/100/90/80/70 能量",
+            "range": [
+                550
+            ],
+            "summary": "阿卡莉掷出五支苦无，根据自身的额外物理攻击和魔法攻击造成伤害，并缓速目标。",
+            "description": "阿卡莉朝前方扇形范围投掷苦无，造成 45/70/95/120/145 (+65% 攻击力) (+60% 法术强度) 魔法伤害，并缓速位于范围前端的敌人 50%，持续 0.5 秒。",
+            "markup": "阿卡莉朝前方扇形范围投掷苦无，造成 <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% 攻击力) (+60% 法术强度)</number> 魔法伤害</magicDamage>，并<status>缓速</status>位于范围前端的敌人 <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number>，持续 <number of=\"SlowDuration\">0.5</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "能量 消耗",
+                    "text": "110/100/90/80/70"
+                },
+                {
+                    "name": "伤害",
+                    "text": "45/70/95/120/145"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamageNamed": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BonusDamageToMinions": [
+                    1
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercentage": [
+                    0.5
+                ],
+                "tADRatio": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+65% 攻击力) (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% 攻击力",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "45/70/95/120/145 (+65% 攻击力) (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% 攻击力",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "45/70/95/120/145 (+65% 攻击力) (+70% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% 攻击力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 法术强度",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "45/70/95/120/145 (+65% 攻击力) (+70% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% 攻击力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 法术强度",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "阿卡莉朝前方扇形范围投掷苦无，造成 45/70/95/120/145 (+65% 攻击力) (+70% 法术强度) 魔法伤害，并缓速位于范围前端的敌人 50%，持续 0.5 秒。",
+                    "markup": "阿卡莉朝前方扇形范围投掷苦无，造成 <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% 攻击力) (+70% 法术强度)</number> 魔法伤害</magicDamage>，并<status>缓速</status>位于范围前端的敌人 <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number>，持续 <number of=\"SlowDuration\">0.5</number> 秒。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamageNamed": [
+                            70,
+                            100,
+                            130,
+                            160,
+                            190
+                        ],
+                        "tAD Ratio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/100/130/160/190 (+65% 攻击力) (+75% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% 攻击力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% 法术强度",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "70/100/130/160/190 (+65% 攻击力) (+75% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% 攻击力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% 法术强度",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "阿卡莉朝前方扇形范围投掷苦无，造成 70/100/130/160/190 (+65% 攻击力) (+75% 法术强度) 魔法伤害，并缓速位于范围前端的敌人 50%，持续 0.5 秒。",
+                    "markup": "阿卡莉朝前方扇形范围投掷苦无，造成 <magicDamage><number of=\"Damage\">70/100/130/160/190 (+65% 攻击力) (+75% 法术强度)</number> 魔法伤害</magicDamage>，并<status>缓速</status>位于范围前端的敌人 <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number>，持续 <number of=\"SlowDuration\">0.5</number> 秒。"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "45/70/95/120/145 (+65% 攻击力) (+70% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% 攻击力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 法术强度",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "45/70/95/120/145 (+65% 攻击力) (+70% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% 攻击力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 法术强度",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "阿卡莉朝前方扇形范围投掷苦无，造成 45/70/95/120/145 (+65% 攻击力) (+70% 法术强度) 魔法伤害，并缓速位于范围前端的敌人 50%，持续 0.5 秒。",
+                    "markup": "阿卡莉朝前方扇形范围投掷苦无，造成 <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% 攻击力) (+70% 法术强度)</number> 魔法伤害</magicDamage>，并<status>缓速</status>位于范围前端的敌人 <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number>，持续 <number of=\"SlowDuration\">0.5</number> 秒。"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "AkaliQSpellPassive",
+                    "name": "刺客印记",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "对敌方英雄造成技能伤害时会在其周围创造一个能量环印。离开环印范围将强化阿卡莉的下一次普攻，使其提升攻击距离与伤害。",
+                    "description": "阿卡莉使用技能命中敌方英雄时会在其周围创造一个持续 4 秒的能量环印，并在朝着圆环移动时获得 40/50/60/70% (等级 1/6/11/16) 移动速度。穿过环印会使下次普攻获得双倍攻击距离，并造成额外 39–180 (等级 1–18) (+50% 法术强度) (+60% 额外攻击力) 魔法伤害。",
+                    "details": "一旦阿卡莉穿过环印，她会在向敌人移动时获得 移动速度。",
+                    "markup": "阿卡莉使用技能命中敌方英雄时会在其周围创造一个持续 4 秒的能量环印，并在朝着圆环移动时获得 <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">40/50/60/70% (等级 1/6/11/16)</number> 移动速度</speed>。穿过环印会使下次普攻获得双倍攻击距离，并造成额外 <magicDamage><number of=\"Damage\">39–180 (等级 1–18) (+50% 法术强度) (+60% 额外攻击力)</number> 魔法伤害</magicDamage>。",
+                    "formulas": {
+                        "Damage": {
+                            "text": "39–180 (等级 1–18) (+50% 法术强度) (+60% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        39,
+                                        42,
+                                        45,
+                                        48,
+                                        51,
+                                        54,
+                                        57,
+                                        60,
+                                        69,
+                                        78,
+                                        87,
+                                        96,
+                                        105,
+                                        120,
+                                        135,
+                                        150,
+                                        165,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 额外攻击力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "EnergyRestore": {
+                            "text": "10/15/20 (等级 1/8/13)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        15,
+                                        15,
+                                        15,
+                                        15,
+                                        15,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveSpeedBonus": {
+                            "text": "40/50/60/70% (等级 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.7,
+                                        0.7,
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "missiles": [
+                        {
+                            "spell": "AkaliQMis",
+                            "speed": 99999,
+                            "width": 10,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis0",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis1",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis2",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis3",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis4",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis5",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        }
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliQMis",
+                    "speed": 99999,
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis0",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis1",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis2",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis3",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis4",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis5",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AkaliW",
+            "name": "暮光朦影",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "costText": "回复 100 能量",
+            "range": [
+                350
+            ],
+            "summary": "阿卡莉投掷烟雾弹并短暂获得移动速度加成。当阿卡莉位于烟雾中，会使她进入潜隐状态并无法被普攻或技能指定。攻击或使用技能会使她短暂现形。",
+            "description": "阿卡莉投掷烟雾弹，释放出一圈存在5/5.5/6/6.5/7秒并会缓慢扩散的烟雾，并为自身提供30/35/40/45/50%移动速度，在2秒内逐渐递减。\n烟雾发动时，阿卡莉的最大能量提升 100。\n处于烟雾中时，阿卡莉会隐形。",
+            "details": "隐形单位只会被防御塔或真视效果显形。",
+            "markup": "阿卡莉投掷烟雾弹，释放出一圈存在<number of=\"BaseDuration\">5/5.5/6/6.5/7</number>秒并会缓慢扩散的烟雾，并为自身提供<speed><number of=\"MovementSpeed\" unit=\"%\">30/35/40/45/50%</number>移动速度</speed>，在<number of=\"MovementSpeedDuration\">2</number>秒内逐渐递减。<br><br>烟雾发动时，阿卡莉的最大能量提升 <number of=\"EnergyRestore\">100</number>。<br><br>处于烟雾中时，阿卡莉会<keywordStealth>隐形</keywordStealth>。",
+            "levelUp": [
+                {
+                    "name": "移动速度",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "持续时间",
+                    "text": "5/5.5/6/6.5/7"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "BaseDuration": [
+                    5,
+                    5.5,
+                    6,
+                    6.5,
+                    7
+                ],
+                "CherryBonusHaste": [
+                    30
+                ],
+                "CloudRadius": [
+                    140
+                ],
+                "EnergyRestore": [
+                    100
+                ],
+                "MaxDuration": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "MovementSpeed": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "{955fbaa3}": {
+                    "text": "1/0.9/0.825/0.725/0.625 (等级 1/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.825,
+                                0.825,
+                                0.825,
+                                0.725,
+                                0.725,
+                                0.725,
+                                0.625,
+                                0.625,
+                                0.625
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EnergyRestore": [
+                            200
+                        ],
+                        "MovementSpeed": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "阿卡莉投掷烟雾弹，释放出一圈存在5/5.5/6/6.5/7秒并会缓慢扩散的烟雾，并为自身提供40/45/50/55/60%移动速度，在2秒内逐渐递减。\n烟雾发动时，阿卡莉的最大能量提升 200。\n处于烟雾中时，阿卡莉会隐形。",
+                    "markup": "阿卡莉投掷烟雾弹，释放出一圈存在<number of=\"BaseDuration\">5/5.5/6/6.5/7</number>秒并会缓慢扩散的烟雾，并为自身提供<speed><number of=\"MovementSpeed\" unit=\"%\">40/45/50/55/60%</number>移动速度</speed>，在<number of=\"MovementSpeedDuration\">2</number>秒内逐渐递减。<br><br>烟雾发动时，阿卡莉的最大能量提升 <number of=\"EnergyRestore\">200</number>。<br><br>处于烟雾中时，阿卡莉会<keywordStealth>隐形</keywordStealth>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliWSmokeMissile",
+                    "movement": "physics",
+                    "speed": 150,
+                    "width": 205,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeMissileRiver",
+                    "movement": "physics",
+                    "speed": 150,
+                    "width": 205,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeParentRiver",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AkaliE",
+            "name": "离群手里剑",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 能量",
+            "range": [
+                825
+            ],
+            "summary": "阿卡莉向后跳跃并朝前方投掷手里剑，对击中的目标造成魔法伤害。遭到手里剑命中的首位敌人或烟雾会被标记。阿卡莉可以重启技能来冲向受到标记的目标，并造成额外伤害。",
+            "description": "阿卡莉向后跳跃并朝前方投掷手里剑，造成 21/42/63/84/105 (+30% 攻击力) (+33% 法术强度) 魔法伤害并标记命中的第一个敌人或烟雾。阿卡莉可以重新施放这个技能来冲向被标记的目标，并造成 49/98/147/196/245 (+70% 攻击力) (+77% 法术强度) 魔法伤害。",
+            "markup": "阿卡莉向后跳跃并朝前方投掷手里剑，造成 <magicDamage><number of=\"E1Damage\">21/42/63/84/105 (+30% 攻击力) (+33% 法术强度)</number> 魔法伤害</magicDamage>并标记命中的第一个敌人或烟雾。阿卡莉可以<recast>重新施放</recast>这个技能来冲向被标记的目标，并造成 <magicDamage><number of=\"E2DamageCalc\">49/98/147/196/245 (+70% 攻击力) (+77% 法术强度)</number> 魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "基础伤害",
+                    "text": "70/140/210/280/350"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "E1PercentageOfTotal": [
+                    0.3
+                ],
+                "E2PercentageOfTotal": [
+                    0.7
+                ],
+                "SelfKnockbackRange": [
+                    400
+                ],
+                "TotalADRatio": [
+                    1
+                ],
+                "TotalAPRatio": [
+                    1.1
+                ]
+            },
+            "formulas": {
+                "E1Damage": {
+                    "text": "21/42/63/84/105 (+30% 攻击力) (+33% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                21,
+                                42,
+                                63,
+                                84,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% 攻击力",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33% 法术强度",
+                            "values": [
+                                0.33
+                            ]
+                        }
+                    ]
+                },
+                "E2DamageCalc": {
+                    "text": "49/98/147/196/245 (+70% 攻击力) (+77% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                49,
+                                98,
+                                147,
+                                196,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% 攻击力",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "77% 法术强度",
+                            "values": [
+                                0.77
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliEMis",
+                    "speed": 1900,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AkaliR",
+            "name": "无瑕追击",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "无消耗",
+            "range": [
+                675
+            ],
+            "summary": "阿卡莉朝技能指向的位置冲刺，对击中的目标造成伤害。重启技能：阿卡莉再次朝技能指向的位置冲刺，对击中的目标造成伤害。",
+            "description": "阿卡莉跃向一名敌方英雄，对她路径上的所有敌人造成110/220/330 (+30% 法术强度) (+50% 额外攻击力)魔法伤害。\n阿卡莉可在2.5秒后重新施放以施展一次带穿刺效果的突刺，造成70/140/210 (+30% 法术强度)至210/420/630 (+90% 法术强度)魔法伤害（基于目标已损失生命值）。",
+            "details": "对生命低于 30% 的目标造成最大伤害。",
+            "markup": "阿卡莉跃向一名敌方英雄，对她路径上的所有敌人造成<magicDamage><number of=\"Cast1Damage\">110/220/330 (+30% 法术强度) (+50% 额外攻击力)</number>魔法伤害</magicDamage>。<br><br>阿卡莉可在<number of=\"CooldownBetweenCasts\">2.5</number>秒后<recast>重新施放</recast>以施展一次带穿刺效果的突刺，造成<magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+30% 法术强度)</number></magicDamage>至<magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+90% 法术强度)</number>魔法伤害</magicDamage>（基于目标已损失生命值）。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "起始伤害",
+                    "text": "110/220/330"
+                },
+                {
+                    "name": "最小伤害",
+                    "text": "70/140/210"
+                },
+                {
+                    "name": "最大伤害",
+                    "text": "210/420/630"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    110,
+                    220,
+                    330
+                ],
+                "CooldownBetweenCasts": [
+                    2.5
+                ],
+                "DashDistance": [
+                    715
+                ],
+                "MaxExecuteThreshold": [
+                    0.3
+                ],
+                "R1ADRatio": [
+                    0.5
+                ],
+                "R1APRatio": [
+                    0.3
+                ],
+                "R2APRatio": [
+                    0.3
+                ],
+                "R2BaseDamage": [
+                    70,
+                    140,
+                    210
+                ]
+            },
+            "formulas": {
+                "Cast1Damage": {
+                    "text": "110/220/330 (+30% 法术强度) (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                220,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Cast2DamageMax": {
+                    "text": "210/420/630 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                210,
+                                420,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Cast2DamageMin": {
+                    "text": "70/140/210 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% 法术强度) (+50% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 额外攻击力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 法术强度",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "阿卡莉跃向一名敌方英雄，对她路径上的所有敌人造成110/220/330 (+40% 法术强度) (+50% 额外攻击力)魔法伤害。\n阿卡莉可在2.5秒后重新施放以施展一次带穿刺效果的突刺，造成70/140/210 (+40% 法术强度)至210/420/630 (+120% 法术强度)魔法伤害（基于目标已损失生命值）。",
+                    "markup": "阿卡莉跃向一名敌方英雄，对她路径上的所有敌人造成<magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% 法术强度) (+50% 额外攻击力)</number>魔法伤害</magicDamage>。<br><br>阿卡莉可在<number of=\"CooldownBetweenCasts\">2.5</number>秒后<recast>重新施放</recast>以施展一次带穿刺效果的突刺，造成<magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% 法术强度)</number></magicDamage>至<magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% 法术强度)</number>魔法伤害</magicDamage>（基于目标已损失生命值）。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% 法术强度) (+50% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 额外攻击力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 法术强度",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "阿卡莉跃向一名敌方英雄，对她路径上的所有敌人造成110/220/330 (+40% 法术强度) (+50% 额外攻击力)魔法伤害。\n阿卡莉可在2.5秒后重新施放以施展一次带穿刺效果的突刺，造成70/140/210 (+40% 法术强度)至210/420/630 (+120% 法术强度)魔法伤害（基于目标已损失生命值）。",
+                    "markup": "阿卡莉跃向一名敌方英雄，对她路径上的所有敌人造成<magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% 法术强度) (+50% 额外攻击力)</number>魔法伤害</magicDamage>。<br><br>阿卡莉可在<number of=\"CooldownBetweenCasts\">2.5</number>秒后<recast>重新施放</recast>以施展一次带穿刺效果的突刺，造成<magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% 法术强度)</number></magicDamage>至<magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% 法术强度)</number>魔法伤害</magicDamage>（基于目标已损失生命值）。"
+                },
+                "KIWI": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% 法术强度) (+50% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 额外攻击力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% 法术强度",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "阿卡莉跃向一名敌方英雄，对她路径上的所有敌人造成110/220/330 (+40% 法术强度) (+50% 额外攻击力)魔法伤害。\n阿卡莉可在2.5秒后重新施放以施展一次带穿刺效果的突刺，造成70/140/210 (+40% 法术强度)至210/420/630 (+120% 法术强度)魔法伤害（基于目标已损失生命值）。",
+                    "markup": "阿卡莉跃向一名敌方英雄，对她路径上的所有敌人造成<magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% 法术强度) (+50% 额外攻击力)</number>魔法伤害</magicDamage>。<br><br>阿卡莉可在<number of=\"CooldownBetweenCasts\">2.5</number>秒后<recast>重新施放</recast>以施展一次带穿刺效果的突刺，造成<magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% 法术强度)</number></magicDamage>至<magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% 法术强度)</number>魔法伤害</magicDamage>（基于目标已损失生命值）。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                675
+            ],
+            "displayRange": [
+                675
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "机动型",
+        "爆发型"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03563
+        },
+        {
+            "position": "TOP",
+            "share": 0.01621
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AkaliBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "AkaliCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AkaliBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

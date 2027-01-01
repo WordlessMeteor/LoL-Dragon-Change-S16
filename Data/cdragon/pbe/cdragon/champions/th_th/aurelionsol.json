@@ -1,0 +1,1261 @@
+{
+    "id": 136,
+    "alias": "AurelionSol",
+    "name": "Aurelion Sol",
+    "title": "ผู้รังสรรค์ดวงดารา",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 530,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 0,
+        "selectionRadius": 150
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AurelionSolPassive",
+            "name": "Cosmic Creator",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolp.png",
+            "ranks": 1,
+            "summary": "สกิลสร้างความเสียหายของ Aurelion Sol จะย่อยสลายศัตรูให้กลายเป็นเศษ Stardust ซึ่งจะเสริมพลังสกิลของเขาไปอย่างถาวร",
+            "description": "สกิลสร้างความเสียหายของ Aurelion Sol จะย่อยสลายศัตรูให้กลายเป็นเศษ Stardust ซึ่งจะช่วยเสริมพลังสกิลของเขา\n• Breath of Light: ความเสียหายเวทฉับพลันเพิ่มขึ้น 0.031% ต่อสแตค ตามพลังชีวิตสูงสุด\n• Astral Flight: ระยะเพิ่มขึ้น @f2.1@%\n• Singularity: ระยะสกิลเพิ่มขึ้น @f3.1@% และเพิ่มโบนัสพลังชีวิตขั้นต่ำเพื่อทำการสังหารทันที 0.026 ต่อสแตค หน่วย\n• Falling Star และ The Skies Descend: ระยะสกิลเพิ่มขึ้น @f4.1@%\nAurelion Sol ได้รับแต้ม Stardust: @f1@ แต้ม",
+            "markup": "สกิลสร้างความเสียหายของ Aurelion Sol จะย่อยสลายศัตรูให้กลายเป็นเศษ <font color='#3458eb'>Stardust</font> ซึ่งจะช่วยเสริมพลังสกิลของเขา<li><spellName>Breath of Light</spellName>: ความเสียหายเวทฉับพลันเพิ่มขึ้น <magicDamage><number of=\"QPassiveScaling\" times=\"100\" unit=\"%\">0.031% ต่อสแตค</number> ตามพลังชีวิตสูงสุด</magicDamage></li><li><spellName>Astral Flight</spellName>: ระยะเพิ่มขึ้น @f2.1@%</li><li><spellName>Singularity</spellName>: ระยะสกิลเพิ่มขึ้น @f3.1@% และเพิ่มโบนัสพลังชีวิตขั้นต่ำเพื่อทำการสังหารทันที <scaleHealth><number of=\"EPassiveScalingExecute\">0.026 ต่อสแตค</number> หน่วย</scaleHealth></li><li><spellName>Falling Star และ The Skies Descend</spellName>: ระยะสกิลเพิ่มขึ้น @f4.1@% </li><br><rules>Aurelion Sol ได้รับ<font color='#3458eb'>แต้ม Stardust</font>: <font color='#3458eb'>@f1@ แต้ม</font></rules>",
+            "values": {
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ]
+            },
+            "formulas": {
+                "EPassiveScalingExecute": {
+                    "text": "0.026 ต่อสแตค",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.026 ต่อสแตค",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteHealthThreshold": {
+                    "text": "5% พลังชีวิตสูงสุดของเป้าหมาย (+0.026% พลังชีวิตสูงสุดของเป้าหมาย ต่อสแตค)",
+                    "parts": [
+                        {
+                            "by": "stacks*target's health",
+                            "text": "0.026% พลังชีวิตสูงสุดของเป้าหมาย ต่อสแตค",
+                            "values": [
+                                0.00026
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "5% พลังชีวิตสูงสุดของเป้าหมาย",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QPassiveScaling": {
+                    "text": "0.031% ต่อสแตค",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% ต่อสแตค",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1",
+                "f3.1",
+                "f4.1",
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AurelionSolQ",
+            "name": "Breath of Light",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 มานาต่อวินาที",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol พ่นลมหายใจมังกรเป็นเวลาหลายวินาที สร้างความเสียหายแก่ศัตรูตัวแรกที่โดนและกระจายความเสียหายส่วนหนึ่งไปยังศัตรูใกล้เคียง สกิลนี้จะสร้างโบนัสความเสียหายในทุก ๆ วินาทีที่ศัตรูได้รับความเสียหายโดยตรงจากสกิล ซึ่งจะแรงขึ้นตามจำนวน Stardust ที่เก็บสะสมมา สกิลนี้จะเพิ่มแต้ม Stardust หากเป้าหมายเป็นแชมเปี้ยน",
+            "description": "Aurelion Sol พ่นลมหายใจดวงดาวเป็นเวลาสูงสุด 3.25/3.25/3.25/3.25/9999 วินาที สร้างความเสียหายเวท 45/60/75/90/105 (+55% พลังเวท) หน่วยต่อวินาทีแก่ศัตรูตัวแรกที่โดนและ 50% ของความเสียหายนั้นแก่ศัตรูใกล้เคียง\nการปล่อยลมหายใจแก่ศัตรูตัวเดิมติดต่อกันจะสร้างความเสียหายฉับพลันเป็นความเสียหายเวท 60/70/80/90/100 (+30% พลังเวท) หน่วยบวกด้วยความเสียหายเวท 0.031% ต่อสแตค ตามพลังชีวิตสูงสุด และดูดแต้ม Stardust 2 แต้มหากเป็นแชมเปี้ยน",
+            "details": "สกิลนี้มีระยะ 750–920 (เลเวล 1–18) หน่วย\nการยกเลิกสกิลนี้ภายใน 0.25 วินาทีหลังร่ายสกิลจะทำการล็อกสกิลนี้เป็นเวลา 1 วินาที\nใช้มานาขั้นต่ำ 30/35/40/45/50 หน่วยต่อการร่ายหนึ่งครั้ง\nสร้างความเสียหายเวทเป็นเปอร์เซ็นต์ได้สูงสุดที่ 300 หน่วยกับมอนสเตอร์ป่า",
+            "markup": "Aurelion Sol พ่นลมหายใจดวงดาวเป็นเวลาสูงสุด <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> วินาที สร้าง<magicDamage>ความเสียหายเวท <number of=\"DamagePerSecond\">45/60/75/90/105 (+55% พลังเวท)</number> หน่วย</magicDamage>ต่อวินาทีแก่ศัตรูตัวแรกที่โดนและ <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> ของความเสียหายนั้นแก่ศัตรูใกล้เคียง<br><br>การปล่อยลมหายใจแก่ศัตรูตัวเดิมติดต่อกันจะสร้างความเสียหายฉับพลันเป็น<magicDamage>ความเสียหายเวท <number of=\"BurstDamage\">60/70/80/90/100 (+30% พลังเวท)</number> หน่วย</magicDamage>บวกด้วย<magicDamage>ความเสียหายเวท <number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% ต่อสแตค</number> ตามพลังชีวิตสูงสุด</magicDamage> และดูด<font color='#3458eb'>แต้ม Stardust <number of=\"QMassStolen\">2</number> แต้ม</font>หากเป็นแชมเปี้ยน",
+            "levelUp": [
+                {
+                    "name": "ใช้ มานา",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "ความเสียหายต่อวินาที",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "ความเสียหายเบิร์ส",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "ระยะเวลาการร่ายสูงสุด",
+                    "text": "3.25/3.25/3.25/3.25/9999"
+                }
+            ],
+            "values": {
+                "AOEModifier": [
+                    0.5
+                ],
+                "APPerSecond": [
+                    0.55
+                ],
+                "AngularDegreesPerSec": [
+                    180
+                ],
+                "BeamSegments": [
+                    6
+                ],
+                "BeamWidth": [
+                    140
+                ],
+                "BurstAPRatio": [
+                    0.3
+                ],
+                "BurstAfter": [
+                    1
+                ],
+                "DistancePerMass": [
+                    0.375
+                ],
+                "ManaCostPerSecond": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MaxChannelDuration": [
+                    3.25,
+                    3.25,
+                    3.25,
+                    3.25,
+                    9999
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "QMassStolen": [
+                    2
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ],
+                "RankBurstDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "RankDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "WProcCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BurstBonusTrueDamageToChamps": {
+                    "text": "0.031% ต่อสแตค",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% ต่อสแตค",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                },
+                "BurstDamage": {
+                    "text": "60/70/80/90/100 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "45/60/75/90/105 (+55% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% พลังเวท",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "description": "Aurelion Sol พ่นลมหายใจดวงดาวเป็นเวลาสูงสุด 3.25/3.25/3.25/3.25/9999 วินาที สร้างความเสียหายเวท 45/60/75/90/105 (+55% พลังเวท) หน่วยต่อวินาทีแก่ศัตรูตัวแรกที่โดนและ 50% ของความเสียหายนั้นแก่ศัตรูใกล้เคียง\nการปล่อยลมหายใจแก่ศัตรูตัวเดิมติดต่อกันจะสร้างความเสียหายฉับพลันเป็นความเสียหายเวท 60/70/80/90/100 (+30% พลังเวท) หน่วยบวกด้วยความเสียหายเวท 0.031% ต่อสแตค ตามพลังชีวิตสูงสุด และดูดแต้ม Stardust 4 แต้มหากเป็นแชมเปี้ยน",
+                    "markup": "Aurelion Sol พ่นลมหายใจดวงดาวเป็นเวลาสูงสุด <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> วินาที สร้าง<magicDamage>ความเสียหายเวท <number of=\"DamagePerSecond\">45/60/75/90/105 (+55% พลังเวท)</number> หน่วย</magicDamage>ต่อวินาทีแก่ศัตรูตัวแรกที่โดนและ <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> ของความเสียหายนั้นแก่ศัตรูใกล้เคียง<br><br>การปล่อยลมหายใจแก่ศัตรูตัวเดิมติดต่อกันจะสร้างความเสียหายฉับพลันเป็น<magicDamage>ความเสียหายเวท <number of=\"BurstDamage\">60/70/80/90/100 (+30% พลังเวท)</number> หน่วย</magicDamage>บวกด้วย<magicDamage>ความเสียหายเวท <number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% ต่อสแตค</number> ตามพลังชีวิตสูงสุด</magicDamage> และดูด<font color='#3458eb'>แต้ม Stardust <number of=\"QMassStolen\">4</number> แต้ม</font>หากเป็นแชมเปี้ยน"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APPerSecond": [
+                            0.6
+                        ],
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecond": {
+                            "text": "45/60/75/90/105 (+60% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% พลังเวท",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aurelion Sol พ่นลมหายใจดวงดาวเป็นเวลาสูงสุด 3.25/3.25/3.25/3.25/9999 วินาที สร้างความเสียหายเวท 45/60/75/90/105 (+60% พลังเวท) หน่วยต่อวินาทีแก่ศัตรูตัวแรกที่โดนและ 50% ของความเสียหายนั้นแก่ศัตรูใกล้เคียง\nการปล่อยลมหายใจแก่ศัตรูตัวเดิมติดต่อกันจะสร้างความเสียหายฉับพลันเป็นความเสียหายเวท 60/70/80/90/100 (+30% พลังเวท) หน่วยบวกด้วยความเสียหายเวท 0.031% ต่อสแตค ตามพลังชีวิตสูงสุด และดูดแต้ม Stardust 4 แต้มหากเป็นแชมเปี้ยน",
+                    "markup": "Aurelion Sol พ่นลมหายใจดวงดาวเป็นเวลาสูงสุด <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> วินาที สร้าง<magicDamage>ความเสียหายเวท <number of=\"DamagePerSecond\">45/60/75/90/105 (+60% พลังเวท)</number> หน่วย</magicDamage>ต่อวินาทีแก่ศัตรูตัวแรกที่โดนและ <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number> ของความเสียหายนั้นแก่ศัตรูใกล้เคียง<br><br>การปล่อยลมหายใจแก่ศัตรูตัวเดิมติดต่อกันจะสร้างความเสียหายฉับพลันเป็น<magicDamage>ความเสียหายเวท <number of=\"BurstDamage\">60/70/80/90/100 (+30% พลังเวท)</number> หน่วย</magicDamage>บวกด้วย<magicDamage>ความเสียหายเวท <number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% ต่อสแตค</number> ตามพลังชีวิตสูงสุด</magicDamage> และดูด<font color='#3458eb'>แต้ม Stardust <number of=\"QMassStolen\">4</number> แต้ม</font>หากเป็นแชมเปี้ยน"
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3.25
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AurelionSolW",
+            "name": "Astral Flight",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolw1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 มานา",
+            "range": [
+                1500
+            ],
+            "summary": "Aurelion Sol บินข้ามกำแพงไปยังตำแหน่งที่กำหนด เขาสามารถร่ายสกิลอื่นได้ขณะอยู่ในสถานะนี้ ในขณะบิน Breath of Light จะไม่มีคูลดาวน์หรือระยะเวลาการร่ายสูงสุดและจะสร้างความเสียหายเพิ่มเติม\nคูลดาวน์ที่เหลือของ Astral Flight จะลดลงในทุกครั้งที่ศัตรูที่เพิ่งได้รับความเสียหายจาก Aurelion Sol ถูกสังหาร\nแต้ม Stardust จะเพิ่มระยะการบินสูงสุดของ Astral Flight",
+            "description": "Aurelion Sol บินไปยังทิศทางที่กำหนด ในขณะบิน Breath of Light จะไม่มีคูลดาวน์ ไม่มีระยะเวลาการร่ายสูงสุด และความเสียหายตั้งต้นเพิ่มขึ้น 8/9/10/11/12%\nการโค่นล้มแชมเปี้ยนภายในระยะเวลา 3 วินาทีหลังจากที่สร้างความเสียหายแก่พวกเขา จะลดคูลดาวน์ของสกิลนี้ลง 90%\nกดใช้อีกครั้ง: หยุดบินทันที",
+            "details": "การร่าย Breath of Light ในขณะบินจะลดความเร็วของการบินลง 50%\nความเร็วในการบิน 340 (+100% ความเร็วเคลื่อนที่) หน่วย",
+            "markup": "Aurelion Sol บินไปยังทิศทางที่กำหนด ในขณะบิน <spellName>Breath of Light</spellName> จะไม่มีคูลดาวน์ ไม่มีระยะเวลาการร่ายสูงสุด และความเสียหายตั้งต้นเพิ่มขึ้น <number of=\"TrueDamageBonus\" times=\"100\" unit=\"%\">8/9/10/11/12%</number><br><br>การโค่นล้มแชมเปี้ยนภายในระยะเวลา <number of=\"ResetWindow\">3</number> วินาทีหลังจากที่สร้างความเสียหายแก่พวกเขา จะลดคูลดาวน์ของสกิลนี้ลง <number of=\"TooltipTakedownCooldownMultiplier\" unit=\"%\">90%</number><br><br><recast>กดใช้อีกครั้ง:</recast> หยุดบินทันที",
+            "levelUp": [
+                {
+                    "name": "เปอร์เซ็นต์โบนัสความเสียหายเวท",
+                    "text": "8/9/10/11/12%"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "BaseCruiseMS": [
+                    340
+                ],
+                "BaseMS": [
+                    340
+                ],
+                "CD": [
+                    22,
+                    20.5,
+                    19,
+                    17.5,
+                    16
+                ],
+                "DistancePerMass": [
+                    7.5
+                ],
+                "FakeCastTime": [
+                    0.375
+                ],
+                "OverrideECastRange": [
+                    1100
+                ],
+                "ResetWindow": [
+                    3
+                ],
+                "TakedownCooldownMultiplier": [
+                    0.1
+                ],
+                "TooltipTakedownCooldownMultiplier": [
+                    90
+                ],
+                "TrueDamageBonus": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "340 (+100% ความเร็วเคลื่อนที่)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% ความเร็วเคลื่อนที่",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{70212d39}": {
+                    "text": "170 (+50% ความเร็วเคลื่อนที่)",
+                    "parts": [
+                        {
+                            "values": [
+                                170
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "50% ความเร็วเคลื่อนที่",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{e3ddb2ca}": {
+                    "text": "0.8–1.2 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.823529,
+                                0.847059,
+                                0.870588,
+                                0.894118,
+                                0.917647,
+                                0.941176,
+                                0.964706,
+                                0.988235,
+                                1.01176,
+                                1.03529,
+                                1.05882,
+                                1.08235,
+                                1.10588,
+                                1.12941,
+                                1.15294,
+                                1.17647,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{ffd78035}": {
+                    "text": "340 (+100% ความเร็วเคลื่อนที่)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% ความเร็วเคลื่อนที่",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.375,
+            "castRange": [
+                1500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AurelionSolE",
+            "name": "Singularity",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsole.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 มานา",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol เรียกหลุมดำออกมา สร้างความเสียหายและค่อย ๆ ดึงศัตรูเข้าสู่จุดศูนย์กลาง สกิลนี้จะมอบแต้ม Stardust ให้ในทุกครั้งที่ศัตรูถูกสังหารภายในหลุมดำ และในทุก ๆ วินาทีที่แชมเปี้ยนศัตรูอยู่ในหลุมดำ จุดศูนย์กลางของหลุมดำจะสังหารศัตรูที่มีพลังชีวิตเหลือน้อยกว่าเปอร์เซ็นต์พลังชีวิตสูงสุดที่กำหนดโดยทันที แต้ม Stardust จะเพิ่มขนาดพื้นที่ของสกิล Singularity และเพิ่มเปอร์เซ็นต์พลังชีวิตขั้นต่ำในการสังหารทันที",
+            "description": "Aurelion Sol เรียกหลุมดำออกมา สร้างความเสียหายเวท 10/16/22/28/34 (+12/13/14/15/16% พลังเวท) หน่วยต่อวินาที และดึงศัตรูเข้าสู่จุดศูนย์กลางเป็นเวลา 5 วินาที ศัตรูในจุดศูนย์กลางที่มีพลังชีวิตต่ำกว่า 5% (+0.026% ต่อสแตค) ของพลังชีวิตสูงสุดจะถูกสังหารทันที\nหลุมดำจะดึงดูดแต้ม Stardust เมื่อศัตรูถูกสังหารภายในระยะสกิลหรือในแต่ละวินาทีที่แชมเปี้ยนศัตรูได้รับผลของสกิล",
+            "details": "สกิลนี้มีระยะ 750–920 (เลเวล 1–18) หน่วย\nมินเนี่ยนในเลนและมอนสเตอร์ป่าภายในระยะสกิลจะมีความเร็วเคลื่อนที่ 0 หน่วย\nมอนสเตอร์ในตำนานจะไม่ได้รับผลจากการสังหารทันที\nดึงดูดแต้ม Stardust 1 แต้มต่อวินาทีจากแชมเปี้ยน\nดึงดูดแต้ม Stardust จากยูนิตที่ถูกสังหารในหลุมดำ:\n• แชมเปี้ยน: 2 แต้ม\n• มอนสเตอร์ในตำนาน: 2 แต้ม\n• มอนสเตอร์ขนาดใหญ่: 2 แต้ม\n• มินเนี่ยนรถถัง: 2 แต้ม\n• มินเนี่ยนและมอนสเตอร์ขนาดเล็ก: 1 แต้ม",
+            "markup": "Aurelion Sol เรียกหลุมดำออกมา สร้าง<magicDamage>ความเสียหายเวท <number of=\"DamagePerSecond\">10/16/22/28/34 (+12/13/14/15/16% พลังเวท)</number> หน่วย</magicDamage>ต่อวินาที และ<status>ดึง</status>ศัตรูเข้าสู่จุดศูนย์กลางเป็นเวลา <number of=\"Duration\">5</number> วินาที ศัตรูในจุดศูนย์กลางที่มีพลังชีวิตต่ำกว่า <scaleHealth><number of=\"CurrentExecutionThreshold\" unit=\"%\">5% (+0.026% ต่อสแตค)</number> ของพลังชีวิตสูงสุด</scaleHealth>จะถูกสังหารทันที<br><br>หลุมดำจะดึงดูดแต้ม <font color='#3458eb'>Stardust</font> เมื่อศัตรูถูกสังหารภายในระยะสกิลหรือในแต่ละวินาทีที่แชมเปี้ยนศัตรูได้รับผลของสกิล",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายต่อวินาที",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "อัตราส่วนพลังเวททั้งหมด",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ChampionCountBonus": [
+                    2
+                ],
+                "ChampionMassPerSecond": [
+                    1
+                ],
+                "DamageAPRatioTT": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageperSecondAPRatio": [
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15,
+                    0.16
+                ],
+                "Duration": [
+                    5
+                ],
+                "EpicMonsterCountBonus": [
+                    2
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "GravityIncPerBreakpoint": [
+                    0
+                ],
+                "GrowthBreakPoint": [
+                    1
+                ],
+                "InnerRadiusAreaPerStack": [
+                    180
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "LargeMinionCountBonus": [
+                    2
+                ],
+                "LargeMonsterCountBonus": [
+                    2
+                ],
+                "MinionMassDeath": [
+                    1
+                ],
+                "NonChampGravity": [
+                    300
+                ],
+                "OuterRadiusAreaPerStack": [
+                    900
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "StartingGravity": [
+                    150
+                ],
+                "StartingInnerRadius": [
+                    120
+                ],
+                "StartingRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "CurrentExecutionThreshold": {
+                    "text": "5 (+0.026 ต่อสแตค)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.026 ต่อสแตค",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "10/16/22/28/34 (+12/13/14/15/16% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                16,
+                                22,
+                                28,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12/13/14/15/16% พลังเวท",
+                            "values": [
+                                0.12,
+                                0.13,
+                                0.14,
+                                0.15,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                },
+                "{57c521f0}": {
+                    "text": "150",
+                    "parts": [
+                        {
+                            "values": [
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{5dfac189}": {
+                    "text": "75625 (+286.48 ต่อสแตค)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 ต่อสแตค",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                },
+                "{7741d788}": {
+                    "text": "120/130/140/150 (เลเวล 1/6/7/8)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                120,
+                                120,
+                                120,
+                                120,
+                                130,
+                                140,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{94f76880}": {
+                    "text": "15125 (+57.3 ต่อสแตค)",
+                    "parts": [
+                        {
+                            "values": [
+                                15125
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "57.3 ต่อสแตค",
+                            "values": [
+                                57.2958
+                            ]
+                        }
+                    ]
+                },
+                "{b0a79c98}": {
+                    "text": "275 (+1 ต่อสแตค)",
+                    "parts": [
+                        {
+                            "values": [
+                                275
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 ต่อสแตค",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "ChampionCountBonus": [
+                            4
+                        ],
+                        "ChampionMassPerSecond": [
+                            2
+                        ],
+                        "LargeMinionCountBonus": [
+                            4
+                        ],
+                        "LargeMonsterCountBonus": [
+                            4
+                        ],
+                        "MinionMassDeath": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.2,
+            "missiles": [
+                {
+                    "spell": "AurelionSolE",
+                    "speed": 2500000,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AurelionSolR",
+            "name": "Falling Star / The Skies Descend",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolr1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                1250
+            ],
+            "summary": "Falling Star: Aurelion Sol เรียกดาวตกลงมาพุ่งชนโลก แรงกระแทกจะสร้างความเสียหายเวทและสตันศัตรูทุกตัวที่โดน และมอบแต้ม Stardust ให้ตามจำนวนแชมเปี้ยนศัตรูที่โดน เมื่อเก็บสะสมแต้ม Stardust ได้มากพอ Falling Star ครั้งถัดไปของ Aurelion Sol จะกลายเป็น The Skies Descend\nThe Skies Descend: Aurelion Sol เรียกดวงดาวขนาดยักษ์ลงมาจากสรวงสวรรค์ เพิ่มขนาดของจุดตกกระทบ เพิ่มความเสียหาย และทำให้ศัตรูลอยขึ้นแทนที่จะสตัน คลื่นกระแทกจะกระจายออกจากขอบของจุดตกกระทบ สร้างความเสียหายและสโลว์แชมเปี้ยนทุกตัวที่โดน แต้ม Stardust จะเพิ่มขนาดจุดตกกระทบของทั้ง Falling Star และ The Skies Descend",
+            "description": "Aurelion Sol ดึงดาวตกลงมาจากสรวงสวรรค์ สร้างความเสียหายเวท 150/250/350 (+75% พลังเวท) หน่วย สตันศัตรูเป็นเวลา 1 วินาที และดูดแต้ม Stardust 5 แต้มจากแชมเปี้ยนที่โดน\nเมื่อสะสมครบ 75 แต้ม เขาจะแปลง Falling Star ครั้งถัดไปให้กลายเป็น The Skies Descend\nThe Skies Descend: Aurelion Sol เรียกความพิโรธแห่งดวงดาวลงมาจากห้วงจักรวาล สร้างความเสียหายเวท 187.5/312.5/437.5 (+93.75% พลังเวท) หน่วยเป็นบริเวณกว้าง กระแทกศัตรูให้ลอยขึ้นเป็นเวลา 1 วินาที พร้อมปลดปล่อยคลื่นกระแทกขนาดใหญ่ซึ่งจะสร้างความเสียหายเวท 135/225/315 (+67.5% พลังเวท) หน่วย แก่แชมเปี้ยนและมอนสเตอร์ในตำนาน และสโลว์ศัตรูทุกตัวที่โดน 50% เป็นเวลา 1 วินาที",
+            "details": "แต้ม Stardust ที่เก็บสะสมสำหรับ The Skies Descend: @f1@/75 แต้ม",
+            "markup": "Aurelion Sol ดึงดาวตกลงมาจากสรวงสวรรค์ สร้าง<magicDamage>ความเสียหายเวท <number of=\"MaxDamageTooltip\">150/250/350 (+75% พลังเวท)</number> หน่วย</magicDamage> <status>สตัน</status>ศัตรูเป็นเวลา <number of=\"StunDuration\">1</number> วินาที และดูด<font color='#3458eb'>แต้ม Stardust <number of=\"MassStolen\">5</number> แต้ม</font>จากแชมเปี้ยนที่โดน<br><br>เมื่อสะสมครบ <font color='#3458eb'><number of=\"CalamityStacks\">75</number> แต้ม</font> เขาจะแปลง <spellName>Falling Star</spellName> ครั้งถัดไปให้กลายเป็น <spellName>The Skies Descend</spellName><br><br><spellName>The Skies Descend</spellName>: Aurelion Sol เรียกความพิโรธแห่งดวงดาวลงมาจากห้วงจักรวาล สร้าง<magicDamage>ความเสียหายเวท <number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% พลังเวท)</number> หน่วย</magicDamage>เป็นบริเวณกว้าง <status>กระแทกศัตรูให้ลอยขึ้น</status>เป็นเวลา <number of=\"StunDuration\">1</number> วินาที พร้อมปลดปล่อยคลื่นกระแทกขนาดใหญ่ซึ่งจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"ShockwaveDamage\">135/225/315 (+67.5% พลังเวท)</number> หน่วย</magicDamage> แก่แชมเปี้ยนและมอนสเตอร์ในตำนาน และ<status>สโลว์</status>ศัตรูทุกตัวที่โดน <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> เป็นเวลา 1 วินาที",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "ความเสียหายแบบเสริมพลัง",
+                    "text": "187.5/312.5/437.5"
+                },
+                {
+                    "name": "ความเสียหายของคลื่นกระแทก",
+                    "text": "135/225/315"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "AreaPerPassiveStack": [
+                    900
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "CalamitySizeBonus": [
+                    2
+                ],
+                "CalamityStacks": [
+                    75
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "MassStolen": [
+                    5
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "R2DamageRatio": [
+                    1.25
+                ],
+                "ShockwaveDamageRatio": [
+                    0.9
+                ],
+                "ShockwaveSlow": [
+                    0.5
+                ],
+                "SkiesDescendStartingRadius": [
+                    550
+                ],
+                "StartingRadius": [
+                    275
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "150/250/350 (+75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% พลังเวท",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "R2Damage": {
+                    "text": "187.5/312.5/437.5 (+93.75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                187.5,
+                                312.5,
+                                437.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "93.75% พลังเวท",
+                            "values": [
+                                0.9375
+                            ]
+                        }
+                    ]
+                },
+                "ShockwaveDamage": {
+                    "text": "135/225/315 (+67.5% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                225,
+                                315
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "67.5% พลังเวท",
+                            "values": [
+                                0.675
+                            ]
+                        }
+                    ]
+                },
+                "{1d7ce9ef}": {
+                    "text": "75625 (+286.48 ต่อสแตค)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 ต่อสแตค",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "MassStolen": [
+                            10
+                        ]
+                    },
+                    "description": "Aurelion Sol ดึงดาวตกลงมาจากสรวงสวรรค์ สร้างความเสียหายเวท 150/250/350 (+75% พลังเวท) หน่วย สตันศัตรูเป็นเวลา 1 วินาที และดูดแต้ม Stardust 10 แต้มจากแชมเปี้ยนที่โดน\nเมื่อสะสมครบ 75 แต้ม เขาจะแปลง Falling Star ครั้งถัดไปให้กลายเป็น The Skies Descend\nThe Skies Descend: Aurelion Sol เรียกความพิโรธแห่งดวงดาวลงมาจากห้วงจักรวาล สร้างความเสียหายเวท 187.5/312.5/437.5 (+93.75% พลังเวท) หน่วยเป็นบริเวณกว้าง กระแทกศัตรูให้ลอยขึ้นเป็นเวลา 1 วินาที พร้อมปลดปล่อยคลื่นกระแทกขนาดใหญ่ซึ่งจะสร้างความเสียหายเวท 135/225/315 (+67.5% พลังเวท) หน่วย แก่แชมเปี้ยนและมอนสเตอร์ในตำนาน และสโลว์ศัตรูทุกตัวที่โดน 50% เป็นเวลา 1 วินาที",
+                    "markup": "Aurelion Sol ดึงดาวตกลงมาจากสรวงสวรรค์ สร้าง<magicDamage>ความเสียหายเวท <number of=\"MaxDamageTooltip\">150/250/350 (+75% พลังเวท)</number> หน่วย</magicDamage> <status>สตัน</status>ศัตรูเป็นเวลา <number of=\"StunDuration\">1</number> วินาที และดูด<font color='#3458eb'>แต้ม Stardust <number of=\"MassStolen\">10</number> แต้ม</font>จากแชมเปี้ยนที่โดน<br><br>เมื่อสะสมครบ <font color='#3458eb'><number of=\"CalamityStacks\">75</number> แต้ม</font> เขาจะแปลง <spellName>Falling Star</spellName> ครั้งถัดไปให้กลายเป็น <spellName>The Skies Descend</spellName><br><br><spellName>The Skies Descend</spellName>: Aurelion Sol เรียกความพิโรธแห่งดวงดาวลงมาจากห้วงจักรวาล สร้าง<magicDamage>ความเสียหายเวท <number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% พลังเวท)</number> หน่วย</magicDamage>เป็นบริเวณกว้าง <status>กระแทกศัตรูให้ลอยขึ้น</status>เป็นเวลา <number of=\"StunDuration\">1</number> วินาที พร้อมปลดปล่อยคลื่นกระแทกขนาดใหญ่ซึ่งจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"ShockwaveDamage\">135/225/315 (+67.5% พลังเวท)</number> หน่วย</magicDamage> แก่แชมเปี้ยนและมอนสเตอร์ในตำนาน และ<status>สโลว์</status>ศัตรูทุกตัวที่โดน <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number> เป็นเวลา 1 วินาที"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AurelionSolR",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2Missile",
+                    "movement": "time",
+                    "travelTime": 2,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2SFXMissile",
+                    "movement": "time",
+                    "travelTime": 3,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolRMissile",
+                    "movement": "time",
+                    "travelTime": 1.25,
+                    "castRange": [
+                        400000
+                    ]
+                }
+            ],
+            "castRange": [
+                1250
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "แครี่ท้ายเกม",
+        "โจมตีวงกว้าง"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00877
+        }
+    ],
+    "attack": {
+        "castTime": 0.24533333,
+        "missileSpeed": 4000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AurelionSolBasicAttack",
+            "probability": 1,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        },
+        {
+            "kind": "critical",
+            "spell": "AurelionSolCritAttack",
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

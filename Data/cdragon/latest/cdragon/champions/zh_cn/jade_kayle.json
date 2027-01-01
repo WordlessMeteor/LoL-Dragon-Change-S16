@@ -1,0 +1,628 @@
+{
+    "id": 60010,
+    "alias": "Jade_Kayle",
+    "name": "凯尔",
+    "title": "审判天使",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60010.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.3,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 501,
+        "healthPerLevel": 93,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "magicResistPerLevel": 0.75,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.485,
+        "manaRegenPerLevel": 0.065,
+        "moveSpeed": 335,
+        "selectionHeight": 240,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KaylePassive",
+            "name": "神圣狂热",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_eyeforaneye.png",
+            "ranks": 1,
+            "summary": "凯尔获得相当于自身一定百分比法术强度的攻击力，并获得相当于自身一定百分比攻击力的法术强度。",
+            "description": "凯尔获得自身15%法术强度的攻击力，以及自身30%攻击力的法术强度。\n当前加成：@f1@法术强度和@f2@攻击力。",
+            "markup": "凯尔获得自身<number of=\"ADfromAP\" times=\"100\" unit=\"%\">15%</number>法术强度的<physicalDamage>攻击力</physicalDamage>，以及自身<number of=\"APfromAD\" times=\"100\" unit=\"%\">30%</number>攻击力的<magicDamage>法术强度</magicDamage>。<br><br>当前加成：<magicDamage>@f1@法术强度</magicDamage>和<physicalDamage>@f2@攻击力</physicalDamage>。",
+            "values": {
+                "ADfromAP": [
+                    0.15
+                ],
+                "APfromAD": [
+                    0.3
+                ],
+                "LevelOneAP": [
+                    16.89
+                ]
+            },
+            "formulas": {
+                "{2c5d3763}": {
+                    "text": "16.89–32.19 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16.89,
+                                17.79,
+                                18.69,
+                                19.59,
+                                20.49,
+                                21.39,
+                                22.29,
+                                23.19,
+                                24.09,
+                                24.99,
+                                25.89,
+                                26.79,
+                                27.69,
+                                28.59,
+                                29.49,
+                                30.39,
+                                31.29,
+                                32.19
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KayleQ",
+            "name": "清算",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_reckoning.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 法力",
+            "range": [
+                625
+            ],
+            "summary": "凯尔轰击目标，造成伤害，降低其移动速度，并施加一层圣焰。",
+            "description": "凯尔轰击目标，造成60/110/160/210/260 (+80% 法术强度)魔法伤害，并使其减速35/40/45/50/55%，同时凯尔对该目标造成的伤害提升8/10/12/14/16%，持续3秒。",
+            "markup": "凯尔轰击目标，造成<magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+80% 法术强度)</number>魔法伤害</magicDamage>，并使其<status>减速</status><number of=\"SlowPercent\" unit=\"%\">35/40/45/50/55%</number>，同时凯尔对该目标造成的伤害提升<number of=\"DamageAmp\" times=\"100\" unit=\"%\">8/10/12/14/16%</number>，持续<number of=\"Duration\">3</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "减速",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "伤害增幅",
+                    "text": "8/10/12/14/16%"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DamageAmp": [
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16
+                ],
+                "Duration": [
+                    3
+                ],
+                "SlowPercent": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KayleQ",
+                    "speed": 1000,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KayleW",
+            "name": "神圣祝福",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_angelicembrace.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 法力",
+            "range": [
+                700
+            ],
+            "summary": "凯尔祝福一名友军英雄，提升其移动速度并为其回复生命值。",
+            "description": "凯尔祝福一名友军英雄，使其移动速度在10秒内提升12%，并为其回复65/105/145/185/225 (+50% 法术强度)生命值。",
+            "markup": "凯尔祝福一名友军英雄，使其<speed>移动速度</speed>在<number of=\"Duration\">10</number>秒内提升<number of=\"MoveSpeed\" times=\"100\" unit=\"%\">12%</number>，并为其回复<healing><number of=\"TotalHeal\">65/105/145/185/225 (+50% 法术强度)</number>生命值</healing>。",
+            "levelUp": [
+                {
+                    "name": "治疗效果",
+                    "text": "65/105/145/185/225"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseHeal": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "Duration": [
+                    10
+                ],
+                "MoveSpeed": [
+                    0.12
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "65/105/145/185/225 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                700
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KayleE",
+            "name": "正义之怒",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_righteousfury.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 法力",
+            "summary": "凯尔的攻击距离提升，普通攻击会对目标及其附近的敌人造成额外伤害。",
+            "description": "凯尔的攻击距离提升400，持续10秒，且她的普通攻击在命中时会额外造成4/10/16/22/28 (+30% 法术强度)魔法伤害。附近的敌人受到攻击附加的4/10/16/22/28 (+20/25/30/35/40% 攻击力) (+30% 法术强度)魔法伤害。",
+            "markup": "凯尔的攻击距离提升<number of=\"BonusRange\">400</number>，持续<number of=\"Duration\">10</number>秒，且她的普通攻击在命中时会额外造成<magicDamage><number of=\"TargetDamage\">4/10/16/22/28 (+30% 法术强度)</number>魔法伤害</magicDamage>。附近的敌人受到攻击附加的<magicDamage><number of=\"SplashDamage\">4/10/16/22/28 (+20/25/30/35/40% 攻击力) (+30% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "溅射伤害",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "BonusRange": [
+                    400
+                ],
+                "Duration": [
+                    10
+                ],
+                "SplashADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SplashRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "SplashDamage": {
+                    "text": "4/10/16/22/28 (+20/25/30/35/40% 攻击力) (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% 攻击力",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TargetDamage": {
+                    "text": "4/10/16/22/28 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.1,
+            "targeting": "self",
+            "canCancelChannel": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KayleR",
+            "name": "神圣庇护",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_intervention.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                75,
+                50
+            ],
+            "costText": "100/75/50 法力",
+            "range": [
+                1200
+            ],
+            "summary": "让凯尔的目标沐浴在一道圣光之中，在短时间内免疫所有类型的伤害。",
+            "description": "凯尔降下圣光沐浴一位友方英雄，使其在2.5秒内免疫伤害。",
+            "markup": "凯尔降下圣光沐浴一位友方英雄，使其在<number of=\"Duration\">2.5</number>秒内免疫伤害。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "大后期",
+        "普攻"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KayleBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KayleCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

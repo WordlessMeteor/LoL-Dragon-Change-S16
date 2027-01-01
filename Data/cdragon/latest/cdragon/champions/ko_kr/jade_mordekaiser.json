@@ -1,0 +1,792 @@
+{
+    "id": 60082,
+    "alias": "Jade_Mordekaiser",
+    "name": "모데카이저",
+    "title": "금속의 주인",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60082.png",
+    "resource": "보호막 ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 501,
+        "healthPerLevel": 80,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 120,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MordekaiserPassive",
+            "name": "철인",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_ironman.png",
+            "ranks": 1,
+            "summary": "스킬로 입힌 피해의 일정 비율이 임시 보호막으로 전환되어, 들어오는 피해를 흡수합니다.",
+            "description": "모데카이저는 스킬로 입힌 피해의 35%만큼을 임시 보호막으로 전환합니다. (최대 120–630 (레벨 1–18)의 피해 흡수) 보호막은 초당 3.6–18.9 (레벨 1–18)씩 서서히 사라집니다.",
+            "details": "미니언을 상대로는 효과가 17.5%로 감소합니다.",
+            "markup": "모데카이저는 스킬로 입힌 피해의 <number of=\"SiphonValue\" times=\"100\" unit=\"%\">35%</number>만큼을 임시 <shield>보호막</shield>으로 전환합니다. (최대 <number of=\"MaxShield\">120–630 (레벨 1–18)</number>의 피해 흡수) 보호막은 초당 <number of=\"{d4885602}\">3.6–18.9 (레벨 1–18)</number>씩 서서히 사라집니다.",
+            "values": {
+                "Decay": [
+                    0.03
+                ],
+                "MinionSiphon": [
+                    0.175
+                ],
+                "SiphonValue": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MaxShield": {
+                    "text": "120–630 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                150,
+                                180,
+                                210,
+                                240,
+                                270,
+                                300,
+                                330,
+                                360,
+                                390,
+                                420,
+                                450,
+                                480,
+                                510,
+                                540,
+                                570,
+                                600,
+                                630
+                            ]
+                        }
+                    ]
+                },
+                "{d4885602}": {
+                    "text": "3.6–18.9 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.6,
+                                4.5,
+                                5.4,
+                                6.3,
+                                7.2,
+                                8.1,
+                                9,
+                                9.9,
+                                10.8,
+                                11.7,
+                                12.6,
+                                13.5,
+                                14.4,
+                                15.3,
+                                16.2,
+                                17.1,
+                                18,
+                                18.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MordekaiserQ",
+            "name": "스페이드의 철퇴",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisermaceofspades.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "체력 25/32/39/46/53",
+            "range": [
+                25000
+            ],
+            "summary": "모데카이저의 다음 기본 공격이 막대한 힘을 발산해 메아리치며, 대상 주변에 있는 최대 3명의 적에게 추가로 피해를 입힙니다. 단일 대상을 맞히면 피해량이 증가합니다.",
+            "description": "모데카이저의 다음 기본 공격이 막대한 힘을 발산해 메아리치며, 대상 주변에 있는 최대 3명의 적에게 추가로 80/110/140/170/200 (+100% 추가 공격력) (+40% 추가 주문력)의 마법 피해를 입힙니다.\n단일 대상을 맞히면 대신 132/181.5/231/280.5/330 (+165% 추가 공격력) (+66% 추가 주문력)의 마법 피해를 입힙니다.",
+            "markup": "모데카이저의 다음 기본 공격이 막대한 힘을 발산해 메아리치며, 대상 주변에 있는 최대 3명의 적에게 추가로 <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% 추가 공격력) (+40% 추가 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>단일 대상을 맞히면 대신 <magicDamage><number of=\"{a650e555}\">132/181.5/231/280.5/330 (+165% 추가 공격력) (+66% 추가 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "체력 소모량",
+                    "text": "25/32/39/46/53"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "HealthCost": [
+                    25,
+                    32,
+                    39,
+                    46,
+                    53
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+100% 추가 공격력) (+40% 추가 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 추가 공격력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "40% 추가 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{a650e555}": {
+                    "text": "132/181.5/231/280.5/330 (+165% 추가 공격력) (+66% 추가 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                132,
+                                181.5,
+                                231,
+                                280.5,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% 추가 공격력",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "66% 추가 주문력",
+                            "values": [
+                                0.66
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserQ_Charge",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MordekaiserW",
+            "name": "죄어오는 죽음",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisercreepingdeath.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "costText": "체력 26/32/38/44/50",
+            "range": [
+                750
+            ],
+            "summary": "금속 파편의 구름으로 아군을 감싸, 방어력 및 마법 저항력을 증가시키고 주변 적에게 지속 피해를 입힙니다.",
+            "description": "금속 파편의 구름으로 아군을 6초 동안 감싸, 10/15/20/25/30의 방어력과 10/15/20/25/30의 마법 저항력을 부여하고 주변 적에게 지속시간 동안 144/228/312/396/480 (+120% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "금속 파편의 구름으로 아군을 <number of=\"Duration\">6</number>초 동안 감싸, <scaleArmor><number of=\"DefenseStats\">10/15/20/25/30</number>의 방어력</scaleArmor>과 <scaleMR><number of=\"DefenseStats\">10/15/20/25/30</number>의 마법 저항력</scaleMR>을 부여하고 주변 적에게 지속시간 동안 <magicDamage><number of=\"TotalDamage\">144/228/312/396/480 (+120% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "144/228/312/396/480"
+                },
+                {
+                    "name": "방어력과 마법 저항력",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "체력 소모량",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    144,
+                    228,
+                    312,
+                    396,
+                    480
+                ],
+                "DefenseStats": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthCost": [
+                    26,
+                    32,
+                    38,
+                    44,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "144/228/312/396/480 (+120% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                144,
+                                228,
+                                312,
+                                396,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 주문력",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserW",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_MordekaiserWCast",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MordekaiserE",
+            "name": "파멸의 흡수",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisersiphonofdestruction.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "costText": "체력 24/36/48/60/72",
+            "range": [
+                700
+            ],
+            "summary": "모데카이저가 정면의 원뿔 범위 내에 있는 적에게 피해를 입힙니다.",
+            "description": "모데카이저가 정면의 원뿔 범위 내에 있는 적을 공격해 70/115/160/205/250 (+60% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "모데카이저가 정면의 원뿔 범위 내에 있는 적을 공격해 <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "체력 소모량",
+                    "text": "24/36/48/60/72"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "HealthCost": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.32,
+            "castRange": [
+                700
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MordekaiserR",
+            "name": "무덤의 자식들",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                850
+            ],
+            "summary": "모데카이저가 적을 저주하여 매초 일정 비율의 체력을 훔칩니다. 스킬이 활성화된 동안 대상이 사망하면 그 영혼을 노예로 삼아, 모데카이저를 30초 동안 따라다니게 합니다.",
+            "description": "모데카이저가 대상 최대 체력의 24/29/34% (+4% / 100 주문력)를 훔치며 그에 해당하는 마법 피해를 입힙니다.\n저주받은 대상이 사망하면 그 영혼이 노예가 되어 모데카이저를 30초 동안 따라다니게 됩니다. 모데카이저는 노예의 주문력과 공격력을 20% 얻고, 노예는 능력치가 강화됩니다.",
+            "details": "피해량 중 50%는 즉시, 50%는 10초에 걸쳐 적용됩니다.\nAlt 키를 누른 채 마우스 오른쪽 버튼을 누르거나 이 스킬을 다시 한번 사용하면 노예를 조종할 수 있습니다.",
+            "markup": "모데카이저가 대상 <magicDamage>최대 체력의 <number of=\"TotalDamage\" unit=\"%\">24/29/34% (+4% / 100 주문력)</number>를 훔치며 그에 해당하는 마법 피해</magicDamage>를 입힙니다.<br><br>저주받은 대상이 사망하면 그 영혼이 노예가 되어 모데카이저를 <number of=\"GhostDuration\">30</number>초 동안 따라다니게 됩니다. 모데카이저는 노예의 <magicDamage>주문력</magicDamage>과 <physicalDamage>공격력</physicalDamage>을 20% 얻고, 노예는 능력치가 강화됩니다.",
+            "levelUp": [
+                {
+                    "name": "훔친 체력",
+                    "text": "24/29/34%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "AdditionalArmor": [
+                    4
+                ],
+                "CloneADRatio": [
+                    0.75
+                ],
+                "CloneAPRatio": [
+                    0.75
+                ],
+                "DOTPercent": [
+                    0.5
+                ],
+                "DamageBasePercent": [
+                    24,
+                    29,
+                    34
+                ],
+                "GhostDuration": [
+                    30
+                ],
+                "InhibitorMultiplier": [
+                    1.75
+                ],
+                "InitialPercent": [
+                    0.5
+                ],
+                "StatMultiplier": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TickDamage": {
+                    "text": "1.2/1.45/1.7 (+0.2% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2,
+                                1.45,
+                                1.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.2% 주문력",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "24/29/34 (+4% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                29,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 주문력",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "{034055fb}": {
+                    "text": "12/14.5/17 (+2% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% 주문력",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{8eed1af7}": {
+                    "text": "12/14.5/17 (+2% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% 주문력",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{d80a3bd9}": {
+                    "text": "1200/1450/1700% 대상의 최대 체력 (+2% 주문력 × 대상의 최대 체력)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "2% 주문력 × 대상의 최대 체력",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1200/1450/1700% 대상의 최대 체력",
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_MordekaiserR_Guide",
+                    "name": "명령: 무덤의 자식들",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg_r.png",
+                    "ranks": 3,
+                    "range": [
+                        20000
+                    ],
+                    "summary": "모데카이저가 적을 저주하여 매초 일정 비율의 체력을 훔칩니다. 스킬이 활성화된 동안 대상이 사망하면 그 영혼을 노예로 삼아, 모데카이저를 30초 동안 따라다니게 합니다.",
+                    "description": "노예에게 명령을 내려, 지정한 위치로 이동하거나 대상을 공격하게 합니다.\n노예는 30초 동안 모데카이저를 따라다니며, 모데카이저는 그 주문력과 공격력을 20%만큼 얻습니다.\nAlt 키를 누른 채 마우스 오른쪽 버튼을 누르면 노예를 조종할 수 있습니다.",
+                    "markup": "<mainText>노예에게 명령을 내려, 지정한 위치로 이동하거나 대상을 공격하게 합니다.<br><br>노예는 30초 동안 모데카이저를 따라다니며, 모데카이저는 그 주문력과 공격력을 20%만큼 얻습니다.<br><br><font color='#99FF99'>Alt 키를 누른 채 마우스 오른쪽 버튼을 누르면 노예를 조종할 수 있습니다.</font></mainText>",
+                    "levelUp": [
+                        {
+                            "name": "재사용 대기시간",
+                            "text": "0"
+                        }
+                    ],
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                850
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "결투가",
+        "지속 피해"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MordekaiserBasicAttack",
+            "probability": 1.2,
+            "castTime": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MordekaiserBasicAttack2",
+            "castTime": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

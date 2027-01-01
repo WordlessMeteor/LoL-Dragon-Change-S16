@@ -1,0 +1,688 @@
+{
+    "id": 59,
+    "alias": "JarvanIV",
+    "name": "Jarvan IV",
+    "title": "Demacia'nın Simgesi",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/59.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 104,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 55,
+        "manaRegen": 1.3,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JarvanIVMartialCadence",
+            "name": "Ordu Marşı",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivp.png",
+            "ranks": 1,
+            "summary": "Jarvan'ın bir rakibe yönelik ilk normal saldırısı, rakibin mevcut canına bağlı olarak ilave fiziksel hasar verir. Bu etki, birkaç saniye boyunca aynı hedef üstünde ortaya çıkmaz.",
+            "description": "Jarvan'ın saldırıları hedefin mevcut canının %8 kadarına eşdeğer miktarda fazladan fiziksel hasar verir. Bu etki hedef başına 6/5/4/3 (Seviye 1/6/11/16) saniyelik bir bekleme süresine sahiptir.",
+            "details": "Şampiyon dışındaki birimlere en az 20, en fazla 400 Hasar verebilir.",
+            "markup": "Jarvan'ın saldırıları <physicalDamage>hedefin mevcut canının %<number of=\"TooltipCurrentHealthDamage\" times=\"100\">8</number> kadarına eşdeğer miktarda fazladan fiziksel hasar</physicalDamage> verir. Bu etki hedef başına <number of=\"TooltipCooldown\">6/5/4/3 (Seviye 1/6/11/16)</number> saniyelik bir bekleme süresine sahiptir.",
+            "values": {
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ],
+                "TooltipCurrentHealthDamage": [
+                    0.08
+                ]
+            },
+            "formulas": {
+                "TooltipCooldown": {
+                    "text": "6/5/4/3 (Seviye 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "JarvanIVDragonStrike",
+            "name": "Ejderha Saldırısı",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                770
+            ],
+            "summary": "Jarvan IV kargısını uzatır ve karşısına çıkan rakiplere hasar vererek zırhlarını azaltır. Ayrıca, bu hareket Jarvan'ı Demacia Sancağı'na çekerken yoluna çıkan bütün rakipleri havaya savurmasını sağlar.",
+            "description": "Jarvan kargısını uzatarak 90/130/170/210/250 (+145% ilave SG) Fiziksel Hasar verir ve 3 saniyeliğine rakiplerin zırhını %10/14/18/22/26 eksiltir.\nKargı Demacia Sancağı ile temas ederse Jarvan kendisini ona doğru çekerek yolundaki rakipleri 0,75 saniyeliğine havaya savurur.",
+            "details": "Jarvan hareketsiz bırakılmışken de kendisini çekebilir.",
+            "markup": "Jarvan kargısını uzatarak <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+145% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir ve 3 saniyeliğine rakiplerin zırhını <scaleArmor>%<number of=\"BaseARShred\" times=\"100\">10/14/18/22/26</number></scaleArmor> eksiltir.<br><br>Kargı <spellName>Demacia Sancağı</spellName> ile temas ederse Jarvan kendisini ona doğru çekerek yolundaki rakipleri 0,75 saniyeliğine <status>havaya savurur</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Zırh Azaltma",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseARShred": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+145% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "145% ilave SG",
+                            "values": [
+                                1.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+145% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "145% ilave SG",
+                                    "values": [
+                                        1.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jarvan kargısını uzatarak 70/110/150/190/230 (+145% ilave SG) Fiziksel Hasar verir ve 3 saniyeliğine rakiplerin zırhını %10/14/18/22/26 eksiltir.\nKargı Demacia Sancağı ile temas ederse Jarvan kendisini ona doğru çekerek yolundaki rakipleri 0,75 saniyeliğine havaya savurur.",
+                    "markup": "Jarvan kargısını uzatarak <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+145% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir ve 3 saniyeliğine rakiplerin zırhını <scaleArmor>%<number of=\"BaseARShred\" times=\"100\">10/14/18/22/26</number></scaleArmor> eksiltir.<br><br>Kargı <spellName>Demacia Sancağı</spellName> ile temas ederse Jarvan kendisini ona doğru çekerek yolundaki rakipleri 0,75 saniyeliğine <status>havaya savurur</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JarvanIVGoldenAegis",
+            "name": "Altın Kalkan",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Jarvan IV Demacia'nın kadim krallarını çağırarak onu zarardan korumalarını ve çevredeki rakipleri yavaşlatmalarını sağlar.",
+            "description": "Jarvan bir koruma oluşturarak yakınındaki rakipleri 2 saniyeliğine %15/20/25/30/35 yavaşlatır ve bir 60/80/100/120/140 (+70% ilave SG) Kalkan kazanır. Bu kalkan isabet alan her rakip şampiyon başına 1.3% azami can artar.",
+            "markup": "Jarvan bir koruma oluşturarak yakınındaki rakipleri 2 saniyeliğine %<number of=\"BaseSlowAmount\" times=\"100\">15/20/25/30/35</number> <status>yavaşlatır</status> ve bir <shield><number of=\"TotalShield\">60/80/100/120/140 (+70% ilave SG)</number> Kalkan</shield> kazanır. Bu kalkan isabet alan her rakip şampiyon başına <shield><number of=\"BonusShield\">1.3% azami can</number></shield> artar.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseSlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "BonusShield": {
+                    "text": "1.3% azami can",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1.3% azami can",
+                            "values": [
+                                0.013
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/80/100/120/140 (+70% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% ilave SG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JarvanIVDemacianStandard",
+            "name": "Demacia Sancağı",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                860
+            ],
+            "summary": "Jarvan IV, sahip olduğu Demacia gururu sayesinde pasif olarak fazladan Saldırı Hızı kazanır. Demacia Sancağı etkinleştirildiğinde, Jarvan IV bir Demacia bayrağı dikerek, büyü hasarı ve yakındaki dost şampiyonlara Saldırı Hızı verir.",
+            "description": "Pasif: Jarvan %20/22.5/25/27.5/30 Saldırı Hızı kazanır.\nAktif: Jarvan sancağını yere fırlatarak 80/120/160/200/240 (+80% YG) Büyü Hasarı verir ve sancağın yakınındaki takım arkadaşlarına 8 saniyeliğine %20/22.5/25/27.5/30 Saldırı Hızı sağlar.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Jarvan <attackSpeed>%<number of=\"PermanentAttackSpeed\" times=\"100\">20/22.5/25/27.5/30</number> Saldırı Hızı</attackSpeed> kazanır.<br><br><spellActive>Aktif:</spellActive> Jarvan sancağını yere fırlatarak <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% YG)</number> Büyü Hasarı</magicDamage> verir ve sancağın yakınındaki takım arkadaşlarına 8 saniyeliğine <attackSpeed>%<number of=\"BaseAuraAS\" times=\"100\">20/22.5/25/27.5/30</number> Saldırı Hızı</attackSpeed> sağlar.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Pasif Saldırı Hızı",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Aktif Saldırı Hızı",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseAuraAS": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "EBehindJarvanCheck": [
+                    400
+                ],
+                "EDashSpeed": [
+                    1400
+                ],
+                "EKnockUpAoE": [
+                    180
+                ],
+                "PermanentAttackSpeed": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+140% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% YG",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Jarvan %20/22.5/25/27.5/30 Saldırı Hızı kazanır.\nAktif: Jarvan sancağını yere fırlatarak 80/120/160/200/240 (+140% YG) Büyü Hasarı verir ve sancağın yakınındaki takım arkadaşlarına 8 saniyeliğine %20/22.5/25/27.5/30 Saldırı Hızı sağlar.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Jarvan <attackSpeed>%<number of=\"PermanentAttackSpeed\" times=\"100\">20/22.5/25/27.5/30</number> Saldırı Hızı</attackSpeed> kazanır.<br><br><spellActive>Aktif:</spellActive> Jarvan sancağını yere fırlatarak <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+140% YG)</number> Büyü Hasarı</magicDamage> verir ve sancağın yakınındaki takım arkadaşlarına 8 saniyeliğine <attackSpeed>%<number of=\"BaseAuraAS\" times=\"100\">20/22.5/25/27.5/30</number> Saldırı Hızı</attackSpeed> sağlar."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JarvanIVCataclysm",
+            "name": "Afet",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Jarvan IV kahramanca savaşa atılırken hedefine öyle bir güçle saldırır ki, zeminde bir deprem yaratarak hedefle kendini bir arena içine hapseder. Yakındaki rakipler darbe anında hasar alır.",
+            "description": "Jarvan rakip şampiyonun üstüne kahramanca atılarak ona ve çevresindeki rakiplere 200/325/450 (+180% ilave SG) Fiziksel Hasar verir ve 3.5 saniyeliğine hedefle kendini aşılamayan bir yüzey şeklinden oluşan arenanın içine hapseder.\nYetenek yeniden kullanıldığında yüzey şekli çöker.",
+            "markup": "Jarvan rakip şampiyonun üstüne kahramanca atılarak ona ve çevresindeki rakiplere <physicalDamage><number of=\"DamageCalc\">200/325/450 (+180% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir ve <number of=\"WallDuration\">3.5</number> saniyeliğine hedefle kendini aşılamayan bir yüzey şeklinden oluşan arenanın içine hapseder.<br><br>Yetenek <recast>yeniden kullanıldığında</recast> yüzey şekli çöker.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+180% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% ilave SG",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Akıncı",
+        "Kitle Kontrolü"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03702
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

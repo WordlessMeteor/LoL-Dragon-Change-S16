@@ -1,0 +1,808 @@
+{
+    "id": 2,
+    "alias": "Olaf",
+    "name": "올라프",
+    "title": "광전사",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.7,
+        "attackRange": 125,
+        "attackSpeed": 0.72,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 119,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 316,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OlafBerzerkerRage",
+            "name": "광전사의 분노",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafp.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "올라프가 잃은 체력에 비례해 공격 속도와 생명력 흡수를 얻습니다.",
+            "description": "올라프가 잃은 체력에 비례해 최대 50–100% (레벨 1–18)의 공격 속도와 8–25% (레벨 1–18)의 생명력 흡수를 얻습니다.",
+            "details": "체력이 30%일 때 최대가 됩니다.",
+            "markup": "올라프가 잃은 체력에 비례해 최대 <attackSpeed><number of=\"MaxAttackSpeed\" times=\"100\" unit=\"%\">50–100% (레벨 1–18)</number>의 공격 속도</attackSpeed>와 <number of=\"MaxLifeSteal\" times=\"100\" unit=\"%\">8–25% (레벨 1–18)</number>의 생명력 흡수를 얻습니다.",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.009
+                ],
+                "MaxStatsThreshold": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxAttackSpeed": {
+                    "text": "50–100% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.521176,
+                                0.543382,
+                                0.566618,
+                                0.590882,
+                                0.616176,
+                                0.6425,
+                                0.669853,
+                                0.698235,
+                                0.727647,
+                                0.758088,
+                                0.789559,
+                                0.822059,
+                                0.855588,
+                                0.890147,
+                                0.925735,
+                                0.962353,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaxLifeSteal": {
+                    "text": "8–25% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0872,
+                                0.09475,
+                                0.10265,
+                                0.1109,
+                                0.1195,
+                                0.12845,
+                                0.13775,
+                                0.1474,
+                                0.1574,
+                                0.16775,
+                                0.17845,
+                                0.1895,
+                                0.2009,
+                                0.21265,
+                                0.22475,
+                                0.2372,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "OlafAxeThrowCast",
+            "name": "역류",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafq.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                1000
+            ],
+            "summary": "올라프가 지정한 곳에 도끼를 던져 맞은 적에게 피해를 입히고 방어력과 이동 속도를 감소시킵니다. 올라프가 도끼를 다시 집으면 이 스킬의 재사용 대기시간이 초기화됩니다.",
+            "description": "올라프가 도끼를 던져 70/120/170/220/270 (+100% 추가 공격력)의 물리 피해를 입히고 최대 3초 동안 30/35/40/45/50% 둔화시킵니다. (지속시간은 도끼가 날아간 거리에 비례합니다.) 도끼에 맞은 적 챔피언은 4초 동안 방어력이 20% 감소합니다.\n올라프가 도끼를 집으면 이 스킬의 재사용 대기시간이 2.5초로 감소하거나, 2.5초가 지나면 스킬을 바로 재사용할 수 있습니다.",
+            "details": "몬스터에게 20/45/70/95/120의 추가 피해를 입힙니다.",
+            "markup": "올라프가 도끼를 던져 <physicalDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 최대 <number of=\"MaxSlowDuration\">3</number>초 동안 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> <status>둔화</status>시킵니다. (지속시간은 도끼가 날아간 거리에 비례합니다.) 도끼에 맞은 적 챔피언은 <number of=\"DebuffDuration\">4</number>초 동안 <scaleArmor>방어력이 <number of=\"ShredAmount\" times=\"100\" unit=\"%\">20%</number></scaleArmor> 감소합니다.<br><br>올라프가 도끼를 집으면 이 스킬의 재사용 대기시간이 <number of=\"TooltipCDRefund\">2.5</number>초로 감소하거나, <number of=\"TooltipCDRefund\">2.5</number>초가 지나면 스킬을 바로 재사용할 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "둔화",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "몬스터 피해량",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxSlowDistance": [
+                    800
+                ],
+                "MaxSlowDuration": [
+                    3
+                ],
+                "MinSlowDistance": [
+                    400
+                ],
+                "MinSlowDuration": [
+                    1
+                ],
+                "MinimumCooldown": [
+                    2.5
+                ],
+                "MinimumRange": [
+                    425
+                ],
+                "MonsterDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "ShredAmount": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TooltipCDRefund": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+100% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 추가 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "OlafAxeThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "OlafAxeThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OlafFrenziedStrikes",
+            "name": "버티기",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafw.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                700
+            ],
+            "summary": "올라프의 공격 속도가 증가하고 보호막을 얻습니다.",
+            "description": "5초 동안 올라프의 공격 속도가 40/50/60/70/80% 증가하고 2.5초 동안 10/40/70/100/130+잃은 체력의 17.5%에 해당하는 보호막(체력이 30% 밑으로 떨어지면 최대 10/40/70/100/130 (+12.25% 최대 체력))을 얻습니다.",
+            "markup": "<number of=\"Duration\">5</number>초 동안 올라프의 <attackSpeed>공격 속도가 <number of=\"Attackspeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number></attackSpeed> 증가하고 <number of=\"ShieldDuration\">2.5</number>초 동안 <shield><number of=\"BaseShield\">10/40/70/100/130</number>+잃은 체력의 <number of=\"ShieldPercMissingHP\" times=\"100\" unit=\"%\">17.5%</number>에 해당하는 보호막(체력이 <number of=\"ThresholdForMax\" times=\"100\" unit=\"%\">30%</number> 밑으로 떨어지면 최대 <number of=\"MaxShieldCalc\">10/40/70/100/130 (+12.25% 최대 체력)</number>)</shield>을 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "공격 속도",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "기본 보호막",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "Attackspeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "BaseShield": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "Duration": [
+                    5
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldPercMissingHP": [
+                    0.175
+                ],
+                "ThresholdForMax": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxShieldCalc": {
+                    "text": "10/40/70/100/130 (+12.25% 최대 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.25% 최대 체력",
+                            "values": [
+                                0.1225
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "10/40/70/100/130 (+17.5% 잃은 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "missing health",
+                            "text": "17.5% 잃은 체력",
+                            "values": [
+                                0.175
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OlafRecklessStrike",
+            "name": "무모한 강타",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafe.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "체력 28/46/64/82/100 (+20% 공격력) 소모",
+            "range": [
+                325
+            ],
+            "summary": "올라프가 강력한 공격을 가하여 자신과 공격 대상에게 고정 피해를 입힙니다. 대상을 파괴한 경우 소모한 체력이 회복됩니다.",
+            "description": "올라프가 맹렬한 기세로 도끼를 휘둘러 70/115/160/205/250 (+50% 공격력)의 고정 피해를 입힙니다. 적을 처치하면 소모값을 되돌려받습니다.\n기본 공격 시 이 스킬의 재사용 대기시간이 1초 감소합니다. 몬스터 공격 시 2초 감소합니다.",
+            "details": "시전 시간은 추가 공격 속도에 비례합니다.",
+            "markup": "올라프가 맹렬한 기세로 도끼를 휘둘러 <trueDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% 공격력)</number>의 고정 피해</trueDamage>를 입힙니다. 적을 처치하면 소모값을 되돌려받습니다.<br><br>기본 공격 시 이 스킬의 재사용 대기시간이 1초 감소합니다. 몬스터 공격 시 2초 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseHealthCost": [
+                    28,
+                    46,
+                    64,
+                    82,
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    125
+                ],
+                "Cast_Time_Base": [
+                    0.25
+                ],
+                "Cast_Time_Min": [
+                    0.175
+                ],
+                "ChampionRefresh": [
+                    1
+                ],
+                "HealthCostADRatio": [
+                    0.2
+                ],
+                "HealthCostPercent": [
+                    0.4
+                ],
+                "MonsterRefresh": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthCostCalc": {
+                    "text": "28/46/64/82/100 (+20% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% 공격력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{fcf1daee}": {
+                    "text": "28/46/64/82/100 (+20% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% 공격력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OlafRagnarok",
+            "name": "라그나로크",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "summary": "기본 지속 효과로 올라프의 방어력과 마법 저항력이 증가합니다. 올라프가 이 스킬을 사용하면 공격을 하는 동안 이동 방해 효과에 면역이 됩니다.",
+            "description": "기본 지속 효과: 올라프의 방어력이 10/15/20, 마법 저항력이 10/15/20 증가합니다.\n사용 시: 올라프가 자신에게 걸린 모든 이동 불가 및 방해 효과를 정화하고 3초 동안 해당 효과에 면역 상태가 됩니다. 활성화 중 올라프가 10/20/30 (+25% 공격력)의 공격력을 얻습니다. 기본 공격이나 무모한 강타로 챔피언을 적중하면 이 스킬의 지속시간을 2.5초 연장합니다.\n또한 1초 동안 적 챔피언을 향해 이동할 때 이동 속도가 20/45/70% 증가합니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 올라프의 <scaleArmor>방어력이 <number of=\"Resists\">10/15/20</number></scaleArmor>, <scaleMR>마법 저항력이 <number of=\"Resists\">10/15/20</number></scaleMR> 증가합니다.<br><br><spellActive>사용 시: </spellActive>올라프가 자신에게 걸린 모든 <status>이동 불가</status> 및 <status>방해</status> 효과를 정화하고 <number of=\"Duration\">3</number>초 동안 해당 효과에 면역 상태가 됩니다. 활성화 중 올라프가 <scaleAD><number of=\"AD\">10/20/30 (+25% 공격력)</number>의 공격력</scaleAD>을 얻습니다. 기본 공격이나 <spellName>무모한 강타</spellName>로 챔피언을 적중하면 이 스킬의 지속시간을 <number of=\"DurationExtension\">2.5</number>초 연장합니다.<br><br>또한 <number of=\"HasteDuration\">1</number>초 동안 적 챔피언을 향해 이동할 때 <speed>이동 속도가 <number of=\"Haste\" times=\"100\" unit=\"%\">20/45/70%</number></speed> 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "방어력과 마법 저항력",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "공격력",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "20/45/70"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "DurationExtension": [
+                    2.5
+                ],
+                "FlatAD": [
+                    10,
+                    20,
+                    30
+                ],
+                "Haste": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "PercentTotalADAmp": [
+                    0.25
+                ],
+                "Resists": [
+                    10,
+                    15,
+                    20
+                ]
+            },
+            "formulas": {
+                "AD": {
+                    "text": "10/20/30 (+25% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% 공격력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OlafRagnarokPassiveBuff",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "결투가",
+        "자가 체력 회복"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

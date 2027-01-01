@@ -1,0 +1,944 @@
+{
+    "id": 498,
+    "alias": "Xayah",
+    "name": "Xayah",
+    "title": "a Rebelde",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/498.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.9,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 107,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 40,
+        "manaRegen": 1.65,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "XayahPassive",
+            "name": "Cortes Certeiros",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahpassive.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "Depois de usar uma habilidade, os próximos ataques básicos de Xayah acertam todos os alvos pelo caminho e deixam uma Pluma.",
+            "description": "Depois de usar uma Habilidade, os próximos @f14@ Ataques de Xayah causam @f16*100@% de dano a todos os outros alvos no trajeto e deixam Plumas no chão por @f12@s.\nSalto do Amante: Xayah e Rakan podem retornar à base juntos.",
+            "details": "O alvo primário de Ataques fortalecidos sofre dano total e efeitos ao contato normalmente.",
+            "markup": "Depois de usar uma Habilidade, os próximos @f14@ Ataques de Xayah causam @f16*100@% de dano a todos os outros alvos no trajeto e deixam <keywordMajor>Plumas</keywordMajor> no chão por @f12@s.<br><br><spellName>Salto do Amante:</spellName> Xayah e Rakan podem retornar à base juntos.",
+            "values": {
+                "PDamageFalloffMax": [
+                    0.55
+                ],
+                "PDamageFalloffMid": [
+                    0.45
+                ],
+                "PDamageFalloffMin": [
+                    0.35
+                ],
+                "PEmpoweredDuration": [
+                    8
+                ],
+                "PFeatherDuration": [
+                    6
+                ],
+                "PFeatherSpacingMax": [
+                    40
+                ],
+                "PFeatherSpacingMin": [
+                    25
+                ],
+                "PStackMax": [
+                    5
+                ],
+                "PStacksPerCast": [
+                    3
+                ]
+            },
+            "live": [
+                "f14",
+                "f16",
+                "f12"
+            ],
+            "castRange": [
+                1000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "XayahQ",
+            "name": "Punhais Duplos",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Xayah arremessa dois punhais que causam dano e deixam cair Plumas que podem retornar para ela.",
+            "description": "Xayah arremessa duas adagas, causando 45/60/75/90/105 (+50% DdA adicional) de Dano Físico e deixando duas Plumas. Alvos atingidos depois do primeiro sofrem 22.5/30/37.5/45/52.5 (+25% DdA adicional) de dano de cada adaga.",
+            "markup": "Xayah arremessa duas adagas, causando <physicalDamage><number of=\"TotalDamage\">45/60/75/90/105 (+50% DdA adicional)</number> de Dano Físico</physicalDamage> e deixando duas <keywordMajor>Plumas</keywordMajor>. Alvos atingidos depois do primeiro sofrem <physicalDamage><number of=\"MultiHitDamage\">22.5/30/37.5/45/52.5 (+25% DdA adicional)</number> de dano</physicalDamage> de cada adaga.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "ASpeedCastTimeScalarPerHundrethSecond": [
+                    0.07
+                ],
+                "BaseDamage": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "MinCastTime": [
+                    0.1
+                ],
+                "Missile1DelaySpeed": [
+                    3500
+                ],
+                "Missile1DelayTime": [
+                    0.334
+                ],
+                "Missile2DelaySpeed": [
+                    3500
+                ],
+                "Missile2DelayTime": [
+                    0.584
+                ],
+                "MultiHitRatio": [
+                    0.5
+                ],
+                "StartingCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "MultiHitDamage": {
+                    "text": "22.5/30/37.5/45/52.5 (+25% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                22.5,
+                                30,
+                                37.5,
+                                45,
+                                52.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% DdA adicional",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "45/60/75/90/105 (+50% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% DdA adicional",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "XayahQMissile1",
+                    "speed": 400,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "XayahQMissile2",
+                    "speed": 400,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "XayahW",
+            "name": "Plumagem Mortífera",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahw.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Xayah cria uma tempestade de lâminas que aumenta seu dano e sua Velocidade de Ataque, além de conceder Velocidade de Movimento ao atacar um Campeão.",
+            "description": "Xayah cria uma tempestade de lâminas por 4s, recebendo 35/40/45/50/55% de Velocidade de Ataque e uma lâmina secundária que causa 25% de dano com seus Ataques.\nQuando a lâmina secundária atinge um Campeão, Xayah recebe 30% de Velocidade de Movimento por 1.5s.\nSe Rakan está por perto, ele recebe os efeitos da Habilidade, mas, quando Xayah atinge um alvo, ele recebe Velocidade de Movimento.",
+            "markup": "Xayah cria uma tempestade de lâminas por <number of=\"WAttackSpeedDuration\">4</number>s, recebendo <attackSpeed><number of=\"WAttackSpeedAmount\" unit=\"%\">35/40/45/50/55%</number> de Velocidade de Ataque</attackSpeed> e uma lâmina secundária que causa <number of=\"BonusDamagePercent\" unit=\"%\">25%</number> de dano com seus Ataques.<br><br>Quando a lâmina secundária atinge um Campeão, Xayah recebe <speed><number of=\"WMoveSpeedAmount\" unit=\"%\">30%</number> de Velocidade de Movimento</speed> por <number of=\"WMoveSpeedDuration\">1.5</number>s.<br><br>Se Rakan está por perto, ele recebe os efeitos da Habilidade, mas, quando <i>Xayah</i> atinge um alvo, ele recebe <speed>Velocidade de Movimento</speed>.",
+            "levelUp": [
+                {
+                    "name": "Velocidade de Ataque",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/55/50/45/40"
+                }
+            ],
+            "values": {
+                "BonusDamagePercent": [
+                    25
+                ],
+                "WAttackSpeedAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "WAttackSpeedDuration": [
+                    4
+                ],
+                "WMoveSpeedAmount": [
+                    30
+                ],
+                "WMoveSpeedDuration": [
+                    1.5
+                ],
+                "WRakanSeekDistance": [
+                    1000
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "XayahWMissile1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "XayahWMissile2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "XayahWRakanMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "XayahE",
+            "name": "Invocadora das Lâminas",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahe.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                2000
+            ],
+            "summary": "Xayah recolhe todas as Plumas que caíram, causando dano e enraizando os inimigos.",
+            "description": "Xayah puxa de volta todas as Plumas, e cada uma causa 50/65/80/95/110 (+40% DdA adicional) (+25/32.5/40/47.5/55 × Chance de Acerto Crítico) (+20% DdA adicional × Chance de Acerto Crítico) de Dano Físico. Se 3 ou mais Plumas atingirem um inimigo, ele será Enraizado por 1.25s.",
+            "details": "O dano escala com a Chance de Acerto Crítico e Dano de Acerto Crítico com 50% de eficácia.\nTropas sofrem 50% de dano.\nInimigos sofrem 5% a menos de dano a cada Pluma que os atingir, até um mínimo de 10% de dano.",
+            "markup": "Xayah puxa de volta todas as <keywordMajor>Plumas</keywordMajor>, e cada uma causa <physicalDamage><number of=\"FeatherDamage\">50/65/80/95/110 (+40% DdA adicional) (+25/32.5/40/47.5/55 × Chance de Acerto Crítico) (+20% DdA adicional × Chance de Acerto Crítico)</number> de Dano Físico</physicalDamage>. Se <number of=\"FeatherThreshold\">3</number> ou mais <keywordMajor>Plumas</keywordMajor> atingirem um inimigo, ele será <status>Enraizado</status> por <number of=\"RootDuration\">1.25</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "50/65/80/95/110"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "CritRatio": [
+                    0.5
+                ],
+                "FeatherFalloff": [
+                    0.05
+                ],
+                "FeatherReturnDelay": [
+                    0.25
+                ],
+                "FeatherThreshold": [
+                    3
+                ],
+                "MinionMultiplier": [
+                    0.5
+                ],
+                "RootDuration": [
+                    1.25
+                ],
+                "bADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "FeatherDamage": {
+                    "text": "50/65/80/95/110 (+40% DdA adicional) (+25/32.5/40/47.5/55 × Chance de Acerto Crítico) (+20% DdA adicional × Chance de Acerto Crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% DdA adicional",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-20% DdA adicional × Chance de Acerto Crítico",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "40% DdA adicional × Chance de Acerto Crítico",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-25/-32.5/-40/-47.5/-55 × Chance de Acerto Crítico",
+                            "values": [
+                                -25,
+                                -32.5,
+                                -40,
+                                -47.5,
+                                -55
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "50/65/80/95/110 × Chance de Acerto Crítico",
+                            "values": [
+                                25,
+                                32.5,
+                                40,
+                                47.5,
+                                55
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "25/32.5/40/47.5/55 (+20% DdA adicional) (+12.5/16.25/20/23.75/27.5 × Chance de Acerto Crítico) (+10% DdA adicional × Chance de Acerto Crítico)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                32.5,
+                                40,
+                                47.5,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% DdA adicional",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-10% DdA adicional × Chance de Acerto Crítico",
+                            "values": [
+                                -0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "20% DdA adicional × Chance de Acerto Crítico",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-12.5/-16.25/-20/-23.75/-27.5 × Chance de Acerto Crítico",
+                            "values": [
+                                -12.5,
+                                -16.25,
+                                -20,
+                                -23.75,
+                                -27.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "25/32.5/40/47.5/55 × Chance de Acerto Crítico",
+                            "values": [
+                                12.5,
+                                16.25,
+                                20,
+                                23.75,
+                                27.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ],
+                        "bADRatio": [
+                            0.55
+                        ]
+                    },
+                    "formulas": {
+                        "FeatherDamage": {
+                            "text": "40/50/60/70/80 (+55% DdA adicional) (+20/25/30/35/40 × Chance de Acerto Crítico) (+27.5% DdA adicional × Chance de Acerto Crítico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% DdA adicional",
+                                    "values": [
+                                        0.55
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-27.5% DdA adicional × Chance de Acerto Crítico",
+                                    "values": [
+                                        -0.275
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "55% DdA adicional × Chance de Acerto Crítico",
+                                    "values": [
+                                        0.275
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-20/-25/-30/-35/-40 × Chance de Acerto Crítico",
+                                    "values": [
+                                        -20,
+                                        -25,
+                                        -30,
+                                        -35,
+                                        -40
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "40/50/60/70/80 × Chance de Acerto Crítico",
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "20/25/30/35/40 (+27.5% DdA adicional) (+10/12.5/15/17.5/20 × Chance de Acerto Crítico) (+13.75% DdA adicional × Chance de Acerto Crítico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "27.5% DdA adicional",
+                                    "values": [
+                                        0.275
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-13.75% DdA adicional × Chance de Acerto Crítico",
+                                    "values": [
+                                        -0.1375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "27.5% DdA adicional × Chance de Acerto Crítico",
+                                    "values": [
+                                        0.1375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-10/-12.5/-15/-17.5/-20 × Chance de Acerto Crítico",
+                                    "values": [
+                                        -10,
+                                        -12.5,
+                                        -15,
+                                        -17.5,
+                                        -20
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "20/25/30/35/40 × Chance de Acerto Crítico",
+                                    "values": [
+                                        10,
+                                        12.5,
+                                        15,
+                                        17.5,
+                                        20
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Xayah puxa de volta todas as Plumas, e cada uma causa 40/50/60/70/80 (+55% DdA adicional) (+20/25/30/35/40 × Chance de Acerto Crítico) (+27.5% DdA adicional × Chance de Acerto Crítico) de Dano Físico. Se 3 ou mais Plumas atingirem um inimigo, ele será Enraizado por 1.25s.",
+                    "markup": "Xayah puxa de volta todas as <keywordMajor>Plumas</keywordMajor>, e cada uma causa <physicalDamage><number of=\"FeatherDamage\">40/50/60/70/80 (+55% DdA adicional) (+20/25/30/35/40 × Chance de Acerto Crítico) (+27.5% DdA adicional × Chance de Acerto Crítico)</number> de Dano Físico</physicalDamage>. Se <number of=\"FeatherThreshold\">3</number> ou mais <keywordMajor>Plumas</keywordMajor> atingirem um inimigo, ele será <status>Enraizado</status> por <number of=\"RootDuration\">1.25</number>s."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "XayahEMissile",
+                    "speed": 4000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "XayahEMissileSFX",
+                    "speed": 1,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "R",
+            "spell": "XayahR",
+            "name": "Tempestade de Plumas",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahr.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Xayah salta pelo ar, ficando inalvejável e arremessando um leque de punhais, além de deixar cair Plumas que podem voltar para ela.",
+            "description": "Xayah salta, tornando-se Inalvejável e recebendo efeito Fantasma por 1,5. Depois, ela arremessa adagas que causam 200/300/400 (+100% DdA adicional) de Dano Físico e deixam para trás uma fileira de Plumas.",
+            "details": "Unidades Inalvejáveis não podem ser atingidas por Ataques ou Habilidades inimigas, a não ser que já tenham sido atingidas antes.\nUnidades com efeito Fantasma ignoram colisão com outras unidades.\nXayah pode se mover enquanto está no ar.",
+            "markup": "Xayah salta, tornando-se Inalvejável e recebendo efeito Fantasma por 1,5. Depois, ela arremessa adagas que causam <physicalDamage><number of=\"Damage\">200/300/400 (+100% DdA adicional)</number> de Dano Físico</physicalDamage> e deixam para trás uma fileira de <keywordMajor>Plumas</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "RAttackDelay": [
+                    1
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RMovementSlow": [
+                    0
+                ],
+                "RUntargetable": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/300/400 (+100% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "XayahRMissile",
+                    "speed": 4000,
+                    "width": 20,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Área de ação",
+        "Ataque automático"
+    ],
+    "since": "7.8",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.04427
+        }
+    ],
+    "attack": {
+        "castTime": 0.268807,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "XayahBasicAttack",
+            "probability": 1,
+            "castTime": 0.283,
+            "totalTime": 1.6,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "XayahCritAttack",
+            "castTime": 0.283,
+            "totalTime": 1.6,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra"
+        },
+        {
+            "kind": "extra"
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

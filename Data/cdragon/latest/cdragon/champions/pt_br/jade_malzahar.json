@@ -1,0 +1,717 @@
+{
+    "id": 60090,
+    "alias": "Jade_Malzahar",
+    "name": "Malzahar",
+    "title": "O Profeta do Vazio",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60090.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.66,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 80,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MalzaharPassive",
+            "name": "Invocar Voidling",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_summonvoidling.png",
+            "ranks": 1,
+            "summary": "A cada poucas conjurações, Malzahar invoca um Voidling incontrolável para atacar os inimigos. Os Voidlings crescem ao longo do tempo, recebendo Armadura, dano e Velocidade de Ataque.",
+            "description": "Após conjurar 4 Habilidades, Malzahar invoca um Voidling incontrolável para atacar unidades inimigas por 21s. Os Voidlings têm 250–1100 (Nível 1–18) de Vida e causam 25–110 (Nível 1–18) (+100% DdA adicional) de Dano Físico.\nOs Voidlings crescem após 7s, recebendo 50% de dano/Armadura, e crescem novamente após 14s, recebendo 100% de Velocidade de Ataque.",
+            "markup": "Após conjurar <number of=\"SpellsNeeded\">4</number> Habilidades, Malzahar invoca um Voidling incontrolável para atacar unidades inimigas por <number of=\"Duration\">21</number>s. Os Voidlings têm <healing><number of=\"{759d6d61}\">250–1100 (Nível 1–18)</number> de Vida</healing> e causam <physicalDamage><number of=\"{00443cd6}\">25–110 (Nível 1–18) (+100% DdA adicional)</number> de Dano Físico</physicalDamage>.<br><br>Os Voidlings crescem após <number of=\"FirstEvolveTime\">7</number>s, recebendo <physicalDamage><number of=\"FirstEvolveBonus\" unit=\"%\">50%</number> de dano/Armadura</physicalDamage>, e crescem novamente após <number of=\"SecondEvolveTime\">14</number>s, recebendo <attackSpeed><number of=\"SecondEvolveBonus\" unit=\"%\">100%</number> de Velocidade de Ataque</attackSpeed>.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Duration": [
+                    21
+                ],
+                "FirstEvolveBonus": [
+                    50
+                ],
+                "FirstEvolveTime": [
+                    7
+                ],
+                "LeashRange": [
+                    2000
+                ],
+                "SecondEvolveBonus": [
+                    100
+                ],
+                "SecondEvolveTime": [
+                    14
+                ],
+                "SoftReturnRange": [
+                    900
+                ],
+                "SpellsNeeded": [
+                    4
+                ],
+                "VoidlingArmor": [
+                    30
+                ],
+                "VoidlingMR": [
+                    50
+                ]
+            },
+            "formulas": {
+                "{00443cd6}": {
+                    "text": "25–110 (Nível 1–18) (+100% DdA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{759d6d61}": {
+                    "text": "250–1100 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                300,
+                                350,
+                                400,
+                                450,
+                                500,
+                                550,
+                                600,
+                                650,
+                                700,
+                                750,
+                                800,
+                                850,
+                                900,
+                                950,
+                                1000,
+                                1050,
+                                1100
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MalzaharQ",
+            "name": "Chamado do Vazio",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_callofthevoid.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Malzahar abre dois portais para o Vazio. Depois de um breve intervalo, eles disparam projéteis que causam Dano Mágico e silenciam Campeões inimigos.",
+            "description": "Malzahar abre dois portais para o Vazio. Depois de um breve intervalo, eles disparam projéteis que causam 80/135/190/245/300 (+70% PdH) de Dano Mágico e silenciam Campeões inimigos por 1.4/1.8/2.2/2.6/3s.",
+            "markup": "Malzahar abre dois portais para o Vazio. Depois de um breve intervalo, eles disparam projéteis que causam <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+70% PdH)</number> de Dano Mágico</magicDamage> e <status>silenciam</status> Campeões inimigos por <number of=\"SilenceDuration\">1.4/1.8/2.2/2.6/3</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Duração do silêncio",
+                    "text": "1.4/1.8/2.2/2.6/3"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DelayPostCast": [
+                    0.6
+                ],
+                "SilenceDuration": [
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6,
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+70% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PdH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MalzaharQMissile",
+                    "speed": 1600,
+                    "width": 85,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MalzaharW",
+            "name": "Zona Nula",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_nullzone.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Malzahar cria uma zona de energia negativa que causa dano a inimigos próximos a cada segundo.",
+            "description": "Malzahar cria uma zona de energia negativa por 5s, que causa 4/5/6/7/8% (+1% / 100 PdH) de Dano Mágico com base na Vida máxima a inimigos próximos a cada segundo.",
+            "details": "O dano por segundo contra monstros é limitado a 120 .",
+            "markup": "Malzahar cria uma zona de energia negativa por <number of=\"ZoneDuration\">5</number>s, que causa <magicDamage><number of=\"TotalDamage\" times=\"100\" unit=\"%\">4/5/6/7/8% (+1% / 100 PdH)</number> de Dano Mágico com base na Vida máxima</magicDamage> a inimigos próximos a cada segundo.",
+            "levelUp": [
+                {
+                    "name": "Percentual de Vida máxima",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "MonsterDamageCap": [
+                    120
+                ],
+                "ZoneDamageTicks": [
+                    5
+                ],
+                "ZoneDuration": [
+                    5
+                ],
+                "ZoneRadius": [
+                    280
+                ]
+            },
+            "formulas": {
+                "DamagePerTick": {
+                    "text": "2/2.5/3/3.5/4% (+0.5% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% / 100 PdH",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/5/6/7/8% (+1% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 PdH",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MalzaharE",
+            "name": "Visões Maléficas",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_maleficvisions.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                13,
+                11,
+                9,
+                7
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Malzahar infecta a mente do alvo, causando dano ao longo do tempo. Se o alvo morrer nesse período, as visões são transferidas para um inimigo próximo e Malzahar recebe Mana.",
+            "description": "Malzahar infecta a mente do alvo, causando 80/140/200/260/320 (+80% PdH) de Dano Mágico ao longo de 4s. Se o alvo morrer durante esse período, as visões são transferidas para um inimigo próximo e Malzahar recebe 10/14/18/22/26 de Mana.\nOs Voidlings de Malzahar são atraídos para as unidades afetadas.",
+            "markup": "Malzahar infecta a mente do alvo, causando <magicDamage><number of=\"TotalDamage\">80/140/200/260/320 (+80% PdH)</number> de Dano Mágico</magicDamage> ao longo de <number of=\"Duration\">4</number>s. Se o alvo morrer durante esse período, as visões são transferidas para um inimigo próximo e Malzahar recebe <scaleMana><number of=\"ManaRestore\">10/14/18/22/26</number> de Mana</scaleMana>.<br><br>Os Voidlings de Malzahar são atraídos para as unidades afetadas.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "15/13/11/9/7"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/75/90/105/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "BounceRadius": [
+                    500
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaRestore": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "SecondsPerTick": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/140/200/260/320 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MalzaharR",
+            "name": "Aperto Ínfero",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_nethergrasp.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Malzahar canaliza a essência do Vazio para suprimir um Campeão-alvo, causando Dano Mágico ao longo do tempo.",
+            "description": "Malzahar canaliza a essência do Vazio para suprimir o Campeão-alvo, causando 250/400/550 (+130% PdH) de Dano Mágico ao longo de 2.5s.",
+            "details": "Esta Habilidade Derruba os inimigos.",
+            "markup": "Malzahar canaliza a essência do Vazio para <status>suprimir</status> o Campeão-alvo, causando <magicDamage><number of=\"TotalDamage\">250/400/550 (+130% PdH)</number> de Dano Mágico</magicDamage> ao longo de <number of=\"SuppressDuration\">2.5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano do Aperto Ínfero",
+                    "text": "250/400/550"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BeamAPRatio": [
+                    1.3
+                ],
+                "BeamDamage": [
+                    250,
+                    400,
+                    550
+                ],
+                "BeamDamageTicks": [
+                    5
+                ],
+                "BeamTetherRange": [
+                    1250
+                ],
+                "SuppressDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "250/400/550 (+130% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                400,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% PdH",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Dano ao longo do tempo",
+        "Invocar"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MalzaharBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MalzaharCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MalzaharBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

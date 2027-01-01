@@ -1,0 +1,944 @@
+{
+    "id": 498,
+    "alias": "Xayah",
+    "name": "霞",
+    "title": "逆羽",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/498.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.9,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 107,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 40,
+        "manaRegen": 1.65,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "XayahPassive",
+            "name": "锐切",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahpassive.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "在使用一次技能后，霞的下几次普攻将命中沿途的所有敌人，并各落下一根羽毛。",
+            "description": "在使用一个技能后，霞的下@f14@次攻击将对沿途的所有目标造成@f16*100@%伤害并留下一支持续@f12@秒的羽毛。\n情人跃：洛和霞可以一起回城。",
+            "details": "强化攻击的主要目标照常会受到全额伤害和攻击特效。",
+            "markup": "在使用一个技能后，霞的下@f14@次攻击将对沿途的所有目标造成@f16*100@%伤害并留下一支持续@f12@秒的<keywordMajor>羽毛</keywordMajor>。<br><br><spellName>情人跃：</spellName>洛和霞可以一起回城。",
+            "values": {
+                "PDamageFalloffMax": [
+                    0.55
+                ],
+                "PDamageFalloffMid": [
+                    0.45
+                ],
+                "PDamageFalloffMin": [
+                    0.35
+                ],
+                "PEmpoweredDuration": [
+                    8
+                ],
+                "PFeatherDuration": [
+                    6
+                ],
+                "PFeatherSpacingMax": [
+                    40
+                ],
+                "PFeatherSpacingMin": [
+                    25
+                ],
+                "PStackMax": [
+                    5
+                ],
+                "PStacksPerCast": [
+                    3
+                ]
+            },
+            "live": [
+                "f14",
+                "f16",
+                "f12"
+            ],
+            "castRange": [
+                1000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "XayahQ",
+            "name": "双刃",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 法力",
+            "range": [
+                400
+            ],
+            "summary": "霞扔出两把具有伤害的匕首，并掉落可供她召回的羽毛。",
+            "description": "霞扔出两把匕首，每把造成45/60/75/90/105 (+50% 额外攻击力)物理伤害，然后留下两支羽毛。每把匕首对首个目标之后的后续目标造成22.5/30/37.5/45/52.5 (+25% 额外攻击力)伤害。",
+            "markup": "霞扔出两把匕首，每把造成<physicalDamage><number of=\"TotalDamage\">45/60/75/90/105 (+50% 额外攻击力)</number>物理伤害</physicalDamage>，然后留下两支<keywordMajor>羽毛</keywordMajor>。每把匕首对首个目标之后的后续目标造成<physicalDamage><number of=\"MultiHitDamage\">22.5/30/37.5/45/52.5 (+25% 额外攻击力)</number>伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "ASpeedCastTimeScalarPerHundrethSecond": [
+                    0.07
+                ],
+                "BaseDamage": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "MinCastTime": [
+                    0.1
+                ],
+                "Missile1DelaySpeed": [
+                    3500
+                ],
+                "Missile1DelayTime": [
+                    0.334
+                ],
+                "Missile2DelaySpeed": [
+                    3500
+                ],
+                "Missile2DelayTime": [
+                    0.584
+                ],
+                "MultiHitRatio": [
+                    0.5
+                ],
+                "StartingCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "MultiHitDamage": {
+                    "text": "22.5/30/37.5/45/52.5 (+25% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                22.5,
+                                30,
+                                37.5,
+                                45,
+                                52.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% 额外攻击力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "45/60/75/90/105 (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "XayahQMissile1",
+                    "speed": 400,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "XayahQMissile2",
+                    "speed": 400,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "XayahW",
+            "name": "致死羽衣",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahw.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 法力",
+            "range": [
+                1000
+            ],
+            "summary": "霞创造一道刀刃风暴，来提升她的攻击速度和伤害，并且如果她的攻击命中了敌人，还会提升她的移动速度。",
+            "description": "霞创造一道持续4秒的羽刃风暴，来为她提供35/40/45/50/55%攻击速度并使她的攻击发射一支造成25%伤害的次级羽刃。\n如果次级羽刃命中了一名敌方英雄，那么她自身会获得30%移动速度，持续1.5秒。\n如果洛在附近，那么他也会获得这个技能的效果，但他只会在霞命中了一个目标时获得移动速度。",
+            "markup": "霞创造一道持续<number of=\"WAttackSpeedDuration\">4</number>秒的羽刃风暴，来为她提供<attackSpeed><number of=\"WAttackSpeedAmount\" unit=\"%\">35/40/45/50/55%</number>攻击速度</attackSpeed>并使她的攻击发射一支造成<number of=\"BonusDamagePercent\" unit=\"%\">25%</number>伤害的次级羽刃。<br><br>如果次级羽刃命中了一名敌方英雄，那么她自身会获得<speed><number of=\"WMoveSpeedAmount\" unit=\"%\">30%</number>移动速度</speed>，持续<number of=\"WMoveSpeedDuration\">1.5</number>秒。<br><br>如果洛在附近，那么他也会获得这个技能的效果，但他只会在<i>霞</i>命中了一个目标时获得<speed>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "攻击速度",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/55/50/45/40"
+                }
+            ],
+            "values": {
+                "BonusDamagePercent": [
+                    25
+                ],
+                "WAttackSpeedAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "WAttackSpeedDuration": [
+                    4
+                ],
+                "WMoveSpeedAmount": [
+                    30
+                ],
+                "WMoveSpeedDuration": [
+                    1.5
+                ],
+                "WRakanSeekDistance": [
+                    1000
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "XayahWMissile1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "XayahWMissile2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "XayahWRakanMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "XayahE",
+            "name": "倒钩",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahe.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 法力",
+            "range": [
+                2000
+            ],
+            "summary": "霞唤回她之前掉落的所有羽毛，对敌人造成伤害和禁锢效果。",
+            "description": "霞将所有羽毛召回至她的位置，每支造成50/65/80/95/110 (+40% 额外攻击力) (+25/32.5/40/47.5/55 × 暴击几率) (+20% 额外攻击力 × 暴击几率)物理伤害提升。如果有3支或以上的羽毛命中了一名敌人，那么该敌人就会被禁锢1.25秒。",
+            "details": "伤害受益于暴击几率和暴击伤害，效能为50%。\n这个技能对小兵造成50%伤害。\n敌人每被一支额外的羽毛命中，所受的后续羽毛伤害就会降低5%，最低降至10%。",
+            "markup": "霞将所有<keywordMajor>羽毛</keywordMajor>召回至她的位置，每支造成<physicalDamage><number of=\"FeatherDamage\">50/65/80/95/110 (+40% 额外攻击力) (+25/32.5/40/47.5/55 × 暴击几率) (+20% 额外攻击力 × 暴击几率)</number>物理伤害</physicalDamage>提升。如果有<number of=\"FeatherThreshold\">3</number>支或以上的<keywordMajor>羽毛</keywordMajor>命中了一名敌人，那么该敌人就会被<status>禁锢</status><number of=\"RootDuration\">1.25</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "50/65/80/95/110"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "CritRatio": [
+                    0.5
+                ],
+                "FeatherFalloff": [
+                    0.05
+                ],
+                "FeatherReturnDelay": [
+                    0.25
+                ],
+                "FeatherThreshold": [
+                    3
+                ],
+                "MinionMultiplier": [
+                    0.5
+                ],
+                "RootDuration": [
+                    1.25
+                ],
+                "bADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "FeatherDamage": {
+                    "text": "50/65/80/95/110 (+40% 额外攻击力) (+25/32.5/40/47.5/55 × 暴击几率) (+20% 额外攻击力 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 额外攻击力",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-20% 额外攻击力 × 暴击几率",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "40% 额外攻击力 × 暴击几率",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-25/-32.5/-40/-47.5/-55 × 暴击几率",
+                            "values": [
+                                -25,
+                                -32.5,
+                                -40,
+                                -47.5,
+                                -55
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "50/65/80/95/110 × 暴击几率",
+                            "values": [
+                                25,
+                                32.5,
+                                40,
+                                47.5,
+                                55
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "25/32.5/40/47.5/55 (+20% 额外攻击力) (+12.5/16.25/20/23.75/27.5 × 暴击几率) (+10% 额外攻击力 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                32.5,
+                                40,
+                                47.5,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 额外攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-10% 额外攻击力 × 暴击几率",
+                            "values": [
+                                -0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "20% 额外攻击力 × 暴击几率",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-12.5/-16.25/-20/-23.75/-27.5 × 暴击几率",
+                            "values": [
+                                -12.5,
+                                -16.25,
+                                -20,
+                                -23.75,
+                                -27.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "25/32.5/40/47.5/55 × 暴击几率",
+                            "values": [
+                                12.5,
+                                16.25,
+                                20,
+                                23.75,
+                                27.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ],
+                        "bADRatio": [
+                            0.55
+                        ]
+                    },
+                    "formulas": {
+                        "FeatherDamage": {
+                            "text": "40/50/60/70/80 (+55% 额外攻击力) (+20/25/30/35/40 × 暴击几率) (+27.5% 额外攻击力 × 暴击几率)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% 额外攻击力",
+                                    "values": [
+                                        0.55
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-27.5% 额外攻击力 × 暴击几率",
+                                    "values": [
+                                        -0.275
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "55% 额外攻击力 × 暴击几率",
+                                    "values": [
+                                        0.275
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-20/-25/-30/-35/-40 × 暴击几率",
+                                    "values": [
+                                        -20,
+                                        -25,
+                                        -30,
+                                        -35,
+                                        -40
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "40/50/60/70/80 × 暴击几率",
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "20/25/30/35/40 (+27.5% 额外攻击力) (+10/12.5/15/17.5/20 × 暴击几率) (+13.75% 额外攻击力 × 暴击几率)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "27.5% 额外攻击力",
+                                    "values": [
+                                        0.275
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-13.75% 额外攻击力 × 暴击几率",
+                                    "values": [
+                                        -0.1375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "27.5% 额外攻击力 × 暴击几率",
+                                    "values": [
+                                        0.1375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-10/-12.5/-15/-17.5/-20 × 暴击几率",
+                                    "values": [
+                                        -10,
+                                        -12.5,
+                                        -15,
+                                        -17.5,
+                                        -20
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "20/25/30/35/40 × 暴击几率",
+                                    "values": [
+                                        10,
+                                        12.5,
+                                        15,
+                                        17.5,
+                                        20
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "霞将所有羽毛召回至她的位置，每支造成40/50/60/70/80 (+55% 额外攻击力) (+20/25/30/35/40 × 暴击几率) (+27.5% 额外攻击力 × 暴击几率)物理伤害提升。如果有3支或以上的羽毛命中了一名敌人，那么该敌人就会被禁锢1.25秒。",
+                    "markup": "霞将所有<keywordMajor>羽毛</keywordMajor>召回至她的位置，每支造成<physicalDamage><number of=\"FeatherDamage\">40/50/60/70/80 (+55% 额外攻击力) (+20/25/30/35/40 × 暴击几率) (+27.5% 额外攻击力 × 暴击几率)</number>物理伤害</physicalDamage>提升。如果有<number of=\"FeatherThreshold\">3</number>支或以上的<keywordMajor>羽毛</keywordMajor>命中了一名敌人，那么该敌人就会被<status>禁锢</status><number of=\"RootDuration\">1.25</number>秒。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "XayahEMissile",
+                    "speed": 4000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "XayahEMissileSFX",
+                    "speed": 1,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "R",
+            "spell": "XayahR",
+            "name": "暴风羽刃",
+            "icon": "game/assets/characters/xayah/hud/icons2d/xayahr.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                450
+            ],
+            "summary": "霞跳向空中，变为不可被选取状态，然后扔出一排匕首，同时掉落可供她召回的羽毛。",
+            "description": "霞跃向空中，变为不可被选取状态，持续1.5秒。然后她会从天降下匕首雨，造成200/300/400 (+100% 额外攻击力)物理伤害并留下一连串的羽毛。",
+            "details": "不可被选取的单位不会受到敌人的攻击或技能的影响，除非在进入此状态前已被它们影响。\n幽灵状态的单位无视其它单位的碰撞体积。\n霞在空中时可以移动。",
+            "markup": "霞跃向空中，变为不可被选取状态，持续1.5秒。然后她会从天降下匕首雨，造成<physicalDamage><number of=\"Damage\">200/300/400 (+100% 额外攻击力)</number>物理伤害</physicalDamage>并留下一连串的<keywordMajor>羽毛</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "RAttackDelay": [
+                    1
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RMovementSlow": [
+                    0
+                ],
+                "RUntargetable": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/300/400 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "XayahRMissile",
+                    "speed": 4000,
+                    "width": 20,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "群体效果",
+        "普攻"
+    ],
+    "since": "7.8",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.04427
+        }
+    ],
+    "attack": {
+        "castTime": 0.268807,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "XayahBasicAttack",
+            "probability": 1,
+            "castTime": 0.283,
+            "totalTime": 1.6,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "XayahCritAttack",
+            "castTime": 0.283,
+            "totalTime": 1.6,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra"
+        },
+        {
+            "kind": "extra"
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

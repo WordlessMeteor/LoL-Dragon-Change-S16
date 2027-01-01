@@ -1,0 +1,739 @@
+{
+    "id": 60039,
+    "alias": "Jade_Irelia",
+    "name": "Irelia",
+    "title": "Ý Chí Của Lưỡi Kiếm",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60039.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 515,
+        "healthPerLevel": 90,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 265,
+        "manaPerLevel": 35,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_IreliaPassive",
+            "name": "Ý Chí Ionia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_ionianfervor.png",
+            "ranks": 1,
+            "range": [
+                1350
+            ],
+            "summary": "Irelia nhận thêm Kháng Hiệu Ứng với mỗi tướng địch ở gần.",
+            "description": "Irelia nhận thêm Kháng Hiệu Ứng với mỗi Tướng địch ở gần.\n1 Tướng: 10%\n2 Tướng: 25%\n3 Tướng: 40%",
+            "markup": "Irelia nhận thêm <status>Kháng Hiệu Ứng</status> với mỗi Tướng địch ở gần.<br><br>1 Tướng: <attention><number of=\"OneEnemyValue\" times=\"100\" unit=\"%\">10%</number></attention><br>2 Tướng: <attention><number of=\"TwoEnemiesValue\" times=\"100\" unit=\"%\">25%</number></attention><br>3 Tướng: <attention><number of=\"ThreeEnemiesValue\" times=\"100\" unit=\"%\">40%</number></attention>",
+            "values": {
+                "OneEnemyValue": [
+                    0.1
+                ],
+                "PassiveRange": [
+                    1400
+                ],
+                "ThreeEnemiesValue": [
+                    0.4
+                ],
+                "TwoEnemiesValue": [
+                    0.25
+                ]
+            },
+            "castRange": [
+                1400
+            ],
+            "displayRange": [
+                1350
+            ],
+            "targeting": "aroundSelf"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_IreliaQ",
+            "name": "Đâm Kiếm",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_bladesurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Năng Lượng",
+            "range": [
+                620
+            ],
+            "summary": "Irelia lao tới tấn công mục tiêu của mình. Nếu hạ gục mục tiêu, Đâm Kiếm sẽ làm mới hồi chiêu và hoàn lại một phần Năng Lượng tiêu hao.",
+            "description": "Irelia lao tới một kẻ địch, gây 20/50/80/110/140 (+100% SMCK) sát thương vật lý và áp dụng hiệu ứng trên đòn đánh.\nNếu Đâm Kiếm hạ gục mục tiêu, thời gian hồi chiêu của kỹ năng này được làm mới và Irelia hồi lại 35 Năng Lượng.",
+            "markup": "Irelia lao tới một kẻ địch, gây <physicalDamage><number of=\"TotalDamage\">20/50/80/110/140 (+100% SMCK)</number> sát thương vật lý</physicalDamage> và áp dụng hiệu ứng trên đòn đánh.<br><br>Nếu Đâm Kiếm hạ gục mục tiêu, thời gian hồi chiêu của kỹ năng này được làm mới và Irelia hồi lại <scaleMana><number of=\"ManaReturn\">35</number> Năng Lượng</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "20/50/80/110/140"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "DashSpeedBonus": [
+                    1400
+                ],
+                "ManaReturn": [
+                    35
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+100% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                620
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_IreliaW",
+            "name": "Kiếm Thuật Hiten",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_hitenstyle.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "range": [
+                825
+            ],
+            "summary": "Nội Tại: Đòn đánh của Irelia hồi Máu.\nKích Hoạt: Đòn đánh của Irelia gây thêm sát thương chuẩn và hồi nhiều Máu hơn trong vài giây.",
+            "description": "Nội Tại: Đòn đánh thường của Irelia hồi lại 5/7/9/11/13 máu.\nKích Hoạt: Đòn đánh thường của Irelia gây 15/30/45/60/75 sát thương chuẩn và giờ sẽ hồi lại 10/14/18/22/26 máu trong 6 giây.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Đòn đánh thường của Irelia <healing>hồi lại <number of=\"Health\">5/7/9/11/13</number> máu</healing>.<br><br><spellActive>Kích Hoạt:</spellActive> Đòn đánh thường của Irelia gây <trueDamage><number of=\"Damage\">15/30/45/60/75</number> sát thương chuẩn</trueDamage> và giờ sẽ <healing>hồi lại <number of=\"HealthRestoreActive\">10/14/18/22/26</number> máu</healing> trong <number of=\"ActiveDuration\">6</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Hồi Máu",
+                    "text": "5/7/9/11/13"
+                },
+                {
+                    "name": "Sát thương Kích hoạt",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "Hồi Máu Cường Hóa",
+                    "text": "10/14/18/22/26"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    6
+                ],
+                "Damage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "Health": [
+                    5,
+                    7,
+                    9,
+                    11,
+                    13
+                ],
+                "HealthRestoreActive": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_IreliaE",
+            "name": "Đòn Cân Bằng",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_equilibriumstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "range": [
+                325
+            ],
+            "summary": "Đòn tấn công của Irelia cân bằng thế trận, gây sát thương và làm chậm mục tiêu. Nếu mục tiêu có phần trăm Máu cao hơn cô ấy, đòn đánh sẽ làm choáng mục tiêu thay vì hiệu ứng ban đầu.",
+            "description": "Irelia đâm xuyên mục tiêu, gây 80/130/180/230/280 (+50% SMPT) sát thương phép và Làm Chậm mục tiêu đi 60% trong 1/1.25/1.5/1.75/2 giây.\nNếu mục tiêu có phần trăm Máu cao hơn Irelia, cô sẽ Làm Choáng mục tiêu trong thời gian hiệu lực thay vì làm chậm.",
+            "markup": "Irelia đâm xuyên mục tiêu, gây <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+50% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> mục tiêu đi <number of=\"SlowAmount\" unit=\"%\">60%</number> trong <number of=\"StunDuration\">1/1.25/1.5/1.75/2</number> giây.<br><br>Nếu mục tiêu có <scaleHealth>phần trăm Máu</scaleHealth> cao hơn Irelia, cô sẽ <status>Làm Choáng</status> mục tiêu trong thời gian hiệu lực thay vì làm chậm.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Thời gian làm chậm",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    60
+                ],
+                "StunDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_IreliaR",
+            "name": "Lưỡi Kiếm Siêu Phàm",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_transcendentblades.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                60,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                1200
+            ],
+            "summary": "Irelia triệu hồi 4 lưỡi kiếm linh hồn mà cô có thể phóng đi để gây sát thương và hút máu từ kẻ địch mà chúng đi xuyên qua.",
+            "description": "Irelia triệu hồi 4 lưỡi kiếm linh hồn mà cô có thể phóng đi để gây 80/120/160 (+50% SMPT) (+60% SMCK cộng thêm) sát thương vật lý lên kẻ địch mà chúng đi qua. Cô ấy hồi máu bằng 25% sát thương gây ra lên tướng và 10% lên những kẻ địch khác.",
+            "markup": "Irelia triệu hồi 4 lưỡi kiếm linh hồn mà cô có thể phóng đi để gây <physicalDamage><number of=\"TotalDamage\">80/120/160 (+50% SMPT) (+60% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> lên kẻ địch mà chúng đi qua. Cô ấy <healing>hồi máu</healing> bằng <number of=\"ChampionHealPercent\" unit=\"%\">25%</number> sát thương gây ra lên tướng và <number of=\"MinionHealPercent\" unit=\"%\">10%</number> lên những kẻ địch khác.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "70/60/50"
+                }
+            ],
+            "values": {
+                "BaseMissileDamage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ChampionHealPercent": [
+                    25
+                ],
+                "MinionHealPercent": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+50% SMPT) (+60% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% SMCK cộng thêm",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_IreliaRSpell",
+                    "name": "Thanh Kiếm Tiên Phong",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/irelia_transcendentbladesready.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "cost": [
+                        100
+                    ],
+                    "costText": "100 Năng Lượng",
+                    "recharge": [
+                        -1
+                    ],
+                    "range": [
+                        1200
+                    ],
+                    "summary": "Irelia phóng ra vô số lưỡi kiếm lan tỏa khi trúng phải một tướng địch. Đối phương dính chiêu sẽ nhận sát thương và bị Đánh Dấu. Sau đó, những lưỡi kiếm sẽ tạo thành một bức tường, gây sát thương và làm chậm đối phương bước qua nó.",
+                    "description": "Irelia phóng ra một bão kiếm, gây 125/200/275 (+70% SMPT) sát thương phép, đồng thời khiến tướng địch và quái rừng lớn bị Loạng Choạng trong 5 giây. Loạt bão kiếm sẽ mở rộng thành một lồng kiếm bao quanh tướng địch đầu tiên trúng chiêu trong 2.5 giây. Lồng kiếm này sẽ gây 125/200/275 (+70% SMPT) sát thương phép và Làm Chậm kẻ địch đi 90% trong 1.5 giây.",
+                    "details": "Khi loạt kiếm phát nổ, kẻ địch xung quanh cũng sẽ trúng đòn.",
+                    "markup": "Irelia phóng ra một bão kiếm, gây <magicDamage><number of=\"MissileDamage\">125/200/275 (+70% SMPT)</number> sát thương phép</magicDamage>, đồng thời khiến tướng địch và quái rừng lớn bị <keywordMajor>Loạng Choạng</keywordMajor> trong <number of=\"MarkDuration\">5</number> giây. Loạt bão kiếm sẽ mở rộng thành một lồng kiếm bao quanh tướng địch đầu tiên trúng chiêu trong <number of=\"ZoneDuration\">2.5</number> giây. Lồng kiếm này sẽ gây <magicDamage><number of=\"ZoneDamage\">125/200/275 (+70% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowAmount\" unit=\"%\">90%</number> trong <number of=\"CCDuration\">1.5</number> giây.",
+                    "levelUp": [
+                        {
+                            "name": "Sát thương",
+                            "text": "125/200/275"
+                        },
+                        {
+                            "name": "Sát thương Tường Kiếm",
+                            "text": "125/200/275"
+                        },
+                        {
+                            "name": "Hồi chiêu",
+                            "text": "0.5"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseMissileDamage": [
+                            125,
+                            200,
+                            275
+                        ],
+                        "BaseZoneDamage": [
+                            125,
+                            200,
+                            275
+                        ],
+                        "CCDuration": [
+                            1.5
+                        ],
+                        "CooldownAmount": [
+                            0.5,
+                            1,
+                            1.5
+                        ],
+                        "MarkDuration": [
+                            5
+                        ],
+                        "SlowAmount": [
+                            90
+                        ],
+                        "ZoneDuration": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "125/200/275 (+70% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SMPT",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "ZoneDamage": {
+                            "text": "125/200/275 (+70% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SMPT",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.4,
+                    "missiles": [
+                        {
+                            "spell": "Jade_IreliaR",
+                            "speed": 779,
+                            "width": 120,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "Jade_IreliaRSpell",
+                            "speed": 1600,
+                            "width": 160,
+                            "castRange": [
+                                1200
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.5,
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_IreliaR",
+                    "speed": 779,
+                    "width": 120,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_IreliaRSpell",
+                    "speed": 1600,
+                    "width": 160,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Cơ Động",
+        "Song Đấu"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_IreliaBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_IreliaCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

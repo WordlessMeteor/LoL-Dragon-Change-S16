@@ -1,0 +1,1365 @@
+{
+    "id": 432,
+    "alias": "Bard",
+    "name": "巴德",
+    "title": "漂泊守望者",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/432.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 103,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BardPTooltip_D_nS",
+            "name": "旅者引領",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_passive.png",
+            "ranks": 1,
+            "summary": "米普：巴德普攻時會吸引小精靈協助他用額外的魔法傷害攻擊敵人。巴德蒐集足夠的編鐘後，他的米普也會在一個範圍內造成傷害並對命中的敵人造成緩速。\n編鐘：遠古編鐘會隨機產生供巴德蒐集，它們給予經驗值、回復魔力並提供脫離戰鬥時的跑速。",
+            "description": "巴德會吸引編鐘，使其在地圖上的隨機位置出現。巴德靠近編鐘時可將其拾起，並獲得以下效果：脫離戰鬥時增加24%跑速(最多可累加10層)20秒、獲得@f1@經驗值，並回復12%最大魔力。\n巴德每@f5@秒會吸引一隻米普(最多@f4@隻)。巴德的普攻會消耗一隻米普，額外造成30 (+40% 魔法攻擊)魔法傷害，每有5個編鐘再造成6魔法傷害，並根據拾起的編鐘數量附加額外效果。",
+            "details": "米普產生時間及最大數量皆會根據編鐘的數量而增加。\n蒐集5個編鐘時，米普也會造成@f2@%緩速，持續1秒。\n蒐集15個編鐘時，米普也會命中敵軍的周遭及後方區域。\n蒐集35個編鐘時，命中的區域擴大。\n獲得的跑速可堆積至最大150%。\n可獲得的經驗值自遊戲開始5分鐘後每分鐘增加1。",
+            "markup": "巴德會吸引<font color='#cccc00'>編鐘</font>，使其在地圖上的隨機位置出現。巴德靠近<font color='#cccc00'>編鐘</font>時可將其拾起，並獲得以下效果：脫離戰鬥時增加<speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number>跑速</speed>(最多可累加<number of=\"MaxSpeedStacks\">10</number>層)<number of=\"SpeedStackDuration\">20</number>秒、獲得@f1@經驗值，並回復<scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number>最大魔力</scaleMana>。<br><br>巴德每@f5@秒會吸引一隻<font color='#FF9900'>米普</font>(最多@f4@隻)。巴德的普攻會消耗一隻<font color='#FF9900'>米普</font>，額外造成<magicDamage><number of=\"MeepDamageNoChime\">30 (+40% 魔法攻擊)</number>魔法傷害，每有<number of=\"TooltipChimeDamageCheckpoint\">5</number>個<font color='#cccc00'>編鐘</font>再造成<number of=\"DamagePerCheckpoint\">6</number>魔法傷害</magicDamage>，並根據拾起的<font color='#cccc00'>編鐘</font>數量附加額外效果。",
+            "values": {
+                "BaseMeepDamage": [
+                    30
+                ],
+                "BaseMeepSpawnCD": [
+                    8
+                ],
+                "ChimesPerUpgrade": [
+                    5
+                ],
+                "DamagePerCheckpoint": [
+                    6
+                ],
+                "MaxSpeedStacks": [
+                    10
+                ],
+                "MeepAPRatio": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SpeedStackDuration": [
+                    20
+                ],
+                "TooltipChimeDamageCheckpoint": [
+                    5
+                ],
+                "TooltipMSMax": [
+                    150
+                ],
+                "TooltipMSPerStack": [
+                    24
+                ],
+                "TooltipManaRestore": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ChimesForSlowUpgrade": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashAreaUpgrade": {
+                    "text": "35",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashDamageUpgrade": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "MeepDamageNoChime": {
+                    "text": "30 (+40% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔法攻擊",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德會吸引編鐘，使其在地圖上的隨機位置出現。巴德靠近編鐘時可將其拾起，並獲得以下效果：脫離戰鬥時增加24%跑速(最多可累加10層)20秒、獲得@f1@經驗值，並回復12%最大魔力。\n巴德每@f5@秒會吸引一隻米普(最多@f4@隻)。巴德的普攻會消耗一隻米普，額外造成30 (+50% 魔法攻擊)魔法傷害，每有3個編鐘再造成6魔法傷害，並根據拾起的編鐘數量附加額外效果。",
+                    "markup": "巴德會吸引<font color='#cccc00'>編鐘</font>，使其在地圖上的隨機位置出現。巴德靠近<font color='#cccc00'>編鐘</font>時可將其拾起，並獲得以下效果：脫離戰鬥時增加<speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number>跑速</speed>(最多可累加<number of=\"MaxSpeedStacks\">10</number>層)<number of=\"SpeedStackDuration\">20</number>秒、獲得@f1@經驗值，並回復<scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number>最大魔力</scaleMana>。<br><br>巴德每@f5@秒會吸引一隻<font color='#FF9900'>米普</font>(最多@f4@隻)。巴德的普攻會消耗一隻<font color='#FF9900'>米普</font>，額外造成<magicDamage><number of=\"MeepDamageNoChime\">30 (+50% 魔法攻擊)</number>魔法傷害，每有<number of=\"TooltipChimeDamageCheckpoint\">3</number>個<font color='#cccc00'>編鐘</font>再造成<number of=\"DamagePerCheckpoint\">6</number>魔法傷害</magicDamage>，並根據拾起的<font color='#cccc00'>編鐘</font>數量附加額外效果。"
+                },
+                "BRAWL": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔法攻擊",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德會吸引編鐘，使其在地圖上的隨機位置出現。巴德靠近編鐘時可將其拾起，並獲得以下效果：脫離戰鬥時增加24%跑速(最多可累加10層)20秒、獲得@f1@經驗值，並回復12%最大魔力。\n巴德每@f5@秒會吸引一隻米普(最多@f4@隻)。巴德的普攻會消耗一隻米普，額外造成30 (+50% 魔法攻擊)魔法傷害，每有5個編鐘再造成6魔法傷害，並根據拾起的編鐘數量附加額外效果。",
+                    "markup": "巴德會吸引<font color='#cccc00'>編鐘</font>，使其在地圖上的隨機位置出現。巴德靠近<font color='#cccc00'>編鐘</font>時可將其拾起，並獲得以下效果：脫離戰鬥時增加<speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number>跑速</speed>(最多可累加<number of=\"MaxSpeedStacks\">10</number>層)<number of=\"SpeedStackDuration\">20</number>秒、獲得@f1@經驗值，並回復<scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number>最大魔力</scaleMana>。<br><br>巴德每@f5@秒會吸引一隻<font color='#FF9900'>米普</font>(最多@f4@隻)。巴德的普攻會消耗一隻<font color='#FF9900'>米普</font>，額外造成<magicDamage><number of=\"MeepDamageNoChime\">30 (+50% 魔法攻擊)</number>魔法傷害，每有<number of=\"TooltipChimeDamageCheckpoint\">5</number>個<font color='#cccc00'>編鐘</font>再造成<number of=\"DamagePerCheckpoint\">6</number>魔法傷害</magicDamage>，並根據拾起的<font color='#cccc00'>編鐘</font>數量附加額外效果。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔法攻擊",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德會吸引編鐘，使其在地圖上的隨機位置出現。巴德靠近編鐘時可將其拾起，並獲得以下效果：脫離戰鬥時增加24%跑速(最多可累加10層)20秒、獲得@f1@經驗值，並回復12%最大魔力。\n巴德每@f5@秒會吸引一隻米普(最多@f4@隻)。巴德的普攻會消耗一隻米普，額外造成30 (+50% 魔法攻擊)魔法傷害，每有5個編鐘再造成6魔法傷害，並根據拾起的編鐘數量附加額外效果。",
+                    "markup": "巴德會吸引<font color='#cccc00'>編鐘</font>，使其在地圖上的隨機位置出現。巴德靠近<font color='#cccc00'>編鐘</font>時可將其拾起，並獲得以下效果：脫離戰鬥時增加<speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number>跑速</speed>(最多可累加<number of=\"MaxSpeedStacks\">10</number>層)<number of=\"SpeedStackDuration\">20</number>秒、獲得@f1@經驗值，並回復<scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number>最大魔力</scaleMana>。<br><br>巴德每@f5@秒會吸引一隻<font color='#FF9900'>米普</font>(最多@f4@隻)。巴德的普攻會消耗一隻<font color='#FF9900'>米普</font>，額外造成<magicDamage><number of=\"MeepDamageNoChime\">30 (+50% 魔法攻擊)</number>魔法傷害，每有<number of=\"TooltipChimeDamageCheckpoint\">5</number>個<font color='#cccc00'>編鐘</font>再造成<number of=\"DamagePerCheckpoint\">6</number>魔法傷害</magicDamage>，並根據拾起的<font color='#cccc00'>編鐘</font>數量附加額外效果。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseMeepSpawnCD": [
+                            5
+                        ],
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "DamagePerCheckpoint": [
+                            10
+                        ],
+                        "MeepAPRatio": [
+                            0.67
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+67% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "67% 魔法攻擊",
+                                    "values": [
+                                        0.67
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德會吸引編鐘，使其在地圖上的隨機位置出現。巴德靠近編鐘時可將其拾起，並獲得以下效果：脫離戰鬥時增加24%跑速(最多可累加10層)20秒、獲得@f1@經驗值，並回復12%最大魔力。\n巴德每@f5@秒會吸引一隻米普(最多@f4@隻)。巴德的普攻會消耗一隻米普，額外造成30 (+67% 魔法攻擊)魔法傷害，每有3個編鐘再造成10魔法傷害，並根據拾起的編鐘數量附加額外效果。",
+                    "markup": "巴德會吸引<font color='#cccc00'>編鐘</font>，使其在地圖上的隨機位置出現。巴德靠近<font color='#cccc00'>編鐘</font>時可將其拾起，並獲得以下效果：脫離戰鬥時增加<speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number>跑速</speed>(最多可累加<number of=\"MaxSpeedStacks\">10</number>層)<number of=\"SpeedStackDuration\">20</number>秒、獲得@f1@經驗值，並回復<scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number>最大魔力</scaleMana>。<br><br>巴德每@f5@秒會吸引一隻<font color='#FF9900'>米普</font>(最多@f4@隻)。巴德的普攻會消耗一隻<font color='#FF9900'>米普</font>，額外造成<magicDamage><number of=\"MeepDamageNoChime\">30 (+67% 魔法攻擊)</number>魔法傷害，每有<number of=\"TooltipChimeDamageCheckpoint\">3</number>個<font color='#cccc00'>編鐘</font>再造成<number of=\"DamagePerCheckpoint\">10</number>魔法傷害</magicDamage>，並根據拾起的<font color='#cccc00'>編鐘</font>數量附加額外效果。"
+                },
+                "URF": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德會吸引編鐘，使其在地圖上的隨機位置出現。巴德靠近編鐘時可將其拾起，並獲得以下效果：脫離戰鬥時增加24%跑速(最多可累加10層)20秒、獲得@f1@經驗值，並回復12%最大魔力。\n巴德每@f5@秒會吸引一隻米普(最多@f4@隻)。巴德的普攻會消耗一隻米普，額外造成30 (+40% 魔法攻擊)魔法傷害，每有2個編鐘再造成6魔法傷害，並根據拾起的編鐘數量附加額外效果。",
+                    "markup": "巴德會吸引<font color='#cccc00'>編鐘</font>，使其在地圖上的隨機位置出現。巴德靠近<font color='#cccc00'>編鐘</font>時可將其拾起，並獲得以下效果：脫離戰鬥時增加<speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number>跑速</speed>(最多可累加<number of=\"MaxSpeedStacks\">10</number>層)<number of=\"SpeedStackDuration\">20</number>秒、獲得@f1@經驗值，並回復<scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number>最大魔力</scaleMana>。<br><br>巴德每@f5@秒會吸引一隻<font color='#FF9900'>米普</font>(最多@f4@隻)。巴德的普攻會消耗一隻<font color='#FF9900'>米普</font>，額外造成<magicDamage><number of=\"MeepDamageNoChime\">30 (+40% 魔法攻擊)</number>魔法傷害，每有<number of=\"TooltipChimeDamageCheckpoint\">2</number>個<font color='#cccc00'>編鐘</font>再造成<number of=\"DamagePerCheckpoint\">6</number>魔法傷害</magicDamage>，並根據拾起的<font color='#cccc00'>編鐘</font>數量附加額外效果。"
+                }
+            },
+            "live": [
+                "f1",
+                "f5",
+                "f4",
+                "f2"
+            ],
+            "missiles": [
+                {
+                    "spell": "BardPChimePickupLinesMissile",
+                    "movement": "time",
+                    "travelTime": 0.25,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "BardPSpiritMissile",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "BardQ",
+            "name": "宇宙制約",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "巴德朝指定方向造成衝擊波，緩速第一個敵人，並持續前進。若衝擊波撞擊牆壁，則第一個目標受到暈眩；若擊中第二個目標，則兩者同時暈眩。",
+            "description": "巴德發射能量箭，對前兩個擊中的目標造成80/125/170/215/260 (+100% 魔法攻擊)魔法傷害。第一個命中的目標會受到60% 的緩速，持續1/1.2/1.4/1.6/1.8秒。\n如果能量箭命中第二名敵軍或牆壁，任何被命中的敵軍會被暈眩1/1.2/1.4/1.6/1.8秒。",
+            "markup": "巴德發射能量箭，對前兩個擊中的目標造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>。第一個命中的目標會受到<number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> 的<status>緩速</status>，持續<number of=\"SlowDuration\">1/1.2/1.4/1.6/1.8</number>秒。<br><br>如果能量箭命中第二名敵軍或牆壁，任何被命中的敵軍會被<status>暈眩</status><number of=\"StunDuration\">1/1.2/1.4/1.6/1.8</number>秒。<br>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "緩速持續時間",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "暈眩時間：",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ],
+                "StunDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "巴德發射能量箭，對前兩個擊中的目標造成80/125/170/215/260 (+100% 魔法攻擊)魔法傷害。第一個命中的目標會受到60% 的緩速，持續1.6/1.7/1.8/1.9/2秒。\n如果能量箭命中第二名敵軍或牆壁，任何被命中的敵軍會被暈眩1.6/1.7/1.8/1.9/2秒。",
+                    "markup": "巴德發射能量箭，對前兩個擊中的目標造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>。第一個命中的目標會受到<number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> 的<status>緩速</status>，持續<number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number>秒。<br><br>如果能量箭命中第二名敵軍或牆壁，任何被命中的敵軍會被<status>暈眩</status><number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number>秒。<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "巴德發射能量箭，對前兩個擊中的目標造成80/125/170/215/260 (+100% 魔法攻擊)魔法傷害。第一個命中的目標會受到60% 的緩速，持續1.6/1.7/1.8/1.9/2秒。\n如果能量箭命中第二名敵軍或牆壁，任何被命中的敵軍會被暈眩1.6/1.7/1.8/1.9/2秒。",
+                    "markup": "巴德發射能量箭，對前兩個擊中的目標造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>。第一個命中的目標會受到<number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> 的<status>緩速</status>，持續<number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number>秒。<br><br>如果能量箭命中第二名敵軍或牆壁，任何被命中的敵軍會被<status>暈眩</status><number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number>秒。<br>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BardQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "BardQMissile2",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BardW",
+            "name": "守望神龕",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_w.png",
+            "ranks": 5,
+            "cost": [
+                70
+            ],
+            "costText": "70 魔力",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18
+            ],
+            "range": [
+                800
+            ],
+            "summary": "在指定地點放置有治療和加速能力的神龕，在隊友觸碰使用後消失。",
+            "description": "巴德設置一個守護神龕，神龕可增加20/22.5/25/27.5/30% (+6% / 100 魔法攻擊)跑速，在1.5秒內衰減至失效，並為第一位進入的友軍回復至少25/50/75/100/125 (+40% 魔法攻擊)生命。神龕可在設置5秒後成長，並可回復50/87.5/125/162.5/200 (+70% 魔法攻擊)生命。\n巴德一次最多可設置3個神龕。如果敵方英雄接觸到神龕，神龕會被摧毀。\n此技能可累積2次充能。\n神龕目前設置數：@f1@ / @f2@",
+            "markup": "巴德設置一個守護神龕，神龕可增加<speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 魔法攻擊)</number>跑速</speed>，在<number of=\"MoveSpeed_Duration\">1.5</number>秒內衰減至失效，並為第一位進入的友軍回復至少<healing><number of=\"InitialHeal\">25/50/75/100/125 (+40% 魔法攻擊)</number>生命</healing>。神龕可在設置<number of=\"ChargeupTime\">5</number>秒後成長，並可回復<healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+70% 魔法攻擊)</number>生命</healing>。<br><br>巴德一次最多可設置<number of=\"MaxPacks\">3</number>個神龕。如果敵方英雄接觸到神龕，神龕會被摧毀。<br><br>此技能可累積<number of=\"Ammo_Limit\">2</number>次充能。<br><br>神龕目前設置數：@f1@ / @f2@",
+            "levelUp": [
+                {
+                    "name": "基礎治療量",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "最大治療量",
+                    "text": "50/87.5/125/162.5/200"
+                },
+                {
+                    "name": "跑速",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio_Max": [
+                    0.7
+                ],
+                "APRatio_Min": [
+                    0.4
+                ],
+                "Ammo_Cooldown": [
+                    18
+                ],
+                "Ammo_Limit": [
+                    2
+                ],
+                "ChargeupTime": [
+                    5
+                ],
+                "HealingMult": [
+                    1
+                ],
+                "MaxPacks": [
+                    3
+                ],
+                "MaximumHeal": [
+                    50,
+                    87.5,
+                    125,
+                    162.5,
+                    200
+                ],
+                "MinimumHeal": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "MoveSpeed_Base": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "MoveSpeed_Duration": [
+                    1.5
+                ],
+                "MoveSpeed_Ratio": [
+                    0.0006
+                ]
+            },
+            "formulas": {
+                "Calc_MoveSpeed": {
+                    "text": "20/22.5/25/27.5/30% (+6% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.225,
+                                0.25,
+                                0.275,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 魔法攻擊",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                },
+                "InitialHeal": {
+                    "text": "25/50/75/100/125 (+40% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxHeal": {
+                    "text": "50/87.5/125/162.5/200 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                87.5,
+                                125,
+                                162.5,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 魔法攻擊",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 魔法攻擊",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德設置一個守護神龕，神龕可增加20/22.5/25/27.5/30% (+6% / 100 魔法攻擊)跑速，在1.5秒內衰減至失效，並為第一位進入的友軍回復至少25/50/75/100/125 (+60% 魔法攻擊)生命。神龕可在設置5秒後成長，並可回復50/87.5/125/162.5/200 (+90% 魔法攻擊)生命。\n巴德一次最多可設置3個神龕。如果敵方英雄接觸到神龕，神龕會被摧毀。\n此技能可累積2次充能。\n神龕目前設置數：@f1@ / @f2@",
+                    "markup": "巴德設置一個守護神龕，神龕可增加<speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 魔法攻擊)</number>跑速</speed>，在<number of=\"MoveSpeed_Duration\">1.5</number>秒內衰減至失效，並為第一位進入的友軍回復至少<healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% 魔法攻擊)</number>生命</healing>。神龕可在設置<number of=\"ChargeupTime\">5</number>秒後成長，並可回復<healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% 魔法攻擊)</number>生命</healing>。<br><br>巴德一次最多可設置<number of=\"MaxPacks\">3</number>個神龕。如果敵方英雄接觸到神龕，神龕會被摧毀。<br><br>此技能可累積<number of=\"Ammo_Limit\">2</number>次充能。<br><br>神龕目前設置數：@f1@ / @f2@"
+                },
+                "CHERRY": {
+                    "values": {
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "ChargeupTime": [
+                            2.5
+                        ],
+                        "HealingMult": [
+                            2
+                        ],
+                        "MaxPacks": [
+                            33
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.0008
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "20/22.5/25/27.5/30% (+8% / 100 魔法攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.225,
+                                        0.25,
+                                        0.275,
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 魔法攻擊",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "50/100/150/200/250 (+80% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 魔法攻擊",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "100/175/250/325/400 (+140% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        175,
+                                        250,
+                                        325,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% 魔法攻擊",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德設置一個守護神龕，神龕可增加20/22.5/25/27.5/30% (+8% / 100 魔法攻擊)跑速，在1.5秒內衰減至失效，並為第一位進入的友軍回復至少50/100/150/200/250 (+80% 魔法攻擊)生命。神龕可在設置2.5秒後成長，並可回復100/175/250/325/400 (+140% 魔法攻擊)生命。\n巴德一次最多可設置33個神龕。如果敵方英雄接觸到神龕，神龕會被摧毀。\n此技能可累積2次充能。\n神龕目前設置數：@f1@ / @f2@",
+                    "markup": "巴德設置一個守護神龕，神龕可增加<speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+8% / 100 魔法攻擊)</number>跑速</speed>，在<number of=\"MoveSpeed_Duration\">1.5</number>秒內衰減至失效，並為第一位進入的友軍回復至少<healing><number of=\"InitialHeal\">50/100/150/200/250 (+80% 魔法攻擊)</number>生命</healing>。神龕可在設置<number of=\"ChargeupTime\">2.5</number>秒後成長，並可回復<healing><number of=\"MaxHeal\">100/175/250/325/400 (+140% 魔法攻擊)</number>生命</healing>。<br><br>巴德一次最多可設置<number of=\"MaxPacks\">33</number>個神龕。如果敵方英雄接觸到神龕，神龕會被摧毀。<br><br>此技能可累積<number of=\"Ammo_Limit\">2</number>次充能。<br><br>神龕目前設置數：@f1@ / @f2@"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "MoveSpeed_Base": [
+                            0.25,
+                            0.275,
+                            0.3,
+                            0.325,
+                            0.35
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.00075
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "25/27.5/30/32.5/35% (+7.5% / 100 魔法攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7.5% / 100 魔法攻擊",
+                                    "values": [
+                                        0.00075
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 魔法攻擊",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 魔法攻擊",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "巴德設置一個守護神龕，神龕可增加25/27.5/30/32.5/35% (+7.5% / 100 魔法攻擊)跑速，在1.5秒內衰減至失效，並為第一位進入的友軍回復至少25/50/75/100/125 (+60% 魔法攻擊)生命。神龕可在設置5秒後成長，並可回復50/87.5/125/162.5/200 (+90% 魔法攻擊)生命。\n巴德一次最多可設置3個神龕。如果敵方英雄接觸到神龕，神龕會被摧毀。\n此技能可累積2次充能。\n神龕目前設置數：@f1@ / @f2@",
+                    "markup": "巴德設置一個守護神龕，神龕可增加<speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+7.5% / 100 魔法攻擊)</number>跑速</speed>，在<number of=\"MoveSpeed_Duration\">1.5</number>秒內衰減至失效，並為第一位進入的友軍回復至少<healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% 魔法攻擊)</number>生命</healing>。神龕可在設置<number of=\"ChargeupTime\">5</number>秒後成長，並可回復<healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% 魔法攻擊)</number>生命</healing>。<br><br>巴德一次最多可設置<number of=\"MaxPacks\">3</number>個神龕。如果敵方英雄接觸到神龕，神龕會被摧毀。<br><br>此技能可累積<number of=\"Ammo_Limit\">2</number>次充能。<br><br>神龕目前設置數：@f1@ / @f2@"
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BardE",
+            "name": "奇幻旅程",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20.5,
+                19,
+                17.5,
+                16
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 魔力",
+            "range": [
+                900
+            ],
+            "summary": "巴德開啟了一個單向的奇幻通道，友軍和敵方都可以穿越。",
+            "description": "巴德開啟一個穿越地形的單向奇幻通道，持續10秒。任何英雄都可以在靠近入口時移向奇幻通道以進入其中。",
+            "details": "友軍穿越通道的速度比敵軍快33%。",
+            "markup": "巴德開啟一個穿越地形的單向奇幻通道，持續<number of=\"DoorDuration\">10</number>秒。任何英雄都可以在靠近入口時移向奇幻通道以進入其中。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "22/20.5/19/17.5/16"
+                }
+            ],
+            "values": {
+                "BaseTravelSpeed": [
+                    900
+                ],
+                "DoorDuration": [
+                    10
+                ],
+                "FriendlyMovementBonusPercentage": [
+                    33
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "FriendlyMovementBonusPercentage": [
+                            50
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "terrainLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BardR",
+            "name": "凝滯命域",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                3400
+            ],
+            "summary": "巴德朝指定區域放射精靈能量，使所有單位陷入凝滯狀態一小段時間。",
+            "description": "巴德向目標區域投射出魔法保衛能量，使所有命中的單位及建築進入凝滯狀態，持續 2.5 秒。",
+            "details": "凝滯的單位無法移動或行動，並且免疫傷害和無法被指定。",
+            "markup": "巴德向目標區域投射出魔法保衛能量，使所有命中的單位及建築進入凝滯狀態，持續 <number of=\"RStasisDuration\">2.5</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "RStasisDuration": [
+                    2.5
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BardRMissileFixedTravelTime",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange1",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange2",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange3",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange4",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange5",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3400
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "控場",
+        "高機動性"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02123
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BardBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BardCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

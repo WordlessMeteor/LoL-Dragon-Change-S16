@@ -1,0 +1,838 @@
+{
+    "id": 114,
+    "alias": "Fiora",
+    "name": "피오라",
+    "title": "결투의 대가",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/114.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FioraPassive",
+            "name": "치명적인 검무",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_p.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "피오라가 챔피언의 급소 하나를 드러냅니다. 급소를 가격하면 체력을 회복하고 이동 속도가 상승합니다.",
+            "description": "피오라가 적 챔피언의 급소를 찾아냅니다. 기본 공격이나 스킬로 이 급소를 가격하면 최대 체력에 비례해 3% (+4% / 100 추가 공격력)의 고정 피해를 추가로 입히며 피오라의 이동 속도가 30/40/50% 상승했다가 2초에 걸쳐 원래대로 돌아오고 체력을 35–100 (레벨 1–18) 회복합니다.\n15초가 지나거나 피오라가 급소를 가격하면 새로운 급소가 드러납니다.",
+            "markup": "피오라가 적 챔피언의 <keywordMajor>급소</keywordMajor>를 찾아냅니다. 기본 공격이나 스킬로 이 <keywordMajor>급소</keywordMajor>를 가격하면 <trueDamage>최대 체력에 비례해 <number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">3% (+4% / 100 추가 공격력)</number>의 고정 피해</trueDamage>를 추가로 입히며 피오라의 <speed>이동 속도가 <number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number></speed> 상승했다가 <number of=\"MovementSpeedDuration\">2</number>초에 걸쳐 원래대로 돌아오고 <healing>체력을 <number of=\"PassiveHealAmount\">35–100 (레벨 1–18)</number></healing> 회복합니다.<br><br>15초가 지나거나 피오라가 급소를 가격하면 새로운 <keywordMajor>급소</keywordMajor>가 드러납니다.",
+            "values": {
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "PassiveDamageADRatio": [
+                    0.0004
+                ],
+                "PassiveDamageBase": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "FioraR:PercentMS": {
+                    "text": "0.3/0.4/0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamageTotal": {
+                    "text": "3% (+4% / 100 추가 공격력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 추가 공격력",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealAmount": {
+                    "text": "35–100 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.8235,
+                                42.6471,
+                                46.4706,
+                                50.2941,
+                                54.1176,
+                                57.9412,
+                                61.7647,
+                                65.5882,
+                                69.4118,
+                                73.2353,
+                                77.0588,
+                                80.8824,
+                                84.7059,
+                                88.5294,
+                                92.3529,
+                                96.1765,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "RDamageTotal": {
+                    "text": "12% (+16% / 100 추가 공격력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 추가 공격력",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveDamageADRatio": [
+                            0.0002
+                        ],
+                        "PassiveDamageBase": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveDamageTotal": {
+                            "text": "2% (+2% / 100 추가 공격력)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 추가 공격력",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "RDamageTotal": {
+                            "text": "8% (+8% / 100 추가 공격력)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 추가 공격력",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "피오라가 적 챔피언의 급소를 찾아냅니다. 기본 공격이나 스킬로 이 급소를 가격하면 최대 체력에 비례해 2% (+2% / 100 추가 공격력)의 고정 피해를 추가로 입히며 피오라의 이동 속도가 30/40/50% 상승했다가 2초에 걸쳐 원래대로 돌아오고 체력을 35–100 (레벨 1–18) 회복합니다.\n15초가 지나거나 피오라가 급소를 가격하면 새로운 급소가 드러납니다.",
+                    "markup": "피오라가 적 챔피언의 <keywordMajor>급소</keywordMajor>를 찾아냅니다. 기본 공격이나 스킬로 이 <keywordMajor>급소</keywordMajor>를 가격하면 <trueDamage>최대 체력에 비례해 <number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">2% (+2% / 100 추가 공격력)</number>의 고정 피해</trueDamage>를 추가로 입히며 피오라의 <speed>이동 속도가 <number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number></speed> 상승했다가 <number of=\"MovementSpeedDuration\">2</number>초에 걸쳐 원래대로 돌아오고 <healing>체력을 <number of=\"PassiveHealAmount\">35–100 (레벨 1–18)</number></healing> 회복합니다.<br><br>15초가 지나거나 피오라가 급소를 가격하면 새로운 <keywordMajor>급소</keywordMajor>가 드러납니다."
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "FioraQ",
+            "name": "찌르기",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_q.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 마나",
+            "summary": "피오라가 한 방향으로 돌진하며 근처 적 하나를 찔러 물리 피해를 입히고 적중 시 효과를 적용합니다.",
+            "description": "피오라가 한 방향으로 돌진하며 가장 가까운 적이나 와드, 구조물을 공격해 70/80/90/100/110 (+90/95/100/105/110% 추가 공격력)의 물리 피해를 입힙니다. 이 공격은 급소와 처치 범위 안의 적을 우선 가격합니다.\n피오라가 적을 공격하면 이 스킬의 재사용 대기시간이 50% 감소합니다.",
+            "details": "이 공격은 적중 시 효과가 적용됩니다.",
+            "markup": "피오라가 한 방향으로 돌진하며 가장 가까운 적이나 와드, 구조물을 공격해 <physicalDamage><number of=\"TotalDamage\">70/80/90/100/110 (+90/95/100/105/110% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 이 공격은 <keywordMajor>급소</keywordMajor>와 처치 범위 안의 적을 우선 가격합니다.<br><br>피오라가 적을 공격하면 이 스킬의 재사용 대기시간이 <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number> 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "추가 공격력 %",
+                    "text": "90/95/100/105/110%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "CDRefundPercent": [
+                    0.5
+                ],
+                "Damage": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "bADRatio": [
+                    0.9,
+                    0.95,
+                    1,
+                    1.05,
+                    1.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/80/90/100/110 (+90/95/100/105/110% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                80,
+                                90,
+                                100,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90/95/100/105/110% 추가 공격력",
+                            "values": [
+                                0.9,
+                                0.95,
+                                1,
+                                1.05,
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            55,
+                            65,
+                            75,
+                            85,
+                            95
+                        ],
+                        "bADRatio": [
+                            0.7,
+                            0.75,
+                            0.8,
+                            0.85,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/65/75/85/95 (+70/75/80/85/90% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        65,
+                                        75,
+                                        85,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70/75/80/85/90% 추가 공격력",
+                                    "values": [
+                                        0.7,
+                                        0.75,
+                                        0.8,
+                                        0.85,
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "피오라가 한 방향으로 돌진하며 가장 가까운 적이나 와드, 구조물을 공격해 55/65/75/85/95 (+70/75/80/85/90% 추가 공격력)의 물리 피해를 입힙니다. 이 공격은 급소와 처치 범위 안의 적을 우선 가격합니다.\n피오라가 적을 공격하면 이 스킬의 재사용 대기시간이 50% 감소합니다.",
+                    "markup": "피오라가 한 방향으로 돌진하며 가장 가까운 적이나 와드, 구조물을 공격해 <physicalDamage><number of=\"TotalDamage\">55/65/75/85/95 (+70/75/80/85/90% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 이 공격은 <keywordMajor>급소</keywordMajor>와 처치 범위 안의 적을 우선 가격합니다.<br><br>피오라가 적을 공격하면 이 스킬의 재사용 대기시간이 <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number> 감소합니다."
+                }
+            },
+            "castTime": 0,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FioraW",
+            "name": "응수",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_w.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                750
+            ],
+            "summary": "피오라가 잠시 동안 받는 모든 공격과 이동 불가 효과를 막아낸 다음 대상이 있는 방향으로 검을 찌릅니다. 이 공격은 처음 맞은 적 챔피언을 둔화시키고, 피오라가 이동 불가 효과를 막아낼 경우 공격한 상대를 기절시킵니다.",
+            "description": "피오라가 0.75초 동안 받는 모든 공격과 이동 불가 효과, 해로운 효과를 막아낸 다음 검을 찌릅니다. 검은 처음 적중한 챔피언에게 110/150/190/230/270 (+100% 주문력)의 마법 피해를 입히고, 2초 동안 이동 속도를 50%, 공격 속도를 25% 둔화시킵니다. 피오라가 이동 불가 효과를 막아낼 경우, 찔린 적은 둔화하는 대신 기절합니다.",
+            "markup": "피오라가 <number of=\"ParryDuration\">0.75</number>초 동안 받는 모든 공격과 이동 불가 효과, 해로운 효과를 막아낸 다음 검을 찌릅니다. 검은 처음 적중한 챔피언에게 <magicDamage><number of=\"StabDamage\">110/150/190/230/270 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입히고, <number of=\"CCDuration\">2</number>초 동안 <speed>이동 속도</speed>를 <number of=\"MSSlowPercent\" times=\"-100\" unit=\"%\">50%</number>, <attackSpeed>공격 속도를 <number of=\"AttackSlowPercent\" times=\"-100\" unit=\"%\">25%</number></attackSpeed> <status>둔화</status>시킵니다. 피오라가 <status>이동 불가</status> 효과를 막아낼 경우, 찔린 적은 <status>둔화</status>하는 대신 <status>기절</status>합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "AttackSlowPercent": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "BigBlockPercent": [
+                    0.15
+                ],
+                "CCDuration": [
+                    2
+                ],
+                "MSSlowPercent": [
+                    -0.5
+                ],
+                "ParryDuration": [
+                    0.75
+                ],
+                "SmallBlockPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "StabDamage": {
+                    "text": "110/150/190/230/270 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "FioraWMissile",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                },
+                {
+                    "spell": "FioraWMissile2",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FioraE",
+            "name": "대가의 검술",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                425
+            ],
+            "summary": "피오라는 다음 두 번의 공격에 대해 공격 속도가 상승합니다. 첫 번째 공격은 대상을 둔화시키고, 두 번째 공격은 치명타가 됩니다.",
+            "description": "피오라는 다음 두 번의 기본 공격에 대해 공격 속도가 50/60/70/80/90% 상승합니다. 첫 번째 기본 공격은 1초 동안 30% 둔화시킵니다. 두 번째 기본 공격은 100% 치명타가 되어 160/170/180/190/200%의 피해를 입힙니다.",
+            "markup": "피오라는 다음 두 번의 기본 공격에 대해 <attackSpeed>공격 속도가 <number of=\"ASPercent\" times=\"100\" unit=\"%\">50/60/70/80/90%</number></attackSpeed> 상승합니다. 첫 번째 기본 공격은 <number of=\"SlowDuration\">1</number>초 동안 <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> <status>둔화</status>시킵니다. 두 번째 기본 공격은 100% 치명타가 되어 <physicalDamage><number of=\"AttackTwoPercentTAD\" times=\"100\" unit=\"%\">160/170/180/190/200%</number>의 피해</physicalDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "치명타 피해량",
+                    "text": "160/170/180/190/200%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "50/60/70/80/90%"
+                }
+            ],
+            "values": {
+                "ASPercent": [
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9
+                ],
+                "AttackOnePercentTAD": [
+                    1
+                ],
+                "AttackTwoPercentTAD": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FioraR",
+            "name": "대결투",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                500
+            ],
+            "summary": "피오라가 적 챔피언의 급소 네 군데를 모두 드러내고 해당 적 근처에서 이동 속도가 증가합니다. 피오라가 급소 네 군데를 모두 가격하거나 한 군데라도 가격한 후 대상이 죽으면 다음 몇 초 동안 피오라와 주변 지역에 있는 아군이 치유됩니다.",
+            "description": "기본 지속 효과: 치명적인 검무 이동 속도 추가 효과가 30/40/50%로 상승합니다.\n사용 시: 피오라가 챔피언의 급소 네 군데를 다 드러내 최대 체력의 12% (+16% / 100 추가 공격력)에 해당하는 고정 피해를 최대로 입히고 대상 근처에서 치명적인 검무의 이동 속도 상승 효과를 얻습니다.\n피오라가 8초 내에 급소 네 군데를 모두 가격하거나 한 번이라도 급소를 공격한 뒤 대상이 사망할 경우, 주변 아군 챔피언은 5초 동안 초당 체력을 80/105/130 (+70% 추가 공격력)씩 회복합니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> <spellName>치명적인 검무</spellName> <speed>이동 속도</speed> 추가 효과가 <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>로 상승합니다.<br><br><spellActive>사용 시:</spellActive> 피오라가 챔피언의 <keywordMajor>급소</keywordMajor> 네 군데를 다 드러내 <trueDamage>최대 체력의 <number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">12% (+16% / 100 추가 공격력)</number>에 해당하는 고정 피해</trueDamage>를 최대로 입히고 대상 근처에서 <spellName>치명적인 검무</spellName>의 <speed>이동 속도</speed> 상승 효과를 얻습니다.<br><br>피오라가 <number of=\"MarkDuration\">8</number>초 내에 <keywordMajor>급소</keywordMajor> 네 군데를 모두 가격하거나 한 번이라도 급소를 공격한 뒤 대상이 사망할 경우, 주변 아군 챔피언은 <number of=\"HealDuration\">5</number>초 동안 <healing>초당 체력을 <number of=\"HealPerSecondCalc\">80/105/130 (+70% 추가 공격력)</number></healing>씩 회복합니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "110/90/70"
+                },
+                {
+                    "name": "검무 이동 속도",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "초당 체력 회복량",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "HealDuration": [
+                    5
+                ],
+                "HealDurationExtension": [
+                    1
+                ],
+                "HealPerSecond": [
+                    80,
+                    105,
+                    130
+                ],
+                "HealRingRadius": [
+                    600
+                ],
+                "MSRingRadius": [
+                    500
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinHealDuration": [
+                    0
+                ],
+                "PassiveAS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "PercentMS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "Ratio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "FioraPassive:RDamageTotal": {
+                    "text": "12% (+16% / 100 추가 공격력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 추가 공격력",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                },
+                "HealPerSecondCalc": {
+                    "text": "80/105/130 (+70% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% 추가 공격력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "FioraPassive:RDamageTotal": {
+                            "text": "8% (+8% / 100 추가 공격력)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 추가 공격력",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 치명적인 검무 이동 속도 추가 효과가 30/40/50%로 상승합니다.\n사용 시: 피오라가 챔피언의 급소 네 군데를 다 드러내 최대 체력의 8% (+8% / 100 추가 공격력)에 해당하는 고정 피해를 최대로 입히고 대상 근처에서 치명적인 검무의 이동 속도 상승 효과를 얻습니다.\n피오라가 8초 내에 급소 네 군데를 모두 가격하거나 한 번이라도 급소를 공격한 뒤 대상이 사망할 경우, 주변 아군 챔피언은 5초 동안 초당 체력을 80/105/130 (+70% 추가 공격력)씩 회복합니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> <spellName>치명적인 검무</spellName> <speed>이동 속도</speed> 추가 효과가 <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>로 상승합니다.<br><br><spellActive>사용 시:</spellActive> 피오라가 챔피언의 <keywordMajor>급소</keywordMajor> 네 군데를 다 드러내 <trueDamage>최대 체력의 <number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">8% (+8% / 100 추가 공격력)</number>에 해당하는 고정 피해</trueDamage>를 최대로 입히고 대상 근처에서 <spellName>치명적인 검무</spellName>의 <speed>이동 속도</speed> 상승 효과를 얻습니다.<br><br>피오라가 <number of=\"MarkDuration\">8</number>초 내에 <keywordMajor>급소</keywordMajor> 네 군데를 모두 가격하거나 한 번이라도 급소를 공격한 뒤 대상이 사망할 경우, 주변 아군 챔피언은 <number of=\"HealDuration\">5</number>초 동안 <healing>초당 체력을 <number of=\"HealPerSecondCalc\">80/105/130 (+70% 추가 공격력)</number></healing>씩 회복합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "결투가",
+        "기동력"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02277
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

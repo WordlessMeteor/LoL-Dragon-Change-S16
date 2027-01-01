@@ -1,0 +1,687 @@
+{
+    "id": 60012,
+    "alias": "Jade_Alistar",
+    "name": "Alistar",
+    "title": "The Minotaur",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60012.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 3.5,
+        "attackDamage": 58.649998,
+        "attackDamagePerLevel": 3.62,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 544,
+        "healthPerLevel": 102,
+        "healthRegen": 1.62,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AlistarPassive",
+            "name": "Trample",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_colossalstrength.png",
+            "ranks": 1,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                365
+            ],
+            "summary": "Each time Alistar casts a spell, he Tramples nearby units and turrets for a few seconds, dealing damage to units he walks over.",
+            "description": "After casting an ability, Alistar becomes Ghosted and deals 21–72 (level 1–18) (+30% AP) magic damage to nearby enemy units and buildings over 3 seconds.",
+            "details": "Ghosted units ignore collision with other units.\nDeals 200% damage to minions and monsters.",
+            "markup": "After casting an ability, Alistar becomes <status>Ghosted</status> and deals <magicDamage><number of=\"{9ce452fe}\">21–72 (level 1–18) (+30% AP)</number> magic damage</magicDamage> to nearby enemy units and buildings over <number of=\"Duration\">3</number> seconds.",
+            "values": {
+                "APRatio": [
+                    0.1
+                ],
+                "Duration": [
+                    3
+                ],
+                "MinionMonsterDamageMod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "7–24 (level 1–18) (+10% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{9ce452fe}": {
+                    "text": "21–72 (level 1–18) (+30% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                24,
+                                27,
+                                30,
+                                33,
+                                36,
+                                39,
+                                42,
+                                45,
+                                48,
+                                51,
+                                54,
+                                57,
+                                60,
+                                63,
+                                66,
+                                69,
+                                72
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                365
+            ],
+            "displayRange": [
+                365
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AlistarQ",
+            "name": "Pulverize",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_pulverize.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                365
+            ],
+            "summary": "Alistar smashes the ground, dealing damage to all nearby enemies and tossing them into the air. On landing, enemies are stunned.",
+            "description": "Alistar smashes the ground, Knocking Up enemies for 1.5 second and dealing 60/105/150/195/240 (+80% AP) magic damage.",
+            "markup": "Alistar smashes the ground, <status>Knocking Up</status> enemies for <number of=\"KnockupDuration\">1.5</number> second and dealing <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AoERadius": [
+                    375
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                365
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AlistarW",
+            "name": "Headbutt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_headbutt.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Alistar rams a target with his head, dealing damage and knocking the target back.",
+            "description": "Alistar rams into an enemy, Knocking them Back and dealing 55/110/165/220/275 (+100% AP) magic damage.",
+            "markup": "Alistar rams into an enemy, <status>Knocking</status> them <status>Back</status> and dealing <magicDamage><number of=\"TotalDamage\">55/110/165/220/275 (+100% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "DashSpeed": [
+                    1200
+                ],
+                "KnockBackDistance": [
+                    700
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/110/165/220/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                110,
+                                165,
+                                220,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AlistarE",
+            "name": "Triumphant Roar",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_triumphantroar.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                575
+            ],
+            "summary": "Alistar lets out a commanding war cry, restoring health to himself and nearby allies. Nearby enemy deaths reduce the cooldown.",
+            "description": "Alistar roars restoring 60/90/120/150/180 (+25% AP) Health to Alistar and 45/67.5/90/112.5/135 (+18.75% AP) Health to nearby allies.\nNearby enemy deaths reduce this Ability's Cooldown by 2 seconds.",
+            "markup": "Alistar roars restoring <healing><number of=\"TotalHeal\">60/90/120/150/180 (+25% AP)</number> Health</healing> to Alistar and <healing><number of=\"AllyHeal\">45/67.5/90/112.5/135 (+18.75% AP)</number> Health</healing> to nearby allies. <br><br>Nearby enemy deaths reduce this Ability's Cooldown by <number of=\"NearbyDeathCDR\">2</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Healing",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "AllyHealMod": [
+                    0.75
+                ],
+                "BaseHealAmount": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "NearbyDeathCDR": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AllyHeal": {
+                    "text": "45/67.5/90/112.5/135 (+18.75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                67.5,
+                                90,
+                                112.5,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "18.75% AP",
+                            "values": [
+                                0.1875
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "60/90/120/150/180 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                575
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AlistarR",
+            "name": "Unbreakable Will",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_ferocioushowl.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Alistar lets out a wild roar, gaining bonus damage, removing all crowd-control effects on himself, and reducing incoming physical and magical damage for the duration.",
+            "description": "Alistar immediately cleanses all Disabling effects, gains 60/75/90 Attack Damage and takes 50/60/70% reduced damage for 7 seconds.",
+            "markup": "Alistar immediately cleanses all <status>Disabling</status> effects, gains <physicalDamage><number of=\"BonusDamage\">60/75/90</number> Attack Damage</physicalDamage> and takes <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> reduced damage for <number of=\"RDuration\">7</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Attack Damage",
+                    "text": "60/75/90"
+                },
+                {
+                    "name": "Damage Reduction",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    60,
+                    75,
+                    90
+                ],
+                "RDamageReduction": [
+                    50,
+                    60,
+                    70
+                ],
+                "RDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RDamageReduction": [
+                            50,
+                            60,
+                            70
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "RDuration": [
+                            3.5
+                        ]
+                    },
+                    "description": "Alistar immediately cleanses all Disabling effects, gains 60/75/90 Attack Damage and takes 50/60/70% reduced damage for 3.5 seconds.",
+                    "markup": "Alistar immediately cleanses all <status>Disabling</status> effects, gains <physicalDamage><number of=\"BonusDamage\">60/75/90</number> Attack Damage</physicalDamage> and takes <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> reduced damage for <number of=\"RDuration\">3.5</number> seconds."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Crowd Control",
+        "Initiator"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AlistarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AlistarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AlistarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

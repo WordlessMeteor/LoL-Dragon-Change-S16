@@ -1,0 +1,755 @@
+{
+    "id": 19,
+    "alias": "Warwick",
+    "name": "ワーウィック",
+    "title": "解き放たれたゾウンの激憤",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 99,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "WarwickP",
+            "name": "永遠の渇き",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickp.png",
+            "ranks": 1,
+            "summary": "通常攻撃が追加魔法ダメージを与える。自身の体力が50%未満の場合、追加魔法ダメージと同量の体力を回復する。自身の体力が25%未満の場合、この回復効果は3倍になる。",
+            "description": "通常攻撃時効果で6–55 (レベル 1–18) (+10% 魔力) (+15% 増加攻撃力)の魔法ダメージを追加で与える。\n自身の体力が50%未満の場合、「永遠の渇き」で与えたダメージの100%にあたる体力を回復する。自身の体力が25%未満の場合、代わりに与えたダメージの250%の体力を回復する。",
+            "markup": "通常攻撃時効果で<magicDamage><number of=\"OnHitDamage\">6–55 (レベル 1–18) (+10% 魔力) (+15% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を追加で与える。<br><br>自身の体力が<number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number>未満の場合、<keywordMajor>「永遠の渇き」</keywordMajor>で<healing>与えたダメージの<number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number></healing>にあたる体力を回復する。自身の体力が<number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number>未満の場合、代わりに<healing>与えたダメージの<number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">250%</number></healing>の体力を回復する。",
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "APRatio": [
+                    0.1
+                ],
+                "EmpoweredHealingRatio": [
+                    2.5
+                ],
+                "EmpoweredHealingThreshold": [
+                    0.25
+                ],
+                "HealingRatio": [
+                    1
+                ],
+                "HealingThreshold": [
+                    0.5
+                ],
+                "HealthRestoreSlushTime": [
+                    1.55
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "6–55 (レベル 1–18) (+10% 魔力) (+15% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8.88235,
+                                11.7647,
+                                14.6471,
+                                17.5294,
+                                20.4118,
+                                23.2941,
+                                26.1765,
+                                29.0588,
+                                31.9412,
+                                34.8235,
+                                37.7059,
+                                40.5882,
+                                43.4706,
+                                46.3529,
+                                49.2353,
+                                52.1176,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔力",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% 増加攻撃力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EmpoweredHealingRatio": [
+                            3
+                        ]
+                    },
+                    "description": "通常攻撃時効果で6–55 (レベル 1–18) (+10% 魔力) (+15% 増加攻撃力)の魔法ダメージを追加で与える。\n自身の体力が50%未満の場合、「永遠の渇き」で与えたダメージの100%にあたる体力を回復する。自身の体力が25%未満の場合、代わりに与えたダメージの300%の体力を回復する。",
+                    "markup": "通常攻撃時効果で<magicDamage><number of=\"OnHitDamage\">6–55 (レベル 1–18) (+10% 魔力) (+15% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を追加で与える。<br><br>自身の体力が<number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number>未満の場合、<keywordMajor>「永遠の渇き」</keywordMajor>で<healing>与えたダメージの<number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number></healing>にあたる体力を回復する。自身の体力が<number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number>未満の場合、代わりに<healing>与えたダメージの<number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">300%</number></healing>の体力を回復する。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "WarwickQ",
+            "name": "野獣の牙",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 マナ",
+            "range": [
+                365
+            ],
+            "summary": "前方にダッシュして対象に噛みつき、対象の最大体力に応じたダメージを与え、与えたダメージに応じて自身の体力を回復する。",
+            "description": "短く押す(タップ): 前方にダッシュして噛みつき、120% 攻撃力 (+100% 魔力)(+最大体力の6/7/8/9/10%)の魔法ダメージを与え、与えたダメージの25/37.5/50/62.5/75%にあたる体力を回復する。\n長押し: 前方にダッシュして対象に深く噛みつき、対象の背後にジャンプする。噛みつき中は対象が移動すると自身も一緒に移動する。口を離したときに同量のダメージを与えて回復効果を得る。",
+            "details": "このスキルは通常攻撃時および通常攻撃開始時効果を適用するが、クリティカル判定はない。\n噛みつき中は強制移動効果を無視する。",
+            "markup": "<tap>短く押す(タップ):</tap> 前方にダッシュして噛みつき、<magicDamage><number of=\"BaseBiteDamage\">120% 攻撃力 (+100% 魔力)</number>(+最大体力の<number of=\"TargetPercentHPDamage\" unit=\"%\">6/7/8/9/10%</number>)の魔法ダメージ</magicDamage>を与え、<healing>与えたダメージの<number of=\"LifestealPercent\" unit=\"%\">25/37.5/50/62.5/75%</number>にあたる体力を回復</healing>する。<br><br><hold>長押し:</hold> 前方にダッシュして対象に深く噛みつき、対象の背後にジャンプする。噛みつき中は対象が移動すると自身も一緒に移動する。口を離したときに同量のダメージを与えて回復効果を得る。",
+            "levelUp": [
+                {
+                    "name": "体力回復量",
+                    "text": "25/37.5/50/62.5/75%"
+                },
+                {
+                    "name": "体力割合ダメージ",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BiteZoneLength": [
+                    450
+                ],
+                "CheatLength": [
+                    200
+                ],
+                "CheatLengthMoveBlock": [
+                    300
+                ],
+                "HPDamageCap": [
+                    150,
+                    165,
+                    180,
+                    195,
+                    210
+                ],
+                "LifestealPercent": [
+                    25,
+                    37.5,
+                    50,
+                    62.5,
+                    75
+                ],
+                "QCastRangeOverride": [
+                    425
+                ],
+                "TargetPercentHPDamage": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "120% 攻撃力 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% 攻撃力",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.5
+            ],
+            "castRange": [
+                365
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "WarwickW",
+            "name": "血の追跡",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickw.png",
+            "ranks": 5,
+            "cooldown": [
+                80,
+                70,
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 マナ",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                3
+            ],
+            "range": [
+                4000
+            ],
+            "summary": "体力が50%未満の敵ユニットを感知して、その敵ユニットに向かう際に移動速度と攻撃速度が増加する。その敵ユニットの体力が25%未満に低下した場合は、ワーウィックが狂乱状態になってこれらの効果が3倍になる。",
+            "description": "自動効果: 体力が50%未満のチャンピオンを感知し、そのチャンピオンに向かう際に移動速度が35/42.5/50/57.5/65%増加する。体力が50%未満の敵にスキルを使用するか通常攻撃を行うと、攻撃速度が70/80/90/100/110%増加する。これらの効果は体力が25%未満の敵に対しては200%増加する。\n発動効果: 少しの間だけすべての敵を感知し、体力量にかかわらず、最も近くにいるチャンピオンに対して、このスキルの自動効果を8秒間獲得する。チャンピオンがいなかった場合は、このスキルのクールダウンが30%短縮される。",
+            "details": "自動効果で感知できるのは、味方によって体力が50%未満になった敵のみ。",
+            "markup": "<spellPassive>自動効果</spellPassive>: 体力が50%未満のチャンピオンを感知し、そのチャンピオンに向かう際に<speed>移動速度が<number of=\"PassiveMSBonus\" unit=\"%\">35/42.5/50/57.5/65%</number></speed>増加する。体力が50%未満の敵にスキルを使用するか通常攻撃を行うと、<speed>攻撃速度が<number of=\"PassiveASBonus\" unit=\"%\">70/80/90/100/110%</number></speed>増加する。これらの効果は体力が25%未満の敵に対しては200%増加する。<br><br><spellActive>発動効果:</spellActive> 少しの間だけすべての敵を感知し、体力量にかかわらず、最も近くにいるチャンピオンに対して、このスキルの自動効果を8秒間獲得する。チャンピオンがいなかった場合は、このスキルのクールダウンが30%短縮される。",
+            "levelUp": [
+                {
+                    "name": "移動速度",
+                    "text": "35/42.5/50/57.5/65%"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "70/80/90/100/110%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "80/70/60/50/40"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "Duration": [
+                    8
+                ],
+                "FirstHPThreshold": [
+                    0.5
+                ],
+                "MSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "MoveSpeedBonus": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "NoTargetCDReduction": [
+                    0.7
+                ],
+                "PassiveASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "PassiveASDuration": [
+                    1.25
+                ],
+                "PassiveMSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "SecondHPThreshold": [
+                    0.25
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                4000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WarwickE",
+            "name": "怒りの咆哮",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwicke.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                375
+            ],
+            "summary": "2.5秒間、受けるダメージが減少する。効果の終了時、またはスキルを再発動すると、咆哮をあげて周囲の敵ユニットを1秒間逃走させる。",
+            "description": "2.75秒間、35/40/45/50/55%のダメージ軽減効果を獲得する。効果時間が終了すると咆哮をあげ、周囲の敵に1秒間フィアー効果を与える。再発動すると、このスキルを早めに終了できる。",
+            "markup": "<number of=\"DRDuration\">2.75</number>秒間、<number of=\"DRAmount\" unit=\"%\">35/40/45/50/55%</number>のダメージ軽減効果を獲得する。効果時間が終了すると咆哮をあげ、周囲の敵に<number of=\"FearDuration\">1</number>秒間<status>フィアー効果</status>を与える。<recast>再発動</recast>すると、このスキルを早めに終了できる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ軽減",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "DRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "DRDuration": [
+                    2.75
+                ],
+                "DRDurationTooltipOnly": [
+                    2.5
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "RecastDelay": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DRAmount": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "2.75秒間、40/45/50/55/60%のダメージ軽減効果を獲得する。効果時間が終了すると咆哮をあげ、周囲の敵に1秒間フィアー効果を与える。再発動すると、このスキルを早めに終了できる。",
+                    "markup": "<number of=\"DRDuration\">2.75</number>秒間、<number of=\"DRAmount\" unit=\"%\">40/45/50/55/60%</number>のダメージ軽減効果を獲得する。効果時間が終了すると咆哮をあげ、周囲の敵に<number of=\"FearDuration\">1</number>秒間<status>フィアー効果</status>を与える。<recast>再発動</recast>すると、このスキルを早めに終了できる。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "WarwickR",
+            "name": "絶狼牙連撃",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                25000
+            ],
+            "summary": "指定方向にジャンプして、最初に接触した敵チャンピオンに1.5秒間サプレッション効果を与える(増加した移動速度に応じて射程が拡大)。",
+            "description": "自身の移動速度に応じて長い距離をジャンプし、最初に接触したチャンピオンに1.5秒間の詠唱の間サプレッション効果を与える。また、この間に対象のチャンピオンに3回通常攻撃を行って、175/350/525 (+167% 増加攻撃力)の魔法ダメージを与える。詠唱中に与えた全ダメージの100%にあたる体力を回復する。",
+            "details": "このスキルは効果時間中に通常攻撃時および通常攻撃開始時効果を3回適用するが、クリティカル判定はない。\nこのスキルは敵をノックダウン（ダッシュ中または強制移動中の敵を阻止）する。",
+            "markup": "自身の<speed>移動速度</speed>に応じて長い距離をジャンプし、最初に接触したチャンピオンに<number of=\"RDuration\">1.5</number>秒間の詠唱の間<status>サプレッション効果</status>を与える。また、この間に対象のチャンピオンに3回通常攻撃を行って、<magicDamage><number of=\"DamageCumulative\">175/350/525 (+167% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与える。詠唱中に<healing>与えた全ダメージの100%にあたる体力を回復</healing>する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "110/90/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCumulative": {
+                    "text": "175/350/525 (+167% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "167% 増加攻撃力",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "自身を回復",
+        "デュエリスト"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01581
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

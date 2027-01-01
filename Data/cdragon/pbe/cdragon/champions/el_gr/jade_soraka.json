@@ -1,0 +1,580 @@
+{
+    "id": 60016,
+    "alias": "Jade_Soraka",
+    "name": "Σοράκα",
+    "title": "Το Παιδί των Άστρων",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60016.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.2,
+        "armorPerLevel": 3.8,
+        "attackDamage": 51.8,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.14,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 44.2,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 71,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SorakaPassive",
+            "name": "Αγιασμός",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_consecration.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "Αυξάνει την Αντίσταση Μαγείας των γύρω συμμάχων.",
+            "description": "Η Σοράκα δίνει στον εαυτό της και στους κοντινούς σύμμαχους Ήρωες 16 Αντίσταση Μαγείας.",
+            "markup": "Η Σοράκα δίνει στον εαυτό της και στους κοντινούς σύμμαχους Ήρωες <scaleMR><number of=\"MagicResist\">16</number> Αντίσταση Μαγείας</scaleMR>.",
+            "values": {
+                "MagicResist": [
+                    16
+                ]
+            },
+            "castRange": [
+                1000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SorakaQ",
+            "name": "Πεφταστέρι",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_starcall.png",
+            "ranks": 5,
+            "cooldown": [
+                2.5
+            ],
+            "cost": [
+                20,
+                35,
+                50,
+                65,
+                80
+            ],
+            "costText": "20/35/50/65/80 Μάνα",
+            "range": [
+                625
+            ],
+            "summary": "Μια βροχή από αστέρια πέφτει από τον ουρανό, χτυπώντας όλους τους κοντινούς εχθρούς, προκαλώντας τους Μαγική Ζημιά και μειώνοντας την Αντίσταση Μαγείας τους για μικρό χρονικό διάστημα.",
+            "description": "Η Σοράκα καλεί τα αστέρια να χτυπήσουν όλους τους κοντινούς εχθρούς, προκαλώντας τους 60/85/110/135/160 (+40% Ισχύος Ικανότητας) Μαγική Ζημιά και μειώνοντας την Αντίσταση Μαγείας τους κατά 8/9/10/11/12 για 5 δευτερόλεπτα. Η επίδραση αυτή μπορεί να συσσωρευτεί έως και 10 φορές.",
+            "markup": "Η Σοράκα καλεί τα αστέρια να χτυπήσουν όλους τους κοντινούς εχθρούς, προκαλώντας τους <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και μειώνοντας την <scaleMR>Αντίσταση Μαγείας</scaleMR> τους κατά <number of=\"Shred\" times=\"-1\">8/9/10/11/12</number> για <number of=\"DebuffDuration\">5</number> δευτερόλεπτα. Η επίδραση αυτή μπορεί να συσσωρευτεί έως και <number of=\"MaxStacks\">10</number> φορές.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Μείωση Αντίστασης Μαγείας",
+                    "text": "8/9/10/11/12"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "20/35/50/65/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DebuffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "Shred": [
+                    -8,
+                    -9,
+                    -10,
+                    -11,
+                    -12
+                ],
+                "TargetRadius": [
+                    675
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% Ισχύος Ικανότητας",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SorakaW",
+            "name": "Αστρική Ευλογία",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_bless.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                80,
+                110,
+                140,
+                170,
+                200
+            ],
+            "costText": "80/110/140/170/200 Μάνα",
+            "range": [
+                750
+            ],
+            "summary": "Η Σοράκα ευλογεί μια φιλική μονάδα, αναπληρώνοντας τη Ζωή της και αυξάνοντας τη Θωράκισή της για μικρό χρονικό διάστημα.",
+            "description": "Η Σοράκα αναπληρώνει 70/140/210/280/350 (+45% Ισχύος Ικανότητας) Ζωή σε έναν σύμμαχο και του δίνει 25/50/75/100/125 Θωράκιση για 5 δευτερόλεπτα.",
+            "markup": "Η Σοράκα αναπληρώνει <healing><number of=\"TotalHeal\">70/140/210/280/350 (+45% Ισχύος Ικανότητας)</number> Ζωή</healing> σε έναν σύμμαχο και του δίνει <scaleArmor><number of=\"Armour\">25/50/75/100/125</number> Θωράκιση</scaleArmor> για <number of=\"BuffDuration\">5</number> δευτερόλεπτα.",
+            "levelUp": [
+                {
+                    "name": "Θεραπεία",
+                    "text": "70/140/210/280/350"
+                },
+                {
+                    "name": "Θωράκιση",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "Armour": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BaseHeal": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "BuffDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "70/140/210/280/350 (+45% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210,
+                                280,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% Ισχύος Ικανότητας",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SorakaE",
+            "name": "Εμποτισμός",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_wish.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "range": [
+                725
+            ],
+            "summary": "Αναπληρώνει Μάνα σε έναν σύμμαχο ή προκαλεί ζημιά σε έναν εχθρό και του επιβάλλει Σιωπή για ένα σύντομο χρονικό διάστημα.",
+            "description": "Στοχεύστε έναν σύμμαχο Ήρωα για να του επαναφέρετε 40/80/120/160/200 Μάνα (δεν μπορεί να χρησιμοποιηθεί στον εαυτό σας).\nΣτοχεύστε έναν εχθρό για να του προκαλέσετε 50/100/150/200/250 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά και να του επιβάλετε Σιωπή για 1.5/1.75/2/2.25/2.5 δευτερόλεπτα.",
+            "markup": "Στοχεύστε έναν σύμμαχο Ήρωα για να του επαναφέρετε <scaleMana><number of=\"Mana\">40/80/120/160/200</number> Μάνα</scaleMana> (δεν μπορεί να χρησιμοποιηθεί στον εαυτό σας).<br><br>Στοχεύστε έναν εχθρό για να του προκαλέσετε <magicDamage><number of=\"TotalDamage\">50/100/150/200/250 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και να του επιβάλετε <status>Σιωπή</status> για <number of=\"Duration\">1.5/1.75/2/2.25/2.5</number> δευτερόλεπτα.",
+            "levelUp": [
+                {
+                    "name": "Αναπλήρωση Μάνα",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Ζημιά",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "Διάρκεια Σιωπής",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "Damage": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "Duration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "Mana": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/100/150/200/250 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SorakaR",
+            "name": "Ευχή",
+            "icon": "game/assets/ux/jade/s3icons/samesized/soraka_purify.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                145,
+                130
+            ],
+            "cost": [
+                100,
+                175,
+                250
+            ],
+            "costText": "100/175/250 Μάνα",
+            "range": [
+                25000
+            ],
+            "summary": "Η Σοράκα γεμίζει τους συμμάχους της με ελπίδα και αποκαθιστά άμεσα τη Ζωή της και τη Ζωή όλων των φιλικών ηρώων.",
+            "description": "Επικαλείται τις δυνάμεις των θεών για να αναπληρώσει 200/320/440 (+70% Ισχύος Ικανότητας) Ζωή σε όλους τους σύμμαχους Ήρωες αμέσως.",
+            "markup": "<mainText>Επικαλείται τις δυνάμεις των θεών για να αναπληρώσει <healing><number of=\"HealingCalc\">200/320/440 (+70% Ισχύος Ικανότητας)</number> Ζωή</healing> σε όλους τους σύμμαχους Ήρωες αμέσως.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Θεραπεία",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "160/145/130"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "100/175/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseHeal": [
+                    200,
+                    320,
+                    440
+                ]
+            },
+            "formulas": {
+                "HealingCalc": {
+                    "text": "200/320/440 (+70% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% Ισχύος Ικανότητας",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Προστασία συμμάχου",
+        "Καταστολή Πλήθους"
+    ],
+    "attack": {
+        "castTime": 0.2992,
+        "missileSpeed": 1000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SorakaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SorakaCritAttack",
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SorakaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000,
+            "missileSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

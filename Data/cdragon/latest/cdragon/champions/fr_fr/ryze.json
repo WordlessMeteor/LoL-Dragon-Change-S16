@@ -1,0 +1,819 @@
+{
+    "id": 13,
+    "alias": "Ryze",
+    "name": "Ryze",
+    "title": "Mage runique",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/13.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 124,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 300,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RyzePassive",
+            "name": "Maîtrise des arcanes",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_p.png",
+            "ranks": 1,
+            "range": [
+                625
+            ],
+            "description": "Ryze gagne +10% / 100 AP de mana max. Ses compétences infligent des dégâts supplémentaires selon son mana bonus.",
+            "markup": "Ryze gagne <scaleMana>+<number of=\"PassiveManaCalcTooltip\" unit=\"%\">10% / 100 AP</number> de mana max</scaleMana>. Ses compétences infligent des dégâts supplémentaires selon son <scaleMana>mana bonus</scaleMana>.",
+            "values": {
+                "APAmount": [
+                    100
+                ],
+                "PercentManaIncrease": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PassiveManaCalcTooltip": {
+                    "text": "10% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{92bc0080}": {
+                    "text": "5% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentManaIncrease": [
+                            6.5
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveManaCalcTooltip": {
+                            "text": "6.5% AP",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "6.5% AP",
+                                    "values": [
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ryze gagne +6.5% / 100 AP de mana max. Ses compétences infligent des dégâts supplémentaires selon son mana bonus.",
+                    "markup": "Ryze gagne <scaleMana>+<number of=\"PassiveManaCalcTooltip\" unit=\"%\">6.5% / 100 AP</number> de mana max</scaleMana>. Ses compétences infligent des dégâts supplémentaires selon son <scaleMana>mana bonus</scaleMana>."
+                }
+            },
+            "castRange": [
+                625
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "RyzeQWrapper",
+            "name": "Court-circuit",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                38,
+                36,
+                34,
+                32
+            ],
+            "costText": "40/38/36/34/32 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Passivement, les autres compétences de base de Ryze réinitialisent le délai de récupération de Court-circuit et chargent une rune. Lorsque Ryze lance Court-circuit avec deux runes chargées, il gagne un bref bonus en vitesse de déplacement.\nÀ l'activation, Ryze tire une décharge de pure énergie en ligne droite, infligeant des dégâts au premier ennemi touché. Si la cible est marquée par Flux, Court-circuit inflige des dégâts supplémentaires et rebondit vers les ennemis proches marqués par Flux.",
+            "description": "Passive : Prison runique et Flux envoûtant mettent fin au délai de récupération de cette compétence et chargent une rune pendant 4 sec (max : 2 runes).\nActive : Ryze lance un projectile magique qui inflige 75/95/115/135/155 (+60% AP) (+2% PM supplémentaires) pts de dégâts magiques au premier ennemi touché. Si la cible était marquée par Flux, la marque est consommée, ce qui permet à cette compétence d'infliger 40/70/100% de dégâts supplémentaires et de rebondir vers les ennemis proches marqués par Flux.\nRyze décharge également toutes les runes, ce qui lui octroie +30/35/40/45/50% de vitesse de déplacement pendant 2 sec si 2 runes étaient chargées.",
+            "markup": "<spellPassive>Passive :</spellPassive> <spellName>Prison runique</spellName> et <spellName>Flux envoûtant</spellName> mettent fin au délai de récupération de cette compétence et chargent une rune pendant <number of=\"RuneDuration\">4</number> sec (max : <number of=\"MaximumRunes\">2</number> runes).<br><br><spellActive>Active :</spellActive> Ryze lance un projectile magique qui inflige <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% AP) (+2% PM supplémentaires)</number> pts de dégâts magiques</magicDamage> au premier ennemi touché. Si la cible était marquée par <keywordMajor>Flux</keywordMajor>, la marque est consommée, ce qui permet à cette compétence d'infliger <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">40/70/100%</number> de dégâts supplémentaires et de rebondir vers les ennemis proches marqués par <keywordMajor>Flux</keywordMajor>.<br><br>Ryze décharge également toutes les runes, ce qui lui octroie <speed>+<number of=\"MovementSpeedAmount\" unit=\"%\">30/35/40/45/50%</number> de vitesse de déplacement</speed> pendant <number of=\"MovementSpeedDuration\">2</number> sec si <number of=\"MaximumRunes\">2</number> runes étaient chargées.<br>",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Coût en mana",
+                    "text": "40/38/36/34/32"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "DamageAmp": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "MaximumRunes": [
+                    2
+                ],
+                "MovementSpeedAmount": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "RuneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "75/95/115/135/155 (+60% AP) (+2% PM supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% PM supplémentaires",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "RyzeR:OverloadDamageBonus": {
+                    "text": "40/70/100",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MovementSpeedAmount": [
+                            24,
+                            28,
+                            32,
+                            36,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RyzeR:OverloadDamageBonus": {
+                            "text": "30/50/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive : Prison runique et Flux envoûtant mettent fin au délai de récupération de cette compétence et chargent une rune pendant 4 sec (max : 2 runes).\nActive : Ryze lance un projectile magique qui inflige 75/95/115/135/155 (+60% AP) (+2% PM supplémentaires) pts de dégâts magiques au premier ennemi touché. Si la cible était marquée par Flux, la marque est consommée, ce qui permet à cette compétence d'infliger 30/50/70% de dégâts supplémentaires et de rebondir vers les ennemis proches marqués par Flux.\nRyze décharge également toutes les runes, ce qui lui octroie +24/28/32/36/40% de vitesse de déplacement pendant 2 sec si 2 runes étaient chargées.",
+                    "markup": "<spellPassive>Passive :</spellPassive> <spellName>Prison runique</spellName> et <spellName>Flux envoûtant</spellName> mettent fin au délai de récupération de cette compétence et chargent une rune pendant <number of=\"RuneDuration\">4</number> sec (max : <number of=\"MaximumRunes\">2</number> runes).<br><br><spellActive>Active :</spellActive> Ryze lance un projectile magique qui inflige <magicDamage><number of=\"QDamageCalc\">75/95/115/135/155 (+60% AP) (+2% PM supplémentaires)</number> pts de dégâts magiques</magicDamage> au premier ennemi touché. Si la cible était marquée par <keywordMajor>Flux</keywordMajor>, la marque est consommée, ce qui permet à cette compétence d'infliger <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">30/50/70%</number> de dégâts supplémentaires et de rebondir vers les ennemis proches marqués par <keywordMajor>Flux</keywordMajor>.<br><br>Ryze décharge également toutes les runes, ce qui lui octroie <speed>+<number of=\"MovementSpeedAmount\" unit=\"%\">24/28/32/36/40%</number> de vitesse de déplacement</speed> pendant <number of=\"MovementSpeedDuration\">2</number> sec si <number of=\"MaximumRunes\">2</number> runes étaient chargées.<br>"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeQ",
+                    "speed": 1700,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "RyzeQMissile",
+                    "speed": 1500,
+                    "width": 55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RyzeW",
+            "name": "Prison runique",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_w.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Ryze piège une cible dans une prison de runes, lui infligeant des dégâts et ralentissant ses déplacements. Si la cible est marquée par Flux, elle est immobilisée au lieu d'être ralentie.",
+            "description": "Ryze inflige 60/90/120/150/180 (+70% AP) (+3% PM supplémentaires) pts de dégâts magiques et ralentit la cible de 50% pendant 1.5 sec. Si la cible était marquée par Flux, la marque est consommée et le ralentissement de cette compétence est remplacé par une immobilisation.",
+            "markup": "Ryze inflige <magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% AP) (+3% PM supplémentaires)</number> pts de dégâts magiques</magicDamage> et <status>ralentit</status> la cible de <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> pendant <number of=\"CCDuration\">1.5</number> sec. Si la cible était marquée par <keywordMajor>Flux</keywordMajor>, la marque est consommée et le <status>ralentissement</status> de cette compétence est remplacé par une <status>immobilisation</status>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "Coût en mana",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "WDamageCalc": {
+                    "text": "60/90/120/150/180 (+70% AP) (+3% PM supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "3% PM supplémentaires",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDuration": [
+                            1.25
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "description": "Ryze inflige 60/90/120/150/180 (+70% AP) (+3% PM supplémentaires) pts de dégâts magiques et ralentit la cible de 40% pendant 1.25 sec. Si la cible était marquée par Flux, la marque est consommée et le ralentissement de cette compétence est remplacé par une immobilisation.",
+                    "markup": "Ryze inflige <magicDamage><number of=\"WDamageCalc\">60/90/120/150/180 (+70% AP) (+3% PM supplémentaires)</number> pts de dégâts magiques</magicDamage> et <status>ralentit</status> la cible de <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> pendant <number of=\"CCDuration\">1.25</number> sec. Si la cible était marquée par <keywordMajor>Flux</keywordMajor>, la marque est consommée et le <status>ralentissement</status> de cette compétence est remplacé par une <status>immobilisation</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RyzeE",
+            "name": "Flux envoûtant",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_e.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5,
+                3.25,
+                3,
+                2.75,
+                2.5
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Ryze projette un orbe de pure énergie magique qui blesse une cible et marque les ennemis proches de sa cible. Les compétences de Ryze ont des effets supplémentaires sur les ennemis marqués.",
+            "description": "Ryze lance un orbe qui inflige 60/90/120/150/180 (+60% AP) (+2% PM supplémentaires) pts de dégâts magiques et applique Flux pendant 4 sec sur la cible et les ennemis proches. Les ennemis déjà marqués par Flux répandent la marque encore plus loin.",
+            "markup": "Ryze lance un orbe qui inflige <magicDamage><number of=\"EDamageCalc\">60/90/120/150/180 (+60% AP) (+2% PM supplémentaires)</number> pts de dégâts magiques</magicDamage> et applique <keywordMajor>Flux</keywordMajor> pendant <number of=\"DebuffDuration\">4</number> sec sur la cible et les ennemis proches. Les ennemis déjà marqués par <keywordMajor>Flux</keywordMajor> répandent la marque encore plus loin.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "3.5/3.25/3/2.75/2.5"
+                },
+                {
+                    "name": "Coût en mana",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BounceRadius": [
+                    350
+                ],
+                "BounceRadiusLargeUnit": [
+                    400
+                ],
+                "BounceRadiusQLargeUnit": [
+                    500
+                ],
+                "BounceRadiusQSmallUnit": [
+                    350
+                ],
+                "DamageAmp": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/90/120/150/180 (+60% AP) (+2% PM supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% PM supplémentaires",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RyzeE",
+                    "speed": 4000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "RyzeEMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RyzeR",
+            "name": "Portail transdimensionnel",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Passivement, Court-circuit inflige des dégâts supplémentaires aux cibles marquées par Flux.\nÀ l'incantation, Ryze ouvre un portail menant à un endroit proche. Quelques secondes plus tard, tous les alliés près du portail sont transportés à l'endroit ciblé.",
+            "description": "Passive : le bonus de dégâts de Court-circuit contre les cibles marquées par Flux est augmenté à 40/70/100%.\nActive : Ryze ouvre un portail menant à un autre endroit. Après 2 sec, tous les alliés proches du portail sont téléportés à cet endroit.",
+            "details": "Si Ryze devient immobilisé ou entravé, le portail est annulé.",
+            "markup": "<spellPassive>Passive :</spellPassive> le bonus de dégâts de <spellName>Court-circuit</spellName> contre les cibles marquées par <keywordMajor>Flux</keywordMajor> est augmenté à <number of=\"OverloadDamageBonus\" unit=\"%\">40/70/100%</number>.<br><br><spellActive>Active :</spellActive> Ryze ouvre un portail menant à un autre endroit. Après <number of=\"ChargeTimeTooltip\">2</number> sec, tous les alliés proches du portail sont téléportés à cet endroit.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "180/160/140"
+                },
+                {
+                    "name": "Augmentation des dégâts de Court-circuit",
+                    "text": "40/70/100%"
+                }
+            ],
+            "values": {
+                "AllyIndicatorBuffDuration": [
+                    0.75
+                ],
+                "ChargeTime": [
+                    2.1
+                ],
+                "ChargeTimeTooltip": [
+                    2
+                ],
+                "HealPercentMinionMod": [
+                    0.33
+                ],
+                "MinimumCastRange": [
+                    1000
+                ],
+                "OverloadDamageBonus": [
+                    40,
+                    70,
+                    100
+                ],
+                "OverloadHealPercent": [
+                    20,
+                    25,
+                    30
+                ],
+                "TeleportTime": [
+                    0.65
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OverloadDamageBonus": [
+                            30,
+                            50,
+                            70
+                        ]
+                    },
+                    "description": "Passive : le bonus de dégâts de Court-circuit contre les cibles marquées par Flux est augmenté à 30/50/70%.\nActive : Ryze ouvre un portail menant à un autre endroit. Après 2 sec, tous les alliés proches du portail sont téléportés à cet endroit.",
+                    "markup": "<spellPassive>Passive :</spellPassive> le bonus de dégâts de <spellName>Court-circuit</spellName> contre les cibles marquées par <keywordMajor>Flux</keywordMajor> est augmenté à <number of=\"OverloadDamageBonus\" unit=\"%\">30/50/70%</number>.<br><br><spellActive>Active :</spellActive> Ryze ouvre un portail menant à un autre endroit. Après <number of=\"ChargeTimeTooltip\">2</number> sec, tous les alliés proches du portail sont téléportés à cet endroit."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeR2",
+                    "speed": 4000,
+                    "width": 55,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Mage de combat",
+        "Dégâts réguliers"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00879
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RyzeBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack4",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

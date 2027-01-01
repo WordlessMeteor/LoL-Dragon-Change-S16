@@ -1,0 +1,1318 @@
+{
+    "id": 74,
+    "alias": "Heimerdinger",
+    "name": "Heimerdinger",
+    "title": "o Inventor Idolatrado",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/74.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 558,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 385,
+        "manaPerLevel": 20,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeimerdingerPassive",
+            "name": "Afinidade Hextec",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_passive.png",
+            "ranks": 1,
+            "description": "Heimerdinger recebe 20% de Velocidade de Movimento quando estiver perto de suas Torres e de torres aliadas.",
+            "markup": "Heimerdinger recebe <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">20%</number> de Velocidade de Movimento</speed> quando estiver perto de suas <keywordMajor>Torres</keywordMajor> e de torres aliadas.",
+            "values": {
+                "MovementSpeed": [
+                    0.2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HeimerdingerQ",
+            "name": "Torre Evolutiva H-28G",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "1 Kit de Torre e 20 Mana",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                350
+            ],
+            "summary": "Heimerdinger posiciona um canhão-torre automático equipado com um ataque secundário de feixes perfurantes (canhões causam metade do dano a torres).",
+            "description": "Heimerdinger constrói uma Torre que ataca inimigos próximos. Heimerdinger pode ter até 3 torres ativas ao mesmo tempo. As Torres são carregadas lentamente. Com o máximo de cargas, elas disparam um ataque mais forte.\nSe Heimerdinger estiver muito longe, suas Torres são desativadas depois de 8s.\nA Habilidade tem 3 cargas.",
+            "details": "As Torres priorizam inimigos a quem Heimerdinger tiver causado dano recentemente e inimigos que o estiverem atacando.\nAtributos das Torres:\n130–640 (Nível 1–18) (+5–45% (Nível 1–18) PdH) de Vida\n7/11/15/19/23 (+35% PdH) de Dano Mágico por disparo comum\n40/60/80/100/120 (+55% PdH) de Dano Mágico por disparo carregado",
+            "markup": "Heimerdinger constrói uma <keywordMajor>Torre</keywordMajor> que ataca inimigos próximos. Heimerdinger pode ter até <number of=\"MaxTurrets\">3</number> torres ativas ao mesmo tempo. As <keywordMajor>Torres</keywordMajor> são carregadas lentamente. Com o máximo de cargas, elas disparam um ataque mais forte.<br><br>Se Heimerdinger estiver muito longe, suas <keywordMajor>Torres</keywordMajor> são desativadas depois de 8s.<br><br>A Habilidade tem <number of=\"MaxKits\">3</number> cargas.",
+            "levelUp": [
+                {
+                    "name": "Dano do canhão",
+                    "text": "7/11/15/19/23"
+                },
+                {
+                    "name": "Dano do feixe",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    7,
+                    11,
+                    15,
+                    19,
+                    23
+                ],
+                "BaseDamageBeam": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BeamAPRatio": [
+                    0.55
+                ],
+                "DistanceToHeimer": [
+                    900
+                ],
+                "KitCost": [
+                    1
+                ],
+                "MaxKits": [
+                    3
+                ],
+                "MaxTurrets": [
+                    3
+                ],
+                "TurretAPRatio": [
+                    0.35
+                ],
+                "TurretHealthMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BeamCooldown": {
+                    "text": "90",
+                    "parts": [
+                        {
+                            "values": [
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "7/11/15/19/23 (+35% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PdH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "DamageBeam": {
+                    "text": "40/60/80/100/120 (+55% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PdH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "KitCooldown": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TurretHealth": {
+                    "text": "130–640 (Nível 1–18) (+5–45% (Nível 1–18) PdH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                130,
+                                160,
+                                190,
+                                220,
+                                250,
+                                280,
+                                310,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520,
+                                550,
+                                580,
+                                610,
+                                640
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5–45% (Nível 1–18) PdH",
+                            "levels": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.13,
+                                0.17,
+                                0.21,
+                                0.25,
+                                0.29,
+                                0.33,
+                                0.37,
+                                0.41,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{8109ae7b}": {
+                    "text": "0–41 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                6,
+                                11,
+                                16,
+                                21,
+                                26,
+                                31,
+                                41
+                            ]
+                        }
+                    ]
+                },
+                "{f0517331}": {
+                    "text": "0–80 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                5,
+                                5,
+                                10,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TurretAPRatio": [
+                            0.25
+                        ],
+                        "TurretHealthMod": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "7/11/15/19/23 (+25% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7,
+                                        11,
+                                        15,
+                                        19,
+                                        23
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% PdH",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "TurretHealth": {
+                            "text": "91–448 (Nível 1–18) (+3.5–31.5% (Nível 1–18) PdH)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        91,
+                                        112,
+                                        133,
+                                        154,
+                                        175,
+                                        196,
+                                        217,
+                                        238,
+                                        259,
+                                        280,
+                                        301,
+                                        322,
+                                        343,
+                                        364,
+                                        385,
+                                        406,
+                                        427,
+                                        448
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3.5–31.5% (Nível 1–18) PdH",
+                                    "levels": [
+                                        0.035,
+                                        0.0385,
+                                        0.042,
+                                        0.0455,
+                                        0.049,
+                                        0.0525,
+                                        0.056,
+                                        0.0595,
+                                        0.063,
+                                        0.091,
+                                        0.119,
+                                        0.147,
+                                        0.175,
+                                        0.203,
+                                        0.231,
+                                        0.259,
+                                        0.287,
+                                        0.315
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerQSpell1",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell2",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell3",
+                    "speed": 1600
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HeimerdingerW",
+            "name": "Micro-Mísseis Hextec",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1325
+            ],
+            "summary": "Heimerdinger dispara mísseis de longo alcance que convergem na direção do cursor.",
+            "description": "Heimerdinger dispara uma barragem de 5 mísseis, causando 50/75/100/125/150 (+55% PdH) de Dano Mágico ao primeiro inimigo atingido. Mísseis adicionais que atingirem o alvo causam dano reduzido.\nDano máximo: 90/135/180/225/270 (+103% PdH) de Dano Mágico.\nTorres próximas recebem 20% de carga por cada míssil que atingir um Campeão.",
+            "details": "Inimigos atingidos por múltiplos mísseis sofrem 10/15/20/25/30 (+12% PdH) de Dano Mágico além do primeiro, enquanto tropas sofrem 30/45/60/75/90 (+36% PdH) de Dano Mágico além do primeiro.",
+            "markup": "Heimerdinger dispara uma barragem de <number of=\"Rockets\">5</number> mísseis, causando <magicDamage><number of=\"Damage\">50/75/100/125/150 (+55% PdH)</number> de Dano Mágico</magicDamage> ao primeiro inimigo atingido. Mísseis adicionais que atingirem o alvo causam dano reduzido.<br><br>Dano máximo: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% PdH)</number> de Dano Mágico</magicDamage>.<br><br><keywordMajor>Torres</keywordMajor> próximas recebem 20% de carga por cada míssil que atingir um Campeão.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Dano",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ExtraHitBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "InitialDamageAPRatio": [
+                    0.55
+                ],
+                "Rockets": [
+                    5
+                ],
+                "TotalBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/75/100/125/150 (+55% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PdH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamage": {
+                    "text": "10/15/20/25/30 (+12% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% PdH",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamageMinions": {
+                    "text": "30/45/60/75/90 (+36% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "36% PdH",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/135/180/225/270 (+103% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "103% PdH",
+                            "values": [
+                                1.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamageAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/75/100/125/150 (+65% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% PdH",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger dispara uma barragem de 5 mísseis, causando 50/75/100/125/150 (+65% PdH) de Dano Mágico ao primeiro inimigo atingido. Mísseis adicionais que atingirem o alvo causam dano reduzido.\nDano máximo: 90/135/180/225/270 (+103% PdH) de Dano Mágico.\nTorres próximas recebem 20% de carga por cada míssil que atingir um Campeão.",
+                    "markup": "Heimerdinger dispara uma barragem de <number of=\"Rockets\">5</number> mísseis, causando <magicDamage><number of=\"Damage\">50/75/100/125/150 (+65% PdH)</number> de Dano Mágico</magicDamage> ao primeiro inimigo atingido. Mísseis adicionais que atingirem o alvo causam dano reduzido.<br><br>Dano máximo: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% PdH)</number> de Dano Mágico</magicDamage>.<br><br><keywordMajor>Torres</keywordMajor> próximas recebem 20% de carga por cada míssil que atingir um Campeão."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerWAttack2",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 40,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2_Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1325
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HeimerdingerE",
+            "name": "Granada de Tempestade de Elétrons CH-2",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                85
+            ],
+            "costText": "85 Mana",
+            "range": [
+                970
+            ],
+            "summary": "Heimerdinger lança uma granada em um local, causando dano a unidades inimigas, atordoando todos que forem diretamente atingidos e deixando as unidades próximas lentas.",
+            "description": "Heimerdinger lança uma granada em uma área, causando 60/100/140/180/220 (+60% PdH) de Dano Mágico e 35% de Lentidão por 2s. Inimigos no centro também são Atordoados por 1.5s.\nAtingir um Campeão carrega totalmente as Torres próximas.",
+            "markup": "Heimerdinger lança uma granada em uma área, causando <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowPercent\" times=\"100\" unit=\"%\">35%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">2</number>s. Inimigos no centro também são <status>Atordoados</status> por <number of=\"StunDuration\">1.5</number>s.<br><br>Atingir um Campeão carrega totalmente as <keywordMajor>Torres</keywordMajor> próximas.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.35
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerESpell",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HeimerdingerR",
+            "name": "MELHORIA!!!",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Heimerdinger inventa um aprimoramento, fazendo com que sua próxima habilidade tenha efeitos adicionais.",
+            "description": "Heimerdinger aprimora sua próxima Habilidade (exceto ultimate).\nTorre Apex H-28Q: posiciona uma Torre aprimorada por 8s (não influencia o limite de torres) que causa 80/100/120 (+35% PdH) de Dano Mágico por disparo comum e 100/140/180 (+70% PdH) de Dano Mágico por disparo carregado. A Torre é imune a Controle de Grupo. Além disso, seu ataque causa dano em área e 25% de Lentidão por 2s.\nEnxame de Mísseis Hextec: dispara 4 remessas de mísseis, e cada uma causa 135/180/225 (+45% PdH) de Dano Mágico. Campeões e monstros da selva atingidos por mísseis adicionais sofrem dano reduzido, mas tropas sofrem dano aumentado. Dano máximo: 503/697.5/892 (+183% PdH) de Dano Mágico.\nGranada de Relâmpagos CH-3X: arremessa uma granada saltitante que descarrega três vezes, causando 100/200/300 (+60% PdH) de Dano Mágico. As áreas de Atordoamento e Lentidão são maiores.\nReconjuração: cancela a Habilidade.",
+            "details": "A Habilidade aprimorada não tem custo.\nFoguetes aprimorados causam 2.000% de dano contra tropas.\nAtributos da Torre Apex:\n725–1525 (Nível 1–18) (+50% PdH) de Vida\n30–90 (Nível 1–18) de Armadura\n30–90 (Nível 1–18) de Resistência Mágica\n80/100/120 (+35% PdH) de Dano Mágico por disparo comum\n100/140/180 (+70% PdH) de Dano Mágico por disparo carregado",
+            "markup": "Heimerdinger aprimora sua próxima Habilidade (exceto ultimate).<br><br><spellName>Torre Apex H-28Q:</spellName> posiciona uma <keywordMajor>Torre</keywordMajor> aprimorada por 8s (não influencia o limite de torres) que causa <magicDamage><number of=\"QUltDamage\">80/100/120 (+35% PdH)</number> de Dano Mágico</magicDamage> por disparo comum e <magicDamage><number of=\"QUltDamageBeam\">100/140/180 (+70% PdH)</number> de Dano Mágico</magicDamage> por disparo carregado. A Torre é imune a Controle de Grupo. Além disso, seu ataque causa dano em área e 25% de <status>Lentidão</status> por 2s.<br><br><spellName>Enxame de Mísseis Hextec:</spellName> dispara 4 remessas de mísseis, e cada uma causa <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% PdH)</number> de Dano Mágico</magicDamage>. Campeões e monstros da selva atingidos por mísseis adicionais sofrem dano reduzido, mas tropas sofrem dano aumentado. Dano máximo: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% PdH)</number> de Dano Mágico</magicDamage>. <br><br><spellName>Granada de Relâmpagos CH-3X:</spellName> arremessa uma granada saltitante que descarrega três vezes, causando <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% PdH)</number> de Dano Mágico</magicDamage>. As áreas de <status>Atordoamento</status> e <status>Lentidão</status> são maiores.<br><br><recast>Reconjuração:</recast> cancela a Habilidade.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Dano de canhão da Torre Apex",
+                    "text": "80/100/120"
+                },
+                {
+                    "name": "Dano de feixe da torre",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "Dano do Enxame de Mísseis",
+                    "text": "135/180/225"
+                },
+                {
+                    "name": "Dano máximo do Enxame de Mísseis",
+                    "text": "503/697.5/892"
+                },
+                {
+                    "name": "Dano da Granada de Relâmpagos",
+                    "text": "100/200/300"
+                }
+            ],
+            "values": {
+                "EUltBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "QUltBaseDamage": [
+                    80,
+                    100,
+                    120
+                ],
+                "QUltBaseDamageBeam": [
+                    100,
+                    140,
+                    180
+                ],
+                "WUltBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltExtraHitBaseDamage": [
+                    32,
+                    45,
+                    58
+                ],
+                "WUltPrimaryAPRatio": [
+                    0.45
+                ],
+                "WUltPrimaryBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltSecondaryAPRatio": [
+                    0.12
+                ],
+                "WUltSecondaryBaseDamage": [
+                    28,
+                    39,
+                    49
+                ],
+                "WUltTotalBaseDamage": [
+                    503,
+                    697.5,
+                    892
+                ]
+            },
+            "formulas": {
+                "EUltDamage": {
+                    "text": "100/200/300 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamage": {
+                    "text": "80/100/120 (+35% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PdH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamageBeam": {
+                    "text": "100/140/180 (+70% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PdH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "QUltTurretHealth": {
+                    "text": "725–1525 (Nível 1–18) (+50% PdH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                750,
+                                775,
+                                800,
+                                825,
+                                875,
+                                925,
+                                975,
+                                1025,
+                                1075,
+                                1225,
+                                1375,
+                                1525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQTurretResists": {
+                    "text": "30–90 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "WUltDamage": {
+                    "text": "135/180/225 (+45% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                180,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PdH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "WUltTotalDamage": {
+                    "text": "503/697.5/892 (+183% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                503,
+                                697.5,
+                                892
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "183% PdH",
+                            "values": [
+                                1.83
+                            ]
+                        }
+                    ]
+                },
+                "{0df0e2e2}": {
+                    "text": "10060/13950/17840 (+3660% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10060,
+                                13950,
+                                17840
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3660% PdH",
+                            "values": [
+                                36.6
+                            ]
+                        }
+                    ]
+                },
+                "{a8af07ef}": {
+                    "text": "32/45/58 (+12% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                32,
+                                45,
+                                58
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% PdH",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "{f058914b}": {
+                    "text": "16/22.5/29 (+6% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                22.5,
+                                29
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% PdH",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "QUltBaseDamage": [
+                            50,
+                            65,
+                            80
+                        ],
+                        "QUltBaseDamageBeam": [
+                            90,
+                            125,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "QUltDamage": {
+                            "text": "50/65/80 (+35% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% PdH",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "QUltDamageBeam": {
+                            "text": "90/125/160 (+70% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PdH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger aprimora sua próxima Habilidade (exceto ultimate).\nTorre Apex H-28Q: posiciona uma Torre aprimorada por 8s (não influencia o limite de torres) que causa 50/65/80 (+35% PdH) de Dano Mágico por disparo comum e 90/125/160 (+70% PdH) de Dano Mágico por disparo carregado. A Torre é imune a Controle de Grupo. Além disso, seu ataque causa dano em área e 25% de Lentidão por 2s.\nEnxame de Mísseis Hextec: dispara 4 remessas de mísseis, e cada uma causa 135/180/225 (+45% PdH) de Dano Mágico. Campeões e monstros da selva atingidos por mísseis adicionais sofrem dano reduzido, mas tropas sofrem dano aumentado. Dano máximo: 503/697.5/892 (+183% PdH) de Dano Mágico.\nGranada de Relâmpagos CH-3X: arremessa uma granada saltitante que descarrega três vezes, causando 100/200/300 (+60% PdH) de Dano Mágico. As áreas de Atordoamento e Lentidão são maiores.\nReconjuração: cancela a Habilidade.",
+                    "markup": "Heimerdinger aprimora sua próxima Habilidade (exceto ultimate).<br><br><spellName>Torre Apex H-28Q:</spellName> posiciona uma <keywordMajor>Torre</keywordMajor> aprimorada por 8s (não influencia o limite de torres) que causa <magicDamage><number of=\"QUltDamage\">50/65/80 (+35% PdH)</number> de Dano Mágico</magicDamage> por disparo comum e <magicDamage><number of=\"QUltDamageBeam\">90/125/160 (+70% PdH)</number> de Dano Mágico</magicDamage> por disparo carregado. A Torre é imune a Controle de Grupo. Além disso, seu ataque causa dano em área e 25% de <status>Lentidão</status> por 2s.<br><br><spellName>Enxame de Mísseis Hextec:</spellName> dispara 4 remessas de mísseis, e cada uma causa <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% PdH)</number> de Dano Mágico</magicDamage>. Campeões e monstros da selva atingidos por mísseis adicionais sofrem dano reduzido, mas tropas sofrem dano aumentado. Dano máximo: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% PdH)</number> de Dano Mágico</magicDamage>. <br><br><spellName>Granada de Relâmpagos CH-3X:</spellName> arremessa uma granada saltitante que descarrega três vezes, causando <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% PdH)</number> de Dano Mágico</magicDamage>. As áreas de <status>Atordoamento</status> e <status>Lentidão</status> são maiores.<br><br><recast>Reconjuração:</recast> cancela a Habilidade."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocar",
+        "Dano de sustentação"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00646
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

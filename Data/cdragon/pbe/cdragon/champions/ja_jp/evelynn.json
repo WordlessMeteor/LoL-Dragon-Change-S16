@@ -1,0 +1,1021 @@
+{
+    "id": 28,
+    "alias": "Evelynn",
+    "name": "イブリン",
+    "title": "苦悶の抱擁",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/28.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 642,
+        "healthPerLevel": 98,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 42,
+        "manaRegen": 1.622,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EvelynnPassive",
+            "name": "妖魔の影",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_passive.png",
+            "ranks": 1,
+            "summary": "戦闘中以外は「妖魔の影」に包まれ、体力が低下している場合は体力が回復する。レベル6以降は「妖魔の影」でカモフラージュも獲得する。",
+            "description": "4秒間、通常攻撃やスキルを使用せずにいると「妖魔の影」に包まれる。「妖魔の影」に包まれている間は、体力が250–590 (レベル 1–18) (+250% 魔力)未満であれば、毎秒15–150 (レベル 1–18)の体力を回復する。レベル6以降は、さらにカモフラージュも獲得する。\nチャンピオンまたはタワーからダメージを受けると、1.5秒間、「妖魔の影」が解除される。",
+            "details": "カモフラージュ状態のユニットは敵チャンピオンが検出範囲内に入ってこない限り可視化されない。",
+            "markup": "<number of=\"DemonShadeTimer\">4</number>秒間、通常攻撃やスキルを使用せずにいると<keywordMajor>「妖魔の影」</keywordMajor>に包まれる。<keywordMajor>「妖魔の影」</keywordMajor>に包まれている間は、<healing>体力が<number of=\"HealingThresholdTOOLTIP\">250–590 (レベル 1–18) (+250% 魔力)</number></healing>未満であれば、<healing>毎秒<number of=\"HealPerSecondTOOLTIP\">15–150 (レベル 1–18)</number>の体力</healing>を回復する。レベル6以降は、さらに<keywordStealth>カモフラージュ</keywordStealth>も獲得する。<br><br>チャンピオンまたはタワーからダメージを受けると、<number of=\"StealthDropTimer\">1.5</number>秒間、<keywordMajor>「妖魔の影」</keywordMajor>が解除される。",
+            "values": {
+                "DemonShadeTimer": [
+                    4
+                ],
+                "StealthDropTimer": [
+                    1.5
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HealPerSecondTOOLTIP": {
+                    "text": "15–150 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                22.9412,
+                                30.8824,
+                                38.8235,
+                                46.7647,
+                                54.7059,
+                                62.6471,
+                                70.5882,
+                                78.5294,
+                                86.4706,
+                                94.4118,
+                                102.353,
+                                110.294,
+                                118.235,
+                                126.176,
+                                134.118,
+                                142.059,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "HealingThresholdTOOLTIP": {
+                    "text": "250–590 (レベル 1–18) (+250% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                270,
+                                290,
+                                310,
+                                330,
+                                350,
+                                370,
+                                390,
+                                410,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                550,
+                                570,
+                                590
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% 魔力",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EvelynnQ",
+            "name": "ヘイトスパイク",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 マナ",
+            "range": [
+                800
+            ],
+            "summary": "鞭を振って最初に当たった敵ユニットにダメージを与える。その後、地面から一直線に貫通するトゲを近くの敵に数回放つことができる。",
+            "description": "鞭で攻撃して最初に当たった敵に25/30/35/40/45 (+25% 魔力)の魔法ダメージを与え、その対象に対する次の3回の通常攻撃またはスキルが追加で15/25/35/45/55 (+25% 魔力)の魔法ダメージを与える。このスキルは最大3回まで再発動できる。\n再発動: 最も近くにいる敵を貫通するトゲを飛ばし、当たったすべての敵に25/30/35/40/45 (+25% 魔力)の魔法ダメージを与える。",
+            "details": "このトゲはイブリンが攻撃している対象を優先する。",
+            "markup": "鞭で攻撃して最初に当たった敵に<magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% 魔力)</number>の魔法ダメージ</magicDamage>を与え、その対象に対する次の3回の通常攻撃またはスキルが追加で<magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% 魔力)</number>の魔法ダメージ</magicDamage>を与える。このスキルは最大<number of=\"QStackCount\">3</number>回まで<recast>再発動</recast>できる。<br><br><recast>再発動:</recast> 最も近くにいる敵を貫通するトゲを飛ばし、当たったすべての敵に<magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "鞭とトゲのダメージ",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "追加ダメージ",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BonusDamageAPRatio": [
+                    0.25
+                ],
+                "BonusDamageBase": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "CooldownRefund": [
+                    0.5
+                ],
+                "FakeCD": [
+                    4
+                ],
+                "HateSpikeAPRatio": [
+                    0.25
+                ],
+                "HateSpikeBaseDamage": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MissileBaseDamage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MonsterPercentRefund": [
+                    0
+                ],
+                "QStackCount": [
+                    3
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "25/30/35/40/45 (+25% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "15/25/35/45/55 (+25% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamageAPRatio": [
+                            0.4
+                        ],
+                        "BonusDamageBase": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "HateSpikeAPRatio": [
+                            0.35
+                        ],
+                        "HateSpikeBaseDamage": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "35/45/55/65/75 (+35% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% 魔力",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalBonusDamage": {
+                            "text": "20/30/40/50/60 (+40% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "鞭で攻撃して最初に当たった敵に35/45/55/65/75 (+35% 魔力)の魔法ダメージを与え、その対象に対する次の3回の通常攻撃またはスキルが追加で20/30/40/50/60 (+40% 魔力)の魔法ダメージを与える。このスキルは最大3回まで再発動できる。\n再発動: 最も近くにいる敵を貫通するトゲを飛ばし、当たったすべての敵に35/45/55/65/75 (+35% 魔力)の魔法ダメージを与える。",
+                    "markup": "鞭で攻撃して最初に当たった敵に<magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% 魔力)</number>の魔法ダメージ</magicDamage>を与え、その対象に対する次の3回の通常攻撃またはスキルが追加で<magicDamage><number of=\"TotalBonusDamage\">20/30/40/50/60 (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与える。このスキルは最大<number of=\"QStackCount\">3</number>回まで<recast>再発動</recast>できる。<br><br><recast>再発動:</recast> 最も近くにいる敵を貫通するトゲを飛ばし、当たったすべての敵に<magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% 魔力)</number>の魔法ダメージ</magicDamage>を与える。"
+                },
+                "URF": {
+                    "values": {
+                        "QStackCount": [
+                            10
+                        ]
+                    },
+                    "description": "鞭で攻撃して最初に当たった敵に25/30/35/40/45 (+25% 魔力)の魔法ダメージを与え、その対象に対する次の3回の通常攻撃またはスキルが追加で15/25/35/45/55 (+25% 魔力)の魔法ダメージを与える。このスキルは最大10回まで再発動できる。\n再発動: 最も近くにいる敵を貫通するトゲを飛ばし、当たったすべての敵に25/30/35/40/45 (+25% 魔力)の魔法ダメージを与える。",
+                    "markup": "鞭で攻撃して最初に当たった敵に<magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% 魔力)</number>の魔法ダメージ</magicDamage>を与え、その対象に対する次の3回の通常攻撃またはスキルが追加で<magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% 魔力)</number>の魔法ダメージ</magicDamage>を与える。このスキルは最大<number of=\"QStackCount\">10</number>回まで<recast>再発動</recast>できる。<br><br><recast>再発動:</recast> 最も近くにいる敵を貫通するトゲを飛ばし、当たったすべての敵に<magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% 魔力)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "EvelynnQDebuffCircleMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "EvelynnQLineMissile",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 3000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EvelynnW",
+            "name": "アリュール",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 マナ",
+            "range": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "summary": "対象に呪いをかける。少ししてから次に行う通常攻撃またはスキルがその敵にチャーム効果を与え、魔法防御を低下させる。",
+            "description": "チャンピオンまたはモンスターを5秒間マークする。その対象に通常攻撃またはスキルが命中するとマークを消費し、マナが還元されて、対象に0.75秒間、45%のスロウ効果を与える。\nマークが2.5秒以上持続していた場合、マークを消費して以下の追加効果を付与する:\n• 対チャンピオン: 1.25/1.5/1.75/2/2.25秒間のチャーム効果を与え、4秒間、魔法防御を35/37.5/40/42.5/45%低下させる。\n• 対モンスター: 3/3.25/3.5/3.75/4秒間のチャーム効果と、250/300/350/400/450 (+60% 魔力)の魔法ダメージを与える。",
+            "details": "このスキルを使用しても「妖魔の影」は解除されない。",
+            "markup": "チャンピオンまたはモンスターを5秒間マークする。その対象に通常攻撃またはスキルが命中するとマークを消費し、マナが還元されて、対象に<number of=\"SlowDuration\">0.75</number>秒間、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number>の<status>スロウ効果</status>を与える。<br><br>マークが2.5秒以上持続していた場合、マークを消費して以下の追加効果を付与する:<li>対チャンピオン: <number of=\"CharmDuration\">1.25/1.5/1.75/2/2.25</number>秒間の<status>チャーム効果</status>を与え、<number of=\"ShredDuration\">4</number>秒間、<scaleMR>魔法防御を<number of=\"MRShred\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number></scaleMR>低下させる。<li>対モンスター: <number of=\"MonsterCharm\">3/3.25/3.5/3.75/4</number>秒間の<status>チャーム効果</status>と、<magicDamage><number of=\"MonsterDamageTotalTOOLTIP\">250/300/350/400/450 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "チャーム効果時間",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "モンスターに対するチャーム効果時間",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "魔法防御低下量",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "モンスターに対するダメージ",
+                    "text": "250/300/350/400/450"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "射程",
+                    "text": "1200/1300/1400/1500/1600"
+                }
+            ],
+            "values": {
+                "ActualCD": [
+                    15,
+                    14,
+                    13,
+                    12,
+                    11
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CharmDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "MRShred": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MonsterCharm": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ],
+                "MonsterDamage": [
+                    250,
+                    300,
+                    350,
+                    400,
+                    450
+                ],
+                "MonsterExtraCharm": [
+                    2
+                ],
+                "NonCharmSlowDuration": [
+                    1.5
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowAmount": [
+                    0.45
+                ],
+                "SlowDuration": [
+                    0.75
+                ],
+                "SlowDuringCharm": [
+                    -0.45
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MonsterDamageTotalTOOLTIP": {
+                    "text": "250/300/350/400/450 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                300,
+                                350,
+                                400,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "EvelynnWMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EvelynnE",
+            "name": "ウィップラッシュ",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 マナ",
+            "range": [
+                210
+            ],
+            "summary": "対象を鞭で打ってダメージを与え、その後少しの間だけ移動速度が増加する。",
+            "description": "敵を鞭で打って60/90/120/150/180(+最大体力の3% (+1.5% / 100 魔力))の魔法ダメージを与える。2秒間、移動速度が30/35/40/45/50%増加する。\n「妖魔の影」に包まれると、このスキルのクールダウンがリセットされて強化される。このスキルが強化されている間は、対象までダッシュして、対象および通り道にいたすべての敵に80/120/160/200/240(+最大体力の4% (+2.5% / 100 魔力))の魔法ダメージを与える。",
+            "details": "このスキルは対象の敵に通常攻撃時効果を適用する。",
+            "markup": "敵を鞭で打って<magicDamage><number of=\"BaseDamage\">60/90/120/150/180</number>(+最大体力の<number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">3% (+1.5% / 100 魔力)</number>)の魔法ダメージ</magicDamage>を与える。<number of=\"SpeedDuration\">2</number>秒間、<speed>移動速度が<number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number></speed>増加する。<br><br><keywordMajor>「妖魔の影」</keywordMajor>に包まれると、このスキルのクールダウンがリセットされて強化される。このスキルが強化されている間は、対象までダッシュして、対象および通り道にいたすべての敵に<magicDamage><number of=\"EmpoweredDamage\">80/120/160/200/240</number>(+最大体力の<number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">4% (+2.5% / 100 魔力)</number>)の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "強化ダメージ",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BasePercentHealth": [
+                    3
+                ],
+                "EmpoweredDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "EmpoweredPercentHealth": [
+                    4
+                ],
+                "MSDuration": [
+                    2
+                ],
+                "MonsterCap": [
+                    450
+                ],
+                "MonsterDamageCamp": [
+                    450
+                ],
+                "MoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedDuration": [
+                    2
+                ],
+                "TOOLTIP_ONLY": [
+                    0
+                ]
+            },
+            "formulas": {
+                "PercentHealthBaseTOOLTIP": {
+                    "text": "3% (+1.5% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 魔力",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthEmpoweredTOOLTIP": {
+                    "text": "4% (+2.5% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% / 100 魔力",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentHealth": [
+                            4
+                        ],
+                        "EmpoweredPercentHealth": [
+                            6
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHealthBaseTOOLTIP": {
+                            "text": "4% (+1.5% / 100 魔力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 魔力",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthEmpoweredTOOLTIP": {
+                            "text": "6% (+2.5% / 100 魔力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2.5% / 100 魔力",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "敵を鞭で打って60/90/120/150/180(+最大体力の4% (+1.5% / 100 魔力))の魔法ダメージを与える。2秒間、移動速度が30/35/40/45/50%増加する。\n「妖魔の影」に包まれると、このスキルのクールダウンがリセットされて強化される。このスキルが強化されている間は、対象までダッシュして、対象および通り道にいたすべての敵に80/120/160/200/240(+最大体力の6% (+2.5% / 100 魔力))の魔法ダメージを与える。",
+                    "markup": "敵を鞭で打って<magicDamage><number of=\"BaseDamage\">60/90/120/150/180</number>(+最大体力の<number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">4% (+1.5% / 100 魔力)</number>)の魔法ダメージ</magicDamage>を与える。<number of=\"SpeedDuration\">2</number>秒間、<speed>移動速度が<number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number></speed>増加する。<br><br><keywordMajor>「妖魔の影」</keywordMajor>に包まれると、このスキルのクールダウンがリセットされて強化される。このスキルが強化されている間は、対象までダッシュして、対象および通り道にいたすべての敵に<magicDamage><number of=\"EmpoweredDamage\">80/120/160/200/240</number>(+最大体力の<number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">6% (+2.5% / 100 魔力)</number>)の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                210
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EvelynnR",
+            "name": "ラストカレス",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                25000
+            ],
+            "summary": "少しの間だけ対象指定不可になり、自身の正面の範囲内にいる敵に大ダメージを与えてから後方に大きくワープする。",
+            "description": "悪魔のエネルギーを解放して大ダメージを与え、対象指定されなくなって後方にワープする。125/250/375 (+75% 魔力)の魔法ダメージを与え、体力が30%未満の敵に対しては与えるダメージが300/600/900 (+180% 魔力)に増加する。発動時に「妖魔の影」が1.25秒のクールダウンに入る。",
+            "details": "対象指定不可のユニットは、敵の通常攻撃やスキルの影響を受けない(すでに攻撃されていた場合は除く)。",
+            "markup": "悪魔のエネルギーを解放して大ダメージを与え、対象指定されなくなって後方にワープする。<magicDamage><number of=\"Damage\">125/250/375 (+75% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<healing>体力が30%</healing>未満の敵に対しては与えるダメージが<magicDamage><number of=\"CritDamage\">300/600/900 (+180% 魔力)</number></magicDamage>に増加する。発動時に「妖魔の影」が1.25秒のクールダウンに入る。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "強化ダメージ",
+                    "text": "300/600/900"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "CritBonus": [
+                    1.4
+                ],
+                "CritMultiplier": [
+                    2.4
+                ],
+                "CritTreshold": [
+                    0.3
+                ],
+                "PassiveReset": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "300/600/900 (+180% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                600,
+                                900
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "180% 魔力",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "125/250/375 (+75% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "EvelynnRTrail",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "ステルス",
+        "バースト"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01516
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

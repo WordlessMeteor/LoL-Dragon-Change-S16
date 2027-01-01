@@ -1,0 +1,1050 @@
+{
+    "id": 711,
+    "alias": "Vex",
+    "name": "Vex",
+    "title": "die Schwarzseherin",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/711.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 23,
+        "armorPerLevel": 4.45,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 490,
+        "manaPerLevel": 32,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VexP",
+            "name": "Verhängnis und Verderben",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_passive.png",
+            "ranks": 1,
+            "range": [
+                1600
+            ],
+            "summary": "Vex wird regelmäßig verstärkt. Dadurch versetzt ihre nächste Grundfähigkeit Gegner in Furcht und unterbricht deren Sprünge. Wenn ein Gegner in der Nähe einen Sprung einsetzt, wird er von Vex markiert. Der Verbrauch dieser Markierung verursacht zusätzlichen Schaden und verringert die Abklingzeit ihres verstärkten Zustands.",
+            "description": "Alle 25/22/19/16 (Stufe 1/6/11/16) Sekunden wird Vex von „Verhängnis“ ergriffen, wodurch ihre nächste Grundfähigkeit Gegner umstößt und 0.75/1/1.25/1.5 (Stufe 1/6/9/13) Sekunden lang in Furcht versetzt.\nWenn ein Gegner in der Nähe einen Sprung/Sprint einsetzt, wird er von Vex 6 Sekunden lang mit Verderben markiert. Vex' nächster Angriff, der einen Gegner mit Verderben trifft, verursacht zusätzlich 40–150 (Stufe 1–18) (+25% AP) magischen Schaden und verringert die Abklingzeit dieser Fähigkeit um 25%.",
+            "details": "Ziele, die keine Champions sind, erleiden 40/45/50/55/60% (Stufe 1/6/9/13/16) Schaden und erstatten 10% der Abklingzeit dieser Fähigkeit zurück.\nGegner, die durch diese Fähigkeit in Furcht versetzt wurden, bewegen sich umso langsamer, je weiter sie von Vex entfernt sind.",
+            "markup": "Alle <number of=\"DoomCD\">25/22/19/16 (Stufe 1/6/11/16)</number> Sekunden wird Vex von „Verhängnis“ ergriffen, wodurch ihre nächste Grundfähigkeit Gegner <status>umstößt</status> und <number of=\"FearDuration\">0.75/1/1.25/1.5 (Stufe 1/6/9/13)</number> Sekunden lang in <status>Furcht</status> versetzt.<br><br>Wenn ein Gegner in der Nähe einen Sprung/Sprint einsetzt, wird er von Vex <number of=\"GloomDuration\">6</number> Sekunden lang mit <keywordMajor>Verderben</keywordMajor> markiert. Vex' nächster Angriff, der einen Gegner mit <keywordMajor>Verderben</keywordMajor> trifft, verursacht zusätzlich <magicDamage><number of=\"GloomProcCalc\">40–150 (Stufe 1–18) (+25% AP)</number> magischen Schaden</magicDamage> und verringert die Abklingzeit dieser Fähigkeit um <number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number>.",
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "DashListenerRange": [
+                    1600
+                ],
+                "DashLockoutTime": [
+                    0.5
+                ],
+                "EFearedMinionSpeed": [
+                    5
+                ],
+                "FearSlowPercentMax": [
+                    0.99
+                ],
+                "FearSlowPercentMin": [
+                    0.6
+                ],
+                "FearedMinionSpeed": [
+                    25
+                ],
+                "GloomCDChamp": [
+                    0.25
+                ],
+                "GloomCDNonChamp": [
+                    0.1
+                ],
+                "GloomDuration": [
+                    6
+                ],
+                "MaxDoomCD": [
+                    15
+                ],
+                "RangeOfMaxFearSlow": [
+                    800
+                ],
+                "RangeOfMinFearSlow": [
+                    250
+                ]
+            },
+            "formulas": {
+                "DoomCD": {
+                    "text": "25/22/19/16 (Stufe 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                22,
+                                22,
+                                22,
+                                22,
+                                22,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                16,
+                                16,
+                                16
+                            ]
+                        }
+                    ]
+                },
+                "FearDuration": {
+                    "text": "0.75/1/1.25/1.5 (Stufe 1/6/9/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "GloomMinionMod": {
+                    "text": "40/45/50/55/60% (Stufe 1/6/9/13/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "GloomProcCalc": {
+                    "text": "40–150 (Stufe 1–18) (+25% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                46.4706,
+                                52.9412,
+                                59.4118,
+                                65.8824,
+                                72.3529,
+                                78.8235,
+                                85.2941,
+                                91.7647,
+                                98.2353,
+                                104.706,
+                                111.176,
+                                117.647,
+                                124.118,
+                                130.588,
+                                137.059,
+                                143.529,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{c21c264c}": {
+                    "text": "25000",
+                    "parts": [
+                        {
+                            "values": [
+                                25000
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "GloomProcCalc": {
+                            "text": "40–150 (Stufe 1–18) (+40% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        46.4706,
+                                        52.9412,
+                                        59.4118,
+                                        65.8824,
+                                        72.3529,
+                                        78.8235,
+                                        85.2941,
+                                        91.7647,
+                                        98.2353,
+                                        104.706,
+                                        111.176,
+                                        117.647,
+                                        124.118,
+                                        130.588,
+                                        137.059,
+                                        143.529,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Alle 25/22/19/16 (Stufe 1/6/11/16) Sekunden wird Vex von „Verhängnis“ ergriffen, wodurch ihre nächste Grundfähigkeit Gegner umstößt und 0.75/1/1.25/1.5 (Stufe 1/6/9/13) Sekunden lang in Furcht versetzt.\nWenn ein Gegner in der Nähe einen Sprung/Sprint einsetzt, wird er von Vex 6 Sekunden lang mit Verderben markiert. Vex' nächster Angriff, der einen Gegner mit Verderben trifft, verursacht zusätzlich 40–150 (Stufe 1–18) (+40% AP) magischen Schaden und verringert die Abklingzeit dieser Fähigkeit um 25%.",
+                    "markup": "Alle <number of=\"DoomCD\">25/22/19/16 (Stufe 1/6/11/16)</number> Sekunden wird Vex von „Verhängnis“ ergriffen, wodurch ihre nächste Grundfähigkeit Gegner <status>umstößt</status> und <number of=\"FearDuration\">0.75/1/1.25/1.5 (Stufe 1/6/9/13)</number> Sekunden lang in <status>Furcht</status> versetzt.<br><br>Wenn ein Gegner in der Nähe einen Sprung/Sprint einsetzt, wird er von Vex <number of=\"GloomDuration\">6</number> Sekunden lang mit <keywordMajor>Verderben</keywordMajor> markiert. Vex' nächster Angriff, der einen Gegner mit <keywordMajor>Verderben</keywordMajor> trifft, verursacht zusätzlich <magicDamage><number of=\"GloomProcCalc\">40–150 (Stufe 1–18) (+40% AP)</number> magischen Schaden</magicDamage> und verringert die Abklingzeit dieser Fähigkeit um <number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number>."
+                }
+            },
+            "castRange": [
+                1600
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "VexQ",
+            "name": "Mistralschuss",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_q01.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Feuert ein schadensverursachendes Geschoss ab, das während des Flugs beschleunigt.",
+            "description": "Vex entfesselt eine Welle aus Nebel, die 70/115/160/205/250 (+70% AP) magischen Schaden verursacht. Nach einer Verzögerung wird die Welle kleiner und schneller.\nAktiviert Verderben bei getroffenen Gegnern.",
+            "markup": "Vex entfesselt eine Welle aus Nebel, die <magicDamage><number of=\"QDamageCalc\">70/115/160/205/250 (+70% AP)</number> magischen Schaden</magicDamage> verursacht. Nach einer Verzögerung wird die Welle kleiner und schneller.<br><br>Aktiviert <keywordMajor>Verderben</keywordMajor> bei getroffenen Gegnern.",
+            "levelUp": [
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "45/50/55/60/65"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "70/115/160/205/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/115/160/205/250 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{7b4a4737}": {
+                    "text": "77/126.5/176/225.5/275 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                77,
+                                126.5,
+                                176,
+                                225.5,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseDamage": [
+                            90,
+                            135,
+                            180,
+                            225,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "QDamageCalc": {
+                            "text": "90/135/180/225/270 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        135,
+                                        180,
+                                        225,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "{7b4a4737}": {
+                            "text": "99/148.5/198/247.5/297 (+55% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        99,
+                                        148.5,
+                                        198,
+                                        247.5,
+                                        297
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55% AP",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vex entfesselt eine Welle aus Nebel, die 90/135/180/225/270 (+70% AP) magischen Schaden verursacht. Nach einer Verzögerung wird die Welle kleiner und schneller.\nAktiviert Verderben bei getroffenen Gegnern.",
+                    "markup": "Vex entfesselt eine Welle aus Nebel, die <magicDamage><number of=\"QDamageCalc\">90/135/180/225/270 (+70% AP)</number> magischen Schaden</magicDamage> verursacht. Nach einer Verzögerung wird die Welle kleiner und schneller.<br><br>Aktiviert <keywordMajor>Verderben</keywordMajor> bei getroffenen Gegnern."
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "VexQ",
+                    "speed": 600,
+                    "width": 180,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VexW",
+            "name": "Abstand halten",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_w01.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Du erhältst einen Schild und fügst nahen Gegnern Schaden zu.",
+            "description": "Vex erhält 2.5 Sekunden lang einen Schild in Höhe von 50/75/100/125/150 (+75% AP) und löst eine Schockwelle aus, die 80/120/160/200/240 (+30% AP) magischen Schaden verursacht.\nAktiviert Verderben bei getroffenen Gegnern.",
+            "markup": "Vex erhält <number of=\"ShieldDuration\">2.5</number> Sekunden lang einen <shield>Schild</shield> in Höhe von <number of=\"ShieldCalc\">50/75/100/125/150 (+75% AP)</number> und löst eine Schockwelle aus, die <magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+30% AP)</number> magischen Schaden</magicDamage> verursacht.<br><br>Aktiviert <keywordMajor>Verderben</keywordMajor> bei getroffenen Gegnern.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Schildstärke",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "AOERadius": [
+                    475
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAOERadiusVsDashes": [
+                    75
+                ],
+                "DamageAPRatio": [
+                    0.3
+                ],
+                "ShieldAmount": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/75/100/125/150 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "WDamageCalc": {
+                    "text": "80/120/160/200/240 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "WDamageCalc": {
+                            "text": "80/120/160/200/240 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vex erhält 2.5 Sekunden lang einen Schild in Höhe von 50/75/100/125/150 (+75% AP) und löst eine Schockwelle aus, die 80/120/160/200/240 (+50% AP) magischen Schaden verursacht.\nAktiviert Verderben bei getroffenen Gegnern.",
+                    "markup": "Vex erhält <number of=\"ShieldDuration\">2.5</number> Sekunden lang einen <shield>Schild</shield> in Höhe von <number of=\"ShieldCalc\">50/75/100/125/150 (+75% AP)</number> und löst eine Schockwelle aus, die <magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+50% AP)</number> magischen Schaden</magicDamage> verursacht.<br><br>Aktiviert <keywordMajor>Verderben</keywordMajor> bei getroffenen Gegnern."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VexE",
+            "name": "Bedrohliche Finsternis",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_e01.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Beschwört einen Bereich, der Schaden verursacht und verlangsamt sowie Gegner mit „Verderben“ belegt.",
+            "description": "Vex sendet Schatten zu einem Ort. Dabei wird er auf seinem Weg immer größer. Bei der Ankunft fügt er dem Ziel 50/70/90/110/130 (+40/45/50/55/60% AP) magischen Schaden zu und verlangsamt es 2 Sekunden lang um 30/35/40/45/50%.\nTötest du einen Gegner mit dieser Fähigkeit, wird die Abklingzeit von Verhängnis und Verderben um 10% verringert.\nGetroffene Gegner werden mit Verderben belegt.",
+            "details": "Tötest du einen Champion, werden stattdessen 25% der Abklingzeit von Verhängnis und Verderben zurückerstattet.\nGegner, die durch diese Fähigkeit in Furcht versetzt wurden, entfernen sich nicht von Vex, sondern vom Zentrum.",
+            "markup": "Vex sendet Schatten zu einem Ort. Dabei wird er auf seinem Weg immer größer. Bei der Ankunft fügt er dem Ziel <magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% AP)</number> magischen Schaden</magicDamage> zu und <status>verlangsamt</status> es <number of=\"SlowDuration\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>.<br><br>Tötest du einen Gegner mit dieser Fähigkeit, wird die Abklingzeit von <keywordMajor>Verhängnis und Verderben</keywordMajor> um <number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number> verringert.<br><br>Getroffene Gegner werden mit <keywordMajor>Verderben</keywordMajor> belegt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Skalierung mit gesamter Fähigkeitsstärke",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "GloomCDChampTooltip": [
+                    0.25
+                ],
+                "GloomCDNonChampTooltip": [
+                    0.1
+                ],
+                "MaxRadius": [
+                    300
+                ],
+                "RadiusGrowthRate": [
+                    13
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StartingRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "50/70/90/110/130 (+40/45/50/55/60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40/45/50/55/60% AP",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ]
+                    },
+                    "description": "Vex sendet Schatten zu einem Ort. Dabei wird er auf seinem Weg immer größer. Bei der Ankunft fügt er dem Ziel 50/70/90/110/130 (+40/45/50/55/60% AP) magischen Schaden zu und verlangsamt es 2 Sekunden lang um 40/45/50/55/60%.\nTötest du einen Gegner mit dieser Fähigkeit, wird die Abklingzeit von Verhängnis und Verderben um 10% verringert.\nGetroffene Gegner werden mit Verderben belegt.",
+                    "markup": "Vex sendet Schatten zu einem Ort. Dabei wird er auf seinem Weg immer größer. Bei der Ankunft fügt er dem Ziel <magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% AP)</number> magischen Schaden</magicDamage> zu und <status>verlangsamt</status> es <number of=\"SlowDuration\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number>.<br><br>Tötest du einen Gegner mit dieser Fähigkeit, wird die Abklingzeit von <keywordMajor>Verhängnis und Verderben</keywordMajor> um <number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number> verringert.<br><br>Getroffene Gegner werden mit <keywordMajor>Verderben</keywordMajor> belegt."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexE",
+                    "speed": 1300,
+                    "width": 80,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VexR",
+            "name": "Schattenfall",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_r01.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Feuert ein Geschoss ab, das einen gegnerischen Champion markiert. Bei Reaktivierung springt Vex zu ihm und fügt ihm Schaden zu.",
+            "description": "Schatten stürmt aufgeregt nach vorn, verursacht dabei 75/125/175 (+20% AP) magischen Schaden und markiert den ersten getroffenen gegnerischen Champion 4 Sekunden lang.\nReaktivierung: Springe zum markierten Champion und füge ihm bei der Ankunft 150/250/350 (+50% AP) magischen Schaden zu.\nStirbt der markierte Champion innerhalb von 8 Sekunden, nachdem er durch diese Fähigkeit Schaden erlitten hat, wird ihre Abklingzeit kurzzeitig zurückgesetzt.",
+            "markup": "Schatten stürmt aufgeregt nach vorn, verursacht dabei <magicDamage><number of=\"RDamageCalc\">75/125/175 (+20% AP)</number> magischen Schaden</magicDamage> und markiert den ersten getroffenen gegnerischen Champion 4 Sekunden lang.<br><br><recast>Reaktivierung</recast>: Springe zum markierten Champion und füge ihm bei der Ankunft <magicDamage><number of=\"RecastDamageCalc\">150/250/350 (+50% AP)</number> magischen Schaden</magicDamage> zu.<br><br>Stirbt der markierte Champion innerhalb von <number of=\"TakedownWindow\">8</number> Sekunden, nachdem er durch diese Fähigkeit Schaden erlitten hat, wird ihre Abklingzeit kurzzeitig zurückgesetzt.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Schaden der Reaktivierung",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Reichweite",
+                    "text": "2000/2500/3000"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "R2Duration": [
+                    4
+                ],
+                "RecastDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "ResetWindow": [
+                    12
+                ],
+                "TakedownWindow": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RDamageCalc": {
+                    "text": "75/125/175 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamageCalc": {
+                    "text": "150/250/350 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexR",
+                    "speed": 1600,
+                    "width": 130,
+                    "castRange": [
+                        2000,
+                        2500,
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Burst",
+        "Massenkontrolle"
+    ],
+    "since": "11.19",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01347
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VexBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VexCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VexBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

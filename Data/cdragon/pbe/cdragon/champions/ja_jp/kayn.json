@@ -1,0 +1,1181 @@
+{
+    "id": 141,
+    "alias": "Kayn",
+    "name": "ケイン",
+    "title": "無情の影",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/141.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.669,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 103,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaynPassive",
+            "name": "緋眼の大鎌",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_passive_primary.png",
+            "ranks": 1,
+            "summary": "ケインは自我を持つダーキンの古代武器ラーストを用いており、両者は常に互いの支配権をかけて争っている。この戦いはダーキンがケインを取り込むか、ケインがラーストを使いこなし影の暗殺者となるまで続く。\nダーキン: 敵チャンピオンにスキルで与えたダメージの一定割合にあたる体力を回復する。\n影の暗殺者: 敵チャンピオンと戦闘開始直後の数秒間、追加ダメージを与える。",
+            "description": "影の暗殺者のケインとダーキンスレイヤーのラーストが支配権を争う。どちらかが勝利し、もう一方は消滅する。\n遠隔攻撃チャンピオンにダメージを与えると影の暗殺者がチャージされ、近接攻撃チャンピオンにダメージを与えるとダーキンスレイヤーがチャージされる。最大チャージになると、出撃地点で恒久的に変身可能になる。\n影の暗殺者: 戦闘状態になってから3秒間、通常攻撃およびスキルが与えたダメージの20–40% (レベル 1–18)の魔法ダメージを追加で与える。これは非戦闘状態が8秒間続いた後か、真影侵壊を使用した後しか発動しない。\nダーキンスレイヤー: チャンピオンに与えた物理ダメージの25% (+0.5% / 100 増加体力)にあたる体力を回復する。",
+            "details": "どちらかの形態で最大チャージに到達してから4分経過すると、最大チャージではない形態にも変身可能になる。変身を完了していない間にチャージを獲得すると、このタイマーが5秒短縮される。\n変身後に「ホームガード」を獲得する。",
+            "markup": "<keywordMajor>影の暗殺者</keywordMajor>のケインと<keywordMajor>ダーキンスレイヤー</keywordMajor>のラーストが支配権を争う。どちらかが勝利し、もう一方は消滅する。<br><br>遠隔攻撃チャンピオンにダメージを与えると<keywordMajor>影の暗殺者</keywordMajor>がチャージされ、近接攻撃チャンピオンにダメージを与えると<keywordMajor>ダーキンスレイヤー</keywordMajor>がチャージされる。最大チャージになると、出撃地点で恒久的に変身可能になる。<br><br><keywordMajor>影の暗殺者:</keywordMajor> 戦闘状態になってから<number of=\"PAmpDurationAss\">3</number>秒間、通常攻撃およびスキルが<magicDamage>与えたダメージの<number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">20–40% (レベル 1–18)</number>の魔法ダメージ</magicDamage>を追加で与える。これは非戦闘状態が<number of=\"PAmpCooldownAss\">8</number>秒間続いた後か、<spellName>真影侵壊</spellName>を使用した後しか発動しない。<br><br><keywordMajor>ダーキンスレイヤー:</keywordMajor> チャンピオンに与えた物理ダメージの<number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 増加体力)</number>にあたる体力を回復する。",
+            "values": {
+                "BonusHealRatio": [
+                    5e-05
+                ],
+                "KaynAssMaxValue": [
+                    0.4
+                ],
+                "KaynAssMinValue": [
+                    0.2
+                ],
+                "PAmpCooldownAss": [
+                    8
+                ],
+                "PAmpDurationAss": [
+                    3
+                ],
+                "PAmpPercentBaseAss": [
+                    18.823
+                ],
+                "PAmpPercentPerLvlAss": [
+                    1.1777
+                ],
+                "PassiveSecondFormDelayTooltip": [
+                    4
+                ],
+                "SlayerHealing": [
+                    0.25
+                ],
+                "TransformationVariable": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "KaynAssBonusDamage": {
+                    "text": "20–40% (レベル 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.211765,
+                                0.223529,
+                                0.235294,
+                                0.247059,
+                                0.258824,
+                                0.270588,
+                                0.282353,
+                                0.294118,
+                                0.305882,
+                                0.317647,
+                                0.329412,
+                                0.341176,
+                                0.352941,
+                                0.364706,
+                                0.376471,
+                                0.388235,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "KaynSlayerHealing": {
+                    "text": "25% (+0.5% / 100 増加体力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 増加体力",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (レベル 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "影の暗殺者のケインとダーキンスレイヤーのラーストが支配権を争う。どちらかが勝利し、もう一方は消滅する。\n遠隔攻撃チャンピオンにダメージを与えると影の暗殺者がチャージされ、近接攻撃チャンピオンにダメージを与えるとダーキンスレイヤーがチャージされる。最大チャージになると、出撃地点で恒久的に変身可能になる。\n影の暗殺者: 戦闘状態になってから4秒間、通常攻撃およびスキルが与えたダメージの35–55% (レベル 1–18)の魔法ダメージを追加で与える。これは非戦闘状態が4秒間続いた後か、真影侵壊を使用した後しか発動しない。\nダーキンスレイヤー: チャンピオンに与えた物理ダメージの25% (+0.5% / 100 増加体力)にあたる体力を回復する。",
+                    "markup": "<keywordMajor>影の暗殺者</keywordMajor>のケインと<keywordMajor>ダーキンスレイヤー</keywordMajor>のラーストが支配権を争う。どちらかが勝利し、もう一方は消滅する。<br><br>遠隔攻撃チャンピオンにダメージを与えると<keywordMajor>影の暗殺者</keywordMajor>がチャージされ、近接攻撃チャンピオンにダメージを与えると<keywordMajor>ダーキンスレイヤー</keywordMajor>がチャージされる。最大チャージになると、出撃地点で恒久的に変身可能になる。<br><br><keywordMajor>影の暗殺者:</keywordMajor> 戦闘状態になってから<number of=\"PAmpDurationAss\">4</number>秒間、通常攻撃およびスキルが<magicDamage>与えたダメージの<number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (レベル 1–18)</number>の魔法ダメージ</magicDamage>を追加で与える。これは非戦闘状態が<number of=\"PAmpCooldownAss\">4</number>秒間続いた後か、<spellName>真影侵壊</spellName>を使用した後しか発動しない。<br><br><keywordMajor>ダーキンスレイヤー:</keywordMajor> チャンピオンに与えた物理ダメージの<number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 増加体力)</number>にあたる体力を回復する。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PAmpPercentBaseAss": [
+                            28.2353
+                        ],
+                        "SlayerHealing": [
+                            0.15
+                        ],
+                        "TransformationVariable": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (レベル 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "KaynSlayerHealing": {
+                            "text": "15% (+0.5% / 100 増加体力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.5% / 100 増加体力",
+                                    "values": [
+                                        5e-05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "影の暗殺者のケインとダーキンスレイヤーのラーストが支配権を争う。どちらかが勝利し、もう一方は消滅する。\n遠隔攻撃チャンピオンにダメージを与えると影の暗殺者がチャージされ、近接攻撃チャンピオンにダメージを与えるとダーキンスレイヤーがチャージされる。最大チャージになると、出撃地点で恒久的に変身可能になる。\n影の暗殺者: 戦闘状態になってから4秒間、通常攻撃およびスキルが与えたダメージの35–55% (レベル 1–18)の魔法ダメージを追加で与える。これは非戦闘状態が4秒間続いた後か、真影侵壊を使用した後しか発動しない。\nダーキンスレイヤー: チャンピオンに与えた物理ダメージの15% (+0.5% / 100 増加体力)にあたる体力を回復する。",
+                    "markup": "<keywordMajor>影の暗殺者</keywordMajor>のケインと<keywordMajor>ダーキンスレイヤー</keywordMajor>のラーストが支配権を争う。どちらかが勝利し、もう一方は消滅する。<br><br>遠隔攻撃チャンピオンにダメージを与えると<keywordMajor>影の暗殺者</keywordMajor>がチャージされ、近接攻撃チャンピオンにダメージを与えると<keywordMajor>ダーキンスレイヤー</keywordMajor>がチャージされる。最大チャージになると、出撃地点で恒久的に変身可能になる。<br><br><keywordMajor>影の暗殺者:</keywordMajor> 戦闘状態になってから<number of=\"PAmpDurationAss\">4</number>秒間、通常攻撃およびスキルが<magicDamage>与えたダメージの<number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (レベル 1–18)</number>の魔法ダメージ</magicDamage>を追加で与える。これは非戦闘状態が<number of=\"PAmpCooldownAss\">4</number>秒間続いた後か、<spellName>真影侵壊</spellName>を使用した後しか発動しない。<br><br><keywordMajor>ダーキンスレイヤー:</keywordMajor> チャンピオンに与えた物理ダメージの<number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">15% (+0.5% / 100 増加体力)</number>にあたる体力を回復する。"
+                },
+                "KIWI": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (レベル 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "影の暗殺者のケインとダーキンスレイヤーのラーストが支配権を争う。どちらかが勝利し、もう一方は消滅する。\n遠隔攻撃チャンピオンにダメージを与えると影の暗殺者がチャージされ、近接攻撃チャンピオンにダメージを与えるとダーキンスレイヤーがチャージされる。最大チャージになると、出撃地点で恒久的に変身可能になる。\n影の暗殺者: 戦闘状態になってから4秒間、通常攻撃およびスキルが与えたダメージの35–55% (レベル 1–18)の魔法ダメージを追加で与える。これは非戦闘状態が4秒間続いた後か、真影侵壊を使用した後しか発動しない。\nダーキンスレイヤー: チャンピオンに与えた物理ダメージの25% (+0.5% / 100 増加体力)にあたる体力を回復する。",
+                    "markup": "<keywordMajor>影の暗殺者</keywordMajor>のケインと<keywordMajor>ダーキンスレイヤー</keywordMajor>のラーストが支配権を争う。どちらかが勝利し、もう一方は消滅する。<br><br>遠隔攻撃チャンピオンにダメージを与えると<keywordMajor>影の暗殺者</keywordMajor>がチャージされ、近接攻撃チャンピオンにダメージを与えると<keywordMajor>ダーキンスレイヤー</keywordMajor>がチャージされる。最大チャージになると、出撃地点で恒久的に変身可能になる。<br><br><keywordMajor>影の暗殺者:</keywordMajor> 戦闘状態になってから<number of=\"PAmpDurationAss\">4</number>秒間、通常攻撃およびスキルが<magicDamage>与えたダメージの<number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (レベル 1–18)</number>の魔法ダメージ</magicDamage>を追加で与える。これは非戦闘状態が<number of=\"PAmpCooldownAss\">4</number>秒間続いた後か、<spellName>真影侵壊</spellName>を使用した後しか発動しない。<br><br><keywordMajor>ダーキンスレイヤー:</keywordMajor> チャンピオンに与えた物理ダメージの<number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 増加体力)</number>にあたる体力を回復する。"
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "KaynQ",
+            "name": "飛影斬",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_q_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                350
+            ],
+            "summary": "ダッシュしてから斬りつける。その両方でダメージを与える。",
+            "description": "ダッシュしてから大鎌を振り、通り道にいた敵に75/105/135/165/195 (+85% 増加攻撃力)の物理ダメージを与えた後、周囲の敵にもう一度同じダメージを与える。\nダーキンスレイヤー: 与えるダメージが65% 攻撃力(+最大体力の6% (+3.5% / 100 増加攻撃力))の物理ダメージになる。",
+            "details": "ミニオンとジャングルモンスターに対しては、追加で40の物理ダメージを与える(最大: 200/250/300/350/400)。",
+            "markup": "ダッシュしてから大鎌を振り、通り道にいた敵に<physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えた後、周囲の敵にもう一度同じダメージを与える。<br><br><keywordMajor>ダーキンスレイヤー:</keywordMajor> 与えるダメージが<physicalDamage><number of=\"DarkinFlatDamage\">65% 攻撃力</number>(+最大体力の<number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 増加攻撃力)</number>)の物理ダメージ</physicalDamage>になる。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "基本ダメージ",
+                    "text": "75/105/135/165/195"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    75,
+                    105,
+                    135,
+                    165,
+                    195
+                ],
+                "BonusADRatio": [
+                    0.85
+                ],
+                "FlatBonusDmgToMonsters": [
+                    40
+                ],
+                "MaxDmgToMonsters": [
+                    200,
+                    250,
+                    300,
+                    350,
+                    400
+                ],
+                "SlayTADRatio": [
+                    0.65
+                ],
+                "SlayerBaseMaxHPDamage": [
+                    6
+                ],
+                "SlayerMaxHPPer100BAD": [
+                    3.5
+                ],
+                "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                    0.035
+                ]
+            },
+            "formulas": {
+                "DarkinFlatDamage": {
+                    "text": "65% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "65% 攻撃力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "DarkinPercentDamage": {
+                    "text": "6% (+3.5% / 100 増加攻撃力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 増加攻撃力",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/105/135/165/195 (+85% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% 増加攻撃力",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% 増加攻撃力",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ダッシュしてから大鎌を振り、通り道にいた敵に75/105/135/165/195 (+95% 増加攻撃力)の物理ダメージを与えた後、周囲の敵にもう一度同じダメージを与える。\nダーキンスレイヤー: 与えるダメージが65% 攻撃力(+最大体力の6% (+3.5% / 100 増加攻撃力))の物理ダメージになる。",
+                    "markup": "ダッシュしてから大鎌を振り、通り道にいた敵に<physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えた後、周囲の敵にもう一度同じダメージを与える。<br><br><keywordMajor>ダーキンスレイヤー:</keywordMajor> 与えるダメージが<physicalDamage><number of=\"DarkinFlatDamage\">65% 攻撃力</number>(+最大体力の<number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 増加攻撃力)</number>)の物理ダメージ</physicalDamage>になる。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "SlayerBaseMaxHPDamage": [
+                            3
+                        ],
+                        "SlayerMaxHPPer100BAD": [
+                            1.5
+                        ],
+                        "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "DarkinPercentDamage": {
+                            "text": "3% (+1.5% / 100 増加攻撃力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 増加攻撃力",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ダッシュしてから大鎌を振り、通り道にいた敵に75/105/135/165/195 (+85% 増加攻撃力)の物理ダメージを与えた後、周囲の敵にもう一度同じダメージを与える。\nダーキンスレイヤー: 与えるダメージが65% 攻撃力(+最大体力の3% (+1.5% / 100 増加攻撃力))の物理ダメージになる。",
+                    "markup": "ダッシュしてから大鎌を振り、通り道にいた敵に<physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えた後、周囲の敵にもう一度同じダメージを与える。<br><br><keywordMajor>ダーキンスレイヤー:</keywordMajor> 与えるダメージが<physicalDamage><number of=\"DarkinFlatDamage\">65% 攻撃力</number>(+最大体力の<number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">3% (+1.5% / 100 増加攻撃力)</number>)の物理ダメージ</physicalDamage>になる。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% 増加攻撃力",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ダッシュしてから大鎌を振り、通り道にいた敵に75/105/135/165/195 (+95% 増加攻撃力)の物理ダメージを与えた後、周囲の敵にもう一度同じダメージを与える。\nダーキンスレイヤー: 与えるダメージが65% 攻撃力(+最大体力の6% (+3.5% / 100 増加攻撃力))の物理ダメージになる。",
+                    "markup": "ダッシュしてから大鎌を振り、通り道にいた敵に<physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えた後、周囲の敵にもう一度同じダメージを与える。<br><br><keywordMajor>ダーキンスレイヤー:</keywordMajor> 与えるダメージが<physicalDamage><number of=\"DarkinFlatDamage\">65% 攻撃力</number>(+最大体力の<number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 増加攻撃力)</number>)の物理ダメージ</physicalDamage>になる。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KaynW",
+            "name": "刃影襲",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_w_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 マナ",
+            "range": [
+                700
+            ],
+            "summary": "直線上にいる敵にダメージとスロウ効果を与える。",
+            "description": "大鎌を振り上げ、敵に85/130/175/220/265 (+110% 増加攻撃力)の物理ダメージを与えて90%のスロウ効果を付与する。スロウ効果は1.5秒かけて元に戻る。\n影の暗殺者: 発動中も移動可能になり、射程が増加する。\nダーキンスレイヤー: 追加で敵を1秒間ノックアップさせる。",
+            "markup": "大鎌を振り上げ、敵に<physicalDamage><number of=\"TotalDamage\">85/130/175/220/265 (+110% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えて90%の<status>スロウ効果</status>を付与する。<status>スロウ効果</status>は1.5秒かけて元に戻る。<br><br><keywordMajor>影の暗殺者:</keywordMajor> 発動中も移動可能になり、射程が増加する。<br><br><keywordMajor>ダーキンスレイヤー:</keywordMajor> 追加で敵を1秒間ノックアップさせる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "85/130/175/220/265"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "AssRange": [
+                    900
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    220,
+                    265
+                ],
+                "BoxWidth": [
+                    160
+                ],
+                "KnockupDuration": [
+                    1
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowIntensity": [
+                    -0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/220/265 (+110% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                220,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% 増加攻撃力",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.55,
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KaynE",
+            "name": "影抜き",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_e_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                19,
+                17,
+                15,
+                13
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 マナ",
+            "summary": "ケインが地形を無視して歩くことができる。",
+            "description": "7/7.5/8/8.5/9秒間、移動速度が40%増加してゴースト化し、地形を通過できるようになる。最初に地形に入った時に体力を90/100/110/120/130 (+45% 増加攻撃力)回復する。\n移動不能効果を受けるか、地形の外にいる時間が連続して1.5秒以上になると、このスキルが早めに終了する。\n影の暗殺者: 移動速度が70%増加してスロウ効果を受けなくなり、クールダウンが10秒に短縮される。",
+            "details": "ゴースト化したユニットは他のユニットをすり抜けて移動できる。\n敵チャンピオンとの戦闘状態中は、最大効果時間が1.5秒になる。",
+            "markup": "7/7.5/8/8.5/9秒間、<speed>移動速度が40%</speed>増加してゴースト化し、地形を通過できるようになる。最初に地形に入った時に<healing>体力を<number of=\"TotalHealing\">90/100/110/120/130 (+45% 増加攻撃力)</number></healing>回復する。<br><br><status>移動不能効果</status>を受けるか、地形の外にいる時間が連続して1.5秒以上になると、このスキルが早めに終了する。<br><br><keywordMajor>影の暗殺者:</keywordMajor> <speed>移動速度が70%</speed>増加して<status>スロウ効果</status>を受けなくなり、クールダウンが<number of=\"AssassinCDReduction\">10</number>秒に短縮される。",
+            "levelUp": [
+                {
+                    "name": "効果時間",
+                    "text": "7/7.5/8/8.5/9"
+                },
+                {
+                    "name": "体力回復量",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "AssMS": [
+                    70
+                ],
+                "AssassinCDReduction": [
+                    10
+                ],
+                "HealAmount": [
+                    90,
+                    100,
+                    110,
+                    120,
+                    130
+                ],
+                "HealBADRatio": [
+                    0.45
+                ],
+                "LingerTime": [
+                    1.5
+                ],
+                "MS": [
+                    40
+                ],
+                "MaxInCombatTime": [
+                    1.5
+                ],
+                "WallWalkDuration": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "WarningParticleRange": [
+                    1250
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/100/110/120/130 (+45% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% 増加攻撃力",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "7/7.5/8/8.5/9秒間、移動速度が40%増加してゴースト化し、地形を通過できるようになる。最初に地形に入った時に体力を90/100/110/120/130 (+45% 増加攻撃力)回復する。\n移動不能効果を受けるか、地形の外にいる時間が連続して1.5秒以上になると、このスキルが早めに終了する。\n影の暗殺者: 移動速度が70%増加してスロウ効果を受けなくなり、クールダウンが7秒に短縮される。",
+                    "markup": "7/7.5/8/8.5/9秒間、<speed>移動速度が40%</speed>増加してゴースト化し、地形を通過できるようになる。最初に地形に入った時に<healing>体力を<number of=\"TotalHealing\">90/100/110/120/130 (+45% 増加攻撃力)</number></healing>回復する。<br><br><status>移動不能効果</status>を受けるか、地形の外にいる時間が連続して1.5秒以上になると、このスキルが早めに終了する。<br><br><keywordMajor>影の暗殺者:</keywordMajor> <speed>移動速度が70%</speed>増加して<status>スロウ効果</status>を受けなくなり、クールダウンが<number of=\"AssassinCDReduction\">7</number>秒に短縮される。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "AssMS": [
+                            100
+                        ],
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "7/7.5/8/8.5/9秒間、移動速度が40%増加してゴースト化し、地形を通過できるようになる。最初に地形に入った時に体力を90/100/110/120/130 (+45% 増加攻撃力)回復する。\n移動不能効果を受けるか、地形の外にいる時間が連続して1.5秒以上になると、このスキルが早めに終了する。\n影の暗殺者: 移動速度が70%増加してスロウ効果を受けなくなり、クールダウンが7秒に短縮される。",
+                    "markup": "7/7.5/8/8.5/9秒間、<speed>移動速度が40%</speed>増加してゴースト化し、地形を通過できるようになる。最初に地形に入った時に<healing>体力を<number of=\"TotalHealing\">90/100/110/120/130 (+45% 増加攻撃力)</number></healing>回復する。<br><br><status>移動不能効果</status>を受けるか、地形の外にいる時間が連続して1.5秒以上になると、このスキルが早めに終了する。<br><br><keywordMajor>影の暗殺者:</keywordMajor> <speed>移動速度が70%</speed>増加して<status>スロウ効果</status>を受けなくなり、クールダウンが<number of=\"AssassinCDReduction\">7</number>秒に短縮される。"
+                },
+                "KIWI": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "7/7.5/8/8.5/9秒間、移動速度が40%増加してゴースト化し、地形を通過できるようになる。最初に地形に入った時に体力を90/100/110/120/130 (+45% 増加攻撃力)回復する。\n移動不能効果を受けるか、地形の外にいる時間が連続して1.5秒以上になると、このスキルが早めに終了する。\n影の暗殺者: 移動速度が70%増加してスロウ効果を受けなくなり、クールダウンが7秒に短縮される。",
+                    "markup": "7/7.5/8/8.5/9秒間、<speed>移動速度が40%</speed>増加してゴースト化し、地形を通過できるようになる。最初に地形に入った時に<healing>体力を<number of=\"TotalHealing\">90/100/110/120/130 (+45% 増加攻撃力)</number></healing>回復する。<br><br><status>移動不能効果</status>を受けるか、地形の外にいる時間が連続して1.5秒以上になると、このスキルが早めに終了する。<br><br><keywordMajor>影の暗殺者:</keywordMajor> <speed>移動速度が70%</speed>増加して<status>スロウ効果</status>を受けなくなり、クールダウンが<number of=\"AssassinCDReduction\">7</number>秒に短縮される。"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KaynR",
+            "name": "真影侵壊",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r1_primary.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "recharge": [
+                12,
+                11,
+                10
+            ],
+            "range": [
+                550
+            ],
+            "summary": "敵の体の中に侵入して、出てくる時に大ダメージを与える。",
+            "description": "自動効果: 自身がダメージを与えたチャンピオンを3.15秒間マークする。\nマークされた敵に侵入して、対象指定不可になる。2.5秒後または再発動すると外に飛び出し、その敵に150/250/350 (+150% 増加攻撃力)の物理ダメージを与える。\n影の暗殺者: このスキルの射程と飛び出す際の距離が増加し、飛び出した際に「緋眼の大鎌」のクールダウンが解消される。\nダーキンスレイヤー: 代わりに最大体力の15% (+10% / 100 増加攻撃力)の物理ダメージを与えて、体力を11.25% (+7.5% / 100 増加攻撃力)回復する(ダメージ量の75%)。",
+            "details": "対象指定不可のユニットは、敵の通常攻撃やスキルの影響を受けない(すでに攻撃されていた場合は除く)。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 自身がダメージを与えたチャンピオンを3.15秒間マークする。<br><br>マークされた敵に侵入して、対象指定不可になる。<number of=\"InfestDuration\">2.5</number>秒後または<recast>再発動</recast>すると外に飛び出し、その敵に<physicalDamage><number of=\"Damage\">150/250/350 (+150% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br><keywordMajor>影の暗殺者:</keywordMajor> このスキルの射程と飛び出す際の距離が増加し、飛び出した際に<spellName>「緋眼の大鎌」</spellName>のクールダウンが解消される。<br><br><keywordMajor>ダーキンスレイヤー:</keywordMajor> 代わりに<physicalDamage>最大体力の<number of=\"SlayerDamage\" times=\"100\" unit=\"%\">15% (+10% / 100 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えて、<healing>体力を<number of=\"HealValue\" times=\"100\" unit=\"%\">11.25% (+7.5% / 100 増加攻撃力)</number></healing>回復する(ダメージ量の<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">75%</number>)。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AssCastRange": [
+                    750
+                ],
+                "AssassinCastRange": [
+                    750
+                ],
+                "AssassinJumpOutDistance": [
+                    500
+                ],
+                "BaseCastRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "InfestDuration": [
+                    2.5
+                ],
+                "JumpOutDistance": [
+                    300
+                ],
+                "MinimumInfestTime": [
+                    0.5
+                ],
+                "SlayerHealPercent": [
+                    0.75
+                ],
+                "SlayerMaxHPBaseDamage": [
+                    0.15
+                ],
+                "SlayerMaxHPDamagerPer100AD": [
+                    0.001
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+150% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 増加攻撃力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "HealValue": {
+                    "text": "11.25% (+7.5% / 100 増加攻撃力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1125
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% / 100 増加攻撃力",
+                            "values": [
+                                0.00075
+                            ]
+                        }
+                    ]
+                },
+                "SlayerDamage": {
+                    "text": "15% (+10% / 100 増加攻撃力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% / 100 増加攻撃力",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AssassinCastRange": [
+                            950
+                        ],
+                        "AssassinJumpOutDistance": [
+                            700
+                        ],
+                        "SlayerHealPercent": [
+                            0.5
+                        ],
+                        "SlayerMaxHPBaseDamage": [
+                            0.07
+                        ],
+                        "SlayerMaxHPDamagerPer100AD": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "HealValue": {
+                            "text": "3.5% (+2.5% / 100 増加攻撃力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2.5% / 100 増加攻撃力",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        },
+                        "SlayerDamage": {
+                            "text": "7% (+5% / 100 増加攻撃力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% / 100 増加攻撃力",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 自身がダメージを与えたチャンピオンを3.15秒間マークする。\nマークされた敵に侵入して、対象指定不可になる。2.5秒後または再発動すると外に飛び出し、その敵に150/250/350 (+150% 増加攻撃力)の物理ダメージを与える。\n影の暗殺者: このスキルの射程と飛び出す際の距離が増加し、飛び出した際に「緋眼の大鎌」のクールダウンが解消される。\nダーキンスレイヤー: 代わりに最大体力の7% (+5% / 100 増加攻撃力)の物理ダメージを与えて、体力を3.5% (+2.5% / 100 増加攻撃力)回復する(ダメージ量の50%)。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> 自身がダメージを与えたチャンピオンを3.15秒間マークする。<br><br>マークされた敵に侵入して、対象指定不可になる。<number of=\"InfestDuration\">2.5</number>秒後または<recast>再発動</recast>すると外に飛び出し、その敵に<physicalDamage><number of=\"Damage\">150/250/350 (+150% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br><keywordMajor>影の暗殺者:</keywordMajor> このスキルの射程と飛び出す際の距離が増加し、飛び出した際に<spellName>「緋眼の大鎌」</spellName>のクールダウンが解消される。<br><br><keywordMajor>ダーキンスレイヤー:</keywordMajor> 代わりに<physicalDamage>最大体力の<number of=\"SlayerDamage\" times=\"100\" unit=\"%\">7% (+5% / 100 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えて、<healing>体力を<number of=\"HealValue\" times=\"100\" unit=\"%\">3.5% (+2.5% / 100 増加攻撃力)</number></healing>回復する(ダメージ量の<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">50%</number>)。"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KaynRJumpOut",
+                    "name": "真影侵壊",
+                    "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r2_primary.png",
+                    "ranks": 3,
+                    "range": [
+                        500
+                    ],
+                    "description": "このスキルが早めに終了する。",
+                    "castTime": 0,
+                    "channel": [
+                        2
+                    ],
+                    "castRange": [
+                        450
+                    ],
+                    "displayRange": [
+                        500
+                    ],
+                    "targeting": "clampedLocation",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "機動性",
+        "ダイブ"
+    ],
+    "since": "7.14",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03239
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KaynBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.495,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "KaynCritAttack",
+            "castTime": 0.28,
+            "totalTime": 1.8,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

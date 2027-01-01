@@ -1,0 +1,620 @@
+{
+    "id": 60010,
+    "alias": "Jade_Kayle",
+    "name": "凱爾",
+    "title": "審判天使",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60010.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.3,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 501,
+        "healthPerLevel": 93,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "magicResistPerLevel": 0.75,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.485,
+        "manaRegenPerLevel": 0.065,
+        "moveSpeed": 335,
+        "selectionHeight": 240,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KaylePassive",
+            "name": "聖焰",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_eyeforaneye.png",
+            "ranks": 1,
+            "summary": "凱爾將部分魔攻轉化為物攻，並將部分物攻轉化為魔攻。",
+            "description": "凱爾增加15%魔攻的物攻，以及30%物攻的魔攻。\n目前加成：@f1@魔攻及@f2@物攻。",
+            "markup": "凱爾增加<number of=\"ADfromAP\" times=\"100\" unit=\"%\">15%</number>魔攻的<physicalDamage>物攻</physicalDamage>，以及<number of=\"APfromAD\" times=\"100\" unit=\"%\">30%</number>物攻的<magicDamage>魔攻</magicDamage>。<br><br>目前加成：<magicDamage>@f1@魔攻</magicDamage>及<physicalDamage>@f2@物攻</physicalDamage>。",
+            "values": {
+                "ADfromAP": [
+                    0.15
+                ],
+                "APfromAD": [
+                    0.3
+                ],
+                "LevelOneAP": [
+                    16.89
+                ]
+            },
+            "formulas": {
+                "{2c5d3763}": {
+                    "text": "16.89–32.19 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16.89,
+                                17.79,
+                                18.69,
+                                19.59,
+                                20.49,
+                                21.39,
+                                22.29,
+                                23.19,
+                                24.09,
+                                24.99,
+                                25.89,
+                                26.79,
+                                27.69,
+                                28.59,
+                                29.49,
+                                30.39,
+                                31.29,
+                                32.19
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KayleQ",
+            "name": "最終審判",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_reckoning.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                625
+            ],
+            "summary": "凱爾轟擊目標，造成傷害和緩速效果，並附加1層聖焰。",
+            "description": "凱爾轟擊目標，造成60/110/160/210/260 (+80% 魔法攻擊)魔法傷害和35/40/45/50/55%緩速效果，且凱爾對其額外造成8/10/12/14/16%傷害，持續3秒。",
+            "markup": "凱爾轟擊目標，造成<magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>和<number of=\"SlowPercent\" unit=\"%\">35/40/45/50/55%</number><status>緩速</status>效果，且凱爾對其額外造成<number of=\"DamageAmp\" times=\"100\" unit=\"%\">8/10/12/14/16%</number>傷害，持續<number of=\"Duration\">3</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "緩速",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "傷害增幅",
+                    "text": "8/10/12/14/16%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DamageAmp": [
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16
+                ],
+                "Duration": [
+                    3
+                ],
+                "SlowPercent": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KayleQ",
+                    "speed": 1000,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KayleW",
+            "name": "天賜聖典",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_angelicembrace.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                700
+            ],
+            "summary": "凱爾祝福一名友方英雄，使其提升跑速並回復生命。",
+            "description": "凱爾祝福一名友方英雄，使其提升12%跑速，持續10秒，並回復65/105/145/185/225 (+50% 魔法攻擊)生命。",
+            "markup": "凱爾祝福一名友方英雄，使其提升<number of=\"MoveSpeed\" times=\"100\" unit=\"%\">12%</number><speed>跑速</speed>，持續<number of=\"Duration\">10</number>秒，並回復<healing><number of=\"TotalHeal\">65/105/145/185/225 (+50% 魔法攻擊)</number>生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "治療",
+                    "text": "65/105/145/185/225"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseHeal": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "Duration": [
+                    10
+                ],
+                "MoveSpeed": [
+                    0.12
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "65/105/145/185/225 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                700
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KayleE",
+            "name": "正義之怒",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_righteousfury.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 魔力",
+            "summary": "凱爾增加攻擊距離，且普攻會對目標及鄰近敵軍造成額外傷害。",
+            "description": "凱爾的攻擊距離增加400，持續10秒，且普攻命中時額外造成4/10/16/22/28 (+30% 魔法攻擊)魔法傷害，鄰近敵軍遭攻擊時則受到4/10/16/22/28 (+20/25/30/35/40% 物理攻擊) (+30% 魔法攻擊)魔法傷害。",
+            "markup": "凱爾的攻擊距離增加<number of=\"BonusRange\">400</number>，持續<number of=\"Duration\">10</number>秒，且普攻命中時額外造成<magicDamage><number of=\"TargetDamage\">4/10/16/22/28 (+30% 魔法攻擊)</number>魔法傷害</magicDamage>，鄰近敵軍遭攻擊時則受到<magicDamage><number of=\"SplashDamage\">4/10/16/22/28 (+20/25/30/35/40% 物理攻擊) (+30% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "濺射傷害",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "BonusRange": [
+                    400
+                ],
+                "Duration": [
+                    10
+                ],
+                "SplashADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SplashRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "SplashDamage": {
+                    "text": "4/10/16/22/28 (+20/25/30/35/40% 物理攻擊) (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% 物理攻擊",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TargetDamage": {
+                    "text": "4/10/16/22/28 (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.1,
+            "targeting": "self",
+            "canCancelChannel": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KayleR",
+            "name": "聖光顯靈",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_intervention.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                75,
+                50
+            ],
+            "costText": "100/75/50 魔力",
+            "range": [
+                1200
+            ],
+            "summary": "凱爾對目標降下聖光，使其在短時間內免疫所有傷害。",
+            "description": "凱爾以聖光照耀一名友方英雄，使其在2.5秒內獲得無敵效果。",
+            "markup": "凱爾以聖光照耀一名友方英雄，使其在<number of=\"Duration\">2.5</number>秒內獲得無敵效果。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "超級主C",
+        "普攻"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KayleBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KayleCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

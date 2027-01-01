@@ -1,0 +1,1146 @@
+{
+    "id": 200,
+    "alias": "Belveth",
+    "name": "Bel'Veth",
+    "title": "the Empress of the Void",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/200.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 28,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 1.5,
+        "attackRange": 150,
+        "attackSpeed": 0.67,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 105,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BelvethPassive",
+            "name": "Death in Lavender",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belveth_passive.png",
+            "ranks": 1,
+            "summary": "Bel'Veth gains permanent attack speed stacks after taking down large minions and monsters and champions. She also gains temporary bonus attack speed after using an ability.",
+            "description": "After using an Ability, Bel'Veth becomes Ghosted and gains 20% Attack Speed for 3 seconds.\nBel'veth gains 1 Lavender stack for large minion and monster takedowns and 2 Lavender stacks for champion and epic monster takedowns. Each stack permanently grants 0.1–2% (level 1–18) Attack Speed.\nTotal bonus Attack Speed: 0.1–2% (level 1–18) per stack",
+            "details": "Bel'Veth does not gain Attack Speed on level up and has no cap on Attack Speed.\nGhosted units can pass through other units.",
+            "markup": "After using an Ability, Bel'Veth becomes Ghosted and gains <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> Attack Speed</attackSpeed> for <number of=\"SheenDuration\">3</number> seconds.<br><br>Bel'veth gains <keywordMajor><number of=\"MonsterStacks\">1</number> Lavender</keywordMajor> stack for large minion and monster takedowns and <keywordMajor><number of=\"ChampionStacks\">2</number> Lavender</keywordMajor> stacks for champion and epic monster takedowns. Each stack permanently grants <attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–2% (level 1–18)</number> Attack Speed</attackSpeed>.<br><br>Total bonus <attackSpeed>Attack Speed</attackSpeed>: <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–2% (level 1–18) per stack</number></attackSpeed>",
+            "values": {
+                "ARAMBonusStacks": [
+                    1
+                ],
+                "ASPerStackInitialBonusPerLevel": [
+                    0.05
+                ],
+                "ASPerStackLevel11BonusPerLevel": [
+                    0.15
+                ],
+                "ASPerStackLevel1Value": [
+                    0.1
+                ],
+                "ASPerStackLevel6BonusPerLevel": [
+                    0.1
+                ],
+                "AdditionalBonusAtThisLevel": [
+                    0
+                ],
+                "AttackADRatio": [
+                    1
+                ],
+                "BaronBuffDuration": [
+                    180
+                ],
+                "BrawlBonusStacks": [
+                    2
+                ],
+                "ChampionStacks": [
+                    2
+                ],
+                "MonsterStacks": [
+                    1
+                ],
+                "OnHitRatio": [
+                    1
+                ],
+                "SheenDuration": [
+                    3
+                ],
+                "SheenNumberOfAttacks": [
+                    2
+                ],
+                "TakedownDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AttackSpeedPerStack": {
+                    "text": "0.1–2 (level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "SheenSpeedPerStack": {
+                    "text": "20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackSpeedFromStacks": {
+                    "text": "0.1–2 (level 1–18) per stack",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.1–2 (level 1–18) per stack",
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ASPerStackLevel11BonusPerLevel": [
+                            0.1
+                        ],
+                        "ASPerStackLevel6BonusPerLevel": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "AttackSpeedPerStack": {
+                            "text": "0.1–1.5 (level 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalAttackSpeedFromStacks": {
+                            "text": "0.1–1.5 (level 1–18) per stack",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.1–1.5 (level 1–18) per stack",
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "After using an Ability, Bel'Veth becomes Ghosted and gains 20% Attack Speed for 3 seconds.\nBel'veth gains 1 Lavender stack for large minion and monster takedowns and 2 Lavender stacks for champion and epic monster takedowns. Each stack permanently grants 0.1–1.5% (level 1–18) Attack Speed.\nTotal bonus Attack Speed: 0.1–1.5% (level 1–18) per stack",
+                    "markup": "After using an Ability, Bel'Veth becomes Ghosted and gains <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> Attack Speed</attackSpeed> for <number of=\"SheenDuration\">3</number> seconds.<br><br>Bel'veth gains <keywordMajor><number of=\"MonsterStacks\">1</number> Lavender</keywordMajor> stack for large minion and monster takedowns and <keywordMajor><number of=\"ChampionStacks\">2</number> Lavender</keywordMajor> stacks for champion and epic monster takedowns. Each stack permanently grants <attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–1.5% (level 1–18)</number> Attack Speed</attackSpeed>.<br><br>Total bonus <attackSpeed>Attack Speed</attackSpeed>: <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–1.5% (level 1–18) per stack</number></attackSpeed>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "BelvethPassiveMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "BelvethQ",
+            "name": "Void Surge",
+            "icon": "game/assets/characters/belveth/hud/icons2d/bv_q_1.png",
+            "ranks": 5,
+            "cooldown": [
+                4,
+                3.25,
+                2.5,
+                1.75,
+                1
+            ],
+            "costText": "No Cost",
+            "range": [
+                450
+            ],
+            "summary": "Bel'Veth dashes in a chosen direction and damages all enemies she passes through.",
+            "description": "Bel'Veth dashes, dealing 12/14/16/18/20 (+105% AD) physical damage to enemies she passes through.\nEach direction has an unique Cooldown of @f1@ seconds that scales down based on her Attack Speed.",
+            "details": "Applies On-Hit Effects to the first target hit.\nEach 1% Attack Speed is equivalent to 0.2 Ability Haste for this Ability's per-direction Cooldown.\nBel'Veth does an additional 70 physical damage to monsters.",
+            "markup": "Bel'Veth dashes, dealing <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+105% AD)</number> physical damage</physicalDamage> to enemies she passes through.<br><br>Each direction has an unique Cooldown of @f1@ seconds that scales down based on her <attackSpeed>Attack Speed</attackSpeed>.<br>",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "Cooldown Per Direction",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "4/3.25/2.5/1.75/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "AttackSpeed": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    2
+                ],
+                "BaseDashSpeed": [
+                    850
+                ],
+                "BaseHealthSteal": [
+                    0.01,
+                    0.02,
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "CDReduction": [
+                    0.5
+                ],
+                "Damage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "DashDistance": [
+                    400
+                ],
+                "MaxDistanceOverWalls": [
+                    625
+                ],
+                "MinonMod": [
+                    1
+                ],
+                "MonsterMod": [
+                    70
+                ],
+                "NumberOfAttacks": [
+                    2
+                ],
+                "PerSideCDAttackSpeedMultiplier": [
+                    0.2
+                ],
+                "PerSideCooldown": [
+                    16,
+                    15,
+                    14,
+                    13,
+                    12
+                ],
+                "RiftDashSpeed": [
+                    1500
+                ],
+                "SpeedDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "12/14/16/18/20 (+105% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% AD",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{290ee56e}": {
+                    "text": "100% × attack speed",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "100% × attack speed",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "12/14/16/18/20 (+95% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        14,
+                                        16,
+                                        18,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "95% AD",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bel'Veth dashes, dealing 12/14/16/18/20 (+95% AD) physical damage to enemies she passes through.\nEach direction has an unique Cooldown of @f1@ seconds that scales down based on her Attack Speed.",
+                    "markup": "Bel'Veth dashes, dealing <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+95% AD)</number> physical damage</physicalDamage> to enemies she passes through.<br><br>Each direction has an unique Cooldown of @f1@ seconds that scales down based on her <attackSpeed>Attack Speed</attackSpeed>.<br>"
+                },
+                "URF": {
+                    "values": {
+                        "PerSideCooldown": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation"
+        },
+        {
+            "slot": "W",
+            "spell": "BelvethW",
+            "name": "Above and Below",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "No Cost",
+            "range": [
+                715
+            ],
+            "summary": "Bel'Veth slams her tail to the ground, damaging, knocking up, and slowing her enemies.",
+            "description": "Bel'Veth slams her tail, dealing 80/140/200/260/320 (+150% bonus ap) magic damage, Knocking Up foes for 0.6/0.7/0.8/0.9/1 seconds, and Slowing them by 30% for 2 seconds. If a champion is hit, this refreshes the Cooldown of Void Surge in that direction.",
+            "markup": "Bel'Veth slams her tail, dealing <magicDamage><number of=\"Damage\">80/140/200/260/320 (+150% bonus ap)</number> magic damage</magicDamage>, <status>Knocking Up</status> foes for <number of=\"Duration\">0.6/0.7/0.8/0.9/1</number> seconds, and <status>Slowing</status> them by <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30%</number> for <number of=\"SlowDuration\">2</number> seconds. If a champion is hit, this refreshes the Cooldown of <spellName>Void Surge</spellName> in that direction.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Knockup Duration",
+                    "text": "0.6/0.7/0.8/0.9/1"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "Duration": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+150% bonus ap)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "150% bonus ap",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BelvethW",
+                    "speed": 300000,
+                    "width": 100,
+                    "castRange": [
+                        715
+                    ]
+                }
+            ],
+            "castRange": [
+                715
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BelvethE",
+            "name": "Royal Maelstrom",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethe.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "costText": "No Cost",
+            "range": [
+                500
+            ],
+            "summary": "Bel'Veth roots herself in place, channeling a storm of slashes around her that targets the lowest-health enemy and grants her lifesteal and damage reduction.",
+            "description": "Bel'Veth channels and slashes around herself, gaining 20/30/40/50/60% Damage Reduction, 20/25/30/35/40% Life Steal, and Attacking @f2.0@ times over 1.5 seconds with the number of Attacks increasing based on her Attack Speed. Each Attack strikes the lowest-health enemy, dealing 10/12/14/16/18 (+12% AD) to 20/24/28/32/36 (+24% AD) physical damage based on the target's missing Health.\nUsing another Ability or Recasting ends this Ability early.",
+            "details": "Attacks from this Ability deal 200% damage to monsters and apply On-Hit Effects at 12% to 24% effectiveness based on the target's missing Health.",
+            "markup": "Bel'Veth channels and slashes around herself, gaining <number of=\"DRPercent\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> Damage Reduction, <number of=\"TotalLifesteal\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> Life Steal, and Attacking @f2.0@ times over <number of=\"TotalDuration\">1.5</number> seconds with the number of Attacks increasing based on her <attackSpeed>Attack Speed</attackSpeed>. Each Attack strikes the lowest-health enemy, dealing <physicalDamage><number of=\"DamagePerStrike\">10/12/14/16/18 (+12% AD)</number></physicalDamage> to <physicalDamage><number of=\"MaxDamagePerStrikeTooltip\">20/24/28/32/36 (+24% AD)</number> physical damage</physicalDamage> based on the target's missing Health.<br><br>Using another Ability or <recast>Recasting</recast> ends this Ability early.<br>",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "10/12/14/16/18"
+                },
+                {
+                    "name": "Damage Reduction",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Life Steal",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "24/21/18/15/12"
+                }
+            ],
+            "values": {
+                "AttackSpeedMult": [
+                    8
+                ],
+                "BonusLifeSteal": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "DRPercent": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "DamagePerHit": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18
+                ],
+                "MissingHealthMult": [
+                    1
+                ],
+                "MonsterMod": [
+                    2
+                ],
+                "NumberOfStrikes": [
+                    6
+                ],
+                "OnHitRatio": [
+                    0.12
+                ],
+                "TotalDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamagePerStrike": {
+                    "text": "10/12/14/16/18 (+12% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% AD",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerStrikeTooltip": {
+                    "text": "20/24/28/32/36 (+24% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "24% AD",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalLifesteal": {
+                    "text": "20/25/30/35/40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalStrikes": {
+                    "text": "6 (+2.4 × bonus attack speed)",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "2.4 × bonus attack speed",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitRatio": [
+                            0.08
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f2.0"
+            ],
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "self",
+            "isChannel": true
+        },
+        {
+            "slot": "R",
+            "spell": "BelvethR",
+            "name": "Endless Banquet",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethr.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "costText": "No Cost",
+            "range": [
+                450
+            ],
+            "summary": "Bel'Veth consumes Void coral remnants, transforming into her true form and increasing her max health, attack range, and attack speed. Consuming the Void coral remnants of a Void epic monster will grant her the power to summon Void remora.",
+            "description": "Passive: Attacks deal an additional 2/4/6 (+3% bonus AD) true damage, stacking infinitely. Takedowns against champions and epic monsters leave behind a piece of Void Coral.\nActive: Bel'Veth consumes a Void Coral, gaining 1 Lavender stack and activating her true form. Void Coral from void epic monsters causes minions that die nearby to become Void Remora. While casting, Bel'Veth Slows nearby enemies before exploding, dealing 150/200/250 (+150% AP) + 20% missing-Health true damage.\nIn her true form, Bel'Veth gains 100/250/400 (+150% AP) (+150% bonus AD) max Health, 25/75/125 Attack range, 6/13/20% Total Attack Speed, and Void Surge can pass through walls.\nTrue form lasts 45 seconds, increased to 90 seconds at 40 Lavender stacks. At 80 Lavender stacks, true form lasts until death.",
+            "details": "Void Remora count as lane minions with 20/45/70% Health and 110% Attack Damage.\nThe applied Slow ramps up to 99% while Bel'Veth consumes Void Coral.\nThe passive deals a maximum of 16/32/48 (+24% bonus AD) true damage to epic monsters.\nWhile in true form, consuming Void Coral renews the form's duration and restores 100/250/400 Health.",
+            "markup": "<spellPassive>Passive:</spellPassive> Attacks deal an additional <trueDamage><number of=\"FinalOnHitDamage\">2/4/6 (+3% bonus AD)</number> true damage</trueDamage>, stacking infinitely. Takedowns against champions and epic monsters leave behind a piece of Void Coral.<br><br><spellActive>Active:</spellActive> Bel'Veth consumes a Void Coral, gaining <keywordMajor><number of=\"PassiveStacksOnDevour\">1</number> Lavender</keywordMajor> stack and activating her true form. Void Coral from void epic monsters causes minions that die nearby to become Void Remora. While casting, Bel'Veth <status>Slows</status> nearby enemies before exploding, dealing <trueDamage><number of=\"TotalExplosionDamage\">150/200/250 (+150% AP)</number> + <number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">20%</number> missing-Health true damage</trueDamage>.<br><br>In her true form, Bel'Veth gains <healing><number of=\"MaxHealthOnDevour\">100/250/400 (+150% AP) (+150% bonus AD)</number> max Health</healing>, <number of=\"BonusAARange\">25/75/125</number> Attack range, <attackSpeed><number of=\"TotalASMod\" times=\"100\" unit=\"%\">6/13/20%</number> Total Attack Speed</attackSpeed>, and <spellName>Void Surge</spellName> can pass through walls.<br><br><rules>True form lasts <number of=\"SteroidDuration\">45</number> seconds, increased to <number of=\"SteroidDurationUpgrade\">90</number> seconds at <keywordMajor><number of=\"StackThresholdForUpgrade\">40</number> Lavender</keywordMajor> stacks. At <keywordMajor><number of=\"StackThresholdForPermanent\">80</number> Lavender</keywordMajor> stacks, true form lasts until death.</rules><br><br><br>",
+            "levelUp": [
+                {
+                    "name": "On-Hit Damage",
+                    "text": "2/4/6"
+                },
+                {
+                    "name": "Explosion Damage",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "Bonus Health",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "Attack Speed",
+                    "text": "6/13/20%"
+                },
+                {
+                    "name": "Range",
+                    "text": "25/75/125"
+                },
+                {
+                    "name": "Void Remora Health",
+                    "text": "20/45/70%"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    500
+                ],
+                "BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "BaseMaxHealth": [
+                    100,
+                    250,
+                    400
+                ],
+                "BonusAARange": [
+                    25,
+                    75,
+                    125
+                ],
+                "CorpseDuration": [
+                    15
+                ],
+                "MaxEpicMonsterStacks": [
+                    8
+                ],
+                "MaxExecuteVsMonsters": [
+                    1500
+                ],
+                "MeleeVoidlingSkinScaleMod": [
+                    0.15
+                ],
+                "MinionRadius": [
+                    1000
+                ],
+                "MissingHealthDamage": [
+                    0.2
+                ],
+                "OOCMS": [
+                    0
+                ],
+                "OnHitDamage": [
+                    2,
+                    4,
+                    6
+                ],
+                "PassiveStacksOnDevour": [
+                    1
+                ],
+                "RPassiveStackDuration": [
+                    5
+                ],
+                "SizeIncreasePercent": [
+                    0.05,
+                    0.13,
+                    0.21
+                ],
+                "StackThresholdForPermanent": [
+                    80
+                ],
+                "StackThresholdForUpgrade": [
+                    40
+                ],
+                "SteroidDuration": [
+                    45
+                ],
+                "SteroidDurationUpgrade": [
+                    90
+                ],
+                "TotalASMod": [
+                    0.06,
+                    0.13,
+                    0.2
+                ],
+                "VoidDuration": [
+                    180
+                ],
+                "VoidlingADScale": [
+                    1.1
+                ],
+                "VoidlingHPScale": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "VoidlingMovementSpeedMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "FinalOnHitDamage": {
+                    "text": "2/4/6 (+3% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                4,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% bonus AD",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthOnDevour": {
+                    "text": "100/250/400 (+150% AP) (+150% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                250,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% bonus AD",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxMonsterOnHitTooltip": {
+                    "text": "16/32/48 (+24% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                32,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "24% bonus AD",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "150/200/250 (+150% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Auto-attack",
+        "Mobile"
+    ],
+    "since": "12.11",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01355
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BelvethBasicAttack",
+            "probability": 1,
+            "castTime": 0.22,
+            "totalTime": 1.493,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "BelvethBasicAttack2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

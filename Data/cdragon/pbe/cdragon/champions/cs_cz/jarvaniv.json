@@ -1,0 +1,688 @@
+{
+    "id": 59,
+    "alias": "JarvanIV",
+    "name": "Jarvan IV.",
+    "title": "Vzor Demacie",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/59.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 104,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 55,
+        "manaRegen": 1.3,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JarvanIVMartialCadence",
+            "name": "Válečná kadence",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivp.png",
+            "ranks": 1,
+            "summary": "Jarvanův první základní útok vedený proti nepříteli způsobí bonusové fyzické poškození, jehož výše se odvíjí od aktuálního zdraví cíle. Tento efekt se může na každém protivníkovi aktivovat jen jednou za několik sekund.",
+            "description": "Jarvanovy útoky způsobují dodatečné fyzické poškození ve výši 8% aktuálního zdraví. Tento efekt má u každého cíle přebíjecí dobu 6/5/4/3 (Úroveň 1/6/11/16) sek.",
+            "details": "Jiným jednotkám než šampionům může tato schopnost způsobit minimálně 20 a maximálně 400 bodů poškození.",
+            "markup": "Jarvanovy útoky způsobují dodatečné <physicalDamage>fyzické poškození ve výši <number of=\"TooltipCurrentHealthDamage\" times=\"100\" unit=\"%\">8%</number> aktuálního zdraví</physicalDamage>. Tento efekt má u každého cíle přebíjecí dobu <number of=\"TooltipCooldown\">6/5/4/3 (Úroveň 1/6/11/16)</number> sek.",
+            "values": {
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ],
+                "TooltipCurrentHealthDamage": [
+                    0.08
+                ]
+            },
+            "formulas": {
+                "TooltipCooldown": {
+                    "text": "6/5/4/3 (Úroveň 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "JarvanIVDragonStrike",
+            "name": "Dračí útok",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                770
+            ],
+            "summary": "Jarvan IV. prodlouží své kopí, čímž způsobí fyzické poškození nepřátelům v cestě a sníží jim hodnotu brnění. Navíc se tím Jarvan přitáhne k Demacijské standartě, přičemž odhodí všechny nepřátele v cestě.",
+            "description": "Jarvan prodlouží své kopí, nepřátelům tak způsobí 90/130/170/210/250 (+145% bonusového ÚP) bodů fyzického poškození a na 3 sek. je připraví o 10/14/18/22/26% brnění.\nPokud se kopí a Demacijská standarta dotknou, Jarvan se k ní přitáhne a jednotky, se kterými se při tom srazí, vyhodí na 0,75 sek. do vzduchu.",
+            "details": "Jarvan se může přitáhnout, i když je znehybněný.",
+            "markup": "Jarvan prodlouží své kopí, nepřátelům tak způsobí <physicalDamage><number of=\"TotalDamage\">90/130/170/210/250 (+145% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a na 3 sek. je připraví o <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> brnění</scaleArmor>.<br><br>Pokud se kopí a <spellName>Demacijská standarta</spellName> dotknou, Jarvan se k ní přitáhne a jednotky, se kterými se při tom srazí, vyhodí na 0,75 sek. <status>do vzduchu</status>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Snížení hodnoty brnění",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "BaseARShred": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+145% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "145% bonusového ÚP",
+                            "values": [
+                                1.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+145% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "145% bonusového ÚP",
+                                    "values": [
+                                        1.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jarvan prodlouží své kopí, nepřátelům tak způsobí 70/110/150/190/230 (+145% bonusového ÚP) bodů fyzického poškození a na 3 sek. je připraví o 10/14/18/22/26% brnění.\nPokud se kopí a Demacijská standarta dotknou, Jarvan se k ní přitáhne a jednotky, se kterými se při tom srazí, vyhodí na 0,75 sek. do vzduchu.",
+                    "markup": "Jarvan prodlouží své kopí, nepřátelům tak způsobí <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+145% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a na 3 sek. je připraví o <scaleArmor><number of=\"BaseARShred\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> brnění</scaleArmor>.<br><br>Pokud se kopí a <spellName>Demacijská standarta</spellName> dotknou, Jarvan se k ní přitáhne a jednotky, se kterými se při tom srazí, vyhodí na 0,75 sek. <status>do vzduchu</status>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JarvanIVGoldenAegis",
+            "name": "Zlatý štít",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Jarvan IV. povolá pradávné krále Demacie, aby ho zaštítili před újmou a zpomalili okolní nepřátele.",
+            "description": "Jarvan vyvolá ochrannou bariéru, která na 2 sek. zpomalí okolní nepřátele o 15/20/25/30/35% a jemu poskytne štít o síle 60/80/100/120/140 (+70% bonusového ÚP) bodů, tato hodnota se zvyšuje o 1.3% maximálního zdraví za každého zasaženého nepřátelského šampiona.",
+            "markup": "Jarvan vyvolá ochrannou bariéru, která na 2 sek. <status>zpomalí</status> okolní nepřátele o <number of=\"BaseSlowAmount\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> a jemu poskytne <shield>štít o síle <number of=\"TotalShield\">60/80/100/120/140 (+70% bonusového ÚP)</number> bodů</shield>, tato hodnota se zvyšuje o <shield><number of=\"BonusShield\">1.3% maximálního zdraví</number></shield> za každého zasaženého nepřátelského šampiona.",
+            "levelUp": [
+                {
+                    "name": "Síla štítu",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseSlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "BonusShield": {
+                    "text": "1.3% maximálního zdraví",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1.3% maximálního zdraví",
+                            "values": [
+                                0.013
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "60/80/100/120/140 (+70% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% bonusového ÚP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JarvanIVDemacianStandard",
+            "name": "Demacijská standarta",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                860
+            ],
+            "summary": "Jarvan IV. nosí zástavu Demacie, čímž získává pasivní bonus k rychlosti útoků. Po aktivaci Demacijské standarty může na zem umístit demacijskou vlajku, která okamžitě způsobí magické poškození a okolním spojeneckým šampionům zvýší rychlost útoků.",
+            "description": "Pasivní efekt: Jarvan získá 20/22.5/25/27.5/30% k rychlosti útoků.\nAktivace: Jarvan hodí svou standartu na zvolenou pozici, způsobí 80/120/160/200/240 (+80% SS) bodů magického poškození a spojencům v její blízkosti poskytne na 8 sek. 20/22.5/25/27.5/30% k rychlosti útoků.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Jarvan získá <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> k rychlosti útoků</attackSpeed>.<br><br><spellActive>Aktivace:</spellActive> Jarvan hodí svou standartu na zvolenou pozici, způsobí <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% SS)</number> bodů magického poškození</magicDamage> a spojencům v její blízkosti poskytne na 8 sek. <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> k rychlosti útoků</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Pasivní rychlost útoků",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Rychlost útoků – aktivní",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseAuraAS": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "EBehindJarvanCheck": [
+                    400
+                ],
+                "EDashSpeed": [
+                    1400
+                ],
+                "EKnockUpAoE": [
+                    180
+                ],
+                "PermanentAttackSpeed": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/120/160/200/240 (+140% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% SS",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Jarvan získá 20/22.5/25/27.5/30% k rychlosti útoků.\nAktivace: Jarvan hodí svou standartu na zvolenou pozici, způsobí 80/120/160/200/240 (+140% SS) bodů magického poškození a spojencům v její blízkosti poskytne na 8 sek. 20/22.5/25/27.5/30% k rychlosti útoků.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Jarvan získá <attackSpeed><number of=\"PermanentAttackSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> k rychlosti útoků</attackSpeed>.<br><br><spellActive>Aktivace:</spellActive> Jarvan hodí svou standartu na zvolenou pozici, způsobí <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+140% SS)</number> bodů magického poškození</magicDamage> a spojencům v její blízkosti poskytne na 8 sek. <attackSpeed><number of=\"BaseAuraAS\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> k rychlosti útoků</attackSpeed>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JarvanIVCataclysm",
+            "name": "Pohroma",
+            "icon": "game/assets/characters/jarvaniv/hud/icons2d/jarvanivr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Jarvan IV. se hrdinsky vrhne na cíl uprostřed bitvy, a to s takovou silou, že přetvoří oblast kolem sebe v arénu. Okolním nepřátelům je při dopadu způsobeno poškození.",
+            "description": "Jarvan se hrdinsky vrhne po nepřátelském šampionovi, způsobí jemu i okolním protivníkům 200/325/450 (+180% bonusového ÚP) bodů fyzického poškození a na 3.5 sek. kolem něj vytvoří oblast neprůchodného terénu.\nOpětovným sesláním může Jarvan tento terén zničit.",
+            "markup": "Jarvan se hrdinsky vrhne po nepřátelském šampionovi, způsobí jemu i okolním protivníkům <physicalDamage><number of=\"DamageCalc\">200/325/450 (+180% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a na <number of=\"WallDuration\">3.5</number> sek. kolem něj vytvoří oblast neprůchodného terénu.<br><br><recast>Opětovným sesláním</recast> může Jarvan tento terén zničit.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+180% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% bonusového ÚP",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Výpady",
+        "Omezující efekty"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03683
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

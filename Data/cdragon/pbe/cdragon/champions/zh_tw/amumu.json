@@ -1,0 +1,631 @@
+{
+    "id": 32,
+    "alias": "Amumu",
+    "name": "阿姆姆",
+    "title": "殤之木乃伊",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/32.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.736,
+        "attackSpeedPerLevel": 2.18,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 685,
+        "healthPerLevel": 94,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 285,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmumuP",
+            "name": "詛咒之觸",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_passive.png",
+            "ranks": 1,
+            "summary": "阿姆姆的普攻會使敵人受到 詛咒，敵人受到任何魔法傷害時將承受額外真實傷害。",
+            "description": "阿姆姆的攻擊會詛咒他的敵人 3 秒，使其從所有來源的魔法傷害中承受額外 10% 真實傷害。",
+            "markup": "阿姆姆的攻擊會<keywordMajor>詛咒</keywordMajor>他的敵人 <number of=\"DebuffDuration\">3</number> 秒，使其從所有來源的魔法傷害中承受額外 <trueDamage><number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> 真實傷害</trueDamage>。",
+            "values": {
+                "DamageAmp": [
+                    0.1
+                ],
+                "DebuffDuration": [
+                    3
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BandageToss",
+            "name": "繃帶牽引",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "range": [
+                1100
+            ],
+            "summary": "阿姆姆向目標投擲粘稠的繃帶，將自己拉向目標，並對目標造成傷害和暈眩效果。",
+            "description": "阿姆姆射出一條繃帶，將自己拉向第一位命中的敵軍，使其暈眩1秒，並造成70/95/120/145/170 (+85% 魔法攻擊)魔法傷害。\n此技能有2個充能。",
+            "markup": "阿姆姆射出一條繃帶，將自己拉向第一位命中的敵軍，使其<status>暈眩</status><number of=\"StunDuration\">1</number>秒，並造成<magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+85% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br>此技能有2個充能。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "充能時間",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+85% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% 魔法攻擊",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SadMummyBandageToss",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuraofDespair",
+            "name": "絕望",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "每秒 8 魔力",
+            "range": [
+                300
+            ],
+            "summary": "周圍敵人陷入絕望，每秒損失相當於其最大生命一定百分比的生命，並刷新他們身上的詛咒。",
+            "description": "啟動：阿姆姆開始哭泣，每秒對附近的敵人造成10外加1/1.25/1.5/1.75/2% (+0.5% / 100 魔法攻擊)最大生命的魔法傷害並刷新詛咒。",
+            "markup": "<toggle>啟動：</toggle>阿姆姆開始哭泣，每秒對附近的敵人造成<magicDamage><number of=\"BaseDamage\">10</number>外加<number of=\"TotalHealthDamage\" unit=\"%\">1/1.25/1.5/1.75/2% (+0.5% / 100 魔法攻擊)</number>最大生命的魔法傷害</magicDamage>並刷新<keywordMajor>詛咒</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "百分比生命傷害",
+                    "text": "1/1.25/1.5/1.75/2%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.005
+                ],
+                "BaseDamage": [
+                    10
+                ],
+                "HealthDamage": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "1/1.25/1.5/1.75/2 (+0.5% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                1,
+                                1.25,
+                                1.5,
+                                1.75,
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% 魔法攻擊",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "{8a96509c}": {
+                    "text": "0.005/0.00625/0.0075/0.00875/0.01 (+0.0025% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005,
+                                0.00625,
+                                0.0075,
+                                0.00875,
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.0025% 魔法攻擊",
+                            "values": [
+                                2.5e-05
+                            ]
+                        }
+                    ]
+                },
+                "{c8e45bc3}": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Tantrum",
+            "name": "憤怒",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 魔力",
+            "range": [
+                350
+            ],
+            "summary": "永久減少阿姆姆所受的物理傷害。阿姆姆可以發洩他的怒火，對周圍的敵人造成傷害。阿姆姆被攻擊一次，憤怒的冷卻時間就會減少。",
+            "description": "被動：阿姆姆受到的物理傷害降低5/7/9/11/13 (+3% 額外物理防禦) (+3% 額外魔法防禦)。此外，當阿姆姆被普攻命中時，此技能的冷卻時間會縮短0.75秒。\n主動：阿姆姆大發脾氣，對鄰近敵軍造成65/95/125/155/185 (+50% 魔法攻擊)魔法傷害。",
+            "details": "傷害減免效果無法降低至 50% 以下。",
+            "markup": "<spellPassive>被動：</spellPassive>阿姆姆受到的物理傷害降低<number of=\"DamageReduction\">5/7/9/11/13 (+3% 額外物理防禦) (+3% 額外魔法防禦)</number>。此外，當阿姆姆被普攻命中時，此技能的冷卻時間會縮短<number of=\"CDROnHit\">0.75</number>秒。<br><br><spellActive>主動：</spellActive>阿姆姆大發脾氣，對鄰近敵軍造成<magicDamage><number of=\"TantrumDamage\">65/95/125/155/185 (+50% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害減免",
+                    "text": "5/7/9/11/13"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "傷害",
+                    "text": "65/95/125/155/185"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamageReduction": [
+                    5,
+                    7,
+                    9,
+                    11,
+                    13
+                ],
+                "CDROnHit": [
+                    0.75
+                ],
+                "FlatDamageReductionMax": [
+                    0.5
+                ],
+                "PassiveScaling": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "5/7/9/11/13 (+3% 額外物理防禦) (+3% 額外魔法防禦)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                7,
+                                9,
+                                11,
+                                13
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "3% 額外物理防禦",
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "3% 額外魔法防禦",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "TantrumDamage": {
+                    "text": "65/95/125/155/185 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CurseoftheSadMummy",
+            "name": "木乃伊之咒",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                125,
+                100
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 魔力",
+            "range": [
+                550
+            ],
+            "summary": "阿姆姆用繃帶將附近敵方單位通通纏住，對目標造成傷害並使其暈眩，並在他們身上附加詛咒。",
+            "description": "阿姆姆用繃帶緊纏目標，暈眩 目標 1.5 秒，造成 200/300/400 (+80% 魔法攻擊) 魔法傷害，且使目標身上附帶 詛咒。",
+            "details": "此技能會 擊倒 敵人。",
+            "markup": "阿姆姆用繃帶緊纏目標，<status>暈眩</status> 目標 <number of=\"RDuration\">1.5</number> 秒，造成 <magicDamage><number of=\"RCalculatedDamage\">200/300/400 (+80% 魔法攻擊)</number> 魔法傷害</magicDamage>，且使目標身上附帶 <keywordMajor>詛咒</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "魔力消耗",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "150/125/100"
+                },
+                {
+                    "name": "傷害",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "RCoefficient": [
+                    0.8
+                ],
+                "RDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "200/300/400 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "控場",
+        "開戰先鋒"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01076
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmumuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "AmumuCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "AmumuBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

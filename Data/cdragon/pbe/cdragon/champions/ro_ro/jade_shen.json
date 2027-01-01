@@ -1,0 +1,711 @@
+{
+    "id": 60098,
+    "alias": "Jade_Shen",
+    "name": "Shen",
+    "title": "Ochiul crepusculului",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60098.png",
+    "resource": "Energie",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 19,
+        "armorPerLevel": 4,
+        "attackDamage": 57.875,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 175,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShenPassive",
+            "name": "Lovitura Ki",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_kistrike.png",
+            "ranks": 1,
+            "cooldown": [
+                11
+            ],
+            "summary": "Periodic, următorul atac al lui Shen provoacă daune bonus. De fiecare dată când Shen atacă un minion, un monstru sau un campion, timpul de reactivare al ''Loviturii Ki'' se reduce.",
+            "description": "La fiecare 9 secunde, următorul atac de bază al lui Shen reface 10/20/30 (Nivel 1/7/13) energie și provoacă încă 8–76 (Nivel 1–18) (+10% viață bonus) daune magice. De fiecare dată când Shen atacă un minion, un monstru sau un campion, timpul de reactivare al pasivei lui Shen se reduce cu 1 secundă.",
+            "markup": "La fiecare <number of=\"PassiveCooldown\">9</number> secunde, următorul atac de bază al lui Shen reface <number of=\"{f1de9730}\">10/20/30 (Nivel 1/7/13)</number> energie și provoacă încă <magicDamage><number of=\"{5abc5b7f}\">8–76 (Nivel 1–18) (+10% viață bonus)</number> daune magice</magicDamage>. De fiecare dată când Shen atacă un minion, un monstru sau un campion, timpul de reactivare al pasivei lui Shen se reduce cu <number of=\"CooldownReduction\">1</number> secundă.",
+            "values": {
+                "CooldownReduction": [
+                    1
+                ],
+                "HealthPercentDamageMod": [
+                    0.1
+                ],
+                "PassiveCooldown": [
+                    9
+                ]
+            },
+            "formulas": {
+                "{5abc5b7f}": {
+                    "text": "8–76 (Nivel 1–18) (+10% viață bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                12,
+                                16,
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60,
+                                64,
+                                68,
+                                72,
+                                76
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% viață bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{f1de9730}": {
+                    "text": "10/20/30 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShenQ",
+            "name": "Tăiș vorpal",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_vorpalblade.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Energie",
+            "range": [
+                475
+            ],
+            "summary": "Îi provoacă daune unității țintă și îi scurtează viață, vindecând aliații care o atacă.",
+            "description": "Shen aruncă un tăiș vorpal, provocându-i 60/100/140/180/220 (+60% AP) daune magice unității țintă și însemnând-o timp de 5 secunde. Vrăjile și atacurile aliaților împotriva acestei ținte oferă vindecare de 6/10/14/18/22 (+1.5% viață maximă) de-a lungul a 3 secunde. Uciderea unui inamic cu această abilitate reface instantaneu 2/3.33/4.67/6/7.33 (+0.5% viață maximă) viață.",
+            "markup": "Shen aruncă un tăiș vorpal, provocându-i <magicDamage><number of=\"{bea6a524}\">60/100/140/180/220 (+60% AP)</number> daune magice</magicDamage> unității țintă și însemnând-o timp de <number of=\"MarkDuration_Jade\">5</number> secunde. Vrăjile și atacurile aliaților împotriva acestei ținte oferă vindecare de <healing><number of=\"{3a1fcf2b}\">6/10/14/18/22 (+1.5% viață maximă)</number></healing> de-a lungul a <number of=\"HealDuration_Jade\">3</number> secunde. Uciderea unui inamic cu această abilitate reface instantaneu <healing><number of=\"{01153b5e}\">2/3.33/4.67/6/7.33 (+0.5% viață maximă)</number> viață</healing>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Valoare vindecare de bază",
+                    "text": "6/10/14/18/22"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "APRatio_Jade": [
+                    0.6
+                ],
+                "BaseDamage_Jade": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BaseHealAmount_Jade": [
+                    6,
+                    10,
+                    14,
+                    18,
+                    22
+                ],
+                "HealDuration_Jade": [
+                    3
+                ],
+                "HealthPercentBonus_Jade": [
+                    0.015
+                ],
+                "InstantHealMod": [
+                    0.33333
+                ],
+                "MarkDuration_Jade": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{01153b5e}": {
+                    "text": "2/3.33/4.67/6/7.33 (+0.5% viață maximă)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.99998,
+                                3.3333,
+                                4.66662,
+                                5.99994,
+                                7.33326
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "0.5% viață maximă",
+                            "values": [
+                                0.00499995
+                            ]
+                        }
+                    ]
+                },
+                "{3a1fcf2b}": {
+                    "text": "6/10/14/18/22 (+1.5% viață maximă)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10,
+                                14,
+                                18,
+                                22
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1.5% viață maximă",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "{bea6a524}": {
+                    "text": "60/100/140/180/220 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShenQ",
+                    "speed": 1500,
+                    "castRange": [
+                        475
+                    ]
+                }
+            ],
+            "castRange": [
+                475
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShenW",
+            "name": "Fentă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_feint.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energie",
+            "range": [
+                20
+            ],
+            "summary": "Shen se apără, absorbind daunele suferite timp de câteva secunde.",
+            "description": "Shen se protejează cu un scut de 60/100/140/180/220 (+60% AP) timp de 3 secunde. Cât timp această abilitate este activă, atacurile lui reduc timpul de reactivare al ''Loviturii Ki'' cu încă 1 secundă.",
+            "markup": "Shen se protejează cu un <shield>scut de <number of=\"TotalShieldAmount\">60/100/140/180/220 (+60% AP)</number></shield> timp de <number of=\"ShieldDuration\">3</number> secunde. Cât timp această abilitate este activă, atacurile lui reduc timpul de reactivare al <keywordMajor>''Loviturii Ki''</keywordMajor> cu încă <number of=\"PassiveCooldownReduction\">1</number> secundă.",
+            "levelUp": [
+                {
+                    "name": "Daune blocate",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APShieldMod": [
+                    0.6
+                ],
+                "BaseShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "PassiveCooldownReduction": [
+                    1
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalShieldAmount": {
+                    "text": "60/100/140/180/220 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShenE",
+            "name": "Năluca",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_shadowdash.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Energie",
+            "range": [
+                575
+            ],
+            "summary": "Shen se năpustește spre o locație-țintă, provocând campionii inamici de pe traiectorie și cauzându-le daune mici.",
+            "description": "Shen se năpustește, provocând campionii inamici loviți timp de 1.5 sec. În plus, aceștia suferă 50/85/120/155/190 (+50% AP) daune magice. Campionii provocați sunt forțați să-l atace pe Shen și provoacă cu 50% mai puține daune fizice. Își reface 40 energie pentru fiecare campion afectat.",
+            "markup": "Shen se năpustește, <status>provocând</status> campionii inamici loviți timp de <number of=\"TauntDuration\">1.5</number> sec. În plus, aceștia suferă <magicDamage><number of=\"{05bf97a8}\">50/85/120/155/190 (+50% AP)</number> daune magice</magicDamage>. Campionii <status>provocați</status> sunt forțați să-l atace pe Shen și provoacă cu <number of=\"PhysDamageReductionRatio\" times=\"100\" unit=\"%\">50%</number> mai puține daune fizice. Își reface <keywordMajor><number of=\"EnergyRestore\">40</number> energie</keywordMajor> pentru fiecare campion afectat.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Daune provocate",
+                    "text": "50/85/120/155/190"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "CollisionPadding": [
+                    15
+                ],
+                "DashBonusSpeed": [
+                    800
+                ],
+                "EndRadius": [
+                    200
+                ],
+                "EnergyRestore": [
+                    40
+                ],
+                "MaximumDistance": [
+                    575
+                ],
+                "MinimumDistance": [
+                    300
+                ],
+                "PhysDamageReductionRatio": [
+                    0.5
+                ],
+                "StartRadius": [
+                    150
+                ],
+                "TauntDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{05bf97a8}": {
+                    "text": "50/85/120/155/190 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                575
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShenR",
+            "name": "Unire în luptă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_standunited.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "Shen protejează campionul aliat țintă de daunele agresorilor și curând după aceea se teleportează în locul în care se află aliatul.",
+            "description": "Shen protejează un campion aliat cu un scut de 250/550/850 (+135% AP) timp de 5 secunde. După 3 secunde de pregătire, Shen se teleportează în locul în care se află aliatul.",
+            "markup": "Shen protejează un campion aliat cu un <shield>scut de <number of=\"TotalShield\">250/550/850 (+135% AP)</number></shield> timp de <number of=\"ShieldDuration\">5</number> secunde. După <number of=\"ChannelDuration\">3</number> secunde de pregătire, Shen se teleportează în locul în care se află aliatul.",
+            "levelUp": [
+                {
+                    "name": "Integritate scut",
+                    "text": "250/550/850"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "ArrivalCheckRadiusInvisible": [
+                    600
+                ],
+                "ArrivalCheckRadiusVisible": [
+                    2000
+                ],
+                "ArrivalPersonalSpace": [
+                    175
+                ],
+                "BaseShieldAmount": [
+                    250,
+                    550,
+                    850
+                ],
+                "ChannelDuration": [
+                    3
+                ],
+                "ShieldAPRatio": [
+                    1.35
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "250/550/850 (+135% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                550,
+                                850
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "135% AP",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                25000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Protecție aliați",
+        "Duelist"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShenBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.26666,
+            "totalTime": 1.536
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShenBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

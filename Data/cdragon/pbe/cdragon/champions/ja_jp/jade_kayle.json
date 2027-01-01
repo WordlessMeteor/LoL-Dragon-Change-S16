@@ -1,0 +1,620 @@
+{
+    "id": 60010,
+    "alias": "Jade_Kayle",
+    "name": "ケイル",
+    "title": "裁きの翼",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60010.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.3,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 501,
+        "healthPerLevel": 93,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "magicResistPerLevel": 0.75,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.485,
+        "manaRegenPerLevel": 0.065,
+        "moveSpeed": 335,
+        "selectionHeight": 240,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KaylePassive",
+            "name": "聖なる闘志",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_eyeforaneye.png",
+            "ranks": 1,
+            "summary": "魔力の一定割合をを攻撃力として獲得し、攻撃力の一定割合を魔力として獲得する。",
+            "description": "魔力の15%を攻撃力として、攻撃力の30%を魔力として獲得する。\n現在のボーナス: 魔力@f1@と攻撃力@f2@",
+            "markup": "魔力の<number of=\"ADfromAP\" times=\"100\" unit=\"%\">15%</number>を<physicalDamage>攻撃力</physicalDamage>として、攻撃力の<number of=\"APfromAD\" times=\"100\" unit=\"%\">30%</number>を<magicDamage>魔力</magicDamage>として獲得する。<br><br>現在のボーナス: <magicDamage>魔力@f1@</magicDamage>と<physicalDamage>攻撃力@f2@</physicalDamage>",
+            "values": {
+                "ADfromAP": [
+                    0.15
+                ],
+                "APfromAD": [
+                    0.3
+                ],
+                "LevelOneAP": [
+                    16.89
+                ]
+            },
+            "formulas": {
+                "{2c5d3763}": {
+                    "text": "16.89–32.19 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16.89,
+                                17.79,
+                                18.69,
+                                19.59,
+                                20.49,
+                                21.39,
+                                22.29,
+                                23.19,
+                                24.09,
+                                24.99,
+                                25.89,
+                                26.79,
+                                27.69,
+                                28.59,
+                                29.49,
+                                30.39,
+                                31.29,
+                                32.19
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KayleQ",
+            "name": "天罰",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_reckoning.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 マナ",
+            "range": [
+                625
+            ],
+            "summary": "指定した対象に火球を放つ。ダメージを与え、移動速度を低下させる。さらに「聖なる闘志」の効果も発生する。",
+            "description": "指定した対象に火球を放つ。60/110/160/210/260 (+80% 魔力)の魔法ダメージを与え、対象にスロウ効果を付与して移動速度を35/40/45/50/55%低下させる。さらに3秒間、ケイルがその対象に与えるダメージが8/10/12/14/16%増加する。",
+            "markup": "指定した対象に火球を放つ。<magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与え、対象に<status>スロウ効果</status>を付与して移動速度を<number of=\"SlowPercent\" unit=\"%\">35/40/45/50/55%</number>低下させる。さらに<number of=\"Duration\">3</number>秒間、ケイルがその対象に与えるダメージが<number of=\"DamageAmp\" times=\"100\" unit=\"%\">8/10/12/14/16%</number>増加する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "ダメージ増加効果",
+                    "text": "8/10/12/14/16%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DamageAmp": [
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16
+                ],
+                "Duration": [
+                    3
+                ],
+                "SlowPercent": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KayleQ",
+                    "speed": 1000,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KayleW",
+            "name": "神々の祝福",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_angelicembrace.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 マナ",
+            "range": [
+                700
+            ],
+            "summary": "自身または味方チャンピオンを祝福して、移動速度を増加させ、体力を回復する。",
+            "description": "自身または対象の味方チャンピオンを祝福して移動速度を10秒間、12%増加させ、体力を65/105/145/185/225 (+50% 魔力)回復する。",
+            "markup": "自身または対象の味方チャンピオンを祝福して<speed>移動速度</speed>を<number of=\"Duration\">10</number>秒間、<number of=\"MoveSpeed\" times=\"100\" unit=\"%\">12%</number>増加させ、<healing>体力を<number of=\"TotalHeal\">65/105/145/185/225 (+50% 魔力)</number></healing>回復する。",
+            "levelUp": [
+                {
+                    "name": "体力回復量",
+                    "text": "65/105/145/185/225"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseHeal": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "Duration": [
+                    10
+                ],
+                "MoveSpeed": [
+                    0.12
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "65/105/145/185/225 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                700
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KayleE",
+            "name": "聖義の審判",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_righteousfury.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 マナ",
+            "summary": "射程が増加し、通常攻撃が対象とその周囲の敵に追加ダメージを与えるようになる。",
+            "description": "10秒間、射程が400増加し、通常攻撃が命中時に4/10/16/22/28 (+30% 魔力)の追加魔法ダメージを与えるようになる。周囲の敵は通常攻撃時に4/10/16/22/28 (+20/25/30/35/40% 攻撃力) (+30% 魔力)の魔法ダメージを受ける。",
+            "markup": "<number of=\"Duration\">10</number>秒間、射程が<number of=\"BonusRange\">400</number>増加し、通常攻撃が命中時に<magicDamage><number of=\"TargetDamage\">4/10/16/22/28 (+30% 魔力)</number>の追加魔法ダメージ</magicDamage>を与えるようになる。周囲の敵は通常攻撃時に<magicDamage><number of=\"SplashDamage\">4/10/16/22/28 (+20/25/30/35/40% 攻撃力) (+30% 魔力)</number>の魔法ダメージ</magicDamage>を受ける。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "範囲ダメージ",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "BonusRange": [
+                    400
+                ],
+                "Duration": [
+                    10
+                ],
+                "SplashADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SplashRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "SplashDamage": {
+                    "text": "4/10/16/22/28 (+20/25/30/35/40% 攻撃力) (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% 攻撃力",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TargetDamage": {
+                    "text": "4/10/16/22/28 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.1,
+            "targeting": "self",
+            "canCancelChannel": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KayleR",
+            "name": "神権代行",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_intervention.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                75,
+                50
+            ],
+            "costText": "100/75/50 マナ",
+            "range": [
+                1200
+            ],
+            "summary": "指定した味方ユニットが聖なる光に包まれ、短時間無敵となる。",
+            "description": "味方チャンピオンを聖なる光で包み込み、2.5秒間無敵状態にする。",
+            "markup": "味方チャンピオンを聖なる光で包み込み、<number of=\"Duration\">2.5</number>秒間無敵状態にする。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "ハイパーキャリー",
+        "通常攻撃"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KayleBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KayleCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1175 @@
+{
+    "id": 240,
+    "alias": "Kled",
+    "name": "Kled",
+    "title": "El Jinete Cascarrabias",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/240.png",
+    "resource": "Coraje",
+    "stats": {
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 410,
+        "healthPerLevel": 84,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KledPassive",
+            "name": "Skaarl, el Lagarto Cobarde",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_p.png",
+            "ranks": 1,
+            "description": "Montado: La montura de Kled, Skaarl, recibe daño en lugar de Kled. Cuando la vida de Skaarl se acaba, Kled desmonta.\nDesmontado: Kled reemplaza su Trampa para osos, obtiene 70–155 (Nivel 1–18) de velocidad de movimiento hacia los campeones enemigos y 4 (+1% vida adicional) de armadura y resistencia mágica adicionales, que aumentan un 30% por cada campeón enemigo cercano, hasta 10 (+2.5% vida adicional). Mientras está desmontado, los ataques de Kled infligen un 15/10/5/0% (Nivel 1/6/11/16) de daño reducido a los campeones.\nKled obtiene 15 de coraje al atacar a campeones, 5 de coraje al atacar a monstruos épicos y estructuras, y 5 de coraje al asesinar súbditos. Al alcanzar el máximo de coraje, Kled vuelve a montar con un 40/50/60/70% (Nivel 1/6/11/16) de la vida de Skaarl una vez cada 30 s.",
+            "details": "Skaarl tiene 400–1400 (Nivel 1–18) de vida + un 100% de la vida adicional de Kled.\nCuando Kled desmonta, elimina todos los efectos de control de adversario que le afectan y se vuelve inalcanzable brevemente.",
+            "markup": "<keywordMajor>Montado:</keywordMajor> La montura de Kled, Skaarl, recibe daño en lugar de Kled. Cuando la vida de Skaarl se acaba, Kled desmonta.<br><br><keywordMajor>Desmontado:</keywordMajor> Kled reemplaza su <spellName>Trampa para osos</spellName>, obtiene <speed><number of=\"DismountedMS\">70–155 (Nivel 1–18)</number> de velocidad de movimiento</speed> hacia los campeones enemigos y <number of=\"DismountedResistBonus\">4 (+1% vida adicional)</number> de <scaleArmor>armadura</scaleArmor> y <scaleMR>resistencia mágica</scaleMR> adicionales, que aumentan un <number of=\"ResistBonusPerEnemy\" times=\"100\" unit=\"%\">30%</number> por cada campeón enemigo cercano, hasta <number of=\"DismountedResistBonusMax\">10 (+2.5% vida adicional)</number>. Mientras está desmontado, los ataques de Kled infligen un <number of=\"DismountedAttackPenalty\" times=\"100\" unit=\"%\">15/10/5/0% (Nivel 1/6/11/16)</number> de daño reducido a los campeones.<br><br>Kled obtiene <keywordMajor><number of=\"CourageVsChamps\">15</number> de coraje</keywordMajor> al atacar a campeones, <keywordMajor><number of=\"CourageVsOther\">5</number> de coraje</keywordMajor> al atacar a monstruos épicos y estructuras, y <keywordMajor><number of=\"CourageLastHit\">5</number> de coraje</keywordMajor> al asesinar súbditos. Al alcanzar el máximo de <keywordMajor>coraje</keywordMajor>, Kled vuelve a montar con un <number of=\"SkaarlRemountHealth\" times=\"100\" unit=\"%\">40/50/60/70% (Nivel 1/6/11/16)</number> de la vida de Skaarl una vez cada <number of=\"MountCooldown\">30</number> s.",
+            "values": {
+                "CourageChampionTakedown": [
+                    0
+                ],
+                "CourageLastHit": [
+                    5
+                ],
+                "CourageVsChamps": [
+                    15
+                ],
+                "CourageVsOther": [
+                    5
+                ],
+                "DismountDistanceBase": [
+                    200
+                ],
+                "DismountDistancePerEnemyChamp": [
+                    0
+                ],
+                "DismountInvulnWindow": [
+                    0.5
+                ],
+                "DismountSpeedRadius": [
+                    1200
+                ],
+                "DismountedMSPenalty": [
+                    40
+                ],
+                "DismountedResistRatio": [
+                    0.01
+                ],
+                "MountCD": [
+                    30
+                ],
+                "MountReturnTime": [
+                    0.25
+                ],
+                "RemountDashDuration": [
+                    0.25
+                ],
+                "ResistBonusPerEnemy": [
+                    0.3
+                ],
+                "ResistBonusRange": [
+                    1400
+                ]
+            },
+            "formulas": {
+                "DismountedAttackPenalty": {
+                    "text": "15/10/5/0% (Nivel 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                -1.38778e-17,
+                                -1.38778e-17,
+                                -1.38778e-17
+                            ]
+                        }
+                    ]
+                },
+                "DismountedMS": {
+                    "text": "70–155 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155
+                            ]
+                        }
+                    ]
+                },
+                "DismountedResistBonus": {
+                    "text": "4 (+1% vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% vida adicional",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "DismountedResistBonusMax": {
+                    "text": "10 (+2.5% vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% vida adicional",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "MountCooldown": {
+                    "text": "30",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "SkaarlHealth": {
+                    "text": "400–1400 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                442.353,
+                                486.765,
+                                533.235,
+                                581.765,
+                                632.353,
+                                685,
+                                739.706,
+                                796.471,
+                                855.294,
+                                916.176,
+                                979.118,
+                                1044.12,
+                                1111.18,
+                                1180.29,
+                                1251.47,
+                                1324.71,
+                                1400
+                            ]
+                        }
+                    ]
+                },
+                "SkaarlRemountHealth": {
+                    "text": "40/50/60/70% (Nivel 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MountCD": [
+                            5
+                        ],
+                        "ResistBonusPerEnemy": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "MountCooldown": {
+                            "text": "5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Montado: La montura de Kled, Skaarl, recibe daño en lugar de Kled. Cuando la vida de Skaarl se acaba, Kled desmonta.\nDesmontado: Kled reemplaza su Trampa para osos, obtiene 70–155 (Nivel 1–18) de velocidad de movimiento hacia los campeones enemigos y 4 (+1% vida adicional) de armadura y resistencia mágica adicionales, que aumentan un 40% por cada campeón enemigo cercano, hasta 10 (+2.5% vida adicional). Mientras está desmontado, los ataques de Kled infligen un 15/10/5/0% (Nivel 1/6/11/16) de daño reducido a los campeones.\nKled obtiene 15 de coraje al atacar a campeones, 5 de coraje al atacar a monstruos épicos y estructuras, y 5 de coraje al asesinar súbditos. Al alcanzar el máximo de coraje, Kled vuelve a montar con un 40/50/60/70% (Nivel 1/6/11/16) de la vida de Skaarl una vez cada 5 s.",
+                    "markup": "<keywordMajor>Montado:</keywordMajor> La montura de Kled, Skaarl, recibe daño en lugar de Kled. Cuando la vida de Skaarl se acaba, Kled desmonta.<br><br><keywordMajor>Desmontado:</keywordMajor> Kled reemplaza su <spellName>Trampa para osos</spellName>, obtiene <speed><number of=\"DismountedMS\">70–155 (Nivel 1–18)</number> de velocidad de movimiento</speed> hacia los campeones enemigos y <number of=\"DismountedResistBonus\">4 (+1% vida adicional)</number> de <scaleArmor>armadura</scaleArmor> y <scaleMR>resistencia mágica</scaleMR> adicionales, que aumentan un <number of=\"ResistBonusPerEnemy\" times=\"100\" unit=\"%\">40%</number> por cada campeón enemigo cercano, hasta <number of=\"DismountedResistBonusMax\">10 (+2.5% vida adicional)</number>. Mientras está desmontado, los ataques de Kled infligen un <number of=\"DismountedAttackPenalty\" times=\"100\" unit=\"%\">15/10/5/0% (Nivel 1/6/11/16)</number> de daño reducido a los campeones.<br><br>Kled obtiene <keywordMajor><number of=\"CourageVsChamps\">15</number> de coraje</keywordMajor> al atacar a campeones, <keywordMajor><number of=\"CourageVsOther\">5</number> de coraje</keywordMajor> al atacar a monstruos épicos y estructuras, y <keywordMajor><number of=\"CourageLastHit\">5</number> de coraje</keywordMajor> al asesinar súbditos. Al alcanzar el máximo de <keywordMajor>coraje</keywordMajor>, Kled vuelve a montar con un <number of=\"SkaarlRemountHealth\" times=\"100\" unit=\"%\">40/50/60/70% (Nivel 1/6/11/16)</number> de la vida de Skaarl una vez cada <number of=\"MountCooldown\">5</number> s."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "KledQ",
+            "name": "Trampa para osos",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Sin coste",
+            "range": [
+                800
+            ],
+            "summary": "Kled lanza una trampa para osos que inflige daño y engancha a un campeón enemigo. Si permanece enganchado durante un breve periodo, el objetivo recibe daño físico y Kled tira de él.\nDesmontado, la habilidad se sustituye por Arma de bolsillo, un disparo que hace retroceder a Kled y restaura coraje.",
+            "description": "Montado: Kled lanza una trampa para osos que inflige 30/55/80/105/130 (+60% DA adicional) de daño físico y se engancha al primer campeón enemigo o monstruo gigante de la jungla al que alcance.\nSi Kled permanece cerca del enemigo al que se ha enganchado durante 1.75 s, arranca la trampa, lo que inflige 60/110/160/210/260 (+120% DA adicional) de daño físico, lo atrae y lo ralentiza un 30/35/40/45/50% durante 2.5 s.",
+            "details": "Mientras está enganchado, Kled obtiene visión verdadera del enemigo.\nInflige un 150% del daño a súbditos.",
+            "markup": "<keywordMajor>Montado:</keywordMajor> Kled lanza una trampa para osos que inflige <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+60% DA adicional)</number> de daño físico</physicalDamage> y se engancha al primer campeón enemigo o monstruo gigante de la jungla al que alcance.<br><br>Si Kled permanece cerca del enemigo al que se ha enganchado durante <number of=\"TetherPopTime\">1.75</number> s, arranca la trampa, lo que inflige <physicalDamage><number of=\"TotalYankDamage\">60/110/160/210/260 (+120% DA adicional)</number> de daño físico</physicalDamage>, lo <status>atrae</status> y lo <status>ralentiza</status> un <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> durante <number of=\"SlowDuration\">2.5</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño de lanzamiento",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Daño de desgarro",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "CouragePerPellet": [
+                    5
+                ],
+                "DismountedBaseDamage": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "FirstHitBaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    5
+                ],
+                "MinionDamageMultiplier": [
+                    1.5
+                ],
+                "MissileSpawnCheckRadius": [
+                    60
+                ],
+                "SlowAmount": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "TetherPopDamageMultiplier": [
+                    2
+                ],
+                "TetherPopTime": [
+                    1.75
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ],
+                "UnnamedEffectAmount3": [
+                    0
+                ]
+            },
+            "formulas": {
+                "DismountedQDamage": {
+                    "text": "35/50/65/80/95 (+65% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% DA adicional",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+60% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% DA adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalYankDamage": {
+                    "text": "60/110/160/210/260 (+120% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% DA adicional",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "KledRiderQ",
+                    "name": "Arma de bolsillo",
+                    "icon": "game/assets/characters/kled/hud/icons2d/kled_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        3
+                    ],
+                    "costText": "1 de munición",
+                    "charges": [
+                        2
+                    ],
+                    "recharge": [
+                        20
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Kled dispara un fogonazo que lo lanza hacia atrás. Si alcanza a campeones enemigos, restaura coraje.",
+                    "description": "Desmontado: Kled dispara su escopeta, lo que inflige 35/50/65/80/95 (+65% DA adicional) de daño físico y empuja a Kled hacia atrás. Los perdigones adicionales infligen menos daño.\nCada perdigón que golpee a un campeón enemigo o monstruo épico restaura coraje.",
+                    "details": "Restaura 5 de coraje por cada golpe asestado contra campeones y 2.5 contra monstruos épicos.\nInflige un 20% de daño por golpe después del primero.",
+                    "markup": "<keywordMajor>Desmontado:</keywordMajor> Kled dispara su escopeta, lo que inflige <physicalDamage><number of=\"TotalDamage\">35/50/65/80/95 (+65% DA adicional)</number> de daño físico</physicalDamage> y empuja a Kled hacia atrás. Los perdigones adicionales infligen menos daño.<br><br>Cada perdigón que golpee a un campeón enemigo o monstruo épico restaura <keywordMajor>coraje</keywordMajor>.",
+                    "levelUp": [
+                        {
+                            "name": "Daño",
+                            "text": "35/50/65/80/95"
+                        },
+                        {
+                            "name": "Recarga de munición",
+                            "text": "18/16/14/12/10"
+                        }
+                    ],
+                    "values": {
+                        "CouragePerPellet": [
+                            5
+                        ],
+                        "DismountedBaseDamage": [
+                            35,
+                            50,
+                            65,
+                            80,
+                            95
+                        ],
+                        "FalloffPerMissile": [
+                            0.2
+                        ],
+                        "KnockbackDistance": [
+                            300
+                        ],
+                        "MissileSpawnCheckRadius": [
+                            55
+                        ],
+                        "MountedBaseDamage": [
+                            30,
+                            55,
+                            80,
+                            105,
+                            130
+                        ],
+                        "RechargeTime": [
+                            18,
+                            16,
+                            14,
+                            12,
+                            10
+                        ],
+                        "UnnamedEffectAmount0": [
+                            0
+                        ]
+                    },
+                    "formulas": {
+                        "MountedQCalc": {
+                            "text": "30/55/80/105/130 (+60% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        55,
+                                        80,
+                                        105,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% DA adicional",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TOOLTIPAmmoRecharge": {
+                            "text": "18/16/14/12/10",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18,
+                                        16,
+                                        14,
+                                        12,
+                                        10
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "35/50/65/80/95 (+65% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% DA adicional",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "KledRiderQMissile",
+                            "speed": 3000,
+                            "width": 40,
+                            "castRange": [
+                                700
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "location",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KledQMissile",
+                    "speed": 1600,
+                    "width": 45,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KledW",
+            "name": "Tendencias violentas",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Sin coste",
+            "summary": "Kled obtiene una enorme cantidad de velocidad de ataque para cuatro ataques. El cuarto ataque inflige más daño.",
+            "description": "Pasiva: El siguiente ataque de Kled le otorga un 150% de velocidad de ataque durante 4 ataques o 4 s.\nEl cuarto golpe inflige 20/30/40/50/60 + 4.5/5/5.5/6/6.5% (+2% / 100 DA adicional) (+0.4% / 100 vida adicional) de la vida máxima como daño físico adicional.",
+            "details": "El daño en función de la vida máxima se limita a 200 de daño físico contra monstruos.\nMientras está en enfriamiento, los ataques reducen el enfriamiento de esta habilidad en 0.5 s. Contra campeones, esta reducción de enfriamiento aumenta hasta 1.5 s.",
+            "markup": "<spellPassive>Pasiva</spellPassive>: El siguiente ataque de Kled le otorga un <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">150%</number> de velocidad de ataque</attackSpeed> durante 4 ataques o <number of=\"ActiveDuration\">4</number> s.<br><br>El cuarto golpe inflige <physicalDamage><number of=\"BaseFlatDamage\">20/30/40/50/60</number> + <number of=\"PercentDamage\" times=\"100\" unit=\"%\">4.5/5/5.5/6/6.5% (+2% / 100 DA adicional) (+0.4% / 100 vida adicional)</number> de la vida máxima como daño físico</physicalDamage> adicional.",
+            "levelUp": [
+                {
+                    "name": "Daño fijo",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Daño porcentual",
+                    "text": "4.5/5/5.5/6/6.5%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "4HitMaxHealthDamage": [
+                    4.5,
+                    5,
+                    5.5,
+                    6,
+                    6.5
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "AttackSpeed": [
+                    1.5
+                ],
+                "BaseFlatDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ChampCooldownRefund": [
+                    1.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "NonChampCooldownRefund": [
+                    0.5
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ],
+                "WCooldown": [
+                    13,
+                    12,
+                    11,
+                    10,
+                    9
+                ]
+            },
+            "formulas": {
+                "PercentDamage": {
+                    "text": "4.5/5/5.5/6/6.5% (+2% / 100 DA adicional) (+0.4% / 100 vida adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 DA adicional",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% / 100 vida adicional",
+                            "values": [
+                                4e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "KledE",
+            "name": "Justa",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Sin coste",
+            "range": [
+                550
+            ],
+            "summary": "Kled embiste hacia delante, inflige daño físico y obtiene un breve impulso de velocidad. Kled puede reactivar la habilidad para atravesar a su objetivo inicial e infligir el mismo daño.",
+            "description": "Kled se desliza e inflige 35/60/85/110/135 (+55% DA adicional) de daño físico a los enemigos que atraviesa, atrayendo a súbditos y monstruos pequeños hacia él.\nSi esta habilidad alcanza a un campeón enemigo o a un monstruo gigante de la jungla, Kled obtiene un 50% de velocidad de movimiento durante 1 s y, además, puede reactivar esta habilidad en 3 s para volver a atravesar corriendo al mismo objetivo.",
+            "details": "Kled obtiene visión verdadera de los enemigos a los que atraviesa.",
+            "markup": "Kled se desliza e inflige <physicalDamage><number of=\"TotalDamage\">35/60/85/110/135 (+55% DA adicional)</number> de daño físico</physicalDamage> a los enemigos que atraviesa, atrayendo a súbditos y monstruos pequeños hacia él.<br><br>Si esta habilidad alcanza a un campeón enemigo o a un monstruo gigante de la jungla, Kled obtiene un <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">50%</number> de velocidad de movimiento</speed> durante <number of=\"MoveSpeedDuration\">1</number> s y, además, puede <recast>reactivar</recast> esta habilidad en <number of=\"RecastWindow\">3</number> s para volver a atravesar corriendo al mismo objetivo.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "DashSpeed": [
+                    600
+                ],
+                "MoveSpeed": [
+                    0.5
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "PassthroughDistance": [
+                    350
+                ],
+                "RecastWindow": [
+                    3
+                ],
+                "TetherRange": [
+                    700
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+55% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% DA adicional",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KledR",
+            "name": "¡A LA CARGAAA!",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                125,
+                110
+            ],
+            "costText": "Sin coste",
+            "range": [
+                3500,
+                4000,
+                4500
+            ],
+            "summary": "Kled y Skaarl cargan hacia una ubicación, lo cual deja atrás un rastro que otorga velocidad y les proporciona un escudo. Skaarl fija como objetivo y embiste al primer enemigo con el que se tope.",
+            "description": "Kled carga hacia una ubicación y deja un rastro que aumenta la velocidad de movimiento de los aliados. Mientras carga y durante 2 s después de cargar, Kled obtiene hasta 200/300/400 (+300% DA adicional) de escudo. Skaarl embiste contra el primer campeón enemigo con el que se topa, lo que inflige entre un 4/6/8% (+3% / 100 DA adicional) y un 12/18/24% (+9% / 100 DA adicional) de daño mágico en función de la vida máxima (según la distancia recorrida) y lo hace retroceder brevemente.",
+            "details": "El daño, la velocidad de movimiento y el escudo alcanzan sus valores máximos después de 3 s de carga.",
+            "markup": "Kled carga hacia una ubicación y deja un rastro que aumenta la <speed>velocidad de movimiento</speed> de los aliados. Mientras carga y durante 2 s después de cargar, Kled obtiene hasta <shield><number of=\"MaximumShield\">200/300/400 (+300% DA adicional)</number> de escudo</shield>. Skaarl embiste contra el primer campeón enemigo con el que se topa, lo que inflige entre un <magicDamage><number of=\"MinimumDamageTooltip\" times=\"100\" unit=\"%\">4/6/8% (+3% / 100 DA adicional)</number></magicDamage> y un <magicDamage><number of=\"MaximumChargeDamage\" times=\"100\" unit=\"%\">12/18/24% (+9% / 100 DA adicional)</number> de daño mágico en función de la vida máxima</magicDamage> (según la distancia recorrida) y lo <status>hace retroceder</status> brevemente.",
+            "levelUp": [
+                {
+                    "name": "Daño máximo",
+                    "text": "12/18/24%"
+                },
+                {
+                    "name": "Vida máxima del escudo",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Alcance",
+                    "text": "3500/4000/4500"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "140/125/110"
+                }
+            ],
+            "values": {
+                "AreaTriggerRadius": [
+                    500
+                ],
+                "BackwardsCheckRange": [
+                    150
+                ],
+                "DashAreaRange": [
+                    700
+                ],
+                "PercentHPBase": [
+                    4,
+                    6,
+                    8
+                ],
+                "SecondsToMaxPower": [
+                    3
+                ],
+                "ShieldCapBase": [
+                    200,
+                    300,
+                    400
+                ],
+                "TOOLTIPRange": [
+                    3500,
+                    4000,
+                    4500
+                ]
+            },
+            "formulas": {
+                "MaximumChargeDamage": {
+                    "text": "12/18/24% (+9% / 100 DA adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.18,
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "9% / 100 DA adicional",
+                            "values": [
+                                0.0009
+                            ]
+                        }
+                    ]
+                },
+                "MaximumShield": {
+                    "text": "200/300/400 (+300% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "300% DA adicional",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MinimumDamageTooltip": {
+                    "text": "4/6/8% (+3% / 100 DA adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 DA adicional",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "{31b91b32}": {
+                    "text": "300% DA adicional",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "300% DA adicional",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{598e3ed3}": {
+                    "text": "4/6/8 (+3% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                6,
+                                8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% DA adicional",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondsToMaxPower": [
+                            1.5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                3500,
+                4000,
+                4500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Incursión (divear)",
+        "Duelista"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00836
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KledBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "KledCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "KledRiderCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "KledBasicAttack2",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledBasicAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledRiderBasicAttack",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledRiderBasicAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

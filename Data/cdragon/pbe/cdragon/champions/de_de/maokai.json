@@ -1,0 +1,1135 @@
+{
+    "id": 57,
+    "alias": "Maokai",
+    "name": "Maokai",
+    "title": "der verdorbene Baumriese",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/57.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.8,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.695,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 665,
+        "healthPerLevel": 109,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 375,
+        "manaPerLevel": 43,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MaokaiPassive",
+            "name": "Magie auslaugen",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_passive.png",
+            "ranks": 1,
+            "summary": "Maokais normaler Angriff heilt ihn außerdem und verursacht zusätzlichen Schaden mit moderater Abklingzeit. Wenn Maokai eine Fähigkeit einsetzt oder von der Fähigkeit eines Gegners getroffen wird, wird diese Abklingzeit verringert.",
+            "description": "Maokais nächster Angriff stellt 4–12.8% (Stufe 1–18) maximales Leben Leben wieder her.\nWenn er eine Fähigkeit einsetzt oder von der Fähigkeit eines gegnerischen Champions getroffen wird, verringert sich die Abklingzeit um 4 Sekunden. Wenn er von den Angriffen oder Fähigkeiten eines großen oder epischen Monsters getroffen wird, verringert sich die Abklingzeit um 1.5 Sekunden.",
+            "markup": "Maokais nächster Angriff stellt <healing><number of=\"PassiveHealingTotal\">4–12.8% (Stufe 1–18) maximales Leben</number> Leben</healing> wieder her.<br><br>Wenn er eine Fähigkeit einsetzt oder von der Fähigkeit eines gegnerischen Champions getroffen wird, verringert sich die Abklingzeit um <number of=\"PassiveCooldownReduction\">4</number> Sekunden. Wenn er von den Angriffen oder Fähigkeiten eines großen oder epischen Monsters getroffen wird, verringert sich die Abklingzeit um <number of=\"JungPassCooldownReduction\">1.5</number> Sekunden.",
+            "values": {
+                "JungPassCooldownReduction": [
+                    1.5
+                ],
+                "PassiveCooldownReduction": [
+                    4
+                ],
+                "PassiveHealthThreshold": [
+                    0.95
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "30–20 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                29.4118,
+                                28.8235,
+                                28.2353,
+                                27.6471,
+                                27.0588,
+                                26.4706,
+                                25.8824,
+                                25.2941,
+                                24.7059,
+                                24.1176,
+                                23.5294,
+                                22.9412,
+                                22.3529,
+                                21.7647,
+                                21.1765,
+                                20.5882,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealingTotal": {
+                    "text": "4–12.8% (Stufe 1–18) maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "4–12.8% (Stufe 1–18) maximales Leben",
+                            "levels": [
+                                0.04,
+                                0.042,
+                                0.044,
+                                0.046,
+                                0.048,
+                                0.05,
+                                0.0565,
+                                0.063,
+                                0.0695,
+                                0.076,
+                                0.0825,
+                                0.089,
+                                0.0955,
+                                0.102,
+                                0.1085,
+                                0.115,
+                                0.1215,
+                                0.128
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveCooldownReduction": [
+                            3
+                        ]
+                    },
+                    "description": "Maokais nächster Angriff stellt 4–12.8% (Stufe 1–18) maximales Leben Leben wieder her.\nWenn er eine Fähigkeit einsetzt oder von der Fähigkeit eines gegnerischen Champions getroffen wird, verringert sich die Abklingzeit um 3 Sekunden. Wenn er von den Angriffen oder Fähigkeiten eines großen oder epischen Monsters getroffen wird, verringert sich die Abklingzeit um 1.5 Sekunden.",
+                    "markup": "Maokais nächster Angriff stellt <healing><number of=\"PassiveHealingTotal\">4–12.8% (Stufe 1–18) maximales Leben</number> Leben</healing> wieder her.<br><br>Wenn er eine Fähigkeit einsetzt oder von der Fähigkeit eines gegnerischen Champions getroffen wird, verringert sich die Abklingzeit um <number of=\"PassiveCooldownReduction\">3</number> Sekunden. Wenn er von den Angriffen oder Fähigkeiten eines großen oder epischen Monsters getroffen wird, verringert sich die Abklingzeit um <number of=\"JungPassCooldownReduction\">1.5</number> Sekunden."
+                },
+                "CHERRY": {
+                    "values": {
+                        "PassiveCooldownReduction": [
+                            3
+                        ]
+                    },
+                    "description": "Maokais nächster Angriff stellt 4–12.8% (Stufe 1–18) maximales Leben Leben wieder her.\nWenn er eine Fähigkeit einsetzt oder von der Fähigkeit eines gegnerischen Champions getroffen wird, verringert sich die Abklingzeit um 3 Sekunden. Wenn er von den Angriffen oder Fähigkeiten eines großen oder epischen Monsters getroffen wird, verringert sich die Abklingzeit um 1.5 Sekunden.",
+                    "markup": "Maokais nächster Angriff stellt <healing><number of=\"PassiveHealingTotal\">4–12.8% (Stufe 1–18) maximales Leben</number> Leben</healing> wieder her.<br><br>Wenn er eine Fähigkeit einsetzt oder von der Fähigkeit eines gegnerischen Champions getroffen wird, verringert sich die Abklingzeit um <number of=\"PassiveCooldownReduction\">3</number> Sekunden. Wenn er von den Angriffen oder Fähigkeiten eines großen oder epischen Monsters getroffen wird, verringert sich die Abklingzeit um <number of=\"JungPassCooldownReduction\">1.5</number> Sekunden."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveCooldownReduction": [
+                            3
+                        ]
+                    },
+                    "description": "Maokais nächster Angriff stellt 4–12.8% (Stufe 1–18) maximales Leben Leben wieder her.\nWenn er eine Fähigkeit einsetzt oder von der Fähigkeit eines gegnerischen Champions getroffen wird, verringert sich die Abklingzeit um 3 Sekunden. Wenn er von den Angriffen oder Fähigkeiten eines großen oder epischen Monsters getroffen wird, verringert sich die Abklingzeit um 1.5 Sekunden.",
+                    "markup": "Maokais nächster Angriff stellt <healing><number of=\"PassiveHealingTotal\">4–12.8% (Stufe 1–18) maximales Leben</number> Leben</healing> wieder her.<br><br>Wenn er eine Fähigkeit einsetzt oder von der Fähigkeit eines gegnerischen Champions getroffen wird, verringert sich die Abklingzeit um <number of=\"PassiveCooldownReduction\">3</number> Sekunden. Wenn er von den Angriffen oder Fähigkeiten eines großen oder epischen Monsters getroffen wird, verringert sich die Abklingzeit um <number of=\"JungPassCooldownReduction\">1.5</number> Sekunden."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MaokaiQ",
+            "name": "Dornenschlag",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Maokai schlägt nahe Gegner mit einer Schockwelle zurück, die magischen Schaden verursacht und sie verlangsamt.",
+            "description": "Maokai schlägt mit seiner Faust auf den Boden, verursacht magischen Schaden in Höhe von 75/120/165/210/255 (+50% AP) plus 2.5/3/3.5/4/4.5% seines maximalen Lebens und verlangsamt Gegner kurzzeitig. Gegner in der Nähe werden außerdem zurückgestoßen.",
+            "details": "Diese Fähigkeit fügt Dschungelmonstern zusätzlich 150/160/170/180/190 magischen Schaden zu.",
+            "markup": "Maokai schlägt mit seiner Faust auf den Boden, verursacht <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"TotalDamage\">75/120/165/210/255 (+50% AP)</number> plus <number of=\"BasePercentHealth\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5%</number> seines maximalen Lebens und <status>verlangsamt</status> Gegner kurzzeitig. Gegner in der Nähe werden außerdem <status>zurückgestoßen</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Max. Leben %",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "Schaden an Monstern",
+                    "text": "150/160/170/180/190"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "7/6.5/6/5.5/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "BasePercentHealth": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "BonusMonsterDamage": [
+                    150,
+                    160,
+                    170,
+                    180,
+                    190
+                ],
+                "KnockbackDistance": [
+                    400
+                ],
+                "KnockbackSpeed": [
+                    950
+                ],
+                "LolipopRadius": [
+                    325
+                ],
+                "NonChampMax": [
+                    9999
+                ],
+                "SlowAmount": [
+                    0.99
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "2.5/3/3.5/4/4.5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/120/165/210/255 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        120,
+                                        165,
+                                        210,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Maokai schlägt mit seiner Faust auf den Boden, verursacht magischen Schaden in Höhe von 75/120/165/210/255 (+60% AP) plus 2.5/3/3.5/4/4.5% seines maximalen Lebens und verlangsamt Gegner kurzzeitig. Gegner in der Nähe werden außerdem zurückgestoßen.",
+                    "markup": "Maokai schlägt mit seiner Faust auf den Boden, verursacht <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"TotalDamage\">75/120/165/210/255 (+60% AP)</number> plus <number of=\"BasePercentHealth\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5%</number> seines maximalen Lebens und <status>verlangsamt</status> Gegner kurzzeitig. Gegner in der Nähe werden außerdem <status>zurückgestoßen</status>."
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "MaokaiQMissile",
+                    "speed": 1600,
+                    "width": 110,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MaokaiW",
+            "name": "Gewundener Vormarsch",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Maokai verkrümmt sich zu einer Masse sich bewegender Wurzeln, kann nicht mehr anvisiert werden und stürmt auf ein Ziel zu. Wenn er sein Ziel erreicht, wird es festgehalten.",
+            "description": "Maokai wird zu einem wandelnden Wurzelgestrüpp, kann nicht länger anvisiert werden und zieht sich zu einem Gegner. Sobald er ihn erreicht hat, wird der Gegner 1/1.1/1.2/1.3/1.4 Sekunde(n) lang festgehalten und erleidet 60/85/110/135/160 (+40% AP) magischen Schaden.",
+            "markup": "Maokai wird zu einem wandelnden Wurzelgestrüpp, kann nicht länger anvisiert werden und zieht sich zu einem Gegner. Sobald er ihn erreicht hat, wird der Gegner <number of=\"RootDuration\">1/1.1/1.2/1.3/1.4</number> Sekunde(n) lang <status>festgehalten</status> und erleidet <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% AP)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Festhaltedauer",
+                    "text": "1/1.1/1.2/1.3/1.4"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DashAcceleration": [
+                    0
+                ],
+                "DashSpeed": [
+                    1300
+                ],
+                "RootDuration": [
+                    1,
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MaokaiE",
+            "name": "Sprösslingwurf",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Maokai schleudert einen Sprössling zum Zielgebiet, um dort Wache zu halten. Sie sind in hohem Gras effektiver.",
+            "description": "Maokai wirft einen Sprössling zum Zielort, der dort 30 Sekunden lang Ausschau hält. Sprösslinge verfolgen nahe Gegner und explodieren, sobald sie diese erreicht haben. Dabei verursachen sie 50/75/100/125/150 (+25% AP) (+5% zusätzliches Leben) magischen Schaden und verlangsamen umstehende Gegner 2 Sekunden lang um 45%. Trifft der Sprössling einen gegnerischen Champion oder ein episches Monster, verringert sich die Abklingzeit von Magie auslaugen um weitere 4 Sekunden.\nIns hohe Gras geworfene Sprösslinge bleiben stattdessen 30 (+1.5% zusätzliches Leben) Sekunden lang bestehen und erzeugen eine größere Explosion, die über 2 Sekunden hinweg 100/150/200/250/300 (+50% AP) (+10% zusätzliches Leben) magischen Schaden verursacht und Gegner um 45% (+1% / 100 AP) (+1% / 100 zusätzliches Leben) verlangsamt.",
+            "details": "Sprösslinge rennen mit 400–485 (Stufe 1–18) Lauftempo. Im hohen Gras verursachen sie keinen erhöhten Schaden an Vasallen.",
+            "markup": "Maokai wirft einen Sprössling zum Zielort, der dort <number of=\"SaplingDuration\">30</number> Sekunden lang Ausschau hält. Sprösslinge verfolgen nahe Gegner und explodieren, sobald sie diese erreicht haben. Dabei verursachen sie <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+25% AP) (+5% zusätzliches Leben)</number> magischen Schaden</magicDamage> und <status>verlangsamen</status> umstehende Gegner <number of=\"SlowDuration\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number>. Trifft der Sprössling einen gegnerischen Champion oder ein episches Monster, verringert sich die Abklingzeit von <keywordMajor>Magie auslaugen</keywordMajor> um weitere 4 Sekunden.<br><br>Ins hohe Gras geworfene Sprösslinge bleiben stattdessen <number of=\"EmpoweredSaplingDuration\">30 (+1.5% zusätzliches Leben)</number> Sekunden lang bestehen und erzeugen eine größere Explosion, die über <number of=\"EmpoweredDoTDuration\">2</number> Sekunden hinweg <magicDamage><number of=\"TotalEmpoweredDamage\">100/150/200/250/300 (+50% AP) (+10% zusätzliches Leben)</number> magischen Schaden</magicDamage> verursacht und Gegner um <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">45% (+1% / 100 AP) (+1% / 100 zusätzliches Leben)</number> <status>verlangsamt</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Verstärkter Schaden",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseAPRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BaseEmpoweredSlowAmount": [
+                    0.45
+                ],
+                "EmpoweredAPRatio": [
+                    0.5
+                ],
+                "EmpoweredBaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "EmpoweredDoTDuration": [
+                    2
+                ],
+                "GrowthDuration": [
+                    0.5
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "SaplingDetectionRadius": [
+                    550
+                ],
+                "SaplingDuration": [
+                    30
+                ],
+                "SlowAmount": [
+                    0.45
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "EmpoweredSaplingDuration": {
+                    "text": "30 (+1.5% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.5% zusätzliches Leben",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredSlowAmount": {
+                    "text": "45% (+1% / 100 AP) (+1% / 100 zusätzliches Leben)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 AP",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% / 100 zusätzliches Leben",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "SaplingMoveSpeed": {
+                    "text": "400–485 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                405,
+                                410,
+                                415,
+                                420,
+                                425,
+                                430,
+                                435,
+                                440,
+                                445,
+                                450,
+                                455,
+                                460,
+                                465,
+                                470,
+                                475,
+                                480,
+                                485
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+25% AP) (+5% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% zusätzliches Leben",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "100/150/200/250/300 (+50% AP) (+10% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% zusätzliches Leben",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseAPRatio": [
+                            0.2
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "50/75/100/125/150 (+20% AP) (+5% zusätzliches Leben)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% AP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "5% zusätzliches Leben",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "100/150/200/250/300 (+40% AP) (+10% zusätzliches Leben)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% zusätzliches Leben",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Maokai wirft einen Sprössling zum Zielort, der dort 30 Sekunden lang Ausschau hält. Sprösslinge verfolgen nahe Gegner und explodieren, sobald sie diese erreicht haben. Dabei verursachen sie 50/75/100/125/150 (+20% AP) (+5% zusätzliches Leben) magischen Schaden und verlangsamen umstehende Gegner 2 Sekunden lang um 45%. Trifft der Sprössling einen gegnerischen Champion oder ein episches Monster, verringert sich die Abklingzeit von Magie auslaugen um weitere 4 Sekunden.\nIns hohe Gras geworfene Sprösslinge bleiben stattdessen 30 (+1.5% zusätzliches Leben) Sekunden lang bestehen und erzeugen eine größere Explosion, die über 2 Sekunden hinweg 100/150/200/250/300 (+40% AP) (+10% zusätzliches Leben) magischen Schaden verursacht und Gegner um 45% (+1% / 100 AP) (+1% / 100 zusätzliches Leben) verlangsamt.",
+                    "markup": "Maokai wirft einen Sprössling zum Zielort, der dort <number of=\"SaplingDuration\">30</number> Sekunden lang Ausschau hält. Sprösslinge verfolgen nahe Gegner und explodieren, sobald sie diese erreicht haben. Dabei verursachen sie <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+20% AP) (+5% zusätzliches Leben)</number> magischen Schaden</magicDamage> und <status>verlangsamen</status> umstehende Gegner <number of=\"SlowDuration\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number>. Trifft der Sprössling einen gegnerischen Champion oder ein episches Monster, verringert sich die Abklingzeit von <keywordMajor>Magie auslaugen</keywordMajor> um weitere 4 Sekunden.<br><br>Ins hohe Gras geworfene Sprösslinge bleiben stattdessen <number of=\"EmpoweredSaplingDuration\">30 (+1.5% zusätzliches Leben)</number> Sekunden lang bestehen und erzeugen eine größere Explosion, die über <number of=\"EmpoweredDoTDuration\">2</number> Sekunden hinweg <magicDamage><number of=\"TotalEmpoweredDamage\">100/150/200/250/300 (+40% AP) (+10% zusätzliches Leben)</number> magischen Schaden</magicDamage> verursacht und Gegner um <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">45% (+1% / 100 AP) (+1% / 100 zusätzliches Leben)</number> <status>verlangsamt</status>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseAPRatio": [
+                            0.2
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "50/75/100/125/150 (+20% AP) (+5% zusätzliches Leben)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% AP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "5% zusätzliches Leben",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "100/150/200/250/300 (+40% AP) (+10% zusätzliches Leben)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% zusätzliches Leben",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Maokai wirft einen Sprössling zum Zielort, der dort 30 Sekunden lang Ausschau hält. Sprösslinge verfolgen nahe Gegner und explodieren, sobald sie diese erreicht haben. Dabei verursachen sie 50/75/100/125/150 (+20% AP) (+5% zusätzliches Leben) magischen Schaden und verlangsamen umstehende Gegner 2 Sekunden lang um 45%. Trifft der Sprössling einen gegnerischen Champion oder ein episches Monster, verringert sich die Abklingzeit von Magie auslaugen um weitere 4 Sekunden.\nIns hohe Gras geworfene Sprösslinge bleiben stattdessen 30 (+1.5% zusätzliches Leben) Sekunden lang bestehen und erzeugen eine größere Explosion, die über 2 Sekunden hinweg 100/150/200/250/300 (+40% AP) (+10% zusätzliches Leben) magischen Schaden verursacht und Gegner um 45% (+1% / 100 AP) (+1% / 100 zusätzliches Leben) verlangsamt.",
+                    "markup": "Maokai wirft einen Sprössling zum Zielort, der dort <number of=\"SaplingDuration\">30</number> Sekunden lang Ausschau hält. Sprösslinge verfolgen nahe Gegner und explodieren, sobald sie diese erreicht haben. Dabei verursachen sie <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+20% AP) (+5% zusätzliches Leben)</number> magischen Schaden</magicDamage> und <status>verlangsamen</status> umstehende Gegner <number of=\"SlowDuration\">2</number> Sekunden lang um <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number>. Trifft der Sprössling einen gegnerischen Champion oder ein episches Monster, verringert sich die Abklingzeit von <keywordMajor>Magie auslaugen</keywordMajor> um weitere 4 Sekunden.<br><br>Ins hohe Gras geworfene Sprösslinge bleiben stattdessen <number of=\"EmpoweredSaplingDuration\">30 (+1.5% zusätzliches Leben)</number> Sekunden lang bestehen und erzeugen eine größere Explosion, die über <number of=\"EmpoweredDoTDuration\">2</number> Sekunden hinweg <magicDamage><number of=\"TotalEmpoweredDamage\">100/150/200/250/300 (+40% AP) (+10% zusätzliches Leben)</number> magischen Schaden</magicDamage> verursacht und Gegner um <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">45% (+1% / 100 AP) (+1% / 100 zusätzliches Leben)</number> <status>verlangsamt</status>."
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MaokaiEMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        20000
+                    ]
+                },
+                {
+                    "spell": "MaokaiEMissileBrush",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        20000
+                    ]
+                },
+                {
+                    "spell": "MaokaiEMissileBrushTiny",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.35,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MaokaiEMissileBrushTiny2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.35,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MaokaiR",
+            "name": "Wurzelfänge",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Maokai beschwört eine gewaltige Wand aus Gestrüpp und Dornen, die sich langsam vorwärts bewegt und alle getroffenen Gegner festhält und ihnen Schaden zufügt.",
+            "description": "Maokai beschwört eine gewaltige Welle aus Gestrüpp und Dornen, die Gegner 0.75 bis 2.25 Sekunden lang festhält (erhöht sich mit der zurückgelegten Distanz) und ihnen 150/225/300 (+75% AP) magischen Schaden zufügt. Ein Championtreffer verleiht Maokai 40/50/60% Lauftempo, das über 2 Sekunden hinweg abfällt.",
+            "markup": "Maokai beschwört eine gewaltige Welle aus Gestrüpp und Dornen, die Gegner <number of=\"MinRootDuration\">0.75</number> bis <number of=\"MaxRootDuration\">2.25</number> Sekunden lang <status>festhält</status> (erhöht sich mit der zurückgelegten Distanz) und ihnen <magicDamage><number of=\"TotalDamage\">150/225/300 (+75% AP)</number> magischen Schaden</magicDamage> zufügt. Ein Championtreffer verleiht Maokai <speed><number of=\"MoveHaste\" times=\"100\" unit=\"%\">40/50/60%</number> Lauftempo</speed>, das über <number of=\"HasteDuration\">2</number> Sekunden hinweg abfällt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Lauftempo",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "130/110/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "MaxRootDuration": [
+                    2.25
+                ],
+                "MinRootDuration": [
+                    0.75
+                ],
+                "MoveHaste": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RootDuration": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/225/300 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 1.1666666,
+            "missiles": [
+                {
+                    "spell": "MaokaiRMis",
+                    "movement": "accelerating",
+                    "speed": 100,
+                    "width": 120,
+                    "maxSpeed": 750,
+                    "acceleration": 300,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "MaokaiRMisExtra",
+                    "movement": "accelerating",
+                    "speed": 100,
+                    "width": 150,
+                    "maxSpeed": 750,
+                    "acceleration": 300,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "MaokaiRSoundMis",
+                    "movement": "accelerating",
+                    "speed": 150,
+                    "width": 120,
+                    "maxSpeed": 450,
+                    "acceleration": 150,
+                    "castRange": [
+                        2200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Initiator",
+        "Massenkontrolle"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00857
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MaokaiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MaokaiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MaokaiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MaokaiFastAttack",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

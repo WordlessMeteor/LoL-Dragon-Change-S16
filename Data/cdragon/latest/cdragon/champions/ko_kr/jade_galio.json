@@ -1,0 +1,630 @@
+{
+    "id": 60003,
+    "alias": "Jade_Galio",
+    "name": "갈리오",
+    "title": "위대한 석상",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60003.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 1.2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.64,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "mana": 285,
+        "manaPerLevel": 50,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GalioPassive",
+            "name": "룬 피부",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_runicskin.png",
+            "ranks": 1,
+            "summary": "갈리오는 마법 저항력을 주문력으로 전환합니다.",
+            "description": "갈리오가 마법 저항력을 50% 마법 저항력의 주문력으로 전환합니다.",
+            "markup": "갈리오가 <scaleMR>마법 저항력</scaleMR>을 <magicDamage><number of=\"{80ed5c28}\">50% 마법 저항력</number>의 주문력</magicDamage>으로 전환합니다.",
+            "values": {
+                "ConversionRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{80ed5c28}": {
+                    "text": "50% 마법 저항력",
+                    "parts": [
+                        {
+                            "by": "magic resist",
+                            "text": "50% 마법 저항력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GalioQ",
+            "name": "단호한 일격",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_resolutesmite.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 마나",
+            "range": [
+                900
+            ],
+            "summary": "갈리오가 눈에서 충격 에너지를 발사해, 목표 지점 근처의 적에게 피해를 입히고 둔화시킵니다.",
+            "description": "갈리오가 눈에서 충격 에너지를 발사해, 목표 지점 근처의 적에게 80/135/190/245/300 (+60% 주문력)의 마법 피해를 입히고 2.5초 동안 24/28/32/36/40% 둔화시킵니다.",
+            "markup": "갈리오가 눈에서 충격 에너지를 발사해, 목표 지점 근처의 적에게 <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">2.5</number>초 동안 <number of=\"SlowPercent\" unit=\"%\">24/28/32/36/40%</number> <status>둔화</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "둔화",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "Coefficient": [
+                    0.6
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SlowPercent": [
+                    24,
+                    28,
+                    32,
+                    36,
+                    40
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioQ",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GalioW",
+            "name": "방벽",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_bulwark.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 마나",
+            "range": [
+                800
+            ],
+            "summary": "갈리오가 아군 챔피언에게 보호막을 부여해 방어력 및 마법 저항력을 증가시키고, 대상이 피해를 받을 때마다 자신의 체력을 회복합니다.",
+            "description": "갈리오가 4초 동안 아군 챔피언 또는 자신을 강화해, 대상에게 30/45/60/75/90의 방어력과 30/45/60/75/90의 마법 저항력을 부여합니다. 해당 유닛이 피해를 받을 때마다 갈리오가 25/40/55/70/85 (+30% 주문력)의 체력을 회복합니다.",
+            "details": "대상이 연속해서 피해를 받으면 체력 회복량이 20%씩 감소합니다.",
+            "markup": "갈리오가 <number of=\"BuffDuration\">4</number>초 동안 아군 챔피언 또는 자신을 강화해, 대상에게 <scaleArmor><number of=\"BonusDefense\">30/45/60/75/90</number>의 방어력</scaleArmor>과 <scaleMR><number of=\"BonusDefense\">30/45/60/75/90</number>의 마법 저항력</scaleMR>을 부여합니다. 해당 유닛이 피해를 받을 때마다 갈리오가 <healing><number of=\"TotalHeal\">25/40/55/70/85 (+30% 주문력)</number></healing>의 체력을 회복합니다.",
+            "levelUp": [
+                {
+                    "name": "방어력과 마법 저항력",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "기본 회복량",
+                    "text": "25/40/55/70/85"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BonusDefense": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "ConsecutiveHealReduction": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "25/40/55/70/85 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GalioE",
+            "name": "정의의 돌풍",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_righteousgust.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 마나",
+            "range": [
+                1125
+            ],
+            "summary": "갈리오가 날개를 펄럭여 강력한 바람을 일으킵니다. 바람은 적에게 피해를 입히고, 지나간 경로에 기류를 남겨 아군에게 이동 속도를 부여합니다.",
+            "description": "갈리오가 강력한 바람을 일으켜, 경로상의 모든 적에게 60/105/150/195/240 (+50% 주문력)의 마법 피해를 입힙니다. 이후 지나간 경로에 5초 동안 기류가 생성되어, 이를 따라 이동하는 아군에게 20/28/36/44/52%의 이동 속도를 부여합니다.",
+            "markup": "갈리오가 강력한 바람을 일으켜, 경로상의 모든 적에게 <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+50% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 이후 지나간 경로에 <number of=\"DraftDuration\">5</number>초 동안 기류가 생성되어, 이를 따라 이동하는 아군에게 <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20/28/36/44/52%</number>의 이동 속도</speed>를 부여합니다.",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "최대 이동 속도",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DraftDuration": [
+                    5
+                ],
+                "MoveSpeedMod": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioE_Missile",
+                    "speed": 1300,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1175
+            ],
+            "displayRange": [
+                1125
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GalioR",
+            "name": "듀란드의 석상",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_idolofdurand.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                600
+            ],
+            "summary": "갈리오가 석상 형태로 변신하여 주변 적을 도발하고, 그 공격으로부터 받은 충격 에너지를 저장합니다. 이후 석상 형태를 해제하며 저장한 에너지를 분출해 근처의 적에게 피해를 입힙니다.",
+            "description": "갈리오가 2초 동안 정신을 집중하며 주변 적을 도발하고, 받는 피해가 50% 감소합니다.\n정신 집중을 완료하면 근처의 적에게 220/330/440 (+60% 주문력)+정신 집중 도중 받은 피해의 5%에 해당하는 마법 피해를 입힙니다.",
+            "details": "최대 피해량: 308/462/616 (+84% 주문력)",
+            "markup": "갈리오가 <number of=\"ChannelDuration\">2</number>초 동안 정신을 집중하며 주변 적을 도발하고, 받는 피해가 <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number> 감소합니다.<br><br>정신 집중을 완료하면 근처의 적에게 <magicDamage><number of=\"TotalDamage\">220/330/440 (+60% 주문력)</number></magicDamage>+정신 집중 도중 받은 피해의 <number of=\"PercentPerHitIncrease\" times=\"100\" unit=\"%\">5%</number>에 해당하는 마법 피해를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "220/330/440"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    220,
+                    330,
+                    440
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "MaxNumberOfHits": [
+                    8
+                ],
+                "PercentPerHitIncrease": [
+                    0.05
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "220/330/440 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                220,
+                                330,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "308/462/616 (+84% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                308,
+                                462,
+                                616
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% 주문력",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "전투 마법사",
+        "군중 제어"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

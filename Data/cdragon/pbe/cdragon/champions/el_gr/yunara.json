@@ -1,0 +1,1145 @@
+{
+    "id": 804,
+    "alias": "Yunara",
+    "name": "Γιουνάρα",
+    "title": "η Ακλόνητη Πίστη",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/804.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 575,
+        "attackSpeed": 0.65,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.65,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 275,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 325,
+        "selectionHeight": 125,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YunaraPassive",
+            "name": "Όρκος στην Πρώτη Χώρα",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_passive.png",
+            "ranks": 1,
+            "summary": "Τα Καίρια Χτυπήματα της Γιουνάρα προκαλούν μπόνους Μαγική Ζημιά.",
+            "description": "Τα Καίρια Χτυπήματα της Γιουνάρα προκαλούν επιπλέον 10% (+10% / 100 Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "markup": "Τα Καίρια Χτυπήματα της Γιουνάρα προκαλούν επιπλέον <magicDamage><number of=\"Calc_Damage_Amp\" times=\"100\" unit=\"%\">10% (+10% / 100 Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "formulas": {
+                "Calc_Damage_Amp": {
+                    "text": "10% (+10% / 100 Ισχύος Ικανότητας)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% / 100 Ισχύος Ικανότητας",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YunaraQ",
+            "name": "Καλλιέργεια του Πνεύματος",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_q.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 Μάνα",
+            "summary": "Η Γιουνάρα αποκτά Ταχύτητα Επίθεσης, μπόνους ζημιά κατά το χτύπημα και οι επιθέσεις της επηρεάζουν τους κοντινούς εχθρούς.",
+            "description": "Παθητική: Η Γιουνάρα προκαλεί 3/8/13/18/23 (+20% Ισχύος Ικανότητας) Μαγική Ζημιά κατά το χτύπημα και οι επιθέσεις της δίνουν 1 Εξαπόλυση (2 Εξαπόλυση για Ήρωες).\nΕνεργή: Η Γιουνάρα καταναλώνει 8 στοίβες Εξαπόλυσης για 5 δευτ. αποκτά 20/30/40/50/60% Ταχύτητα Επίθεσης και προκαλεί επιπλέον 3/8/13/18/23 (+20% Ισχύος Ικανότητας) Μαγική Ζημιά κατά το χτύπημα. Σε αυτό το χρονικό διάστημα, οι επιθέσεις της εξαπλώνονται στους κοντινούς εχθρούς και τους προκαλούν 30% Ζημιάς Επίθεσης Σωματική Ζημιά.\nΕξυψωμένη Κατάσταση: Αυτή η ικανότητα ενεργοποιείται αμέσως για 15 δευτ.",
+            "details": "Οι επιθέσεις διασποράς μπορούν να προκαλέσουν Καίρια Χτυπήματα και εφαρμόζουν επιδράσεις κατά το χτύπημα με αποτελεσματικότητα 30%. Η ζημιά από τις επιθέσεις διασποράς προκαλεί 250% ζημιά σε υπηρέτες που έχουν λιγότερη από 30% Ζωή.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Η Γιουνάρα προκαλεί <magicDamage><number of=\"Calc_Passive_Damage\">3/8/13/18/23 (+20% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> <OnHit> κατά το χτύπημα</OnHit> και οι επιθέσεις της δίνουν <evolve><number of=\"Resource_Nonchampion\">1</number> Εξαπόλυση</evolve> (<evolve><number of=\"Resource_Champion\">2</number> Εξαπόλυση</evolve> για Ήρωες).<br><br><spellPassive>Ενεργή:</spellPassive> Η Γιουνάρα καταναλώνει <evolve><number of=\"Resource_Max\">8</number> στοίβες Εξαπόλυσης</evolve> για <number of=\"Buff_Duration\">5</number> δευτ. αποκτά <attackSpeed><number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> Ταχύτητα Επίθεσης</attackSpeed> και προκαλεί επιπλέον <magicDamage><number of=\"Calc_Damage\">3/8/13/18/23 (+20% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> <OnHit> κατά το χτύπημα</OnHit>. Σε αυτό το χρονικό διάστημα, οι επιθέσεις της εξαπλώνονται στους κοντινούς εχθρούς και τους προκαλούν <physicalDamage><number of=\"Calc_Damage_Spread\">30% Ζημιάς Επίθεσης</number> Σωματική Ζημιά</physicalDamage>.<br><br><keywordMajor>Εξυψωμένη Κατάσταση</keywordMajor>: Αυτή η ικανότητα ενεργοποιείται αμέσως για <number of=\"YunaraR:Buff_Duration\">15</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά Παθητικής κατά το χτύπημα",
+                    "text": "3/8/13/18/23"
+                },
+                {
+                    "name": "Ταχύτητα Επίθεσης",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Ζημιά Ενεργής κατά το χτύπημα",
+                    "text": "3/8/13/18/23"
+                }
+            ],
+            "values": {
+                "Attack_Speed": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "Buff_Duration": [
+                    5
+                ],
+                "Damage": [
+                    3,
+                    8,
+                    13,
+                    18,
+                    23
+                ],
+                "Damage_Passive": [
+                    3,
+                    8,
+                    13,
+                    18,
+                    23
+                ],
+                "Resource_Champion": [
+                    2
+                ],
+                "Resource_Duration": [
+                    6
+                ],
+                "Resource_Loss": [
+                    1
+                ],
+                "Resource_Loss_Interval": [
+                    0.5
+                ],
+                "Resource_Max": [
+                    8
+                ],
+                "Resource_Nonchampion": [
+                    1
+                ],
+                "Spread_AD_Ratio": [
+                    0.3
+                ],
+                "Spread_Lifesteal_Efficacy": [
+                    1
+                ],
+                "Spread_Onhit_Efficacy": [
+                    0.3
+                ],
+                "Spread_Radius": [
+                    300
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "20/30/40/50/60%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage": {
+                    "text": "3/8/13/18/23 (+20% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                8,
+                                13,
+                                18,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% Ισχύος Ικανότητας",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Spread": {
+                    "text": "30% Ζημιάς Επίθεσης",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% Ζημιάς Επίθεσης",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Minion_Execute_Amp": {
+                    "text": "250%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Minion_Execute_Threshold": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Passive_Damage": {
+                    "text": "3/8/13/18/23 (+20% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                8,
+                                13,
+                                18,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% Ισχύος Ικανότητας",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:Buff_Duration": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YunaraQBounceCritMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "YunaraQBounceMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YunaraW",
+            "name": "Αψίδα της Κρίσης | Αψίδα της Καταστροφής",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Μάνα",
+            "range": [
+                1150
+            ],
+            "summary": "Η Γιουνάρα εκτοξεύει μια περιστρεφόμενη χάντρα προσευχής που προκαλεί ζημιά και Επιβραδύνει τους εχθρούς. Ενώ βρίσκεται σε Εξυψωμένη Κατάσταση, εξαπολύει μια ακτίνα που προκαλεί ζημιά και Επιβραδύνει τους εχθρούς.",
+            "description": "Η Γιουνάρα εξαπολύει μια χάντρα προσευχής που προκαλεί 55/95/135/175/215 (+50% Ισχύος Ικανότητας) (+85% μπόνους Ζημιάς Επίθεσης) Μαγική Ζημιά και Επιβράδυνση 99%, η οποία χάνεται σταδιακά μέσα σε 1.5 δευτ. Προκαλεί επιπλέον 33/57/81/105/129 (+30% Ισχύος Ικανότητας) (+51% μπόνους Ζημιάς Επίθεσης) Μαγική Ζημιά ανά δευτ.\nΕξυψωμένη Κατάσταση - Αψίδα της Καταστροφής: Η Γιουνάρα εξαπολύει μια ακτίνα που προκαλεί 160/320/480 (+75% Ισχύος Ικανότητας) (+120% μπόνους Ζημιάς Επίθεσης) Μαγική Ζημιά και Επιβράδυνση 99%, η οποία χάνεται σταδιακά μέσα σε 1 δευτ.",
+            "details": "Ο χρόνος χρήσης προσαρμόζεται ανάλογα με τη μόνιμη Ταχύτητα Επίθεσης (@f3.0@%/100%). Η ικανότητα Αψίδα της Κρίσης προκαλεί 50/75/100% (Επίπεδο 1/9/13) ζημιά σε υπηρέτες και η περιοδική ζημιά της εκτελεί τους υπηρέτες που έχουν χαμηλή Ζωή. Η ικανότητα Αψίδα της Καταστροφής αποκτά τα πλεονεκτήματα Υπέρτατης Ικανότητας.",
+            "markup": "Η Γιουνάρα εξαπολύει μια χάντρα προσευχής που προκαλεί <magicDamage><number of=\"Calc_Damage_Initial\">55/95/135/175/215 (+50% Ισχύος Ικανότητας) (+85% μπόνους Ζημιάς Επίθεσης)</number> Μαγική Ζημιά</magicDamage> και <status>Επιβράδυνση <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">99%</number>, η οποία χάνεται σταδιακά μέσα σε <number of=\"Slow_Duration\">1.5</number> δευτ.</status> Προκαλεί επιπλέον <magicDamage><number of=\"Calc_Damage_Per_Second\">33/57/81/105/129 (+30% Ισχύος Ικανότητας) (+51% μπόνους Ζημιάς Επίθεσης)</number> Μαγική Ζημιά</magicDamage> ανά δευτ.<br><br><keywordMajor>Εξυψωμένη Κατάσταση - Αψίδα της Καταστροφής</keywordMajor>: Η Γιουνάρα εξαπολύει μια ακτίνα που προκαλεί <magicDamage><number of=\"YunaraR:Calc_RW_Damage\">160/320/480 (+75% Ισχύος Ικανότητας) (+120% μπόνους Ζημιάς Επίθεσης)</number> Μαγική Ζημιά</magicDamage> και <status>Επιβράδυνση <number of=\"YunaraR:Calc_RW_Slow_Amount\" times=\"100\" unit=\"%\">99%</number>, η οποία χάνεται σταδιακά μέσα σε <number of=\"YunaraR:RW_Slow_Duration\">1</number> δευτ.</status>",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "55/95/135/175/215"
+                },
+                {
+                    "name": "Ζημιά ανά δευτερόλεπτο",
+                    "text": "33/57/81/105/129"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.85
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap_Empowered": [
+                    100
+                ],
+                "Cast_Time_Base": [
+                    0.45
+                ],
+                "Cast_Time_Base_Empowered": [
+                    0.6
+                ],
+                "Cast_Time_Min": [
+                    0.225
+                ],
+                "Cast_Time_Min_Empowered": [
+                    0.45
+                ],
+                "DPS_Modifier": [
+                    0.6
+                ],
+                "Damage": [
+                    55,
+                    95,
+                    135,
+                    175,
+                    215
+                ],
+                "Linger_Duration": [
+                    1
+                ],
+                "Minion_Execute_Tick_Count": [
+                    6
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Initial": {
+                    "text": "55/95/135/175/215 (+50% Ισχύος Ικανότητας) (+85% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                135,
+                                175,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Per_Second": {
+                    "text": "33/57/81/105/129 (+30% Ισχύος Ικανότητας) (+51% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                33,
+                                57,
+                                81,
+                                105,
+                                129
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "51% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.51
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Minion_Damage_Mod": {
+                    "text": "50/75/100% (Επίπεδο 1/9/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "99%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.99
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:Calc_RW_Damage": {
+                    "text": "160/320/480 (+75% Ισχύος Ικανότητας) (+120% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                320,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% Ισχύος Ικανότητας",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:Calc_RW_Slow_Amount": {
+                    "text": "99%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.99
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:RW_Slow_Duration": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{669adf33}": {
+                    "text": "27.5–55/47.5–95/67.5–135/87.5–175/107.5–215 (Επίπεδο 1–18) (+25/37.5/50% (Επίπεδο 1/9/13) Ισχύος Ικανότητας) (+42.5/63.75/85% (Επίπεδο 1/9/13) μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    41.25,
+                                    41.25,
+                                    41.25,
+                                    41.25,
+                                    55,
+                                    55,
+                                    55,
+                                    55,
+                                    55,
+                                    55
+                                ],
+                                [
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    71.25,
+                                    71.25,
+                                    71.25,
+                                    71.25,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95
+                                ],
+                                [
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    101.25,
+                                    101.25,
+                                    101.25,
+                                    101.25,
+                                    135,
+                                    135,
+                                    135,
+                                    135,
+                                    135,
+                                    135
+                                ],
+                                [
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    131.25,
+                                    131.25,
+                                    131.25,
+                                    131.25,
+                                    175,
+                                    175,
+                                    175,
+                                    175,
+                                    175,
+                                    175
+                                ],
+                                [
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    161.25,
+                                    161.25,
+                                    161.25,
+                                    161.25,
+                                    215,
+                                    215,
+                                    215,
+                                    215,
+                                    215,
+                                    215
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25/37.5/50% (Επίπεδο 1/9/13) Ισχύος Ικανότητας",
+                            "levels": [
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.375,
+                                0.375,
+                                0.375,
+                                0.375,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "42.5/63.75/85% (Επίπεδο 1/9/13) μπόνους Ζημιάς Επίθεσης",
+                            "levels": [
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.6375,
+                                0.6375,
+                                0.6375,
+                                0.6375,
+                                0.85,
+                                0.85,
+                                0.85,
+                                0.85,
+                                0.85,
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f3.0"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "YunaraW",
+                    "speed": 2150,
+                    "width": 60,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YunaraE",
+            "name": "Βήματα των Κανμέι | Άφθαρτη Σκιά",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Μάνα",
+            "summary": "Η Γιουνάρα αποκτά Ταχύτητα Κίνησης και γίνεται Φάντασμα. Ενώ βρίσκεται σε Εξυψωμένη κατάσταση, εφορμά προς μια κατεύθυνση.",
+            "description": "Η Γιουνάρα αποκτά 30/35/40/45/50% Ταχύτητα Κίνησης, η οποία αυξάνεται σε 45/52.5/60/67.5/75% Ταχύτητα Κίνησης όταν κινείται προς έναν αντίπαλο Ήρωα για 1.5 δευτ.\nΕξυψωμένη Κατάσταση - Άφθαρτη Σκιά: Η Γιουνάρα εφορμά προς μια κατεύθυνση.",
+            "details": "Η ικανότητα Βήματα Κανμέι κάνει τη Γιουνάρα Φάντασμα. Η ικανότητα Άφθαρτη Σκιά αποκτά τα πλεονεκτήματα Υπέρτατης Ικανότητας.",
+            "markup": "Η Γιουνάρα αποκτά <speed><number of=\"Calc_Move_Speed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> Ταχύτητα Κίνησης</speed>, η οποία αυξάνεται σε <speed><number of=\"Calc_Move_Speed_Enhanced\" times=\"100\" unit=\"%\">45/52.5/60/67.5/75%</number> Ταχύτητα Κίνησης</speed> όταν κινείται προς έναν αντίπαλο Ήρωα για <number of=\"Buff_Duration\">1.5</number> δευτ.<br><br><keywordMajor>Εξυψωμένη Κατάσταση - Άφθαρτη Σκιά</keywordMajor>: Η Γιουνάρα εφορμά προς μια κατεύθυνση.",
+            "levelUp": [
+                {
+                    "name": "Ταχύτητα Κίνησης",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Μέγιστη Ταχύτητα Κίνησης",
+                    "text": "45/52.5/60/67.5/75%"
+                }
+            ],
+            "values": {
+                "Buff_Duration": [
+                    1.5
+                ],
+                "Move_Speed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "Move_Speed_Modifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Move_Speed": {
+                    "text": "30/35/40/45/50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Move_Speed_Enhanced": {
+                    "text": "45/52.5/60/67.5/75%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.45,
+                                0.525,
+                                0.6,
+                                0.675,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "Move_Speed": [
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Move_Speed": {
+                            "text": "40/45/50/55/60%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4,
+                                        0.45,
+                                        0.5,
+                                        0.55,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Move_Speed_Enhanced": {
+                            "text": "60/67.5/75/82.5/90%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6,
+                                        0.675,
+                                        0.75,
+                                        0.825,
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Η Γιουνάρα αποκτά 40/45/50/55/60% Ταχύτητα Κίνησης, η οποία αυξάνεται σε 60/67.5/75/82.5/90% Ταχύτητα Κίνησης όταν κινείται προς έναν αντίπαλο Ήρωα για 1.5 δευτ.\nΕξυψωμένη Κατάσταση - Άφθαρτη Σκιά: Η Γιουνάρα εφορμά προς μια κατεύθυνση.",
+                    "markup": "Η Γιουνάρα αποκτά <speed><number of=\"Calc_Move_Speed\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> Ταχύτητα Κίνησης</speed>, η οποία αυξάνεται σε <speed><number of=\"Calc_Move_Speed_Enhanced\" times=\"100\" unit=\"%\">60/67.5/75/82.5/90%</number> Ταχύτητα Κίνησης</speed> όταν κινείται προς έναν αντίπαλο Ήρωα για <number of=\"Buff_Duration\">1.5</number> δευτ.<br><br><keywordMajor>Εξυψωμένη Κατάσταση - Άφθαρτη Σκιά</keywordMajor>: Η Γιουνάρα εφορμά προς μια κατεύθυνση."
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "R",
+            "spell": "YunaraR",
+            "name": "Εξύψωση του Εαυτού",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "summary": "Η Γιουνάρα εισέρχεται σε Εξυψωμένη Κατάσταση που αναβαθμίζει τις βασικές της ικανότητες.",
+            "description": "Η Γιουνάρα εισέρχεται σε Εξυψωμένη Κατάσταση για 15 δευτ., η οποία αναβαθμίζει τις βασικές της ικανότητες όσο διαρκεί.",
+            "markup": "Η Γιουνάρα εισέρχεται σε <keywordMajor>Εξυψωμένη Κατάσταση</keywordMajor> για <number of=\"Buff_Duration\">15</number> δευτ., η οποία αναβαθμίζει τις βασικές της ικανότητες όσο διαρκεί.",
+            "levelUp": [
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "100/90/80"
+                },
+                {
+                    "name": "Αψίδα της Καταστροφής | Ζημιά",
+                    "text": "160/320/480"
+                },
+                {
+                    "name": "Άφθαρτη Σκιά | Ταχύτητα Εφόρμησης",
+                    "text": "1350/1500/1650"
+                }
+            ],
+            "values": {
+                "Buff_Duration": [
+                    15
+                ],
+                "RE_Dash_Speed": [
+                    1350,
+                    1500,
+                    1650
+                ],
+                "RW_ADRatio": [
+                    1.2
+                ],
+                "RW_APRatio": [
+                    0.75
+                ],
+                "RW_CDR": [
+                    0.8
+                ],
+                "RW_Damage_Base": [
+                    160,
+                    320,
+                    480
+                ],
+                "RW_Slow_Amount": [
+                    0.99
+                ],
+                "RW_Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_RW_Cooldown_Reduction": {
+                    "text": "80%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_RW_Damage": {
+                    "text": "160/320/480 (+75% Ισχύος Ικανότητας) (+120% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                320,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% Ισχύος Ικανότητας",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_RW_Slow_Amount": {
+                    "text": "99%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.99
+                            ]
+                        }
+                    ]
+                },
+                "{42964db5}": {
+                    "text": "1350/1500/1650",
+                    "parts": [
+                        {
+                            "values": [
+                                1350,
+                                1500,
+                                1650
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2
+    },
+    "tags": [
+        "Αυτόματες Επιθέσεις",
+        "Παρατεταμένη Ζημιά"
+    ],
+    "since": "15.14",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.04733
+        }
+    ],
+    "attack": {
+        "castTime": 0.250075,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YunaraBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.538,
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraCritAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraQCrit",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraQCrit2",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        },
+        {
+            "kind": "extra",
+            "spell": "YunaraBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "YunaraQAttack",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        },
+        {
+            "kind": "extra",
+            "spell": "YunaraQAttack2",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

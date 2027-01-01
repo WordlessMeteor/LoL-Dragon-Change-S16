@@ -1,0 +1,784 @@
+{
+    "id": 60106,
+    "alias": "Jade_Volibear",
+    "name": "Volibear",
+    "title": "Il ruggito del tuono",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60106.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.65789473,
+        "attackSpeedPerLevel": 2.67,
+        "attackSpeedRatio": 0.65789473,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 526,
+        "healthPerLevel": 86,
+        "healthRegen": 1.53,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 30,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VolibearP",
+            "name": "Scelto dalla tempesta",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearpassive.png",
+            "ranks": 1,
+            "summary": "Rigenera salute dopo aver subito danni a bassa salute.",
+            "description": "Quando Volibear scende sotto un 30% di salute, rigenera 30% salute massima salute nell'arco di 6 secondi. Questo effetto ha una ricarica di 120 secondo/i.",
+            "markup": "Quando Volibear scende sotto un <healing><number of=\"HealthThreshold\" times=\"100\" unit=\"%\">30%</number> di salute</healing>, rigenera <healing><number of=\"TotalHeal\">30% salute massima</number> salute</healing> nell'arco di <number of=\"Duration\">6</number> secondi. Questo effetto ha una ricarica di <number of=\"Cooldown\">120</number> secondo/i.",
+            "values": {
+                "Cooldown": [
+                    120
+                ],
+                "Duration": [
+                    6
+                ],
+                "HatredDamageMultiplier": [
+                    1.01
+                ],
+                "HatredKillGold": [
+                    11
+                ],
+                "HealthThreshold": [
+                    0.3
+                ],
+                "MaxHealthHealRatio": [
+                    0.3
+                ],
+                "RivalScanRange": [
+                    25000
+                ],
+                "ZileanKillGold": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "30% salute massima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "30% salute massima",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{ee20c691}": {
+                    "text": "5% salute massima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% salute massima",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VolibearQ",
+            "name": "Carica del tuono",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Ottieni velocità di movimento e lanci un nemico con il tuo prossimo attacco.",
+            "description": "Volibear si butta su quattro zampe per cacciare i suoi nemici, guadagnando 15% di velocità di movimento per 4 secondo/i, aumentata a 30/35/40/45/50% velocità di movimento verso i campioni nemici.\nIl prossimo attacco di Volibear durante questo periodo infligge 30/60/90/120/150 (+100% attacco fisico) danni fisici e scaglia il bersaglio alle sue spalle.",
+            "markup": "Volibear si butta su quattro zampe per cacciare i suoi nemici, guadagnando <speed><number of=\"BaseMoveSpeed\" times=\"100\" unit=\"%\">15%</number> di velocità di movimento</speed> per <number of=\"Duration\">4</number> secondo/i, aumentata a <speed><number of=\"ChaseMoveSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> velocità di movimento</speed> verso i campioni nemici.<br><br>Il prossimo attacco di Volibear durante questo periodo infligge <physicalDamage><number of=\"TotalAttackDamage\">30/60/90/120/150 (+100% attacco fisico)</number> danni fisici</physicalDamage> e scaglia il bersaglio alle sue spalle.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Velocità di movimento in inseguimento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "AssistDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseMoveSpeed": [
+                    0.15
+                ],
+                "ChaseMemoryDuration": [
+                    1.5
+                ],
+                "ChaseMoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "ChaseRange": [
+                    2000
+                ],
+                "CooldownAfterBuff": [
+                    12,
+                    11,
+                    10,
+                    9,
+                    8
+                ],
+                "Duration": [
+                    4
+                ],
+                "FlipArcDistance": [
+                    70
+                ],
+                "FlipDistance": [
+                    400
+                ],
+                "FlipDuration": [
+                    0.5
+                ],
+                "FlipGravity": [
+                    60
+                ],
+                "FlipSpeed": [
+                    150
+                ],
+                "PreAttackLockDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritMultiplier": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackDamage": {
+                    "text": "30/60/90/120/150 (+100% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/60/90/120/150",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{a53a3886}": {
+                    "text": "12/11/10/9/8",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                11,
+                                10,
+                                9,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VolibearW",
+            "name": "Frenesia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearw.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Gli attacchi conferiscono velocità d'attacco. Al massimo delle cariche, mordi un nemico infliggendo danni che aumentano man mano che la sua salute diminuisce.",
+            "description": "Passiva: Volibear ottiene un 8/11/14/17/20% di velocità d'attacco con ogni attacco, cumulabile fino a 3 volte per un massimo di 24/33/42/51/60% velocità d'attacco.\nAttiva: quando Volibear ha 3 cariche di Furore bestiale, può mordere un nemico per infliggere 80/125/170/215/260 (+15% salute bonus) danni fisici, che aumentano con la salute mancante del bersaglio fino a un massimo di 160/250/340/430/520 (+30% salute bonus) danni fisici.",
+            "markup": "<spellPassive>Passiva: </spellPassive>Volibear ottiene un <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> di velocità d'attacco</attackSpeed> con ogni attacco, cumulabile fino a <number of=\"MaxStacks\">3</number> volte per un massimo di <attackSpeed><number of=\"{ce39a9a4}\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> velocità d'attacco</attackSpeed>.<br><br><spellActive>Attiva:</spellActive> quando Volibear ha <number of=\"MaxStacks\">3</number> cariche di <spellName>Furore bestiale</spellName>, può mordere un nemico per infliggere <physicalDamage><number of=\"{f9940c9e}\">80/125/170/215/260 (+15% salute bonus)</number> danni fisici</physicalDamage>, che aumentano con la salute mancante del bersaglio fino a un massimo di <physicalDamage><number of=\"MaximumDamage\">160/250/340/430/520 (+30% salute bonus)</number> danni fisici</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Velocità d'attacco per carica",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Danni",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BonusHealthRatio": [
+                    0.15
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "StackDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "MaximumDamage": {
+                    "text": "160/250/340/430/520 (+30% salute bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                250,
+                                340,
+                                430,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "30% salute bonus",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+15% salute bonus) (+80/125/170/215/260 × salute mancante del bersaglio (%)) (+15% salute bonus × salute mancante del bersaglio (%))",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% salute bonus",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus health*target's missing health share",
+                            "text": "15% salute bonus × salute mancante del bersaglio (%)",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "target's missing health share",
+                            "text": "80/125/170/215/260 × salute mancante del bersaglio (%)",
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        }
+                    ]
+                },
+                "{ce39a9a4}": {
+                    "text": "24/33/42/51/60%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.33,
+                                0.42,
+                                0.51,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f9940c9e}": {
+                    "text": "80/125/170/215/260 (+15% salute bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% salute bonus",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VolibearE",
+            "name": "Ruggito maestoso",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibeare.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                425
+            ],
+            "summary": "Infligge danni e rallentamento ai nemici vicini, incutendo paura a minion e mostri.",
+            "description": "Volibear ruggisce, infliggendo 60/105/150/195/240 (+60% potere magico) danni magici ai nemici vicini e rallentandoli di un 30/35/40/45/50% per 3 secondo/i. Inoltre, minion e mostri subiscono paura.",
+            "markup": "Volibear ruggisce, infliggendo <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+60% potere magico)</number> danni magici</magicDamage> ai nemici vicini e <status>rallentandoli</status> di un <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> per <number of=\"SlowDuration\">3</number> secondo/i. Inoltre, minion e mostri subiscono <status>paura</status>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "FearDuration": [
+                    3
+                ],
+                "NonChampionExtraSlow": [
+                    0.49
+                ],
+                "Radius": [
+                    425
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+60% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% potere magico",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VolibearR",
+            "name": "Artiglio del tuono",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Gli attacchi base infliggono danni da fulmine a catena.",
+            "description": "Volibear canalizza la tempesta per 12 secondo/i, facendo sì che i suoi attacchi base infliggano 75/115/155 (+30% potere magico) danni magici aggiuntivi, colpendo a catena 4 nemici vicini.",
+            "markup": "Volibear canalizza la tempesta per <number of=\"Duration\">12</number> secondo/i, facendo sì che i suoi attacchi base infliggano <magicDamage><number of=\"TotalDamage\">75/115/155 (+30% potere magico)</number> danni magici</magicDamage> aggiuntivi, colpendo a catena <number of=\"ChainTargets\">4</number> nemici vicini.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "75/115/155"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155
+                ],
+                "BounceRevealRadius": [
+                    10
+                ],
+                "CasterRevealRadius": [
+                    250
+                ],
+                "ChainMarkerDuration": [
+                    0.25
+                ],
+                "ChainRange": [
+                    500
+                ],
+                "ChainTargets": [
+                    4
+                ],
+                "Duration": [
+                    12
+                ],
+                "RevealDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155 (+30% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duellante",
+        "Resistente"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VolibearBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VolibearCritAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VolibearBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,747 @@
+{
+    "id": 60096,
+    "alias": "Jade_KogMaw",
+    "name": "Ког'Мао",
+    "title": "Пасть Бездны",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60096.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 17.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 524,
+        "healthPerLevel": 84,
+        "healthRegen": 1.11,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KogMawPassive",
+            "name": "Привет из Икатии",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "После смерти Ког'Мао в его теле запускается цепная реакция. Через несколько секунд он взрывается, нанося урон врагам вокруг.",
+            "description": "В течение 4 сек. после смерти Ког'Мао может продолжать передвигаться. Во время действия эффекта он получает 37.5% скор. передвижения и призрачность. По завершении эффекта Ког'Мао взрывается, нанося 125–550 (Уровень 1–18) ед. чистого урона врагам поблизости.",
+            "details": "Призрачность позволяет проходить сквозь других бойцов.",
+            "markup": "В течение <number of=\"passiveDuration\">4</number> сек. после смерти Ког'Мао может продолжать передвигаться. Во время действия эффекта он получает <number of=\"TooltipMS\" times=\"100\" unit=\"%\">37.5%</number> <speed>скор. передвижения</speed> и призрачность. По завершении эффекта Ког'Мао взрывается, нанося <trueDamage><number of=\"PassiveDamage\">125–550 (Уровень 1–18)</number> ед. чистого урона</trueDamage> врагам поблизости.",
+            "values": {
+                "TooltipMS": [
+                    0.375
+                ],
+                "passiveDuration": [
+                    4
+                ],
+                "scalingMS": [
+                    0.025
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "125–550 (Уровень 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                150,
+                                175,
+                                200,
+                                225,
+                                250,
+                                275,
+                                300,
+                                325,
+                                350,
+                                375,
+                                400,
+                                425,
+                                450,
+                                475,
+                                500,
+                                525,
+                                550
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawPassiveBuff",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KogMawQ",
+            "name": "Едкий плевок",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Мана",
+            "range": [
+                625
+            ],
+            "summary": "Ког'Мао плюет кислотой, нанося урон цели и снижая броню и сопр. магии цели.",
+            "description": "Пассивно: Ког'Мао получает 10/15/20/25/30% скорости атаки.\nАктивно: Ког'Мао плюет кислотой, нанося 1-му пораженному врагу 60/110/160/210/260 (+70% силы умений) ед. маг. урона и снижая броню и сопр. магии на 5/10/15/20/25 на 4 сек.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> Ког'Мао получает <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> скорости атаки</attackSpeed>.<br><br><spellActive>Активно:</spellActive> Ког'Мао плюет кислотой, нанося 1-му пораженному врагу <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% силы умений)</number> ед. маг. урона</magicDamage> и снижая <scaleArmor>броню</scaleArmor> и <scaleMR>сопр. магии на <number of=\"ArmorShred\">5/10/15/20/25</number></scaleMR> на <number of=\"DebuffDuration\">4</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Скорость атаки",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Снижение брони и сопр. магии",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "ArmorShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MagicShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawQ",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KogMawW",
+            "name": "Биомагический обстрел",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Мана",
+            "range": [
+                530
+            ],
+            "summary": "Дальность атаки Ког'Мао растет, его автоатаки наносят доп. маг. урон, зависящий от макс. здоровья цели.",
+            "description": "Ког'Мао повышает свою дальность атаки на 130/150/170/190/210 на 8 сек. В течение этого времени его автоатаки дополнительно наносят маг. урон в размере 2/3/4/5/6% (+1% / 100 силы умений) от макс. здоровья при попадании.",
+            "details": "Наносит не более 100 ед. маг. урона монстрам.",
+            "markup": "Ког'Мао повышает свою дальность атаки на <number of=\"Range\">130/150/170/190/210</number> на <number of=\"Duration\">8</number> сек. В течение этого времени его автоатаки дополнительно наносят <magicDamage>маг. урон в размере <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/3/4/5/6% (+1% / 100 силы умений)</number> от макс. здоровья</magicDamage> <OnHit>при попадании</OnHit>.",
+            "levelUp": [
+                {
+                    "name": "Дальность",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "Коэффициент урона от макс. запаса здоровья",
+                    "text": "2/3/4/5/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "2/3/4/5/6% (+1% / 100 силы умений)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 силы умений",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawWAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KogMawE",
+            "name": "Слизь Бездны",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Мана",
+            "range": [
+                1200
+            ],
+            "summary": "Ког'Мао выплевывает сгусток слизи, который наносит урон всем врагам на пути и оставляет след, замедляющий прошедших по нему врагов.",
+            "description": "Ког'Мао выплевывает сгусток слизи, который наносит 60/110/160/210/260 (+70% силы умений) ед. маг. урона и на 3 сек. оставляет след, замедляющий врагов на 20/28/36/44/52%.",
+            "markup": "Ког'Мао выплевывает сгусток слизи, который наносит <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% силы умений)</number> ед. маг. урона</magicDamage> и на <number of=\"TrailDuration\">3</number> сек. оставляет след, <status>замедляющий</status> врагов на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/28/36/44/52%</number>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "LingeringSlowDuration": [
+                    0.25
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawEMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1280
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KogMawR",
+            "name": "Живая артиллерия",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                1400,
+                1700,
+                2000
+            ],
+            "summary": "Ког'Мао выпускает на большое расстояние снаряд, наносящий урон и раскрывающий пораженных врагов. Каждое последующее применение Живой артиллерии в течение короткого промежутка времени требует больше маны.",
+            "description": "Ког'Мао выпускает на большое расстояние снаряд, при взрыве наносящий 80/120/160 (+30% силы умений) (+50% доп. силы атаки) ед. маг. урона в области (180/270/360 (+30% силы умений) (+50% доп. силы атаки) ед. чемпионам). Он раскрывает пораженных врагов на 4 сек.\nПоследовательные снаряды, выпущенные в пределах 6 сек., дополнительно расходуют 40 ед. маны (макс. 400 ед. маны).",
+            "markup": "Ког'Мао выпускает на большое расстояние снаряд, при взрыве наносящий <magicDamage><number of=\"TotalDamage\">80/120/160 (+30% силы умений) (+50% доп. силы атаки)</number> ед. маг. урона</magicDamage> в области (<magicDamage><number of=\"{5d79b569}\">180/270/360 (+30% силы умений) (+50% доп. силы атаки)</number></magicDamage> ед. чемпионам). Он раскрывает пораженных врагов на <number of=\"VisionDebuffDuration\">4</number> сек.<br><br>Последовательные снаряды, выпущенные в пределах <number of=\"ManaCostDuration\">6</number> сек., дополнительно расходуют <scaleMana><number of=\"BaseCost\">40</number> ед. маны</scaleMana> (макс. <scaleMana><number of=\"ManaCostCap\">400</number> ед. маны</scaleMana>).",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Дальность",
+                    "text": "1400/1700/2000"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "2/1.5/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AOERadius": [
+                    240
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "ChampionDamageMultiplier": [
+                    2.25
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    6
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "VisionDebuffDuration": [
+                    4
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+30% силы умений) (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{3196f833}": {
+                    "text": "180/270/360",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        }
+                    ]
+                },
+                "{5d79b569}": {
+                    "text": "180/270/360 (+30% силы умений) (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1400,
+                1700,
+                2000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Гиперкэрри",
+        "Автоатаки"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

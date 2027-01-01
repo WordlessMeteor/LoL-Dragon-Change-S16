@@ -1,0 +1,773 @@
+{
+    "id": 44,
+    "alias": "Taric",
+    "name": "تاريك",
+    "title": "درع فالوران",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 40,
+        "armorPerLevel": 4.3,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 99,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaricPassive",
+            "name": "التباهي",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_passive.png",
+            "ranks": 1,
+            "summary": "يعزز عمليات إلقاء التعويذات هجومي تاريك الأساسيين التاليين لإلحاق ضرر سحر إضافي، ويقلص فترات تبريد تعويذته، ويهاجم في تتابع سريع.",
+            "description": "بعد استخدام قدرة، يكتسب هجوما تاريك التاليان خلال 5ث 100% من سرعة الهجوم، ويلحقان 25–93 (المستوى 1–18) (+15% الدروع الإضافية) ضرر سحر إضافيًا، ويقللان فترات تبريد القدرات الأساسية الخاصة به بمقدار 1ث.",
+            "markup": "بعد استخدام قدرة، يكتسب هجوما تاريك التاليان خلال <number of=\"Duration\">5</number>ث <attackSpeed>100% من سرعة الهجوم</attackSpeed>، ويلحقان <magicDamage><number of=\"TotalDamage\">25–93 (المستوى 1–18) (+15% الدروع الإضافية)</number> ضرر سحر</magicDamage> إضافيًا، ويقللان فترات تبريد القدرات الأساسية الخاصة به بمقدار <number of=\"CDR\">1</number>ث.",
+            "values": {
+                "ArmorDamageValue": [
+                    0.15
+                ],
+                "BaseDamageMultiplierForModesBalance": [
+                    1
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "CDR": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25–93 (المستوى 1–18) (+15% الدروع الإضافية)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                29,
+                                33,
+                                37,
+                                41,
+                                45,
+                                49,
+                                53,
+                                57,
+                                61,
+                                65,
+                                69,
+                                73,
+                                77,
+                                81,
+                                85,
+                                89,
+                                93
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "15% الدروع الإضافية",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaricQ",
+            "name": "لمسة ضوء النجوم",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 مانا، كل الشحنات",
+            "recharge": [
+                15
+            ],
+            "range": [
+                325
+            ],
+            "summary": "تعالج الأبطال الحلفاء المجاورين حسب عدد الشحنات المخزنة. تمنح هجمات التباهي المعززة شحنة من لمسة ضوء النجوم.",
+            "description": "تأثير كامن: تكسب تكدسًا (الحد الأقصى 1/2/3/4/5) كل 15ث وعند إصابة هجوم التباهي.\nتأثير نشط: تستهلك جميع التكدسات لاستعادة 25 (+15% قوة القدرة) (+1% الصحة القصوى) صحة عن كل تكدس للأبطال الحلفاء القريبين (25/50/75/100/125 (+15/30/45/60/75% قوة القدرة) (+1/2/3/4/5% الصحة القصوى) عند 1/2/3/4/5 من التكدسات).",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> تكسب تكدسًا (الحد الأقصى <number of=\"MaxCharges\">1/2/3/4/5</number>) كل <number of=\"StackCooldown\">15</number>ث وعند إصابة هجوم <spellName>التباهي</spellName>.<br><br><spellActive>تأثير نشط:</spellActive> تستهلك جميع التكدسات لاستعادة <healing><number of=\"HealingPerStack\">25 (+15% قوة القدرة) (+1% الصحة القصوى)</number> صحة</healing> عن كل تكدس للأبطال الحلفاء القريبين (<healing><number of=\"MaxStackHealing\">25/50/75/100/125 (+15/30/45/60/75% قوة القدرة) (+1/2/3/4/5% الصحة القصوى)</number></healing> عند <number of=\"MaxCharges\">1/2/3/4/5</number> من التكدسات).",
+            "levelUp": [
+                {
+                    "name": "الشحنات القصوى",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "العلاج الأقصى",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "BaseHealMax": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "HealingAPRatio": [
+                    0.15
+                ],
+                "HealingHPRatio": [
+                    0.01
+                ],
+                "HealingPerStackBase": [
+                    25
+                ],
+                "MaxCharges": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "Recharge": [
+                    15
+                ]
+            },
+            "formulas": {
+                "HealingPerStack": {
+                    "text": "25 (+15% قوة القدرة) (+1% الصحة القصوى)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% قوة القدرة",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% الصحة القصوى",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MaxStackHealing": {
+                    "text": "25/50/75/100/125 (+15/30/45/60/75% قوة القدرة) (+1/2/3/4/5% الصحة القصوى)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15/30/45/60/75% قوة القدرة",
+                            "values": [
+                                0.15,
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1/2/3/4/5% الصحة القصوى",
+                            "values": [
+                                0.01,
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StackCooldown": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealingAPRatio": [
+                            0.07
+                        ],
+                        "HealingHPRatio": [
+                            0.005
+                        ],
+                        "HealingPerStackBase": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingPerStack": {
+                            "text": "20 (+7% قوة القدرة) (+0.5% الصحة القصوى)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7% قوة القدرة",
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5% الصحة القصوى",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxStackHealing": {
+                            "text": "20/40/60/80/100 (+7/14/21/28/35% قوة القدرة) (+0.5/1/1.5/2/2.5% الصحة القصوى)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7/14/21/28/35% قوة القدرة",
+                                    "values": [
+                                        0.07,
+                                        0.14,
+                                        0.21,
+                                        0.28,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5/1/1.5/2/2.5% الصحة القصوى",
+                                    "values": [
+                                        0.005,
+                                        0.01,
+                                        0.015,
+                                        0.02,
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تأثير كامن: تكسب تكدسًا (الحد الأقصى 1/2/3/4/5) كل 15ث وعند إصابة هجوم التباهي.\nتأثير نشط: تستهلك جميع التكدسات لاستعادة 20 (+7% قوة القدرة) (+0.5% الصحة القصوى) صحة عن كل تكدس للأبطال الحلفاء القريبين (20/40/60/80/100 (+7/14/21/28/35% قوة القدرة) (+0.5/1/1.5/2/2.5% الصحة القصوى) عند 1/2/3/4/5 من التكدسات).",
+                    "markup": "<spellPassive>تأثير كامن:</spellPassive> تكسب تكدسًا (الحد الأقصى <number of=\"MaxCharges\">1/2/3/4/5</number>) كل <number of=\"StackCooldown\">15</number>ث وعند إصابة هجوم <spellName>التباهي</spellName>.<br><br><spellActive>تأثير نشط:</spellActive> تستهلك جميع التكدسات لاستعادة <healing><number of=\"HealingPerStack\">20 (+7% قوة القدرة) (+0.5% الصحة القصوى)</number> صحة</healing> عن كل تكدس للأبطال الحلفاء القريبين (<healing><number of=\"MaxStackHealing\">20/40/60/80/100 (+7/14/21/28/35% قوة القدرة) (+0.5/1/1.5/2/2.5% الصحة القصوى)</number></healing> عند <number of=\"MaxCharges\">1/2/3/4/5</number> من التكدسات)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaricW",
+            "name": "الحصن",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                800
+            ],
+            "summary": "تزيد بشكل كامن درع تاريك وأي بطل حليف تحت تأثير الحصن.\nوتحصن بشكل نشط الحليف وتمنحه تأثير الحصن طيلة فترة بقائه قرب تاريك. كما تلقي تعويذات تاريك تأثير الحصن على الحليف.",
+            "description": "تأثير كامن: يكسب تاريك 6/7/8/9/10% الدروع دروع ويشكل رابطًا مع الحليف المرتبط بهذه القدرة. أثناء وجودهما بالقرب من بعضهما، يكسب الحليف 6/7/8/9/10% الدروع دروع ويلقي تاريك كل قدراته من نفسه ومن الحليف المرتبط به.\nتأثير نشط: يشكل تاريك رابطًا مع بطل حليف، مما يمنحه درعًا بنسبة 7/8/9/10/11% من الصحة القصوى لمدة 2.5ث.",
+            "details": "لا يمكن أن تتكدس تأثيرات التعاويذ المقلدة.\nلا يمكن الربط سوى مع حليف واحد في المرة الواحدة.",
+            "markup": "<spellPassive>تأثير كامن: </spellPassive>يكسب تاريك <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% الدروع</number> دروع</scaleArmor> ويشكل رابطًا مع الحليف المرتبط بهذه القدرة. أثناء وجودهما بالقرب من بعضهما، يكسب الحليف <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% الدروع</number> دروع</scaleArmor> ويلقي تاريك كل قدراته من نفسه ومن الحليف المرتبط به.<br><br><spellPassive>تأثير نشط: </spellPassive>يشكل تاريك رابطًا مع بطل حليف، مما يمنحه <shield>درعًا بنسبة <number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> من الصحة القصوى</shield> لمدة <number of=\"ShieldDuration\">2.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الدرع الكامن",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "معدل الدرع",
+                    "text": "7/8/9/10/11%"
+                }
+            ],
+            "values": {
+                "ArmorBonusPercentage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "LeashBreakActualRange": [
+                    1300
+                ],
+                "LeashBreakWarningRange": [
+                    1000
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldHPRatio": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "6/7/8/9/10% الدروع",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "6/7/8/9/10% الدروع",
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorBonusPercentage": [
+                            0.045,
+                            0.05,
+                            0.055,
+                            0.06,
+                            0.065
+                        ]
+                    },
+                    "formulas": {
+                        "BonusArmor": {
+                            "text": "4.5/5/5.5/6/6.5% الدروع",
+                            "parts": [
+                                {
+                                    "by": "armor",
+                                    "text": "4.5/5/5.5/6/6.5% الدروع",
+                                    "values": [
+                                        0.045,
+                                        0.05,
+                                        0.055,
+                                        0.06,
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تأثير كامن: يكسب تاريك 4.5/5/5.5/6/6.5% الدروع دروع ويشكل رابطًا مع الحليف المرتبط بهذه القدرة. أثناء وجودهما بالقرب من بعضهما، يكسب الحليف 4.5/5/5.5/6/6.5% الدروع دروع ويلقي تاريك كل قدراته من نفسه ومن الحليف المرتبط به.\nتأثير نشط: يشكل تاريك رابطًا مع بطل حليف، مما يمنحه درعًا بنسبة 7/8/9/10/11% من الصحة القصوى لمدة 2.5ث.",
+                    "markup": "<spellPassive>تأثير كامن: </spellPassive>يكسب تاريك <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% الدروع</number> دروع</scaleArmor> ويشكل رابطًا مع الحليف المرتبط بهذه القدرة. أثناء وجودهما بالقرب من بعضهما، يكسب الحليف <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% الدروع</number> دروع</scaleArmor> ويلقي تاريك كل قدراته من نفسه ومن الحليف المرتبط به.<br><br><spellPassive>تأثير نشط: </spellPassive>يشكل تاريك رابطًا مع بطل حليف، مما يمنحه <shield>درعًا بنسبة <number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> من الصحة القصوى</shield> لمدة <number of=\"ShieldDuration\">2.5</number>ث."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaricWAllyBuffMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaricE",
+            "name": "الإبهار",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                610
+            ],
+            "summary": "يجهز تاريك شعاعًا من ضوء النجوم الذي يلحق ضرر سحر بعد مهلة قصيرة ويصعق الأعداء.",
+            "description": "يسلط تاريك شعاعًا من ضوء النجوم، ينفجر بعد 1ث ليلحق 90/130/170/210/250 (+50% قوة القدرة) (+50% الدروع الإضافية) ضرر سحر كما يصعق الأعداء لمدة 1.5ث.",
+            "details": "لا يتم إلقاء هذه القدرة من قبل الحلفاء الذين يختفون أثناء قدراتهم.",
+            "markup": "يسلط تاريك شعاعًا من ضوء النجوم، ينفجر بعد <number of=\"ChargeDuration\">1</number>ث ليلحق <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+50% قوة القدرة) (+50% الدروع الإضافية)</number> ضرر سحر</magicDamage> كما <status>يصعق</status> الأعداء لمدة <number of=\"StunDuration\">1.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ChargeDuration": [
+                    1
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+50% قوة القدرة) (+50% الدروع الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "50% الدروع الإضافية",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaricR",
+            "name": "الإشعاع الكوني",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "summary": "ترسل نبضات الطاقة الكونية على الأبطال الحلفاء في الجوار بعد مهلة، مما يجعلهم منيعين لفترة قصيرة.",
+            "description": "يستدعي تاريك الحماية من السماء. بعد 2.5ث، يصبح الأبطال الحلفاء في الجوار منيعين لمدة 2.5ث.",
+            "markup": "يستدعي تاريك الحماية من السماء. بعد <number of=\"InitialDelay\">2.5</number>ث، يصبح الأبطال الحلفاء في الجوار منيعين لمدة <number of=\"InvulnDuration\">2.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "InitialDelay": [
+                    2.5
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InvulnDuration": [
+                            2
+                        ]
+                    },
+                    "description": "يستدعي تاريك الحماية من السماء. بعد 2.5ث، يصبح الأبطال الحلفاء في الجوار منيعين لمدة 2ث.",
+                    "markup": "يستدعي تاريك الحماية من السماء. بعد <number of=\"InitialDelay\">2.5</number>ث، يصبح الأبطال الحلفاء في الجوار منيعين لمدة <number of=\"InvulnDuration\">2</number>ث."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "قوة تحمل",
+        "حماية الحليف"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00618
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaricBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

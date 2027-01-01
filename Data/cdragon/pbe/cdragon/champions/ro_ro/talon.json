@@ -1,0 +1,1255 @@
+{
+    "id": 91,
+    "alias": "Talon",
+    "name": "Talon",
+    "title": "umbra tăișului",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/91.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4.7,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 658,
+        "healthPerLevel": 109,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 36,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 37,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TalonPassive",
+            "name": "Tăieturi adânci",
+            "icon": "game/assets/characters/talon/hud/icons2d/talonp.png",
+            "ranks": 1,
+            "summary": "Vrăjile lui Talon ''rănesc'' campionii și monștrii mari, efect care se cumulează de până la 3 ori. Când Talon atacă un campion care are 3 cumuluri de ''răni'', acesta sângerează, suferind daune mari în timp.",
+            "description": "Abilitățile lui Talon le aplică un cumul campionilor și monștrilor mari din junglă cărora le provoacă daune timp de 6 secunde (maximum 3 cumuluri).\nCând Talon atacă o țintă cu 3 cumuluri, îi provoacă încă 80–280 (Nivel 1–18) (+210% AD bonus) daune fizice de-a lungul a 2 secunde.",
+            "details": "Efectele cu daune în timp provoacă 100% daune împotriva monștrilor din junglă.",
+            "markup": "Abilitățile lui Talon le aplică un cumul campionilor și monștrilor mari din junglă cărora le provoacă daune timp de <number of=\"StackDuration\">6</number> secunde (maximum 3 cumuluri).<br><br>Când Talon atacă o țintă cu 3 cumuluri, îi provoacă încă <physicalDamage><number of=\"BleedDamage\">80–280 (Nivel 1–18) (+210% AD bonus)</number> daune fizice</physicalDamage> de-a lungul a <number of=\"BleedDuration\">2</number> secunde.",
+            "values": {
+                "BleedDuration": [
+                    2
+                ],
+                "BonusADRatio": [
+                    2.1
+                ],
+                "MonsterMod": [
+                    1
+                ],
+                "StackDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BleedDamage": {
+                    "text": "80–280 (Nivel 1–18) (+210% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                80,
+                                91.7647,
+                                103.529,
+                                115.294,
+                                127.059,
+                                138.824,
+                                150.588,
+                                162.353,
+                                174.118,
+                                185.882,
+                                197.647,
+                                209.412,
+                                221.176,
+                                232.941,
+                                244.706,
+                                256.471,
+                                268.235,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "210% AD bonus",
+                            "values": [
+                                2.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            2.6
+                        ]
+                    },
+                    "formulas": {
+                        "BleedDamage": {
+                            "text": "80–280 (Nivel 1–18) (+260% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        80,
+                                        91.7647,
+                                        103.529,
+                                        115.294,
+                                        127.059,
+                                        138.824,
+                                        150.588,
+                                        162.353,
+                                        174.118,
+                                        185.882,
+                                        197.647,
+                                        209.412,
+                                        221.176,
+                                        232.941,
+                                        244.706,
+                                        256.471,
+                                        268.235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "260% AD bonus",
+                                    "values": [
+                                        2.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Abilitățile lui Talon le aplică un cumul campionilor și monștrilor mari din junglă cărora le provoacă daune timp de 6 secunde (maximum 3 cumuluri).\nCând Talon atacă o țintă cu 3 cumuluri, îi provoacă încă 80–280 (Nivel 1–18) (+260% AD bonus) daune fizice de-a lungul a 2 secunde.",
+                    "markup": "Abilitățile lui Talon le aplică un cumul campionilor și monștrilor mari din junglă cărora le provoacă daune timp de <number of=\"StackDuration\">6</number> secunde (maximum 3 cumuluri).<br><br>Când Talon atacă o țintă cu 3 cumuluri, îi provoacă încă <physicalDamage><number of=\"BleedDamage\">80–280 (Nivel 1–18) (+260% AD bonus)</number> daune fizice</physicalDamage> de-a lungul a <number of=\"BleedDuration\">2</number> secunde."
+                }
+            },
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "TalonQ",
+            "name": "Diplomație noxiană",
+            "icon": "game/assets/characters/talon/hud/icons2d/talonq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                575
+            ],
+            "summary": "Talon atacă unitatea-țintă. Dacă aceasta se află în raza de atac melee, suferă daune critice. Dacă se află în afara razei de atac melee, Talon va sări către ea și o va înjunghia. Dacă abilitatea ucide ținta, Talon primește puțină viață, iar o parte din timpul de reactivare al abilității scade.",
+            "description": "Talon sare pe o țintă și îi provoacă 65/85/105/125/145 (+100% AD bonus) daune fizice. Dacă este folosită în raza melee, această abilitate lovește critic, provocând 97.5/127.5/157.5/187.5/217.5 (+150% AD bonus) (+65/85/105/125/145 × daune bonus din lovitură critică) (+100% AD bonus × daune bonus din lovitură critică) daune fizice.\nDacă această abilitate ucide ținta, Talon își reface 9–55 (Nivel 1–18) viață, iar timpul de reactivare scade cu 50%.",
+            "details": "Daunele melee sunt afectate de creșterea daunelor din lovituri critice.",
+            "markup": "Talon sare pe o țintă și îi provoacă <physicalDamage><number of=\"LeapDamage\">65/85/105/125/145 (+100% AD bonus)</number> daune fizice</physicalDamage>. Dacă este folosită în raza melee, această abilitate lovește critic, provocând <physicalDamage><number of=\"CriticalDamage\">97.5/127.5/157.5/187.5/217.5 (+150% AD bonus) (+65/85/105/125/145 × daune bonus din lovitură critică) (+100% AD bonus × daune bonus din lovitură critică)</number> daune fizice</physicalDamage>.<br><br>Dacă această abilitate ucide ținta, Talon își reface <healing><number of=\"TotalHealing\">9–55 (Nivel 1–18)</number> viață</healing>, iar timpul de reactivare scade cu <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "CooldownRefund": [
+                    0.5
+                ],
+                "EnhancedDamageMod": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "CriticalDamage": {
+                    "text": "97.5/127.5/157.5/187.5/217.5 (+150% AD bonus) (+65/85/105/125/145 × daune bonus din lovitură critică) (+100% AD bonus × daune bonus din lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                97.5,
+                                127.5,
+                                157.5,
+                                187.5,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% AD bonus",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus crit damage",
+                            "text": "100% AD bonus × daune bonus din lovitură critică",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "65/85/105/125/145 × daune bonus din lovitură critică",
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        }
+                    ]
+                },
+                "LeapDamage": {
+                    "text": "65/85/105/125/145 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "9–55 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                9,
+                                11.7059,
+                                14.4118,
+                                17.1176,
+                                19.8235,
+                                22.5294,
+                                25.2353,
+                                27.9412,
+                                30.6471,
+                                33.3529,
+                                36.0588,
+                                38.7647,
+                                41.4706,
+                                44.1765,
+                                46.8824,
+                                49.5882,
+                                52.2941,
+                                55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalDamage": {
+                            "text": "97.5/127.5/157.5/187.5/217.5 (+172.5% AD bonus) (+65/85/105/125/145 × daune bonus din lovitură critică) (+115% AD bonus × daune bonus din lovitură critică)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        97.5,
+                                        127.5,
+                                        157.5,
+                                        187.5,
+                                        217.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "172.5% AD bonus",
+                                    "values": [
+                                        1.725
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "115% AD bonus × daune bonus din lovitură critică",
+                                    "values": [
+                                        1.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "65/85/105/125/145 × daune bonus din lovitură critică",
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeapDamage": {
+                            "text": "65/85/105/125/145 (+115% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% AD bonus",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon sare pe o țintă și îi provoacă 65/85/105/125/145 (+115% AD bonus) daune fizice. Dacă este folosită în raza melee, această abilitate lovește critic, provocând 97.5/127.5/157.5/187.5/217.5 (+172.5% AD bonus) (+65/85/105/125/145 × daune bonus din lovitură critică) (+115% AD bonus × daune bonus din lovitură critică) daune fizice.\nDacă această abilitate ucide ținta, Talon își reface 9–55 (Nivel 1–18) viață, iar timpul de reactivare scade cu 50%.",
+                    "markup": "Talon sare pe o țintă și îi provoacă <physicalDamage><number of=\"LeapDamage\">65/85/105/125/145 (+115% AD bonus)</number> daune fizice</physicalDamage>. Dacă este folosită în raza melee, această abilitate lovește critic, provocând <physicalDamage><number of=\"CriticalDamage\">97.5/127.5/157.5/187.5/217.5 (+172.5% AD bonus) (+65/85/105/125/145 × daune bonus din lovitură critică) (+115% AD bonus × daune bonus din lovitură critică)</number> daune fizice</physicalDamage>.<br><br>Dacă această abilitate ucide ținta, Talon își reface <healing><number of=\"TotalHealing\">9–55 (Nivel 1–18)</number> viață</healing>, iar timpul de reactivare scade cu <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">50%</number>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalDamage": {
+                            "text": "97.5/127.5/157.5/187.5/217.5 (+172.5% AD bonus) (+65/85/105/125/145 × daune bonus din lovitură critică) (+115% AD bonus × daune bonus din lovitură critică)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        97.5,
+                                        127.5,
+                                        157.5,
+                                        187.5,
+                                        217.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "172.5% AD bonus",
+                                    "values": [
+                                        1.725
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "115% AD bonus × daune bonus din lovitură critică",
+                                    "values": [
+                                        1.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "65/85/105/125/145 × daune bonus din lovitură critică",
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeapDamage": {
+                            "text": "65/85/105/125/145 (+115% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% AD bonus",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon sare pe o țintă și îi provoacă 65/85/105/125/145 (+115% AD bonus) daune fizice. Dacă este folosită în raza melee, această abilitate lovește critic, provocând 97.5/127.5/157.5/187.5/217.5 (+172.5% AD bonus) (+65/85/105/125/145 × daune bonus din lovitură critică) (+115% AD bonus × daune bonus din lovitură critică) daune fizice.\nDacă această abilitate ucide ținta, Talon își reface 9–55 (Nivel 1–18) viață, iar timpul de reactivare scade cu 50%.",
+                    "markup": "Talon sare pe o țintă și îi provoacă <physicalDamage><number of=\"LeapDamage\">65/85/105/125/145 (+115% AD bonus)</number> daune fizice</physicalDamage>. Dacă este folosită în raza melee, această abilitate lovește critic, provocând <physicalDamage><number of=\"CriticalDamage\">97.5/127.5/157.5/187.5/217.5 (+172.5% AD bonus) (+65/85/105/125/145 × daune bonus din lovitură critică) (+115% AD bonus × daune bonus din lovitură critică)</number> daune fizice</physicalDamage>.<br><br>Dacă această abilitate ucide ținta, Talon își reface <healing><number of=\"TotalHealing\">9–55 (Nivel 1–18)</number> viață</healing>, iar timpul de reactivare scade cu <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">50%</number>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalDamage": {
+                            "text": "97.5/127.5/157.5/187.5/217.5 (+172.5% AD bonus) (+65/85/105/125/145 × daune bonus din lovitură critică) (+115% AD bonus × daune bonus din lovitură critică)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        97.5,
+                                        127.5,
+                                        157.5,
+                                        187.5,
+                                        217.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "172.5% AD bonus",
+                                    "values": [
+                                        1.725
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "115% AD bonus × daune bonus din lovitură critică",
+                                    "values": [
+                                        1.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "65/85/105/125/145 × daune bonus din lovitură critică",
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeapDamage": {
+                            "text": "65/85/105/125/145 (+115% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% AD bonus",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon sare pe o țintă și îi provoacă 65/85/105/125/145 (+115% AD bonus) daune fizice. Dacă este folosită în raza melee, această abilitate lovește critic, provocând 97.5/127.5/157.5/187.5/217.5 (+172.5% AD bonus) (+65/85/105/125/145 × daune bonus din lovitură critică) (+115% AD bonus × daune bonus din lovitură critică) daune fizice.\nDacă această abilitate ucide ținta, Talon își reface 9–55 (Nivel 1–18) viață, iar timpul de reactivare scade cu 50%.",
+                    "markup": "Talon sare pe o țintă și îi provoacă <physicalDamage><number of=\"LeapDamage\">65/85/105/125/145 (+115% AD bonus)</number> daune fizice</physicalDamage>. Dacă este folosită în raza melee, această abilitate lovește critic, provocând <physicalDamage><number of=\"CriticalDamage\">97.5/127.5/157.5/187.5/217.5 (+172.5% AD bonus) (+65/85/105/125/145 × daune bonus din lovitură critică) (+115% AD bonus × daune bonus din lovitură critică)</number> daune fizice</physicalDamage>.<br><br>Dacă această abilitate ucide ținta, Talon își reface <healing><number of=\"TotalHealing\">9–55 (Nivel 1–18)</number> viață</healing>, iar timpul de reactivare scade cu <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">50%</number>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "TalonQ",
+                    "speed": 2000,
+                    "castRange": [
+                        575
+                    ]
+                }
+            ],
+            "castRange": [
+                575
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "TalonW",
+            "name": "Potop de pumnale",
+            "icon": "game/assets/characters/talon/hud/icons2d/talonw.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "range": [
+                650
+            ],
+            "summary": "Talon aruncă o serie de pumnale care se întorc la el, provocând daune fizice de fiecare dată când trec printr-un inamic. La întoarcere, pumnalele provoacă daune suplimentare și încetinesc unitățile lovite.",
+            "description": "Talon aruncă o serie de pumnale într-o direcție, provocând 50/60/70/80/90 (+40% AD bonus) daune fizice. Pumnalele se întorc apoi la el, provocând 60/90/120/150/180 (+90% AD bonus) daune fizice și încetinind inamicii cu 40/45/50/55/60% timp de 1 secundă.",
+            "markup": "Talon aruncă o serie de pumnale într-o direcție, provocând <physicalDamage><number of=\"TotalInitialDamage\">50/60/70/80/90 (+40% AD bonus)</number> daune fizice</physicalDamage>. Pumnalele se întorc apoi la el, provocând <physicalDamage><number of=\"TotalReturnDamage\">60/90/120/150/180 (+90% AD bonus)</number> daune fizice</physicalDamage> și <status>încetinind</status> inamicii cu <number of=\"MovespeedSlow\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> timp de <number of=\"SlowDuration\">1</number> secundă.",
+            "levelUp": [
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Daune inițiale",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Daune la întoarcere",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "InitialBaseDamage": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "InitialBonusADRatio": [
+                    0.4
+                ],
+                "MonsterDamageMod": [
+                    1
+                ],
+                "MovespeedSlow": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "ReturnBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReturnBonusADRatio": [
+                    0.9
+                ],
+                "ReturnDelay": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalInitialDamage": {
+                    "text": "50/60/70/80/90 (+40% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% AD bonus",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalReturnDamage": {
+                    "text": "60/90/120/150/180 (+90% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% AD bonus",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "InitialBonusADRatio": [
+                            0.5
+                        ],
+                        "ReturnBonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalInitialDamage": {
+                            "text": "50/60/70/80/90 (+50% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% AD bonus",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalReturnDamage": {
+                            "text": "60/90/120/150/180 (+100% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon aruncă o serie de pumnale într-o direcție, provocând 50/60/70/80/90 (+50% AD bonus) daune fizice. Pumnalele se întorc apoi la el, provocând 60/90/120/150/180 (+100% AD bonus) daune fizice și încetinind inamicii cu 40/45/50/55/60% timp de 1 secundă.",
+                    "markup": "Talon aruncă o serie de pumnale într-o direcție, provocând <physicalDamage><number of=\"TotalInitialDamage\">50/60/70/80/90 (+50% AD bonus)</number> daune fizice</physicalDamage>. Pumnalele se întorc apoi la el, provocând <physicalDamage><number of=\"TotalReturnDamage\">60/90/120/150/180 (+100% AD bonus)</number> daune fizice</physicalDamage> și <status>încetinind</status> inamicii cu <number of=\"MovespeedSlow\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> timp de <number of=\"SlowDuration\">1</number> secundă."
+                },
+                "CHERRY": {
+                    "values": {
+                        "InitialBaseDamage": [
+                            60,
+                            75,
+                            90,
+                            105,
+                            120
+                        ],
+                        "MovespeedSlow": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ],
+                        "ReturnBaseDamage": [
+                            75,
+                            112.5,
+                            150,
+                            187.5,
+                            225
+                        ]
+                    },
+                    "formulas": {
+                        "TotalInitialDamage": {
+                            "text": "60/75/90/105/120 (+40% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        75,
+                                        90,
+                                        105,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% AD bonus",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalReturnDamage": {
+                            "text": "75/112.5/150/187.5/225 (+90% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        112.5,
+                                        150,
+                                        187.5,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% AD bonus",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon aruncă o serie de pumnale într-o direcție, provocând 60/75/90/105/120 (+40% AD bonus) daune fizice. Pumnalele se întorc apoi la el, provocând 75/112.5/150/187.5/225 (+90% AD bonus) daune fizice și încetinind inamicii cu 50/55/60/65/70% timp de 1 secundă.",
+                    "markup": "Talon aruncă o serie de pumnale într-o direcție, provocând <physicalDamage><number of=\"TotalInitialDamage\">60/75/90/105/120 (+40% AD bonus)</number> daune fizice</physicalDamage>. Pumnalele se întorc apoi la el, provocând <physicalDamage><number of=\"TotalReturnDamage\">75/112.5/150/187.5/225 (+90% AD bonus)</number> daune fizice</physicalDamage> și <status>încetinind</status> inamicii cu <number of=\"MovespeedSlow\" times=\"100\" unit=\"%\">50/55/60/65/70%</number> timp de <number of=\"SlowDuration\">1</number> secundă."
+                },
+                "KIWI": {
+                    "values": {
+                        "InitialBonusADRatio": [
+                            0.5
+                        ],
+                        "ReturnBonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalInitialDamage": {
+                            "text": "50/60/70/80/90 (+50% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% AD bonus",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalReturnDamage": {
+                            "text": "60/90/120/150/180 (+100% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Talon aruncă o serie de pumnale într-o direcție, provocând 50/60/70/80/90 (+50% AD bonus) daune fizice. Pumnalele se întorc apoi la el, provocând 60/90/120/150/180 (+100% AD bonus) daune fizice și încetinind inamicii cu 40/45/50/55/60% timp de 1 secundă.",
+                    "markup": "Talon aruncă o serie de pumnale într-o direcție, provocând <physicalDamage><number of=\"TotalInitialDamage\">50/60/70/80/90 (+50% AD bonus)</number> daune fizice</physicalDamage>. Pumnalele se întorc apoi la el, provocând <physicalDamage><number of=\"TotalReturnDamage\">60/90/120/150/180 (+100% AD bonus)</number> daune fizice</physicalDamage> și <status>încetinind</status> inamicii cu <number of=\"MovespeedSlow\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> timp de <number of=\"SlowDuration\">1</number> secundă."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TalonWMissileOne",
+                    "movement": "time",
+                    "width": 75,
+                    "travelTime": 0.35,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "TalonWMissileTwo",
+                    "speed": 3000,
+                    "width": 75,
+                    "castRange": [
+                        5000,
+                        5000,
+                        5000,
+                        5000,
+                        20000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TalonE",
+            "name": "Calea asasinului",
+            "icon": "game/assets/characters/talon/hud/icons2d/talone.png",
+            "ranks": 5,
+            "costText": "Fără cost",
+            "range": [
+                725
+            ],
+            "summary": "Talon sare peste orice teren sau structură, până la o distanță maximă. Abilitatea are un timp scurt de reactivare, dar Talon nu mai poate sări din nou peste terenul folosit timp de o perioadă lungă.",
+            "description": "Talon sare peste cel mai apropiat teren sau cea mai apropiată structură. Talon nu poate sări peste același teren mai des de o dată la 160/135/110/85/60 secunde.",
+            "markup": "Talon sare peste cel mai apropiat teren sau cea mai apropiată structură. Talon nu poate sări peste același teren mai des de o dată la <number of=\"WallCD\">160/135/110/85/60</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare teren",
+                    "text": "160/135/110/85/60"
+                }
+            ],
+            "values": {
+                "DisplayCD": [
+                    2
+                ],
+                "WallCD": [
+                    160,
+                    135,
+                    110,
+                    85,
+                    60
+                ],
+                "WallJumpDistance": [
+                    625
+                ],
+                "WallLockoutWidth": [
+                    1250
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "WallCD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    },
+                    "description": "Talon sare peste cel mai apropiat teren sau cea mai apropiată structură. Talon nu poate sări peste același teren mai des de o dată la 10/9/8/7/6 secunde.",
+                    "markup": "Talon sare peste cel mai apropiat teren sau cea mai apropiată structură. Talon nu poate sări peste același teren mai des de o dată la <number of=\"WallCD\">10/9/8/7/6</number> secunde."
+                },
+                "BRAWL": {
+                    "values": {
+                        "WallCD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    },
+                    "description": "Talon sare peste cel mai apropiat teren sau cea mai apropiată structură. Talon nu poate sări peste același teren mai des de o dată la 10/9/8/7/6 secunde.",
+                    "markup": "Talon sare peste cel mai apropiat teren sau cea mai apropiată structură. Talon nu poate sări peste același teren mai des de o dată la <number of=\"WallCD\">10/9/8/7/6</number> secunde."
+                },
+                "CHERRY": {
+                    "values": {
+                        "WallCD": [
+                            16,
+                            12,
+                            8,
+                            4,
+                            0
+                        ]
+                    },
+                    "description": "Talon sare peste cel mai apropiat teren sau cea mai apropiată structură. Talon nu poate sări peste același teren mai des de o dată la 16/12/8/4/0 secunde.",
+                    "markup": "Talon sare peste cel mai apropiat teren sau cea mai apropiată structură. Talon nu poate sări peste același teren mai des de o dată la <number of=\"WallCD\">16/12/8/4/0</number> secunde."
+                },
+                "KIWI": {
+                    "values": {
+                        "WallCD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    },
+                    "description": "Talon sare peste cel mai apropiat teren sau cea mai apropiată structură. Talon nu poate sări peste același teren mai des de o dată la 10/9/8/7/6 secunde.",
+                    "markup": "Talon sare peste cel mai apropiat teren sau cea mai apropiată structură. Talon nu poate sări peste același teren mai des de o dată la <number of=\"WallCD\">10/9/8/7/6</number> secunde."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                6000
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TalonR",
+            "name": "Asalt din umbră",
+            "icon": "game/assets/characters/talon/hud/icons2d/talonr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                550
+            ],
+            "summary": "Talon aruncă pumnale într-un cerc, devine invizibil și primește un bonus la viteza de mișcare. Când redevine vizibil, pumnalele se reped spre locul în care se află el. De fiecare dată când pumnalele se mișcă, ''Asaltul din umbră'' le provoacă daune fizice inamicilor loviți de cel puțin unul dintre ele.",
+            "description": "Talon aruncă pumnale într-un cerc, provocând 90/135/180 (+100% AD bonus) daune fizice, primind 40/55/70% viteză de mișcare și devenind invizibil timp de 2.5 secunde. Când invizibilitatea se încheie, pumnalele se întorc la Talon, provocând din nou 90/135/180 (+100% AD bonus) daune fizice.\nDacă Talon anulează invizibilitatea cu un atac sau cu ''Diplomație noxiană'', pumnalele se întorc către țintă.",
+            "details": "Unitățile invizibile nu pot fi dezvăluite decât de turnuri sau prin ''viziune supranaturală''.",
+            "markup": "Talon aruncă pumnale într-un cerc, provocând <physicalDamage><number of=\"Damage\">90/135/180 (+100% AD bonus)</number> daune fizice</physicalDamage>, primind <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40/55/70%</number> viteză de mișcare</speed> și devenind <keywordStealth>invizibil</keywordStealth> timp de <number of=\"Duration\">2.5</number> secunde. Când <keywordStealth>invizibilitatea</keywordStealth> se încheie, pumnalele se întorc la Talon, provocând din nou <physicalDamage><number of=\"Damage\">90/135/180 (+100% AD bonus)</number> daune fizice</physicalDamage>.<br><br>Dacă Talon anulează <keywordStealth>invizibilitatea</keywordStealth> cu un atac sau cu <spellName>''Diplomație noxiană''</spellName>, pumnalele se întorc către țintă.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "90/135/180"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "40/55/70%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    135,
+                    180
+                ],
+                "Duration": [
+                    2.5
+                ],
+                "MoveSpeed": [
+                    0.4,
+                    0.55,
+                    0.7
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "90/135/180 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MoveSpeed": [
+                            0.6,
+                            0.8,
+                            1
+                        ]
+                    },
+                    "description": "Talon aruncă pumnale într-un cerc, provocând 90/135/180 (+100% AD bonus) daune fizice, primind 60/80/100% viteză de mișcare și devenind invizibil timp de 2.5 secunde. Când invizibilitatea se încheie, pumnalele se întorc la Talon, provocând din nou 90/135/180 (+100% AD bonus) daune fizice.\nDacă Talon anulează invizibilitatea cu un atac sau cu ''Diplomație noxiană'', pumnalele se întorc către țintă.",
+                    "markup": "Talon aruncă pumnale într-un cerc, provocând <physicalDamage><number of=\"Damage\">90/135/180 (+100% AD bonus)</number> daune fizice</physicalDamage>, primind <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">60/80/100%</number> viteză de mișcare</speed> și devenind <keywordStealth>invizibil</keywordStealth> timp de <number of=\"Duration\">2.5</number> secunde. Când <keywordStealth>invizibilitatea</keywordStealth> se încheie, pumnalele se întorc la Talon, provocând din nou <physicalDamage><number of=\"Damage\">90/135/180 (+100% AD bonus)</number> daune fizice</physicalDamage>.<br><br>Dacă Talon anulează <keywordStealth>invizibilitatea</keywordStealth> cu un atac sau cu <spellName>''Diplomație noxiană''</spellName>, pumnalele se întorc către țintă."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "TalonRMisOne",
+                    "speed": 2400,
+                    "width": 140,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "TalonRMisTwo",
+                    "speed": 4000,
+                    "width": 140,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Daune pe termen scurt"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02395
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TalonBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.198,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TalonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TalonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

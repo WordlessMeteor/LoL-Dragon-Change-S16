@@ -1,0 +1,659 @@
+{
+    "id": 60027,
+    "alias": "Jade_Singed",
+    "name": "Σιντζντ",
+    "title": "Ο Τρελός Χημικός",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60027.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 300,
+        "armor": 25.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 60.025,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.613,
+        "attackSpeedPerLevel": 1.81,
+        "attackSpeedRatio": 0.613,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 487,
+        "healthPerLevel": 82,
+        "healthRegen": 1.53,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 260,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4300001,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SingedP",
+            "name": "Ενισχυμένο Προτείχισμα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/singed_empoweredbulwark.png",
+            "ranks": 1,
+            "range": [
+                225
+            ],
+            "summary": "Αυξάνει τη Ζωή του Σιντζντ με βάση το μέγιστο Μάνα του.",
+            "description": "Ο Σιντζντ αποκτά 25% μέγιστου Μάνα μπόνους Ζωή.",
+            "markup": "Ο Σιντζντ αποκτά <healing><number of=\"BonusHealth\">25% μέγιστου Μάνα</number> μπόνους Ζωή</healing>.",
+            "values": {
+                "PassiveHealthPerMana": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "BonusHealth": {
+                    "text": "25% μέγιστου Μάνα",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "25% μέγιστου Μάνα",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SingedPoisonTrail",
+            "name": "Δηλητηριώδη Ίχνη",
+            "icon": "game/assets/ux/jade/s3icons/samesized/singed_acidspray.png",
+            "ranks": 5,
+            "cost": [
+                13
+            ],
+            "costText": "13 Μάνα",
+            "range": [
+                20
+            ],
+            "summary": "Αφήνει πίσω από τον Σιντζντ ένα δηλητηριώδες μονοπάτι, το οποίο προκαλεί ζημιά στους εχθρούς που βρίσκονται στη διαδρομή του.",
+            "description": "Εναλλαγή: Ο Σιντζντ δημιουργεί ένα δηλητηριώδες μονοπάτι που προκαλεί 22/34/46/58/70 (+30% Ισχύος Ικανότητας) Μαγική Ζημιά ανά δευτερόλεπτο.",
+            "markup": "<toggle>Εναλλαγή: </toggle>Ο Σιντζντ δημιουργεί ένα δηλητηριώδες μονοπάτι που προκαλεί <magicDamage><number of=\"DamagePerSecond\">22/34/46/58/70 (+30% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> ανά δευτερόλεπτο.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "22/34/46/58/70"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.3
+                ],
+                "BaseDamagePerSecond": [
+                    22,
+                    34,
+                    46,
+                    58,
+                    70
+                ],
+                "CloudDuration": [
+                    3.25
+                ],
+                "MaxLingerTicks": [
+                    8
+                ],
+                "PoisonDuration": [
+                    2
+                ],
+                "TicksPerSecond": [
+                    1
+                ],
+                "ToggleCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ApproximateTotalDamageTooltip": {
+                    "text": "104.5/161.5/218.5/275.5/332.5 (+142.5% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                104.5,
+                                161.5,
+                                218.5,
+                                275.5,
+                                332.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "142.5% Ισχύος Ικανότητας",
+                            "values": [
+                                1.425
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "22/34/46/58/70 (+30% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                34,
+                                46,
+                                58,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.325
+                        ],
+                        "BaseDamagePerSecond": [
+                            15,
+                            22.5,
+                            30,
+                            37.5,
+                            45
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "71.25/106.88/142.5/178.13/213.75 (+154.38% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.25,
+                                        106.875,
+                                        142.5,
+                                        178.125,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "154.38% Ισχύος Ικανότητας",
+                                    "values": [
+                                        1.54375
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "15/22.5/30/37.5/45 (+32.5% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "32.5% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Εναλλαγή: Ο Σιντζντ δημιουργεί ένα δηλητηριώδες μονοπάτι που προκαλεί 15/22.5/30/37.5/45 (+32.5% Ισχύος Ικανότητας) Μαγική Ζημιά ανά δευτερόλεπτο.",
+                    "markup": "<toggle>Εναλλαγή: </toggle>Ο Σιντζντ δημιουργεί ένα δηλητηριώδες μονοπάτι που προκαλεί <magicDamage><number of=\"DamagePerSecond\">15/22.5/30/37.5/45 (+32.5% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> ανά δευτερόλεπτο."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.375
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "104.5/161.5/218.5/275.5/332.5 (+178.13% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        104.5,
+                                        161.5,
+                                        218.5,
+                                        275.5,
+                                        332.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "178.13% Ισχύος Ικανότητας",
+                                    "values": [
+                                        1.78125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "22/34/46/58/70 (+37.5% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        34,
+                                        46,
+                                        58,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "37.5% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Εναλλαγή: Ο Σιντζντ δημιουργεί ένα δηλητηριώδες μονοπάτι που προκαλεί 22/34/46/58/70 (+37.5% Ισχύος Ικανότητας) Μαγική Ζημιά ανά δευτερόλεπτο.",
+                    "markup": "<toggle>Εναλλαγή: </toggle>Ο Σιντζντ δημιουργεί ένα δηλητηριώδες μονοπάτι που προκαλεί <magicDamage><number of=\"DamagePerSecond\">22/34/46/58/70 (+37.5% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> ανά δευτερόλεπτο."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SingedMegaAdhesive",
+            "name": "Σούπερ Κόλλα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chemman_megaadhesive.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Μάνα",
+            "range": [
+                1000
+            ],
+            "summary": "Ρίχνει ένα φιαλίδιο που περιέχει Σούπερ Κόλλα στο έδαφος, Επιβραδύνοντας τους εχθρούς που κινούνται πάνω του.",
+            "description": "Αφήνει μια κολλώδη περιοχή στο έδαφος για 5 5, Επιβραδύνοντας τους εχθρούς στην περιοχή κατά 35/45/55/65/75% (διαρκεί 1 δευτ. αφού απομακρυνθούν).",
+            "markup": "Αφήνει μια κολλώδη περιοχή στο έδαφος για 5 <number of=\"WDuration\">5</number>, <status>Επιβραδύνοντας</status> τους εχθρούς στην περιοχή κατά <number of=\"SlowPercent\" unit=\"%\">35/45/55/65/75%</number> (διαρκεί <number of=\"SlowDuration\">1</number> δευτ. αφού απομακρυνθούν).",
+            "levelUp": [
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "35/45/55/65/75%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "DelayExecute": [
+                    0.375
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "WDuration": [
+                    5
+                ],
+                "WRadius": [
+                    265
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SingedFling",
+            "name": "Αναποδογύρισμα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/singed_fling.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                100,
+                110,
+                120,
+                130,
+                140
+            ],
+            "costText": "100/110/120/130/140 Μάνα",
+            "range": [
+                125
+            ],
+            "summary": "Προκαλεί ζημιά σε μια εχθρική μονάδα-στόχο και την Εκτοξεύει στον αέρα πίσω από τον Σιντζντ.",
+            "description": "Ο Σιντζντ πετάει έναν εχθρό πάνω από τον ώμο του, προκαλώντας 80/125/170/215/260 (+75% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "markup": "Ο Σιντζντ πετάει έναν εχθρό πάνω από τον ώμο του, προκαλώντας <magicDamage><number of=\"Damage\">80/125/170/215/260 (+75% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "100/110/120/130/140"
+                },
+                {
+                    "name": "Ζημιά",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/125/170/215/260 (+75% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% Ισχύος Ικανότητας",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                125
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SingedInsanityPotion",
+            "name": "Φίλτρο της Τρέλας",
+            "icon": "game/assets/ux/jade/s3icons/samesized/singed_chemicalrage.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Μάνα",
+            "range": [
+                20
+            ],
+            "summary": "Ο Σιντζντ πίνει ένα συνδυασμό χημικών, που αυξάνει τα στατιστικά μάχης.",
+            "description": "Ο Σιντζντ πίνει ένα ισχυρό μίγμα χημικών, που του δίνει 35/50/65 Ισχύ Ικανότητας, Θωράκιση, Αντίσταση Μαγείας, Ταχύτητα Κίνησης, Αναπλήρωση Ζωής και Αναπλήρωση Μάνα για 25 δευτ.",
+            "markup": "Ο Σιντζντ πίνει ένα ισχυρό μίγμα χημικών, που του δίνει <magicDamage><number of=\"StatAmount\">35/50/65</number> Ισχύ Ικανότητας</magicDamage>, <scaleArmor>Θωράκιση</scaleArmor>, <scaleMR>Αντίσταση Μαγείας</scaleMR>, <speed>Ταχύτητα Κίνησης</speed>, <healing>Αναπλήρωση Ζωής</healing> και <scaleMana>Αναπλήρωση Μάνα</scaleMana> για <number of=\"Duration\">25</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Μπόνους στατιστικά",
+                    "text": "35/50/65"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    25
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    1
+                ],
+                "StatAmount": [
+                    35,
+                    50,
+                    65
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StatAmount": [
+                            30,
+                            55,
+                            80
+                        ]
+                    },
+                    "description": "Ο Σιντζντ πίνει ένα ισχυρό μίγμα χημικών, που του δίνει 30/55/80 Ισχύ Ικανότητας, Θωράκιση, Αντίσταση Μαγείας, Ταχύτητα Κίνησης, Αναπλήρωση Ζωής και Αναπλήρωση Μάνα για 25 δευτ.",
+                    "markup": "Ο Σιντζντ πίνει ένα ισχυρό μίγμα χημικών, που του δίνει <magicDamage><number of=\"StatAmount\">30/55/80</number> Ισχύ Ικανότητας</magicDamage>, <scaleArmor>Θωράκιση</scaleArmor>, <scaleMR>Αντίσταση Μαγείας</scaleMR>, <speed>Ταχύτητα Κίνησης</speed>, <healing>Αναπλήρωση Ζωής</healing> και <scaleMana>Αναπλήρωση Μάνα</scaleMana> για <number of=\"Duration\">25</number> δευτ."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Μάγος Πολεμιστής",
+        "Ζημιά σε Βάθος Χρόνου"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SingedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 700
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SingedCritAttack",
+            "spellSpeed": 700
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SingedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,987 @@
+{
+    "id": 51,
+    "alias": "Caitlyn",
+    "name": "Caitlyn",
+    "title": "șeriful din Piltover",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/51.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 650,
+        "attackSpeed": 0.681,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 107,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 315,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CaitlynPassive",
+            "name": "Punct ochit, punct lovit",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynp.png",
+            "ranks": 1,
+            "summary": "La fiecare câteva atacuri de bază sau împotriva unei ținte prinse în capcană sau în plasă, Caitlyn trage un glonț în capul adversarului, provocând daune bonus care cresc în funcție de șansele de lovitură critică. Împotriva țintelor prinse în capcană sau în plasă, raza de atac a abilității ''Punct ochit, punct lovit'' se dublează.",
+            "description": "La fiecare 5 atacuri, Caitlyn folosește un ''Punct ochit, punct lovit''. Atacurile executate din tufiș valorează 2 pentru ''Punct ochit, punct lovit''.\n''Punct ochit, punct lovit'' provoacă 60/70/80% (Nivel 1/7/13) AD (+80% AD × șansă de lovitură critică) daune fizice suplimentare. Împotriva inamicilor afectați de ''Plasă de calibru 90'' și ''Capcană yordle'', au rază dublă. Inamicii loviți cu ''Punct ochit, punct lovit'' de ''Capcană yordle'' provoacă încă 35/80/125/170/215 (+30% AD bonus) daune fizice.",
+            "details": "Daunele din ''Punct ochit, punct lovit'' cresc în funcție de nivel, de șansele de lovitură critică și de daunele din lovituri critice.\n''Punct ochit, punct lovit'' provoacă încă 50/40/30% (Nivel 1/7/13) AD daune fizice împotriva non-campionilor.\nDaunele suplimentare împotriva țintelor prinse în capcană cresc în funcție de nivelul abilității ''Capcană yordle''.",
+            "markup": "La fiecare <number of=\"AttacksPerHeadshot\">5</number> atacuri, Caitlyn folosește un <keywordMajor>''Punct ochit, punct lovit''</keywordMajor>. Atacurile executate din tufiș valorează <number of=\"BrushAttackTotal\">2</number> pentru <keywordMajor>''Punct ochit, punct lovit''</keywordMajor>.<br><br><keywordMajor>''Punct ochit, punct lovit''</keywordMajor> provoacă <physicalDamage><number of=\"HeadShotBonusDamage\">60/70/80% (Nivel 1/7/13) AD (+80% AD × șansă de lovitură critică)</number> daune fizice</physicalDamage> suplimentare. Împotriva inamicilor afectați de <spellName>''Plasă de calibru 90''</spellName> și <spellName>''Capcană yordle''</spellName>, au rază dublă. Inamicii loviți cu <keywordMajor>''Punct ochit, punct lovit''</keywordMajor> de <spellName>''Capcană yordle''</spellName> provoacă încă <physicalDamage><number of=\"CaitlynW:HeadShotBonusDamage\">35/80/125/170/215 (+30% AD bonus)</number> daune fizice</physicalDamage>.",
+            "values": {
+                "AttacksPerHeadshot": [
+                    5
+                ],
+                "BrushStackBonus": [
+                    1
+                ],
+                "CriticalStrikeScaling": [
+                    0.8
+                ],
+                "TowerCap": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "BrushAttackTotal": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "CaitlynW:HeadShotBonusDamage": {
+                    "text": "35/80/125/170/215 (+30% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                80,
+                                125,
+                                170,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% AD bonus",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HeadShotBonusDamage": {
+                    "text": "60/70/80% (Nivel 1/7/13) AD (+80% AD × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/70/80% (Nivel 1/7/13) AD",
+                            "levels": [
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-80% AD × șansă de lovitură critică",
+                            "values": [
+                                -0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "160% AD × șansă de lovitură critică",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "HeadShotMinionBonusDamage": {
+                    "text": "50/40/30% (Nivel 1/7/13) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/40/30% (Nivel 1/7/13) AD",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{42962485}": {
+                    "text": "110% AD (+80% AD × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110% AD",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-80% AD × șansă de lovitură critică",
+                            "values": [
+                                -0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "160% AD × șansă de lovitură critică",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "CaitlynPassiveMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "CaitlynQ",
+            "name": "Conciliatorul din Piltover",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mană",
+            "range": [
+                1250
+            ],
+            "summary": "Caitlyn își armează pușca timp de 1 secundă, după care lansează un glonț care provoacă daune fizice (țintele de după cea dintâi primesc daune reduse).",
+            "description": "Caitlyn armează pușca pentru a lansa o lovitură puternică, ce provoacă 50/95/140/185/230 (+125/145/165/185/205% AD) daune fizice. După ce glonțul lovește prima țintă, se transformă într-o lovitură mai largă, care provoacă 30/57/84/111/138 (+75/87/99/111/123% AD) daune fizice.\nInamicii dezvăluiți de ''Capcană yordle'' suferă mereu daune complete.",
+            "markup": "Caitlyn armează pușca pentru a lansa o lovitură puternică, ce provoacă <physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/145/165/185/205% AD)</number> daune fizice</physicalDamage>. După ce glonțul lovește prima țintă, se transformă într-o lovitură mai largă, care provoacă <physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/87/99/111/123% AD)</number> daune fizice</physicalDamage>.<br><br>Inamicii dezvăluiți de ''<spellName>Capcană yordle</spellName>'' suferă mereu daune complete.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "50/95/140/185/230"
+                },
+                {
+                    "name": "Raport daune din atac totale",
+                    "text": "125/145/165/185/205%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    95,
+                    140,
+                    185,
+                    230
+                ],
+                "SecondaryMult": [
+                    0.6
+                ],
+                "tADRatio": [
+                    1.25,
+                    1.45,
+                    1.65,
+                    1.85,
+                    2.05
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/95/140/185/230 (+125/145/165/185/205% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                95,
+                                140,
+                                185,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "125/145/165/185/205% AD",
+                            "values": [
+                                1.25,
+                                1.45,
+                                1.65,
+                                1.85,
+                                2.05
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "30/57/84/111/138 (+75/87/99/111/123% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                57,
+                                84,
+                                111,
+                                138
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75/87/99/111/123% AD",
+                            "values": [
+                                0.75,
+                                0.87,
+                                0.99,
+                                1.11,
+                                1.23
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "tADRatio": [
+                            1.25,
+                            1.4,
+                            1.55,
+                            1.7,
+                            1.85
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "50/95/140/185/230 (+125/140/155/170/185% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "125/140/155/170/185% AD",
+                                    "values": [
+                                        1.25,
+                                        1.4,
+                                        1.55,
+                                        1.7,
+                                        1.85
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryDamage": {
+                            "text": "30/57/84/111/138 (+75/84/93/102/111% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        57,
+                                        84,
+                                        111,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "75/84/93/102/111% AD",
+                                    "values": [
+                                        0.75,
+                                        0.84,
+                                        0.93,
+                                        1.02,
+                                        1.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Caitlyn armează pușca pentru a lansa o lovitură puternică, ce provoacă 50/95/140/185/230 (+125/140/155/170/185% AD) daune fizice. După ce glonțul lovește prima țintă, se transformă într-o lovitură mai largă, care provoacă 30/57/84/111/138 (+75/84/93/102/111% AD) daune fizice.\nInamicii dezvăluiți de ''Capcană yordle'' suferă mereu daune complete.",
+                    "markup": "Caitlyn armează pușca pentru a lansa o lovitură puternică, ce provoacă <physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/140/155/170/185% AD)</number> daune fizice</physicalDamage>. După ce glonțul lovește prima țintă, se transformă într-o lovitură mai largă, care provoacă <physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/84/93/102/111% AD)</number> daune fizice</physicalDamage>.<br><br>Inamicii dezvăluiți de ''<spellName>Capcană yordle</spellName>'' suferă mereu daune complete."
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatio": [
+                            1.25,
+                            1.4,
+                            1.55,
+                            1.7,
+                            1.85
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "50/95/140/185/230 (+125/140/155/170/185% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "125/140/155/170/185% AD",
+                                    "values": [
+                                        1.25,
+                                        1.4,
+                                        1.55,
+                                        1.7,
+                                        1.85
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryDamage": {
+                            "text": "30/57/84/111/138 (+75/84/93/102/111% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        57,
+                                        84,
+                                        111,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "75/84/93/102/111% AD",
+                                    "values": [
+                                        0.75,
+                                        0.84,
+                                        0.93,
+                                        1.02,
+                                        1.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Caitlyn armează pușca pentru a lansa o lovitură puternică, ce provoacă 50/95/140/185/230 (+125/140/155/170/185% AD) daune fizice. După ce glonțul lovește prima țintă, se transformă într-o lovitură mai largă, care provoacă 30/57/84/111/138 (+75/84/93/102/111% AD) daune fizice.\nInamicii dezvăluiți de ''Capcană yordle'' suferă mereu daune complete.",
+                    "markup": "Caitlyn armează pușca pentru a lansa o lovitură puternică, ce provoacă <physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/140/155/170/185% AD)</number> daune fizice</physicalDamage>. După ce glonțul lovește prima țintă, se transformă într-o lovitură mai largă, care provoacă <physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/84/93/102/111% AD)</number> daune fizice</physicalDamage>.<br><br>Inamicii dezvăluiți de ''<spellName>Capcană yordle</spellName>'' suferă mereu daune complete."
+                }
+            },
+            "castTime": 0.625,
+            "missiles": [
+                {
+                    "spell": "CaitlynQ",
+                    "speed": 2200,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "CaitlynQ2",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CaitlynW",
+            "name": "Capcană yordle",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynw.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mană",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                26,
+                22,
+                18,
+                14,
+                10
+            ],
+            "range": [
+                800
+            ],
+            "summary": "Caitlyn pune o capcană care, la declanșare, dezvăluie și imobilizează campionii inamici timp de 1,5 secunde, oferindu-i o lovitură ''Punct ochit, punct lovit'' îmbunătățită.",
+            "description": "Caitlyn plasează o capcană care țintuiește primul campion care calcă pe ea timp de 1.5 secunde și îi oferă ''viziune supranaturală'' asupra lui timp de 3 secunde. Capcanele rezistă timp de 30/35/40/45/50 secunde. Caitlyn poate avea maximum 3/3/4/4/5 capcane active simultan. Această abilitate are 3/3/4/4/5 cumuluri (timp de reîncărcare: 26/22/18/14/10 sec.).\nȚintele țintuite de această abilitate suferă încă 35/80/125/170/215 (+30% AD bonus) daune fizice de la ''Punct ochit, punct lovit''.",
+            "markup": "Caitlyn plasează o capcană care <status>țintuiește</status> primul campion care calcă pe ea timp de <number of=\"RootDuration\">1.5</number> secunde și îi oferă <keywordStealth>''viziune supranaturală''</keywordStealth> asupra lui timp de 3 secunde. Capcanele rezistă timp de <number of=\"TrapDuration\">30/35/40/45/50</number> secunde. Caitlyn poate avea maximum <number of=\"MaximumTraps\">3/3/4/4/5</number> capcane active simultan. Această abilitate are <number of=\"MaximumCharges\">3/3/4/4/5</number> cumuluri (timp de reîncărcare: 26/22/18/14/10 sec.).<br><br>Țintele țintuite de această abilitate suferă încă <physicalDamage><number of=\"HeadShotBonusDamage\">35/80/125/170/215 (+30% AD bonus)</number> daune fizice</physicalDamage> de la <keywordMajor>''Punct ochit, punct lovit''</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Daune bonus din pasivă împotriva țintelor prinse în capcană",
+                    "text": "35/80/125/170/215"
+                },
+                {
+                    "name": "Timp de reîncărcare",
+                    "text": "26/22/18/14/10"
+                },
+                {
+                    "name": "Număr maxim de capcane",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "Durata capcanei",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    35,
+                    80,
+                    125,
+                    170,
+                    215
+                ],
+                "MaximumCharges": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MaximumTraps": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "TrapDuration": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ]
+            },
+            "formulas": {
+                "HeadShotBonusDamage": {
+                    "text": "35/80/125/170/215 (+30% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                80,
+                                125,
+                                170,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% AD bonus",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CaitlynE",
+            "name": "Plasă de calibru 90",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlyne.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mană",
+            "range": [
+                750
+            ],
+            "summary": "Caitlyn aruncă o plasă grea asupra țintei pentru a o încetini. Reculul o împinge în spate.",
+            "description": "Caitlyn aruncă o plasă și sare în spate. Plasa încetinește prima țintă lovită cu 50% timp de 1 secundă și îi provoacă 80/130/180/230/280 (+80% AP) daune magice.",
+            "markup": "Caitlyn aruncă o plasă și sare în spate. Plasa <status>încetinește</status> prima țintă lovită cu <number of=\"SlowAmount\" unit=\"%\">50%</number> timp de <number of=\"SlowDuration\">1</number> secundă și îi provoacă <magicDamage><number of=\"NetDamage\">80/130/180/230/280 (+80% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    50
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "NetDamage": {
+                    "text": "80/130/180/230/280 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "CaitlynEMissile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CaitlynR",
+            "name": "As în mânecă",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynr.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                3500
+            ],
+            "summary": "Caitlyn țintește cu mare grijă și apoi provoacă daune masive unei singure ținte de la o distanță uriașă. Campionii inamici pot intercepta glonțul care îl vizează pe aliatul lor.",
+            "description": "Caitlyn țintește cu atenție, apoi trage spre un campion inamic, provocând 300/475/650 (+100% AD bonus) (+90/142.5/195 × șansă de lovitură critică) (+30% AD bonus × șansă de lovitură critică) daune fizice. Lovitura poate fi interceptată de alți campioni inamici. Această abilitate oferă ''viziune supranaturală'' asupra țintei pe durata pregătirii.\nDaunele cresc în funcție de șansele de lovitură critică și daunele din lovituri critice ale lui Caitlyn.",
+            "markup": "Caitlyn țintește cu atenție, apoi trage spre un campion inamic, provocând <physicalDamage><number of=\"RTotalDamage\">300/475/650 (+100% AD bonus) (+90/142.5/195 × șansă de lovitură critică) (+30% AD bonus × șansă de lovitură critică)</number> daune fizice</physicalDamage>. Lovitura poate fi interceptată de alți campioni inamici. Această abilitate oferă <keywordStealth>''viziune supranaturală''</keywordStealth> asupra țintei pe durata pregătirii.<br><br><rules>Daunele cresc în funcție de șansele de lovitură critică și daunele din lovituri critice ale lui Caitlyn.</rules>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "300/475/650"
+                }
+            ],
+            "values": {
+                "CriticalStrikeModifier": [
+                    0.3
+                ],
+                "RADRatio": [
+                    1
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ]
+            },
+            "formulas": {
+                "RTotalDamage": {
+                    "text": "300/475/650 (+100% AD bonus) (+90/142.5/195 × șansă de lovitură critică) (+30% AD bonus × șansă de lovitură critică)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-30% AD bonus × șansă de lovitură critică",
+                            "values": [
+                                -0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "60% AD bonus × șansă de lovitură critică",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-90/-142.5/-195 × șansă de lovitură critică",
+                            "values": [
+                                -90,
+                                -142.5,
+                                -195
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "180/285/390 × șansă de lovitură critică",
+                            "values": [
+                                90,
+                                142.5,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "CaitlynRMissile",
+                    "speed": 3200,
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3500
+            ],
+            "isChannel": true,
+            "canCancelChannel": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Atacuri automate",
+        "Daune pe termen scurt"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.05929
+        }
+    ],
+    "attack": {
+        "castTime": 0.26003426,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CaitlynBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "CaitlynCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

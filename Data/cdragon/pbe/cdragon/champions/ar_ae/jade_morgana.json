@@ -1,0 +1,634 @@
+{
+    "id": 60025,
+    "alias": "Jade_Morgana",
+    "name": "مورغانا",
+    "title": "السامية المذنبة",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60025.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 55.08,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 425,
+        "attackSpeed": 0.579,
+        "attackSpeedPerLevel": 1.53,
+        "attackSpeedRatio": 0.579,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 489,
+        "healthPerLevel": 86,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MorganaPassive",
+            "name": "مصاص الأرواح",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_empathize.png",
+            "ranks": 1,
+            "summary": "تمتلك مورغانا العلاج بضرر التعويذة، فتعالج نفسها كلما ألحقت الضرر عبر تعويذاتها.",
+            "description": "تكسب 10/15/20% (المستوى 1/7/13) مكافأة علاج بضرر التعويذة.",
+            "markup": "<mainText>تكسب <number of=\"{149ecef1}\" unit=\"%\">10/15/20% (المستوى 1/7/13)</number> مكافأة علاج بضرر التعويذة.</mainText>",
+            "values": {
+                "BaseVampPercent": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{149ecef1}": {
+                    "text": "10/15/20 (المستوى 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "{5d3d6dea}": {
+                    "text": "0.1/0.15/0.2 (المستوى 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MorganaQ",
+            "name": "غلاف الظلام",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_darkbinding.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 المانا",
+            "range": [
+                1175
+            ],
+            "summary": "تطلق مورغانا كرة من السحر الأسود. وعند ملامستها وحدة معادية، تلحق ضرر سحر وتجبر الوحدة على السقوط أرضًا لفترة محددة.",
+            "description": "تطلق صاعقةً من الطاقة المظلمة، فتقوم بتثبيت أول عدو تصيبه لمدة 2/2.25/2.5/2.75/3ث، وتلحق 80/135/190/245/300 (+90% قوة القدرة) ضرر سحر",
+            "markup": "<mainText>تطلق صاعقةً من الطاقة المظلمة، فتقوم <status>بتثبيت</status> أول عدو تصيبه لمدة <number of=\"RootDuration\">2/2.25/2.5/2.75/3</number>ث، وتلحق <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+90% قوة القدرة)</number> ضرر سحر</magicDamage></mainText>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "فترة التثبيت",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "RootDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+90% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% قوة القدرة",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MorganaQ",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1175
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MorganaW",
+            "name": "الأرض المعذبة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_tormentedsoil.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                80,
+                100,
+                120,
+                140,
+                160
+            ],
+            "costText": "80/100/120/140/160 المانا",
+            "range": [
+                900
+            ],
+            "summary": "تلوث منطقة بتربة مدنسة، مما يتسبب في فقدان وحدات العدو الموجودة لمقاومة السحر وتلقيها ضررًا متواصلًا.",
+            "description": "تلقي لعنة على منطقة لمدة 5ث. يتلقى الأعداء الموجودون على الأرض الملعونة 25/40/55/70/85 (+20% قوة القدرة) ضرر سحر وتتقلص مقاومة السحر لديهم بمقدار 4/5/6/7/8 كل ثانية.",
+            "markup": "<mainText>تلقي لعنة على منطقة لمدة <number of=\"Duration\">5</number>ث. يتلقى الأعداء الموجودون على الأرض الملعونة <magicDamage><number of=\"TotalDamage\">25/40/55/70/85 (+20% قوة القدرة)</number> ضرر سحر</magicDamage> وتتقلص <scaleMR>مقاومة السحر</scaleMR> لديهم بمقدار <number of=\"MRShredTooltip\">4/5/6/7/8</number> كل ثانية.</mainText>",
+            "levelUp": [
+                {
+                    "name": "الضرر كل ثانية",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "تقليص مقاومة السحر",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "BaseAPRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "Duration": [
+                    5
+                ],
+                "MRShred": [
+                    -4,
+                    -5,
+                    -6,
+                    -7,
+                    -8
+                ]
+            },
+            "formulas": {
+                "MRShredTooltip": {
+                    "text": "4/5/6/7/8",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                5,
+                                6,
+                                7,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+20% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MorganaE",
+            "name": "الدرع الأسود",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_blackshield.png",
+            "ranks": 5,
+            "cooldown": [
+                23,
+                21,
+                19,
+                17,
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                750
+            ],
+            "summary": "يضع حاجزًا للحماية حول بطل حليف، فيمتص ضرر السحر وتأثيرات التعطيل حتى يتم اختراقه أو يتلاشى الدرع.",
+            "description": "يمنح درعًا لبطلٍ حليف لمدة 5ث. يمتص الدرع 100/150/200/250/300 (+70% قوة القدرة) ضرر سحر ويمنع تأثيرات التعطيل حتى يتم كسره.",
+            "markup": "<mainText>يمنح درعًا لبطلٍ حليف لمدة <number of=\"ShieldDuration\">5</number>ث. يمتص الدرع <shield><number of=\"TotalShieldStrength\">100/150/200/250/300 (+70% قوة القدرة)</number></shield> <magicDamage>ضرر سحر</magicDamage> ويمنع <status>تأثيرات التعطيل</status> حتى يتم كسره.</mainText>",
+            "levelUp": [
+                {
+                    "name": "درع الصحة",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "23/21/19/17/15"
+                }
+            ],
+            "values": {
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldStrength": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ]
+            },
+            "formulas": {
+                "TotalShieldStrength": {
+                    "text": "100/150/200/250/300 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MorganaR",
+            "name": "أغلال الروح",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_purgatory.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                625
+            ],
+            "summary": "تربط مورغانا سلاسل من الطاقة بأبطال العدو في الجوار، فتلحق بهم ضررًا أوليًا وتبطئ سرعة حركتهم، ثم يتردد الألم مجددًا بعد بضع ثوانٍ ويصعقهم إذا بقوا على مقربة منها.",
+            "description": "تكبّل سلاسل مظلمة أبطال العدو في الجوار، فتلحق بهم 175/250/325 (+70% قوة القدرة) ضرر سحر كما تبطئهم بنسبة 20%. بعد 3ث، يتلقى الأعداء 175/250/325 (+70% قوة القدرة) ضرر سحر ويتم صعقهم لمدة 1.5ث.\nيمكن لأبطال العدو كسر السلاسل عبر الابتعاد عن مورغانا.",
+            "markup": "تكبّل سلاسل مظلمة أبطال العدو في الجوار، فتلحق بهم <magicDamage><number of=\"TotalDamage\">175/250/325 (+70% قوة القدرة)</number> ضرر سحر</magicDamage> كما <status>تبطئهم</status> بنسبة <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20%</number>. بعد <number of=\"ChainDuration\">3</number>ث، يتلقى الأعداء <magicDamage><number of=\"TotalDamage\">175/250/325 (+70% قوة القدرة)</number> ضرر سحر</magicDamage> ويتم صعقهم لمدة <number of=\"StunDuration\">1.5</number>ث.<br><br>يمكن لأبطال العدو كسر السلاسل عبر الابتعاد عن مورغانا.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "175/250/325"
+                }
+            ],
+            "values": {
+                "ChainDuration": [
+                    3
+                ],
+                "Damage": [
+                    175,
+                    250,
+                    325
+                ],
+                "SlowPercent": [
+                    -0.2
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "175/250/325 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                250,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "إعاقة تحكم",
+        "حماية الحليف"
+    ],
+    "attack": {
+        "castTime": 0.2417962,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MorganaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MorganaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MorganaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

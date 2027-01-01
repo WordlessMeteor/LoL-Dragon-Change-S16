@@ -1,0 +1,1131 @@
+{
+    "id": 876,
+    "alias": "Lillia",
+    "name": "Lillia",
+    "title": "Lękliwy Rozkwit",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/876.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 325,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 605,
+        "healthPerLevel": 105,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 330,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LilliaP",
+            "name": "Wypełniony Snami Kostur",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_passive.png",
+            "ranks": 1,
+            "summary": "Trafienie bohatera lub potwora umiejętnością zada dodatkowe obrażenia rozłożone w czasie, których wysokość zależy od maksymalnego zdrowia celu.",
+            "description": "Umiejętności Lillii nakładają Senny Pył, zadając obrażenia magiczne równe 5% (+1.25% / 100 mocy umiejętności) maks. zdrowia celu w ciągu 3 sek. Lillia w trakcie działania umiejętności przywraca sobie 39 (+15% mocy umiejętności) pkt. zdrowia przeciwko dużym potworom z dżungli i 6–90 (Poziom 1–18) (+30% mocy umiejętności) pkt. zdrowia przeciwko bohaterom.",
+            "details": "W trakcie swojego działania Senny Pył zadaje potworom z dżungli maks. 70–180 (Poziom 1–18) pkt. obrażeń.\nLeczenie Sennego Pyłu jest skuteczne w 15% z każdego źródła poza pierwszym.\nSenny Pył może zapewniać leczenie tylko z jednego potwora z dżungli jednocześnie.",
+            "markup": "Umiejętności Lillii nakładają <keywordMajor>Senny Pył</keywordMajor>, zadając <magicDamage>obrażenia magiczne równe <number of=\"DotPercentTooltip\" times=\"100\" unit=\"%\">5% (+1.25% / 100 mocy umiejętności)</number> maks. zdrowia celu</magicDamage> w ciągu <number of=\"Duration\">3</number> sek. Lillia w trakcie działania umiejętności przywraca sobie <healing><number of=\"MonsterHealTT\">39 (+15% mocy umiejętności)</number> pkt. zdrowia</healing> przeciwko dużym potworom z dżungli i <healing><number of=\"ChampionHealTT\">6–90 (Poziom 1–18) (+30% mocy umiejętności)</number> pkt. zdrowia</healing> przeciwko bohaterom.",
+            "values": {
+                "ChampionHealingPercent": [
+                    1
+                ],
+                "DotDamagePercent": [
+                    5
+                ],
+                "DotTicks": [
+                    6
+                ],
+                "Duration": [
+                    3
+                ],
+                "LargeMonsterHealMod": [
+                    1.5
+                ],
+                "MonsterHealingPercent": [
+                    0.25
+                ],
+                "MultiHealMod": [
+                    0.15
+                ],
+                "SmallMonsterHealMod": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "1–15 (Poziom 1–18) (+5% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.59294,
+                                2.21471,
+                                2.86529,
+                                3.54471,
+                                4.25294,
+                                4.99,
+                                5.75588,
+                                6.55059,
+                                7.37412,
+                                8.22647,
+                                9.10765,
+                                10.0176,
+                                10.9565,
+                                11.9241,
+                                12.9206,
+                                13.9459,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% mocy umiejętności",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "ChampionHealTT": {
+                    "text": "6–90 (Poziom 1–18) (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                9.55765,
+                                13.2882,
+                                17.1918,
+                                21.2682,
+                                25.5176,
+                                29.94,
+                                34.5353,
+                                39.3035,
+                                44.2447,
+                                49.3588,
+                                54.6459,
+                                60.1059,
+                                65.7388,
+                                71.5447,
+                                77.5235,
+                                83.6753,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DotPercentTooltip": {
+                    "text": "5% (+1.25% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.25% / 100 mocy umiejętności",
+                            "values": [
+                                0.000125
+                            ]
+                        }
+                    ]
+                },
+                "DotPercentTotal": {
+                    "text": "500% (+125% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% / 100 mocy umiejętności",
+                            "values": [
+                                0.0125
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "70–180 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                76.4706,
+                                82.9412,
+                                89.4118,
+                                95.8824,
+                                102.353,
+                                108.824,
+                                115.294,
+                                121.765,
+                                128.235,
+                                134.706,
+                                141.176,
+                                147.647,
+                                154.118,
+                                160.588,
+                                167.059,
+                                173.529,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealTT": {
+                    "text": "39 (+15% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                39
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% mocy umiejętności",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{395ffd44}": {
+                    "text": "1.63 (+0.625% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.625
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.625% mocy umiejętności",
+                            "values": [
+                                0.00625
+                            ]
+                        }
+                    ]
+                },
+                "{7969ffc2}": {
+                    "text": "9.75 (+3.75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.75% mocy umiejętności",
+                            "values": [
+                                0.0375
+                            ]
+                        }
+                    ]
+                },
+                "{b5d0316f}": {
+                    "text": "6.5 (+2.5% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                6.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% mocy umiejętności",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DotDamagePercent": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "DotPercentTooltip": {
+                            "text": "3% (+1.25% / 100 mocy umiejętności)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.25% / 100 mocy umiejętności",
+                                    "values": [
+                                        0.000125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DotPercentTotal": {
+                            "text": "300% (+125% / 100 mocy umiejętności)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "125% / 100 mocy umiejętności",
+                                    "values": [
+                                        0.0125
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Umiejętności Lillii nakładają Senny Pył, zadając obrażenia magiczne równe 3% (+1.25% / 100 mocy umiejętności) maks. zdrowia celu w ciągu 3 sek. Lillia w trakcie działania umiejętności przywraca sobie 39 (+15% mocy umiejętności) pkt. zdrowia przeciwko dużym potworom z dżungli i 6–90 (Poziom 1–18) (+30% mocy umiejętności) pkt. zdrowia przeciwko bohaterom.",
+                    "markup": "Umiejętności Lillii nakładają <keywordMajor>Senny Pył</keywordMajor>, zadając <magicDamage>obrażenia magiczne równe <number of=\"DotPercentTooltip\" times=\"100\" unit=\"%\">3% (+1.25% / 100 mocy umiejętności)</number> maks. zdrowia celu</magicDamage> w ciągu <number of=\"Duration\">3</number> sek. Lillia w trakcie działania umiejętności przywraca sobie <healing><number of=\"MonsterHealTT\">39 (+15% mocy umiejętności)</number> pkt. zdrowia</healing> przeciwko dużym potworom z dżungli i <healing><number of=\"ChampionHealTT\">6–90 (Poziom 1–18) (+30% mocy umiejętności)</number> pkt. zdrowia</healing> przeciwko bohaterom."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "LilliaQ",
+            "name": "Kwitnące Ciosy",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Lillia biernie zyskuje ładunki prędkości ruchu, gdy trafia wrogów umiejętnościami. Może aktywować tę umiejętność, aby zadać pobliskim wrogom obrażenia magiczne. Wrogowie znajdujący się na skraju zasięgu działania umiejętności otrzymują dodatkowe obrażenia nieuchronne.",
+            "description": "Biernie: Gdy Lillia trafia umiejętnościami, otrzymuje 3/4/5/6/7% (+3% / 100 mocy umiejętności) prędkości ruchu na 6.5 sek. Efekt kumuluje się do 4 razy.\nUżycie: Lillia kręci swoją bronią i zadaje 35/45/55/65/75 (+35% mocy umiejętności) pkt. obrażeń magicznych oraz dodatkowo 35/45/55/65/75 (+35% mocy umiejętności) pkt. obrażeń nieuchronnych wrogom znajdującym się na skraju zasięgu umiejętności.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Gdy Lillia trafia umiejętnościami, otrzymuje <speed><number of=\"PranceSpeed\" times=\"100\" unit=\"%\">3/4/5/6/7% (+3% / 100 mocy umiejętności)</number> prędkości ruchu</speed> na <number of=\"PranceDuration\">6.5</number> sek. Efekt kumuluje się do <number of=\"PranceMaxStacks\">4</number> razy.<br><br><spellActive>Użycie:</spellActive> Lillia kręci swoją bronią i zadaje <magicDamage><number of=\"TotalDamage\">35/45/55/65/75 (+35% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> oraz dodatkowo <trueDamage><number of=\"BonusTrueDamage\">35/45/55/65/75 (+35% mocy umiejętności)</number> pkt. obrażeń nieuchronnych</trueDamage> wrogom znajdującym się na skraju zasięgu umiejętności.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "6/5.5/5/4.5/4"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "Obrażenia magiczne",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Obrażenia nieuchronne",
+                    "text": "35/45/55/65/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "CAST_VARS": [
+                    0
+                ],
+                "FlatDamageBase": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "FlatDamageTrue": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "MaximumRadius": [
+                    485
+                ],
+                "MinimumRadius": [
+                    225
+                ],
+                "MinionDamageMod": [
+                    1
+                ],
+                "PRANCE_VARS": [
+                    0
+                ],
+                "PranceBonusPerStack": [
+                    0.03,
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "PranceDuration": [
+                    6.5
+                ],
+                "PranceFalloffTime": [
+                    1
+                ],
+                "PranceMaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusTrueDamage": {
+                    "text": "35/45/55/65/75 (+35% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% mocy umiejętności",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "PranceSpeed": {
+                    "text": "3/4/5/6/7% (+3% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 mocy umiejętności",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "35/45/55/65/75 (+35% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% mocy umiejętności",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.3
+                        ],
+                        "PranceBonusPerStack": [
+                            0.02,
+                            0.03,
+                            0.04,
+                            0.05,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "BonusTrueDamage": {
+                            "text": "35/45/55/65/75 (+30% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% mocy umiejętności",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "PranceSpeed": {
+                            "text": "2/3/4/5/6% (+3% / 100 mocy umiejętności)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.03,
+                                        0.04,
+                                        0.05,
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 mocy umiejętności",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "35/45/55/65/75 (+30% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% mocy umiejętności",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Biernie: Gdy Lillia trafia umiejętnościami, otrzymuje 2/3/4/5/6% (+3% / 100 mocy umiejętności) prędkości ruchu na 6.5 sek. Efekt kumuluje się do 4 razy.\nUżycie: Lillia kręci swoją bronią i zadaje 35/45/55/65/75 (+30% mocy umiejętności) pkt. obrażeń magicznych oraz dodatkowo 35/45/55/65/75 (+30% mocy umiejętności) pkt. obrażeń nieuchronnych wrogom znajdującym się na skraju zasięgu umiejętności.",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Gdy Lillia trafia umiejętnościami, otrzymuje <speed><number of=\"PranceSpeed\" times=\"100\" unit=\"%\">2/3/4/5/6% (+3% / 100 mocy umiejętności)</number> prędkości ruchu</speed> na <number of=\"PranceDuration\">6.5</number> sek. Efekt kumuluje się do <number of=\"PranceMaxStacks\">4</number> razy.<br><br><spellActive>Użycie:</spellActive> Lillia kręci swoją bronią i zadaje <magicDamage><number of=\"TotalDamage\">35/45/55/65/75 (+30% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> oraz dodatkowo <trueDamage><number of=\"BonusTrueDamage\">35/45/55/65/75 (+30% mocy umiejętności)</number> pkt. obrażeń nieuchronnych</trueDamage> wrogom znajdującym się na skraju zasięgu umiejętności."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LilliaW",
+            "name": "Uważaj! Iip!",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Lillia atakuje pobliski obszar, zadając wysokie obrażenia w centralnym punkcie działania umiejętności.",
+            "description": "Lillia przygotowuje się i wykonuje potężne uderzenie, zadając wrogom 80/100/120/140/160 (+35% mocy umiejętności) pkt. obrażeń magicznych. Wrogowie w centrum działania umiejętności otrzymują 240/300/360/420/480 (+105% mocy umiejętności) pkt. obrażeń magicznych.",
+            "details": "Ta umiejętność nie pozwala Lillii przeskakiwać nad przeszkodami terenowymi.\nZadaje 50% mniej obrażeń stworom.",
+            "markup": "Lillia przygotowuje się i wykonuje potężne uderzenie, zadając wrogom <magicDamage><number of=\"FlatDamage\">80/100/120/140/160 (+35% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Wrogowie w centrum działania umiejętności otrzymują <magicDamage><number of=\"FlatDamageSweetSpot\">240/300/360/420/480 (+105% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/100/120/140/160"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AnimRangeCutoff": [
+                    300
+                ],
+                "FlatDamageBase": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "LandingOffset": [
+                    150
+                ],
+                "MaxSpeed": [
+                    500
+                ],
+                "MaximumCastTime": [
+                    0.75
+                ],
+                "MaximumDistance": [
+                    700
+                ],
+                "MinimumCastTime": [
+                    0.6
+                ],
+                "MinimumDistance": [
+                    500
+                ],
+                "MinimumRadius": [
+                    250
+                ],
+                "MinionDamageMod": [
+                    0.5
+                ],
+                "SweetSpotBonus": [
+                    3
+                ],
+                "SweetSpotRadius": [
+                    65
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "80/100/120/140/160 (+35% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% mocy umiejętności",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamageSweetSpot": {
+                    "text": "240/300/360/420/480 (+105% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                300,
+                                360,
+                                420,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% mocy umiejętności",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LilliaE",
+            "name": "Wirujące Nasiono",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Lillia rzuca nasiono, które zadaje obrażenia trafionym wrogom i spowalnia ich. Jeśli w nic nie trafi, będzie toczyć się dalej, dopóki nie uderzy w ścianę lub jakiś cel.",
+            "description": "Lillia wyrzuca w górę nasiono, zadając trafionym wrogom 60/85/110/135/160 (+50% mocy umiejętności) pkt. obrażeń magicznych, ujawniając i spowalniając ich o 40% na 3 sek. Jeśli nikt nie zostanie trafiony, nasiono będzie toczyć się dalej, dopóki nie uderzy we wroga lub w element terenu.",
+            "markup": "Lillia wyrzuca w górę nasiono, zadając trafionym wrogom <magicDamage><number of=\"ImpactDamageTotal\">60/85/110/135/160 (+50% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>, ujawniając i <status>spowalniając</status> ich o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> na <number of=\"SlowDuration\">3</number> sek. Jeśli nikt nie zostanie trafiony, nasiono będzie toczyć się dalej, dopóki nie uderzy we wroga lub w element terenu.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AnimCutoffRange": [
+                    350
+                ],
+                "BounceRange": [
+                    25000
+                ],
+                "HitboxLength": [
+                    200
+                ],
+                "HitboxWidth": [
+                    350
+                ],
+                "ImpactDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "ImpactRangeCheck": [
+                    115
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ImpactDamageTotal": {
+                    "text": "60/85/110/135/160 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "LilliaE",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LilliaERollingMissile",
+                    "speed": 1150,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LilliaR",
+            "name": "Melodyjna Kołysanka",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1600
+            ],
+            "summary": "Wszyscy wrogowie będący pod wpływem Sennego Pyłu Lilli najpierw stają się senni, a następnie uśpieni. Wrogowie ci otrzymają dodatkowe obrażenia, gdy zostaną wybudzeni siłą.",
+            "description": "Lillia sprawia, że wszyscy wrodzy bohaterowie pod wpływem Sennego Pyłu stają się senni na 1.5 sek. Potem usypiają na 2.5/2.75/3 sek.\nGdy zostaną obudzeni obrażeniami, otrzymają dodatkowe 100/150/200 (+40% mocy umiejętności) pkt. obrażeń magicznych.",
+            "details": "Jednostki będące pod wpływem senności zostają spowolnione, aż w końcu usypiają.\nUśpione jednostki nie mogą się ruszać ani podejmować żadnych działań, dopóki nie otrzymają od wroga obrażeń nierozłożonych w czasie.",
+            "markup": "Lillia sprawia, że wszyscy wrodzy bohaterowie pod wpływem <keywordMajor>Sennego Pyłu</keywordMajor> stają się <status>senni</status> na <number of=\"DrowsyDuration\">1.5</number> sek. Potem <status>usypiają</status> na <number of=\"SleepDuration\">2.5/2.75/3</number> sek.<br><br>Gdy zostaną obudzeni obrażeniami, otrzymają dodatkowe <magicDamage><number of=\"TotalDamage\">100/150/200 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "Obrażenia przy obudzeniu",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Czas działania",
+                    "text": "2.5/2.75/3"
+                }
+            ],
+            "values": {
+                "BreakDamageBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "DrowsyDuration": [
+                    1.5
+                ],
+                "ImpactDamage": [
+                    25
+                ],
+                "InitialSlow": [
+                    -0.1
+                ],
+                "SleepDuration": [
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "SlowIncrement": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "LilliaR",
+                    "movement": "time",
+                    "width": 100,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        1600
+                    ]
+                },
+                {
+                    "spell": "LilliaRExpungeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        19500
+                    ]
+                },
+                {
+                    "spell": "LilliaRExpungeMissileTwo",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        19500
+                    ]
+                }
+            ],
+            "castRange": [
+                1600
+            ],
+            "displayRange": [
+                1600
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Mobilny",
+        "Obrażenia w czasie"
+    ],
+    "since": "10.15",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0239
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LilliaBasicAttack1",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.7,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LilliaCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.7,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LilliaBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LilliaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

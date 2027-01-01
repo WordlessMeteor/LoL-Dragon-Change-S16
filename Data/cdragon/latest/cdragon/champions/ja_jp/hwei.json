@@ -1,0 +1,2762 @@
+{
+    "id": 910,
+    "alias": "Hwei",
+    "name": "フェイ",
+    "title": "夢想家",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/910.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 109,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 480,
+        "manaPerLevel": 30,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 330,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HweiPassive",
+            "name": "夢想家の銘",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweipassive.png",
+            "ranks": 1,
+            "summary": "スキルで敵チャンピオンにダメージを与えると、最後の仕上げとなるサインを施せるよう、対象を下塗りする。\n2つ目の攻撃スキルを敵に命中させるとサインが完成し、対象の足元に残る。少しするとサインは爆発し、範囲内のすべての敵に魔法ダメージを与える。",
+            "description": "敵チャンピオンに対する攻撃スキルが、対象を4秒間マークする。\nマークした敵に2つ目の攻撃スキルを命中させると、対象の足元で爆発が起こり、範囲内のすべての敵に40–285 (レベル 1–18) (+35% 魔力)の魔法ダメージを与える。",
+            "details": "各スキルはこの効果を対象ごとに1回しか発生させない。\nフェイのスキルのスロウ効果同士はスタックするが効果が低下する(アイテムや他のソースからのスロウ効果は影響しない)。",
+            "markup": "敵チャンピオンに対する攻撃スキルが、対象を<number of=\"Duration\">4</number>秒間マークする。<br><br>マークした敵に2つ目の攻撃スキルを命中させると、対象の足元で爆発が起こり、範囲内のすべての敵に<magicDamage><number of=\"TotalDamage\">40–285 (レベル 1–18) (+35% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "InkTimeout": [
+                    25000
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40–285 (レベル 1–18) (+35% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                54.4118,
+                                68.8235,
+                                83.2353,
+                                97.6471,
+                                112.059,
+                                126.471,
+                                140.882,
+                                155.294,
+                                169.706,
+                                184.118,
+                                198.529,
+                                212.941,
+                                227.353,
+                                241.765,
+                                256.176,
+                                270.588,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HweiQ",
+            "name": "題材: 厄災",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweiq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 マナ",
+            "summary": "終わりなき厄災を思い描き、壊滅的な一撃を描く力を得る。\nこのスキルは、フェイのスキルを攻撃スキル「荒廃の炎」、「断ち切る稲妻」、「沸き立つ大地」に置き換える。",
+            "description": "厄災のビジョンを描き、敵に大ダメージを与える。\n荒廃の炎\n弾速の速い燃え盛る火球を発射する。火球は1体目の敵に命中すると爆発し、50/80/110/140/170 (+80% 魔力) + 最大体力の3/4/5/6/7%にあたる魔法ダメージを与える。\n断ち切る稲妻\n射程が長く、発生までにディレイがある稲妻で攻撃し、60/85/110/135/160 (+30% 魔力)の魔法ダメージを与える。敵が孤立していた、または移動不能効果を受けていた場合は、対象の減少体力に応じてダメージが増加し、最大120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% 魔力)の魔法ダメージ与える。\n沸き立つ大地\n直線上に火山噴火を引き起こし、範囲内の敵に20/35/50/65/80 (+30% 魔力)の魔法ダメージを与える。噴火した場所には溶岩溜まりが残り、2.5秒間、その中にいる敵に35%のスロウ効果と20/35/50/65/80 (+24% 魔力)の毎秒魔法ダメージを与える。",
+            "details": "厄災のビジョンを描き、敵に大ダメージを与える。\n荒廃の炎\n指定方向に飛んでいく、燃え盛る火球を描く。火球は1体目の敵に命中すると爆発し、範囲内のすべての敵に50/80/110/140/170 (+80% 魔力) + 最大体力の3/4/5/6/7%にあたる魔法ダメージを与える。\n断ち切る稲妻\n広い射程内で、指定地点に稲妻を描く。稲妻は少し遅れて発生し、60/85/110/135/160 (+30% 魔力)の魔法ダメージを与える。敵が孤立していた、または移動不能効果を受けていた場合は、減少体力に応じてダメージが増加し、最大120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% 魔力)の魔法ダメージを与える。\n沸き立つ大地\n通過地点に溶岩を残す、火山噴火の風景を描く。噴火はそれぞれ、命中した敵に20/35/50/65/80 (+30% 魔力)の魔法ダメージを与える。溶岩溜まりの中にいる敵は、20/35/50/65/80 (+24% 魔力)の毎秒魔法ダメージと35%のスロウ効果を受ける。溶岩溜まりはそれぞれ、2.5秒経つと消える。",
+            "markup": "厄災のビジョンを描き、敵に大ダメージを与える。<br><br><spellName>荒廃の炎</spellName><br>弾速の速い燃え盛る火球を発射する。火球は1体目の敵に命中すると爆発し、<magicDamage><number of=\"Tooltip_QQDamage\">50/80/110/140/170 (+80% 魔力)</number> + 最大体力の<number of=\"Tooltip_QQBonusDamage\" unit=\"%\">3/4/5/6/7%</number>にあたる魔法ダメージ</magicDamage>を与える。<br><br><spellName>断ち切る稲妻</spellName><br>射程が長く、発生までにディレイがある稲妻で攻撃し、<magicDamage><number of=\"Tooltip_QWDamage\">60/85/110/135/160 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。敵が孤立していた、または<status>移動不能効果</status>を受けていた場合は、対象の減少体力に応じてダメージが増加し、最大<magicDamage><number of=\"Tooltip_QWBonusDamage\">120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% 魔力)</number>の魔法ダメージ</magicDamage>与える。<br><br><spellName>沸き立つ大地</spellName><br>直線上に火山噴火を引き起こし、範囲内の敵に<magicDamage><number of=\"Tooltip_QEDamage\">20/35/50/65/80 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。噴火した場所には溶岩溜まりが残り、<number of=\"HweiQE:Duration\">2.5</number>秒間、その中にいる敵に<number of=\"HweiQE:SlowPercent\" unit=\"%\">35%</number>の<status>スロウ効果</status>と<magicDamage><number of=\"Tooltip_QEDamagePerSecond\">20/35/50/65/80 (+24% 魔力)</number>の毎秒魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "荒廃の炎 | ダメージ",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "荒廃の炎 | 最大体力ダメージ",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "断ち切る稲妻 | ダメージ",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "断ち切る稲妻 | 最大追加ダメージ",
+                    "text": "200/237.5/275/312.5/350%"
+                },
+                {
+                    "name": "沸き立つ大地 | 爆発ダメージ",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "沸き立つ大地 | 毎秒ダメージ",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "Tooltip_QEBaseDPS": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "Tooltip_QEBaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "Tooltip_QQBaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "Tooltip_QQBonusDamage": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "Tooltip_QWBaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "Tooltip_QWBonusDamageMult": [
+                    2,
+                    2.375,
+                    2.75,
+                    3.125,
+                    3.5
+                ]
+            },
+            "formulas": {
+                "HweiQE:Duration": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "HweiQE:SlowPercent": {
+                    "text": "35",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QEDamage": {
+                    "text": "20/35/50/65/80 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QEDamagePerSecond": {
+                    "text": "20/35/50/65/80 (+24% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "24% 魔力",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QQDamage": {
+                    "text": "50/80/110/140/170 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QWBonusDamage": {
+                    "text": "120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                201.875,
+                                302.5,
+                                421.875,
+                                560
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60/71.25/82.5/93.75/105% 魔力",
+                            "values": [
+                                0.6,
+                                0.7125,
+                                0.825,
+                                0.9375,
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QWDamage": {
+                    "text": "60/85/110/135/160 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "HweiQE",
+                    "name": "沸き立つ大地",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiqe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "cost": [
+                        80,
+                        90,
+                        100,
+                        110,
+                        120
+                    ],
+                    "costText": "80/90/100/110/120 マナ",
+                    "range": [
+                        1200
+                    ],
+                    "summary": "通過地点に溶岩を残す、火山噴火の風景を描く。",
+                    "description": "通過地点に溶岩を残す、火山噴火の風景を描く。噴火はそれぞれ、命中した敵に20/35/50/65/80 (+30% 魔力)の魔法ダメージを与える。溶岩溜まりの中にいる敵は、20/35/50/65/80 (+24% 魔力)の毎秒魔法ダメージと35%のスロウ効果を受ける。溶岩溜まりはそれぞれ、2.5秒経つと消える。",
+                    "details": "ミニオンには60%のダメージを与え、ジャングルモンスターには135%のダメージを与える。",
+                    "markup": "通過地点に溶岩を残す、火山噴火の風景を描く。噴火はそれぞれ、命中した敵に<magicDamage><number of=\"HweiQ:Tooltip_QEDamage\">20/35/50/65/80 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。溶岩溜まりの中にいる敵は、<magicDamage><number of=\"HweiQ:Tooltip_QEDamagePerSecond\">20/35/50/65/80 (+24% 魔力)</number>の毎秒魔法ダメージ</magicDamage>と<number of=\"SlowPercent\" unit=\"%\">35%</number>の<status>スロウ効果</status>を受ける。溶岩溜まりはそれぞれ、<number of=\"Duration\">2.5</number>秒経つと消える。",
+                    "levelUp": [
+                        {
+                            "name": "爆発ダメージ",
+                            "text": "20/35/50/65/80"
+                        },
+                        {
+                            "name": "毎秒ダメージ",
+                            "text": "20/35/50/65/80"
+                        },
+                        {
+                            "name": "クールダウン",
+                            "text": "10/9/8/7/6"
+                        },
+                        {
+                            "name": "マナコスト",
+                            "text": "80/90/100/110/120"
+                        }
+                    ],
+                    "values": {
+                        "BaseDPS": [
+                            20,
+                            35,
+                            50,
+                            65,
+                            80
+                        ],
+                        "BaseDamage": [
+                            20,
+                            35,
+                            50,
+                            65,
+                            80
+                        ],
+                        "DamageDuration": [
+                            0.5
+                        ],
+                        "Duration": [
+                            2.5
+                        ],
+                        "JungleDamageRatio": [
+                            1.35
+                        ],
+                        "MinionDamageRatio": [
+                            0.6
+                        ],
+                        "Radius": [
+                            225
+                        ],
+                        "SlowPercent": [
+                            35
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "20/35/50/65/80 (+30% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔力",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "20/35/50/65/80 (+24% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24% 魔力",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QEDamage": {
+                            "text": "20/35/50/65/80 (+30% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔力",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QEDamagePerSecond": {
+                            "text": "20/35/50/65/80 (+24% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24% 魔力",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a8f705ac}": {
+                            "text": "15–30 (レベル 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        15.8824,
+                                        16.7647,
+                                        17.6471,
+                                        18.5294,
+                                        19.4118,
+                                        20.2941,
+                                        21.1765,
+                                        22.0588,
+                                        22.9412,
+                                        23.8235,
+                                        24.7059,
+                                        25.5882,
+                                        26.4706,
+                                        27.3529,
+                                        28.2353,
+                                        29.1176,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.35,
+                    "missiles": [
+                        {
+                            "spell": "HweiQE",
+                            "speed": 800,
+                            "width": 90,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiQETell",
+                            "speed": 1500,
+                            "width": 90,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiQQ",
+                            "speed": 2000,
+                            "width": 70,
+                            "castRange": [
+                                800
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "Q",
+                    "spell": "HweiQQ",
+                    "name": "荒廃の炎",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiqq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "cost": [
+                        80,
+                        90,
+                        100,
+                        110,
+                        120
+                    ],
+                    "costText": "80/90/100/110/120 マナ",
+                    "range": [
+                        800
+                    ],
+                    "summary": "燃え盛る火球を描く。火球は敵ユニットに命中するか、最大射程に達すると爆発する。",
+                    "description": "指定方向に飛んでいく、燃え盛る火球を描く。火球は1体目の敵に命中すると爆発し、範囲内のすべての敵に50/80/110/140/170 (+80% 魔力) + 最大体力の3/4/5/6/7%にあたる魔法ダメージを与える。",
+                    "details": "対象がモンスターの場合、追加ダメージは250の魔法ダメージが上限となる。",
+                    "markup": "指定方向に飛んでいく、燃え盛る火球を描く。火球は1体目の敵に命中すると爆発し、範囲内のすべての敵に<magicDamage><number of=\"HweiQ:Tooltip_QQDamage\">50/80/110/140/170 (+80% 魔力)</number> + 最大体力の<number of=\"HweiQ:Tooltip_QQBonusDamage\" unit=\"%\">3/4/5/6/7%</number>にあたる魔法ダメージ</magicDamage>を与える。",
+                    "levelUp": [
+                        {
+                            "name": "ダメージ",
+                            "text": "50/80/110/140/170"
+                        },
+                        {
+                            "name": "最大体力ダメージ",
+                            "text": "3/4/5/6/7%"
+                        },
+                        {
+                            "name": "クールダウン",
+                            "text": "10/9/8/7/6"
+                        },
+                        {
+                            "name": "マナコスト",
+                            "text": "80/90/100/110/120"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ],
+                        "BonusDamage": [
+                            3,
+                            4,
+                            5,
+                            6,
+                            7
+                        ],
+                        "MaxBonusDamage": [
+                            250
+                        ],
+                        "Radius": [
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/80/110/140/170 (+80% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 魔力",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QQBonusDamage": {
+                            "text": "3/4/5/6/7",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        4,
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QQDamage": {
+                            "text": "50/80/110/140/170 (+80% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 魔力",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiQE",
+                            "speed": 800,
+                            "width": 90,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiQETell",
+                            "speed": 1500,
+                            "width": 90,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiQQ",
+                            "speed": 2000,
+                            "width": 70,
+                            "castRange": [
+                                800
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "Q",
+                    "spell": "HweiQW",
+                    "name": "断ち切る稲妻",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiqw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "cost": [
+                        80,
+                        90,
+                        100,
+                        110,
+                        120
+                    ],
+                    "costText": "80/90/100/110/120 マナ",
+                    "range": [
+                        1900
+                    ],
+                    "summary": "射程が長く、発生までにディレイがある稲妻を描く。この稲妻は、体力が低下している移動不能状態または孤立状態の対象に、追加ダメージを与える。",
+                    "description": "広い射程内で、指定地点に稲妻を描く。稲妻は少し遅れて発生し、60/85/110/135/160 (+30% 魔力)の魔法ダメージを与える。敵が孤立していた、または移動不能効果を受けていた場合は、減少体力に応じてダメージが増加し、最大120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% 魔力)の魔法ダメージを与える。",
+                    "details": "ミニオンおよびエピック以外のモンスターに対しては、50%のダメージを与える。\n対象がモンスターの場合、最大300の追加魔法ダメージを与える。",
+                    "markup": "広い射程内で、指定地点に稲妻を描く。稲妻は少し遅れて発生し、<magicDamage><number of=\"HweiQ:Tooltip_QWDamage\">60/85/110/135/160 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。敵が孤立していた、または<status>移動不能効果</status>を受けていた場合は、減少体力に応じてダメージが増加し、最大<magicDamage><number of=\"HweiQ:Tooltip_QWBonusDamage\">120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+                    "levelUp": [
+                        {
+                            "name": "ダメージ",
+                            "text": "60/85/110/135/160"
+                        },
+                        {
+                            "name": "最大追加ダメージ",
+                            "text": "200/237.5/275/312.5/350%"
+                        },
+                        {
+                            "name": "クールダウン",
+                            "text": "10/9/8/7/6"
+                        },
+                        {
+                            "name": "マナコスト",
+                            "text": "80/90/100/110/120"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            60,
+                            85,
+                            110,
+                            135,
+                            160
+                        ],
+                        "BonusDamageMult": [
+                            2,
+                            2.375,
+                            2.75,
+                            3.125,
+                            3.5
+                        ],
+                        "Delay": [
+                            1
+                        ],
+                        "MinionDamageMod": [
+                            0.5
+                        ],
+                        "Radius": [
+                            225
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        201.875,
+                                        302.5,
+                                        421.875,
+                                        560
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60/71.25/82.5/93.75/105% 魔力",
+                                    "values": [
+                                        0.6,
+                                        0.7125,
+                                        0.825,
+                                        0.9375,
+                                        1.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "Damage": {
+                            "text": "60/85/110/135/160 (+30% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔力",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QWBonusDamage": {
+                            "text": "120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        201.875,
+                                        302.5,
+                                        421.875,
+                                        560
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60/71.25/82.5/93.75/105% 魔力",
+                                    "values": [
+                                        0.6,
+                                        0.7125,
+                                        0.825,
+                                        0.9375,
+                                        1.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QWDamage": {
+                            "text": "60/85/110/135/160 (+30% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔力",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.5,
+                    "missiles": [
+                        {
+                            "spell": "HweiQE",
+                            "speed": 800,
+                            "width": 90,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiQETell",
+                            "speed": 1500,
+                            "width": 90,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiQQ",
+                            "speed": 2000,
+                            "width": 70,
+                            "castRange": [
+                                800
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1900
+                    ],
+                    "queueThreshold": 0.35,
+                    "targeting": "area",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiQE",
+                    "speed": 800,
+                    "width": 90,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "HweiQETell",
+                    "speed": 1500,
+                    "width": 90,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "HweiQQ",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HweiW",
+            "name": "題材: 静謐",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweiw.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17.5,
+                17,
+                16.5,
+                16
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 マナ",
+            "summary": "終わりなき静穏を思い描き、爽快な作品を描く力を得る。\nこのスキルは、フェイのスキルを補助系スキル「流るる蒼」、「内省の泉」、「迸る光彩」に置き換える。",
+            "description": "静謐のビジョンを描き、自身と味方チャンピオンに補助効果を付与する。\n流るる蒼\n速い水の流れを直線上に作り出し、味方の移動速度を30/32.5/35/37.5/40% (+3% / 100 魔力)上昇させる。\n内省の泉\n守りの泉を作り出し、範囲内の味方チャンピオンに一定時間かけて耐久値100/140/180/220/260 (+60% 魔力)のシールドを付与する。自分以外の味方が受けるシールドの耐久値は15%低下する。\n迸る光彩\n3つの渦巻く光を作り出し、次の3回のスキルまたは通常攻撃を強化する。強化されたスキルまたは通常攻撃は、それぞれ20/30/40/50/60 (+15% 魔力)の魔法ダメージを追加で与え、45/50/55/60/65のマナを回復する。",
+            "details": "静謐のビジョンを描き、自身と味方チャンピオンに補助効果を付与する。\n流るる蒼\n4/4.5/5/5.5/6秒間、速い水の流れを直線上に描き、自身と味方チャンピオンの移動速度を30/32.5/35/37.5/40% (+3% / 100 魔力)上昇させる。\n内省の泉\n指定地点に3秒間、守りの泉を描く。泉は範囲内の味方チャンピオンに耐久値50/70/90/110/130 (+30% 魔力)のシールドを即座に付与し、その後3秒かけてこのシールドの耐久値を100/140/180/220/260 (+60% 魔力)まで増加させる。自分以外の味方が受けるシールドの耐久値は15%低下する。\n迸る光彩\n自身を取り囲む3つの渦巻く光を描く。次の3回のスキルまたは通常攻撃は、命中時に追加で20/30/40/50/60 (+15% 魔力)の魔法ダメージを与え、45/50/55/60/65のマナを回復する。",
+            "markup": "静謐のビジョンを描き、自身と味方チャンピオンに補助効果を付与する。<br><br><spellName>流るる蒼</spellName><br>速い水の流れを直線上に作り出し、味方の<speed>移動速度を<number of=\"Tooltip_WQMoveSpeed\" times=\"100\" unit=\"%\">30/32.5/35/37.5/40% (+3% / 100 魔力)</number></speed>上昇させる。<br><br><spellName>内省の泉</spellName><br>守りの泉を作り出し、範囲内の味方チャンピオンに一定時間かけて<shield>耐久値<number of=\"Tooltip_WWShieldAmount\">100/140/180/220/260 (+60% 魔力)</number>のシールド</shield>を付与する。自分以外の味方が受けるシールドの耐久値は<number of=\"HweiWW:ToolTipAllyMod\" times=\"100\" unit=\"%\">15%</number>低下する。<br><br><spellName>迸る光彩</spellName><br>3つの渦巻く光を作り出し、次の3回のスキルまたは通常攻撃を強化する。強化されたスキルまたは通常攻撃は、それぞれ<magicDamage><number of=\"Tooltip_WEOnHitDamage\">20/30/40/50/60 (+15% 魔力)</number>の魔法ダメージ</magicDamage>を追加で与え、<scaleMana><number of=\"Tooltip_WEOnHitManaRestore\">45/50/55/60/65</number>のマナ</scaleMana>を回復する。",
+            "levelUp": [
+                {
+                    "name": "流るる蒼 | 移動速度",
+                    "text": "30/32.5/35/37.5/40%"
+                },
+                {
+                    "name": "流るる蒼 | 効果時間",
+                    "text": "4/4.5/5/5.5/6"
+                },
+                {
+                    "name": "内省の泉 | シールド量",
+                    "text": "100/140/180/220/260"
+                },
+                {
+                    "name": "迸る光彩 | ダメージ",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "迸る光彩 | 合計マナ回復量",
+                    "text": "135/150/165/180/195"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "18/17.5/17/16.5/16"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "Tooltip_WEBaseOnHitDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "Tooltip_WEOnHitManaRestore": [
+                    45,
+                    50,
+                    55,
+                    60,
+                    65
+                ],
+                "Tooltip_WQAreaDuration": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "Tooltip_WQBaseMoveSpeed": [
+                    30,
+                    32.5,
+                    35,
+                    37.5,
+                    40
+                ],
+                "Tooltip_WWShieldAmountBase": [
+                    100,
+                    140,
+                    180,
+                    220,
+                    260
+                ]
+            },
+            "formulas": {
+                "HweiWW:ToolTipAllyMod": {
+                    "text": "0.15",
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WEOnHitDamage": {
+                    "text": "20/30/40/50/60 (+15% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 魔力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WQMoveSpeed": {
+                    "text": "30/32.5/35/37.5/40% (+3% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.325,
+                                0.35,
+                                0.375,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 魔力",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WWShieldAmount": {
+                    "text": "100/140/180/220/260 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180,
+                                220,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WWStartShieldAmount": {
+                    "text": "50/70/90/110/130 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "HweiWE",
+                    "name": "迸る光彩",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiwe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        18,
+                        17.5,
+                        17,
+                        16.5,
+                        16
+                    ],
+                    "cost": [
+                        90,
+                        95,
+                        100,
+                        105,
+                        110
+                    ],
+                    "costText": "90/95/100/105/110 マナ",
+                    "range": [
+                        500
+                    ],
+                    "summary": "3つの渦巻く光を描き、自身が行う次の3回のスキルまたは通常攻撃に、追加魔法ダメージとマナ回復効果を付与する。",
+                    "description": "自身を取り囲む3つの渦巻く光を描く。次の3回のスキルまたは通常攻撃は、命中時に追加で20/30/40/50/60 (+15% 魔力)の魔法ダメージを与え、45/50/55/60/65のマナを回復する。",
+                    "details": "このスキルは通常攻撃でしか「夢想家の銘」のマークを適用または爆発させない。\n対象がミニオンまたはモンスターの場合、範囲効果スキルで与える追加ダメージは50%に低下する。",
+                    "markup": "自身を取り囲む3つの渦巻く光を描く。次の3回のスキルまたは通常攻撃は、命中時に追加で<magicDamage><number of=\"HweiW:Tooltip_WEOnHitDamage\">20/30/40/50/60 (+15% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<scaleMana><number of=\"HweiW:Tooltip_WEOnHitManaRestore\">45/50/55/60/65</number>のマナ</scaleMana>を回復する。",
+                    "levelUp": [
+                        {
+                            "name": "ダメージ",
+                            "text": "20/30/40/50/60"
+                        },
+                        {
+                            "name": "合計マナ回復量",
+                            "text": "135/150/165/180/195"
+                        },
+                        {
+                            "name": "クールダウン",
+                            "text": "18/17.5/17/16.5/16"
+                        },
+                        {
+                            "name": "マナコスト",
+                            "text": "90/95/100/105/110"
+                        }
+                    ],
+                    "values": {
+                        "BaseOnHitDamage": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "Duration": [
+                            9
+                        ],
+                        "ManaCostHelper": [
+                            -90,
+                            -95,
+                            -100,
+                            -105,
+                            -110
+                        ],
+                        "OnHitManaRestore": [
+                            45,
+                            50,
+                            55,
+                            60,
+                            65
+                        ]
+                    },
+                    "formulas": {
+                        "HweiW:Tooltip_WEOnHitDamage": {
+                            "text": "20/30/40/50/60 (+15% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% 魔力",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiW:Tooltip_WEOnHitManaRestore": {
+                            "text": "45/50/55/60/65",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        50,
+                                        55,
+                                        60,
+                                        65
+                                    ]
+                                }
+                            ]
+                        },
+                        "OnHitDamage": {
+                            "text": "20/30/40/50/60 (+15% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% 魔力",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalOnHitDamage": {
+                            "text": "60/90/120/150/180 (+45% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% 魔力",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a14e3318}": {
+                            "text": "48/53/58/63/68",
+                            "parts": [
+                                {
+                                    "values": [
+                                        48,
+                                        53,
+                                        58,
+                                        63,
+                                        68
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "HweiWEFoxfireMis",
+                            "movement": "circle",
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "HweiWQ",
+                            "speed": 1700,
+                            "width": 145,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiWW",
+                            "speed": 0.5,
+                            "castRange": [
+                                650
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        500
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "W",
+                    "spell": "HweiWQ",
+                    "name": "流るる蒼",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiwq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        18,
+                        17.5,
+                        17,
+                        16.5,
+                        16
+                    ],
+                    "cost": [
+                        90,
+                        95,
+                        100,
+                        105,
+                        110
+                    ],
+                    "costText": "90/95/100/105/110 マナ",
+                    "range": [
+                        1200
+                    ],
+                    "summary": "速い水の流れを直線上に描き、自身と味方の移動速度を上昇させる。",
+                    "description": "4/4.5/5/5.5/6秒間、速い水の流れを直線上に描き、自身と味方チャンピオンの移動速度を30/32.5/35/37.5/40% (+3% / 100 魔力)上昇させる。",
+                    "markup": "<number of=\"HweiW:Tooltip_WQAreaDuration\">4/4.5/5/5.5/6</number>秒間、速い水の流れを直線上に描き、自身と味方チャンピオンの<speed>移動速度を<number of=\"HweiW:Tooltip_WQMoveSpeed\" times=\"100\" unit=\"%\">30/32.5/35/37.5/40% (+3% / 100 魔力)</number></speed>上昇させる。",
+                    "levelUp": [
+                        {
+                            "name": "移動速度",
+                            "text": "30/32.5/35/37.5/40%"
+                        },
+                        {
+                            "name": "効果時間",
+                            "text": "4/4.5/5/5.5/6"
+                        },
+                        {
+                            "name": "クールダウン",
+                            "text": "18/17.5/17/16.5/16"
+                        },
+                        {
+                            "name": "マナコスト",
+                            "text": "90/95/100/105/110"
+                        }
+                    ],
+                    "values": {
+                        "AreaDuration": [
+                            4,
+                            4.5,
+                            5,
+                            5.5,
+                            6
+                        ],
+                        "AreaWidth": [
+                            300
+                        ],
+                        "BaseMoveSpeed": [
+                            30,
+                            32.5,
+                            35,
+                            37.5,
+                            40
+                        ],
+                        "Duration": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HweiW:Tooltip_WQAreaDuration": {
+                            "text": "4/4.5/5/5.5/6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4,
+                                        4.5,
+                                        5,
+                                        5.5,
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiW:Tooltip_WQMoveSpeed": {
+                            "text": "30/32.5/35/37.5/40% (+3% / 100 魔力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3,
+                                        0.325,
+                                        0.35,
+                                        0.375,
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 魔力",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MoveSpeed": {
+                            "text": "30/32.5/35/37.5/40% (+3% / 100 魔力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3,
+                                        0.325,
+                                        0.35,
+                                        0.375,
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 魔力",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiWEFoxfireMis",
+                            "movement": "circle",
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "HweiWQ",
+                            "speed": 1700,
+                            "width": 145,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiWW",
+                            "speed": 0.5,
+                            "castRange": [
+                                650
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "clampedLocation",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "W",
+                    "spell": "HweiWW",
+                    "name": "内省の泉",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiww.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        18,
+                        17.5,
+                        17,
+                        16.5,
+                        16
+                    ],
+                    "cost": [
+                        90,
+                        95,
+                        100,
+                        105,
+                        110
+                    ],
+                    "costText": "90/95/100/105/110 マナ",
+                    "range": [
+                        650
+                    ],
+                    "summary": "味方にシールドを付与する守りの泉を指定地点に描く。",
+                    "description": "指定地点に3秒間、守りの泉を描く。泉は範囲内の味方チャンピオンに耐久値50/70/90/110/130 (+30% 魔力)のシールドを即座に付与し、その後3秒かけてこのシールドの耐久値を100/140/180/220/260 (+60% 魔力)まで増加させる。自分以外の味方が受けるシールドの耐久値は15%低下する。",
+                    "markup": "指定地点に<number of=\"AreaDuration\">3</number>秒間、守りの泉を描く。泉は範囲内の味方チャンピオンに<shield>耐久値<number of=\"HweiW:Tooltip_WWStartShieldAmount\">50/70/90/110/130 (+30% 魔力)</number>のシールド</shield>を即座に付与し、その後<number of=\"SecsToFullStack\">3</number>秒かけて<shield>このシールドの耐久値を<number of=\"HweiW:Tooltip_WWShieldAmount\">100/140/180/220/260 (+60% 魔力)</number></shield>まで増加させる。自分以外の味方が受けるシールドの耐久値は<number of=\"ToolTipAllyMod\" times=\"100\" unit=\"%\">15%</number>低下する。",
+                    "levelUp": [
+                        {
+                            "name": "シールド量",
+                            "text": "100/140/180/220/260"
+                        },
+                        {
+                            "name": "クールダウン",
+                            "text": "18/17.5/17/16.5/16"
+                        },
+                        {
+                            "name": "マナコスト",
+                            "text": "90/95/100/105/110"
+                        }
+                    ],
+                    "values": {
+                        "AllyMod": [
+                            0.85
+                        ],
+                        "AreaDuration": [
+                            3
+                        ],
+                        "SecsToFullStack": [
+                            3
+                        ],
+                        "ShieldAPRatio": [
+                            0.6
+                        ],
+                        "ShieldAmountBase": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ],
+                        "ShieldDuration": [
+                            1
+                        ],
+                        "ToolTipAllyMod": [
+                            0.15
+                        ],
+                        "ZoneRadius": [
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "HweiW:Tooltip_WWShieldAmount": {
+                            "text": "100/140/180/220/260 (+60% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 魔力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiW:Tooltip_WWStartShieldAmount": {
+                            "text": "50/70/90/110/130 (+30% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔力",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ShieldAmount": {
+                            "text": "100/140/180/220/260 (+60% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 魔力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "{20a3d822}": {
+                            "text": "50/70/90/110/130 (+30% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔力",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.3,
+                    "missiles": [
+                        {
+                            "spell": "HweiWEFoxfireMis",
+                            "movement": "circle",
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "HweiWQ",
+                            "speed": 1700,
+                            "width": 145,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiWW",
+                            "speed": 0.5,
+                            "castRange": [
+                                650
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        650
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiWEFoxfireMis",
+                    "movement": "circle",
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "HweiWQ",
+                    "speed": 1700,
+                    "width": 145,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "HweiWW",
+                    "speed": 0.5,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HweiE",
+            "name": "題材: 苦悩",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweie.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "summary": "終わりなき苦悩を思い描き、支配欲に満ちた表情を描く力を得る。\nこのスキルは、フェイのスキルを行動妨害スキル「恐怖の形相」、「深淵の眼差し」、「粉砕の牙」に置き換える。",
+            "description": "苦悩のビジョンを描き、敵をコントロールする。\n恐怖の形相\n恐ろしい顔を描いて放つ。顔は最初に命中した敵を1/1.13/1.25/1.38/1.5秒間逃走させて、70/110/150/190/230 (+65% 魔力)の魔法ダメージを与える。\n深淵の眼差し\n設置した場所に留まる眼を描き、周囲の視界を確保する。眼は範囲内に初めて入った敵チャンピオンを凝視し、追尾式の飛翔物を放つ。この飛翔物は最初に命中した敵に1.2/1.4/1.6/1.8/2秒間のスネア効果を付与し、70/110/150/190/230 (+65% 魔力)の魔法ダメージを与える。\n粉砕の牙\n指定地点に一組の牙を描き、敵を中央に引き付ける。牙は捕らえた敵に70/110/150/190/230 (+65% 魔力)の魔法ダメージを与え、1.25秒かけて減衰する40/47.5/55/62.5/70%のスロウ効果を付与する。",
+            "details": "苦悩のビジョンを描き、敵をコントロールする。\n恐怖の形相\n恐ろしい顔を描いて放つ。顔は最初に命中した敵を1/1.13/1.25/1.38/1.5秒間逃走させて、70/110/150/190/230 (+65% 魔力)の魔法ダメージを与える。\n深淵の眼差し\n指定地点に深淵の眼を描き、周囲の視界を確保する。眼は最も近くの敵チャンピオンを凝視して、そのチャンピオンを追いかける飛翔物を放つ。この飛翔物は最初に命中した敵に1.2/1.4/1.6/1.8/2秒間のスネア効果を付与して、70/110/150/190/230 (+65% 魔力)の魔法ダメージを与える。\n粉砕の牙\n破砕の牙を描き、命中した敵に70/110/150/190/230 (+65% 魔力)の魔法ダメージを与え、中央に引き付ける。また、1.25秒かけて減衰する40/47.5/55/62.5/70%のスロウ効果も与える。",
+            "markup": "苦悩のビジョンを描き、敵をコントロールする。<br><br><spellName>恐怖の形相</spellName><br>恐ろしい顔を描いて放つ。顔は最初に命中した敵を<number of=\"Tooltip_EQFleeDuration\">1/1.13/1.25/1.38/1.5</number>秒間<status>逃走</status>させて、<magicDamage><number of=\"Tooltip_EQDamage\">70/110/150/190/230 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br><spellName>深淵の眼差し</spellName><br>設置した場所に留まる眼を描き、周囲の視界を確保する。眼は範囲内に初めて入った敵チャンピオンを凝視し、追尾式の飛翔物を放つ。この飛翔物は最初に命中した敵に<number of=\"Tooltip_EWRootDuration\">1.2/1.4/1.6/1.8/2</number>秒間の<status>スネア効果</status>を付与し、<magicDamage><number of=\"Tooltip_EWDamage\">70/110/150/190/230 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br><spellName>粉砕の牙</spellName><br>指定地点に一組の牙を描き、敵を中央に<status>引き付ける</status>。牙は捕らえた敵に<magicDamage><number of=\"Tooltip_EEDamage\">70/110/150/190/230 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与え、1.25秒かけて減衰する<number of=\"Tooltip_EESlowAmount\" unit=\"%\">40/47.5/55/62.5/70%</number>の<status>スロウ効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "恐怖の形相 | ダメージ",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "恐怖の形相 | 効果時間",
+                    "text": "1/1.13/1.25/1.38/1.5"
+                },
+                {
+                    "name": "深淵の眼差し | ダメージ",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "深淵の眼差し | スネア効果時間",
+                    "text": "1.2/1.4/1.6/1.8/2"
+                },
+                {
+                    "name": "粉砕の牙 | ダメージ",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "粉砕の牙 | スロウ効果",
+                    "text": "40/47.5/55/62.5/70%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "Tooltip_EEBaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Tooltip_EESlowAmount": [
+                    40,
+                    47.5,
+                    55,
+                    62.5,
+                    70
+                ],
+                "Tooltip_EQBaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Tooltip_EQFleeDuration": [
+                    1,
+                    1.125,
+                    1.25,
+                    1.375,
+                    1.5
+                ],
+                "Tooltip_EWBaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Tooltip_EWRootDuration": [
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8,
+                    2
+                ]
+            },
+            "formulas": {
+                "Tooltip_EEDamage": {
+                    "text": "70/110/150/190/230 (+65% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 魔力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_EQDamage": {
+                    "text": "70/110/150/190/230 (+65% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 魔力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_EWDamage": {
+                    "text": "70/110/150/190/230 (+65% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 魔力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "HweiEE",
+                    "name": "粉砕の牙",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiee.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "cost": [
+                        50,
+                        55,
+                        60,
+                        65,
+                        70
+                    ],
+                    "costText": "50/55/60/65/70 マナ",
+                    "range": [
+                        800
+                    ],
+                    "summary": "敵を嚙み砕く一組の牙を描く。牙は敵を中央に引きずり込み、スロウ効果を付与する。",
+                    "description": "破砕の牙を描き、命中した敵に70/110/150/190/230 (+65% 魔力)の魔法ダメージを与え、中央に引き付ける。また、1.25秒かけて減衰する40/47.5/55/62.5/70%のスロウ効果も与える。",
+                    "markup": "破砕の牙を描き、命中した敵に<magicDamage><number of=\"HweiE:Tooltip_EEDamage\">70/110/150/190/230 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与え、中央に<status>引き付ける</status>。また、1.25秒かけて減衰する<number of=\"HweiE:Tooltip_EESlowAmount\" unit=\"%\">40/47.5/55/62.5/70%</number>の<status>スロウ効果</status>も与える。",
+                    "levelUp": [
+                        {
+                            "name": "ダメージ",
+                            "text": "70/110/150/190/230"
+                        },
+                        {
+                            "name": "スロウ効果",
+                            "text": "40/47.5/55/62.5/70%"
+                        },
+                        {
+                            "name": "クールダウン",
+                            "text": "12/11.5/11/10.5/10"
+                        },
+                        {
+                            "name": "マナコスト",
+                            "text": "50/55/60/65/70"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "Delay": [
+                            0.6
+                        ],
+                        "Depth": [
+                            340
+                        ],
+                        "SlowAmount": [
+                            40,
+                            47.5,
+                            55,
+                            62.5,
+                            70
+                        ],
+                        "Width": [
+                            320
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/110/150/190/230 (+65% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 魔力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EEDamage": {
+                            "text": "70/110/150/190/230 (+65% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 魔力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EESlowAmount": {
+                            "text": "40/47.5/55/62.5/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        47.5,
+                                        55,
+                                        62.5,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.35,
+                    "missiles": [
+                        {
+                            "spell": "HweiEQ",
+                            "speed": 1300,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiEW",
+                            "speed": 1700,
+                            "castRange": [
+                                900
+                            ]
+                        },
+                        {
+                            "spell": "HweiEWTriggerMissile",
+                            "movement": "accelerating",
+                            "speed": 1300,
+                            "width": 30,
+                            "minSpeed": 1300,
+                            "maxSpeed": 2100,
+                            "acceleration": 2100,
+                            "castRange": [
+                                600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "area",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "E",
+                    "spell": "HweiEQ",
+                    "name": "恐怖の形相",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweieq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "cost": [
+                        50,
+                        55,
+                        60,
+                        65,
+                        70
+                    ],
+                    "costText": "50/55/60/65/70 マナ",
+                    "range": [
+                        1100
+                    ],
+                    "summary": "恐ろしい顔を描き、最初に命中した敵にダメージを与えて、逃亡させる。",
+                    "description": "恐ろしい顔を描いて放つ。顔は最初に命中した敵を1/1.13/1.25/1.38/1.5秒間逃走させて、70/110/150/190/230 (+65% 魔力)の魔法ダメージを与える。",
+                    "markup": "恐ろしい顔を描いて放つ。顔は最初に命中した敵を<number of=\"FleeDuration\">1/1.13/1.25/1.38/1.5</number>秒間<status>逃走</status>させて、<magicDamage><number of=\"HweiE:Tooltip_EQDamage\">70/110/150/190/230 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+                    "levelUp": [
+                        {
+                            "name": "ダメージ",
+                            "text": "70/110/150/190/230"
+                        },
+                        {
+                            "name": "効果時間",
+                            "text": "1/1.13/1.25/1.38/1.5"
+                        },
+                        {
+                            "name": "クールダウン",
+                            "text": "12/11.5/11/10.5/10"
+                        },
+                        {
+                            "name": "マナコスト",
+                            "text": "50/55/60/65/70"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "FleeDuration": [
+                            1,
+                            1.125,
+                            1.25,
+                            1.375,
+                            1.5
+                        ],
+                        "MaxSlow": [
+                            99
+                        ],
+                        "MinSlow": [
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/110/150/190/230 (+65% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 魔力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EQDamage": {
+                            "text": "70/110/150/190/230 (+65% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 魔力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiEQ",
+                            "speed": 1300,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiEW",
+                            "speed": 1700,
+                            "castRange": [
+                                900
+                            ]
+                        },
+                        {
+                            "spell": "HweiEWTriggerMissile",
+                            "movement": "accelerating",
+                            "speed": 1300,
+                            "width": 30,
+                            "minSpeed": 1300,
+                            "maxSpeed": 2100,
+                            "acceleration": 2100,
+                            "castRange": [
+                                600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1100
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "E",
+                    "spell": "HweiEW",
+                    "name": "深淵の眼差し",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiew.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "cost": [
+                        50,
+                        55,
+                        60,
+                        65,
+                        70
+                    ],
+                    "costText": "50/55/60/65/70 マナ",
+                    "range": [
+                        900
+                    ],
+                    "summary": "指定地点に眼を描く。眼は視界を付与し、最初に範囲内に入った敵チャンピオンを凝視する。その後、眼は凝視した対象に向かって飛び出し、最初に命中した敵にスネア効果を与える。",
+                    "description": "指定地点に深淵の眼を描き、周囲の視界を確保する。眼は最も近くの敵チャンピオンを凝視して、そのチャンピオンを追いかける飛翔物を放つ。この飛翔物は最初に命中した敵に1.2/1.4/1.6/1.8/2秒間のスネア効果を付与して、70/110/150/190/230 (+65% 魔力)の魔法ダメージを与える。",
+                    "markup": "指定地点に深淵の眼を描き、周囲の視界を確保する。眼は最も近くの敵チャンピオンを凝視して、そのチャンピオンを追いかける飛翔物を放つ。この飛翔物は最初に命中した敵に<number of=\"HweiE:Tooltip_EWRootDuration\">1.2/1.4/1.6/1.8/2</number>秒間の<status>スネア効果</status>を付与して、<magicDamage><number of=\"HweiE:Tooltip_EWDamage\">70/110/150/190/230 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+                    "levelUp": [
+                        {
+                            "name": "ダメージ",
+                            "text": "70/110/150/190/230"
+                        },
+                        {
+                            "name": "スネア効果時間",
+                            "text": "1.2/1.4/1.6/1.8/2"
+                        },
+                        {
+                            "name": "クールダウン",
+                            "text": "12/11.5/11/10.5/10"
+                        },
+                        {
+                            "name": "マナコスト",
+                            "text": "50/55/60/65/70"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "FireDelay": [
+                            0.3
+                        ],
+                        "MinSetupDelay": [
+                            0.65
+                        ],
+                        "MinStareDuration": [
+                            3
+                        ],
+                        "RootDuration": [
+                            1.2,
+                            1.4,
+                            1.6,
+                            1.8,
+                            2
+                        ],
+                        "SetupDelay": [
+                            0.65
+                        ],
+                        "StareDuration": [
+                            3
+                        ],
+                        "StareRadius": [
+                            350
+                        ],
+                        "VisibilityRadius": [
+                            450
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/110/150/190/230 (+65% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 魔力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EWDamage": {
+                            "text": "70/110/150/190/230 (+65% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 魔力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EWRootDuration": {
+                            "text": "1.2/1.4/1.6/1.8/2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.2,
+                                        1.4,
+                                        1.6,
+                                        1.8,
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiEQ",
+                            "speed": 1300,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiEW",
+                            "speed": 1700,
+                            "castRange": [
+                                900
+                            ]
+                        },
+                        {
+                            "spell": "HweiEWTriggerMissile",
+                            "movement": "accelerating",
+                            "speed": 1300,
+                            "width": 30,
+                            "minSpeed": 1300,
+                            "maxSpeed": 2100,
+                            "acceleration": 2100,
+                            "castRange": [
+                                600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        900
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiEQ",
+                    "speed": 1300,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "HweiEW",
+                    "speed": 1700,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "HweiEWTriggerMissile",
+                    "movement": "accelerating",
+                    "speed": 1300,
+                    "width": 30,
+                    "minSpeed": 1300,
+                    "maxSpeed": 2100,
+                    "acceleration": 2100,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HweiR",
+            "name": "絶望の渦",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                1300
+            ],
+            "summary": "純粋なる絶望のビジョンを描く。最初に命中した敵チャンピオンが拡大する絵画の中心となり、周囲の敵にスロウ効果とダメージを与える。ビジョンは最大サイズに達するか、最初に命中したチャンピオンがデスすると爆発する。",
+            "description": "純粋なる絶望のビジョンを放つ。このビジョンは3秒間、敵チャンピオンに張り付く。ビジョンは徐々に拡大していき、敵にスタック可能な10%のスロウ効果を0.25秒ごとに付与し、10/20/30 (+5% 魔力)の毎秒魔法ダメージを与える。\nビジョンは完成時に砕けて、200/325/450 (+80% 魔力)の魔法ダメージを与える。",
+            "details": "このスキルで与えることができる最大ダメージは、230/385/540 (+95% 魔力)の魔法ダメージになる。",
+            "markup": "純粋なる絶望のビジョンを放つ。このビジョンは<number of=\"Duration\">3</number>秒間、敵チャンピオンに張り付く。ビジョンは徐々に拡大していき、敵にスタック可能な<number of=\"SlowPercentPerStack\" unit=\"%\">10%</number>の<status>スロウ効果</status>を0.25秒ごとに付与し、<magicDamage><number of=\"DamageOverTime\">10/20/30 (+5% 魔力)</number>の毎秒魔法ダメージ</magicDamage>を与える。<br><br>ビジョンは完成時に砕けて、<magicDamage><number of=\"Damage\">200/325/450 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "毎秒ダメージ",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BaseDamageOverTime": [
+                    10,
+                    20,
+                    30
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxDamageHelper": [
+                    230,
+                    360,
+                    490
+                ],
+                "RBaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SlowDuration": [
+                    0.35
+                ],
+                "SlowPercentPerStack": [
+                    10
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/325/450 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "DamageOverTime": {
+                    "text": "10/20/30 (+5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "230/385/540 (+95% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                230,
+                                385,
+                                540
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% 魔力",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "HweiWashBrush",
+                    "name": "洗筆",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiwashbrush.png",
+                    "ranks": 3,
+                    "summary": "筆を綺麗にして、マナ消費とクールダウンなしで基本スキルに戻る。「題材: 厄災」、「題材: 静謐」、または「題材: 苦悩」が発動している場合にのみ使用できる。",
+                    "description": "筆を綺麗にして、マナ消費とクールダウンなしで基本スキルに戻る。",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "HweiR",
+                            "speed": 1400,
+                            "width": 90,
+                            "castRange": [
+                                1300
+                            ]
+                        }
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiR",
+                    "speed": 1400,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1300
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "範囲効果",
+        "長射程"
+    ],
+    "since": "13.24",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01747
+        }
+    ],
+    "attack": {
+        "castTime": 0.27143618,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HweiBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.495,
+            "spellSpeed": 347.8,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "HweiCritAttack",
+            "castTime": 0.28,
+            "totalTime": 1.8,
+            "spellSpeed": 347.8,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "HweiBasicAttack2",
+            "spellSpeed": 347.8,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

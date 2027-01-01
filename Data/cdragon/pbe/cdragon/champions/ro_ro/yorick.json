@@ -1,0 +1,1114 @@
+{
+    "id": 83,
+    "alias": "Yorick",
+    "name": "Yorick",
+    "title": "monahul umbrelor",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/83.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 5.1,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 119,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YorickPassive",
+            "name": "Monahul umbrelor",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_p.png",
+            "ranks": 1,
+            "summary": "''Oastea blestemată'': Yorick poate invoca moroi care să atace inamicii din apropiere.",
+            "description": "Yorick creează un mormânt la fiecare 8–2 (Nivel 1–18) inamici care mor în apropierea lui. Campionii și monștrii mari lasă mereu în urmă un mormânt.\nAceste morminte pot fi folosite pentru a învia moroi cu 100–300 (Nivel 1–18) (+15% viață bonus) viață și 15–100 (Nivel 1–18) (+20% AD bonus) daune din atac într-o zonă, până la cel mult 4 moroi.",
+            "details": "Moroi\nProvoacă 50% daune împotriva structurilor.\nProvoacă 60% daune împotriva monștrilor din junglă.\nSuferă 200% daune din partea atacurilor campionilor melee.\nSuferă 66–32% (Nivel 1–18) din daunele AoE.\nSuferă 60% daune din partea minionilor de pe culoar.\nSuferă 100% daune din partea monștrilor din junglă.",
+            "markup": "Yorick creează un mormânt la fiecare <number of=\"YorickPassiveSpawnThreshold\">8–2 (Nivel 1–18)</number> inamici care mor în apropierea lui. Campionii și monștrii mari lasă mereu în urmă un mormânt.<br><br>Aceste morminte pot fi folosite pentru a <spellName>învia</spellName> <keywordMajor>moroi</keywordMajor> cu <healing><number of=\"YorickPassiveGhoulHealth\">100–300 (Nivel 1–18) (+15% viață bonus)</number> viață</healing> și <physicalDamage><number of=\"YorickPassiveGhoulDamage\">15–100 (Nivel 1–18) (+20% AD bonus)</number> daune din atac</physicalDamage> într-o zonă, până la cel mult <number of=\"YorickPassiveGhoulMax\">4</number> moroi.",
+            "values": {
+                "ARAMPassiveSpawnThreshold": [
+                    5
+                ],
+                "CherryGhoulHPMod": [
+                    0.8
+                ],
+                "GhoulADRatio": [
+                    0.2
+                ],
+                "GhoulHealthRatio": [
+                    0.15
+                ],
+                "GhoulMonsterDamageMod": [
+                    0.6
+                ],
+                "GraveDuration": [
+                    300
+                ],
+                "MeleeAttackDamageModifier": [
+                    2
+                ],
+                "MinionDamageTakenMod": [
+                    0.6
+                ],
+                "MinionMoveBonus": [
+                    40
+                ],
+                "MonsterDamageTakenMod": [
+                    1
+                ],
+                "ProcDamageModifier": [
+                    0.5
+                ],
+                "YorickGhoulDamageReductionVsTowers": [
+                    0.5
+                ],
+                "YorickGhoulLeashRange": [
+                    1600
+                ],
+                "YorickGhoulSpawnDelay": [
+                    1
+                ],
+                "YorickPassiveGhoulMax": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AOEDamageModifier": {
+                    "text": "66–32% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.66,
+                                0.64,
+                                0.62,
+                                0.6,
+                                0.58,
+                                0.56,
+                                0.54,
+                                0.52,
+                                0.5,
+                                0.48,
+                                0.46,
+                                0.44,
+                                0.42,
+                                0.4,
+                                0.38,
+                                0.36,
+                                0.34,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeed": {
+                    "text": "0.08–0.8 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.110494,
+                                0.142471,
+                                0.175929,
+                                0.210871,
+                                0.247294,
+                                0.2852,
+                                0.324588,
+                                0.365459,
+                                0.407812,
+                                0.451647,
+                                0.496965,
+                                0.543765,
+                                0.592047,
+                                0.641812,
+                                0.693059,
+                                0.745788,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulDamage": {
+                    "text": "15–100 (Nivel 1–18) (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                18.6,
+                                22.375,
+                                26.325,
+                                30.45,
+                                34.75,
+                                39.225,
+                                43.875,
+                                48.7,
+                                53.7,
+                                58.875,
+                                64.225,
+                                69.75,
+                                75.45,
+                                81.325,
+                                87.375,
+                                93.6,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulHealth": {
+                    "text": "100–300 (Nivel 1–18) (+15% viață bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                108.471,
+                                117.353,
+                                126.647,
+                                136.353,
+                                146.471,
+                                157,
+                                167.941,
+                                179.294,
+                                191.059,
+                                203.235,
+                                215.824,
+                                228.824,
+                                242.235,
+                                256.059,
+                                270.294,
+                                284.941,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% viață bonus",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveSpawnThreshold": {
+                    "text": "8–2 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                7,
+                                7,
+                                6,
+                                6,
+                                5,
+                                5,
+                                4,
+                                4,
+                                3,
+                                3,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "YorickGhoulDamageReductionVsTowers": [
+                            0.3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YorickQ",
+            "name": "Slujba de apoi",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mană",
+            "summary": "La următorul atac de bază, Yorick va provoca daune bonus și se va vindeca. Dacă ținta este un campion sau monstru mare ori dacă aceasta moare, în locul ei apare un mormânt.",
+            "description": "Următorul atac al lui Yorick provoacă 30/50/70/90/110 (+50% AD) daune fizice suplimentare și îi reface 10–68 (Nivel 1–18) plus 6/7/8/9/10% din viața lipsă, valoare redusă cu 50% împotriva non-campionilor. Dacă aceste atacuri lovesc un campion sau un monstru mare ori ucid ținta, lasă în urmă un mormânt.\nCând în apropiere există minimum 3 morminte, dacă această abilitate a fost deja activată, Yorick o poate refolosi pentru a învia moroi din toate mormintele din apropiere.",
+            "details": "Această abilitate declanșează efectele vrăjilor când provoacă daune.",
+            "markup": "Următorul atac al lui Yorick provoacă <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+50% AD)</number> daune fizice</physicalDamage> suplimentare și îi reface <healing><number of=\"QHeal\">10–68 (Nivel 1–18)</number> plus <number of=\"MissingHealthRatio\" unit=\"%\">6/7/8/9/10%</number> din viața lipsă</healing>, valoare redusă cu <number of=\"HealReduction\" unit=\"%\">50%</number> împotriva non-campionilor. Dacă aceste atacuri lovesc un campion sau un monstru mare ori ucid ținta, lasă în urmă un mormânt.<br><br>Când în apropiere există minimum 3 morminte, dacă această abilitate a fost deja activată, Yorick o poate <recast>refolosi</recast> pentru a învia <keywordMajor>moroi</keywordMajor> din toate mormintele din apropiere.",
+            "levelUp": [
+                {
+                    "name": "Daune bonus",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Vindecare",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusDamageAD": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CherryGhoulPassiveSpawnRate": [
+                    8
+                ],
+                "HealReduction": [
+                    50
+                ],
+                "MissingHealthRatio": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/50/70/90/110 (+50% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% AD",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "QHeal": {
+                    "text": "10–68 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                43,
+                                48,
+                                53,
+                                58,
+                                63,
+                                68
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% AD",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Următorul atac al lui Yorick provoacă 30/50/70/90/110 (+30% AD) daune fizice suplimentare și îi reface 10–68 (Nivel 1–18) plus 4/5/6/7/8% din viața lipsă, valoare redusă cu 50% împotriva non-campionilor. Dacă aceste atacuri lovesc un campion sau un monstru mare ori ucid ținta, lasă în urmă un mormânt.\nCând în apropiere există minimum 3 morminte, dacă această abilitate a fost deja activată, Yorick o poate refolosi pentru a învia moroi din toate mormintele din apropiere.",
+                    "markup": "Următorul atac al lui Yorick provoacă <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% AD)</number> daune fizice</physicalDamage> suplimentare și îi reface <healing><number of=\"QHeal\">10–68 (Nivel 1–18)</number> plus <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> din viața lipsă</healing>, valoare redusă cu <number of=\"HealReduction\" unit=\"%\">50%</number> împotriva non-campionilor. Dacă aceste atacuri lovesc un campion sau un monstru mare ori ucid ținta, lasă în urmă un mormânt.<br><br>Când în apropiere există minimum 3 morminte, dacă această abilitate a fost deja activată, Yorick o poate <recast>refolosi</recast> pentru a învia <keywordMajor>moroi</keywordMajor> din toate mormintele din apropiere."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% AD",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Următorul atac al lui Yorick provoacă 30/50/70/90/110 (+30% AD) daune fizice suplimentare și îi reface 10–68 (Nivel 1–18) plus 4/5/6/7/8% din viața lipsă, valoare redusă cu 50% împotriva non-campionilor. Dacă aceste atacuri lovesc un campion sau un monstru mare ori ucid ținta, lasă în urmă un mormânt.\nCând în apropiere există minimum 3 morminte, dacă această abilitate a fost deja activată, Yorick o poate refolosi pentru a învia moroi din toate mormintele din apropiere.",
+                    "markup": "Următorul atac al lui Yorick provoacă <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% AD)</number> daune fizice</physicalDamage> suplimentare și îi reface <healing><number of=\"QHeal\">10–68 (Nivel 1–18)</number> plus <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> din viața lipsă</healing>, valoare redusă cu <number of=\"HealReduction\" unit=\"%\">50%</number> împotriva non-campionilor. Dacă aceste atacuri lovesc un campion sau un monstru mare ori ucid ținta, lasă în urmă un mormânt.<br><br>Când în apropiere există minimum 3 morminte, dacă această abilitate a fost deja activată, Yorick o poate <recast>refolosi</recast> pentru a învia <keywordMajor>moroi</keywordMajor> din toate mormintele din apropiere."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YorickQ2",
+                    "name": "Înviere",
+                    "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "costText": "Fără cost",
+                    "range": [
+                        1000
+                    ],
+                    "description": "Yorick invocă moroi din mormintele aflate în apropiere.",
+                    "markup": "Yorick invocă <keywordMajor>moroi</keywordMajor> din mormintele aflate în apropiere.",
+                    "castTime": 0,
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YorickW",
+            "name": "Cortegiul întunecat",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mană",
+            "range": [
+                600
+            ],
+            "summary": "Yorick invocă în zona-țintă un zid destructibil care blochează mișcarea inamicilor.",
+            "description": "Yorick invocă un zid de spirite care blochează inamicii, dar nu și aliații. Zidul are 2/2/3/3/4 viață și dispare după 4 secunde.",
+            "markup": "Yorick invocă un zid de spirite care blochează inamicii, dar nu și aliații. Zidul are <healing><number of=\"WallHealthTooltip\">2/2/3/3/4</number> viață</healing> și dispare după <number of=\"CircleDuration\">4</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Viață",
+                    "text": "2/2/3/3/4"
+                }
+            ],
+            "values": {
+                "CircleDuration": [
+                    4
+                ],
+                "Delay": [
+                    0.75
+                ],
+                "GhoulNumber": [
+                    18
+                ],
+                "HPBonus": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    2
+                ],
+                "WallHealthTooltip": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YorickE",
+            "name": "Blestemul negurii",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "range": [
+                700
+            ],
+            "summary": "Yorick aruncă negură întunecată spre inamici, reducându-le armura, provocându-le daune, încetinindu-i și aplicându-le un însemn. Unitățile invocate primesc viteză de mișcare când se îndreaptă spre țintele însemnate.",
+            "description": "Yorick aruncă un glob de Negură Întunecată, care provoacă daune magice în valoare de 6/6.5/7/7.5/8% (+3% / 100 AP) din viața maximă, încetinește cu 30% timp de 1.5 secunde și însemnează campionii și monștrii timp de 4 secunde. Inamicii însemnați învie morții din mormintele din apropiere (fără a depăși cel mult 4) și au armura redusă cu 13/16/19/22/25%.\nYorick și unitățile invocate primesc 18/21/24/27/30% viteză de mișcare spre țintele însemnate. Moroii vor sări o dată spre inamicii însemnați care se îndepărtează de ei.",
+            "details": "Provoacă minimum 70/105/140/175/210 (+100% AP) daune magice împotriva minionilor de pe culoar.\nProvoacă maximum 50/75/100/125/150 (+100% AP) daune magice împotriva monștrilor din junglă.",
+            "markup": "Yorick aruncă un glob de Negură Întunecată, care provoacă <magicDamage>daune magice în valoare de <number of=\"Calc_HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+3% / 100 AP)</number> din viața maximă</magicDamage>, <status>încetinește</status> cu <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number> timp de <number of=\"SlowDuration\">1.5</number> secunde și însemnează campionii și monștrii timp de <number of=\"MarkDuration\">4</number> secunde. Inamicii însemnați <spellName>învie</spellName> morții din mormintele din apropiere (fără a depăși cel mult <number of=\"YorickPassive:YorickPassiveGhoulMax\">4</number>) și au <scaleArmor>armura redusă cu <number of=\"ArmorShred\" times=\"100\" unit=\"%\">13/16/19/22/25%</number></scaleArmor>.<br><br>Yorick și unitățile invocate primesc <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">18/21/24/27/30%</number> viteză de mișcare</speed> spre țintele însemnate. <keywordMajor>Moroii</keywordMajor> vor sări o dată spre inamicii însemnați care se îndepărtează de ei.",
+            "levelUp": [
+                {
+                    "name": "% Reducere a armurii",
+                    "text": "13/16/19/22/25%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "18/21/24/27/30%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Daune din viața maximă",
+                    "text": "6/6.5/7/7.5/8%"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22,
+                    0.25
+                ],
+                "HasteAmount": [
+                    0.18,
+                    0.21,
+                    0.24,
+                    0.27,
+                    0.3
+                ],
+                "HealthAPRatio": [
+                    0.03
+                ],
+                "HealthDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MarkRange": [
+                    1500
+                ],
+                "MinimumMinionDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MonsterMaxDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_HealthDamage": {
+                    "text": "6/6.5/7/7.5/8% (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MinimumDamage": {
+                    "text": "70/105/140/175/210 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MonsterCapDamage": {
+                    "text": "50/75/100/125/150 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassive:YorickPassiveGhoulMax": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "GhoulBonusDamage": [
+                            0.15
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "YorickEMissile",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YorickR",
+            "name": "Elegia Insulelor",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                600
+            ],
+            "summary": "Yorick o invocă pe Fecioara din negură. Atacurile lui Yorick împotriva țintei Fecioarei provoacă daune suplimentare. În plus, Fecioara invocă în mod automat moroi din inamicii uciși.",
+            "description": "Yorick invocă Fecioara din negură cu 1050–3200 (Nivel 1–18) (+60% viață bonus) viață și 50/75/100 (+30% AD bonus) daune magice din atac plus 2/3/4 moroi. Fecioara invocă moroi în mod automat din inamicii uciși în apropierea ei și însemnează campionii inamici cu atacurile ei. Împotriva țintei Fecioarei, Yorick provoacă daune magice în valoare de 2/2.5/3% din viața maximă.\nDupă 10 secunde, Yorick poate refolosi această abilitate pentru a elibera Fecioara, trimițând-o să avanseze pe cel mai apropiat culoar.",
+            "details": "Fecioara din negură\n30–90 (Nivel 1–18) armură\n30–90 (Nivel 1–18) rezistență la magie\nSuferă 30% daune din partea minionilor de pe culoar",
+            "markup": "Yorick invocă <keywordMajor>Fecioara din negură</keywordMajor> cu <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Nivel 1–18) (+60% viață bonus)</number> viață</healing> și <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% AD bonus)</number> daune magice din atac</magicDamage> plus <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>moroi</keywordMajor>. <keywordMajor>Fecioara</keywordMajor> invocă <keywordMajor>moroi</keywordMajor> în mod automat din inamicii uciși în apropierea ei și însemnează campionii inamici cu atacurile ei. Împotriva țintei <keywordMajor>Fecioarei</keywordMajor>, Yorick provoacă <magicDamage>daune magice în valoare de <number of=\"RMarkDamagePercent\" unit=\"%\">2/2.5/3%</number> din viața maximă</magicDamage>.<br><br>După 10 secunde, Yorick poate <recast>refolosi</recast> această abilitate pentru a elibera <keywordMajor>Fecioara</keywordMajor>, trimițând-o să avanseze pe cel mai apropiat culoar.",
+            "levelUp": [
+                {
+                    "name": "Daune din atac",
+                    "text": "50/75/100"
+                },
+                {
+                    "name": "Daune însemn",
+                    "text": "2/2.5/3%"
+                },
+                {
+                    "name": "Moroi",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "MaidenADRatio": [
+                    0.3
+                ],
+                "MaidenHealthRatio": [
+                    0.6
+                ],
+                "MinionDamageTakenModifier": [
+                    0.3
+                ],
+                "RBigGhoulBonusAD": [
+                    50,
+                    75,
+                    100
+                ],
+                "RControlTime": [
+                    25000
+                ],
+                "RGhoulNumbers": [
+                    2,
+                    3,
+                    4
+                ],
+                "RMarkDamagePercent": [
+                    2,
+                    2.5,
+                    3
+                ],
+                "RMarkMaxDamage": [
+                    30
+                ],
+                "RRadius": [
+                    700
+                ],
+                "RSummonDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "YorickBigGhoulDamage": {
+                    "text": "50/75/100 (+30% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% AD bonus",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickBigGhoulHealth": {
+                    "text": "1050–3200 (Nivel 1–18) (+60% viață bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1150,
+                                1250,
+                                1350,
+                                1450,
+                                1650,
+                                1850,
+                                2050,
+                                2250,
+                                2450,
+                                2700,
+                                2950,
+                                3200
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "60% viață bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "YorickMaidenResists": {
+                    "text": "30–90 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "RMarkDamagePercent": [
+                            1.5,
+                            1.75,
+                            2
+                        ]
+                    },
+                    "description": "Yorick invocă Fecioara din negură cu 1050–3200 (Nivel 1–18) (+60% viață bonus) viață și 50/75/100 (+30% AD bonus) daune magice din atac plus 2/3/4 moroi. Fecioara invocă moroi în mod automat din inamicii uciși în apropierea ei și însemnează campionii inamici cu atacurile ei. Împotriva țintei Fecioarei, Yorick provoacă daune magice în valoare de 1.5/1.75/2% din viața maximă.\nDupă 10 secunde, Yorick poate refolosi această abilitate pentru a elibera Fecioara, trimițând-o să avanseze pe cel mai apropiat culoar.",
+                    "markup": "Yorick invocă <keywordMajor>Fecioara din negură</keywordMajor> cu <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Nivel 1–18) (+60% viață bonus)</number> viață</healing> și <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% AD bonus)</number> daune magice din atac</magicDamage> plus <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>moroi</keywordMajor>. <keywordMajor>Fecioara</keywordMajor> invocă <keywordMajor>moroi</keywordMajor> în mod automat din inamicii uciși în apropierea ei și însemnează campionii inamici cu atacurile ei. Împotriva țintei <keywordMajor>Fecioarei</keywordMajor>, Yorick provoacă <magicDamage>daune magice în valoare de <number of=\"RMarkDamagePercent\" unit=\"%\">1.5/1.75/2%</number> din viața maximă</magicDamage>.<br><br>După 10 secunde, Yorick poate <recast>refolosi</recast> această abilitate pentru a elibera <keywordMajor>Fecioara</keywordMajor>, trimițând-o să avanseze pe cel mai apropiat culoar."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocare",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01544
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

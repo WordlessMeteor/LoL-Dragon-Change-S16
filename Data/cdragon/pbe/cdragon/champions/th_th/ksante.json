@@ -1,0 +1,1588 @@
+{
+    "id": 897,
+    "alias": "KSante",
+    "name": "K'Sante",
+    "title": "เกียรติยศแห่งนาซูม่า",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/897.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 625,
+        "healthPerLevel": 120,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.1,
+        "mana": 320,
+        "manaPerLevel": 60,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 225,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KSanteP",
+            "name": "Dauntless Instinct",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_p.png",
+            "ranks": 1,
+            "summary": "สกิลของ K'Sante จะทำเครื่องหมายใส่เป้าหมายซึ่งทำให้ได้รับความเสียหายจากการโจมตีครั้งถัดไปของเขามากขึ้น\nขณะ All Out มีผล K'Sante จะสร้างความเสียหายจากการโจมตีและสกิลทั้งหมดมากขึ้น",
+            "description": "สกิลที่สร้างความเสียหายของ K'Sante จะทำเครื่องหมายใส่เป้าหมาย การโจมตีศัตรูที่มีเครื่องหมายจะสร้างความเสียหายกายภาพ 12 หน่วย บวกด้วย 1–2% (เลเวล 1–18) ของพลังชีวิตสูงสุดและระเบิดเครื่องหมายนั้น\nAll Out: การโจมตี การใช้สกิล และสกิลติดตัวของ K'Sante สร้างความเสียหายเพิ่มเติมเท่ากับ 1% (+1% / 100 โบนัสเกราะ) (+1% / 100 โบนัสต้านทานเวท) ของพลังชีวิตสูงสุด",
+            "details": "ความเสียหายต่อมินเนี่ยนต่ำสุดอยู่ที่ 15-100 หน่วย (ขึ้นอยู่กับเลเวล)\nและสูงสุดอยู่ที่ 20-105 หน่วย (ขึ้นอยู่กับเลเวล)",
+            "markup": "สกิลที่สร้างความเสียหายของ K'Sante จะทำเครื่องหมายใส่เป้าหมาย การโจมตีศัตรูที่มีเครื่องหมายจะสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"FlatDamage\">12</number> หน่วย บวกด้วย <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">1–2% (เลเวล 1–18)</number> ของพลังชีวิตสูงสุด</physicalDamage>และระเบิดเครื่องหมายนั้น<br><br><keywordMajor>All Out</keywordMajor>: การโจมตี การใช้สกิล และสกิลติดตัวของ K'Sante สร้างความเสียหายเพิ่มเติมเท่ากับ <number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1% (+1% / 100 โบนัสเกราะ) (+1% / 100 โบนัสต้านทานเวท)</number> ของพลังชีวิตสูงสุด",
+            "values": {
+                "ArmorMRMultiplier": [
+                    0.002
+                ],
+                "BonusRange": [
+                    0
+                ],
+                "FlatDamage": [
+                    12
+                ],
+                "MarkDamagePercentMax": [
+                    0.02
+                ],
+                "MarkDamagePercentMin": [
+                    0.01
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxHealthDamagePercentBase": [
+                    0.01
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0001
+                ],
+                "PassiveStartingDamage": [
+                    0.0035
+                ],
+                "RecoveryPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamagePercent": {
+                    "text": "1% (+1% / 100 โบนัสเกราะ) (+1% / 100 โบนัสต้านทานเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "1% / 100 โบนัสเกราะ",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "1% / 100 โบนัสต้านทานเวท",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "1–2% (เลเวล 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0105882,
+                                0.0111765,
+                                0.0117647,
+                                0.0123529,
+                                0.0129412,
+                                0.0135294,
+                                0.0141176,
+                                0.0147059,
+                                0.0152941,
+                                0.0158824,
+                                0.0164706,
+                                0.0170588,
+                                0.0176471,
+                                0.0182353,
+                                0.0188235,
+                                0.0194118,
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{281dd874}": {
+                    "text": "10/13/16/19% (เลเวล 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.13,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.16,
+                                0.19,
+                                0.19,
+                                0.19
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MarkDamagePercentMax": [
+                            0.03
+                        ],
+                        "MarkDamagePercentMin": [
+                            0.02
+                        ],
+                        "MaxHealthDamagePercentBase": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthDamagePercent": {
+                            "text": "1.5% (+1% / 100 โบนัสเกราะ) (+1% / 100 โบนัสต้านทานเวท)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "1% / 100 โบนัสเกราะ",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "1% / 100 โบนัสต้านทานเวท",
+                                    "values": [
+                                        0.0001
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthDamage": {
+                            "text": "2–3% (เลเวล 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.02,
+                                        0.0205882,
+                                        0.0211765,
+                                        0.0217647,
+                                        0.0223529,
+                                        0.0229412,
+                                        0.0235294,
+                                        0.0241176,
+                                        0.0247059,
+                                        0.0252941,
+                                        0.0258824,
+                                        0.0264706,
+                                        0.0270588,
+                                        0.0276471,
+                                        0.0282353,
+                                        0.0288235,
+                                        0.0294118,
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "สกิลที่สร้างความเสียหายของ K'Sante จะทำเครื่องหมายใส่เป้าหมาย การโจมตีศัตรูที่มีเครื่องหมายจะสร้างความเสียหายกายภาพ 12 หน่วย บวกด้วย 2–3% (เลเวล 1–18) ของพลังชีวิตสูงสุดและระเบิดเครื่องหมายนั้น\nAll Out: การโจมตี การใช้สกิล และสกิลติดตัวของ K'Sante สร้างความเสียหายเพิ่มเติมเท่ากับ 1.5% (+1% / 100 โบนัสเกราะ) (+1% / 100 โบนัสต้านทานเวท) ของพลังชีวิตสูงสุด",
+                    "markup": "สกิลที่สร้างความเสียหายของ K'Sante จะทำเครื่องหมายใส่เป้าหมาย การโจมตีศัตรูที่มีเครื่องหมายจะสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"FlatDamage\">12</number> หน่วย บวกด้วย <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">2–3% (เลเวล 1–18)</number> ของพลังชีวิตสูงสุด</physicalDamage>และระเบิดเครื่องหมายนั้น<br><br><keywordMajor>All Out</keywordMajor>: การโจมตี การใช้สกิล และสกิลติดตัวของ K'Sante สร้างความเสียหายเพิ่มเติมเท่ากับ <number of=\"MaxHealthDamagePercent\" times=\"100\" unit=\"%\">1.5% (+1% / 100 โบนัสเกราะ) (+1% / 100 โบนัสต้านทานเวท)</number> ของพลังชีวิตสูงสุด"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KSanteQ",
+            "name": "Ntofo Strikes",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 มานา",
+            "range": [
+                450
+            ],
+            "summary": "K'Sante ฟาดอาวุธสร้างความเสียหายและสโลว์ศัตรูในแนวเส้นตรงสั้น ๆ\nเมื่อสกิลโดนศัตรู จะได้รับ Ntofo Strikes หนึ่งสแตค เมื่อครบ 2 สแตค K'Sante จะส่งคลื่นกระแทกออกไปเพื่อดึงศัตรูเข้ามา\nขณะ All Out มีผล คูลดาวน์จะลดลง",
+            "description": "K'Sante ฟาดอาวุธของเขา สร้างความเสียหายกายภาพ 70/100/130/160/190 (+40% โบนัสเกราะ) (+40% โบนัสต้านทานเวท) หน่วยและสโลว์ศัตรู 80% เป็นเวลา 0.5 วินาที ถ้าเขาใช้สกิลโดน เขาจะได้รับ Ntofo Strikes หนึ่งสแตคเป็นเวลา 6 วินาที เมื่อครบ 2 สแตค เขาจะส่งคลื่นกระแทกออกไป ที่จะสตันและดึงศัตรูเป็นเวลา 1 วินาที\nAll Out: คูลดาวน์ลดลง 33.33%",
+            "details": "คูลดาวน์และเวลาร่ายของสกิลนี้ลดลงตามโบนัสเกราะและต้านทานเวท: @f2@ / 120 วินาที",
+            "markup": "K'Sante ฟาดอาวุธของเขา สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"BaseDamage\">70/100/130/160/190 (+40% โบนัสเกราะ) (+40% โบนัสต้านทานเวท)</number> หน่วย</physicalDamage>และ<status>สโลว์</status>ศัตรู <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> เป็นเวลา <number of=\"SlowDuration\">0.5</number> วินาที ถ้าเขาใช้สกิลโดน เขาจะได้รับ Ntofo Strikes หนึ่งสแตคเป็นเวลา <number of=\"RecastWindow\">6</number> วินาที เมื่อครบ 2 สแตค เขาจะส่งคลื่นกระแทกออกไป ที่จะ<status>สตัน</status>และ<status>ดึง</status>ศัตรูเป็นเวลา <number of=\"StunDuration\">1</number> วินาที<br><br><keywordMajor>All Out</keywordMajor>: คูลดาวน์ลดลง <number of=\"RCooldownReduction\" times=\"100\" unit=\"%\">33.33%</number>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseCD": [
+                    3.5
+                ],
+                "CAST_TIME_AND_COOLDOWN": [
+                    0
+                ],
+                "DefenseCapforCooldown": [
+                    120
+                ],
+                "FlatDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "KnockGrav": [
+                    30
+                ],
+                "KnockupDuration": [
+                    0.65
+                ],
+                "LifetimeMax": [
+                    0.45
+                ],
+                "MaxCastTime": [
+                    0.45
+                ],
+                "MinCD": [
+                    2
+                ],
+                "MinCastTime": [
+                    0.35
+                ],
+                "MinCastTimeQ3": [
+                    0.35
+                ],
+                "MissileOffset": [
+                    0
+                ],
+                "PullDistance": [
+                    300
+                ],
+                "PullDistanceMax": [
+                    400
+                ],
+                "PullDistanceMin": [
+                    100
+                ],
+                "PullSpeed": [
+                    500
+                ],
+                "PullSpeedMax": [
+                    600
+                ],
+                "PullSpeedMin": [
+                    110
+                ],
+                "Q3_VARS": [
+                    0
+                ],
+                "RCooldownReduction": [
+                    0.33333
+                ],
+                "Range": [
+                    700
+                ],
+                "RecastLockoutAO": [
+                    1.25
+                ],
+                "RecastWindow": [
+                    6
+                ],
+                "RectangleLength": [
+                    465
+                ],
+                "RectangleWidth": [
+                    100
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "70/100/130/160/190 (+40% โบนัสเกราะ) (+40% โบนัสต้านทานเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "40% โบนัสเกราะ",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "40% โบนัสต้านทานเวท",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{9c9367bc}": {
+                    "text": "2 ต่อสแตค",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "2 ต่อสแตค",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseCD": [
+                            2.75
+                        ],
+                        "FlatDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "40/80/120/160/200 (+40% โบนัสเกราะ) (+40% โบนัสต้านทานเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "40% โบนัสเกราะ",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "40% โบนัสต้านทานเวท",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Sante ฟาดอาวุธของเขา สร้างความเสียหายกายภาพ 40/80/120/160/200 (+40% โบนัสเกราะ) (+40% โบนัสต้านทานเวท) หน่วยและสโลว์ศัตรู 80% เป็นเวลา 0.5 วินาที ถ้าเขาใช้สกิลโดน เขาจะได้รับ Ntofo Strikes หนึ่งสแตคเป็นเวลา 6 วินาที เมื่อครบ 2 สแตค เขาจะส่งคลื่นกระแทกออกไป ที่จะสตันและดึงศัตรูเป็นเวลา 1 วินาที\nAll Out: คูลดาวน์ลดลง 33.33%",
+                    "markup": "K'Sante ฟาดอาวุธของเขา สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"BaseDamage\">40/80/120/160/200 (+40% โบนัสเกราะ) (+40% โบนัสต้านทานเวท)</number> หน่วย</physicalDamage>และ<status>สโลว์</status>ศัตรู <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> เป็นเวลา <number of=\"SlowDuration\">0.5</number> วินาที ถ้าเขาใช้สกิลโดน เขาจะได้รับ Ntofo Strikes หนึ่งสแตคเป็นเวลา <number of=\"RecastWindow\">6</number> วินาที เมื่อครบ 2 สแตค เขาจะส่งคลื่นกระแทกออกไป ที่จะ<status>สตัน</status>และ<status>ดึง</status>ศัตรูเป็นเวลา <number of=\"StunDuration\">1</number> วินาที<br><br><keywordMajor>All Out</keywordMajor>: คูลดาวน์ลดลง <number of=\"RCooldownReduction\" times=\"100\" unit=\"%\">33.33%</number>"
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "KSanteQ3Missile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KSanteW",
+            "name": "Path Maker",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 มานา",
+            "range": [
+                600
+            ],
+            "summary": "K'Sante ชาร์จพลังและได้รับความเสียหายน้อยลงชั่วขณะ จากนั้นเขาจะพุ่งตัวเพื่อกระแทกและสตันศัตรู\nขณะ All Out มีผล จะสร้างความเสียหายเพิ่มขึ้นแต่ไม่กระแทกหรือสตันศัตรูอีกต่อไป",
+            "description": "K'Sante ตั้งอาวุธขึ้นมาในรูปแบบป้องกันเป็นเวลา 0.4-1 วินาที ระหว่างนี้เขาไม่สามารถถูกหยุดได้ และลดความเสียหายที่ได้รับลง 25% จากนั้นเขาจะพุ่งไปข้างหน้า สร้างความเสียหายกายภาพ 45/85/125/165/205 หน่วย + 8% (+2% / 100 โบนัสเกราะ) (+2% / 100 โบนัสต้านทานเวท) ของพลังชีวิตสูงสุด ศัตรูที่โดนจะถูกกระแทกและสตัน เป็นเวลา 0.5-1.75 วินาที (ขึ้นอยู่กับเวลาที่ชาร์จ)\nAll Out: คูลดาวน์ของสกิลนี้ถูกรีเฟรช สร้างความเสียหายจริงเพิ่มเติม 10-75% (ขึ้นอยู่กับเวลาที่ชาร์จ) ผลของการลดความเสียหายที่ได้รับเพิ่มเป็น 70% และความเร็วในการพุ่งตั้วจะเพิ่มขึ้น แต่จะไม่กระแทกหรือสตันศัตรูอีกต่อไป",
+            "details": "เอฟเฟกต์สูงสุดหลังจากใช้เวลาชาร์จ 90%\nสร้างความเสียหายให้กับมอนสเตอร์ได้สูงสุด 180/260/340/420/500 หน่วย",
+            "markup": "K'Sante ตั้งอาวุธขึ้นมาในรูปแบบป้องกันเป็นเวลา <number of=\"MinDurationTOOLTIP\">0.4</number>-<number of=\"MaxDuration\">1</number> วินาที ระหว่างนี้เขาไม่สามารถถูกหยุดได้ และลดความเสียหายที่ได้รับลง <number of=\"DamageReduction\" times=\"100\" unit=\"%\">25%</number> จากนั้นเขาจะพุ่งไปข้างหน้า สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"BaseDamage\">45/85/125/165/205</number> หน่วย + <number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 โบนัสเกราะ) (+2% / 100 โบนัสต้านทานเวท)</number> ของพลังชีวิตสูงสุด</physicalDamage> ศัตรูที่โดนจะถูก<status>กระแทก</status>และ<status>สตัน</status> เป็นเวลา <number of=\"MinKnockbackDuration\">0.5</number>-<number of=\"MaxKnockbackDuration\">1.75</number> วินาที (ขึ้นอยู่กับเวลาที่ชาร์จ)<br><br><keywordMajor>All Out:</keywordMajor> คูลดาวน์ของสกิลนี้ถูกรีเฟรช สร้าง<trueDamage>ความเสียหายจริง</trueDamage>เพิ่มเติม <number of=\"RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number> (ขึ้นอยู่กับเวลาที่ชาร์จ) ผลของการลดความเสียหายที่ได้รับเพิ่มเป็น <number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number> และความเร็วในการพุ่งตั้วจะเพิ่มขึ้น แต่จะไม่<status>กระแทก</status>หรือ<status>สตัน</status>ศัตรูอีกต่อไป",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "45/85/125/165/205"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AOMinDurationTOOLTIP": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    45,
+                    85,
+                    125,
+                    165,
+                    205
+                ],
+                "DamageReduction": [
+                    0.25
+                ],
+                "DashSpeedAO": [
+                    1800
+                ],
+                "DashSpeedBase": [
+                    1400
+                ],
+                "HexflashBugfixLockout": [
+                    0.35
+                ],
+                "KnockbackDist": [
+                    125
+                ],
+                "KnockbackDistOnTopOfMod": [
+                    0.6
+                ],
+                "KnockbackSpeed": [
+                    800
+                ],
+                "MaxDashBase": [
+                    450
+                ],
+                "MaxDuration": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08
+                ],
+                "MaxHealthDamageResistRatio": [
+                    0.0002
+                ],
+                "MaxKnockbackDuration": [
+                    1.75
+                ],
+                "MaxMonsterDamage": [
+                    180,
+                    260,
+                    340,
+                    420,
+                    500
+                ],
+                "MinChargeTime": [
+                    0.4
+                ],
+                "MinDashBase": [
+                    100
+                ],
+                "MinDurationTOOLTIP": [
+                    0.4
+                ],
+                "MinKnockbackDuration": [
+                    0.5
+                ],
+                "MinimumMinionDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "RDamageIncreaseMax": [
+                    0.75
+                ],
+                "RDamageIncreaseMin": [
+                    0.1
+                ],
+                "RDamageReduction": [
+                    0.7
+                ],
+                "TimeToFullCharge": [
+                    0.9
+                ],
+                "VictimDashMod": [
+                    1.3
+                ]
+            },
+            "formulas": {
+                "TotalMaxHealthDamage": {
+                    "text": "8% (+2% / 100 โบนัสเกราะ) (+2% / 100 โบนัสต้านทานเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "2% / 100 โบนัสเกราะ",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "2% / 100 โบนัสต้านทานเวท",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "DamageReduction": [
+                            0.45
+                        ]
+                    },
+                    "description": "K'Sante ตั้งอาวุธขึ้นมาในรูปแบบป้องกันเป็นเวลา 0.4-1 วินาที ระหว่างนี้เขาไม่สามารถถูกหยุดได้ และลดความเสียหายที่ได้รับลง 45% จากนั้นเขาจะพุ่งไปข้างหน้า สร้างความเสียหายกายภาพ 45/85/125/165/205 หน่วย + 8% (+2% / 100 โบนัสเกราะ) (+2% / 100 โบนัสต้านทานเวท) ของพลังชีวิตสูงสุด ศัตรูที่โดนจะถูกกระแทกและสตัน เป็นเวลา 0.5-1.75 วินาที (ขึ้นอยู่กับเวลาที่ชาร์จ)\nAll Out: คูลดาวน์ของสกิลนี้ถูกรีเฟรช สร้างความเสียหายจริงเพิ่มเติม 10-75% (ขึ้นอยู่กับเวลาที่ชาร์จ) ผลของการลดความเสียหายที่ได้รับเพิ่มเป็น 70% และความเร็วในการพุ่งตั้วจะเพิ่มขึ้น แต่จะไม่กระแทกหรือสตันศัตรูอีกต่อไป",
+                    "markup": "K'Sante ตั้งอาวุธขึ้นมาในรูปแบบป้องกันเป็นเวลา <number of=\"MinDurationTOOLTIP\">0.4</number>-<number of=\"MaxDuration\">1</number> วินาที ระหว่างนี้เขาไม่สามารถถูกหยุดได้ และลดความเสียหายที่ได้รับลง <number of=\"DamageReduction\" times=\"100\" unit=\"%\">45%</number> จากนั้นเขาจะพุ่งไปข้างหน้า สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"BaseDamage\">45/85/125/165/205</number> หน่วย + <number of=\"TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 โบนัสเกราะ) (+2% / 100 โบนัสต้านทานเวท)</number> ของพลังชีวิตสูงสุด</physicalDamage> ศัตรูที่โดนจะถูก<status>กระแทก</status>และ<status>สตัน</status> เป็นเวลา <number of=\"MinKnockbackDuration\">0.5</number>-<number of=\"MaxKnockbackDuration\">1.75</number> วินาที (ขึ้นอยู่กับเวลาที่ชาร์จ)<br><br><keywordMajor>All Out:</keywordMajor> คูลดาวน์ของสกิลนี้ถูกรีเฟรช สร้าง<trueDamage>ความเสียหายจริง</trueDamage>เพิ่มเติม <number of=\"RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number> (ขึ้นอยู่กับเวลาที่ชาร์จ) ผลของการลดความเสียหายที่ได้รับเพิ่มเป็น <number of=\"RDamageReduction\" times=\"100\" unit=\"%\">70%</number> และความเร็วในการพุ่งตั้วจะเพิ่มขึ้น แต่จะไม่<status>กระแทก</status>หรือ<status>สตัน</status>ศัตรูอีกต่อไป"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "KSanteW_AllOut",
+                    "name": "Path Maker",
+                    "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_w.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        14,
+                        13,
+                        12,
+                        11,
+                        10
+                    ],
+                    "cost": [
+                        100
+                    ],
+                    "costText": "100 มานา",
+                    "range": [
+                        250
+                    ],
+                    "summary": "K'Sante ชาร์จพลังและได้รับความเสียหายน้อยลงชั่วขณะ จากนั้นเขาจะพุ่งตัวเพื่อกระแทกและสตันศัตรู\nขณะ All Out มีผล จะสร้างความเสียหายเพิ่มขึ้นแต่ไม่กระแทกหรือสตันศัตรูอีกต่อไป",
+                    "description": "K'Sante ตั้งอาวุธขึ้นมาในรูปแบบป้องกันเป็นเวลา 0.4-1 วินาที ระหว่างนี้เขาไม่สามารถถูกหยุดได้ และลดความเสียหายที่ได้รับลง 25% จากนั้นเขาจะพุ่งไปข้างหน้า สร้างความเสียหายกายภาพ 45/85/125/165/205 หน่วย + 8% (+2% / 100 โบนัสเกราะ) (+2% / 100 โบนัสต้านทานเวท) ของพลังชีวิตสูงสุด ศัตรูที่โดนจะถูกกระแทกและสตันเป็นเวลา 0.5-1.75 วินาที (ขึ้นอยู่กับเวลาที่ชาร์จ)\nAll Out: คูลดาวน์ของสกิลนี้ถูกรีเฟรช สร้างความเสียหายจริงเพิ่มเติม 10-75% (ขึ้นอยู่กับเวลาที่ชาร์จ) ผลของการลดความเสียหายที่ได้รับเพิ่มเป็น 70% และความเร็วในการพุ่งตั้วจะเพิ่มขึ้น แต่จะไม่กระแทกหรือสตันศัตรูอีกต่อไป",
+                    "markup": "K'Sante ตั้งอาวุธขึ้นมาในรูปแบบป้องกันเป็นเวลา <number of=\"KSanteW:MinDurationTOOLTIP\">0.4</number>-<number of=\"KSanteW:MaxDuration\">1</number> วินาที ระหว่างนี้เขาไม่สามารถถูกหยุดได้ และลดความเสียหายที่ได้รับลง <number of=\"KSanteW:DamageReduction\" times=\"100\" unit=\"%\">25%</number> จากนั้นเขาจะพุ่งไปข้างหน้า สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"KSanteW:BaseDamage\">45/85/125/165/205</number> หน่วย + <number of=\"KSanteW:TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 โบนัสเกราะ) (+2% / 100 โบนัสต้านทานเวท)</number> ของพลังชีวิตสูงสุด</physicalDamage> ศัตรูที่โดนจะถูก<status>กระแทก</status>และ<status>สตัน</status>เป็นเวลา <number of=\"KSanteW:MinKnockbackDuration\">0.5</number>-<number of=\"KSanteW:MaxKnockbackDuration\">1.75</number> วินาที (ขึ้นอยู่กับเวลาที่ชาร์จ)<br><br><keywordMajor>All Out:</keywordMajor> คูลดาวน์ของสกิลนี้ถูกรีเฟรช สร้างความเสียหายจริงเพิ่มเติม <number of=\"KSanteW:RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"KSanteW:RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number> (ขึ้นอยู่กับเวลาที่ชาร์จ) ผลของการลดความเสียหายที่ได้รับเพิ่มเป็น <number of=\"KSanteW:RDamageReduction\" times=\"100\" unit=\"%\">70%</number> และความเร็วในการพุ่งตั้วจะเพิ่มขึ้น แต่จะไม่<status>กระแทก</status>หรือ<status>สตัน</status>ศัตรูอีกต่อไป",
+                    "levelUp": [
+                        {
+                            "name": "คูลดาวน์",
+                            "text": "14/13/12/11/10"
+                        }
+                    ],
+                    "values": {
+                        "DashSpeedBase": [
+                            1000
+                        ],
+                        "KnockbackDist": [
+                            125
+                        ],
+                        "KnockbackDistOnTopOfMod": [
+                            0.6
+                        ],
+                        "KnockbackSpeed": [
+                            800
+                        ],
+                        "MaxDashBase": [
+                            450
+                        ],
+                        "MaxDuration": [
+                            1
+                        ],
+                        "MinDashBase": [
+                            100
+                        ],
+                        "TimeToFullCharge": [
+                            0.95
+                        ],
+                        "VictimDashMod": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "KSanteW:BaseDamage": {
+                            "text": "45/85/125/165/205",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        85,
+                                        125,
+                                        165,
+                                        205
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:DamageReduction": {
+                            "text": "0.25",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:MaxDuration": {
+                            "text": "1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:MaxKnockbackDuration": {
+                            "text": "1.75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:MinDurationTOOLTIP": {
+                            "text": "0.4",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:MinKnockbackDuration": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:RDamageIncreaseMax": {
+                            "text": "0.75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:RDamageIncreaseMin": {
+                            "text": "0.1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:RDamageReduction": {
+                            "text": "0.7",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "KSanteW:TotalMaxHealthDamage": {
+                            "text": "8% (+2% / 100 โบนัสเกราะ) (+2% / 100 โบนัสต้านทานเวท)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus armor",
+                                    "text": "2% / 100 โบนัสเกราะ",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "2% / 100 โบนัสต้านทานเวท",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxMonsterDamage": {
+                            "text": "50–475 (เลเวล 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175,
+                                        200,
+                                        225,
+                                        250,
+                                        275,
+                                        300,
+                                        325,
+                                        350,
+                                        375,
+                                        400,
+                                        425,
+                                        450,
+                                        475
+                                    ]
+                                }
+                            ]
+                        },
+                        "{98da435c}": {
+                            "text": "40–244 (เลเวล 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        52,
+                                        64,
+                                        76,
+                                        88,
+                                        100,
+                                        112,
+                                        124,
+                                        136,
+                                        148,
+                                        160,
+                                        172,
+                                        184,
+                                        196,
+                                        208,
+                                        220,
+                                        232,
+                                        244
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "KIWI": {
+                            "values": {},
+                            "formulas": {
+                                "KSanteW:DamageReduction": {
+                                    "text": "0.45",
+                                    "parts": [
+                                        {
+                                            "values": [
+                                                0.45
+                                            ]
+                                        }
+                                    ]
+                                }
+                            },
+                            "description": "K'Sante ตั้งอาวุธขึ้นมาในรูปแบบป้องกันเป็นเวลา 0.4-1 วินาที ระหว่างนี้เขาไม่สามารถถูกหยุดได้ และลดความเสียหายที่ได้รับลง 45% จากนั้นเขาจะพุ่งไปข้างหน้า สร้างความเสียหายกายภาพ 45/85/125/165/205 หน่วย + 8% (+2% / 100 โบนัสเกราะ) (+2% / 100 โบนัสต้านทานเวท) ของพลังชีวิตสูงสุด ศัตรูที่โดนจะถูกกระแทกและสตันเป็นเวลา 0.5-1.75 วินาที (ขึ้นอยู่กับเวลาที่ชาร์จ)\nAll Out: คูลดาวน์ของสกิลนี้ถูกรีเฟรช สร้างความเสียหายจริงเพิ่มเติม 10-75% (ขึ้นอยู่กับเวลาที่ชาร์จ) ผลของการลดความเสียหายที่ได้รับเพิ่มเป็น 70% และความเร็วในการพุ่งตั้วจะเพิ่มขึ้น แต่จะไม่กระแทกหรือสตันศัตรูอีกต่อไป",
+                            "markup": "K'Sante ตั้งอาวุธขึ้นมาในรูปแบบป้องกันเป็นเวลา <number of=\"KSanteW:MinDurationTOOLTIP\">0.4</number>-<number of=\"KSanteW:MaxDuration\">1</number> วินาที ระหว่างนี้เขาไม่สามารถถูกหยุดได้ และลดความเสียหายที่ได้รับลง <number of=\"KSanteW:DamageReduction\" times=\"100\" unit=\"%\">45%</number> จากนั้นเขาจะพุ่งไปข้างหน้า สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"KSanteW:BaseDamage\">45/85/125/165/205</number> หน่วย + <number of=\"KSanteW:TotalMaxHealthDamage\" times=\"100\" unit=\"%\">8% (+2% / 100 โบนัสเกราะ) (+2% / 100 โบนัสต้านทานเวท)</number> ของพลังชีวิตสูงสุด</physicalDamage> ศัตรูที่โดนจะถูก<status>กระแทก</status>และ<status>สตัน</status>เป็นเวลา <number of=\"KSanteW:MinKnockbackDuration\">0.5</number>-<number of=\"KSanteW:MaxKnockbackDuration\">1.75</number> วินาที (ขึ้นอยู่กับเวลาที่ชาร์จ)<br><br><keywordMajor>All Out:</keywordMajor> คูลดาวน์ของสกิลนี้ถูกรีเฟรช สร้างความเสียหายจริงเพิ่มเติม <number of=\"KSanteW:RDamageIncreaseMin\" times=\"100\">10</number>-<number of=\"KSanteW:RDamageIncreaseMax\" times=\"100\" unit=\"%\">75%</number> (ขึ้นอยู่กับเวลาที่ชาร์จ) ผลของการลดความเสียหายที่ได้รับเพิ่มเป็น <number of=\"KSanteW:RDamageReduction\" times=\"100\" unit=\"%\">70%</number> และความเร็วในการพุ่งตั้วจะเพิ่มขึ้น แต่จะไม่<status>กระแทก</status>หรือ<status>สตัน</status>ศัตรูอีกต่อไป"
+                        }
+                    },
+                    "castTime": 0,
+                    "channel": [
+                        1
+                    ],
+                    "castRange": [
+                        250
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "direction",
+                    "isChannel": true,
+                    "canMoveWhileChanneling": true,
+                    "canCancelChannel": false
+                }
+            ],
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "castRange": [
+                250
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "KSanteE",
+            "name": "Footwork",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 มานา",
+            "range": [
+                525
+            ],
+            "summary": "K'Sante พุ่งตัวและได้รับโล่ป้องกัน ถ้าเล็งเพื่อนร่วมทีมเป็นเป้าหมาย ระยะการพุ่งตัวของ K'Sante จะเพิ่มขึ้น และทั้งคุณและเพื่อนร่วมทีมคนนั้นจะได้รับโล่ป้องกัน\nขณะ All Out มีผล คูลดาวน์จะลดลงและความเร็วจะเพิ่มขึ้น",
+            "description": "K'Sante พุ่งตัว ได้รับโล่ป้องกันความเสียหาย 70/112.5/155/197.5/240 (+13.5% โบนัสพลังชีวิต) หน่วยเป็นเวลา 2 วินาที ถ้าเล็งเพื่อนร่วมทีมเป็นเป้าหมาย ระยะการพุ่งตัวของ K'Sante จะเพิ่มขึ้นเป็นอย่างมาก และเพื่อนร่วมทีมคนนั้นจะได้รับโล่ป้องกันด้วย\nAll Out: คูลดาวน์ลดลง 50% และความเร็วในการพุ่งตัวเพิ่มขึ้น",
+            "markup": "K'Sante พุ่งตัว ได้รับ<shield>โล่ป้องกันความเสียหาย <number of=\"TotalShield\">70/112.5/155/197.5/240 (+13.5% โบนัสพลังชีวิต)</number> หน่วย</shield>เป็นเวลา <number of=\"ShieldDuration\">2</number> วินาที ถ้าเล็งเพื่อนร่วมทีมเป็นเป้าหมาย ระยะการพุ่งตัวของ K'Sante จะเพิ่มขึ้นเป็นอย่างมาก และเพื่อนร่วมทีมคนนั้นจะได้รับ<shield>โล่ป้องกัน</shield>ด้วย<br><br><keywordMajor>All Out</keywordMajor>: คูลดาวน์ลดลง <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> และความเร็วในการพุ่งตัวเพิ่มขึ้น",
+            "levelUp": [
+                {
+                    "name": "โล่ป้องกัน",
+                    "text": "70/112.5/155/197.5/240"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "AllySpeedAO": [
+                    1400
+                ],
+                "AllySpeedBase": [
+                    1100
+                ],
+                "BASE_FORM": [
+                    0
+                ],
+                "CooldownModAO": [
+                    0.5
+                ],
+                "DashArrivial": [
+                    500
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "FreeTargetRangeAO": [
+                    400
+                ],
+                "FreeTargetRangeBase": [
+                    250
+                ],
+                "FreeTargetSpeedAO": [
+                    1250
+                ],
+                "FreeTargetSpeedBase": [
+                    550
+                ],
+                "ShieldBaseAmountFast": [
+                    70,
+                    112.5,
+                    155,
+                    197.5,
+                    240
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldHealthRatio": [
+                    0.135
+                ],
+                "TargetingForgiveness": [
+                    150
+                ],
+                "ULT_FORM": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/112.5/155/197.5/240 (+13.5% โบนัสพลังชีวิต)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                112.5,
+                                155,
+                                197.5,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "13.5% โบนัสพลังชีวิต",
+                            "values": [
+                                0.135
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% โบนัสพลังชีวิต)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% โบนัสพลังชีวิต",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Sante พุ่งตัว ได้รับโล่ป้องกันความเสียหาย 70/112.5/155/197.5/240 (+15% โบนัสพลังชีวิต) หน่วยเป็นเวลา 2 วินาที ถ้าเล็งเพื่อนร่วมทีมเป็นเป้าหมาย ระยะการพุ่งตัวของ K'Sante จะเพิ่มขึ้นเป็นอย่างมาก และเพื่อนร่วมทีมคนนั้นจะได้รับโล่ป้องกันด้วย\nAll Out: คูลดาวน์ลดลง 50% และความเร็วในการพุ่งตัวเพิ่มขึ้น",
+                    "markup": "K'Sante พุ่งตัว ได้รับ<shield>โล่ป้องกันความเสียหาย <number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% โบนัสพลังชีวิต)</number> หน่วย</shield>เป็นเวลา <number of=\"ShieldDuration\">2</number> วินาที ถ้าเล็งเพื่อนร่วมทีมเป็นเป้าหมาย ระยะการพุ่งตัวของ K'Sante จะเพิ่มขึ้นเป็นอย่างมาก และเพื่อนร่วมทีมคนนั้นจะได้รับ<shield>โล่ป้องกัน</shield>ด้วย<br><br><keywordMajor>All Out</keywordMajor>: คูลดาวน์ลดลง <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> และความเร็วในการพุ่งตัวเพิ่มขึ้น"
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldHealthRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/112.5/155/197.5/240 (+15% โบนัสพลังชีวิต)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        112.5,
+                                        155,
+                                        197.5,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "15% โบนัสพลังชีวิต",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "K'Sante พุ่งตัว ได้รับโล่ป้องกันความเสียหาย 70/112.5/155/197.5/240 (+15% โบนัสพลังชีวิต) หน่วยเป็นเวลา 2 วินาที ถ้าเล็งเพื่อนร่วมทีมเป็นเป้าหมาย ระยะการพุ่งตัวของ K'Sante จะเพิ่มขึ้นเป็นอย่างมาก และเพื่อนร่วมทีมคนนั้นจะได้รับโล่ป้องกันด้วย\nAll Out: คูลดาวน์ลดลง 50% และความเร็วในการพุ่งตัวเพิ่มขึ้น",
+                    "markup": "K'Sante พุ่งตัว ได้รับ<shield>โล่ป้องกันความเสียหาย <number of=\"TotalShield\">70/112.5/155/197.5/240 (+15% โบนัสพลังชีวิต)</number> หน่วย</shield>เป็นเวลา <number of=\"ShieldDuration\">2</number> วินาที ถ้าเล็งเพื่อนร่วมทีมเป็นเป้าหมาย ระยะการพุ่งตัวของ K'Sante จะเพิ่มขึ้นเป็นอย่างมาก และเพื่อนร่วมทีมคนนั้นจะได้รับ<shield>โล่ป้องกัน</shield>ด้วย<br><br><keywordMajor>All Out</keywordMajor>: คูลดาวน์ลดลง <number of=\"CooldownModAO\" times=\"100\" unit=\"%\">50%</number> และความเร็วในการพุ่งตัวเพิ่มขึ้น"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                525
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KSanteR",
+            "name": "All Out",
+            "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                250
+            ],
+            "summary": "K'Sante กระแทกศัตรูออกไป โดยจะส่งศัตรูทะลุกำแพงใด ๆ ที่ขวางทางกระเด็น จากนั้น K'Sante จะเข้าโหมด All Out แล้วพุ่งตัวตามไป ระหว่างนี้เขาจะสร้างความเสียหายเพิ่มขึ้น ฮีลเพิ่มขึ้น และมีสกิลแบบอัปเกรดโดยแลกกับพลังป้องกันทุกด้านที่ลดลง",
+            "description": "K'Sante ทุบ Ntofo ของเขาให้แตกออกเพื่อกระแทกแชมเปี้ยนศัตรูออกไป สร้างความเสียหายกายภาพ 80/115/150 หน่วย จากนั้นพุ่งตัวไปด้านหลังศัตรูแล้วเข้าโหมด All Out เป็นเวลา 15 วินาที หากศัตรูจะกระเด็นไปชนกำแพง ศัตรูจะถูกกระแทกทะลุผ่านกำแพงแทน และ K'Sante จะฟาดอีกครั้งเพื่อสร้างความเสียหายกายภาพ 80/115/150 (+5% โบนัสพลังชีวิต) หน่วย\nขณะ All Out มีผล สกิลของ K'Sante จะได้รับการอัปเกรด และเขาจะได้รับความเร็วโจมตี 40/60/80% โบนัสเจาะเกราะ 50% และดูดเลือด 20% แต่จะเสียพลังชีวิตสูงสุด 35% โบนัสเกราะ 85% และโบนัสต้านทานเวท 85%",
+            "details": "K'Sante ไม่สามารถถูกหยุดได้และตรึงเป้าหมายของเขาขณะร่ายสกิลนี้",
+            "markup": "K'Sante ทุบ Ntofo ของเขาให้แตกออกเพื่อ<status>กระแทก</status>แชมเปี้ยนศัตรูออกไป สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"BaseDamage\">80/115/150</number> หน่วย</physicalDamage> จากนั้นพุ่งตัวไปด้านหลังศัตรูแล้วเข้าโหมด <keywordMajor>All Out</keywordMajor> เป็นเวลา <number of=\"AllOutDuration\">15</number> วินาที หากศัตรูจะกระเด็นไปชนกำแพง ศัตรูจะถูก<status>กระแทก</status>ทะลุผ่านกำแพงแทน และ K'Sante จะฟาดอีกครั้งเพื่อสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamageSlamDown\">80/115/150 (+5% โบนัสพลังชีวิต)</number> หน่วย</physicalDamage><br><br>ขณะ <keywordMajor>All Out</keywordMajor> มีผล สกิลของ K'Sante จะได้รับการอัปเกรด และเขาจะได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">40/60/80%</number></attackSpeed> โบนัสเจาะเกราะ <number of=\"ArmorPenPercent\" times=\"100\" unit=\"%\">50%</number> และ<omnivamp>ดูดเลือด <number of=\"Omnivamp\" times=\"100\" unit=\"%\">20%</number></omnivamp> แต่จะเสีย<healing>พลังชีวิตสูงสุด <number of=\"HealthLost\" times=\"100\" unit=\"%\">35%</number></healing> <scaleArmor>โบนัสเกราะ <number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number></scaleArmor> และ<scaleMR>โบนัสต้านทานเวท <number of=\"DefensesLost\" times=\"100\" unit=\"%\">85%</number></scaleMR>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "สร้างความเสียหายติดตาม",
+                    "text": "80/115/150"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "40/60/80%"
+                }
+            ],
+            "values": {
+                "AfterImageArrivesFirstBySec": [
+                    0.2
+                ],
+                "AllOutDuration": [
+                    15
+                ],
+                "AnimationDashTime": [
+                    0.3
+                ],
+                "ArmorPenPercent": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "AuraOffset": [
+                    200
+                ],
+                "BaseDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "CameraHoldRatioMax": [
+                    0.7
+                ],
+                "CameraHoldRatioMin": [
+                    0.2
+                ],
+                "CarrySpeed": [
+                    1000
+                ],
+                "CarrySpeedNoWall": [
+                    800
+                ],
+                "CarrySpeedRatioMax": [
+                    1700
+                ],
+                "CarrySpeedRatioMin": [
+                    900
+                ],
+                "CarrySpeedUnderstatedNoWall": [
+                    1600
+                ],
+                "CastTime": [
+                    0.35
+                ],
+                "DebugWallExplosions": [
+                    0
+                ],
+                "DefensesLost": [
+                    0.85
+                ],
+                "DelayToStartSlamDown": [
+                    0
+                ],
+                "DistanceRatioMax": [
+                    2000
+                ],
+                "DistanceRatioMin": [
+                    600
+                ],
+                "DistanceTriggerFasterCarrySpeed": [
+                    1400
+                ],
+                "FasterCarrySpeed": [
+                    1500
+                ],
+                "HealthLost": [
+                    0.35
+                ],
+                "InitialAnimHoldMax": [
+                    0.27
+                ],
+                "InitialAnimHoldMin": [
+                    0
+                ],
+                "KSanteLandingOffset": [
+                    250
+                ],
+                "KnockGrav": [
+                    14
+                ],
+                "KsanteAnimLockNoWall": [
+                    0
+                ],
+                "KsanteAnimLockWall": [
+                    1
+                ],
+                "KsanteArrivesFirstBySec": [
+                    1
+                ],
+                "LingeringPerceptionPostStun": [
+                    1.5
+                ],
+                "MOVEMENT_VARS": [
+                    0
+                ],
+                "ManaRegenPercent": [
+                    5
+                ],
+                "MaxSuppressTime": [
+                    10
+                ],
+                "MaxWallCarry": [
+                    25000
+                ],
+                "MaxWallCarrySR": [
+                    5000
+                ],
+                "NoWallStunDuration": [
+                    0.25
+                ],
+                "Omnivamp": [
+                    0.2
+                ],
+                "STAT_CHANGE_VARS": [
+                    0
+                ],
+                "SlamDownStrikeDamage": [
+                    80,
+                    115,
+                    150
+                ],
+                "TackleRange": [
+                    300
+                ],
+                "TackleRangeOverstatedNoWall": [
+                    3000
+                ],
+                "TackleSpeed": [
+                    2000
+                ],
+                "TimeToLast": [
+                    0.18
+                ],
+                "VfxInWallPerDistance": [
+                    200
+                ],
+                "VictimCameraZoomMax": [
+                    0.8
+                ],
+                "VictimCameraZoomMin": [
+                    0.5
+                ],
+                "WallBuffer": [
+                    350
+                ],
+                "WallBufferFailCase": [
+                    100
+                ],
+                "WallCheckDist": [
+                    -25
+                ],
+                "WallLookAhead": [
+                    100
+                ],
+                "WallStunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageSlamDown": {
+                    "text": "80/115/150 (+5% โบนัสพลังชีวิต)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% โบนัสพลังชีวิต",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxWallCarry": [
+                            2000
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KSanteREndEarly",
+                    "name": "All Out",
+                    "icon": "game/assets/characters/ksante/hud/icons2d/icons_ksante_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        1.5
+                    ],
+                    "costText": "ไม่เสียอะไรเลย",
+                    "range": [
+                        20
+                    ],
+                    "description": "กดใช้ซ้ำ: หยุดสกิลนี้",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "KSanteRMissile1",
+                            "speed": 2400,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        },
+                        {
+                            "spell": "KSanteRMissile2",
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "KSanteRMissile1",
+                    "speed": 2400,
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "KSanteRMissile2",
+                    "width": 70,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                250
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "ทนทาน",
+        "นักดวล"
+    ],
+    "since": "12.21",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01958
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KSanteBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KSanteCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KSanteBasicAttack4",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

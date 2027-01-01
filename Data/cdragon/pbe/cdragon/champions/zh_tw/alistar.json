@@ -1,0 +1,724 @@
+{
+    "id": 12,
+    "alias": "Alistar",
+    "name": "亞歷斯塔",
+    "title": "牛頭酋長",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/12.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 40,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 685,
+        "healthPerLevel": 120,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AlistarPassive",
+            "name": "勝利怒吼",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_e.png",
+            "ranks": 1,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                950
+            ],
+            "summary": "亞歷斯塔暈眩、移動敵人或是周遭敵人死亡後將充能勝利怒吼。充能完畢時他將治療自己以及鄰近所有友方英雄。",
+            "description": "在亞歷斯塔暈眩或擊飛敵方英雄，或附近有敵人死亡時會獲得一層效果。達7層時，亞歷斯塔會怒吼並治療自己5% 最大生命生命，附近友軍英雄則被治療7% 最大生命生命。\n敵方英雄或是史詩級野怪的死亡會讓此技能的層數堆滿。",
+            "markup": "在亞歷斯塔<status>暈眩</status>或<status>擊飛</status>敵方英雄，或附近有敵人死亡時會獲得一層效果。達<number of=\"PassiveMaxStacks\">7</number>層時，亞歷斯塔會怒吼並治療自己<healing><number of=\"BaseHeal\">5% 最大生命</number>生命</healing>，附近友軍英雄則被治療<healing><number of=\"AllyHeal\">7% 最大生命</number>生命</healing>。<br><br>敵方英雄或是史詩級野怪的死亡會讓此技能的層數堆滿。",
+            "values": {
+                "AlistarPassiveAllyHealRatio": [
+                    1.4
+                ],
+                "AlistarPassiveHealRatio": [
+                    0.05
+                ],
+                "PassiveAllyNumHeal": [
+                    15
+                ],
+                "PassiveCooldown": [
+                    3
+                ],
+                "PassiveMaxStacks": [
+                    7
+                ],
+                "PassiveStacksChampionKill": [
+                    7
+                ]
+            },
+            "formulas": {
+                "AllyHeal": {
+                    "text": "7% 最大生命",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "7% 最大生命",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                },
+                "BaseHeal": {
+                    "text": "5% 最大生命",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% 最大生命",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AlistarPassiveHealMis",
+                    "speed": 700,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Pulverize",
+            "name": "大地粉碎",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                365
+            ],
+            "summary": "亞歷斯塔猛擊地面，對周遭敵人造成傷害並將其擊飛到空中。",
+            "description": "亞歷斯塔猛擊地面，擊飛敵人1秒並造成60/100/140/180/220 (+80% 魔法攻擊)魔法傷害。",
+            "markup": "亞歷斯塔猛擊地面，<status>擊飛</status>敵人<number of=\"KnockupDuration\">1</number>秒並造成<magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "傷害",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AoERadius": [
+                    375
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "KnockupDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                330
+            ],
+            "displayRange": [
+                365
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Headbutt",
+            "name": "野蠻衝撞",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                650
+            ],
+            "summary": "亞歷斯塔衝撞目標，造成傷害並擊退目標。",
+            "description": "亞歷斯塔撞向一名敵人，將其擊退並造成 55/110/165/220/275 (+100% 魔法攻擊) 魔法傷害。",
+            "markup": "亞歷斯塔撞向一名敵人，將其<status>擊退</status>並造成 <magicDamage><number of=\"TotalDamage\">55/110/165/220/275 (+100% 魔法攻擊)</number> 魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "傷害",
+                    "text": "55/110/165/220/275"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "KnockBackDistance": [
+                    700
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/110/165/220/275 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                110,
+                                165,
+                                220,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "StunDuration": [
+                            0
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AlistarE",
+            "name": "蠻牛之力",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_passive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                350
+            ],
+            "summary": "亞歷斯塔踐踏周遭敵方單位，忽略單位碰撞。另外，傷害敵方英雄的話，他會獲得踐踏層數。層數堆滿時亞歷斯塔對敵方英雄的基本攻擊會造成額外魔法傷害，並暈眩他們。",
+            "description": "亞歷斯塔開始踩踏地面，進入鬼步狀態，並在5秒內對鄰近敵軍造成80/110/140/170/200 (+70% 魔法攻擊)魔法傷害。每當衝擊波傷害到敵方英雄，便給予一層堆層。\n達5層時，亞歷斯塔對英雄的下次普攻會暈眩目標1秒，並額外造成20–275 (等級 1–18)魔法傷害。",
+            "details": "無視碰撞的單位可以穿越其他單位。",
+            "markup": "亞歷斯塔開始踩踏地面，進入鬼步狀態，並在<number of=\"Duration\">5</number>秒內對鄰近敵軍造成<magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+70% 魔法攻擊)</number>魔法傷害</magicDamage>。每當衝擊波傷害到敵方英雄，便給予一層堆層。<br><br>達<number of=\"MaxStacks\">5</number>層時，亞歷斯塔對英雄的下次普攻會<status>暈眩</status>目標<number of=\"StunDuration\">1</number>秒，並額外造成<magicDamage><number of=\"AttackBonusDamage\">20–275 (等級 1–18)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "傷害",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BonusAARange": [
+                    50
+                ],
+                "Duration": [
+                    5
+                ],
+                "FullChargeDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "ProcDamageBase": [
+                    20
+                ],
+                "ProcDamageScale": [
+                    15
+                ],
+                "Radius": [
+                    350
+                ],
+                "StunDuration": [
+                    1
+                ],
+                "TrampleDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ]
+            },
+            "formulas": {
+                "AttackBonusDamage": {
+                    "text": "20–275 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215,
+                                230,
+                                245,
+                                260,
+                                275
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/110/140/170/200 (+100% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        110,
+                                        140,
+                                        170,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 魔法攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "亞歷斯塔開始踩踏地面，進入鬼步狀態，並在5秒內對鄰近敵軍造成80/110/140/170/200 (+100% 魔法攻擊)魔法傷害。每當衝擊波傷害到敵方英雄，便給予一層堆層。\n達5層時，亞歷斯塔對英雄的下次普攻會暈眩目標1秒，並額外造成20–275 (等級 1–18)魔法傷害。",
+                    "markup": "亞歷斯塔開始踩踏地面，進入鬼步狀態，並在<number of=\"Duration\">5</number>秒內對鄰近敵軍造成<magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>。每當衝擊波傷害到敵方英雄，便給予一層堆層。<br><br>達<number of=\"MaxStacks\">5</number>層時，亞歷斯塔對英雄的下次普攻會<status>暈眩</status>目標<number of=\"StunDuration\">1</number>秒，並額外造成<magicDamage><number of=\"AttackBonusDamage\">20–275 (等級 1–18)</number>魔法傷害</magicDamage>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FerociousHowl",
+            "name": "堅定意志",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1
+            ],
+            "summary": "亞歷斯塔發出野性的咆嘯，移除身上所有控制技能，持續時間內他所受的物理和魔法傷害會減少。",
+            "description": "亞歷斯塔立刻淨化所有限制效果並獲得55/65/75%傷害減免，持續7秒。",
+            "markup": "亞歷斯塔立刻淨化所有<status>限制</status>效果並獲得<number of=\"RDamageReduction\" unit=\"%\">55/65/75%</number>傷害減免，持續<number of=\"RDuration\">7</number>秒。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "傷害減免",
+                    "text": "55/65/75%"
+                }
+            ],
+            "values": {
+                "RDamageReduction": [
+                    55,
+                    65,
+                    75
+                ],
+                "RDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RDamageReduction": [
+                            50,
+                            60,
+                            70
+                        ]
+                    },
+                    "description": "亞歷斯塔立刻淨化所有限制效果並獲得50/60/70%傷害減免，持續7秒。",
+                    "markup": "亞歷斯塔立刻淨化所有<status>限制</status>效果並獲得<number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number>傷害減免，持續<number of=\"RDuration\">7</number>秒。"
+                },
+                "URF": {
+                    "values": {
+                        "RDuration": [
+                            3.5
+                        ]
+                    },
+                    "description": "亞歷斯塔立刻淨化所有限制效果並獲得55/65/75%傷害減免，持續3.5秒。",
+                    "markup": "亞歷斯塔立刻淨化所有<status>限制</status>效果並獲得<number of=\"RDamageReduction\" unit=\"%\">55/65/75%</number>傷害減免，持續<number of=\"RDuration\">3.5</number>秒。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "控場",
+        "開戰先鋒"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03235
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AlistarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "AlistarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "AlistarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

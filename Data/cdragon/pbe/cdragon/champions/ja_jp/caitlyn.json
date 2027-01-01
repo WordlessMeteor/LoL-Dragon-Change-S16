@@ -1,0 +1,987 @@
+{
+    "id": 51,
+    "alias": "Caitlyn",
+    "name": "ケイトリン",
+    "title": "ピルトーヴァーの保安官",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/51.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 650,
+        "attackSpeed": 0.681,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 107,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 315,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CaitlynPassive",
+            "name": "ヘッドショット",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynp.png",
+            "ranks": 1,
+            "summary": "通常攻撃数回ごと、または自身のトラップやネットにかけた対象に、クリティカル率によってダメージが増加する「ヘッドショット」を発射できる。トラップまたはネットにかけた対象に対しては「ヘッドショット」の射程が2倍になる。",
+            "description": "通常攻撃5回ごとに「ヘッドショット」が発生する。茂みの中で行う通常攻撃は、2回分にカウントされる。\n「ヘッドショット」は60/70/80% (レベル 1/7/13) 攻撃力 (+80% 攻撃力 × クリティカル率)の物理ダメージを追加で与える。敵が「L-90 カリバーネット」か「ヨードルトラップ」の効果を受けていた場合、射程は2倍になる。「ヨードルトラップ」に当たった敵への「ヘッドショット」は35/80/125/170/215 (+30% 増加攻撃力)の物理ダメージを追加で与える。",
+            "details": "「ヘッドショット」のダメージはチャンピオンレベル、クリティカル率、クリティカルダメージに応じて増加する。\n「ヘッドショット」はチャンピオン以外の対象には50/40/30% (レベル 1/7/13) 攻撃力の物理ダメージを追加で与える。\nトラップが当たった対象への追加ダメージは「ヨードルトラップ」のスキルレベルに応じて増加する。",
+            "markup": "通常攻撃<number of=\"AttacksPerHeadshot\">5</number>回ごとに<keywordMajor>「ヘッドショット」</keywordMajor>が発生する。茂みの中で行う通常攻撃は、<number of=\"BrushAttackTotal\">2</number>回分にカウントされる。<br><br><keywordMajor>「ヘッドショット」</keywordMajor>は<physicalDamage><number of=\"HeadShotBonusDamage\">60/70/80% (レベル 1/7/13) 攻撃力 (+80% 攻撃力 × クリティカル率)</number>の物理ダメージ</physicalDamage>を追加で与える。敵が<spellName>「L-90 カリバーネット」</spellName>か<spellName>「ヨードルトラップ」</spellName>の効果を受けていた場合、射程は2倍になる。<spellName>「ヨードルトラップ」</spellName>に当たった敵への<keywordMajor>「ヘッドショット」</keywordMajor>は<physicalDamage><number of=\"CaitlynW:HeadShotBonusDamage\">35/80/125/170/215 (+30% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を追加で与える。",
+            "values": {
+                "AttacksPerHeadshot": [
+                    5
+                ],
+                "BrushStackBonus": [
+                    1
+                ],
+                "CriticalStrikeScaling": [
+                    0.8
+                ],
+                "TowerCap": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "BrushAttackTotal": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "CaitlynW:HeadShotBonusDamage": {
+                    "text": "35/80/125/170/215 (+30% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                80,
+                                125,
+                                170,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 増加攻撃力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HeadShotBonusDamage": {
+                    "text": "60/70/80% (レベル 1/7/13) 攻撃力 (+80% 攻撃力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/70/80% (レベル 1/7/13) 攻撃力",
+                            "levels": [
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-80% 攻撃力 × クリティカル率",
+                            "values": [
+                                -0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "160% 攻撃力 × クリティカル率",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "HeadShotMinionBonusDamage": {
+                    "text": "50/40/30% (レベル 1/7/13) 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/40/30% (レベル 1/7/13) 攻撃力",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{42962485}": {
+                    "text": "110% 攻撃力 (+80% 攻撃力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110% 攻撃力",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-80% 攻撃力 × クリティカル率",
+                            "values": [
+                                -0.8
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "160% 攻撃力 × クリティカル率",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "CaitlynPassiveMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "CaitlynQ",
+            "name": "ピースメーカー",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 マナ",
+            "range": [
+                1250
+            ],
+            "summary": "1秒間ライフルをチャージし、指定方向に貫通弾を発射する。貫通弾は命中した敵ユニットに物理ダメージを与える。\n(2体目以降へのダメージは徐々に減少する)",
+            "description": "ライフルをチャージして貫通弾を発射し、50/95/140/185/230 (+125/145/165/185/205% 攻撃力)の物理ダメージを与える。貫通弾は最初の対象に命中した後に幅が広がり、30/57/84/111/138 (+75/87/99/111/123% 攻撃力)の物理ダメージを与える。\n「ヨードルトラップ」で可視化された対象へのダメージは減少しない。",
+            "markup": "ライフルをチャージして貫通弾を発射し、<physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/145/165/185/205% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。貫通弾は最初の対象に命中した後に幅が広がり、<physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/87/99/111/123% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br><spellName>「ヨードルトラップ」</spellName>で可視化された対象へのダメージは減少しない。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "50/95/140/185/230"
+                },
+                {
+                    "name": "合計攻撃力反映率",
+                    "text": "125/145/165/185/205%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    95,
+                    140,
+                    185,
+                    230
+                ],
+                "SecondaryMult": [
+                    0.6
+                ],
+                "tADRatio": [
+                    1.25,
+                    1.45,
+                    1.65,
+                    1.85,
+                    2.05
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/95/140/185/230 (+125/145/165/185/205% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                95,
+                                140,
+                                185,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "125/145/165/185/205% 攻撃力",
+                            "values": [
+                                1.25,
+                                1.45,
+                                1.65,
+                                1.85,
+                                2.05
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "30/57/84/111/138 (+75/87/99/111/123% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                57,
+                                84,
+                                111,
+                                138
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75/87/99/111/123% 攻撃力",
+                            "values": [
+                                0.75,
+                                0.87,
+                                0.99,
+                                1.11,
+                                1.23
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "tADRatio": [
+                            1.25,
+                            1.4,
+                            1.55,
+                            1.7,
+                            1.85
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "50/95/140/185/230 (+125/140/155/170/185% 攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "125/140/155/170/185% 攻撃力",
+                                    "values": [
+                                        1.25,
+                                        1.4,
+                                        1.55,
+                                        1.7,
+                                        1.85
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryDamage": {
+                            "text": "30/57/84/111/138 (+75/84/93/102/111% 攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        57,
+                                        84,
+                                        111,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "75/84/93/102/111% 攻撃力",
+                                    "values": [
+                                        0.75,
+                                        0.84,
+                                        0.93,
+                                        1.02,
+                                        1.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ライフルをチャージして貫通弾を発射し、50/95/140/185/230 (+125/140/155/170/185% 攻撃力)の物理ダメージを与える。貫通弾は最初の対象に命中した後に幅が広がり、30/57/84/111/138 (+75/84/93/102/111% 攻撃力)の物理ダメージを与える。\n「ヨードルトラップ」で可視化された対象へのダメージは減少しない。",
+                    "markup": "ライフルをチャージして貫通弾を発射し、<physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/140/155/170/185% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。貫通弾は最初の対象に命中した後に幅が広がり、<physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/84/93/102/111% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br><spellName>「ヨードルトラップ」</spellName>で可視化された対象へのダメージは減少しない。"
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatio": [
+                            1.25,
+                            1.4,
+                            1.55,
+                            1.7,
+                            1.85
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "50/95/140/185/230 (+125/140/155/170/185% 攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "125/140/155/170/185% 攻撃力",
+                                    "values": [
+                                        1.25,
+                                        1.4,
+                                        1.55,
+                                        1.7,
+                                        1.85
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryDamage": {
+                            "text": "30/57/84/111/138 (+75/84/93/102/111% 攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        57,
+                                        84,
+                                        111,
+                                        138
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "75/84/93/102/111% 攻撃力",
+                                    "values": [
+                                        0.75,
+                                        0.84,
+                                        0.93,
+                                        1.02,
+                                        1.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ライフルをチャージして貫通弾を発射し、50/95/140/185/230 (+125/140/155/170/185% 攻撃力)の物理ダメージを与える。貫通弾は最初の対象に命中した後に幅が広がり、30/57/84/111/138 (+75/84/93/102/111% 攻撃力)の物理ダメージを与える。\n「ヨードルトラップ」で可視化された対象へのダメージは減少しない。",
+                    "markup": "ライフルをチャージして貫通弾を発射し、<physicalDamage><number of=\"InitialDamage\">50/95/140/185/230 (+125/140/155/170/185% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。貫通弾は最初の対象に命中した後に幅が広がり、<physicalDamage><number of=\"SecondaryDamage\">30/57/84/111/138 (+75/84/93/102/111% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。<br><br><spellName>「ヨードルトラップ」</spellName>で可視化された対象へのダメージは減少しない。"
+                }
+            },
+            "castTime": 0.625,
+            "missiles": [
+                {
+                    "spell": "CaitlynQ",
+                    "speed": 2200,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "CaitlynQ2",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CaitlynW",
+            "name": "ヨードルトラップ",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynw.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 マナ",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                26,
+                22,
+                18,
+                14,
+                10
+            ],
+            "range": [
+                800
+            ],
+            "summary": "トラップを仕掛ける。トラップに触れた敵チャンピオンに1.5秒間スネア効果を付与し、可視状態にする。また、強化された「ヘッドショット」が1回可能になる。",
+            "description": "トラップを設置する。トラップは最初にそれを踏んだチャンピオンに1.5秒間のスネア効果を与え、3秒間対象の真の視界を得る。トラップは30/35/40/45/50秒間持続し、最大で3/3/4/4/5個まで設置できる。このスキルは3/3/4/4/5個までチャージ可能(26/22/18/14/10秒でリチャージ)。\nこのスキルでスネア効果を受けた対象は「ヘッドショット」から追加で35/80/125/170/215 (+30% 増加攻撃力)の物理ダメージを受ける。",
+            "markup": "トラップを設置する。トラップは最初にそれを踏んだチャンピオンに<number of=\"RootDuration\">1.5</number>秒間の<status>スネア効果</status>を与え、3秒間対象の<keywordStealth>真の視界</keywordStealth>を得る。トラップは<number of=\"TrapDuration\">30/35/40/45/50</number>秒間持続し、最大で<number of=\"MaximumTraps\">3/3/4/4/5</number>個まで設置できる。このスキルは<number of=\"MaximumCharges\">3/3/4/4/5</number>個までチャージ可能(26/22/18/14/10秒でリチャージ)。<br><br>このスキルでスネア効果を受けた対象は<keywordMajor>「ヘッドショット」</keywordMajor>から追加で<physicalDamage><number of=\"HeadShotBonusDamage\">35/80/125/170/215 (+30% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を受ける。",
+            "levelUp": [
+                {
+                    "name": "トラップにかかった対象への「ヘッドショット」増加ダメージ",
+                    "text": "35/80/125/170/215"
+                },
+                {
+                    "name": "リチャージ時間",
+                    "text": "26/22/18/14/10"
+                },
+                {
+                    "name": "トラップ最大数",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "トラップ持続時間",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    35,
+                    80,
+                    125,
+                    170,
+                    215
+                ],
+                "MaximumCharges": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MaximumTraps": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "TrapDuration": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ]
+            },
+            "formulas": {
+                "HeadShotBonusDamage": {
+                    "text": "35/80/125/170/215 (+30% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                80,
+                                125,
+                                170,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 増加攻撃力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CaitlynE",
+            "name": "L-90 カリバーネット",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlyne.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 マナ",
+            "range": [
+                750
+            ],
+            "summary": "重たいネットを発射して、対象に魔法ダメージとスロウ効果を与える。自身はネットを発射した反動で、反対方向にとぶ。",
+            "description": "ネットを発射し、反動で自身が反対方向に素早く移動する。ネットは最初に命中した対象に1秒間50%のスロウ効果を付与し、80/130/180/230/280 (+80% 魔力)の魔法ダメージを与える。",
+            "markup": "ネットを発射し、反動で自身が反対方向に素早く移動する。ネットは最初に命中した対象に<number of=\"SlowDuration\">1</number>秒間<number of=\"SlowAmount\" unit=\"%\">50%</number>の<status>スロウ効果</status>を付与し、<magicDamage><number of=\"NetDamage\">80/130/180/230/280 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    50
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "NetDamage": {
+                    "text": "80/130/180/230/280 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "CaitlynEMissile",
+                    "speed": 1600,
+                    "width": 70,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CaitlynR",
+            "name": "ブルズアイ",
+            "icon": "game/assets/characters/caitlyn/hud/icons2d/caitlynr.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                3500
+            ],
+            "summary": "1秒かけて狙いを定め、指定した敵チャンピオンを狙撃する。別の敵チャンピオンが射線を塞いだ場合、弾丸はそのチャンピオンに命中する。",
+            "description": "一定時間かけて狙いを定め、狙撃して300/475/650 (+100% 増加攻撃力) (+90/142.5/195 × クリティカル率) (+30% 増加攻撃力 × クリティカル率)の物理ダメージを与える。別の敵チャンピオンが射線を塞いだ場合、弾丸はそのチャンピオンに命中する。詠唱中は対象の真の視界を得る。\nダメージはクリティカル率とクリティカルダメージに応じて増加する。",
+            "markup": "一定時間かけて狙いを定め、狙撃して<physicalDamage><number of=\"RTotalDamage\">300/475/650 (+100% 増加攻撃力) (+90/142.5/195 × クリティカル率) (+30% 増加攻撃力 × クリティカル率)</number>の物理ダメージ</physicalDamage>を与える。別の敵チャンピオンが射線を塞いだ場合、弾丸はそのチャンピオンに命中する。詠唱中は対象の<keywordStealth>真の視界</keywordStealth>を得る。<br><br><rules>ダメージはクリティカル率とクリティカルダメージに応じて増加する。</rules>",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "300/475/650"
+                }
+            ],
+            "values": {
+                "CriticalStrikeModifier": [
+                    0.3
+                ],
+                "RADRatio": [
+                    1
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ]
+            },
+            "formulas": {
+                "RTotalDamage": {
+                    "text": "300/475/650 (+100% 増加攻撃力) (+90/142.5/195 × クリティカル率) (+30% 増加攻撃力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-30% 増加攻撃力 × クリティカル率",
+                            "values": [
+                                -0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "60% 増加攻撃力 × クリティカル率",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-90/-142.5/-195 × クリティカル率",
+                            "values": [
+                                -90,
+                                -142.5,
+                                -195
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "180/285/390 × クリティカル率",
+                            "values": [
+                                90,
+                                142.5,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "CaitlynRMissile",
+                    "speed": 3200,
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3500
+            ],
+            "isChannel": true,
+            "canCancelChannel": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "通常攻撃",
+        "バースト"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.06053
+        }
+    ],
+    "attack": {
+        "castTime": 0.26003426,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CaitlynBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "CaitlynCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

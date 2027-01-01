@@ -1,0 +1,604 @@
+{
+    "id": 60091,
+    "alias": "Jade_Talon",
+    "name": "탈론",
+    "title": "검의 그림자",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60091.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53.1,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.6684492,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.6684492,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TalonPassive",
+            "name": "자비",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonp.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "탈론이 특정 군중 제어 효과에 걸린 적에게 기본 공격으로 추가 피해를 입힙니다.",
+            "description": "탈론이 둔화, 기절, 속박, 제압 상태인 적에게 기본 공격 시 10%의 추가 피해를 입힙니다.",
+            "markup": "탈론이 <status>둔화</status>, <status>기절</status>, <status>속박</status>, <status>제압</status> 상태인 적에게 기본 공격 시 <physicalDamage><number of=\"BonusDamage\" times=\"100\" unit=\"%\">10%</number>의 추가 피해</physicalDamage>를 입힙니다.",
+            "values": {
+                "BonusDamage": [
+                    0.1
+                ]
+            },
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TalonQ",
+            "name": "녹서스식 외교",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 마나",
+            "range": [
+                300
+            ],
+            "summary": "탈론이 다음 기본 공격 시 추가 피해를 입힙니다. 대상이 적 챔피언이라면 출혈을 적용하고 위치를 드러냅니다.",
+            "description": "탈론이 5초 내로 가하는 다음 기본 공격이 30/60/90/120/150 (+100% 공격력) (+30% 추가 공격력)의 물리 피해를 입힙니다.\n챔피언을 맞히면 5초간 12/24/36/48/60 (+100% 추가 공격력)의 물리 피해를 추가로 입히고, 6초 동안 위치를 드러냅니다.",
+            "markup": "탈론이 <number of=\"ReadyDuration\">5</number>초 내로 가하는 다음 기본 공격이 <physicalDamage><number of=\"TotalAttackDamage\">30/60/90/120/150 (+100% 공격력) (+30% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>챔피언을 맞히면 <number of=\"BleedDuration\">5</number>초간 <physicalDamage><number of=\"TotalBleedDamage\">12/24/36/48/60 (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 추가로 입히고, <number of=\"RevealDuration\">6</number>초 동안 위치를 드러냅니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "출혈 피해량",
+                    "text": "12/24/36/48/60"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BleedBaseDamage": [
+                    12,
+                    24,
+                    36,
+                    48,
+                    60
+                ],
+                "BleedBonusADRatio": [
+                    1
+                ],
+                "BleedDuration": [
+                    5
+                ],
+                "BonusADRatio": [
+                    0.3
+                ],
+                "ReadyDuration": [
+                    5
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalAttackDamage": {
+                    "text": "30/60/90/120/150 (+100% 공격력) (+30% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 추가 공격력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalBleedDamage": {
+                    "text": "12/24/36/48/60 (+100% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                24,
+                                36,
+                                48,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 추가 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+30% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 추가 공격력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TalonW",
+            "name": "갈퀴손",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 마나",
+            "range": [
+                650
+            ],
+            "summary": "탈론이 되돌아오는 단검을 던져, 단검이 날아가고 돌아올 때 적에게 피해를 입히고 둔화시킵니다.",
+            "description": "탈론이 빠르게 되돌아오는 단검을 던져, 단검이 날아가고 돌아올 때 각각 30/55/80/105/130 (+60% 추가 공격력)의 물리 피해를 입히고 2초 동안 20/25/30/35/40%의 둔화를 적용합니다.",
+            "markup": "탈론이 빠르게 되돌아오는 단검을 던져, 단검이 날아가고 돌아올 때 각각 <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+60% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"WSlowDuration\">2</number>초 동안 <scaleBonus><number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></scaleBonus>의 <status>둔화</status>를 적용합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "둔화",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WSlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+60% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 추가 공격력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TalonE",
+            "name": "목 긋기",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talone.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                35,
+                40,
+                45,
+                50,
+                55
+            ],
+            "costText": "35/40/45/50/55 마나",
+            "range": [
+                600
+            ],
+            "summary": "탈론이 적 뒤쪽으로 순간이동합니다. 대상은 침묵 상태가 되고 탈론으로부터 받는 피해가 증가합니다.",
+            "description": "탈론이 적 뒤쪽으로 순간이동합니다. 대상은 1초 동안 침묵 상태가 되고, 탈론으로부터 받는 피해가 3초간 3/6/9/12/15% 증가합니다.",
+            "markup": "탈론이 적 뒤쪽으로 순간이동합니다. 대상은 <number of=\"SilenceDuration\">1</number>초 동안 <status>침묵</status> 상태가 되고, 탈론으로부터 받는 피해가 <number of=\"AmpDuration\">3</number>초간 <scaleBonus><number of=\"DamageAmp\" times=\"100\" unit=\"%\">3/6/9/12/15%</number></scaleBonus> 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량 증가",
+                    "text": "3/6/9/12/15%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AmpDuration": [
+                    3
+                ],
+                "DamageAmp": [
+                    0.03,
+                    0.06,
+                    0.09,
+                    0.12,
+                    0.15
+                ],
+                "SilenceDuration": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TalonR",
+            "name": "그림자 공격",
+            "icon": "game/assets/characters/jade_talon/hud/icons2d/jade_talonr.png",
+            "ranks": 3,
+            "cooldown": [
+                75,
+                65,
+                55
+            ],
+            "cost": [
+                80,
+                90,
+                100
+            ],
+            "costText": "80/90/100 마나",
+            "range": [
+                600
+            ],
+            "summary": "탈론이 사방에 검을 던지고, 투명 상태가 되어 이동 속도를 얻습니다. 투명 상태가 종료되면 검이 탈론에게 돌아옵니다.",
+            "description": "탈론이 사방에 검을 던져 120/170/220 (+75% 추가 공격력)의 물리 피해를 입히고, 2.5초 동안 투명 상태가 되어 40%의 이동 속도를 얻습니다.\n투명 상태가 종료되면 검이 탈론에게 돌아오며 다시 120/170/220 (+75% 추가 공격력)의 물리 피해를 입힙니다.\n재사용하거나, 기본 공격을 가하거나, 스킬을 사용하면 투명 상태가 일찍 종료됩니다.",
+            "markup": "탈론이 사방에 검을 던져 <physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고, <number of=\"RStealthDuration\">2.5</number>초 동안 <keywordStealth>투명</keywordStealth> 상태가 되어 <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">40%</number>의 이동 속도</speed>를 얻습니다.<br><br>투명 상태가 종료되면 검이 탈론에게 돌아오며 다시 <physicalDamage><number of=\"TotalDamage\">120/170/220 (+75% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br><recast>재사용</recast>하거나, 기본 공격을 가하거나, 스킬을 사용하면 투명 상태가 일찍 종료됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "120/170/220"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "75/65/55"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    120,
+                    170,
+                    220
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "MoveSpeed": [
+                    0.4
+                ],
+                "RStealthDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220 (+75% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 추가 공격력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "기동력",
+        "폭발적 피해"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TalonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TalonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TalonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

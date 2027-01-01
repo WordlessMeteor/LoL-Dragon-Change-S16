@@ -1,0 +1,788 @@
+{
+    "id": 103,
+    "alias": "Ahri",
+    "name": "Ahri",
+    "title": "Devítiocasá liška",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 21,
+        "armorPerLevel": 4.2,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AhriPassive",
+            "name": "Uloupení esence",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_passive.png",
+            "ranks": 1,
+            "summary": "Po zabití 9 poskoků nebo příšer se Ahri vyléčí.\nLikvidací nepřátelského šampiona si Ahri obnoví více zdraví.",
+            "description": "Zabíjením poskoků a příšer Ahri získává úlomky esence. Po nasbírání 9 úlomků je Ahri spotřebuje a vyléčí si 35–95 (Úroveň 1–18) (+20% SS) zdraví.\nKdyž si Ahri připíše likvidaci nepřátelského šampiona během 3 sek. od chvíle, kdy mu způsobila poškození, pohltí jeho esenci a vyléčí si 75–165 (Úroveň 1–18) (+30% SS) zdraví.",
+            "markup": "Zabíjením poskoků a příšer Ahri získává úlomky esence. Po nasbírání <number of=\"MaxStacks\">9</number> úlomků je Ahri spotřebuje a <healing>vyléčí si <number of=\"MinionHeal\">35–95 (Úroveň 1–18) (+20% SS)</number> zdraví</healing>.<br><br>Když si Ahri připíše likvidaci nepřátelského šampiona během <number of=\"TakedownWindow\">3</number> sek. od chvíle, kdy mu způsobila poškození, pohltí jeho esenci a <healing>vyléčí si <number of=\"ChampionHeal\">75–165 (Úroveň 1–18) (+30% SS)</number> zdraví</healing>.",
+            "values": {
+                "MaxStacks": [
+                    9
+                ],
+                "TakedownWindow": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "75–165 (Úroveň 1–18) (+30% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80.2941,
+                                85.5882,
+                                90.8824,
+                                96.1765,
+                                101.471,
+                                106.765,
+                                112.059,
+                                117.353,
+                                122.647,
+                                127.941,
+                                133.235,
+                                138.529,
+                                143.824,
+                                149.118,
+                                154.412,
+                                159.706,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionHeal": {
+                    "text": "35–95 (Úroveň 1–18) (+20% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.5294,
+                                42.0588,
+                                45.5882,
+                                49.1176,
+                                52.6471,
+                                56.1765,
+                                59.7059,
+                                63.2353,
+                                66.7647,
+                                70.2941,
+                                73.8235,
+                                77.3529,
+                                80.8824,
+                                84.4118,
+                                87.9412,
+                                91.4706,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AhriPassiveMissile",
+                    "movement": "accelerating",
+                    "speed": 1800,
+                    "minSpeed": 1200,
+                    "maxSpeed": 8000,
+                    "acceleration": 800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AhriQ",
+            "name": "Klamavé oko",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                55,
+                65,
+                75,
+                85,
+                95
+            ],
+            "costText": "55/65/75/85/95 Mana",
+            "range": [
+                970
+            ],
+            "summary": "Ahri vyšle a opět zpátky stáhne svou kouli, která způsobí magické poškození na cestě tam a přímé poškození na cestě zpět.",
+            "description": "Ahri vyšle a poté stáhne zpět svou kouli. Ta způsobí 35/60/85/110/135 (+50% SS) bodů magického poškození při cestě tam a 35/60/85/110/135 (+50% SS) bodů přímého poškození při cestě zpět.",
+            "markup": "Ahri vyšle a poté stáhne zpět svou kouli. Ta způsobí <magicDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% SS)</number> bodů magického poškození</magicDamage> při cestě tam a <trueDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% SS)</number> bodů přímého poškození</trueDamage> při cestě zpět.",
+            "levelUp": [
+                {
+                    "name": "Mana pro seslání",
+                    "text": "55/65/75/85/95"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "35/60/85/110/135"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriQMissile",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 100,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "AhriQReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 60,
+                    "width": 100,
+                    "minSpeed": 60,
+                    "maxSpeed": 2600,
+                    "acceleration": 1900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AhriW",
+            "name": "Plamínky",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Ahri získá krátký bonus k rychlosti pohybu a vypustí tři plamínky, které se zaměří na blízké nepřátele a zaútočí na ně.",
+            "description": "Ahri vyšle 3 plamínky, které vyhledají okolní nepřátele a způsobí jim 40/60/80/100/120 (+40% SS) bodů magického poškození, u opakovaných zásahů téhož cíle se tato hodnota snižuje na 16/24/32/40/48 (+16% SS) bodů poškození. Také získá 40% k rychlosti pohybu, tento bonus během 2 sek. postupně odeznívá.",
+            "details": "Plamínky se primárně zaměřují na šampiony zasažené schopností Okouzlení, na nepřátele, na které Ahri zaútočila, a následně na ostatní šampiony. Poskoci, kteří mají méně než 20% zdraví, utrpí 200% poškození.",
+            "markup": "Ahri vyšle 3 plamínky, které vyhledají okolní nepřátele a způsobí jim <magicDamage><number of=\"SingleFireDamage\">40/60/80/100/120 (+40% SS)</number> bodů magického poškození</magicDamage>, u opakovaných zásahů téhož cíle se tato hodnota snižuje na <magicDamage><number of=\"MultiFireDamage\">16/24/32/40/48 (+16% SS)</number> bodů poškození</magicDamage>. Také získá <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">40%</number> k rychlosti pohybu</speed>, tento bonus během <number of=\"MovementSpeedDuration\">2</number> sek. postupně odeznívá.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AcquisitionRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusAcquisitionRange": [
+                    725
+                ],
+                "FlameDuration": [
+                    2.5
+                ],
+                "InitialDelay": [
+                    0.25
+                ],
+                "MinionBonusDamageMultiplier": [
+                    2
+                ],
+                "MinionBonusDamageThreshold": [
+                    0.2
+                ],
+                "MovementSpeed": [
+                    0.4
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "OrbitRadius": [
+                    150
+                ],
+                "RepeatDamageMod": [
+                    0.4
+                ],
+                "SecondaryDelay": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "MultiFireDamage": {
+                    "text": "16/24/32/40/48 (+16% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                24,
+                                32,
+                                40,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% SS",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "SingleFireDamage": {
+                    "text": "40/60/80/100/120 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriWDamageMissile",
+                    "movement": "variable",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AhriWMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AhriE",
+            "name": "Okouzlení",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                975
+            ],
+            "summary": "Ahri pošle polibek, který poškodí a okouzlí zasaženého nepřítele, čímž okamžitě ukončí jeho pohybové schopnosti a přinutí jej vydat se pokojně jejím směrem.",
+            "description": "Ahri vyšle polibek, který na 1.2/1.35/1.5/1.65/1.8 sek. okouzlí prvního zasaženého nepřítele a způsobí mu 80/120/160/200/240 (+85% SS) bodů magického poškození.",
+            "details": "Tato schopnost sráží nepřátele k zemi.",
+            "markup": "Ahri vyšle polibek, který na <number of=\"CharmDuration\">1.2/1.35/1.5/1.65/1.8</number> sek. <status>okouzlí</status> prvního zasaženého nepřítele a způsobí mu <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+85% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Trvání",
+                    "text": "1.2/1.35/1.5/1.65/1.8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CharmDuration": [
+                    1.2,
+                    1.35,
+                    1.5,
+                    1.65,
+                    1.8
+                ],
+                "SlowPercent": [
+                    -0.65
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+85% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% SS",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriEMissile",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AhriR",
+            "name": "Příval duší",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Ahri se vrhne kupředu a vypálí výboje esence, čímž poškodí okolní nepřátele. Příval duší lze seslat až třikrát, než mu začne plynout přebíjecí doba, likvidace nepřátelských šampionů přidávají další možnosti opětovného seslání.",
+            "description": "Ahri krátce popoběhne a vystřelí po nedalekých nepřátelích 3 energetické výboje, primárně se jimi snaží zaměřit šampiony. Každý z těchto výbojů způsobí 75/125/175 (+35% SS) bodů magického poškození. Příval duší lze během 15 sek. až 2x seslat znovu.\nPokud během této doby dojde ke spotřebování šampionovy esence Uloupením esence, prodlouží se interval pro opětovná seslání až o 10 sek. a poskytne další možnost opětovného seslání Přívalu duší (uložit lze až 3 seslání).",
+            "markup": "Ahri krátce popoběhne a vystřelí po nedalekých nepřátelích <number of=\"RMaxTargetsPerCast\">3</number> energetické výboje, primárně se jimi snaží zaměřit šampiony. Každý z těchto výbojů způsobí <magicDamage><number of=\"RCalculatedDamage\">75/125/175 (+35% SS)</number> bodů magického poškození</magicDamage>. <spellName>Příval duší</spellName> lze během <number of=\"RRecastWindow\">15</number> sek. až 2x <recast>seslat znovu</recast>.<br><br>Pokud během této doby dojde ke spotřebování šampionovy esence <spellName>Uloupením esence</spellName>, prodlouží se interval pro opětovná seslání až o <number of=\"PDurationExtension\">10</number> sek. a poskytne další možnost opětovného seslání <spellName>Přívalu duší</spellName> (uložit lze až <number of=\"RMaxCasts\">3</number> seslání).",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "PDurationExtension": [
+                    10
+                ],
+                "RAPCoefficient": [
+                    0.35
+                ],
+                "RAcquisitionRange": [
+                    600
+                ],
+                "RBaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "RBaseDashSpeed": [
+                    1200
+                ],
+                "RDashCooldown": [
+                    1
+                ],
+                "RDashDistance": [
+                    500
+                ],
+                "RMaxCasts": [
+                    3
+                ],
+                "RMaxTargetsPerCast": [
+                    3
+                ],
+                "RRecastWindow": [
+                    15
+                ],
+                "RResetCasts": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "75/125/175 (+35% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% SS",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RResetCasts": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriRMissile",
+                    "speed": 1400,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilní",
+        "Nárazové poškození"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.05421
+        }
+    ],
+    "attack": {
+        "castTime": 0.2994012,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AhriBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AhriCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AhriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,982 @@
+{
+    "id": 82,
+    "alias": "Mordekaiser",
+    "name": "Mordekaiser",
+    "title": "il revenant di ferro",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/82.png",
+    "resource": "Scudo",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 645,
+        "healthPerLevel": 104,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MordekaiserPassive",
+            "name": "Ascesa delle Tenebre",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserpassive.png",
+            "ranks": 1,
+            "summary": "Mordekaiser ottiene una potente aura di danni e velocità di movimento dopo aver mandato a segno 3 attacchi o abilità contro campioni o mostri.",
+            "description": "Gli attacchi di Mordekaiser infliggono 40% potere magico danni magici aggiuntivi.\nMordekaiser si ricopre di energia negativa dopo aver messo a segno tre attacchi o abilità base contro campioni o mostri della giungla. L'energia negativa infligge 5 (+30% potere magico) (+ 1–5% (Livello 1–18) salute massima del bersaglio) danni magici al secondo e gli conferisce 3/6/9% (Livello 1/6/11) velocità di movimento.",
+            "details": "L'aura di danni e la velocità di movimento rimangono attive per 4 secondi e si rigenerano con ogni abilità o attacco che colpisce un campione o un mostro della giungla.\nQuesta abilità infligge un massimo di 40–200 (Livello 1–18) danni al secondo ai mostri.",
+            "markup": "Gli attacchi di Mordekaiser infliggono <magicDamage><number of=\"BonusAPAuto\">40% potere magico</number> danni magici</magicDamage> aggiuntivi.<br><br>Mordekaiser si ricopre di energia negativa dopo aver messo a segno tre attacchi o abilità base contro campioni o mostri della giungla. L'energia negativa infligge <magicDamage><number of=\"AuraDamagePerStack\">5 (+30% potere magico)</number> (+ <number of=\"PercentHealthForAura\" unit=\"%\">1–5% (Livello 1–18)</number> salute massima del bersaglio) danni magici al secondo</magicDamage> e gli conferisce <speed><number of=\"PassiveMovementSpeed\" times=\"100\" unit=\"%\">3/6/9% (Livello 1/6/11)</number> velocità di movimento</speed>.",
+            "values": {
+                "CombatTrackingDuration": [
+                    4
+                ],
+                "DoTRadius": [
+                    375
+                ],
+                "FuryForAutoHit": [
+                    1
+                ],
+                "FuryForEHit": [
+                    1
+                ],
+                "FuryForQHit": [
+                    1
+                ],
+                "MaximumStacks": [
+                    3
+                ],
+                "MovementSpeed": [
+                    0.03
+                ],
+                "PercentAPAddedToAutos": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "AuraDamagePerStack": {
+                    "text": "5 (+30% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% potere magico",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "BonusAPAuto": {
+                    "text": "40% potere magico",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxAuraMonsterDamage": {
+                    "text": "40–200 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                49.4118,
+                                58.8235,
+                                68.2353,
+                                77.6471,
+                                87.0588,
+                                96.4706,
+                                105.882,
+                                115.294,
+                                124.706,
+                                134.118,
+                                143.529,
+                                152.941,
+                                162.353,
+                                171.765,
+                                181.176,
+                                190.588,
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMovementSpeed": {
+                    "text": "3/6/9% (Livello 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthForAura": {
+                    "text": "1–5 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.23529,
+                                1.47059,
+                                1.70588,
+                                1.94118,
+                                2.17647,
+                                2.41176,
+                                2.64706,
+                                2.88235,
+                                3.11765,
+                                3.35294,
+                                3.58824,
+                                3.82353,
+                                4.05882,
+                                4.29412,
+                                4.52941,
+                                4.76471,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "MordekaiserQ",
+            "name": "Annientamento",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                675
+            ],
+            "summary": "Mordekaiser colpisce il terreno con la sua mazza infliggendo danni a ogni nemico colpito. I danni aumentano quando si colpisce un singolo nemico.",
+            "description": "Mordekaiser colpisce il terreno con Crepuscolo infliggendo 80–143/115–178/150–213/185–248/220–283 (Livello 1–18) (+70% potere magico) (+120% attacco fisico bonus) danni magici, che aumentano a 104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Livello 1–18) (+91/94.5/98/101.5/105% potere magico) (+156/162/168/174/180% attacco fisico bonus) se colpisce un solo nemico.",
+            "markup": "Mordekaiser colpisce il terreno con Crepuscolo infliggendo <magicDamage><number of=\"QDamage\">80–143/115–178/150–213/185–248/220–283 (Livello 1–18) (+70% potere magico) (+120% attacco fisico bonus)</number> danni magici</magicDamage>, che aumentano a <magicDamage><number of=\"EmpoweredDamageTooltip\">104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Livello 1–18) (+91/94.5/98/101.5/105% potere magico) (+156/162/168/174/180% attacco fisico bonus)</number></magicDamage> se colpisce un solo nemico.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Danni isolamento",
+                    "text": "130/135/140/145/150%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    0.7
+                ],
+                "IsolationScalar": [
+                    1.3,
+                    1.35,
+                    1.4,
+                    1.45,
+                    1.5
+                ],
+                "IsolationTooltip": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "MaceLength": [
+                    625
+                ],
+                "MaceStartDistance": [
+                    400
+                ],
+                "QBaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "RectangleWidth": [
+                    160
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageTooltip": {
+                    "text": "104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Livello 1–18) (+91/94.5/98/101.5/105% potere magico) (+156/162/168/174/180% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    113.1,
+                                    122.2,
+                                    131.3,
+                                    140.4,
+                                    149.5,
+                                    158.6,
+                                    167.7,
+                                    176.8,
+                                    185.9
+                                ],
+                                [
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    164.7,
+                                    174.15,
+                                    183.6,
+                                    193.05,
+                                    202.5,
+                                    211.95,
+                                    221.4,
+                                    230.85,
+                                    240.3
+                                ],
+                                [
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    219.8,
+                                    229.6,
+                                    239.4,
+                                    249.2,
+                                    259,
+                                    268.8,
+                                    278.6,
+                                    288.4,
+                                    298.2
+                                ],
+                                [
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    278.4,
+                                    288.55,
+                                    298.7,
+                                    308.85,
+                                    319,
+                                    329.15,
+                                    339.3,
+                                    349.45,
+                                    359.6
+                                ],
+                                [
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    340.5,
+                                    351,
+                                    361.5,
+                                    372,
+                                    382.5,
+                                    393,
+                                    403.5,
+                                    414,
+                                    424.5
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "91/94.5/98/101.5/105% potere magico",
+                            "values": [
+                                0.91,
+                                0.945,
+                                0.98,
+                                1.015,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "156/162/168/174/180% attacco fisico bonus",
+                            "values": [
+                                1.56,
+                                1.62,
+                                1.68,
+                                1.74,
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "80–143/115–178/150–213/185–248/220–283 (Livello 1–18) (+70% potere magico) (+120% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    87,
+                                    94,
+                                    101,
+                                    108,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143
+                                ],
+                                [
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178
+                                ],
+                                [
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213
+                                ],
+                                [
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248
+                                ],
+                                [
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248,
+                                    255,
+                                    262,
+                                    269,
+                                    276,
+                                    283
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% potere magico",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% attacco fisico bonus",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                675
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MordekaiserW",
+            "name": "Incrollabile",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                25000
+            ],
+            "summary": "Mordekaiser accumula i danni che infligge e subisce per creare uno scudo. Può consumare lo scudo per curarsi.",
+            "description": "Passiva: Mordekaiser conserva 45% danni inflitti e 7.5% danni subiti.\nAttiva: Mordekaiser converte i danni conservati in uno scudo. Può rilanciare questa abilità per recuperare salute pari a 35/37.5/40/42.5/45% dello scudo rimanente.\nScudo minimo: 5% salute massima\nScudo massimo: 30% salute massima",
+            "details": "Lo scudo decresce con il passare del tempo.\nI danni conservati inflitti dai non campioni sono ridotti del 75%.",
+            "markup": "<passive>Passiva:</passive> Mordekaiser conserva <number of=\"DamageConversion\" times=\"100\" unit=\"%\">45%</number> danni inflitti e <number of=\"DamageTakenConversion\" times=\"100\" unit=\"%\">7.5%</number> danni subiti.<br><br><active>Attiva:</active> Mordekaiser converte i danni conservati in uno <shield>scudo</shield>. Può <recast>rilanciare</recast> questa abilità per recuperare <healing>salute pari a <number of=\"HealingPercent\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number> dello scudo rimanente</healing>.<br><br>Scudo minimo: <shield><number of=\"MinHealthTooltip\">5% salute massima</number></shield><br>Scudo massimo: <shield><number of=\"MaxHealthTooltip\">30% salute massima</number></shield>",
+            "levelUp": [
+                {
+                    "name": "Percentuale guarigione",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    0.05
+                ],
+                "DamageConversion": [
+                    0.45
+                ],
+                "DamageTakenConversion": [
+                    0.075
+                ],
+                "DecayPerSecond": [
+                    0.005
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealingPercent": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MaxHealthCap": [
+                    0.3
+                ],
+                "MinionPenalty": [
+                    0.25
+                ],
+                "TimeBeforeDecay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "HealthDecay": {
+                    "text": "0.5% salute base",
+                    "parts": [
+                        {
+                            "by": "base health",
+                            "text": "0.5% salute base",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthTooltip": {
+                    "text": "30% salute massima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "30% salute massima",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinHealthTooltip": {
+                    "text": "5% salute massima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% salute massima",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MordekaiserE",
+            "name": "Stretta mortale",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaisere.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                700
+            ],
+            "summary": "Mordekaiser attira i nemici in un'area.",
+            "description": "Passiva: Mordekaiser ottiene 5/9/13/17/21% penetrazione magica.\nAttiva: attira i nemici verso di sé, infliggendo 60/80/100/120/140 (+45% potere magico) danni magici.",
+            "markup": "<spellPassive>Passiva:</spellPassive> Mordekaiser ottiene <magicPen><number of=\"MagicPen\" times=\"100\" unit=\"%\">5/9/13/17/21%</number> penetrazione magica</magicPen>.<br><br><spellActive>Attiva:</spellActive> attira i nemici verso di sé, infliggendo <magicDamage><number of=\"TotalDamage\">60/80/100/120/140 (+45% potere magico)</number> danni magici.</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "Percentuale penetrazione magica",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "Danni",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "DelayBeforeMovement": [
+                    0.5
+                ],
+                "KnockTowardsDistance": [
+                    250
+                ],
+                "MagicPen": [
+                    0.05,
+                    0.09,
+                    0.13,
+                    0.17,
+                    0.21
+                ],
+                "MaxDistance": [
+                    550
+                ],
+                "StandAsideRange": [
+                    900
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/80/100/120/140 (+45% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% potere magico",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MordekaiserEMissile",
+                    "speed": 3000,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MordekaiserR",
+            "name": "Regno della Morte",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                650
+            ],
+            "summary": "Mordekaiser trascina la sua vittima in un'altra dimensione e ruba parte delle sue statistiche. Se la uccide, tiene le statistiche rubate fino alla rigenerazione della vittima.",
+            "description": "Mordekaiser porta con sé un campione nel Regno della Morte per 7 secondi, rubando il 10% delle sue statistiche principali per la durata.\nSe Mordekaiser uccide il nemico nel Regno della Morte consuma la sua anima e mantiene le statistiche rubate fino alla rigenerazione del bersaglio.",
+            "details": "Le statistiche principali sono: potere magico, attacco fisico, velocità d'attacco, armatura, resistenza magica e salute massima.",
+            "markup": "Mordekaiser porta con sé un campione nel Regno della Morte per <number of=\"SpiritRealmDuration\">7</number> secondi, rubando il <number of=\"StatStealPercentScalar\" times=\"100\" unit=\"%\">10%</number> delle sue statistiche principali per la durata.<br><br>Se Mordekaiser uccide il nemico nel Regno della Morte consuma la sua anima e mantiene le statistiche rubate fino alla rigenerazione del bersaglio.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "GhostAPRatio": [
+                    0.6
+                ],
+                "SpiritRealmDuration": [
+                    7
+                ],
+                "StatStealPercentScalar": [
+                    0.1
+                ],
+                "ZoneRadius": [
+                    1200
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "MordekaiserRWispMis",
+                    "speed": 250000
+                },
+                {
+                    "spell": "MordekaiserSoulMissile",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Duellante",
+        "Danni sostenuti"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02619
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MordekaiserBasicAttack",
+            "probability": 1,
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MordekaiserBasicAttack2",
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

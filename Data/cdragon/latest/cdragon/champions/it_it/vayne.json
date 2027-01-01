@@ -1,0 +1,702 @@
+{
+    "id": 67,
+    "alias": "Vayne",
+    "name": "Vayne",
+    "title": "la cacciatrice notturna",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/67.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 23,
+        "armorPerLevel": 4.6,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.35,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 98,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.08,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 232,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VaynePassive",
+            "name": "Cacciatrice notturna",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_p.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "Vayne dà la caccia ai malfattori in modo implacabile e guadagna velocità di movimento mentre si muove verso i campioni nemici vicini.",
+            "description": "Vayne dà la caccia ai malfattori in modo implacabile e guadagna 30 velocità di movimento mentre si muove verso i campioni nemici vicini.",
+            "markup": "Vayne dà la caccia ai malfattori in modo implacabile e guadagna <number of=\"MovementSpeed\">30</number> velocità di movimento mentre si muove verso i campioni nemici vicini.",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "VayneTumble",
+            "name": "Capriola",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Vayne fa una capriola, cercando di piazzare il suo prossimo colpo con precisione. Il suo prossimo attacco infligge danni bonus.",
+            "description": "Vayne rotola per una breve distanza e infligge 85/95/105/115/125% attacco fisico (+50% potere magico) danni fisici in più con il suo prossimo attacco.\nQuesta abilità attiva gli effetti sull'incantesimo quando infligge danni.",
+            "markup": "Vayne rotola per una breve distanza e infligge <physicalDamage><number of=\"ADRatioBonus\">85/95/105/115/125% attacco fisico (+50% potere magico)</number> danni fisici</physicalDamage> in più con il suo prossimo attacco.<br><br><rules>Questa abilità attiva gli effetti sull'incantesimo quando infligge danni.</rules>",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "Percentuale rapporto attacco fisico",
+                    "text": "85/95/105/115/125%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "CanBonusDamageCrit": [
+                    0
+                ],
+                "Duration": [
+                    3
+                ],
+                "TotalADRatio": [
+                    0.85,
+                    0.95,
+                    1.05,
+                    1.15,
+                    1.25
+                ]
+            },
+            "formulas": {
+                "ADRatioBonus": {
+                    "text": "85/95/105/115/125% attacco fisico (+50% potere magico)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "85/95/105/115/125% attacco fisico",
+                            "values": [
+                                0.85,
+                                0.95,
+                                1.05,
+                                1.15,
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TotalADRatio": [
+                            0.5,
+                            0.6,
+                            0.7,
+                            0.8,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioBonus": {
+                            "text": "50/60/70/80/90% attacco fisico (+50% potere magico)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "50/60/70/80/90% attacco fisico",
+                                    "values": [
+                                        0.5,
+                                        0.6,
+                                        0.7,
+                                        0.8,
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% potere magico",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vayne rotola per una breve distanza e infligge 50/60/70/80/90% attacco fisico (+50% potere magico) danni fisici in più con il suo prossimo attacco.\nQuesta abilità attiva gli effetti sull'incantesimo quando infligge danni.",
+                    "markup": "Vayne rotola per una breve distanza e infligge <physicalDamage><number of=\"ADRatioBonus\">50/60/70/80/90% attacco fisico (+50% potere magico)</number> danni fisici</physicalDamage> in più con il suo prossimo attacco.<br><br><rules>Questa abilità attiva gli effetti sull'incantesimo quando infligge danni.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VayneSilveredBolts",
+            "name": "Dardi d'argento",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_w.png",
+            "ranks": 5,
+            "costText": "Passiva",
+            "range": [
+                750
+            ],
+            "summary": "Vayne usa come punte dei suoi dardi un raro metallo, tossico per tutte le creature malvagie. Il terzo attacco o abilità consecutivi contro lo stesso bersaglio infliggono una percentuale della salute massima del bersaglio come danni puri bonus.",
+            "description": "Passiva: ogni terzo attacco o abilità consecutivi contro un nemico infliggono un ulteriore 4/5.5/7/8.5/10% della salute massima del bersaglio in danni puri.",
+            "details": "Infligge un minimo di 40/55/70/85/100 danni.\nInfligge 140/155/170/185/200 danni ai mostri della giungla.",
+            "markup": "<spellPassive>Passiva</spellPassive>: ogni terzo attacco o abilità consecutivi contro un nemico infliggono un ulteriore <trueDamage><number of=\"TotalDamage\" times=\"100\" unit=\"%\">4/5.5/7/8.5/10%</number> della salute massima del bersaglio in danni puri</trueDamage>.",
+            "levelUp": [
+                {
+                    "name": "Percentuale danni puri",
+                    "text": "4/5.5/7/8.5/10%"
+                },
+                {
+                    "name": "Danni minimi",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Danni ai mostri",
+                    "text": "140/155/170/185/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "DamageFloor": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DamageVsMonsters": [
+                    140,
+                    155,
+                    170,
+                    185,
+                    200
+                ],
+                "DebuffDuration": [
+                    3.5
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.055,
+                    0.07,
+                    0.085,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "4/5.5/7/8.5/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.055,
+                                0.07,
+                                0.085,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthRatio": [
+                            0.03,
+                            0.035,
+                            0.04,
+                            0.045,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "3/3.5/4/4.5/5%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045,
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: ogni terzo attacco o abilità consecutivi contro un nemico infliggono un ulteriore 3/3.5/4/4.5/5% della salute massima del bersaglio in danni puri.",
+                    "markup": "<spellPassive>Passiva</spellPassive>: ogni terzo attacco o abilità consecutivi contro un nemico infliggono un ulteriore <trueDamage><number of=\"TotalDamage\" times=\"100\" unit=\"%\">3/3.5/4/4.5/5%</number> della salute massima del bersaglio in danni puri</trueDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VayneCondemn",
+            "name": "Condanna",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Vayne estrae la sua balestra pesante dalla schiena e spara un grosso dardo al suo bersaglio, infliggendo danni e respingendolo. Se collide contro un muro, il suo avversario rimane impalato, subisce danni bonus ed è stordito.",
+            "description": "Vayne spara un dardo che respinge e infligge 50/85/120/155/190 (+50% attacco fisico bonus) danni fisici. Se il bersaglio colpisce il terreno, subisce 75/127.5/180/232.5/285 (+75% attacco fisico bonus) danni fisici bonus e viene stordito per 1.5 secondi.",
+            "markup": "Vayne spara un dardo che <status>respinge</status> e infligge <physicalDamage><number of=\"TotalDamage\">50/85/120/155/190 (+50% attacco fisico bonus)</number> danni fisici</physicalDamage>. Se il bersaglio colpisce il terreno, subisce <physicalDamage><number of=\"EmpoweredDamageTT\">75/127.5/180/232.5/285 (+75% attacco fisico bonus)</number> danni fisici bonus</physicalDamage> e viene <status>stordito</status> per <number of=\"StunDuration\">1.5</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Danni",
+                    "text": "50/85/120/155/190"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "KnockbackDistance": [
+                    475
+                ],
+                "StunDamage": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageTT": {
+                    "text": "75/127.5/180/232.5/285 (+75% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                127.5,
+                                180,
+                                232.5,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% attacco fisico bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+50% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% attacco fisico bonus",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VayneCondemnMissile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VayneInquisition",
+            "name": "Ora finale",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Preparandosi per un confronto epico, Vayne guadagna attacco fisico aumentato, Invisibilità durante Capriola, ricarica ridotta per Capriola e una velocità di movimento bonus maggiore da Cacciatrice notturna.",
+            "description": "Vayne ottiene 35/50/65 attacco fisico per 8/10/12 secondi, che aumentano di 4 secondi ogni volta che un campione danneggiato da Vayne muore entro 3 secondi. Inoltre, per la durata:\n• Cacciatrice notturna conferisce invece 90 velocità di movimento.\n• La ricarica di Capriola è ridotta del 30/40/50% e conferisce Invisibilità per 1 secondo.",
+            "details": "Le unità invisibili non possono essere rivelate, se non dalle torri o da Visione magica.\nLa durata dell'abilità non può essere aumentata oltre la sua durata massima.",
+            "markup": "Vayne ottiene <physicalDamage><number of=\"BonusAttackDamage\">35/50/65</number> attacco fisico</physicalDamage> per <number of=\"BaseDuration\">8/10/12</number> secondi, che aumentano di <number of=\"DurationToAdd\">4</number> secondi ogni volta che un campione danneggiato da Vayne muore entro <number of=\"DamagedMarkerDuration\">3</number> secondi. Inoltre, per la durata:<li><spellName>Cacciatrice notturna</spellName> conferisce invece <speed><number of=\"MovementSpeed\">90</number> velocità di movimento</speed>.<li>La ricarica di <spellName>Capriola</spellName> è ridotta del <number of=\"TumbleCDReduction\" unit=\"%\">30/40/50%</number> e conferisce <keywordStealth>Invisibilità</keywordStealth> per <number of=\"TumbleStealthDuration\">1</number> secondo.",
+            "levelUp": [
+                {
+                    "name": "Ricarica",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Durata",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "Attacco fisico bonus",
+                    "text": "35/50/65"
+                },
+                {
+                    "name": "Riduzione ricarica Capriola",
+                    "text": "30/40/50%"
+                }
+            ],
+            "values": {
+                "BaseDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "BonusAttackDamage": [
+                    35,
+                    50,
+                    65
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "DurationToAdd": [
+                    4
+                ],
+                "MovementSpeed": [
+                    90
+                ],
+                "TumbleCDReduction": [
+                    30,
+                    40,
+                    50
+                ],
+                "TumbleStealthDuration": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusAttackDamage": [
+                            10,
+                            20,
+                            30
+                        ]
+                    },
+                    "description": "Vayne ottiene 10/20/30 attacco fisico per 8/10/12 secondi, che aumentano di 4 secondi ogni volta che un campione danneggiato da Vayne muore entro 3 secondi. Inoltre, per la durata:\n• Cacciatrice notturna conferisce invece 90 velocità di movimento.\n• La ricarica di Capriola è ridotta del 30/40/50% e conferisce Invisibilità per 1 secondo.",
+                    "markup": "Vayne ottiene <physicalDamage><number of=\"BonusAttackDamage\">10/20/30</number> attacco fisico</physicalDamage> per <number of=\"BaseDuration\">8/10/12</number> secondi, che aumentano di <number of=\"DurationToAdd\">4</number> secondi ogni volta che un campione danneggiato da Vayne muore entro <number of=\"DamagedMarkerDuration\">3</number> secondi. Inoltre, per la durata:<li><spellName>Cacciatrice notturna</spellName> conferisce invece <speed><number of=\"MovementSpeed\">90</number> velocità di movimento</speed>.<li>La ricarica di <spellName>Capriola</spellName> è ridotta del <number of=\"TumbleCDReduction\" unit=\"%\">30/40/50%</number> e conferisce <keywordStealth>Invisibilità</keywordStealth> per <number of=\"TumbleStealthDuration\">1</number> secondo."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Ipercarry",
+        "Furtività"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02033
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

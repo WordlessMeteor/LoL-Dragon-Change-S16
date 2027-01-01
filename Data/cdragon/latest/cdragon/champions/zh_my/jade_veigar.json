@@ -1,0 +1,583 @@
+{
+    "id": 60045,
+    "alias": "Jade_Veigar",
+    "name": "维迦",
+    "title": "邪恶小法师",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60045.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 19.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.65,
+        "attackDamagePerLevel": 2.65,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 437,
+        "healthPerLevel": 82,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VeigarPassive",
+            "name": "均衡之势",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigar_entropy.png",
+            "ranks": 1,
+            "summary": "维迦会根据已损失魔力值提升魔力回复。",
+            "description": "维迦会根据自身已损失魔力值，获得最多100%额外魔力回复。",
+            "markup": "维迦会根据自身已损失魔力值，获得最多<scaleMana><number of=\"MaximumRegenPercent\" unit=\"%\">100%</number>额外魔力回复</scaleMana>。",
+            "values": {
+                "MaximumRegenPercent": [
+                    100
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VeigarBalefulStrike",
+            "name": "黑暗祭祀",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarbalefulstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                650
+            ],
+            "summary": "朝目标敌人释放黑暗能量，造成魔法伤害。如果有单位被击杀，维迦就会永久获得魔法攻击。",
+            "description": "主动：维迦朝目标敌人释放黑暗能量，造成80/125/170/215/260 (+65% 法术强度)魔法伤害。如果目标被击杀，维迦会获得1魔法攻击。此加成对英雄、大型士兵和大型野怪时效果翻倍。\n被动：维迦通过任意来源的伤害击杀一名英雄时，获得1/2/3/4/5魔法攻击。\n额外魔法攻击：+@f1@",
+            "markup": "<spellActive>主动：</spellActive>维迦朝目标敌人释放黑暗能量，造成<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+65% 法术强度)</number>魔法伤害</magicDamage>。如果目标被击杀，维迦会获得<magicDamage><number of=\"APPerStack\">1</number>魔法攻击</magicDamage>。此加成对英雄、大型士兵和大型野怪时效果翻倍。<br><br><spellPassive>被动：</spellPassive>维迦通过任意来源的伤害击杀一名英雄时，获得<magicDamage><number of=\"APPerKill\">1/2/3/4/5</number>魔法攻击</magicDamage>。<br><br>额外<magicDamage>魔法攻击：+@f1@</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "每次击杀的魔法攻击",
+                    "text": "1/2/3/4/5"
+                }
+            ],
+            "values": {
+                "APPerKill": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "APPerStack": [
+                    1
+                ],
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+65% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 法术强度",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarBalefulStrike",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_VeigarBalefulStrikeDisplay",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VeigarDarkMatter",
+            "name": "黑暗物质",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigardarkmatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 魔力",
+            "range": [
+                950
+            ],
+            "summary": "维迦从天际召唤一大团黑暗物质轰击目标区域，落地后造成魔法伤害。",
+            "description": "1.2秒后，黑暗物质将从天而降至目标区域，造成120/170/220/270/320 (+100% 法术强度)魔法伤害。",
+            "markup": "<number of=\"ImpactDelay\">1.2</number>秒后，黑暗物质将从天而降至目标区域，造成<magicDamage><number of=\"TotalDamage\">120/170/220/270/320 (+100% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "120/170/220/270/320"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    120,
+                    170,
+                    220,
+                    270,
+                    320
+                ],
+                "ImpactDelay": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220/270/320 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220,
+                                270,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VeigarEventHorizon",
+            "name": "扭曲空间",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigareventhorizon.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 魔力",
+            "range": [
+                725
+            ],
+            "summary": "末日魔王 维迦在目标区域创造一个能够维持3秒的扭曲空间，穿过此区域边界的敌人将会受到短暂晕眩效果。",
+            "description": "维迦在目标区域创造一个能够维持3秒的扭曲空间，穿过此区域边界的敌人将会受到晕眩效果，持续1.5/1.75/2/2.25/2.5秒。",
+            "details": "每次施放“扭曲空间”仅会对敌人造成一次晕眩效果。",
+            "markup": "维迦在目标区域创造一个能够维持<number of=\"CageDuration\">3</number>秒的扭曲空间，穿过此区域边界的敌人将会受到<status>晕眩</status>效果，持续<number of=\"StunDuration\">1.5/1.75/2/2.25/2.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "晕眩时间：",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "CageDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VeigarR",
+            "name": "能量爆裂",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarprimordialburst.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                125,
+                175,
+                225
+            ],
+            "costText": "125/175/225 魔力",
+            "range": [
+                650
+            ],
+            "summary": "引爆敌方英雄，造成大量基础魔法伤害，并额外造成相当于目标魔法攻击80%的魔法伤害。",
+            "description": "维迦轰击一名敌方英雄，造成250/375/500 (+120% 法术强度)外加目标魔法攻击80%的魔法伤害。",
+            "markup": "维迦轰击一名敌方英雄，造成<magicDamage><number of=\"MinDamage\">250/375/500 (+120% 法术强度)</number>外加目标魔法攻击<number of=\"EnemyAPRatio\" times=\"100\" unit=\"%\">80%</number>的魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "250/375/500"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "130/110/90"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "125/175/225"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    250,
+                    375,
+                    500
+                ],
+                "EnemyAPRatio": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinDamage": {
+                    "text": "250/375/500 (+120% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                375,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 法术强度",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarR",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "超强输出",
+        "爆发型"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3055,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VeigarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VeigarCritAttack",
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VeigarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

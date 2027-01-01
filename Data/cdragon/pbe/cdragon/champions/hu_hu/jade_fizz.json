@@ -1,0 +1,742 @@
+{
+    "id": 60105,
+    "alias": "Jade_Fizz",
+    "name": "Fizz",
+    "title": "Az árapály trükkmestere",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60105.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 20.1,
+        "armorPerLevel": 3.4,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 86,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.3100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FizzPassive",
+            "name": "Fürge harcos",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpassive.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "A fürge Fizz képes keresztülhaladni az egységeken, és csökkentett fizikai sebzést szenved el az alaptámadásoktól.",
+            "description": "A fürge Fizz képes keresztülhaladni az egységeken, és az alaptámadások esetén 4/6/8/10/12/14 (Szint 1/4/7/10/13/16) egységgel csökkentett sebzést szenved el.",
+            "markup": "A fürge Fizz képes keresztülhaladni az egységeken, és az alaptámadások esetén <number of=\"DamageReductionCalc\">4/6/8/10/12/14 (Szint 1/4/7/10/13/16)</number> egységgel csökkentett sebzést szenved el.",
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4/6/8/10/12/14 (Szint 1/4/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                12,
+                                12,
+                                12,
+                                14,
+                                14,
+                                14
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FizzQ",
+            "name": "Haldöfés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpiercingstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Fizz lesújt a célpontjára, majd átgázol rajta, miközben varázssebzést okoz és találati hatásokat alkalmaz.",
+            "description": "Fizz keresztülront a célponton, 10/40/70/100/130 (+40% varázserő) varázssebzést okozva neki. Ez a képesség aktiválhatja a találati hatásokat.",
+            "markup": "Fizz keresztülront a célponton, <magicDamage><number of=\"QDamage\">10/40/70/100/130 (+40% varázserő)</number> varázssebzést</magicDamage> okozva neki. Ez a képesség aktiválhatja a találati hatásokat.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "DashDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/40/70/100/130 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FizzW",
+            "name": "Tengerkő szigony",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzseastonepassive.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Fizz szigonya húsba maró sebeket ejt, és a célpont a hiányzó életerejével arányos varázssebzést szenved el.",
+            "description": "Passzív: Fizz támadásai húsba maró sérüléseket okoznak az ellenfélnek, és 3 másodpercen át 30/40/50/60/70 (+35% varázserő), valamint a célpont hiányzó életerejének 4/5/6/7/8%-ával egyenlő varázssebzést okoznak. (Maximális sebzés minionok ellen: 300).\nAktív: 5 másodpercig Fizz támadásai további 10/15/20/25/30 (+20% varázserő) varázssebzést okoznak találatkor, és Súlyos seb hatást alkalmaznak a célpontra, 50%-kal csökkentve a beérkező gyógyítást.",
+            "details": "Súlyos seb: csökkenti a gyógyító és a regeneráló hatások hatékonyságát.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Fizz támadásai húsba maró sérüléseket okoznak az ellenfélnek, és <number of=\"PassiveDoTDuration\">3</number> másodpercen át <magicDamage><number of=\"DoTDamage\">30/40/50/60/70 (+35% varázserő)</number>, valamint a célpont hiányzó életerejének <number of=\"MaxHealthScaling\" times=\"100\" unit=\"%\">4/5/6/7/8%</number>-ával egyenlő</magicDamage> <magicDamage>varázssebzést</magicDamage> okoznak. (Maximális sebzés minionok ellen: <number of=\"MaxMonsterDamage\">300</number>).<br><br><spellActive>Aktív:</spellActive> <number of=\"ActiveDuration\">5</number> másodpercig Fizz támadásai további <magicDamage><number of=\"ActiveDamage\">10/15/20/25/30 (+20% varázserő)</number> varázssebzést</magicDamage> okoznak találatkor, és <status>Súlyos seb</status> hatást alkalmaznak a célpontra, <number of=\"GrievousWounds\" times=\"100\" unit=\"%\">50%</number>-kal csökkentve a beérkező gyógyítást.",
+            "levelUp": [
+                {
+                    "name": "Passzív sebzés",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Hiányzó életerővel arányos sebzés",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "Aktív sebzés",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ActiveDuration": [
+                    5
+                ],
+                "ActiveRatio": [
+                    0.2
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DoTRatio": [
+                    0.35
+                ],
+                "DotRate": [
+                    0.5
+                ],
+                "GrievousWounds": [
+                    0.5
+                ],
+                "MaxHealthScaling": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxMonsterDamage": [
+                    300
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "WoundsDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "10/15/20/25/30 (+20% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% varázserő",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/40/50/60/70 (+35% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% varázserő",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FizzE",
+            "name": "Játékos / Trükkmester",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzjump.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Fizz a levegőbe szökken, és kecsesen a szigonyán landol. Ezalatt nem célozható meg. Innen Fizz a földre dobbanhat, vagy egy újabb ugrást hajthat végre, mielőtt visszapattanna a földre.",
+            "description": "Fizz a kurzor felé szökell, és a lándzsájára érkezve megcélozhatatlanná válik, majd a földre ugrik, és ezzel 70/120/170/220/270 (+75% varázserő) varázssebzést okoz a közeli ellenfeleknek, miközben 2 másodpercre 40/45/50/55/60%-kal lelassítja őket.\nHa Fizz a lándzsája tetején áll, a képesség újbóli aktiválásával Fizz ismét a kurzor felé ugrik, és a földre csapódás helyett egy kisebb területen 70/120/170/220/270 (+75% varázserő) varázssebzést okoz a közeli ellenséges egységeknek.",
+            "markup": "Fizz a kurzor felé szökell, és a lándzsájára érkezve megcélozhatatlanná válik, majd a földre ugrik, és ezzel <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek, miközben <number of=\"SlowDuration\">2</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number>-kal <status>lelassítja</status> őket.<br><br>Ha Fizz a lándzsája tetején áll, a képesség újbóli aktiválásával Fizz ismét a kurzor felé ugrik, és a földre csapódás helyett egy kisebb területen <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenséges egységeknek.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "70/120/170/220/270 (+75% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% varázserő",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "Fizz a kurzor felé szökell, és a lándzsájára érkezve megcélozhatatlanná válik, majd a földre ugrik, és ezzel 70/120/170/220/270 (+75% varázserő) varázssebzést okoz a közeli ellenfeleknek, miközben 2 másodpercre 50/55/60/65/70%-kal lelassítja őket.\nHa Fizz a lándzsája tetején áll, a képesség újbóli aktiválásával Fizz ismét a kurzor felé ugrik, és a földre csapódás helyett egy kisebb területen 70/120/170/220/270 (+75% varázserő) varázssebzést okoz a közeli ellenséges egységeknek.",
+                    "markup": "Fizz a kurzor felé szökell, és a lándzsájára érkezve megcélozhatatlanná válik, majd a földre ugrik, és ezzel <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek, miközben <number of=\"SlowDuration\">2</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number>-kal <status>lelassítja</status> őket.<br><br>Ha Fizz a lándzsája tetején áll, a képesség újbóli aktiválásával Fizz ismét a kurzor felé ugrik, és a földre csapódás helyett egy kisebb területen <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenséges egységeknek."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FizzR",
+            "name": "Hatalmas cápa",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzmarinerdoom.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1275
+            ],
+            "summary": "Fizz egy mágikus halat enged szabadjára, amely rátapad az ellenfelekre, vagy egy terület felett lebeg, és lelassítja a hőst, akire rátapad. Rövid késleltetés után egy cápa tör elő a föld alól, sebzést okozva a hal körüli ellenfeleknek, és félrelökve őket.",
+            "description": "Fizz egy mágikus halat enged el egy adott helyre, amely rátapad az ellenséges hősökre, és 1.5 másodpercre 50/60/70%-kal lassítja őket. Ha a hal nem talál el egy ellenséges hőst, rövid ideig a földön marad, és rátapad az első ellenséges hősre, aki átsétál rajta.\n1.5 másodperc után egy cápa tör elő a földből, amely egy nagy területen 200/325/450 (+100% varázserő) varázssebzést okoz, fellöki a célpontot, akire a hal rátapadt, hátralöki a többi ellenfelet, és 1.5 másodpercre 50/60/70%-kal lelassít minden eltalált ellenfelet.",
+            "markup": "Fizz egy mágikus halat enged el egy adott helyre, amely rátapad az ellenséges hősökre, és <number of=\"SlowDuration\">1.5</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number>-kal <status>lassítja</status> őket. Ha a hal nem talál el egy ellenséges hőst, rövid ideig a földön marad, és rátapad az első ellenséges hősre, aki átsétál rajta.<br><br><number of=\"DetonationTime\">1.5</number> másodperc után egy cápa tör elő a földből, amely egy nagy területen <magicDamage><number of=\"TotalDamage\">200/325/450 (+100% varázserő)</number> varázssebzést</magicDamage> okoz, <status>fellöki</status> a célpontot, akire a hal rátapadt, <status>hátralöki</status> a többi ellenfelet, és <number of=\"SlowDuration\">1.5</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number>-kal <status>lelassít</status> minden eltalált ellenfelet.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "AOESize": [
+                    350
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DetonationTime": [
+                    1.5
+                ],
+                "KnockDistance": [
+                    150
+                ],
+                "KnockModifier": [
+                    150
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SnagDistance": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_FizzRMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1275
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hirtelen sebzés",
+        "Mobil"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzWBasicAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

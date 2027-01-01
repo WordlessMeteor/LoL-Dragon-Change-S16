@@ -1,0 +1,800 @@
+{
+    "id": 60037,
+    "alias": "Jade_Sona",
+    "name": "Sona",
+    "title": "Wirtuozka Strun",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60037.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 15.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 450,
+        "healthPerLevel": 70,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 310,
+        "manaPerLevel": 45,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SonaPassive",
+            "name": "Akord Potęgi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_powerchordcharged.png",
+            "ranks": 1,
+            "summary": "Co kilka rzuconych zaklęć następny atak Sony zada dodatkowe obrażenia magiczne i sprawi, że jej cel będzie zadawał zmniejszone obrażenia przez kilka sekund.",
+            "description": "Po rzuceniu 3 zaklęć następny atak podstawowy Sony zada 36–240 (Poziom 1–18) pkt. dodatkowych obrażeń magicznych i sprawi, że jej cel będzie zadawał o 30% mniej obrażeń przez 3 sek.\nAury utrzymują się przez 2 sek. po wyłączeniu.",
+            "markup": "Po rzuceniu <number of=\"PowerChordPassiveCountMax\">3</number> zaklęć następny atak podstawowy Sony zada <magicDamage><number of=\"PowerChordDamage\">36–240 (Poziom 1–18)</number> pkt. dodatkowych obrażeń magicznych</magicDamage> i sprawi, że jej cel będzie zadawał o <number of=\"DamageDebuff\" unit=\"%\">30%</number> mniej obrażeń przez <number of=\"DebuffDuration\">3</number> sek.<br><br><keywordMajor>Aury</keywordMajor> utrzymują się przez <number of=\"AuraPersistDuration\">2</number> sek. po wyłączeniu.",
+            "values": {
+                "AuraPersistDuration": [
+                    2
+                ],
+                "DamageDebuff": [
+                    30
+                ],
+                "DebuffDuration": [
+                    3
+                ],
+                "GlobalCooldown": [
+                    2
+                ],
+                "PowerChordPassiveCountMax": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PowerChordDamage": {
+                    "text": "36–240 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                36,
+                                48,
+                                60,
+                                72,
+                                84,
+                                96,
+                                108,
+                                120,
+                                132,
+                                144,
+                                156,
+                                168,
+                                180,
+                                192,
+                                204,
+                                216,
+                                228,
+                                240
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_SonaPassive_Missile",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SonaQ",
+            "name": "Hymn Odwagi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_hymnofvalor.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Sona gra Hymn Odwagi, zapewniając pobliskim sojuszniczym bohaterom dodatkowe obrażenia i moc umiejętności. Dodatkowo użycie tej umiejętności wysyła pociski dźwiękowe, co zadaje obrażenia magiczne dwóm najbliższym wrogim bohaterom lub potworom.",
+            "description": "Trwała aura: Zapewnia pobliskim sojuszniczym bohaterom 6/8/10/12/14 pkt. obrażeń od ataku i mocy umiejętności.\nUżycie: Zadaje 60/110/160/210/260 (+50% mocy umiejętności) pkt. obrażeń magicznych 2 najbliższym wrogom (traktując priorytetowo bohaterów).",
+            "markup": "<keywordMajor>Trwała aura:</keywordMajor> Zapewnia pobliskim sojuszniczym bohaterom <number of=\"APADBoost\">6/8/10/12/14</number> pkt. <physicalDamage>obrażeń od ataku</physicalDamage> i <magicDamage>mocy umiejętności</magicDamage>.<br><br><spellActive>Użycie:</spellActive> Zadaje <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+50% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> <number of=\"EnemiesToHit\">2</number> najbliższym wrogom (traktując priorytetowo bohaterów).",
+            "levelUp": [
+                {
+                    "name": "Obrażenia aury / moc umiejętności",
+                    "text": "6/8/10/12/14"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APADBoost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "DamageMissile": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "EnemiesToHit": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaQ_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaQ_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaQ_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SonaW",
+            "name": "Aria Wytrwałości",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_ariaofperseverance.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Sona gra Arię Wytrwałości, zapewniając pobliskim sojuszniczym bohaterom dodatkowy pancerz i odporność na magię. Dodatkowo użycie tej umiejętności wysyła uzdrawiające melodie, które leczą Sonę i pobliskiego rannego sojusznika.",
+            "description": "Trwała aura: Zapewnia pobliskim sojuszniczym bohaterom 8/12/16/20/24 pkt. pancerza i odporności na magię.\nUżycie: Leczy Sonę i najbardziej rannego z pobliskich bohaterów za 30/55/80/105/130 (+50% mocy umiejętności) pkt. zdrowia.",
+            "markup": "<keywordMajor>Trwała aura:</keywordMajor> Zapewnia pobliskim sojuszniczym bohaterom <number of=\"ARMRBoost\">8/12/16/20/24</number> pkt. <scaleArmor>pancerza</scaleArmor> i <scaleMR>odporności na magię</scaleMR>.<br><br><spellActive>Użycie:</spellActive> Leczy Sonę i najbardziej rannego z pobliskich bohaterów za <healing><number of=\"Healing\">30/55/80/105/130 (+50% mocy umiejętności)</number> pkt. zdrowia</healing>.",
+            "levelUp": [
+                {
+                    "name": "Pancerz i odporność na magię aury",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "Leczenie",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "ARMRBoost": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "Heal": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ]
+            },
+            "formulas": {
+                "Healing": {
+                    "text": "30/55/80/105/130 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_SonaW_Aura",
+                    "name": "Aria Wytrwałości",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/sona_ariaofperseverancegold.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        7
+                    ],
+                    "cost": [
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "60/65/70/75/80 Mana",
+                    "range": [
+                        1000
+                    ],
+                    "summary": "Sona gra Arię Wytrwałości, zapewniając pobliskim sojuszniczym bohaterom dodatkowy pancerz i odporność na magię. Dodatkowo użycie tej umiejętności wysyła uzdrawiające melodie, które leczą Sonę i pobliskiego rannego sojusznika.",
+                    "description": "Trwała aura: Zapewnia pobliskim sojuszniczym bohaterom 3/6/9/12/15 pkt. pancerza i odporności na magię.\nUżycie: Leczy Sonę i najbardziej rannego z pobliskich bohaterów za 40/60/80/100/120 (+25% mocy umiejętności) pkt. zdrowia.",
+                    "markup": "<keywordMajor>Trwała aura:</keywordMajor> Zapewnia pobliskim sojuszniczym bohaterom <number of=\"ARMRBoost\">3/6/9/12/15</number> pkt. <scaleArmor>pancerza</scaleArmor> i <scaleMR>odporności na magię</scaleMR>.<br><br><spellActive>Użycie:</spellActive> Leczy Sonę i najbardziej rannego z pobliskich bohaterów za <healing><number of=\"Healing\">40/60/80/100/120 (+25% mocy umiejętności)</number> pkt. zdrowia</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "Pancerz i odporność na magię aury",
+                            "text": "3/6/9/12/15"
+                        },
+                        {
+                            "name": "Pancerz i odporność na magię",
+                            "text": "3/6/9/12/15"
+                        },
+                        {
+                            "name": "Leczenie",
+                            "text": "40/60/80/100/120"
+                        },
+                        {
+                            "name": "Koszt (Mana)",
+                            "text": "60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ARMRBoost": [
+                            3,
+                            6,
+                            9,
+                            12,
+                            15
+                        ],
+                        "Heal": [
+                            40,
+                            60,
+                            80,
+                            100,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "Healing": {
+                            "text": "40/60/80/100/120 (+25% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% mocy umiejętności",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "Jade_SonaW_Attack",
+                            "speed": 1500,
+                            "castRange": [
+                                550
+                            ]
+                        },
+                        {
+                            "spell": "Jade_SonaW_AttackUpgrade",
+                            "speed": 1500,
+                            "castRange": [
+                                550
+                            ]
+                        },
+                        {
+                            "spell": "Jade_SonaW_Missile",
+                            "speed": 1300,
+                            "castRange": [
+                                10000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaW_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaW_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaW_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SonaE",
+            "name": "Pieśń Prędkości",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_songofdiscord.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Sona gra Pieśń Prędkości, zapewniając pobliskim sojusznikom dodatkową prędkość ruchu. Oprócz tego użycie tej umiejętności zapewnia pobliskim sojusznikom krótkie zwiększenie tej prędkości.",
+            "description": "Aura Nieugiętości: Zapewnia pobliskim sojusznikom 8/11/14/17/20 jedn. prędkości ruchu.\nUżycie: Zapewnia pobliskim sojusznikom 6/8/10/12/14% prędkości ruchu na 1.5 sek.",
+            "markup": "<keywordMajor>Aura Nieugiętości:</keywordMajor> Zapewnia pobliskim sojusznikom <speed><number of=\"MSBoost\">8/11/14/17/20</number> jedn. prędkości ruchu</speed>.<br><br><spellActive>Użycie:</spellActive> Zapewnia pobliskim sojusznikom <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">6/8/10/12/14%</number> prędkości ruchu</speed> na <number of=\"ActiveSpeedDuration\">1.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Prędkość ruchu aury",
+                    "text": "8/11/14/17/20"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "6/8/10/12/14%"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "ActiveSpeedDuration": [
+                    1.5
+                ],
+                "MSBoost": [
+                    8,
+                    11,
+                    14,
+                    17,
+                    20
+                ],
+                "MoveSpeedMod": [
+                    0.06,
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaE_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaE_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaE_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SonaR",
+            "name": "Crescendo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_crescendo.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                150,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Sona gra swoje arcydzieło, zmuszając wrogich bohaterów do tańca i zadając im obrażenia magiczne.",
+            "description": "Gra hipnotyzującą melodię, zadając wrogim bohaterom 150/250/350 (+70% mocy umiejętności) pkt. obrażeń magicznych i zmuszając ich do tańca na 1.5 sek.",
+            "markup": "Gra hipnotyzującą melodię, zadając wrogim bohaterom <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i zmuszając ich do <status>tańca</status> na <number of=\"StunDuration\">1.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "170/150/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaR",
+                    "speed": 2400,
+                    "width": 170,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaRDamage",
+                    "speed": 2400,
+                    "width": 170,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Ochrona sojusznika",
+        "Kontrola tłumu"
+    ],
+    "attack": {
+        "castTime": 0.26680326,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SonaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

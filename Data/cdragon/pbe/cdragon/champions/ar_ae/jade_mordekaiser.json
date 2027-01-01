@@ -1,0 +1,792 @@
+{
+    "id": 60082,
+    "alias": "Jade_Mordekaiser",
+    "name": "مورديكايزر",
+    "title": "سيد المعدن",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60082.png",
+    "resource": "الدرع",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 501,
+        "healthPerLevel": 80,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 120,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MordekaiserPassive",
+            "name": "الرجل الحديدي",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_ironman.png",
+            "ranks": 1,
+            "summary": "يتم تحويل نسبة مئوية من الضرر الذي تلحقه القدرات إلى درع مؤقت، يمتص الضرر المتلقى.",
+            "description": "يحول مورديكايزر 35% من الضرر الذي تلحقه قدراته إلى درع مؤقت (بحد أقصى 120–630 (المستوى 1–18)). يتلاشى الدرع بمقدار 3.6–18.9 (المستوى 1–18) كل ثانية.",
+            "details": "يكون فعالًا بنسبة 17.5% فقط ضد الأتباع.",
+            "markup": "يحول مورديكايزر <number of=\"SiphonValue\" times=\"100\" unit=\"%\">35%</number> من الضرر الذي تلحقه قدراته إلى <shield>درع مؤقت (بحد أقصى <number of=\"MaxShield\">120–630 (المستوى 1–18)</number>)</shield>. يتلاشى الدرع بمقدار <number of=\"{d4885602}\">3.6–18.9 (المستوى 1–18)</number> كل ثانية.",
+            "values": {
+                "Decay": [
+                    0.03
+                ],
+                "MinionSiphon": [
+                    0.175
+                ],
+                "SiphonValue": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MaxShield": {
+                    "text": "120–630 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                150,
+                                180,
+                                210,
+                                240,
+                                270,
+                                300,
+                                330,
+                                360,
+                                390,
+                                420,
+                                450,
+                                480,
+                                510,
+                                540,
+                                570,
+                                600,
+                                630
+                            ]
+                        }
+                    ]
+                },
+                "{d4885602}": {
+                    "text": "3.6–18.9 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.6,
+                                4.5,
+                                5.4,
+                                6.3,
+                                7.2,
+                                8.1,
+                                9,
+                                9.9,
+                                10.8,
+                                11.7,
+                                12.6,
+                                13.5,
+                                14.4,
+                                15.3,
+                                16.2,
+                                17.1,
+                                18,
+                                18.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MordekaiserQ",
+            "name": "صولجان الأشواك",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisermaceofspades.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "25/32/39/46/53 صحة",
+            "range": [
+                25000
+            ],
+            "summary": "يطلق هجوم مورديكايزر التالي قوة كبيرة يتردد صداها، فيصيب ما يصل إلى 3 أهداف إضافية قريبة، مما يلحق بها الضرر مع ضرر إضافي. إذا كان الهدف بمفرده، يلحق الهجوم ضررًا إضافيًا.",
+            "description": "يطلق هجوم مورديكايزر التالي قوة كبيرة يتردد صداها، فيصيب ما يصل إلى 3 أهداف إضافية قريبة، مما يلحق بها 80/110/140/170/200 (+100% ضرر الهجوم الإضافي) (+40% قوة القدرة الإضافية) ضرر سحر.\nإذا كان الهدف بمفرده، يتم إلحاق 132/181.5/231/280.5/330 (+165% ضرر الهجوم الإضافي) (+66% قوة القدرة الإضافية) ضرر سحر به بدل ذلك.",
+            "markup": "يطلق هجوم مورديكايزر التالي قوة كبيرة يتردد صداها، فيصيب ما يصل إلى 3 أهداف إضافية قريبة، مما يلحق بها <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% ضرر الهجوم الإضافي) (+40% قوة القدرة الإضافية)</number> ضرر سحر</magicDamage>.<br><br>إذا كان الهدف بمفرده، يتم إلحاق <magicDamage><number of=\"{a650e555}\">132/181.5/231/280.5/330 (+165% ضرر الهجوم الإضافي) (+66% قوة القدرة الإضافية)</number> ضرر سحر</magicDamage> به بدل ذلك.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "تكلفة الصحة",
+                    "text": "25/32/39/46/53"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "HealthCost": [
+                    25,
+                    32,
+                    39,
+                    46,
+                    53
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+100% ضرر الهجوم الإضافي) (+40% قوة القدرة الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "40% قوة القدرة الإضافية",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{a650e555}": {
+                    "text": "132/181.5/231/280.5/330 (+165% ضرر الهجوم الإضافي) (+66% قوة القدرة الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                132,
+                                181.5,
+                                231,
+                                280.5,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% ضرر الهجوم الإضافي",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "66% قوة القدرة الإضافية",
+                            "values": [
+                                0.66
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserQ_Charge",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MordekaiserW",
+            "name": "الموت الزاحف",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisercreepingdeath.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "costText": "26/32/38/44/50 صحة",
+            "range": [
+                750
+            ],
+            "summary": "يطلق سحابة واقية من الشظايا المعدنية لتحيط بحليف، مما يزيد من دروعه ومقاومة السحر لديه، ويلحق ضررًا كل ثانية بالأعداء داخل السحابة.",
+            "description": "يطلق سحابة واقية من الشظايا المعدنية لتحيط بحليف لمدة 6ث، فتمنحه 10/15/20/25/30 دروع و 10/15/20/25/30 مقاومة سحر وتلحق 144/228/312/396/480 (+120% قوة القدرة) ضرر سحر على مدار المدة بالأعداء في الجوار.",
+            "markup": "يطلق سحابة واقية من الشظايا المعدنية لتحيط بحليف لمدة <number of=\"Duration\">6</number>ث، فتمنحه <scaleArmor><number of=\"DefenseStats\">10/15/20/25/30</number> دروع</scaleArmor> و <scaleMR><number of=\"DefenseStats\">10/15/20/25/30</number> مقاومة سحر</scaleMR> وتلحق <magicDamage><number of=\"TotalDamage\">144/228/312/396/480 (+120% قوة القدرة)</number> ضرر سحر</magicDamage> على مدار المدة بالأعداء في الجوار.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "144/228/312/396/480"
+                },
+                {
+                    "name": "الدروع ومقاومة السحر",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "تكلفة الصحة",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    144,
+                    228,
+                    312,
+                    396,
+                    480
+                ],
+                "DefenseStats": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    6
+                ],
+                "HealthCost": [
+                    26,
+                    32,
+                    38,
+                    44,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "144/228/312/396/480 (+120% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                144,
+                                228,
+                                312,
+                                396,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% قوة القدرة",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_MordekaiserW",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_MordekaiserWCast",
+                    "speed": 1500,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MordekaiserE",
+            "name": "شفاط الدمار",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaisersiphonofdestruction.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "costText": "24/36/48/60/72 صحة",
+            "range": [
+                700
+            ],
+            "summary": "يلحق مورديكايزر الضرر بالأعداء ضمن مخروط أمامه.",
+            "description": "يلحق مورديكايزر الضرر بالأعداء ضمن مخروط أمامه، فيلحق 70/115/160/205/250 (+60% قوة القدرة) ضرر سحر.",
+            "markup": "يلحق مورديكايزر الضرر بالأعداء ضمن مخروط أمامه، فيلحق <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% قوة القدرة)</number> ضرر سحر.</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "تكلفة الصحة",
+                    "text": "24/36/48/60/72"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "HealthCost": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.32,
+            "castRange": [
+                700
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MordekaiserR",
+            "name": "أبناء القبر",
+            "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                850
+            ],
+            "summary": "يطبق مورديكايزر لعنة على عدو، فيسرق نسبة من صحته في البداية وكل ثانية. إذا مات الهدف أثناء فترة تفعيل التعويذة، يتم استعباد روحه، فتتبع مورديكايزر كشبح لمدة 30ث.",
+            "description": "يسرق مورديكايزر 24/29/34% (+4% / 100 قوة القدرة) من الصحة القصوى على شكل ضرر سحر.\nإذا مات الهدف أثناء خضوعه للعنة، يتم استعباد روحه، فتتبع مورديكايزر كشبح لمدة 30ث. يكسب مورديكايزر 20% من قوة قدرة الشبح وكذلك ضرر هجومه، وتتم تقوية إحصاءات الشبح.",
+            "details": "ينقسم الضرر إلى 50% يتم إلحاقه في البداية و 50% يتم إلحاقه على مدار 10ث.\nيمكن التحكم بالشبح عبر الضغط باستمرار على مفتاح Alt واستخدام زر الفأرة الأيمن أو عبر إعادة تفعيل هذه القدرة.",
+            "markup": "يسرق مورديكايزر <magicDamage><number of=\"TotalDamage\" unit=\"%\">24/29/34% (+4% / 100 قوة القدرة)</number> من الصحة القصوى على شكل ضرر سحر</magicDamage>.<br><br>إذا مات الهدف أثناء خضوعه للعنة، يتم استعباد روحه، فتتبع مورديكايزر كشبح لمدة <number of=\"GhostDuration\">30</number>ث. يكسب مورديكايزر 20% من <magicDamage>قوة قدرة</magicDamage> الشبح وكذلك <physicalDamage>ضرر هجومه</physicalDamage>، وتتم تقوية إحصاءات الشبح.",
+            "levelUp": [
+                {
+                    "name": "الصحة المسروقة",
+                    "text": "24/29/34%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "AdditionalArmor": [
+                    4
+                ],
+                "CloneADRatio": [
+                    0.75
+                ],
+                "CloneAPRatio": [
+                    0.75
+                ],
+                "DOTPercent": [
+                    0.5
+                ],
+                "DamageBasePercent": [
+                    24,
+                    29,
+                    34
+                ],
+                "GhostDuration": [
+                    30
+                ],
+                "InhibitorMultiplier": [
+                    1.75
+                ],
+                "InitialPercent": [
+                    0.5
+                ],
+                "StatMultiplier": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TickDamage": {
+                    "text": "1.2/1.45/1.7 (+0.2% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2,
+                                1.45,
+                                1.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.2% قوة القدرة",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "24/29/34 (+4% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                29,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% قوة القدرة",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "{034055fb}": {
+                    "text": "12/14.5/17 (+2% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% قوة القدرة",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{8eed1af7}": {
+                    "text": "12/14.5/17 (+2% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% قوة القدرة",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{d80a3bd9}": {
+                    "text": "1200/1450/1700% صحة الهدف القصوى (+2% قوة القدرة × صحة الهدف القصوى)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "2% قوة القدرة × صحة الهدف القصوى",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1200/1450/1700% صحة الهدف القصوى",
+                            "values": [
+                                12,
+                                14.5,
+                                17
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_MordekaiserR_Guide",
+                    "name": "أمر: أبناء القبر",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/mordekaiser_cotg_r.png",
+                    "ranks": 3,
+                    "range": [
+                        20000
+                    ],
+                    "summary": "يطبق مورديكايزر لعنة على عدو، فيسرق نسبة من صحته في البداية وكل ثانية. إذا مات الهدف أثناء فترة تفعيل التعويذة، يتم استعباد روحه، فتتبع مورديكايزر كشبح لمدة 30ث.",
+                    "description": "يأمر الشبح بالتحرك إلى الموقع المستهدف أو مهاجمة العدو المستهدف.\nيتبع الشبح مورديكايزر لمدة 30ث، ويكسب مورديكايزر 20% من قوة قدرته وضرر هجومه.\nيمكن أيضًا التحكم في الشبح عبر الضغط مطولًا على مفتاح Alt واستخدام زر الفأرة الأيمن.",
+                    "markup": "<mainText>يأمر الشبح بالتحرك إلى الموقع المستهدف أو مهاجمة العدو المستهدف.<br><br>يتبع الشبح مورديكايزر لمدة 30ث، ويكسب مورديكايزر 20% من قوة قدرته وضرر هجومه.<br><br><font color='#99FF99'>يمكن أيضًا التحكم في الشبح عبر الضغط مطولًا على مفتاح Alt واستخدام زر الفأرة الأيمن.</font></mainText>",
+                    "levelUp": [
+                        {
+                            "name": "فترة التبريد",
+                            "text": "0"
+                        }
+                    ],
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                850
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "فئة مبارز",
+        "ضرر متواصل"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MordekaiserBasicAttack",
+            "probability": 1.2,
+            "castTime": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MordekaiserBasicAttack2",
+            "castTime": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

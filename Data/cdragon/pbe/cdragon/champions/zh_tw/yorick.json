@@ -1,0 +1,1114 @@
+{
+    "id": 83,
+    "alias": "Yorick",
+    "name": "約瑞科",
+    "title": "亡魂牧人",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/83.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 5.1,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 119,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YorickPassive",
+            "name": "亡魂牧人",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_p.png",
+            "ranks": 1,
+            "summary": "被詛咒的亡魂：約瑞科可以召喚霧行者使他們蜂擁並攻擊附近的敵人。",
+            "description": "附近每8–2 (等級 1–18)位敵人死亡，約瑞科便會升起一座墳墓。英雄和大型野怪在死亡時定會留下一座墳墓。\n可以從這些墳墓喚醒霧行者，它們擁有100–300 (等級 1–18) (+15% 額外生命)生命和15–100 (等級 1–18) (+20% 額外物理攻擊)物攻，每個區域最多4名。",
+            "details": "霧行者\n對建築物造成50%傷害。\n對野怪造成60%傷害。\n受到近戰英雄普攻時承受200%傷害。\n受到範圍效果傷害時承受66–32% (等級 1–18)傷害。\n受到線上士兵傷害時承受60%傷害。\n受到野怪傷害時承受100%傷害。",
+            "markup": "附近每<number of=\"YorickPassiveSpawnThreshold\">8–2 (等級 1–18)</number>位敵人死亡，約瑞科便會升起一座墳墓。英雄和大型野怪在死亡時定會留下一座墳墓。<br><br>可以從這些墳墓<spellName>喚醒</spellName><keywordMajor>霧行者</keywordMajor>，它們擁有<healing><number of=\"YorickPassiveGhoulHealth\">100–300 (等級 1–18) (+15% 額外生命)</number>生命</healing>和<physicalDamage><number of=\"YorickPassiveGhoulDamage\">15–100 (等級 1–18) (+20% 額外物理攻擊)</number>物攻</physicalDamage>，每個區域最多<number of=\"YorickPassiveGhoulMax\">4</number>名。",
+            "values": {
+                "ARAMPassiveSpawnThreshold": [
+                    5
+                ],
+                "CherryGhoulHPMod": [
+                    0.8
+                ],
+                "GhoulADRatio": [
+                    0.2
+                ],
+                "GhoulHealthRatio": [
+                    0.15
+                ],
+                "GhoulMonsterDamageMod": [
+                    0.6
+                ],
+                "GraveDuration": [
+                    300
+                ],
+                "MeleeAttackDamageModifier": [
+                    2
+                ],
+                "MinionDamageTakenMod": [
+                    0.6
+                ],
+                "MinionMoveBonus": [
+                    40
+                ],
+                "MonsterDamageTakenMod": [
+                    1
+                ],
+                "ProcDamageModifier": [
+                    0.5
+                ],
+                "YorickGhoulDamageReductionVsTowers": [
+                    0.5
+                ],
+                "YorickGhoulLeashRange": [
+                    1600
+                ],
+                "YorickGhoulSpawnDelay": [
+                    1
+                ],
+                "YorickPassiveGhoulMax": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AOEDamageModifier": {
+                    "text": "66–32% (等級 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.66,
+                                0.64,
+                                0.62,
+                                0.6,
+                                0.58,
+                                0.56,
+                                0.54,
+                                0.52,
+                                0.5,
+                                0.48,
+                                0.46,
+                                0.44,
+                                0.42,
+                                0.4,
+                                0.38,
+                                0.36,
+                                0.34,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeed": {
+                    "text": "0.08–0.8 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.110494,
+                                0.142471,
+                                0.175929,
+                                0.210871,
+                                0.247294,
+                                0.2852,
+                                0.324588,
+                                0.365459,
+                                0.407812,
+                                0.451647,
+                                0.496965,
+                                0.543765,
+                                0.592047,
+                                0.641812,
+                                0.693059,
+                                0.745788,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulDamage": {
+                    "text": "15–100 (等級 1–18) (+20% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                18.6,
+                                22.375,
+                                26.325,
+                                30.45,
+                                34.75,
+                                39.225,
+                                43.875,
+                                48.7,
+                                53.7,
+                                58.875,
+                                64.225,
+                                69.75,
+                                75.45,
+                                81.325,
+                                87.375,
+                                93.6,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 額外物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulHealth": {
+                    "text": "100–300 (等級 1–18) (+15% 額外生命)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                108.471,
+                                117.353,
+                                126.647,
+                                136.353,
+                                146.471,
+                                157,
+                                167.941,
+                                179.294,
+                                191.059,
+                                203.235,
+                                215.824,
+                                228.824,
+                                242.235,
+                                256.059,
+                                270.294,
+                                284.941,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% 額外生命",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveSpawnThreshold": {
+                    "text": "8–2 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                7,
+                                7,
+                                6,
+                                6,
+                                5,
+                                5,
+                                4,
+                                4,
+                                3,
+                                3,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "YorickGhoulDamageReductionVsTowers": [
+                            0.3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YorickQ",
+            "name": "臨終葬儀",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 魔力",
+            "summary": "約瑞科的下次普攻會造成額外傷害，並回復自身生命。若目標為英雄或大型野怪，或者目標死亡，約瑞科會從墳墓召喚出霧行者。",
+            "description": "約瑞科的下次普攻造成額外30/50/70/90/110 (+50% 物理攻擊)物理傷害，並回復10–68 (等級 1–18)加6/7/8/9/10%已損失的生命。若目標並非英雄，則回復量降低50%。如果這次普攻命中英雄或大型野怪，或擊殺目標，將留下一座墳墓。\n如果附近有3座以上的墳墓，且此技能已施放過，則約瑞科能重施技能，從附近所有墳墓喚起霧行者。",
+            "details": "此技能會在造成傷害時觸發技能效果。",
+            "markup": "約瑞科的下次普攻造成額外<physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+50% 物理攻擊)</number>物理傷害</physicalDamage>，並回復<healing><number of=\"QHeal\">10–68 (等級 1–18)</number>加<number of=\"MissingHealthRatio\" unit=\"%\">6/7/8/9/10%</number>已損失的生命</healing>。若目標並非英雄，則回復量降低<number of=\"HealReduction\" unit=\"%\">50%</number>。如果這次普攻命中英雄或大型野怪，或擊殺目標，將留下一座墳墓。<br><br>如果附近有3座以上的墳墓，且此技能已施放過，則約瑞科能<recast>重施技能</recast>，從附近所有墳墓喚起<keywordMajor>霧行者</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "額外傷害",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "治療",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusDamageAD": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CherryGhoulPassiveSpawnRate": [
+                    8
+                ],
+                "HealReduction": [
+                    50
+                ],
+                "MissingHealthRatio": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/50/70/90/110 (+50% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% 物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "QHeal": {
+                    "text": "10–68 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                43,
+                                48,
+                                53,
+                                58,
+                                63,
+                                68
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% 物理攻擊",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "約瑞科的下次普攻造成額外30/50/70/90/110 (+30% 物理攻擊)物理傷害，並回復10–68 (等級 1–18)加4/5/6/7/8%已損失的生命。若目標並非英雄，則回復量降低50%。如果這次普攻命中英雄或大型野怪，或擊殺目標，將留下一座墳墓。\n如果附近有3座以上的墳墓，且此技能已施放過，則約瑞科能重施技能，從附近所有墳墓喚起霧行者。",
+                    "markup": "約瑞科的下次普攻造成額外<physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% 物理攻擊)</number>物理傷害</physicalDamage>，並回復<healing><number of=\"QHeal\">10–68 (等級 1–18)</number>加<number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number>已損失的生命</healing>。若目標並非英雄，則回復量降低<number of=\"HealReduction\" unit=\"%\">50%</number>。如果這次普攻命中英雄或大型野怪，或擊殺目標，將留下一座墳墓。<br><br>如果附近有3座以上的墳墓，且此技能已施放過，則約瑞科能<recast>重施技能</recast>，從附近所有墳墓喚起<keywordMajor>霧行者</keywordMajor>。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% 物理攻擊",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "約瑞科的下次普攻造成額外30/50/70/90/110 (+30% 物理攻擊)物理傷害，並回復10–68 (等級 1–18)加4/5/6/7/8%已損失的生命。若目標並非英雄，則回復量降低50%。如果這次普攻命中英雄或大型野怪，或擊殺目標，將留下一座墳墓。\n如果附近有3座以上的墳墓，且此技能已施放過，則約瑞科能重施技能，從附近所有墳墓喚起霧行者。",
+                    "markup": "約瑞科的下次普攻造成額外<physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% 物理攻擊)</number>物理傷害</physicalDamage>，並回復<healing><number of=\"QHeal\">10–68 (等級 1–18)</number>加<number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number>已損失的生命</healing>。若目標並非英雄，則回復量降低<number of=\"HealReduction\" unit=\"%\">50%</number>。如果這次普攻命中英雄或大型野怪，或擊殺目標，將留下一座墳墓。<br><br>如果附近有3座以上的墳墓，且此技能已施放過，則約瑞科能<recast>重施技能</recast>，從附近所有墳墓喚起<keywordMajor>霧行者</keywordMajor>。"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YorickQ2",
+                    "name": "逝者蘇生",
+                    "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "costText": "無消耗",
+                    "range": [
+                        1000
+                    ],
+                    "description": "約瑞科從附近的墳墓中喚起霧行者。",
+                    "markup": "約瑞科從附近的墳墓中喚起<keywordMajor>霧行者</keywordMajor>。",
+                    "castTime": 0,
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YorickW",
+            "name": "黯影屍陣",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 魔力",
+            "range": [
+                600
+            ],
+            "summary": "約瑞科召喚出一圈可摧毀的屍牆，圍住目標區域數秒鐘。",
+            "description": "約瑞科召喚一道魂牆阻擋敵人的去路，但不會影響隊友。魂牆有2/2/3/3/4生命，4秒後消失。",
+            "markup": "約瑞科召喚一道魂牆阻擋敵人的去路，但不會影響隊友。魂牆有<healing><number of=\"WallHealthTooltip\">2/2/3/3/4</number>生命</healing>，<number of=\"CircleDuration\">4</number>秒後消失。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "生命",
+                    "text": "2/2/3/3/4"
+                }
+            ],
+            "values": {
+                "CircleDuration": [
+                    4
+                ],
+                "Delay": [
+                    0.75
+                ],
+                "GhoulNumber": [
+                    18
+                ],
+                "HPBonus": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    2
+                ],
+                "WallHealthTooltip": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YorickE",
+            "name": "悲鳴瘴霧",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                700
+            ],
+            "summary": "約瑞科投擲一團黯霧，削弱物防，造成魔法傷害，同時緩速並標記敵軍。召喚單位朝標記目標移動時會獲得跑速。",
+            "description": "約瑞科投擲一團黯霧，對目標造成6/6.5/7/7.5/8% (+3% / 100 魔法攻擊)最大生命魔法傷害，並緩速30%，持續1.5秒。同時標記敵方英雄和野怪4秒。被標記的敵軍會不斷喚醒附近的墳墓(數量不超過4)，且物防減少13/16/19/22/25%。\n約瑞科及其召喚單位朝標記的目標移動時，提升18/21/24/27/30%跑速。霧行者會在被標記的敵軍遠離他們時跳躍一次。",
+            "details": "對線上士兵至少造成70/105/140/175/210 (+100% 魔法攻擊)魔法傷害。\n對野怪最多造成50/75/100/125/150 (+100% 魔法攻擊)魔法傷害。",
+            "markup": "約瑞科投擲一團黯霧，對目標造成<magicDamage><number of=\"Calc_HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+3% / 100 魔法攻擊)</number>最大生命魔法傷害</magicDamage>，並<status>緩速</status><number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number>，持續<number of=\"SlowDuration\">1.5</number>秒。同時標記敵方英雄和野怪<number of=\"MarkDuration\">4</number>秒。被標記的敵軍會不斷<spellName>喚醒</spellName>附近的墳墓(數量不超過<number of=\"YorickPassive:YorickPassiveGhoulMax\">4</number>)，且<scaleArmor>物防減少<number of=\"ArmorShred\" times=\"100\" unit=\"%\">13/16/19/22/25%</number></scaleArmor>。<br><br>約瑞科及其召喚單位朝標記的目標移動時，提升<speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">18/21/24/27/30%</number>跑速</speed>。<keywordMajor>霧行者</keywordMajor>會在被標記的敵軍遠離他們時跳躍一次。",
+            "levelUp": [
+                {
+                    "name": "物理防禦降低 %",
+                    "text": "13/16/19/22/25%"
+                },
+                {
+                    "name": "跑速",
+                    "text": "18/21/24/27/30%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "最大生命傷害",
+                    "text": "6/6.5/7/7.5/8%"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22,
+                    0.25
+                ],
+                "HasteAmount": [
+                    0.18,
+                    0.21,
+                    0.24,
+                    0.27,
+                    0.3
+                ],
+                "HealthAPRatio": [
+                    0.03
+                ],
+                "HealthDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MarkRange": [
+                    1500
+                ],
+                "MinimumMinionDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MonsterMaxDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_HealthDamage": {
+                    "text": "6/6.5/7/7.5/8% (+3% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 魔法攻擊",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MinimumDamage": {
+                    "text": "70/105/140/175/210 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MonsterCapDamage": {
+                    "text": "50/75/100/125/150 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassive:YorickPassiveGhoulMax": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "GhoulBonusDamage": [
+                            0.15
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "YorickEMissile",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YorickR",
+            "name": "荒島輓歌",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                600
+            ],
+            "summary": "約瑞科召喚黯霧女士，他攻擊黯霧女士鎖定的目標時，會對其額外造成傷害。黯霧女士也能自行從死者身上召喚出自己的霧行者大軍。",
+            "description": "約瑞科召喚黯霧女士，她擁有1050–3200 (等級 1–18) (+60% 額外生命)生命和50/75/100 (+30% 額外物理攻擊)魔攻傷害，並召喚2/3/4位霧行者。黯霧女士會自動從附近死亡的敵軍處召喚霧行者，並透過普攻標記敵方英雄。約瑞科傷害黯霧女士的目標時，造成相當於其2/2.5/3%最大生命的魔法傷害。\n10秒後，約瑞科可以重施此技能釋放黯霧女士，派她前往最靠近的路線。",
+            "details": "黯霧女士\n30–90 (等級 1–18)物防\n30–90 (等級 1–18)魔防\n受到線上士兵攻擊時承受30%傷害",
+            "markup": "約瑞科召喚<keywordMajor>黯霧女士</keywordMajor>，她擁有<healing><number of=\"YorickBigGhoulHealth\">1050–3200 (等級 1–18) (+60% 額外生命)</number>生命</healing>和<magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% 額外物理攻擊)</number>魔攻傷害</magicDamage>，並召喚<number of=\"RGhoulNumbers\">2/3/4</number><keywordMajor>位霧行者</keywordMajor>。<keywordMajor>黯霧女士</keywordMajor>會自動從附近死亡的敵軍處召喚<keywordMajor>霧行者</keywordMajor>，並透過普攻標記敵方英雄。約瑞科傷害<keywordMajor>黯霧女士</keywordMajor>的目標時，造成相當於其<magicDamage><number of=\"RMarkDamagePercent\" unit=\"%\">2/2.5/3%</number>最大生命的魔法傷害</magicDamage>。<br><br>10秒後，約瑞科可以<recast>重施</recast>此技能釋放<keywordMajor>黯霧女士</keywordMajor>，派她前往最靠近的路線。",
+            "levelUp": [
+                {
+                    "name": "物理攻擊",
+                    "text": "50/75/100"
+                },
+                {
+                    "name": "標記傷害",
+                    "text": "2/2.5/3%"
+                },
+                {
+                    "name": "霧行者",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "MaidenADRatio": [
+                    0.3
+                ],
+                "MaidenHealthRatio": [
+                    0.6
+                ],
+                "MinionDamageTakenModifier": [
+                    0.3
+                ],
+                "RBigGhoulBonusAD": [
+                    50,
+                    75,
+                    100
+                ],
+                "RControlTime": [
+                    25000
+                ],
+                "RGhoulNumbers": [
+                    2,
+                    3,
+                    4
+                ],
+                "RMarkDamagePercent": [
+                    2,
+                    2.5,
+                    3
+                ],
+                "RMarkMaxDamage": [
+                    30
+                ],
+                "RRadius": [
+                    700
+                ],
+                "RSummonDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "YorickBigGhoulDamage": {
+                    "text": "50/75/100 (+30% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 額外物理攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickBigGhoulHealth": {
+                    "text": "1050–3200 (等級 1–18) (+60% 額外生命)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1150,
+                                1250,
+                                1350,
+                                1450,
+                                1650,
+                                1850,
+                                2050,
+                                2250,
+                                2450,
+                                2700,
+                                2950,
+                                3200
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "60% 額外生命",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "YorickMaidenResists": {
+                    "text": "30–90 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "RMarkDamagePercent": [
+                            1.5,
+                            1.75,
+                            2
+                        ]
+                    },
+                    "description": "約瑞科召喚黯霧女士，她擁有1050–3200 (等級 1–18) (+60% 額外生命)生命和50/75/100 (+30% 額外物理攻擊)魔攻傷害，並召喚2/3/4位霧行者。黯霧女士會自動從附近死亡的敵軍處召喚霧行者，並透過普攻標記敵方英雄。約瑞科傷害黯霧女士的目標時，造成相當於其1.5/1.75/2%最大生命的魔法傷害。\n10秒後，約瑞科可以重施此技能釋放黯霧女士，派她前往最靠近的路線。",
+                    "markup": "約瑞科召喚<keywordMajor>黯霧女士</keywordMajor>，她擁有<healing><number of=\"YorickBigGhoulHealth\">1050–3200 (等級 1–18) (+60% 額外生命)</number>生命</healing>和<magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% 額外物理攻擊)</number>魔攻傷害</magicDamage>，並召喚<number of=\"RGhoulNumbers\">2/3/4</number><keywordMajor>位霧行者</keywordMajor>。<keywordMajor>黯霧女士</keywordMajor>會自動從附近死亡的敵軍處召喚<keywordMajor>霧行者</keywordMajor>，並透過普攻標記敵方英雄。約瑞科傷害<keywordMajor>黯霧女士</keywordMajor>的目標時，造成相當於其<magicDamage><number of=\"RMarkDamagePercent\" unit=\"%\">1.5/1.75/2%</number>最大生命的魔法傷害</magicDamage>。<br><br>10秒後，約瑞科可以<recast>重施</recast>此技能釋放<keywordMajor>黯霧女士</keywordMajor>，派她前往最靠近的路線。"
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "召喚",
+        "決鬥者"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01544
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

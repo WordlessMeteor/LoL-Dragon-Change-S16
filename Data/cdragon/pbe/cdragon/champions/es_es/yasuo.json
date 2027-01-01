@@ -1,0 +1,730 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "Yasuo",
+    "title": "La Espada sin Honor",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "Flujo",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.9,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "Camino del alma errante",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "Aumenta la probabilidad de impacto crítico de Yasuo. Además, Yasuo va acumulando su escudo mientras se mueve. El escudo se activa cuando recibe daño de un campeón o monstruo.",
+            "description": "Valor: Acumula Flujo cuando se mueve, el cual se ve en la barra de recursos de Yasuo. A mayor velocidad de movimiento, más Flujo. Cuando está a tope de Flujo, al recibir daño de un campeón o monstruo, obtiene 125–600 (Nivel 1–18) de escudo.\nDecisión: Aumenta la probabilidad de impacto crítico de Yasuo un 100%, pero su daño de impacto crítico se reduce a un 200%. Otorga 0.5 de daño de ataque adicional por cada 1% de probabilidad de impacto crítico por encima del 100%.",
+            "details": "Decisión se calcula después del resto de efectos de modificación de probabilidad de impacto crítico.\nBonificación actual: @f2@% de probabilidad de impacto crítico, @f3@ de daño de ataque adicional.",
+            "markup": "<spellPassive>Valor:</spellPassive> Acumula <keywordMajor>Flujo</keywordMajor> cuando se mueve, el cual se ve en la barra de recursos de Yasuo. A mayor velocidad de movimiento, más <keywordMajor>Flujo</keywordMajor>. Cuando está a tope de <keywordMajor>Flujo</keywordMajor>, al recibir daño de un campeón o monstruo, obtiene <shield><number of=\"ShieldValue\">125–600 (Nivel 1–18)</number> de escudo</shield>.<br><br><spellPassive>Decisión:</spellPassive> Aumenta la probabilidad de impacto crítico de Yasuo un <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>, pero su daño de impacto crítico se reduce a un <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Otorga <physicalDamage><number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number> de daño de ataque adicional</physicalDamage> por cada 1% de probabilidad de impacto crítico por encima del 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "Tempestad de acero",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Sin coste",
+            "range": [
+                475
+            ],
+            "summary": "Lanza una estocada al frente que inflige daño a los enemigos en una línea.\nAl golpear, otorga una acumulación de Tormenta inminente durante unos cuantos segundos. Con 2 acumulaciones, Tempestad de acero inicia un remolino que lanza al objetivo por el aire.\nTempestad de acero se comporta como un ataque básico y progresa del mismo modo.",
+            "description": "Yasuo lanza una estocada, lo que inflige 20/45/70/95/120 (+100% DA) de daño físico. Si golpea a un enemigo, obtiene una acumulación durante 6 s. Mientras tenga 2 acumulaciones, el siguiente uso de esta habilidad lanza un torbellino desde lejos, lo que inflige el mismo daño y lanza por los aires durante 1 s.\nSi se utiliza durante un deslizamiento, esta habilidad golpea en un círculo en lugar de lanzar una estocada hacia delante.",
+            "details": "Esta habilidad actúa como un ataque: puede asestar golpes críticos que infligen 20/45/70/95/120 (+200% DA) de daño físico, aplica efectos de impacto y robo de vida contra el primer enemigo golpeado, se puede interrumpir con control de adversario y su enfriamiento y el tiempo de lanzamiento se reducen con la velocidad de ataque.",
+            "markup": "Yasuo lanza una estocada, lo que inflige <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+100% DA)</number> de daño físico</physicalDamage>. Si golpea a un enemigo, obtiene una acumulación durante <number of=\"GatheringStormDuration\">6</number> s. Mientras tenga 2 acumulaciones, el siguiente uso de esta habilidad lanza un torbellino desde lejos, lo que inflige el mismo daño y <status>lanza por los aires</status> durante <number of=\"KnockUpDurationTOOLTIPONLY\">1</number> s.<br><br>Si se utiliza durante un deslizamiento, esta habilidad golpea en un círculo en lugar de lanzar una estocada hacia delante.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% DA",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "Muro de viento",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "Sin coste",
+            "range": [
+                400
+            ],
+            "summary": "Crea un muro móvil que bloquea todos los proyectiles enemigos durante 4 s.",
+            "description": "Yasuo crea un muro de viento flotante que bloquea todos los proyectiles enemigos durante 4 s.",
+            "details": "Los disparos y rayos de las torretas no se bloquean.",
+            "levelUp": [
+                {
+                    "name": "Anchura",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "Hoja cortante",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "Sin coste",
+            "range": [
+                475
+            ],
+            "summary": "Se desliza a través del enemigo seleccionado, al que inflige daño mágico. Cada vez que se usa, aumenta el daño del siguiente uso hasta alcanzar un máximo.\nNo se puede emplear más de una vez contra el mismo enemigo durante unos cuantos segundos.\nSi Tempestad de acero se utiliza durante un deslizamiento, golpeará de forma circular.",
+            "description": "Yasuo se desliza a través de un enemigo y le inflige 70/85/100/115/130 (+60% PH) (+20% DA adicional) de daño mágico. Cada uso de esta habilidad otorga 17.5/21.25/25/28.75/32.5 (+15% PH) (+5% DA adicional) de daño adicional al siguiente uso durante 5 s, y se acumula hasta 4 veces.\nEsta habilidad tiene un enfriamiento de 10/9/8/7/6 s por objetivo.",
+            "markup": "Yasuo se desliza a través de un enemigo y le inflige <magicDamage><number of=\"TotalDamage\">70/85/100/115/130 (+60% PH) (+20% DA adicional)</number> de daño mágico</magicDamage>. Cada uso de esta habilidad otorga <magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% PH) (+5% DA adicional)</number></magicDamage> de daño adicional al siguiente uso durante <number of=\"StackDuration\">5</number> s, y se acumula hasta <number of=\"MaxStacks\">4</number> veces.<br><br>Esta habilidad tiene un enfriamiento de <number of=\"PerTargetCooldown\">10/9/8/7/6</number> s por objetivo.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "Enfriamiento por unidad",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% PH) (+5% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% PH",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% DA adicional",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% PH) (+20% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% DA adicional",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "Ímpetu del viento",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "Sin coste",
+            "range": [
+                1400
+            ],
+            "summary": "Yasuo aparece junto al campeón enemigo que esté en el aire y le inflige daño físico. Además, todos los enemigos que estén en el aire permanecen suspendidos. Otorga flujo máximo, pero reinicia todas las acumulaciones de Tormenta inminente.\nDespués, durante un breve periodo de tiempo, los golpes críticos de Yasuo obtienen una cantidad importante de penetración de armadura adicional.",
+            "description": "Yasuo aparece junto a un campeón enemigo que esté en el aire y le inflige 200/350/500 (+150% DA adicional) de daño físico. Además, todos los enemigos que estén en el aire permanecen suspendidos durante 1 s más. Yasuo también obtiene flujo máximo, pero pierde todas las acumulaciones de Tempestad de acero.\nDespués, los golpes críticos de Yasuo ignoran un 60% de la armadura adicional durante 15 s.",
+            "markup": "Yasuo aparece junto a un campeón enemigo que esté <status>en el aire</status> y le inflige <physicalDamage><number of=\"Damage\">200/350/500 (+150% DA adicional)</number> de daño físico</physicalDamage>. Además, todos los enemigos que estén <status>en el aire</status> permanecen suspendidos durante <number of=\"RKnockupDuration\">1</number> s más. Yasuo también obtiene <keywordMajor>flujo</keywordMajor> máximo, pero pierde todas las acumulaciones de <spellName>Tempestad de acero</spellName>.<br><br>Después, los golpes críticos de Yasuo ignoran un <scaleArmor><number of=\"RPercentArmorPen\" unit=\"%\">60%</number> de la armadura</scaleArmor> adicional durante <number of=\"RBuffDuration\">15</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% DA adicional",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Duelista",
+        "Movilidad"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04124
+        },
+        {
+            "position": "TOP",
+            "share": 0.01565
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01434
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

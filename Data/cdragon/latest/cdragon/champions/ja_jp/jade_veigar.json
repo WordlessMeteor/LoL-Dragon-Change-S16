@@ -1,0 +1,583 @@
+{
+    "id": 60045,
+    "alias": "Jade_Veigar",
+    "name": "ベイガー",
+    "title": "小さき大魔王",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60045.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 19.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.65,
+        "attackDamagePerLevel": 2.65,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 437,
+        "healthPerLevel": 82,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VeigarPassive",
+            "name": "ワールドバランス",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigar_entropy.png",
+            "ranks": 1,
+            "summary": "減少マナに応じて、マナ自動回復が増加する。",
+            "description": "減少マナに応じて、最大100%の追加マナ自動回復を獲得する。",
+            "markup": "減少マナに応じて、最大<scaleMana><number of=\"MaximumRegenPercent\" unit=\"%\">100%</number>の追加マナ自動回復</scaleMana>を獲得する。",
+            "values": {
+                "MaximumRegenPercent": [
+                    100
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VeigarBalefulStrike",
+            "name": "イーヴィルストライク",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarbalefulstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                650
+            ],
+            "summary": "対象の敵に闇のエネルギーを放ち、魔法ダメージを与える。ユニットが倒されると、ベイガーは恒久的に魔力を獲得する。",
+            "description": "発動効果: ベイガーが対象の敵に闇のエネルギーを放ち、80/125/170/215/260 (+65% 魔力)の魔法ダメージを与える。対象が倒されると、ベイガーは1の魔力を獲得する。このボーナスは、チャンピオン、大型ミニオン、大型モンスターを倒した際には2倍になる。\n自動効果: ダメージ手段を問わず、ベイガーがチャンピオンを倒すと1/2/3/4/5の魔力を獲得する。\n増加魔力: +@f1@",
+            "markup": "<spellActive>発動効果: </spellActive>ベイガーが対象の敵に闇のエネルギーを放ち、<magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与える。対象が倒されると、ベイガーは<magicDamage><number of=\"APPerStack\">1</number>の魔力</magicDamage>を獲得する。このボーナスは、チャンピオン、大型ミニオン、大型モンスターを倒した際には2倍になる。<br><br><spellPassive>自動効果: </spellPassive>ダメージ手段を問わず、ベイガーがチャンピオンを倒すと<magicDamage><number of=\"APPerKill\">1/2/3/4/5</number>の魔力</magicDamage>を獲得する。<br><br>増加<magicDamage>魔力: +@f1@</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "キルごとの増加魔力",
+                    "text": "1/2/3/4/5"
+                }
+            ],
+            "values": {
+                "APPerKill": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "APPerStack": [
+                    1
+                ],
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+65% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 魔力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarBalefulStrike",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_VeigarBalefulStrikeDisplay",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VeigarDarkMatter",
+            "name": "ダークマター",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigardarkmatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 マナ",
+            "range": [
+                950
+            ],
+            "summary": "ベイガーが指定地点に巨大な暗黒物質を降らせ、着地時に魔法ダメージを与える。",
+            "description": "指定した地点に1.2秒後ダークマターが落下し、120/170/220/270/320 (+100% 魔力)の魔法ダメージを与える。",
+            "markup": "指定した地点に<number of=\"ImpactDelay\">1.2</number>秒後ダークマターが落下し、<magicDamage><number of=\"TotalDamage\">120/170/220/270/320 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "120/170/220/270/320"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    120,
+                    170,
+                    220,
+                    270,
+                    320
+                ],
+                "ImpactDelay": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220/270/320 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220,
+                                270,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VeigarEventHorizon",
+            "name": "イベントホライズン",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigareventhorizon.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 マナ",
+            "range": [
+                725
+            ],
+            "summary": "指定範囲の空間の境界を3秒間ねじ曲げ、境界に触れた敵ユニットに短時間スタン効果を付与する。",
+            "description": "指定範囲の空間の境界を3秒間ねじ曲げ、境界に触れた敵ユニットに1.5/1.75/2/2.25/2.5秒間スタン効果を付与する。",
+            "details": "「イベントホライズン」1回につき、敵がスタンするのは1度のみ。",
+            "markup": "指定範囲の空間の境界を<number of=\"CageDuration\">3</number>秒間ねじ曲げ、境界に触れた敵ユニットに<number of=\"StunDuration\">1.5/1.75/2/2.25/2.5</number>秒間<status>スタン効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "スタン効果時間",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "CageDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VeigarR",
+            "name": "メテオバースト",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarprimordialburst.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                125,
+                175,
+                225
+            ],
+            "costText": "125/175/225 マナ",
+            "range": [
+                650
+            ],
+            "summary": "敵チャンピオン1体に闇の大魔法を放ち、大量の基本魔法ダメージに加えて対象の魔力の80%相当のダメージを与える。",
+            "description": "敵チャンピオン1体に闇の大魔法を放ち、250/375/500 (+120% 魔力)に加えて対象の魔力の80%にあたる魔法ダメージを与える。",
+            "markup": "敵チャンピオン1体に闇の大魔法を放ち、<magicDamage><number of=\"MinDamage\">250/375/500 (+120% 魔力)</number>に加えて対象の魔力の<number of=\"EnemyAPRatio\" times=\"100\" unit=\"%\">80%</number>にあたる魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "250/375/500"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "130/110/90"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "125/175/225"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    250,
+                    375,
+                    500
+                ],
+                "EnemyAPRatio": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinDamage": {
+                    "text": "250/375/500 (+120% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                375,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 魔力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarR",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ハイパーキャリー",
+        "バースト"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3055,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VeigarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VeigarCritAttack",
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VeigarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

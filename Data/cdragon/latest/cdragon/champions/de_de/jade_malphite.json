@@ -1,0 +1,574 @@
+{
+    "id": 60054,
+    "alias": "Jade_Malphite",
+    "name": "Malphite",
+    "title": "Der Splitter des Monolithen",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60054.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 513,
+        "healthPerLevel": 90,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MalphiteShield",
+            "name": "Granitschild",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_graniteshield.png",
+            "ranks": 1,
+            "summary": "Malphite wird von einer Felsenschicht geschützt, die Schaden absorbiert. Wenn Malphite eine Zeit lang nicht getroffen wurde, wird dieser Effekt wiederaufgeladen.",
+            "description": "Wenn Malphite 10 Sekunden lang keinen Schaden erleidet, beschwört er einen Steinschild, der 10% maximales Leben Schaden absorbiert.",
+            "markup": "Wenn Malphite <number of=\"PassiveCooldown\">10</number> Sekunden lang keinen Schaden erleidet, beschwört er einen Steinschild, der <shield><number of=\"TotalShield\">10% maximales Leben</number> Schaden</shield> absorbiert.",
+            "values": {
+                "PassiveCooldown": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "10% maximales Leben",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% maximales Leben",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MalphiteSeismicShard",
+            "name": "Seismische Scherbe",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_seismicshard.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Malphite sendet mit Hilfe seiner ureigenen Elementarmagie eine Erdscholle durch den Boden unter seinem Gegner, die beim Auftreffen Schaden verursacht und dem Ziel Lauftempo raubt.",
+            "description": "Verursacht 70/120/170/220/270 (+60% AP) magischen Schaden und raubt dem Ziel 4 Sekunden lang 14/17/20/23/26% Lauftempo.",
+            "markup": "Verursacht <magicDamage><number of=\"QDamageCalc\">70/120/170/220/270 (+60% AP)</number> magischen Schaden</magicDamage> und raubt dem Ziel <number of=\"SlowDuration\">4</number> Sekunden lang <speed><number of=\"SpeedSteal\" unit=\"%\">14/17/20/23/26%</number> Lauftempo</speed>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Lauftempo",
+                    "text": "14/17/20/23/26%"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "SlowDuration": [
+                    4
+                ],
+                "SpeedSteal": [
+                    14,
+                    17,
+                    20,
+                    23,
+                    26
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/120/170/220/270 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MalphiteSeismicShard",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "minSpeed": 1200,
+                    "maxSpeed": 1200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MalphiteObduracy",
+            "name": "Brutale Schläge",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_brutalstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "summary": "Malphite beginnt mit solch enormer Kraft zuzuschlagen, dass er an allen Einheiten vor sich Schaden verursacht. Wenn er „Brutale Schläge“ aktiviert, werden seine Rüstung und sein Angriffsschaden für kurze Zeit stark erhöht.",
+            "description": "Passiv: Malphites normale Angriffe treffen Einheiten in der Nähe seines Ziels und verursachen 30/38/46/54/62% seines Angriffsschadens.\nAktiv: Malphites Rüstung und sein Angriffsschaden werden 6 Sekunden lang um 20/25/30/35/40% erhöht.",
+            "markup": "<spellPassive>Passiv: </spellPassive>Malphites normale Angriffe treffen Einheiten in der Nähe seines Ziels und verursachen <number of=\"Jade_MalphiteObduracyPercentDamage\" times=\"100\" unit=\"%\">30/38/46/54/62%</number> seines <physicalDamage>Angriffsschadens</physicalDamage>.<br><br><spellActive>Aktiv: </spellActive>Malphites <scaleArmor>Rüstung</scaleArmor> und sein <physicalDamage>Angriffsschaden</physicalDamage> werden <number of=\"BuffDuration\">6</number> Sekunden lang um <number of=\"ArmorBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> erhöht.",
+            "levelUp": [
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Durchschlagsbetrag",
+                    "text": "30/38/46/54/62%"
+                },
+                {
+                    "name": "Zusätzlicher prozentualer Angriffsschaden",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Zusätzliche Rüstung",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "ADBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ArmorBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Jade_MalphiteObduracyPercentDamage": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MalphiteLandslide",
+            "name": "Bodenschlag",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_groundslam.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "summary": "Malphite schlägt auf den Boden und löst damit eine Schockwelle aus, die abhängig von seiner Rüstung magischen Schaden verursacht und das Angriffstempo von Gegnern für kurze Zeit verringert.",
+            "description": "Malphite schlägt auf den Boden, fügt umstehenden Gegnern 60/100/140/180/220 (+20% AP) (+30% Rüstung) magischen Schaden zu und verringert ihr Angriffstempo 3 Sekunden lang um 30/35/40/45/50%.\nDiese Fähigkeit verursacht zusätzlichen Schaden in Höhe von 30% von Malphites Rüstung.",
+            "markup": "Malphite schlägt auf den Boden, fügt umstehenden Gegnern <magicDamage><number of=\"EDamageCalc\">60/100/140/180/220 (+20% AP) (+30% Rüstung)</number> magischen Schaden</magicDamage> zu und verringert ihr Angriffstempo <number of=\"Duration\">3</number> Sekunden lang um <number of=\"ASReduction\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>.<br><br>Diese Fähigkeit verursacht zusätzlichen Schaden in Höhe von <number of=\"ArmorScaling_Jade\" times=\"100\" unit=\"%\">30%</number> von Malphites Rüstung.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Angriffstempoverringerung",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APScaling_Jade": [
+                    0.2
+                ],
+                "ASReduction": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "ArmorScaling_Jade": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/100/140/180/220 (+20% AP) (+30% Rüstung)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30% Rüstung",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MalphiteUFSlash",
+            "name": "Unaufhaltsame Gewalt",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_unstoppableforce.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Malphite stürmt wild auf einen Ort los, verursacht an Gegnern Schaden und schleudert sie in die Luft.",
+            "description": "Malphite stürmt auf den Zielbereich zu und verursacht 200/300/400 (+100% AP) magischen Schaden und schleudert Gegner 1.5 Sekunden lang in die Luft.",
+            "markup": "Malphite stürmt auf den Zielbereich zu und verursacht <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% AP)</number> magischen Schaden</magicDamage> und <status>schleudert</status> Gegner <number of=\"KnockupDuration\">1.5</number> Sekunden lang in die Luft.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Schaden",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Initiator",
+        "Massenkontrolle"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MalphiteBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MalphiteCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MalphiteBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

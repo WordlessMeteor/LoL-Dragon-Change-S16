@@ -1,0 +1,685 @@
+{
+    "id": 60075,
+    "alias": "Jade_Nasus",
+    "name": "Nasus",
+    "title": "El Curador de las Arenas",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60075.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.8,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.48,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 500,
+        "healthPerLevel": 90,
+        "healthRegen": 1.6800001,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NasusPassive",
+            "name": "Devorador de Almas",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_souleater.png",
+            "ranks": 1,
+            "summary": "Nasus drena la energía espiritual de su enemigo, lo que le otorga Robo de Vida adicional.",
+            "description": "Nasus drena la energía espiritual de sus enemigos, lo que le otorga 10/15/20% (Nivel 1/6/11) de robo de Vida adicional.",
+            "markup": "Nasus drena la energía espiritual de sus enemigos, lo que le otorga <number of=\"LifeSteal\" times=\"100\" unit=\"%\">10/15/20% (Nivel 1/6/11)</number> de robo de Vida adicional.",
+            "formulas": {
+                "LifeSteal": {
+                    "text": "10/15/20% (Nivel 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NasusQ",
+            "name": "Golpe Absorbente",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_siphoningstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Maná",
+            "range": [
+                255
+            ],
+            "summary": "Nasus golpea a su enemigo, lo que le inflige daño e incrementa la fuerza de sus Golpes Absorbentes futuros si lo asesina.",
+            "description": "El siguiente ataque de Nasus inflige 30/50/70/90/110 (+100% DA) (+1 por acumulación) de daño físico. Matar a un enemigo con este ataque aumenta su daño en 3 de forma permanente, que aumenta a 6 contra campeones, súbditos grandes y monstruos grandes.",
+            "markup": "El siguiente ataque de Nasus inflige <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% DA) (+1 por acumulación)</number> de daño físico</physicalDamage>. Matar a un enemigo con este ataque aumenta su daño en <number of=\"BasicStacks\">3</number> de forma permanente, que aumenta a <number of=\"BigStacks\">6</number> contra campeones, súbditos grandes y monstruos grandes.",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BasicStacks": [
+                    3
+                ],
+                "BigStacks": [
+                    6
+                ],
+                "BonusDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/50/70/90/110 (+100% DA) (+1 por acumulación)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 por acumulación",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d7740e71}": {
+                    "text": "60/100/140/180/220 (+200% DA) (+1 por acumulación)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "60/100/140/180/220",
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 por acumulación",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                255
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NasusW",
+            "name": "Marchitar",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_wither.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                700
+            ],
+            "summary": "Nasus envejece a un campeón enemigo, lo que reduce progresivamente la velocidad de ataque y de movimiento del objetivo.",
+            "description": "Nasus enjevece a un campeón enemigo durante 5 seg, lo que ralentiza su Velocidad de Movimiento en un 35% (que aumenta hasta un 47/59/71/83/95%) y su Velocidad de Ataque un 17.5% (que aumenta hasta un 23.5/29.5/35.5/41.5/47.5%) mientras dure el efecto.",
+            "markup": "<mainText>Nasus enjevece a un campeón enemigo durante <number of=\"Duration\">5</number> seg, lo que <status>ralentiza</status> su Velocidad de Movimiento en un <number of=\"SlowBase\" unit=\"%\">35%</number> (que aumenta hasta un <number of=\"MaxSlowTooltipOnly\" unit=\"%\">47/59/71/83/95%</number>) y su Velocidad de Ataque un <number of=\"{e98773b5}\" unit=\"%\">17.5%</number> (que aumenta hasta un <number of=\"{99eb5a88}\" unit=\"%\">23.5/29.5/35.5/41.5/47.5%</number>) mientras dure el efecto.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Ralentización máx.",
+                    "text": "47/59/71/83/95%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "AttackSpeedSlowMult": [
+                    0.5
+                ],
+                "BBASpeedMod": [
+                    -0.175
+                ],
+                "BBBonusASpeedMod": [
+                    -0.015,
+                    -0.03,
+                    -0.045,
+                    -0.06,
+                    -0.075
+                ],
+                "BBBonusSpeedMod": [
+                    -0.03,
+                    -0.06,
+                    -0.09,
+                    -0.12,
+                    -0.15
+                ],
+                "BBSpeedMod": [
+                    -0.35
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxSlowTooltipOnly": [
+                    47,
+                    59,
+                    71,
+                    83,
+                    95
+                ],
+                "SlowBase": [
+                    35
+                ]
+            },
+            "formulas": {
+                "{99eb5a88}": {
+                    "text": "23.5/29.5/35.5/41.5/47.5",
+                    "parts": [
+                        {
+                            "values": [
+                                23.5,
+                                29.5,
+                                35.5,
+                                41.5,
+                                47.5
+                            ]
+                        }
+                    ]
+                },
+                "{e98773b5}": {
+                    "text": "17.5",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NasusE",
+            "name": "Fuego Espiritual",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_spiritfire.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 Maná",
+            "range": [
+                650
+            ],
+            "summary": "Nasus desata una llama espiritual en una ubicación que inflige daño y reduce la armadura de los enemigos que se encuentren sobre ella.",
+            "description": "Nasus desata una llamarada espiritual en una ubicación objetivo, lo que inflige 55/95/135/175/215 (+60% PH) de daño mágico inicial.\nDurante los próximos 5 seg, los enemigos en el área verán reducida su armadura en 20/25/30/35/40 y recibirán 11/19/27/35/43 (+12% PH adicional) de daño mágico adicional por seg.",
+            "markup": "<mainText>Nasus desata una llamarada espiritual en una ubicación objetivo, lo que inflige <magicDamage><number of=\"InitialDamage\">55/95/135/175/215 (+60% PH)</number> de daño mágico</magicDamage> inicial.<br><br>Durante los próximos <number of=\"Duration\">5</number> seg, los enemigos en el área verán reducida su <status>armadura</status> en <number of=\"TotalArmorShred\">20/25/30/35/40</number> y recibirán <magicDamage><number of=\"{8ceed52a}\">11/19/27/35/43 (+12% PH adicional)</number> de daño mágico</magicDamage> adicional por seg.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daño inicial",
+                    "text": "55/95/135/175/215"
+                },
+                {
+                    "name": "Daño por segundo",
+                    "text": "11/19/27/35/43"
+                },
+                {
+                    "name": "Reducción de armadura",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "InitialDamages": [
+                    55,
+                    95,
+                    135,
+                    175,
+                    215
+                ],
+                "TickDamage": [
+                    11,
+                    19,
+                    27,
+                    35,
+                    43
+                ],
+                "TotalArmorShred": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "55/95/135/175/215 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                135,
+                                175,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "55/95/135/175/215 (+60% PH adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                135,
+                                175,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "60% PH adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{8ceed52a}": {
+                    "text": "11/19/27/35/43 (+12% PH adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                11,
+                                19,
+                                27,
+                                35,
+                                43
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "12% PH adicional",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NasusR",
+            "name": "Furia de las Arenas",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_avatarofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "summary": "Nasus desata una poderosa tormenta de arena que azota a los enemigos cercanos. Mientras dure la tormenta, obtiene vida, alcance de ataque y de lanzamiento aumentados, y drena la vida máxima de los enemigos cercanos, a la que convierte en daño adicional durante el efecto.",
+            "description": "Con la tormenta de arena, Nasus se potencia durante 15 seg, lo que aumenta su Vida Máxima en 300/450/600, su alcance de ataque en 50 y su alcance de lanzamiento en 100.\nMientras dure la tormenta, inflige 3/4/5% (+1% / 100 PH) de la Vida Máxima del enemigo como daño mágico (240 de daño máximo por seg) y convierte un 5% en Daño de Ataque adicional.",
+            "markup": "Con la tormenta de arena, Nasus se potencia durante <number of=\"Duration\">15</number> seg, lo que aumenta su <scaleHealth>Vida Máxima en <number of=\"BonusHealth\">300/450/600</number></scaleHealth>, su alcance de ataque en <number of=\"AttackRangeIncrease\">50</number> y su alcance de lanzamiento en 100.<br><br>Mientras dure la tormenta, inflige <magicDamage><number of=\"DamageCalc\" times=\"100\" unit=\"%\">3/4/5% (+1% / 100 PH)</number> de la Vida Máxima del enemigo como daño mágico</magicDamage> (<number of=\"MaxDamageCap\">240</number> de daño máximo por seg) y convierte un <number of=\"DamageToAD\" times=\"100\" unit=\"%\">5%</number> en <physicalDamage>Daño de Ataque</physicalDamage> adicional.",
+            "levelUp": [
+                {
+                    "name": "Vida adicional",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "% de Vida Máxima",
+                    "text": "3/4/5%"
+                }
+            ],
+            "values": {
+                "AOEDamagePercent": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "DamageToAD": [
+                    0.05
+                ],
+                "Duration": [
+                    15
+                ],
+                "MaxDamageCap": [
+                    240
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "3/4/5% (+1% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 PH",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Resistente",
+        "Hipercarry"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NasusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NasusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NasusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

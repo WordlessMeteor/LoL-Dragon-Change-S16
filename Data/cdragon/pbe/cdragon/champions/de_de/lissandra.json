@@ -1,0 +1,770 @@
+{
+    "id": 127,
+    "alias": "Lissandra",
+    "name": "Lissandra",
+    "title": "die Eishexe",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/127.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.2,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 250,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LissandraPassive",
+            "name": "Unterwirf dich der Eisgeborenen",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_passive.png",
+            "ranks": 1,
+            "summary": "Wenn ein gegnerischer Champion in der Nähe von Lissandra stirbt, wird er zu einem gefrorenen Sklaven. Gefrorene Sklaven verlangsamen nahe Gegner. Nach einer Verzögerung zerspringen sie durch die intensive Kälte und fügen nahen Zielen magischen Schaden zu.",
+            "description": "Wenn ein gegnerischer Champion in der Nähe von Lissandra stirbt, wird er zu einem gefrorenen Zombie, der nach lebenden Gegnern sucht. Gegner in der Nähe dieser Zombies werden um 25% verlangsamt. Die gefrorenen Zombies zerspringen nach 4 Sekunden und verursachen dadurch 120–520 (Stufe 1–18) (+50% AP) magischen Schaden.",
+            "markup": "Wenn ein gegnerischer Champion in der Nähe von Lissandra stirbt, wird er zu einem gefrorenen Zombie, der nach lebenden Gegnern sucht. Gegner in der Nähe dieser Zombies werden um <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">25%</number> <status>verlangsamt</status>. Die gefrorenen Zombies zerspringen nach <number of=\"ExplosionDelay\">4</number> Sekunden und verursachen dadurch <magicDamage><number of=\"TotalDamage\">120–520 (Stufe 1–18) (+50% AP)</number> magischen Schaden</magicDamage>.",
+            "values": {
+                "ExplosionDelay": [
+                    4
+                ],
+                "MoveSpeedMod": [
+                    -0.25
+                ],
+                "Radius": [
+                    450
+                ],
+                "Range": [
+                    1350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120–520 (Stufe 1–18) (+50% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                220,
+                                240,
+                                260,
+                                280,
+                                300,
+                                320,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LissandraPassiveAttack",
+                    "speed": 3500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LissandraQ",
+            "name": "Eissplitter",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Wirft einen Speer aus Eis, der zerspringt, wenn er einen Gegner trifft, wodurch er magischen Schaden verursacht und das Lauftempo verringert. Eissplitter fliegen durch das Ziel hindurch und verursachen denselben magischen Schaden an anderen getroffenen Gegnern.",
+            "description": "Lissandra wirft einen Speer aus Eis, der zersplittert, wenn er den ersten Gegner trifft. Dieser erleidet dadurch 80/115/150/185/220 (+75% AP) magischen Schaden und wird 1.5 Sekunden lang um 20/24/28/32/36% verlangsamt. Gegner, die sich hinter ihm befinden, erleiden ebenfalls Schaden und werden verlangsamt.",
+            "markup": "Lissandra wirft einen Speer aus Eis, der zersplittert, wenn er den ersten Gegner trifft. Dieser erleidet dadurch <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% AP)</number> magischen Schaden</magicDamage> und wird <number of=\"slowDuration\">1.5</number> Sekunden lang um <number of=\"slowPercentage\" times=\"-100\" unit=\"%\">20/24/28/32/36%</number> <status>verlangsamt</status>. Gegner, die sich hinter ihm befinden, erleiden ebenfalls Schaden und werden verlangsamt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ],
+                "damage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "slowDuration": [
+                    1.5
+                ],
+                "slowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/115/150/185/220 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LissandraQMissile",
+                    "speed": 2200,
+                    "width": 75,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LissandraQShards",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LissandraW",
+            "name": "Frostring",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Friert Gegner in der Nähe in Eis ein und verursacht dadurch magischen Schaden und verwurzelt sie.",
+            "description": "Lissandra erzeugt ein Eisfeld, das Gegner in der Nähe 1.25/1.35/1.45/1.55/1.65 Sekunden lang festhält und ihnen 70/105/140/175/210 (+70% AP) magischen Schaden zufügt.",
+            "markup": "Lissandra erzeugt ein Eisfeld, das Gegner in der Nähe <number of=\"SnareDuration\">1.25/1.35/1.45/1.55/1.65</number> Sekunden lang <status>festhält</status> und ihnen <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+70% AP)</number> magischen Schaden</magicDamage> zufügt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Festhaltedauer",
+                    "text": "1.25/1.35/1.45/1.55/1.65"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "FreeCastCD": [
+                    8
+                ],
+                "SnareDuration": [
+                    1.25,
+                    1.35,
+                    1.45,
+                    1.55,
+                    1.65
+                ],
+                "TargetsToHit": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraWFrozen",
+                    "speed": 2300,
+                    "width": 250,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LissandraE",
+            "name": "Frostpfad",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Lissandra erschafft eine Eisklaue, die magischen Schaden verursacht. Bei erneuter Aktivierung der Fähigkeit wird Lissandra an die aktuelle Position der Kralle transportiert.",
+            "description": "Lissandra erschafft eine Eisklaue, die 70/105/140/175/210 (+60% AP) magischen Schaden verursacht. Während die Klaue unterwegs ist, kann Lissandra die Fähigkeit reaktivieren, um zum Zielort zu teleportieren.",
+            "markup": "Lissandra erschafft eine Eisklaue, die <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+60% AP)</number> magischen Schaden</magicDamage> verursacht. Während die Klaue unterwegs ist, kann Lissandra die Fähigkeit <recast>reaktivieren</recast>, um zum Zielort zu teleportieren.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "24/21/18/15/12"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraEDamage",
+                    "speed": 850,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "LissandraEMissile",
+                    "speed": 1200,
+                    "width": 125,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LissandraR",
+            "name": "Eisgrab",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Wird der Zauber auf einen gegnerischen Champion gewirkt, wird das Ziel festgefroren und betäubt. Wird der Zauber auf Lissandra gewirkt, hüllt sie sich in dunkles Eis. Dabei regeneriert sie Leben und Mana und kann nicht anvisiert oder verletzt werden. Dunkles Eis strömt dann vom Ziel aus und versursacht an Gegnern magischen Schaden und verlangsamt deren Lauftempo.",
+            "description": "Lissandra hüllt sich selbst oder einen gegnerischen Champion in Eis. Gegner werden 1.5 Sekunden lang betäubt. Wirkt Lissandra die Fähigkeit auf sich selbst, wird sie 2.5 Sekunden lang in Stase versetzt und stellt 100/150/200 (+55% AP) Leben wieder her (wird pro 1% des fehlenden Lebens um 1% erhöht).\nIn beiden Fällen wird vom Ziel dunkles Eis freigesetzt, das 150/250/350 (+75% AP) magischen Schaden verursacht. Das Eis bleibt 3 Sekunden lang bestehen und verlangsamt Gegner um 45/60/75%.",
+            "details": "Einheiten in Stase können sich nicht bewegen oder handeln. Sie sind unverwundbar und können nicht anvisiert werden.\nDiese Fähigkeit stößt Gegner um.",
+            "markup": "Lissandra hüllt sich selbst oder einen gegnerischen Champion in Eis. Gegner werden <number of=\"EnemyCastDuration\">1.5</number> Sekunden lang <status>betäubt</status>. Wirkt Lissandra die Fähigkeit auf sich selbst, wird sie <number of=\"SelfCastDuration\">2.5</number> Sekunden lang in Stase versetzt und stellt <healing><number of=\"HealAmount\">100/150/200 (+55% AP)</number> Leben</healing> wieder her (wird pro <number of=\"SelfCastMissingHPPerAbove\" unit=\"%\">1%</number> des fehlenden Lebens um <number of=\"SelfCastMissingHPRatio\" unit=\"%\">1%</number> erhöht).<br><br>In beiden Fällen wird vom Ziel dunkles Eis freigesetzt, das <magicDamage><number of=\"CalculatedDamage\">150/250/350 (+75% AP)</number> magischen Schaden</magicDamage> verursacht. Das Eis bleibt <number of=\"SlowDuration\">3</number> Sekunden lang bestehen und <status>verlangsamt</status> Gegner um <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">45/60/75%</number>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Heilung",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "EnemyCastDuration": [
+                    1.5
+                ],
+                "PercentMissingHPRatio": [
+                    0.55
+                ],
+                "SelfCastDuration": [
+                    2.5
+                ],
+                "SelfCastFlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "SelfCastMissingHPPerAbove": [
+                    1
+                ],
+                "SelfCastMissingHPRatio": [
+                    1
+                ],
+                "SlowAmount": [
+                    -0.45,
+                    -0.6,
+                    -0.75
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StartingAoESize": [
+                    292
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "150/250/350 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "100/150/200 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraREnemy2",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "LissandraRSlow",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "LissandraRSpellShieldCheck",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Massenkontrolle",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02367
+        }
+    ],
+    "attack": {
+        "castTime": 0.28582317,
+        "missileSpeed": 2200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LissandraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "critical",
+            "spell": "LissandraCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "LissandraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

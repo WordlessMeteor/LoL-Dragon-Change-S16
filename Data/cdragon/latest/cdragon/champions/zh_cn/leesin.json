@@ -1,0 +1,903 @@
+{
+    "id": 64,
+    "alias": "LeeSin",
+    "name": "李青",
+    "title": "盲僧",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/64.png",
+    "resource": "能量",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 108,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeeSinPassive",
+            "name": "疾风骤雨",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinp.png",
+            "ranks": 1,
+            "summary": "在李青使用一次技能后，他的下两次攻击会获得攻速加成，且回复能量。",
+            "description": "李青的技能会为他的下两次攻击提供40%攻击速度。第一次攻击回复20/30/40 (等级 1/7/13)能量，第二次攻击回复10/15/20 (等级 1/7/13)能量。",
+            "markup": "李青的技能会为他的下两次攻击提供<attackSpeed><number of=\"PassiveAS\" unit=\"%\">40%</number>攻击速度</attackSpeed>。第一次攻击回复<keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (等级 1/7/13)</number>能量</keywordMajor>，第二次攻击回复<keywordMajor><number of=\"EnergyReturn\">10/15/20 (等级 1/7/13)</number>能量</keywordMajor>。",
+            "values": {
+                "FirstHitEnergyMult": [
+                    2
+                ],
+                "PassiveAS": [
+                    40
+                ]
+            },
+            "formulas": {
+                "EnergyReturn": {
+                    "text": "10/15/20 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TTFirstHitEnergy": {
+                    "text": "20/30/40 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "PassiveAS": [
+                            50
+                        ]
+                    },
+                    "description": "李青的技能会为他的下两次攻击提供50%攻击速度。第一次攻击回复20/30/40 (等级 1/7/13)能量，第二次攻击回复10/15/20 (等级 1/7/13)能量。",
+                    "markup": "李青的技能会为他的下两次攻击提供<attackSpeed><number of=\"PassiveAS\" unit=\"%\">50%</number>攻击速度</attackSpeed>。第一次攻击回复<keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (等级 1/7/13)</number>能量</keywordMajor>，第二次攻击回复<keywordMajor><number of=\"EnergyReturn\">10/15/20 (等级 1/7/13)</number>能量</keywordMajor>。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeeSinQOne",
+            "name": "天音波/回音击",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinq1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 能量",
+            "range": [
+                1100
+            ],
+            "summary": "天音波：李青发出刺耳的声波定位敌人，对首个敌人造成物理伤害。如果天音波击中敌人，李青在接下来3秒可施放回音击。\n回音击：李青冲向被天音波击中的敌人，造成基于该目标已损失生命值的物理伤害。",
+            "description": "李青发出刺耳的声波定位敌人，对命中的首个敌人造成60/90/120/150/180 (+90% 额外攻击力)物理伤害，提供目标的真实视野，并使李青可以在接下来的3秒内再次施放。\n再次施放：李青突进向被声波击中的敌人，造成60/90/120/150/180 (+90% 额外攻击力)到120/180/240/300/360 (+180% 额外攻击力)物理伤害（基于目标已损失的生命值）。",
+            "markup": "李青发出刺耳的声波定位敌人，对命中的首个敌人造成<physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% 额外攻击力)</number>物理伤害</physicalDamage>，提供目标的<keywordStealth>真实视野</keywordStealth>，并使李青可以在接下来的<number of=\"ReactivateTime\">3</number>秒内<recast>再次施放</recast>。<br><br><recast>再次施放：</recast>李青突进向被声波击中的敌人，造成<physicalDamage><number of=\"RecastDamage\">60/90/120/150/180 (+90% 额外攻击力)</number>到<number of=\"EmpoweredDamage\">120/180/240/300/360 (+180% 额外攻击力)</number>物理伤害</physicalDamage>（基于目标已损失的生命值）。",
+            "levelUp": [
+                {
+                    "name": "天音波伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "回音击 最小伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "回音击 最大伤害",
+                    "text": "120/180/240/300/360"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "CherryBonusHaste": [
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "Q1ADRatio": [
+                    0.9
+                ],
+                "Q1BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2ADRatio": [
+                    0.9
+                ],
+                "Q2BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2MaxMissingHealthMod": [
+                    1
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "120/180/240/300/360 (+180% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% 额外攻击力",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+90% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 额外攻击力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "60/90/120/150/180 (+90% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 额外攻击力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "Q2BaseDamage": [
+                            80,
+                            120,
+                            160,
+                            200,
+                            240
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "160/240/320/400/480 (+180% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        160,
+                                        240,
+                                        320,
+                                        400,
+                                        480
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "180% 额外攻击力",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecastDamage": {
+                            "text": "80/120/160/200/240 (+90% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 额外攻击力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "李青发出刺耳的声波定位敌人，对命中的首个敌人造成60/90/120/150/180 (+90% 额外攻击力)物理伤害，提供目标的真实视野，并使李青可以在接下来的3秒内再次施放。\n再次施放：李青突进向被声波击中的敌人，造成80/120/160/200/240 (+90% 额外攻击力)到160/240/320/400/480 (+180% 额外攻击力)物理伤害（基于目标已损失的生命值）。",
+                    "markup": "李青发出刺耳的声波定位敌人，对命中的首个敌人造成<physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% 额外攻击力)</number>物理伤害</physicalDamage>，提供目标的<keywordStealth>真实视野</keywordStealth>，并使李青可以在接下来的<number of=\"ReactivateTime\">3</number>秒内<recast>再次施放</recast>。<br><br><recast>再次施放：</recast>李青突进向被声波击中的敌人，造成<physicalDamage><number of=\"RecastDamage\">80/120/160/200/240 (+90% 额外攻击力)</number>到<number of=\"EmpoweredDamage\">160/240/320/400/480 (+180% 额外攻击力)</number>物理伤害</physicalDamage>（基于目标已损失的生命值）。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeeSinWOne",
+            "name": "金钟罩/铁布衫",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinw1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 能量",
+            "range": [
+                700
+            ],
+            "summary": "金钟罩：李青冲向目标友军，为他自身提供护盾值。如果该友军是一名英雄，则也会获得护盾值。在使用【金钟罩】后，李青可以施放【铁布衫】。\n铁布衫：李青艰苦卓绝的训练让他能在战斗中激发潜能。李青获得全能吸血。",
+            "description": "李青冲刺至一名友军或守卫处。如果目标友军是一名英雄，李青会为自己和目标友军提供持续2秒的60/105/150/195/240 (+80% 法术强度)护盾值。李青可以在接下来的3秒内再次施放此技能。\n再次施放：李青获得持续4秒的10/14/18/22/26%全能吸血。",
+            "markup": "李青冲刺至一名友军或守卫处。如果目标友军是一名英雄，李青会为自己和目标友军提供持续<number of=\"ShieldDuration\">2</number>秒的<shield><number of=\"ShieldAmount\">60/105/150/195/240 (+80% 法术强度)</number>护盾值</shield>。李青可以在接下来的<number of=\"W1ReactivateTime\">3</number>秒内<recast>再次施放</recast>此技能。<br><br><recast>再次施放：</recast>李青获得持续<number of=\"LifestealAndSpellVampTime\">4</number>秒的<number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number>全能吸血。",
+            "levelUp": [
+                {
+                    "name": "金钟罩伤害吸收",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "铁布衫 全能吸血百分比",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "LifestealAndSpellVampTime": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldValue": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "W1CooldownRecovered": [
+                    0.5
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "60/105/150/195/240 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "LifestealAndSpellVamp": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ],
+                        "ShieldValue": [
+                            70,
+                            140,
+                            210,
+                            280,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "70/140/210/280/350 (+80% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210,
+                                        280,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 法术强度",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "李青冲刺至一名友军或守卫处。如果目标友军是一名英雄，李青会为自己和目标友军提供持续2秒的70/140/210/280/350 (+80% 法术强度)护盾值。李青可以在接下来的3秒内再次施放此技能。\n再次施放：李青获得持续4秒的15/20/25/30/35%全能吸血。",
+                    "markup": "李青冲刺至一名友军或守卫处。如果目标友军是一名英雄，李青会为自己和目标友军提供持续<number of=\"ShieldDuration\">2</number>秒的<shield><number of=\"ShieldAmount\">70/140/210/280/350 (+80% 法术强度)</number>护盾值</shield>。李青可以在接下来的<number of=\"W1ReactivateTime\">3</number>秒内<recast>再次施放</recast>此技能。<br><br><recast>再次施放：</recast>李青获得持续<number of=\"LifestealAndSpellVampTime\">4</number>秒的<number of=\"LifestealAndSpellVamp\" unit=\"%\">15/20/25/30/35%</number>全能吸血。"
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldValue": [
+                            140,
+                            200,
+                            260,
+                            320,
+                            380
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "140/200/260/320/380 (+80% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        200,
+                                        260,
+                                        320,
+                                        380
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 法术强度",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "李青冲刺至一名友军或守卫处。如果目标友军是一名英雄，李青会为自己和目标友军提供持续2秒的140/200/260/320/380 (+80% 法术强度)护盾值。李青可以在接下来的3秒内再次施放此技能。\n再次施放：李青获得持续4秒的10/14/18/22/26%全能吸血。",
+                    "markup": "李青冲刺至一名友军或守卫处。如果目标友军是一名英雄，李青会为自己和目标友军提供持续<number of=\"ShieldDuration\">2</number>秒的<shield><number of=\"ShieldAmount\">140/200/260/320/380 (+80% 法术强度)</number>护盾值</shield>。李青可以在接下来的<number of=\"W1ReactivateTime\">3</number>秒内<recast>再次施放</recast>此技能。<br><br><recast>再次施放：</recast>李青获得持续<number of=\"LifestealAndSpellVampTime\">4</number>秒的<number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number>全能吸血。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeeSinEOne",
+            "name": "天雷破/摧筋断骨",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesine1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 能量",
+            "range": [
+                450
+            ],
+            "summary": "天雷破：李青猛击地面，施放冲击波，造成魔法伤害并使命中的敌方单位显形。如果天雷破命中了一名敌人，那么李青可以施放【摧筋断骨】。\n摧筋断骨：李青致残被天雷破给伤害到的敌人，减少其移动速度。持续期间受影响单位的移动速度会逐渐恢复正常。",
+            "description": "李青猛击地面，施放冲击波，造成35/60/85/110/135 (+90% 攻击力)魔法伤害并使命中的敌方单位显形4秒。如果这个技能命中了一名敌人，那么李青可以在接下来的3秒内再次施放此技能。\n再次施放：李青使被冲击波击中的敌人造成在4秒里持续衰减的35/45/55/65/75%减速。",
+            "markup": "李青猛击地面，施放冲击波，造成<magicDamage><number of=\"InitialDamage\">35/60/85/110/135 (+90% 攻击力)</number>魔法伤害</magicDamage>并使命中的敌方单位显形<number of=\"SlowDuration\">4</number>秒。如果这个技能命中了一名敌人，那么李青可以在接下来的<number of=\"ReactivateTime\">3</number>秒内<recast>再次施放</recast>此技能。<br><br><recast>再次施放：</recast>李青使被冲击波击中的敌人造成在<number of=\"SlowDuration\">4</number>秒里持续衰减的<number of=\"SlowAmount\" unit=\"%\">35/45/55/65/75%</number><status>减速</status>。",
+            "levelUp": [
+                {
+                    "name": "天雷破伤害",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "摧筋断骨减速",
+                    "text": "35/45/55/65/75%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/60/85/110/135 (+90% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% 攻击力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "E1Damage": [
+                            55,
+                            90,
+                            125,
+                            160,
+                            195
+                        ],
+                        "SlowAmount": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "55/90/125/160/195 (+90% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        90,
+                                        125,
+                                        160,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "90% 攻击力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "李青猛击地面，施放冲击波，造成55/90/125/160/195 (+90% 攻击力)魔法伤害并使命中的敌方单位显形4秒。如果这个技能命中了一名敌人，那么李青可以在接下来的3秒内再次施放此技能。\n再次施放：李青使被冲击波击中的敌人造成在4秒里持续衰减的40/50/60/70/80%减速。",
+                    "markup": "李青猛击地面，施放冲击波，造成<magicDamage><number of=\"InitialDamage\">55/90/125/160/195 (+90% 攻击力)</number>魔法伤害</magicDamage>并使命中的敌方单位显形<number of=\"SlowDuration\">4</number>秒。如果这个技能命中了一名敌人，那么李青可以在接下来的<number of=\"ReactivateTime\">3</number>秒内<recast>再次施放</recast>此技能。<br><br><recast>再次施放：</recast>李青使被冲击波击中的敌人造成在<number of=\"SlowDuration\">4</number>秒里持续衰减的<number of=\"SlowAmount\" unit=\"%\">40/50/60/70/80%</number><status>减速</status>。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeeSinR",
+            "name": "猛龙摆尾",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                85,
+                60
+            ],
+            "costText": "无消耗",
+            "range": [
+                375
+            ],
+            "summary": "李青用强力的回旋踢击退敌方英雄，对目标以及被目标撞到的任何敌人造成物理伤害。 被目标撞到的敌人会被短暂击飞。这项技艺是春哥教他的，不过李青不能将玩家的英雄踢到地图外面去。",
+            "description": "李青用一记强力的回旋踢击退一名敌方英雄，并造成150/350/550 (+200% 额外攻击力)物理伤害。\n被目标撞到的敌方英雄会被短暂击飞并受到物理伤害，伤害值相当于150/350/550 (+200% 额外攻击力)加上初始目标12/15/18%的额外生命值。",
+            "details": "目标在施法时间内会被 禁锢。",
+            "markup": "李青用一记强力的回旋踢<status>击退</status>一名敌方英雄，并造成<physicalDamage><number of=\"Damage\">150/350/550 (+200% 额外攻击力)</number>物理伤害</physicalDamage>。<br><br>被目标撞到的敌方英雄会被短暂<status>击飞</status>并受到<physicalDamage>物理伤害，伤害值相当于<number of=\"Damage\">150/350/550 (+200% 额外攻击力)</number>加上初始目标<number of=\"PercentHPCarryThrough\" unit=\"%\">12/15/18%</number>的额外生命值</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "150/350/550"
+                },
+                {
+                    "name": "来自额外生命值的伤害",
+                    "text": "12/15/18%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "110/85/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    350,
+                    550
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/350/550 (+200% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                350,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% 额外攻击力",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "机动",
+        "单挑"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.06536
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

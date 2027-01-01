@@ -1,0 +1,659 @@
+{
+    "id": 60028,
+    "alias": "Jade_Evelynn",
+    "name": "Evelynn",
+    "title": "Yêu Nữ Sát Nhân",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60028.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 20,
+        "armorPerLevel": 4,
+        "attackDamage": 51.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 90,
+        "healthRegen": 1.89,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 45,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_EvelynnPassive",
+            "name": "Vũ Điệu Bóng Tối",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_shadowwalk.png",
+            "ranks": 1,
+            "summary": "Khi không trong giao tranh, Evelynn bước vào trạng thái Ngụy Trang và chỉ có thể bị nhìn thấy bởi tướng địch gần đó hoặc bởi tầm nhìn chuẩn. Khi đang tàng hình, cô ấy hồi phục Năng Lượng nhanh chóng.",
+            "description": "Evelynn lẩn vào bóng tối, nhận Ngụy Trang và hồi phục 0.8% Năng Lượng tối đa Năng Lượng mỗi giây.\nSử dụng kỹ năng, nhận sát thương hoặc gây sát thương sẽ loại bỏ Ngụy Trang trong 6 giây.",
+            "details": "Đơn vị Ngụy Trang sẽ không thể bị nhìn thấy trừ khi có một tướng địch ở trong tầm cảnh báo.",
+            "markup": "Evelynn lẩn vào bóng tối, nhận <keywordStealth>Ngụy Trang</keywordStealth> và hồi phục <scaleMana><number of=\"{1200d33e}\">0.8% Năng Lượng tối đa</number> Năng Lượng</scaleMana> mỗi giây.<br><br>Sử dụng kỹ năng, nhận sát thương hoặc gây sát thương sẽ loại bỏ <keywordStealth>Ngụy Trang</keywordStealth> trong <number of=\"StealthLockoutTimer\">6</number> giây.",
+            "values": {
+                "ManaRegenRatio": [
+                    0.8
+                ],
+                "StealthLockoutTimer": [
+                    6
+                ]
+            },
+            "formulas": {
+                "{1200d33e}": {
+                    "text": "0.8% Năng Lượng tối đa",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "0.8% Năng Lượng tối đa",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EvelynnQ",
+            "name": "Gai Căm Hận",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_onlyhelltopay.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                16,
+                22,
+                28,
+                34,
+                40
+            ],
+            "costText": "16/22/28/34/40 Năng Lượng",
+            "range": [
+                525
+            ],
+            "summary": "Evelynn bắn một dải gai xuyên qua một kẻ địch, gây sát thương lên tất cả kẻ địch trên đường nó đi.",
+            "description": "Evelynn bắn một dải gai xuyên qua một kẻ địch, gây 40/60/80/100/120 (+45% SMPT) (+50% SMCK cộng thêm) sát thương phép lên tất cả kẻ địch trên đường nó đi.\nGai Căm Hận sẽ ưu tiên các mục tiêu mà Evelynn vừa tấn công.",
+            "markup": "Evelynn bắn một dải gai xuyên qua một kẻ địch, gây <magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+45% SMPT) (+50% SMCK cộng thêm)</number> sát thương phép</magicDamage> lên tất cả kẻ địch trên đường nó đi.<br><br><spellName>Gai Căm Hận</spellName> sẽ ưu tiên các mục tiêu mà Evelynn vừa tấn công.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+45% SMPT) (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% SMPT",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_EvelynnQMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 2000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                525
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EvelynnW",
+            "name": "Bóng Đêm Cuồng Loạn",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_readytobetray.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Năng Lượng",
+            "summary": "Evelynn tăng Tốc Độ Di Chuyển một cách thụ động khi tấn công tướng địch bằng kỹ năng. Khi kích hoạt, Evelynn thoát khỏi các hiệu ứng làm chậm đang ảnh hưởng đến cô và tăng mạnh Tốc Độ Di Chuyển trong thời gian ngắn.",
+            "description": "Nội Tại: Các kỹ năng của Evelynn khi trúng tướng địch sẽ cho cô ấy 4/8/12/16/20 tốc độ di chuyển trong 3 giây (hiệu ứng cộng dồn tối đa 4 lần).\nKích Hoạt: Evelynn xóa bỏ mọi hiệu ứng làm chậm đang ảnh hưởng lên cô và nhận 30/40/50/60/70% Tốc độ Di chuyển trong 3 giây.\nHạ gục tướng sẽ làm mới thời gian hồi chiêu của Bóng Đêm Cuồng Loạn.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Các kỹ năng của Evelynn khi trúng tướng địch sẽ cho cô ấy <speed><number of=\"PassiveMS\">4/8/12/16/20</number> tốc độ di chuyển</speed> trong <number of=\"PassiveDuration\">3</number> giây (hiệu ứng cộng dồn tối đa <number of=\"MaxPassiveStacks\">4</number> lần).<br><br><spellActive>Kích Hoạt:</spellActive> Evelynn xóa bỏ mọi hiệu ứng làm chậm đang ảnh hưởng lên cô và nhận <speed><number of=\"ActiveMS\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> Tốc độ Di chuyển</speed> trong <number of=\"ActiveDuration\">3</number> giây.<br><br>Hạ gục tướng sẽ làm mới thời gian hồi chiêu của <spellName>Bóng Đêm Cuồng Loạn</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Tốc Độ Di Chuyển Nội Tại",
+                    "text": "4/8/12/16/20"
+                },
+                {
+                    "name": "Tốc Độ Di Chuyển Kích Hoạt",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    3
+                ],
+                "ActiveMS": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxPassiveStacks": [
+                    4
+                ],
+                "PassiveDuration": [
+                    3
+                ],
+                "PassiveMS": [
+                    4,
+                    8,
+                    12,
+                    16,
+                    20
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EvelynnE",
+            "name": "Phá Hoại",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_ravage.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "range": [
+                225
+            ],
+            "summary": "Evelynn chém mục tiêu hai lần, gây sát thương với mỗi đòn đánh. Sau đó, cô ấy nhận thêm Tốc Độ Đánh trong một khoảng thời gian ngắn.",
+            "description": "Evelynn chém mục tiêu 2 lần, gây tổng cộng 70/110/150/190/230 (+100% SMPT) (+100% SMCK cộng thêm) sát thương phép. Sau đó, Evelynn được tăng 60/75/90/105/120% Tốc Độ Đánh trong 3 giây.",
+            "markup": "Evelynn chém mục tiêu <number of=\"NumberOfStrikes\">2</number> lần, gây tổng cộng <magicDamage><number of=\"TotalDamageTooltip\">70/110/150/190/230 (+100% SMPT) (+100% SMCK cộng thêm)</number> sát thương phép</magicDamage>. Sau đó, Evelynn được tăng <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">60/75/90/105/120%</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"AttackSpeedDuration\">3</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Mỗi Đòn Đánh",
+                    "text": "35/55/75/95/115"
+                },
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "DamagePerStrike": [
+                    35,
+                    55,
+                    75,
+                    95,
+                    115
+                ],
+                "NumberOfStrikes": [
+                    2
+                ],
+                "TooltipADRatio": [
+                    1
+                ],
+                "TooltipAPRatio": [
+                    1
+                ],
+                "TooltipDamageMax": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/110/150/190/230 (+100% SMPT) (+100% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% SMCK cộng thêm",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{bc63ae25}": {
+                    "text": "35/55/75/95/115 (+50% SMPT) (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                55,
+                                75,
+                                95,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                225
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EvelynnR",
+            "name": "Thống Khổ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_agonysembrace.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                120,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                650
+            ],
+            "summary": "Evelynn triệu hồi những gai nhọn từ mặt đất để gây sát thương và làm chậm kẻ địch trong khu vực. Sau đó, cô ấy nhận được một lá chắn dựa trên số tướng địch đã trúng chiêu.",
+            "description": "Evelynn đâm xuyên tất cả kẻ địch trong khu vực chỉ định, gây sát thương phép tương đương 15/20/25% (+1% / 100 SMPT) Máu hiện tại và Làm Chậm chúng đi 30/50/70% trong 2 giây.\nEvelynn hút cạn nỗi đau của chúng, nhận được 150/225/300 Lá Chắn Máu cho mỗi tướng địch trúng chiêu, tồn tại tối đa 6 giây.",
+            "markup": "Evelynn đâm xuyên tất cả kẻ địch trong khu vực chỉ định, gây <magicDamage>sát thương phép tương đương <number of=\"TotalDamage\" unit=\"%\">15/20/25% (+1% / 100 SMPT)</number> Máu hiện tại</magicDamage> và <status>Làm Chậm</status> chúng đi <number of=\"Slow\" times=\"100\" unit=\"%\">30/50/70%</number> trong <number of=\"SlowDuration\">2</number> giây.<br><br>Evelynn hút cạn nỗi đau của chúng, nhận được <shield><number of=\"ShieldAmount\">150/225/300</number> Lá Chắn Máu</shield> cho mỗi tướng địch trúng chiêu, tồn tại tối đa <number of=\"ShieldDuration\">6</number> giây.",
+            "levelUp": [
+                {
+                    "name": "% Máu Hiện Tại",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "30/50/70%"
+                },
+                {
+                    "name": "Lá chắn",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "150/120/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    15,
+                    20,
+                    25
+                ],
+                "ShieldAmount": [
+                    150,
+                    225,
+                    300
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "Slow": [
+                    0.3,
+                    0.5,
+                    0.7
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/20/25 (+1% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% SMPT",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnRShield_FakeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Tàng Hình",
+        "Dồn Sát Thương"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

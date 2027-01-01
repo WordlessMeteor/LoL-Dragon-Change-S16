@@ -1,0 +1,783 @@
+{
+    "id": 86,
+    "alias": "Garen",
+    "name": "Garen",
+    "title": "măreția Demaciei",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/86.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.65,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 690,
+        "healthPerLevel": 98,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "moveSpeed": 340,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GarenPassive",
+            "name": "Perseverență",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_passive.png",
+            "ranks": 1,
+            "summary": "Dacă Garen nu a suferit recent daune și nu a fost lovit recent de abilitățile inamicilor, își regenerează o parte din viața totală în fiecare secundă.",
+            "description": "Garen își regenerează 1.5–10.1% (Nivel 1–18) viață maximă la fiecare 5 secunde dacă nu a suferit daune și nu a fost lovit de abilitățile inamice în ultimele 8 secunde.",
+            "details": "Daunele provocate de minioni și monștri non-epici din junglă nu opresc regenerarea.",
+            "markup": "Garen își regenerează <healing><number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (Nivel 1–18)</number> viață maximă</healing> la fiecare 5 secunde dacă nu a suferit daune și nu a fost lovit de abilitățile inamice în ultimele <number of=\"DamageTimer\">8</number> secunde.",
+            "values": {
+                "DamageTimer": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RegenCalc": {
+                    "text": "1.5–10.1% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023,
+                                0.025,
+                                0.033,
+                                0.041,
+                                0.049,
+                                0.057,
+                                0.065,
+                                0.073,
+                                0.081,
+                                0.085,
+                                0.089,
+                                0.093,
+                                0.097,
+                                0.101
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageTimer": [
+                            4
+                        ]
+                    },
+                    "description": "Garen își regenerează 1.5–10.1% (Nivel 1–18) viață maximă la fiecare 5 secunde dacă nu a suferit daune și nu a fost lovit de abilitățile inamice în ultimele 4 secunde.",
+                    "markup": "Garen își regenerează <healing><number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (Nivel 1–18)</number> viață maximă</healing> la fiecare 5 secunde dacă nu a suferit daune și nu a fost lovit de abilitățile inamice în ultimele <number of=\"DamageTimer\">4</number> secunde."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GarenQ",
+            "name": "Lovitură decisivă",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Fără cost",
+            "range": [
+                300
+            ],
+            "summary": "Garen primește un bonus scurt la viteza de mișcare și scapă de toate efectele de încetinire care îl afectează. Următorul atac lovește o zonă vitală a inamicului, provoacă daune bonus și amuțește ținta.",
+            "description": "Garen elimină toate efectele de încetinire care îl afectează și primește 35% viteză de mișcare timp de 1.4/1.95/2.5/3.05/3.6 sec.\nUrmătorul său atac amuțește ținta timp de 1.5 secunde și îi provoacă 30/60/90/120/150 (+150% AD) daune fizice.",
+            "details": "Atacul îmbunătățit expiră după 4.5 secunde.\nAceastă abilitate declanșează efectele vrăjilor când provoacă daune.",
+            "markup": "Garen elimină toate efectele de <status>încetinire</status> care îl afectează și primește <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> viteză de mișcare</speed> timp de <number of=\"MovementSpeedDuration\">1.4/1.95/2.5/3.05/3.6</number> sec.<br><br>Următorul său atac <status>amuțește</status> ținta timp de <number of=\"SilenceDuration\">1.5</number> secunde și îi provoacă <physicalDamage><number of=\"TotalDamage\">30/60/90/120/150 (+150% AD)</number> daune fizice</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Durată viteză de mișcare",
+                    "text": "1.4/1.95/2.5/3.05/3.6"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.4,
+                    1.95,
+                    2.5,
+                    3.05,
+                    3.6
+                ],
+                "SilenceDuration": [
+                    1.5
+                ],
+                "tADRatio": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+150% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% AD",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GarenW",
+            "name": "Curaj",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19.5,
+                17,
+                14.5,
+                12
+            ],
+            "costText": "Fără cost",
+            "summary": "Garen își îmbunătățește în mod pasiv armura și rezistența la magie atunci când ucide adversari. În plus, poate activa această abilitate pentru a primi un bonus la tenacitate și un scut; după aceea, pe o perioadă mai lungă, daunele sunt reduse mai puțin.",
+            "description": "Pasivă: Garen are 0.2 per cumul armură bonus și 0.2 per cumul rezistență la magie bonus. Când ucide o unitate, primește permanent 0.2 rezistențe, până la maximum 30.\nActivă: Garen își ia inima-n dinți timp de 4 secunde, iar daunele pe care le suferă sunt reduse cu 25/29/33/37/41%. Primește și un scut în valoare de 65/85/105/125/145 (+18% viață bonus) și 60% tenacitate timp de 0.75 secunde.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> Garen are <scaleArmor><number of=\"ResistsForTooltip\">0.2 per cumul</number> armură bonus</scaleArmor> și <scaleMR><number of=\"ResistsForTooltip\">0.2 per cumul</number> rezistență la magie bonus</scaleMR>. Când ucide o unitate, primește permanent <attention><number of=\"ResistGainOnKillTooltip\">0.2</number> rezistențe</attention>, până la maximum <attention><number of=\"ResistMax\">30</number></attention>.<br><br><spellActive>Activă:</spellActive> Garen își ia inima-n dinți timp de <number of=\"DRDuration\">4</number> secunde, iar daunele pe care le suferă sunt reduse cu <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Primește și un <shield>scut în valoare de <number of=\"TotalShield\">65/85/105/125/145 (+18% viață bonus)</number></shield> și <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> tenacitate</slow> timp de <number of=\"UpfrontDuration\">0.75</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Valoarea scutului",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "Reducere daune",
+                    "text": "25/29/33/37/41%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "22/19.5/17/14.5/12"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "BuffCounterPerKill": [
+                    1
+                ],
+                "DRDuration": [
+                    4
+                ],
+                "DRPercent": [
+                    0.25,
+                    0.29,
+                    0.33,
+                    0.37,
+                    0.41
+                ],
+                "EpicMonsterStacks": [
+                    1
+                ],
+                "LargeMonsterStacks": [
+                    1
+                ],
+                "NormalResistKillValue": [
+                    0
+                ],
+                "ResistGainOnKill": [
+                    0.2
+                ],
+                "ResistGainOnKillTooltip": [
+                    0.2
+                ],
+                "ResistMax": [
+                    30
+                ],
+                "ShieldHealthRatio": [
+                    0.18
+                ],
+                "UpfrontDuration": [
+                    0.75
+                ],
+                "UpfrontTenacity": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "ResistsForTooltip": {
+                    "text": "0.2 per cumul",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.2 per cumul",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "65/85/105/125/145 (+18% viață bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "18% viață bonus",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.4
+                        ]
+                    },
+                    "description": "Pasivă: Garen are 0.2 per cumul armură bonus și 0.2 per cumul rezistență la magie bonus. Când ucide o unitate, primește permanent 0.4 rezistențe, până la maximum 30.\nActivă: Garen își ia inima-n dinți timp de 4 secunde, iar daunele pe care le suferă sunt reduse cu 25/29/33/37/41%. Primește și un scut în valoare de 65/85/105/125/145 (+18% viață bonus) și 60% tenacitate timp de 0.75 secunde.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> Garen are <scaleArmor><number of=\"ResistsForTooltip\">0.2 per cumul</number> armură bonus</scaleArmor> și <scaleMR><number of=\"ResistsForTooltip\">0.2 per cumul</number> rezistență la magie bonus</scaleMR>. Când ucide o unitate, primește permanent <attention><number of=\"ResistGainOnKillTooltip\">0.4</number> rezistențe</attention>, până la maximum <attention><number of=\"ResistMax\">30</number></attention>.<br><br><spellActive>Activă:</spellActive> Garen își ia inima-n dinți timp de <number of=\"DRDuration\">4</number> secunde, iar daunele pe care le suferă sunt reduse cu <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Primește și un <shield>scut în valoare de <number of=\"TotalShield\">65/85/105/125/145 (+18% viață bonus)</number></shield> și <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> tenacitate</slow> timp de <number of=\"UpfrontDuration\">0.75</number> secunde."
+                },
+                "CHERRY": {
+                    "values": {
+                        "ResistGainOnKill": [
+                            0.5
+                        ],
+                        "ResistGainOnKillTooltip": [
+                            0.5
+                        ],
+                        "ResistMax": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "ResistsForTooltip": {
+                            "text": "0.5 per cumul",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5 per cumul",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: Garen are 0.5 per cumul armură bonus și 0.5 per cumul rezistență la magie bonus. Când ucide o unitate, primește permanent 0.5 rezistențe, până la maximum 60.\nActivă: Garen își ia inima-n dinți timp de 4 secunde, iar daunele pe care le suferă sunt reduse cu 25/29/33/37/41%. Primește și un scut în valoare de 65/85/105/125/145 (+18% viață bonus) și 60% tenacitate timp de 0.75 secunde.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> Garen are <scaleArmor><number of=\"ResistsForTooltip\">0.5 per cumul</number> armură bonus</scaleArmor> și <scaleMR><number of=\"ResistsForTooltip\">0.5 per cumul</number> rezistență la magie bonus</scaleMR>. Când ucide o unitate, primește permanent <attention><number of=\"ResistGainOnKillTooltip\">0.5</number> rezistențe</attention>, până la maximum <attention><number of=\"ResistMax\">60</number></attention>.<br><br><spellActive>Activă:</spellActive> Garen își ia inima-n dinți timp de <number of=\"DRDuration\">4</number> secunde, iar daunele pe care le suferă sunt reduse cu <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Primește și un <shield>scut în valoare de <number of=\"TotalShield\">65/85/105/125/145 (+18% viață bonus)</number></shield> și <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> tenacitate</slow> timp de <number of=\"UpfrontDuration\">0.75</number> secunde."
+                },
+                "KIWI": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.75
+                        ],
+                        "ShieldHealthRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "65/85/105/125/145 (+20% viață bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "20% viață bonus",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: Garen are 0.2 per cumul armură bonus și 0.2 per cumul rezistență la magie bonus. Când ucide o unitate, primește permanent 0.75 rezistențe, până la maximum 30.\nActivă: Garen își ia inima-n dinți timp de 4 secunde, iar daunele pe care le suferă sunt reduse cu 25/29/33/37/41%. Primește și un scut în valoare de 65/85/105/125/145 (+20% viață bonus) și 60% tenacitate timp de 0.75 secunde.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> Garen are <scaleArmor><number of=\"ResistsForTooltip\">0.2 per cumul</number> armură bonus</scaleArmor> și <scaleMR><number of=\"ResistsForTooltip\">0.2 per cumul</number> rezistență la magie bonus</scaleMR>. Când ucide o unitate, primește permanent <attention><number of=\"ResistGainOnKillTooltip\">0.75</number> rezistențe</attention>, până la maximum <attention><number of=\"ResistMax\">30</number></attention>.<br><br><spellActive>Activă:</spellActive> Garen își ia inima-n dinți timp de <number of=\"DRDuration\">4</number> secunde, iar daunele pe care le suferă sunt reduse cu <number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>. Primește și un <shield>scut în valoare de <number of=\"TotalShield\">65/85/105/125/145 (+20% viață bonus)</number></shield> și <slow><number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number> tenacitate</slow> timp de <number of=\"UpfrontDuration\">0.75</number> secunde."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GarenE",
+            "name": "Judecată",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "Fără cost",
+            "range": [
+                325
+            ],
+            "summary": "Garen își rotește rapid sabia în jurul corpului, provocându-le daune inamicilor din apropiere.",
+            "description": "Garen își rotește rapid sabia timp de 3 secunde, provocând 4/7/10/13/16 (+40/43/46/49/52% AD) daune fizice de @f1@ ori de-a lungul duratei. Cel mai apropiat inamic suferă cu 25% mai multe daune. Campionii loviți de 6 lovituri pierd 25% din armură timp de 6 secunde.\nRefolosire: Garen încheie această abilitate mai devreme",
+            "details": "Primește o lovitură pentru fiecare 25% viteză de atac de la obiecte și creșteri în nivel.\nPoate lovi critic, provocând 5.2/9.1/13/16.9/20.8 (+52/55.9/59.8/63.7/67.6% AD) daune fizice.",
+            "markup": "Garen își rotește rapid sabia timp de <number of=\"Duration\">3</number> secunde, provocând <physicalDamage><number of=\"TotalDamage\">4/7/10/13/16 (+40/43/46/49/52% AD)</number> daune fizice</physicalDamage> de @f1@ ori de-a lungul duratei. Cel mai apropiat inamic suferă cu <physicalDamage><number of=\"NearestEnemyBonus\" times=\"100\" unit=\"%\">25%</number> mai multe daune</physicalDamage>. Campionii loviți de <number of=\"StacksToShred\">6</number> lovituri pierd <scaleArmor><number of=\"ShredAmount\" times=\"100\" unit=\"%\">25%</number> din armură</scaleArmor> timp de <number of=\"ShredDuration\">6</number> secunde.<br><br><recast>Refolosire</recast>: Garen încheie această abilitate mai devreme",
+            "levelUp": [
+                {
+                    "name": "Daune de bază per rotire",
+                    "text": "4/7/10/13/16"
+                },
+                {
+                    "name": "Creștere daune din atac per rotire",
+                    "text": "40/43/46/49/52%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "9/8.25/7.5/6.75/6"
+                }
+            ],
+            "values": {
+                "ADRatioPerTick": [
+                    0.4,
+                    0.43,
+                    0.46,
+                    0.49,
+                    0.52
+                ],
+                "ASPerTick": [
+                    0.25
+                ],
+                "BaseDamagePerTick": [
+                    4,
+                    7,
+                    10,
+                    13,
+                    16
+                ],
+                "CritMod": [
+                    0.3
+                ],
+                "Duration": [
+                    3
+                ],
+                "NearestEnemyBonus": [
+                    0.25
+                ],
+                "NumTicks": [
+                    7
+                ],
+                "ShredAmount": [
+                    0.25
+                ],
+                "ShredDuration": [
+                    6
+                ],
+                "StacksToShred": [
+                    6
+                ]
+            },
+            "formulas": {
+                "CriticalDamage": {
+                    "text": "5.2/9.1/13/16.9/20.8 (+52/55.9/59.8/63.7/67.6% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                2.8,
+                                4.9,
+                                7,
+                                9.1,
+                                11.2
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "28/30.1/32.2/34.3/36.4% AD",
+                            "values": [
+                                0.28,
+                                0.301,
+                                0.322,
+                                0.343,
+                                0.364
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "24/25.8/27.6/29.4/31.2% AD",
+                            "values": [
+                                0.12,
+                                0.129,
+                                0.138,
+                                0.147,
+                                0.156
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.4/4.2/6/7.8/9.6",
+                            "values": [
+                                1.2,
+                                2.1,
+                                3,
+                                3.9,
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "NumberOfStrikes": {
+                    "text": "7",
+                    "parts": [
+                        {
+                            "values": [
+                                7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/7/10/13/16 (+40/43/46/49/52% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10,
+                                13,
+                                16
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40/43/46/49/52% AD",
+                            "values": [
+                                0.4,
+                                0.43,
+                                0.46,
+                                0.49,
+                                0.52
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "GarenECancel",
+                    "name": "Anulează ''Judecata''",
+                    "icon": "game/assets/characters/garen/hud/icons2d/garen_e2.png",
+                    "ranks": 5,
+                    "costText": "Fără cost",
+                    "description": "Garen se oprește din folosirea acestei abilități.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GarenR",
+            "name": "Dreptate demaciană",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Fără cost",
+            "summary": "Garen invocă măreția Demaciei pentru a încerca să execute un campion inamic.",
+            "description": "Garen invocă măreția Demaciei pentru a-și ucide inamicul, provocându-i daune reale în valoare de 125/200/275 plus 25/30/35% din viața lipsă.",
+            "markup": "Garen invocă măreția Demaciei pentru a-și ucide inamicul, provocându-i <trueDamage>daune reale în valoare de <number of=\"BaseDamage\">125/200/275</number> plus <number of=\"ExecuteDamage\" times=\"100\" unit=\"%\">25/30/35%</number> din viața lipsă</trueDamage>.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Daune",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Procent daune viață lipsă",
+                    "text": "25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "ExecuteDamage": [
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Rezistent",
+        "Daune susținute"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,982 @@
+{
+    "id": 82,
+    "alias": "Mordekaiser",
+    "name": "モルデカイザー",
+    "title": "鋼の魂奪者",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/82.png",
+    "resource": "シールド",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 645,
+        "healthPerLevel": 104,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MordekaiserPassive",
+            "name": "無窮の闇",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserpassive.png",
+            "ranks": 1,
+            "summary": "チャンピオンまたはモンスターに通常攻撃かスキルを3回命中させると、ダメージを与える強力なオーラを発生させ、移動速度が増加する。",
+            "description": "通常攻撃が40% 魔力の魔法ダメージを追加で与える。\nチャンピオンまたはジャングルモンスターに通常スキルか通常攻撃を3回当てると、自身を負のエネルギーが包む。このエネルギーは毎秒5 (+30% 魔力)(+最大体力の1–5% (レベル 1–18))の魔法ダメージを与え、自身の移動速度が3/6/9% (レベル 1/6/11)増加する。",
+            "details": "ダメージオーラと増加移動速度は4秒間持続し、チャンピオンまたはジャングルモンスターにスキルか通常攻撃を当てるたびに持続時間が更新される。\nこのスキルがモンスターに与えるダメージは毎秒最大40–200 (レベル 1–18)。",
+            "markup": "通常攻撃が<magicDamage><number of=\"BonusAPAuto\">40% 魔力</number>の魔法ダメージ</magicDamage>を追加で与える。<br><br>チャンピオンまたはジャングルモンスターに通常スキルか通常攻撃を3回当てると、自身を負のエネルギーが包む。このエネルギーは毎秒<magicDamage><number of=\"AuraDamagePerStack\">5 (+30% 魔力)</number>(+最大体力の<number of=\"PercentHealthForAura\" unit=\"%\">1–5% (レベル 1–18)</number>)の魔法ダメージ</magicDamage>を与え、自身の<speed>移動速度が<number of=\"PassiveMovementSpeed\" times=\"100\" unit=\"%\">3/6/9% (レベル 1/6/11)</number></speed>増加する。",
+            "values": {
+                "CombatTrackingDuration": [
+                    4
+                ],
+                "DoTRadius": [
+                    375
+                ],
+                "FuryForAutoHit": [
+                    1
+                ],
+                "FuryForEHit": [
+                    1
+                ],
+                "FuryForQHit": [
+                    1
+                ],
+                "MaximumStacks": [
+                    3
+                ],
+                "MovementSpeed": [
+                    0.03
+                ],
+                "PercentAPAddedToAutos": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "AuraDamagePerStack": {
+                    "text": "5 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "BonusAPAuto": {
+                    "text": "40% 魔力",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxAuraMonsterDamage": {
+                    "text": "40–200 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                49.4118,
+                                58.8235,
+                                68.2353,
+                                77.6471,
+                                87.0588,
+                                96.4706,
+                                105.882,
+                                115.294,
+                                124.706,
+                                134.118,
+                                143.529,
+                                152.941,
+                                162.353,
+                                171.765,
+                                181.176,
+                                190.588,
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMovementSpeed": {
+                    "text": "3/6/9% (レベル 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthForAura": {
+                    "text": "1–5 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.23529,
+                                1.47059,
+                                1.70588,
+                                1.94118,
+                                2.17647,
+                                2.41176,
+                                2.64706,
+                                2.88235,
+                                3.11765,
+                                3.35294,
+                                3.58824,
+                                3.82353,
+                                4.05882,
+                                4.29412,
+                                4.52941,
+                                4.76471,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "MordekaiserQ",
+            "name": "滅魂の一撃",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "コスト無し",
+            "range": [
+                675
+            ],
+            "summary": "地面にメイスを叩きつけ、命中したすべての敵にダメージを与える。対象が1体のみだった場合はダメージが上昇する。",
+            "description": "ナイトフォールを地面に叩きつけ、80–143/115–178/150–213/185–248/220–283 (レベル 1–18) (+70% 魔力) (+120% 増加攻撃力)の魔法ダメージを与える。命中した敵が1体のみだった場合はダメージが104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (レベル 1–18) (+91/94.5/98/101.5/105% 魔力) (+156/162/168/174/180% 増加攻撃力)に上昇する。",
+            "markup": "ナイトフォールを地面に叩きつけ、<magicDamage><number of=\"QDamage\">80–143/115–178/150–213/185–248/220–283 (レベル 1–18) (+70% 魔力) (+120% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与える。命中した敵が1体のみだった場合はダメージが<magicDamage><number of=\"EmpoweredDamageTooltip\">104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (レベル 1–18) (+91/94.5/98/101.5/105% 魔力) (+156/162/168/174/180% 増加攻撃力)</number></magicDamage>に上昇する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "単体ダメージ",
+                    "text": "130/135/140/145/150%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    0.7
+                ],
+                "IsolationScalar": [
+                    1.3,
+                    1.35,
+                    1.4,
+                    1.45,
+                    1.5
+                ],
+                "IsolationTooltip": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "MaceLength": [
+                    625
+                ],
+                "MaceStartDistance": [
+                    400
+                ],
+                "QBaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "RectangleWidth": [
+                    160
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageTooltip": {
+                    "text": "104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (レベル 1–18) (+91/94.5/98/101.5/105% 魔力) (+156/162/168/174/180% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    113.1,
+                                    122.2,
+                                    131.3,
+                                    140.4,
+                                    149.5,
+                                    158.6,
+                                    167.7,
+                                    176.8,
+                                    185.9
+                                ],
+                                [
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    164.7,
+                                    174.15,
+                                    183.6,
+                                    193.05,
+                                    202.5,
+                                    211.95,
+                                    221.4,
+                                    230.85,
+                                    240.3
+                                ],
+                                [
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    219.8,
+                                    229.6,
+                                    239.4,
+                                    249.2,
+                                    259,
+                                    268.8,
+                                    278.6,
+                                    288.4,
+                                    298.2
+                                ],
+                                [
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    278.4,
+                                    288.55,
+                                    298.7,
+                                    308.85,
+                                    319,
+                                    329.15,
+                                    339.3,
+                                    349.45,
+                                    359.6
+                                ],
+                                [
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    340.5,
+                                    351,
+                                    361.5,
+                                    372,
+                                    382.5,
+                                    393,
+                                    403.5,
+                                    414,
+                                    424.5
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "91/94.5/98/101.5/105% 魔力",
+                            "values": [
+                                0.91,
+                                0.945,
+                                0.98,
+                                1.015,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "156/162/168/174/180% 増加攻撃力",
+                            "values": [
+                                1.56,
+                                1.62,
+                                1.68,
+                                1.74,
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "80–143/115–178/150–213/185–248/220–283 (レベル 1–18) (+70% 魔力) (+120% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    87,
+                                    94,
+                                    101,
+                                    108,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143
+                                ],
+                                [
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178
+                                ],
+                                [
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213
+                                ],
+                                [
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248
+                                ],
+                                [
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248,
+                                    255,
+                                    262,
+                                    269,
+                                    276,
+                                    283
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% 増加攻撃力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                675
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MordekaiserW",
+            "name": "不滅の鎧",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "コスト無し",
+            "range": [
+                25000
+            ],
+            "summary": "与えたダメージや受けたダメージを蓄え、シールドを作り出す。シールドを消費して体力を回復することも可能。",
+            "description": "自動効果: 与えたダメージの45%と受けたダメージの7.5%を蓄える。\n発動効果: 蓄えたダメージをシールドとして獲得する。再発動すると残ったシールド量の35/37.5/40/42.5/45%を体力として回復する。\n最小シールド量: 5% 最大体力\n最大シールド量: 30% 最大体力",
+            "details": "シールド量は時間の経過とともに減少する。\nチャンピオン以外の相手から蓄えるダメージは75%低下する。",
+            "markup": "<passive>自動効果:</passive> 与えたダメージの<number of=\"DamageConversion\" times=\"100\" unit=\"%\">45%</number>と受けたダメージの<number of=\"DamageTakenConversion\" times=\"100\" unit=\"%\">7.5%</number>を蓄える。<br><br><active>発動効果:</active> 蓄えたダメージを<shield>シールド</shield>として獲得する。<recast>再発動</recast>すると<healing>残ったシールド量の<number of=\"HealingPercent\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number>を体力</healing>として回復する。<br><br>最小シールド量: <shield><number of=\"MinHealthTooltip\">5% 最大体力</number></shield><br>最大シールド量: <shield><number of=\"MaxHealthTooltip\">30% 最大体力</number></shield>",
+            "levelUp": [
+                {
+                    "name": "回復率",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    0.05
+                ],
+                "DamageConversion": [
+                    0.45
+                ],
+                "DamageTakenConversion": [
+                    0.075
+                ],
+                "DecayPerSecond": [
+                    0.005
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealingPercent": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MaxHealthCap": [
+                    0.3
+                ],
+                "MinionPenalty": [
+                    0.25
+                ],
+                "TimeBeforeDecay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "HealthDecay": {
+                    "text": "0.5% 基本体力",
+                    "parts": [
+                        {
+                            "by": "base health",
+                            "text": "0.5% 基本体力",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthTooltip": {
+                    "text": "30% 最大体力",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "30% 最大体力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinHealthTooltip": {
+                    "text": "5% 最大体力",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% 最大体力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MordekaiserE",
+            "name": "死の呪縛",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaisere.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "コスト無し",
+            "range": [
+                700
+            ],
+            "summary": "範囲内にいるすべての敵を引き寄せる。",
+            "description": "自動効果: 5/9/13/17/21%の魔法防御貫通を獲得する。\n発動効果: 敵を自身の方向に引き寄せ、60/80/100/120/140 (+45% 魔力)の魔法ダメージを与える。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <magicPen><number of=\"MagicPen\" times=\"100\" unit=\"%\">5/9/13/17/21%</number>の魔法防御貫通</magicPen>を獲得する。<br><br><spellActive>発動効果:</spellActive> 敵を自身の方向に引き寄せ、<magicDamage><number of=\"TotalDamage\">60/80/100/120/140 (+45% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "魔法防御貫通率",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "DelayBeforeMovement": [
+                    0.5
+                ],
+                "KnockTowardsDistance": [
+                    250
+                ],
+                "MagicPen": [
+                    0.05,
+                    0.09,
+                    0.13,
+                    0.17,
+                    0.21
+                ],
+                "MaxDistance": [
+                    550
+                ],
+                "StandAsideRange": [
+                    900
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/80/100/120/140 (+45% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔力",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MordekaiserEMissile",
+                    "speed": 3000,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MordekaiserR",
+            "name": "死の国",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "costText": "コスト無し",
+            "range": [
+                650
+            ],
+            "summary": "獲物を別の次元へと引きずり込み、ステータスの一部を奪い取る。対象を倒した場合は、その対象が復活するまで奪ったステータスが維持される。",
+            "description": "チャンピオン1体を7秒間冥界へと引きずりこみ、その間、敵のコアステータスの10%を奪い取る。\n冥界の中で敵を倒した場合は相手の魂を吸収し、その対象が復活するまで奪ったステータスが維持される。",
+            "details": "奪うコアステータス: 魔力、攻撃力、攻撃速度、物理防御、魔法防御、最大体力。",
+            "markup": "チャンピオン1体を<number of=\"SpiritRealmDuration\">7</number>秒間冥界へと引きずりこみ、その間、敵のコアステータスの<number of=\"StatStealPercentScalar\" times=\"100\" unit=\"%\">10%</number>を奪い取る。<br><br>冥界の中で敵を倒した場合は相手の魂を吸収し、その対象が復活するまで奪ったステータスが維持される。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "GhostAPRatio": [
+                    0.6
+                ],
+                "SpiritRealmDuration": [
+                    7
+                ],
+                "StatStealPercentScalar": [
+                    0.1
+                ],
+                "ZoneRadius": [
+                    1200
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "MordekaiserRWispMis",
+                    "speed": 250000
+                },
+                {
+                    "spell": "MordekaiserSoulMissile",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "デュエリスト",
+        "サステインダメージ"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02619
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MordekaiserBasicAttack",
+            "probability": 1,
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MordekaiserBasicAttack2",
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

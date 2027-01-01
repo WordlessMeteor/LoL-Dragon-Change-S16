@@ -1,0 +1,783 @@
+{
+    "id": 86,
+    "alias": "Garen",
+    "name": "ガレン",
+    "title": "デマーシアの勇士",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/86.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.65,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 690,
+        "healthPerLevel": 98,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "moveSpeed": 340,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GarenPassive",
+            "name": "タフガイ",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_passive.png",
+            "ranks": 1,
+            "summary": "一定時間ダメージや敵のスキルを受けていなければ、毎秒最大体力の一定割合を回復する。",
+            "description": "8秒間ダメージや敵のスキルを受けずにいると、5秒毎に最大体力の1.5–10.1% (レベル 1–18)を回復するようになる。",
+            "details": "ミニオンおよびジャングルモンスター(エピックを除く)からのダメージには影響されない。",
+            "markup": "<number of=\"DamageTimer\">8</number>秒間ダメージや敵のスキルを受けずにいると、5秒毎に<healing>最大体力の<number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (レベル 1–18)</number></healing>を回復するようになる。",
+            "values": {
+                "DamageTimer": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RegenCalc": {
+                    "text": "1.5–10.1% (レベル 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023,
+                                0.025,
+                                0.033,
+                                0.041,
+                                0.049,
+                                0.057,
+                                0.065,
+                                0.073,
+                                0.081,
+                                0.085,
+                                0.089,
+                                0.093,
+                                0.097,
+                                0.101
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageTimer": [
+                            4
+                        ]
+                    },
+                    "description": "4秒間ダメージや敵のスキルを受けずにいると、5秒毎に最大体力の1.5–10.1% (レベル 1–18)を回復するようになる。",
+                    "markup": "<number of=\"DamageTimer\">4</number>秒間ダメージや敵のスキルを受けずにいると、5秒毎に<healing>最大体力の<number of=\"RegenCalc\" times=\"100\" unit=\"%\">1.5–10.1% (レベル 1–18)</number></healing>を回復するようになる。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GarenQ",
+            "name": "断固たる一撃",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "コスト無し",
+            "range": [
+                300
+            ],
+            "summary": "自身にかけられたスロウ効果を解除し、移動速度が増加する。次の攻撃で敵の急所を斬りつけて追加ダメージを与え、サイレンス効果を付与する。",
+            "description": "自身の受けているスロウ効果を解除し、1.4/1.95/2.5/3.05/3.6秒間移動速度が35%増加する。\n次の通常攻撃が1.5秒間サイレンス効果を付与し、30/60/90/120/150 (+150% 攻撃力)の物理ダメージを与えるようになる。",
+            "details": "強化された通常攻撃は4.5秒経過すると効果が終了する。\nこのスキルはダメージを与えた際にスキル命中時効果を発動する。",
+            "markup": "自身の受けている<status>スロウ効果</status>を解除し、<number of=\"MovementSpeedDuration\">1.4/1.95/2.5/3.05/3.6</number>秒間<speed>移動速度が<number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number></speed>増加する。<br><br>次の通常攻撃が<number of=\"SilenceDuration\">1.5</number>秒間<status>サイレンス効果</status>を付与し、<physicalDamage><number of=\"TotalDamage\">30/60/90/120/150 (+150% 攻撃力)</number>の物理ダメージ</physicalDamage>を与えるようになる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "移動速度増加時間",
+                    "text": "1.4/1.95/2.5/3.05/3.6"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.4,
+                    1.95,
+                    2.5,
+                    3.05,
+                    3.6
+                ],
+                "SilenceDuration": [
+                    1.5
+                ],
+                "tADRatio": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+150% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% 攻撃力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GarenW",
+            "name": "勇気の護り",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19.5,
+                17,
+                14.5,
+                12
+            ],
+            "costText": "コスト無し",
+            "summary": "自動効果: 敵ユニットを倒すたびに物理防御と魔法防御が増加する。\n発動効果: 瞬間的にシールドと行動妨害耐性を獲得し、その後は軽減率が低下するものの、ダメージ軽減効果が長い時間持続する。",
+            "description": "自動効果: 物理防御が0.2/スタック、魔法防御が0.2/スタック増加する。ユニットを倒すと恒久的に物理防御と魔法防御を0.2獲得する(最大30)。\n発動効果: 4秒間、勇気を奮い立たせ、受けるダメージが25/29/33/37/41%軽減される。さらに、0.75秒間、耐久値65/85/105/125/145 (+18% 増加体力)のシールドを獲得し、行動妨害耐性が60%増加する。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <scaleArmor>物理防御が<number of=\"ResistsForTooltip\">0.2/スタック</number></scaleArmor>、<scaleMR>魔法防御が<number of=\"ResistsForTooltip\">0.2/スタック</number></scaleMR>増加する。ユニットを倒すと恒久的に<attention>物理防御と魔法防御を<number of=\"ResistGainOnKillTooltip\">0.2</number></attention>獲得する(最大<attention><number of=\"ResistMax\">30</number></attention>)。<br><br><spellActive>発動効果:</spellActive> <number of=\"DRDuration\">4</number>秒間、勇気を奮い立たせ、受けるダメージが<number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>軽減される。さらに、<number of=\"UpfrontDuration\">0.75</number>秒間、<shield>耐久値<number of=\"TotalShield\">65/85/105/125/145 (+18% 増加体力)</number>のシールド</shield>を獲得し、<slow>行動妨害耐性が<number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number></slow>増加する。",
+            "levelUp": [
+                {
+                    "name": "シールド量",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "ダメージ軽減",
+                    "text": "25/29/33/37/41%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "22/19.5/17/14.5/12"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "BuffCounterPerKill": [
+                    1
+                ],
+                "DRDuration": [
+                    4
+                ],
+                "DRPercent": [
+                    0.25,
+                    0.29,
+                    0.33,
+                    0.37,
+                    0.41
+                ],
+                "EpicMonsterStacks": [
+                    1
+                ],
+                "LargeMonsterStacks": [
+                    1
+                ],
+                "NormalResistKillValue": [
+                    0
+                ],
+                "ResistGainOnKill": [
+                    0.2
+                ],
+                "ResistGainOnKillTooltip": [
+                    0.2
+                ],
+                "ResistMax": [
+                    30
+                ],
+                "ShieldHealthRatio": [
+                    0.18
+                ],
+                "UpfrontDuration": [
+                    0.75
+                ],
+                "UpfrontTenacity": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "ResistsForTooltip": {
+                    "text": "0.2/スタック",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.2/スタック",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "65/85/105/125/145 (+18% 増加体力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "18% 増加体力",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.4
+                        ]
+                    },
+                    "description": "自動効果: 物理防御が0.2/スタック、魔法防御が0.2/スタック増加する。ユニットを倒すと恒久的に物理防御と魔法防御を0.4獲得する(最大30)。\n発動効果: 4秒間、勇気を奮い立たせ、受けるダメージが25/29/33/37/41%軽減される。さらに、0.75秒間、耐久値65/85/105/125/145 (+18% 増加体力)のシールドを獲得し、行動妨害耐性が60%増加する。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> <scaleArmor>物理防御が<number of=\"ResistsForTooltip\">0.2/スタック</number></scaleArmor>、<scaleMR>魔法防御が<number of=\"ResistsForTooltip\">0.2/スタック</number></scaleMR>増加する。ユニットを倒すと恒久的に<attention>物理防御と魔法防御を<number of=\"ResistGainOnKillTooltip\">0.4</number></attention>獲得する(最大<attention><number of=\"ResistMax\">30</number></attention>)。<br><br><spellActive>発動効果:</spellActive> <number of=\"DRDuration\">4</number>秒間、勇気を奮い立たせ、受けるダメージが<number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>軽減される。さらに、<number of=\"UpfrontDuration\">0.75</number>秒間、<shield>耐久値<number of=\"TotalShield\">65/85/105/125/145 (+18% 増加体力)</number>のシールド</shield>を獲得し、<slow>行動妨害耐性が<number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number></slow>増加する。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "ResistGainOnKill": [
+                            0.5
+                        ],
+                        "ResistGainOnKillTooltip": [
+                            0.5
+                        ],
+                        "ResistMax": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "ResistsForTooltip": {
+                            "text": "0.5/スタック",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5/スタック",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 物理防御が0.5/スタック、魔法防御が0.5/スタック増加する。ユニットを倒すと恒久的に物理防御と魔法防御を0.5獲得する(最大60)。\n発動効果: 4秒間、勇気を奮い立たせ、受けるダメージが25/29/33/37/41%軽減される。さらに、0.75秒間、耐久値65/85/105/125/145 (+18% 増加体力)のシールドを獲得し、行動妨害耐性が60%増加する。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> <scaleArmor>物理防御が<number of=\"ResistsForTooltip\">0.5/スタック</number></scaleArmor>、<scaleMR>魔法防御が<number of=\"ResistsForTooltip\">0.5/スタック</number></scaleMR>増加する。ユニットを倒すと恒久的に<attention>物理防御と魔法防御を<number of=\"ResistGainOnKillTooltip\">0.5</number></attention>獲得する(最大<attention><number of=\"ResistMax\">60</number></attention>)。<br><br><spellActive>発動効果:</spellActive> <number of=\"DRDuration\">4</number>秒間、勇気を奮い立たせ、受けるダメージが<number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>軽減される。さらに、<number of=\"UpfrontDuration\">0.75</number>秒間、<shield>耐久値<number of=\"TotalShield\">65/85/105/125/145 (+18% 増加体力)</number>のシールド</shield>を獲得し、<slow>行動妨害耐性が<number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number></slow>増加する。"
+                },
+                "KIWI": {
+                    "values": {
+                        "ResistGainOnKillTooltip": [
+                            0.75
+                        ],
+                        "ShieldHealthRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "65/85/105/125/145 (+20% 増加体力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "20% 増加体力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 物理防御が0.2/スタック、魔法防御が0.2/スタック増加する。ユニットを倒すと恒久的に物理防御と魔法防御を0.75獲得する(最大30)。\n発動効果: 4秒間、勇気を奮い立たせ、受けるダメージが25/29/33/37/41%軽減される。さらに、0.75秒間、耐久値65/85/105/125/145 (+20% 増加体力)のシールドを獲得し、行動妨害耐性が60%増加する。",
+                    "markup": "<spellPassive>自動効果:</spellPassive> <scaleArmor>物理防御が<number of=\"ResistsForTooltip\">0.2/スタック</number></scaleArmor>、<scaleMR>魔法防御が<number of=\"ResistsForTooltip\">0.2/スタック</number></scaleMR>増加する。ユニットを倒すと恒久的に<attention>物理防御と魔法防御を<number of=\"ResistGainOnKillTooltip\">0.75</number></attention>獲得する(最大<attention><number of=\"ResistMax\">30</number></attention>)。<br><br><spellActive>発動効果:</spellActive> <number of=\"DRDuration\">4</number>秒間、勇気を奮い立たせ、受けるダメージが<number of=\"DRPercent\" times=\"100\" unit=\"%\">25/29/33/37/41%</number>軽減される。さらに、<number of=\"UpfrontDuration\">0.75</number>秒間、<shield>耐久値<number of=\"TotalShield\">65/85/105/125/145 (+20% 増加体力)</number>のシールド</shield>を獲得し、<slow>行動妨害耐性が<number of=\"UpfrontTenacity\" times=\"100\" unit=\"%\">60%</number></slow>増加する。"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GarenE",
+            "name": "ジャッジメント",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "コスト無し",
+            "range": [
+                325
+            ],
+            "summary": "高速で回転しながら剣を振り回し、周囲の敵に物理ダメージを与える。",
+            "description": "3秒間、高速で剣を回転させ、効果時間中に4/7/10/13/16 (+40/43/46/49/52% 攻撃力)の物理ダメージを最大@f1@回与える。最も近い敵に与えるダメージは25%増加する。チャンピオンが攻撃を6回受けると、6秒間、物理防御が25%低下する。\n再発動: このスキルが早めに終了する。",
+            "details": "アイテムとレベルにより攻撃速度を25%獲得するごとに攻撃を1回獲得する。\nクリティカルが発生すると5.2/9.1/13/16.9/20.8 (+52/55.9/59.8/63.7/67.6% 攻撃力)の物理ダメージを与える。",
+            "markup": "<number of=\"Duration\">3</number>秒間、高速で剣を回転させ、効果時間中に<physicalDamage><number of=\"TotalDamage\">4/7/10/13/16 (+40/43/46/49/52% 攻撃力)</number>の物理ダメージ</physicalDamage>を最大@f1@回与える。最も近い敵に与える<physicalDamage>ダメージは<number of=\"NearestEnemyBonus\" times=\"100\" unit=\"%\">25%</number>増加</physicalDamage>する。チャンピオンが攻撃を<number of=\"StacksToShred\">6</number>回受けると、<number of=\"ShredDuration\">6</number>秒間、<scaleArmor>物理防御が<number of=\"ShredAmount\" times=\"100\" unit=\"%\">25%</number></scaleArmor>低下する。<br><br><recast>再発動</recast>: このスキルが早めに終了する。",
+            "levelUp": [
+                {
+                    "name": "1回転あたりの基本ダメージ",
+                    "text": "4/7/10/13/16"
+                },
+                {
+                    "name": "1回転あたりの攻撃力反映率",
+                    "text": "40/43/46/49/52%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "9/8.25/7.5/6.75/6"
+                }
+            ],
+            "values": {
+                "ADRatioPerTick": [
+                    0.4,
+                    0.43,
+                    0.46,
+                    0.49,
+                    0.52
+                ],
+                "ASPerTick": [
+                    0.25
+                ],
+                "BaseDamagePerTick": [
+                    4,
+                    7,
+                    10,
+                    13,
+                    16
+                ],
+                "CritMod": [
+                    0.3
+                ],
+                "Duration": [
+                    3
+                ],
+                "NearestEnemyBonus": [
+                    0.25
+                ],
+                "NumTicks": [
+                    7
+                ],
+                "ShredAmount": [
+                    0.25
+                ],
+                "ShredDuration": [
+                    6
+                ],
+                "StacksToShred": [
+                    6
+                ]
+            },
+            "formulas": {
+                "CriticalDamage": {
+                    "text": "5.2/9.1/13/16.9/20.8 (+52/55.9/59.8/63.7/67.6% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                2.8,
+                                4.9,
+                                7,
+                                9.1,
+                                11.2
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "28/30.1/32.2/34.3/36.4% 攻撃力",
+                            "values": [
+                                0.28,
+                                0.301,
+                                0.322,
+                                0.343,
+                                0.364
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "24/25.8/27.6/29.4/31.2% 攻撃力",
+                            "values": [
+                                0.12,
+                                0.129,
+                                0.138,
+                                0.147,
+                                0.156
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.4/4.2/6/7.8/9.6",
+                            "values": [
+                                1.2,
+                                2.1,
+                                3,
+                                3.9,
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "NumberOfStrikes": {
+                    "text": "7",
+                    "parts": [
+                        {
+                            "values": [
+                                7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/7/10/13/16 (+40/43/46/49/52% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10,
+                                13,
+                                16
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40/43/46/49/52% 攻撃力",
+                            "values": [
+                                0.4,
+                                0.43,
+                                0.46,
+                                0.49,
+                                0.52
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "GarenECancel",
+                    "name": "ジャッジメントキャンセル",
+                    "icon": "game/assets/characters/garen/hud/icons2d/garen_e2.png",
+                    "ranks": 5,
+                    "costText": "コスト無し",
+                    "description": "このスキルを中止する。",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GarenR",
+            "name": "デマーシアの正義",
+            "icon": "game/assets/characters/garen/hud/icons2d/garen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "コスト無し",
+            "summary": "デマーシア魂を燃え上がらせ、指定した敵チャンピオンに必殺の一撃を繰り出す。",
+            "description": "デマーシア魂を燃え上がらせ、敵に必殺の一撃を繰り出して125/200/275(+減少体力の25/30/35%)の確定ダメージを与える。",
+            "markup": "デマーシア魂を燃え上がらせ、敵に必殺の一撃を繰り出して<trueDamage><number of=\"BaseDamage\">125/200/275</number>(+減少体力の<number of=\"ExecuteDamage\" times=\"100\" unit=\"%\">25/30/35%</number>)の確定ダメージ</trueDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "減少体力に対するダメージ率",
+                    "text": "25/30/35%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "ExecuteDamage": [
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "耐久性",
+        "サステインダメージ"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

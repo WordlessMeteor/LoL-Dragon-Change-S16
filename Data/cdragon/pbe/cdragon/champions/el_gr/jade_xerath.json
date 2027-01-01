@@ -1,0 +1,589 @@
+{
+    "id": 60101,
+    "alias": "Jade_Xerath",
+    "name": "Ζέραθ",
+    "title": "Ο Εξυψωμένος Μάγος",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60101.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 15.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.66,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 80,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_XerathPassive",
+            "name": "Εξυψωμένη Μορφή",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_ascendedform.png",
+            "ranks": 1,
+            "summary": "Ο Ζέραθ τρέφεται με απόκρυφη μαγεία και αποκτά Θωράκιση με βάση την Ισχύ Ικανότητάς του.",
+            "description": "Ο Ζέραθ τρέφεται με απόκρυφη μαγεία και αποκτά 15% Ισχύος Ικανότητας Θωράκιση.",
+            "markup": "Ο Ζέραθ τρέφεται με απόκρυφη μαγεία και αποκτά <scaleArmor><number of=\"{62313bea}\">15% Ισχύος Ικανότητας</number> Θωράκιση</scaleArmor>.",
+            "values": {
+                "ApToArmorConversion": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "{62313bea}": {
+                    "text": "15% Ισχύος Ικανότητας",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "15% Ισχύος Ικανότητας",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_XerathQ",
+            "name": "Μαγικός Παλμός",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_arcanopulse.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 Μάνα",
+            "recharge": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Ο Ζέραθ εξαπολύει μια ακτίνα ενέργειας μεγάλου βεληνεκούς, προκαλώντας ζημιά σε όλους τους εχθρούς που χτυπά.",
+            "description": "Ο Ζέραθ εξαπολύει μια ακτίνα ενέργειας μεγάλου βεληνεκούς, η οποία προκαλεί 75/115/155/195/235 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά σε όλους τους στόχους που χτυπά.",
+            "markup": "Ο Ζέραθ εξαπολύει μια ακτίνα ενέργειας μεγάλου βεληνεκούς, η οποία προκαλεί <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε όλους τους στόχους που χτυπά.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "DamageDelay": [
+                    1
+                ],
+                "DamageLength": [
+                    500
+                ],
+                "DamageWidth": [
+                    95
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6,
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_XerathW",
+            "name": "Εστία Δύναμης",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_locusofpower.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                16,
+                12,
+                8,
+                4
+            ],
+            "costText": "Χωρίς κόστος",
+            "summary": "Ο Ζέραθ ακινητοποιείται, αυξάνοντας την εμβέλεια όλων των ικανοτήτων και αποκτώντας μπόνους Διείσδυση Μαγείας. Όταν λήξει η επίδραση, η Ταχύτητα Κίνησης του Ζέραθ αυξάνεται για λίγο.",
+            "description": "Ο Ζέραθ ακινητοποιείται για έως και 8 δευτ., αυξάνοντας την εμβέλεια όλων των ικανοτήτων του και αποκτώντας 16/22/28/34/40% Διείσδυση Μαγείας. Μπορεί να χρησιμοποιήσει ξανά την ικανότητα ή να κινηθεί για να ακυρώσει την επίδραση νωρίτερα.\nΌταν λήξει η επίδραση, ο Ζέραθ αποκτά 35% Ταχύτητα Κίνησης για 2 δευτ.",
+            "markup": "Ο Ζέραθ ακινητοποιείται για έως και <number of=\"RootDuration\">8</number> δευτ., αυξάνοντας την εμβέλεια όλων των ικανοτήτων του και αποκτώντας <magicPen><number of=\"MagicPenValue\" unit=\"%\">16/22/28/34/40%</number> Διείσδυση Μαγείας.</magicPen> Μπορεί να χρησιμοποιήσει ξανά την ικανότητα ή να κινηθεί για να ακυρώσει την επίδραση νωρίτερα.<br><br>Όταν λήξει η επίδραση, ο Ζέραθ αποκτά <speed><number of=\"MovementSpeedValue\" times=\"100\" unit=\"%\">35%</number> Ταχύτητα Κίνησης</speed> για <number of=\"MovementSpeedDuration\">2</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Διείσδυση Μαγείας",
+                    "text": "16/22/28/34/40%"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "20/16/12/8/4"
+                }
+            ],
+            "values": {
+                "ExtendedERange": [
+                    950
+                ],
+                "ExtendedQRange": [
+                    1600
+                ],
+                "ExtendedRRange": [
+                    1600
+                ],
+                "LockoutTimer": [
+                    0.75
+                ],
+                "MagicPenValue": [
+                    16,
+                    22,
+                    28,
+                    34,
+                    40
+                ],
+                "MaxRangeToAllowForClamping": [
+                    25000
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "MovementSpeedValue": [
+                    0.35
+                ],
+                "RootDuration": [
+                    8
+                ]
+            },
+            "castTime": 0.75,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_XerathE",
+            "name": "Αλυσίδες του Μάγου",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_magechains.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Μάνα",
+            "range": [
+                650
+            ],
+            "summary": "Ο Ζέραθ προκαλεί ζημιά σε έναν εχθρό και τον σημαδεύει με Ασταθή Μαγεία. Η επόμενη ικανότητά του εναντίον αυτού του εχθρού τον Ακινητοποιεί.",
+            "description": "Ο Ζέραθ προκαλεί 70/120/170/220/270 (+80% Ισχύος Ικανότητας) Μαγική Ζημιά σε έναν εχθρό και τον σημαδεύει με Ασταθή Μαγεία. Η επόμενη ικανότητα του Ζέραθ τον Ακινητοποιεί για 1.5 δευτ.",
+            "markup": "Ο Ζέραθ προκαλεί <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+80% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε έναν εχθρό και τον σημαδεύει με <keywordMajor>Ασταθή Μαγεία</keywordMajor>. Η επόμενη ικανότητα του Ζέραθ τον <status>Ακινητοποιεί</status> για <number of=\"StunDuration\">1.5</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ApRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+80% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% Ισχύος Ικανότητας",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_XerathE",
+                    "speed": 2100,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_XerathR",
+            "name": "Μαγική Ομοβροντία",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xerath_arcanebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                70,
+                60
+            ],
+            "cost": [
+                150,
+                180,
+                210
+            ],
+            "costText": "150/180/210 Μάνα",
+            "range": [
+                1100
+            ],
+            "summary": "Ο Ζέραθ καλεί μια ριπή μαγικής ενέργειας από ψηλά, η οποία προκαλεί Μαγική Ζημιά σε όλους τους εχθρούς που βρίσκονται σε μια περιοχή. Μπορεί να χρησιμοποιηθεί έως και τρεις φορές προτού ξεκινήσει ο Χρόνος Επαναφόρτισης.",
+            "description": "Ο Ζέραθ καλεί μια ριπή μαγικής ενέργειας από ψηλά, η οποία προκαλεί 125/200/275 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά σε όλους τους εχθρούς που βρίσκονται σε μια περιοχή. Μπορεί να χρησιμοποιηθεί έως και 3 φορές προτού ξεκινήσει ο Χρόνος Επαναφόρτισης.",
+            "markup": "Ο Ζέραθ καλεί μια ριπή μαγικής ενέργειας από ψηλά, η οποία προκαλεί <magicDamage><number of=\"TotalDamage\">125/200/275 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> σε όλους τους εχθρούς που βρίσκονται σε μια περιοχή. Μπορεί να χρησιμοποιηθεί έως και <number of=\"AvailableCasts\">3</number> φορές προτού ξεκινήσει ο Χρόνος Επαναφόρτισης.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "80/70/60"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "150/180/210"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "AvailableCasts": [
+                    3
+                ],
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "Radius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "125/200/275 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Μεγάλη Εμβέλεια",
+        "Πεδίο Επιρροής"
+    ],
+    "attack": {
+        "castTime": 0.433184,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_XerathBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XerathCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XerathBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

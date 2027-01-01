@@ -1,0 +1,838 @@
+{
+    "id": 114,
+    "alias": "Fiora",
+    "name": "菲奥娜",
+    "title": "无双剑姬",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/114.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FioraPassive",
+            "name": "决斗之舞",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_p.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "菲奥娜已在这名英雄身上发现了一处破绽。如果她命中了这处破绽，她就会回复生命值并获得移动速度。",
+            "description": "菲奥娜识别出敌方英雄身上的破绽。用一次攻击或技能命中这个破绽会造成额外的3% (+4% / 100 额外攻击力)最大生命值的真实伤害，并为菲奥娜提供在2秒里持续衰减的30/40/50%移动速度，并回复35–100 (等级 1–18)生命值。\n菲奥娜会在15秒后或是击中一个破绽后找出一个新破绽。",
+            "markup": "菲奥娜识别出敌方英雄身上的<keywordMajor>破绽</keywordMajor>。用一次攻击或技能命中这个<keywordMajor>破绽</keywordMajor>会造成额外的<trueDamage><number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">3% (+4% / 100 额外攻击力)</number>最大生命值的真实伤害</trueDamage>，并为菲奥娜提供在<number of=\"MovementSpeedDuration\">2</number>秒里持续衰减的<speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>移动速度</speed>，并回复<healing><number of=\"PassiveHealAmount\">35–100 (等级 1–18)</number>生命值</healing>。<br><br>菲奥娜会在15秒后或是击中一个<keywordMajor>破绽</keywordMajor>后找出一个新破绽。",
+            "values": {
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "PassiveDamageADRatio": [
+                    0.0004
+                ],
+                "PassiveDamageBase": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "FioraR:PercentMS": {
+                    "text": "0.3/0.4/0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamageTotal": {
+                    "text": "3% (+4% / 100 额外攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 额外攻击力",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealAmount": {
+                    "text": "35–100 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.8235,
+                                42.6471,
+                                46.4706,
+                                50.2941,
+                                54.1176,
+                                57.9412,
+                                61.7647,
+                                65.5882,
+                                69.4118,
+                                73.2353,
+                                77.0588,
+                                80.8824,
+                                84.7059,
+                                88.5294,
+                                92.3529,
+                                96.1765,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "RDamageTotal": {
+                    "text": "12% (+16% / 100 额外攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 额外攻击力",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveDamageADRatio": [
+                            0.0002
+                        ],
+                        "PassiveDamageBase": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveDamageTotal": {
+                            "text": "2% (+2% / 100 额外攻击力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 额外攻击力",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "RDamageTotal": {
+                            "text": "8% (+8% / 100 额外攻击力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 额外攻击力",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "菲奥娜识别出敌方英雄身上的破绽。用一次攻击或技能命中这个破绽会造成额外的2% (+2% / 100 额外攻击力)最大生命值的真实伤害，并为菲奥娜提供在2秒里持续衰减的30/40/50%移动速度，并回复35–100 (等级 1–18)生命值。\n菲奥娜会在15秒后或是击中一个破绽后找出一个新破绽。",
+                    "markup": "菲奥娜识别出敌方英雄身上的<keywordMajor>破绽</keywordMajor>。用一次攻击或技能命中这个<keywordMajor>破绽</keywordMajor>会造成额外的<trueDamage><number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">2% (+2% / 100 额外攻击力)</number>最大生命值的真实伤害</trueDamage>，并为菲奥娜提供在<number of=\"MovementSpeedDuration\">2</number>秒里持续衰减的<speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>移动速度</speed>，并回复<healing><number of=\"PassiveHealAmount\">35–100 (等级 1–18)</number>生命值</healing>。<br><br>菲奥娜会在15秒后或是击中一个<keywordMajor>破绽</keywordMajor>后找出一个新破绽。"
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "FioraQ",
+            "name": "破空斩",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_q.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 法力",
+            "summary": "菲奥娜向一个方向冲刺，并刺击一个附近的敌人，造成物理伤害并施加攻击特效。",
+            "description": "菲奥娜向一个方向进行突刺并刺击相距最近的敌人、守卫或建筑物，造成70/80/90/100/110 (+90/95/100/105/110% 额外攻击力)物理伤害。这次打击会优先攻击破绽和将被此打击击杀的单位。\n如果菲奥娜命中了一个敌人，那么这个技能的冷却时间就会缩短50%。",
+            "details": "这次打击会施加攻击特效。",
+            "markup": "菲奥娜向一个方向进行突刺并刺击相距最近的敌人、守卫或建筑物，造成<physicalDamage><number of=\"TotalDamage\">70/80/90/100/110 (+90/95/100/105/110% 额外攻击力)</number>物理伤害</physicalDamage>。这次打击会优先攻击<keywordMajor>破绽</keywordMajor>和将被此打击击杀的单位。<br><br>如果菲奥娜命中了一个敌人，那么这个技能的冷却时间就会缩短<number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "额外攻击收益率",
+                    "text": "90/95/100/105/110%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "CDRefundPercent": [
+                    0.5
+                ],
+                "Damage": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "bADRatio": [
+                    0.9,
+                    0.95,
+                    1,
+                    1.05,
+                    1.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/80/90/100/110 (+90/95/100/105/110% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                80,
+                                90,
+                                100,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90/95/100/105/110% 额外攻击力",
+                            "values": [
+                                0.9,
+                                0.95,
+                                1,
+                                1.05,
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            55,
+                            65,
+                            75,
+                            85,
+                            95
+                        ],
+                        "bADRatio": [
+                            0.7,
+                            0.75,
+                            0.8,
+                            0.85,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/65/75/85/95 (+70/75/80/85/90% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        65,
+                                        75,
+                                        85,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70/75/80/85/90% 额外攻击力",
+                                    "values": [
+                                        0.7,
+                                        0.75,
+                                        0.8,
+                                        0.85,
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "菲奥娜向一个方向进行突刺并刺击相距最近的敌人、守卫或建筑物，造成55/65/75/85/95 (+70/75/80/85/90% 额外攻击力)物理伤害。这次打击会优先攻击破绽和将被此打击击杀的单位。\n如果菲奥娜命中了一个敌人，那么这个技能的冷却时间就会缩短50%。",
+                    "markup": "菲奥娜向一个方向进行突刺并刺击相距最近的敌人、守卫或建筑物，造成<physicalDamage><number of=\"TotalDamage\">55/65/75/85/95 (+70/75/80/85/90% 额外攻击力)</number>物理伤害</physicalDamage>。这次打击会优先攻击<keywordMajor>破绽</keywordMajor>和将被此打击击杀的单位。<br><br>如果菲奥娜命中了一个敌人，那么这个技能的冷却时间就会缩短<number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>。"
+                }
+            },
+            "castTime": 0,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FioraW",
+            "name": "劳伦特心眼刀",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_w.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 法力",
+            "range": [
+                750
+            ],
+            "summary": "菲奥娜在短时间内对所有即将到来的伤害和限制效果进行招架，然后朝着一个方向进行刺击。这个刺击会减速命中的第一个敌方英雄，如果菲奥娜用这个技能格挡掉一个禁锢类效果，那么刺击会造成晕眩效果而非减速效果。",
+            "description": "菲奥娜招架即将到来的所有伤害、限制效果和有害效果，持续0.75秒，然后刺击。刺击会对命中的第一个敌方英雄造成110/150/190/230/270 (+100% 法术强度)魔法伤害，并减速目标的50%移动速度和25%攻击速度，持续2秒。如果菲奥娜招架掉一个定身效果，那么被刺击的敌人会被晕眩而非减速。",
+            "markup": "菲奥娜招架即将到来的所有伤害、限制效果和有害效果，持续<number of=\"ParryDuration\">0.75</number>秒，然后刺击。刺击会对命中的第一个敌方英雄造成<magicDamage><number of=\"StabDamage\">110/150/190/230/270 (+100% 法术强度)</number>魔法伤害</magicDamage>，并<status>减速</status>目标的<number of=\"MSSlowPercent\" times=\"-100\" unit=\"%\">50%</number><speed>移动速度</speed><attackSpeed>和<number of=\"AttackSlowPercent\" times=\"-100\" unit=\"%\">25%</number>攻击速度</attackSpeed>，持续<number of=\"CCDuration\">2</number>秒。如果菲奥娜招架掉一个<status>定身</status>效果，那么被刺击的敌人会被<status>晕眩</status>而非<status>减速</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "AttackSlowPercent": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "BigBlockPercent": [
+                    0.15
+                ],
+                "CCDuration": [
+                    2
+                ],
+                "MSSlowPercent": [
+                    -0.5
+                ],
+                "ParryDuration": [
+                    0.75
+                ],
+                "SmallBlockPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "StabDamage": {
+                    "text": "110/150/190/230/270 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "FioraWMissile",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                },
+                {
+                    "spell": "FioraWMissile2",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FioraE",
+            "name": "夺命连刺",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                425
+            ],
+            "summary": "菲奥娜的下两次攻击将获得攻击速度加成。第一次攻击会使目标减速，而第二次攻击必定会产生暴击。",
+            "description": "菲奥娜的下两次攻击获得50/60/70/80/90%攻击速度。第一次攻击造成持续1秒的30%减速。第二次攻击必定会产生暴击，造成160/170/180/190/200%伤害。",
+            "markup": "菲奥娜的下两次攻击获得<attackSpeed><number of=\"ASPercent\" times=\"100\" unit=\"%\">50/60/70/80/90%</number>攻击速度</attackSpeed>。第一次攻击造成持续<number of=\"SlowDuration\">1</number>秒的<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number><status>减速</status>。第二次攻击必定会产生暴击，造成<physicalDamage><number of=\"AttackTwoPercentTAD\" times=\"100\" unit=\"%\">160/170/180/190/200%</number>伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "暴击伤害",
+                    "text": "160/170/180/190/200%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "50/60/70/80/90%"
+                }
+            ],
+            "values": {
+                "ASPercent": [
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9
+                ],
+                "AttackOnePercentTAD": [
+                    1
+                ],
+                "AttackTwoPercentTAD": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FioraR",
+            "name": "无双挑战",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                500
+            ],
+            "summary": "菲奥娜显示出一个敌方英雄身上的所有四处破绽，并在目标附近时获得移动速度加成。如果菲奥娜命中了所有四处破绽，或者目标在死前至少被命中了一处破绽，那么菲奥娜和范围内的友军就会在接下来的几秒里持续获得治疗效果。",
+            "description": "被动：决斗之舞移动速度加成提升至30/40/50%。\n主动：菲奥娜标出一名英雄身上的全部四处破绽，最多可造成12% (+16% / 100 额外攻击力)最大生命值的真实伤害并在目标附近时获得决斗之舞的移动速度加成。\n如果菲奥娜在8秒内命中了全部四处破绽，或者在目标死前至少命中一处，那么菲奥娜就会为周围的友方英雄每秒回复80/105/130 (+70% 额外攻击力)生命值，持续5秒。",
+            "markup": "<spellPassive>被动：</spellPassive><spellName>决斗之舞</spellName><speed>移动速度</speed>加成提升至<number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>。<br><br><spellActive>主动</spellActive>：菲奥娜标出一名英雄身上的全部四处<keywordMajor>破绽</keywordMajor>，最多可造成<trueDamage><number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">12% (+16% / 100 额外攻击力)</number>最大生命值的真实伤害</trueDamage>并在目标附近时获得<spellName>决斗之舞</spellName>的<speed>移动速度加成</speed>。<br><br>如果菲奥娜在<number of=\"MarkDuration\">8</number>秒内命中了全部四处<keywordMajor>破绽</keywordMajor>，或者在目标死前至少命中一处，那么菲奥娜就会为周围的友方英雄每秒回复<healing><number of=\"HealPerSecondCalc\">80/105/130 (+70% 额外攻击力)</number>生命值</healing>，持续<number of=\"HealDuration\">5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "110/90/70"
+                },
+                {
+                    "name": "决斗移动速度加成",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "每秒治疗",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "HealDuration": [
+                    5
+                ],
+                "HealDurationExtension": [
+                    1
+                ],
+                "HealPerSecond": [
+                    80,
+                    105,
+                    130
+                ],
+                "HealRingRadius": [
+                    600
+                ],
+                "MSRingRadius": [
+                    500
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinHealDuration": [
+                    0
+                ],
+                "PassiveAS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "PercentMS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "Ratio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "FioraPassive:RDamageTotal": {
+                    "text": "12% (+16% / 100 额外攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 额外攻击力",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                },
+                "HealPerSecondCalc": {
+                    "text": "80/105/130 (+70% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% 额外攻击力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "FioraPassive:RDamageTotal": {
+                            "text": "8% (+8% / 100 额外攻击力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 额外攻击力",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：决斗之舞移动速度加成提升至30/40/50%。\n主动：菲奥娜标出一名英雄身上的全部四处破绽，最多可造成8% (+8% / 100 额外攻击力)最大生命值的真实伤害并在目标附近时获得决斗之舞的移动速度加成。\n如果菲奥娜在8秒内命中了全部四处破绽，或者在目标死前至少命中一处，那么菲奥娜就会为周围的友方英雄每秒回复80/105/130 (+70% 额外攻击力)生命值，持续5秒。",
+                    "markup": "<spellPassive>被动：</spellPassive><spellName>决斗之舞</spellName><speed>移动速度</speed>加成提升至<number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>。<br><br><spellActive>主动</spellActive>：菲奥娜标出一名英雄身上的全部四处<keywordMajor>破绽</keywordMajor>，最多可造成<trueDamage><number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">8% (+8% / 100 额外攻击力)</number>最大生命值的真实伤害</trueDamage>并在目标附近时获得<spellName>决斗之舞</spellName>的<speed>移动速度加成</speed>。<br><br>如果菲奥娜在<number of=\"MarkDuration\">8</number>秒内命中了全部四处<keywordMajor>破绽</keywordMajor>，或者在目标死前至少命中一处，那么菲奥娜就会为周围的友方英雄每秒回复<healing><number of=\"HealPerSecondCalc\">80/105/130 (+70% 额外攻击力)</number>生命值</healing>，持续<number of=\"HealDuration\">5</number>秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "单挑",
+        "机动"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02277
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

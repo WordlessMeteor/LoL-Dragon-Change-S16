@@ -1,0 +1,1230 @@
+{
+    "id": 106,
+    "alias": "Volibear",
+    "name": "Volibear",
+    "title": "furtuna nemiloasă",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/106.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.7,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 104,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 70,
+        "manaRegen": 1.25,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VolibearP",
+            "name": "Furtuna nemiloasă",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_p.png",
+            "ranks": 1,
+            "summary": "Atacurile și abilitățile lui Volibear îi oferă viteză de atac și, în cele din urmă, atacurile sale le vor provoca daune magice bonus inamicilor din apropiere.",
+            "description": "Volibear primește 5% (+4% / 100 AP) viteză de atac timp de 6 secunde de fiecare dată când provoacă daune cu o abilitate sau un atac, efect ce se cumulează de maximum 5 ori.\nLa 5 cumuluri, ghearele lui Volibear se încarcă cu fulgere, iar atacurile sale le provoacă 11–60 (Nivel 1–18) (+45% AP) (+20% AD bonus) daune magice suplimentare țintei și celor mai apropiați 4 inamici.",
+            "markup": "Volibear primește <attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 AP)</number> viteză de atac</attackSpeed> timp de <number of=\"BuffDuration\">6</number> secunde de fiecare dată când provoacă daune cu o abilitate sau un atac, efect ce se cumulează de maximum 5 ori.<br><br>La 5 cumuluri, ghearele lui Volibear se încarcă cu fulgere, iar atacurile sale le provoacă <magicDamage><number of=\"ChainLightningDamage\">11–60 (Nivel 1–18) (+45% AP) (+20% AD bonus)</number> daune magice</magicDamage> suplimentare țintei și celor mai apropiați 4 inamici.",
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BounceCounterMax": [
+                    5
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "PAttackSpeed": [
+                    0.05
+                ],
+                "PDamageRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "AttackSpeedCalc": {
+                    "text": "5% (+4% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 AP",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "ChainLightningDamage": {
+                    "text": "11–60 (Nivel 1–18) (+45% AP) (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                11,
+                                12,
+                                13,
+                                15,
+                                17,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "ChainLightningDamage": {
+                            "text": "11–60 (Nivel 1–18) (+35% AP) (+20% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        11,
+                                        12,
+                                        13,
+                                        15,
+                                        17,
+                                        19,
+                                        22,
+                                        25,
+                                        28,
+                                        31,
+                                        34,
+                                        37,
+                                        40,
+                                        44,
+                                        48,
+                                        52,
+                                        56,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% AP",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% AD bonus",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear primește 5% (+4% / 100 AP) viteză de atac timp de 6 secunde de fiecare dată când provoacă daune cu o abilitate sau un atac, efect ce se cumulează de maximum 5 ori.\nLa 5 cumuluri, ghearele lui Volibear se încarcă cu fulgere, iar atacurile sale le provoacă 11–60 (Nivel 1–18) (+35% AP) (+20% AD bonus) daune magice suplimentare țintei și celor mai apropiați 4 inamici.",
+                    "markup": "Volibear primește <attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 AP)</number> viteză de atac</attackSpeed> timp de <number of=\"BuffDuration\">6</number> secunde de fiecare dată când provoacă daune cu o abilitate sau un atac, efect ce se cumulează de maximum 5 ori.<br><br>La 5 cumuluri, ghearele lui Volibear se încarcă cu fulgere, iar atacurile sale le provoacă <magicDamage><number of=\"ChainLightningDamage\">11–60 (Nivel 1–18) (+35% AP) (+20% AD bonus)</number> daune magice</magicDamage> suplimentare țintei și celor mai apropiați 4 inamici."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VolibearQ",
+            "name": "Lovitură asurzitoare",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                300
+            ],
+            "summary": "Volibear primește viteză de mișcare când se îndreaptă spre inamici, amețindu-l și provocându-i daune primului pe care îl lovește.",
+            "description": "Volibear primește 12/15.5/19/22.5/26% viteză de mișcare, dublată la 24/31/38/45/52% când se îndreaptă spre campioni inamici, pentru următoarele 4 secunde. Cât timp efectul este activ, următorul atac al lui Volibear provoacă 10/20/30/40/50 (+100% AD) (+160% AD bonus) daune fizice și amețește ținta timp de 1 secundă.\nVolibear se înfurie dacă un inamic îl imobilizează înainte să amețească o țintă, ceea ce va încheia abilitatea mai devreme, dar îi va reseta timpul de reactivare.",
+            "details": "Volibear primește 25 rază de atac pentru acest atac.",
+            "markup": "Volibear primește <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> viteză de mișcare</speed>, dublată la <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed> când se îndreaptă spre campioni inamici, pentru următoarele <number of=\"Duration\">4</number> secunde. Cât timp efectul este activ, următorul atac al lui Volibear provoacă <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% AD) (+160% AD bonus)</number> daune fizice</physicalDamage> și <status>amețește</status> ținta timp de <number of=\"StunDuration\">1</number> secundă.<br><br>Volibear se înfurie dacă un inamic îl <status>imobilizează</status> înainte să <status>amețească</status> o țintă, ceea ce va încheia abilitatea mai devreme, dar îi va reseta timpul de reactivare.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "12/15.5/19/22.5/26%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusADRatio": [
+                    1.6
+                ],
+                "BonusRange": [
+                    25
+                ],
+                "CDReset": [
+                    0
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxSpeed": [
+                    0.24,
+                    0.31,
+                    0.38,
+                    0.45,
+                    0.52
+                ],
+                "MinSpeed": [
+                    0.12,
+                    0.155,
+                    0.19,
+                    0.225,
+                    0.26
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ADRatioTooltip": {
+                    "text": "160% AD bonus",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "160% AD bonus",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "10/20/30/40/50 (+100% AD) (+160% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% AD bonus",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSpeedCalc": {
+                    "text": "24/31/38/45/52%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.31,
+                                0.38,
+                                0.45,
+                                0.52
+                            ]
+                        }
+                    ]
+                },
+                "MinSpeedCalc": {
+                    "text": "12/15.5/19/22.5/26%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.155,
+                                0.19,
+                                0.225,
+                                0.26
+                            ]
+                        }
+                    ]
+                },
+                "{10404951}": {
+                    "text": "10/20/30/40/50 (+160% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% AD bonus",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioTooltip": {
+                            "text": "100% AD bonus",
+                            "parts": [
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "CalculatedDamage": {
+                            "text": "10/20/30/40/50 (+100% AD) (+100% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% AD",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "{10404951}": {
+                            "text": "10/20/30/40/50 (+100% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear primește 12/15.5/19/22.5/26% viteză de mișcare, dublată la 24/31/38/45/52% când se îndreaptă spre campioni inamici, pentru următoarele 4 secunde. Cât timp efectul este activ, următorul atac al lui Volibear provoacă 10/20/30/40/50 (+100% AD) (+100% AD bonus) daune fizice și amețește ținta timp de 1 secundă.\nVolibear se înfurie dacă un inamic îl imobilizează înainte să amețească o țintă, ceea ce va încheia abilitatea mai devreme, dar îi va reseta timpul de reactivare.",
+                    "markup": "Volibear primește <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> viteză de mișcare</speed>, dublată la <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed> când se îndreaptă spre campioni inamici, pentru următoarele <number of=\"Duration\">4</number> secunde. Cât timp efectul este activ, următorul atac al lui Volibear provoacă <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% AD) (+100% AD bonus)</number> daune fizice</physicalDamage> și <status>amețește</status> ținta timp de <number of=\"StunDuration\">1</number> secundă.<br><br>Volibear se înfurie dacă un inamic îl <status>imobilizează</status> înainte să <status>amețească</status> o țintă, ceea ce va încheia abilitatea mai devreme, dar îi va reseta timpul de reactivare."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VolibearW",
+            "name": "Sfâșiere furibundă",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 Mană",
+            "range": [
+                325
+            ],
+            "summary": "Volibear îi provoacă daune unui inamic, aplicându-i efecte la impact și însemnându-l. Refolosirea acestei abilități asupra aceleiași ținte îi va provoca daune bonus și îl va vindeca pe Volibear.",
+            "description": "Volibear sfâșie un inamic, provocându-i 5/30/55/80/105 (+110% AD) (+6% viață bonus) daune fizice și însemnându-l timp de 8 secunde.\nDacă această abilitate este folosită asupra unei ținte însemnate, daunele sale cresc la 7.5/45/82.5/120/157.5 (+165% AD) (+1.25/7.5/13.75/20/26.25% AD bonus) (+9% viață bonus) (+0.275% AD × AD bonus) (+0.015% AD bonus × viață bonus), iar Volibear își reface 20/35/50/65/80 plus 8/11/14/17/20% din viața lipsă.",
+            "details": "Daunele îmbunătățite cresc în funcție de (multiplicator daune: 150% + 25%)\nAceastă abilitate aplică efectele la impact.\nVindecarea are eficiență de 50% împotriva minionilor.",
+            "markup": "Volibear sfâșie un inamic, provocându-i <physicalDamage><number of=\"TotalDamage\">5/30/55/80/105 (+110% AD) (+6% viață bonus)</number> daune fizice</physicalDamage> și însemnându-l timp de <number of=\"MarkDuration\">8</number> secunde.<br><br>Dacă această abilitate este folosită asupra unei ținte însemnate, daunele sale cresc la <physicalDamage><number of=\"EmpoweredDamage\">7.5/45/82.5/120/157.5 (+165% AD) (+1.25/7.5/13.75/20/26.25% AD bonus) (+9% viață bonus) (+0.275% AD × AD bonus) (+0.015% AD bonus × viață bonus)</number></physicalDamage>, iar Volibear își reface <healing><number of=\"BaseHeal\">20/35/50/65/80</number> plus <number of=\"PercentMissingHealthHealingRatio\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> din viața lipsă</healing>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "5/30/55/80/105"
+                },
+                {
+                    "name": "Vindecare de bază",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Procent din viața lipsă",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    30,
+                    55,
+                    80,
+                    105
+                ],
+                "BaseHeal": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BonusHealthRatio": [
+                    0.06
+                ],
+                "HealPercent": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinionAndMonsterMod": [
+                    0.5
+                ],
+                "W2BonusADDamageMultiplier": [
+                    0.0025
+                ],
+                "W2DamageMultiplier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "7.5/45/82.5/120/157.5 (+165% AD) (+1.25/7.5/13.75/20/26.25% AD bonus) (+9% viață bonus) (+0.275% AD × AD bonus) (+0.015% AD bonus × viață bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                45,
+                                82.5,
+                                120,
+                                157.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "165% AD",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus ad",
+                            "text": "0.275% AD × AD bonus",
+                            "values": [
+                                0.00275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.25/7.5/13.75/20/26.25% AD bonus",
+                            "values": [
+                                0.0125,
+                                0.075,
+                                0.1375,
+                                0.2,
+                                0.2625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus health",
+                            "text": "0.015% AD bonus × viață bonus",
+                            "values": [
+                                0.00015
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "9% viață bonus",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentMissingHealthHealingRatio": {
+                    "text": "8/11/14/17/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "5/30/55/80/105 (+110% AD) (+6% viață bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                30,
+                                55,
+                                80,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% AD",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% viață bonus",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VolibearE",
+            "name": "Despicarea cerului",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                1200
+            ],
+            "summary": "Volibear invocă un fulger într-o locație, provocând daune și încetinind inamicii din apropiere. Dacă se află în raza exploziei, Volibear primește un scut.",
+            "description": "Volibear invocă un nor de furtună care dezlănțuie un fulger, provocându-le inamicilor daune magice în valoare de 80/110/140/170/200 (+70% AP) plus 11/12/13/14/15% din viața maximă și încetinindu-i cu 40% timp de 2 secunde.\nDacă Volibear se află în zona exploziei, primește un scut în valoare de 75% AP plus 14% din viața maximă, care rezistă timp de 3 secunde.",
+            "details": "Daunele împotriva non-campionilor sunt limitate la 150/265/380/495/610 (+70% AP).",
+            "markup": "Volibear invocă un nor de furtună care dezlănțuie un fulger, provocându-le inamicilor <magicDamage>daune magice în valoare de <number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% AP)</number> plus <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> din viața maximă</magicDamage> și <status>încetinindu-i</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> timp de <number of=\"SlowDuration\">2</number> secunde.<br><br>Dacă Volibear se află în zona exploziei, primește un <shield>scut în valoare de <number of=\"ShieldAPRatioTooltip\">75% AP</number> plus <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">14%</number> din viața maximă</shield>, care rezistă timp de <number of=\"ShieldDuration\">3</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Daune procentuale",
+                    "text": "11/12/13/14/15%"
+                },
+                {
+                    "name": "Limită daune împotriva monștrilor",
+                    "text": "150/265/380/495/610"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCapBase": [
+                    150,
+                    265,
+                    380,
+                    495,
+                    610
+                ],
+                "PercentDamage": [
+                    0.11,
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15
+                ],
+                "ShieldAPRatio": [
+                    0.75
+                ],
+                "ShieldAmount": [
+                    0.14
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "APRatioTooltip": {
+                    "text": "70% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "80/110/140/170/200 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150/265/380/495/610 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                265,
+                                380,
+                                495,
+                                610
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAPRatioTooltip": {
+                    "text": "75% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "75% AP (+14% viață maximă)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "14% viață maximă",
+                            "values": [
+                                0.14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "80/110/140/170/200 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShieldAmount": [
+                            0.11
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValue": {
+                            "text": "75% AP (+11% viață maximă)",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "11% viață maximă",
+                                    "values": [
+                                        0.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear invocă un nor de furtună care dezlănțuie un fulger, provocându-le inamicilor daune magice în valoare de 80/110/140/170/200 (+70% AP) plus 11/12/13/14/15% din viața maximă și încetinindu-i cu 40% timp de 2 secunde.\nDacă Volibear se află în zona exploziei, primește un scut în valoare de 75% AP plus 11% din viața maximă, care rezistă timp de 3 secunde.",
+                    "markup": "Volibear invocă un nor de furtună care dezlănțuie un fulger, provocându-le inamicilor <magicDamage>daune magice în valoare de <number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% AP)</number> plus <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> din viața maximă</magicDamage> și <status>încetinindu-i</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> timp de <number of=\"SlowDuration\">2</number> secunde.<br><br>Dacă Volibear se află în zona exploziei, primește un <shield>scut în valoare de <number of=\"ShieldAPRatioTooltip\">75% AP</number> plus <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">11%</number> din viața maximă</shield>, care rezistă timp de <number of=\"ShieldDuration\">3</number> secunde."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VolibearR",
+            "name": "Întruparea furtunii",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                135,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                550
+            ],
+            "summary": "Volibear sare într-o locație-țintă, încetinind inamicii de sub el, provocându-le daune și primind viață bonus. Turnurile inamice din apropierea locației sale de aterizare sunt dezactivate temporar.",
+            "description": "Volibear se transformă și sare, primind 175/350/525 viață și 50 rază de atac pentru următoarele 12 secunde.\nCând aterizează, Volibear despică pământul, dezactivând turnurile din apropiere timp de 2/3/4 secunde și provocându-le 300/500/700 (+125% AP) (+250% AD bonus) daune fizice. Inamicii din apropiere sunt încetiniți cu 50%, valoare ce scade de-a lungul unei secunde. Inamicii aflați direct sub Volibear suferă 300/500/700 (+125% AP) (+250% AD bonus) daune fizice.",
+            "markup": "Volibear se transformă și sare, primind <healing><number of=\"HealthAmount\">175/350/525</number> viață</healing> și <number of=\"BonusAttackRange\">50</number> rază de atac pentru următoarele <number of=\"TransformDuration\">12</number> secunde.<br><br>Când aterizează, Volibear despică pământul, <status>dezactivând</status> turnurile din apropiere timp de <number of=\"TowerDisableDuration\">2/3/4</number> secunde și provocându-le <physicalDamage><number of=\"TowerDamageTooltip\">300/500/700 (+125% AP) (+250% AD bonus)</number> daune fizice</physicalDamage>. Inamicii din apropiere sunt <status>încetiniți</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>, valoare ce scade de-a lungul unei secunde. Inamicii aflați direct sub Volibear suferă <physicalDamage><number of=\"SweetSpotDamageTooltip\">300/500/700 (+125% AP) (+250% AD bonus)</number> daune fizice</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Viață bonus",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Durată dezactivare turn",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "160/135/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.25
+                ],
+                "BonusAttackRange": [
+                    50
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "HealthAmount": [
+                    175,
+                    350,
+                    525
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SweetSpotDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDisableDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "TransformDuration": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ADRatio": {
+                    "text": "250% AD bonus",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "250% AD bonus",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "APRatioTooltip": {
+                    "text": "125% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "SweetSpotDamageTooltip": {
+                    "text": "300/500/700 (+125% AP) (+250% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% AD bonus",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamageTooltip": {
+                    "text": "300/500/700 (+125% AP) (+250% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% AD bonus",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{4402b0fa}": {
+                    "text": "300/500/700 (+125% AP) (+250% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% AD bonus",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{d9a2963e}": {
+                    "text": "175/350/525",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelist",
+        "Rezistent"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02048
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VolibearBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "VolibearCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttackTower",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

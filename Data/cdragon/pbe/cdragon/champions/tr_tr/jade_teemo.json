@@ -1,0 +1,639 @@
+{
+    "id": 60017,
+    "alias": "Jade_Teemo",
+    "name": "Teemo",
+    "title": "Çevik İzci",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60017.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 21.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 47.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 82,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TeemoPassive",
+            "name": "Kamuflaj",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_camouflage.png",
+            "ranks": 1,
+            "summary": "Teemo olduğu yerde durur ve kısa bir süre hiçbir şey yapmazsa belirsiz bir süreliğine görünmez hale gelir. Teemo görünmezlikten çıktıktan sonra Şaşırtmaca Avantajı kazanır ve saldırı hızını birkaç saniyeliğine arttırır.",
+            "description": "Teemo 2 saniye boyunca hasar almadan hareketsiz durursa hareket edene kadar görünmez hale gelir.\nTeemo görünmezlikten çıktığında 3 saniyeliğine 40% Saldırı Hızı kazanır.",
+            "details": "Görünmez birimler, yalnızca kuleler ve Gerçek Görüş tarafından açığa çıkarılabilir.",
+            "markup": "Teemo <number of=\"StealthCooldownDuration\">2</number> saniye boyunca hasar almadan hareketsiz durursa hareket edene kadar <keywordStealth>görünmez</keywordStealth> hale gelir.<br><br>Teemo <keywordStealth>görünmezlikten</keywordStealth> çıktığında <number of=\"AttackSpeedDuration\">3</number> saniyeliğine <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">40%</number> Saldırı Hızı</attackSpeed> kazanır.",
+            "values": {
+                "AttackSpeedBonus": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "StealthCooldownDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TeemoQ",
+            "name": "Kör Eden Dart",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_tranquilizingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                680
+            ],
+            "summary": "Rakibin görüşünü etkileyen güçlü bir zehirle hedefe hasar verir ve etki süresi boyunca hedefin kör olmasına yol açar.",
+            "description": "80/125/170/215/260 (+70% YG) Büyü Hasarı verir ve hedefin 1.5/1.75/2/2.25/2.5 saniye boyunca kör olmasına neden olur.",
+            "markup": "<mainText><magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% YG)</number> Büyü Hasarı</magicDamage> verir ve hedefin <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number> saniye boyunca <status>kör</status> olmasına neden olur.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Taban Hasar",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Süre",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TeemoW",
+            "name": "Seri Adım",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_movequick.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "Teemo koşuşturmaya başlar ve bir rakip şampiyon ya da kulenin saldırısına uğrayana kadar hareket hızı pasif olarak artar. Teemo, depar atarak kısa süreliğine darbe alsa bile kaybetmeyeceği bir ilave hareket hızı artışı elde edebilir.",
+            "description": "Pasif: Teemo son 5 saniye içinde bir rakip şampiyon ya da kuleden hasar almadıysa hareket hızı %10/14/18/22/26 artar.\nAktif: Teemo depar atarak 3 saniyeliğine %20/28/36/44/52 Hareket Hızı kazanır. Bu ilave, hasar aldığında kaybolmaz.",
+            "markup": "<mainText><spellPassive>Pasif:</spellPassive> Teemo son <number of=\"PassiveCooldownOnDamageTaken\">5</number> saniye içinde bir rakip şampiyon ya da kuleden hasar almadıysa <speed>hareket hızı</speed> %<number of=\"PassiveMoveSpeedBonus\" times=\"100\">10/14/18/22/26</number> artar.<br><br><spellActive>Aktif:</spellActive> Teemo depar atarak <number of=\"ActiveMoveSpeedBuffDuration\">3</number> saniyeliğine <speed>%<number of=\"ActiveMoveSpeedBonus\" times=\"100\">20/28/36/44/52</number> Hareket Hızı</speed> kazanır. Bu ilave, hasar aldığında kaybolmaz.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Pasif Hareket Hızı",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Aktif Hareket Hızı",
+                    "text": "20/28/36/44/52%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TeemoE",
+            "name": "Zehirli Atış",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_poisoneddart.png",
+            "ranks": 5,
+            "range": [
+                680
+            ],
+            "summary": "Teemo'nun her saldırısı hedefi zehirleyerek isabet anında ve zamanla hasar verir.",
+            "description": "Teemo'nun normal saldırıları hedefi zehirleyerek isabet anında 10/20/30/40/50 (+30% YG) Büyü Hasarı ve takip eden 4 saniye boyunca saniye başına 6/12/18/24/30 (+10% YG) Büyü Hasarı verir.",
+            "markup": "Teemo'nun normal saldırıları hedefi zehirleyerek isabet anında <magicDamage><number of=\"ImpactCalculatedDamage\">10/20/30/40/50 (+30% YG)</number> Büyü Hasarı</magicDamage> ve takip eden <number of=\"PoisonDuration\">4</number> saniye boyunca saniye başına <magicDamage><number of=\"TickCalculatedDamage\">6/12/18/24/30 (+10% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Vuruş Hasarı",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Saniye Başına Hasar",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "MonsterMod": [
+                    1.45
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "10/20/30/40/50 (+30% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% YG",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Attack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Crit",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TeemoR",
+            "name": "Tehlikeli Tuzak",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_archersmark.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                75,
+                100,
+                125
+            ],
+            "costText": "75/100/125 Mana",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                35,
+                31,
+                27
+            ],
+            "range": [
+                230
+            ],
+            "summary": "Teemo, çantasında sakladığı mantarlardan birini kullanarak patlayıcı bir tuzak kurar. Bir rakip tuzağa basarsa rakipleri yavaşlatan ve onların zamanla hasar almasına neden olan bir zehir bulutu yayılır.",
+            "description": "Teemo üstüne basıldığında patlayan bir mantar tuzağı yerleştirir. Tuzaklar rakipleri 4 saniye boyunca %30/40/50 yavaşlatır ve onlara 200/325/450 (+50% YG) Büyü Hasarı verir. Rakipler aynı süre boyunca açığa çıkar.\nTuzaklar 10 dakika boyunca varlığını korur ve gizlenir. Bu yetenek 3 yüke sahiptir (35/31/27 saniye yenilenme süresi).",
+            "markup": "Teemo üstüne basıldığında patlayan bir mantar tuzağı yerleştirir. Tuzaklar rakipleri <number of=\"DebuffDuration\">4</number> saniye boyunca %<number of=\"SlowAmount\">30/40/50</number> <status>yavaşlatır</status> ve onlara <magicDamage><number of=\"TotalDamage\">200/325/450 (+50% YG)</number> Büyü Hasarı</magicDamage> verir. Rakipler aynı süre boyunca açığa çıkar.<br><br>Tuzaklar <number of=\"MushroomDuration\">10</number> dakika boyunca varlığını korur ve gizlenir. Bu yetenek 3 yüke sahiptir (35/31/27 saniye yenilenme süresi).",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "75/100/125"
+                },
+                {
+                    "name": "Cephane Yenileme",
+                    "text": "35/31/27"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxAmmo": [
+                    3
+                ],
+                "MushroomDuration": [
+                    10
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                230
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Zamanla Hasar",
+        "Görünmezlik"
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1300
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1300
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

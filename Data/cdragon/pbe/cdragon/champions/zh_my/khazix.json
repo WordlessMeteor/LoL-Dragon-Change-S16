@@ -1,0 +1,884 @@
+{
+    "id": 121,
+    "alias": "Khazix",
+    "name": "卡力斯",
+    "title": "虚空掠食者",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 643,
+        "healthPerLevel": 99,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 327,
+        "manaPerLevel": 40,
+        "manaRegen": 1.518,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KhazixPassive",
+            "name": "暗影杀机",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_p.png",
+            "ranks": 1,
+            "summary": "标记邻近且被其盟友 孤立 的敌人。卡力斯的技能会对被 孤立 的目标产生额外效用。\n敌方队伍没有发现卡力斯时他将获得暗影杀机，使他下次对敌方英雄的普攻造成额外魔法伤害并缓速他们数秒。",
+            "description": "当卡力斯身处敌方队伍的视野外，他下一次对英雄的普攻造成额外 22–141 (等级 1–18) (+50% 额外攻击力) 魔法伤害并缓速目标 25%，持续 2 秒。\n附近没有友军的敌人成为孤立状态。",
+            "markup": "当卡力斯身处敌方队伍的视野外，他下一次对英雄的普攻造成额外 <magicDamage><number of=\"TotalDamage\">22–141 (等级 1–18) (+50% 额外攻击力)</number> 魔法伤害</magicDamage>并<status>缓速</status>目标 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number>，持续 <number of=\"SlowDuration\">2</number> 秒。<br><br>附近没有友军的敌人成为<keywordMajor>孤立</keywordMajor>状态。",
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "IsolationRange": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "22–141 (等级 1–18) (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                29,
+                                36,
+                                43,
+                                50,
+                                57,
+                                64,
+                                71,
+                                78,
+                                85,
+                                92,
+                                99,
+                                106,
+                                113,
+                                120,
+                                127,
+                                134,
+                                141
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.55
+                        ],
+                        "SlowAmount": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "22–141 (等级 1–18) (+55% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        22,
+                                        29,
+                                        36,
+                                        43,
+                                        50,
+                                        57,
+                                        64,
+                                        71,
+                                        78,
+                                        85,
+                                        92,
+                                        99,
+                                        106,
+                                        113,
+                                        120,
+                                        127,
+                                        134,
+                                        141
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% 额外攻击力",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "当卡力斯身处敌方队伍的视野外，他下一次对英雄的普攻造成额外 22–141 (等级 1–18) (+55% 额外攻击力) 魔法伤害并缓速目标 35%，持续 2 秒。\n附近没有友军的敌人成为孤立状态。",
+                    "markup": "当卡力斯身处敌方队伍的视野外，他下一次对英雄的普攻造成额外 <magicDamage><number of=\"TotalDamage\">22–141 (等级 1–18) (+55% 额外攻击力)</number> 魔法伤害</magicDamage>并<status>缓速</status>目标 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number>，持续 <number of=\"SlowDuration\">2</number> 秒。<br><br>附近没有友军的敌人成为<keywordMajor>孤立</keywordMajor>状态。"
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KhazixQ",
+            "name": "孤独的恐惧",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 魔力",
+            "range": [
+                325
+            ],
+            "summary": "对目标造成物理伤害。会对 孤立 目标造成更多伤害。如果他选择进化死神之爪，对 孤立目标使用会返还部分冷却时间。卡力斯的基础攻击和孤独的恐惧距离范围也会增加。",
+            "description": "卡力斯斩击一名附近敌人，造成80/105/130/155/180 (+105% 额外攻击力)物理伤害。若敌人受到孤立，则转而造成168/220.5/273/325.5/378 (+220.5% 额外攻击力)伤害。",
+            "details": "进化技能 - 被动：卡力斯提升此技能与他普攻的距离。\n进化技能 - 主动：卡力斯以强化利爪进行斩击，造成80/105/130/155/180 (+105% 额外攻击力)伤害。若目标受到孤立，则转而造成168/220.5/273/325.5/378 (+220.5% 额外攻击力)伤害，并减少45%的冷却时间。",
+            "markup": "卡力斯斩击一名附近敌人，造成<physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+105% 额外攻击力)</number>物理伤害</physicalDamage>。若敌人受到<keywordMajor>孤立</keywordMajor>，则转而造成<physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+220.5% 额外攻击力)</number>伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/105/130/155/180"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    1.05
+                ],
+                "EvolutionIsolationCDRPercentage": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/105/130/155/180 (+105% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "105% 额外攻击力",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "IsoDamage": {
+                    "text": "168/220.5/273/325.5/378 (+220.5% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                168,
+                                220.5,
+                                273,
+                                325.5,
+                                378
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "220.5% 额外攻击力",
+                            "values": [
+                                2.205
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ],
+                        "EvolutionIsolationCDRPercentage": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/105/130/155/180 (+115% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        105,
+                                        130,
+                                        155,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% 额外攻击力",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "IsoDamage": {
+                            "text": "168/220.5/273/325.5/378 (+241.5% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        168,
+                                        220.5,
+                                        273,
+                                        325.5,
+                                        378
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "241.5% 额外攻击力",
+                                    "values": [
+                                        2.415
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡力斯斩击一名附近敌人，造成80/105/130/155/180 (+115% 额外攻击力)物理伤害。若敌人受到孤立，则转而造成168/220.5/273/325.5/378 (+241.5% 额外攻击力)伤害。",
+                    "markup": "卡力斯斩击一名附近敌人，造成<physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+115% 额外攻击力)</number>物理伤害</physicalDamage>。若敌人受到<keywordMajor>孤立</keywordMajor>，则转而造成<physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+241.5% 额外攻击力)</number>伤害</physicalDamage>。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KhazixW",
+            "name": "虚空尖刺",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "卡力斯发射爆裂尖刺，对击中敌人缓速并且造成物理伤害。卡力斯如果在爆炸半径内，则会获得治疗效果。如果选择 进化尖刺拷问，虚空尖刺会在锥形范围内射击 3 发尖刺，缓速目标，并揭露隐形的敌人，持续 2 秒。孤立 的目标会受到更多缓速。",
+            "description": "卡力斯发射一发尖刺，对命中的首个目标及一个小区域造成 75/105/135/165/195 (+100% 额外攻击力) 物理伤害。如果卡力斯在该区域内，他会回复 55/75/95/115/135 (+50% 法术强度) 生命。",
+            "details": "已进化技能：卡力斯发射 3 发尖刺，每发会对命中的首个目标及一个小区域造成 75/105/135/165/195 (+100% 额外攻击力) 物理伤害，以及持续 2.25 秒的现形和 40% 的缓速效果。如果卡力斯在爆炸区域内，他会回复 55/75/95/115/135 (+50% 法术强度) 生命。被孤立的敌人会转而被缓速60%。",
+            "markup": "卡力斯发射一发尖刺，对命中的首个目标及一个小区域造成 <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% 额外攻击力)</number> 物理伤害</physicalDamage>。如果卡力斯在该区域内，他会回复 <healing><number of=\"HealAmount\">55/75/95/115/135 (+50% 法术强度)</number> 生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "75/105/135/165/195"
+                },
+                {
+                    "name": "治愈",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "HealAPRatio": [
+                    0.5
+                ],
+                "IsolatedSlowDuration": [
+                    2.25
+                ],
+                "IsolatedSlowPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.25
+                ],
+                "SlowPercentage": [
+                    40
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "75/105/135/165/195 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "55/75/95/115/135 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseHeal": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "HealAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HealAmount": {
+                            "text": "70/110/150/190/230 (+100% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 法术强度",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡力斯发射一发尖刺，对命中的首个目标及一个小区域造成 75/105/135/165/195 (+100% 额外攻击力) 物理伤害。如果卡力斯在该区域内，他会回复 70/110/150/190/230 (+100% 法术强度) 生命。",
+                    "markup": "卡力斯发射一发尖刺，对命中的首个目标及一个小区域造成 <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% 额外攻击力)</number> 物理伤害</physicalDamage>。如果卡力斯在该区域内，他会回复 <healing><number of=\"HealAmount\">70/110/150/190/230 (+100% 法术强度)</number> 生命</healing>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KhazixWMissile",
+                    "speed": 1700,
+                    "width": 70,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KhazixE",
+            "name": "掠翅飞跃",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                700
+            ],
+            "summary": "卡力斯跃向指定区域，落地时造成物理伤害。如果他选择进化飞翅，掠翅飞跃的距离就会增加，且在参与击杀或助攻时会重置冷却时间。",
+            "description": "卡力斯奋身跳跃，落地时造成 65/100/135/170/205 (+40% 额外攻击力) 物理伤害。",
+            "details": "进化技能：卡力斯奋力跳出更远距离，落地时造成65/100/135/170/205 (+40% 额外攻击力)物理伤害。此技能的冷却时间会在参与击杀英雄后刷新。",
+            "markup": "卡力斯奋身跳跃，落地时造成 <physicalDamage><number of=\"TotalDamage\">65/100/135/170/205 (+40% 额外攻击力)</number> 物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "65/100/135/170/205"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    65,
+                    100,
+                    135,
+                    170,
+                    205
+                ],
+                "EvolvedLeapRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "65/100/135/170/205 (+40% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                100,
+                                135,
+                                170,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 额外攻击力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KhazixEInvisMissile",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KhazixR",
+            "name": "虚空突袭",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "每一个阶段都允许卡力斯进化他其中一项能力，赋予特别的额外效果。当启动虚空突袭时，卡力斯进入潜隐并触发暗影杀机，同时增加移动速度。如果他选择进化自适应化形，虚空突袭将增加 潜隐 的持续时间，且获得额外的使用次数。",
+            "description": "主动：卡力斯进入隐形状态，持续1.25秒，并获得40%移动速度。卡力斯可在12秒内重新施放此技能一次。\n被动：升级此技能可让卡力斯进化他的其中一个技能，使其获得额外效果。\n• 孤独的恐惧：获得技能距离、普攻距离，并对被 孤立 的目标降低 45% 冷却时间。\n• 虚空尖刺：发射 3 发尖刺并缓速敌人 40%，对被孤立的目标提升效果。\n• 掠翅飞跃：提升距离并在参与击杀英雄时刷新冷却时间。\n• 虚空突袭： 潜隐持续 2 秒并获得第二次重新施放。",
+            "details": "隐形单位只会被防御塔或真视视野现形。",
+            "markup": "<spellActive>主动：</spellActive>卡力斯进入<keywordStealth>隐形</keywordStealth>状态，持续<number of=\"StealthDuration\">1.25</number>秒，并获得<speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number>移动速度</speed>。卡力斯可在<number of=\"RecastWindow\">12</number>秒内<recast>重新施放</recast>此技能一次。<br><br><spellPassive>被动：</spellPassive>升级此技能可让卡力斯<evolve>进化</evolve>他的其中一个技能，使其获得额外效果。<li><spellName>孤独的恐惧：</spellName>获得技能距离、普攻距离，并对被 <keywordMajor>孤立</keywordMajor> 的目标降低 45% 冷却时间。<li><spellName>虚空尖刺：</spellName>发射 3 发尖刺并<status>缓速</status>敌人 40%，对被<keywordMajor>孤立</keywordMajor>的目标提升效果。<li><spellName>掠翅飞跃：</spellName>提升距离并在参与击杀英雄时刷新冷却时间。<li><spellName>虚空突袭：</spellName> <keywordStealth>潜隐</keywordStealth>持续 <number of=\"EvolvedStealthDuration\">2</number> 秒并获得第二次<recast>重新施放</recast>。",
+            "levelUp": [
+                {
+                    "name": "进化",
+                    "text": "1/2/3"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "BonusMovementSpeedPercent": [
+                    0.4
+                ],
+                "EvolutionsAvailable": [
+                    1,
+                    2,
+                    3
+                ],
+                "EvolvedNumberOfCasts": [
+                    3
+                ],
+                "EvolvedStealthDuration": [
+                    2
+                ],
+                "NumberOfCasts": [
+                    2
+                ],
+                "RecastCD": [
+                    2
+                ],
+                "RecastWindow": [
+                    12
+                ],
+                "StealthDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EvolvedNumberOfCasts": [
+                            4
+                        ],
+                        "EvolvedStealthDuration": [
+                            3
+                        ],
+                        "RecastWindow": [
+                            18
+                        ]
+                    },
+                    "description": "主动：卡力斯进入隐形状态，持续1.25秒，并获得40%移动速度。卡力斯可在18秒内重新施放此技能一次。\n被动：升级此技能可让卡力斯进化他的其中一个技能，使其获得额外效果。\n• 孤独的恐惧：获得技能距离、普攻距离，并对被 孤立 的目标降低 45% 冷却时间。\n• 虚空尖刺：发射 3 发尖刺并缓速敌人 40%，对被孤立的目标提升效果。\n• 掠翅飞跃：提升距离并在参与击杀英雄时刷新冷却时间。\n• 虚空突袭： 潜隐持续 3 秒并获得第二次重新施放。",
+                    "markup": "<spellActive>主动：</spellActive>卡力斯进入<keywordStealth>隐形</keywordStealth>状态，持续<number of=\"StealthDuration\">1.25</number>秒，并获得<speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number>移动速度</speed>。卡力斯可在<number of=\"RecastWindow\">18</number>秒内<recast>重新施放</recast>此技能一次。<br><br><spellPassive>被动：</spellPassive>升级此技能可让卡力斯<evolve>进化</evolve>他的其中一个技能，使其获得额外效果。<li><spellName>孤独的恐惧：</spellName>获得技能距离、普攻距离，并对被 <keywordMajor>孤立</keywordMajor> 的目标降低 45% 冷却时间。<li><spellName>虚空尖刺：</spellName>发射 3 发尖刺并<status>缓速</status>敌人 40%，对被<keywordMajor>孤立</keywordMajor>的目标提升效果。<li><spellName>掠翅飞跃：</spellName>提升距离并在参与击杀英雄时刷新冷却时间。<li><spellName>虚空突袭：</spellName> <keywordStealth>潜隐</keywordStealth>持续 <number of=\"EvolvedStealthDuration\">3</number> 秒并获得第二次<recast>重新施放</recast>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "爆发型",
+        "潜行型"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KhazixBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "KhazixCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "KhazixBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,915 @@
+{
+    "id": 63,
+    "alias": "Brand",
+    "name": "Brand",
+    "title": "la Venganza Ardiente",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/63.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.681,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 105,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 469,
+        "manaPerLevel": 21,
+        "manaRegen": 2.2,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BrandPassive",
+            "name": "Llamarada",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandp.png",
+            "ranks": 1,
+            "summary": "Los hechizos de Brand prenden a sus objetivos en llamas e infligen daño a lo largo de 4 seg. Se acumula hasta 3 veces. Si Brand mata a un enemigo en llamas, recupera maná. Llamarada se vuelve inestable cuando alcanza el máximo de acumulaciones contra un campeón o un monstruo. Detona en 2 seg, lo que aplica efectos de hechizo e inflige daño masivo en una zona alrededor de la víctima.",
+            "description": "Las habilidades de Brand prenden a su objetivo en llamas, lo que inflige un 2% de la vida máxima como daño mágico durante 4 seg. Si Brand mata a un enemigo que está en llamas, recupera 20–40 (Nivel 1–18) de mana. Llamarada puede acumularse hasta 3 veces.\nCuando un campeón o monstruo de la jungla grande alcanza 3 acumulaciones, Llamarada detonará después de 2 seg, lo que inflige un 6–12% (Nivel 1–18) (+2% / 100 PH) de la Vida Máxima como daño mágico a los enemigos circundantes.",
+            "details": "Esta habilidad inflige daño aumentado a monstruos (hasta 50 de daño por seg aumentado a 80 contra monstruos de la jungla épicos).\nLa explosión causada por la tercera acumulación de En Llamas está limitada a 270/355/440/525 (Nivel 1/6/11/16) contra monstruos de la jungla",
+            "markup": "Las habilidades de Brand prenden a su objetivo <keywordMajor>en llamas</keywordMajor>, lo que inflige un <magicDamage><number of=\"PercentHealthDamage\" unit=\"%\">2%</number> de la vida máxima como daño mágico</magicDamage> durante 4 seg. Si Brand mata a un enemigo que está <keywordMajor>en llamas</keywordMajor>, recupera <scaleMana><number of=\"ManaRestore\">20–40 (Nivel 1–18)</number> de mana</scaleMana>. <keywordMajor>Llamarada</keywordMajor> puede acumularse hasta 3 veces.<br><br>Cuando un campeón o monstruo de la jungla grande alcanza 3 acumulaciones, <keywordMajor>Llamarada</keywordMajor> detonará después de 2 seg, lo que inflige un <magicDamage><number of=\"ExplosionDamage\" times=\"100\" unit=\"%\">6–12% (Nivel 1–18) (+2% / 100 PH)</number> de la Vida Máxima como daño mágico</magicDamage> a los enemigos circundantes.",
+            "values": {
+                "EpicMonsterDPSCap": [
+                    80
+                ],
+                "JungleMonsterDPSCap": [
+                    50
+                ],
+                "ManaRestoration": [
+                    20
+                ],
+                "MonsterMod": [
+                    270
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "6–12% (Nivel 1–18) (+2% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.06,
+                                0.0635294,
+                                0.0670588,
+                                0.0705882,
+                                0.0741176,
+                                0.0776471,
+                                0.0811765,
+                                0.0847059,
+                                0.0882353,
+                                0.0917647,
+                                0.0952941,
+                                0.0988235,
+                                0.102353,
+                                0.105882,
+                                0.109412,
+                                0.112941,
+                                0.116471,
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 PH",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "JungleMonsterExplosionFlatCap": {
+                    "text": "270/355/440/525 (Nivel 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                270,
+                                270,
+                                270,
+                                270,
+                                270,
+                                355,
+                                355,
+                                355,
+                                355,
+                                355,
+                                440,
+                                440,
+                                440,
+                                440,
+                                440,
+                                525,
+                                525,
+                                525
+                            ]
+                        }
+                    ]
+                },
+                "ManaRestore": {
+                    "text": "20–40 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                23.33,
+                                23.33,
+                                23.33,
+                                26.66,
+                                26.66,
+                                26.66,
+                                29.99,
+                                29.99,
+                                29.99,
+                                33.32,
+                                33.32,
+                                33.32,
+                                36.653,
+                                36.653,
+                                36.653,
+                                39.983
+                            ]
+                        }
+                    ]
+                },
+                "{4124b2bf}": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "{afbf404a}": {
+                    "text": "12.5",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHealthDamage": [
+                            1.5
+                        ]
+                    },
+                    "description": "Las habilidades de Brand prenden a su objetivo en llamas, lo que inflige un 1.5% de la vida máxima como daño mágico durante 4 seg. Si Brand mata a un enemigo que está en llamas, recupera 20–40 (Nivel 1–18) de mana. Llamarada puede acumularse hasta 3 veces.\nCuando un campeón o monstruo de la jungla grande alcanza 3 acumulaciones, Llamarada detonará después de 2 seg, lo que inflige un 6–12% (Nivel 1–18) (+2% / 100 PH) de la Vida Máxima como daño mágico a los enemigos circundantes.",
+                    "markup": "Las habilidades de Brand prenden a su objetivo <keywordMajor>en llamas</keywordMajor>, lo que inflige un <magicDamage><number of=\"PercentHealthDamage\" unit=\"%\">1.5%</number> de la vida máxima como daño mágico</magicDamage> durante 4 seg. Si Brand mata a un enemigo que está <keywordMajor>en llamas</keywordMajor>, recupera <scaleMana><number of=\"ManaRestore\">20–40 (Nivel 1–18)</number> de mana</scaleMana>. <keywordMajor>Llamarada</keywordMajor> puede acumularse hasta 3 veces.<br><br>Cuando un campeón o monstruo de la jungla grande alcanza 3 acumulaciones, <keywordMajor>Llamarada</keywordMajor> detonará después de 2 seg, lo que inflige un <magicDamage><number of=\"ExplosionDamage\" times=\"100\" unit=\"%\">6–12% (Nivel 1–18) (+2% / 100 PH)</number> de la Vida Máxima como daño mágico</magicDamage> a los enemigos circundantes."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BrandQ",
+            "name": "Abrasar",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Maná",
+            "range": [
+                1050
+            ],
+            "summary": "Brand lanza una bola de fuego hacia delante que inflige daño mágico. Si el objetivo está en llamas, Abrasar lo aturdirá.",
+            "description": "Brand lanza una bola de fuego que inflige 70/100/130/160/190 (+65% PH) de daño mágico al primer enemigo alcanzado.\nSi el objetivo está en llamas, quedará aturdido durante 1.75 seg.",
+            "markup": "Brand lanza una bola de fuego que inflige <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% PH)</number> de daño mágico</magicDamage> al primer enemigo alcanzado.<br><br>Si el objetivo está <keywordMajor>en llamas</keywordMajor>, quedará <status>aturdido</status> durante <number of=\"StunDuration\">1.75</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "SpellBaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "StunDuration": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+65% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% PH",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StunDuration": [
+                            1.5
+                        ]
+                    },
+                    "description": "Brand lanza una bola de fuego que inflige 70/100/130/160/190 (+65% PH) de daño mágico al primer enemigo alcanzado.\nSi el objetivo está en llamas, quedará aturdido durante 1.5 seg.",
+                    "markup": "Brand lanza una bola de fuego que inflige <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% PH)</number> de daño mágico</magicDamage> al primer enemigo alcanzado.<br><br>Si el objetivo está <keywordMajor>en llamas</keywordMajor>, quedará <status>aturdido</status> durante <number of=\"StunDuration\">1.5</number> seg."
+                },
+                "URF": {
+                    "values": {
+                        "StunDuration": [
+                            1
+                        ]
+                    },
+                    "description": "Brand lanza una bola de fuego que inflige 70/100/130/160/190 (+65% PH) de daño mágico al primer enemigo alcanzado.\nSi el objetivo está en llamas, quedará aturdido durante 1 seg.",
+                    "markup": "Brand lanza una bola de fuego que inflige <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% PH)</number> de daño mágico</magicDamage> al primer enemigo alcanzado.<br><br>Si el objetivo está <keywordMajor>en llamas</keywordMajor>, quedará <status>aturdido</status> durante <number of=\"StunDuration\">1</number> seg."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BrandW",
+            "name": "Columna de Fuego",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandw.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                900
+            ],
+            "summary": "Tras unos momentos, Brand crea una Columna de Fuego en la zona objetivo, lo que inflige daño mágico a las unidades enemigas dentro del área. Las unidades en llamas reciben un 25% de daño adicional.",
+            "description": "Brand crea un pilar de fuego puro que inflige 75/120/165/210/255 (+70% PH) de daño mágico.\nLas unidades en llamas reciben 93.75/150/206.25/262.5/318.75 (+87.5% PH) de daño.",
+            "markup": "Brand crea un pilar de fuego puro que inflige <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+70% PH)</number> de daño mágico</magicDamage>.<br><br>Las unidades <keywordMajor>en llamas</keywordMajor> reciben <magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+87.5% PH)</number> de daño</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "PDamageBonus": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+87.5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "87.5% PH",
+                            "values": [
+                                0.875
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "87.5/137.5/187.5/237.5/287.5 (+62.5% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        87.5,
+                                        137.5,
+                                        187.5,
+                                        237.5,
+                                        287.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "62.5% PH",
+                                    "values": [
+                                        0.625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+50% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Brand crea un pilar de fuego puro que inflige 70/110/150/190/230 (+50% PH) de daño mágico.\nLas unidades en llamas reciben 87.5/137.5/187.5/237.5/287.5 (+62.5% PH) de daño.",
+                    "markup": "Brand crea un pilar de fuego puro que inflige <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% PH)</number> de daño mágico</magicDamage>.<br><br>Las unidades <keywordMajor>en llamas</keywordMajor> reciben <magicDamage><number of=\"EmpoweredDamage\">87.5/137.5/187.5/237.5/287.5 (+62.5% PH)</number> de daño</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BrandE",
+            "name": "Conflagración",
+            "icon": "game/assets/characters/brand/hud/icons2d/brande.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Maná",
+            "range": [
+                625
+            ],
+            "summary": "Brand conjura un poderoso ataque contra su objetivo que se expande hacia los enemigos cercanos y les inflige daño mágico. Si el objetivo está en llamas, la propagación de Conflagración se duplica.",
+            "description": "Brand conjura una poderosa llamarada sobre su objetivo, la cual inflige 55/80/105/130/155 (+60% PH) de daño mágico a las unidades cercanas.\nSi el objetivo está en llamas, el alcance de la propagación se duplica.",
+            "markup": "Brand conjura una poderosa llamarada sobre su objetivo, la cual inflige <magicDamage><number of=\"EDamageCalc\">55/80/105/130/155 (+60% PH)</number> de daño mágico</magicDamage> a las unidades cercanas. <br><br>Si el objetivo está <keywordMajor>en llamas</keywordMajor>, el alcance de la propagación se duplica.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "55/80/105/130/155 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.45
+                        ]
+                    },
+                    "formulas": {
+                        "EDamageCalc": {
+                            "text": "55/80/105/130/155 (+45% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        80,
+                                        105,
+                                        130,
+                                        155
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% PH",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Brand conjura una poderosa llamarada sobre su objetivo, la cual inflige 55/80/105/130/155 (+45% PH) de daño mágico a las unidades cercanas.\nSi el objetivo está en llamas, el alcance de la propagación se duplica.",
+                    "markup": "Brand conjura una poderosa llamarada sobre su objetivo, la cual inflige <magicDamage><number of=\"EDamageCalc\">55/80/105/130/155 (+45% PH)</number> de daño mágico</magicDamage> a las unidades cercanas. <br><br>Si el objetivo está <keywordMajor>en llamas</keywordMajor>, el alcance de la propagación se duplica."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BrandR",
+            "name": "Piroclasma",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                750
+            ],
+            "summary": "Brand desata un devastador torrente de fuego que rebota hasta 5 veces contra Brand y los enemigos cercanos, lo que inflige daño mágico cada vez que rebota. Los rebotes tendrán la prioridad de acumular Llamarada al máximo en campeones. Si el objetivo está en llamas, Piroclasma lo ralentizará durante un breve periodo.",
+            "description": "Brand desata un torrente de fuego devastador que puede rebotar contra Brand u otro enemigo hasta 5 veces, lo que inflige 100/175/250 (+30% PH) de daño mágico a los enemigos en cada rebote. Los rebotes priorizan acumular Llamarada al máximo en campeones.\nSi el objetivo está en llamas, lo ralentiza brevemente un 30/45/60%.",
+            "markup": "Brand desata un torrente de fuego devastador que puede rebotar contra Brand u otro enemigo hasta 5 veces, lo que inflige <magicDamage><number of=\"TotalDamage\">100/175/250 (+30% PH)</number> de daño mágico</magicDamage> a los enemigos en cada rebote. Los rebotes priorizan acumular <keywordMajor>Llamarada</keywordMajor> al máximo en campeones.<br><br>Si el objetivo está <keywordMajor>en llamas</keywordMajor>, lo <status>ralentiza</status> brevemente un <number of=\"SlowAmount\" unit=\"%\">30/45/60%</number>.",
+            "levelUp": [
+                {
+                    "name": "Daño por rebote",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    100,
+                    175,
+                    250
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/175/250 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            100,
+                            150,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200 (+20% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% PH",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Brand desata un torrente de fuego devastador que puede rebotar contra Brand u otro enemigo hasta 5 veces, lo que inflige 100/150/200 (+20% PH) de daño mágico a los enemigos en cada rebote. Los rebotes priorizan acumular Llamarada al máximo en campeones.\nSi el objetivo está en llamas, lo ralentiza brevemente un 30/45/60%.",
+                    "markup": "Brand desata un torrente de fuego devastador que puede rebotar contra Brand u otro enemigo hasta 5 veces, lo que inflige <magicDamage><number of=\"TotalDamage\">100/150/200 (+20% PH)</number> de daño mágico</magicDamage> a los enemigos en cada rebote. Los rebotes priorizan acumular <keywordMajor>Llamarada</keywordMajor> al máximo en campeones.<br><br>Si el objetivo está <keywordMajor>en llamas</keywordMajor>, lo <status>ralentiza</status> brevemente un <number of=\"SlowAmount\" unit=\"%\">30/45/60%</number>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daño prolongado",
+        "Área de efecto"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01123
+        }
+    ],
+    "attack": {
+        "castTime": 0.2753304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

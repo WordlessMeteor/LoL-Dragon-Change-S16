@@ -1,0 +1,1165 @@
+{
+    "id": 875,
+    "alias": "Sett",
+    "name": "سيت",
+    "title": "الزعيم",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/875.png",
+    "resource": "الجسارة",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 4.1,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 119,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SettPassive",
+            "name": "جسارة القتال",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_p.png",
+            "ranks": 1,
+            "summary": "تطلق هجمات سيت الأساسية اللكمات باليد اليمنى واليسرى بالتناوب. وتتمتع اللكمة اليمنى بقوة وسرعة أكبر بشكل طفيف. كما يكره سيت الخسارة، فيكسب سيت تجدد صحة إضافيًا حسب مقدار صحته الناقصة.",
+            "description": "تتناوب هجمات سيت بين لكمات باليد اليمنى واليد اليسرى تتوالى اللكمات اليمنى بعد اليسرى بسرعة وتُلحق 5–90 (المستوى 1–18) (+55% ضرر الهجوم الإضافي) ضررًا ماديًا إضافيًا.\nيكسب سيت 0.15/0.5/1/2 (المستوى 1/6/11/16) تجدد صحة لكل 5% من الصحة الناقصة.",
+            "details": "يعاد ضبط لكمة سيت ليتم توجيهها باليد اليسرى إن لم يوجه لكمة باليد اليمنى في غضون 2 ثانية من القيام بلكمة يسرى. وتكون سرعة هجوم اللكمة اليمنى أكبر بـ 8 مرات من سرعة هجوم اللكمة اليسرى.",
+            "markup": "تتناوب هجمات سيت بين لكمات باليد اليمنى واليد اليسرى تتوالى اللكمات اليمنى بعد اليسرى بسرعة وتُلحق <physicalDamage><number of=\"RightPunchBonus\">5–90 (المستوى 1–18) (+55% ضرر الهجوم الإضافي)</number> ضررًا ماديًا</physicalDamage> إضافيًا.<br><br>يكسب سيت <healing><number of=\"tooltipregenpermissinghealthcalc\">0.15/0.5/1/2 (المستوى 1/6/11/16)</number> تجدد صحة</healing> لكل <number of=\"MissingHealthUnit\" times=\"500\" unit=\"%\">5%</number> من الصحة الناقصة.",
+            "values": {
+                "AttackSpeed": [
+                    1.5
+                ],
+                "GrabDuration": [
+                    2
+                ],
+                "HookDamagePercentFinal": [
+                    1.5
+                ],
+                "JabDamagePercent": [
+                    1
+                ],
+                "LockoutTimer": [
+                    10
+                ],
+                "MarkerDuration": [
+                    3
+                ],
+                "MaxHPOnHit": [
+                    0.06
+                ],
+                "MissingHealthUnit": [
+                    0.01
+                ],
+                "NumHits": [
+                    2
+                ],
+                "PassiveHealthThreshold": [
+                    0.75
+                ],
+                "PassiveHealthThresholdAmp": [
+                    0.02
+                ],
+                "SelfSlowPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "HealingCalc": {
+                    "text": "0.4–2.1% (المستوى 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.004,
+                                0.005,
+                                0.006,
+                                0.007,
+                                0.008,
+                                0.009,
+                                0.01,
+                                0.011,
+                                0.012,
+                                0.013,
+                                0.014,
+                                0.015,
+                                0.016,
+                                0.017,
+                                0.018,
+                                0.019,
+                                0.02,
+                                0.021
+                            ]
+                        }
+                    ]
+                },
+                "RightPunchBonus": {
+                    "text": "5–90 (المستوى 1–18) (+55% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "tooltipregenpermissinghealthcalc": {
+                    "text": "0.15/0.5/1/2 (المستوى 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{7733e08c}": {
+                    "text": "0.03/0.1/0.2/0.4 (المستوى 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.4,
+                                0.4,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{a156fbdc}": {
+                    "text": "120/130/140/150% (المستوى 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                1.2,
+                                1.2,
+                                1.2,
+                                1.2,
+                                1.2,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.3,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.4,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MissingHealthUnit": [
+                            0.02
+                        ]
+                    },
+                    "description": "تتناوب هجمات سيت بين لكمات باليد اليمنى واليد اليسرى تتوالى اللكمات اليمنى بعد اليسرى بسرعة وتُلحق 5–90 (المستوى 1–18) (+55% ضرر الهجوم الإضافي) ضررًا ماديًا إضافيًا.\nيكسب سيت 0.15/0.5/1/2 (المستوى 1/6/11/16) تجدد صحة لكل 10% من الصحة الناقصة.",
+                    "markup": "تتناوب هجمات سيت بين لكمات باليد اليمنى واليد اليسرى تتوالى اللكمات اليمنى بعد اليسرى بسرعة وتُلحق <physicalDamage><number of=\"RightPunchBonus\">5–90 (المستوى 1–18) (+55% ضرر الهجوم الإضافي)</number> ضررًا ماديًا</physicalDamage> إضافيًا.<br><br>يكسب سيت <healing><number of=\"tooltipregenpermissinghealthcalc\">0.15/0.5/1/2 (المستوى 1/6/11/16)</number> تجدد صحة</healing> لكل <number of=\"MissingHealthUnit\" times=\"500\" unit=\"%\">10%</number> من الصحة الناقصة."
+                },
+                "KIWI": {
+                    "values": {
+                        "MissingHealthUnit": [
+                            0.02
+                        ]
+                    },
+                    "description": "تتناوب هجمات سيت بين لكمات باليد اليمنى واليد اليسرى تتوالى اللكمات اليمنى بعد اليسرى بسرعة وتُلحق 5–90 (المستوى 1–18) (+55% ضرر الهجوم الإضافي) ضررًا ماديًا إضافيًا.\nيكسب سيت 0.15/0.5/1/2 (المستوى 1/6/11/16) تجدد صحة لكل 10% من الصحة الناقصة.",
+                    "markup": "تتناوب هجمات سيت بين لكمات باليد اليمنى واليد اليسرى تتوالى اللكمات اليمنى بعد اليسرى بسرعة وتُلحق <physicalDamage><number of=\"RightPunchBonus\">5–90 (المستوى 1–18) (+55% ضرر الهجوم الإضافي)</number> ضررًا ماديًا</physicalDamage> إضافيًا.<br><br>يكسب سيت <healing><number of=\"tooltipregenpermissinghealthcalc\">0.15/0.5/1/2 (المستوى 1/6/11/16)</number> تجدد صحة</healing> لكل <number of=\"MissingHealthUnit\" times=\"500\" unit=\"%\">10%</number> من الصحة الناقصة."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SettQ",
+            "name": "المثابرة",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "costText": "بلا تكاليف",
+            "summary": "يلحق هجوما سيت الأساسيان التاليان ضررًا إضافيًا حسب صحة الهدف القصوى. كما يكسب سيت سرعة حركة أثناء التحرك باتجاه أبطال العدو.",
+            "description": "يتلهف سيت إلى القتال، ويكسب 30% سرعة حركة باتجاه أبطال لعدو لمدة 1.5 من الثواني.\nإضافةً إلى ذلك، تلحق هجمتي سيت التاليين 10/20/30/40/50 إضافي، إلى جانب 1% (+1/1.5/2/2.5/3% / 100 ضرر الهجوم) من الضرر المادي للصحة القصوى.",
+            "details": "تكون الهجمات دائمًا لكمة باليد اليسرى ثم اليمنى. وتلحق الحد الأقصى من 400 الضرر بالوحوش عند كل لكمة.",
+            "markup": "يتلهف سيت إلى القتال، ويكسب <speed><number of=\"MSAmount\" times=\"100\" unit=\"%\">30%</number> سرعة حركة</speed> باتجاه أبطال لعدو لمدة <number of=\"MSDuration\">1.5</number> من الثواني.<br><br>إضافةً إلى ذلك، تلحق هجمتي سيت التاليين <physicalDamage><number of=\"BaseDamage\">10/20/30/40/50</number> إضافي، إلى جانب <number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">1% (+1/1.5/2/2.5/3% / 100 ضرر الهجوم)</number> من الضرر المادي للصحة القصوى</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "% صحة قصوى لكل 100 ضرر هجوم",
+                    "text": "1/1.5/2/2.5/3%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "AdrenalineDecayLockTimer": [
+                    1
+                ],
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealthCost": [
+                    20
+                ],
+                "Duration": [
+                    4
+                ],
+                "EnemyMaxHealthDamage": [
+                    0.01
+                ],
+                "HealthCost": [
+                    0.1
+                ],
+                "MSAmount": [
+                    0.3
+                ],
+                "MSDuration": [
+                    1.5
+                ],
+                "MaxHealthTADRatio": [
+                    0.0001,
+                    0.00015,
+                    0.0002,
+                    0.00025,
+                    0.0003
+                ],
+                "MaxHealthTADRatioTOOLTIP": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "MonsterCap": [
+                    400
+                ],
+                "QMinimumDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "StackCount": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BonusEnemyMaxHealthDamage": {
+                    "text": "1/1.5/2/2.5/3%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01,
+                                0.015,
+                                0.02,
+                                0.025,
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "1% (+1/1.5/2/2.5/3% / 100 ضرر الهجوم)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "1/1.5/2/2.5/3% / 100 ضرر الهجوم",
+                            "values": [
+                                0.0001,
+                                0.00015,
+                                0.0002,
+                                0.00025,
+                                0.0003
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SettW",
+            "name": "الضربة القاضية",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                25000
+            ],
+            "summary": "يخزن سيت الضرر الذي يتلقاه على شكل جسارة. لدى الإلقاء، ينفق سيت كل ما خزنه من الجسارة لكسب درع مع توجيه لكمة في منطقة معينة، فيلحق الضرر الحقيقي في المركز والضرر المادي على الأطراف.",
+            "description": "التأثير الكامن: يخزن سيت 100% من الضرر المتلقى كحماس، حتى 50% الصحة القصوى. يتلاشي الحماس بسرعة 4 ثوان بعد تلقي الضرر.\nالتأثير النشط: يستهلك سيت كل الحماس، مكتسبًا درع 100% من الحماس المستهلك يتلاشى على مدار 3 ثوان. يسدد سيت بعد ذلك لكمة هائلة، ملحقًا 80/100/120/140/160 بالإضافة إلى 25% (+25% / 100 ضرر الهجوم الإضافي) ضرر جسارة حقيقي مستهلك بالأعداء في المركز (ضرر @f1@ أقصى). يتلقى الأعداء الغير موجودين في المركز بدلا من ذلك % ضرر مادي.",
+            "markup": "<spellPassive>التأثير الكامن:</spellPassive> يخزن سيت <number of=\"DamageStored\" times=\"100\" unit=\"%\">100%</number> من الضرر المتلقى <keywordMajor>كحماس</keywordMajor>، حتى <keywordMajor><number of=\"MaxGrit\">50% الصحة القصوى</number></keywordMajor>. يتلاشي <keywordMajor>الحماس</keywordMajor> بسرعة <number of=\"AdrenalineStorageWindow\">4</number> ثوان بعد تلقي الضرر.<br><br><spellActive>التأثير النشط:</spellActive> يستهلك سيت كل <keywordMajor>الحماس</keywordMajor>، مكتسبًا درع <shield><number of=\"ShieldConversion\" times=\"100\" unit=\"%\">100%</number> من الحماس المستهلك</shield> يتلاشى على مدار <number of=\"ShieldMaxDuration\">3</number> ثوان.  يسدد سيت بعد ذلك لكمة هائلة، ملحقًا <trueDamage><number of=\"DamageCalc\">80/100/120/140/160</number> بالإضافة إلى <number of=\"DamageConversion\" times=\"100\" unit=\"%\">25% (+25% / 100 ضرر الهجوم الإضافي)</number> ضرر جسارة حقيقي مستهلك</trueDamage> بالأعداء في المركز (ضرر <trueDamage>@f1@ أقصى</trueDamage>). يتلقى الأعداء الغير موجودين في المركز بدلا من ذلك <physicalDamage>% ضرر مادي</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "AdrenalineStorageWindow": [
+                    4
+                ],
+                "BaseDamage": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "CDRefund": [
+                    0
+                ],
+                "DamageAmp": [
+                    1
+                ],
+                "DamageConversionBase": [
+                    0.25
+                ],
+                "DamageStored": [
+                    1
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "EnrageADMult": [
+                    0.1
+                ],
+                "EnrageArmorPen": [
+                    0.5
+                ],
+                "EnrageDuration": [
+                    6
+                ],
+                "EnrageHealingMult": [
+                    0.5
+                ],
+                "GreyHealthDuration": [
+                    3
+                ],
+                "LockTime": [
+                    2
+                ],
+                "MSDuration": [
+                    2
+                ],
+                "MovementSpeed": [
+                    0.5
+                ],
+                "ResourceDecayRate": [
+                    0.3
+                ],
+                "ShieldConversion": [
+                    1
+                ],
+                "ShieldDecayDelay": [
+                    0.75
+                ],
+                "ShieldMaxDuration": [
+                    3
+                ],
+                "StoredHealth": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/100/120/140/160",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        }
+                    ]
+                },
+                "DamageConversion": {
+                    "text": "25% (+25% / 100 ضرر الهجوم الإضافي)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% / 100 ضرر الهجوم الإضافي",
+                            "values": [
+                                0.0025
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "12.5% الصحة القصوى (+5% ضرر الهجوم الإضافي × الصحة القصوى)",
+                    "parts": [
+                        {
+                            "by": "bonus ad*health",
+                            "text": "5% ضرر الهجوم الإضافي × الصحة القصوى",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.5% الصحة القصوى",
+                            "values": [
+                                0.125
+                            ]
+                        }
+                    ]
+                },
+                "MaxGrit": {
+                    "text": "50% الصحة القصوى",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "50% الصحة القصوى",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "DamageConversionBase": [
+                            0.2
+                        ],
+                        "StoredHealth": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "DamageConversion": {
+                            "text": "20% (+25% / 100 ضرر الهجوم الإضافي)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "25% / 100 ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "7% الصحة القصوى (+3.5% ضرر الهجوم الإضافي × الصحة القصوى)",
+                            "parts": [
+                                {
+                                    "by": "bonus ad*health",
+                                    "text": "3.5% ضرر الهجوم الإضافي × الصحة القصوى",
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "7% الصحة القصوى",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxGrit": {
+                            "text": "35% الصحة القصوى",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "35% الصحة القصوى",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "التأثير الكامن: يخزن سيت 100% من الضرر المتلقى كحماس، حتى 35% الصحة القصوى. يتلاشي الحماس بسرعة 4 ثوان بعد تلقي الضرر.\nالتأثير النشط: يستهلك سيت كل الحماس، مكتسبًا درع 100% من الحماس المستهلك يتلاشى على مدار 3 ثوان. يسدد سيت بعد ذلك لكمة هائلة، ملحقًا 80/100/120/140/160 بالإضافة إلى 20% (+25% / 100 ضرر الهجوم الإضافي) ضرر جسارة حقيقي مستهلك بالأعداء في المركز (ضرر @f1@ أقصى). يتلقى الأعداء الغير موجودين في المركز بدلا من ذلك % ضرر مادي.",
+                    "markup": "<spellPassive>التأثير الكامن:</spellPassive> يخزن سيت <number of=\"DamageStored\" times=\"100\" unit=\"%\">100%</number> من الضرر المتلقى <keywordMajor>كحماس</keywordMajor>، حتى <keywordMajor><number of=\"MaxGrit\">35% الصحة القصوى</number></keywordMajor>. يتلاشي <keywordMajor>الحماس</keywordMajor> بسرعة <number of=\"AdrenalineStorageWindow\">4</number> ثوان بعد تلقي الضرر.<br><br><spellActive>التأثير النشط:</spellActive> يستهلك سيت كل <keywordMajor>الحماس</keywordMajor>، مكتسبًا درع <shield><number of=\"ShieldConversion\" times=\"100\" unit=\"%\">100%</number> من الحماس المستهلك</shield> يتلاشى على مدار <number of=\"ShieldMaxDuration\">3</number> ثوان.  يسدد سيت بعد ذلك لكمة هائلة، ملحقًا <trueDamage><number of=\"DamageCalc\">80/100/120/140/160</number> بالإضافة إلى <number of=\"DamageConversion\" times=\"100\" unit=\"%\">20% (+25% / 100 ضرر الهجوم الإضافي)</number> ضرر جسارة حقيقي مستهلك</trueDamage> بالأعداء في المركز (ضرر <trueDamage>@f1@ أقصى</trueDamage>). يتلقى الأعداء الغير موجودين في المركز بدلا من ذلك <physicalDamage>% ضرر مادي</physicalDamage>."
+                },
+                "KIWI": {
+                    "values": {
+                        "DamageConversionBase": [
+                            0.2
+                        ],
+                        "StoredHealth": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "DamageConversion": {
+                            "text": "20% (+25% / 100 ضرر الهجوم الإضافي)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "25% / 100 ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "7% الصحة القصوى (+3.5% ضرر الهجوم الإضافي × الصحة القصوى)",
+                            "parts": [
+                                {
+                                    "by": "bonus ad*health",
+                                    "text": "3.5% ضرر الهجوم الإضافي × الصحة القصوى",
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "7% الصحة القصوى",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxGrit": {
+                            "text": "35% الصحة القصوى",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "35% الصحة القصوى",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "التأثير الكامن: يخزن سيت 100% من الضرر المتلقى كحماس، حتى 35% الصحة القصوى. يتلاشي الحماس بسرعة 4 ثوان بعد تلقي الضرر.\nالتأثير النشط: يستهلك سيت كل الحماس، مكتسبًا درع 100% من الحماس المستهلك يتلاشى على مدار 3 ثوان. يسدد سيت بعد ذلك لكمة هائلة، ملحقًا 80/100/120/140/160 بالإضافة إلى 20% (+25% / 100 ضرر الهجوم الإضافي) ضرر جسارة حقيقي مستهلك بالأعداء في المركز (ضرر @f1@ أقصى). يتلقى الأعداء الغير موجودين في المركز بدلا من ذلك % ضرر مادي.",
+                    "markup": "<spellPassive>التأثير الكامن:</spellPassive> يخزن سيت <number of=\"DamageStored\" times=\"100\" unit=\"%\">100%</number> من الضرر المتلقى <keywordMajor>كحماس</keywordMajor>، حتى <keywordMajor><number of=\"MaxGrit\">35% الصحة القصوى</number></keywordMajor>. يتلاشي <keywordMajor>الحماس</keywordMajor> بسرعة <number of=\"AdrenalineStorageWindow\">4</number> ثوان بعد تلقي الضرر.<br><br><spellActive>التأثير النشط:</spellActive> يستهلك سيت كل <keywordMajor>الحماس</keywordMajor>، مكتسبًا درع <shield><number of=\"ShieldConversion\" times=\"100\" unit=\"%\">100%</number> من الحماس المستهلك</shield> يتلاشى على مدار <number of=\"ShieldMaxDuration\">3</number> ثوان.  يسدد سيت بعد ذلك لكمة هائلة، ملحقًا <trueDamage><number of=\"DamageCalc\">80/100/120/140/160</number> بالإضافة إلى <number of=\"DamageConversion\" times=\"100\" unit=\"%\">20% (+25% / 100 ضرر الهجوم الإضافي)</number> ضرر جسارة حقيقي مستهلك</trueDamage> بالأعداء في المركز (ضرر <trueDamage>@f1@ أقصى</trueDamage>). يتلقى الأعداء الغير موجودين في المركز بدلا من ذلك <physicalDamage>% ضرر مادي</physicalDamage>."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SettE",
+            "name": "محطم الوجوه",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                490
+            ],
+            "summary": "يسحب سيت جميع الأعداء الموجودين في الأطراف المقابلة له، فيلحق الضرر بهم ويصعقهم. إذا كان الأعداء موجودين على طرف واحد فقط، يتم إبطاؤهم بدل صعقهم.",
+            "description": "يهشم سيت الأعداء في كلا الطرفين بعضهم ببعض، فيلحق بهم 50/70/90/110/130 (+60% ضرر الهجوم) ضررًا ماديًا و يبطئهم بنسبة 70% لمدة 0.5 ثانية. إذا أمسك سيت بعدو واحد على الأقل من كل جانب،فسيتم صعق جميع الأعداء لمدة 1 من الثواني.",
+            "details": "يلحق 125–250 (المستوى 1–18) ضرر إضافي بالوحوش.",
+            "markup": "يهشم سيت الأعداء في كلا الطرفين بعضهم ببعض، فيلحق بهم <physicalDamage><number of=\"DamageCalc\">50/70/90/110/130 (+60% ضرر الهجوم)</number> ضررًا ماديًا</physicalDamage> و <status>يبطئهم</status> بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">70%</number> لمدة <number of=\"SlowDuration\">0.5</number> ثانية. إذا أمسك سيت بعدو واحد على الأقل من كل جانب،فسيتم <status>صعق</status> جميع الأعداء لمدة <number of=\"StunDuration\">1</number> من الثواني.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "50/70/90/110/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "Duration": [
+                    0.25
+                ],
+                "LeapDistance": [
+                    250
+                ],
+                "MaxHealthDamage": [
+                    0.1
+                ],
+                "MonsterDamage": [
+                    150,
+                    175,
+                    200,
+                    225,
+                    250
+                ],
+                "SingleBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "SlowAmount": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1
+                ],
+                "ThrowRange": [
+                    500
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "50/70/90/110/130 (+60% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% ضرر الهجوم",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonus": {
+                    "text": "125–250 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                132.353,
+                                139.706,
+                                147.059,
+                                154.412,
+                                161.765,
+                                169.118,
+                                176.471,
+                                183.824,
+                                191.176,
+                                198.529,
+                                205.882,
+                                213.235,
+                                220.588,
+                                227.941,
+                                235.294,
+                                242.647,
+                                250
+                            ]
+                        }
+                    ]
+                },
+                "tooltipadratio_e": {
+                    "text": "60% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60% ضرر الهجوم",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                490
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SettR",
+            "name": "المهلكة",
+            "icon": "game/assets/characters/sett/hud/icons2d/sett_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "بلا تكاليف",
+            "summary": "يحمل سيت بطلًا معاديًا في الهواء ويضربه بالأرض، فيلحق الضرر بجميع الأعداء قرب مكان هبوطه ويبطئهم.",
+            "description": "يمسك سيت ببطل معادٍ ويقيد حركته بينما يدفعه للأمام، ثم يطرحه أرضًا، ملحقًا 200/300/400 (+120% ضرر الهجوم الإضافي) بالإضافة إلى نسبة 40/50/60% كضرر المادي من الصحة الإضافية للعدو الممسوك به بالأعداء المحيطين وإبطائهم بمقدار 99% لمدة 1 من الثواني. يتلقى الأعداء ضررًا أقل كلما ابتعدوا عن أماكن تواجد سيت.",
+            "markup": "يمسك سيت ببطل معادٍ <status>ويقيد حركته</status> بينما يدفعه للأمام، ثم يطرحه أرضًا، ملحقًا <physicalDamage><number of=\"DamageCalc\">200/300/400 (+120% ضرر الهجوم الإضافي)</number> بالإضافة إلى نسبة <number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">40/50/60%</number> كضرر المادي من الصحة الإضافية للعدو الممسوك به</physicalDamage> بالأعداء المحيطين <status>وإبطائهم</status> بمقدار <number of=\"SlowAmount\" times=\"100\" unit=\"%\">99%</number> لمدة <number of=\"SlowDuration\">1</number> من الثواني. يتلقى الأعداء ضررًا أقل كلما ابتعدوا عن أماكن تواجد سيت.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "ضرر الصحة الإضافية",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "CarryDistancePerStack": [
+                    200
+                ],
+                "CraterDuration": [
+                    10
+                ],
+                "CraterEdgeDamageReduction": [
+                    0.5
+                ],
+                "CraterMaxHaste": [
+                    0.6
+                ],
+                "CraterMaxSlow": [
+                    0.99
+                ],
+                "CraterRadius": [
+                    600
+                ],
+                "CraterSweetSpotRadius": [
+                    125
+                ],
+                "DelayBeforeDecay": [
+                    3
+                ],
+                "DistancePastFirstHit": [
+                    600
+                ],
+                "DistanceToFirstHit": [
+                    400
+                ],
+                "GrabDuration": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "MaxPassiveStacks": [
+                    4
+                ],
+                "MoveSpeedBonus": [
+                    800
+                ],
+                "ResistAmount": [
+                    0
+                ],
+                "ResistDuration": [
+                    6
+                ],
+                "SlowAmount": [
+                    0.99
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/300/400 (+120% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% ضرر الهجوم الإضافي",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "40/50/60%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "tooltipadratio_r": {
+                    "text": "100% ضرر الهجوم الإضافي",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "فئة مبارز",
+        "قوة تحمل"
+    ],
+    "since": "10.1",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02968
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SettBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.75,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "SettCritAttack",
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "SettCritAttack2",
+            "spellSpeed": 20
+        },
+        {
+            "kind": "extra",
+            "spell": "SettBasicAttack2",
+            "spellSpeed": 20
+        },
+        {
+            "kind": "extra",
+            "spell": "SettBasicAttack3",
+            "spellSpeed": 20
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1162 @@
+{
+    "id": 110,
+    "alias": "Varus",
+    "name": "Varus",
+    "title": "ศรแห่งการลงทัณฑ์",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 575,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 105,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VarusPassive",
+            "name": "Living Vengeance",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuspassive.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "การสังหารหรือช่วยสังหารจะทำให้ Varus ได้รับความเร็วโจมตีและพลังเวทเพิ่มขึ้นชั่วคราว หากศัตรูเป็นแชมเปี้ยน จะยิ่งได้โบนัสมากขึ้น",
+            "description": "เมื่อ Varus สังหารศัตรู เขาจะได้รับความเร็วโจมตี 10/15/20% (เลเวล 1/7/13) พลังโจมตี 14 × โบนัสความเร็วโจมตี หน่วย และพลังเวท 14 × โบนัสความเร็วโจมตี หน่วยเป็นเวลา 5/7/9/11 (เลเวล 1/6/11/16) วินาที\nการโค่นล้มแชมเปี้ยนจะมอบความเร็วโจมตี 30% ที่สามารถมีความเร็วโจมตีเกินขีดจำกัดได้ พลังโจมตี 42 × โบนัสความเร็วโจมตี หน่วย และพลังเวท 42 × โบนัสความเร็วโจมตี หน่วยแทน",
+            "markup": "เมื่อ Varus สังหารศัตรู เขาจะได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (เลเวล 1/7/13)</number></attackSpeed> <scaleAD>พลังโจมตี <number of=\"MinionAD\">14 × โบนัสความเร็วโจมตี</number> หน่วย</scaleAD> และ<scaleAP>พลังเวท <number of=\"MinionAP\">14 × โบนัสความเร็วโจมตี</number> หน่วย</scaleAP>เป็นเวลา <number of=\"ASDuration\">5/7/9/11 (เลเวล 1/6/11/16)</number> วินาที<br><br>การโค่นล้มแชมเปี้ยนจะมอบ<attackSpeed>ความเร็วโจมตี <number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number></attackSpeed> ที่สามารถมีความเร็วโจมตีเกินขีดจำกัดได้ <scaleAD>พลังโจมตี <number of=\"ChampionAD\">42 × โบนัสความเร็วโจมตี</number> หน่วย</scaleAD> และ<scaleAP>พลังเวท <number of=\"ChampionAP\">42 × โบนัสความเร็วโจมตี</number> หน่วย</scaleAP>แทน",
+            "values": {
+                "AStoADChampion": [
+                    42
+                ],
+                "AStoADMinion": [
+                    14
+                ],
+                "AStoAPChampion": [
+                    42
+                ],
+                "AStoAPMinion": [
+                    14
+                ],
+                "NewASCap": [
+                    3.33
+                ],
+                "PassiveAS": [
+                    0.3
+                ],
+                "PassiveASMinion": [
+                    0.1
+                ],
+                "PassiveASRatio": [
+                    0.4
+                ],
+                "PassiveASRatioMinion": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ASDuration": {
+                    "text": "5/7/9/11 (เลเวล 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                9,
+                                9,
+                                9,
+                                9,
+                                9,
+                                11,
+                                11,
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAD": {
+                    "text": "42 × โบนัสความเร็วโจมตี",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × โบนัสความเร็วโจมตี",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAP": {
+                    "text": "42 × โบนัสความเร็วโจมตี",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × โบนัสความเร็วโจมตี",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAS": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionAD": {
+                    "text": "14 × โบนัสความเร็วโจมตี",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × โบนัสความเร็วโจมตี",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAP": {
+                    "text": "14 × โบนัสความเร็วโจมตี",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × โบนัสความเร็วโจมตี",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAS": {
+                    "text": "10/15/20% (เลเวล 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AStoADChampion": [
+                            30
+                        ],
+                        "AStoADMinion": [
+                            15
+                        ],
+                        "AStoAPChampion": [
+                            30
+                        ],
+                        "AStoAPMinion": [
+                            15
+                        ],
+                        "NewASCap": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionAD": {
+                            "text": "30 × โบนัสความเร็วโจมตี",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × โบนัสความเร็วโจมตี",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChampionAP": {
+                            "text": "30 × โบนัสความเร็วโจมตี",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × โบนัสความเร็วโจมตี",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAD": {
+                            "text": "15 × โบนัสความเร็วโจมตี",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × โบนัสความเร็วโจมตี",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAP": {
+                            "text": "15 × โบนัสความเร็วโจมตี",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × โบนัสความเร็วโจมตี",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "เมื่อ Varus สังหารศัตรู เขาจะได้รับความเร็วโจมตี 10/15/20% (เลเวล 1/7/13) พลังโจมตี 15 × โบนัสความเร็วโจมตี หน่วย และพลังเวท 15 × โบนัสความเร็วโจมตี หน่วยเป็นเวลา 5/7/9/11 (เลเวล 1/6/11/16) วินาที\nการโค่นล้มแชมเปี้ยนจะมอบความเร็วโจมตี 30% ที่สามารถมีความเร็วโจมตีเกินขีดจำกัดได้ พลังโจมตี 30 × โบนัสความเร็วโจมตี หน่วย และพลังเวท 30 × โบนัสความเร็วโจมตี หน่วยแทน",
+                    "markup": "เมื่อ Varus สังหารศัตรู เขาจะได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (เลเวล 1/7/13)</number></attackSpeed> <scaleAD>พลังโจมตี <number of=\"MinionAD\">15 × โบนัสความเร็วโจมตี</number> หน่วย</scaleAD> และ<scaleAP>พลังเวท <number of=\"MinionAP\">15 × โบนัสความเร็วโจมตี</number> หน่วย</scaleAP>เป็นเวลา <number of=\"ASDuration\">5/7/9/11 (เลเวล 1/6/11/16)</number> วินาที<br><br>การโค่นล้มแชมเปี้ยนจะมอบ<attackSpeed>ความเร็วโจมตี <number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number></attackSpeed> ที่สามารถมีความเร็วโจมตีเกินขีดจำกัดได้ <scaleAD>พลังโจมตี <number of=\"ChampionAD\">30 × โบนัสความเร็วโจมตี</number> หน่วย</scaleAD> และ<scaleAP>พลังเวท <number of=\"ChampionAP\">30 × โบนัสความเร็วโจมตี</number> หน่วย</scaleAP>แทน"
+                },
+                "KIWI": {
+                    "values": {
+                        "NewASCap": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castRange": [
+                650
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "VarusQ",
+            "name": "Piercing Arrow",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusq.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 มานา",
+            "range": [
+                925
+            ],
+            "summary": "Varus เตรียมความพร้อมก่อนยิงธนูออกไปอย่างเต็มกำลัง ความเสียหายและระยะทางที่ยิงจะมากขึ้นตามระยะเวลาในการเตรียมตัวยิง",
+            "description": "เริ่มชาร์จ: Varus ชาร์จการยิงครั้งถัดไป สโลว์ตัวเขาเอง 20% หลังจากนั้น 4 วินาที หาก Varus ยังไม่ยิงศร เขาจะยกเลิกสกิลนี้และคืนมานา 50% จากมานาที่ใช้\nปล่อย: Varus ปล่อยลูกธนู สร้างความเสียหายกายภาพ 50/100/150/200/250 (+80% โบนัสพลังโจมตี) หน่วย ลดลง 15% ต่อจำนวนศัตรูที่โดน (ต่ำสุดที่ 33%) ความเสียหายและเอฟเฟกต์ระเบิดของ Blight จะเพิ่มขึ้น 70% ตามระยะเวลาชาร์จ (ความเสียหายกายภาพสูงสุดที่ 85/170/255/340/425 (+136% โบนัสพลังโจมตี) หน่วย)",
+            "markup": "<attention>เริ่มชาร์จ:</attention> Varus ชาร์จการยิงครั้งถัดไป <status>สโลว์</status>ตัวเขาเอง <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number> หลังจากนั้น <number of=\"MaxChannelDuration\">4</number> วินาที หาก Varus ยังไม่ยิงศร เขาจะยกเลิกสกิลนี้และคืนมานา <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> จากมานาที่ใช้<br><br><attention>ปล่อย:</attention> Varus ปล่อยลูกธนู สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"{b3ef3984}\">50/100/150/200/250 (+80% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> ลดลง <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> ต่อจำนวนศัตรูที่โดน (ต่ำสุดที่ <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>) ความเสียหายและเอฟเฟกต์ระเบิดของ <keywordMajor>Blight</keywordMajor> จะเพิ่มขึ้น <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> ตามระยะเวลาชาร์จ (<physicalDamage>ความเสียหายกายภาพสูงสุดที่ <number of=\"TotalDamageMax\">85/170/255/340/425 (+136% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamageMin": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "CDRefund": [
+                    3
+                ],
+                "FalloffPercent": [
+                    0.15
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "MaxChannelAmp": [
+                    0.7
+                ],
+                "MaxChannelDuration": [
+                    4
+                ],
+                "MinDamagePercent": [
+                    0.33
+                ],
+                "MoveSpeedMod": [
+                    -0.2
+                ],
+                "tADRatioMin": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamageMax": {
+                    "text": "85/170/255/340/425 (+136% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                170,
+                                255,
+                                340,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "136% โบนัสพลังโจมตี",
+                            "values": [
+                                1.36
+                            ]
+                        }
+                    ]
+                },
+                "{b3ef3984}": {
+                    "text": "50/100/150/200/250 (+80% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% โบนัสพลังโจมตี",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% โบนัสพลังโจมตี",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "เริ่มชาร์จ: Varus ชาร์จการยิงครั้งถัดไป สโลว์ตัวเขาเอง 20% หลังจากนั้น 4 วินาที หาก Varus ยังไม่ยิงศร เขาจะยกเลิกสกิลนี้และคืนมานา 50% จากมานาที่ใช้\nปล่อย: Varus ปล่อยลูกธนู สร้างความเสียหายกายภาพ 50/100/150/200/250 (+90% โบนัสพลังโจมตี) หน่วย ลดลง 15% ต่อจำนวนศัตรูที่โดน (ต่ำสุดที่ 33%) ความเสียหายและเอฟเฟกต์ระเบิดของ Blight จะเพิ่มขึ้น 70% ตามระยะเวลาชาร์จ (ความเสียหายกายภาพสูงสุดที่ 85/170/255/340/425 (+153% โบนัสพลังโจมตี) หน่วย)",
+                    "markup": "<attention>เริ่มชาร์จ:</attention> Varus ชาร์จการยิงครั้งถัดไป <status>สโลว์</status>ตัวเขาเอง <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number> หลังจากนั้น <number of=\"MaxChannelDuration\">4</number> วินาที หาก Varus ยังไม่ยิงศร เขาจะยกเลิกสกิลนี้และคืนมานา <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> จากมานาที่ใช้<br><br><attention>ปล่อย:</attention> Varus ปล่อยลูกธนู สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"{b3ef3984}\">50/100/150/200/250 (+90% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> ลดลง <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> ต่อจำนวนศัตรูที่โดน (ต่ำสุดที่ <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>) ความเสียหายและเอฟเฟกต์ระเบิดของ <keywordMajor>Blight</keywordMajor> จะเพิ่มขึ้น <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> ตามระยะเวลาชาร์จ (<physicalDamage>ความเสียหายกายภาพสูงสุดที่ <number of=\"TotalDamageMax\">85/170/255/340/425 (+153% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>)"
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% โบนัสพลังโจมตี",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "เริ่มชาร์จ: Varus ชาร์จการยิงครั้งถัดไป สโลว์ตัวเขาเอง 20% หลังจากนั้น 4 วินาที หาก Varus ยังไม่ยิงศร เขาจะยกเลิกสกิลนี้และคืนมานา 50% จากมานาที่ใช้\nปล่อย: Varus ปล่อยลูกธนู สร้างความเสียหายกายภาพ 50/100/150/200/250 (+90% โบนัสพลังโจมตี) หน่วย ลดลง 15% ต่อจำนวนศัตรูที่โดน (ต่ำสุดที่ 33%) ความเสียหายและเอฟเฟกต์ระเบิดของ Blight จะเพิ่มขึ้น 70% ตามระยะเวลาชาร์จ (ความเสียหายกายภาพสูงสุดที่ 85/170/255/340/425 (+153% โบนัสพลังโจมตี) หน่วย)",
+                    "markup": "<attention>เริ่มชาร์จ:</attention> Varus ชาร์จการยิงครั้งถัดไป <status>สโลว์</status>ตัวเขาเอง <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number> หลังจากนั้น <number of=\"MaxChannelDuration\">4</number> วินาที หาก Varus ยังไม่ยิงศร เขาจะยกเลิกสกิลนี้และคืนมานา <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> จากมานาที่ใช้<br><br><attention>ปล่อย:</attention> Varus ปล่อยลูกธนู สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"{b3ef3984}\">50/100/150/200/250 (+90% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> ลดลง <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> ต่อจำนวนศัตรูที่โดน (ต่ำสุดที่ <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>) ความเสียหายและเอฟเฟกต์ระเบิดของ <keywordMajor>Blight</keywordMajor> จะเพิ่มขึ้น <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> ตามระยะเวลาชาร์จ (<physicalDamage>ความเสียหายกายภาพสูงสุดที่ <number of=\"TotalDamageMax\">85/170/255/340/425 (+153% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>)"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VarusW",
+            "name": "Blighted Quiver",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusw.png",
+            "ranks": 5,
+            "cooldown": [
+                40
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                750
+            ],
+            "summary": "ติดตัว: การโจมตีปกติของ Varus จะสร้างโบนัสความเสียหายเวทและติดแต้มสะสมของ Blight ไว้ที่เป้าหมาย สกิลอื่น ๆ ของ Varus จะทำให้ Blight ระเบิดออก สร้างความเสียหายเวทตามพลังชีวิตสูงสุดของเป้าหมาย กดใช้: Piercing Arrow ครั้งถัดไปของ Varus จะได้รับการเสริมพลัง",
+            "description": "ติดตัว: การโจมตีปกติของ Varus จะสร้างความเสียหายเวทเพิ่มเติม 4/10/16/22/28 (+30% พลังเวท) (+20% โบนัสพลังโจมตี) หน่วย และมอบสแตค Blight เป็นเวลา 6 วินาที (สูงสุด 3 สแตค)\nสกิลอื่น ๆ ของ Varus จะทำให้สแตค Blight ระเบิด สร้างความเสียหายเวท 2.5/3/3.5/4/4.5% (+1.4% / 100 พลังเวท) จากพลังชีวิตสูงสุดต่อสแตค (สูงสุด 7.5/9/10.5/12/13.5% (+4.2% / 100 พลังเวท) จากพลังชีวิตสูงสุด) การระเบิดสแตค Blight บนตัวแชมเปี้ยนและมอนสเตอร์ในตำนานจะลดคูลดาวน์สกิลพื้นฐานของเขาลง 11% ของคูลดาวน์สูงสุดต่อสแตค\nกดใช้: สกิล Piercing Arrow ครั้งถัดไปของ Varus จะสร้างความเสียหายเวทเพิ่มเติม 6/7/8/9/10% ตามพลังชีวิตที่หายไป เพิ่มขึ้นสูงสุด 10.2/11.9/13.6/15.3/17% ตามพลังชีวิตที่หายไป ขึ้นอยู่กับเวลาที่ชาร์จสกิล",
+            "details": "ความเสียหายสูงสุดจากการระเบิดของ Blight อยู่ที่ 120 หน่วยต่อสแตค เมื่อเป้าหมายเป็นมอนสเตอร์ป่า",
+            "markup": "<spellPassive>ติดตัว: </spellPassive>การโจมตีปกติของ Varus จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"OnHitDamage\">4/10/16/22/28 (+30% พลังเวท) (+20% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> และมอบสแตค <keywordMajor>Blight</keywordMajor> เป็นเวลา <number of=\"DebuffDuration\">6</number> วินาที (สูงสุด <number of=\"MaxStacks\">3</number> สแตค)<br><br>สกิลอื่น ๆ ของ Varus จะทำให้สแตค <keywordMajor>Blight</keywordMajor> ระเบิด สร้าง<magicDamage>ความเสียหายเวท <number of=\"PercentHPPerStack\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.4% / 100 พลังเวท)</number> จากพลังชีวิตสูงสุด</magicDamage>ต่อสแตค (สูงสุด <magicDamage><number of=\"MaxPercentHPPerStack\" times=\"100\" unit=\"%\">7.5/9/10.5/12/13.5% (+4.2% / 100 พลังเวท)</number> จากพลังชีวิตสูงสุด</magicDamage>) การระเบิดสแตค <keywordMajor>Blight</keywordMajor> บนตัวแชมเปี้ยนและมอนสเตอร์ในตำนานจะลดคูลดาวน์สกิลพื้นฐานของเขาลง <number of=\"CDRPerBlightStack\" times=\"100\" unit=\"%\">11%</number> ของคูลดาวน์สูงสุดต่อสแตค<br><br><spellActive>กดใช้:</spellActive> สกิล <spellName>Piercing Arrow</spellName> ครั้งถัดไปของ Varus จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"QEmpowerPercentHP\" times=\"100\" unit=\"%\">6/7/8/9/10%</number> ตามพลังชีวิตที่หายไป</magicDamage> เพิ่มขึ้นสูงสุด <magicDamage><number of=\"MaxQEmpowerPercentHP\" times=\"100\" unit=\"%\">10.2/11.9/13.6/15.3/17%</number> ตามพลังชีวิตที่หายไป</magicDamage> ขึ้นอยู่กับเวลาที่ชาร์จสกิล",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายต่อการโจมตี",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "ความเสียหายจากพลังชีวิตสูงสุด",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "ความเสียหายจากพลังชีวิตที่หายไป",
+                    "text": "6/7/8/9/10%"
+                }
+            ],
+            "values": {
+                "BasePercentHPPerStack": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "CDRPerBlightStack": [
+                    0.11
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "MaxMonsterDamage": [
+                    120
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "OnHitADRatio": [
+                    0.2
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "QEmpowerMonsterCap": [
+                    360
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxChargeHPDamage": [
+                    1.7
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ],
+                "VarusWOnHitDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "WQHealthDamage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "MaxPercentHPPerStack": {
+                    "text": "7.5/9/10.5/12/13.5% (+4.2% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075,
+                                0.09,
+                                0.105,
+                                0.12,
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.2% / 100 พลังเวท",
+                            "values": [
+                                0.00042
+                            ]
+                        }
+                    ]
+                },
+                "MaxQEmpowerPercentHP": {
+                    "text": "10.2/11.9/13.6/15.3/17%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.102,
+                                0.119,
+                                0.136,
+                                0.153,
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "4/10/16/22/28 (+30% พลังเวท) (+20% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% โบนัสพลังโจมตี",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPPerStack": {
+                    "text": "2.5/3/3.5/4/4.5% (+1.4% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.4% / 100 พลังเวท",
+                            "values": [
+                                0.00014
+                            ]
+                        }
+                    ]
+                },
+                "QEmpowerPercentHP": {
+                    "text": "6/7/8/9/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VarusE",
+            "name": "Hail of Arrows",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuse.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 มานา",
+            "range": [
+                925
+            ],
+            "summary": "Varus ยิงฝนธนูออกไปสร้างความเสียหายกายภาพในบริเวณพื้นดินที่ถูกทำลาย จะลดความเร็วเคลื่อนที่ของศัตรู และทำให้ศัตรูมีการรักษาตนเองลดลงด้วย",
+            "description": "Varus ยิงฝนลูกธนู สร้างความเสียหายกายภาพ 60/90/120/150/180 (+90% โบนัสพลังโจมตี) หน่วย และทำลายพื้นเป็นระยะเวลา 4 วินาที พื้นที่ที่ถูกทำลายจะสโลว์ศัตรู 30/35/40/45/50% และส่งผล Grievous Wounds 40%",
+            "details": "Grievous Wounds จะลดผลการฮีล และลดอัตราฟื้นฟูพลังชีวิตลง",
+            "markup": "Varus ยิงฝนลูกธนู สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">60/90/120/150/180 (+90% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และทำลายพื้นเป็นระยะเวลา <number of=\"GroundDuration\">4</number> วินาที พื้นที่ที่ถูกทำลายจะ<status>สโลว์</status>ศัตรู <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> และส่งผล Grievous Wounds <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BonusADRatio": [
+                    0.9
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    0.5
+                ],
+                "GroundDuration": [
+                    4
+                ],
+                "SlowPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+90% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% โบนัสพลังโจมตี",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/90/120/150/180 (+110% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% โบนัสพลังโจมตี",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Varus ยิงฝนลูกธนู สร้างความเสียหายกายภาพ 60/90/120/150/180 (+110% โบนัสพลังโจมตี) หน่วย และทำลายพื้นเป็นระยะเวลา 4 วินาที พื้นที่ที่ถูกทำลายจะสโลว์ศัตรู 30/35/40/45/50% และส่งผล Grievous Wounds 40%",
+                    "markup": "Varus ยิงฝนลูกธนู สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">60/90/120/150/180 (+110% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> และทำลายพื้นเป็นระยะเวลา <number of=\"GroundDuration\">4</number> วินาที พื้นที่ที่ถูกทำลายจะ<status>สโลว์</status>ศัตรู <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> และส่งผล Grievous Wounds <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>"
+                }
+            },
+            "castTime": 0.2419,
+            "missiles": [
+                {
+                    "spell": "VarusEMissileDummy",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "VarusEMissileDummyMedium",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VarusR",
+            "name": "Chain of Corruption",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                1300
+            ],
+            "summary": "Varus โยนเถาวัลย์ออกไป มันจะหยุดการเคลื่อนที่ของศัตรูตัวแรกที่โดน หลังจากนั้น มันจะแตกกระจายออกไปยังแชมเปี้ยนของศัตรูที่อยู่ใกล้เคียง ซึ่งถ้าหากโดนก็จะถูกหยุดอยู่กับที่เช่นเดียวกัน",
+            "description": "Varus โยนเถาวัลย์ออกไปมัดศัตรู ตรึงแชมเปี้ยนศัตรูตัวแรกที่โดนเป็นเวลา 2 วินาที และสร้างความเสียหายเวท 150/250/350 (+100% พลังเวท) หน่วย ศัตรูที่ถูกตรึง จะได้รับ Blight 3 สแตค ในช่วงเวลาดังกล่าว\nเถาวัลย์จะกระจายออกไปยังแชมเปี้ยนศัตรูที่ยังไม่ได้รับผลของสกิลนี้ หากเถาวัลย์กระจายไปถึง พวกเขาจะได้รับความเสียหายและถูกตรึงในปริมาณที่เท่ากัน",
+            "markup": "Varus โยนเถาวัลย์ออกไปมัดศัตรู <status>ตรึง</status>แชมเปี้ยนศัตรูตัวแรกที่โดนเป็นเวลา <number of=\"RootDuration\">2</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">150/250/350 (+100% พลังเวท)</number> หน่วย</magicDamage> ศัตรูที่ถูก<status>ตรึง</status> จะได้รับ <keywordMajor>Blight</keywordMajor> <number of=\"PassiveStacks\">3</number> สแตค ในช่วงเวลาดังกล่าว<br><br>เถาวัลย์จะกระจายออกไปยังแชมเปี้ยนศัตรูที่ยังไม่ได้รับผลของสกิลนี้ หากเถาวัลย์กระจายไปถึง พวกเขาจะได้รับความเสียหายและถูก<status>ตรึง</status>ในปริมาณที่เท่ากัน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "PassiveStacks": [
+                    3
+                ],
+                "PassiveStacksAdded": [
+                    3
+                ],
+                "RootDuration": [
+                    2
+                ],
+                "TimeBetweenStackAddition": [
+                    0.5
+                ],
+                "VarusRLeashTimer": [
+                    1.75
+                ],
+                "VarusRTargetAcquisitionRange": [
+                    650
+                ],
+                "VarusRTargetLeashRange": [
+                    600
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ระยะไกล",
+        "โจมตีปกติ"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01706
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VarusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VarusCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

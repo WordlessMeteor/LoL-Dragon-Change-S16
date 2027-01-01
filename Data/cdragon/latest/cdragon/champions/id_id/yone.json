@@ -1,0 +1,971 @@
+{
+    "id": 777,
+    "alias": "Yone",
+    "name": "Yone",
+    "title": "the Unforgotten",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/777.png",
+    "resource": "Aliran",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.6,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 500,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YonePassive",
+            "name": "Way of the Hunter",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonepassive.png",
+            "ranks": 1,
+            "summary": "Yone menghasilkan magic damage di setiap Serangan kedua. Selain itu, critical strike chance-nya juga meningkat.",
+            "description": "Steel and Spirit: Yone menggunakan dua pedang, menyebabkan tiap Serangan keduanya menghasilkan 50% magic damage.\nIntent: Critical Strike Chance Yone meningkat sebesar 100%, tetapi Critical Strike Damage-nya berkurang menjadi 200%. Mendapatkan 0.5 Bonus AD untuk setiap 1% Critical Strike Chance di atas 100%.",
+            "details": "Intent dihitung setelah efek pengubah Critical Strike Chance lainnya diterapkan.\nBonus saat ini: @f2@% Critical Strike Chance, @f3@ Attack Damage Bonus.",
+            "markup": "<spellPassive>Steel and Spirit:</spellPassive> Yone menggunakan dua pedang, menyebabkan tiap Serangan keduanya menghasilkan <magicDamage><number of=\"MagicDamageSplit\" times=\"100\" unit=\"%\">50%</number> magic damage</magicDamage>.<br><br><spellPassive>Intent:</spellPassive> Critical Strike Chance Yone meningkat sebesar <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>, tetapi Critical Strike Damage-nya berkurang menjadi <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Mendapatkan <physicalDamage><number of=\"YoneCritToAD\" times=\"0.01\">0.5</number> Bonus AD</physicalDamage> untuk setiap 1% Critical Strike Chance di atas 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "MagicDamageSplit": [
+                    0.5
+                ],
+                "YoneCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YoneQ",
+            "name": "Mortal Steel",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoneq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                450
+            ],
+            "summary": "Yasuo menusuk ke depan dan memberikan damage ke semua musuh yang berdiri dalam satu garis.\nSaat mengenai musuh, memberikan satu stack Gathering Storm selama beberapa detik. Pada 2 stack, Mortal Steel akan membuat Yone dash ke depan dengan embusan angin yang membuat musuh terlempar Airborne.",
+            "description": "Yone menusuk ke depan, menghasilkan 25/50/75/100/125 (+105% AD) physical damage.\nSaat kena, memberikan stack selama 6 detik. Pada 2 stack, ability ini membuat Yone dash ke depan dengan gelombang angin yang memberikan Knock Up selama 0.75 detik dan 25/50/75/100/125 (+105% AD) physical damage.",
+            "details": "Ability ini berlaku sama seperti Serangan: dapat menyebabkan critical strike sebesar 25/50/75/100/125 (+210% AD) physical damage, memberikan efek On-hit dan lifesteal ke musuh pertama yang terkena serangan, dapat dihentikan oleh crowd control, dan cooldown serta waktu cast-nya berkurang sesuai Attack Speed.",
+            "markup": "Yone menusuk ke depan, menghasilkan <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% AD)</number> physical damage</physicalDamage>.<br><br>Saat kena, memberikan stack selama <number of=\"BuffDuration\">6</number> detik. Pada 2 stack, ability ini membuat Yone dash ke depan dengan gelombang angin yang memberikan <status>Knock Up</status> selama <number of=\"Q3KnockupDuration\">0.75</number> detik dan <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% AD)</number> physical damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Q3AoESize": [
+                    100
+                ],
+                "Q3DashSpeed": [
+                    1500
+                ],
+                "Q3KnockupDuration": [
+                    0.75
+                ],
+                "Q3KnockupHeight": [
+                    0.5
+                ],
+                "Q3MaxDistance": [
+                    450
+                ],
+                "Q3MinDistance": [
+                    450
+                ],
+                "QAttackSpeedCDMax": [
+                    0.66667
+                ],
+                "QAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "QBaseCastTime": [
+                    0.35
+                ],
+                "Width": [
+                    80
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "25/50/75/100/125 (+105% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% AD",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "25/50/75/100/125 (+210% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% AD",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "YoneQ3Missile",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YoneW",
+            "name": "Spirit Cleave",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonew.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                700
+            ],
+            "summary": "Menebas ke depan, menghasilkan damage ke semua musuh dalam area kerucut. Memberikan shield untuk Yone, nilai shield meningkat sesuai jumlah champion yang terkena tebasannya.\nDurasi cooldown dan cast Spirit Cleave meningkat sesuai Attack Speed.",
+            "description": "Yone menebas ke depan, menghasilkan 5/10/15/20/25 + 4/4.5/5/5.5/6% physical damage Health maksimum dan 5/10/15/20/25 + 4/4.5/5/5.5/6% magic damage Health maksimum.\nJika Yone mengenai musuh, dia mendapatkan 40–90 (Level 1–18) (+65% AD bonus) Shield selama 1.5 detik. Jumlah Shield meningkat sesuai jumlah champion yang terkena serangannya.",
+            "details": "Shield meningkat sebesar 100% untuk champion pertama yang terkena dan 50% untuk semua champion berikutnya.\nCooldown dan waktu cast ability ini berkurang berdasarkan Attack Speed.\nMinimum 30–400 (Level 1–18) total damage ke minion.",
+            "markup": "Yone menebas ke depan, menghasilkan <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> physical damage Health maksimum</physicalDamage> dan <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> magic damage Health maksimum</magicDamage>.<br><br>Jika Yone mengenai musuh, dia mendapatkan <shield><number of=\"WShield\">40–90 (Level 1–18) (+65% AD bonus)</number> Shield</shield> selama <number of=\"ShieldDuration\">1.5</number> detik. Jumlah <shield>Shield</shield> meningkat sesuai jumlah champion yang terkena serangannya.",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Total Damage Health Maksimum",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealing": [
+                    0
+                ],
+                "BaseShield": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "ConeWidth": [
+                    40
+                ],
+                "FirstChampShieldMultiplier": [
+                    1
+                ],
+                "HealthStealMultiplier": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ],
+                "MinionMod": [
+                    0.25
+                ],
+                "SecondChampShieldMultiplier": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldbADRatio": [
+                    0.65
+                ],
+                "WAttackSpeedCDMax": [
+                    0.57142
+                ],
+                "WAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "WAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "WAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "WBaseCastTime": [
+                    0.5
+                ],
+                "WCritMultiplier": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinimumDamageMinions": {
+                    "text": "30–400 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                240,
+                                280,
+                                320,
+                                360,
+                                400
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150–320 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270,
+                                280,
+                                290,
+                                300,
+                                310,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "WDamage": {
+                    "text": "10/20/30/40/50 (+100% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "WShield": {
+                    "text": "40–90 (Level 1–18) (+65% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                42.9412,
+                                45.8824,
+                                48.8235,
+                                51.7647,
+                                54.7059,
+                                57.6471,
+                                60.5882,
+                                63.5294,
+                                66.4706,
+                                69.4118,
+                                72.3529,
+                                75.2941,
+                                78.2353,
+                                81.1765,
+                                84.1176,
+                                87.0588,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% AD bonus",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "{8dfeb810}": {
+                    "text": "20–100% (Level 1–18) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20–100% (Level 1–18) AD",
+                            "levels": [
+                                0.2,
+                                0.247059,
+                                0.294118,
+                                0.341176,
+                                0.388235,
+                                0.435294,
+                                0.482353,
+                                0.529412,
+                                0.576471,
+                                0.623529,
+                                0.670588,
+                                0.717647,
+                                0.764706,
+                                0.811765,
+                                0.858824,
+                                0.905882,
+                                0.952941,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldbADRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "WShield": {
+                            "text": "40–90 (Level 1–18) (+75% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        42.9412,
+                                        45.8824,
+                                        48.8235,
+                                        51.7647,
+                                        54.7059,
+                                        57.6471,
+                                        60.5882,
+                                        63.5294,
+                                        66.4706,
+                                        69.4118,
+                                        72.3529,
+                                        75.2941,
+                                        78.2353,
+                                        81.1765,
+                                        84.1176,
+                                        87.0588,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% AD bonus",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yone menebas ke depan, menghasilkan 5/10/15/20/25 + 4/4.5/5/5.5/6% physical damage Health maksimum dan 5/10/15/20/25 + 4/4.5/5/5.5/6% magic damage Health maksimum.\nJika Yone mengenai musuh, dia mendapatkan 40–90 (Level 1–18) (+75% AD bonus) Shield selama 1.5 detik. Jumlah Shield meningkat sesuai jumlah champion yang terkena serangannya.",
+                    "markup": "Yone menebas ke depan, menghasilkan <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> physical damage Health maksimum</physicalDamage> dan <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> magic damage Health maksimum</magicDamage>.<br><br>Jika Yone mengenai musuh, dia mendapatkan <shield><number of=\"WShield\">40–90 (Level 1–18) (+75% AD bonus)</number> Shield</shield> selama <number of=\"ShieldDuration\">1.5</number> detik. Jumlah <shield>Shield</shield> meningkat sesuai jumlah champion yang terkena serangannya."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YoneE",
+            "name": "Soul Unbound",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonee.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                25000
+            ],
+            "summary": "Roh Yone meninggalkan tubuhnya, mendapatkan Move Speed. Saat ability ini berakhir, roh Yone dipaksa kembali ke tubuhnya dan dia memberikan lagi sebagian damage yang dihasilkannya sebagai roh.",
+            "description": "Yone memasuki mode spirit selama 5 detik, meninggalkan tubuhnya selama beberapa detik dan mendapatkan 10% hingga 30% peningkatan Move Speed.\nSaat mode spirit berakhir, Yone masuk kembali ke tubuhnya dan mengulangi 25/27.5/30/32.5/35% damage Ability dan Serangan yang dihasilkannya pada champion saat dalam mode spirit. Kamu bisa Recast ability ini selama dalam mode spirit.\nRecast: Mengakhiri mode spirit lebih cepat.",
+            "details": "Yone tidak bisa masuk kembali ke tubuhnya saat terkena efek crowd control kuat.",
+            "markup": "Yone memasuki mode spirit selama <number of=\"ReturnTimer\">5</number> detik, meninggalkan tubuhnya selama beberapa detik dan mendapatkan <speed><number of=\"StartingMS\" times=\"100\" unit=\"%\">10%</number></speed> hingga <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30%</number> peningkatan Move Speed</speed>. <br><br>Saat mode spirit berakhir, Yone masuk kembali ke tubuhnya dan mengulangi <number of=\"DeathmarkPercent\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35%</number> damage Ability dan Serangan yang dihasilkannya pada champion saat dalam mode spirit. Kamu bisa <recast>Recast</recast> ability ini selama dalam mode spirit.<br><br><recast>Recast: </recast>Mengakhiri mode spirit lebih cepat.",
+            "levelUp": [
+                {
+                    "name": "Damage Berulang",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "DeathmarkBase": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "DeathmarkPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "EDashRange": [
+                    300
+                ],
+                "EDashSpeed": [
+                    1200
+                ],
+                "MissingHealthPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "MovementSpeed": [
+                    0.3
+                ],
+                "OnHitIncrease": [
+                    0.25
+                ],
+                "RecastLockout": [
+                    0.5
+                ],
+                "ReturnTimer": [
+                    5
+                ],
+                "StartingMS": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{df232269}": {
+                    "text": "20/35/50/65/80 (+25% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% AD",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "YoneR",
+            "name": "Fate Sealed",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoner.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                1000
+            ],
+            "summary": "Yone blink ke belakang champion terakhir yang ada di satu garis tebasannya yang sangat kuat sampai menarik semua musuh yang terkena ke arahnya.",
+            "description": "Yone menyerang semua musuh di jalur sebesar 100/200/300 (+40% AD bonus) physical damage dan 100/200/300 (+40% AD bonus) magic damage, berteleportasi ke belakang champion terakhir yang kena dan Knock Up korbannya ke arah Yone.",
+            "details": "Jika tidak ada champion musuh yang terkena, Yone akan melakukan blink ke range maksimum.",
+            "markup": "Yone menyerang semua musuh di jalur sebesar <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+40% AD bonus)</number> physical damage</physicalDamage> dan <magicDamage><number of=\"TooltipDamage\">100/200/300 (+40% AD bonus)</number> magic damage</magicDamage>, berteleportasi ke belakang champion terakhir yang kena dan <status>Knock Up</status> korbannya ke arah Yone.",
+            "levelUp": [
+                {
+                    "name": "Damage Dasar",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "BlinkDistanceBehindTarget": [
+                    200
+                ],
+                "RKnockTowardsDampener": [
+                    0.8
+                ],
+                "RKnockTowardsSpeed": [
+                    3000
+                ],
+                "RKnockupDuration": [
+                    0.75
+                ],
+                "RKnockupHeight": [
+                    0.5
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+80% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% AD bonus",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TooltipDamage": {
+                    "text": "100/200/300 (+40% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% AD bonus",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "200/400/600 (+100% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipDamage": {
+                            "text": "100/200/300 (+50% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% AD bonus",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yone menyerang semua musuh di jalur sebesar 100/200/300 (+50% AD bonus) physical damage dan 100/200/300 (+50% AD bonus) magic damage, berteleportasi ke belakang champion terakhir yang kena dan Knock Up korbannya ke arah Yone.",
+                    "markup": "Yone menyerang semua musuh di jalur sebesar <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+50% AD bonus)</number> physical damage</physicalDamage> dan <magicDamage><number of=\"TooltipDamage\">100/200/300 (+50% AD bonus)</number> magic damage</magicDamage>, berteleportasi ke belakang champion terakhir yang kena dan <status>Knock Up</status> korbannya ke arah Yone."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobile",
+        "Duelist"
+    ],
+    "since": "10.16",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03627
+        },
+        {
+            "position": "TOP",
+            "share": 0.03587
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YoneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

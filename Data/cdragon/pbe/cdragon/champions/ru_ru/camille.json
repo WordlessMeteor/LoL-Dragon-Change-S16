@@ -1,0 +1,829 @@
+{
+    "id": 164,
+    "alias": "Camille",
+    "name": "Камилла",
+    "title": "Стальная тень",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/164.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 375,
+        "manaPerLevel": 52,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 280,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CamillePassive",
+            "name": "Адаптивная защита",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_passive.png",
+            "ranks": 1,
+            "summary": "При поражении чемпиона автоатакой Камилла ненадолго получает щит против урона, соответствующего основному типу урона пораженной цели (физическому или магическому). Прочность щита зависит от максимального запаса здоровья Камиллы.",
+            "description": "При поражении чемпиона автоатакой Камилла получает щит прочностью 10/15/20% (Уровень 1/7/13) макс. здоровья против урона, соответствующего основному типу урона пораженной цели (физическому или магическому), на 2 сек. Перезарядка: 14/11/8 (Уровень 1/7/13) сек.",
+            "markup": "При поражении чемпиона автоатакой Камилла получает <shield>щит прочностью <number of=\"ShieldAmount\">10/15/20% (Уровень 1/7/13) макс. здоровья</number></shield> против урона, соответствующего основному типу урона пораженной цели (<physicalDamage>физическому</physicalDamage> или <magicDamage>магическому</magicDamage>), на <number of=\"ShieldDuration\">2</number> сек. Перезарядка: <number of=\"PassiveCooldown\">14/11/8 (Уровень 1/7/13)</number> сек.",
+            "values": {
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "14/11/8 (Уровень 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAmount": {
+                    "text": "10/15/20% (Уровень 1/7/13) макс. здоровья",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/15/20% (Уровень 1/7/13) макс. здоровья",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "CamilleQ",
+            "name": "Протокол точности",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Мана",
+            "range": [
+                325
+            ],
+            "summary": "Следующая автоатака Камиллы наносит дополнительный урон и увеличивает ее скорость передвижения. В течение короткого времени это умение можно использовать снова. Урон от второго удара увеличивается, если Камилла нанесет второй удар с задержкой.",
+            "description": "Следующая автоатака Камиллы дополнительно наносит 20/25/30/35/40% силы атаки физического урона и дает ей 25/30/35/40/45% скорости передвижения на 1 сек. Это умение можно применить повторно в течение 3.5 сек.\nЕсли автоатака, усиленная повторным применением умения, поражает врага хотя бы спустя 1.5 сек. после первой атаки, дополнительный урон увеличивается до 40/50/60/70/80% силы атаки и 40–108% (Уровень 1–18) от урона этой атаки будет чистым.\nПри нанесении урона это умение активирует эффекты заклинаний.",
+            "markup": "Следующая автоатака Камиллы дополнительно наносит <physicalDamage><number of=\"BonusDamage\">20/25/30/35/40% силы атаки</number> физического урона</physicalDamage> и дает ей <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">25/30/35/40/45%</number> скорости передвижения</speed> на <number of=\"MSDuration\">1</number> сек. Это умение можно <recast>применить повторно</recast> в течение <number of=\"QTotalRecastTime\">3.5</number> сек.<br><br>Если автоатака, усиленная <recast>повторным применением</recast> умения, поражает врага хотя бы спустя <number of=\"QRampUpTime\">1.5</number> сек. после первой атаки, дополнительный урон увеличивается до <physicalDamage><number of=\"EmpoweredBonusDamage\">40/50/60/70/80% силы атаки</number></physicalDamage> и <number of=\"DamageConversionPercentage\" times=\"100\" unit=\"%\">40–108% (Уровень 1–18)</number> от урона этой атаки будет <trueDamage>чистым</trueDamage>.<br><br><rules>При нанесении урона это умение активирует эффекты заклинаний.</rules>",
+            "levelUp": [
+                {
+                    "name": "Коэффициент общей силы атаки",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "BonusAARange": [
+                    50
+                ],
+                "MSBonus": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "MSDuration": [
+                    1
+                ],
+                "Q2Duration": [
+                    2
+                ],
+                "QEmpoweredAmp": [
+                    2
+                ],
+                "QRampUpTime": [
+                    1.5
+                ],
+                "QTotalRecastTime": [
+                    3.5
+                ],
+                "TADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "20/25/30/35/40% силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% силы атаки",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamageConversionPercentage": {
+                    "text": "40–108% (Уровень 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.44,
+                                0.48,
+                                0.52,
+                                0.56,
+                                0.6,
+                                0.64,
+                                0.68,
+                                0.72,
+                                0.76,
+                                0.8,
+                                0.84,
+                                0.88,
+                                0.92,
+                                0.96,
+                                1,
+                                1.04,
+                                1.08
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredBonusDamage": {
+                    "text": "40/50/60/70/80% силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/50/60/70/80% силы атаки",
+                            "values": [
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CamilleW",
+            "name": "Тактический взмах",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                610
+            ],
+            "summary": "Камилла с небольшой задержкой наносит удар по врагам, находящимся перед собой. Враги в дальней половине поражаемой области замедляются, получают дополнительный урон и восстанавливают Камилле здоровье.",
+            "description": "Камилла подготавливается и рассекает область перед собой, нанося 60/85/110/135/160 (+60% доп. силы атаки) физического урона.\nВраги в дальней половине области поражения замедляются на 80% (эффект пропадает в течение 2 сек.). Кроме того, они дополнительно получают физический урон в размере 7/7.5/8/8.5/9% (+2.5% / 100 доп. силы атаки) от максимального запаса здоровья. Камилла восстанавливает здоровье в размере 100% от нанесенного дополнительного урона чемпионам.",
+            "details": "Это умение наносит на 50% меньше урона неэпическим лесным монстрам.\nЛесные монстры получают не более 300 урона, зависящего от максимального запаса здоровья.",
+            "markup": "Камилла подготавливается и рассекает область перед собой, нанося <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% доп. силы атаки)</number> физического урона</physicalDamage>.<br><br>Враги в дальней половине области поражения <status>замедляются</status> на <number of=\"SlowPercentage\" unit=\"%\">80%</number> (эффект пропадает в течение <number of=\"SlowDuration\">2</number> сек.). Кроме того, они дополнительно получают <physicalDamage>физический урон в размере <number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+2.5% / 100 доп. силы атаки)</number> от максимального запаса здоровья</physicalDamage>. Камилла восстанавливает <healing>здоровье в размере <number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number> от нанесенного дополнительного урона чемпионам</healing>.",
+            "levelUp": [
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Урон",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Коэффициент урона от макс. запаса здоровья",
+                    "text": "7/7.5/8/8.5/9%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "ADRequiredFor1PercentDamage": [
+                    40
+                ],
+                "ADRequiredTooltipOnly": [
+                    0.00025
+                ],
+                "BADRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BlastLength": [
+                    650
+                ],
+                "ChargeDuration": [
+                    0.75
+                ],
+                "ConeAngle": [
+                    35
+                ],
+                "MonsterDamageReduction": [
+                    50
+                ],
+                "OuterConeHealingRatio": [
+                    100
+                ],
+                "OuterConeMaxHPDamage": [
+                    0.07,
+                    0.075,
+                    0.08,
+                    0.085,
+                    0.09
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercentage": [
+                    80
+                ]
+            },
+            "formulas": {
+                "BaseDamageTotal": {
+                    "text": "60/85/110/135/160 (+60% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% доп. силы атаки",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealthDamageCap": {
+                    "text": "300",
+                    "parts": [
+                        {
+                            "values": [
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "OuterEdgeTooltip": {
+                    "text": "7/7.5/8/8.5/9% (+2.5% / 100 доп. силы атаки)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 доп. силы атаки",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRequiredTooltipOnly": [
+                            0.0003
+                        ]
+                    },
+                    "formulas": {
+                        "OuterEdgeTooltip": {
+                            "text": "7/7.5/8/8.5/9% (+3% / 100 доп. силы атаки)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085,
+                                        0.09
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 доп. силы атаки",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Камилла подготавливается и рассекает область перед собой, нанося 60/85/110/135/160 (+60% доп. силы атаки) физического урона.\nВраги в дальней половине области поражения замедляются на 80% (эффект пропадает в течение 2 сек.). Кроме того, они дополнительно получают физический урон в размере 7/7.5/8/8.5/9% (+3% / 100 доп. силы атаки) от максимального запаса здоровья. Камилла восстанавливает здоровье в размере 100% от нанесенного дополнительного урона чемпионам.",
+                    "markup": "Камилла подготавливается и рассекает область перед собой, нанося <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% доп. силы атаки)</number> физического урона</physicalDamage>.<br><br>Враги в дальней половине области поражения <status>замедляются</status> на <number of=\"SlowPercentage\" unit=\"%\">80%</number> (эффект пропадает в течение <number of=\"SlowDuration\">2</number> сек.). Кроме того, они дополнительно получают <physicalDamage>физический урон в размере <number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+3% / 100 доп. силы атаки)</number> от максимального запаса здоровья</physicalDamage>. Камилла восстанавливает <healing>здоровье в размере <number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number> от нанесенного дополнительного урона чемпионам</healing>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CamilleE",
+            "name": "Выстрел крюком",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Мана",
+            "range": [
+                800
+            ],
+            "summary": "Камилла притягивает себя к препятствию, отпрыгивает от него и по приземлении подбрасывает вражеских чемпионов.",
+            "description": "Камилла выстреливает крюком, который прикрепляется к элементу ландшафта и притягивает ее к нему. После этого Камилла в течение 1 сек. может повторно применить это умение.\nПовторное применение: Камилла отпрыгивает от элемента ландшафта, сталкиваясь с первым попавшимся на пути вражеским чемпионом. По приземлении она получает 40/45/50/55/60% скорости атаки на 5 сек., наносит 60/90/120/150/180 (+75% доп. силы атаки) ед. физического урона врагам поблизости и оглушает вражеских чемпионов на 0.75 сек. Если Камилла направляется к вражескому чемпиону, она отпрыгивает вдвое дальше.",
+            "markup": "Камилла выстреливает крюком, который прикрепляется к элементу ландшафта и притягивает ее к нему. После этого Камилла в течение 1 сек. может <recast>повторно применить</recast> это умение.<br><br><recast>Повторное применение:</recast> Камилла отпрыгивает от элемента ландшафта, сталкиваясь с первым попавшимся на пути вражеским чемпионом. По приземлении она получает <attackSpeed><number of=\"ASBuff\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> скорости атаки</attackSpeed> на <number of=\"ASDuration\">5</number> сек., наносит <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+75% доп. силы атаки)</number> ед. физического урона</physicalDamage> врагам поблизости и <status>оглушает</status> вражеских чемпионов на <number of=\"KnockupDuration\">0.75</number> сек. Если Камилла направляется к вражескому чемпиону, она отпрыгивает вдвое дальше.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Урон",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Скорость атаки",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "ASBuff": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BADRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "E2LongDashRange": [
+                    800
+                ],
+                "E2ShortDashRange": [
+                    400
+                ],
+                "ECollisionRange": [
+                    130
+                ],
+                "EMinionMonsterGhostDuration": [
+                    3
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "WallHangDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+75% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% доп. силы атаки",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "CamilleELeftMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleEMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleERightMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CamilleR",
+            "name": "Хекстековый ультиматум",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                475
+            ],
+            "summary": "Камилла совершает рывок к выбранному чемпиону и запирает его внутри барьера. Кроме того, ее автоатаки дополнительно наносят магический урон выбранной цели.",
+            "description": "Камилла на некоторое время становится недосягаемой и прыгает на вражеского чемпиона, на 2.5/3.25/4 сек. прерывая используемое умение и запирая его внутри барьера, из которого невозможно выбраться. Остальные враги отбрасываются от основной цели. Автоатаки Камиллы по запертой цели дополнительно наносят магический урон в размере 4/6/8% от текущего запаса здоровья.",
+            "details": "Действие этого умения заканчивается, если Камилла покидает барьер.",
+            "markup": "Камилла на некоторое время становится недосягаемой и прыгает на вражеского чемпиона, на <number of=\"RDuration\">2.5/3.25/4</number> сек. прерывая используемое умение и запирая его внутри барьера, из которого невозможно выбраться. Остальные враги <status>отбрасываются</status> от основной цели. Автоатаки Камиллы по запертой цели дополнительно наносят <magicDamage>магический урон в размере <number of=\"RPercentCurrentHPDamage\" unit=\"%\">4/6/8%</number> от текущего запаса здоровья</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Коэффициент урона от текущего запаса здоровья",
+                    "text": "4/6/8%"
+                },
+                {
+                    "name": "Продолжительность",
+                    "text": "2.5/3.25/4"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RCircleRadius": [
+                    425
+                ],
+                "RDuration": [
+                    2.5,
+                    3.25,
+                    4
+                ],
+                "ROnHitDamage": [
+                    0
+                ],
+                "RPercentCurrentHPDamage": [
+                    4,
+                    6,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Дайв",
+        "Дуэлянт"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02267
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CamilleBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.552,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "CamilleCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack3",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

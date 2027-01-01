@@ -1,0 +1,907 @@
+{
+    "id": 29,
+    "alias": "Twitch",
+    "name": "트위치",
+    "title": "역병 쥐",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/29.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 27,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 98,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 120,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TwitchDeadlyVenomMarker",
+            "name": "맹독",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_passive.png",
+            "ranks": 1,
+            "summary": "트위치의 기본 공격 적중 시 대상을 중독시켜 초당 고정 피해를 입힙니다.",
+            "description": "트위치의 기본 공격 적중 시 대상은 중독되어 6초간 초당 1/2/3/4/5 (레벨 1/5/9/13/17) (+3% 주문력)의 고정 피해를 입습니다. 맹독은 6회까지 중첩됩니다.\n초당 최대 피해량: 6/12/18/24/30 (레벨 1/5/9/13/17) (+18% 주문력)",
+            "markup": "트위치의 기본 공격  <OnHit>적중 시</OnHit> 대상은 중독되어 <number of=\"Duration\">6</number>초간 초당 <trueDamage><number of=\"DamagePerSecond\">1/2/3/4/5 (레벨 1/5/9/13/17) (+3% 주문력)</number>의 고정 피해</trueDamage>를 입습니다. 맹독은 <number of=\"MaxStacks\">6</number>회까지 중첩됩니다. <br><br>초당 최대 피해량: <number of=\"DamagePerSecondMax\">6/12/18/24/30 (레벨 1/5/9/13/17) (+18% 주문력)</number>",
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "Duration": [
+                    6
+                ],
+                "MaxStacks": [
+                    6
+                ]
+            },
+            "formulas": {
+                "DamageMaxTotal": {
+                    "text": "36/72/108/144/180 (레벨 1/5/9/13/17) (+108% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                36,
+                                36,
+                                36,
+                                36,
+                                72,
+                                72,
+                                72,
+                                72,
+                                108,
+                                108,
+                                108,
+                                108,
+                                144,
+                                144,
+                                144,
+                                144,
+                                180,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "108% 주문력",
+                            "values": [
+                                1.08
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "1/2/3/4/5 (레벨 1/5/9/13/17) (+3% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                3,
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% 주문력",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecondMax": {
+                    "text": "6/12/18/24/30 (레벨 1/5/9/13/17) (+18% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                12,
+                                12,
+                                12,
+                                12,
+                                18,
+                                18,
+                                18,
+                                18,
+                                24,
+                                24,
+                                24,
+                                24,
+                                30,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "18% 주문력",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.04
+                        ]
+                    },
+                    "formulas": {
+                        "DamageMaxTotal": {
+                            "text": "36/72/108/144/180 (레벨 1/5/9/13/17) (+144% 주문력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        36,
+                                        36,
+                                        36,
+                                        36,
+                                        72,
+                                        72,
+                                        72,
+                                        72,
+                                        108,
+                                        108,
+                                        108,
+                                        108,
+                                        144,
+                                        144,
+                                        144,
+                                        144,
+                                        180,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "144% 주문력",
+                                    "values": [
+                                        1.44
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "1/2/3/4/5 (레벨 1/5/9/13/17) (+4% 주문력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        1,
+                                        1,
+                                        1,
+                                        1,
+                                        2,
+                                        2,
+                                        2,
+                                        2,
+                                        3,
+                                        3,
+                                        3,
+                                        3,
+                                        4,
+                                        4,
+                                        4,
+                                        4,
+                                        5,
+                                        5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% 주문력",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecondMax": {
+                            "text": "6/12/18/24/30 (레벨 1/5/9/13/17) (+24% 주문력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        6,
+                                        6,
+                                        6,
+                                        6,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        18,
+                                        18,
+                                        18,
+                                        18,
+                                        24,
+                                        24,
+                                        24,
+                                        24,
+                                        30,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24% 주문력",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "트위치의 기본 공격 적중 시 대상은 중독되어 6초간 초당 1/2/3/4/5 (레벨 1/5/9/13/17) (+4% 주문력)의 고정 피해를 입습니다. 맹독은 6회까지 중첩됩니다.\n초당 최대 피해량: 6/12/18/24/30 (레벨 1/5/9/13/17) (+24% 주문력)",
+                    "markup": "트위치의 기본 공격  <OnHit>적중 시</OnHit> 대상은 중독되어 <number of=\"Duration\">6</number>초간 초당 <trueDamage><number of=\"DamagePerSecond\">1/2/3/4/5 (레벨 1/5/9/13/17) (+4% 주문력)</number>의 고정 피해</trueDamage>를 입습니다. 맹독은 <number of=\"MaxStacks\">6</number>회까지 중첩됩니다. <br><br>초당 최대 피해량: <number of=\"DamagePerSecondMax\">6/12/18/24/30 (레벨 1/5/9/13/17) (+24% 주문력)</number>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TwitchHideInShadows",
+            "name": "매복",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                20
+            ],
+            "summary": "트위치의 이동 속도가 빨라지고 짧은 시간 동안 위장 상태가 됩니다. 위장 효과가 끝나면 잠시 공격 속도가 증가합니다.\n맹독에 걸린 적 챔피언이 죽으면 매복의 재사용 대기시간이 초기화됩니다.",
+            "description": "트위치가 위장 상태에 돌입해 10/11/12/13/14초 동안 이동 속도가 10% 증가합니다. 트위치를 볼 수 없는 적 챔피언 근처에서는 이동 속도가 30%까지 증가합니다. 위장이 끝나면 6초 동안 트위치의 공격 속도가 40/45/50/55/60% 증가합니다.\n독에 중독된 적 챔피언이 죽으면 이 스킬의 재사용 대기시간이 초기화됩니다.",
+            "details": "위장 상태일 때는 적 챔피언의 감지 범위 안에 들어가지 않는 한 시야에 보이지 않습니다.",
+            "markup": "트위치가 <keywordStealth>위장</keywordStealth> 상태에 돌입해 <number of=\"StealthDuration\">10/11/12/13/14</number>초 동안 <speed>이동 속도가 <number of=\"MoveSpeedMod\" unit=\"%\">10%</number></speed> 증가합니다. 트위치를 볼 수 없는 적 챔피언 근처에서는 이동 속도가 <number of=\"HiddenSpeed\" unit=\"%\">30%</number>까지 증가합니다. <keywordStealth>위장</keywordStealth>이 끝나면 <number of=\"AttackSpeedDuration\">6</number>초 동안 트위치의 <attackSpeed>공격 속도가 <number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">40/45/50/55/60%</number></attackSpeed> 증가합니다.<br><br><keywordMajor>독</keywordMajor>에 중독된 적 챔피언이 죽으면 이 스킬의 재사용 대기시간이 초기화됩니다.",
+            "levelUp": [
+                {
+                    "name": "위장 지속시간",
+                    "text": "10/11/12/13/14"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "AttackSpeedDuration": [
+                    6
+                ],
+                "AttackSpeedMod": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "HiddenSpeed": [
+                    30
+                ],
+                "MaxFadeTime": [
+                    1
+                ],
+                "MoveBonusRange": [
+                    1000
+                ],
+                "MoveSpeedMod": [
+                    10
+                ],
+                "StealthDetectionRange": [
+                    500
+                ],
+                "StealthDuration": [
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TwitchVenomCask",
+            "name": "독약 병",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 마나",
+            "range": [
+                950
+            ],
+            "summary": "트위치가 명중하면 폭발하는 독약 병을 던져, 범위 내 대상들에게 둔화 효과를 부여하고 맹독을 적용합니다.",
+            "description": "트위치가 독약 병을 던져 맞힌 모든 적에게 맹독을 중첩시키고 3초 동안 지속되는 독구름을 남깁니다.\n독구름 안의 적은 이동 속도가 30/35/40/45/50% (+6% / 100 주문력) 감소하고 매초 맹독 중첩이 쌓입니다.",
+            "markup": "트위치가 독약 병을 던져 맞힌 모든 적에게 <spellName>맹독</spellName>을 중첩시키고 <number of=\"Duration\">3</number>초 동안 지속되는 독구름을 남깁니다.<br><br>독구름 안의 적은 이동 속도가 <number of=\"TotalSlowAmount\" unit=\"%\">30/35/40/45/50% (+6% / 100 주문력)</number> <status>감소</status>하고 매초 <spellName>맹독</spellName> 중첩이 쌓입니다.",
+            "levelUp": [
+                {
+                    "name": "이동속도 감소량",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    300
+                ],
+                "BaseSlowAmount": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "Duration": [
+                    3
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ]
+            },
+            "formulas": {
+                "TotalSlowAmount": {
+                    "text": "30/35/40/45/50 (+6% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                35,
+                                40,
+                                45,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% 주문력",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwitchVenomCaskMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TwitchExpunge",
+            "name": "오염",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 마나",
+            "range": [
+                1200
+            ],
+            "summary": "트위치가 역병을 퍼뜨려 중독된 적들에게 더 큰 피해를 줍니다.",
+            "description": "맹독에 감염된 주위 적 모두에게 20/30/40/50/60의 물리 피해를 입히고 추가적으로 중첩된 맹독 하나당 15/20/25/30/35 (+35% 추가 공격력)의 물리 피해와 35% 주문력의 마법 피해를 입힙니다.\n최대 피해량: 110/150/190/230/270 (+210% 추가 공격력)의 물리 피해와 210% 주문력의 마법 피해",
+            "markup": "<spellName>맹독</spellName>에 감염된 주위 적 모두에게 <physicalDamage><number of=\"BaseDamage\">20/30/40/50/60</number>의 물리 피해</physicalDamage>를 입히고 추가적으로 중첩된 <spellName>맹독</spellName> 하나당 <physicalDamage><number of=\"PhysicalDamagePerStack\">15/20/25/30/35 (+35% 추가 공격력)</number>의 물리 피해</physicalDamage>와 <magicDamage><number of=\"MagicDamagePerStack\">35% 주문력</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>최대 피해량: <physicalDamage><number of=\"MaxPhysicalDamage\">110/150/190/230/270 (+210% 추가 공격력)</number>의 물리 피해</physicalDamage>와 <magicDamage><number of=\"MaxMagicDamage\">210% 주문력</number>의 마법 피해</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "중첩 당 피해량",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "APRatioPerStack": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "BasePhysicalDamagePerStack": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "bADRatioPerStack": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MagicDamagePerStack": {
+                    "text": "35% 주문력",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "35% 주문력",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "MaxMagicDamage": {
+                    "text": "210% 주문력",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "210% 주문력",
+                            "values": [
+                                2.1
+                            ]
+                        }
+                    ]
+                },
+                "MaxPhysicalDamage": {
+                    "text": "110/150/190/230/270 (+210% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "210% 추가 공격력",
+                            "values": [
+                                2.1
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamagePerStack": {
+                    "text": "15/20/25/30/35 (+35% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% 추가 공격력",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerStack": [
+                            0.35
+                        ],
+                        "bADRatioPerStack": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "MaxPhysicalDamage": {
+                            "text": "110/150/190/230/270 (+240% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        150,
+                                        190,
+                                        230,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "240% 추가 공격력",
+                                    "values": [
+                                        2.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "PhysicalDamagePerStack": {
+                            "text": "15/20/25/30/35 (+40% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% 추가 공격력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "맹독에 감염된 주위 적 모두에게 20/30/40/50/60의 물리 피해를 입히고 추가적으로 중첩된 맹독 하나당 15/20/25/30/35 (+40% 추가 공격력)의 물리 피해와 35% 주문력의 마법 피해를 입힙니다.\n최대 피해량: 110/150/190/230/270 (+240% 추가 공격력)의 물리 피해와 210% 주문력의 마법 피해",
+                    "markup": "<spellName>맹독</spellName>에 감염된 주위 적 모두에게 <physicalDamage><number of=\"BaseDamage\">20/30/40/50/60</number>의 물리 피해</physicalDamage>를 입히고 추가적으로 중첩된 <spellName>맹독</spellName> 하나당 <physicalDamage><number of=\"PhysicalDamagePerStack\">15/20/25/30/35 (+40% 추가 공격력)</number>의 물리 피해</physicalDamage>와 <magicDamage><number of=\"MagicDamagePerStack\">35% 주문력</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>최대 피해량: <physicalDamage><number of=\"MaxPhysicalDamage\">110/150/190/230/270 (+240% 추가 공격력)</number>의 물리 피해</physicalDamage>와 <magicDamage><number of=\"MaxMagicDamage\">210% 주문력</number>의 마법 피해</magicDamage>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwitchEParticle",
+                    "speed": 3000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TwitchFullAutomatic",
+            "name": "무차별 난사",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_r.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                1200
+            ],
+            "summary": "트위치가 석궁의 위력을 최대한으로 끌어올려 멀리로 관통 화살들을 발사하며, 경로상의 모든 적을 꿰뚫습니다.",
+            "description": "트위치가 석궁을 꺼내 6초 동안 공격 사거리가 300, 공격력이 30/45/60 증가하며 기본 공격은 적을 관통합니다. 이 공격은 통과하는 모든 적에게 적중하지만 한 번 관통할 때마다 피해량이 10%씩 감소됩니다. 피해량은 최소 60%까지 내려갑니다.",
+            "details": "이 스킬을 사용해도 위장 상태가 해제되지 않지만 기본 공격을 하면 해제됩니다.",
+            "markup": "트위치가 석궁을 꺼내 <number of=\"Duration\">6</number>초 동안 공격 사거리가 <number of=\"BonusRange\">300</number>, <scaleAD>공격력이 <number of=\"BonusAD\">30/45/60</number></scaleAD> 증가하며 기본 공격은 적을 관통합니다. 이 공격은 통과하는 모든 적에게 적중하지만 한 번 관통할 때마다 피해량이 <number of=\"FallOffDamage\" times=\"100\" unit=\"%\">10%</number>씩 감소됩니다. 피해량은 최소 <number of=\"MinimumFallOffDamage\" times=\"100\" unit=\"%\">60%</number>까지 내려갑니다.<br>",
+            "levelUp": [
+                {
+                    "name": "공격력",
+                    "text": "30/45/60"
+                }
+            ],
+            "values": {
+                "BonusAD": [
+                    30,
+                    45,
+                    60
+                ],
+                "BonusRange": [
+                    300
+                ],
+                "Duration": [
+                    6
+                ],
+                "FallOffDamage": [
+                    0.1
+                ],
+                "MinimumFallOffDamage": [
+                    0.6
+                ],
+                "OvershootMin": [
+                    250
+                ],
+                "OvershootMult": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "TwitchSprayAndPrayAttack",
+                    "speed": 5000,
+                    "width": 60,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "하이퍼캐리",
+        "은신"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02456
+        }
+    ],
+    "attack": {
+        "castTime": 0.29737258,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwitchBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwitchCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwitchBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwitchBasicAttack3",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

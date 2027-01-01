@@ -1,0 +1,788 @@
+{
+    "id": 103,
+    "alias": "Ahri",
+    "name": "Ahri",
+    "title": "Dokuz Kuyruklu Tilki",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 21,
+        "armorPerLevel": 4.2,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AhriPassive",
+            "name": "Öz Hırsızı",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_passive.png",
+            "ranks": 1,
+            "summary": "Ahri 9 minyon biçtikten veya canavar kestikten sonra iyileşir.\nAhri bir rakip şampiyonu alt ettikten sonra daha fazla iyileşir.",
+            "description": "Minyonları biçmek ve canavarları kesmek Ahri'ye bir öz parçası kazandırır. Ahri 9 parça topladıktan sonra hepsini tüketerek 35–95 (Seviye 1–18) (+20% YG) Can yeniler.\nAhri bir rakip şampiyona hasar verdikten sonraki 3 saniye içinde onu alt ederse, özüyle ziyafet çekerek 75–165 (Seviye 1–18) (+30% YG) Can yeniler.",
+            "markup": "Minyonları biçmek ve canavarları kesmek Ahri'ye bir öz parçası kazandırır. Ahri <number of=\"MaxStacks\">9</number> parça topladıktan sonra hepsini tüketerek <healing><number of=\"MinionHeal\">35–95 (Seviye 1–18) (+20% YG)</number> Can</healing> yeniler.<br><br>Ahri bir rakip şampiyona hasar verdikten sonraki <number of=\"TakedownWindow\">3</number> saniye içinde onu alt ederse, özüyle ziyafet çekerek <healing><number of=\"ChampionHeal\">75–165 (Seviye 1–18) (+30% YG)</number> Can</healing> yeniler.",
+            "values": {
+                "MaxStacks": [
+                    9
+                ],
+                "TakedownWindow": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "75–165 (Seviye 1–18) (+30% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80.2941,
+                                85.5882,
+                                90.8824,
+                                96.1765,
+                                101.471,
+                                106.765,
+                                112.059,
+                                117.353,
+                                122.647,
+                                127.941,
+                                133.235,
+                                138.529,
+                                143.824,
+                                149.118,
+                                154.412,
+                                159.706,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionHeal": {
+                    "text": "35–95 (Seviye 1–18) (+20% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.5294,
+                                42.0588,
+                                45.5882,
+                                49.1176,
+                                52.6471,
+                                56.1765,
+                                59.7059,
+                                63.2353,
+                                66.7647,
+                                70.2941,
+                                73.8235,
+                                77.3529,
+                                80.8824,
+                                84.4118,
+                                87.9412,
+                                91.4706,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% YG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AhriPassiveMissile",
+                    "movement": "accelerating",
+                    "speed": 1800,
+                    "minSpeed": 1200,
+                    "maxSpeed": 8000,
+                    "acceleration": 800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AhriQ",
+            "name": "Aldatan Küre",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                55,
+                65,
+                75,
+                85,
+                95
+            ],
+            "costText": "55/65/75/85/95 Mana",
+            "range": [
+                970
+            ],
+            "summary": "Ahri küresini ileri fırlatıp geri çeker; küre giderken büyü hasarı, dönerken de gerçek hasar verir.",
+            "description": "Ahri küresini ileri fırlatıp geri çeker; küre giderken 35/60/85/110/135 (+50% YG) Büyü Hasarı, dönerken de 35/60/85/110/135 (+50% YG) Gerçek Hasar verir.",
+            "markup": "Ahri küresini ileri fırlatıp geri çeker; küre giderken <magicDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% YG)</number> Büyü Hasarı</magicDamage>, dönerken de <trueDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% YG)</number> Gerçek Hasar</trueDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Mana Bedeli",
+                    "text": "55/65/75/85/95"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "35/60/85/110/135"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriQMissile",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 100,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "AhriQReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 60,
+                    "width": 100,
+                    "minSpeed": 60,
+                    "maxSpeed": 2600,
+                    "acceleration": 1900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AhriW",
+            "name": "Tilki Ateşi",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Ahri kısa süreliğine hareket hızı artışı kazanır ve yakınındaki hedeflere kilitlenip saldıran üç tilki ateşi fırlatır.",
+            "description": "Ahri yakındaki rakiplerin peşine düşen ve 40/60/80/100/120 (+40% YG) Büyü Hasarı veren üç tilki ateşi gönderir. Birden fazla tilki ateşinden isabet alan rakiplerin aldığı hasar azalarak 16/24/32/40/48 (+16% YG) olur. Ayrıca Ahri 2 saniye içinde azalarak kaybolacak şekilde %40 Hareket Hızı kazanır.",
+            "details": "Tilki ateşleri Ayartan Öpücük yeteneğinden isabet alan rakiplere, Ahri'nin saldırdığı rakiplere ve daha sonra diğer şampiyonlara öncelik verir. Canı %20 değerinin altındaki minyonlar %200 Hasar alır.",
+            "markup": "Ahri yakındaki rakiplerin peşine düşen ve <magicDamage><number of=\"SingleFireDamage\">40/60/80/100/120 (+40% YG)</number> Büyü Hasarı</magicDamage> veren üç tilki ateşi gönderir. Birden fazla tilki ateşinden isabet alan rakiplerin aldığı hasar azalarak <magicDamage><number of=\"MultiFireDamage\">16/24/32/40/48 (+16% YG)</number></magicDamage> olur. Ayrıca Ahri <number of=\"MovementSpeedDuration\">2</number> saniye içinde azalarak kaybolacak şekilde <speed>%<number of=\"MovementSpeed\" times=\"100\">40</number> Hareket Hızı</speed> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AcquisitionRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusAcquisitionRange": [
+                    725
+                ],
+                "FlameDuration": [
+                    2.5
+                ],
+                "InitialDelay": [
+                    0.25
+                ],
+                "MinionBonusDamageMultiplier": [
+                    2
+                ],
+                "MinionBonusDamageThreshold": [
+                    0.2
+                ],
+                "MovementSpeed": [
+                    0.4
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "OrbitRadius": [
+                    150
+                ],
+                "RepeatDamageMod": [
+                    0.4
+                ],
+                "SecondaryDelay": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "MultiFireDamage": {
+                    "text": "16/24/32/40/48 (+16% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                24,
+                                32,
+                                40,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% YG",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "SingleFireDamage": {
+                    "text": "40/60/80/100/120 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriWDamageMissile",
+                    "movement": "variable",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AhriWMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AhriE",
+            "name": "Ayartan Öpücük",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                975
+            ],
+            "summary": "Ahri'nin gönderdiği öpücük, isabet ettiği rakibe hasar verir, tüm hareket yeteneklerini anında sonlandırır ve hedefi ayartarak uslu uslu Ahri'ye doğru gelmesini sağlar.",
+            "description": "Ahri isabet ettiği ilk rakibi 1.2/1.35/1.5/1.65/1.8 saniyeliğine ayartan ve ona 80/120/160/200/240 (+85% YG) Büyü Hasarı veren bir öpücük gönderir.",
+            "details": "Bu yetenek rakipleri yere savurur.",
+            "markup": "Ahri isabet ettiği ilk rakibi <number of=\"CharmDuration\">1.2/1.35/1.5/1.65/1.8</number> saniyeliğine <status>ayartan</status> ve ona <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+85% YG)</number> Büyü Hasarı</magicDamage> veren bir öpücük gönderir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Süre",
+                    "text": "1.2/1.35/1.5/1.65/1.8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CharmDuration": [
+                    1.2,
+                    1.35,
+                    1.5,
+                    1.65,
+                    1.8
+                ],
+                "SlowPercent": [
+                    -0.65
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+85% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% YG",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriEMissile",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AhriR",
+            "name": "Ruh Saldırısı",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Ahri ileri atılarak yakındaki rakiplere hasar veren öz ışınları gönderir. Ruh Saldırısı, bekleme süresine girmeden önce üç defaya kadar kullanılabilir ve Ahri rakip şampiyonları alt ettikçe ilave kullanımlar kazanır.",
+            "description": "Ahri çevik bir hareketle fırlar ve yakınındaki rakiplere, şampiyonlara öncelik verecek şekilde 3 öz ışını gönderir. Işınların her biri 75/125/175 (+35% YG) Büyü Hasarı verir. Ruh Saldırısı 15 saniye içinde en fazla 2 defa yeniden kullanılabilir.\nBu sırada Öz Hırsızı'yla bir şampiyonun özünü tüketmek, yeniden kullanım aralığını en fazla 10 saniye daha uzatır ve fazladan bir Ruh Saldırısı kullanımı daha kazandırır. En fazla 3 kullanım birikebilir.",
+            "markup": "Ahri çevik bir hareketle fırlar ve yakınındaki rakiplere, şampiyonlara öncelik verecek şekilde <number of=\"RMaxTargetsPerCast\">3</number> öz ışını gönderir. Işınların her biri <magicDamage><number of=\"RCalculatedDamage\">75/125/175 (+35% YG)</number> Büyü Hasarı</magicDamage> verir. <spellName>Ruh Saldırısı</spellName> <number of=\"RRecastWindow\">15</number> saniye içinde en fazla 2 defa <recast>yeniden kullanılabilir</recast>.<br><br>Bu sırada <spellName>Öz Hırsızı</spellName>'yla bir şampiyonun özünü tüketmek, yeniden kullanım aralığını en fazla <number of=\"PDurationExtension\">10</number> saniye daha uzatır ve fazladan bir <spellName>Ruh Saldırısı</spellName> kullanımı daha kazandırır. En fazla <number of=\"RMaxCasts\">3</number> kullanım birikebilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "PDurationExtension": [
+                    10
+                ],
+                "RAPCoefficient": [
+                    0.35
+                ],
+                "RAcquisitionRange": [
+                    600
+                ],
+                "RBaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "RBaseDashSpeed": [
+                    1200
+                ],
+                "RDashCooldown": [
+                    1
+                ],
+                "RDashDistance": [
+                    500
+                ],
+                "RMaxCasts": [
+                    3
+                ],
+                "RMaxTargetsPerCast": [
+                    3
+                ],
+                "RRecastWindow": [
+                    15
+                ],
+                "RResetCasts": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "75/125/175 (+35% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% YG",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RResetCasts": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriRMissile",
+                    "speed": 1400,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hareketli",
+        "Anlık Hasar"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.05421
+        }
+    ],
+    "attack": {
+        "castTime": 0.2994012,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AhriBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AhriCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AhriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

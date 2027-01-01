@@ -1,0 +1,899 @@
+{
+    "id": 111,
+    "alias": "Nautilus",
+    "name": "纳帝鲁斯",
+    "title": "深渊巨人",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/111.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 39,
+        "armorPerLevel": 4.95,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.706,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.612,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 646,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.73,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NautilusPassive",
+            "name": "沉重打击",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "纳帝鲁斯对一名目标发起的首次攻击会造成更高的物理伤害并使其短暂定身。",
+            "description": "纳帝鲁斯对一名目标发起的首次攻击会造成14–116 (等级 1–18) (+100% 攻击力) 物理伤害 并使其 定身持续 0.75/1/1.25/1.5 (等级 1/6/11/16) 秒。",
+            "details": "这个效果在 6 秒内只能对同一个目标作用一次。",
+            "markup": "纳帝鲁斯对一名目标发起的首次攻击会造成<physicalDamage><number of=\"TotalDamageTooltip\">14–116 (等级 1–18) (+100% 攻击力)</number> 物理伤害</physicalDamage> 并使其 <status>定身</status>持续  <number of=\"RootDuration\">0.75/1/1.25/1.5 (等级 1/6/11/16)</number> 秒。",
+            "values": {
+                "PerTargetCD": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "14–116 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110,
+                                116
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.75/1/1.25/1.5 (等级 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "14–116 (等级 1–18) (+100% 攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110,
+                                116
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerTargetCD": [
+                            5
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NautilusAnchorDrag",
+            "name": "深渊铁锚",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                1150
+            ],
+            "summary": "纳帝鲁斯把手中的锚掷出。在与一名敌人碰撞后，锚会将目标与纳帝鲁斯拉到一起，并造成魔法伤害。与地形碰撞时会将纳帝鲁斯拉向它。",
+            "description": "纳帝鲁斯把手中的锚掷出。如果它命中一名敌人，纳帝鲁斯会将自己与目标敌人拉到一起，造成85/125/165/205/245 (+90% 法术强度) 魔法伤害 并短暂晕眩他们。如果巨锚命中地形的话，纳帝鲁斯可以把自己拉向它。",
+            "details": "如果纳帝鲁斯勾到了地形，这个技能的冷却时间会降低 50%，并且回复 50% 魔力消耗。",
+            "markup": "纳帝鲁斯把手中的锚掷出。如果它命中一名敌人，纳帝鲁斯会将自己与目标敌人拉到一起，造成<magicDamage><number of=\"QDamageCalc\">85/125/165/205/245 (+90% 法术强度)</number> 魔法伤害</magicDamage> 并短暂<status>晕眩</status>他们。如果巨锚命中地形的话，纳帝鲁斯可以把自己拉向它。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "伤害",
+                    "text": "85/125/165/205/245"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ],
+                "TerrainManaRefund": [
+                    0.5
+                ],
+                "TerrainReduction": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "85/125/165/205/245 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NautilusAnchorDragMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NautilusPiercingGaze",
+            "name": "巨人之怒",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                350
+            ],
+            "summary": "纳帝鲁斯获得一个短暂的护盾。当护盾存在时，他的攻击会对目标以及目标周围的敌人造成持续伤害。",
+            "description": "纳帝鲁斯获得一个50/60/70/80/90 (+8/9/10/11/12% 最大生命值) 的护盾，持续 6 秒。当护盾存在时，纳帝鲁斯的普攻会在 2 秒内对他的目标以及其周围的敌人造成 30/40/50/60/70 (+40% 法术强度) 额外魔法伤害。",
+            "markup": "纳帝鲁斯获得一个<shield><number of=\"ShieldCalc\">50/60/70/80/90 (+8/9/10/11/12% 最大生命值)</number> 的护盾</shield>，持续 <number of=\"ShieldDuration\">6</number> 秒。当<shield>护盾</shield>存在时，纳帝鲁斯的普攻会在 2 秒内对他的目标以及其周围的敌人造成 <magicDamage><number of=\"DotDamageCalc\">30/40/50/60/70 (+40% 法术强度)</number> 额外魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "魔法伤害",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "最大生命百分比",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "ShieldBase": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "ShieldHealthRatio": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "30/40/50/60/70 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "50/60/70/80/90 (+8/9/10/11/12% 最大生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8/9/10/11/12% 最大生命值",
+                            "values": [
+                                0.08,
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DotDamageAPRatio": [
+                            0.55
+                        ],
+                        "DotDamageBase": [
+                            40,
+                            55,
+                            70,
+                            85,
+                            100
+                        ],
+                        "ShieldBase": [
+                            80,
+                            100,
+                            120,
+                            140,
+                            160
+                        ],
+                        "ShieldHealthRatio": [
+                            0.09,
+                            0.1,
+                            0.11,
+                            0.12,
+                            0.13
+                        ]
+                    },
+                    "formulas": {
+                        "DotDamageCalc": {
+                            "text": "40/55/70/85/100 (+55% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        55,
+                                        70,
+                                        85,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55% 法术强度",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "ShieldCalc": {
+                            "text": "80/100/120/140/160 (+9/10/11/12/13% 最大生命值)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        100,
+                                        120,
+                                        140,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "9/10/11/12/13% 最大生命值",
+                                    "values": [
+                                        0.09,
+                                        0.1,
+                                        0.11,
+                                        0.12,
+                                        0.13
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "纳帝鲁斯获得一个80/100/120/140/160 (+9/10/11/12/13% 最大生命值) 的护盾，持续 6 秒。当护盾存在时，纳帝鲁斯的普攻会在 2 秒内对他的目标以及其周围的敌人造成 40/55/70/85/100 (+55% 法术强度) 额外魔法伤害。",
+                    "markup": "纳帝鲁斯获得一个<shield><number of=\"ShieldCalc\">80/100/120/140/160 (+9/10/11/12/13% 最大生命值)</number> 的护盾</shield>，持续 <number of=\"ShieldDuration\">6</number> 秒。当<shield>护盾</shield>存在时，纳帝鲁斯的普攻会在 2 秒内对他的目标以及其周围的敌人造成 <magicDamage><number of=\"DotDamageCalc\">40/55/70/85/100 (+55% 法术强度)</number> 额外魔法伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700,
+                800,
+                900,
+                1000,
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NautilusSplashZone",
+            "name": "钢铁怒涛",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 魔力",
+            "range": [
+                600
+            ],
+            "summary": "纳帝鲁斯在他身边创造三道爆炸的涌浪。每道爆炸的涌浪都会造成伤害并使敌人缓速。",
+            "description": "纳帝鲁斯在他身边创造三道爆炸的涌浪，每道涌浪都会对范围内的敌人造成 55/90/125/160/195 (+50% 法术强度) 魔法伤害，并使他们缓速 30/35/40/45/50%，此效果会在 1.25 秒内逐渐消退。",
+            "details": "后续爆炸的涌浪造成的伤害减少50%。\n这个技能在首次命中时对野怪造成125/165/205/245/285 (+50% 法术强度)额外伤害。",
+            "markup": "纳帝鲁斯在他身边创造三道爆炸的涌浪，每道涌浪都会对范围内的敌人造成 <magicDamage><number of=\"DamageCalc\">55/90/125/160/195 (+50% 法术强度)</number> 魔法伤害</magicDamage>，并使他们<status>缓速</status> <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>，此效果会在 <number of=\"SlowDuration\">1.25</number> 秒内逐渐消退。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "伤害",
+                    "text": "55/90/125/160/195"
+                },
+                {
+                    "name": "对野怪伤害",
+                    "text": "125/165/205/245/285"
+                },
+                {
+                    "name": "缓速",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MonsterBonusDamage": [
+                    125,
+                    165,
+                    205,
+                    245,
+                    285
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1.25
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "55/90/125/160/195 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "125/165/205/245/285 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                165,
+                                205,
+                                245,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NautilusSplashZoneSplash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NautilusGrandLine",
+            "name": "潜航冲击",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                825
+            ],
+            "summary": "纳帝鲁斯朝地下发出一道冲击波并追踪敌对目标。此冲击波会撕裂地面，并将路径上的敌人击飞至空中。当它追击到敌对目标时，冲击波会爆发，将目标击飞至空中并晕眩他们。",
+            "description": "纳帝鲁斯发出一道冲击波，冲击波会追踪一名敌方英雄，造成 150/275/400 (+80% 法术强度) 魔法伤害，将目标击飞并晕眩，持续 1/1.5/2 秒。其他被冲击波所击中的敌人也会被击飞并晕眩，且受到 125/175/225 (+40% 法术强度) 魔法伤害。",
+            "markup": "纳帝鲁斯发出一道冲击波，冲击波会追踪一名敌方英雄，造成 <magicDamage><number of=\"PrimaryTargetDamage\">150/275/400 (+80% 法术强度)</number> 魔法伤害</magicDamage>，将目标<status>击飞</status>并<status>晕眩</status>，持续 <number of=\"StunDuration\">1/1.5/2</number> 秒。其他被冲击波所击中的敌人也会被<status>击飞</status>并<status>晕眩</status>，且受到 <magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% 法术强度)</number> 魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "路径上伤害",
+                    "text": "150/275/400"
+                },
+                {
+                    "name": "晕眩时间：",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "爆炸伤害",
+                    "text": "125/175/225"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "150/275/400 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "发动者",
+        "控制型"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.05165
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

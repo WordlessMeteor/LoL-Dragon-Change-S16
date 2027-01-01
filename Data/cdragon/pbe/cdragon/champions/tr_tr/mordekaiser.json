@@ -1,0 +1,982 @@
+{
+    "id": 82,
+    "alias": "Mordekaiser",
+    "name": "Mordekaiser",
+    "title": "Demir Hortlak",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/82.png",
+    "resource": "Kalkan",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 645,
+        "healthPerLevel": 104,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MordekaiserPassive",
+            "name": "Karanlık Azap",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserpassive.png",
+            "ranks": 1,
+            "summary": "Mordekaiser şampiyonlara veya canavarlara 3 saldırı veya yetenek isabet ettirmesinin ardından güçlü bir hasar haresi ve hareket hızı kazanır.",
+            "description": "Mordekaiser'in saldırıları fazladan 40% YG Büyü Hasarı verir.\nMordekaiser bir şampiyona veya orman canavarına 3 temel yetenek veya saldırı isabet ettirdiğinde kendisini negatif enerjiyle çevreler. Bu enerji her saniye 5 (+30% YG) artı hedefin azami canının %1–5 (Seviye 1–18) kadarına eşdeğer miktarda büyü hasarı verir ve Mordekaiser'e 3/6/9% (Seviye 1/6/11) Hareket Hızı kazandırır.",
+            "details": "Hasar haresi ve hareket hızı ilavesi 4 saniye boyunca varlığını korur ve bir şampiyon veya orman canavarına isabet eden her yetenek veya saldırı, bu süreyi yeniler.\nBu yetenek canavarlara saniyede en fazla 40–200 (Seviye 1–18) Hasar verebilir.",
+            "markup": "Mordekaiser'in saldırıları fazladan <magicDamage><number of=\"BonusAPAuto\">40% YG</number> Büyü Hasarı</magicDamage> verir.<br><br>Mordekaiser bir şampiyona veya orman canavarına 3 temel yetenek veya saldırı isabet ettirdiğinde kendisini negatif enerjiyle çevreler. Bu enerji <magicDamage>her saniye <number of=\"AuraDamagePerStack\">5 (+30% YG)</number> artı hedefin azami canının %<number of=\"PercentHealthForAura\">1–5 (Seviye 1–18)</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir ve Mordekaiser'e <speed><number of=\"PassiveMovementSpeed\" times=\"100\" unit=\"%\">3/6/9% (Seviye 1/6/11)</number> Hareket Hızı</speed> kazandırır.",
+            "values": {
+                "CombatTrackingDuration": [
+                    4
+                ],
+                "DoTRadius": [
+                    375
+                ],
+                "FuryForAutoHit": [
+                    1
+                ],
+                "FuryForEHit": [
+                    1
+                ],
+                "FuryForQHit": [
+                    1
+                ],
+                "MaximumStacks": [
+                    3
+                ],
+                "MovementSpeed": [
+                    0.03
+                ],
+                "PercentAPAddedToAutos": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "AuraDamagePerStack": {
+                    "text": "5 (+30% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "BonusAPAuto": {
+                    "text": "40% YG",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxAuraMonsterDamage": {
+                    "text": "40–200 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                49.4118,
+                                58.8235,
+                                68.2353,
+                                77.6471,
+                                87.0588,
+                                96.4706,
+                                105.882,
+                                115.294,
+                                124.706,
+                                134.118,
+                                143.529,
+                                152.941,
+                                162.353,
+                                171.765,
+                                181.176,
+                                190.588,
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMovementSpeed": {
+                    "text": "3/6/9% (Seviye 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09,
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthForAura": {
+                    "text": "1–5 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.23529,
+                                1.47059,
+                                1.70588,
+                                1.94118,
+                                2.17647,
+                                2.41176,
+                                2.64706,
+                                2.88235,
+                                3.11765,
+                                3.35294,
+                                3.58824,
+                                3.82353,
+                                4.05882,
+                                4.29412,
+                                4.52941,
+                                4.76471,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "MordekaiserQ",
+            "name": "Mahvet",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                675
+            ],
+            "summary": "Mordekaiser gürzüyle yere bir darbe indirerek isabet alan rakiplere hasar verir. Yetenek tek bir rakibe isabet ettiğinde hasar artar.",
+            "description": "Mordekaiser, Alacakaranlık'la yere bir darbe indirerek 80–143/115–178/150–213/185–248/220–283 (Seviye 1–18) (+70% YG) (+120% ilave SG) Büyü Hasarı verir. Eğer yetenek tek bir rakibe isabet ederse, hasar artarak 104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Seviye 1–18) (+91/94.5/98/101.5/105% YG) (+156/162/168/174/180% ilave SG) olur.",
+            "markup": "Mordekaiser, Alacakaranlık'la yere bir darbe indirerek <magicDamage><number of=\"QDamage\">80–143/115–178/150–213/185–248/220–283 (Seviye 1–18) (+70% YG) (+120% ilave SG)</number> Büyü Hasarı</magicDamage> verir. Eğer yetenek tek bir rakibe isabet ederse, hasar artarak <magicDamage><number of=\"EmpoweredDamageTooltip\">104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Seviye 1–18) (+91/94.5/98/101.5/105% YG) (+156/162/168/174/180% ilave SG)</number></magicDamage> olur.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "Yalnız Bırakma Hasarı",
+                    "text": "130/135/140/145/150%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    0.7
+                ],
+                "IsolationScalar": [
+                    1.3,
+                    1.35,
+                    1.4,
+                    1.45,
+                    1.5
+                ],
+                "IsolationTooltip": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "MaceLength": [
+                    625
+                ],
+                "MaceStartDistance": [
+                    400
+                ],
+                "QBaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "RectangleWidth": [
+                    160
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageTooltip": {
+                    "text": "104–185.9/155.25–240.3/210–298.2/268.25–359.6/330–424.5 (Seviye 1–18) (+91/94.5/98/101.5/105% YG) (+156/162/168/174/180% ilave SG)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    104,
+                                    113.1,
+                                    122.2,
+                                    131.3,
+                                    140.4,
+                                    149.5,
+                                    158.6,
+                                    167.7,
+                                    176.8,
+                                    185.9
+                                ],
+                                [
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    155.25,
+                                    164.7,
+                                    174.15,
+                                    183.6,
+                                    193.05,
+                                    202.5,
+                                    211.95,
+                                    221.4,
+                                    230.85,
+                                    240.3
+                                ],
+                                [
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    210,
+                                    219.8,
+                                    229.6,
+                                    239.4,
+                                    249.2,
+                                    259,
+                                    268.8,
+                                    278.6,
+                                    288.4,
+                                    298.2
+                                ],
+                                [
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    268.25,
+                                    278.4,
+                                    288.55,
+                                    298.7,
+                                    308.85,
+                                    319,
+                                    329.15,
+                                    339.3,
+                                    349.45,
+                                    359.6
+                                ],
+                                [
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    330,
+                                    340.5,
+                                    351,
+                                    361.5,
+                                    372,
+                                    382.5,
+                                    393,
+                                    403.5,
+                                    414,
+                                    424.5
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "91/94.5/98/101.5/105% YG",
+                            "values": [
+                                0.91,
+                                0.945,
+                                0.98,
+                                1.015,
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "156/162/168/174/180% ilave SG",
+                            "values": [
+                                1.56,
+                                1.62,
+                                1.68,
+                                1.74,
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "80–143/115–178/150–213/185–248/220–283 (Seviye 1–18) (+70% YG) (+120% ilave SG)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    87,
+                                    94,
+                                    101,
+                                    108,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143
+                                ],
+                                [
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    115,
+                                    122,
+                                    129,
+                                    136,
+                                    143,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178
+                                ],
+                                [
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    150,
+                                    157,
+                                    164,
+                                    171,
+                                    178,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213
+                                ],
+                                [
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    185,
+                                    192,
+                                    199,
+                                    206,
+                                    213,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248
+                                ],
+                                [
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    220,
+                                    227,
+                                    234,
+                                    241,
+                                    248,
+                                    255,
+                                    262,
+                                    269,
+                                    276,
+                                    283
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% ilave SG",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                675
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MordekaiserW",
+            "name": "Yıkılmaz",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                25000
+            ],
+            "summary": "Mordekaiser bir kalkan oluşturmak için verdiği ve aldığı hasarı biriktirir. İyileşmek için kalkanı tüketebilir.",
+            "description": "Pasif: Mordekaiser verdiği hasarın %45 kadarını ve aldığı hasarın %7.5 kadarını biriktirir.\nAktif: Mordekaiser biriktirdiği hasarı kalkan olarak kazanır. Yeteneği yeniden kullanarak kalan kalkanın %35/37.5/40/42.5/45 kadarını can olarak yenileyebilir.\nAsgari Kalkan: 5% azami can\nAzami Kalkan: 30% azami can",
+            "details": "Kalkan zaman içinde azalır.\nŞampiyonlar dışındaki kaynaklardan biriktirilen hasar %75 azalır.",
+            "markup": "<passive>Pasif:</passive> Mordekaiser verdiği hasarın %<number of=\"DamageConversion\" times=\"100\">45</number> kadarını ve aldığı hasarın %<number of=\"DamageTakenConversion\" times=\"100\">7.5</number> kadarını biriktirir.<br><br><active>Aktif:</active> Mordekaiser biriktirdiği hasarı <shield>kalkan</shield> olarak kazanır. Yeteneği <recast>yeniden kullanarak</recast> <healing>kalan kalkanın %<number of=\"HealingPercent\" times=\"100\">35/37.5/40/42.5/45</number> kadarını can olarak</healing> yenileyebilir.<br><br>Asgari Kalkan: <shield><number of=\"MinHealthTooltip\">5% azami can</number></shield><br>Azami Kalkan: <shield><number of=\"MaxHealthTooltip\">30% azami can</number></shield>",
+            "levelUp": [
+                {
+                    "name": "İyileştirme Yüzdesi",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    0.05
+                ],
+                "DamageConversion": [
+                    0.45
+                ],
+                "DamageTakenConversion": [
+                    0.075
+                ],
+                "DecayPerSecond": [
+                    0.005
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealingPercent": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MaxHealthCap": [
+                    0.3
+                ],
+                "MinionPenalty": [
+                    0.25
+                ],
+                "TimeBeforeDecay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "HealthDecay": {
+                    "text": "0.5% taban can",
+                    "parts": [
+                        {
+                            "by": "base health",
+                            "text": "0.5% taban can",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthTooltip": {
+                    "text": "30% azami can",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "30% azami can",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinHealthTooltip": {
+                    "text": "5% azami can",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% azami can",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MordekaiserE",
+            "name": "Ecelin Eli",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaisere.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                700
+            ],
+            "summary": "Mordekaiser bir alandaki bütün rakipleri çeker.",
+            "description": "Pasif: Mordekaiser %5/9/13/17/21 Büyü Nüfuzu kazanır.\nAktif: Rakipleri kendine çeker ve onlara 60/80/100/120/140 (+45% YG) Büyü Hasarı verir.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Mordekaiser <magicPen>%<number of=\"MagicPen\" times=\"100\">5/9/13/17/21</number> Büyü Nüfuzu</magicPen> kazanır.<br><br><spellActive>Aktif:</spellActive> Rakipleri kendine çeker ve onlara <magicDamage><number of=\"TotalDamage\">60/80/100/120/140 (+45% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Yüzdelik Büyü Nüfuzu",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "DelayBeforeMovement": [
+                    0.5
+                ],
+                "KnockTowardsDistance": [
+                    250
+                ],
+                "MagicPen": [
+                    0.05,
+                    0.09,
+                    0.13,
+                    0.17,
+                    0.21
+                ],
+                "MaxDistance": [
+                    550
+                ],
+                "StandAsideRange": [
+                    900
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/80/100/120/140 (+45% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% YG",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MordekaiserEMissile",
+                    "speed": 3000,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MordekaiserR",
+            "name": "Ölüler Âlemi",
+            "icon": "game/assets/characters/mordekaiser/hud/icons2d/mordekaiserr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                650
+            ],
+            "summary": "Mordekaiser kurbanını farklı bir boyuta sürükleyerek niteliklerinin bir bölümünü çalar. Eğer kurbanını katlederse, hedef yeniden doğana kadar nitelikleri korur.",
+            "description": "Mordekaiser, bir şampiyonu kendisiyle birlikte 7 saniyeliğine Ölüler Âlemi'ne sürgün ederek süre boyunca hedefin temel niteliklerinin %10 kadarını çalar.\nMordekaiser, rakibini Ölüler Âlemi'nde katlederse hedefin ruhunu sömürür ve çaldığı nitelikleri hedef yeniden doğana kadar korur.",
+            "details": "Çalınabilen Temel Nitelikler: Yetenek gücü, saldırı gücü, saldırı hızı, zırh, büyü direnci ve azami can.",
+            "markup": "Mordekaiser, bir şampiyonu kendisiyle birlikte <number of=\"SpiritRealmDuration\">7</number> saniyeliğine Ölüler Âlemi'ne sürgün ederek süre boyunca hedefin temel niteliklerinin %<number of=\"StatStealPercentScalar\" times=\"100\">10</number> kadarını çalar.<br><br>Mordekaiser, rakibini Ölüler Âlemi'nde katlederse hedefin ruhunu sömürür ve çaldığı nitelikleri hedef yeniden doğana kadar korur.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "GhostAPRatio": [
+                    0.6
+                ],
+                "SpiritRealmDuration": [
+                    7
+                ],
+                "StatStealPercentScalar": [
+                    0.1
+                ],
+                "ZoneRadius": [
+                    1200
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "MordekaiserRWispMis",
+                    "speed": 250000
+                },
+                {
+                    "spell": "MordekaiserSoulMissile",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.25,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Düellocu",
+        "Sürekli Hasar"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02619
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MordekaiserBasicAttack",
+            "probability": 1,
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MordekaiserCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MordekaiserBasicAttack2",
+            "castTime": 0.5,
+            "totalTime": 2.366,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

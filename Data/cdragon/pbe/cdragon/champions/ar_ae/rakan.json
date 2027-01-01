@@ -1,0 +1,826 @@
+{
+    "id": 497,
+    "alias": "Rakan",
+    "name": "راكان",
+    "title": "الفاتن",
+    "roles": [
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/497.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 30,
+        "armorPerLevel": 4.9,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 300,
+        "attackSpeed": 0.635,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.635,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 99,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 50,
+        "manaRegen": 1.75,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RakanPassive",
+            "name": "ريش الهلاك",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_p.png",
+            "ranks": 1,
+            "summary": "يكتسب راكان درعًا بشكل دوري.",
+            "description": "كل 40–14.5 (المستوى 1–18)ث، يكسب راكان درعًا بقيمة 30–225 (المستوى 1–18) (+95% قوة القدرة) . تقلص هجمات راكان وقدراته ضد أبطال العدو من فترة التبريد هذه بمقدار 1ث.\nوثبة العاشق - تستطيع زايا وراكان القيام بحركة استدعاء مشتركة.",
+            "markup": "كل <number of=\"ShieldCooldown\">40–14.5 (المستوى 1–18)</number>ث، يكسب راكان درعًا بقيمة <shield><number of=\"TotalShield\">30–225 (المستوى 1–18) (+95% قوة القدرة)</number> </shield>. تقلص هجمات راكان وقدراته ضد أبطال العدو من فترة التبريد هذه بمقدار <number of=\"HitCooldown\">1</number>ث.<br><br><keywordMajor>وثبة العاشق</keywordMajor> - تستطيع زايا وراكان القيام بحركة استدعاء مشتركة.",
+            "values": {
+                "HitCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "40–14.5 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                38.5,
+                                37,
+                                35.5,
+                                34,
+                                32.5,
+                                31,
+                                29.5,
+                                28,
+                                26.5,
+                                25,
+                                23.5,
+                                22,
+                                20.5,
+                                19,
+                                17.5,
+                                16,
+                                14.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "30–225 (المستوى 1–18) (+95% قوة القدرة)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                41.4706,
+                                52.9412,
+                                64.4118,
+                                75.8824,
+                                87.3529,
+                                98.8235,
+                                110.294,
+                                121.765,
+                                133.235,
+                                144.706,
+                                156.176,
+                                167.647,
+                                179.118,
+                                190.588,
+                                202.059,
+                                213.529,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% قوة القدرة",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HitCooldown": [
+                            2
+                        ]
+                    },
+                    "description": "كل 40–14.5 (المستوى 1–18)ث، يكسب راكان درعًا بقيمة 30–225 (المستوى 1–18) (+95% قوة القدرة) . تقلص هجمات راكان وقدراته ضد أبطال العدو من فترة التبريد هذه بمقدار 2ث.\nوثبة العاشق - تستطيع زايا وراكان القيام بحركة استدعاء مشتركة.",
+                    "markup": "كل <number of=\"ShieldCooldown\">40–14.5 (المستوى 1–18)</number>ث، يكسب راكان درعًا بقيمة <shield><number of=\"TotalShield\">30–225 (المستوى 1–18) (+95% قوة القدرة)</number> </shield>. تقلص هجمات راكان وقدراته ضد أبطال العدو من فترة التبريد هذه بمقدار <number of=\"HitCooldown\">2</number>ث.<br><br><keywordMajor>وثبة العاشق</keywordMajor> - تستطيع زايا وراكان القيام بحركة استدعاء مشتركة."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "RakanQ",
+            "name": "ريشة لامعة",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 المانا",
+            "range": [
+                850
+            ],
+            "summary": "يرمي ريشة سحرية تلحق ضرر السحر. إن ضرب بطل أو وحش خارق يمكن راكان من علاج حلفائه.",
+            "description": "يرمي راكان ريشة سحرية تلحق 70/115/160/205/250 (+70% قوة القدرة) ضرر سحر بأول عدو تصيبه.\nإن أصابت الريشة بطلًا أو وحش أدغال خارق، يستعيد راكان 40–210 (المستوى 1–18) (+55% قوة القدرة) الصحة لنفسه وللحلفاء المحيطين بعد 3 ثوان، أو عندما يلمس أحد الحلفاء.",
+            "markup": "يرمي راكان ريشة سحرية تلحق <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+70% قوة القدرة)</number> ضرر سحر</magicDamage> بأول عدو تصيبه.<br><br>إن أصابت الريشة بطلًا أو وحش أدغال خارق، يستعيد راكان <healing><number of=\"TotalHeal\">40–210 (المستوى 1–18) (+55% قوة القدرة)</number> الصحة</healing> لنفسه وللحلفاء المحيطين بعد <number of=\"HealDelay\">3</number> ثوان، أو عندما يلمس أحد الحلفاء.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseCDActual": [
+                    11,
+                    10,
+                    9,
+                    8,
+                    7
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "DamageAPRatio": [
+                    0.7
+                ],
+                "HealAPRatio": [
+                    0.55
+                ],
+                "HealDelay": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "40–210 (المستوى 1–18) (+55% قوة القدرة)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% قوة القدرة",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{b88e1204}": {
+                    "text": "11/10/9/8/7",
+                    "parts": [
+                        {
+                            "values": [
+                                11,
+                                10,
+                                9,
+                                8,
+                                7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            95,
+                            140,
+                            185,
+                            230,
+                            275
+                        ],
+                        "DamageAPRatio": [
+                            0.8
+                        ],
+                        "HealAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "95/140/185/230/275 (+80% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        95,
+                                        140,
+                                        185,
+                                        230,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% قوة القدرة",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHeal": {
+                            "text": "40–210 (المستوى 1–18) (+60% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% قوة القدرة",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يرمي راكان ريشة سحرية تلحق 95/140/185/230/275 (+80% قوة القدرة) ضرر سحر بأول عدو تصيبه.\nإن أصابت الريشة بطلًا أو وحش أدغال خارق، يستعيد راكان 40–210 (المستوى 1–18) (+60% قوة القدرة) الصحة لنفسه وللحلفاء المحيطين بعد 3 ثوان، أو عندما يلمس أحد الحلفاء.",
+                    "markup": "يرمي راكان ريشة سحرية تلحق <magicDamage><number of=\"TotalDamage\">95/140/185/230/275 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> بأول عدو تصيبه.<br><br>إن أصابت الريشة بطلًا أو وحش أدغال خارق، يستعيد راكان <healing><number of=\"TotalHeal\">40–210 (المستوى 1–18) (+60% قوة القدرة)</number> الصحة</healing> لنفسه وللحلفاء المحيطين بعد <number of=\"HealDelay\">3</number> ثوان، أو عندما يلمس أحد الحلفاء."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RakanQMis",
+                    "speed": 1850,
+                    "width": 65,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "RakanQReturnMis",
+                    "speed": 1850,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RakanW",
+            "name": "دخول مهيب",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 المانا",
+            "range": [
+                600
+            ],
+            "summary": "يندفع نحو موقع معين، ويطيح بالأعداء المجاورين في الهواء لدى وصوله.",
+            "description": "يندفع راكان ويدور بشكل متواصل في الهواء، فيسبب إطاحة في الهواء لمدة 1 ثوان ويلحق 70/120/170/220/270 (+80% قوة القدرة) ضرر سحر.",
+            "markup": "يندفع راكان ويدور بشكل متواصل في الهواء، فيسبب <status>إطاحة في الهواء</status> لمدة <number of=\"KnockupDuration\">1</number> ثوان ويلحق <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+80% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "BaseDashSpeed": [
+                    1700
+                ],
+                "BasicBootsSpeedBonus": [
+                    0
+                ],
+                "CompletedBootsSpeedBonus": [
+                    0
+                ],
+                "KnockupDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "E",
+            "spell": "RakanE",
+            "name": "رقصة القتال",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_e.png",
+            "ranks": 5,
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 المانا",
+            "recharge": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "range": [
+                650
+            ],
+            "summary": "يطير نحو بطل حليف ويمنحه درعًا. يمكن إلقاء التعويذة مجددًا مجانًا لفترة قصيرة.",
+            "description": "يندفع راكان إلى بطل حليف، فيمنحه 50/75/100/125/150 (+70% قوة القدرة) درع لمدة 3ث.\nيستطيع راكان إعادة إلقاء هذه القدرة مرة واحدة خلال 5ث.",
+            "details": "يزداد مدى الإلقاء عند الإلقاء على زايا.",
+            "markup": "يندفع راكان إلى بطل حليف، فيمنحه <shield><number of=\"TotalShield\">50/75/100/125/150 (+70% قوة القدرة)</number> درع</shield> لمدة <number of=\"Duration\">3</number>ث.<br><br>يستطيع راكان <recast>إعادة إلقاء</recast> هذه القدرة مرة واحدة خلال <number of=\"RecastWindow\">5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "درع الصحة",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "0"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BonusDashSpeed": [
+                    1150
+                ],
+                "Cooldown": [
+                    20,
+                    18,
+                    16,
+                    14,
+                    12
+                ],
+                "Duration": [
+                    3
+                ],
+                "RecastWindow": [
+                    5
+                ],
+                "XayahBonusDashSpeed": [
+                    1250
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "50/75/100/125/150 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RakanR",
+            "name": "السرعة",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                150
+            ],
+            "summary": "تكسب سرعة حركة، وتسحر من تلمسهم من الأعداء وتلحق ضرر السحر بهم.",
+            "description": "يكسب راكان 75% سرعة حركة لمدة 4ث. يلحق راكان 100/200/300 (+50% قوة القدرة) ضرر سحر ويطبق تأثير الفتنة على الأعداء لمدة 1/1.25/1.5ث في أول مرة يلمسهم. ويمنح أول بطل تم لمسه راكان 150% سرعة حركة متلاشية.",
+            "markup": "يكسب راكان <speed><number of=\"InitialCastSpeed\" unit=\"%\">75%</number> سرعة حركة</speed> لمدة <number of=\"Duration\">4</number>ث. يلحق راكان <magicDamage><number of=\"TotalDamageTooltip\">100/200/300 (+50% قوة القدرة)</number> ضرر سحر</magicDamage> ويطبق تأثير <status>الفتنة</status> على الأعداء لمدة <number of=\"CharmDuration\">1/1.25/1.5</number>ث في أول مرة يلمسهم. ويمنح أول بطل تم لمسه راكان <speed><number of=\"TouchSpeed\" unit=\"%\">150%</number> سرعة حركة متلاشية</speed>.",
+            "levelUp": [
+                {
+                    "name": "مدة السحر",
+                    "text": "1/1.25/1.5"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "100/200/300"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "130/110/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "BuffExtensionDuration": [
+                    0.25
+                ],
+                "CharmDuration": [
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "Duration": [
+                    4
+                ],
+                "InitialCastSpeed": [
+                    75
+                ],
+                "TouchRadius": [
+                    150
+                ],
+                "TouchSpeed": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "100/200/300 (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                150
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "حركة رشيقة",
+        "إعاقة تحكم"
+    ],
+    "since": "7.8",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02093
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RakanBasicAttack",
+            "probability": 1,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "RakanCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "RakanBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

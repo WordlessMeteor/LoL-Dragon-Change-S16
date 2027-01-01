@@ -1,0 +1,507 @@
+{
+    "id": 60015,
+    "alias": "Jade_Sivir",
+    "name": "Sivir",
+    "title": "Die Kampfmeisterin",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60015.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 20,
+        "armorPerLevel": 3.25,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 425,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 3.28,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 82,
+        "healthRegen": 0.96000004,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 246,
+        "manaPerLevel": 43,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 160,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SivirPassive",
+            "name": "Leichtfüßigkeit",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_sprint.png",
+            "ranks": 1,
+            "summary": "Sivir erhält kurzzeitig erhöhtes Lauftempo, wenn sie einen gegnerischen Champion angreift.",
+            "description": "Wenn Sivir einen gegnerischen Champion mit ihren normalen Angriffen oder Fähigkeiten trifft, erhält sie 2 Sekunden lang 50 Lauftempo.",
+            "markup": "Wenn Sivir einen gegnerischen Champion mit ihren normalen Angriffen oder Fähigkeiten trifft, erhält sie <number of=\"HasteDuration\">2</number> Sekunden lang <speed><number of=\"MoveSpeed\">50</number> Lauftempo</speed>.",
+            "values": {
+                "HasteDuration": [
+                    2
+                ],
+                "MoveSpeed": [
+                    50
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SivirQ",
+            "name": "Bumerangklinge",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_spiralblade.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Sivir schleudert ihre Kreuzklinge wie einen Bumerang und verursacht in beiden Richtungen Schaden.",
+            "description": "Sivir schleudert ihre Kreuzklinge wie einen Bumerang, der dem ersten getroffenen Ziel 80/125/170/215/260 (+75% AP) (+100% zusätzlicher Angriffsschaden) magischen Schaden und jedem weiteren Ziel, das kein Champion ist, um 20% verringerten Schaden zufügt, bis zu einem Minimum von 40%.",
+            "markup": "Sivir schleudert ihre Kreuzklinge wie einen Bumerang, der dem ersten getroffenen Ziel <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+75% AP) (+100% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage> und jedem weiteren Ziel, das kein Champion ist, um <number of=\"FallOffRatio\" times=\"100\" unit=\"%\">20%</number> verringerten Schaden zufügt, bis zu einem Minimum von <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Manakosten",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "FallOffMinimum": [
+                    0.4
+                ],
+                "FallOffRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+75% AP) (+100% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SivirQMissile",
+                    "speed": 1350,
+                    "width": 90,
+                    "castRange": [
+                        1250
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SivirW",
+            "name": "Querschläger",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_ricochet.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Sivirs nächster normaler Angriff springt zwischen Zielen hin und her und jeder nachfolgende Treffer verursacht verringerten Schaden.",
+            "description": "Sivirs normaler Angriff springt auf 1/2/3/4/5 zusätzliche Ziele über und verursacht mit jedem Sprung 22% weniger Schaden.",
+            "markup": "Sivirs normaler Angriff springt auf <attention><number of=\"MaxBounces\">1/2/3/4/5</number></attention> zusätzliche Ziele über und verursacht mit jedem Sprung <number of=\"FallOffRatio\" times=\"100\" unit=\"%\">22%</number> weniger Schaden.",
+            "levelUp": [
+                {
+                    "name": "Max. Sprünge",
+                    "text": "1/2/3/4/5"
+                }
+            ],
+            "values": {
+                "BounceRadius": [
+                    500
+                ],
+                "Cost": [
+                    6
+                ],
+                "FallOffRatio": [
+                    0.22
+                ],
+                "MaxBounces": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SivirWAttack",
+                    "speed": 1200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_SivirWAttackBounce",
+                    "speed": 900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SivirE",
+            "name": "Zauberschild",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_spellblock.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Sivir erschafft eine magische Barriere, die eine einzelne gegnerische Fähigkeit blockt. Sie erhält Mana zurück, wenn eine Fähigkeit erfolgreich geblockt wird.",
+            "description": "Sivir erschafft 3 Sekunden lang einen Zauberschild, wodurch die nächste eingehende gegnerische Fähigkeit geblockt wird. Wenn der Schild eine Fähigkeit erfolgreich blockt, erhält Sivir 150 Mana zurück.",
+            "markup": "Sivir erschafft <number of=\"Duration\">3</number> Sekunden lang einen Zauberschild, wodurch die nächste eingehende gegnerische Fähigkeit geblockt wird. Wenn der Schild eine Fähigkeit erfolgreich blockt, erhält Sivir <scaleMana><number of=\"ManaReturn\">150</number> Mana</scaleMana> zurück.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "ManaReturn": [
+                    150
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SivirR",
+            "name": "Auf der Jagd",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sivir_deadeye.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Sivir führt ihre Verbündeten in die Schlacht und gewährt ihnen eine Zeitlang erhöhtes Lauf- und Angriffstempo.",
+            "description": "Sivirs Kampfkraft strahlt 15 Sekunden lang aus und erhöht ihr Angriffstempo um 25/45/65% sowie ihr Lauftempo um 25%. Verbündete in der Nähe erhalten für die Dauer der Fähigkeit 50% von Sivirs Vorteilen.",
+            "markup": "Sivirs Kampfkraft strahlt <number of=\"UltDuration\">15</number> Sekunden lang aus und erhöht ihr <attackSpeed>Angriffstempo um <number of=\"HuntAttackSpeed\" times=\"100\" unit=\"%\">25/45/65%</number></attackSpeed> sowie ihr <speed>Lauftempo um <number of=\"MS\" times=\"100\" unit=\"%\">25%</number></speed>. Verbündete in der Nähe erhalten für die Dauer der Fähigkeit <number of=\"AlliedEffectiveness\" times=\"100\" unit=\"%\">50%</number> von Sivirs Vorteilen.",
+            "levelUp": [
+                {
+                    "name": "Angriffstempo (%)",
+                    "text": "25/45/65%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "AlliedEffectiveness": [
+                    0.5
+                ],
+                "AuraRange": [
+                    1000
+                ],
+                "HuntAttackSpeed": [
+                    0.25,
+                    0.45,
+                    0.65
+                ],
+                "MS": [
+                    0.25
+                ],
+                "UltDuration": [
+                    15
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Flächenschaden",
+        "Normaler Angriff"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.17673048,
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SivirBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SivirCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SivirBasicAttack2",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1127 @@
+{
+    "id": 50,
+    "alias": "Swain",
+    "name": "스웨인",
+    "title": "녹서스 대장군",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/50.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 99,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 34,
+        "magicResistPerLevel": 1.55,
+        "mana": 400,
+        "manaPerLevel": 29,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SwainPassive",
+            "name": "굶주린 새떼",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_p.png",
+            "ranks": 1,
+            "range": [
+                1150
+            ],
+            "description": "스웨인이 제국의 눈, 속박명령, 적 챔피언 사망을 통해 영혼 조각을 획득합니다. 영혼 조각을 모으면 최대 체력의 6%를 회복하고 영구적으로 스웨인의 최대 체력이 15 증가합니다.\n수집한 영혼 조각: @f1@\n총 체력 획득량: 15/중첩",
+            "markup": "스웨인이 <spellName>제국의 눈</spellName>, <spellName>속박명령</spellName>, 적 챔피언 사망을 통해 <font color='#FF3F3F' size='18'>영혼 조각</font>을 획득합니다. <font color='#FF3F3F' size='18'>영혼 조각</font>을 모으면 <healing>최대 체력의 <number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number></healing>를 회복하고 영구적으로 스웨인의 <healing>최대 체력이 <number of=\"HealthIncrement\">15</number></healing> 증가합니다.<br><br>수집한 영혼 조각: @f1@<br>총 체력 획득량: <scaleHealth><number of=\"MaxHealthGained\">15/중첩</number></scaleHealth>",
+            "values": {
+                "HealthIncrement": [
+                    15
+                ],
+                "SoulCollectionRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "MaxHealthGained": {
+                    "text": "15/중첩",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "15/중첩",
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealCalculated": {
+                    "text": "600% / 100 최대 체력",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "600% / 100 최대 체력",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealPercent": {
+                    "text": "6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealthIncrement": [
+                            12
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthGained": {
+                            "text": "12/중첩",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "12/중첩",
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "스웨인이 제국의 눈, 속박명령, 적 챔피언 사망을 통해 영혼 조각을 획득합니다. 영혼 조각을 모으면 최대 체력의 6%를 회복하고 영구적으로 스웨인의 최대 체력이 12 증가합니다.\n수집한 영혼 조각: @f1@\n총 체력 획득량: 12/중첩",
+                    "markup": "스웨인이 <spellName>제국의 눈</spellName>, <spellName>속박명령</spellName>, 적 챔피언 사망을 통해 <font color='#FF3F3F' size='18'>영혼 조각</font>을 획득합니다. <font color='#FF3F3F' size='18'>영혼 조각</font>을 모으면 <healing>최대 체력의 <number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number></healing>를 회복하고 영구적으로 스웨인의 <healing>최대 체력이 <number of=\"HealthIncrement\">12</number></healing> 증가합니다.<br><br>수집한 영혼 조각: @f1@<br>총 체력 획득량: <scaleHealth><number of=\"MaxHealthGained\">12/중첩</number></scaleHealth>"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castRange": [
+                1150
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SwainQ",
+            "name": "죽음의 손길",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 마나",
+            "range": [
+                750
+            ],
+            "summary": "스웨인이 섬뜩한 힘을 지닌 번개를 여러 갈래 방출합니다. 적중당한 적이 죽으면 번개가 해당 유닛을 관통합니다. 적중한 번개의 수에 따라 피해량도 증가합니다.",
+            "description": "스웨인이 섬뜩한 번개를 5개 방출해 60/90/120/150/180 (+45% 주문력)의 마법 피해를 입힙니다. 번개가 여러 번 적중하면 두 번째 번개부터 번개당 15/22.5/30/37.5/45 (+11.25% 주문력)의 마법 피해를 추가로 입힙니다. (최대 120/180/240/300/360 (+90% 주문력)의 마법 피해)",
+            "markup": "스웨인이 섬뜩한 번개를 5개 방출해 <magicDamage><number of=\"InitialDamage\">60/90/120/150/180 (+45% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 번개가 여러 번 적중하면 두 번째 번개부터 번개당 <magicDamage><number of=\"ExtraBoltDamage\">15/22.5/30/37.5/45 (+11.25% 주문력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다. (최대 <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+90% 주문력)</number>의 마법 피해</magicDamage>)",
+            "levelUp": [
+                {
+                    "name": "번개 피해량",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BoundaryCheckRange": [
+                    725
+                ],
+                "ExtraBoltRatio": [
+                    0.25
+                ],
+                "FirstBoltAPRatio": [
+                    0.45
+                ],
+                "MaxDamageMultiTOOLTIP": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExtraBoltDamage": {
+                    "text": "15/22.5/30/37.5/45 (+11.25% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "11.25% 주문력",
+                            "values": [
+                                0.1125
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+45% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 주문력",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+90% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 주문력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SwainW",
+            "name": "제국의 눈",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 마나",
+            "range": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "summary": "스웨인이 악마의 눈을 소환해 적에게 피해를 입히고 둔화시킵니다. 챔피언이 적중당하면 모습이 드러나고 스웨인은 영혼 조각을 얻습니다.",
+            "description": "스웨인이 악마의 눈을 소환해 1.5초 동안 일정 지역을 드러낸 후 70/115/160/205/250 (+60% 주문력)의 마법 피해를 입히고 1.5초 동안 50% 둔화시킵니다.\n챔피언이 적중당하면 스웨인이 영혼 조각을 얻고 6초 동안 적중당한 챔피언의 모습을 드러냅니다.",
+            "details": "미니언에게는 35/57.5/80/102.5/125 (+30% 주문력)의 피해를 입힙니다.",
+            "markup": "스웨인이 악마의 눈을 소환해 1.5초 동안 일정 지역을 드러낸 후 <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">1.5</number>초 동안 <number of=\"Slow\" times=\"-100\" unit=\"%\">50%</number> <status>둔화</status>시킵니다.<br><br>챔피언이 적중당하면 스웨인이 <font color='#FF3F3F' size='18'>영혼 조각</font>을 얻고 <number of=\"RevealDuration\">6</number>초 동안 적중당한 챔피언의 모습을 드러냅니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "사거리",
+                    "text": "5500/6000/6500/7000/7500"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "EffectRadius": [
+                    325
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RevealDuration": [
+                    6
+                ],
+                "Slow": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    420
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "35/57.5/80/102.5/125 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                57.5,
+                                80,
+                                102.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "displayRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SwainE",
+            "name": "속박명령",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                850
+            ],
+            "summary": "스웨인이 전방으로 악마의 파동을 방출합니다. 파동은 다시 스웨인에게 돌아오며 부딪힌 적을 모두 속박합니다. 이후 속박한 챔피언을 모두 가까이 끌어당길 수 있습니다. 악의 승천 사용 중에는 이 스킬의 재사용 대기시간이 더 짧습니다.",
+            "description": "스웨인이 악마의 파동을 발사합니다. 파동은 돌아오며 처음으로 적에게 부딪히는 순간 폭발해 90/130/170/210/250 (+70% 주문력)의 마법 피해를 입히고 대상 지역에 있는 적을 1.5초 동안 속박합니다.\n챔피언을 속박하면 이 스킬을 다시 사용해 속박명령으로 속박된 모든 챔피언을 끌어당겨 챔피언 하나당 영혼 조각 하나를 획득할 수 있습니다.",
+            "details": "속박명령이 속박된 챔피언의 모습을 일시적으로 드러냅니다.",
+            "markup": "스웨인이 악마의 파동을 발사합니다. 파동은 돌아오며 처음으로 적에게 부딪히는 순간 폭발해 <magicDamage><number of=\"SecondaryDamage\">90/130/170/210/250 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고 대상 지역에 있는 적을 <number of=\"RootDuration\">1.5</number>초 동안 <status>속박</status>합니다.<br><br>챔피언을 <status>속박</status>하면 이 스킬을 다시 사용해 <spellName>속박명령</spellName>으로 <status>속박</status>된 모든 챔피언을 끌어당겨 챔피언 하나당 <font color='#FF3F3F' size='18'>영혼 조각</font> 하나를 획득할 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    0.2
+                ],
+                "E2Damage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "E2Ratio": [
+                    0.7
+                ],
+                "ExplosionRadius": [
+                    205
+                ],
+                "PullDistance": [
+                    290
+                ],
+                "RootDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "SecondaryDamage": {
+                    "text": "90/130/170/210/250 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SwainE2",
+                    "name": "속박명령",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_e2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "range": [
+                        1150
+                    ],
+                    "description": "속박명령으로 속박된 모든 챔피언을 끌어당기고 한 챔피언당 영혼 조각 하나를 얻습니다.",
+                    "markup": "<spellName>속박명령</spellName>으로 <status>속박</status>된 모든 챔피언을 끌어당기고 한 챔피언당 <font color='#FF3F3F' size='18'>영혼 조각</font> 하나를 얻습니다.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SwainE",
+                            "movement": "accelerating",
+                            "speed": 1125,
+                            "width": 85,
+                            "minSpeed": 1125,
+                            "maxSpeed": 1800,
+                            "acceleration": 1125,
+                            "castRange": [
+                                850
+                            ]
+                        },
+                        {
+                            "spell": "SwainEReturnMissile",
+                            "movement": "accelerating",
+                            "speed": 2000,
+                            "width": 90,
+                            "minSpeed": 2000,
+                            "maxSpeed": 2800,
+                            "acceleration": 2000,
+                            "castRange": [
+                                1600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1150
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SwainE",
+                    "movement": "accelerating",
+                    "speed": 1125,
+                    "width": 85,
+                    "minSpeed": 1125,
+                    "maxSpeed": 1800,
+                    "acceleration": 1125,
+                    "castRange": [
+                        850
+                    ]
+                },
+                {
+                    "spell": "SwainEReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 2000,
+                    "maxSpeed": 2800,
+                    "acceleration": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SwainR",
+            "name": "악의 승천",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                650
+            ],
+            "summary": "스웨인이 악마로 변신해 근처 적 챔피언, 미니언, 중립 몬스터에게서 생명력을 흡수합니다. 악의 불길을 사용하면 주변 적을 학살하고 둔화시킵니다. 이 형태는 스웨인이 적 챔피언을 흡수하는 한 무기한 지속됩니다.",
+            "description": "스웨인이 악을 끌어내 15/25/35 (+4% 주문력)의 마법 피해를 입히고 매초 주변 적의 체력을 15/30/45 (+5% 주문력) (+1.5% 추가 체력) 흡수합니다. 악마의 기운은 시간이 지나면서 소진되지만 적 챔피언을 흡수해 무한히 충전할 수 있으며 챔피언 처치 관여 시 완전히 충전됩니다.\n2초 후 그리고 8초가 지날 때마다 스웨인이 변신 상태에서 악의 불길을 사용해 적에게 150/250/350 (+40% 주문력)의 마법 피해를 입히고 50% 둔화시킬 수 있습니다. 둔화 효과는 1.5초에 걸쳐 사라집니다.",
+            "details": "챔피언이 아닌 적을 상대로는 회복되는 체력이 10%까지 감소합니다.\n매초 악마의 기운이 10씩 소진되며 5초 후에는 15씩 소진됩니다.\n챔피언에게서 흡수하는 동안에는 악마의 기운을 매초 20씩 회복합니다.",
+            "markup": "스웨인이 악을 끌어내 <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% 주문력)</number>의 마법 피해</magicDamage>를 입히고 매초 주변 적의 <healing>체력을 <number of=\"HealingCalc\">15/30/45 (+5% 주문력) (+1.5% 추가 체력)</number></healing> 흡수합니다. 악마의 기운은 시간이 지나면서 소진되지만 적 챔피언을 흡수해 무한히 충전할 수 있으며 챔피언 처치 관여 시 완전히 충전됩니다.<br><br><number of=\"DemonflareCastDelay\">2</number>초 후 그리고 <number of=\"DemonflareCooldownTooltip\">8</number>초가 지날 때마다 스웨인이 변신 상태에서 <spellName>악의 불길</spellName>을 사용해 적에게 <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number> <status>둔화</status>시킬 수 있습니다. 둔화 효과는 <number of=\"DemonflareSlowDuration\">1.5</number>초에 걸쳐 사라집니다.",
+            "levelUp": [
+                {
+                    "name": "흡수 피해량",
+                    "text": "15/25/35"
+                },
+                {
+                    "name": "흡수 회복량",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "악의 불길 피해량",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "AmpTime": [
+                    5
+                ],
+                "BasePercentHealthSteal": [
+                    0
+                ],
+                "DamageAPRatio": [
+                    0.04
+                ],
+                "DamagePerSecond": [
+                    15,
+                    25,
+                    35
+                ],
+                "DegenAmpAmount": [
+                    15
+                ],
+                "DemonPowerDegen": [
+                    10
+                ],
+                "DemonPowerMax": [
+                    50
+                ],
+                "DemonPowerRegen": [
+                    20
+                ],
+                "DemonflareCastDelay": [
+                    2
+                ],
+                "DemonflareCooldownTooltip": [
+                    8
+                ],
+                "DemonflareDamageBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "DemonflareDamageRatio": [
+                    0.4
+                ],
+                "DemonflareSlowAmount": [
+                    0.5
+                ],
+                "DemonflareSlowDuration": [
+                    1.5
+                ],
+                "DotDuration": [
+                    0
+                ],
+                "HealAPRatio": [
+                    0.05
+                ],
+                "HealHPRatio": [
+                    0.015
+                ],
+                "HealPerSecond": [
+                    15,
+                    30,
+                    45
+                ],
+                "MaxDemonflareCast": [
+                    100
+                ],
+                "MinDamage": [
+                    0
+                ],
+                "MinionMonsterHealReduction": [
+                    0.1
+                ],
+                "TicksPerSecond": [
+                    0
+                ],
+                "TimeBetweenTicks": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "15/25/35 (+4% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 주문력",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "DemonflareDamageTotal": {
+                    "text": "150/250/350 (+40% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "HealingCalc": {
+                    "text": "15/30/45 (+5% 주문력) (+1.5% 추가 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 주문력",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.5% 추가 체력",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "MinionMonsterHeal": {
+                    "text": "1.5/3/4.5 (+0.5% 주문력) (+0.15% 추가 체력)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5,
+                                3,
+                                4.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% 주문력",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.15% 추가 체력",
+                            "values": [
+                                0.0015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DegenAmpAmount": [
+                            20
+                        ],
+                        "DemonPowerDegen": [
+                            15
+                        ],
+                        "DemonPowerRegen": [
+                            25
+                        ],
+                        "HealHPRatio": [
+                            0.01
+                        ],
+                        "HealPerSecond": [
+                            10,
+                            15,
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingCalc": {
+                            "text": "10/15/20 (+5% 주문력) (+1% 추가 체력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% 주문력",
+                                    "values": [
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "1% 추가 체력",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionMonsterHeal": {
+                            "text": "1/1.5/2 (+0.5% 주문력) (+0.1% 추가 체력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.5% 주문력",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.1% 추가 체력",
+                                    "values": [
+                                        0.001
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "스웨인이 악을 끌어내 15/25/35 (+4% 주문력)의 마법 피해를 입히고 매초 주변 적의 체력을 10/15/20 (+5% 주문력) (+1% 추가 체력) 흡수합니다. 악마의 기운은 시간이 지나면서 소진되지만 적 챔피언을 흡수해 무한히 충전할 수 있으며 챔피언 처치 관여 시 완전히 충전됩니다.\n2초 후 그리고 8초가 지날 때마다 스웨인이 변신 상태에서 악의 불길을 사용해 적에게 150/250/350 (+40% 주문력)의 마법 피해를 입히고 50% 둔화시킬 수 있습니다. 둔화 효과는 1.5초에 걸쳐 사라집니다.",
+                    "markup": "스웨인이 악을 끌어내 <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% 주문력)</number>의 마법 피해</magicDamage>를 입히고 매초 주변 적의 <healing>체력을 <number of=\"HealingCalc\">10/15/20 (+5% 주문력) (+1% 추가 체력)</number></healing> 흡수합니다. 악마의 기운은 시간이 지나면서 소진되지만 적 챔피언을 흡수해 무한히 충전할 수 있으며 챔피언 처치 관여 시 완전히 충전됩니다.<br><br><number of=\"DemonflareCastDelay\">2</number>초 후 그리고 <number of=\"DemonflareCooldownTooltip\">8</number>초가 지날 때마다 스웨인이 변신 상태에서 <spellName>악의 불길</spellName>을 사용해 적에게 <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number> <status>둔화</status>시킬 수 있습니다. 둔화 효과는 <number of=\"DemonflareSlowDuration\">1.5</number>초에 걸쳐 사라집니다."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "SwainRSoulFlare",
+                    "name": "악의 불길",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        8
+                    ],
+                    "costText": "소모값 없음",
+                    "range": [
+                        700
+                    ],
+                    "description": "스웨인이 영혼의 불길을 터트리며 150/250/350 (+40% 주문력)의 마법 피해를 입히고 적을 50% 둔화시킵니다. 둔화 효과는 1.5초간 점차 감소합니다.",
+                    "markup": "스웨인이 영혼의 불길을 터트리며 <magicDamage><number of=\"SwainR:DemonflareDamageTotal\">150/250/350 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입히고 적을 <number of=\"SwainR:DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number> <status>둔화</status>시킵니다. 둔화 효과는 <number of=\"SwainR:DemonflareSlowDuration\">1.5</number>초간 점차 감소합니다.",
+                    "formulas": {
+                        "SwainR:DemonflareDamageTotal": {
+                            "text": "150/250/350 (+40% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowAmount": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowDuration": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        1100
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "전투 마법사",
+        "자가 체력 회복"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01639
+        }
+    ],
+    "attack": {
+        "castTime": 0.224,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SwainBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

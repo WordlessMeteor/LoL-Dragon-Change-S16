@@ -1,0 +1,798 @@
+{
+    "id": 60266,
+    "alias": "Jade_Aatrox",
+    "name": "Атрокс",
+    "title": "Клинок даркинов",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60266.png",
+    "resource": "Колодец крови",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 17.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 150,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 480,
+        "healthPerLevel": 85,
+        "healthRegen": 1.25,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 75,
+        "manaPerLevel": 45,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AatroxPassive",
+            "name": "Колодец крови",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "При применении умения, стоящего здоровья, Атрокс сохраняет часть нанесенного себе урона в виде крови в Колодце. Получив смертельный урон, Атрокс в течение некоторого времени поглощает сохраненную в Колодце кровь, восстанавливая себе здоровье. Его скорость атаки выше на 1% за каждые 2% наполнения Колодца.",
+            "description": "Атрокс сохраняет наносимый себе урон от умений в Колодце крови, получая 1% скорости атаки за сохранение кажд. 2%.\nПолучив смертельный урон, Атрокс опустошает Колодец крови, чтобы отсрочить смерть; он восстанавливает 35% макс. маны–135% макс. маны здоровья за 3 сек. Перезарядка 225/200/175/150 (Уровень 1/6/11/16) сек.",
+            "details": "Вне боя Колодец крови Атрокса истощается на 2% макс. маны в секунду.",
+            "markup": "Атрокс сохраняет наносимый себе урон от умений в <keywordMajor>Колодце крови</keywordMajor>, получая <attackSpeed><number of=\"AttackSpeedGain\" unit=\"%\">1%</number> скорости атаки</attackSpeed> за сохранение кажд. <number of=\"SpeedPerBloodWell\" unit=\"%\">2%</number>.<br><br>Получив смертельный урон, Атрокс опустошает <keywordMajor>Колодец крови</keywordMajor>, чтобы отсрочить смерть; он восстанавливает <healing><number of=\"{e8933305}\">35% макс. маны</number>–<number of=\"{735c0acf}\">135% макс. маны</number> здоровья</healing> за <number of=\"HealthGainDuration\">3</number> сек. Перезарядка <number of=\"PassiveCooldown\">225/200/175/150 (Уровень 1/6/11/16)</number> сек.",
+            "values": {
+                "AttackSpeedGain": [
+                    1
+                ],
+                "DecayRate": [
+                    2
+                ],
+                "HealthGainDuration": [
+                    3
+                ],
+                "SpeedPerBloodWell": [
+                    2
+                ],
+                "TotalPoolPercentage": [
+                    35
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "225/200/175/150 (Уровень 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                225,
+                                225,
+                                225,
+                                225,
+                                225,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                175,
+                                175,
+                                175,
+                                175,
+                                175,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{735c0acf}": {
+                    "text": "135% макс. маны",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "135% макс. маны",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                },
+                "{a95da23c}": {
+                    "text": "2% макс. маны",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% макс. маны",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{e8933305}": {
+                    "text": "35% макс. маны",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% макс. маны",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AatroxQ",
+            "name": "Темный полет",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "costText": "10% тек. здоровья (10% текущего здоровья).",
+            "range": [
+                650
+            ],
+            "summary": "Атрокс взмывает вверх и обрушивается в указанное место, нанося урон всем окружающим врагам и подбрасывая тех из них, кто оказался в центре удара.",
+            "description": "Атрокс взмывает вверх и обрушивается вниз, нанося 70/115/160/205/250 (+60% доп. силы атаки) ед. физ. урона всем окружающим врагам и на 1 сек. подбрасывая тех из них, кто оказался в центре удара.",
+            "markup": "Атрокс взмывает вверх и обрушивается вниз, нанося <physicalDamage><number of=\"QDamage\">70/115/160/205/250 (+60% доп. силы атаки)</number> ед. физ. урона</physicalDamage> всем окружающим врагам и на <number of=\"QKnockupDuration\">1</number> сек. <status>подбрасывая</status> тех из них, кто оказался в центре удара.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "QBonusADRatio": [
+                    0.6
+                ],
+                "QDamageRadius": [
+                    310
+                ],
+                "QHealthCostPercent": [
+                    0.1
+                ],
+                "QKnockupDuration": [
+                    1
+                ],
+                "QKnockupRadius": [
+                    190
+                ],
+                "QMaxLeapRange": [
+                    650
+                ]
+            },
+            "formulas": {
+                "HealthCost": {
+                    "text": "10% текущего здоровья",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "10% текущего здоровья",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "70/115/160/205/250 (+60% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% доп. силы атаки",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "area"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AatroxW",
+            "name": "Жажда крови / Цена крови",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_w2.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "Без затрат",
+            "summary": "Когда умение включено, Атрокс при каждой 3-й автоатаке наносит доп. урон за счет собственного здоровья. Когда умение выключено, Атрокс при каждой 3-й автоатаке восстанавливает здоровье.",
+            "description": "Переключение: Атрокс переключается между Жаждой крови и Ценой крови, получая доп. эффекты при каждой 3-й автоатаке.\nЖажда крови: Атрокс восстанавливает 20/25/30/35/40 (+25% доп. силы атаки) здоровья (растет до 60/75/90/105/120 (+75% доп. силы атаки), если здоровья менее 50%).\nЦена крови: Атрокс наносит дополнительно 60/95/130/165/200 (+100% доп. силы атаки) ед. физ. урона, теряя 15/23.75/32.5/41.25/50 (+25% доп. силы атаки) здоровья.",
+            "markup": "<toggle>Переключение:</toggle> Атрокс переключается между <keywordMajor>Жаждой крови</keywordMajor> и <keywordMajor>Ценой крови</keywordMajor>, получая доп. эффекты при каждой <attention>3-й</attention> автоатаке.<br><br><keywordMajor>Жажда крови:</keywordMajor> Атрокс восстанавливает <healing><number of=\"{fc3ca7f8}\">20/25/30/35/40 (+25% доп. силы атаки)</number> здоровья</healing> (растет до <healing><number of=\"{049d8bc1}\">60/75/90/105/120 (+75% доп. силы атаки)</number></healing>, если здоровья менее <scaleHealth><number of=\"LowHealthPercent\" unit=\"%\">50%</number></scaleHealth>).<br><br><keywordMajor>Цена крови:</keywordMajor> Атрокс наносит дополнительно <physicalDamage><number of=\"WDamage\">60/95/130/165/200 (+100% доп. силы атаки)</number> ед. физ. урона</physicalDamage>, <font color='#FF3300'>теряя <number of=\"{10284fb6}\">15/23.75/32.5/41.25/50 (+25% доп. силы атаки)</number> здоровья</font>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Исцеление",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "LowHealthPercent": [
+                    50
+                ],
+                "WBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "WBaseHeal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WDamageADRatio": [
+                    1
+                ],
+                "WHealADRatio": [
+                    0.25
+                ],
+                "WLowHealthHealBonus": [
+                    3
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "60/95/130/165/200 (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{049d8bc1}": {
+                    "text": "60/75/90/105/120 (+75% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% доп. силы атаки",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{10284fb6}": {
+                    "text": "15/23.75/32.5/41.25/50 (+25% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                23.75,
+                                32.5,
+                                41.25,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% доп. силы атаки",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{4e552c11}": {
+                    "text": "60/75/90/105/120 (+75% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% доп. силы атаки",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{fc3ca7f8}": {
+                    "text": "20/25/30/35/40 (+25% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% доп. силы атаки",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AatroxE",
+            "name": "Клинки мучений",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "5% тек. здоровья (5% текущего здоровья).",
+            "range": [
+                1000
+            ],
+            "summary": "Атрокс высвобождает магическую силу своего клинка, нанося урон всем пораженным врагам и замедляя их.",
+            "description": "Атрокс высвобождает магическую силу своего клинка, нанося 75/120/165/210/255 (+60% силы умений) (+60% доп. силы атаки) ед. маг. урона всем пораженным врагам и замедляя их на 40% на 1.75/2/2.25/2.5/2.75 сек.",
+            "markup": "Атрокс высвобождает магическую силу своего клинка, нанося <magicDamage><number of=\"EDamage\">75/120/165/210/255 (+60% силы умений) (+60% доп. силы атаки)</number> ед. маг. урона</magicDamage> всем пораженным врагам и <status>замедляя</status> их на <number of=\"ESlowAmount\" unit=\"%\">40%</number> на <number of=\"ESlowDuration\">1.75/2/2.25/2.5/2.75</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Продолжительность",
+                    "text": "1.75/2/2.25/2.5/2.75"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "EAPRatio": [
+                    0.6
+                ],
+                "EBaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EBonusADRatio": [
+                    0.6
+                ],
+                "EHealthCostPercent": [
+                    0.05
+                ],
+                "ESlowAmount": [
+                    40
+                ],
+                "ESlowDuration": [
+                    1.75,
+                    2,
+                    2.25,
+                    2.5,
+                    2.75
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "75/120/165/210/255 (+60% силы умений) (+60% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% доп. силы атаки",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "HealthCost": {
+                    "text": "5% текущего здоровья",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "5% текущего здоровья",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxEConeMissile",
+                    "speed": 1250,
+                    "width": 40,
+                    "castRange": [
+                        1080
+                    ]
+                },
+                {
+                    "spell": "Jade_AatroxEConeMissile2",
+                    "speed": 1250,
+                    "width": 15,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AatroxR",
+            "name": "Резня",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "costText": "Без затрат",
+            "range": [
+                25000
+            ],
+            "summary": "Атрокс насыщается кровью врагов, нанося урон вражеским чемпионам вокруг. Его скорость атаки и дальность атаки на короткое время растут.",
+            "description": "Атрокс насыщается кровью врагов, нанося 200/300/400 (+100% силы умений) ед. маг. урона враж. чемпионам вокруг. Его скорость атаки растет на 40/50/60%, он получает 175 дальности атаки на 12 сек.",
+            "markup": "Атрокс насыщается кровью врагов, нанося <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% силы умений)</number> ед. маг. урона</magicDamage> враж. чемпионам вокруг. Его <attackSpeed>скорость атаки растет на <number of=\"RAttackSpeed\" times=\"100\" unit=\"%\">40/50/60%</number></attackSpeed>, он получает <attention><number of=\"RBonusRange\">175</number> дальности атаки</attention> на <number of=\"RDuration\">12</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Скорость атаки",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RBonusRange": [
+                    175
+                ],
+                "RDuration": [
+                    12
+                ],
+                "RRadius": [
+                    550
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxRHeal",
+                    "speed": 1500,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Стаб. урон",
+        "Самолечение"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack"
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack1"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

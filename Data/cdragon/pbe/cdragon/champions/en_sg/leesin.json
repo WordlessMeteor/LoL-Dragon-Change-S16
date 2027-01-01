@@ -1,0 +1,903 @@
+{
+    "id": 64,
+    "alias": "LeeSin",
+    "name": "Lee Sin",
+    "title": "the Blind Monk",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/64.png",
+    "resource": "Energy",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 108,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeeSinPassive",
+            "name": "Flurry",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinp.png",
+            "ranks": 1,
+            "summary": "After Lee Sin uses an ability, his next 2 basic attacks gain Attack Speed and return Energy.",
+            "description": "Lee Sin's Abilities grant him 40% Attack Speed for two Attacks. The first Attack restores 20/30/40 (level 1/7/13) Energy and the second restores 10/15/20 (level 1/7/13) Energy.",
+            "markup": "Lee Sin's Abilities grant him <attackSpeed><number of=\"PassiveAS\" unit=\"%\">40%</number> Attack Speed</attackSpeed> for two Attacks. The first Attack restores <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (level 1/7/13)</number> Energy</keywordMajor> and the second restores <keywordMajor><number of=\"EnergyReturn\">10/15/20 (level 1/7/13)</number> Energy</keywordMajor>.",
+            "values": {
+                "FirstHitEnergyMult": [
+                    2
+                ],
+                "PassiveAS": [
+                    40
+                ]
+            },
+            "formulas": {
+                "EnergyReturn": {
+                    "text": "10/15/20 (level 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TTFirstHitEnergy": {
+                    "text": "20/30/40 (level 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "PassiveAS": [
+                            50
+                        ]
+                    },
+                    "description": "Lee Sin's Abilities grant him 50% Attack Speed for two Attacks. The first Attack restores 20/30/40 (level 1/7/13) Energy and the second restores 10/15/20 (level 1/7/13) Energy.",
+                    "markup": "Lee Sin's Abilities grant him <attackSpeed><number of=\"PassiveAS\" unit=\"%\">50%</number> Attack Speed</attackSpeed> for two Attacks. The first Attack restores <keywordMajor><number of=\"TTFirstHitEnergy\">20/30/40 (level 1/7/13)</number> Energy</keywordMajor> and the second restores <keywordMajor><number of=\"EnergyReturn\">10/15/20 (level 1/7/13)</number> Energy</keywordMajor>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeeSinQOne",
+            "name": "Sonic Wave / Resonating Strike",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinq1.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energy",
+            "range": [
+                1100
+            ],
+            "summary": "Sonic Wave: Lee Sin projects a discordant wave of sound to locate his enemies, dealing physical damage to the first enemy it encounters. If Sonic Wave hits, Lee Sin can cast Resonating Strike for the next 3 seconds.\nResonating Strike: Lee Sin dashes to the enemy hit by Sonic Wave, dealing physical damage based on the target's missing Health.",
+            "description": "Lee Sin projects a discordant wave of sound, dealing 60/90/120/150/180 (+90% bonus AD) physical damage to the first enemy hit, granting True Sight of them, and allows Lee Sin to Recast for the next 3 seconds.\nRecast: Lee Sin dashes to the enemy hit by the sound wave, dealing between 60/90/120/150/180 (+90% bonus AD) to 120/180/240/300/360 (+180% bonus AD) physical damage scaling with the target's missing Health.",
+            "markup": "Lee Sin projects a discordant wave of sound, dealing <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% bonus AD)</number> physical damage</physicalDamage> to the first enemy hit, granting <keywordStealth>True Sight</keywordStealth> of them, and allows Lee Sin to <recast>Recast</recast> for the next <number of=\"ReactivateTime\">3</number> seconds.<br><br><recast>Recast:</recast> Lee Sin dashes to the enemy hit by the sound wave, dealing between <physicalDamage><number of=\"RecastDamage\">60/90/120/150/180 (+90% bonus AD)</number> to <number of=\"EmpoweredDamage\">120/180/240/300/360 (+180% bonus AD)</number> physical damage</physicalDamage> scaling with the target's missing Health.",
+            "levelUp": [
+                {
+                    "name": "Sonic Wave Damage",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Resonating Strike Minimum Base Damage",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Resonating Strike Maximum Base Damage",
+                    "text": "120/180/240/300/360"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "CherryBonusHaste": [
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "Q1ADRatio": [
+                    0.9
+                ],
+                "Q1BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2ADRatio": [
+                    0.9
+                ],
+                "Q2BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Q2MaxMissingHealthMod": [
+                    1
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "120/180/240/300/360 (+180% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% bonus AD",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+90% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bonus AD",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "60/90/120/150/180 (+90% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bonus AD",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "KIWI": {
+                    "values": {
+                        "Q2BaseDamage": [
+                            80,
+                            120,
+                            160,
+                            200,
+                            240
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "160/240/320/400/480 (+180% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        160,
+                                        240,
+                                        320,
+                                        400,
+                                        480
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "180% bonus AD",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecastDamage": {
+                            "text": "80/120/160/200/240 (+90% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% bonus AD",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin projects a discordant wave of sound, dealing 60/90/120/150/180 (+90% bonus AD) physical damage to the first enemy hit, granting True Sight of them, and allows Lee Sin to Recast for the next 3 seconds.\nRecast: Lee Sin dashes to the enemy hit by the sound wave, dealing between 80/120/160/200/240 (+90% bonus AD) to 160/240/320/400/480 (+180% bonus AD) physical damage scaling with the target's missing Health.",
+                    "markup": "Lee Sin projects a discordant wave of sound, dealing <physicalDamage><number of=\"InitialDamage\">60/90/120/150/180 (+90% bonus AD)</number> physical damage</physicalDamage> to the first enemy hit, granting <keywordStealth>True Sight</keywordStealth> of them, and allows Lee Sin to <recast>Recast</recast> for the next <number of=\"ReactivateTime\">3</number> seconds.<br><br><recast>Recast:</recast> Lee Sin dashes to the enemy hit by the sound wave, dealing between <physicalDamage><number of=\"RecastDamage\">80/120/160/200/240 (+90% bonus AD)</number> to <number of=\"EmpoweredDamage\">160/240/320/400/480 (+180% bonus AD)</number> physical damage</physicalDamage> scaling with the target's missing Health."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeeSinWOne",
+            "name": "Safeguard / Iron Will",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinw1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energy",
+            "range": [
+                700
+            ],
+            "summary": "Safeguard: Lee Sin rushes to target ally, shielding himself from damage. If the ally is a champion, they are also shielded. After using Safeguard, Lee Sin can cast Iron Will.\nIron Will: Lee Sin's intense training allows him to thrive in battle. Lee Sin gains Omnivamp.",
+            "description": "Lee Sin dashes to an ally or ward. If the target is a champion, Lee Sin grants them and himself 60/105/150/195/240 (+80% AP) Shield for 2 seconds. Lee Sin may Recast for the next 3 seconds.\nRecast: Lee Sin gains 10/14/18/22/26% Omnivamp for 4 seconds.",
+            "markup": "Lee Sin dashes to an ally or ward. If the target is a champion, Lee Sin grants them and himself <shield><number of=\"ShieldAmount\">60/105/150/195/240 (+80% AP)</number> Shield</shield> for <number of=\"ShieldDuration\">2</number> seconds. Lee Sin may <recast>Recast</recast> for the next <number of=\"W1ReactivateTime\">3</number> seconds.<br><br><recast>Recast:</recast> Lee Sin gains <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> Omnivamp for <number of=\"LifestealAndSpellVampTime\">4</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Safeguard Shield Absorption",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Iron Will Omnivamp %",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "LifestealAndSpellVampTime": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2
+                ],
+                "ShieldValue": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "W1CooldownRecovered": [
+                    0.5
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "60/105/150/195/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "LifestealAndSpellVamp": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ],
+                        "ShieldValue": [
+                            70,
+                            140,
+                            210,
+                            280,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "70/140/210/280/350 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210,
+                                        280,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin dashes to an ally or ward. If the target is a champion, Lee Sin grants them and himself 70/140/210/280/350 (+80% AP) Shield for 2 seconds. Lee Sin may Recast for the next 3 seconds.\nRecast: Lee Sin gains 15/20/25/30/35% Omnivamp for 4 seconds.",
+                    "markup": "Lee Sin dashes to an ally or ward. If the target is a champion, Lee Sin grants them and himself <shield><number of=\"ShieldAmount\">70/140/210/280/350 (+80% AP)</number> Shield</shield> for <number of=\"ShieldDuration\">2</number> seconds. Lee Sin may <recast>Recast</recast> for the next <number of=\"W1ReactivateTime\">3</number> seconds.<br><br><recast>Recast:</recast> Lee Sin gains <number of=\"LifestealAndSpellVamp\" unit=\"%\">15/20/25/30/35%</number> Omnivamp for <number of=\"LifestealAndSpellVampTime\">4</number> seconds."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShieldValue": [
+                            140,
+                            200,
+                            260,
+                            320,
+                            380
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldAmount": {
+                            "text": "140/200/260/320/380 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        200,
+                                        260,
+                                        320,
+                                        380
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin dashes to an ally or ward. If the target is a champion, Lee Sin grants them and himself 140/200/260/320/380 (+80% AP) Shield for 2 seconds. Lee Sin may Recast for the next 3 seconds.\nRecast: Lee Sin gains 10/14/18/22/26% Omnivamp for 4 seconds.",
+                    "markup": "Lee Sin dashes to an ally or ward. If the target is a champion, Lee Sin grants them and himself <shield><number of=\"ShieldAmount\">140/200/260/320/380 (+80% AP)</number> Shield</shield> for <number of=\"ShieldDuration\">2</number> seconds. Lee Sin may <recast>Recast</recast> for the next <number of=\"W1ReactivateTime\">3</number> seconds.<br><br><recast>Recast:</recast> Lee Sin gains <number of=\"LifestealAndSpellVamp\" unit=\"%\">10/14/18/22/26%</number> Omnivamp for <number of=\"LifestealAndSpellVampTime\">4</number> seconds."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeeSinEOne",
+            "name": "Tempest / Cripple",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesine1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energy",
+            "range": [
+                450
+            ],
+            "summary": "Tempest: Lee Sin smashes the ground, sending out a shockwave that deals magic damage and reveals enemy units hit. If Tempest hits an enemy, Lee Sin can cast cripple.\nCripple: Lee Sin cripples nearby enemies damaged by Tempest, reducing their Move Speed. Move Speed recovers gradually over the duration.",
+            "description": "Lee Sin smashes the ground, sending out a shockwave that deals 35/60/85/110/135 (+90% AD) magic damage and reveals them for 4 seconds. If this hits an enemy, Lee Sin can Recast for the next 3 seconds.\nRecast: Lee Sin Slows nearby enemies struck by the shockwave by 35/45/55/65/75% decaying over 4 seconds.",
+            "markup": "Lee Sin smashes the ground, sending out a shockwave that deals <magicDamage><number of=\"InitialDamage\">35/60/85/110/135 (+90% AD)</number> magic damage</magicDamage> and reveals them for <number of=\"SlowDuration\">4</number> seconds. If this hits an enemy, Lee Sin can <recast>Recast</recast> for the next <number of=\"ReactivateTime\">3</number> seconds.<br><br><recast>Recast:</recast> Lee Sin <status>Slows</status> nearby enemies struck by the shockwave by <number of=\"SlowAmount\" unit=\"%\">35/45/55/65/75%</number> decaying over <number of=\"SlowDuration\">4</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Tempest Damage",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Cripple Slow",
+                    "text": "35/45/55/65/75%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/60/85/110/135 (+90% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% AD",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "E1Damage": [
+                            55,
+                            90,
+                            125,
+                            160,
+                            195
+                        ],
+                        "SlowAmount": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "55/90/125/160/195 (+90% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        90,
+                                        125,
+                                        160,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "90% AD",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Lee Sin smashes the ground, sending out a shockwave that deals 55/90/125/160/195 (+90% AD) magic damage and reveals them for 4 seconds. If this hits an enemy, Lee Sin can Recast for the next 3 seconds.\nRecast: Lee Sin Slows nearby enemies struck by the shockwave by 40/50/60/70/80% decaying over 4 seconds.",
+                    "markup": "Lee Sin smashes the ground, sending out a shockwave that deals <magicDamage><number of=\"InitialDamage\">55/90/125/160/195 (+90% AD)</number> magic damage</magicDamage> and reveals them for <number of=\"SlowDuration\">4</number> seconds. If this hits an enemy, Lee Sin can <recast>Recast</recast> for the next <number of=\"ReactivateTime\">3</number> seconds.<br><br><recast>Recast:</recast> Lee Sin <status>Slows</status> nearby enemies struck by the shockwave by <number of=\"SlowAmount\" unit=\"%\">40/50/60/70/80%</number> decaying over <number of=\"SlowDuration\">4</number> seconds."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeeSinR",
+            "name": "Dragon's Rage",
+            "icon": "game/assets/characters/leesin/hud/icons2d/leesinr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                85,
+                60
+            ],
+            "costText": "No Cost",
+            "range": [
+                375
+            ],
+            "summary": "Lee Sin performs a powerful roundhouse kick launching his target back, dealing physical damage to the target and any enemies they collide with. Enemies the target collides with are knocked into the air for a short duration. This technique was taught to him by Jesse Perring, although Lee Sin does not kick players off the map.",
+            "description": "Lee Sin performs a powerful roundhouse kick Knocking Back an enemy champion and dealing 150/350/550 (+200% bonus AD) physical damage.\nEnemies the target collides with are briefly Knocked Up and take 150/350/550 (+200% bonus AD) plus 12/15/18% of the kicked enemy's bonus Health as physical damage.",
+            "details": "The target is Rooted during the cast time.",
+            "markup": "Lee Sin performs a powerful roundhouse kick <status>Knocking Back</status> an enemy champion and dealing <physicalDamage><number of=\"Damage\">150/350/550 (+200% bonus AD)</number> physical damage</physicalDamage>.<br><br>Enemies the target collides with are briefly <status>Knocked Up</status> and take <physicalDamage><number of=\"Damage\">150/350/550 (+200% bonus AD)</number> plus <number of=\"PercentHPCarryThrough\" unit=\"%\">12/15/18%</number> of the kicked enemy's bonus Health as physical damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "150/350/550"
+                },
+                {
+                    "name": "Bonus Health Damage",
+                    "text": "12/15/18%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "110/85/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    350,
+                    550
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/350/550 (+200% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                350,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% bonus AD",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobile",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

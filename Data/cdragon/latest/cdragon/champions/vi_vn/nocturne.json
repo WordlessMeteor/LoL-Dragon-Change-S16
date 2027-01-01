@@ -1,0 +1,779 @@
+{
+    "id": 56,
+    "alias": "Nocturne",
+    "name": "Nocturne",
+    "title": "Ác Mộng Vĩnh Cửu",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/56.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.6,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.721,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.721,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 275,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NocturneP",
+            "name": "Lưỡi Dao Bóng Tối",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_umbrablades.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "Mỗi vài giây, đòn đánh kế tiếp của Nocturne gây thêm sát thương vật lý lên các kẻ địch xung quanh và hồi máu cho nó.\nĐòn đánh của Nocturne giảm hồi chiêu kỹ năng này.",
+            "description": "Mỗi 12 giây, Đòn đánh kế tiếp của Nocturne sẽ lan lên tất cả kẻ địch ở gần, gây 120% SMCK sát thương vật lý và hồi lại 13–32 (Cấp độ 1–18) (+30% SMPT) Máu với mỗi mục tiêu trúng đòn.\nĐòn đánh của Nocturne sẽ giảm Hồi Chiêu của Kỹ năng này đi 1 giây, tăng lên 3 nếu mục tiêu là tướng và quái vật rừng.",
+            "details": "Mỗi 12 giây, đòn đánh kế tiếp của Nocturne gây thêm 120% SMCK sát thương vật lý lên kẻ địch xung quanh và hồi lại 13–32 (Cấp độ 1–18) (+30% SMPT) Máu với mỗi mục tiêu trúng đòn.\nĐòn đánh của Nocturne giảm hồi chiêu kỹ năng này đi 1 giây, tăng lên thành 3 đối với tướng và quái.\nLưỡi Dao Bóng Tối bị giảm 50% sát thương lên lính và hồi máu ít hơn 50% từ lính ở đường.",
+            "markup": "Mỗi 12 giây, Đòn đánh kế tiếp của Nocturne sẽ lan lên tất cả kẻ địch ở gần, gây <physicalDamage><number of=\"TotalDamageNoCrit\">120% SMCK</number> sát thương vật lý</physicalDamage> và hồi lại <healing><number of=\"TotalHealing\">13–32 (Cấp độ 1–18) (+30% SMPT)</number> Máu</healing> với mỗi mục tiêu trúng đòn.<br><br>Đòn đánh của Nocturne sẽ giảm Hồi Chiêu của Kỹ năng này đi <number of=\"AACDR\">1</number> giây, tăng lên <number of=\"AAChampMonsterCDR\">3</number> nếu mục tiêu là tướng và quái vật rừng.",
+            "values": {
+                "AACDR": [
+                    1
+                ],
+                "AAChampMonsterCDR": [
+                    3
+                ],
+                "Cooldown": [
+                    12
+                ],
+                "DamageMinionMod": [
+                    0.5
+                ],
+                "HealLevel18Value": [
+                    32
+                ],
+                "HealLevel1Value": [
+                    13
+                ],
+                "HealMinionMod": [
+                    0.5
+                ],
+                "HealingAPRatio": [
+                    0.3
+                ],
+                "Radius": [
+                    360
+                ],
+                "TotalDamageCritADRatio": [
+                    1.1
+                ],
+                "TotalDamageNoCritADRatio": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamageCrit": {
+                    "text": "110% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110% SMCK",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageNoCrit": {
+                    "text": "120% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% SMCK",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "13–32 (Cấp độ 1–18) (+30% SMPT)",
+                    "parts": [
+                        {
+                            "levels": [
+                                13,
+                                14.1176,
+                                15.2353,
+                                16.3529,
+                                17.4706,
+                                18.5882,
+                                19.7059,
+                                20.8235,
+                                21.9412,
+                                23.0588,
+                                24.1765,
+                                25.2941,
+                                26.4118,
+                                27.5294,
+                                28.6471,
+                                29.7647,
+                                30.8824,
+                                32
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            9
+                        ],
+                        "HealLevel18Value": [
+                            50
+                        ],
+                        "HealLevel1Value": [
+                            15
+                        ],
+                        "TotalDamageCritADRatio": [
+                            1.2
+                        ],
+                        "TotalDamageNoCritADRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageCrit": {
+                            "text": "120% SMCK",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "120% SMCK",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageNoCrit": {
+                            "text": "130% SMCK",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "130% SMCK",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHealing": {
+                            "text": "15–50 (Cấp độ 1–18) (+30% SMPT)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        17.0588,
+                                        19.1176,
+                                        21.1765,
+                                        23.2353,
+                                        25.2941,
+                                        27.3529,
+                                        29.4118,
+                                        31.4706,
+                                        33.5294,
+                                        35.5882,
+                                        37.6471,
+                                        39.7059,
+                                        41.7647,
+                                        43.8235,
+                                        45.8824,
+                                        47.9412,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SMPT",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Mỗi 12 giây, Đòn đánh kế tiếp của Nocturne sẽ lan lên tất cả kẻ địch ở gần, gây 130% SMCK sát thương vật lý và hồi lại 15–50 (Cấp độ 1–18) (+30% SMPT) Máu với mỗi mục tiêu trúng đòn.\nĐòn đánh của Nocturne sẽ giảm Hồi Chiêu của Kỹ năng này đi 1 giây, tăng lên 3 nếu mục tiêu là tướng và quái vật rừng.",
+                    "markup": "Mỗi 12 giây, Đòn đánh kế tiếp của Nocturne sẽ lan lên tất cả kẻ địch ở gần, gây <physicalDamage><number of=\"TotalDamageNoCrit\">130% SMCK</number> sát thương vật lý</physicalDamage> và hồi lại <healing><number of=\"TotalHealing\">15–50 (Cấp độ 1–18) (+30% SMPT)</number> Máu</healing> với mỗi mục tiêu trúng đòn.<br><br>Đòn đánh của Nocturne sẽ giảm Hồi Chiêu của Kỹ năng này đi <number of=\"AACDR\">1</number> giây, tăng lên <number of=\"AAChampMonsterCDR\">3</number> nếu mục tiêu là tướng và quái vật rừng."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NocturneDuskbringer",
+            "name": "Thanh Gươm Bóng Tối",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_duskbringer.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Năng Lượng",
+            "range": [
+                1125
+            ],
+            "summary": "Nocturne phóng ra một thanh gươm bóng tối gây sát thương và tạo ra một Vệt Bóng Tối. Các tướng địch trúng chiêu cũng để lại một Vệt Bóng Tối. Khi đứng trên vệt đen đó, Nocturne có thể chạy xuyên vật thể đồng thời được tăng Tốc độ Di chuyển và Sát thương Vật lí.",
+            "description": "Nocturne phóng ra một đường gươm bóng tối, gây 65/105/145/185/225 (+85% SMCK cộng thêm) sát thương vật lý và để lại một vệt bóng tối trong 5 giây. Tướng địch trúng chiêu cũng sẽ để lại vệt bóng tối.\nKhi ở trên vệt bóng tối, Nocturne có thể đi xuyên vật thể, đồng thời nhận thêm 20/25/30/35/40% Tốc Độ Di Chuyển và 15/25/35/45/55 Sức Mạnh Công Kích.",
+            "details": "Đơn vị đang có hiệu ứng Bóng Mờ, có thể đi xuyên qua các đơn vị khác.",
+            "markup": "Nocturne phóng ra một đường gươm bóng tối, gây <physicalDamage><number of=\"TotalDamage\">65/105/145/185/225 (+85% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và để lại một vệt bóng tối trong <number of=\"TrailDuration\">5</number> giây. Tướng địch trúng chiêu cũng sẽ để lại vệt bóng tối. <br><br>Khi ở trên vệt bóng tối, Nocturne có thể đi xuyên vật thể, đồng thời nhận thêm <speed><number of=\"MoveSpeed\" unit=\"%\">20/25/30/35/40%</number> Tốc Độ Di Chuyển</speed> và <physicalDamage><number of=\"BonusTrailAD\">15/25/35/45/55</number> Sức Mạnh Công Kích</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "65/105/145/185/225"
+                },
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Sức mạnh Công kích cộng thêm",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "BonusTrailAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "MoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "TrailDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/105/145/185/225 (+85% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% SMCK cộng thêm",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NocturneDuskbringer",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1125
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NocturneShroudofDarkness",
+            "name": "Bóng Đen Bao Phủ",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_shroudofdarkness.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Năng Lượng",
+            "range": [
+                20
+            ],
+            "summary": "Nocturne cường hóa thanh gươm của mình, gia tăng Tốc độ Đánh nội tại. Kích hoạt Bóng Đen Bao Phủ cho phép Nocturne tạo ra một chiếc khiên chặn một kỹ năng công kích của đối phương và gia tăng gấp đôi Tốc độ Đánh nội tại nếu thành công.",
+            "description": "Nội Tại: Nocturne nhận thêm 30/35/40/45/50% Tốc Độ Đánh.\nKích Hoạt: Nocturne tạo một khiên chắn bóng tối trong 1,5 giây giúp chặn Kỹ Năng tiếp theo của kẻ địch. Nếu một Kỹ Năng bị chặn, hiệu ứng nội tại của Kỹ Năng này sẽ được tăng lên thành 60/70/80/90/100% Tốc Độ Đánh trong 5 giây.",
+            "details": "Kỹ năng này sẽ vẫn hoạt động trong khi bay tới với Hoang Tưởng.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Nocturne nhận thêm <attackSpeed><number of=\"ActiveAS\" unit=\"%\">30/35/40/45/50%</number> Tốc Độ Đánh</attackSpeed>.<br><br><spellActive>Kích Hoạt:</spellActive> Nocturne tạo một khiên chắn bóng tối trong 1,5 giây giúp chặn Kỹ Năng tiếp theo của kẻ địch. Nếu một Kỹ Năng bị chặn, hiệu ứng nội tại của Kỹ Năng này sẽ được tăng lên thành <attackSpeed><number of=\"ActiveAS\" times=\"2\" unit=\"%\">60/70/80/90/100%</number> Tốc Độ Đánh</attackSpeed> trong <number of=\"DoubleASDuration\">5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Tốc độ Đánh cộng thêm",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ActiveAS": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "DoubleASDuration": [
+                    5
+                ],
+                "PassiveAS": [
+                    0.3,
+                    0.05,
+                    0.05,
+                    0.05,
+                    0.05
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NocturneUnspeakableHorror",
+            "name": "Nỗi Kinh Hoàng Tột Độ",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_unspeakablehorror.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Năng Lượng",
+            "range": [
+                425
+            ],
+            "summary": "Nocturne tạo ra một cơn ác mộng lên mục tiêu, gây sát thương mỗi giây đồng thời tạo trạng thái hoảng loạn nếu nạn nhân không thoát ra khỏi tầm hoạt động của kĩ năng khi hết thời gian.",
+            "description": "Nội Tại: Nocturne nhận thêm 90% Tốc Độ Di Chuyển khi hướng về phía kẻ địch bị Hoảng Sợ.\nKích Hoạt: Nocturne đặt một cơn ác mộng vào mục tiêu, gây 80/125/170/215/260 (+100% SMPT) sát thương phép trong vòng 2 giây. Nếu kết nối không bị đứt, mục tiêu sẽ bị Hoảng Sợ trong 1.25/1.5/1.75/2/2.25 giây.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Nocturne nhận thêm <speed><number of=\"TooltipFearMS\" times=\"100\" unit=\"%\">90%</number> Tốc Độ Di Chuyển</speed> khi hướng về phía kẻ địch bị <status>Hoảng Sợ</status>.<br><br><spellActive>Kích Hoạt:</spellActive> Nocturne đặt một cơn ác mộng vào mục tiêu, gây <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% SMPT)</number> sát thương phép</magicDamage> trong vòng <number of=\"LeashDuration\">2</number> giây. Nếu kết nối không bị đứt, mục tiêu sẽ bị <status>Hoảng Sợ</status> trong <number of=\"CCDuration\">1.25/1.5/1.75/2/2.25</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Thời gian Hoảng Sợ",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "DamageToDeal": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "LeashBreakRange": [
+                    465
+                ],
+                "LeashDuration": [
+                    2
+                ],
+                "TooltipFearMS": [
+                    0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NocturneParanoia",
+            "name": "Hoang Tưởng",
+            "icon": "game/assets/characters/nocturne/hud/icons2d/nocturne_paranoia.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                2500,
+                3250,
+                4000
+            ],
+            "summary": "Nocturne giảm tầm nhìn của tất cả tướng đối phương cũng như loại bỏ sự chia sẻ tầm nhìn của chúng trong thời gian hiệu lực. Sau đó hắn có thể phóng tới một tướng địch gần đó.",
+            "description": "Nocturne phủ bóng tối lên cả bản đồ, giảm bán kính tầm nhìn và loại bỏ tầm nhìn đồng minh của tướng địch trong 6 giây. Nocturne có thể Tái Kích Hoạt kỹ năng này trong thời gian hiệu lực để lao đến một tướng địch, gây 150/275/400 (+120% SMCK cộng thêm) sát thương vật lý.",
+            "markup": "Nocturne phủ bóng tối lên cả bản đồ, giảm bán kính tầm nhìn và loại bỏ tầm nhìn đồng minh của tướng địch trong <number of=\"ParanoiaDuration\">6</number> giây. Nocturne có thể <recast>Tái Kích Hoạt</recast> kỹ năng này trong thời gian hiệu lực để lao đến một tướng địch, gây <physicalDamage><number of=\"Damage\">150/275/400 (+120% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "150/275/400"
+                },
+                {
+                    "name": "Tầm",
+                    "text": "2500/3250/4000"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "ParanoiaDuration": [
+                    6
+                ],
+                "TrackDistance": [
+                    3500,
+                    4250,
+                    5000
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/275/400 (+120% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% SMCK cộng thêm",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                2500,
+                3250,
+                4000
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Băng Vào",
+        "Song Đấu"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02096
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NocturneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "NocturneCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NocturneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NocturneBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NocturneUmbraBladesAttack",
+            "spellSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

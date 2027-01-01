@@ -1,0 +1,888 @@
+{
+    "id": 105,
+    "alias": "Fizz",
+    "name": "飞斯",
+    "title": "深海顽童",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/105.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 640,
+        "healthPerLevel": 106,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 317,
+        "manaPerLevel": 52,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FizzPassive",
+            "name": "灵巧海族",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_p.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                600
+            ],
+            "summary": "飞斯在移动时可以穿过单位，且从所有来源所受到的伤害都会减免一个固定数值",
+            "description": "飞斯无视单位碰撞并减少承受 4 (+1% 法术强度) 来自所有来源的伤害。",
+            "details": "处于鬼魅状态的单位可无视单位碰撞。\n对野怪的伤害减免调整为14 (+1% 法术强度)。\n伤害减免上限不得超过50%。",
+            "markup": "飞斯无视单位碰撞并减少承受 <number of=\"DamageReductionCalc\">4 (+1% 法术强度)</number> 来自所有来源的伤害。",
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "DamageReduction": [
+                    4
+                ],
+                "DamageReductionMax": [
+                    0.5
+                ],
+                "MonsterDamageReduction": [
+                    14
+                ]
+            },
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4 (+1% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% 法术强度",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageReductionCalc": {
+                    "text": "14 (+1% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                14
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% 法术强度",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "FizzQ",
+            "name": "现捞海胆",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                550
+            ],
+            "summary": "飞斯冲向目标，造成魔法伤害并附加攻击命中效果。",
+            "description": "飞斯冲刺并穿过一名敌人，同时造成　100% 攻击力　物理伤害加上　10/25/40/55/70 (+55% 法术强度)　魔法伤害。",
+            "details": "这个技能会附加命中效果。",
+            "markup": "飞斯冲刺并穿过一名敌人，同时造成　<physicalDamage><number of=\"TotalDamage\">100% 攻击力</number>　物理伤害</physicalDamage>加上　<magicDamage><number of=\"QDamage\">10/25/40/55/70 (+55% 法术强度)</number>　魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+55% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 法术强度",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FizzW",
+            "name": "海神三叉戟",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                30,
+                40,
+                50,
+                60,
+                70
+            ],
+            "costText": "30/40/50/60/70 魔力",
+            "range": [
+                600
+            ],
+            "summary": "飞斯的攻击使目标流血，随时间造成魔法伤害。飞斯可以加强他下一次的攻击，造成额外魔法伤害，并在短时间内强化他后续的攻击。",
+            "description": "被动：飞斯的攻击会使他的敌人流血，在 3 秒内持续造成共 30/45/60/75/90 (+25% 法术强度) 魔法伤害。\n主动：飞斯的下次攻击造成额外 50/75/100/125/150 (+45% 法术强度) 魔法伤害。如果这次攻击将目标击杀，那么飞斯会返还 30/40/50/60/70 魔力并使这个技能的冷却时间缩短为 1 秒。如果这次攻击未能造成击杀，那么飞斯的攻击会造成额外 20/25/30/35/40 (+30% 法术强度) 魔法伤害，持续 5 秒。",
+            "details": "普攻会对野怪造成90额外伤害。\n普攻会对建筑物造成50%伤害。",
+            "markup": "<spellPassive>被动</spellPassive>：飞斯的攻击会使他的敌人流血，在 <number of=\"BleedDuration\">3</number> 秒内持续造成共 <magicDamage><number of=\"DoTDamage\">30/45/60/75/90 (+25% 法术强度)</number> 魔法伤害</magicDamage>。<br><br><spellActive>主动</spellActive>：飞斯的下次攻击造成额外 <magicDamage><number of=\"ActiveDamage\">50/75/100/125/150 (+45% 法术强度)</number> 魔法伤害</magicDamage>。如果这次攻击将目标击杀，那么飞斯会返还 <scaleMana><number of=\"OnKillManaRefund\">30/40/50/60/70</number> 魔力</scaleMana>并使这个技能的冷却时间缩短为 <number of=\"OnKillNewCooldown\">1</number> 秒。如果这次攻击未能造成击杀，那么飞斯的攻击会造成额外 <magicDamage><number of=\"OnHitBuffDamage\">20/25/30/35/40 (+30% 法术强度)</number> 魔法伤害</magicDamage>，持续 <number of=\"OnHitBuffDuration\">5</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "被动伤害",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "主动伤害",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "命中伤害",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "返还魔力",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "ActiveRatio": [
+                    0.45
+                ],
+                "BleedDuration": [
+                    3
+                ],
+                "BonusMonsterDamage": [
+                    90
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DoTRatio": [
+                    0.25
+                ],
+                "DoTTicksPerSecond": [
+                    2
+                ],
+                "OnHitBuffBaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "OnHitBuffDuration": [
+                    5
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "OnKillManaRefund": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "OnKillNewCooldown": [
+                    1
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "TurretMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+45% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/45/60/75/90 (+25% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 法术强度",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "OnHitBuffDamage": {
+                    "text": "20/25/30/35/40 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "70/90/110/130/150 (+45% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% 法术强度",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：飞斯的攻击会使他的敌人流血，在 3 秒内持续造成共 30/45/60/75/90 (+25% 法术强度) 魔法伤害。\n主动：飞斯的下次攻击造成额外 70/90/110/130/150 (+45% 法术强度) 魔法伤害。如果这次攻击将目标击杀，那么飞斯会返还 30/40/50/60/70 魔力并使这个技能的冷却时间缩短为 1 秒。如果这次攻击未能造成击杀，那么飞斯的攻击会造成额外 20/25/30/35/40 (+30% 法术强度) 魔法伤害，持续 5 秒。",
+                    "markup": "<spellPassive>被动</spellPassive>：飞斯的攻击会使他的敌人流血，在 <number of=\"BleedDuration\">3</number> 秒内持续造成共 <magicDamage><number of=\"DoTDamage\">30/45/60/75/90 (+25% 法术强度)</number> 魔法伤害</magicDamage>。<br><br><spellActive>主动</spellActive>：飞斯的下次攻击造成额外 <magicDamage><number of=\"ActiveDamage\">70/90/110/130/150 (+45% 法术强度)</number> 魔法伤害</magicDamage>。如果这次攻击将目标击杀，那么飞斯会返还 <scaleMana><number of=\"OnKillManaRefund\">30/40/50/60/70</number> 魔力</scaleMana>并使这个技能的冷却时间缩短为 <number of=\"OnKillNewCooldown\">1</number> 秒。如果这次攻击未能造成击杀，那么飞斯的攻击会造成额外 <magicDamage><number of=\"OnHitBuffDamage\">20/25/30/35/40 (+30% 法术强度)</number> 魔法伤害</magicDamage>，持续 <number of=\"OnHitBuffDuration\">5</number> 秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FizzE",
+            "name": "爱玩小飞 / 调皮小飞",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                75,
+                80,
+                85,
+                90,
+                95
+            ],
+            "costText": "75/80/85/90/95 魔力",
+            "range": [
+                400
+            ],
+            "summary": "飞斯跳到空中，利用他的三叉戟优雅的降落并变得无法被指定。飞斯处于这个姿态的时候，可以选择直击地面或是向后打击。",
+            "description": "飞斯跳上他的三叉戟，变为无法指定状态 0.75 秒，之后对附近敌人造成 80/130/180/230/280 (+95% 法术强度) 魔法伤害，并缓速他们 40/45/50/55/60%，持续 2 秒。\n飞斯可在无法指定期间重新施放此技能以再度冲刺，这会使该效果提早结束，在较小的区域内造成伤害，且不会缓速敌人。",
+            "markup": "飞斯跳上他的三叉戟，变为无法指定状态 0.75 秒，之后对附近敌人造成 <magicDamage><number of=\"EDamage\">80/130/180/230/280 (+95% 法术强度)</number> 魔法伤害</magicDamage>，并<status>缓速</status>他们 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number>，持续 <number of=\"SlowDuration\">2</number> 秒。<br><br>飞斯可在无法指定期间<recast>重新施放</recast>此技能以再度冲刺，这会使该效果提早结束，在较小的区域内造成伤害，且不会<status>缓速</status>敌人。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "75/80/85/90/95"
+                },
+                {
+                    "name": "伤害",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "缓速",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "80/130/180/230/280 (+95% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% 法术强度",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "飞斯跳上他的三叉戟，变为无法指定状态 0.75 秒，之后对附近敌人造成 80/130/180/230/280 (+95% 法术强度) 魔法伤害，并缓速他们 50/55/60/65/70%，持续 2 秒。\n飞斯可在无法指定期间重新施放此技能以再度冲刺，这会使该效果提早结束，在较小的区域内造成伤害，且不会缓速敌人。",
+                    "markup": "飞斯跳上他的三叉戟，变为无法指定状态 0.75 秒，之后对附近敌人造成 <magicDamage><number of=\"EDamage\">80/130/180/230/280 (+95% 法术强度)</number> 魔法伤害</magicDamage>，并<status>缓速</status>他们 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number>，持续 <number of=\"SlowDuration\">2</number> 秒。<br><br>飞斯可在无法指定期间<recast>重新施放</recast>此技能以再度冲刺，这会使该效果提早结束，在较小的区域内造成伤害，且不会<status>缓速</status>敌人。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FizzR",
+            "name": "海之霸主",
+            "icon": "game/assets/characters/fizz/hud/icons2d/fizz_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1300
+            ],
+            "summary": "飞斯向前丢出一条鱼，黏到任何接触的敌方英雄上，并缓速目标。在短暂延迟之后，鲨鱼从地面上冲出，击退目标及其周遭敌人。被击中的敌人都会受到魔法伤害且被缓速。",
+            "description": "飞斯发射一条小鱼，依附在第一个碰触到的敌方英雄身上，附加真视视野和缓速，缓速幅度为 40% 到 80%，根据小鱼在依附单位前移动的距离而定。\n在 2 秒后，一头巨鲨会从目标脚下出现，击飞小鱼依附的目标 1 秒，击退其它单位，并根据小鱼在依附单位前移动的距离造成 180/300/420 (+60% 法术强度) 到 270/450/630 (+90% 法术强度) 魔法伤害。",
+            "markup": "飞斯发射一条小鱼，依附在第一个碰触到的敌方英雄身上，附加<keywordStealth>真视</keywordStealth>视野和<status>缓速</status>，缓速幅度为 40% 到 80%，根据小鱼在依附单位前移动的距离而定。<br><br>在 <number of=\"DetonationTime\">2</number> 秒后，一头巨鲨会从目标脚下出现，<status>击飞</status>小鱼依附的目标 1 秒，<status>击退</status>其它单位，并根据小鱼在依附单位前移动的距离造成 <magicDamage><number of=\"SmallSharkDamage\">180/300/420 (+60% 法术强度)</number> 到 <number of=\"BigSharkDamage\">270/450/630 (+90% 法术强度)</number> 魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "小型鲨鱼伤害",
+                    "text": "180/300/420"
+                },
+                {
+                    "name": "中型鲨鱼伤害",
+                    "text": "225/375/525"
+                },
+                {
+                    "name": "大型鲨鱼伤害",
+                    "text": "270/450/630"
+                }
+            ],
+            "values": {
+                "BigFishSize": [
+                    450
+                ],
+                "DetonationTime": [
+                    2
+                ],
+                "LargeDamageMulti": [
+                    1.5
+                ],
+                "MaxDistance": [
+                    1300
+                ],
+                "MidDamageMulti": [
+                    1.25
+                ],
+                "MidFishSize": [
+                    325
+                ],
+                "MissileWidthTiers": [
+                    80,
+                    120,
+                    160
+                ],
+                "SlowAmount": [
+                    60
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAPRatio": [
+                    0.6
+                ],
+                "SmallDamage": [
+                    180,
+                    300,
+                    420
+                ],
+                "SmallFishSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "BigSharkDamage": {
+                    "text": "270/450/630 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                270,
+                                450,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "SmallSharkDamage": {
+                    "text": "180/300/420 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                300,
+                                420
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{262c3c02}": {
+                    "text": "225/375/525 (+75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "FizzRMissile",
+                    "speed": 1300,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "爆发型",
+        "机动型"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02374
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "FizzWBasicAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

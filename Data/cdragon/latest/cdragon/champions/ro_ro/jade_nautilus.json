@@ -1,0 +1,770 @@
+{
+    "id": 60111,
+    "alias": "Jade_Nautilus",
+    "name": "Nautilus",
+    "title": "Titanul adâncurilor",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60111.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 55.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.613,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.613,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 86,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 50,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NautilusPassive",
+            "name": "Lovitură năucitoare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "Atacurile de bază ale lui Nautilus provoacă daune fizice bonus și imobilizează țintele. Acest efect nu poate surveni la mai mult de câteva secunde asupra aceleiași ținte.",
+            "description": "Primul atac al lui Nautilus împotriva unei ținte îi provoacă 8–110 (Nivel 1–18) daune fizice bonus și o țintuiește timp de 0.5/0.75/1 (Nivel 1/7/13) secunde.\nEfectul are un timp de reactivare de 9.75 sec.",
+            "markup": "Primul atac al lui Nautilus împotriva unei ținte îi provoacă <physicalDamage><number of=\"BonusDamage\">8–110 (Nivel 1–18)</number> daune fizice bonus</physicalDamage> și o <status>țintuiește</status> timp de <number of=\"RootDuration\">0.5/0.75/1 (Nivel 1/7/13)</number> secunde.<br><br>Efectul are un timp de reactivare de <number of=\"PerTargetCD\">9.75</number> sec.",
+            "formulas": {
+                "BonusDamage": {
+                    "text": "8–110 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110
+                            ]
+                        }
+                    ]
+                },
+                "PerTargetCD": {
+                    "text": "9.75",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.5/0.75/1 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NautilusQ",
+            "name": "Linie de dragare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mană",
+            "range": [
+                1150
+            ],
+            "summary": "Nautilus își aruncă ancora înainte. Dacă aceasta nimerește un campion, el și adversarul sunt trași unul spre altul. Dacă ancora nimerește în teren, Nautilus se trage înainte către ea și timpul de reactivare al ''Liniei de dragare'' se reduce.",
+            "description": "Nautilus își aruncă ancora înainte. Dacă nimerește un inamic, el și adversarul sunt trași unul spre altul, iar ținta suferă 60/105/150/195/240 (+75% AP) daune magice și este amețită pentru scurt timp.\nDacă lovești terenul în schimb, îl trage pe Nautilus înainte și reduce timpul de reactivare al acestei abilități cu 50%.",
+            "markup": "Nautilus își aruncă ancora înainte. Dacă nimerește un inamic, el și adversarul sunt trași unul spre altul, iar ținta suferă <magicDamage><number of=\"QDamageCalc\">60/105/150/195/240 (+75% AP)</number> daune magice</magicDamage> și este <status>amețită</status> pentru scurt timp.<br><br>Dacă lovești terenul în schimb, îl <status>trage</status> pe Nautilus înainte și reduce timpul de reactivare al acestei abilități cu <number of=\"TerrainCDR\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "60/105/150/195/240 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusQ_Missile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NautilusW",
+            "name": "Mânia titanului",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mană",
+            "range": [
+                350
+            ],
+            "summary": "Nautilus primește un scut temporar. Cât timp scutul rezistă, atacurile lui le provoacă daune în timp țintei și inamicilor din jur.",
+            "description": "Nautilus se înconjoară de energii întunecate, protejându-se cu un scut în valoare de 100/150/200/250/300 (+15% viață bonus) timp de 10 secunde.\nCât timp scutul rezistă, atacurile lui Nautilus le provoacă 40/65/90/115/140 (+40% AP) daune magice de-a lungul a 2 secunde țintei și tuturor inamicilor din jur.",
+            "markup": "Nautilus se înconjoară de energii întunecate, protejându-se cu un <shield>scut în valoare de <number of=\"ShieldCalc\">100/150/200/250/300 (+15% viață bonus)</number></shield> timp de <number of=\"ShieldDuration\">10</number> secunde.<br><br>Cât timp <shield>scutul</shield> rezistă, atacurile lui Nautilus le provoacă <magicDamage><number of=\"DotDamageCalc\">40/65/90/115/140 (+40% AP)</number> daune magice</magicDamage> de-a lungul a <number of=\"DotDuration\">2</number> secunde țintei și tuturor inamicilor din jur.",
+            "levelUp": [
+                {
+                    "name": "Valoarea scutului",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Daune magice",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "ShieldBase": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "ShieldDuration": [
+                    10
+                ],
+                "ShieldHealthRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "40/65/90/115/140 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "100/150/200/250/300 (+15% viață bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% viață bonus",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NautilusE",
+            "name": "Val de străpungere",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mană",
+            "range": [
+                550
+            ],
+            "summary": "Nautilus izbește pământul, făcând solul să explodeze în jur într-o serie de trei explozii. Fiecare explozie provoacă daune și îi încetinește pe inamici.",
+            "description": "Nautilus lovește pământul, creând trei explozii care provoacă fiecare 60/100/140/180/220 (+50% AP) daune magice și încetinesc inamicii cu 30/35/40/45/50%, valoare ce scade de-a lungul a 2 secunde. O unitate poate fi lovită de mai multe explozii, însă cele suplimentare îi provoacă 30/50/70/90/110 (+25% AP) daune.",
+            "markup": "Nautilus lovește pământul, creând trei explozii care provoacă fiecare <magicDamage><number of=\"DamageCalc\">60/100/140/180/220 (+50% AP)</number> daune magice</magicDamage> și <status>încetinesc</status> inamicii cu <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>, valoare ce scade de-a lungul a <number of=\"SlowDuration\">2</number> secunde. O unitate poate fi lovită de mai multe explozii, însă cele suplimentare îi provoacă <magicDamage><number of=\"{df5a5e5b}\">30/50/70/90/110 (+25% AP)</number> daune</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/100/140/180/220 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "50% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{df5a5e5b}": {
+                    "text": "30/50/70/90/110 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusE_Splash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NautilusR",
+            "name": "Grenadă submarină",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                825
+            ],
+            "summary": "Nautilus lansează o undă de șoc în pământ care urmărește un adversar. Unda de șoc brăzdează solul de deasupra sa, aruncându-i pe adversari în sus. Când ajunge la adversar, unda de soc erupe, aruncându-și ținta în su și amețind-o.",
+            "description": "Nautilus lansează o undă de șoc care urmărește un campion inamic, provocându-i 200/325/450 (+80% AP) daune magice, aruncându-l în sus și amețindu-l timp de 1/1.5/2 secunde. Și ceilalți inamici loviți de unda de șoc sunt aruncați în sus și amețiți, suferind 125/175/225 (+40% AP) daune magice.",
+            "markup": "Nautilus lansează o undă de șoc care urmărește un campion inamic, provocându-i <magicDamage><number of=\"PrimaryTargetDamage\">200/325/450 (+80% AP)</number> daune magice</magicDamage>, <status>aruncându-l în sus</status> și <status>amețindu-l</status> timp de <number of=\"StunDuration\">1/1.5/2</number> secunde. Și ceilalți inamici loviți de unda de șoc sunt <status>aruncați în sus</status> și <status>amețiți</status>, suferind <magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune explozie",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Durată amețire",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "Daune din străpungere",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "200/325/450 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Inițiator",
+        "Controlul maselor"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

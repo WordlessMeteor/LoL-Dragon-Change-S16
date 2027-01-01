@@ -1,0 +1,625 @@
+{
+    "id": 60003,
+    "alias": "Jade_Galio",
+    "name": "Galio",
+    "title": "Der Koloss",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60003.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 1.2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.64,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "mana": 285,
+        "manaPerLevel": 50,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GalioPassive",
+            "name": "Runenhaut",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_runicskin.png",
+            "ranks": 1,
+            "summary": "Galio wandelt Magieresistenz in Fähigkeitsstärke um.",
+            "description": "Galio wandelt Magieresistenz in 50% Magieresistenz Fähigkeitsstärke um.",
+            "markup": "Galio wandelt <scaleMR>Magieresistenz</scaleMR> in <magicDamage><number of=\"{80ed5c28}\">50% Magieresistenz</number> Fähigkeitsstärke</magicDamage> um.",
+            "values": {
+                "ConversionRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{80ed5c28}": {
+                    "text": "50% Magieresistenz",
+                    "parts": [
+                        {
+                            "by": "magic resist",
+                            "text": "50% Magieresistenz",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GalioQ",
+            "name": "Entschlossenes Zerschmettern",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_resolutesmite.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Galio feuert einen zerstörerischen Stoß aus seinen Augen. Alle Gegner im Bereich des Einschlags erleiden Schaden und werden verlangsamt.",
+            "description": "Galio feuert einen zerstörerischen Stoß aus seinen Augen. Gegner nahe des Einschlagpunktes erleiden 80/135/190/245/300 (+60% AP) magischen Schaden und sie werden 2.5 Sekunden lang um 24/28/32/36/40% verlangsamt.",
+            "markup": "Galio feuert einen zerstörerischen Stoß aus seinen Augen. Gegner nahe des Einschlagpunktes erleiden <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+60% AP)</number> magischen Schaden</magicDamage> und sie werden <number of=\"SlowDuration\">2.5</number> Sekunden lang um <number of=\"SlowPercent\" unit=\"%\">24/28/32/36/40%</number> <status>verlangsamt</status>.",
+            "levelUp": [
+                {
+                    "name": "Grundschaden",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "Coefficient": [
+                    0.6
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SlowPercent": [
+                    24,
+                    28,
+                    32,
+                    36,
+                    40
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioQ",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GalioW",
+            "name": "Bollwerk",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_bulwark.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Galio beschützt einen verbündeten Champion, erhöht dessen Rüstung und Magieresistenz und heilt sich jedes Mal, wenn dieser Verbündete Schaden erleidet.",
+            "description": "Galio stärkt einen verbündeten Champion oder sich selbst und gewährt der jeweiligen Einheit 4 Sekunden lang 30/45/60/75/90 Rüstung und 30/45/60/75/90 Magieresistenz. Galio wird jedes Mal, wenn die jeweilige Einheit Schaden erleidet, um 25/40/55/70/85 (+30% AP) geheilt.",
+            "details": "Die Heilung wird mit jedem darauffolgenden Treffer um 20% verringert.",
+            "markup": "Galio stärkt einen verbündeten Champion oder sich selbst und gewährt der jeweiligen Einheit <number of=\"BuffDuration\">4</number> Sekunden lang <scaleArmor><number of=\"BonusDefense\">30/45/60/75/90</number> Rüstung</scaleArmor> und <scaleMR><number of=\"BonusDefense\">30/45/60/75/90</number> Magieresistenz</scaleMR>. Galio wird jedes Mal, wenn die jeweilige Einheit Schaden erleidet, um <healing><number of=\"TotalHeal\">25/40/55/70/85 (+30% AP)</number></healing> geheilt.",
+            "levelUp": [
+                {
+                    "name": "Rüstung/Magieresistenz",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Grundheilung",
+                    "text": "25/40/55/70/85"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BonusDefense": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "ConsecutiveHealReduction": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "25/40/55/70/85 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GalioE",
+            "name": "Gerechter Windstoß",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_righteousgust.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                1125
+            ],
+            "summary": "Galio schlägt mit seinen Flügeln, wodurch ein zerstörerischer Windstoß entfesselt wird, der Gegner schädigt und einen Luftsog hinterlässt, der das Lauftempo von Verbündeten erhöht.",
+            "description": "Galio entfesselt einen erschütternden Windstoß, der allen Gegnern in seinem Weg 60/105/150/195/240 (+50% AP) magischen Schaden zufügt. Dadurch entsteht 5 Sekunden lang ein Sog in eine Richtung. Verbündete erhalten 20/28/36/44/52% Lauftempo, wenn sie sich mit dem Sog bewegen.",
+            "markup": "Galio entfesselt einen erschütternden Windstoß, der allen Gegnern in seinem Weg <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+50% AP)</number> magischen Schaden</magicDamage> zufügt. Dadurch entsteht <number of=\"DraftDuration\">5</number> Sekunden lang ein Sog in eine Richtung. Verbündete erhalten <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> Lauftempo</speed>, wenn sie sich mit dem Sog bewegen.",
+            "levelUp": [
+                {
+                    "name": "Grundschaden",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Max. Lauftempo",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DraftDuration": [
+                    5
+                ],
+                "MoveSpeedMod": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioE_Missile",
+                    "speed": 1300,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1175
+            ],
+            "displayRange": [
+                1125
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GalioR",
+            "name": "Götze von Durand",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_idolofdurand.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Galio nimmt die Gestalt einer Statue an, verspottet alle nahen Gegner und speichert zerstörerische Energie, wenn er angegriffen wird. Galio bricht daraufhin aus der Statuenhülle hervor, entfesselt die gespeicherte Energie und schädigt so alle umstehenden Widersacher.",
+            "description": "Galio kanalisiert 2 Sekunden lang, verspottet dabei Gegner in der Nähe und erleidet 50% verringerten Schaden.\nNach dem Kanalisieren fügt Galio Gegnern in der Nähe 220/330/440 (+60% AP) magischen Schaden zu. Dieser wird für jeden erlittenen Angriff während des Kanalisierens um zusätzlich 5% erhöht.",
+            "details": "Maximaler Schaden: 308/462/616 (+84% AP).",
+            "markup": "Galio kanalisiert <number of=\"ChannelDuration\">2</number> Sekunden lang, verspottet dabei Gegner in der Nähe und erleidet <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number> verringerten Schaden.<br><br>Nach dem Kanalisieren fügt Galio Gegnern in der Nähe <magicDamage><number of=\"TotalDamage\">220/330/440 (+60% AP)</number> magischen Schaden</magicDamage> zu. Dieser wird für jeden erlittenen Angriff während des Kanalisierens um zusätzlich <number of=\"PercentPerHitIncrease\" times=\"100\" unit=\"%\">5%</number> erhöht.",
+            "levelUp": [
+                {
+                    "name": "Grundschaden",
+                    "text": "220/330/440"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    220,
+                    330,
+                    440
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "MaxNumberOfHits": [
+                    8
+                ],
+                "PercentPerHitIncrease": [
+                    0.05
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "220/330/440 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                220,
+                                330,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "308/462/616 (+84% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                308,
+                                462,
+                                616
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% AP",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Kampfzauberer",
+        "Massenkontrolle"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

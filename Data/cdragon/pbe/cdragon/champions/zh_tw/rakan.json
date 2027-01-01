@@ -1,0 +1,826 @@
+{
+    "id": 497,
+    "alias": "Rakan",
+    "name": "銳空",
+    "title": "惑羽",
+    "roles": [
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/497.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 30,
+        "armorPerLevel": 4.9,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 300,
+        "attackSpeed": 0.635,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.635,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 99,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 50,
+        "manaRegen": 1.75,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RakanPassive",
+            "name": "奇異羽篷",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_p.png",
+            "ranks": 1,
+            "summary": "銳空會定期獲得一個護盾。",
+            "description": "每40–14.5 (等級 1–18)秒，銳空獲得30–225 (等級 1–18) (+95% 魔法攻擊)護盾。銳空的普攻及技能命中敵方英雄時，可減少1秒冷卻時間。\n鴛鴦展翅 - 剎雅與銳空可以一起回城。",
+            "markup": "每<number of=\"ShieldCooldown\">40–14.5 (等級 1–18)</number>秒，銳空獲得<shield><number of=\"TotalShield\">30–225 (等級 1–18) (+95% 魔法攻擊)</number>護盾</shield>。銳空的普攻及技能命中敵方英雄時，可減少<number of=\"HitCooldown\">1</number>秒冷卻時間。<br><br><keywordMajor>鴛鴦展翅</keywordMajor> - 剎雅與銳空可以一起回城。",
+            "values": {
+                "HitCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "40–14.5 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                38.5,
+                                37,
+                                35.5,
+                                34,
+                                32.5,
+                                31,
+                                29.5,
+                                28,
+                                26.5,
+                                25,
+                                23.5,
+                                22,
+                                20.5,
+                                19,
+                                17.5,
+                                16,
+                                14.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "30–225 (等級 1–18) (+95% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                41.4706,
+                                52.9412,
+                                64.4118,
+                                75.8824,
+                                87.3529,
+                                98.8235,
+                                110.294,
+                                121.765,
+                                133.235,
+                                144.706,
+                                156.176,
+                                167.647,
+                                179.118,
+                                190.588,
+                                202.059,
+                                213.529,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% 魔法攻擊",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HitCooldown": [
+                            2
+                        ]
+                    },
+                    "description": "每40–14.5 (等級 1–18)秒，銳空獲得30–225 (等級 1–18) (+95% 魔法攻擊)護盾。銳空的普攻及技能命中敵方英雄時，可減少2秒冷卻時間。\n鴛鴦展翅 - 剎雅與銳空可以一起回城。",
+                    "markup": "每<number of=\"ShieldCooldown\">40–14.5 (等級 1–18)</number>秒，銳空獲得<shield><number of=\"TotalShield\">30–225 (等級 1–18) (+95% 魔法攻擊)</number>護盾</shield>。銳空的普攻及技能命中敵方英雄時，可減少<number of=\"HitCooldown\">2</number>秒冷卻時間。<br><br><keywordMajor>鴛鴦展翅</keywordMajor> - 剎雅與銳空可以一起回城。"
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "RakanQ",
+            "name": "癒光飛翎",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 魔力",
+            "range": [
+                850
+            ],
+            "summary": "銳空朝前方射出魔法羽毛並造成魔法傷害。擊中敵方英雄或史詩級野怪後銳空將會治療鄰近友軍。",
+            "description": "銳空射出魔法羽毛，對第一個命中的敵人造成 70/115/160/205/250 (+70% 魔法攻擊) 魔法傷害。\n如果羽毛命中的目標為敵方英雄或史詩級野怪，則銳空可在 3 秒後或在他碰觸到一名友方英雄時，為自身與附近友軍回復 40–210 (等級 1–18) (+55% 魔法攻擊) 生命。",
+            "markup": "銳空射出魔法羽毛，對第一個命中的敵人造成 <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+70% 魔法攻擊)</number> 魔法傷害</magicDamage>。<br><br>如果羽毛命中的目標為敵方英雄或史詩級野怪，則銳空可在 <number of=\"HealDelay\">3</number> 秒後或在他碰觸到一名友方英雄時，為自身與附近友軍回復 <healing><number of=\"TotalHeal\">40–210 (等級 1–18) (+55% 魔法攻擊)</number> 生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseCDActual": [
+                    11,
+                    10,
+                    9,
+                    8,
+                    7
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "DamageAPRatio": [
+                    0.7
+                ],
+                "HealAPRatio": [
+                    0.55
+                ],
+                "HealDelay": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "40–210 (等級 1–18) (+55% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔法攻擊",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{b88e1204}": {
+                    "text": "11/10/9/8/7",
+                    "parts": [
+                        {
+                            "values": [
+                                11,
+                                10,
+                                9,
+                                8,
+                                7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            95,
+                            140,
+                            185,
+                            230,
+                            275
+                        ],
+                        "DamageAPRatio": [
+                            0.8
+                        ],
+                        "HealAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "95/140/185/230/275 (+80% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        95,
+                                        140,
+                                        185,
+                                        230,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 魔法攻擊",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHeal": {
+                            "text": "40–210 (等級 1–18) (+60% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 魔法攻擊",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "銳空射出魔法羽毛，對第一個命中的敵人造成 95/140/185/230/275 (+80% 魔法攻擊) 魔法傷害。\n如果羽毛命中的目標為敵方英雄或史詩級野怪，則銳空可在 3 秒後或在他碰觸到一名友方英雄時，為自身與附近友軍回復 40–210 (等級 1–18) (+60% 魔法攻擊) 生命。",
+                    "markup": "銳空射出魔法羽毛，對第一個命中的敵人造成 <magicDamage><number of=\"TotalDamage\">95/140/185/230/275 (+80% 魔法攻擊)</number> 魔法傷害</magicDamage>。<br><br>如果羽毛命中的目標為敵方英雄或史詩級野怪，則銳空可在 <number of=\"HealDelay\">3</number> 秒後或在他碰觸到一名友方英雄時，為自身與附近友軍回復 <healing><number of=\"TotalHeal\">40–210 (等級 1–18) (+60% 魔法攻擊)</number> 生命</healing>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RakanQMis",
+                    "speed": 1850,
+                    "width": 65,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "RakanQReturnMis",
+                    "speed": 1850,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RakanW",
+            "name": "盛大登場",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 魔力",
+            "range": [
+                600
+            ],
+            "summary": "銳空衝向指定區域，抵達時擊飛鄰近所有敵人。",
+            "description": "銳空進行衝刺，接著躍向空中，擊飛 1 秒並造成 70/120/170/220/270 (+80% 魔法攻擊) 魔法傷害。",
+            "markup": "銳空進行衝刺，接著躍向空中，<status>擊飛</status>  <number of=\"KnockupDuration\">1</number> 秒並造成 <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+80% 魔法攻擊)</number> 魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "BaseDashSpeed": [
+                    1700
+                ],
+                "BasicBootsSpeedBonus": [
+                    0
+                ],
+                "CompletedBootsSpeedBonus": [
+                    0
+                ],
+                "KnockupDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "E",
+            "spell": "RakanE",
+            "name": "戰鬥舞踊",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_e.png",
+            "ranks": 5,
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 魔力",
+            "recharge": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "range": [
+                650
+            ],
+            "summary": "銳空舞躍至友軍身旁並賦予其護盾。一段時間之內可以再次重啟技能並不消耗任何魔力。",
+            "description": "銳空衝向一名友方英雄，賦予其50/75/100/125/150 (+70% 魔法攻擊)護盾，持續3秒。\n在5秒內，銳空可重新施放此技能一次。",
+            "details": "施法距離會在對剎雅施放時提升。",
+            "markup": "銳空衝向一名友方英雄，賦予其<shield><number of=\"TotalShield\">50/75/100/125/150 (+70% 魔法攻擊)</number>護盾</shield>，持續<number of=\"Duration\">3</number>秒。<br><br>在<number of=\"RecastWindow\">5</number>秒內，銳空可<recast>重新施放</recast>此技能一次。",
+            "levelUp": [
+                {
+                    "name": "護盾值",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "0"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BonusDashSpeed": [
+                    1150
+                ],
+                "Cooldown": [
+                    20,
+                    18,
+                    16,
+                    14,
+                    12
+                ],
+                "Duration": [
+                    3
+                ],
+                "RecastWindow": [
+                    5
+                ],
+                "XayahBonusDashSpeed": [
+                    1250
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "50/75/100/125/150 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RakanR",
+            "name": "迷心迅步",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                150
+            ],
+            "summary": "銳空獲得額外跑速並迷惑所有碰觸到的敵人，同時對他們造成魔法傷害。",
+            "description": "銳空增加75%跑速，持續4秒。銳空首次碰觸到敵軍時，對他們造成100/200/300 (+50% 魔法攻擊)魔法傷害，並魅惑對方，持續1/1.25/1.5秒。第一位碰觸到的英雄會讓銳空獲得150%逐漸衰減的跑速。",
+            "markup": "銳空增加<speed><number of=\"InitialCastSpeed\" unit=\"%\">75%</number>跑速</speed>，持續<number of=\"Duration\">4</number>秒。銳空首次碰觸到敵軍時，對他們造成<magicDamage><number of=\"TotalDamageTooltip\">100/200/300 (+50% 魔法攻擊)</number>魔法傷害</magicDamage>，並<status>魅惑</status>對方，持續<number of=\"CharmDuration\">1/1.25/1.5</number>秒。第一位碰觸到的英雄會讓銳空獲得<speed><number of=\"TouchSpeed\" unit=\"%\">150%</number>逐漸衰減的跑速</speed>。",
+            "levelUp": [
+                {
+                    "name": "魅惑持續時間",
+                    "text": "1/1.25/1.5"
+                },
+                {
+                    "name": "傷害",
+                    "text": "100/200/300"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "130/110/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "BuffExtensionDuration": [
+                    0.25
+                ],
+                "CharmDuration": [
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "Duration": [
+                    4
+                ],
+                "InitialCastSpeed": [
+                    75
+                ],
+                "TouchRadius": [
+                    150
+                ],
+                "TouchSpeed": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "100/200/300 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                150
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "高機動性",
+        "控場"
+    ],
+    "since": "7.8",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02093
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RakanBasicAttack",
+            "probability": 1,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "RakanCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "RakanBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1001 @@
+{
+    "id": 526,
+    "alias": "Rell",
+    "name": "芮尔",
+    "title": "镕铁少女",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/526.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 104,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.8,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 315,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RellP",
+            "name": "溃敌沉力",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellp.png",
+            "ranks": 1,
+            "range": [
+                1500
+            ],
+            "summary": "芮尔的攻击和技能在命中时会造成额外魔法伤害并窃取护甲和魔法抗性。",
+            "description": "芮尔的攻击和技能会窃取3%护甲和3%魔法抗性，持续5秒。最大值：15%。普攻附带5% 护甲 (+5% 魔法抗性)魔法伤害。",
+            "details": "总会窃取至少1.5–3 (等级 1–18)。不会窃取小兵或史诗级野怪。",
+            "markup": "芮尔的攻击和技能会窃取<scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number>护甲</scaleArmor>和<scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">3%</number>魔法抗性</scaleMR>，持续<number of=\"ShredDuration\">5</number>秒。最大值：<number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>。普攻附带<magicDamage><number of=\"OnHitDamage\">5% 护甲 (+5% 魔法抗性)</number>魔法伤害</magicDamage>。",
+            "values": {
+                "MaxPercentTooltipOnly": [
+                    15
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "RefreshDuration": [
+                    3.5
+                ],
+                "ShredDuration": [
+                    5
+                ],
+                "StealPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "5% 护甲 (+5% 魔法抗性)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "5% 护甲",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "5% 魔法抗性",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StealFloor": {
+                    "text": "1.5–3 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.58824,
+                                1.67647,
+                                1.76471,
+                                1.85294,
+                                1.94118,
+                                2.02941,
+                                2.11765,
+                                2.20588,
+                                2.29412,
+                                2.38235,
+                                2.47059,
+                                2.55882,
+                                2.64706,
+                                2.73529,
+                                2.82353,
+                                2.91176,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "芮尔的攻击和技能会窃取2%护甲和2%魔法抗性，持续5秒。最大值：15%。普攻附带5% 护甲 (+5% 魔法抗性)魔法伤害。",
+                    "markup": "芮尔的攻击和技能会窃取<scaleArmor><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number>护甲</scaleArmor>和<scaleMR><number of=\"StealPercent\" times=\"100\" unit=\"%\">2%</number>魔法抗性</scaleMR>，持续<number of=\"ShredDuration\">5</number>秒。最大值：<number of=\"MaxPercentTooltipOnly\" unit=\"%\">15%</number>。普攻附带<magicDamage><number of=\"OnHitDamage\">5% 护甲 (+5% 魔法抗性)</number>魔法伤害</magicDamage>。"
+                }
+            },
+            "castRange": [
+                1500
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RellQ",
+            "name": "裂阵",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellq.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 法力",
+            "range": [
+                600
+            ],
+            "summary": "芮尔对一条直线上的单位们造成魔法伤害，打破他们的护盾并造成晕眩效果。",
+            "description": "芮尔戳刺她的骑枪，使目标们晕眩0.65秒、摧毁所有护盾，并造成60/100/140/180/220 (+60% 法术强度)魔法伤害。",
+            "details": "不会打破野怪身上的护盾。",
+            "markup": "芮尔戳刺她的骑枪，使目标们<status>晕眩</status><number of=\"StunDuration\">0.65</number>秒、摧毁所有<shield>护盾</shield>，并造成<magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "11/10.5/10/9.5/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "StunDuration": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RellW_Dismount",
+            "name": "驭铁术：轰落",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellw.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                450
+            ],
+            "summary": "骑乘状态：芮尔化马为甲，以披甲状态向下轰落，击飞敌人们并获得高额护盾值。在披甲状态下，她获得护甲、魔法抗性、攻击速度和攻击距离，但移动速度缓慢。\n披甲状态：芮尔化甲为马，提供爆发性的移动速度并且她的下一次攻击会对敌人造成击飞效果。",
+            "description": "被动 - 铁骑疾行：芮尔在骑乘状态时获得20/25/30/35/40移动速度。\n主动 - 驭铁术：轰落：芮尔化马为甲，击飞敌人并造成60/90/120/150/180 (+60% 法术强度)魔法伤害。芮尔获得20/40/60/80/100 (+11% 最大生命值)护盾值，持续到她再次上马为止。\n芮尔随后进入披甲形态，获得15%提升护甲和魔法抗性、20%攻击速度和75攻击距离。在披甲形态中，她可以使用驭铁术：驾临。",
+            "details": "主动 - 驭铁术：驾临：芮尔化甲为马并暂时获得持续衰减的30%移动速度。她在3.5秒内的下次攻击会将敌人击飞并投掷到她身后，造成额外的 10/25/40/55/70 (+40% 法术强度)魔法伤害。",
+            "markup": "<spellPassive>被动 - 铁骑疾行：</spellPassive>芮尔在骑乘状态时获得<speed><number of=\"MountedMoveSpeed\">20/25/30/35/40</number>移动速度</speed>。<br><br><spellActive>主动 - 驭铁术：轰落：</spellActive>芮尔化马为甲，<status>击飞</status>敌人并造成<magicDamage><number of=\"DismountDamage\">60/90/120/150/180 (+60% 法术强度)</number>魔法伤害</magicDamage>。芮尔获得<shield><number of=\"Shield\">20/40/60/80/100 (+11% 最大生命值)</number>护盾值</shield>，持续到她再次上马为止。<br><br>芮尔随后进入披甲形态，获得<scaleArmor><number of=\"ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number>提升护甲</scaleArmor>和<scaleMR>魔法抗性</scaleMR>、<attackSpeed><number of=\"DismountedASBoost\" times=\"100\" unit=\"%\">20%</number>攻击速度</attackSpeed>和<number of=\"DismountedRangeBoost\">75</number>攻击距离。在披甲形态中，她可以使用<spellName>驭铁术：驾临</spellName>。",
+            "levelUp": [
+                {
+                    "name": "下马伤害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "护盾值",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "挑翻伤害",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "被动移动速度",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "CrashDownDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CrashDownKnockupDuration": [
+                    0.4
+                ],
+                "CrashDownStunDuration": [
+                    0.8
+                ],
+                "DismountedASBoost": [
+                    0.2
+                ],
+                "DismountedRangeBoost": [
+                    75
+                ],
+                "FlipBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "FlipKnockupDuration": [
+                    0.4
+                ],
+                "FlipStunDuration": [
+                    0.6
+                ],
+                "MountUpDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "MountUpSpeed": [
+                    0.3
+                ],
+                "MountUpSpeedDuration": [
+                    3.5
+                ],
+                "MountedMoveSpeed": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ResistanceIncrease": [
+                    0.15
+                ],
+                "ShieldBase": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "ShieldHealthRatio": [
+                    0.11
+                ],
+                "SlideDistance": [
+                    320
+                ]
+            },
+            "formulas": {
+                "DismountDamage": {
+                    "text": "60/90/120/150/180 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "FlipDamage": {
+                    "text": "10/25/40/55/70 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Shield": {
+                    "text": "20/40/60/80/100 (+11% 最大生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "11% 最大生命值",
+                            "values": [
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "{a71a11d7}": {
+                    "text": "2 × 已过时间",
+                    "parts": [
+                        {
+                            "by": "elapsed",
+                            "text": "2 × 已过时间",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "RellW_MountUp",
+                    "name": "驭铁术：驾临",
+                    "icon": "game/assets/characters/rell/hud/icons2d/rellmount.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "骑乘状态：芮尔化马为甲，以披甲状态向下轰落，击飞敌人们并获得高额护盾值。在披甲状态下，她获得护甲、魔法抗性、攻击速度和攻击距离，但移动速度缓慢。\n披甲状态：芮尔化甲为马，提供爆发性的移动速度并且她的下一次攻击会对敌人造成击飞效果。",
+                    "description": "被动 - 披甲之韧：芮尔在披甲状态下获得15%提升护甲和魔法抗性、20%攻击速度和75攻击距离。\n主动 - 驭铁术：驾临：芮尔化甲为马并暂时获得持续衰减的30%移动速度。她在3.5秒内的下次攻击会将敌人击飞并投掷到她身后，造成额外的10/25/40/55/70 (+40% 法术强度)魔法伤害。\n随后芮尔会进入她的骑乘形态，获得20/25/30/35/40移动速度。在骑乘状态下，芮尔可以使用驭铁术：轰落。",
+                    "details": "主动 - 驭铁术：轰落：芮尔化马为甲，击飞敌人并造成60/90/120/150/180 (+60% 法术强度)魔法伤害。芮尔获得20/40/60/80/100 (+11% 最大生命值)护盾值，持续到她再次上马为止。",
+                    "markup": "<spellPassive>被动 - 披甲之韧：</spellPassive>芮尔在披甲状态下获得<scaleArmor><number of=\"RellW_Dismount:ResistanceIncrease\" times=\"100\" unit=\"%\">15%</number>提升护甲</scaleArmor>和<scaleMR>魔法抗性</scaleMR>、<attackSpeed><number of=\"RellW_Dismount:DismountedASBoost\" times=\"100\" unit=\"%\">20%</number>攻击速度</attackSpeed>和<number of=\"RellW_Dismount:DismountedRangeBoost\">75</number>攻击距离。<br><br><spellActive>主动 - 驭铁术：驾临：</spellActive>芮尔化甲为马并暂时获得<speed>持续衰减的<number of=\"RellW_Dismount:MountUpSpeed\" times=\"100\" unit=\"%\">30%</number>移动速度</speed>。她在<number of=\"RellW_Dismount:MountUpSpeedDuration\">3.5</number>秒内的下次攻击会将敌人<status>击飞</status>并投掷到她身后，造成额外的<magicDamage><number of=\"RellW_Dismount:FlipDamage\">10/25/40/55/70 (+40% 法术强度)</number>魔法伤害</magicDamage>。<br><br>随后芮尔会进入她的骑乘形态，获得<speed><number of=\"RellW_Dismount:MountedMoveSpeed\">20/25/30/35/40</number>移动速度</speed>。在骑乘状态下，芮尔可以使用<spellName>驭铁术：轰落</spellName>。",
+                    "levelUp": [
+                        {
+                            "name": "挑翻伤害",
+                            "text": "10/25/40/55/70"
+                        },
+                        {
+                            "name": "被动移动速度",
+                            "text": "20/25/30/35/40"
+                        },
+                        {
+                            "name": "下马伤害",
+                            "text": "60/90/120/150/180"
+                        },
+                        {
+                            "name": "护盾值",
+                            "text": "20/40/60/80/100"
+                        }
+                    ],
+                    "values": {
+                        "CrashDownTooltip": [
+                            60,
+                            90,
+                            120,
+                            150,
+                            180
+                        ],
+                        "FlipAttackTooltip": [
+                            10,
+                            25,
+                            40,
+                            55,
+                            70
+                        ],
+                        "HasteTooltip": [
+                            0.3
+                        ],
+                        "MoveSpeedTooltip": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "ShieldBaseTooltip": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ]
+                    },
+                    "formulas": {
+                        "RellW_Dismount:DismountedASBoost": {
+                            "text": "0.2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:DismountedRangeBoost": {
+                            "text": "75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:FlipDamage": {
+                            "text": "10/25/40/55/70 (+40% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        25,
+                                        40,
+                                        55,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeed": {
+                            "text": "0.3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountUpSpeedDuration": {
+                            "text": "3.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:MountedMoveSpeed": {
+                            "text": "20/25/30/35/40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "RellW_Dismount:ResistanceIncrease": {
+                            "text": "0.15",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a71a11d7}": {
+                            "text": "2 × 已过时间",
+                            "parts": [
+                                {
+                                    "by": "elapsed",
+                                    "text": "2 × 已过时间",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "displayRange": [
+                450
+            ],
+            "targeting": "clampedArea"
+        },
+        {
+            "slot": "E",
+            "spell": "RellE",
+            "name": "全速冲锋",
+            "icon": "game/assets/characters/rell/hud/icons2d/relle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                1200
+            ],
+            "summary": "被动：芮尔获得非战斗状态下的移动速度。\n主动：芮尔和一名友军获得不断升温的移动速度，这个加成会在朝着敌人们和彼此移动时提升至双倍。她的下次攻击会爆炸，造成魔法伤害。",
+            "description": "芮尔和一名友军进行冲锋，获得15%移动速度，这个加成会在面向敌方英雄或彼此时提升至30%，持续3秒。芮尔的下一次攻击或裂阵会引爆一个区域，造成5/5.5/6/6.5/7% (+3% / 100 法术强度)最大生命值魔法伤害。",
+            "details": "对野怪和建筑物的伤害封顶值为150–300 (等级 1–18)。",
+            "markup": "芮尔和一名友军进行冲锋，获得<speed><number of=\"MinMS\" times=\"100\" unit=\"%\">15%</number>移动速度</speed>，这个加成会在面向敌方英雄或彼此时提升至<speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">30%</number></speed>，持续<number of=\"Duration\">3</number>秒。芮尔的下一次攻击或<spellName>裂阵</spellName>会引爆一个区域，造成<magicDamage><number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7% (+3% / 100 法术强度)</number>最大生命值魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "EmpowermentBuffer": [
+                    2
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "MSModPhase1": [
+                    1
+                ],
+                "MaxMS": [
+                    0.3
+                ],
+                "MinMS": [
+                    0.15
+                ],
+                "PassiveMSCombatPenalty": [
+                    0.5
+                ],
+                "PercentHealthDamage": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "Phase2Start": [
+                    0
+                ],
+                "Phase3Start": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MaxHealthDamageCalc": {
+                    "text": "5/5.5/6/6.5/7% (+3% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 法术强度",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamageCap": {
+                    "text": "150–300 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                158.824,
+                                167.647,
+                                176.471,
+                                185.294,
+                                194.118,
+                                202.941,
+                                211.765,
+                                220.588,
+                                229.412,
+                                238.235,
+                                247.059,
+                                255.882,
+                                264.706,
+                                273.529,
+                                282.353,
+                                291.176,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RellE_Ready",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RellE_Target1",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RellR",
+            "name": "极涌",
+            "icon": "game/assets/characters/rell/hud/icons2d/rellr.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                200
+            ],
+            "summary": "芮尔喷发出有磁性的怒火，粗暴地将附近敌方英雄向她拉拽。随后芮尔会持续将附近敌人向她拖曳一小段时间，并持续造成魔法伤害。",
+            "description": "芮尔喷发出有磁性的怒火，粗暴地将附近敌方英雄向她拉拽。随后芮尔会持续将附近敌人向她拖曳并在接来的2秒里持续造成共150/250/350 (+110% 法术强度)魔法伤害。",
+            "markup": "芮尔喷发出有磁性的怒火，粗暴地将附近敌方英雄向她<status>拉拽</status>。随后芮尔会持续将附近敌人向她<status>拖曳</status>并在接来的<number of=\"Duration\">2</number>秒里持续造成共<magicDamage><number of=\"TotalDamage\">150/250/350 (+110% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    75,
+                    125,
+                    175
+                ],
+                "Duration": [
+                    2
+                ],
+                "GravityForce": [
+                    300
+                ],
+                "GravityHorizon": [
+                    225
+                ],
+                "GravityRadius": [
+                    375
+                ],
+                "InitialRadius": [
+                    425
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "75/125/175 (+55% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 法术强度",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+110% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 法术强度",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "控制",
+        "先手发起者"
+    ],
+    "since": "10.25",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0181
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RellBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "RellCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "RellBasicAttack2",
+            "probability": 0,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,678 @@
+{
+    "id": 48,
+    "alias": "Trundle",
+    "name": "Trundle",
+    "title": "ราชาแห่งโทรล",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/48.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.6,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 115,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 130,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TrundleDiseaseOverseer",
+            "name": "King's Tribute",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_passive.png",
+            "ranks": 1,
+            "range": [
+                1400
+            ],
+            "summary": "เมื่อมียูนิตศัตรูตายใกล้ ๆ กับ Trundle เขาจะได้รับการรักษาตัวเอง โดยคิดจากพลังชีวิตสูงสุดของศัตรู",
+            "description": "เมื่อศัตรูถูกสังหารใกล้กับ Trundle เขาจะฟื้นฟูพลังชีวิต 1.8–5.5% (เลเวล 1–18) ของพลังชีวิตสูงสุด",
+            "markup": "เมื่อศัตรูถูกสังหารใกล้กับ Trundle เขาจะฟื้นฟู<healing>พลังชีวิต <number of=\"RegenPercent\" times=\"100\" unit=\"%\">1.8–5.5% (เลเวล 1–18)</number> ของพลังชีวิตสูงสุด</healing>",
+            "formulas": {
+                "RegenPercent": {
+                    "text": "1.8–5.5% (เลเวล 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.018,
+                                0.0201765,
+                                0.0223529,
+                                0.0245294,
+                                0.0267059,
+                                0.0288824,
+                                0.0310588,
+                                0.0332353,
+                                0.0354118,
+                                0.0375882,
+                                0.0397647,
+                                0.0419412,
+                                0.0441176,
+                                0.0462941,
+                                0.0484706,
+                                0.0506471,
+                                0.0528235,
+                                0.055
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1400
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "TrundleTrollSmash",
+            "name": "Chomp",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 มานา",
+            "range": [
+                300
+            ],
+            "summary": "Trundle กัดศัตรู สร้างความเสียหาย พร้อมทั้งสโลว์ครู่หนึ่ง อีกทั้งยังดูดพลังโจมตีของศัตรูมาส่วนหนึ่ง",
+            "description": "การโจมตีครั้งถัดไปของ Trundle จะสร้างความเสียหายกายภาพ 10/30/50/70/90 (+115/125/135/145/155% พลังโจมตี) หน่วย และสโลว์ศัตรู 75% เป็นระยะเวลาสั้น ๆ จากนั้น Trundle จะได้รับพลังโจมตีเพิ่ม 20/25/30/35/40 หน่วยเป็นเวลา 5 วินาที และศัตรูจะถูกลดพลังโจมตี 10/12.5/15/17.5/20 หน่วยในช่วงเวลาที่เท่ากัน",
+            "details": "สกิลนี้ส่งผลกับเอฟเฟกต์เวทเมื่อสร้างความเสียหาย\nTrundle ได้รับระยะโจมตีเพิ่มขึ้น 25 หน่วยสำหรับการโจมตีครั้งนี้",
+            "markup": "การโจมตีครั้งถัดไปของ Trundle จะสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">10/30/50/70/90 (+115/125/135/145/155% พลังโจมตี)</number> หน่วย</physicalDamage> และ<status>สโลว์</status>ศัตรู <number of=\"SlowAmount\" times=\"100\" unit=\"%\">75%</number> เป็นระยะเวลาสั้น ๆ จากนั้น Trundle จะได้รับ<physicalDamage>พลังโจมตีเพิ่ม <number of=\"BonusAD\">20/25/30/35/40</number> หน่วย</physicalDamage>เป็นเวลา <number of=\"SapDebuffDuration\">5</number> วินาที และศัตรูจะถูกลด<physicalDamage>พลังโจมตี <number of=\"SappedAD\" times=\"-1\">10/12.5/15/17.5/20</number> หน่วย</physicalDamage>ในช่วงเวลาที่เท่ากัน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "10/30/50/70/90"
+                },
+                {
+                    "name": "อัตราส่วนความเสียหาย",
+                    "text": "115/125/135/145/155%"
+                },
+                {
+                    "name": "พลังโจมตี",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "พลังโจมตีถูกลบออก",
+                    "text": "10/12.5/15/17.5/20"
+                }
+            ],
+            "values": {
+                "ADScaling": [
+                    1.15,
+                    1.25,
+                    1.35,
+                    1.45,
+                    1.55
+                ],
+                "BonusAD": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "BonusDamage": [
+                    10,
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "BonusRange": [
+                    25
+                ],
+                "PrepDuration": [
+                    7
+                ],
+                "SapDebuffDuration": [
+                    5
+                ],
+                "SappedAD": [
+                    -10,
+                    -12.5,
+                    -15,
+                    -17.5,
+                    -20
+                ],
+                "SlowAmount": [
+                    0.75
+                ],
+                "SlowDuration": [
+                    0.1
+                ],
+                "TooltipQADRatio": [
+                    0.15,
+                    0.25,
+                    0.35,
+                    0.45,
+                    0.55
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/30/50/70/90 (+115/125/135/145/155% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                30,
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "115/125/135/145/155% พลังโจมตี",
+                            "values": [
+                                1.15,
+                                1.25,
+                                1.35,
+                                1.45,
+                                1.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "trundledesecrate",
+            "name": "Frozen Domain",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "range": [
+                750
+            ],
+            "summary": "Trundle ทำให้พื้นที่เป้าหมาย กลายเป็นอาณาเขตของเขา ในระหว่างที่เขาอยู่ในพื้นที่นั้น เขาจะได้รับความเร็วโจมตี และความเร็วเคลื่อนที่เพิ่มขึ้น อีกทั้งยังเพิ่มอัตราฟื้นฟูพลังชีวิต และได้รับการรักษามากขึ้น",
+            "description": "Trundle แช่แข็งพื้นที่เป็นเวลา 8 วินาที โดยขณะที่เขาอยู่ข้างใน เขาจะได้รับความเร็วเคลื่อนที่ 20/28/36/44/52% และความเร็วโจมตี 30/50/70/90/110% พร้อมทั้งยังเพิ่มการฮีล 25%",
+            "markup": "Trundle แช่แข็งพื้นที่เป็นเวลา <number of=\"Duration\">8</number> วินาที โดยขณะที่เขาอยู่ข้างใน เขาจะได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MSBonus\" times=\"100\" unit=\"%\">20/28/36/44/52%</number></speed> และ<attackSpeed>ความเร็วโจมตี <number of=\"ASBonus\" times=\"100\" unit=\"%\">30/50/70/90/110%</number></attackSpeed> พร้อมทั้งยังเพิ่มการฮีล <number of=\"HealingBonus\" times=\"100\" unit=\"%\">25%</number>",
+            "levelUp": [
+                {
+                    "name": "ความเร็วเคลื่อนที่",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "30/50/70/90/110%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.3,
+                    0.5,
+                    0.7,
+                    0.9,
+                    1.1
+                ],
+                "DomainArea": [
+                    775
+                ],
+                "Duration": [
+                    8
+                ],
+                "HealingBonus": [
+                    0.25
+                ],
+                "MSBonus": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TrundleCircle",
+            "name": "Pillar of Ice",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_e.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                19.5,
+                18,
+                16.5,
+                15
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "Trundle สร้างเสาน้ำแข็งขึ้นมาในบริเวณพื้นที่เป้าหมาย ปิดกั้นเส้นทางเดินและลดความเร็วเคลื่อนที่ศัตรูที่อยู่รอบ ๆ มัน",
+            "description": "Trundle สร้างเสาน้ำแข็งเป็นเวลา 6 วินาที และกระแทกลอยใส่ศัตรูเล็กน้อย พร้อมทั้งสโลว์ศัตรูรอบข้าง 34/38/42/46/50%",
+            "markup": "Trundle สร้างเสาน้ำแข็งเป็นเวลา <number of=\"PillarDuration\">6</number> วินาที และ<status>กระแทกลอย</status>ใส่ศัตรูเล็กน้อย พร้อมทั้ง<status>สโลว์</status>ศัตรูรอบข้าง <number of=\"SlowAmount\" unit=\"%\">34/38/42/46/50%</number>",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "21/19.5/18/16.5/15"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "34/38/42/46/50%"
+                }
+            ],
+            "values": {
+                "AllyDisplacementRange": [
+                    150
+                ],
+                "EnemyDisplacementGravity": [
+                    60
+                ],
+                "EnemyDisplacementRange": [
+                    225
+                ],
+                "EnemyDisplacementSpeed": [
+                    400
+                ],
+                "KnockbackRadius": [
+                    225
+                ],
+                "PillarDuration": [
+                    6
+                ],
+                "SlowAmount": [
+                    34,
+                    38,
+                    42,
+                    46,
+                    50
+                ],
+                "SlowRadius": [
+                    360
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TrundlePain",
+            "name": "Subjugate",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                650
+            ],
+            "summary": "Trundle ขโมยส่วนหนึ่งของ พลังชีวิต เกราะ และต้านทานเวท ของเป้าหมายในทันทีทันใด และหลังจากนั้น 4 วินาที ค่าพลังชีวิต เกราะ และต้านทานเวท ที่ขโมยมาจะเพิ่มขึ้นเป็นเท่าตัว",
+            "description": "Trundle ดูดพลังชีวิตของแชมเปี้ยนศัตรู สร้างความเสียหายเวท 20/25/30% (+2% / 100 พลังเวท) จากพลังชีวิตสูงสุด และขโมยเกราะและค่าต้านทานเวท 40% ในช่วงเวลา 5 วินาที",
+            "details": "ครึ่งหนึ่งของความเสียหายและการลดเกราะจะเกิดขึ้นโดยทันที ส่วนจำนวนที่เหลืออีกครึ่งจะค่อย ๆ เกิดขึ้นภายในช่วงเวลานั้น\nเอฟเฟกต์ลดเกราะจะคงอยู่เป็นเวลา 4 วินาทีหลังจากที่เอฟเฟกต์ดูดพลังชีวิตจบลง",
+            "markup": "Trundle ดูดพลังชีวิตของแชมเปี้ยนศัตรู สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalPercentHPDamage\" times=\"100\" unit=\"%\">20/25/30% (+2% / 100 พลังเวท)</number> จากพลังชีวิตสูงสุด</magicDamage> และขโมย<scaleArmor>เกราะ</scaleArmor>และ<scaleMR>ค่าต้านทานเวท</scaleMR> <number of=\"ArmorMRShred\" times=\"100\" unit=\"%\">40%</number> ในช่วงเวลา <number of=\"ActualDurationOfDrainBuff\">5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ดูดพลังชีวิต",
+                    "text": "20/25/30%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ActualDurationOfDrainBuff": [
+                    5
+                ],
+                "ArmorMRShred": [
+                    0.4
+                ],
+                "DurationOfDrainForTooltip": [
+                    4
+                ],
+                "NumberOfTicks": [
+                    4
+                ],
+                "PercentHPDamage": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "PercentHPDamageAPRatio": [
+                    0.0002
+                ],
+                "PercentOfDamageAndShredUpfront": [
+                    0.5
+                ],
+                "ScaleModelAmount": [
+                    0.02
+                ],
+                "ShredDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalPercentHPDamage": {
+                    "text": "20/25/30% (+2% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 พลังเวท",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHPDamage": [
+                            0.1,
+                            0.15,
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalPercentHPDamage": {
+                            "text": "10/15/20% (+2% / 100 พลังเวท)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.1,
+                                        0.15,
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% / 100 พลังเวท",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Trundle ดูดพลังชีวิตของแชมเปี้ยนศัตรู สร้างความเสียหายเวท 10/15/20% (+2% / 100 พลังเวท) จากพลังชีวิตสูงสุด และขโมยเกราะและค่าต้านทานเวท 40% ในช่วงเวลา 5 วินาที",
+                    "markup": "Trundle ดูดพลังชีวิตของแชมเปี้ยนศัตรู สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalPercentHPDamage\" times=\"100\" unit=\"%\">10/15/20% (+2% / 100 พลังเวท)</number> จากพลังชีวิตสูงสุด</magicDamage> และขโมย<scaleArmor>เกราะ</scaleArmor>และ<scaleMR>ค่าต้านทานเวท</scaleMR> <number of=\"ArmorMRShred\" times=\"100\" unit=\"%\">40%</number> ในช่วงเวลา <number of=\"ActualDurationOfDrainBuff\">5</number> วินาที"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TrundlePainHeal",
+                    "speed": 1000,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "TrundlePainHealBig",
+                    "speed": 1000,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "นักดวล",
+        "ฟื้นฟูตนเอง"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00905
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TrundleBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TrundleCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TrundleBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TrundleBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

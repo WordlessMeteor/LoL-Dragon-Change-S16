@@ -1,0 +1,1804 @@
+{
+    "id": 107,
+    "alias": "Rengar",
+    "name": "Rengar",
+    "title": "il cacciatore orgoglioso",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/107.png",
+    "resource": "Ferocia",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 4,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RengarPassive",
+            "name": "Predatore elusivo",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_p.png",
+            "ranks": 1,
+            "summary": "Quando si trova nell'erba alta, Rengar balza sul suo bersaglio con l'attacco base.\nRengar genera Ferocia ogni volta che lancia un'abilità. Con la Ferocia al massimo, la sua prossima abilità è potenziata.\nUccidere campioni nemici conferisce trofei per la Collana di denti di Rengar, donandogli attacco fisico bonus.",
+            "description": "Mentre è nell'erba alta, Rengar balza addosso ai nemici che attacca.\nRengar genera 1 Ferocia quando usa un'abilità non suprema. All'inizio del balzo Predatore elusivo genera 1 Ferocia se nessun punto della sua Ferocia attuale è stato generato in questo modo.\nA 4 Ferocia, la prossima abilità non suprema sarà potenziata. Il lancio di un'abilità potenziata conferisce 30/40/50% (Livello 1/7/13) velocità di movimento a Rengar per 1.5 secondi.\nLe eliminazioni uniche aumentano l'attacco fisico di Rengar ottenuto da Collana di denti.",
+            "details": "Rengar perde tutta la Ferocia dopo che rimane 10 secondi fuori dal combattimento.\nRengar ottiene attacco fisico in più quando uccide Kha'Zix.",
+            "markup": "Mentre è nell'erba alta, Rengar balza addosso ai nemici che attacca.<br><br>Rengar genera <keywordMajor>1 Ferocia</keywordMajor> quando usa un'abilità non suprema. All'inizio del balzo Predatore elusivo genera <keywordMajor>1 Ferocia</keywordMajor> se nessun punto della sua Ferocia attuale è stato generato in questo modo.<br> <br>A <keywordMajor><number of=\"MaxFerocity\">4</number> Ferocia</keywordMajor>, la prossima abilità non suprema sarà potenziata. Il lancio di un'abilità potenziata conferisce <speed><number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">30/40/50% (Livello 1/7/13)</number> velocità di movimento</speed> a Rengar per <number of=\"EmpoweredMSDuration\">1.5</number> secondi.<br><br>Le eliminazioni uniche aumentano l'<physicalDamage>attacco fisico</physicalDamage> di Rengar ottenuto da <keywordMajor>Collana di denti</keywordMajor>.",
+            "values": {
+                "BonusLeapRange": [
+                    620
+                ],
+                "EmpoweredMSDuration": [
+                    1.5
+                ],
+                "InCombatTimer": [
+                    10
+                ],
+                "InCombatTimerVisual": [
+                    10
+                ],
+                "LeapFerocityGeneration": [
+                    1
+                ],
+                "MaxFerocity": [
+                    4
+                ],
+                "RengarPassiveRangeIncrease": [
+                    620
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "30/40/50% (Livello 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RengarQ",
+            "name": "Barbarie",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengarq.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "Genera 1 di Ferocia",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "range": [
+                450
+            ],
+            "summary": "Al prossimo attacco Rengar infilza brutalmente il bersaglio infliggendogli danni bonus.\nEffetto Ferocia: infligge danni aumentati e dona velocità d'attacco.",
+            "description": "I prossimi 2 attacchi di Rengar ottengono un 40% di velocità d'attacco. Il primo attacco infligge 20/55/90/125/160 (+105% attacco fisico) danni fisici.\nFerocia massima: il primo attacco infligge 35–240 (Livello 1–18) (+120% attacco fisico) danni fisici e conferisce a Rengar 50–101% (Livello 1–18) velocità d'attacco per 5 secondo/i.",
+            "details": "I danni bonus di questa abilità si riducono a un 60% contro le strutture.",
+            "markup": "I prossimi 2 attacchi di Rengar ottengono un <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number> di velocità d'attacco</attackSpeed>. Il primo attacco infligge <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+105% attacco fisico)</number> danni fisici</physicalDamage>.<br><br><keywordMajor>Ferocia massima:</keywordMajor> il primo attacco infligge <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Livello 1–18) (+120% attacco fisico)</number> danni fisici</physicalDamage> e conferisce a Rengar <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Livello 1–18)</number> velocità d'attacco</attackSpeed> per <number of=\"ASDuration\">5</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "20/55/90/125/160"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    40
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BaseADRatio": [
+                    0.05
+                ],
+                "BaseADRatioTooltip": [
+                    5
+                ],
+                "BaseDamage": [
+                    20,
+                    55,
+                    90,
+                    125,
+                    160
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "EmpoweredADRatio": [
+                    0.2
+                ],
+                "TowerMod": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "EmpoweredQAS": {
+                    "text": "50–101% (Livello 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.53,
+                                0.56,
+                                0.59,
+                                0.62,
+                                0.65,
+                                0.68,
+                                0.71,
+                                0.74,
+                                0.77,
+                                0.8,
+                                0.83,
+                                0.86,
+                                0.89,
+                                0.92,
+                                0.95,
+                                0.98,
+                                1.01
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredQTotalDamage": {
+                    "text": "35–240 (Livello 1–18) (+120% attacco fisico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% attacco fisico",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "QBonusDamage": {
+                    "text": "20/55/90/125/160 (+5% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "5% attacco fisico",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QTotalDamage": {
+                    "text": "20/55/90/125/160 (+105% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% attacco fisico",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{95c7ca04}": {
+                    "text": "12/33/54/75/96 (+3% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                33,
+                                54,
+                                75,
+                                96
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "3% attacco fisico",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "{d4a43abe}": {
+                    "text": "35–240 (Livello 1–18) (+20% attacco fisico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% attacco fisico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{f2ca2500}": {
+                    "text": "21–144 (Livello 1–18) (+12% attacco fisico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                30,
+                                39,
+                                48,
+                                57,
+                                66,
+                                75,
+                                84,
+                                90,
+                                96,
+                                102,
+                                108,
+                                114,
+                                120,
+                                126,
+                                132,
+                                138,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% attacco fisico",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (Livello 1–18) (+140% attacco fisico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% attacco fisico",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% attacco fisico",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% attacco fisico",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% attacco fisico",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (Livello 1–18) (+40% attacco fisico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% attacco fisico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (Livello 1–18) (+24% attacco fisico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% attacco fisico",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "I prossimi 2 attacchi di Rengar ottengono un 40% di velocità d'attacco. Il primo attacco infligge 20/55/90/125/160 (+110/113.75/117.5/121.25/125% attacco fisico) danni fisici.\nFerocia massima: il primo attacco infligge 35–240 (Livello 1–18) (+140% attacco fisico) danni fisici e conferisce a Rengar 50–101% (Livello 1–18) velocità d'attacco per 5 secondo/i.",
+                    "markup": "I prossimi 2 attacchi di Rengar ottengono un <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number> di velocità d'attacco</attackSpeed>. Il primo attacco infligge <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% attacco fisico)</number> danni fisici</physicalDamage>.<br><br><keywordMajor>Ferocia massima:</keywordMajor> il primo attacco infligge <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Livello 1–18) (+140% attacco fisico)</number> danni fisici</physicalDamage> e conferisce a Rengar <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Livello 1–18)</number> velocità d'attacco</attackSpeed> per <number of=\"ASDuration\">5</number> secondo/i."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "BaseDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ],
+                        "EmpoweredADRatio": [
+                            0.55
+                        ],
+                        "TotalADRatio": [
+                            1.05,
+                            1.1,
+                            1.15,
+                            1.2,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.55
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (Livello 1–18) (+155% attacco fisico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "155% attacco fisico",
+                                    "values": [
+                                        1.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "40/80/120/160/200 (+5/10/15/20/25% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "5/10/15/20/25% attacco fisico",
+                                    "values": [
+                                        0.05,
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "40/80/120/160/200 (+105/110/115/120/125% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "105/110/115/120/125% attacco fisico",
+                                    "values": [
+                                        1.05,
+                                        1.1,
+                                        1.15,
+                                        1.2,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "24/48/72/96/120 (+3/6/9/12/15% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "3/6/9/12/15% attacco fisico",
+                                    "values": [
+                                        0.03,
+                                        0.06,
+                                        0.09,
+                                        0.12,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (Livello 1–18) (+55% attacco fisico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "55% attacco fisico",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (Livello 1–18) (+33% attacco fisico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "33% attacco fisico",
+                                    "values": [
+                                        0.33
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "I prossimi 2 attacchi di Rengar ottengono un 40% di velocità d'attacco. Il primo attacco infligge 40/80/120/160/200 (+105/110/115/120/125% attacco fisico) danni fisici.\nFerocia massima: il primo attacco infligge 35–240 (Livello 1–18) (+155% attacco fisico) danni fisici e conferisce a Rengar 50–101% (Livello 1–18) velocità d'attacco per 5 secondo/i.",
+                    "markup": "I prossimi 2 attacchi di Rengar ottengono un <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number> di velocità d'attacco</attackSpeed>. Il primo attacco infligge <physicalDamage><number of=\"QTotalDamage\">40/80/120/160/200 (+105/110/115/120/125% attacco fisico)</number> danni fisici</physicalDamage>.<br><br><keywordMajor>Ferocia massima:</keywordMajor> il primo attacco infligge <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Livello 1–18) (+155% attacco fisico)</number> danni fisici</physicalDamage> e conferisce a Rengar <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Livello 1–18)</number> velocità d'attacco</attackSpeed> per <number of=\"ASDuration\">5</number> secondo/i."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            1.1,
+                            1.1375,
+                            1.175,
+                            1.2125,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (Livello 1–18) (+140% attacco fisico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% attacco fisico",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% attacco fisico",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% attacco fisico",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% attacco fisico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% attacco fisico",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (Livello 1–18) (+40% attacco fisico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% attacco fisico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (Livello 1–18) (+24% attacco fisico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% attacco fisico",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "I prossimi 2 attacchi di Rengar ottengono un 40% di velocità d'attacco. Il primo attacco infligge 20/55/90/125/160 (+110/113.75/117.5/121.25/125% attacco fisico) danni fisici.\nFerocia massima: il primo attacco infligge 35–240 (Livello 1–18) (+140% attacco fisico) danni fisici e conferisce a Rengar 50–101% (Livello 1–18) velocità d'attacco per 5 secondo/i.",
+                    "markup": "I prossimi 2 attacchi di Rengar ottengono un <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number> di velocità d'attacco</attackSpeed>. Il primo attacco infligge <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% attacco fisico)</number> danni fisici</physicalDamage>.<br><br><keywordMajor>Ferocia massima:</keywordMajor> il primo attacco infligge <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Livello 1–18) (+140% attacco fisico)</number> danni fisici</physicalDamage> e conferisce a Rengar <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Livello 1–18)</number> velocità d'attacco</attackSpeed> per <number of=\"ASDuration\">5</number> secondo/i."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RengarW",
+            "name": "Ruggito di battaglia",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "Genera 1 di Ferocia",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "range": [
+                450
+            ],
+            "summary": "Rengar lancia un ruggito di battaglia, infliggendo danni ai nemici e guarendo parte degli ultimi danni subiti.\nEffetto Ferocia: inoltre, interrompe gli effetti di controllo.",
+            "description": "Rengar ruggisce, infliggendo 50/80/110/140/170 (+80% potere magico) danni magici ai nemici vicini e ripristinando un 50% dei danni che ha subito negli ultimi 1.5 secondi come salute.\nFerocia massima: Infligge 50–220 (Livello 1–18) (+80% potere magico) danni magici e purifica Rengar dagli effetti di controllo.",
+            "details": "Infligge 65–130 (Livello 1–18) danni magici in più ai mostri della giungla. Ripristina il 100% dei danni subiti dai mostri della giungla.",
+            "markup": "Rengar ruggisce, infliggendo <magicDamage><number of=\"TotalDamage\">50/80/110/140/170 (+80% potere magico)</number> danni magici</magicDamage> ai nemici vicini e ripristinando un <healing><number of=\"DamagePercentageHealed\" unit=\"%\">50%</number></healing> dei danni che ha subito negli ultimi <number of=\"HealingWindow\">1.5</number> secondi come salute.<br><br><keywordMajor>Ferocia massima:</keywordMajor> Infligge <magicDamage><number of=\"TotalDamageEmpowered\">50–220 (Livello 1–18) (+80% potere magico)</number> danni magici</magicDamage> e purifica Rengar dagli effetti di controllo.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "CCImmuneDuration": [
+                    1.5
+                ],
+                "DamagePercentageHealed": [
+                    50
+                ],
+                "EmpoweredAPRatio": [
+                    0.8
+                ],
+                "HealingWindow": [
+                    1.5
+                ],
+                "MonsterHealingMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusMonsterDamage": {
+                    "text": "65–130 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                68.8235,
+                                72.6471,
+                                76.4706,
+                                80.2941,
+                                84.1176,
+                                87.9412,
+                                91.7647,
+                                95.5882,
+                                99.4118,
+                                103.235,
+                                107.059,
+                                110.882,
+                                114.706,
+                                118.529,
+                                122.353,
+                                126.176,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/80/110/140/170 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageEmpowered": {
+                    "text": "50–220 (Livello 1–18) (+80% potere magico)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "BaseDamage": [
+                            60,
+                            100,
+                            140,
+                            180,
+                            220
+                        ],
+                        "DamagePercentageHealed": [
+                            60
+                        ],
+                        "EmpoweredAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/100/140/180/220 (+120% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        100,
+                                        140,
+                                        180,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% potere magico",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageEmpowered": {
+                            "text": "50–220 (Livello 1–18) (+120% potere magico)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% potere magico",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar ruggisce, infliggendo 60/100/140/180/220 (+120% potere magico) danni magici ai nemici vicini e ripristinando un 60% dei danni che ha subito negli ultimi 1.5 secondi come salute.\nFerocia massima: Infligge 50–220 (Livello 1–18) (+120% potere magico) danni magici e purifica Rengar dagli effetti di controllo.",
+                    "markup": "Rengar ruggisce, infliggendo <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+120% potere magico)</number> danni magici</magicDamage> ai nemici vicini e ripristinando un <healing><number of=\"DamagePercentageHealed\" unit=\"%\">60%</number></healing> dei danni che ha subito negli ultimi <number of=\"HealingWindow\">1.5</number> secondi come salute.<br><br><keywordMajor>Ferocia massima:</keywordMajor> Infligge <magicDamage><number of=\"TotalDamageEmpowered\">50–220 (Livello 1–18) (+120% potere magico)</number> danni magici</magicDamage> e purifica Rengar dagli effetti di controllo."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RengarE",
+            "name": "Colpo di bola",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "Genera 1 di Ferocia",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                10
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Rengar lancia una bola, rallentando il primo bersaglio colpito per un breve periodo.\nEffetto Ferocia: trattieni il bersaglio.",
+            "description": "Rengar lancia una bola, infliggendo 55/100/145/190/235 (+80% attacco fisico bonus) danni fisici al primo nemico colpito, rivelandolo e rallentandolo del 30/45/60/75/90% per 1.75 secondi.\nFerocia massima: Infligge 50–305 (Livello 1–18) (+80% attacco fisico bonus) danni fisici e trattiene per 1.75 secondi.",
+            "details": "Rivela i nemici per 2 secondi.\nColpo di bola non ha nessun tempo di lancio durante il balzo.",
+            "markup": "Rengar lancia una bola, infliggendo <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+80% attacco fisico bonus)</number> danni fisici</physicalDamage> al primo nemico colpito, rivelandolo e <status>rallentandolo</status> del <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number> per <number of=\"CCDuration\">1.75</number> secondi.<br><br><keywordMajor>Ferocia massima:</keywordMajor> Infligge <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (Livello 1–18) (+80% attacco fisico bonus)</number> danni fisici</physicalDamage> e <status>trattiene</status> per <number of=\"CCDuration\">1.75</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "55/100/145/190/235"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "30/45/60/75/90%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    100,
+                    145,
+                    190,
+                    235
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "CCDuration": [
+                    1.75
+                ],
+                "RevealDuration": [
+                    2
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/100/145/190/235 (+80% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                100,
+                                145,
+                                190,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% attacco fisico bonus",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "50–305 (Livello 1–18) (+80% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215,
+                                230,
+                                245,
+                                260,
+                                275,
+                                290,
+                                305
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% attacco fisico bonus",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% attacco fisico bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (Livello 1–18) (+100% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% attacco fisico bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar lancia una bola, infliggendo 55/100/145/190/235 (+100% attacco fisico bonus) danni fisici al primo nemico colpito, rivelandolo e rallentandolo del 30/45/60/75/90% per 1.75 secondi.\nFerocia massima: Infligge 50–305 (Livello 1–18) (+100% attacco fisico bonus) danni fisici e trattiene per 1.75 secondi.",
+                    "markup": "Rengar lancia una bola, infliggendo <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% attacco fisico bonus)</number> danni fisici</physicalDamage> al primo nemico colpito, rivelandolo e <status>rallentandolo</status> del <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number> per <number of=\"CCDuration\">1.75</number> secondi.<br><br><keywordMajor>Ferocia massima:</keywordMajor> Infligge <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (Livello 1–18) (+100% attacco fisico bonus)</number> danni fisici</physicalDamage> e <status>trattiene</status> per <number of=\"CCDuration\">1.75</number> secondi."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% attacco fisico bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (Livello 1–18) (+100% attacco fisico bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% attacco fisico bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar lancia una bola, infliggendo 55/100/145/190/235 (+100% attacco fisico bonus) danni fisici al primo nemico colpito, rivelandolo e rallentandolo del 30/45/60/75/90% per 1.75 secondi.\nFerocia massima: Infligge 50–305 (Livello 1–18) (+100% attacco fisico bonus) danni fisici e trattiene per 1.75 secondi.",
+                    "markup": "Rengar lancia una bola, infliggendo <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% attacco fisico bonus)</number> danni fisici</physicalDamage> al primo nemico colpito, rivelandolo e <status>rallentandolo</status> del <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number> per <number of=\"CCDuration\">1.75</number> secondi.<br><br><keywordMajor>Ferocia massima:</keywordMajor> Infligge <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (Livello 1–18) (+100% attacco fisico bonus)</number> danni fisici</physicalDamage> e <status>trattiene</status> per <number of=\"CCDuration\">1.75</number> secondi."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RengarEMis",
+                    "speed": 1500,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RengarR",
+            "name": "Brivido della caccia",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                2500,
+                3000,
+                3500
+            ],
+            "summary": "L'istinto da predatore di Rengar prende il sopravvento, mimetizzandolo e rivelando il campione nemico più vicino entro un ampio raggio intorno a lui. Durante Brivido della caccia, Rengar ottiene velocità di movimento e, anche se non è nell'erba alta, può balzare sul nemico individuato riducendone l'armatura.",
+            "description": "Passiva: Rengar esegue un attacco in salto durante Mimesi.\nAttiva: Rengar ottiene 40/50/60% velocità di movimento e Visione magica in una piccola area intorno al campione nemico più vicino per 12/16/20 secondi.\nDopo 2 secondi, Rengar entra in Mimesi e può balzare su un nemico senza essere nell'erba alta. Balzare addosso al campione più vicino infligge ulteriori 100% attacco fisico danni fisici, danneggia 15/20/25 armatura per 4 secondi e conclude questa abilità.",
+            "details": "Le unità mimetizzate non possono essere viste a meno che un campione nemico non sia all'interno del loro raggio di individuazione.",
+            "markup": "<spellPassive>Passiva:</spellPassive> Rengar esegue un attacco in salto durante <keywordStealth>Mimesi</keywordStealth>.<br><br><spellActive>Attiva:</spellActive> Rengar ottiene <speed><number of=\"StealthMS\" unit=\"%\">40/50/60%</number> velocità di movimento</speed> e <keywordStealth>Visione magica</keywordStealth> in una piccola area intorno al campione nemico più vicino per <number of=\"StealthDuration\">12/16/20</number> secondi.<br><br>Dopo <number of=\"FadeTime\">2</number> secondi, Rengar entra in <keywordStealth>Mimesi</keywordStealth> e può balzare su un nemico senza essere nell'erba alta. Balzare addosso al campione più vicino infligge ulteriori <physicalDamage><number of=\"BonusDamage\">100% attacco fisico</number> danni fisici</physicalDamage>, danneggia <scaleArmor><number of=\"ArmorShred\">15/20/25</number> armatura</scaleArmor> per <number of=\"ArmorShredDuration\">4</number> secondi e conclude questa abilità.",
+            "levelUp": [
+                {
+                    "name": "Riduzione armatura",
+                    "text": "15/20/25"
+                },
+                {
+                    "name": "Durata",
+                    "text": "12/16/20"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Portata visuale",
+                    "text": "2500/3000/3500"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    15,
+                    20,
+                    25
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "EnemyDetectionRange": [
+                    1600
+                ],
+                "FadeTime": [
+                    2
+                ],
+                "LeapRange": [
+                    725
+                ],
+                "SelfRevealRange": [
+                    750
+                ],
+                "SelfVisionRange": [
+                    2500,
+                    3000,
+                    3500
+                ],
+                "StealthDuration": [
+                    12,
+                    16,
+                    20
+                ],
+                "StealthMS": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "100% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealthMS": [
+                            50,
+                            70,
+                            90
+                        ]
+                    },
+                    "description": "Passiva: Rengar esegue un attacco in salto durante Mimesi.\nAttiva: Rengar ottiene 50/70/90% velocità di movimento e Visione magica in una piccola area intorno al campione nemico più vicino per 12/16/20 secondi.\nDopo 2 secondi, Rengar entra in Mimesi e può balzare su un nemico senza essere nell'erba alta. Balzare addosso al campione più vicino infligge ulteriori 100% attacco fisico danni fisici, danneggia 15/20/25 armatura per 4 secondi e conclude questa abilità.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> Rengar esegue un attacco in salto durante <keywordStealth>Mimesi</keywordStealth>.<br><br><spellActive>Attiva:</spellActive> Rengar ottiene <speed><number of=\"StealthMS\" unit=\"%\">50/70/90%</number> velocità di movimento</speed> e <keywordStealth>Visione magica</keywordStealth> in una piccola area intorno al campione nemico più vicino per <number of=\"StealthDuration\">12/16/20</number> secondi.<br><br>Dopo <number of=\"FadeTime\">2</number> secondi, Rengar entra in <keywordStealth>Mimesi</keywordStealth> e può balzare su un nemico senza essere nell'erba alta. Balzare addosso al campione più vicino infligge ulteriori <physicalDamage><number of=\"BonusDamage\">100% attacco fisico</number> danni fisici</physicalDamage>, danneggia <scaleArmor><number of=\"ArmorShred\">15/20/25</number> armatura</scaleArmor> per <number of=\"ArmorShredDuration\">4</number> secondi e conclude questa abilità."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                2500,
+                3000,
+                3500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Furtività",
+        "Raffica"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02211
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RengarBasicAttack",
+            "probability": 0.45,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RengarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "probability": 0.45
+        },
+        {
+            "kind": "extra",
+            "probability": 0.1
+        },
+        {
+            "kind": "extra",
+            "spell": "RengarPassiveAttack",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

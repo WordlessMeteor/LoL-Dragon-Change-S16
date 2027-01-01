@@ -1,0 +1,641 @@
+{
+    "id": 60029,
+    "alias": "Jade_Twitch",
+    "name": "Twitch",
+    "title": "The Plague Rat",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60029.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 21,
+        "armorPerLevel": 3,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 455,
+        "healthPerLevel": 81,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 120,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TwitchPassive",
+            "name": "Deadly Venom",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_deadlyvenom_temp.png",
+            "ranks": 1,
+            "summary": "Twitch's basic attacks infect the target, dealing additional damage over time.",
+            "description": "Twitch's basic attacks infect the target, dealing 2/4/6/8 (level 1/6/11/16) damage per second for 6 seconds, stacking up to 6 times.",
+            "markup": "<mainText>Twitch's basic attacks infect the target, dealing <trueDamage><number of=\"DamagePerSecond\">2/4/6/8 (level 1/6/11/16)</number> damage per second</trueDamage> for <number of=\"Duration\">6</number> seconds, stacking up to <number of=\"MaxStacks\">6</number> times.</mainText>",
+            "values": {
+                "Duration": [
+                    6
+                ],
+                "MaxStacks": [
+                    6
+                ]
+            },
+            "formulas": {
+                "DamageMaxTotal": {
+                    "text": "72/144/216/288 (level 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                72,
+                                72,
+                                72,
+                                72,
+                                72,
+                                144,
+                                144,
+                                144,
+                                144,
+                                144,
+                                216,
+                                216,
+                                216,
+                                216,
+                                216,
+                                288,
+                                288,
+                                288
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "2/4/6/8 (level 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecondMax": {
+                    "text": "12/24/36/48 (level 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                24,
+                                24,
+                                24,
+                                24,
+                                24,
+                                36,
+                                36,
+                                36,
+                                36,
+                                36,
+                                48,
+                                48,
+                                48
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TwitchQ",
+            "name": "Ambush",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_alterego.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Twitch turns Invisible for several seconds, gaining Move Speed. He then gains Attack Speed after coming out of Invisibility.",
+            "description": "After 1.25 seconds of not taking damage or after 3 seconds, Twitch turns Invisible for 4/5/6/7/8 seconds, gaining 20% Move Speed.\nTwitch gains 30/40/50/60/70% Attack Speed for 5 seconds after coming out of Invisibility.",
+            "markup": "After <number of=\"MaxFadeTime\">1.25</number> seconds of not taking damage or after <number of=\"MaxDelayTime\">3</number> seconds, Twitch turns <keywordStealth>Invisible</keywordStealth> for <number of=\"StealthDuration\">4/5/6/7/8</number> seconds, gaining <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20%</number> Move Speed</speed>.<br><br>Twitch gains <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> Attack Speed</attackSpeed> for <number of=\"AttackSpeedDuration\">5</number> seconds after coming out of <keywordStealth>Invisibility</keywordStealth>.",
+            "levelUp": [
+                {
+                    "name": "Invisibility Duration",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Attack Speed",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "AttackSpeedMod": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxDelayTime": [
+                    3
+                ],
+                "MaxFadeTime": [
+                    1.25
+                ],
+                "MoveSpeedMod": [
+                    0.2
+                ],
+                "StealthDuration": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TwitchW",
+            "name": "Venom Cask",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_venomcask.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Twitch hurls a cask of venom that explodes, inflicting Deadly Venom and slowing enemies in the area.",
+            "description": "Twitch hurls an exploding cask of venom, inflicting 2 stacks of Deadly Venom and Slowing enemies by 25/30/35/40/45% for 3 seconds.",
+            "markup": "Twitch hurls an exploding cask of venom, inflicting <number of=\"StacksAdded\">2</number> stacks of <keywordMajor>Deadly Venom</keywordMajor> and <status>Slowing</status> enemies by <number of=\"BaseSlowAmount\" unit=\"%\">25/30/35/40/45%</number> for <number of=\"Duration\">3</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Move Speed Slow",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    275
+                ],
+                "BaseSlowAmount": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "Duration": [
+                    3
+                ],
+                "StacksAdded": [
+                    2
+                ]
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TwitchWMissile",
+                    "speed": 1300,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TwitchE",
+            "name": "Expunge",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_expunge_old.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "All nearby enemies secrete Twitch's toxic venoms from their bodies, dealing damage for each stack.",
+            "description": "Twitch deals 20/35/50/65/80 physical damage plus 15/20/25/30/35 (+20% AP) (+25% bonus AD) per stack of Deadly Venom to all marked nearby enemies.",
+            "markup": "Twitch deals <physicalDamage><number of=\"BaseDamage\">20/35/50/65/80</number> physical damage</physicalDamage> plus <physicalDamage><number of=\"{b8a38f76}\">15/20/25/30/35 (+20% AP) (+25% bonus AD)</number></physicalDamage> per stack of <keywordMajor>Deadly Venom</keywordMajor> to all marked nearby enemies.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Damage per Stack",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "APRatioPerStack": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BasePhysicalDamagePerStack": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "bADRatioPerStack": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "{b8a38f76}": {
+                    "text": "15/20/25/30/35 (+20% AP) (+25% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% bonus AD",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TwitchR",
+            "name": "Spray and Pray",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twitch_clone.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Twitch closes his eyes and fires his crossbow, rapidly spraying powerful piercing bolts ahead of him.",
+            "description": "For 7 seconds Twitch gains 300 Attack Range, 20/28/36 Attack Damage and his basic attacks become piercing bolts that deal 20% less damage to subsequent targets down to a minimum of 40%.",
+            "markup": "For <number of=\"Duration\">7</number> seconds Twitch gains <number of=\"BonusRange\">300</number> Attack Range, <physicalDamage><number of=\"BonusAD\">20/28/36</number> Attack Damage</physicalDamage> and his basic attacks become piercing bolts that deal <number of=\"FallOffDamage\" times=\"100\" unit=\"%\">20%</number> less damage to subsequent targets down to a minimum of <number of=\"MinimumFallOffDamage\" times=\"100\" unit=\"%\">40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Attack Damage",
+                    "text": "20/28/36"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "100/125/150"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "BonusAD": [
+                    20,
+                    28,
+                    36
+                ],
+                "BonusRange": [
+                    300
+                ],
+                "Duration": [
+                    7
+                ],
+                "FallOffDamage": [
+                    0.2
+                ],
+                "MinimumFallOffDamage": [
+                    0.4
+                ],
+                "OvershootMin": [
+                    250
+                ],
+                "OvershootMult": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_TwitchR_Attack",
+                    "speed": 4000,
+                    "width": 60,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Stealth"
+    ],
+    "attack": {
+        "castTime": 0.3068632,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TwitchBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TwitchCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwitchBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwitchBasicAttack3",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

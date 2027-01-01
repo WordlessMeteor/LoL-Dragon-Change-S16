@@ -1,0 +1,905 @@
+{
+    "id": 254,
+    "alias": "Vi",
+    "name": "바이",
+    "title": "필트오버의 집행자",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/254.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 30,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 105,
+        "healthRegen": 2,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 295,
+        "manaPerLevel": 65,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViPassive",
+            "name": "폭발 보호막",
+            "icon": "game/assets/characters/vi/hud/icons2d/vipassive.png",
+            "ranks": 1,
+            "summary": "바이는 시간이 흐르면 보호막이 1회 충전됩니다. 이 보호막은 적을 스킬로 적중시키면 활성화됩니다.",
+            "description": "바이가 스킬을 적이나 구조물에 맞히면 3초 동안 10% 최대 체력의 피해를 흡수하는 보호막을 얻습니다.",
+            "details": "이 스킬의 재사용 대기시간은 16–7.5 (레벨 1–18)초이며 찌그러뜨리기를 발동하면 4초 감소합니다.",
+            "markup": "바이가 스킬을 적이나 구조물에 맞히면 <number of=\"ShieldDuration\">3</number>초 동안 <shield><number of=\"TotalShield\">10% 최대 체력</number>의 피해를 흡수하는 보호막</shield>을 얻습니다.",
+            "values": {
+                "CDReductionOn3Hit": [
+                    4
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "16–7.5 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                15.5,
+                                15,
+                                14.5,
+                                14,
+                                13.5,
+                                13,
+                                12.5,
+                                12,
+                                11.5,
+                                11,
+                                10.5,
+                                10,
+                                9.5,
+                                9,
+                                8.5,
+                                8,
+                                7.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "10% 최대 체력",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% 최대 체력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViQ",
+            "name": "금고 부수기",
+            "icon": "game/assets/characters/vi/hud/icons2d/viq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 마나",
+            "range": [
+                250
+            ],
+            "summary": "바이가 건틀릿을 충전하여, 두꺼운 금고도 뚫을 위력의 타격을 가하며 전방으로 돌진합니다. 부딪힌 적들은 뒤로 밀려나고, 찌그러뜨리기가 중첩됩니다.",
+            "description": "충전 시작: 바이가 강력한 한 방을 충전하며 15% 둔화됩니다.\n돌진: 바이가 전방으로 돌진하며 부딪친 모든 적에게 충전 시간에 비례해 40/60/80/100/120 (+60% 추가 공격력)~100/150/200/250/300 (+150% 추가 공격력)의 물리 피해를 입히고 찌그러뜨리기 효과를 적용합니다. 적 챔피언과 충돌하면 멈추면서 적을 뒤로 밀어냅니다.",
+            "details": "챔피언이 아닌 적은 적중 시 바이 쪽으로 끌어당겨집니다.\n충전 중에 방해를 받으면 3초의 재사용 대기시간이 적용됩니다.",
+            "markup": "<charge>충전 시작:</charge> 바이가 강력한 한 방을 충전하며 <number of=\"SelfSlow\" unit=\"%\">15%</number> <status>둔화</status>됩니다.<br><br><release>돌진:</release> 바이가 전방으로 돌진하며 부딪친 모든 적에게 충전 시간에 비례해 <physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+60% 추가 공격력)</number>~<number of=\"MaxDamageTooltip\">100/150/200/250/300 (+150% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <spellName>찌그러뜨리기</spellName> 효과를 적용합니다. 적 챔피언과 충돌하면 멈추면서 적을 <status>뒤로</status> <status>밀어냅니다</status>.",
+            "levelUp": [
+                {
+                    "name": "최소 피해량",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "최대 피해량",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "CanceledRefundTime": [
+                    3
+                ],
+                "ChargeDuration": [
+                    6
+                ],
+                "DashWallCheating": [
+                    50
+                ],
+                "ExtraDashRangeAtMaxCharge": [
+                    475
+                ],
+                "KnockbackDuration": [
+                    0.75
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MaxDamageMult": [
+                    2.5
+                ],
+                "MinDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "MinDashRange": [
+                    250
+                ],
+                "MinionDamageMult": [
+                    1
+                ],
+                "SelfSlow": [
+                    15
+                ],
+                "VFXChargeDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "100/150/200/250/300 (+150% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 추가 공격력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+60% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 추가 공격력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageTooltip": {
+                            "text": "100/150/200/250/300 (+175% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "175% 추가 공격력",
+                                    "values": [
+                                        1.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "40/60/80/100/120 (+70% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% 추가 공격력",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "충전 시작: 바이가 강력한 한 방을 충전하며 15% 둔화됩니다.\n돌진: 바이가 전방으로 돌진하며 부딪친 모든 적에게 충전 시간에 비례해 40/60/80/100/120 (+70% 추가 공격력)~100/150/200/250/300 (+175% 추가 공격력)의 물리 피해를 입히고 찌그러뜨리기 효과를 적용합니다. 적 챔피언과 충돌하면 멈추면서 적을 뒤로 밀어냅니다.",
+                    "markup": "<charge>충전 시작:</charge> 바이가 강력한 한 방을 충전하며 <number of=\"SelfSlow\" unit=\"%\">15%</number> <status>둔화</status>됩니다.<br><br><release>돌진:</release> 바이가 전방으로 돌진하며 부딪친 모든 적에게 충전 시간에 비례해 <physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+70% 추가 공격력)</number>~<number of=\"MaxDamageTooltip\">100/150/200/250/300 (+175% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <spellName>찌그러뜨리기</spellName> 효과를 적용합니다. 적 챔피언과 충돌하면 멈추면서 적을 <status>뒤로</status> <status>밀어냅니다</status>."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViW",
+            "name": "찌그러뜨리기",
+            "icon": "game/assets/characters/vi/hud/icons2d/viw.png",
+            "ranks": 5,
+            "costText": "기본 지속 효과",
+            "range": [
+                750
+            ],
+            "summary": "바이의 주먹이 적의 방어구를 찌그러뜨려 추가 피해를 가하며 공격 속도가 상승합니다.",
+            "description": "기본 지속 효과: 같은 대상에게 기본 공격을 3번 가할 때마다 대상 최대 체력의 4/5/6/7/8% (+3.5% / 100 추가 공격력)에 해당하는 물리 피해를 추가로 입히고 4초간 대상의 방어력을 20% 낮추며 바이의 공격 속도가 30/35/40/45/50% 상승합니다. 또한 폭발 보호막의 재사용 대기시간이 4초 감소합니다.",
+            "details": "정글 몬스터를 대상으로는 최대 300의 피해를 입힙니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 같은 대상에게 기본 공격을 3번 가할 때마다 대상 <physicalDamage>최대 체력의 <number of=\"TotalDamageTooltip\" times=\"100\" unit=\"%\">4/5/6/7/8% (+3.5% / 100 추가 공격력)</number>에 해당하는 물리 피해</physicalDamage>를 추가로 입히고 <number of=\"SharedBuffsDuration\">4</number>초간 대상의 <scaleArmor>방어력을 <number of=\"ShredAmount\" unit=\"%\">20%</number></scaleArmor> 낮추며 바이의 <attackSpeed>공격 속도가 <number of=\"AttackSpeed\" unit=\"%\">30/35/40/45/50%</number></attackSpeed> 상승합니다. 또한 <spellName>폭발 보호막</spellName>의 재사용 대기시간이 <number of=\"ViPassive:CDReductionOn3Hit\">4</number>초 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "적 최대 체력 비례 피해량",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADCoefficient": [
+                    0.035
+                ],
+                "AttackSpeed": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MarkerBuffDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "SharedBuffsDuration": [
+                    4
+                ],
+                "ShredAmount": [
+                    20
+                ],
+                "StacksBeforeEffect": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "4/5/6/7/8% (+3.5% / 100 추가 공격력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 추가 공격력",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "ViPassive:CDReductionOn3Hit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViE",
+            "name": "끈질긴 힘",
+            "icon": "game/assets/characters/vi/hud/icons2d/vie.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                26,
+                32,
+                38,
+                44,
+                50
+            ],
+            "costText": "26/32/38/44/50 마나",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "summary": "바이의 다음 공격이 대상을 관통하여 뒤에 있는 적들에게 피해를 가합니다.",
+            "description": "바이의 다음 기본 공격이 대상과 그 뒤의 적들에게 10/35/60/85/110 (+110% 공격력) (+100% 주문력)의 물리 피해를 입힙니다.\n이 스킬은 2회까지 충전됩니다. (12/11/10/9/8초마다 충전)",
+            "markup": "바이의 다음 기본 공격이 대상과 그 뒤의 적들에게 <physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+110% 공격력) (+100% 주문력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>이 스킬은 2회까지 충전됩니다. (12/11/10/9/8초마다 충전)",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "10/35/60/85/110"
+                },
+                {
+                    "name": "충전 시간",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.1
+                ],
+                "AttackBuffDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    10,
+                    35,
+                    60,
+                    85,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "StaticCooldown": [
+                    1
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "10/35/60/85/110 (+110% 공격력) (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                35,
+                                60,
+                                85,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% 공격력",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                -1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "10/35/60/85/110 (+100% 공격력) (+100% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        35,
+                                        60,
+                                        85,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 주문력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "바이의 다음 기본 공격이 대상과 그 뒤의 적들에게 10/35/60/85/110 (+100% 공격력) (+100% 주문력)의 물리 피해를 입힙니다.\n이 스킬은 2회까지 충전됩니다. (12/11/10/9/8초마다 충전)",
+                    "markup": "바이의 다음 기본 공격이 대상과 그 뒤의 적들에게 <physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+100% 공격력) (+100% 주문력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>이 스킬은 2회까지 충전됩니다. (12/11/10/9/8초마다 충전)"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViR",
+            "name": "정지 명령",
+            "icon": "game/assets/characters/vi/hud/icons2d/vir.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                800
+            ],
+            "summary": "바이가 적을 추격하며 중간에 걸리는 유닛들을 옆으로 밀어냅니다. 대상에 다다르면 공중으로 띄워올리고 뒤따라 점프하여, 바닥으로 쿵 찍어누릅니다.",
+            "description": "바이가 적 챔피언 한 명을 추격하면서 위치를 드러냅니다. 추격 중인 바이는 멈출 수 없으며, 닿는 순간 1.3초 동안 공중으로 띄워 올리고 150/250/350 (+90% 추가 공격력)의 물리 피해를 입힙니다.\n중간에 바이와 부딪히는 적들은 옆으로 밀려나며 피해를 입고, 0.75초 동안 기절합니다.",
+            "markup": "바이가 적 챔피언 한 명을 추격하면서 위치를 드러냅니다. 추격 중인 바이는 멈출 수 없으며, 닿는 순간 <number of=\"RStunDuration\">1.3</number>초 동안 <status>공중으로</status> <status>띄워 올리고</status> <physicalDamage><number of=\"Damage\">150/250/350 (+90% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>중간에 바이와 부딪히는 적들은 옆으로 밀려나며 피해를 입고, <number of=\"SecondaryTargetStunDuration\">0.75</number>초 동안 <status>기절</status>합니다.",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "RBaseSpeed": [
+                    800
+                ],
+                "RBonusADRatio": [
+                    0.9
+                ],
+                "RStunDuration": [
+                    1.3
+                ],
+                "SecondaryTargetDamageMultiplier": [
+                    1
+                ],
+                "SecondaryTargetKnockbackDistance": [
+                    350
+                ],
+                "SecondaryTargetKnockbackDuration": [
+                    0.25
+                ],
+                "SecondaryTargetStunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+90% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 추가 공격력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "150/250/350 (+90% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 추가 공격력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            150,
+                            200,
+                            250
+                        ],
+                        "RBonusADRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "150/200/250 (+60% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 추가 공격력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryTargetDamage": {
+                            "text": "150/200/250 (+60% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 추가 공격력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "바이가 적 챔피언 한 명을 추격하면서 위치를 드러냅니다. 추격 중인 바이는 멈출 수 없으며, 닿는 순간 1.3초 동안 공중으로 띄워 올리고 150/200/250 (+60% 추가 공격력)의 물리 피해를 입힙니다.\n중간에 바이와 부딪히는 적들은 옆으로 밀려나며 피해를 입고, 0.75초 동안 기절합니다.",
+                    "markup": "바이가 적 챔피언 한 명을 추격하면서 위치를 드러냅니다. 추격 중인 바이는 멈출 수 없으며, 닿는 순간 <number of=\"RStunDuration\">1.3</number>초 동안 <status>공중으로</status> <status>띄워 올리고</status> <physicalDamage><number of=\"Damage\">150/200/250 (+60% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>중간에 바이와 부딪히는 적들은 옆으로 밀려나며 피해를 입고, <number of=\"SecondaryTargetStunDuration\">0.75</number>초 동안 <status>기절</status>합니다."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "다이브",
+        "기본 공격"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0273
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.36,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical"
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,755 @@
+{
+    "id": 19,
+    "alias": "Warwick",
+    "name": "워윅",
+    "title": "자운의 고삐 풀린 분노",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 99,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "WarwickP",
+            "name": "끝없는 허기",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickp.png",
+            "ranks": 1,
+            "summary": "워윅이 기본 공격 시 추가 마법 피해를 입힙니다. 워윅의 체력이 50% 아래로 내려가면 추가 피해량만큼 체력을 회복합니다. 체력이 25% 아래로 내려가면 체력 회복량이 세 배로 증가합니다.",
+            "description": "워윅의 기본 공격이 적중 시 6–55 (레벨 1–18) (+10% 주문력) (+15% 추가 공격력)의 마법 피해를 추가로 입힙니다.\n워윅의 체력이 50% 아래로 내려가면 끝없는 허기로 입힌 피해량의 100%만큼 체력을 회복합니다. 워윅의 체력이 25% 아래로 내려가면 체력 회복량은 입힌 피해량의 250%로 증가합니다.",
+            "markup": "워윅의 기본 공격이 적중 시 <magicDamage><number of=\"OnHitDamage\">6–55 (레벨 1–18) (+10% 주문력) (+15% 추가 공격력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.<br><br>워윅의 체력이 <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> 아래로 내려가면 <healing><keywordMajor>끝없는 허기</keywordMajor>로 입힌 피해량의 <number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number></healing>만큼 체력을 회복합니다. 워윅의 체력이 <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> 아래로 내려가면 체력 회복량은 <healing>입힌 피해량의 <number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">250%</number></healing>로 증가합니다.",
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "APRatio": [
+                    0.1
+                ],
+                "EmpoweredHealingRatio": [
+                    2.5
+                ],
+                "EmpoweredHealingThreshold": [
+                    0.25
+                ],
+                "HealingRatio": [
+                    1
+                ],
+                "HealingThreshold": [
+                    0.5
+                ],
+                "HealthRestoreSlushTime": [
+                    1.55
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "6–55 (레벨 1–18) (+10% 주문력) (+15% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8.88235,
+                                11.7647,
+                                14.6471,
+                                17.5294,
+                                20.4118,
+                                23.2941,
+                                26.1765,
+                                29.0588,
+                                31.9412,
+                                34.8235,
+                                37.7059,
+                                40.5882,
+                                43.4706,
+                                46.3529,
+                                49.2353,
+                                52.1176,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% 추가 공격력",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EmpoweredHealingRatio": [
+                            3
+                        ]
+                    },
+                    "description": "워윅의 기본 공격이 적중 시 6–55 (레벨 1–18) (+10% 주문력) (+15% 추가 공격력)의 마법 피해를 추가로 입힙니다.\n워윅의 체력이 50% 아래로 내려가면 끝없는 허기로 입힌 피해량의 100%만큼 체력을 회복합니다. 워윅의 체력이 25% 아래로 내려가면 체력 회복량은 입힌 피해량의 300%로 증가합니다.",
+                    "markup": "워윅의 기본 공격이 적중 시 <magicDamage><number of=\"OnHitDamage\">6–55 (레벨 1–18) (+10% 주문력) (+15% 추가 공격력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.<br><br>워윅의 체력이 <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> 아래로 내려가면 <healing><keywordMajor>끝없는 허기</keywordMajor>로 입힌 피해량의 <number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number></healing>만큼 체력을 회복합니다. 워윅의 체력이 <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> 아래로 내려가면 체력 회복량은 <healing>입힌 피해량의 <number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">300%</number></healing>로 증가합니다."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "WarwickQ",
+            "name": "야수의 송곳니",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 마나",
+            "range": [
+                365
+            ],
+            "summary": "워윅이 앞으로 도약해 대상을 물고 대상 최대 체력에 비례한 피해를 입힙니다. 이때 워윅은 입힌 피해량만큼 체력을 회복합니다.",
+            "description": "짧게 누를 때: 워윅이 앞으로 도약한 후 대상을 물어 120% 공격력 (+100% 주문력)+최대 체력의 6/7/8/9/10%에 해당하는 마법 피해를 입히고 입힌 피해량의 25/37.5/50/62.5/75%만큼 체력을 회복합니다.\n길게 누를 때: 워윅이 도약한 후 대상을 꽉 물며 뒤로 넘어 갑니다. 꽉 문 동안 워윅은 대상이 이동할 때 같이 이동합니다. 대상을 놓은 후에는 같은 양의 피해를 입히고 체력을 회복합니다.",
+            "details": "이 스킬은 적중 및 공격 시 효과를 적용하며 치명타를 적용하지 않습니다.\n꽉 문 동안 워윅은 이동 효과에 면역이 됩니다.",
+            "markup": "<tap>짧게 누를 때:</tap> 워윅이 앞으로 도약한 후 대상을 물어 <magicDamage><number of=\"BaseBiteDamage\">120% 공격력 (+100% 주문력)</number>+최대 체력의 <number of=\"TargetPercentHPDamage\" unit=\"%\">6/7/8/9/10%</number>에 해당하는 마법 피해</magicDamage>를 입히고 <healing>입힌 피해량의 <number of=\"LifestealPercent\" unit=\"%\">25/37.5/50/62.5/75%</number>만큼 체력을 회복</healing>합니다.<br><br><hold>길게 누를 때:</hold> 워윅이 도약한 후 대상을 꽉 물며 뒤로 넘어 갑니다. 꽉 문 동안 워윅은 대상이 이동할 때 같이 이동합니다. 대상을 놓은 후에는 같은 양의 피해를 입히고 체력을 회복합니다.",
+            "levelUp": [
+                {
+                    "name": "회복량",
+                    "text": "25/37.5/50/62.5/75%"
+                },
+                {
+                    "name": "% 체력 비례 피해량",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BiteZoneLength": [
+                    450
+                ],
+                "CheatLength": [
+                    200
+                ],
+                "CheatLengthMoveBlock": [
+                    300
+                ],
+                "HPDamageCap": [
+                    150,
+                    165,
+                    180,
+                    195,
+                    210
+                ],
+                "LifestealPercent": [
+                    25,
+                    37.5,
+                    50,
+                    62.5,
+                    75
+                ],
+                "QCastRangeOverride": [
+                    425
+                ],
+                "TargetPercentHPDamage": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "120% 공격력 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% 공격력",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.5
+            ],
+            "castRange": [
+                365
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "WarwickW",
+            "name": "피의 사냥",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickw.png",
+            "ranks": 5,
+            "cooldown": [
+                80,
+                70,
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 마나",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                3
+            ],
+            "range": [
+                4000
+            ],
+            "summary": "체력이 50% 미만인 적을 감지합니다. 이 대상에게 이동할 때는 워윅의 이동 속도가 증가하고 대상에 대한 공격 속도도 증가합니다. 적의 체력이 25% 아래로 내려가면 워윅이 광분하며 추가 효과가 세 배로 증가합니다.",
+            "description": "기본 지속 효과: 체력이 50% 미만인 챔피언을 감지합니다. 해당 챔피언을 향해 이동할 경우 이동 속도가 35/42.5/50/57.5/65% 증가합니다. 해당 챔피언에게 스킬 및 기본 공격을 가할 경우 공격 속도가 70/80/90/100/110% 증가합니다. 적의 체력이 25% 이하일 경우 이 효과들은 200% 증가합니다.\n사용 시: 잠시 동안 모든 적의 위치를 감지하여 체력과 상관없이 가장 가까이에 있는 적 챔피언에게 8초 동안 이 스킬의 기본 지속 효과를 적용합니다. 발견된 챔피언이 없으면 이 스킬의 재사용 대기시간이 30% 감소합니다.",
+            "details": "평상시 워윅은 아군에게 피해를 입어 체력이 50% 아래로 떨어진 적만 감지할 수 있습니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 체력이 50% 미만인 챔피언을 감지합니다. 해당 챔피언을 향해 이동할 경우 <speed>이동 속도가 <number of=\"PassiveMSBonus\" unit=\"%\">35/42.5/50/57.5/65%</number></speed> 증가합니다. 해당 챔피언에게 스킬 및 기본 공격을 가할 경우 <speed>공격 속도가 <number of=\"PassiveASBonus\" unit=\"%\">70/80/90/100/110%</number></speed> 증가합니다. 적의 체력이 25% 이하일 경우 이 효과들은 200% 증가합니다. <br><br><spellActive>사용 시:</spellActive> 잠시 동안 모든 적의 위치를 감지하여 체력과 상관없이 가장 가까이에 있는 적 챔피언에게 8초 동안 이 스킬의 기본 지속 효과를 적용합니다. 발견된 챔피언이 없으면 이 스킬의 재사용 대기시간이 30% 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "이동 속도",
+                    "text": "35/42.5/50/57.5/65%"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "70/80/90/100/110%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "80/70/60/50/40"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "Duration": [
+                    8
+                ],
+                "FirstHPThreshold": [
+                    0.5
+                ],
+                "MSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "MoveSpeedBonus": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "NoTargetCDReduction": [
+                    0.7
+                ],
+                "PassiveASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "PassiveASDuration": [
+                    1.25
+                ],
+                "PassiveMSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "SecondHPThreshold": [
+                    0.25
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                4000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WarwickE",
+            "name": "원시의 포효",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwicke.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                375
+            ],
+            "summary": "2.5초 동안 워윅이 입는 피해가 감소합니다. 지속시간이 종료되거나 스킬을 재사용하면 워윅이 포효하며 근처의 모든 적을 1초 동안 도망치게 합니다.",
+            "description": "2.75초 동안 워윅이 입는 피해가 35/40/45/50/55% 감소합니다. 지속시간이 종료되면 워윅이 포효하며 근처의 모든 적을 1초 동안 공포에 빠뜨립니다. 재사용하면 스킬이 일찍 종료됩니다.",
+            "markup": "<number of=\"DRDuration\">2.75</number>초 동안 워윅이 입는 피해가 <number of=\"DRAmount\" unit=\"%\">35/40/45/50/55%</number> 감소합니다. 지속시간이 종료되면 워윅이 포효하며 근처의 모든 적을 <number of=\"FearDuration\">1</number>초 동안 <status>공포</status>에 빠뜨립니다. <recast>재사용</recast>하면 스킬이 일찍 종료됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량 감소",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "DRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "DRDuration": [
+                    2.75
+                ],
+                "DRDurationTooltipOnly": [
+                    2.5
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "RecastDelay": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DRAmount": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "2.75초 동안 워윅이 입는 피해가 40/45/50/55/60% 감소합니다. 지속시간이 종료되면 워윅이 포효하며 근처의 모든 적을 1초 동안 공포에 빠뜨립니다. 재사용하면 스킬이 일찍 종료됩니다.",
+                    "markup": "<number of=\"DRDuration\">2.75</number>초 동안 워윅이 입는 피해가 <number of=\"DRAmount\" unit=\"%\">40/45/50/55/60%</number> 감소합니다. 지속시간이 종료되면 워윅이 포효하며 근처의 모든 적을 <number of=\"FearDuration\">1</number>초 동안 <status>공포</status>에 빠뜨립니다. <recast>재사용</recast>하면 스킬이 일찍 종료됩니다."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "WarwickR",
+            "name": "무한의 구속",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                25000
+            ],
+            "summary": "워윅이 지정한 방향으로 도약해 (도약 거리는 추가 이동 속도에 비례) 첫 번째로 부딪힌 챔피언을 1.5초 동안 제압합니다.",
+            "description": "워윅이 이동 속도에 비례하는 먼 거리를 도약하여 첫 번째로 부딪힌 적 챔피언을 1.5초 동안 제압하며 정신을 집중합니다. 지속시간 동안 해당 챔피언을 3회 공격해 175/350/525 (+167% 추가 공격력)의 마법 피해를 입힙니다. 워윅은 정신을 집중하면서 입힌 모든 피해량의 100%만큼 체력을 회복합니다.",
+            "details": "이 스킬은 적중 및 공격 시 효과를 지속시간 동안 3회 적용하며, 치명타를 적용하지 않습니다.\n적을 쓰러뜨리는 스킬입니다.",
+            "markup": "워윅이 <speed>이동 속도</speed>에 비례하는 먼 거리를 도약하여 첫 번째로 부딪힌 적 챔피언을 <number of=\"RDuration\">1.5</number>초 동안 <status>제압</status>하며 정신을 집중합니다. 지속시간 동안 해당 챔피언을 3회 공격해 <magicDamage><number of=\"DamageCumulative\">175/350/525 (+167% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다. 워윅은 정신을 집중하면서 <healing>입힌 모든 피해량의 100%</healing>만큼 체력을 회복합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "110/90/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCumulative": {
+                    "text": "175/350/525 (+167% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "167% 추가 공격력",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "자가 체력 회복",
+        "결투가"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01581
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

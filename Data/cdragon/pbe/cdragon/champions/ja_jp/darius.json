@@ -1,0 +1,745 @@
+{
+    "id": 122,
+    "alias": "Darius",
+    "name": "ダリウス",
+    "title": "ノクサスの戦斧",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/122.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 37,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "health": 652,
+        "healthPerLevel": 114,
+        "healthRegen": 2,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 263,
+        "manaPerLevel": 58,
+        "manaRegen": 1.32,
+        "manaRegenPerLevel": 0.07,
+        "moveSpeed": 340,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DariusHemoMarker",
+            "name": "大出血",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_hemorrhage.png",
+            "ranks": 1,
+            "summary": "通常攻撃または攻撃スキルが命中した敵を出血させ、5秒間物理ダメージを与える。最大5回まで効果をスタックさせることができる。対象のスタックが最大になると、ダリウスが激怒して攻撃力が大幅に増加する。",
+            "description": "通常攻撃と攻撃スキルが対象に「大出血」を付与し、5秒かけて13–30 (レベル 1–18) (+25% 増加攻撃力)の物理ダメージを与える。この効果は5回までスタックする。\n敵が最大スタックになるか、「ノクサスギロチン」で敵をキルすると、5秒間自身の攻撃力が25–200 (レベル 1–18) (+4% 増加体力)増加し、あらゆる通常攻撃と攻撃スキルが「大出血」を5スタック付与するようになる。",
+            "details": "「大出血」はジャングルモンスターには250%のダメージを与える。",
+            "markup": "通常攻撃と攻撃スキルが対象に<keywordMajor>「大出血」</keywordMajor>を付与し、<number of=\"BleedDuration\">5</number>秒かけて<physicalDamage><number of=\"BleedDamagePerStack\">13–30 (レベル 1–18) (+25% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。この効果は<number of=\"MaxStacks\">5</number>回までスタックする。<br><br>敵が最大スタックになるか、<spellName>「ノクサスギロチン」</spellName>で敵をキルすると、<number of=\"BleedDuration\">5</number>秒間自身の<scaleAD>攻撃力が<number of=\"NoxianMightBonusAD\">25–200 (レベル 1–18) (+4% 増加体力)</number></scaleAD>増加し、あらゆる通常攻撃と攻撃スキルが<keywordMajor>「大出血」</keywordMajor>を<number of=\"MaxStacks\">5</number>スタック付与するようになる。",
+            "values": {
+                "BleedDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "MonsterMod": [
+                    2.5
+                ],
+                "SecondsPerTick": [
+                    1.26
+                ]
+            },
+            "formulas": {
+                "BleedDamagePerStack": {
+                    "text": "13–30 (レベル 1–18) (+25% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25,
+                                26,
+                                27,
+                                28,
+                                29,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% 増加攻撃力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "NoxianMightBonusAD": {
+                    "text": "25–200 (レベル 1–18) (+4% 増加体力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                29,
+                                33,
+                                37,
+                                41,
+                                46,
+                                51,
+                                56,
+                                61,
+                                66,
+                                74,
+                                82,
+                                90,
+                                112,
+                                134,
+                                156,
+                                178,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% 増加体力",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "DariusCleave",
+            "name": "皆殺しの斧",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_decimate.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                7.75,
+                6.5,
+                5.25,
+                4
+            ],
+            "cost": [
+                25,
+                30,
+                35,
+                40,
+                45
+            ],
+            "costText": "25/30/35/40/45 マナ",
+            "range": [
+                1
+            ],
+            "summary": "斧を構えて振り抜き、周囲の敵を攻撃する。刃に当たった敵は、内側の柄に当たった敵より大きなダメージを受ける。刃に当たった敵チャンピオンと大型モンスターの数に応じて自身を回復する。",
+            "description": "斧を構えてから振り回し、刃の部分では50/80/110/140/170 (+100/110/120/130/140% 攻撃力)の物理ダメージを、柄の部分では17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% 攻撃力)のダメージを与える。柄が命中した敵は「大出血」のスタックを受けない。\n刃が命中した敵チャンピオンまたは大型ジャングルモンスター1体ごとに、減少体力の17%を回復する(最大51%まで)。",
+            "markup": "斧を構えてから振り回し、刃の部分では<physicalDamage><number of=\"BladeDamage\">50/80/110/140/170 (+100/110/120/130/140% 攻撃力)</number>の物理ダメージ</physicalDamage>を、柄の部分では<physicalDamage><number of=\"HandleDamage\">17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% 攻撃力)</number>のダメージ</physicalDamage>を与える。柄が命中した敵は<keywordMajor>「大出血」</keywordMajor>のスタックを受けない。<br><br>刃が命中した敵チャンピオンまたは大型ジャングルモンスター1体ごとに、<healing>減少体力の<number of=\"MissingHealthHeal\" unit=\"%\">17%</number></healing>を回復する(最大<healing><number of=\"MissingHealPercent\" unit=\"%\">51%</number></healing>まで)。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "合計攻撃力反映率",
+                    "text": "100/110/120/130/140%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "9/7.75/6.5/5.25/4"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "25/30/35/40/45"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "InnerCircleDamagePercent": [
+                    35
+                ],
+                "MissingHealPercent": [
+                    51
+                ],
+                "MissingHealthHeal": [
+                    17
+                ],
+                "TotalADRatio": [
+                    100,
+                    110,
+                    120,
+                    130,
+                    140
+                ]
+            },
+            "formulas": {
+                "BladeDamage": {
+                    "text": "50/80/110/140/170 (+100/110/120/130/140% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100/110/120/130/140% 攻撃力",
+                            "values": [
+                                1,
+                                1.1,
+                                1.2,
+                                1.3,
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "HandleDamage": {
+                    "text": "17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                28,
+                                38.5,
+                                49,
+                                59.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "35/38.5/42/45.5/49% 攻撃力",
+                            "values": [
+                                0.35,
+                                0.385,
+                                0.42,
+                                0.455,
+                                0.49
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MissingHealthHeal": [
+                            10
+                        ],
+                        "TotalADRatio": [
+                            80,
+                            90,
+                            100,
+                            110,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "BladeDamage": {
+                            "text": "50/80/110/140/170 (+80/90/100/110/120% 攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "80/90/100/110/120% 攻撃力",
+                                    "values": [
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "HandleDamage": {
+                            "text": "17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% 攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17.5,
+                                        28,
+                                        38.5,
+                                        49,
+                                        59.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "28/31.5/35/38.5/42% 攻撃力",
+                                    "values": [
+                                        0.28,
+                                        0.315,
+                                        0.35,
+                                        0.385,
+                                        0.42
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "斧を構えてから振り回し、刃の部分では50/80/110/140/170 (+80/90/100/110/120% 攻撃力)の物理ダメージを、柄の部分では17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% 攻撃力)のダメージを与える。柄が命中した敵は「大出血」のスタックを受けない。\n刃が命中した敵チャンピオンまたは大型ジャングルモンスター1体ごとに、減少体力の10%を回復する(最大51%まで)。",
+                    "markup": "斧を構えてから振り回し、刃の部分では<physicalDamage><number of=\"BladeDamage\">50/80/110/140/170 (+80/90/100/110/120% 攻撃力)</number>の物理ダメージ</physicalDamage>を、柄の部分では<physicalDamage><number of=\"HandleDamage\">17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% 攻撃力)</number>のダメージ</physicalDamage>を与える。柄が命中した敵は<keywordMajor>「大出血」</keywordMajor>のスタックを受けない。<br><br>刃が命中した敵チャンピオンまたは大型ジャングルモンスター1体ごとに、<healing>減少体力の<number of=\"MissingHealthHeal\" unit=\"%\">10%</number></healing>を回復する(最大<healing><number of=\"MissingHealPercent\" unit=\"%\">51%</number></healing>まで)。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                270
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DariusNoxianTacticsONH",
+            "name": "脚削ぎ",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_hamstring.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "range": [
+                300
+            ],
+            "summary": "次の通常攻撃で敵の動脈を狙い、出血させることでスロウ効果を付与する。",
+            "description": "次の通常攻撃が140/145/150/155/160% 攻撃力の物理ダメージを与え、1秒間90%のスロウ効果を付与する。\nこのスキルで対象を倒すと、発動時に消費したマナを回復し、クールダウンが50%短縮される。\nこのスキルはダメージを与えた際にスキル命中時効果を発動する。",
+            "markup": "次の通常攻撃が<physicalDamage><number of=\"EmpoweredAttackDamage\">140/145/150/155/160% 攻撃力</number>の物理ダメージ</physicalDamage>を与え、<number of=\"SlowDuration\">1</number>秒間<number of=\"SlowPercent\" unit=\"%\">90%</number>の<status>スロウ効果</status>を付与する。<br><br>このスキルで対象を倒すと、発動時に消費したマナを回復し、クールダウンが<number of=\"PercentCDRefund\" unit=\"%\">50%</number>短縮される。<br><br><rules>このスキルはダメージを与えた際にスキル命中時効果を発動する。</rules>",
+            "levelUp": [
+                {
+                    "name": "合計攻撃力反映率",
+                    "text": "140/145/150/155/160"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.4,
+                    1.45,
+                    1.5,
+                    1.55,
+                    1.6
+                ],
+                "PercentCDRefund": [
+                    50
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    90
+                ]
+            },
+            "formulas": {
+                "EmpoweredAttackDamage": {
+                    "text": "140/145/150/155/160% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "140/145/150/155/160% 攻撃力",
+                            "values": [
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "DariusAxeGrabCone",
+            "name": "捕縛",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_axe_grab.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23.5,
+                21,
+                18.5,
+                16
+            ],
+            "cost": [
+                70,
+                60,
+                50,
+                40,
+                30
+            ],
+            "costText": "70/60/50/40/30 マナ",
+            "range": [
+                535
+            ],
+            "summary": "斧を研ぎ澄まし、対象の物理防御を一部無視して物理ダメージを与えるようになる。スキルを使用すると、刃で敵を引っかけてそばに引き寄せる。",
+            "description": "自動効果: 物理防御貫通が20/25/30/35/40%増加する。\n発動効果: 斧を引っかけて敵を引き寄せ、ノックアップして、1秒間40%のスロウ効果を与える。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 物理防御貫通が<number of=\"PassivePercentArmorPen\" unit=\"%\">20/25/30/35/40%</number>増加する。<br><br><spellActive>発動効果:</spellActive> 斧を引っかけて敵を<status>引き寄せ</status>、<status>ノックアップ</status>して、<number of=\"SlowDuration\">1</number>秒間<number of=\"SlowPercent\" unit=\"%\">40%</number>の<status>スロウ効果</status>を与える。",
+            "levelUp": [
+                {
+                    "name": "物理防御貫通率",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/60/50/40/30"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "26/23.5/21/18.5/16"
+                }
+            ],
+            "values": {
+                "PassivePercentArmorPen": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    40
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                535
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DariusExecute",
+            "name": "ノクサスギロチン",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_sudden_death.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100,
+                100,
+                0
+            ],
+            "costText": "100/100/0 マナ",
+            "range": [
+                460
+            ],
+            "summary": "敵チャンピオンに飛びかかり、斧を振り下ろして確定ダメージを与える。対象の「大出血」のスタック数に応じてダメージが増加する。「ノクサスギロチン」で敵にとどめを刺すと、少しの間クールダウンが解消される。",
+            "description": "敵に飛びかかって強烈な一撃を加え、125/250/375 (+75% 増加攻撃力)の確定ダメージを与える。対象の「大出血」のスタックごとにダメージが20%増加し、最大250/500/750 (+150% 増加攻撃力)ダメージまで増加する。\nこのスキルで対象を倒した場合、20秒以内なら一度だけ再発動することができる。スキルレベル3になるとマナコストがゼロになり、キルでクールダウンが完全に解消されるようになる。",
+            "markup": "敵に飛びかかって強烈な一撃を加え、<trueDamage><number of=\"Damage\">125/250/375 (+75% 増加攻撃力)</number>の確定ダメージ</trueDamage>を与える。対象の<keywordMajor>「大出血」</keywordMajor>のスタックごとにダメージが<number of=\"RDamagePercentPerHemoStack\" times=\"100\" unit=\"%\">20%</number>増加し、最大<trueDamage><number of=\"MaximumDamage\">250/500/750 (+150% 増加攻撃力)</number>ダメージ</trueDamage>まで増加する。<br><br>このスキルで対象を倒した場合、<number of=\"RRecastDuration\">20</number>秒以内なら一度だけ<recast>再発動</recast>することができる。スキルレベル3になるとマナコストがゼロになり、キルでクールダウンが完全に解消されるようになる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "RDamagePercentPerHemoStack": [
+                    0.2
+                ],
+                "RRecastDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "125/250/375 (+75% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 増加攻撃力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MaximumDamage": {
+                    "text": "250/500/750 (+150% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                500,
+                                750
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 増加攻撃力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3667,
+            "castRange": [
+                475
+            ],
+            "displayRange": [
+                460
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "デュエリスト",
+        "自身を回復"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03702
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DariusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DariusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DariusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,798 @@
+{
+    "id": 60266,
+    "alias": "Jade_Aatrox",
+    "name": "厄薩斯",
+    "title": "冥血邪劍",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60266.png",
+    "resource": "血池",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 17.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 150,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 480,
+        "healthPerLevel": 85,
+        "healthRegen": 1.25,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 75,
+        "manaPerLevel": 45,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AatroxPassive",
+            "name": "血之湧泉",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "厄薩斯施放消耗生命的魔法攻擊時，會將自己造成的傷害儲放到「血之湧泉」中。只要厄薩斯受到致命傷害，就會從「血之湧泉」中汲取鮮血，並在短時間內以此回復生命。此外，厄薩斯在「血之湧泉」中每儲放2%的血量，就會獲得1%攻速。",
+            "description": "厄薩斯會將自己技能的自殘傷害儲存到血之湧泉中，每儲存2%，便會獲得1%攻速。\n厄薩斯受到致命傷害時，會清空血之湧泉抵禦死亡，在3秒內每秒回復35% 最大魔力至 135% 最大魔力生命，冷卻時間225/200/175/150 (等級 1/6/11/16)秒。",
+            "details": "脫離戰鬥時，厄薩斯的血之湧泉每秒衰減2% 最大魔力。",
+            "markup": "厄薩斯會將自己技能的自殘傷害儲存到<keywordMajor>血之湧泉</keywordMajor>中，每儲存<number of=\"SpeedPerBloodWell\" unit=\"%\">2%</number>，便會獲得<attackSpeed><number of=\"AttackSpeedGain\" unit=\"%\">1%</number>攻速</attackSpeed>。<br><br>厄薩斯受到致命傷害時，會清空<keywordMajor>血之湧泉</keywordMajor>抵禦死亡，在<number of=\"HealthGainDuration\">3</number>秒內每秒回復<healing><number of=\"{e8933305}\">35% 最大魔力</number>至 <number of=\"{735c0acf}\">135% 最大魔力</number>生命</healing>，冷卻時間<number of=\"PassiveCooldown\">225/200/175/150 (等級 1/6/11/16)</number>秒。",
+            "values": {
+                "AttackSpeedGain": [
+                    1
+                ],
+                "DecayRate": [
+                    2
+                ],
+                "HealthGainDuration": [
+                    3
+                ],
+                "SpeedPerBloodWell": [
+                    2
+                ],
+                "TotalPoolPercentage": [
+                    35
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "225/200/175/150 (等級 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                225,
+                                225,
+                                225,
+                                225,
+                                225,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                175,
+                                175,
+                                175,
+                                175,
+                                175,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{735c0acf}": {
+                    "text": "135% 最大魔力",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "135% 最大魔力",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                },
+                "{a95da23c}": {
+                    "text": "2% 最大魔力",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% 最大魔力",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{e8933305}": {
+                    "text": "35% 最大魔力",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% 最大魔力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AatroxQ",
+            "name": "冥獄展翼",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "costText": "消耗10%目前生命(10% 當前生命)。",
+            "range": [
+                650
+            ],
+            "summary": "厄薩斯騰空飛起，俯衝砸向目標地點，造成範圍傷害，並將命中區域中央的敵人擊飛。",
+            "description": "厄薩斯騰空飛起並進行俯衝，對所有鄰近敵軍造成70/115/160/205/250 (+60% 額外物理攻擊)物理傷害，並將命中區域中央的目標擊飛1秒。",
+            "markup": "厄薩斯騰空飛起並進行俯衝，對所有鄰近敵軍造成<physicalDamage><number of=\"QDamage\">70/115/160/205/250 (+60% 額外物理攻擊)</number>物理傷害</physicalDamage>，並將命中區域中央的目標<status>擊飛</status><number of=\"QKnockupDuration\">1</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "QBonusADRatio": [
+                    0.6
+                ],
+                "QDamageRadius": [
+                    310
+                ],
+                "QHealthCostPercent": [
+                    0.1
+                ],
+                "QKnockupDuration": [
+                    1
+                ],
+                "QKnockupRadius": [
+                    190
+                ],
+                "QMaxLeapRange": [
+                    650
+                ]
+            },
+            "formulas": {
+                "HealthCost": {
+                    "text": "10% 當前生命",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "10% 當前生命",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "70/115/160/205/250 (+60% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 額外物理攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "area"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AatroxW",
+            "name": "狂暴噬血／熾靈獻祭",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_w2.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "無消耗",
+            "summary": "啟用時，厄薩斯每連續普攻三次就會造成額外傷害，但會消耗自身生命。關閉時，厄薩斯每連續普攻三次則會回復生命。",
+            "description": "切換：厄薩斯在狂暴噬血與熾靈獻祭間切換，每普攻三次，就會獲得額外效果。\n狂暴噬血：厄薩斯恢復20/25/30/35/40 (+25% 額外物理攻擊)生命。當生命低於50%時，恢復量提升至60/75/90/105/120 (+75% 額外物理攻擊)。\n熾靈獻祭：厄薩斯額外造成60/95/130/165/200 (+100% 額外物理攻擊)物理傷害，並損失15/23.75/32.5/41.25/50 (+25% 額外物理攻擊)生命。",
+            "markup": "<toggle>切換：</toggle>厄薩斯在<keywordMajor>狂暴噬血</keywordMajor>與<keywordMajor>熾靈獻祭</keywordMajor>間切換，每普攻<attention>三次</attention>，就會獲得額外效果。<br><br><keywordMajor>狂暴噬血：</keywordMajor>厄薩斯恢復<healing><number of=\"{fc3ca7f8}\">20/25/30/35/40 (+25% 額外物理攻擊)</number>生命</healing>。當生命低於<scaleHealth><number of=\"LowHealthPercent\" unit=\"%\">50%</number></scaleHealth>時，恢復量提升至<healing><number of=\"{049d8bc1}\">60/75/90/105/120 (+75% 額外物理攻擊)</number></healing>。<br><br><keywordMajor>熾靈獻祭：</keywordMajor>厄薩斯額外造成<physicalDamage><number of=\"WDamage\">60/95/130/165/200 (+100% 額外物理攻擊)</number>物理傷害</physicalDamage>，並<font color='#FF3300'>損失<number of=\"{10284fb6}\">15/23.75/32.5/41.25/50 (+25% 額外物理攻擊)</number>生命</font>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "治療",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "LowHealthPercent": [
+                    50
+                ],
+                "WBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "WBaseHeal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WDamageADRatio": [
+                    1
+                ],
+                "WHealADRatio": [
+                    0.25
+                ],
+                "WLowHealthHealBonus": [
+                    3
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "60/95/130/165/200 (+100% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{049d8bc1}": {
+                    "text": "60/75/90/105/120 (+75% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 額外物理攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{10284fb6}": {
+                    "text": "15/23.75/32.5/41.25/50 (+25% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                23.75,
+                                32.5,
+                                41.25,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% 額外物理攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{4e552c11}": {
+                    "text": "60/75/90/105/120 (+75% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 額外物理攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{fc3ca7f8}": {
+                    "text": "20/25/30/35/40 (+25% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% 額外物理攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AatroxE",
+            "name": "邪劍審判",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "消耗5%目前生命(5% 當前生命)。",
+            "range": [
+                1000
+            ],
+            "summary": "厄薩斯釋放劍刃的威能，對所有命中的敵人造成傷害並使其緩速。",
+            "description": "厄薩斯釋放劍刃的威能，對所有命中的敵軍造成75/120/165/210/255 (+60% 魔法攻擊) (+60% 額外物理攻擊)魔法傷害，並使其緩速40%，持續1.75/2/2.25/2.5/2.75秒。",
+            "markup": "厄薩斯釋放劍刃的威能，對所有命中的敵軍造成<magicDamage><number of=\"EDamage\">75/120/165/210/255 (+60% 魔法攻擊) (+60% 額外物理攻擊)</number>魔法傷害</magicDamage>，並使其<status>緩速</status><number of=\"ESlowAmount\" unit=\"%\">40%</number>，持續<number of=\"ESlowDuration\">1.75/2/2.25/2.5/2.75</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "持續時間",
+                    "text": "1.75/2/2.25/2.5/2.75"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "EAPRatio": [
+                    0.6
+                ],
+                "EBaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EBonusADRatio": [
+                    0.6
+                ],
+                "EHealthCostPercent": [
+                    0.05
+                ],
+                "ESlowAmount": [
+                    40
+                ],
+                "ESlowDuration": [
+                    1.75,
+                    2,
+                    2.25,
+                    2.5,
+                    2.75
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "75/120/165/210/255 (+60% 魔法攻擊) (+60% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 額外物理攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "HealthCost": {
+                    "text": "5% 當前生命",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "5% 當前生命",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxEConeMissile",
+                    "speed": 1250,
+                    "width": 40,
+                    "castRange": [
+                        1080
+                    ]
+                },
+                {
+                    "spell": "Jade_AatroxEConeMissile2",
+                    "speed": 1250,
+                    "width": 15,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AatroxR",
+            "name": "萬魂屠城",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "costText": "無消耗",
+            "range": [
+                25000
+            ],
+            "summary": "厄薩斯汲取敵人的鮮血，對周圍所有敵方英雄造成傷害，並在短時間內提升攻速和攻擊距離。",
+            "description": "厄薩斯汲取敵人的鮮血，對周圍所有敵方英雄造成200/300/400 (+100% 魔法攻擊)魔法傷害，提升40/50/60%攻速，且增加175攻擊距離，持續12秒。",
+            "markup": "厄薩斯汲取敵人的鮮血，對周圍所有敵方英雄造成<magicDamage><number of=\"TotalDamage\">200/300/400 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>，提升<attackSpeed><number of=\"RAttackSpeed\" times=\"100\" unit=\"%\">40/50/60%</number>攻速</attackSpeed>，且增加<attention><number of=\"RBonusRange\">175</number>攻擊距離</attention>，持續<number of=\"RDuration\">12</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "攻擊速度",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RBonusRange": [
+                    175
+                ],
+                "RDuration": [
+                    12
+                ],
+                "RRadius": [
+                    550
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxRHeal",
+                    "speed": 1500,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "持續輸出",
+        "自我治療"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack"
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack1"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

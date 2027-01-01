@@ -1,0 +1,569 @@
+{
+    "id": 60054,
+    "alias": "Jade_Malphite",
+    "name": "Malphite",
+    "title": "fragmentul de monolit",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60054.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 513,
+        "healthPerLevel": 90,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MalphiteShield",
+            "name": "Scut din granit",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_graniteshield.png",
+            "ranks": 1,
+            "summary": "Malphite este protejat de un strat de piatră care absoarbe daune. Dacă Malphite nu a fost lovit recent, efectul se reîncarcă.",
+            "description": "De fiecare dată când Malphite nu suferă daune timp de 10 secunde, invocă un scut din piatră care absoarbe 10% viață maximă daune.",
+            "markup": "De fiecare dată când Malphite nu suferă daune timp de <number of=\"PassiveCooldown\">10</number> secunde, invocă un scut din piatră care absoarbe <shield><number of=\"TotalShield\">10% viață maximă</number> daune</shield>.",
+            "values": {
+                "PassiveCooldown": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "10% viață maximă",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% viață maximă",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MalphiteSeismicShard",
+            "name": "Ciob seismic",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_seismicshard.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mană",
+            "range": [
+                625
+            ],
+            "summary": "Folosindu-și magia primară a elementelor, Malphite despică pământul până la inamic, provocând daune la impact și furându-i viteză de mișcare.",
+            "description": "Provoacă 70/120/170/220/270 (+60% AP) daune magice și fură 14/17/20/23/26% viteză de mișcare de la țintă timp de 4 secunde.",
+            "markup": "Provoacă <magicDamage><number of=\"QDamageCalc\">70/120/170/220/270 (+60% AP)</number> daune magice</magicDamage> și fură <speed><number of=\"SpeedSteal\" unit=\"%\">14/17/20/23/26%</number> viteză de mișcare</speed> de la țintă timp de <number of=\"SlowDuration\">4</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "14/17/20/23/26%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "SlowDuration": [
+                    4
+                ],
+                "SpeedSteal": [
+                    14,
+                    17,
+                    20,
+                    23,
+                    26
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/120/170/220/270 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MalphiteSeismicShard",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "minSpeed": 1200,
+                    "maxSpeed": 1200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MalphiteObduracy",
+            "name": "Lovituri brutale",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_brutalstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "summary": "Malphite începe să lovească cu o asemenea forță, încât atacurile sale le provoacă daune tuturor unităților aflate în fața sa. Activarea ''Loviturilor brutale'' îi mărește semnificativ armura și daunele din atac pentru o scurtă perioadă.",
+            "description": "Pasivă: atacurile de bază ale lui Malphite lovesc unitățile din apropierea țintei sale în valoare de 30/38/46/54/62% din daunele sale din atac.\nActivă: armura și daunele din atac ale lui Malphite cresc cu 20/25/30/35/40% timp de 6 secunde.",
+            "markup": "<spellPassive>Pasivă: </spellPassive>atacurile de bază ale lui Malphite lovesc unitățile din apropierea țintei sale în valoare de <number of=\"Jade_MalphiteObduracyPercentDamage\" times=\"100\" unit=\"%\">30/38/46/54/62%</number> din <physicalDamage>daunele sale din atac</physicalDamage>.<br><br><spellActive>Activă: </spellActive><scaleArmor>armura</scaleArmor> și <physicalDamage>daunele din atac</physicalDamage> ale lui Malphite cresc cu <number of=\"ArmorBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> timp de <number of=\"BuffDuration\">6</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Valoare spintecare",
+                    "text": "30/38/46/54/62%"
+                },
+                {
+                    "name": "Bonus procentual daune din atac",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Bonus armură",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "ADBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ArmorBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Jade_MalphiteObduracyPercentDamage": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MalphiteLandslide",
+            "name": "Cutremurare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_groundslam.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "summary": "Malphite izbește solul și propagă o undă de șoc care provoacă daune magice în funcție de armura sa și reduce viteza de atac a inamicilor pentru o perioadă scurtă.",
+            "description": "Malphite izbește pământul, provocându-le 60/100/140/180/220 (+20% AP) (+30% armură) daune magice inamicilor din jur și reducându-le viteza de atac cu 30/35/40/45/50% timp de 3 secunde.\nAceastă abilitate primește daune egale cu 30% din armura lui Malphite.",
+            "markup": "Malphite izbește pământul, provocându-le <magicDamage><number of=\"EDamageCalc\">60/100/140/180/220 (+20% AP) (+30% armură)</number> daune magice</magicDamage> inamicilor din jur și reducându-le viteza de atac cu <number of=\"ASReduction\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> timp de <number of=\"Duration\">3</number> secunde.<br><br>Această abilitate primește daune egale cu <number of=\"ArmorScaling_Jade\" times=\"100\" unit=\"%\">30%</number> din armura lui Malphite.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Reducerea vitezei de atac",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APScaling_Jade": [
+                    0.2
+                ],
+                "ASReduction": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "ArmorScaling_Jade": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/100/140/180/220 (+20% AP) (+30% armură)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30% armură",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MalphiteUFSlash",
+            "name": "Forță de neoprit",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_unstoppableforce.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                1000
+            ],
+            "summary": "Malphite se năpustește feroce spre o locație-țintă, provocându-le daune inamicilor și aruncându-i în sus.",
+            "description": "Malphite se năpustește spre zona-țintă, provocând 200/300/400 (+100% AP) daune magice și aruncând în sus inamicii timp de 1.5 secunde.",
+            "markup": "Malphite se năpustește spre zona-țintă, provocând <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% AP)</number> daune magice</magicDamage> și <status>aruncând în sus</status> inamicii timp de <number of=\"KnockupDuration\">1.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Daune",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Inițiator",
+        "Controlul maselor"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MalphiteBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MalphiteCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MalphiteBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

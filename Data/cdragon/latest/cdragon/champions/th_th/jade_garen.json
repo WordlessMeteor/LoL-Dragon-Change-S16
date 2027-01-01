@@ -1,0 +1,608 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "Garen",
+    "title": "พลังแห่งเดมาเซีย",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "Perseverance",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "หาก Garen ไม่ได้รับความเสียหายจากการโจมตีปกติหรือสกิลของศัตรู เขาจะฟื้นฟูพลังชีวิตเป็นสัดส่วนจากพลังชีวิตสูงสุดของเขาในทุก ๆ วินาที",
+            "description": "หาก Garen ไม่ได้รับความเสียหายจากการโจมตีหรือสกิลของศัตรูในช่วง 9 วินาทีที่ผ่านมา Garen จะฟื้นฟูพลังชีวิต 0.5% พลังชีวิตสูงสุด หน่วยทุกวินาที ความเสียหายจากมินเนี่ยนไม่ทำให้ Perseverance หยุดทำงาน",
+            "markup": "หาก Garen ไม่ได้รับความเสียหายจากการโจมตีหรือสกิลของศัตรูในช่วง <number of=\"DamageTimer\">9</number> วินาทีที่ผ่านมา Garen จะ<healing>ฟื้นฟูพลังชีวิต <number of=\"{ee20c691}\">0.5% พลังชีวิตสูงสุด</number> หน่วย</healing>ทุกวินาที ความเสียหายจากมินเนี่ยนไม่ทำให้ <spellName>Perseverance</spellName> หยุดทำงาน",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% พลังชีวิตสูงสุด",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "Decisive Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                300
+            ],
+            "summary": "Garen จะได้รับความเร็วเคลื่อนที่เพิ่มขึ้นอย่างมหาศาล และเขาจะลบล้างเอฟเฟกต์สโลว์ทุกชนิดออกจากตัวเขา การโจมตีครั้งถัดไปของเขาจะเข้าโจมตีจุดสำคัญของศัตรู สร้างโบนัสความเสียหายและทำให้ศัตรูติดสถานะใบ้",
+            "description": "Garen ลบล้างเอฟเฟกต์สโลว์ทั้งหมดที่ส่งผลต่อเขา และได้รับความเร็วเคลื่อนที่ 35% เป็นเวลา 1.5/2.25/3/3.75/4.5 วินาที\nการโจมตีปกติครั้งถัดไปของเขาจะสร้างความเสียหายกายภาพ 30/55/80/105/130 (+140% พลังโจมตี) หน่วย และใบ้เป้าหมายเป็นเวลา 1.5/1.75/2/2.25/2.5 วินาที",
+            "markup": "Garen ลบล้างเอฟเฟกต์สโลว์ทั้งหมดที่ส่งผลต่อเขา และได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number></speed> เป็นเวลา <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number> วินาที<br><br>การโจมตีปกติครั้งถัดไปของเขาจะสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">30/55/80/105/130 (+140% พลังโจมตี)</number> หน่วย</physicalDamage> และ<status>ใบ้</status>เป้าหมายเป็นเวลา <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "ระยะเวลาความเร็วเคลื่อนที่",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "ระยะเวลาใบ้",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% พลังโจมตี",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "Courage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "summary": "Garen จะได้รับค่าสถานะเพิ่มเติมแบบติดตัวจากโบนัสเกราะและต้านทานเวท\nกดใช้: Garen จะลดความเสียหายที่ได้รับและได้รับ Tenacity ชั่วคราว",
+            "description": "ติดตัว: Garen ได้รับค่าโบนัสเพิ่มขึ้น 30% จากเกราะและต้านทานเวทที่ได้รับ\nกดใช้: Garen จะได้รับโล่ป้องกันเป็นเวลา 2/3/4/5/6 วินาที ซึ่งจะช่วยลดความเสียหายที่ได้รับลง 30% และลดทอน CC ที่ได้รับลง 30%",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> Garen ได้รับค่าโบนัสเพิ่มขึ้น <number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number> จาก<scaleArmor>เกราะ</scaleArmor>และ<scaleMR>ต้านทานเวท</scaleMR>ที่ได้รับ<br><br><spellActive>กดใช้: </spellActive>Garen จะได้รับโล่ป้องกันเป็นเวลา <number of=\"BuffDuration\">2/3/4/5/6</number> วินาที ซึ่งจะช่วยลดความเสียหายที่ได้รับลง <number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number> และลดทอน CC ที่ได้รับลง <number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number>",
+            "levelUp": [
+                {
+                    "name": "ระยะเวลา",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "Judgment",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "range": [
+                325
+            ],
+            "summary": "Garen หมุนดาบไปรอบ ๆ ตัวเขาอย่างรวดเร็ว ทำความเสียหายกายภาพแก่ศัตรูที่อยู่ใกล้ ๆ",
+            "description": "Garen หมุนดาบรอบตัวอย่างรวดเร็ว สร้างความเสียหายกายภาพ 20/45/70/95/120 (+80/90/100/110/120% พลังโจมตี) หน่วยแก่ศัตรูใกล้เคียงเป็นเวลา 3 วินาที (ความเสียหายสูงสุด: 60/135/210/285/360 (+240/270/300/330/360% พลังโจมตี) หน่วย)",
+            "details": "Garen สามารถเคลื่อนที่ทะลุผ่านยูนิตได้ในขณะที่หมุนตัว แต่จะเคลื่อนที่ช้าลง 20% เมื่อทำเช่นนั้น\nJudgment สามารถติดคริติคอลเพื่อสร้างโบนัสความเสียหาย 40/45/50/55/60% พลังโจมตี (+80/90/100/110/120% พลังโจมตี × โบนัสความเสียหายคริติคอล) หน่วยต่อวินาที\nJudgment สร้างความเสียหาย 75% แก่มินเนี่ยนและมอนสเตอร์",
+            "markup": "Garen หมุนดาบรอบตัวอย่างรวดเร็ว สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% พลังโจมตี)</number> หน่วย</physicalDamage>แก่ศัตรูใกล้เคียงเป็นเวลา <number of=\"Duration\">3</number> วินาที (ความเสียหายสูงสุด: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% พลังโจมตี)</number></physicalDamage> หน่วย)",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายพื้นฐานต่อวินาที",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "อัตราส่วนพลังโจมตีทั้งหมด",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% พลังโจมตี",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% พลังโจมตี",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% พลังโจมตี (+80/90/100/110/120% พลังโจมตี × โบนัสความเสียหายคริติคอล)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% พลังโจมตี",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% พลังโจมตี × โบนัสความเสียหายคริติคอล",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "ยกเลิก Judgement",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "ไม่เสียอะไรเลย",
+                    "description": "Garen หยุดใช้สกิลนี้",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "Demacian Justice",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "ไม่เสียอะไรเลย",
+            "summary": "Garen เรียกพลังแห่ง Demacia เพื่อทำการโจมตีปิดฉากแชมเปี้ยนศัตรู",
+            "description": "Garen เรียกขานพลังแห่ง Demacia เพื่อโจมตีปิดฉากแชมเปี้ยนศัตรู สร้างความเสียหายเวท 175/350/525 หน่วย บวกเพิ่มอีก 1 หน่วยต่อทุก ๆ พลังชีวิต 3.5/3/2.5 หน่วยที่หายไปของเป้าหมาย",
+            "markup": "Garen เรียกขานพลังแห่ง Demacia เพื่อโจมตีปิดฉากแชมเปี้ยนศัตรู สร้าง<magicDamage>ความเสียหายเวท <number of=\"BaseDamage\">175/350/525</number> หน่วย</magicDamage> บวกเพิ่มอีก 1 หน่วยต่อทุก ๆ พลังชีวิต <number of=\"ExecuteDamage\">3.5/3/2.5</number> หน่วยที่หายไปของเป้าหมาย",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "ความเสียหายจากพลังชีวิตที่หายไป",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ทนทาน",
+        "ความเสียหายตลอดไฟต์"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

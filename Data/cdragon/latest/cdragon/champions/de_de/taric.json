@@ -1,0 +1,773 @@
+{
+    "id": 44,
+    "alias": "Taric",
+    "name": "Taric",
+    "title": "der Schild von Valoran",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/44.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 40,
+        "armorPerLevel": 4.3,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 99,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaricPassive",
+            "name": "Bravour",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_passive.png",
+            "ranks": 1,
+            "summary": "Gewirkte Fähigkeiten verstärken Tarics nächste 2 normale Angriffe, die dann zusätzlichen magischen Schaden verursachen, die Abklingzeiten seiner Fähigkeiten verringern und schnell hintereinander ausgelöst werden.",
+            "description": "Nachdem er eine Fähigkeit eingesetzt hat, erhalten Tarics nächsten 2 Angriffe innerhalb von 5 Sekunden 100 % Angriffstempo, verursachen zusätzlich 25–93 (Stufe 1–18) (+15% zusätzliche Rüstung) magischen Schaden und verringern die Abklingzeiten seiner Grundfähigkeiten um 1 Sekunde.",
+            "markup": "Nachdem er eine Fähigkeit eingesetzt hat, erhalten Tarics nächsten 2 Angriffe innerhalb von <number of=\"Duration\">5</number> Sekunden <attackSpeed>100 % Angriffstempo</attackSpeed>, verursachen zusätzlich <magicDamage><number of=\"TotalDamage\">25–93 (Stufe 1–18) (+15% zusätzliche Rüstung)</number> magischen Schaden</magicDamage> und verringern die Abklingzeiten seiner Grundfähigkeiten um <number of=\"CDR\">1</number> Sekunde.",
+            "values": {
+                "ArmorDamageValue": [
+                    0.15
+                ],
+                "BaseDamageMultiplierForModesBalance": [
+                    1
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "CDR": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25–93 (Stufe 1–18) (+15% zusätzliche Rüstung)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                29,
+                                33,
+                                37,
+                                41,
+                                45,
+                                49,
+                                53,
+                                57,
+                                61,
+                                65,
+                                69,
+                                73,
+                                77,
+                                81,
+                                85,
+                                89,
+                                93
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "15% zusätzliche Rüstung",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaricQ",
+            "name": "Günstling der Sterne",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana, alle Aufladungen",
+            "recharge": [
+                15
+            ],
+            "range": [
+                325
+            ],
+            "summary": "Heilt je nach Ladung verbündete Champions in der Nähe. Durch „Bravour“ verstärkte Angriffe gewähren 1 Ladung „Günstling der Sterne“.",
+            "description": "Passiv: Alle 15 Sekunden und wenn ein Angriff mit Bravour trifft, erhält Taric eine Steigerung (maximal 1/2/3/4/5).\nAktiv: Taric verbraucht alle Steigerungen, um pro Steigerung bei verbündeten Champions in der Nähe 25 (+15% AP) (+1% maximales Leben) Leben wiederherzustellen (25/50/75/100/125 (+15/30/45/60/75% AP) (+1/2/3/4/5% maximales Leben) bei 1/2/3/4/5 Steigerung(en)).",
+            "markup": "<spellPassive>Passiv:</spellPassive> Alle <number of=\"StackCooldown\">15</number> Sekunden und wenn ein Angriff mit <spellName>Bravour</spellName> trifft, erhält Taric eine Steigerung (maximal <number of=\"MaxCharges\">1/2/3/4/5</number>).<br><br><spellActive>Aktiv:</spellActive> Taric verbraucht alle Steigerungen, um pro Steigerung bei verbündeten Champions in der Nähe <healing><number of=\"HealingPerStack\">25 (+15% AP) (+1% maximales Leben)</number> Leben</healing> wiederherzustellen (<healing><number of=\"MaxStackHealing\">25/50/75/100/125 (+15/30/45/60/75% AP) (+1/2/3/4/5% maximales Leben)</number></healing> bei <number of=\"MaxCharges\">1/2/3/4/5</number> Steigerung(en)).",
+            "levelUp": [
+                {
+                    "name": "Maximale Aufladungen",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "Maximale Heilung",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "BaseHealMax": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "HealingAPRatio": [
+                    0.15
+                ],
+                "HealingHPRatio": [
+                    0.01
+                ],
+                "HealingPerStackBase": [
+                    25
+                ],
+                "MaxCharges": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "Recharge": [
+                    15
+                ]
+            },
+            "formulas": {
+                "HealingPerStack": {
+                    "text": "25 (+15% AP) (+1% maximales Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% AP",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1% maximales Leben",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "MaxStackHealing": {
+                    "text": "25/50/75/100/125 (+15/30/45/60/75% AP) (+1/2/3/4/5% maximales Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15/30/45/60/75% AP",
+                            "values": [
+                                0.15,
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1/2/3/4/5% maximales Leben",
+                            "values": [
+                                0.01,
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "StackCooldown": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealingAPRatio": [
+                            0.07
+                        ],
+                        "HealingHPRatio": [
+                            0.005
+                        ],
+                        "HealingPerStackBase": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingPerStack": {
+                            "text": "20 (+7% AP) (+0.5% maximales Leben)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7% AP",
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5% maximales Leben",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxStackHealing": {
+                            "text": "20/40/60/80/100 (+7/14/21/28/35% AP) (+0.5/1/1.5/2/2.5% maximales Leben)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7/14/21/28/35% AP",
+                                    "values": [
+                                        0.07,
+                                        0.14,
+                                        0.21,
+                                        0.28,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "0.5/1/1.5/2/2.5% maximales Leben",
+                                    "values": [
+                                        0.005,
+                                        0.01,
+                                        0.015,
+                                        0.02,
+                                        0.025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Alle 15 Sekunden und wenn ein Angriff mit Bravour trifft, erhält Taric eine Steigerung (maximal 1/2/3/4/5).\nAktiv: Taric verbraucht alle Steigerungen, um pro Steigerung bei verbündeten Champions in der Nähe 20 (+7% AP) (+0.5% maximales Leben) Leben wiederherzustellen (20/40/60/80/100 (+7/14/21/28/35% AP) (+0.5/1/1.5/2/2.5% maximales Leben) bei 1/2/3/4/5 Steigerung(en)).",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Alle <number of=\"StackCooldown\">15</number> Sekunden und wenn ein Angriff mit <spellName>Bravour</spellName> trifft, erhält Taric eine Steigerung (maximal <number of=\"MaxCharges\">1/2/3/4/5</number>).<br><br><spellActive>Aktiv:</spellActive> Taric verbraucht alle Steigerungen, um pro Steigerung bei verbündeten Champions in der Nähe <healing><number of=\"HealingPerStack\">20 (+7% AP) (+0.5% maximales Leben)</number> Leben</healing> wiederherzustellen (<healing><number of=\"MaxStackHealing\">20/40/60/80/100 (+7/14/21/28/35% AP) (+0.5/1/1.5/2/2.5% maximales Leben)</number></healing> bei <number of=\"MaxCharges\">1/2/3/4/5</number> Steigerung(en))."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaricW",
+            "name": "Bastion",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Erhöht passiv die Rüstung von Taric und einem verbündeten Champion mit „Bastion“.\nSchützt aktiv einen Verbündeten und gewährt ihm oder ihr „Bastion“, solange sie in Tarics Nähe bleiben. Taric wirkt seine Fähigkeiten auch durch seinen Bastionspartner.",
+            "description": "Passiv: Taric erhält 6/7/8/9/10% Rüstung Rüstung und stellt eine Verbindung zwischen ihm und dem Verbündeten her, den er mit dieser Fähigkeit ausgewählt hat. Solange er sich in der Nähe befindet, erhält der Verbündete 6/7/8/9/10% Rüstung Rüstung und Taric führt seine Fähigkeiten von seiner Position und der des ausgewählten Verbündeten aus.\nAktiv: Taric verbindet sich mit einem verbündeten Champion und gewährt ihm 2.5 Sekunden lang einen Schild in Höhe von 7/8/9/10/11% des maximalen Lebens.",
+            "details": "Die Effekte von imitierten Fähigkeiten sind nicht steigerbar.\nEs kann immer nur ein Verbündeter gebunden sein.",
+            "markup": "<spellPassive>Passiv: </spellPassive>Taric erhält <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% Rüstung</number> Rüstung</scaleArmor> und stellt eine Verbindung zwischen ihm und dem Verbündeten her, den er mit dieser Fähigkeit ausgewählt hat. Solange er sich in der Nähe befindet, erhält der Verbündete <scaleArmor><number of=\"BonusArmor\">6/7/8/9/10% Rüstung</number> Rüstung</scaleArmor> und Taric führt seine Fähigkeiten von seiner Position und der des ausgewählten Verbündeten aus.<br><br><spellPassive>Aktiv: </spellPassive>Taric verbindet sich mit einem verbündeten Champion und gewährt ihm <number of=\"ShieldDuration\">2.5</number> Sekunden lang einen Schild in Höhe von <shield><number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> des maximalen Lebens</shield>.",
+            "levelUp": [
+                {
+                    "name": "Rüstung (Passiv)",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Schildstärke – Skalierung",
+                    "text": "7/8/9/10/11%"
+                }
+            ],
+            "values": {
+                "ArmorBonusPercentage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "LeashBreakActualRange": [
+                    1300
+                ],
+                "LeashBreakWarningRange": [
+                    1000
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldHPRatio": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "6/7/8/9/10% Rüstung",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "6/7/8/9/10% Rüstung",
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorBonusPercentage": [
+                            0.045,
+                            0.05,
+                            0.055,
+                            0.06,
+                            0.065
+                        ]
+                    },
+                    "formulas": {
+                        "BonusArmor": {
+                            "text": "4.5/5/5.5/6/6.5% Rüstung",
+                            "parts": [
+                                {
+                                    "by": "armor",
+                                    "text": "4.5/5/5.5/6/6.5% Rüstung",
+                                    "values": [
+                                        0.045,
+                                        0.05,
+                                        0.055,
+                                        0.06,
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Taric erhält 4.5/5/5.5/6/6.5% Rüstung Rüstung und stellt eine Verbindung zwischen ihm und dem Verbündeten her, den er mit dieser Fähigkeit ausgewählt hat. Solange er sich in der Nähe befindet, erhält der Verbündete 4.5/5/5.5/6/6.5% Rüstung Rüstung und Taric führt seine Fähigkeiten von seiner Position und der des ausgewählten Verbündeten aus.\nAktiv: Taric verbindet sich mit einem verbündeten Champion und gewährt ihm 2.5 Sekunden lang einen Schild in Höhe von 7/8/9/10/11% des maximalen Lebens.",
+                    "markup": "<spellPassive>Passiv: </spellPassive>Taric erhält <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% Rüstung</number> Rüstung</scaleArmor> und stellt eine Verbindung zwischen ihm und dem Verbündeten her, den er mit dieser Fähigkeit ausgewählt hat. Solange er sich in der Nähe befindet, erhält der Verbündete <scaleArmor><number of=\"BonusArmor\">4.5/5/5.5/6/6.5% Rüstung</number> Rüstung</scaleArmor> und Taric führt seine Fähigkeiten von seiner Position und der des ausgewählten Verbündeten aus.<br><br><spellPassive>Aktiv: </spellPassive>Taric verbindet sich mit einem verbündeten Champion und gewährt ihm <number of=\"ShieldDuration\">2.5</number> Sekunden lang einen Schild in Höhe von <shield><number of=\"ShieldHPRatio\" unit=\"%\">7/8/9/10/11%</number> des maximalen Lebens</shield>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaricWAllyBuffMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaricE",
+            "name": "Blenden",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                610
+            ],
+            "summary": "Taric bereitet einen Sternlichtstrahl vor, der nach einer kurzen Verzögerung magischen Schaden anrichtet und Gegner betäubt.",
+            "description": "Taric erzeugt einen Sternenlichtstrahl, der nach 1 Sekunde(n) explodiert, 90/130/170/210/250 (+50% AP) (+50% zusätzliche Rüstung) magischen Schaden verursacht und Gegner 1.5 Sekunden lang betäubt.",
+            "details": "Diese Fähigkeit wird nicht von Verbündeten aktiviert, die während ihrer Fähigkeiten verschwinden.",
+            "markup": "Taric erzeugt einen Sternenlichtstrahl, der nach <number of=\"ChargeDuration\">1</number> Sekunde(n) explodiert, <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+50% AP) (+50% zusätzliche Rüstung)</number> magischen Schaden</magicDamage> verursacht und Gegner <number of=\"StunDuration\">1.5</number> Sekunden lang <status>betäubt</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ChargeDuration": [
+                    1
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+50% AP) (+50% zusätzliche Rüstung)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "50% zusätzliche Rüstung",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaricR",
+            "name": "Kosmischer Glanz",
+            "icon": "game/assets/characters/taric/hud/icons2d/taric_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Nach einer Verzögerung umhüllt kosmische Energie nahe Verbündete, die dadurch für kurze Zeit unverwundbar werden.",
+            "description": "Taric ruft den Himmel um Schutz an. Nach 2.5 Sekunden werden verbündete Champions in der Nähe 2.5 Sekunden lang unverwundbar.",
+            "markup": "Taric ruft den Himmel um Schutz an. Nach <number of=\"InitialDelay\">2.5</number> Sekunden werden verbündete Champions in der Nähe <number of=\"InvulnDuration\">2.5</number> Sekunden lang unverwundbar.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "InitialDelay": [
+                    2.5
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InvulnDuration": [
+                            2
+                        ]
+                    },
+                    "description": "Taric ruft den Himmel um Schutz an. Nach 2.5 Sekunden werden verbündete Champions in der Nähe 2 Sekunden lang unverwundbar.",
+                    "markup": "Taric ruft den Himmel um Schutz an. Nach <number of=\"InitialDelay\">2.5</number> Sekunden werden verbündete Champions in der Nähe <number of=\"InvulnDuration\">2</number> Sekunden lang unverwundbar."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Zäh",
+        "Schutz von Verbündeten"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaricBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricBasicAttack3",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1001 @@
+{
+    "id": 234,
+    "alias": "Viego",
+    "name": "Viego",
+    "title": "A letaszított király",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/234.png",
+    "stats": {
+        "acquisitionRange": 775,
+        "armor": 34,
+        "armorPerLevel": 4.6,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4,
+        "attackRange": 200,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViegoPassive",
+            "name": "Királyi hatalom",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_passive.png",
+            "ranks": 1,
+            "summary": "A Viego előtt elesett ellenfelek lidérccé válnak. Ha Viego megtámad egy lidércet, átmenetileg uralma alá hajtja a halott ellenfél testét, így a célpont maximális életerejének egy adott százalékával gyógyítja magát, továbbá használhatja annak alapképességeit és tárgyait. Az ellenfél végső képessége helyett egyszer ingyenesen elsütheti a saját végső képességét.",
+            "description": "Azoknak a hősöknek a lelke, akik a Viego általi találatot követő 3 másodpercben meghalnak, lidérccé válik. Viego megtámadhatja és megszállhatja a lidérceket. Ekkor az ellenség maximális életerejének 2% (+2% / 100 varázserő) (+2.5% / 100 bónusz sebzés) (+5% × bónusz támadási sebesség) (+0.4% / 100 bónusz életerő)-ával gyógyul, továbbá 10 másodpercig használhatja a célpont nem végső képességeit, támadásait és tárgyait. Eközben az ellenfél végső képessége helyett egyszer ingyenesen elsütheti a saját végső képességét, valamint 10% mozgási sebességre tesz szert, ha ellenséges hősök felé halad.",
+            "details": "Viego idézői varázslatai, rúnái és talizmánjai a megszállás időtartama alatt is megmaradnak, az aktív és fogyóeszközöket viszont nem használhatja. A passzív tárgyak töltési ideje nem változik a megszállások között.",
+            "markup": "Azoknak a hősöknek a lelke, akik a Viego általi találatot követő <number of=\"TakedownWindow\">3</number> másodpercben meghalnak, lidérccé válik. Viego megtámadhatja és <keywordMajor>megszállhatja</keywordMajor> a lidérceket. Ekkor <healing>az ellenség maximális életerejének <number of=\"PercentHealthHeal\" unit=\"%\">2% (+2% / 100 varázserő) (+2.5% / 100 bónusz sebzés) (+5% × bónusz támadási sebesség) (+0.4% / 100 bónusz életerő)</number>-ával gyógyul</healing>, továbbá <number of=\"TransformDuration\">10</number> másodpercig használhatja a célpont nem végső képességeit, támadásait és tárgyait. Eközben az ellenfél végső képessége helyett egyszer ingyenesen elsütheti a saját végső képességét, valamint <speed><number of=\"MoveSpeedPercent\" times=\"100\" unit=\"%\">10%</number> mozgási sebességre</speed> tesz szert, ha ellenséges hősök felé halad.",
+            "values": {
+                "BaseHealPercent": [
+                    2
+                ],
+                "InvulnTimeWhileAttackingSoul": [
+                    1
+                ],
+                "MoveSpeedPercent": [
+                    0.1
+                ],
+                "SoulDuration": [
+                    8
+                ],
+                "TakedownWindow": [
+                    3
+                ],
+                "TransformDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PercentHealthHeal": {
+                    "text": "2 (+2% varázserő) (+2.5% bónusz sebzés) (+5 × bónusz támadási sebesség) (+0.4% bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% varázserő",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% bónusz sebzés",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "5 × bónusz támadási sebesség",
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% bónusz életerő",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViegoQ",
+            "name": "A letaszított király kardja",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                600
+            ],
+            "summary": "Viego túlvilági pengéje az aktuális életerő egy bizonyos százalékának megfelelő bónusz találati sebzést okoz passzívan, és kétszer találja el azokat az ellenfeleket, akiket nemrégiben talált el egy képességgel, továbbá életerőt is lop.\nA képesség aktiválásakor Viego előredöf a kétkezes karddal, és felnyársalja az előtte álló ellenfeleket.",
+            "description": "Passzív: Viego támadásai a célpont aktuális életerejének 2/3/4/5/6%-ával egyenlő további fizikai sebzést okoznak. A valamely képességével nemrégiben megsebzett hősök elleni első támadás kétszer talál be, 20% sebzés (+15% varázserő) fizikai sebzést okozva, és az okozott sebzés 150%-át életerőként tölti vissza. Ezek a bónuszok a megszállás időtartama alatt nem vesznek el.\nAktív: Viego előredöf, és 25/40/55/70/85 (+70% sebzés) (+15/24/33/42/51 × kritikus csapási esély) (+42% sebzés × kritikus csapási esély) fizikai sebzést okoz.",
+            "details": "A második csapás kritikus sebzést okozhat, és alkalmazza a találati hatásokat, ha egyetlen ellenfél sincs megszállás alatt. Dzsungelszörnyek ellen a gyógyítás mértéke 125%, minionok ellen pedig 100%.\nA bónusz találati sebzés kritikus csapás esetén az aktuális életerő 3.4/5.1/6.8/8.5/10.2%-ával egyenlő sebzést okoz, és legalább 10/15/20/25/30 sebzést. Dzsungelszörnyek ellen legfeljebb 80 sebzést okoz.\nA támadási sebesség csökkenti a képesség elsütési idejét. A sebzése a kritikus csapási eséllyel és sebzéssel arányosan növekszik, 60%-os hatékonyság mellett.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Viego támadásai <physicalDamage>a célpont aktuális életerejének <number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number>-ával egyenlő további fizikai sebzést</physicalDamage> okoznak. A valamely képességével nemrégiben megsebzett hősök elleni első támadás kétszer talál be, <physicalDamage><number of=\"SecondAttackDamage\">20% sebzés (+15% varázserő)</number> fizikai sebzést okozva</physicalDamage>, és <healing>az okozott sebzés <number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number>-át életerőként tölti vissza</healing>. Ezek a bónuszok a <keywordMajor>megszállás</keywordMajor> időtartama alatt nem vesznek el.<br><br><spellActive>Aktív: </spellActive>Viego előredöf, és <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% sebzés) (+15/24/33/42/51 × kritikus csapási esély) (+42% sebzés × kritikus csapási esély)</number> fizikai sebzést</physicalDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Aktuális életerő %-a",
+                    "text": "2/3/4/5/6%"
+                },
+                {
+                    "name": "Aktuális életerővel arányos minimális sebzés",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    0.7
+                ],
+                "ActiveCritMod": [
+                    0.6
+                ],
+                "BonusDamageVsMonsters": [
+                    0
+                ],
+                "Damage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "HealModVsChamps": [
+                    1.5
+                ],
+                "HealModVsMinions": [
+                    1
+                ],
+                "HealModVsMonsters": [
+                    1.25
+                ],
+                "HealthCritMod": [
+                    0.7
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MinDamageOnHit": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MonsterCapOnHit": [
+                    80
+                ],
+                "PercentHealthOnHit": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "RectangleRange": [
+                    600
+                ],
+                "RectangleWidth": [
+                    125
+                ],
+                "SecondAttackAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "HealthCritDamage": {
+                    "text": "3.4/5.1/6.8/8.5/10.2%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.006,
+                                0.009,
+                                0.012,
+                                0.015,
+                                0.018
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.8/4.2/5.6/7/8.4%",
+                            "values": [
+                                0.014,
+                                0.021,
+                                0.028,
+                                0.035,
+                                0.042
+                            ]
+                        }
+                    ]
+                },
+                "SecondAttackDamage": {
+                    "text": "20% sebzés (+15% varázserő)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% varázserő",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+70% sebzés) (+15/24/33/42/51 × kritikus csapási esély) (+42% sebzés × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% sebzés",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-42% sebzés × kritikus csapási esély",
+                            "values": [
+                                -0.42
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "84% sebzés × kritikus csapási esély",
+                            "values": [
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-15/-24/-33/-42/-51 × kritikus csapási esély",
+                            "values": [
+                                -15,
+                                -24,
+                                -33,
+                                -42,
+                                -51
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "30/48/66/84/102 × kritikus csapási esély",
+                            "values": [
+                                15,
+                                24,
+                                33,
+                                42,
+                                51
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealthOnHit": {
+                    "text": "2/3/4/5/6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondAttackAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "SecondAttackDamage": {
+                            "text": "20% sebzés (+30% varázserő)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "20% sebzés",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% varázserő",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: Viego támadásai a célpont aktuális életerejének 2/3/4/5/6%-ával egyenlő további fizikai sebzést okoznak. A valamely képességével nemrégiben megsebzett hősök elleni első támadás kétszer talál be, 20% sebzés (+30% varázserő) fizikai sebzést okozva, és az okozott sebzés 150%-át életerőként tölti vissza. Ezek a bónuszok a megszállás időtartama alatt nem vesznek el.\nAktív: Viego előredöf, és 25/40/55/70/85 (+70% sebzés) (+15/24/33/42/51 × kritikus csapási esély) (+42% sebzés × kritikus csapási esély) fizikai sebzést okoz.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> Viego támadásai <physicalDamage>a célpont aktuális életerejének <number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number>-ával egyenlő további fizikai sebzést</physicalDamage> okoznak. A valamely képességével nemrégiben megsebzett hősök elleni első támadás kétszer talál be, <physicalDamage><number of=\"SecondAttackDamage\">20% sebzés (+30% varázserő)</number> fizikai sebzést okozva</physicalDamage>, és <healing>az okozott sebzés <number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number>-át életerőként tölti vissza</healing>. Ezek a bónuszok a <keywordMajor>megszállás</keywordMajor> időtartama alatt nem vesznek el.<br><br><spellActive>Aktív: </spellActive>Viego előredöf, és <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% sebzés) (+15/24/33/42/51 × kritikus csapási esély) (+42% sebzés × kritikus csapási esély)</number> fizikai sebzést</physicalDamage> okoz."
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViegoW",
+            "name": "Lidércpofa",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Nincs költsége",
+            "summary": "Viego lendületet vesz, majd előretör, és koncentrált Fekete Ködből álló lövedéket indít útjára, amely elkábítja az első eltalált ellenséget.",
+            "description": "Töltés megkezdése: Viego elkezdi gyűjteni a Ködöt, miközben a mozgása 10%-kal lassul.\nElsütés: Viego előretör, és útnak indítja az összegyűjtött Ködöt. Ezzel 80/135/190/245/300 (+100% varázserő) varázssebzést okoz, és a töltés idejétől függően 0.25–1.25 másodpercre elkábítja az első eltalált ellenséget.",
+            "details": "A töltés megszakításakor a képesség töltési ideje 3 másodperc lesz.",
+            "markup": "<charge>Töltés megkezdése:</charge> Viego elkezdi gyűjteni a Ködöt, miközben a mozgása <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>-kal <status>lassul</status>.<br><br><release>Elsütés:</release> Viego előretör, és útnak indítja az összegyűjtött Ködöt. Ezzel <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+100% varázserő)</number> varázssebzést</magicDamage> okoz, és a töltés idejétől függően <number of=\"StunDuration\">0.25</number>–<number of=\"MaxStunTT\">1.25</number> másodpercre <status>elkábítja</status> az első eltalált ellenséget.<br>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "CDWheninterrupted": [
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DashDistance": [
+                    300
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "MaxBonusMissileRange": [
+                    400
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxStunTT": [
+                    1.25
+                ],
+                "MinMissileRange": [
+                    500
+                ],
+                "SelfSlowPercent": [
+                    0.1
+                ],
+                "StunDuration": [
+                    0.25
+                ],
+                "StunMultPercent": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/135/190/245/300 (+150% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        135,
+                                        190,
+                                        245,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% varázserő",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Töltés megkezdése: Viego elkezdi gyűjteni a Ködöt, miközben a mozgása 10%-kal lassul.\nElsütés: Viego előretör, és útnak indítja az összegyűjtött Ködöt. Ezzel 80/135/190/245/300 (+150% varázserő) varázssebzést okoz, és a töltés idejétől függően 0.25–1.25 másodpercre elkábítja az első eltalált ellenséget.",
+                    "markup": "<charge>Töltés megkezdése:</charge> Viego elkezdi gyűjteni a Ködöt, miközben a mozgása <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>-kal <status>lassul</status>.<br><br><release>Elsütés:</release> Viego előretör, és útnak indítja az összegyűjtött Ködöt. Ezzel <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+150% varázserő)</number> varázssebzést</magicDamage> okoz, és a töltés idejétől függően <number of=\"StunDuration\">0.25</number>–<number of=\"MaxStunTT\">1.25</number> másodpercre <status>elkábítja</status> az első eltalált ellenséget.<br>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ViegoWMis",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViegoE",
+            "name": "Lidércjárta ösvény",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                750
+            ],
+            "summary": "Viego megparancsolja a Fekete Ködnek, hogy borítson be egy tereptárgyat, és ott kísértsen. Viego lidércként elrejtőzhet a Ködben, s ezzel álcázásra, mozgási sebességre és támadási sebességre tesz szert.",
+            "description": "Viego egy kísértetet küld az első eltalált tereptárgyra, hogy kísértse, és 8 másodpercre Ködbe is borítja. Amíg Viego a Ködben tartózkodik, álcázza magát, valamint 25/27.5/30/32.5/35% (+4% / 100 varázserő) mozgási sebességre és 30/35/40/45/50% támadási sebességre tesz szert.",
+            "details": "Az álcázott egységek csak akkor válnak láthatóvá, ha egy ellenséges hős az észlelési hatókörükön belül tartózkodik.\nViego 0.6 másodpercre felfedi magát, valahányszor támad vagy képességet használ.",
+            "markup": "Viego egy kísértetet küld az első eltalált tereptárgyra, hogy kísértse, és <number of=\"MistDuration\">8</number> másodpercre Ködbe is borítja. Amíg Viego a Ködben tartózkodik, <keywordStealth>álcázza magát</keywordStealth>, valamint <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+4% / 100 varázserő)</number> mozgási sebességre</speed> és <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> támadási sebességre</attackSpeed> tesz szert.",
+            "levelUp": [
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Támadási sebesség",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "CamoRadius": [
+                    450
+                ],
+                "MSAPRatio": [
+                    0.0004
+                ],
+                "MistDuration": [
+                    8
+                ],
+                "MoveSpeed": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "RestealthTime": [
+                    0.6
+                ],
+                "RestealthTimeAfterHittingLargeMonster": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalMovespeed": {
+                    "text": "25/27.5/30/32.5/35% (+4% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.275,
+                                0.3,
+                                0.325,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 varázserő",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSAPRatio": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMovespeed": {
+                            "text": "25/27.5/30/32.5/35% (+5% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 varázserő",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Viego egy kísértetet küld az első eltalált tereptárgyra, hogy kísértse, és 8 másodpercre Ködbe is borítja. Amíg Viego a Ködben tartózkodik, álcázza magát, valamint 25/27.5/30/32.5/35% (+5% / 100 varázserő) mozgási sebességre és 30/35/40/45/50% támadási sebességre tesz szert.",
+                    "markup": "Viego egy kísértetet küld az első eltalált tereptárgyra, hogy kísértse, és <number of=\"MistDuration\">8</number> másodpercre Ködbe is borítja. Amíg Viego a Ködben tartózkodik, <keywordStealth>álcázza magát</keywordStealth>, valamint <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+5% / 100 varázserő)</number> mozgási sebességre</speed> és <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> támadási sebességre</attackSpeed> tesz szert."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ViegoEMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        775
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMis",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwise",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwiseHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViegoR",
+            "name": "Szívtipró",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                500
+            ],
+            "summary": "Viego egy közeli helyre teleportál, és érkezésekor kivégez egy ellenséget, átdöfve annak szívét. Ezzel egy pusztító lökéshullámot idéz körülötte, amely hátralöki a kivégzett ellenség szövetségeseit.",
+            "description": "Viego elengedi az aktuálisan megszállt lelkeket, és teleportál. Érkezéskor megtámadja a legalacsonyabb százalékos életerejű hőst, rövid ideig 99%-kal lelassítja, és 120% sebzés (+84% sebzés × kritikus csapási esély) + a hiányzó életerő 12/16/20% (+5% / 100 bónusz sebzés)-ának megfelelő fizikai sebzést okoz neki. A többi közelben álló ellenfelet hátralöki, akik 120% sebzés (+84% sebzés × kritikus csapási esély) fizikai sebzést szenvednek el.",
+            "details": "A képesség az elsődleges célpontra a találati hatásokat, minden további célpontra pedig a varázslat hatásait alkalmazza.\nA sebzése a kritikus csapási eséllyel és sebzési értékkel arányosan növekszik, 70% hatékonysággal.",
+            "markup": "Viego elengedi az aktuálisan <keywordMajor>megszállt</keywordMajor> lelkeket, és teleportál. Érkezéskor megtámadja a legalacsonyabb százalékos életerejű hőst, rövid ideig <number of=\"SlowPercent\" times=\"100\" unit=\"%\">99%</number>-kal <status>lelassítja</status>, és <physicalDamage><number of=\"TotalDamage\">120% sebzés (+84% sebzés × kritikus csapási esély)</number> + a hiányzó életerő <number of=\"TotalPercentHealth\" unit=\"%\">12/16/20% (+5% / 100 bónusz sebzés)</number>-ának megfelelő fizikai sebzést</physicalDamage> okoz neki. A többi közelben álló ellenfelet <status>hátralöki</status>, akik <physicalDamage><number of=\"TotalDamage\">120% sebzés (+84% sebzés × kritikus csapási esély)</number> fizikai sebzést</physicalDamage> szenvednek el.",
+            "levelUp": [
+                {
+                    "name": "Hiányzó életerővel arányos sebzés",
+                    "text": "12/16/20%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "CritMod": [
+                    0.7
+                ],
+                "KnockbackBonusRange": [
+                    100
+                ],
+                "KnockbackGravity": [
+                    15
+                ],
+                "KnockbackSpeed": [
+                    1000
+                ],
+                "LockoutTime": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    12,
+                    16,
+                    20
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120% sebzés (+84% sebzés × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% sebzés",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-84% sebzés × kritikus csapási esély",
+                            "values": [
+                                -0.84
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "168% sebzés × kritikus csapási esély",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "12/16/20 (+5% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                16,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% bónusz sebzés",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6666667,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Alakváltás",
+        "Párbajhős"
+    ],
+    "since": "11.2",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.04051
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViegoBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

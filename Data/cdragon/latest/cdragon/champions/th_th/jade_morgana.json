@@ -1,0 +1,642 @@
+{
+    "id": 60025,
+    "alias": "Jade_Morgana",
+    "name": "Morgana",
+    "title": "ทูตตกสวรรค์",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60025.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 55.08,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 425,
+        "attackSpeed": 0.579,
+        "attackSpeedPerLevel": 1.53,
+        "attackSpeedRatio": 0.579,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 489,
+        "healthPerLevel": 86,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MorganaPassive",
+            "name": "Soul Siphon",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_empathize.png",
+            "ranks": 1,
+            "summary": "Morgana ได้รับดูดเลือดเวท ซึ่งจะฟื้นฟูพลังชีวิตทุกครั้งเมื่อเธอสร้างความเสียหายด้วยสกิล",
+            "description": "ได้รับโบนัสดูดเลือดเวท 10/15/20% (เลเวล 1/7/13)",
+            "markup": "<mainText>ได้รับโบนัสดูดเลือดเวท <number of=\"{149ecef1}\" unit=\"%\">10/15/20% (เลเวล 1/7/13)</number></mainText>",
+            "values": {
+                "BaseVampPercent": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{149ecef1}": {
+                    "text": "10/15/20 (เลเวล 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "{5d3d6dea}": {
+                    "text": "0.1/0.15/0.2 (เลเวล 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MorganaQ",
+            "name": "Dark Binding",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_darkbinding.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 มานา",
+            "range": [
+                1175
+            ],
+            "summary": "Morgana ปล่อยมวลพลังแห่งมนตร์ดำออกไป เมื่อมันสัมผัสกับยูนิตศัตรู มวลพลังจะสร้างความเสียหายเวทและทำให้ยูนิตถูกยึดกับพื้นเป็นระยะเวลาหนึ่ง",
+            "description": "ปล่อยมวลพลังแห่งมนตร์ดำเพื่อสร้างความเสียหายเวท 80/135/190/245/300 (+90% พลังเวท) หน่วย และตรึงศัตรูตัวแรกที่โดนเป็นเวลา 2/2.25/2.5/2.75/3 วินาที",
+            "markup": "<mainText>ปล่อยมวลพลังแห่งมนตร์ดำเพื่อสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/135/190/245/300 (+90% พลังเวท)</number> หน่วย</magicDamage> และ<status>ตรึง</status>ศัตรูตัวแรกที่โดนเป็นเวลา <number of=\"RootDuration\">2/2.25/2.5/2.75/3</number> วินาที</mainText>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "ระยะเวลาการตรึง",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "RootDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+90% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% พลังเวท",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MorganaQ",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1175
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MorganaW",
+            "name": "Tormented Soil",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_tormentedsoil.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                80,
+                100,
+                120,
+                140,
+                160
+            ],
+            "costText": "80/100/120/140/160 มานา",
+            "range": [
+                900
+            ],
+            "summary": "แพร่กระจายพื้นที่แปดเปื้อนเพื่อลดต้านทานเวทและสร้างความเสียหายต่อเนื่องให้กับศัตรูที่ยืนบนพื้นที่ดัง⁠กล่าว",
+            "description": "สาปพื้นที่เป้าหมายเป็นเวลา 5 วินาที ศัตรูที่อยู่บนพื้นที่ต้องสาปจะได้รับความเสียหายเวท 25/40/55/70/85 (+20% พลังเวท) หน่วย และลดต้านทานเวทของพวกเขา 4/5/6/7/8 หน่วยในทุก ๆ วินาที",
+            "markup": "<mainText>สาปพื้นที่เป้าหมายเป็นเวลา <number of=\"Duration\">5</number> วินาที ศัตรูที่อยู่บนพื้นที่ต้องสาปจะได้รับ<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">25/40/55/70/85 (+20% พลังเวท)</number> หน่วย</magicDamage> และลด<scaleMR>ต้านทานเวท</scaleMR>ของพวกเขา <number of=\"MRShredTooltip\">4/5/6/7/8</number> หน่วยในทุก ๆ วินาที</mainText>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายต่อวินาที",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "ลดต้านทานเวท",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "BaseAPRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "Duration": [
+                    5
+                ],
+                "MRShred": [
+                    -4,
+                    -5,
+                    -6,
+                    -7,
+                    -8
+                ]
+            },
+            "formulas": {
+                "MRShredTooltip": {
+                    "text": "4/5/6/7/8",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                5,
+                                6,
+                                7,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+20% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% พลังเวท",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MorganaE",
+            "name": "Black Shield",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_blackshield.png",
+            "ranks": 5,
+            "cooldown": [
+                23,
+                21,
+                19,
+                17,
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                750
+            ],
+            "summary": "มอบโล่ป้องกันให้กับแชมเปี้ยนร่วมทีม เพื่อดูดซับความเสียหายเวทและเอฟเฟกต์หยุดการเคลื่อนที่จนกว่าโล่จะสลายหรือหมดเวลา",
+            "description": "มอบโล่ป้องกันให้แชมเปี้ยนร่วมทีมเป็นเวลา 5 วินาที โล่จะดูดซับความเสียหายเวท 100/150/200/250/300 (+70% พลังเวท) หน่วย และป้องกันเอฟเฟกต์หยุดการเคลื่อนที่จนกว่าโล่จะสลาย",
+            "markup": "<mainText>มอบโล่ป้องกันให้แชมเปี้ยนร่วมทีมเป็นเวลา <number of=\"ShieldDuration\">5</number> วินาที โล่จะดูดซับ<magicDamage>ความเสียหายเวท</magicDamage> <shield><number of=\"TotalShieldStrength\">100/150/200/250/300 (+70% พลังเวท)</number></shield> หน่วย และป้องกันเอฟเฟกต์<status>หยุดการเคลื่อนที่</status>จนกว่าโล่จะสลาย</mainText>",
+            "levelUp": [
+                {
+                    "name": "พลังโล่ป้องกันความเสียหาย",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "23/21/19/17/15"
+                }
+            ],
+            "values": {
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldStrength": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ]
+            },
+            "formulas": {
+                "TotalShieldStrength": {
+                    "text": "100/150/200/250/300 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MorganaR",
+            "name": "Soul Shackles",
+            "icon": "game/assets/ux/jade/s3icons/samesized/morgana_purgatory.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                625
+            ],
+            "summary": "ปล่อยโซ่พลังงานเพื่อตรึงแชมเปี้ยนศัตรูใกล้เคียง สร้างความเสียหายครั้งแรกและลดความเร็วเคลื่อนที่ของพวกเขา จากนั้นจะสร้างความเสียหายซ้ำในอีกไม่กี่วินาทีต่อมาและสตันพวกเขาหากยังคงอยู่ใกล้ Morgana",
+            "description": "โซ่ทมิฬจะตรึงแชมเปี้ยนศัตรูใกล้เคียง สร้างความเสียหายเวท 175/250/325 (+70% พลังเวท) หน่วย และสโลว์พวกเขา 20% หลังจากผ่านไป 3 วินาที พวกเขาจะได้รับความเสียหายเวทเพิ่มเติม 175/250/325 (+70% พลังเวท) หน่วย และจะถูกสตันเป็นเวลา 1.5 วินาที\nแชมเปี้ยนศัตรูสามารถทำลายโซ่ได้ด้วยการเคลื่อนที่ออกจาก Morgana",
+            "markup": "โซ่ทมิฬจะตรึงแชมเปี้ยนศัตรูใกล้เคียง สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">175/250/325 (+70% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status>พวกเขา <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">20%</number> หลังจากผ่านไป <number of=\"ChainDuration\">3</number> วินาที พวกเขาจะได้รับ<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"TotalDamage\">175/250/325 (+70% พลังเวท)</number> หน่วย</magicDamage> และจะถูกสตันเป็นเวลา <number of=\"StunDuration\">1.5</number> วินาที<br><br>แชมเปี้ยนศัตรูสามารถทำลายโซ่ได้ด้วยการเคลื่อนที่ออกจาก Morgana",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "175/250/325"
+                }
+            ],
+            "values": {
+                "ChainDuration": [
+                    3
+                ],
+                "Damage": [
+                    175,
+                    250,
+                    325
+                ],
+                "SlowPercent": [
+                    -0.2
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "175/250/325 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                250,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "ควบคุมการเคลื่อนไหว",
+        "ปกป้องเพื่อนร่วมทีม"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2417962,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MorganaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MorganaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MorganaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

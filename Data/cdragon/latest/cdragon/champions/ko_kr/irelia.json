@@ -1,0 +1,1143 @@
+{
+    "id": 39,
+    "alias": "Irelia",
+    "name": "이렐리아",
+    "title": "칼날 무희",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/39.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.7,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 200,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 115,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "IreliaPassive",
+            "name": "아이오니아의 열정",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_passive.png",
+            "ranks": 1,
+            "summary": "이렐리아의 스킬이 적에게 적중하면 중첩이 쌓이며, 중첩에 따라 추가 공격 속도가 적용됩니다. 최대 중첩이 쌓이면 적중 시 피해도 증가합니다.",
+            "description": "이렐리아가 스킬로 적을 맞히면 6초 동안 중첩을 1 얻습니다. (최대 4중첩) 이렐리아가 중첩당 10–25% (레벨 1–18)의 공격 속도를 얻으며 최대 중첩 시 기본 공격으로 10–61 (레벨 1–18) (+20% 추가 공격력)의 추가 마법 피해를 입힙니다.\n챔피언이나 구조물, 대형 몬스터 공격 시 중첩 지속시간이 초기화됩니다. 챔피언을 맞히거나 챔피언이 아닌 적을 하나라도 맞힐 때마다 1중첩을 얻습니다.",
+            "details": "구조물에 50%의 피해를 입힙니다.",
+            "markup": "이렐리아가 스킬로 적을 맞히면 <number of=\"BuffDuration\">6</number>초 동안 중첩을 1 얻습니다. (최대 <number of=\"MaxStacks\">4</number>중첩) 이렐리아가 중첩당 <attackSpeed><number of=\"SingleStackAS\" unit=\"%\">10–25% (레벨 1–18)</number>의 공격 속도</attackSpeed>를 얻으며 최대 중첩 시 기본 공격으로 <magicDamage><number of=\"OnHitBonus\">10–61 (레벨 1–18) (+20% 추가 공격력)</number>의 추가 마법 피해</magicDamage>를 입힙니다.<br><br>챔피언이나 구조물, 대형 몬스터 공격 시 중첩 지속시간이 초기화됩니다. 챔피언을 맞히거나 챔피언이 아닌 적을 하나라도 맞힐 때마다 1중첩을 얻습니다.",
+            "values": {
+                "BuffDuration": [
+                    6
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "OnHitBaseDamage": [
+                    10
+                ],
+                "OnHitPerLevel": [
+                    3
+                ],
+                "OnHitStructureMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "OnHitBonus": {
+                    "text": "10–61 (레벨 1–18) (+20% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                13,
+                                16,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                43,
+                                46,
+                                49,
+                                52,
+                                55,
+                                58,
+                                61
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 추가 공격력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SingleStackAS": {
+                    "text": "10–25 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.8824,
+                                11.7647,
+                                12.6471,
+                                13.5294,
+                                14.4118,
+                                15.2941,
+                                16.1765,
+                                17.0588,
+                                17.9412,
+                                18.8235,
+                                19.7059,
+                                20.5882,
+                                21.4706,
+                                22.3529,
+                                23.2353,
+                                24.1176,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitBaseDamage": [
+                            15
+                        ],
+                        "OnHitPerLevel": [
+                            5
+                        ]
+                    },
+                    "formulas": {
+                        "OnHitBonus": {
+                            "text": "15–100 (레벨 1–18) (+20% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40,
+                                        45,
+                                        50,
+                                        55,
+                                        60,
+                                        65,
+                                        70,
+                                        75,
+                                        80,
+                                        85,
+                                        90,
+                                        95,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% 추가 공격력",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "이렐리아가 스킬로 적을 맞히면 6초 동안 중첩을 1 얻습니다. (최대 4중첩) 이렐리아가 중첩당 10–25% (레벨 1–18)의 공격 속도를 얻으며 최대 중첩 시 기본 공격으로 15–100 (레벨 1–18) (+20% 추가 공격력)의 추가 마법 피해를 입힙니다.\n챔피언이나 구조물, 대형 몬스터 공격 시 중첩 지속시간이 초기화됩니다. 챔피언을 맞히거나 챔피언이 아닌 적을 하나라도 맞힐 때마다 1중첩을 얻습니다.",
+                    "markup": "이렐리아가 스킬로 적을 맞히면 <number of=\"BuffDuration\">6</number>초 동안 중첩을 1 얻습니다. (최대 <number of=\"MaxStacks\">4</number>중첩) 이렐리아가 중첩당 <attackSpeed><number of=\"SingleStackAS\" unit=\"%\">10–25% (레벨 1–18)</number>의 공격 속도</attackSpeed>를 얻으며 최대 중첩 시 기본 공격으로 <magicDamage><number of=\"OnHitBonus\">15–100 (레벨 1–18) (+20% 추가 공격력)</number>의 추가 마법 피해</magicDamage>를 입힙니다.<br><br>챔피언이나 구조물, 대형 몬스터 공격 시 중첩 지속시간이 초기화됩니다. 챔피언을 맞히거나 챔피언이 아닌 적을 하나라도 맞힐 때마다 1중첩을 얻습니다."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "IreliaQ",
+            "name": "칼날 쇄도",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                15
+            ],
+            "costText": "15 마나",
+            "range": [
+                600
+            ],
+            "summary": "이렐리아가 돌진해 대상을 공격하고 체력을 회복합니다. 대상에게 표식이 있거나 칼날 쇄도로 적을 처치하면 칼날 쇄도의 재사용 대기시간이 초기화됩니다.",
+            "description": "이렐리아가 적에게 돌진해 5/25/45/65/85 (+80% 공격력)의 물리 피해를 입히고 9/10/11/12/13% 공격력의 체력을 회복합니다. 적이 죽거나 불안정 상태일 경우 재사용 대기시간이 초기화됩니다.\n미니언에게는 55–242/75–262/95–282/115–302/135–322 (레벨 1–18) (+80% 공격력)의 피해를 입힙니다.",
+            "details": "이 스킬은 적중 시 효과가 적용됩니다.",
+            "markup": "이렐리아가 적에게 돌진해 <physicalDamage><number of=\"ChampionDamage\">5/25/45/65/85 (+80% 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <healing><number of=\"HealAmount\">9/10/11/12/13% 공격력</number>의 체력</healing>을 회복합니다. 적이 죽거나 <keywordMajor>불안정</keywordMajor> 상태일 경우 재사용 대기시간이 초기화됩니다.<br><br>미니언에게는 <number of=\"MinionDamage\">55–242/75–262/95–282/115–302/135–322 (레벨 1–18) (+80% 공격력)</number>의 피해를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "체력 회복 계수",
+                    "text": "9/10/11/12/13%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "DashSpeedBonus": [
+                    1400
+                ],
+                "HealTADCoefficient": [
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12,
+                    0.13
+                ]
+            },
+            "formulas": {
+                "ChampionDamage": {
+                    "text": "5/25/45/65/85 (+80% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80% 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "9/10/11/12/13% 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "9/10/11/12/13% 공격력",
+                            "values": [
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12,
+                                0.13
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "55–242/75–262/95–282/115–302/135–322 (레벨 1–18) (+80% 공격력)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    55,
+                                    66,
+                                    77,
+                                    88,
+                                    99,
+                                    110,
+                                    121,
+                                    132,
+                                    143,
+                                    154,
+                                    165,
+                                    176,
+                                    187,
+                                    198,
+                                    209,
+                                    220,
+                                    231,
+                                    242
+                                ],
+                                [
+                                    75,
+                                    86,
+                                    97,
+                                    108,
+                                    119,
+                                    130,
+                                    141,
+                                    152,
+                                    163,
+                                    174,
+                                    185,
+                                    196,
+                                    207,
+                                    218,
+                                    229,
+                                    240,
+                                    251,
+                                    262
+                                ],
+                                [
+                                    95,
+                                    106,
+                                    117,
+                                    128,
+                                    139,
+                                    150,
+                                    161,
+                                    172,
+                                    183,
+                                    194,
+                                    205,
+                                    216,
+                                    227,
+                                    238,
+                                    249,
+                                    260,
+                                    271,
+                                    282
+                                ],
+                                [
+                                    115,
+                                    126,
+                                    137,
+                                    148,
+                                    159,
+                                    170,
+                                    181,
+                                    192,
+                                    203,
+                                    214,
+                                    225,
+                                    236,
+                                    247,
+                                    258,
+                                    269,
+                                    280,
+                                    291,
+                                    302
+                                ],
+                                [
+                                    135,
+                                    146,
+                                    157,
+                                    168,
+                                    179,
+                                    190,
+                                    201,
+                                    212,
+                                    223,
+                                    234,
+                                    245,
+                                    256,
+                                    267,
+                                    278,
+                                    289,
+                                    300,
+                                    311,
+                                    322
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80% 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "IreliaW",
+            "name": "저항의 춤",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 마나",
+            "range": [
+                825
+            ],
+            "summary": "이렐리아가 칼날에 힘을 충전한 뒤 공격합니다. 충전 중에는 이렐리아가 받는 물리 피해량이 감소하며 충전을 오래 할수록 공격이 강력해집니다.",
+            "description": "충전 시작 시: 이렐리아가 최대 1.5초 동안 방어 태세에 돌입하여 행동할 수 없게 되지만 받는 물리 피해가 40–70% (레벨 1–18) (+8% / 100 주문력), 마법 피해가 20–35% (레벨 1–18) (+4% / 100 주문력) 감소합니다.\n발사 시: 이렐리아가 검을 날려 10/20/30/40/50 (+40% 공격력) (+50% 주문력)의 물리 피해를 입힙니다. 피해량은 충전 시간에 비례하여 최대 30/60/90/120/150 (+120% 공격력) (+150% 주문력)만큼 증가합니다.",
+            "details": "충전이 끝나면 자동으로 발사되며 적이 중단시킬 수 없습니다. 0.75초 후에는 최대 피해량으로 증가합니다.",
+            "markup": "<charge>충전 시작 시:</charge> 이렐리아가 최대 <number of=\"MaxDuration\">1.5</number>초 동안 방어 태세에 돌입하여 행동할 수 없게 되지만 받는 물리 피해가 <number of=\"FinalPhysicalDR\" unit=\"%\">40–70% (레벨 1–18) (+8% / 100 주문력)</number>, 마법 피해가 <number of=\"FinalMagicDR\" unit=\"%\">20–35% (레벨 1–18) (+4% / 100 주문력)</number> 감소합니다.<br><br><release>발사 시:</release> 이렐리아가 검을 날려 <physicalDamage><number of=\"MinDamageCalc\">10/20/30/40/50 (+40% 공격력) (+50% 주문력)</number>의 물리 피해</physicalDamage>를 입힙니다. 피해량은 충전 시간에 비례하여 최대 <physicalDamage><number of=\"MaxDamageCalc\">30/60/90/120/150 (+120% 공격력) (+150% 주문력)</number></physicalDamage>만큼 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "마나 소모량",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BasePhysicalDR": [
+                    50
+                ],
+                "ChargeTimeForMax": [
+                    0.75
+                ],
+                "MRReductionAmount": [
+                    0.5
+                ],
+                "MaxBonusRatio": [
+                    2
+                ],
+                "MaxDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MaxDuration": [
+                    1.5
+                ],
+                "MinDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "FinalMagicDR": {
+                    "text": "20–35 (레벨 1–18) (+4% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 주문력",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "FinalPhysicalDR": {
+                    "text": "40–70 (레벨 1–18) (+8% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                41.7647,
+                                43.5294,
+                                45.2941,
+                                47.0588,
+                                48.8235,
+                                50.5882,
+                                52.3529,
+                                54.1176,
+                                55.8824,
+                                57.6471,
+                                59.4118,
+                                61.1765,
+                                62.9412,
+                                64.7059,
+                                66.4706,
+                                68.2353,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% 주문력",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "30/60/90/120/150 (+120% 공격력) (+150% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% 공격력",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 주문력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "10/20/30/40/50 (+40% 공격력) (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% 공격력",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MRReductionAmount": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "FinalMagicDR": {
+                            "text": "30–52.5 (레벨 1–18) (+6% 주문력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        31.3235,
+                                        32.6471,
+                                        33.9706,
+                                        35.2941,
+                                        36.6176,
+                                        37.9412,
+                                        39.2647,
+                                        40.5882,
+                                        41.9118,
+                                        43.2353,
+                                        44.5588,
+                                        45.8824,
+                                        47.2059,
+                                        48.5294,
+                                        49.8529,
+                                        51.1765,
+                                        52.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "6% 주문력",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "충전 시작 시: 이렐리아가 최대 1.5초 동안 방어 태세에 돌입하여 행동할 수 없게 되지만 받는 물리 피해가 40–70% (레벨 1–18) (+8% / 100 주문력), 마법 피해가 30–52.5% (레벨 1–18) (+6% / 100 주문력) 감소합니다.\n발사 시: 이렐리아가 검을 날려 10/20/30/40/50 (+40% 공격력) (+50% 주문력)의 물리 피해를 입힙니다. 피해량은 충전 시간에 비례하여 최대 30/60/90/120/150 (+120% 공격력) (+150% 주문력)만큼 증가합니다.",
+                    "markup": "<charge>충전 시작 시:</charge> 이렐리아가 최대 <number of=\"MaxDuration\">1.5</number>초 동안 방어 태세에 돌입하여 행동할 수 없게 되지만 받는 물리 피해가 <number of=\"FinalPhysicalDR\" unit=\"%\">40–70% (레벨 1–18) (+8% / 100 주문력)</number>, 마법 피해가 <number of=\"FinalMagicDR\" unit=\"%\">30–52.5% (레벨 1–18) (+6% / 100 주문력)</number> 감소합니다.<br><br><release>발사 시:</release> 이렐리아가 검을 날려 <physicalDamage><number of=\"MinDamageCalc\">10/20/30/40/50 (+40% 공격력) (+50% 주문력)</number>의 물리 피해</physicalDamage>를 입힙니다. 피해량은 충전 시간에 비례하여 최대 <physicalDamage><number of=\"MaxDamageCalc\">30/60/90/120/150 (+120% 공격력) (+150% 주문력)</number></physicalDamage>만큼 증가합니다."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.5
+            ],
+            "missiles": [
+                {
+                    "spell": "IreliaW2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.05,
+                    "castRange": [
+                        775
+                    ]
+                }
+            ],
+            "castRange": [
+                775
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "IreliaE",
+            "name": "쌍검협무",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                850
+            ],
+            "summary": "이렐리아가 칼날 두 개를 던진 후 두 칼날이 서로를 향해 날아갑니다. 날아가는 칼날에 맞은 적은 피해를 입으며 기절한 뒤 표식이 생깁니다.",
+            "description": "이렐리아가 지면에 검을 던집니다. 3.5초 내에 스킬을 재사용할 수 있습니다.\n재사용 시: 이렐리아가 두 번째 검을 던진 후 두 검이 서로를 향해 날아들어 0.75초 동안 적을 기절시키고 70/110/150/190/230 (+100% 주문력)의 마법 피해를 입힙니다. 챔피언과 대형 정글 몬스터는 5초 동안 불안정 상태가 됩니다.",
+            "details": "이렐리아가 3.5초 후 자신의 위치에서 자동으로 스킬을 재사용합니다.",
+            "markup": "이렐리아가 지면에 검을 던집니다. <number of=\"BuffDuration\">3.5</number>초 내에 스킬을 <recast>재사용</recast>할 수 있습니다. <br><br><recast>재사용 시:</recast> 이렐리아가 두 번째 검을 던진 후 두 검이 서로를 향해 날아들어 <number of=\"StunDuration\">0.75</number>초 동안 적을 <status>기절</status>시키고 <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 챔피언과 대형 정글 몬스터는 <number of=\"MarkDuration\">5</number>초 동안 <keywordMajor>불안정</keywordMajor> 상태가 됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BuffDuration": [
+                    3.5
+                ],
+                "CDBetweenCast": [
+                    0.25
+                ],
+                "MarkDuration": [
+                    5
+                ],
+                "MaxRange": [
+                    775
+                ],
+                "MinRange": [
+                    50
+                ],
+                "RevTime": [
+                    0.35
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "IreliaEMissile",
+                    "movement": "time",
+                    "width": 90,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "IreliaEParticleMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "IreliaESecondary",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.1,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "IreliaR",
+            "name": "선봉진격검",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_r.png",
+            "ranks": 3,
+            "cooldown": [
+                125,
+                105,
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                950
+            ],
+            "summary": "이렐리아가 칼날 다발을 발사합니다. 적 챔피언에게 적중하면 칼날 다발이 넓게 펼쳐지며 이때 칼날에 적중한 모든 적에게 피해를 주고 표식을 남깁니다. 또한 칼날이 형성한 결계를 적이 통과하면 피해를 입고 둔화됩니다.",
+            "description": "이렐리아가 칼날 다발을 날려 125/200/275 (+100% 주문력)의 마법 피해를 입히고 챔피언 및 대형 정글 몬스터를 5초 동안 불안정 상태로 만듭니다. 칼날 다발은 결계 형태로 폭발하여 2.5초 동안 첫 번째 적중한 챔피언을 둘러쌉니다. 결계는 125/200/275 (+100% 주문력)의 마법 피해를 입히고 적을 1.5초 동안 90% 둔화시킵니다.",
+            "details": "칼날 다발 폭발 시 주변 적들도 피해를 입습니다.",
+            "markup": "이렐리아가 칼날 다발을 날려 <magicDamage><number of=\"MissileDamage\">125/200/275 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입히고 챔피언 및 대형 정글 몬스터를 <number of=\"MarkDuration\">5</number>초 동안 <keywordMajor>불안정</keywordMajor> 상태로 만듭니다. 칼날 다발은 결계 형태로 폭발하여 <number of=\"ZoneDuration\">2.5</number>초 동안 첫 번째 적중한 챔피언을 둘러쌉니다. 결계는 <magicDamage><number of=\"ZoneDamage\">125/200/275 (+100% 주문력)</number>의 마법 피해</magicDamage>를 입히고 적을 <number of=\"CCDuration\">1.5</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">90%</number> <status>둔화</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "결계 피해량",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "125/105/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseMissileDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseZoneDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "CooldownAmount": [
+                    0.5,
+                    1,
+                    1.5
+                ],
+                "MarkDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    90
+                ],
+                "ZoneDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "125/200/275 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ZoneDamage": {
+                    "text": "125/200/275 (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "CooldownAmount": [
+                            1.5,
+                            2.5,
+                            3.5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "IreliaR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "IreliaR2",
+                    "movement": "time",
+                    "width": 150,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "기동력",
+        "결투가"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02182
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01328
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "IreliaBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "IreliaCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

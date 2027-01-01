@@ -1,0 +1,750 @@
+{
+    "id": 60105,
+    "alias": "Jade_Fizz",
+    "name": "Fizz",
+    "title": "Mořský poděs",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60105.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 20.1,
+        "armorPerLevel": 3.4,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 86,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.3100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FizzPassive",
+            "name": "Hbitý bojovník",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpassive.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Díky své obratnosti dokáže Fizz procházet ostatními jednotkami a základní útoky mu způsobují menší fyzické poškození.",
+            "description": "Díky své obratnosti Fizz dokáže procházet ostatními jednotkami a základní útoky mu způsobují o 4/6/8/10/12/14 (Úroveň 1/4/7/10/13/16) bodů menší poškození.",
+            "markup": "Díky své obratnosti Fizz dokáže procházet ostatními jednotkami a základní útoky mu způsobují o <number of=\"DamageReductionCalc\">4/6/8/10/12/14 (Úroveň 1/4/7/10/13/16)</number> bodů menší poškození.",
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4/6/8/10/12/14 (Úroveň 1/4/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                12,
+                                12,
+                                12,
+                                14,
+                                14,
+                                14
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FizzQ",
+            "name": "Rošťácký úder",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpiercingstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Fizz udeří svůj cíl a proběhne jím, čímž mu způsobí magické poškození a aplikuje zásahové efekty.",
+            "description": "Fizz proběhne cílem, způsobí mu poškození útokem a 10/40/70/100/130 (+40% SS) bodů magického poškození. Tato schopnost může spouštět zásahové efekty.",
+            "markup": "Fizz proběhne cílem, způsobí mu poškození útokem a <magicDamage><number of=\"QDamage\">10/40/70/100/130 (+40% SS)</number> bodů magického poškození</magicDamage>. Tato schopnost může spouštět zásahové efekty.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "DashDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/40/70/100/130 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% ÚP",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FizzW",
+            "name": "Mořský trojzubec",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzseastonepassive.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Fizzův trojzubec způsobuje nepřátelům tržné rány a působí cíli magické poškození, které se odvíjí od jeho chybějícího zdraví.",
+            "description": "Pasivní efekt: Fizzovy útoky zraňují nepřátele a způsobují jim během 3 sek. magické poškození ve výši 30/40/50/60/70 (+35% SS) bodů plus 4/5/6/7/8% chybějícího zdraví cíle. (Poskokům lze způsobit maximálně 300 bodů poškození.)\nAktivace: Fizzovy útoky způsobují po dobu 5 sek. při zásahu dodatečných 10/15/20/25/30 (+20% SS) bodů magického poškození a umisťují na cíl efekt Vážné rány, který snižuje veškeré přijaté léčení o 50%.",
+            "details": "Vážné rány: Snižují účinnost léčení a regenerace.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Fizzovy útoky zraňují nepřátele a způsobují jim během <number of=\"PassiveDoTDuration\">3</number> sek. <magicDamage>magické poškození</magicDamage> ve výši <magicDamage><number of=\"DoTDamage\">30/40/50/60/70 (+35% SS)</number> bodů plus <number of=\"MaxHealthScaling\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></magicDamage> chybějícího zdraví cíle. (Poskokům lze způsobit maximálně <number of=\"MaxMonsterDamage\">300</number> bodů poškození.)<br><br><spellActive>Aktivace:</spellActive> Fizzovy útoky způsobují po dobu <number of=\"ActiveDuration\">5</number> sek. při zásahu dodatečných <magicDamage><number of=\"ActiveDamage\">10/15/20/25/30 (+20% SS)</number> bodů magického poškození</magicDamage> a umisťují na cíl efekt <status>Vážné rány</status>, který snižuje veškeré přijaté léčení o <number of=\"GrievousWounds\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Pasivní poškození",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Poškození v závislosti na chybějícím zdraví",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "Poškození aktivní složky",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ActiveDuration": [
+                    5
+                ],
+                "ActiveRatio": [
+                    0.2
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DoTRatio": [
+                    0.35
+                ],
+                "DotRate": [
+                    0.5
+                ],
+                "GrievousWounds": [
+                    0.5
+                ],
+                "MaxHealthScaling": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxMonsterDamage": [
+                    300
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "WoundsDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "10/15/20/25/30 (+20% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/40/50/60/70 (+35% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% SS",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FizzE",
+            "name": "Hračička / Poděs",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzjump.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Fizz vyskočí do vzduchu a ladně přistane na svém kopí. Není možné jej zaměřit. Z této polohy může Fizz buď udeřit do země, nebo vyskočit ještě jednou, než se vrhne zpět na zem.",
+            "description": "Fizz vyskočí směrem ke kurzoru na svůj trojzubec a stane se nezaměřitelným. Poté udeří do země, čímž okolním nepřátelům způsobí 70/120/170/220/270 (+75% SS) bodů magického poškození a na 2 sek. je zpomalí o 40/45/50/55/60%.\nPokud Fizz tuto schopnost znovu aktivuje, zatímco stojí na trojzubci, znovu skočí směrem ke kurzoru a místo úderu do země způsobí nepřátelům v menší oblasti 70/120/170/220/270 (+75% SS) bodů magického poškození.",
+            "markup": "Fizz vyskočí směrem ke kurzoru na svůj trojzubec a stane se nezaměřitelným. Poté udeří do země, čímž okolním nepřátelům způsobí <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">2</number> sek. je <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number>.<br><br>Pokud Fizz tuto schopnost znovu aktivuje, zatímco stojí na trojzubci, znovu skočí směrem ke kurzoru a místo úderu do země způsobí nepřátelům v menší oblasti <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "70/120/170/220/270 (+75% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SS",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "Fizz vyskočí směrem ke kurzoru na svůj trojzubec a stane se nezaměřitelným. Poté udeří do země, čímž okolním nepřátelům způsobí 70/120/170/220/270 (+75% SS) bodů magického poškození a na 2 sek. je zpomalí o 50/55/60/65/70%.\nPokud Fizz tuto schopnost znovu aktivuje, zatímco stojí na trojzubci, znovu skočí směrem ke kurzoru a místo úderu do země způsobí nepřátelům v menší oblasti 70/120/170/220/270 (+75% SS) bodů magického poškození.",
+                    "markup": "Fizz vyskočí směrem ke kurzoru na svůj trojzubec a stane se nezaměřitelným. Poté udeří do země, čímž okolním nepřátelům způsobí <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">2</number> sek. je <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number>.<br><br>Pokud Fizz tuto schopnost znovu aktivuje, zatímco stojí na trojzubci, znovu skočí směrem ke kurzoru a místo úderu do země způsobí nepřátelům v menší oblasti <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% SS)</number> bodů magického poškození</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FizzR",
+            "name": "Čelisti",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzmarinerdoom.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1275
+            ],
+            "summary": "Fizz vypustí magickou rybu, která se přichytí k nepříteli nebo se bude vznášet nad terénem. Pokud se přichytí k šampionovi, zpomalí ho. Po krátké prodlevě se ze země vynoří žralok, který poškodí nepřátele v okolí ryby a odhodí je stranou.",
+            "description": "Fizz vypustí na zvolené místo magickou rybu, která se může přichytit k nepřátelskému šampionovi a na 1.5 sek. zpomalit jeho pohyb o 50/60/70%. Pokud ryba mine nepřátelského šampiona, zůstane chvíli na zemi a přichytí se k jakémukoliv nepřátelskému šampionovi, který přes ni přejde.\nPo 1.5 sek. se ze země vynoří žralok, který ve velké oblasti způsobí 200/325/450 (+100% SS) bodů magického poškození, vyhodí do vzduchu cíl, k němuž je ryba přichycená, odhodí ostatní nepřátele stranou a všechny zasažené nepřátele na 1.5 sek. zpomalí o 50/60/70%.",
+            "markup": "Fizz vypustí na zvolené místo magickou rybu, která se může přichytit k nepřátelskému šampionovi a na <number of=\"SlowDuration\">1.5</number> sek. <status>zpomalit</status> jeho pohyb o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number>. Pokud ryba mine nepřátelského šampiona, zůstane chvíli na zemi a přichytí se k jakémukoliv nepřátelskému šampionovi, který přes ni přejde.<br><br>Po <number of=\"DetonationTime\">1.5</number> sek. se ze země vynoří žralok, který ve velké oblasti způsobí <magicDamage><number of=\"TotalDamage\">200/325/450 (+100% SS)</number> bodů magického poškození</magicDamage>, <status>vyhodí do vzduchu</status> cíl, k němuž je ryba přichycená, <status>odhodí</status> ostatní nepřátele stranou a všechny zasažené nepřátele na <number of=\"SlowDuration\">1.5</number> sek. <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "AOESize": [
+                    350
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DetonationTime": [
+                    1.5
+                ],
+                "KnockDistance": [
+                    150
+                ],
+                "KnockModifier": [
+                    150
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SnagDistance": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_FizzRMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1275
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Nárazové poškození",
+        "Mobilní"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzWBasicAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

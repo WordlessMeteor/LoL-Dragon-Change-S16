@@ -1,0 +1,685 @@
+{
+    "id": 60267,
+    "alias": "Jade_Nami",
+    "name": "Nami",
+    "title": "ผู้บัญชากระแสน้ำ",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60267.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 17,
+        "armorPerLevel": 4,
+        "attackDamage": 51.1,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.61,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 439,
+        "healthPerLevel": 74,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 348,
+        "manaPerLevel": 43,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NamiPassive",
+            "name": "Surging Tides",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namipassive.png",
+            "ranks": 1,
+            "summary": "เมื่อ Nami ใช้สกิลโดนแชมเปี้ยนร่วมทีม พวกเขาจะได้รับความ⁠เร็ว⁠เคลื่อน⁠ที่เป็นเวลาสั้น ๆ",
+            "description": "เมื่อ Nami ใช้สกิลโดนแชมเปี้ยนร่วมทีม พวกเขาจะได้รับความเร็วเคลื่อนที่ 40 หน่วยเป็นเวลา 1.5 วินาที",
+            "markup": "เมื่อ Nami ใช้สกิลโดนแชมเปี้ยนร่วมทีม พวกเขาจะได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"FlatMS\">40</number> หน่วย</speed>เป็นเวลา <number of=\"BuffDuration\">1.5</number> วินาที",
+            "values": {
+                "BuffDuration": [
+                    1.5
+                ],
+                "FlatMS": [
+                    40
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NamiQ",
+            "name": "Aqua Prison",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namiq.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 มานา",
+            "range": [
+                875
+            ],
+            "summary": "ปล่อยฟองน้ำไปยังพื้นที่เป้าหมาย สร้างความเสียหายและสตันศัตรูทั้งหมดที่โดน",
+            "description": "ปล่อยฟองน้ำไปยังพื้นที่เป้าหมาย สร้างความเสียหายเวท 90/145/200/255/310 (+100% พลังเวท) หน่วยแก่ศัตรู และสตันพวกเขาเป็นเวลา 1.5 วินาที",
+            "markup": "ปล่อยฟองน้ำไปยังพื้นที่เป้าหมาย สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamageTT\">90/145/200/255/310 (+100% พลังเวท)</number> หน่วย</magicDamage>แก่ศัตรู และสตันพวกเขาเป็นเวลา <number of=\"StunDuration\">1.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "90/145/200/255/310"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    90,
+                    145,
+                    200,
+                    255,
+                    310
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "90/145/200/255/310 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                145,
+                                200,
+                                255,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiQDummyMissile",
+                    "speed": 100,
+                    "width": 5,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiQMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.7,
+                    "castRange": [
+                        1625
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NamiW",
+            "name": "Ebb and Flow",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namiw.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 มานา",
+            "range": [
+                725
+            ],
+            "summary": "ปล่อยกระแสน้ำที่ชิ่งสลับไปมาระหว่างเพื่อนร่วมทีมและศัตรู ฮีลพลัง⁠ชี⁠วิตเพื่อนร่วมทีมและสร้าง⁠ความ⁠เสีย⁠หายแก่ศัตรู",
+            "description": "ปล่อยกระแสน้ำที่ชิ่งสลับไปมาระหว่างเพื่อนร่วมทีมและศัตรู\nใช้ใส่เพื่อนร่วมทีม: ฮีลพลังชีวิต 65/95/125/155/185 (+30% พลังเวท) หน่วย และชิ่งต่อไปยังแชมเปี้ยนศัตรูใกล้เคียง\nใช้ใส่ศัตรู: สร้างความเสียหายเวท 70/110/150/190/230 (+50% พลังเวท) หน่วย และชิ่งต่อไปยังแชมเปี้ยนร่วมทีมใกล้เคียง\nชิ่งใส่เป้าหมายแต่ละตัวได้ครั้งเดียวเท่านั้น และส่งผลสูงสุด 3 เป้าหมาย ความเสียหายลดลง 15% และผลฮีลลดลง 15% ในแต่ละครั้ง",
+            "markup": "ปล่อยกระแสน้ำที่ชิ่งสลับไปมาระหว่างเพื่อนร่วมทีมและศัตรู<br><br><font color='#CCFF99'>ใช้ใส่เพื่อนร่วมทีม: </font><healing>ฮีลพลังชีวิต <number of=\"TotalHeal\">65/95/125/155/185 (+30% พลังเวท)</number> หน่วย</healing> และชิ่งต่อไปยังแชมเปี้ยนศัตรูใกล้เคียง<br><br><font color='#FF9999'>ใช้ใส่ศัตรู: </font>สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">70/110/150/190/230 (+50% พลังเวท)</number> หน่วย</magicDamage> และชิ่งต่อไปยังแชมเปี้ยนร่วมทีมใกล้เคียง<br><br>ชิ่งใส่เป้าหมายแต่ละตัวได้ครั้งเดียวเท่านั้น และส่งผลสูงสุด <number of=\"MaxTargets\">3</number> เป้าหมาย ความเสียหายลดลง <number of=\"BounceScaling\" times=\"100\" unit=\"%\">15%</number> และผลฮีลลดลง <number of=\"HealBounceScaling\" times=\"100\" unit=\"%\">15%</number> ในแต่ละครั้ง",
+            "levelUp": [
+                {
+                    "name": "ฮีล",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BaseHeal": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BounceScaling": [
+                    0.15
+                ],
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "HealAPRatio": [
+                    0.3
+                ],
+                "HealBounceScaling": [
+                    0.15
+                ],
+                "MaxTargets": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "65/95/125/155/185 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiWAlly",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWEnemy",
+                    "speed": 2500,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWMissileAlly",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_NamiWMissileEnemy",
+                    "speed": 1500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NamiE",
+            "name": "Tidecaller's Blessing",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namie.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 มานา",
+            "range": [
+                800
+            ],
+            "summary": "เสริมพลังแชมเปี้ยนร่วมทีมเป็นระยะเวลาสั้น ๆ ทำให้การโจมตีปกติและสกิลของพวกเขาสร้างโบนัสความ⁠เสีย⁠หาย⁠เวท และสโลว์เป้าหมาย",
+            "description": "เสริมพลังแชมเปี้ยนร่วมทีมเป็นเวลา 6 วินาที หรือจนกว่าจะโจมตีปกติ 3 ครั้ง ทำให้การโจมตีปกติของพวกเขาสร้างโบนัสความเสียหายเวท 25/40/55/70/85 (+20% พลังเวท) หน่วย และสโลว์เป้าหมาย 15/20/25/30/35% เป็นเวลา 1 วินาที",
+            "markup": "เสริมพลังแชมเปี้ยนร่วมทีมเป็นเวลา <number of=\"BuffDuration\">6</number> วินาที หรือจนกว่าจะโจมตีปกติ <number of=\"HitCount\">3</number> ครั้ง ทำให้การโจมตีปกติของพวกเขาสร้าง<magicDamage>โบนัสความเสียหายเวท <number of=\"TotalDamage\">25/40/55/70/85 (+20% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status>เป้าหมาย <number of=\"BaseSlow\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> เป็นเวลา <number of=\"SlowDuration\">1</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BaseSlow": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamageRatio": [
+                    0.2
+                ],
+                "HitCount": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+20% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% พลังเวท",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NamiR",
+            "name": "Tidal Wave",
+            "icon": "game/assets/ux/jade/s3icons/samesized/namir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                2550
+            ],
+            "summary": "เรียกคลื่นยักษ์ออกมากระแทกศัตรูให้ลอยขึ้น พร้อมทั้งสโลว์และสร้างความเสียหายแก่พวกเขา",
+            "description": "เรียกคลื่นยักษ์ออกมาจากตำแหน่งของ Nami\nคลื่นยักษ์จะกระแทกศัตรูให้ลอยขึ้น และสโลว์พวกเขา 50/60/70% พร้อมทั้งสร้างความเสียหายเวท 150/250/350 (+70% พลังเวท) หน่วย ระยะเวลาสโลว์เพิ่มขึ้นตามระยะทางที่คลื่นยักษ์เคลื่อนไป โดยสโลว์ขั้นต่ำ 2 วินาทีและสูงสุด 4 วินาที",
+            "markup": "เรียก<spellName>คลื่นยักษ์</spellName>ออกมาจากตำแหน่งของ Nami <br><br><spellName>คลื่นยักษ์</spellName>จะ<status>กระแทก</status>ศัตรูให้ลอยขึ้น และ<status>สโลว์</status>พวกเขา <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> พร้อมทั้งสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">150/250/350 (+70% พลังเวท)</number> หน่วย</magicDamage> ระยะเวลา<status>สโลว์</status>เพิ่มขึ้นตามระยะทางที่<spellName>คลื่นยักษ์</spellName>เคลื่อนไป โดยสโลว์ขั้นต่ำ <number of=\"MinSlowDuration\">2</number> วินาทีและสูงสุด <number of=\"MaxSlowDuration\">4</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "50/60/70%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DistToSlowRatio": [
+                    0.002
+                ],
+                "KnockupDuration": [
+                    0.5
+                ],
+                "MaxSlowDuration": [
+                    4
+                ],
+                "MinSlowDuration": [
+                    2
+                ],
+                "PassiveUpdateAreaLength": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "Jade_NamiRMissile",
+                    "speed": 850,
+                    "width": 250,
+                    "castRange": [
+                        2750
+                    ]
+                }
+            ],
+            "castRange": [
+                2200
+            ],
+            "displayRange": [
+                2550
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "ปกป้องเพื่อนร่วมทีม",
+        "ควบคุมการเคลื่อนไหว"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2795031,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NamiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NamiCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NamiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

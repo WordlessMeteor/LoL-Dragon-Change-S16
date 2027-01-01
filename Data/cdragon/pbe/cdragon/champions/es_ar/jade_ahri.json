@@ -1,0 +1,683 @@
+{
+    "id": 60103,
+    "alias": "Jade_Ahri",
+    "name": "Ahri",
+    "title": "La Vastaya de Nueve Colas",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60103.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 440,
+        "healthPerLevel": 80,
+        "healthRegen": 0.9,
+        "healthRegenPerLevel": 0.09,
+        "magicResist": 30,
+        "mana": 280,
+        "manaPerLevel": 50,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AhriPassive",
+            "name": "Ladrona de Esencias",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_souleater.png",
+            "ranks": 1,
+            "summary": "Ahri obtiene una carga de Ladrona de Esencias cada vez que impacta a un enemigo con un hechizo. Tras reunir el máximo de cargas, Ahri recuperará vida al lanzar su siguiente hechizo.",
+            "description": "Ahri obtiene una carga de Ladrona de Esencias cada vez que impacta a un enemigo con una habilidad (máx.: 3 cargas por habilidad). Tras reunir 9 cargas, Ahri las consume todas al lanzar una habilidad, con lo que recupera 3–20 (Nivel 1–18) (+9% PH) de Vida por cada enemigo impactado.",
+            "markup": "Ahri obtiene una carga de <spellName>Ladrona de Esencias</spellName> cada vez que impacta a un enemigo con una habilidad (máx.: 3 cargas por habilidad). Tras reunir <number of=\"MaxStacks\">9</number> cargas, Ahri las consume todas al lanzar una habilidad, con lo que recupera <healing><number of=\"{29c2c1eb}\">3–20 (Nivel 1–18) (+9% PH)</number> de Vida</healing> por cada enemigo impactado.",
+            "values": {
+                "HealAPRatio": [
+                    0.09
+                ],
+                "MaxStacks": [
+                    9
+                ]
+            },
+            "formulas": {
+                "{29c2c1eb}": {
+                    "text": "3–20 (Nivel 1–18) (+9% PH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% PH",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AhriQ",
+            "name": "Orbe del Engaño",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_orbofdeception.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Maná",
+            "range": [
+                970
+            ],
+            "summary": "Ahri lanza y recupera su orbe, el cual inflige daño mágico de ida y daño verdadero de regreso.",
+            "description": "Ahri lanza y recupera su orbe, lo que inflige 40/65/90/115/140 (+32.5% PH) de daño mágico de ida y 40/65/90/115/140 (+32.5% PH) de daño verdadero de vuelta.",
+            "markup": "Ahri lanza y recupera su orbe, lo que inflige <magicDamage><number of=\"TotalDamage\">40/65/90/115/140 (+32.5% PH)</number> de daño mágico</magicDamage> de ida y <trueDamage><number of=\"TotalDamage\">40/65/90/115/140 (+32.5% PH)</number> de daño verdadero</trueDamage> de vuelta.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+32.5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "32.5% PH",
+                            "values": [
+                                0.325
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriQ_Missile",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 100,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_AhriQ_Return",
+                    "movement": "accelerating",
+                    "speed": 60,
+                    "width": 100,
+                    "minSpeed": 60,
+                    "maxSpeed": 2600,
+                    "acceleration": 1900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AhriW",
+            "name": "Fuego Zorruno",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_foxfire.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                700
+            ],
+            "summary": "Ahri lanza tres fuegos zorrunos que siguen a los enemigos cercanos para atacarlos.",
+            "description": "Ahri lanza 3 fuegos zorrunos que siguen a los enemigos cercanos e infligen 40/65/90/115/140 (+40% PH) de daño mágico. Tras el primer impacto, los proyectiles infligen 12/19.5/27/34.5/42 (+12% PH) de daño a un mismo objetivo.",
+            "markup": "Ahri lanza 3 fuegos zorrunos que siguen a los enemigos cercanos e infligen <magicDamage><number of=\"TotalDamage\">40/65/90/115/140 (+40% PH)</number> de daño mágico</magicDamage>. Tras el primer impacto, los proyectiles infligen <magicDamage><number of=\"HalfDamage\">12/19.5/27/34.5/42 (+12% PH)</number> de daño</magicDamage> a un mismo objetivo.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "SecondaryHitMod": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "HalfDamage": {
+                    "text": "12/19.5/27/34.5/42 (+12% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                19.5,
+                                27,
+                                34.5,
+                                42
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% PH",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriW_Missile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "Jade_AhriW_MissileTwo",
+                    "movement": "variable",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AhriE",
+            "name": "Encanto",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_charm.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 Maná",
+            "range": [
+                975
+            ],
+            "summary": "Ahri lanza un beso que inflige daño y encanta al primer enemigo impactado. Los enemigos encantados reciben más daño de Ahri durante cierto tiempo.",
+            "description": "Ahri lanza un beso que inflige 60/90/120/150/180 (+35% PH) de daño mágico y encanta durante 1/1.25/1.5/1.75/2 seg al primer enemigo impactado. Los enemigos encantados reciben un 20% de daño adicional de Ahri durante 6 seg.",
+            "markup": "Ahri lanza un beso que inflige <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+35% PH)</number> de daño mágico</magicDamage> y <status>encanta</status> durante <number of=\"CharmDuration\">1/1.25/1.5/1.75/2</number> seg al primer enemigo impactado. Los enemigos encantados reciben un <number of=\"DamageAmp\" unit=\"%\">20%</number> de daño adicional de Ahri durante <number of=\"DamageAmpDuration\">6</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Duración",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CharmDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ],
+                "DamageAmp": [
+                    20
+                ],
+                "DamageAmpDuration": [
+                    6
+                ],
+                "SlowPercent": [
+                    -0.65
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+35% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriE_Missile",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AhriR",
+            "name": "Impulso Espiritual",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ahri_spiritrush.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                450
+            ],
+            "summary": "Ahri se desplaza hacia adelante y dispara rayos de esencia que infligen daño a tres enemigos cercanos (prioriza a los campeones). Impulso Espiritual se puede lanzar hasta tres veces antes de entrar en enfriamiento.",
+            "description": "Ahri se desplaza con agilidad y dispara 3 proyectiles de esencia a los enemigos cercanos. La habilidad prioriza a los campeones. Cada proyectil inflige 70/110/150 (+30% PH) de daño mágico. Impulso Espiritual se puede volver a lanzar hasta dos veces más en un lapso de 10 seg.",
+            "markup": "Ahri se desplaza con agilidad y dispara 3 proyectiles de esencia a los enemigos cercanos. La habilidad prioriza a los campeones. Cada proyectil inflige <magicDamage><number of=\"TotalDamage\">70/110/150 (+30% PH)</number> de daño mágico</magicDamage>. <spellName>Impulso Espiritual</spellName> se puede <recast>volver a lanzar</recast> hasta dos veces más en un lapso de <number of=\"RecastDuration\">10</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "70/110/150"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150
+                ],
+                "RecastDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_AhriR_Missile",
+                    "speed": 1400,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Móvil",
+        "Ráfaga"
+    ],
+    "attack": {
+        "castTime": 0.2994012,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AhriBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AhriCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AhriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,621 @@
+{
+    "id": 60063,
+    "alias": "Jade_Brand",
+    "name": "布蘭德",
+    "title": "復仇業火",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60063.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 456,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BrandPassive",
+            "name": "烈炎鐵血",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandblaze.png",
+            "ranks": 1,
+            "summary": "布蘭德的技能可以施加烈炎標記，對目標造成其最大生命一部分的魔法傷害。",
+            "description": "布蘭德的技能可以施加烈炎標記，在4秒內對目標造成其8%最大生命的魔法傷害。",
+            "details": "(上限：每秒對野怪造成80傷害)。",
+            "markup": "布蘭德的技能可以施加<keywordMajor>烈炎標記</keywordMajor>，在<number of=\"Duration\">4</number>秒內對目標造成其<magicDamage><number of=\"PercentHealthDamage\" times=\"4\" unit=\"%\">8%</number>最大生命的魔法傷害</magicDamage>。",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "MaxDamageVsMonsters": [
+                    80
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BrandQ",
+            "name": "火焰烙印",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandsear.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                1050
+            ],
+            "summary": "布蘭德向前射出火球，對目標造成魔法傷害。若目標帶有烈炎標記，「火焰烙印」會暈眩目標。",
+            "description": "布蘭德向前射出火球，對目標造成80/120/160/200/240 (+65% 魔法攻擊)魔法傷害。\n烈炎鐵血：若目標帶有烈炎標記，火焰烙印會暈眩目標2秒。",
+            "markup": "布蘭德向前射出火球，對目標造成<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+65% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><spellPassive>烈炎鐵血：</spellPassive>若目標帶有<keywordMajor>烈炎標記</keywordMajor>，<spellName>火焰烙印</spellName>會<status>暈眩</status>目標<number of=\"StunDuration\">2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "StunDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+65% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 魔法攻擊",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BrandW",
+            "name": "煉獄風暴",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpillarofflame.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                900
+            ],
+            "summary": "短暫延遲後，布蘭德在目標區域召喚「煉獄風暴」，對範圍內的敵軍單位造成魔法傷害。帶有烈炎標記的單位會受到額外傷害。",
+            "description": "短暫延遲後，布蘭德在目標區域召喚「煉獄風暴」，對範圍內的敵軍單位造成75/120/165/210/255 (+60% 魔法攻擊)魔法傷害。\n烈炎鐵血：煉獄風暴對帶有烈炎標記的單位造成93.75/150/206.25/262.5/318.75 (+75% 魔法攻擊)魔法傷害。",
+            "markup": "短暫延遲後，布蘭德在目標區域召喚「煉獄風暴」，對範圍內的敵軍單位造成<magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><spellPassive>烈炎鐵血：</spellPassive><spellName>煉獄風暴</spellName>對帶有<keywordMajor>烈炎標記</keywordMajor>的單位造成<magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+75% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EmpoweredScaling": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔法攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BrandE",
+            "name": "天火燎原",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandconflagration.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                625
+            ],
+            "summary": "布蘭德召喚強烈的天火燒灼目標，造成魔法傷害。如果目標身上已有烈炎標記，「天火燎原」會蔓延到鄰近敵軍身上。",
+            "description": "布蘭德召喚強烈的天火燒灼目標，造成70/105/140/175/210 (+55% 魔法攻擊)魔法傷害。\n烈炎鐵血：如果目標身上已有烈炎標記，天火燎原會蔓延到鄰近敵軍身上。",
+            "markup": "<mainText>布蘭德召喚強烈的天火燒灼目標，造成<magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+55% 魔法攻擊)</number>魔法傷害</magicDamage>。<br><br><spellPassive>烈炎鐵血：</spellPassive>如果目標身上已有<keywordMajor>烈炎標記</keywordMajor>，<spellName>天火燎原</spellName>會蔓延到鄰近敵軍身上。</mainText>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.55
+                ],
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+55% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔法攻擊",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BrandR",
+            "name": "末日熔岩",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpyroclasm.png",
+            "ranks": 3,
+            "cooldown": [
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                750
+            ],
+            "summary": "布蘭德釋放出毀滅性的烈焰流火，在敵軍之間彈跳並造成魔法傷害。若目標帶有烈炎標記，「末日熔岩」下一次彈跳會優先選擇英雄。",
+            "description": "布蘭德釋放出毀滅性的烈焰流火，在敵軍之間彈跳並造成150/250/350 (+50% 魔法攻擊)魔法傷害，最多彈跳5次。\n烈炎鐵血：若目標帶有烈炎標記，末日熔岩下一次彈跳會優先選擇英雄。",
+            "markup": "<mainText>布蘭德釋放出毀滅性的烈焰流火，在敵軍之間彈跳並造成<magicDamage><number of=\"TotalDamage\">150/250/350 (+50% 魔法攻擊)</number>魔法傷害</magicDamage>，最多彈跳<number of=\"Bounces\">5</number>次。<br><br><spellPassive>烈炎鐵血：</spellPassive>若目標帶有<keywordMajor>烈炎標記</keywordMajor>，<spellName>末日熔岩</spellName>下一次彈跳會優先選擇英雄。</mainText>",
+            "levelUp": [
+                {
+                    "name": "每次彈跳傷害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "105/90/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Bounces": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "持續傷害",
+        "範圍"
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

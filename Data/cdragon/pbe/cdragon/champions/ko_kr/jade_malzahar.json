@@ -1,0 +1,712 @@
+{
+    "id": 60090,
+    "alias": "Jade_Malzahar",
+    "name": "말자하",
+    "title": "공허의 예언자",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60090.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.66,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 80,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MalzaharPassive",
+            "name": "공허충 소환",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_summonvoidling.png",
+            "ranks": 1,
+            "summary": "말자하가 스킬을 몇 차례 사용할 때마다 조종할 수 없는 공허충을 소환해 적을 공격하게 합니다. 공허충은 시간이 지남에 따라 성장하여 방어력, 피해량, 공격 속도가 증가합니다.",
+            "description": "말자하가 스킬을 4회 사용할 때마다 조종할 수 없는 공허충을 소환해 적 유닛을 21초 동안 공격하게 합니다. 공허충은 250–1100 (레벨 1–18)의 체력을 가지며 25–110 (레벨 1–18) (+100% 추가 공격력)의 물리 피해를 입힙니다.\n공허충은 7초가 지나면 성장하여 50%의 피해량/방어력을 얻고, 14초가 지나면 또 한 번 성장하여 100%의 공격 속도를 얻습니다.",
+            "markup": "말자하가 스킬을 <number of=\"SpellsNeeded\">4</number>회 사용할 때마다 조종할 수 없는 공허충을 소환해 적 유닛을 <number of=\"Duration\">21</number>초 동안 공격하게 합니다. 공허충은 <healing><number of=\"{759d6d61}\">250–1100 (레벨 1–18)</number>의 체력</healing>을 가지며 <physicalDamage><number of=\"{00443cd6}\">25–110 (레벨 1–18) (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>공허충은 <number of=\"FirstEvolveTime\">7</number>초가 지나면 성장하여 <physicalDamage><number of=\"FirstEvolveBonus\" unit=\"%\">50%</number>의 피해량/방어력</physicalDamage>을 얻고, <number of=\"SecondEvolveTime\">14</number>초가 지나면 또 한 번 성장하여 <attackSpeed><number of=\"SecondEvolveBonus\" unit=\"%\">100%</number>의 공격 속도</attackSpeed>를 얻습니다.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Duration": [
+                    21
+                ],
+                "FirstEvolveBonus": [
+                    50
+                ],
+                "FirstEvolveTime": [
+                    7
+                ],
+                "LeashRange": [
+                    2000
+                ],
+                "SecondEvolveBonus": [
+                    100
+                ],
+                "SecondEvolveTime": [
+                    14
+                ],
+                "SoftReturnRange": [
+                    900
+                ],
+                "SpellsNeeded": [
+                    4
+                ],
+                "VoidlingArmor": [
+                    30
+                ],
+                "VoidlingMR": [
+                    50
+                ]
+            },
+            "formulas": {
+                "{00443cd6}": {
+                    "text": "25–110 (레벨 1–18) (+100% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 추가 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{759d6d61}": {
+                    "text": "250–1100 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                300,
+                                350,
+                                400,
+                                450,
+                                500,
+                                550,
+                                600,
+                                650,
+                                700,
+                                750,
+                                800,
+                                850,
+                                900,
+                                950,
+                                1000,
+                                1050,
+                                1100
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MalzaharQ",
+            "name": "공허의 부름",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_callofthevoid.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 마나",
+            "range": [
+                900
+            ],
+            "summary": "말자하가 공허로 이어지는 두 개의 차원문을 엽니다. 잠시 후 문이 투사체를 발사하여 적 챔피언에게 마법 피해를 입히고 침묵시킵니다.",
+            "description": "말자하가 공허로 이어지는 두 개의 차원문을 엽니다. 잠시 후 문이 투사체를 발사하여 적에게 80/135/190/245/300 (+70% 주문력)의 마법 피해를 입히고 1.4/1.8/2.2/2.6/3초 동안 침묵시킵니다.",
+            "markup": "말자하가 공허로 이어지는 두 개의 차원문을 엽니다. 잠시 후 문이 투사체를 발사하여 적에게 <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SilenceDuration\">1.4/1.8/2.2/2.6/3</number>초 동안 <status>침묵</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "침묵 지속시간",
+                    "text": "1.4/1.8/2.2/2.6/3"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DelayPostCast": [
+                    0.6
+                ],
+                "SilenceDuration": [
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6,
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MalzaharQMissile",
+                    "speed": 1600,
+                    "width": 85,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MalzaharW",
+            "name": "무의 지대",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_nullzone.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 마나",
+            "range": [
+                800
+            ],
+            "summary": "말자하가 부정적인 에너지로 이뤄진 공간을 생성하여 주변 적에게 매초 피해를 입힙니다.",
+            "description": "말자하가 5초 동안 부정적인 에너지로 이뤄진 공간을 생성하여, 주변 적에게 매초 4/5/6/7/8% (+1% / 100 주문력)의 최대 체력에 비례하는 마법 피해를 입힙니다.",
+            "details": "몬스터에게는 최대 초당 120의 피해를 입힙니다.",
+            "markup": "말자하가 <number of=\"ZoneDuration\">5</number>초 동안 부정적인 에너지로 이뤄진 공간을 생성하여, 주변 적에게 매초 <magicDamage><number of=\"TotalDamage\" times=\"100\" unit=\"%\">4/5/6/7/8% (+1% / 100 주문력)</number>의 최대 체력에 비례하는 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "최대 체력 %",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "MonsterDamageCap": [
+                    120
+                ],
+                "ZoneDamageTicks": [
+                    5
+                ],
+                "ZoneDuration": [
+                    5
+                ],
+                "ZoneRadius": [
+                    280
+                ]
+            },
+            "formulas": {
+                "DamagePerTick": {
+                    "text": "2/2.5/3/3.5/4% (+0.5% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% / 100 주문력",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/5/6/7/8% (+1% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 주문력",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MalzaharE",
+            "name": "재앙의 환상",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_maleficvisions.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                13,
+                11,
+                9,
+                7
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 마나",
+            "range": [
+                650
+            ],
+            "summary": "말자하가 대상의 정신을 오염시켜 지속적으로 피해를 입힙니다. 그동안 대상이 사망하면 환상이 주변 적에게 옮겨가고 말자하가 마나를 얻습니다.",
+            "description": "말자하가 대상의 정신을 오염시켜, 4초에 걸쳐 80/140/200/260/320 (+80% 주문력)의 마법 피해를 입힙니다. 그동안 대상이 사망하면 환각이 주변 적에게 옮겨가고 말자하가 10/14/18/22/26의 마나를 얻습니다.\n말자하의 공허충은 정신이 오염된 대상에게 이끌립니다.",
+            "markup": "말자하가 대상의 정신을 오염시켜, <number of=\"Duration\">4</number>초에 걸쳐 <magicDamage><number of=\"TotalDamage\">80/140/200/260/320 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 그동안 대상이 사망하면 환각이 주변 적에게 옮겨가고 말자하가 <scaleMana><number of=\"ManaRestore\">10/14/18/22/26</number>의 마나</scaleMana>를 얻습니다.<br><br>말자하의 공허충은 정신이 오염된 대상에게 이끌립니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "15/13/11/9/7"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/75/90/105/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "BounceRadius": [
+                    500
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaRestore": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "SecondsPerTick": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/140/200/260/320 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MalzaharR",
+            "name": "황천의 손아귀",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_nethergrasp.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 마나",
+            "range": [
+                700
+            ],
+            "summary": "말자하가 정신을 집중하며 공허의 정수로 대상 챔피언을 제압하고 지속적으로 마법 피해를 입힙니다.",
+            "description": "말자하가 정신을 집중하며 공허의 정수로 대상 챔피언을 제압하고, 2.5초에 걸쳐 250/400/550 (+130% 주문력)의 마법 피해를 입힙니다.",
+            "details": "적을 쓰러뜨리는 스킬입니다.",
+            "markup": "말자하가 정신을 집중하며 공허의 정수로 대상 챔피언을 <status>제압</status>하고, <number of=\"SuppressDuration\">2.5</number>초에 걸쳐 <magicDamage><number of=\"TotalDamage\">250/400/550 (+130% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "황천의 손아귀 피해량",
+                    "text": "250/400/550"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BeamAPRatio": [
+                    1.3
+                ],
+                "BeamDamage": [
+                    250,
+                    400,
+                    550
+                ],
+                "BeamDamageTicks": [
+                    5
+                ],
+                "BeamTetherRange": [
+                    1250
+                ],
+                "SuppressDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "250/400/550 (+130% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                400,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% 주문력",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "지속 피해",
+        "소환"
+    ],
+    "attack": {
+        "castTime": 0.304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MalzaharBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MalzaharCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MalzaharBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

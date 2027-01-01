@@ -1,0 +1,809 @@
+{
+    "id": 61,
+    "alias": "Orianna",
+    "name": "オリアナ",
+    "title": "時計仕掛けの舞姫",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/61.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 20,
+        "armorPerLevel": 4.2,
+        "attackDamage": 44,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 565,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 26,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OriannaP",
+            "name": "ぜんまい仕掛け",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannap.png",
+            "ranks": 1,
+            "summary": "通常攻撃が追加で魔法ダメージを与える。このダメージは同じ対象を続けて攻撃すると増加する。",
+            "description": "オリアナのスキルはボールの位置から発生する。ボールはオリアナから離れすぎると自動的に戻ってくる。\nオリアナの通常攻撃は追加で10–50 (レベル 1–18) (+15% 魔力)の魔法ダメージを与える。4秒以内に同じ対象を連続で攻撃すると、追加で1.5–7.5 (レベル 1–18) (+2.25% 魔力)の魔法ダメージ(最大3–15 (レベル 1–18) (+4.5% 魔力)ダメージ)を与える。",
+            "markup": "オリアナのスキルは<keywordMajor>ボール</keywordMajor>の位置から発生する。<keywordMajor>ボール</keywordMajor>はオリアナから離れすぎると自動的に戻ってくる。<br><br>オリアナの通常攻撃は追加で<magicDamage><number of=\"TotalDamage\">10–50 (レベル 1–18) (+15% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<number of=\"StackDuration\">4</number>秒以内に同じ対象を連続で攻撃すると、追加で<magicDamage><number of=\"StackDamage\">1.5–7.5 (レベル 1–18) (+2.25% 魔力)</number>の魔法ダメージ</magicDamage>(最大<magicDamage><number of=\"StackDamageMax\">3–15 (レベル 1–18) (+4.5% 魔力)</number>ダメージ</magicDamage>)を与える。",
+            "values": {
+                "APRatio": [
+                    0.15
+                ],
+                "StackCount": [
+                    2
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackMult": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "StackDamage": {
+                    "text": "1.5–7.5 (レベル 1–18) (+2.25% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.85294,
+                                2.20588,
+                                2.55882,
+                                2.91176,
+                                3.26471,
+                                3.61765,
+                                3.97059,
+                                4.32353,
+                                4.67647,
+                                5.02941,
+                                5.38235,
+                                5.73529,
+                                6.08824,
+                                6.44118,
+                                6.79412,
+                                7.14706,
+                                7.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.25% 魔力",
+                            "values": [
+                                0.0225
+                            ]
+                        }
+                    ]
+                },
+                "StackDamageMax": {
+                    "text": "3–15 (レベル 1–18) (+4.5% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.70588,
+                                4.41176,
+                                5.11765,
+                                5.82353,
+                                6.52941,
+                                7.23529,
+                                7.94118,
+                                8.64706,
+                                9.35294,
+                                10.0588,
+                                10.7647,
+                                11.4706,
+                                12.1765,
+                                12.8824,
+                                13.5882,
+                                14.2941,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.5% 魔力",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "10–50 (レベル 1–18) (+15% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 魔力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "OrianaIzunaCommand",
+            "name": "オーダー: 攻撃",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 マナ",
+            "range": [
+                815
+            ],
+            "summary": "オリアナが指定地点を攻撃するようボールに命じ、軌道上の敵ユニットに魔法ダメージを与える (敵に命中する度にダメージは低下する)。ボールは攻撃後もその場に留まる。",
+            "description": "オリアナの命令によってボールが指定地点に移動し、その地点の周囲の敵と移動時に触れた敵に60/90/120/150/180 (+60% 魔力)の魔法ダメージを与える。\n2体目以降の敵に与えるダメージは42/63/84/105/126 (+42% 魔力)の魔法ダメージに低下する。",
+            "markup": "オリアナの命令によって<keywordMajor>ボール</keywordMajor>が指定地点に移動し、その地点の周囲の敵と移動時に触れた敵に<magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>2体目以降の敵に与えるダメージは<magicDamage><number of=\"ReducedDamage\">42/63/84/105/126 (+42% 魔力)</number>の魔法ダメージ</magicDamage>に低下する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ReducedDamagePercent": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "42/63/84/105/126 (+42% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                63,
+                                84,
+                                105,
+                                126
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42% 魔力",
+                            "values": [
+                                0.42
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaIzuna",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "displayRange": [
+                815
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OrianaDissonanceCommand",
+            "name": "オーダー: 乱磁場",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 マナ",
+            "range": [
+                225
+            ],
+            "summary": "オリアナの命令により、ボールがエネルギー波を発射して周囲の敵に魔法ダメージを与える。後には力場が残され、範囲内に入ると、味方の移動速度が増加し、敵はスロウ状態になる。",
+            "description": "オリアナの命令によってボールが電磁波を放ち、周囲の敵に70/110/150/190/230 (+85% 魔力)の魔法ダメージを与える。\nその後、発動地点に3秒間力場が残され、範囲内の敵に20/25/30/35/40%のスロウ効果を付与し、味方の移動速度を20/25/30/35/40%増加させる。これらの効果は2秒かけて元に戻る。",
+            "markup": "オリアナの命令によって<keywordMajor>ボール</keywordMajor>が電磁波を放ち、周囲の敵に<magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+85% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>その後、発動地点に<number of=\"FieldDuration\">3</number>秒間力場が残され、範囲内の敵に<number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>の<status>スロウ効果</status>を付与し、味方の<speed>移動速度を<number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></speed>増加させる。これらの効果は<number of=\"SlowAndHasteDuration\">2</number>秒かけて元に戻る。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "FieldDuration": [
+                    3
+                ],
+                "HasteAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SlowAndHasteDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+85% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% 魔力",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+60% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 魔力",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "オリアナの命令によってボールが電磁波を放ち、周囲の敵に70/110/150/190/230 (+60% 魔力)の魔法ダメージを与える。\nその後、発動地点に3秒間力場が残され、範囲内の敵に20/25/30/35/40%のスロウ効果を付与し、味方の移動速度を20/25/30/35/40%増加させる。これらの効果は2秒かけて元に戻る。",
+                    "markup": "オリアナの命令によって<keywordMajor>ボール</keywordMajor>が電磁波を放ち、周囲の敵に<magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>その後、発動地点に<number of=\"FieldDuration\">3</number>秒間力場が残され、範囲内の敵に<number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>の<status>スロウ効果</status>を付与し、味方の<speed>移動速度を<number of=\"HasteAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></speed>増加させる。これらの効果は<number of=\"SlowAndHasteDuration\">2</number>秒かけて元に戻る。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OrianaRedactCommand",
+            "name": "オーダー: 防御",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannae.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 マナ",
+            "range": [
+                1095
+            ],
+            "summary": "オリアナの命令により、ボールが味方チャンピオンに貼りつき、シールドを付与する。ボールは移動時に触れたすべての敵に魔法ダメージを与える。さらに、ボールは貼り付いたチャンピオンの物理防御と魔法防御を増加させる。",
+            "description": "自動効果: ボールが警護している味方チャンピオンに6/12/18/24/30の物理防御と6/12/18/24/30の魔法防御を付与する。\n発動効果: オリアナがボールに味方チャンピオンの警護を命じ、耐久値55/90/125/160/195 (+45% 魔力)のシールドを2.5秒間付与する。ボールが移動中に当たった敵は60/90/120/150/180 (+30% 魔力)の魔法ダメージを受ける。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <keywordMajor>ボール</keywordMajor>が警護している味方チャンピオンに<scaleArmor><number of=\"DefenseBonus\">6/12/18/24/30</number>の物理防御</scaleArmor>と<scaleMR><number of=\"DefenseBonus\">6/12/18/24/30</number>の魔法防御</scaleMR>を付与する。<br><br><spellActive>発動効果:</spellActive> オリアナが<keywordMajor>ボール</keywordMajor>に味方チャンピオンの警護を命じ、<shield>耐久値<number of=\"TotalShieldTooltip\">55/90/125/160/195 (+45% 魔力)</number>のシールド</shield>を<number of=\"ShieldDuration\">2.5</number>秒間付与する。<keywordMajor>ボール</keywordMajor>が移動中に当たった敵は<magicDamage><number of=\"TotalDamageTooltip\">60/90/120/150/180 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を受ける。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "増加物理防御",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "増加魔法防御",
+                    "text": "6/12/18/24/30"
+                },
+                {
+                    "name": "シールド量",
+                    "text": "55/90/125/160/195"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DefenseBonus": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "ShieldAmount": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "60/90/120/150/180 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldTooltip": {
+                    "text": "55/90/125/160/195 (+45% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔力",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OrianaRedact",
+                    "speed": 1850,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1120
+            ],
+            "displayRange": [
+                1095
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OrianaDetonateCommand",
+            "name": "オーダー: ショックウェーブ",
+            "icon": "game/assets/characters/orianna/hud/icons2d/oriannar.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                410
+            ],
+            "summary": "オリアナが命令してから一瞬後、ボールが衝撃波を発射して周囲の敵に魔法ダメージを与え、ボールの方向へ引き寄せる。",
+            "description": "オリアナの命令によってボールが衝撃波を放ち、周囲の敵に225/350/475 (+110% 魔力)の魔法ダメージを与え、ボールのほうへ引き寄せる。",
+            "markup": "オリアナの命令によって<keywordMajor>ボール</keywordMajor>が衝撃波を放ち、周囲の敵に<magicDamage><number of=\"TotalDamage\">225/350/475 (+110% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<keywordMajor>ボール</keywordMajor>のほうへ<status>引き寄せる</status>。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "225/350/475"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    415
+                ],
+                "Damage": [
+                    225,
+                    350,
+                    475
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "225/350/475 (+110% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                350,
+                                475
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 魔力",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                410
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "範囲効果",
+        "長射程"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02066
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OriannaBasicAttack",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "OriannaCritAttack",
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "OriannaBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 1450,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,989 @@
+{
+    "id": 38,
+    "alias": "Kassadin",
+    "name": "Kassadin",
+    "title": "ผู้ท่องวอยด์",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/38.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 150,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 113,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 87,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VoidStone",
+            "name": "Void Stone",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_passive.png",
+            "ranks": 1,
+            "summary": "Kassadin จะโดนความเสียหายเวทลดลง และเขาสามารถเดินทะลุผ่านตัวอื่นได้ด้วย",
+            "description": "Kassadin จะโดนความเสียหายเวทลดลง 10% และเขาจะสามารถเดินทะลุผ่านยูนิตอื่นได้",
+            "details": "ยูนิตที่มีสถานะ Ghost จะสามารถทำให้คุณวิ่งทะลุผ่านยูนิตอื่นได้",
+            "markup": "Kassadin จะโดนความเสียหายเวทลดลง <number of=\"DamageReductionPercent\" times=\"100\" unit=\"%\">10%</number> และเขาจะสามารถเดินทะลุผ่านยูนิตอื่นได้",
+            "values": {
+                "DamageReductionPercent": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NullLance",
+            "name": "Null Sphere",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 มานา",
+            "range": [
+                650
+            ],
+            "summary": "Kassadin ยิงกระสุนมิติแห่งโลก The Void ใส่ศัตรู สร้างความเสียหายและหยุดศัตรูที่กำลังร่ายสกิลได้ (หยุด Channeling ได้) และยังนำพลังงานมาสร้างเป็นโล่ที่สามารถรับความเสียหายเวทได้ชั่วขณะ",
+            "description": "Kassadin ยิงลูกแก้วพลังงานของ Void ออกไป สร้างความเสียหายเวท 65/95/125/155/185 (+80% พลังเวท) หน่วย และขัดขวางการร่ายเวท Kassadin ยังคงได้รับโล่ป้องกันความเสียหายเวท 80/110/140/170/200 (+30% พลังเวท) หน่วยเป็นเวลา 1.5 วินาที",
+            "markup": "Kassadin ยิงลูกแก้วพลังงานของ Void ออกไป สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">65/95/125/155/185 (+80% พลังเวท)</number> หน่วย</magicDamage> และขัดขวางการร่ายเวท Kassadin ยังคงได้รับ<shield>โล่ป้องกันความเสียหายเวท <number of=\"TotalShield\">80/110/140/170/200 (+30% พลังเวท)</number> หน่วย</shield>เป็นเวลา 1.5 วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "พลังของโล่",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "ShieldAmount": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/110/140/170/200 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/130/160/190/220 (+80% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% พลังเวท",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin ยิงลูกแก้วพลังงานของ Void ออกไป สร้างความเสียหายเวท 100/130/160/190/220 (+80% พลังเวท) หน่วย และขัดขวางการร่ายเวท Kassadin ยังคงได้รับโล่ป้องกันความเสียหายเวท 80/110/140/170/200 (+30% พลังเวท) หน่วยเป็นเวลา 1.5 วินาที",
+                    "markup": "Kassadin ยิงลูกแก้วพลังงานของ Void ออกไป สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">100/130/160/190/220 (+80% พลังเวท)</number> หน่วย</magicDamage> และขัดขวางการร่ายเวท Kassadin ยังคงได้รับ<shield>โล่ป้องกันความเสียหายเวท <number of=\"TotalShield\">80/110/140/170/200 (+30% พลังเวท)</number> หน่วย</shield>เป็นเวลา 1.5 วินาที"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NullLance",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NetherBlade",
+            "name": "Nether Blade",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                1
+            ],
+            "costText": "1 มานา",
+            "range": [
+                1
+            ],
+            "summary": "ติดตัว: การโจมตีปกติของ Kassadin จะสร้างโบนัสความเสียหายเวทเพิ่มเติม กดใช้: การโจมตีปกติครั้งถัดไปของ Kassadin จะสร้างโบนัสความเสียหายเวทอย่างแรง พร้อมทั้งฟื้นฟูมานาให้ตนเองด้วย",
+            "description": "ติดตัว: การโจมตีของ Kassadin จะสร้างความเสียหายเวทเพิ่มเติม 25 (+10% พลังเวท) หน่วย\nกดใช้: Kassadin ชาร์จดาบของเขา ทำให้การโจมตีครั้งถัดไปสร้างความเสียหายเวท 50/75/100/125/150 (+80% พลังเวท) หน่วย และฟื้นฟูมานา 4/4.5/5/5.5/6% จากมานาที่หายไป เพิ่มขึ้นเป็น 20/22.5/25/27.5/30% หากเป้าหมายเป็นแชมเปี้ยน",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> การโจมตีของ Kassadin จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"OnHitDamage\">25 (+10% พลังเวท)</number> หน่วย</magicDamage><br><br><spellActive>กดใช้:</spellActive> Kassadin ชาร์จดาบของเขา ทำให้การโจมตีครั้งถัดไปสร้าง<magicDamage>ความเสียหายเวท <number of=\"ActiveDamage\">50/75/100/125/150 (+80% พลังเวท)</number> หน่วย</magicDamage> และ<scaleMana>ฟื้นฟูมานา <number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> จากมานาที่หายไป</scaleMana> เพิ่มขึ้นเป็น <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> หากเป้าหมายเป็นแชมเปี้ยน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายจากการกดใช้งาน",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "ฟื้นฟูมานาพื้นฐาน",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "ฟื้นฟูมานาของแชมเปี้ยน",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampionMissingManaRatio": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ],
+                "MissingManaRatio": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "PassiveBaseDamage": [
+                    25
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "25 (+10% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% พลังเวท",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            75,
+                            100,
+                            125,
+                            150,
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "75/100/125/150/175 (+80% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% พลังเวท",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: การโจมตีของ Kassadin จะสร้างความเสียหายเวทเพิ่มเติม 25 (+10% พลังเวท) หน่วย\nกดใช้: Kassadin ชาร์จดาบของเขา ทำให้การโจมตีครั้งถัดไปสร้างความเสียหายเวท 75/100/125/150/175 (+80% พลังเวท) หน่วย และฟื้นฟูมานา 4/4.5/5/5.5/6% จากมานาที่หายไป เพิ่มขึ้นเป็น 20/22.5/25/27.5/30% หากเป้าหมายเป็นแชมเปี้ยน",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> การโจมตีของ Kassadin จะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"OnHitDamage\">25 (+10% พลังเวท)</number> หน่วย</magicDamage><br><br><spellActive>กดใช้:</spellActive> Kassadin ชาร์จดาบของเขา ทำให้การโจมตีครั้งถัดไปสร้าง<magicDamage>ความเสียหายเวท <number of=\"ActiveDamage\">75/100/125/150/175 (+80% พลังเวท)</number> หน่วย</magicDamage> และ<scaleMana>ฟื้นฟูมานา <number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> จากมานาที่หายไป</scaleMana> เพิ่มขึ้นเป็น <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> หากเป้าหมายเป็นแชมเปี้ยน"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "ForcePulse",
+            "name": "Force Pulse",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 มานา",
+            "summary": "Kassadin ดูดพลังงานจากเวทที่ถูกร่ายในบริเวณใกล้เคียง เมื่อสะสมครบ Kassadin จะสามารถใช้ Force pulse สร้างความเสียหาย และลดความเร็วเคลื่อนที่ศัตรูด้านหน้าเป็นรูปกรวย",
+            "description": "ติดตัว: คูลดาวน์ของ Force Pulse ลดลง 0.75 วินาที เมื่อมีการใช้สกิลใกล้กับ Kassadin\nกดใช้: Kassadin ปล่อยคลื่นพลังแห่ง Void สร้างความเสียหายเวท 70/100/130/160/190 (+70% พลังเวท) หน่วย และสโลว์ 50/55/60/65/70% เป็นเวลา 1 วินาที",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> คูลดาวน์ของ <spellName>Force Pulse</spellName> ลดลง <number of=\"ReductionPerSpellCast\">0.75</number> วินาที เมื่อมีการใช้สกิลใกล้กับ Kassadin<br><br><spellActive>กดใช้:</spellActive> Kassadin ปล่อยคลื่นพลังแห่ง Void สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">70/100/130/160/190 (+70% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status> <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> เป็นเวลา <number of=\"SlowDuration\">1</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "ReductionPerSpellCast": [
+                    0.75
+                ],
+                "SlowAmount": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% พลังเวท",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: คูลดาวน์ของ Force Pulse ลดลง 0.75 วินาที เมื่อมีการใช้สกิลใกล้กับ Kassadin\nกดใช้: Kassadin ปล่อยคลื่นพลังแห่ง Void สร้างความเสียหายเวท 80/115/150/185/220 (+75% พลังเวท) หน่วย และสโลว์ 50/55/60/65/70% เป็นเวลา 1 วินาที",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> คูลดาวน์ของ <spellName>Force Pulse</spellName> ลดลง <number of=\"ReductionPerSpellCast\">0.75</number> วินาที เมื่อมีการใช้สกิลใกล้กับ Kassadin<br><br><spellActive>กดใช้:</spellActive> Kassadin ปล่อยคลื่นพลังแห่ง Void สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/115/150/185/220 (+75% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status> <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> เป็นเวลา <number of=\"SlowDuration\">1</number> วินาที"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "ReductionPerSpellCast": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/100/130/160/190 (+65% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% พลังเวท",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: คูลดาวน์ของ Force Pulse ลดลง 1.5 วินาที เมื่อมีการใช้สกิลใกล้กับ Kassadin\nกดใช้: Kassadin ปล่อยคลื่นพลังแห่ง Void สร้างความเสียหายเวท 70/100/130/160/190 (+65% พลังเวท) หน่วย และสโลว์ 50/55/60/65/70% เป็นเวลา 1 วินาที",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> คูลดาวน์ของ <spellName>Force Pulse</spellName> ลดลง <number of=\"ReductionPerSpellCast\">1.5</number> วินาที เมื่อมีการใช้สกิลใกล้กับ Kassadin<br><br><spellActive>กดใช้:</spellActive> Kassadin ปล่อยคลื่นพลังแห่ง Void สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">70/100/130/160/190 (+65% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status> <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> เป็นเวลา <number of=\"SlowDuration\">1</number> วินาที"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% พลังเวท",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: คูลดาวน์ของ Force Pulse ลดลง 0.75 วินาที เมื่อมีการใช้สกิลใกล้กับ Kassadin\nกดใช้: Kassadin ปล่อยคลื่นพลังแห่ง Void สร้างความเสียหายเวท 80/115/150/185/220 (+75% พลังเวท) หน่วย และสโลว์ 50/55/60/65/70% เป็นเวลา 1 วินาที",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> คูลดาวน์ของ <spellName>Force Pulse</spellName> ลดลง <number of=\"ReductionPerSpellCast\">0.75</number> วินาที เมื่อมีการใช้สกิลใกล้กับ Kassadin<br><br><spellActive>กดใช้:</spellActive> Kassadin ปล่อยคลื่นพลังแห่ง Void สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/115/150/185/220 (+75% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status> <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> เป็นเวลา <number of=\"SlowDuration\">1</number> วินาที"
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RiftWalk",
+            "name": "Riftwalk",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                5,
+                3.5,
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "range": [
+                500
+            ],
+            "summary": "Kassadin เทเลพอร์ตไปยังพื้นที่เป้าหมาย สร้างความเสียหายเวทแก่ศัตรูที่อยู่ใกล้ ๆ และถ้าใช้ Rift Walk หลายครั้งต่อเนื่องในเวลาสั้น ๆ จะทำให้ต้องใช้มานาเพิ่มขึ้น แต่ก็จะสร้างความเสียหายได้มากขึ้นด้วย",
+            "description": "Kassadin เทเลพอร์ตไปยังจุดหมายใกล้เคียงเพื่อสร้างความเสียหายเวท 80/95/110 (+50% พลังเวท) (+2% มานาสูงสุด) หน่วย\nทุกครั้งที่ใช้สกิลนี้อย่างต่อเนื่องภายในเวลา 15 วินาที จะต้องใช้มานาเพิ่มขึ้นเป็นสองเท่าและสร้างความเสียหายเวทเพิ่ม 35/45/55 (+7% พลังเวท) (+1% มานาสูงสุด) หน่วย ค่าใช้จ่ายและความเสียหายจะสแตคได้สูงสุด 4 ครั้ง",
+            "markup": "Kassadin เทเลพอร์ตไปยังจุดหมายใกล้เคียงเพื่อสร้าง<magicDamage>ความเสียหายเวท <number of=\"BaseDamage\">80/95/110 (+50% พลังเวท) (+2% มานาสูงสุด)</number> หน่วย</magicDamage><br><br>ทุกครั้งที่ใช้สกิลนี้อย่างต่อเนื่องภายในเวลา <number of=\"RStackDuration\">15</number> วินาที จะต้องใช้มานาเพิ่มขึ้นเป็นสองเท่าและสร้าง<magicDamage>ความเสียหายเวทเพิ่ม <number of=\"BonusDamage\">35/45/55 (+7% พลังเวท) (+1% มานาสูงสุด)</number> หน่วย</magicDamage> ค่าใช้จ่ายและความเสียหายจะสแตคได้สูงสุด <number of=\"MaxStacks\">4</number> ครั้ง",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/95/110"
+                },
+                {
+                    "name": "ความเสียหายต่อสแตค",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "5/3.5/2"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "APStackRatio": [
+                    0.07
+                ],
+                "BaseCD": [
+                    5,
+                    3.5,
+                    2
+                ],
+                "CastRange": [
+                    500
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "RBaseCost": [
+                    40
+                ],
+                "RBaseDamage": [
+                    80,
+                    95,
+                    110
+                ],
+                "RManaRatio": [
+                    2
+                ],
+                "RStackDuration": [
+                    15
+                ],
+                "RStackManaRatio": [
+                    1
+                ],
+                "RiftWalkBaseDamage": [
+                    70,
+                    90,
+                    110
+                ],
+                "StackDamage": [
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/95/110 (+50% พลังเวท) (+2% มานาสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% มานาสูงสุด",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamage": {
+                    "text": "35/45/55 (+7% พลังเวท) (+1% มานาสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% พลังเวท",
+                            "values": [
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% มานาสูงสุด",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            100,
+                            120,
+                            140
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "100/120/140 (+50% พลังเวท) (+2% มานาสูงสุด)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% พลังเวท",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% มานาสูงสุด",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin เทเลพอร์ตไปยังจุดหมายใกล้เคียงเพื่อสร้างความเสียหายเวท 100/120/140 (+50% พลังเวท) (+2% มานาสูงสุด) หน่วย\nทุกครั้งที่ใช้สกิลนี้อย่างต่อเนื่องภายในเวลา 15 วินาที จะต้องใช้มานาเพิ่มขึ้นเป็นสองเท่าและสร้างความเสียหายเวทเพิ่ม 35/45/55 (+7% พลังเวท) (+1% มานาสูงสุด) หน่วย ค่าใช้จ่ายและความเสียหายจะสแตคได้สูงสุด 4 ครั้ง",
+                    "markup": "Kassadin เทเลพอร์ตไปยังจุดหมายใกล้เคียงเพื่อสร้าง<magicDamage>ความเสียหายเวท <number of=\"BaseDamage\">100/120/140 (+50% พลังเวท) (+2% มานาสูงสุด)</number> หน่วย</magicDamage><br><br>ทุกครั้งที่ใช้สกิลนี้อย่างต่อเนื่องภายในเวลา <number of=\"RStackDuration\">15</number> วินาที จะต้องใช้มานาเพิ่มขึ้นเป็นสองเท่าและสร้าง<magicDamage>ความเสียหายเวทเพิ่ม <number of=\"BonusDamage\">35/45/55 (+7% พลังเวท) (+1% มานาสูงสุด)</number> หน่วย</magicDamage> ค่าใช้จ่ายและความเสียหายจะสแตคได้สูงสุด <number of=\"MaxStacks\">4</number> ครั้ง"
+                },
+                "URF": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseCD": [
+                            15,
+                            10,
+                            5
+                        ],
+                        "Cooldown": [
+                            4,
+                            3,
+                            2
+                        ],
+                        "MaxStacks": [
+                            2
+                        ],
+                        "RBaseCost": [
+                            50
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/95/110 (+20% พลังเวท) (+2% มานาสูงสุด)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% พลังเวท",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% มานาสูงสุด",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin เทเลพอร์ตไปยังจุดหมายใกล้เคียงเพื่อสร้างความเสียหายเวท 80/95/110 (+20% พลังเวท) (+2% มานาสูงสุด) หน่วย\nทุกครั้งที่ใช้สกิลนี้อย่างต่อเนื่องภายในเวลา 15 วินาที จะต้องใช้มานาเพิ่มขึ้นเป็นสองเท่าและสร้างความเสียหายเวทเพิ่ม 35/45/55 (+7% พลังเวท) (+1% มานาสูงสุด) หน่วย ค่าใช้จ่ายและความเสียหายจะสแตคได้สูงสุด 2 ครั้ง",
+                    "markup": "Kassadin เทเลพอร์ตไปยังจุดหมายใกล้เคียงเพื่อสร้าง<magicDamage>ความเสียหายเวท <number of=\"BaseDamage\">80/95/110 (+20% พลังเวท) (+2% มานาสูงสุด)</number> หน่วย</magicDamage><br><br>ทุกครั้งที่ใช้สกิลนี้อย่างต่อเนื่องภายในเวลา <number of=\"RStackDuration\">15</number> วินาที จะต้องใช้มานาเพิ่มขึ้นเป็นสองเท่าและสร้าง<magicDamage>ความเสียหายเวทเพิ่ม <number of=\"BonusDamage\">35/45/55 (+7% พลังเวท) (+1% มานาสูงสุด)</number> หน่วย</magicDamage> ค่าใช้จ่ายและความเสียหายจะสแตคได้สูงสุด <number of=\"MaxStacks\">2</number> ครั้ง"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "แครี่ท้ายเกม",
+        "คล่องตัวสูง"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01532
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

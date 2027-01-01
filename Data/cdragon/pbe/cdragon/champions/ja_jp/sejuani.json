@@ -1,0 +1,859 @@
+{
+    "id": 113,
+    "alias": "Sejuani",
+    "name": "セジュアニ",
+    "title": "極北の激憤",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/113.png",
+    "resource": "マナ",
+    "stats": {
+        "armor": 34,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SejuaniPassive",
+            "name": "極北の激憤",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_passive.png",
+            "ranks": 1,
+            "summary": "非戦闘状態が続くと、「氷結の鎧」を獲得して物理防御と魔法防御が増加し、スロウ効果を受けなくなる。「氷結の鎧」はダメージを受けたあとも少しの間だけ継続する。自身がスタンさせた敵を攻撃すると、その氷が砕けて大きな魔法ダメージを与える。",
+            "description": "12–6 (レベル 1–18)秒間チャンピオンまたは大型ジャングルモンスターからダメージを受けずにいるとスロウ効果を受けなくなり、10 (+75% 増加物理防御)の物理防御と10 (+75% 増加魔法防御)の魔法防御を獲得する。\n自身がスタンさせた敵に対する最初の通常攻撃は追加で最大体力の10%の魔法ダメージを与える。",
+            "details": "エピックモンスターに対する最大体力に応じたダメージは250が上限。\n防御効果はチャンピオンまたは大型モンスターからダメージを受けたあとも3秒間持続する。",
+            "markup": "<number of=\"FrostArmorOOC\">12–6 (レベル 1–18)</number>秒間チャンピオンまたは大型ジャングルモンスターからダメージを受けずにいると<status>スロウ効果</status>を受けなくなり、<scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% 増加物理防御)</number>の物理防御</scaleArmor>と<scaleMR><number of=\"TotalMRTooltip\">10 (+75% 増加魔法防御)</number>の魔法防御</scaleMR>を獲得する。<br><br>自身が<status>スタン</status>させた敵に対する最初の通常攻撃は追加で<magicDamage>最大体力の<number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">10%</number>の魔法ダメージ</magicDamage>を与える。",
+            "values": {
+                "BonusArmorBase": [
+                    10
+                ],
+                "BonusArmorRatio": [
+                    0.75
+                ],
+                "BonusMRBase": [
+                    10
+                ],
+                "BonusMRRatio": [
+                    0.75
+                ],
+                "EpicMonsterCap": [
+                    250
+                ],
+                "FrostArmorDuration": [
+                    3
+                ],
+                "PercentHPDamageBase": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "FrostArmorOOC": {
+                    "text": "12–6 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                11.6471,
+                                11.2941,
+                                10.9412,
+                                10.5882,
+                                10.2353,
+                                9.88235,
+                                9.52941,
+                                9.17647,
+                                8.82353,
+                                8.47059,
+                                8.11765,
+                                7.76471,
+                                7.41176,
+                                7.05882,
+                                6.70588,
+                                6.35294,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalArmorTooltip": {
+                    "text": "10 (+75% 増加物理防御)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "75% 増加物理防御",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalMRTooltip": {
+                    "text": "10 (+75% 増加魔法防御)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "75% 増加魔法防御",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHPDamageBase": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHPDamage": {
+                            "text": "12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "12–6 (レベル 1–18)秒間チャンピオンまたは大型ジャングルモンスターからダメージを受けずにいるとスロウ効果を受けなくなり、10 (+75% 増加物理防御)の物理防御と10 (+75% 増加魔法防御)の魔法防御を獲得する。\n自身がスタンさせた敵に対する最初の通常攻撃は追加で最大体力の12%の魔法ダメージを与える。",
+                    "markup": "<number of=\"FrostArmorOOC\">12–6 (レベル 1–18)</number>秒間チャンピオンまたは大型ジャングルモンスターからダメージを受けずにいると<status>スロウ効果</status>を受けなくなり、<scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% 増加物理防御)</number>の物理防御</scaleArmor>と<scaleMR><number of=\"TotalMRTooltip\">10 (+75% 増加魔法防御)</number>の魔法防御</scaleMR>を獲得する。<br><br>自身が<status>スタン</status>させた敵に対する最初の通常攻撃は追加で<magicDamage>最大体力の<number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">12%</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SejuaniQ",
+            "name": "猪突凍進",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_q.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 マナ",
+            "range": [
+                650
+            ],
+            "summary": "敵に突進してノックアップする。敵チャンピオンをノックアップすると、そこで突進が止まる。﻿",
+            "description": "突進して敵に90/140/190/240/290 (+75% 魔力)の魔法ダメージを与えて、0.5秒間ノックアップさせる。敵チャンピオンに当たると、そこで突進が止まる。",
+            "markup": "突進して敵に<magicDamage><number of=\"TotalDamageTooltip\">90/140/190/240/290 (+75% 魔力)</number>の魔法ダメージ</magicDamage>を与えて、<number of=\"KnockupDurationTOOLTIPONLY\">0.5</number>秒間<status>ノック</status><status>アップ</status>させる。敵チャンピオンに当たると、そこで突進が止まる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "90/140/190/240/290"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    140,
+                    190,
+                    240,
+                    290
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "KnockupDurationTOOLTIPONLY": [
+                    0.5
+                ],
+                "MaxTravelDistance": [
+                    625
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "90/140/190/240/290 (+75% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                140,
+                                190,
+                                240,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            110,
+                            170,
+                            230,
+                            290,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "110/170/230/290/350 (+110% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        170,
+                                        230,
+                                        290,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% 魔力",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "突進して敵に110/170/230/290/350 (+110% 魔力)の魔法ダメージを与えて、0.5秒間ノックアップさせる。敵チャンピオンに当たると、そこで突進が止まる。",
+                    "markup": "突進して敵に<magicDamage><number of=\"TotalDamageTooltip\">110/170/230/290/350 (+110% 魔力)</number>の魔法ダメージ</magicDamage>を与えて、<number of=\"KnockupDurationTOOLTIPONLY\">0.5</number>秒間<status>ノック</status><status>アップ</status>させる。敵チャンピオンに当たると、そこで突進が止まる。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SejuaniW",
+            "name": "氷河の怒り",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 マナ",
+            "range": [
+                600
+            ],
+            "summary": "メイスを2回振り、ダメージとスロウ効果を与えて「凍傷」のスタックを付与する。",
+            "description": "フレイルを振って5/15/25/35/45 (+30% 魔力) (+4% 最大体力)の物理ダメージを与え、ミニオンとジャングルモンスターをノックバックさせる。その後さらにフレイルを打ち付け、対象に5/25/45/65/85 (+60% 魔力) (+8% 最大体力)の物理ダメージを与えて少しの間だけスロウ効果を与える。\nどちらの攻撃でも「永久凍土」のスタックを付与する。",
+            "details": "フレイルを振って5/15/25/35/45 (+30% 魔力) (+4% 最大体力)の物理ダメージを与え、ミニオンとジャングルモンスターをノックバックさせる。その後さらにフレイルを打ち付けて、対象に5/25/45/65/85 (+60% 魔力) (+8% 最大体力)の物理ダメージを与えて、0.25秒間75%のスロウ効果を与える。\nどちらの攻撃でも「永久凍土」のスタックを付与する。",
+            "markup": "フレイルを振って<physicalDamage><number of=\"FirstHitDamageTooltip\">5/15/25/35/45 (+30% 魔力) (+4% 最大体力)</number>の物理ダメージ</physicalDamage>を与え、ミニオンとジャングルモンスターを<status>ノックバック</status>させる。その後さらにフレイルを打ち付け、対象に<physicalDamage><number of=\"SecondHitDamageTooltip\">5/25/45/65/85 (+60% 魔力) (+8% 最大体力)</number>の物理ダメージ</physicalDamage>を与えて少しの間だけ<status>スロウ効果</status>を与える。<br><br>どちらの攻撃でも<spellName>「永久凍土」</spellName>のスタックを付与する。",
+            "levelUp": [
+                {
+                    "name": "1撃目ダメージ",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "2撃目ダメージ",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatioOne": [
+                    0.3
+                ],
+                "APRatioTwo": [
+                    0.6
+                ],
+                "BaseDamageOne": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BaseDamageTwo": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "HPRatioOne": [
+                    0.04
+                ],
+                "HPRatioTwo": [
+                    0.08
+                ],
+                "SlowAmount": [
+                    0.75
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "FirstHitDamageTooltip": {
+                    "text": "5/15/25/35/45 (+30% 魔力) (+4% 最大体力)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% 最大体力",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamageTooltip": {
+                    "text": "5/25/45/65/85 (+60% 魔力) (+8% 最大体力)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8% 最大体力",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SejuaniE",
+            "name": "永久凍土",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_e.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 マナ",
+            "range": [
+                560
+            ],
+            "summary": "「凍傷」のスタックが最大になった敵チャンピオンを凍らせてスタンさせる。",
+            "description": "自動効果: 近くにいる味方の近接攻撃チャンピオンの通常攻撃が、チャンピオンとジャングルモンスターにスタックを1つ付与する。\n発動効果: 4スタックを付与した敵を対象として55/105/155/205/255 (+70% 魔力)の魔法ダメージを与え、1秒間のスタン効果を付与する。",
+            "details": "セジュアニがスタンさせたチャンピオンは8秒間スタックを受けない。\nこのスキルでスタンした敵は少しだけノックバックする。\n「永久凍土」はカーソルに最も近い有効な敵を対象にする(チャンピオンを優先)。\nこのスキルは敵をノックダウン(ダッシュ中または強制移動中の敵を阻止)する。",
+            "markup": "<spellPassive>自動効果:</spellPassive> 近くにいる味方の近接攻撃チャンピオンの通常攻撃が、チャンピオンとジャングルモンスターにスタックを1つ付与する。<br><br><spellPassive>発動効果:</spellPassive> 4スタックを付与した敵を対象として<magicDamage><number of=\"TotalDamage\">55/105/155/205/255 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"CCDuration\">1</number>秒間の<status>スタン効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "55/105/155/205/255"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AuraRange": [
+                    1100
+                ],
+                "BaseDamage": [
+                    55,
+                    105,
+                    155,
+                    205,
+                    255
+                ],
+                "CCDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerChampionCD": [
+                    8
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/105/155/205/255 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                105,
+                                155,
+                                205,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerChampionCD": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SejuaniE2",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SejuaniEPassiveMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                560
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SejuaniR",
+            "name": "グレイシャルプリズン",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                1300
+            ],
+            "summary": "ボーラを投げて、最初に当たった敵チャンピオンを凍らせてスタンさせる。さらに氷の嵐を巻き起こして、他の敵ユニットにスロウ効果を与える。",
+            "description": "真なる氷のボーラを投げ、最初に当たった敵チャンピオンを1秒間スタンさせて可視化し、125/150/175 (+40% 魔力)の魔法ダメージを与える。\nボーラが射程の25%以上飛んだ場合は、スタンと可視化の効果時間が1.5秒間になる。その後、氷の嵐を発生させて、周囲の敵に2秒間、80%のスロウ効果を与える。効果を受けたすべての敵は200/300/400 (+80% 魔力)の魔法ダメージを受ける。",
+            "details": "スタンさせた敵は直ちにダメージを受け、嵐の中にいる敵は嵐が終了してからダメージを受ける。さらに、嵐の中にいる敵は追加で1秒間のスロウ効果を受ける。",
+            "markup": "真なる氷のボーラを投げ、最初に当たった敵チャンピオンを<number of=\"BaseStunDuration\">1</number>秒間<status>スタン</status>させて可視化し、<magicDamage><number of=\"MinorDamageTooltip\">125/150/175 (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>ボーラが射程の25%以上飛んだ場合は、<status>スタン</status>と可視化の効果時間が<number of=\"EmpoweredStunDuration\">1.5</number>秒間になる。その後、氷の嵐を発生させて、周囲の敵に<number of=\"ZoneDuration\">2</number>秒間、<number of=\"ExplosionSlowAmount\" unit=\"%\">80%</number>の<status>スロウ効果</status>を与える。効果を受けたすべての敵は<magicDamage><number of=\"TotalDamageTooltip\">200/300/400 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を受ける。",
+            "levelUp": [
+                {
+                    "name": "最小ダメージ",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "最大ダメージ",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    150,
+                    175
+                ],
+                "BaseStunDuration": [
+                    1
+                ],
+                "EmpoweredBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "EmpoweredStunDuration": [
+                    1.5
+                ],
+                "ExplosionSlowAmount": [
+                    80
+                ],
+                "ExplosionSlowDuration": [
+                    1
+                ],
+                "ZoneDuration": [
+                    2
+                ],
+                "ZoneSlowAmount": [
+                    30
+                ]
+            },
+            "formulas": {
+                "MinorDamageTooltip": {
+                    "text": "125/150/175 (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                150,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "200/300/400 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SejuaniRMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "行動妨害",
+        "イニシエーター"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01108
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SejuaniBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "SejuaniCritAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

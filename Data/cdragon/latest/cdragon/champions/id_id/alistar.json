@@ -1,0 +1,724 @@
+{
+    "id": 12,
+    "alias": "Alistar",
+    "name": "Alistar",
+    "title": "the Minotaur",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/12.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 40,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 685,
+        "healthPerLevel": 120,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AlistarPassive",
+            "name": "Triumphant Roar",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_e.png",
+            "ranks": 1,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                950
+            ],
+            "summary": "Alistar men-charge raungannya dengan menerapkan stun atau melempar champion musuh di sekitar atau tiap kali musuh di sekitar mati. Saat charge penuh, dia akan heal dirinya sendiri dan semua champion sekutu di sekitar.",
+            "description": "Alistar mendapatkan satu stack tiap kali dia menerapkan Stun atau Knock champion musuh, atau tiap kali musuh mati. Pada 7 stack, Alistar meraung, memulihkan 5% health maksimum Health ke dirinya sendiri dan 7% health maksimum Health ke champion sekutu di sekitar.\nKematian champion musuh dan monster jungle epik akan charge penuh Ability ini.",
+            "markup": "Alistar mendapatkan satu stack tiap kali dia menerapkan <status>Stun</status> atau <status>Knock</status> champion musuh, atau tiap kali musuh mati. Pada <number of=\"PassiveMaxStacks\">7</number> stack, Alistar meraung, memulihkan <healing><number of=\"BaseHeal\">5% health maksimum</number> Health</healing> ke dirinya sendiri dan <healing><number of=\"AllyHeal\">7% health maksimum</number> Health</healing> ke champion sekutu di sekitar.<br><br>Kematian champion musuh dan monster jungle epik akan charge penuh Ability ini.",
+            "values": {
+                "AlistarPassiveAllyHealRatio": [
+                    1.4
+                ],
+                "AlistarPassiveHealRatio": [
+                    0.05
+                ],
+                "PassiveAllyNumHeal": [
+                    15
+                ],
+                "PassiveCooldown": [
+                    3
+                ],
+                "PassiveMaxStacks": [
+                    7
+                ],
+                "PassiveStacksChampionKill": [
+                    7
+                ]
+            },
+            "formulas": {
+                "AllyHeal": {
+                    "text": "7% health maksimum",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "7% health maksimum",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                },
+                "BaseHeal": {
+                    "text": "5% health maksimum",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% health maksimum",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AlistarPassiveHealMis",
+                    "speed": 700,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Pulverize",
+            "name": "Pulverize",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                365
+            ],
+            "summary": "Alistar menghantam tanah, memberikan damage ke musuh di sekitar dan melempar mereka ke udara.",
+            "description": "Alistar menghantam tanah, Knock Up musuh selama 1 detik dan menghasilkan 60/100/140/180/220 (+80% AP) magic damage.",
+            "markup": "Alistar menghantam tanah, <status>Knock Up</status> musuh selama <number of=\"KnockupDuration\">1</number> detik dan menghasilkan <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+80% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Damage",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AoERadius": [
+                    375
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "KnockupDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                330
+            ],
+            "displayRange": [
+                365
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Headbutt",
+            "name": "Headbutt",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Alistar menyeruduk target dengan kepalanya, menghasilkan damage dan menerapkan Knock Back pada target.",
+            "description": "Alistar menyeruduk musuh, menerapkan Knock Back pada mereka dan menghasilkan 55/110/165/220/275 (+100% AP) magic damage.",
+            "markup": "Alistar menyeruduk musuh, menerapkan <status>Knock</status> <status>Back</status> pada mereka dan menghasilkan <magicDamage><number of=\"TotalDamage\">55/110/165/220/275 (+100% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Damage",
+                    "text": "55/110/165/220/275"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "KnockBackDistance": [
+                    700
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/110/165/220/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                110,
+                                165,
+                                220,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "StunDuration": [
+                            0
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AlistarE",
+            "name": "Trample",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_passive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Alistar menginjak-injak unit musuh di sekitar, mengabaikan tabrakan unit dan mendapatkan stack jika dia menghasilkan damage pada champion musuh. Saat stack penuh, basic attack Alistar berikutnya terhadap champion musuh akan menghasilkan magic damage tambahan dan menerapkan efek stun.",
+            "description": "Alistar mulai menginjak-injak tanah, menjadi Ghost dan menghasilkan 80/110/140/170/200 (+70% AP) magic damage selama 5 detik ke musuh di sekitar. Tiap pulse yang menghasilkan damage pada champion akan memberikan satu stack.\nPada 5 stack, serangan Alistar berikutnya terhadap champion akan menerapkan Stun selama 1 detik dan menghasilkan 20–275 (Level 1–18) magic damage tambahan.",
+            "details": "Unit yang terkena Ghost mengabaikan tabrakan dengan unit lainnya.",
+            "markup": "Alistar mulai menginjak-injak tanah, menjadi Ghost dan menghasilkan <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+70% AP)</number> magic damage</magicDamage> selama <number of=\"Duration\">5</number> detik ke musuh di sekitar. Tiap pulse yang menghasilkan damage pada champion akan memberikan satu stack.<br><br>Pada <number of=\"MaxStacks\">5</number> stack, serangan Alistar berikutnya terhadap champion akan menerapkan <status>Stun</status> selama <number of=\"StunDuration\">1</number> detik dan menghasilkan <magicDamage><number of=\"AttackBonusDamage\">20–275 (Level 1–18)</number> magic damage</magicDamage> tambahan.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Damage",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BonusAARange": [
+                    50
+                ],
+                "Duration": [
+                    5
+                ],
+                "FullChargeDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "ProcDamageBase": [
+                    20
+                ],
+                "ProcDamageScale": [
+                    15
+                ],
+                "Radius": [
+                    350
+                ],
+                "StunDuration": [
+                    1
+                ],
+                "TrampleDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ]
+            },
+            "formulas": {
+                "AttackBonusDamage": {
+                    "text": "20–275 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215,
+                                230,
+                                245,
+                                260,
+                                275
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/110/140/170/200 (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        110,
+                                        140,
+                                        170,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Alistar mulai menginjak-injak tanah, menjadi Ghost dan menghasilkan 80/110/140/170/200 (+100% AP) magic damage selama 5 detik ke musuh di sekitar. Tiap pulse yang menghasilkan damage pada champion akan memberikan satu stack.\nPada 5 stack, serangan Alistar berikutnya terhadap champion akan menerapkan Stun selama 1 detik dan menghasilkan 20–275 (Level 1–18) magic damage tambahan.",
+                    "markup": "Alistar mulai menginjak-injak tanah, menjadi Ghost dan menghasilkan <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% AP)</number> magic damage</magicDamage> selama <number of=\"Duration\">5</number> detik ke musuh di sekitar. Tiap pulse yang menghasilkan damage pada champion akan memberikan satu stack.<br><br>Pada <number of=\"MaxStacks\">5</number> stack, serangan Alistar berikutnya terhadap champion akan menerapkan <status>Stun</status> selama <number of=\"StunDuration\">1</number> detik dan menghasilkan <magicDamage><number of=\"AttackBonusDamage\">20–275 (Level 1–18)</number> magic damage</magicDamage> tambahan."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FerociousHowl",
+            "name": "Unbreakable Will",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Alistar meraung liar, menghilangkan semua efek crowd control pada dirinya, lalu mengurangi physical dan magical damage selama durasi.",
+            "description": "Alistar segera melakukan cleanse pada semua efek Disable dan menerima 55/65/75% pengurangan damage selama 7 detik.",
+            "markup": "Alistar segera melakukan cleanse pada semua efek <status>Disable</status> dan menerima <number of=\"RDamageReduction\" unit=\"%\">55/65/75%</number> pengurangan damage selama <number of=\"RDuration\">7</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Pengurangan Damage",
+                    "text": "55/65/75%"
+                }
+            ],
+            "values": {
+                "RDamageReduction": [
+                    55,
+                    65,
+                    75
+                ],
+                "RDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RDamageReduction": [
+                            50,
+                            60,
+                            70
+                        ]
+                    },
+                    "description": "Alistar segera melakukan cleanse pada semua efek Disable dan menerima 50/60/70% pengurangan damage selama 7 detik.",
+                    "markup": "Alistar segera melakukan cleanse pada semua efek <status>Disable</status> dan menerima <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> pengurangan damage selama <number of=\"RDuration\">7</number> detik."
+                },
+                "URF": {
+                    "values": {
+                        "RDuration": [
+                            3.5
+                        ]
+                    },
+                    "description": "Alistar segera melakukan cleanse pada semua efek Disable dan menerima 55/65/75% pengurangan damage selama 3.5 detik.",
+                    "markup": "Alistar segera melakukan cleanse pada semua efek <status>Disable</status> dan menerima <number of=\"RDamageReduction\" unit=\"%\">55/65/75%</number> pengurangan damage selama <number of=\"RDuration\">3.5</number> detik."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Crowd Control",
+        "Initiator"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03238
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AlistarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "AlistarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "AlistarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

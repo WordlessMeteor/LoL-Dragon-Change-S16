@@ -1,0 +1,673 @@
+{
+    "id": 60022,
+    "alias": "Jade_Ashe",
+    "name": "Ας",
+    "title": "Η Τοξότρια των Πάγων",
+    "roles": [
+        "marksman",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60022.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18.9,
+        "armorPerLevel": 3.4,
+        "attackDamage": 49.15,
+        "attackDamagePerLevel": 2.85,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 474,
+        "healthPerLevel": 79,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AsheFocus",
+            "name": "Συγκέντρωση",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_bullseye.png",
+            "ranks": 1,
+            "summary": "Η Ας αποκτά στοίβες Συγκέντρωσης όταν δεν βρίσκεται σε μάχη. Όταν η Ας συγκεντρώσει 100 στοίβες Συγκέντρωσης, η επόμενη βασική της Επίθεση θα προκαλέσει Καίριο Χτύπημα.",
+            "description": "Η Ας αποκτά στοίβες Συγκέντρωσης όταν δεν βρίσκεται σε μάχη. Όταν η Ας συγκεντρώσει 100 στοίβες Συγκέντρωσης, η επόμενη βασική της Επίθεση θα προκαλέσει Καίριο Χτύπημα.",
+            "markup": "Η Ας αποκτά στοίβες <spellName>Συγκέντρωσης</spellName> όταν δεν βρίσκεται σε μάχη. Όταν η Ας συγκεντρώσει 100 στοίβες <spellName>Συγκέντρωσης</spellName>, η επόμενη βασική της Επίθεση θα προκαλέσει Καίριο Χτύπημα.",
+            "values": {
+                "CritChance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "DamageBonus": {
+                    "text": "100% (+100% × Πιθανότητα Καίριου Χτυπήματος) (+100% × μπόνους Ζημιά Καίριου Χτυπήματος × Πιθανότητα Καίριου Χτυπήματος)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "100% × μπόνους Ζημιά Καίριου Χτυπήματος × Πιθανότητα Καίριου Χτυπήματος",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "100% × Πιθανότητα Καίριου Χτυπήματος",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{5d2404d2}": {
+                    "text": "4/5/6/7/8 (Επίπεδο 1/5/9/13/17)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5,
+                                5,
+                                5,
+                                6,
+                                6,
+                                6,
+                                6,
+                                7,
+                                7,
+                                7,
+                                7,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "{da9201cc}": {
+                    "text": "10000% / 100 Ζημιάς Επίθεσης (+10000% / 100 Ζημιάς Επίθεσης × Πιθανότητα Καίριου Χτυπήματος) (+10000% / 100 Ζημιάς Επίθεσης × μπόνους Ζημιά Καίριου Χτυπήματος × Πιθανότητα Καίριου Χτυπήματος)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10000% / 100 Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage*crit chance",
+                            "text": "10000% / 100 Ζημιάς Επίθεσης × μπόνους Ζημιά Καίριου Χτυπήματος × Πιθανότητα Καίριου Χτυπήματος",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "10000% / 100 Ζημιάς Επίθεσης × Πιθανότητα Καίριου Χτυπήματος",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AsheQ",
+            "name": "Παγωμένες Βολές",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_icearrow.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 Μάνα",
+            "summary": "Όσο είναι ενεργή, όλες οι βασικές επιθέσεις της Ας Επιβραδύνουν τους στόχους της. Αυτή η επίδραση εξαντλεί Μάνα με κάθε επίθεση.",
+            "description": "Εναλλαγή: Οι βασικές επιθέσεις προκαλούν Επιβραδύνουν τους εχθρούς κατά 15/20/25/30/35% για 2 δευτερόλεπτα.",
+            "markup": "<mainText><toggle>Εναλλαγή:</toggle> Οι βασικές επιθέσεις προκαλούν <status>Επιβραδύνουν</status> τους εχθρούς κατά <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">15/20/25/30/35%</number> για <number of=\"SlowDuration\">2</number> δευτερόλεπτα.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.15,
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AsheVolley",
+            "name": "Ομοβροντία",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_volley.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                13,
+                10,
+                7,
+                4
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Μάνα",
+            "range": [
+                1250
+            ],
+            "summary": "Η Ας εκτοξεύει 7 βέλη σε διάταξη κώνου που προκαλούν αυξημένη ζημιά. Η Ομοβροντία εφαρμόζει επίσης το τρέχον επίπεδο των Παγωμένων Βολών της Ας.",
+            "description": "Εξαπολύει βέλη σε διάταξη κώνου, προκαλώντας 40/55/70/85/100 (+100% Ζημιάς Επίθεσης) Σωματική Ζημιά. Η Ομοβροντία εφαρμόζει την επίδραση Επιβράδυνσης των Παγωμένων Βολών.",
+            "details": "Οι εχθροί μπορούν να χτυπηθούν από πολλά βέλη, αλλά θα δεχτούν ζημιά μόνο από το πρώτο.",
+            "markup": "<mainText>Εξαπολύει βέλη σε διάταξη κώνου, προκαλώντας <physicalDamage><number of=\"TotalDamage\">40/55/70/85/100 (+100% Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage>. Η <spellName>Ομοβροντία</spellName> εφαρμόζει την επίδραση <status>Επιβράδυνσης</status> των <spellName>Παγωμένων Βολών</spellName>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "16/13/10/7/4"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/55/70/85/100 (+100% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheVolleyAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "Jade_AsheVolleyAttackWithSound",
+                    "speed": 1500,
+                    "width": 1,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AsheSpiritOfTheHawk",
+            "name": "Γερακοβολή",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_hawkshot.png",
+            "ranks": 5,
+            "cooldown": [
+                60
+            ],
+            "charges": [
+                1
+            ],
+            "recharge": [
+                60
+            ],
+            "range": [
+                2500,
+                3250,
+                4000,
+                4750,
+                5500
+            ],
+            "summary": "Κάθε φορά που η Ας σκοτώνει μια μονάδα, κερδίζει επιπλέον Χρυσό. Η Ας μπορεί να την ενεργοποιήσει για να στείλει το Πνεύμα του Γερακιού της σε μια αποστολή ανίχνευσης.",
+            "description": "Παθητική: Η Ας κερδίζει 1/2/3/4/5 επιπλέον Χρυσό κάθε φορά που σκοτώνει έναν εχθρό.\nΕνεργή: Η Ας στέλνει ένα γεράκι για να αποκτήσει ορατότητα σε μια περιοχή για 5 δευτερόλεπτα. Το γεράκι αποκαλύπτει και την περιοχή που διασχίζει μέχρι να φτάσει στον στόχο.",
+            "details": "Συνολική ανάκτηση: @f1@ Χρυσός.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Η Ας κερδίζει <gold><number of=\"AdditionalGold\">1/2/3/4/5</number> επιπλέον Χρυσό</gold> κάθε φορά που σκοτώνει έναν εχθρό.<br><br><spellActive>Ενεργή:</spellActive> Η Ας στέλνει ένα γεράκι για να αποκτήσει ορατότητα σε μια περιοχή για <number of=\"RevealDuration\">5</number> δευτερόλεπτα. Το γεράκι αποκαλύπτει και την περιοχή που διασχίζει μέχρι να φτάσει στον στόχο.",
+            "levelUp": [
+                {
+                    "name": "Μπόνους Χρυσός",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "Εμβέλεια",
+                    "text": "2500/3250/4000/4750/5500"
+                }
+            ],
+            "values": {
+                "AdditionalGold": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "BaseCooldown": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "RevealDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "ChargeCooldown": {
+                    "text": "90/80/70/60/50",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                80,
+                                70,
+                                60,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheSpiritOfTheHawk",
+                    "speed": 1400,
+                    "castRange": [
+                        2500,
+                        3250,
+                        4000,
+                        4750,
+                        5500
+                    ]
+                }
+            ],
+            "castRange": [
+                2500,
+                3250,
+                4000,
+                4750,
+                5500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AsheEnchantedCrystalArrow",
+            "name": "Μαγικό Κρυστάλλινο Βέλος",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_enchantedarrow.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Μάνα",
+            "range": [
+                25000
+            ],
+            "summary": "Η Ας εξαπολύει ένα βέλος πάγου σε ευθεία γραμμή. Αν το βέλος χτυπήσει έναν αντίπαλο Ήρωα, προκαλεί ζημιά και ακινητοποιεί τον Ήρωα για έως και 3,5 δευτερόλεπτα, ανάλογα με την απόσταση που διάνυσε το βέλος. Επιπλέον, οι γύρω μονάδες δέχονται ζημιά και Επιβραδύνεται η κίνησή τους.",
+            "description": "Η Ας εκτοξεύει ένα κρυστάλλινο βέλος από πάγο σε ευθεία γραμμή που Ακινητοποιεί έναν αντίπαλο Ήρωα και του προκαλεί 250/425/600 (+100% Ισχύος Ικανότητας) Μαγική Ζημιά. Η διάρκεια της Ακινητοποίησης αυξάνεται ανάλογα με την απόσταση που διανύει, έως 3.5 δευτ. Οι γύρω εχθροί Επιβραδύνονται κατά 50% για 3 δευτ. και δέχονται 125/212.5/300 (+50% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "details": "Η ελάχιστη διάρκεια Ακινητοποίησης είναι 1 δευτ.",
+            "markup": "Η Ας εκτοξεύει ένα κρυστάλλινο βέλος από πάγο σε ευθεία γραμμή που <status>Ακινητοποιεί</status> έναν αντίπαλο Ήρωα και του προκαλεί <magicDamage><number of=\"RMainDamage\">250/425/600 (+100% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>. Η διάρκεια της <status>Ακινητοποίησης</status> αυξάνεται ανάλογα με την απόσταση που διανύει, έως <number of=\"MaxStunDuration\">3.5</number> δευτ. Οι γύρω εχθροί <status>Επιβραδύνονται</status> κατά <number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">50%</number> για <number of=\"SlowDuration\">3</number> δευτ. και δέχονται <magicDamage><number of=\"{6b932875}\">125/212.5/300 (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "250/425/600"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "AreaDamageMod": [
+                    0.5
+                ],
+                "MaxStunDuration": [
+                    3.5
+                ],
+                "MinStunDuration": [
+                    1
+                ],
+                "MovementSpeedMod": [
+                    -0.5
+                ],
+                "RBaseDamage": [
+                    250,
+                    425,
+                    600
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowRadius": [
+                    400
+                ],
+                "StunDurationPerDistance": [
+                    0.00125
+                ]
+            },
+            "formulas": {
+                "RMainDamage": {
+                    "text": "250/425/600 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                425,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{6b932875}": {
+                    "text": "125/212.5/300 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                212.5,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheEnchantedCrystalArrow",
+                    "movement": "accelerating",
+                    "speed": 1500,
+                    "width": 130,
+                    "minSpeed": 1500,
+                    "maxSpeed": 2100,
+                    "acceleration": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Αυτόματες Επιθέσεις",
+        "Καταστολή Πλήθους"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.33328003,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AsheBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AsheCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AsheBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

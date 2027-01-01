@@ -1,0 +1,673 @@
+{
+    "id": 60022,
+    "alias": "Jade_Ashe",
+    "name": "Ashe",
+    "title": "A fagyos íjász",
+    "roles": [
+        "marksman",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60022.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18.9,
+        "armorPerLevel": 3.4,
+        "attackDamage": 49.15,
+        "attackDamagePerLevel": 2.85,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 474,
+        "healthPerLevel": 79,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AsheFocus",
+            "name": "Fókusz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_bullseye.png",
+            "ranks": 1,
+            "summary": "Ashe Fókusz jelzőkre tesz szert, amikor nincs harcban. Ha eléri a 100 Fókusz jelzőt, a következő alaptámadása kritikus csapás lesz.",
+            "description": "Ashe Fókusz jelzőkre tesz szert, amikor nincs harcban. Ha eléri a 100 Fókusz jelzőt, a következő alaptámadása kritikus csapás lesz.",
+            "markup": "Ashe <spellName>Fókusz</spellName> jelzőkre tesz szert, amikor nincs harcban. Ha eléri a 100 <spellName>Fókusz</spellName> jelzőt, a következő alaptámadása kritikus csapás lesz.",
+            "values": {
+                "CritChance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "DamageBonus": {
+                    "text": "100% (+100% × kritikus csapási esély) (+100% × kritikus csapás bónusz sebzése × kritikus csapási esély)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "100% × kritikus csapás bónusz sebzése × kritikus csapási esély",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "100% × kritikus csapási esély",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{5d2404d2}": {
+                    "text": "4/5/6/7/8 (Szint 1/5/9/13/17)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5,
+                                5,
+                                5,
+                                6,
+                                6,
+                                6,
+                                6,
+                                7,
+                                7,
+                                7,
+                                7,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "{da9201cc}": {
+                    "text": "10000% / 100 sebzés (+10000% / 100 sebzés × kritikus csapási esély) (+10000% / 100 sebzés × kritikus csapás bónusz sebzése × kritikus csapási esély)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10000% / 100 sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage*crit chance",
+                            "text": "10000% / 100 sebzés × kritikus csapás bónusz sebzése × kritikus csapási esély",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "10000% / 100 sebzés × kritikus csapási esély",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AsheQ",
+            "name": "Jeges nyílvesszők",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_icearrow.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 Mana",
+            "summary": "Amíg a képesség aktív, Ashe alaptámadásai folyamatosan lassítják a célpontokat. Ilyenkor Ashe mindegyik támadása manát használ fel.",
+            "description": "Kapcsoló: az alaptámadások 2 másodpercre 15/20/25/30/35%-kal lassítják az ellenfeleket.",
+            "markup": "<mainText><toggle>Kapcsoló:</toggle> az alaptámadások <number of=\"SlowDuration\">2</number> másodpercre <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">15/20/25/30/35%</number>-kal <status>lassítják</status> az ellenfeleket.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Lassítás",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.15,
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AsheVolley",
+            "name": "Sortűz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_volley.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                13,
+                10,
+                7,
+                4
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "A nagyobb sebzés érdekében Ashe 7 nyilat lő ki tölcsér alakban. A Sortűz Ashe Jeges nyílvesszők képességét is alkalmazza annak aktuális szintjén.",
+            "description": "Ashe nyilakat lő ki tölcsér alakban, 40/55/70/85/100 (+100% sebzés) fizikai sebzést okozva. A Sortűz alkalmazza a Jeges nyílvesszők Lassítás hatását.",
+            "details": "Egy ellenfelet több nyíl is eltalálhat, de csak az elsőtől szenved el sebzést.",
+            "markup": "<mainText>Ashe nyilakat lő ki tölcsér alakban, <physicalDamage><number of=\"TotalDamage\">40/55/70/85/100 (+100% sebzés)</number> fizikai sebzést</physicalDamage> okozva. A <spellName>Sortűz</spellName> alkalmazza a <spellName>Jeges nyílvesszők</spellName> <status>Lassítás</status> hatását.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "16/13/10/7/4"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/55/70/85/100 (+100% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheVolleyAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "Jade_AsheVolleyAttackWithSound",
+                    "speed": 1500,
+                    "width": 1,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AsheSpiritOfTheHawk",
+            "name": "Sasszem",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_hawkshot.png",
+            "ranks": 5,
+            "cooldown": [
+                60
+            ],
+            "charges": [
+                1
+            ],
+            "recharge": [
+                60
+            ],
+            "range": [
+                2500,
+                3250,
+                4000,
+                4750,
+                5500
+            ],
+            "summary": "Valahányszor Ashe megöl egy egységet, bónusz aranyat szerez. Ashe előhívhatja és felderítésre küldheti a Sasszemet.",
+            "description": "Passzív: Ashe 1/2/3/4/5 bónusz aranyat kap, valahányszor végez egy ellenséggel.\nAktív: Ashe egy sólymot küld előre, amely 5 másodpercre felfedi a célterületet. Arra a területre is rálátást biztosít, amely felett elrepül.",
+            "details": "Összes visszaszerzett arany: @f1@ arany.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Ashe <gold><number of=\"AdditionalGold\">1/2/3/4/5</number> bónusz aranyat</gold> kap, valahányszor végez egy ellenséggel.<br><br><spellActive>Aktív:</spellActive> Ashe egy sólymot küld előre, amely <number of=\"RevealDuration\">5</number> másodpercre felfedi a célterületet. Arra a területre is rálátást biztosít, amely felett elrepül.",
+            "levelUp": [
+                {
+                    "name": "Bónusz arany",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "Hatótáv",
+                    "text": "2500/3250/4000/4750/5500"
+                }
+            ],
+            "values": {
+                "AdditionalGold": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "BaseCooldown": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "RevealDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "ChargeCooldown": {
+                    "text": "90/80/70/60/50",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                80,
+                                70,
+                                60,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheSpiritOfTheHawk",
+                    "speed": 1400,
+                    "castRange": [
+                        2500,
+                        3250,
+                        4000,
+                        4750,
+                        5500
+                    ]
+                }
+            ],
+            "castRange": [
+                2500,
+                3250,
+                4000,
+                4750,
+                5500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AsheEnchantedCrystalArrow",
+            "name": "Elvarázsolt kristálynyíl",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_enchantedarrow.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Ashe egy jéglövedéket lő ki, egyenes vonalban. Az eltalált ellenséges hős sebződik, és a nyíl által megtett úttól függően legfeljebb 3,5 másodpercre elkábul. Emellett a nyíl megsebzi a közelben tartózkodó ellenfeleket, és le is lassítja őket.",
+            "description": "Ashe jeges kristálynyilat lő ki egy vonalban, amely elkábít egy ellenséges hőst, és 250/425/600 (+100% varázserő) varázssebzést okoz. A kábítás időtartama a megtett úttal arányosan növekszik, legfeljebb 3.5 másodperc lehet. A közelben lévő ellenfelek 3 másodpercre 50%-kal lelassulnak, és 125/212.5/300 (+50% varázserő) varázssebzést szenvednek el.",
+            "details": "A kábítás minimális időtartama 1 másodperc.",
+            "markup": "Ashe jeges kristálynyilat lő ki egy vonalban, amely <status>elkábít</status> egy ellenséges hőst, és <magicDamage><number of=\"RMainDamage\">250/425/600 (+100% varázserő)</number> varázssebzést</magicDamage> okoz. A <status>kábítás</status> időtartama a megtett úttal arányosan növekszik, legfeljebb <number of=\"MaxStunDuration\">3.5</number> másodperc lehet. A közelben lévő ellenfelek <number of=\"SlowDuration\">3</number> másodpercre <number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">50%</number>-kal <status>lelassulnak</status>, és <magicDamage><number of=\"{6b932875}\">125/212.5/300 (+50% varázserő)</number> varázssebzést</magicDamage> szenvednek el.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "250/425/600"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "AreaDamageMod": [
+                    0.5
+                ],
+                "MaxStunDuration": [
+                    3.5
+                ],
+                "MinStunDuration": [
+                    1
+                ],
+                "MovementSpeedMod": [
+                    -0.5
+                ],
+                "RBaseDamage": [
+                    250,
+                    425,
+                    600
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowRadius": [
+                    400
+                ],
+                "StunDurationPerDistance": [
+                    0.00125
+                ]
+            },
+            "formulas": {
+                "RMainDamage": {
+                    "text": "250/425/600 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                425,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{6b932875}": {
+                    "text": "125/212.5/300 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                212.5,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheEnchantedCrystalArrow",
+                    "movement": "accelerating",
+                    "speed": 1500,
+                    "width": 130,
+                    "minSpeed": 1500,
+                    "maxSpeed": 2100,
+                    "acceleration": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Alaptámadás",
+        "Tömegirányítás"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.33328003,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AsheBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AsheCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AsheBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

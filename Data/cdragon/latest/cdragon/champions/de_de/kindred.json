@@ -1,0 +1,1267 @@
+{
+    "id": 203,
+    "alias": "Kindred",
+    "name": "Kindred",
+    "title": "die ewigen Jäger",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/203.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 4.7,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KindredPassiveManager",
+            "name": "Mal der Jäger",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_passive.png",
+            "ranks": 1,
+            "summary": "Kindred kann Ziele für die Jagd markieren. Eine erfolgreiche Jagd verstärkt Kindreds normale Fähigkeiten. Außerdem wird nach jeweils 4 erfolgreich abgeschlossenen Jagden die Reichweite ihrer normalen Angriffe verstärkt.",
+            "description": "Kindred können ein Ziel für ihre Jagd bestimmen, indem man auf eines der Championporträts über dem Inventar klickt. Bestimmte Dschungelmonster sind außerdem mit einem Symbol auf der Minikarte automatisch als Ziel ihrer Jagd bestimmt.\nVollstreckungen bei gejagten Zielen gewähren Kindred ein verstärkendes Mal. Nach 4 Malen erhalten Kindred 75 Angriffsreichweite. Alle 3 Male nach dem vierten erhalten sie mehr 25Angriffsreichweite.\nMale verstärken Kindreds Grundfähigkeiten:\n• Tanz der Pfeile gewährt zusätzlich 5% pro Steigerung Angriffstempo\n• Blutrausch des Wolfs verursacht zusätzlichen Schaden in Höhe von 1% pro Steigerung des aktuellen Lebens.\n• Joch des Grauens verursacht zusätzlichen Schaden in Höhe von 0.5% pro Steigerung des fehlenden Lebens.",
+            "details": "Gewährt aktuell @f1@ Angriffsreichweite.\nDie Ziele ihrer Jagd auf Dschungelmonster ändern sich, je mehr Male Kindred ansammeln, und sie dringen tiefer in den gegnerischen Dschungel vor, bis sie schließlich epische Monster jagen.",
+            "markup": "Kindred können ein Ziel für ihre Jagd bestimmen, indem man auf eines der Championporträts über dem Inventar klickt. Bestimmte Dschungelmonster sind außerdem mit einem Symbol auf der Minikarte automatisch als Ziel ihrer Jagd bestimmt.<br><br>Vollstreckungen bei gejagten Zielen gewähren Kindred ein verstärkendes <keywordMajor>Mal</keywordMajor>. Nach <number of=\"InitialMarkThreshold\">4</number> <keywordMajor>Malen</keywordMajor> erhalten Kindred <number of=\"{d34fc902}\">75</number> Angriffsreichweite. Alle <number of=\"AdditionalMarkThreshold\">3</number> <keywordMajor>Male</keywordMajor> nach dem vierten erhalten sie mehr <number of=\"RangeIncrease\">25</number>Angriffsreichweite.<br><br><keywordMajor>Male</keywordMajor> verstärken Kindreds Grundfähigkeiten:<li><spellName>Tanz der Pfeile</spellName> gewährt zusätzlich <attackSpeed><number of=\"QMarkBonus\" times=\"100\" unit=\"%\">5% pro Steigerung</number> Angriffstempo</attackSpeed><li><spellName>Blutrausch des Wolfs</spellName> verursacht zusätzlichen Schaden in Höhe von <magicDamage><number of=\"WMarkBonus\" times=\"100\" unit=\"%\">1% pro Steigerung</number> des aktuellen Lebens</magicDamage>.<li><spellName>Joch des Grauens</spellName> verursacht zusätzlichen Schaden in Höhe von <physicalDamage><number of=\"EMarkBonus\" times=\"100\" unit=\"%\">0.5% pro Steigerung</number> des fehlenden Lebens</physicalDamage>.",
+            "values": {
+                "ASPerMark": [
+                    0.05
+                ],
+                "AdditionalMarkThreshold": [
+                    3
+                ],
+                "BaseHealAmount": [
+                    45
+                ],
+                "EDamagePerMark": [
+                    0.5
+                ],
+                "FirstTierMultiplier": [
+                    3
+                ],
+                "HealAmountPerLevel": [
+                    2
+                ],
+                "InitialMarkThreshold": [
+                    4
+                ],
+                "RangeIncrease": [
+                    25
+                ]
+            },
+            "formulas": {
+                "EMarkBonus": {
+                    "text": "0.5% pro Steigerung",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.5% pro Steigerung",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "QMarkBonus": {
+                    "text": "5% pro Steigerung",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "5% pro Steigerung",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "WMarkBonus": {
+                    "text": "1% pro Steigerung",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1% pro Steigerung",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{d34fc902}": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KindredMonsterBountyLockout",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KindredQ",
+            "name": "Tanz der Pfeile",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                340
+            ],
+            "summary": "Kindred stürzt nach vorn und schießt bis zu 3 Pfeile auf Ziele in der Nähe.",
+            "description": "Kindred springen nach vorn und feuern Pfeile auf bis zu 3 Gegner ab, die ihnen 40/65/90/115/140 (+75% zusätzlicher Angriffsschaden) normalen Schaden zufügen und Kindred 4 Sekunden lang 35% (+5% pro Steigerung) Angriffstempo gewähren.\nSolange du dich in Blutrausch des Wolfs befindest, ist die Abklingzeit dieser Fähigkeit auf 4/3.5/3/2.5/2 Sekunden verringert.",
+            "details": "Das Angriffstempo skaliert mit den erhaltenen Malen.",
+            "markup": "Kindred springen nach vorn und feuern Pfeile auf bis zu 3 Gegner ab, die ihnen <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zufügen und Kindred <number of=\"BaseASDuration\">4</number> Sekunden lang <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% pro Steigerung)</number> Angriffstempo</attackSpeed> gewähren.<br><br>Solange du dich in <spellName>Blutrausch des Wolfs</spellName> befindest, ist die Abklingzeit dieser Fähigkeit auf <number of=\"CDNewValue\">4/3.5/3/2.5/2</number> Sekunden verringert.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Abklingzeit im Blutrausch des Wolfs",
+                    "text": "4/3.5/3/2.5/2"
+                }
+            ],
+            "values": {
+                "BaseASDuration": [
+                    4
+                ],
+                "BaseBonusAS": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "CDNewValue": [
+                    4,
+                    3.5,
+                    3,
+                    2.5,
+                    2
+                ],
+                "DashSpeed": [
+                    500
+                ],
+                "DashSpeedScaling": [
+                    12
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+75% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalQAttackSpeed": {
+                    "text": "35% (+5% pro Steigerung)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "5% pro Steigerung",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CDNewValue": [
+                            1.5,
+                            1.25,
+                            1,
+                            0.75,
+                            0.5
+                        ]
+                    },
+                    "description": "Kindred springen nach vorn und feuern Pfeile auf bis zu 3 Gegner ab, die ihnen 40/65/90/115/140 (+75% zusätzlicher Angriffsschaden) normalen Schaden zufügen und Kindred 4 Sekunden lang 35% (+5% pro Steigerung) Angriffstempo gewähren.\nSolange du dich in Blutrausch des Wolfs befindest, ist die Abklingzeit dieser Fähigkeit auf 1.5/1.25/1/0.75/0.5 Sekunden verringert.",
+                    "markup": "Kindred springen nach vorn und feuern Pfeile auf bis zu 3 Gegner ab, die ihnen <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zufügen und Kindred <number of=\"BaseASDuration\">4</number> Sekunden lang <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% pro Steigerung)</number> Angriffstempo</attackSpeed> gewähren.<br><br>Solange du dich in <spellName>Blutrausch des Wolfs</spellName> befindest, ist die Abklingzeit dieser Fähigkeit auf <number of=\"CDNewValue\">1.5/1.25/1/0.75/0.5</number> Sekunden verringert."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredQMissile",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQMissileMinor",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                340
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KindredW",
+            "name": "Blutrausch des Wolfs",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                560
+            ],
+            "summary": "Der Wolf gerät in Rage und greift Gegner um sich herum an. Durch Angriffe und Bewegungen baut das Lamm passiv Steigerungen auf. Bei vollen Steigerungen stellt der nächste Angriff des Lamms Leben wieder her.",
+            "description": "Passiv: Kindred bauen Steigerungen auf, wenn sie sich bewegen und angreifen. Bei 100 Steigerungen stellt Kindreds nächster Angriff bis zu 47–81 (Stufe 1–18) Leben wieder her (abhängig von ihrem fehlenden Leben).\nAktiv: Kindred beanspruchen ein Territorium und der Wolf beißt den letzten Gegner, den das Lamm angegriffen hat. Die Bisse des Wolfs verursachen magischen Schaden in Höhe von 25/30/35/40/45 (+20% AP) (+20% zusätzlicher Angriffsschaden) plus 1.5% (+1% pro Steigerung) des aktuellen Lebens.",
+            "details": "Abhängig von Kindreds Angriffstempo greift der Wolf schneller an. Der Wolf fügt Dschungelmonstern um 65% erhöhten Schaden zu und verlangsamt sie 2 Sekunden lang um 50%.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Kindred bauen Steigerungen auf, wenn sie sich bewegen und angreifen. Bei 100 Steigerungen stellt Kindreds nächster Angriff bis zu <healing><number of=\"AttackHeal\">47–81 (Stufe 1–18)</number> Leben</healing> wieder her (abhängig von ihrem fehlenden Leben).<br><br><spellActive>Aktiv:</spellActive> Kindred beanspruchen ein Territorium und der Wolf beißt den letzten Gegner, den das Lamm angegriffen hat. Die Bisse des Wolfs verursachen <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"BaseWolfDamage\">25/30/35/40/45 (+20% AP) (+20% zusätzlicher Angriffsschaden)</number> plus <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1.5% (+1% pro Steigerung)</number> des aktuellen Lebens</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseCurrentHealthDamage": [
+                    1.5
+                ],
+                "CloneADRatio": [
+                    0.2
+                ],
+                "CloneBasePercentDamage": [
+                    0.015
+                ],
+                "CloneDamageFlat": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "ClonePercentDamagePerBounty": [
+                    0.01
+                ],
+                "LambToWolfAttackSpeedConversionPercent": [
+                    0.25
+                ],
+                "MonsterBonusDmg": [
+                    0.65
+                ],
+                "MonsterSlowAmount": [
+                    0.5
+                ],
+                "RingRange": [
+                    800
+                ],
+                "ZoneDuration": [
+                    8.5
+                ]
+            },
+            "formulas": {
+                "AttackHeal": {
+                    "text": "47–81 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                47,
+                                49,
+                                51,
+                                53,
+                                55,
+                                57,
+                                59,
+                                61,
+                                63,
+                                65,
+                                67,
+                                69,
+                                71,
+                                73,
+                                75,
+                                77,
+                                79,
+                                81
+                            ]
+                        }
+                    ]
+                },
+                "BaseWolfDamage": {
+                    "text": "25/30/35/40/45 (+20% AP) (+20% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentWolfDamage": {
+                    "text": "1.5% (+1% pro Steigerung)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.015
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1% pro Steigerung",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{fe248f68}": {
+                    "text": "150% / 100 aktuelles Leben des Ziels (+100% / 100 aktuelles Leben des Ziels pro Steigerung)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks*target's current health",
+                            "text": "100% / 100 aktuelles Leben des Ziels pro Steigerung",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "150% / 100 aktuelles Leben des Ziels",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CloneADRatio": [
+                            0.1
+                        ],
+                        "CloneBasePercentDamage": [
+                            0.01
+                        ],
+                        "CloneDamageFlat": [
+                            10,
+                            15,
+                            20,
+                            25,
+                            30
+                        ],
+                        "ClonePercentDamagePerBounty": [
+                            0.005
+                        ]
+                    },
+                    "formulas": {
+                        "BaseWolfDamage": {
+                            "text": "10/15/20/25/30 (+20% AP) (+10% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% AP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentWolfDamage": {
+                            "text": "1% (+0.5% pro Steigerung)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% pro Steigerung",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "{fe248f68}": {
+                            "text": "100% / 100 aktuelles Leben des Ziels (+50% / 100 aktuelles Leben des Ziels pro Steigerung)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "stacks*target's current health",
+                                    "text": "50% / 100 aktuelles Leben des Ziels pro Steigerung",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "target's current health",
+                                    "text": "100% / 100 aktuelles Leben des Ziels",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Kindred bauen Steigerungen auf, wenn sie sich bewegen und angreifen. Bei 100 Steigerungen stellt Kindreds nächster Angriff bis zu 47–81 (Stufe 1–18) Leben wieder her (abhängig von ihrem fehlenden Leben).\nAktiv: Kindred beanspruchen ein Territorium und der Wolf beißt den letzten Gegner, den das Lamm angegriffen hat. Die Bisse des Wolfs verursachen magischen Schaden in Höhe von 10/15/20/25/30 (+20% AP) (+10% zusätzlicher Angriffsschaden) plus 1% (+0.5% pro Steigerung) des aktuellen Lebens.",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Kindred bauen Steigerungen auf, wenn sie sich bewegen und angreifen. Bei 100 Steigerungen stellt Kindreds nächster Angriff bis zu <healing><number of=\"AttackHeal\">47–81 (Stufe 1–18)</number> Leben</healing> wieder her (abhängig von ihrem fehlenden Leben).<br><br><spellActive>Aktiv:</spellActive> Kindred beanspruchen ein Territorium und der Wolf beißt den letzten Gegner, den das Lamm angegriffen hat. Die Bisse des Wolfs verursachen <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"BaseWolfDamage\">10/15/20/25/30 (+20% AP) (+10% zusätzlicher Angriffsschaden)</number> plus <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1% (+0.5% pro Steigerung)</number> des aktuellen Lebens</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredWPassiveHealMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                560
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KindredEWrapper",
+            "name": "Joch des Grauens",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Das Lamm feuert einen gut platzierten Schuss ab, der das Ziel verlangsamt. Greift das Lamm 2 weitere Male an, weist der 3. Angriff stattdessen den Wolf an, den Gegner anzuspringen und massiven normalen Schaden zu verursachen.",
+            "description": "Kindred schwächt einen Gegner und verlangsamt ihn für 1.5 Sekunde um 30% (+5% / 100 AP).\nKindreds dritter Angriff gegen das Ziel innerhalb von 4 Sekunden weist Wolf an, sich auf den Feind zu stürzen, und verursacht zusätzlich 80/110/140/170/200 (+100% zusätzlicher Angriffsschaden) (+40/55/70/85/100 × Chance auf kritische Treffer) (+50% zusätzlicher Angriffsschaden × Chance auf kritische Treffer) plus 5% (+2.5% × Chance auf kritische Treffer) (+0.5% pro Steigerung) (+0.25% × Chance auf kritische Treffer pro Steigerung) fehlendes Leben als normalen Schaden.",
+            "details": "Der Schaden wird durch die Chance auf kritische Treffer und den kritischen Trefferschaden mit 50% Effektivität erhöht.\nDer Schaden abhängig vom fehlenden Leben ist gegen Dschungelmonster auf 200 begrenzt.",
+            "markup": "Kindred schwächt einen Gegner und <status>verlangsamt</status> ihn für <number of=\"SlowDuration\">1.5</number> Sekunde um <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 AP)</number>.<br><br>Kindreds dritter Angriff gegen das Ziel innerhalb von <number of=\"TotalDuration\">4</number> Sekunden weist Wolf an, sich auf den Feind zu stürzen, und verursacht zusätzlich <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% zusätzlicher Angriffsschaden) (+40/55/70/85/100 × Chance auf kritische Treffer) (+50% zusätzlicher Angriffsschaden × Chance auf kritische Treffer)</number></physicalDamage> plus <physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">5% (+2.5% × Chance auf kritische Treffer) (+0.5% pro Steigerung) (+0.25% × Chance auf kritische Treffer pro Steigerung)</number> fehlendes Leben als normalen Schaden</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "14/12.5/11/9.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BasePercentDamage": [
+                    0.05
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "CritMod": [
+                    0.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "SlowAPRatio": [
+                    0.05
+                ],
+                "SlowAmount": [
+                    30
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "StacksToProc": [
+                    4
+                ],
+                "TotalDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "80/110/140/170/200 (+100% zusätzlicher Angriffsschaden) (+40/55/70/85/100 × Chance auf kritische Treffer) (+50% zusätzlicher Angriffsschaden × Chance auf kritische Treffer)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-50% zusätzlicher Angriffsschaden × Chance auf kritische Treffer",
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "100% zusätzlicher Angriffsschaden × Chance auf kritische Treffer",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-40/-55/-70/-85/-100 × Chance auf kritische Treffer",
+                            "values": [
+                                -40,
+                                -55,
+                                -70,
+                                -85,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "80/110/140/170/200 × Chance auf kritische Treffer",
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "CritDamage": {
+                    "text": "7.5% (+5% × zusätzlicher kritischer Schaden) (+3.75% × Chance auf kritische Treffer) (+0.75% pro Steigerung) (+2.5% × zusätzlicher kritischer Schaden × Chance auf kritische Treffer) (+0.5% × zusätzlicher kritischer Schaden pro Steigerung) (+0.375% × Chance auf kritische Treffer pro Steigerung) (+0.25% × zusätzlicher kritischer Schaden × Chance auf kritische Treffer pro Steigerung)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "5% × zusätzlicher kritischer Schaden",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "-2.5% × zusätzlicher kritischer Schaden × Chance auf kritische Treffer",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage",
+                            "text": "5% × zusätzlicher kritischer Schaden × Chance auf kritische Treffer",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage*stacks",
+                            "text": "0.5% × zusätzlicher kritischer Schaden × Chance auf kritische Treffer pro Steigerung",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*stacks",
+                            "text": "-0.25% × zusätzlicher kritischer Schaden × Chance auf kritische Treffer pro Steigerung",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*stacks",
+                            "text": "0.5% × zusätzlicher kritischer Schaden pro Steigerung",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-3.75% × Chance auf kritische Treffer",
+                            "values": [
+                                -0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "7.5% × Chance auf kritische Treffer",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.75% × Chance auf kritische Treffer pro Steigerung",
+                            "values": [
+                                0.00375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.375% × Chance auf kritische Treffer pro Steigerung",
+                            "values": [
+                                -0.00375
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.75% pro Steigerung",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PercentBiteDamage": {
+                    "text": "5% (+2.5% × Chance auf kritische Treffer) (+0.5% pro Steigerung) (+0.25% × Chance auf kritische Treffer pro Steigerung)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-2.5% × Chance auf kritische Treffer",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "5% × Chance auf kritische Treffer",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.5% × Chance auf kritische Treffer pro Steigerung",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.25% × Chance auf kritische Treffer pro Steigerung",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5% pro Steigerung",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "30 (+5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentDamage": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "CritDamage": {
+                            "text": "3% (+2% × zusätzlicher kritischer Schaden) (+1.5% × Chance auf kritische Treffer) (+0.75% pro Steigerung) (+1% × zusätzlicher kritischer Schaden × Chance auf kritische Treffer) (+0.5% × zusätzlicher kritischer Schaden pro Steigerung) (+0.375% × Chance auf kritische Treffer pro Steigerung) (+0.25% × zusätzlicher kritischer Schaden × Chance auf kritische Treffer pro Steigerung)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "2% × zusätzlicher kritischer Schaden",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance",
+                                    "text": "-1% × zusätzlicher kritischer Schaden × Chance auf kritische Treffer",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage",
+                                    "text": "2% × zusätzlicher kritischer Schaden × Chance auf kritische Treffer",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage*stacks",
+                                    "text": "0.5% × zusätzlicher kritischer Schaden × Chance auf kritische Treffer pro Steigerung",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*stacks",
+                                    "text": "-0.25% × zusätzlicher kritischer Schaden × Chance auf kritische Treffer pro Steigerung",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*stacks",
+                                    "text": "0.5% × zusätzlicher kritischer Schaden pro Steigerung",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1.5% × Chance auf kritische Treffer",
+                                    "values": [
+                                        -0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "3% × Chance auf kritische Treffer",
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.75% × Chance auf kritische Treffer pro Steigerung",
+                                    "values": [
+                                        0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.375% × Chance auf kritische Treffer pro Steigerung",
+                                    "values": [
+                                        -0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.75% pro Steigerung",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentBiteDamage": {
+                            "text": "2% (+1% × Chance auf kritische Treffer) (+0.5% pro Steigerung) (+0.25% × Chance auf kritische Treffer pro Steigerung)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1% × Chance auf kritische Treffer",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "2% × Chance auf kritische Treffer",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.5% × Chance auf kritische Treffer pro Steigerung",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.25% × Chance auf kritische Treffer pro Steigerung",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% pro Steigerung",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kindred schwächt einen Gegner und verlangsamt ihn für 1.5 Sekunde um 30% (+5% / 100 AP).\nKindreds dritter Angriff gegen das Ziel innerhalb von 4 Sekunden weist Wolf an, sich auf den Feind zu stürzen, und verursacht zusätzlich 80/110/140/170/200 (+100% zusätzlicher Angriffsschaden) (+40/55/70/85/100 × Chance auf kritische Treffer) (+50% zusätzlicher Angriffsschaden × Chance auf kritische Treffer) plus 2% (+1% × Chance auf kritische Treffer) (+0.5% pro Steigerung) (+0.25% × Chance auf kritische Treffer pro Steigerung) fehlendes Leben als normalen Schaden.",
+                    "markup": "Kindred schwächt einen Gegner und <status>verlangsamt</status> ihn für <number of=\"SlowDuration\">1.5</number> Sekunde um <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 AP)</number>.<br><br>Kindreds dritter Angriff gegen das Ziel innerhalb von <number of=\"TotalDuration\">4</number> Sekunden weist Wolf an, sich auf den Feind zu stürzen, und verursacht zusätzlich <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% zusätzlicher Angriffsschaden) (+40/55/70/85/100 × Chance auf kritische Treffer) (+50% zusätzlicher Angriffsschaden × Chance auf kritische Treffer)</number></physicalDamage> plus <physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">2% (+1% × Chance auf kritische Treffer) (+0.5% pro Steigerung) (+0.25% × Chance auf kritische Treffer pro Steigerung)</number> fehlendes Leben als normalen Schaden</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredE",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredESpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredEWolfMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KindredR",
+            "name": "Gnadenfrist des Lamms",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Das Lamm gewährt allen Lebewesen innerhalb eines Bereiches eine Gnadenfrist vor dem Tod. Bevor der Effekt endet, kann nichts sterben. Am Ende werden Einheiten geheilt.",
+            "description": "Kindred segnen 4 Sekunden lang den Boden und erschaffen einen Bereich, in dem keine verbündete, gegnerische oder neutrale Einheit sterben kann. Bei 10 % Leben können Einheiten im Bereich weder Schaden noch Heilung empfangen.\nEndet der Segen, werden alle Einheiten innerhalb des Bereichs um 225/300/375 Leben geheilt.",
+            "markup": "Kindred segnen <number of=\"BuffDuration\">4</number> Sekunden lang den Boden und erschaffen einen Bereich, in dem keine verbündete, gegnerische oder neutrale Einheit sterben kann. Bei 10 % Leben können Einheiten im Bereich weder Schaden noch Heilung empfangen.<br><br>Endet der Segen, werden alle Einheiten innerhalb des Bereichs um <healing><number of=\"HealFlat\">225/300/375</number> Leben</healing> geheilt.",
+            "levelUp": [
+                {
+                    "name": "Heilung",
+                    "text": "225/300/375"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    530
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "HealFlat": [
+                    225,
+                    300,
+                    375
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredRSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Normaler Angriff",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01277
+        }
+    ],
+    "attack": {
+        "castTime": 0.28070176,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KindredBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KindredCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

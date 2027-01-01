@@ -1,0 +1,989 @@
+{
+    "id": 38,
+    "alias": "Kassadin",
+    "name": "Kassadin",
+    "title": "Poutník z Prázdnoty",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/38.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 150,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 113,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 87,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VoidStone",
+            "name": "Kámen Prázdnoty",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_passive.png",
+            "ranks": 1,
+            "summary": "Magické útoky způsobují Kassadinovi snížené poškození a Kassadin může procházet ostatními jednotkami.",
+            "description": "Kassadinovi je způsobováno o 10% nižší magické poškození a má efekt Duch.",
+            "details": "Jednotky s efektem Duch mohou procházet ostatními jednotkami.",
+            "markup": "Kassadinovi je způsobováno o <number of=\"DamageReductionPercent\" times=\"100\" unit=\"%\">10%</number> nižší magické poškození a má efekt Duch.",
+            "values": {
+                "DamageReductionPercent": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NullLance",
+            "name": "Nulující výboj",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Kassadin vystřelí kouli nabitou energií Prázdnoty, která způsobí poškození a přeruší nepřátelské sesílání schopností. Přebytečná energie se shlukne kolem něj a vytvoří dočasný štít, který absorbuje magické poškození.",
+            "description": "Kassadin vystřelí kouli nabitou energií Prázdnoty, která způsobí 65/95/125/155/185 (+80% SS) bodů magického poškození a přeruší nepřátelské sesílání schopností. Kassadin zároveň na 1,5 sekundy získá magický štít o síle 80/110/140/170/200 (+30% SS) bodů.",
+            "markup": "Kassadin vystřelí kouli nabitou energií Prázdnoty, která způsobí <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+80% SS)</number> bodů magického poškození</magicDamage> a přeruší nepřátelské sesílání schopností. Kassadin zároveň na 1,5 sekundy získá <shield>magický štít o síle <number of=\"TotalShield\">80/110/140/170/200 (+30% SS)</number> bodů</shield>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Síla štítu",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "ShieldAmount": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/110/140/170/200 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/130/160/190/220 (+80% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% SS",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin vystřelí kouli nabitou energií Prázdnoty, která způsobí 100/130/160/190/220 (+80% SS) bodů magického poškození a přeruší nepřátelské sesílání schopností. Kassadin zároveň na 1,5 sekundy získá magický štít o síle 80/110/140/170/200 (+30% SS) bodů.",
+                    "markup": "Kassadin vystřelí kouli nabitou energií Prázdnoty, která způsobí <magicDamage><number of=\"TotalDamage\">100/130/160/190/220 (+80% SS)</number> bodů magického poškození</magicDamage> a přeruší nepřátelské sesílání schopností. Kassadin zároveň na 1,5 sekundy získá <shield>magický štít o síle <number of=\"TotalShield\">80/110/140/170/200 (+30% SS)</number> bodů</shield>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NullLance",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NetherBlade",
+            "name": "Podlé ostří",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                1
+            ],
+            "costText": "1 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Pasivní efekt: Kassadinovy základní útoky způsobují bonusové magické poškození. Aktivace: Kassadinův příští základní útok způsobí výrazné bonusové magické poškození a obnoví mu část many.",
+            "description": "Pasivní efekt: Kassadinovy útoky způsobují dodatečných 25 (+10% SS) bodů magického poškození.\nAktivace: Kassadin nabije svůj meč, svým příštím útokem tak způsobí 50/75/100/125/150 (+80% SS) bodů magického poškození a obnoví si 4/4.5/5/5.5/6% chybějící many, při použití proti šampionům se tato hodnota zvyšuje na 20/22.5/25/27.5/30%.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Kassadinovy útoky způsobují dodatečných <magicDamage><number of=\"OnHitDamage\">25 (+10% SS)</number> bodů magického poškození</magicDamage>.<br><br><spellActive>Aktivace:</spellActive> Kassadin nabije svůj meč, svým příštím útokem tak způsobí <magicDamage><number of=\"ActiveDamage\">50/75/100/125/150 (+80% SS)</number> bodů magického poškození</magicDamage> a obnoví si <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> chybějící many</scaleMana>, při použití proti šampionům se tato hodnota zvyšuje na <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Poškození aktivní složky",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Základní obnova many",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "Obnova many při zásahu šampiona",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampionMissingManaRatio": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ],
+                "MissingManaRatio": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "PassiveBaseDamage": [
+                    25
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "25 (+10% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SS",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            75,
+                            100,
+                            125,
+                            150,
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "75/100/125/150/175 (+80% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% SS",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Kassadinovy útoky způsobují dodatečných 25 (+10% SS) bodů magického poškození.\nAktivace: Kassadin nabije svůj meč, svým příštím útokem tak způsobí 75/100/125/150/175 (+80% SS) bodů magického poškození a obnoví si 4/4.5/5/5.5/6% chybějící many, při použití proti šampionům se tato hodnota zvyšuje na 20/22.5/25/27.5/30%.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Kassadinovy útoky způsobují dodatečných <magicDamage><number of=\"OnHitDamage\">25 (+10% SS)</number> bodů magického poškození</magicDamage>.<br><br><spellActive>Aktivace:</spellActive> Kassadin nabije svůj meč, svým příštím útokem tak způsobí <magicDamage><number of=\"ActiveDamage\">75/100/125/150/175 (+80% SS)</number> bodů magického poškození</magicDamage> a obnoví si <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> chybějící many</scaleMana>, při použití proti šampionům se tato hodnota zvyšuje na <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "ForcePulse",
+            "name": "Silový impulz",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "summary": "Kassadin čerpá energii z kouzel seslaných v jeho blízkosti. Po nabití může Kassadin Silovým impulzem poškodit a zpomalit nepřátele v kuželové výseči před sebou.",
+            "description": "Pasivní efekt: Kdykoliv dojde v Kassadinově blízkosti k použití nějaké schopnosti, přebíjecí doba schopnosti Silový impulz se zkrátí o 0.75 sek.\nAktivace: Kassadin vyšle pulz Prázdnoty, který způsobí 70/100/130/160/190 (+70% SS) bodů magického poškození a na 1 sek. zpomalí nepřátele o 50/55/60/65/70%.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Kdykoliv dojde v Kassadinově blízkosti k použití nějaké schopnosti, přebíjecí doba schopnosti <spellName>Silový impulz</spellName> se zkrátí o <number of=\"ReductionPerSpellCast\">0.75</number> sek.<br><br><spellActive>Aktivace:</spellActive> Kassadin vyšle pulz Prázdnoty, který způsobí <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+70% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">1</number> sek. <status>zpomalí</status> nepřátele o <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "ReductionPerSpellCast": [
+                    0.75
+                ],
+                "SlowAmount": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% SS",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Kdykoliv dojde v Kassadinově blízkosti k použití nějaké schopnosti, přebíjecí doba schopnosti Silový impulz se zkrátí o 0.75 sek.\nAktivace: Kassadin vyšle pulz Prázdnoty, který způsobí 80/115/150/185/220 (+75% SS) bodů magického poškození a na 1 sek. zpomalí nepřátele o 50/55/60/65/70%.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Kdykoliv dojde v Kassadinově blízkosti k použití nějaké schopnosti, přebíjecí doba schopnosti <spellName>Silový impulz</spellName> se zkrátí o <number of=\"ReductionPerSpellCast\">0.75</number> sek.<br><br><spellActive>Aktivace:</spellActive> Kassadin vyšle pulz Prázdnoty, který způsobí <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">1</number> sek. <status>zpomalí</status> nepřátele o <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "ReductionPerSpellCast": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/100/130/160/190 (+65% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% SS",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Kdykoliv dojde v Kassadinově blízkosti k použití nějaké schopnosti, přebíjecí doba schopnosti Silový impulz se zkrátí o 1.5 sek.\nAktivace: Kassadin vyšle pulz Prázdnoty, který způsobí 70/100/130/160/190 (+65% SS) bodů magického poškození a na 1 sek. zpomalí nepřátele o 50/55/60/65/70%.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Kdykoliv dojde v Kassadinově blízkosti k použití nějaké schopnosti, přebíjecí doba schopnosti <spellName>Silový impulz</spellName> se zkrátí o <number of=\"ReductionPerSpellCast\">1.5</number> sek.<br><br><spellActive>Aktivace:</spellActive> Kassadin vyšle pulz Prázdnoty, který způsobí <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">1</number> sek. <status>zpomalí</status> nepřátele o <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number>."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% SS",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Kdykoliv dojde v Kassadinově blízkosti k použití nějaké schopnosti, přebíjecí doba schopnosti Silový impulz se zkrátí o 0.75 sek.\nAktivace: Kassadin vyšle pulz Prázdnoty, který způsobí 80/115/150/185/220 (+75% SS) bodů magického poškození a na 1 sek. zpomalí nepřátele o 50/55/60/65/70%.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Kdykoliv dojde v Kassadinově blízkosti k použití nějaké schopnosti, přebíjecí doba schopnosti <spellName>Silový impulz</spellName> se zkrátí o <number of=\"ReductionPerSpellCast\">0.75</number> sek.<br><br><spellActive>Aktivace:</spellActive> Kassadin vyšle pulz Prázdnoty, který způsobí <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">1</number> sek. <status>zpomalí</status> nepřátele o <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number>."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RiftWalk",
+            "name": "Temný skok",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                5,
+                3.5,
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Kassadin se teleportuje na nedalekou pozici a způsobí poškození okolním nepřátelům. V případě seslání většího počtu Temných skoků během krátké doby se zvýší množství many, jež je pro aktivaci této schopnosti zapotřebí, zároveň však narůstá i způsobované poškození.",
+            "description": "Kassadin se teleportuje na nedalekou pozici a způsobí 80/95/110 (+50% SS) (+2% maximální many) bodů magického poškození.\nKaždé další použití této schopnosti během následujících 15 sek. zdvojnásobuje množství many pro seslání a způsobuje dodatečných 35/45/55 (+7% SS) (+1% maximální many) bodů magického poškození. Cena a zvýšení poškození se mohou nasčítat až 4x.",
+            "markup": "Kassadin se teleportuje na nedalekou pozici a způsobí <magicDamage><number of=\"BaseDamage\">80/95/110 (+50% SS) (+2% maximální many)</number> bodů magického poškození</magicDamage>.<br><br>Každé další použití této schopnosti během následujících <number of=\"RStackDuration\">15</number> sek. zdvojnásobuje množství many pro seslání a způsobuje dodatečných <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% SS) (+1% maximální many)</number> bodů magického poškození</magicDamage>. Cena a zvýšení poškození se mohou nasčítat až <number of=\"MaxStacks\">4</number>x.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/95/110"
+                },
+                {
+                    "name": "Poškození za každý stupeň",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "5/3.5/2"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "APStackRatio": [
+                    0.07
+                ],
+                "BaseCD": [
+                    5,
+                    3.5,
+                    2
+                ],
+                "CastRange": [
+                    500
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "RBaseCost": [
+                    40
+                ],
+                "RBaseDamage": [
+                    80,
+                    95,
+                    110
+                ],
+                "RManaRatio": [
+                    2
+                ],
+                "RStackDuration": [
+                    15
+                ],
+                "RStackManaRatio": [
+                    1
+                ],
+                "RiftWalkBaseDamage": [
+                    70,
+                    90,
+                    110
+                ],
+                "StackDamage": [
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/95/110 (+50% SS) (+2% maximální many)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% maximální many",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamage": {
+                    "text": "35/45/55 (+7% SS) (+1% maximální many)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% SS",
+                            "values": [
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% maximální many",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            100,
+                            120,
+                            140
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "100/120/140 (+50% SS) (+2% maximální many)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% SS",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% maximální many",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin se teleportuje na nedalekou pozici a způsobí 100/120/140 (+50% SS) (+2% maximální many) bodů magického poškození.\nKaždé další použití této schopnosti během následujících 15 sek. zdvojnásobuje množství many pro seslání a způsobuje dodatečných 35/45/55 (+7% SS) (+1% maximální many) bodů magického poškození. Cena a zvýšení poškození se mohou nasčítat až 4x.",
+                    "markup": "Kassadin se teleportuje na nedalekou pozici a způsobí <magicDamage><number of=\"BaseDamage\">100/120/140 (+50% SS) (+2% maximální many)</number> bodů magického poškození</magicDamage>.<br><br>Každé další použití této schopnosti během následujících <number of=\"RStackDuration\">15</number> sek. zdvojnásobuje množství many pro seslání a způsobuje dodatečných <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% SS) (+1% maximální many)</number> bodů magického poškození</magicDamage>. Cena a zvýšení poškození se mohou nasčítat až <number of=\"MaxStacks\">4</number>x."
+                },
+                "URF": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseCD": [
+                            15,
+                            10,
+                            5
+                        ],
+                        "Cooldown": [
+                            4,
+                            3,
+                            2
+                        ],
+                        "MaxStacks": [
+                            2
+                        ],
+                        "RBaseCost": [
+                            50
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/95/110 (+20% SS) (+2% maximální many)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% SS",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% maximální many",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin se teleportuje na nedalekou pozici a způsobí 80/95/110 (+20% SS) (+2% maximální many) bodů magického poškození.\nKaždé další použití této schopnosti během následujících 15 sek. zdvojnásobuje množství many pro seslání a způsobuje dodatečných 35/45/55 (+7% SS) (+1% maximální many) bodů magického poškození. Cena a zvýšení poškození se mohou nasčítat až 2x.",
+                    "markup": "Kassadin se teleportuje na nedalekou pozici a způsobí <magicDamage><number of=\"BaseDamage\">80/95/110 (+20% SS) (+2% maximální many)</number> bodů magického poškození</magicDamage>.<br><br>Každé další použití této schopnosti během následujících <number of=\"RStackDuration\">15</number> sek. zdvojnásobuje množství many pro seslání a způsobuje dodatečných <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% SS) (+1% maximální many)</number> bodů magického poškození</magicDamage>. Cena a zvýšení poškození se mohou nasčítat až <number of=\"MaxStacks\">2</number>x."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hypertahoun",
+        "Mobilní"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01504
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,641 @@
+{
+    "id": 60024,
+    "alias": "Jade_Jax",
+    "name": "Jax",
+    "title": "Velmistr zbraní",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60024.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.5,
+        "armorPerLevel": 3.2,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 506,
+        "healthPerLevel": 83,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 265,
+        "manaPerLevel": 35,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 350,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JaxPassive",
+            "name": "Mistrovská výbava",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_masterofarms.png",
+            "ranks": 1,
+            "summary": "Jax získává bonusové zdraví, které se odvíjí od útočného poškození a síly schopností z předmětů.",
+            "description": "Za každý bod bonusového útočného poškození z předmětů získá Jax 3 k maximálnímu zdraví a za každý bod síly schopností 2 k maximálnímu zdraví.\nAktuální bonus: @f1.0@ k maximálnímu zdraví.",
+            "markup": "Za každý bod bonusového útočného poškození z předmětů získá Jax <healing><number of=\"HealthPerAD\">3</number> k maximálnímu zdraví</healing> a za každý bod síly schopností <healing><number of=\"HealthPerAP\">2</number> k maximálnímu zdraví</healing>.<br><br>Aktuální bonus: <healing>@f1.0@ k maximálnímu zdraví</healing>.",
+            "values": {
+                "HealthPerAD": [
+                    3
+                ],
+                "HealthPerAP": [
+                    2
+                ]
+            },
+            "live": [
+                "f1.0"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JaxQ",
+            "name": "Úderný skok",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_relentlessassault.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                14,
+                11,
+                8,
+                5
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Jax skočí a udeří.",
+            "description": "Jax skočí na zvolenou jednotku, a pokud jde o nepřítele, způsobí mu 50/75/100/125/150 (+80% SS) (+100% bonusového ÚP) bodů magického poškození.",
+            "markup": "Jax skočí na zvolenou jednotku, a pokud jde o nepřítele, způsobí mu <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+80% SS) (+100% bonusového ÚP)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "17/14/11/8/5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+80% SS) (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JaxW",
+            "name": "Posílení",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_empower.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Jaxův příští útok nebo Úderný skok způsobí bonusové poškození a zasáhne i okolní nepřátele.",
+            "description": "Jax nabije svou zbraň energií, takže jeho následující základní útok nebo Úderný skok způsobí navíc cíli a okolním nepřátelům 40/60/80/100/120 (+20% SS) (+20% bonusového ÚP) bodů magického poškození.",
+            "markup": "Jax nabije svou zbraň energií, takže jeho následující základní útok nebo Úderný skok způsobí navíc cíli a okolním nepřátelům <magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+20% SS) (+20% bonusového ÚP)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "7/6/5/4/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.2
+                ],
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "40/60/80/100/120 (+20% SS) (+20% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bonusového ÚP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+20% SS) (+20% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bonusového ÚP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JaxE",
+            "name": "Protiúder",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_disarm.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Jax zaujme obranný postoj, ve kterém uhýbá všem základním útokům a schopnosti s plošným účinkem mu způsobují snížené poškození. Pak omráčí okolní nepřátele a způsobí jim poškození.",
+            "description": "Jax zaujme obranný postoj a vytrvá v něm až 2 sek. V tomto postoji uhýbá všem útokům a schopnosti s plošným účinkem mu způsobují o 25% nižší poškození. Tato schopnost se na konci svého trvání automaticky sešle znovu.\nOpětovné seslání: Jax způsobí okolním nepřátelům 50/75/100/125/150 (+50% bonusového ÚP) bodů fyzického poškození a na 1 sek. je omráčí.\nZa každý útok, kterému se Jax vyhnul, se toto poškození zvyšuje o 20% až do výše 100/150/200/250/300 (+100% bonusového ÚP).",
+            "markup": "Jax zaujme obranný postoj a vytrvá v něm až <number of=\"DodgeDuration\">2</number> sek. V tomto postoji uhýbá všem útokům a schopnosti s plošným účinkem mu způsobují o <number of=\"AoEDamageReduction\" unit=\"%\">25%</number> nižší poškození. Tato schopnost se na konci svého trvání automaticky <recast>sešle znovu</recast>.<br><br><recast>Opětovné seslání</recast>: Jax způsobí okolním nepřátelům <physicalDamage><number of=\"TotalDamage\">50/75/100/125/150 (+50% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a na <number of=\"StunDuration\">1</number> sek. je <status>omráčí</status>. <br><br>Za každý útok, kterému se Jax vyhnul, se toto poškození zvyšuje o <number of=\"PercentIncreasedPerDodge\" times=\"100\" unit=\"%\">20%</number> až do výše <physicalDamage><number of=\"MaxDamage\">100/150/200/250/300 (+100% bonusového ÚP)</number></physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AoEDamageReduction": [
+                    25
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "DamageRadius": [
+                    375
+                ],
+                "DodgeDuration": [
+                    2
+                ],
+                "MaxDodgesForDamageIncrease": [
+                    5
+                ],
+                "PercentIncreasedPerDodge": [
+                    0.2
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "100/150/200/250/300 (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+50% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonusového ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JaxR",
+            "name": "Nepolevující útok",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jax_coupdegrace.png",
+            "ranks": 3,
+            "costText": "Pasivní schopnost",
+            "summary": "Jaxovi se útočením zvyšuje rychlost útoků. Každým třetím útokem způsobí bonusové poškození.",
+            "description": "Pasivní efekt: Jax při každém útoku získá 6/10/14% k rychlosti útoků, tento efekt se může nasčítat až 10x. Každým třetím útokem způsobí dodatečných 140/170/200 (+70% SS) bodů magického poškození.",
+            "markup": "<spellPassive>Pasivní efekt</spellPassive>: Jax při každém útoku získá <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">6/10/14%</number> k rychlosti útoků</attackSpeed>, tento efekt se může nasčítat až <number of=\"MaxStacks\">10</number>x. Každým třetím útokem způsobí dodatečných <magicDamage><number of=\"OnHitDamage\">140/170/200 (+70% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Rychlost útoků",
+                    "text": "6/10/14%"
+                },
+                {
+                    "name": "Pasivní poškození",
+                    "text": "140/170/200"
+                }
+            ],
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.06,
+                    0.1,
+                    0.14
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveAPRatio": [
+                    0.7
+                ],
+                "PassiveBaseDamage": [
+                    140,
+                    170,
+                    200
+                ],
+                "PassiveFallOffTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "140/170/200 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelista",
+        "Automatický útok"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JaxBasicAttack",
+            "probability": 1,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JaxCritAttack",
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower",
+            "probability": 0,
+            "spellSpeed": 400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JaxBasicAttackTower2",
+            "spellSpeed": 400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1162 @@
+{
+    "id": 110,
+    "alias": "Varus",
+    "name": "Varus",
+    "title": "Flèche de la vengeance",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 575,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 105,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VarusPassive",
+            "name": "Vengeance incarnée",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuspassive.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "Quand il tue un ennemi ou quand il réussit une assistance, Varus gagne temporairement des dégâts d'attaque et de la puissance. Ce bonus est plus important si l'ennemi tué est un champion.",
+            "description": "Quand Varus tue un ennemi, il gagne +10/15/20% (Niveau 1/7/13) vitesse d'attaque, +14 × vitesse d'attaque supplémentaire dégâts d'attaque et +14 × vitesse d'attaque supplémentaire puissance pendant 5/7/9/11 (Niveau 1/6/11/16) sec.\nQuand il participe à l'élimination d'un champion, il gagne +30% vitesse d'attaque (ce bonus peut permettre de dépasser la limite de vitesse d'attaque), +42 × vitesse d'attaque supplémentaire dégâts d'attaque et +42 × vitesse d'attaque supplémentaire puissance à la place.",
+            "markup": "Quand Varus tue un ennemi, il gagne <attackSpeed>+<number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (Niveau 1/7/13)</number> vitesse d'attaque</attackSpeed>, <scaleAD>+<number of=\"MinionAD\">14 × vitesse d'attaque supplémentaire</number> dégâts d'attaque</scaleAD> et <scaleAP>+<number of=\"MinionAP\">14 × vitesse d'attaque supplémentaire</number> puissance</scaleAP> pendant <number of=\"ASDuration\">5/7/9/11 (Niveau 1/6/11/16)</number> sec.<br><br>Quand il participe à l'élimination d'un champion, il gagne <attackSpeed>+<number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> vitesse d'attaque</attackSpeed> (ce bonus peut permettre de dépasser la limite de vitesse d'attaque), <scaleAD>+<number of=\"ChampionAD\">42 × vitesse d'attaque supplémentaire</number> dégâts d'attaque</scaleAD> et <scaleAP>+<number of=\"ChampionAP\">42 × vitesse d'attaque supplémentaire</number> puissance</scaleAP> à la place.",
+            "values": {
+                "AStoADChampion": [
+                    42
+                ],
+                "AStoADMinion": [
+                    14
+                ],
+                "AStoAPChampion": [
+                    42
+                ],
+                "AStoAPMinion": [
+                    14
+                ],
+                "NewASCap": [
+                    3.33
+                ],
+                "PassiveAS": [
+                    0.3
+                ],
+                "PassiveASMinion": [
+                    0.1
+                ],
+                "PassiveASRatio": [
+                    0.4
+                ],
+                "PassiveASRatioMinion": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ASDuration": {
+                    "text": "5/7/9/11 (Niveau 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                9,
+                                9,
+                                9,
+                                9,
+                                9,
+                                11,
+                                11,
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAD": {
+                    "text": "42 × vitesse d'attaque supplémentaire",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × vitesse d'attaque supplémentaire",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAP": {
+                    "text": "42 × vitesse d'attaque supplémentaire",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × vitesse d'attaque supplémentaire",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAS": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionAD": {
+                    "text": "14 × vitesse d'attaque supplémentaire",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × vitesse d'attaque supplémentaire",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAP": {
+                    "text": "14 × vitesse d'attaque supplémentaire",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × vitesse d'attaque supplémentaire",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAS": {
+                    "text": "10/15/20% (Niveau 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AStoADChampion": [
+                            30
+                        ],
+                        "AStoADMinion": [
+                            15
+                        ],
+                        "AStoAPChampion": [
+                            30
+                        ],
+                        "AStoAPMinion": [
+                            15
+                        ],
+                        "NewASCap": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionAD": {
+                            "text": "30 × vitesse d'attaque supplémentaire",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × vitesse d'attaque supplémentaire",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChampionAP": {
+                            "text": "30 × vitesse d'attaque supplémentaire",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × vitesse d'attaque supplémentaire",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAD": {
+                            "text": "15 × vitesse d'attaque supplémentaire",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × vitesse d'attaque supplémentaire",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAP": {
+                            "text": "15 × vitesse d'attaque supplémentaire",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × vitesse d'attaque supplémentaire",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Quand Varus tue un ennemi, il gagne +10/15/20% (Niveau 1/7/13) vitesse d'attaque, +15 × vitesse d'attaque supplémentaire dégâts d'attaque et +15 × vitesse d'attaque supplémentaire puissance pendant 5/7/9/11 (Niveau 1/6/11/16) sec.\nQuand il participe à l'élimination d'un champion, il gagne +30% vitesse d'attaque (ce bonus peut permettre de dépasser la limite de vitesse d'attaque), +30 × vitesse d'attaque supplémentaire dégâts d'attaque et +30 × vitesse d'attaque supplémentaire puissance à la place.",
+                    "markup": "Quand Varus tue un ennemi, il gagne <attackSpeed>+<number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (Niveau 1/7/13)</number> vitesse d'attaque</attackSpeed>, <scaleAD>+<number of=\"MinionAD\">15 × vitesse d'attaque supplémentaire</number> dégâts d'attaque</scaleAD> et <scaleAP>+<number of=\"MinionAP\">15 × vitesse d'attaque supplémentaire</number> puissance</scaleAP> pendant <number of=\"ASDuration\">5/7/9/11 (Niveau 1/6/11/16)</number> sec.<br><br>Quand il participe à l'élimination d'un champion, il gagne <attackSpeed>+<number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> vitesse d'attaque</attackSpeed> (ce bonus peut permettre de dépasser la limite de vitesse d'attaque), <scaleAD>+<number of=\"ChampionAD\">30 × vitesse d'attaque supplémentaire</number> dégâts d'attaque</scaleAD> et <scaleAP>+<number of=\"ChampionAP\">30 × vitesse d'attaque supplémentaire</number> puissance</scaleAP> à la place."
+                },
+                "KIWI": {
+                    "values": {
+                        "NewASCap": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castRange": [
+                650
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "VarusQ",
+            "name": "Flèche perforante",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusq.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Varus effectue un tir puissant dont les dégâts et la portée augmentent avec la durée de la charge.",
+            "description": "Début de la charge : Varus prépare sa prochaine flèche, ce qui le ralentit de 20%. Après 4 sec, si Varus n'a pas tiré, il annule cette compétence et récupère 50% du coût en mana.\nRelâchement : Varus relâche la flèche, infligeant 50/100/150/200/250 (+80% dégâts d'attaque supplémentaires) pts de dégâts physiques, réduits de 15% par ennemi touché (minimum 33%). Les dégâts de la flèche et du déclenchement des effets Meurtrissure sont augmentés d'un maximum de 70% avec le temps de charge (max : 85/170/255/340/425 (+136% dégâts d'attaque supplémentaires) pts de dégâts physiques).",
+            "markup": "<attention>Début de la charge :</attention> Varus prépare sa prochaine flèche, ce qui le <status>ralentit</status> de <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. Après <number of=\"MaxChannelDuration\">4</number> sec, si Varus n'a pas tiré, il annule cette compétence et récupère <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> du coût en mana.<br><br><attention>Relâchement :</attention> Varus relâche la flèche, infligeant <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+80% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>, réduits de <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> par ennemi touché (minimum <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Les dégâts de la flèche et du déclenchement des effets <keywordMajor>Meurtrissure</keywordMajor> sont augmentés d'un maximum de <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> avec le temps de charge (max : <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+136% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamageMin": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "CDRefund": [
+                    3
+                ],
+                "FalloffPercent": [
+                    0.15
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "MaxChannelAmp": [
+                    0.7
+                ],
+                "MaxChannelDuration": [
+                    4
+                ],
+                "MinDamagePercent": [
+                    0.33
+                ],
+                "MoveSpeedMod": [
+                    -0.2
+                ],
+                "tADRatioMin": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamageMax": {
+                    "text": "85/170/255/340/425 (+136% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                170,
+                                255,
+                                340,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "136% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.36
+                            ]
+                        }
+                    ]
+                },
+                "{b3ef3984}": {
+                    "text": "50/100/150/200/250 (+80% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Début de la charge : Varus prépare sa prochaine flèche, ce qui le ralentit de 20%. Après 4 sec, si Varus n'a pas tiré, il annule cette compétence et récupère 50% du coût en mana.\nRelâchement : Varus relâche la flèche, infligeant 50/100/150/200/250 (+90% dégâts d'attaque supplémentaires) pts de dégâts physiques, réduits de 15% par ennemi touché (minimum 33%). Les dégâts de la flèche et du déclenchement des effets Meurtrissure sont augmentés d'un maximum de 70% avec le temps de charge (max : 85/170/255/340/425 (+153% dégâts d'attaque supplémentaires) pts de dégâts physiques).",
+                    "markup": "<attention>Début de la charge :</attention> Varus prépare sa prochaine flèche, ce qui le <status>ralentit</status> de <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. Après <number of=\"MaxChannelDuration\">4</number> sec, si Varus n'a pas tiré, il annule cette compétence et récupère <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> du coût en mana.<br><br><attention>Relâchement :</attention> Varus relâche la flèche, infligeant <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>, réduits de <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> par ennemi touché (minimum <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Les dégâts de la flèche et du déclenchement des effets <keywordMajor>Meurtrissure</keywordMajor> sont augmentés d'un maximum de <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> avec le temps de charge (max : <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>)."
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Début de la charge : Varus prépare sa prochaine flèche, ce qui le ralentit de 20%. Après 4 sec, si Varus n'a pas tiré, il annule cette compétence et récupère 50% du coût en mana.\nRelâchement : Varus relâche la flèche, infligeant 50/100/150/200/250 (+90% dégâts d'attaque supplémentaires) pts de dégâts physiques, réduits de 15% par ennemi touché (minimum 33%). Les dégâts de la flèche et du déclenchement des effets Meurtrissure sont augmentés d'un maximum de 70% avec le temps de charge (max : 85/170/255/340/425 (+153% dégâts d'attaque supplémentaires) pts de dégâts physiques).",
+                    "markup": "<attention>Début de la charge :</attention> Varus prépare sa prochaine flèche, ce qui le <status>ralentit</status> de <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. Après <number of=\"MaxChannelDuration\">4</number> sec, si Varus n'a pas tiré, il annule cette compétence et récupère <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> du coût en mana.<br><br><attention>Relâchement :</attention> Varus relâche la flèche, infligeant <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>, réduits de <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> par ennemi touché (minimum <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Les dégâts de la flèche et du déclenchement des effets <keywordMajor>Meurtrissure</keywordMajor> sont augmentés d'un maximum de <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> avec le temps de charge (max : <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage>)."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VarusW",
+            "name": "Carquois meurtri",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusw.png",
+            "ranks": 5,
+            "cooldown": [
+                40
+            ],
+            "costText": "Pas de coût",
+            "range": [
+                750
+            ],
+            "summary": "Passive : les attaques de base de Varus infligent des dégâts magiques supplémentaires ainsi que Meurtrissure. Les autres compétences de Varus déclenchent Meurtrissure, infligeant des dégâts magiques en fonction des PV max de la cible. Active : Varus renforce sa prochaine Flèche perforante.",
+            "description": "Passive : les attaques de Varus infligent 4/10/16/22/28 (+30% AP) (+20% dégâts d'attaque supplémentaires) pts de dégâts magiques bonus et appliquent un effet de Meurtrissure pendant 6 sec (3 effets max).\nLes autres compétences de Varus déclenchent les effets Meurtrissure, infligeant 2.5/3/3.5/4/4.5% (+1.4% / 100 AP) des PV max en dégâts magiques par effet cumulé (max : 7.5/9/10.5/12/13.5% (+4.2% / 100 AP) des PV max en dégâts). Contre les champions et les monstres épiques, déclencher des effets Meurtrissure réduit également les délais de récupération des compétences de base de Varus de 11% de leur maximum par effet cumulé.\nActive : la prochaine Flèche perforante de Varus inflige 6/7/8/9/10% des PV manquants en dégâts magiques bonus, et ces dégâts sont augmentés jusqu'à 10.2/11.9/13.6/15.3/17% des PV manquants avec le temps de charge.",
+            "details": "Les dégâts passifs des déclenchements de Meurtrissure sont limités à 120 par effet cumulé contre les monstres.",
+            "markup": "<spellPassive>Passive :</spellPassive> les attaques de Varus infligent <magicDamage><number of=\"OnHitDamage\">4/10/16/22/28 (+30% AP) (+20% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques bonus</magicDamage> et appliquent un effet de <keywordMajor>Meurtrissure</keywordMajor> pendant <number of=\"DebuffDuration\">6</number> sec (<number of=\"MaxStacks\">3</number> effets max).<br><br>Les autres compétences de Varus déclenchent les effets <keywordMajor>Meurtrissure</keywordMajor>, infligeant <magicDamage><number of=\"PercentHPPerStack\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.4% / 100 AP)</number> des PV max en dégâts magiques</magicDamage> par effet cumulé (max : <magicDamage><number of=\"MaxPercentHPPerStack\" times=\"100\" unit=\"%\">7.5/9/10.5/12/13.5% (+4.2% / 100 AP)</number> des PV max en dégâts</magicDamage>). Contre les champions et les monstres épiques, déclencher des effets <keywordMajor>Meurtrissure</keywordMajor> réduit également les délais de récupération des compétences de base de Varus de <number of=\"CDRPerBlightStack\" times=\"100\" unit=\"%\">11%</number> de leur maximum par effet cumulé.<br><br><spellActive>Active :</spellActive> la prochaine <spellName>Flèche perforante</spellName> de Varus inflige <magicDamage><number of=\"QEmpowerPercentHP\" times=\"100\" unit=\"%\">6/7/8/9/10%</number> des PV manquants en dégâts magiques</magicDamage> bonus, et ces dégâts sont augmentés jusqu'à <magicDamage><number of=\"MaxQEmpowerPercentHP\" times=\"100\" unit=\"%\">10.2/11.9/13.6/15.3/17%</number> des PV manquants</magicDamage> avec le temps de charge.",
+            "levelUp": [
+                {
+                    "name": "Dégâts par attaque",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "Pourcentage des PV max en dégâts",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "Pourcentage des PV manquants en dégâts",
+                    "text": "6/7/8/9/10%"
+                }
+            ],
+            "values": {
+                "BasePercentHPPerStack": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "CDRPerBlightStack": [
+                    0.11
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "MaxMonsterDamage": [
+                    120
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "OnHitADRatio": [
+                    0.2
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "QEmpowerMonsterCap": [
+                    360
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxChargeHPDamage": [
+                    1.7
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ],
+                "VarusWOnHitDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "WQHealthDamage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "MaxPercentHPPerStack": {
+                    "text": "7.5/9/10.5/12/13.5% (+4.2% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075,
+                                0.09,
+                                0.105,
+                                0.12,
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.2% / 100 AP",
+                            "values": [
+                                0.00042
+                            ]
+                        }
+                    ]
+                },
+                "MaxQEmpowerPercentHP": {
+                    "text": "10.2/11.9/13.6/15.3/17%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.102,
+                                0.119,
+                                0.136,
+                                0.153,
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "4/10/16/22/28 (+30% AP) (+20% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPPerStack": {
+                    "text": "2.5/3/3.5/4/4.5% (+1.4% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.4% / 100 AP",
+                            "values": [
+                                0.00014
+                            ]
+                        }
+                    ]
+                },
+                "QEmpowerPercentHP": {
+                    "text": "6/7/8/9/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VarusE",
+            "name": "Pluie de flèches",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuse.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Varus tire une pluie de flèches qui inflige des dégâts physiques et souille le sol. Le sol souillé réduit la vitesse de déplacement des ennemis et réduit les soins qu'ils reçoivent et leur régénération.",
+            "description": "Varus tire une pluie de flèches qui inflige 60/90/120/150/180 (+90% dégâts d'attaque supplémentaires) pts de dégâts physiques et souille le sol pendant 4 sec, ralentissant les ennemis de 30/35/40/45/50% et infligeant 40% d'Hémorragie.",
+            "details": "Hémorragie réduit l'efficacité des soins et des effets de régénération.",
+            "markup": "Varus tire une pluie de flèches qui inflige <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+90% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> et souille le sol pendant <number of=\"GroundDuration\">4</number> sec, <status>ralentissant</status> les ennemis de <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> et infligeant <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number> d'Hémorragie.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Ralentissement",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BonusADRatio": [
+                    0.9
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    0.5
+                ],
+                "GroundDuration": [
+                    4
+                ],
+                "SlowPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+90% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/90/120/150/180 (+110% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Varus tire une pluie de flèches qui inflige 60/90/120/150/180 (+110% dégâts d'attaque supplémentaires) pts de dégâts physiques et souille le sol pendant 4 sec, ralentissant les ennemis de 30/35/40/45/50% et infligeant 40% d'Hémorragie.",
+                    "markup": "Varus tire une pluie de flèches qui inflige <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+110% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> et souille le sol pendant <number of=\"GroundDuration\">4</number> sec, <status>ralentissant</status> les ennemis de <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> et infligeant <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number> d'Hémorragie."
+                }
+            },
+            "castTime": 0.2419,
+            "missiles": [
+                {
+                    "spell": "VarusEMissileDummy",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "VarusEMissileDummyMedium",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VarusR",
+            "name": "Chaîne corruptrice",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Varus lance une vrille de corruption qui blesse et immobilise le premier champion ennemi touché et qui se propage ensuite vers les champions non infectés proches, les immobilisant eux aussi en les touchant.",
+            "description": "Varus lance une vrille de corruption, immobilisant le premier champion touché pendant 2 sec et infligeant 150/250/350 (+100% AP) pts de dégâts magiques. Les ennemis immobilisés reçoivent 3 effets Meurtrissure sur la durée.\nLa corruption se propage ensuite vers les champions ennemis non infectés. Si elle les atteint, elle leur inflige les mêmes dégâts et les immobilise.",
+            "markup": "Varus lance une vrille de corruption, <status>immobilisant</status> le premier champion touché pendant <number of=\"RootDuration\">2</number> sec et infligeant <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% AP)</number> pts de dégâts magiques</magicDamage>. Les ennemis <status>immobilisés</status> reçoivent <number of=\"PassiveStacks\">3</number> effets <keywordMajor>Meurtrissure</keywordMajor> sur la durée.<br><br>La corruption se propage ensuite vers les champions ennemis non infectés. Si elle les atteint, elle leur inflige les mêmes dégâts et les <status>immobilise</status>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "PassiveStacks": [
+                    3
+                ],
+                "PassiveStacksAdded": [
+                    3
+                ],
+                "RootDuration": [
+                    2
+                ],
+                "TimeBetweenStackAddition": [
+                    0.5
+                ],
+                "VarusRLeashTimer": [
+                    1.75
+                ],
+                "VarusRTargetAcquisitionRange": [
+                    650
+                ],
+                "VarusRTargetLeashRange": [
+                    600
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Longue portée",
+        "Attaque auto"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01706
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VarusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VarusCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

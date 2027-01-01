@@ -1,0 +1,1359 @@
+{
+    "id": 799,
+    "alias": "Ambessa",
+    "name": "アンベッサ",
+    "title": "戦乱の母",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/799.png",
+    "resource": "気",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmbessaPassive",
+            "name": "ドレイクハウンドの猛攻",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_passive.png",
+            "ranks": 1,
+            "range": [
+                350
+            ],
+            "summary": "スキルを発動中に通常攻撃または移動操作をすると、スキル発動後に短い距離をダッシュして、次の通常攻撃の射程距離、ダメージ、攻撃速度が増加し、気を回復する。",
+            "description": "スキル発動時に通常攻撃か移動操作をすると、スキル使用後にその方向にダッシュする。\nスキルの詠唱を開始するごとに、4秒のチャージを付与する(最大3)。チャージ中、射程距離が75 、攻撃速度が50% 増加する。通常攻撃はチャージを1つ消費して5–25 (レベル 1–18) (+20% 増加攻撃力)の物理ダメージを与え、40/55/70 (レベル 1/7/13)の気を回復する。",
+            "details": "詠唱時間、スキルの効果時間、または攻撃中に発された指示は保存される。スキルまたは攻撃が終了すると、一番最近保存された指示が実行される。チャージ攻撃の予備動作はキャンセルできない。スキル詠唱中に攻撃指示を発した後に停止指示を発すると、ダッシュがキャンセルされるが、ターゲットが射程範囲内にいる場合は攻撃指示は維持される。",
+            "markup": "スキル発動時に通常攻撃か移動操作をすると、スキル使用後にその方向にダッシュする。<br><br>スキルの詠唱を開始するごとに、<number of=\"Attack_Buff_Duration\">4</number>秒のチャージを付与する(最大<number of=\"Attack_Buff_Max_Stacks\">3</number>)。チャージ中、<attention>射程距離が<number of=\"Attack_Range_Amount\">75</number> </attention>、<attackSpeed>攻撃速度が<number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">50%</number> </attackSpeed>増加する。通常攻撃はチャージを1つ消費して<physicalDamage><number of=\"Calc_OnHit_Damage_Flat\">5–25 (レベル 1–18) (+20% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<keywordMajor><number of=\"Calc_OnHit_Energy_Refund\">40/55/70 (レベル 1/7/13)</number>の気</keywordMajor>を回復する。",
+            "values": {
+                "Attack_Buff_Duration": [
+                    4
+                ],
+                "Attack_Buff_Max_Stacks": [
+                    3
+                ],
+                "Attack_Range_Amount": [
+                    75
+                ],
+                "Attack_Range_Total": [
+                    200
+                ],
+                "Attack_Speed": [
+                    0.5
+                ],
+                "Buffer_Dash_Distance": [
+                    350
+                ],
+                "Buffer_Dash_Forgiveness_Window": [
+                    0.275
+                ],
+                "Buffer_Dash_Min_Distance": [
+                    175
+                ],
+                "Buffer_Dash_Time": [
+                    0.3
+                ],
+                "Buffer_Dash_W_Forgiveness_Window": [
+                    0.25
+                ],
+                "Buffer_Dash_Wall_Forgiveness": [
+                    500
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Damage_Flat": {
+                    "text": "5–25 (レベル 1–18) (+20% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 増加攻撃力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Energy_Refund": {
+                    "text": "40/55/70 (レベル 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70
+                            ]
+                        }
+                    ]
+                },
+                "{01a5d393}": {
+                    "text": "10–50 (レベル 1–18) (+40% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "by": "bonus ad*crit damage",
+                            "text": "40% 増加攻撃力",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10–50 (レベル 1–18)",
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "770/830/890/950 (レベル 1/6/11/16) (+100% 移動速度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                770,
+                                770,
+                                770,
+                                770,
+                                770,
+                                830,
+                                830,
+                                830,
+                                830,
+                                830,
+                                890,
+                                890,
+                                890,
+                                890,
+                                890,
+                                950,
+                                950,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 移動速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d87d470b}": {
+                    "text": "0",
+                    "parts": []
+                }
+            },
+            "castRange": [
+                350
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AmbessaQ",
+            "name": "カニングスイープ/サンダリングスラム",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 気",
+            "range": [
+                650
+            ],
+            "summary": "両手のドレイクハウンドを自身の前方に向かって半円状に振り回し、刃が当たった敵に追加ダメージを与える。敵に攻撃が命中すると、次に発動するこのスキルが短時間変化し、自身の前方に向かって両手のドレイクハウンドを直線状に叩きつけ、最初に命中した敵に追加ダメージを与える。",
+            "description": "カニングスイープ: 両手の武器を自身の前方に向かって振り回し、範囲の最端部にいる敵に40/60/80/100/120 (+60% 増加攻撃力) + 最大体力の4/4.5/5/5.5/6% (+3% / 100 増加攻撃力)の物理ダメージを与える。その他の敵はすべて50%のダメージを受ける。その後「サンダリングスラム」を構える。\nサンダリングスラム: 敵に刃を叩きつけ、最初に当たった敵に50/75/100/125/150 (+90% 増加攻撃力) + 最大体力の4/4.5/5/5.5/6% (+4% / 100 増加攻撃力)の物理ダメージを与える。その他の敵はすべて50%のダメージを受ける。",
+            "details": "モンスターには追加で75の物理ダメージを与える。\nモンスターに対する体力割合ダメージは100–300 (レベル 1–18)が上限。",
+            "markup": "<spellActive>カニングスイープ</spellActive>: 両手の武器を自身の前方に向かって振り回し、範囲の最端部にいる敵に<physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+60% 増加攻撃力)</number> + 最大体力の<number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+3% / 100 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。その他の敵はすべて<number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number>のダメージを受ける。その後「<spellActive>サンダリングスラム</spellActive>」を構える。<br><br><spellActive>サンダリングスラム</spellActive>: 敵に刃を叩きつけ、最初に当たった敵に<physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+90% 増加攻撃力)</number> + 最大体力の<number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+4% / 100 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。その他の敵はすべて<number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number>のダメージを受ける。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "カニングスイープ | ダメージ",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "カニングスイープ | 最大体力に対するダメージ率",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "サンダリングスラム | ダメージ",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "サンダリングスラム | 最大体力に対するダメージ率",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "Damage_1_BAD_Ratio": [
+                    0.6
+                ],
+                "Damage_1_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Damage_1_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_1_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Damage_2_BAD_Ratio": [
+                    0.9
+                ],
+                "Damage_2_Base": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Damage_2_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_2_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Swap_Duration": [
+                    4
+                ],
+                "Swap_Static_Cooldown": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_1_Max": {
+                    "text": "40/60/80/100/120 (+60% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 増加攻撃力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+3% / 100 増加攻撃力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 増加攻撃力",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Max": {
+                    "text": "50/75/100/125/150 (+90% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 増加攻撃力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+4% / 100 増加攻撃力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 増加攻撃力",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Flat_Bonus": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Percent_Cap": {
+                    "text": "100–300 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "{1442dbe0}": {
+                    "text": "2/2.25/2.5/2.75/3% (+2% / 100 増加攻撃力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 増加攻撃力",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "{17768f39}": {
+                    "text": "2/2.25/2.5/2.75/3% (+1.5% / 100 増加攻撃力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.5% / 100 増加攻撃力",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "{3ce89b9e}": {
+                    "text": "25/37.5/50/62.5/75 (+45% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                37.5,
+                                50,
+                                62.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% 増加攻撃力",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{a7907b77}": {
+                    "text": "20/30/40/50/60 (+30% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 増加攻撃力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage_1_BAD_Ratio": [
+                            0.45
+                        ],
+                        "Damage_1_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ],
+                        "Damage_2_BAD_Ratio": [
+                            0.7
+                        ],
+                        "Damage_2_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage_1_Max": {
+                            "text": "40/60/80/100/120 (+45% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "45% 増加攻撃力",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_1_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+3% / 100 増加攻撃力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 増加攻撃力",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Max": {
+                            "text": "50/75/100/125/150 (+70% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% 増加攻撃力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+4% / 100 増加攻撃力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "4% / 100 増加攻撃力",
+                                    "values": [
+                                        0.0004
+                                    ]
+                                }
+                            ]
+                        },
+                        "{1442dbe0}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+2% / 100 増加攻撃力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 増加攻撃力",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "{17768f39}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+1.5% / 100 増加攻撃力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 増加攻撃力",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "{3ce89b9e}": {
+                            "text": "25/37.5/50/62.5/75 (+35% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        37.5,
+                                        50,
+                                        62.5,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% 増加攻撃力",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a7907b77}": {
+                            "text": "20/30/40/50/60 (+22.5% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "22.5% 増加攻撃力",
+                                    "values": [
+                                        0.225
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "カニングスイープ: 両手の武器を自身の前方に向かって振り回し、範囲の最端部にいる敵に40/60/80/100/120 (+45% 増加攻撃力) + 最大体力の2/2.75/3.5/4.25/5% (+3% / 100 増加攻撃力)の物理ダメージを与える。その他の敵はすべて50%のダメージを受ける。その後「サンダリングスラム」を構える。\nサンダリングスラム: 敵に刃を叩きつけ、最初に当たった敵に50/75/100/125/150 (+70% 増加攻撃力) + 最大体力の2/2.75/3.5/4.25/5% (+4% / 100 増加攻撃力)の物理ダメージを与える。その他の敵はすべて50%のダメージを受ける。",
+                    "markup": "<spellActive>カニングスイープ</spellActive>: 両手の武器を自身の前方に向かって振り回し、範囲の最端部にいる敵に<physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+45% 増加攻撃力)</number> + 最大体力の<number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+3% / 100 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。その他の敵はすべて<number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number>のダメージを受ける。その後「<spellActive>サンダリングスラム</spellActive>」を構える。<br><br><spellActive>サンダリングスラム</spellActive>: 敵に刃を叩きつけ、最初に当たった敵に<physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+70% 増加攻撃力)</number> + 最大体力の<number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+4% / 100 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。その他の敵はすべて<number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number>のダメージを受ける。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AmbessaW",
+            "name": "断交",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 気",
+            "range": [
+                325
+            ],
+            "summary": "シールドを獲得し、少しの間身構えた後地面を叩きつけて周囲の敵にダメージを与える。身構えている間にミニオン以外からのダメージをブロックしていた場合、このスキルの与えるダメージが増加する。",
+            "description": "1.5秒間50–320 (レベル 1–18) (+150% 増加攻撃力)のシールドを獲得し、0.5秒間構える。その後地面を叩きつけ、周囲の敵に50/75/100/125/150 (+50% 増加攻撃力)の物理ダメージを与える。敵チャンピオン、大型モンスター、建造物からのダメージをブロックしていた場合、周囲の敵への物理ダメージは75/112.5/150/187.5/225 (+75% 増加攻撃力)に増加する。",
+            "markup": "<number of=\"Shield_Duration\">1.5</number>秒間<shield><number of=\"Calc_Shield\">50–320 (レベル 1–18) (+150% 増加攻撃力)</number>のシールド</shield>を獲得し、<number of=\"Buff_Duration\">0.5</number>秒間構える。その後地面を叩きつけ、周囲の敵に<physicalDamage><number of=\"Calc_Damage_Low\">50/75/100/125/150 (+50% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。敵チャンピオン、大型モンスター、建造物からのダメージをブロックしていた場合、周囲の敵への<physicalDamage>物理ダメージは<number of=\"Calc_Damage_High\">75/112.5/150/187.5/225 (+75% 増加攻撃力)</number></physicalDamage>に増加する。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Buff_Duration": [
+                    0.5
+                ],
+                "DamageADRatio": [
+                    0.5
+                ],
+                "Dash_Delay": [
+                    0.225
+                ],
+                "HighDamageMultiplier": [
+                    1.5
+                ],
+                "Shield_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_High": {
+                    "text": "75/112.5/150/187.5/225 (+75% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 増加攻撃力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Low": {
+                    "text": "50/75/100/125/150 (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield": {
+                    "text": "50–320 (レベル 1–18) (+150% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65.8824,
+                                81.7647,
+                                97.6471,
+                                113.529,
+                                129.412,
+                                145.294,
+                                161.176,
+                                177.059,
+                                192.941,
+                                208.824,
+                                224.706,
+                                240.588,
+                                256.471,
+                                272.353,
+                                288.235,
+                                304.118,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 増加攻撃力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AmbessaE",
+            "name": "ラセレイト",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 気",
+            "range": [
+                325
+            ],
+            "summary": "両手のドレイクハウンドを自身の周囲に振り回し、付近の敵にダメージとスロウ効果を与える。このスキルから「ドレイクハウンドの猛攻」を発動すると、ダッシュ終了後にもう一度攻撃する。",
+            "description": "周囲に鎖を振り回し、40/60/80/100/120 (+50% 増加攻撃力)の物理ダメージを与え、99%のスロウ効果を与える(1秒かけて徐々に戻る)。このスキルから 「 ドレイクハウンドの猛攻 」 を発動すると、もう一度攻撃する。",
+            "markup": "周囲に鎖を振り回し、<physicalDamage><number of=\"Calc_Damage_Flat\">40/60/80/100/120 (+50% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<status><number of=\"Slow_Amount\" times=\"100\" unit=\"%\">99%</number></status>の<status>スロウ効果</status>を与える(<number of=\"Slow_Duration\">1</number>秒かけて徐々に戻る)。このスキルから<spellName> 「 ドレイクハウンドの猛攻 」 </spellName>を発動すると、もう一度攻撃する。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "Damage_Flat_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Flat": {
+                    "text": "40/60/80/100/120 (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.225,
+            "castRange": [
+                325
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AmbessaR",
+            "name": "公開処刑",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "costText": "コスト無し",
+            "range": [
+                1250
+            ],
+            "summary": "指定した直線上の最も遠い敵チャンピオンの場所までブリンクし、到着時に敵にサプレッション効果を付与する。その後、敵を地面に叩きつけ、ダメージを与えスタンさせる。",
+            "description": "自動効果: 10/20/30%の 物理防御貫通を獲得し、スキルで自身が与えたダメージの15/17.5/20% (+50% × ライフスティール)を回復する。\n発動効果: アンストッパブル状態となり、直線上の最も遠い敵チャンピオンにブリンクし、対象に0.75秒間サプレッション効果を与え、地面に叩きつけて150/250/350 (+80% 増加攻撃力)の物理ダメージと0.4秒間のスタン効果を与える。",
+            "details": "回復効果はミニオンに対しては25%、モンスターに対しては25%になる。",
+            "markup": "<spellPassive>自動効果</spellPassive>: <armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">10/20/30%</number>の 物理防御貫通</armorPen>を獲得し、スキルで<healing>自身が与えたダメージの<number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × ライフスティール)</number>を回復</healing>する。<br><br><spellActive>発動効果</spellActive>: <attention>アンストッパブル</attention>状態となり、直線上の最も遠い敵チャンピオンにブリンクし、対象に<number of=\"Suppress_Duration\">0.75</number>秒間<status>サプレッション効果</status>を与え、地面に叩きつけて<physicalDamage><number of=\"Calc_Damage\">150/250/350 (+80% 増加攻撃力)</number>の物理ダメージ</physicalDamage>と<number of=\"Stun_Duration\">0.4</number>秒間の<status>スタン効果</status>を与える。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "物理防御貫通",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "体力回復量",
+                    "text": "15/17.5/20%"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "Armor_Penetration": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Omnivamp": [
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "Omnivamp_LifeStealScaling": [
+                    0.5
+                ],
+                "Omnivamp_MinionMod": [
+                    0.25
+                ],
+                "Omnivamp_MonsterMod": [
+                    0.25
+                ],
+                "Stun_Duration": [
+                    0.4
+                ],
+                "Suppress_Duration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Calc_Damage": {
+                    "text": "150/250/350 (+80% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 増加攻撃力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Omnivamp": {
+                    "text": "15/17.5/20% (+50% × ライフスティール)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "life steal",
+                            "text": "50% × ライフスティール",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ],
+                        "Armor_Penetration": [
+                            0.075,
+                            0.15,
+                            0.225
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage": {
+                            "text": "150/250/350 (+70% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% 増加攻撃力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: 7.5/15/22.5%の 物理防御貫通を獲得し、スキルで自身が与えたダメージの15/17.5/20% (+50% × ライフスティール)を回復する。\n発動効果: アンストッパブル状態となり、直線上の最も遠い敵チャンピオンにブリンクし、対象に0.75秒間サプレッション効果を与え、地面に叩きつけて150/250/350 (+70% 増加攻撃力)の物理ダメージと0.4秒間のスタン効果を与える。",
+                    "markup": "<spellPassive>自動効果</spellPassive>: <armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">7.5/15/22.5%</number>の 物理防御貫通</armorPen>を獲得し、スキルで<healing>自身が与えたダメージの<number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × ライフスティール)</number>を回復</healing>する。<br><br><spellActive>発動効果</spellActive>: <attention>アンストッパブル</attention>状態となり、直線上の最も遠い敵チャンピオンにブリンクし、対象に<number of=\"Suppress_Duration\">0.75</number>秒間<status>サプレッション効果</status>を与え、地面に叩きつけて<physicalDamage><number of=\"Calc_Damage\">150/250/350 (+70% 増加攻撃力)</number>の物理ダメージ</physicalDamage>と<number of=\"Stun_Duration\">0.4</number>秒間の<status>スタン効果</status>を与える。"
+                }
+            },
+            "castTime": 0.7,
+            "castRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "機動性",
+        "ダイブ"
+    ],
+    "since": "14.22",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0204
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmbessaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1157 @@
+{
+    "id": 80,
+    "alias": "Pantheon",
+    "name": "Pantheon",
+    "title": "หอกไร้เทียมทาน",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/80.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 40,
+        "armorPerLevel": 4.95,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.95,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 109,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 317,
+        "manaPerLevel": 31,
+        "manaRegen": 1.47,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PantheonPassive",
+            "name": "Mortal Will",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_passive.png",
+            "ranks": 1,
+            "summary": "ทุก ๆ การโจมตีหรือการใช้สกิลไม่กี่ครั้ง จะทำให้สกิลต่อไปของ Pantheon มีพลังมากขึ้น",
+            "description": "หลังจากโจมตีหรือใช้สกิล 5 ครั้ง Pantheon จะเสริมพลังให้กับการใช้สกิลครั้งถัดไป",
+            "markup": "หลังจากโจมตีหรือใช้สกิล <number of=\"ActionsToEmpower\">5</number> ครั้ง Pantheon จะเสริมพลังให้กับการใช้สกิลครั้งถัดไป",
+            "values": {
+                "ActionsToEmpower": [
+                    5
+                ],
+                "CritThreshold": [
+                    -1
+                ],
+                "OutOfCombatTimer": [
+                    15
+                ],
+                "PhalanxDuration": [
+                    3
+                ],
+                "QDamageAmp": [
+                    0.4
+                ],
+                "QDamageAmpMelee": [
+                    0.7
+                ],
+                "QExtraAttacks": [
+                    1
+                ]
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "PantheonQ",
+            "name": "Comet Spear",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.25,
+                9.5,
+                8.75,
+                8
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 มานา",
+            "range": [
+                575
+            ],
+            "summary": "Pantheon จะแทงหรือเหวี่ยงหอกของเขาไปยังทิศทางที่เลือก",
+            "description": "กดใช้: Pantheon แทงหอกของเขาไปข้างหน้า สร้างความเสียหายกายภาพ 70/100/130/160/190 (+115% โบนัสพลังโจมตี) หน่วย แก่ศัตรูที่โดน คืนคูลดาวน์ 60% จากคูลดาวน์สกิลนี้\nกดค้าง: Pantheon ขว้างหอกของเขาออกไป สร้างความเสียหายกายภาพ 70/100/130/160/190 (+50% พลังเวท) (+115% โบนัสพลังโจมตี) หน่วย แก่ศัตรูตัวแรกที่โดน และลดลง 50% สำหรับเป้าหมายถัดไป\nสกิลนี้จะเสริมพลังกับศัตรูที่มีพลังชีวิตต่ำกว่า 20% โดยจะสร้างความเสียหายกายภาพ 155/230/305/380/455 (+230% โบนัสพลังโจมตี) หน่วยแทน\nโบนัส Mortal Will: สร้างความเสียหายกายภาพเพิ่มเติม 20–240 (เลเวล 1–18) (+115% โบนัสพลังโจมตี) หน่วย",
+            "details": "สร้างความเสียหาย 80% แก่มอนสเตอร์\nสร้างความเสียหาย 70% แก่มินเนี่ยน",
+            "markup": "<font color='#FF8C00'>กดใช้:</font> Pantheon แทงหอกของเขาไปข้างหน้า สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"TapDamageCalc\">70/100/130/160/190 (+115% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> แก่ศัตรูที่โดน คืนคูลดาวน์ <number of=\"TapCooldownRefund\" times=\"100\" unit=\"%\">60%</number> จากคูลดาวน์สกิลนี้<br><br><font color='#FF8C00'>กดค้าง:</font> Pantheon ขว้างหอกของเขาออกไป สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"HoldDamageCalc\">70/100/130/160/190 (+50% พลังเวท) (+115% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> แก่ศัตรูตัวแรกที่โดน และลดลง <number of=\"DamageFalloff\" times=\"100\" unit=\"%\">50%</number> สำหรับเป้าหมายถัดไป<br><br>สกิลนี้จะเสริมพลังกับศัตรูที่มีพลังชีวิตต่ำกว่า <number of=\"CritHealthThreshold\" times=\"100\" unit=\"%\">20%</number> โดยจะสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"ExecuteDamageCalcModified\">155/230/305/380/455 (+230% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>แทน<br><br><font color='#EDDA74'>โบนัส Mortal Will:</font> สร้าง<physicalDamage>ความเสียหายกายภาพเพิ่มเติม <number of=\"EmpoweredDamageCalc\">20–240 (เลเวล 1–18) (+115% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายพื้นฐาน",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "ความเสียหายประหารพื้นฐาน",
+                    "text": "155/230/305/380/455"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "11/10.25/9.5/8.75/8"
+                }
+            ],
+            "values": {
+                "CritHealthThreshold": [
+                    0.2
+                ],
+                "DamageFalloff": [
+                    0.5
+                ],
+                "ExecuteBaseDamage": [
+                    155,
+                    230,
+                    305,
+                    380,
+                    455
+                ],
+                "HoldDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "HoldExecuteDamage": [
+                    85,
+                    130,
+                    175,
+                    220,
+                    265
+                ],
+                "HoldRange": [
+                    1200
+                ],
+                "MinTimeHoldCast": [
+                    0.35
+                ],
+                "MinionDamageMod": [
+                    0.7
+                ],
+                "MonsterDamageMod": [
+                    0.8
+                ],
+                "SelfSlow": [
+                    0.1
+                ],
+                "TapCooldownRefund": [
+                    0.6
+                ],
+                "TapDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageCalc": {
+                    "text": "20–240 (เลเวล 1–18) (+115% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                32.9412,
+                                45.8824,
+                                58.8235,
+                                71.7647,
+                                84.7059,
+                                97.6471,
+                                110.588,
+                                123.529,
+                                136.471,
+                                149.412,
+                                162.353,
+                                175.294,
+                                188.235,
+                                201.176,
+                                214.118,
+                                227.059,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% โบนัสพลังโจมตี",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteDamageCalcModified": {
+                    "text": "155/230/305/380/455 (+230% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                155,
+                                230,
+                                305,
+                                380,
+                                455
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "230% โบนัสพลังโจมตี",
+                            "values": [
+                                2.3
+                            ]
+                        }
+                    ]
+                },
+                "HoldDamageCalc": {
+                    "text": "70/100/130/160/190 (+50% พลังเวท) (+115% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% โบนัสพลังโจมตี",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "TapDamageCalc": {
+                    "text": "70/100/130/160/190 (+115% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% โบนัสพลังโจมตี",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                },
+                "{6fc04dc0}": {
+                    "text": "85/130/175/220/265 (+115% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                220,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% โบนัสพลังโจมตี",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.8
+            ],
+            "missiles": [
+                {
+                    "spell": "PantheonQMissile",
+                    "speed": 2700,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                575
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PantheonW",
+            "name": "Shield Vault",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Pantheon พุ่งเข้าหาเป้าหมาย สร้างความเสียหายและสตันพวกเขา",
+            "description": "Pantheon กระโดดเข้าหาเป้าหมายของเขา สตันเป้าหมายเป็นเวลา 1 วินาที และสร้างความเสียหายกายภาพจากพลังชีวิตสูงสุด 6/6.5/7/7.5/8% (+1.5% / 100 พลังเวท) (+0.4% / 100 โบนัสพลังชีวิต)\nโบนัส Mortal Will: การโจมตีครั้งถัดไปของ Pantheon จะโจมตี 3 ครั้ง สร้างความเสียหายกายภาพทั้งหมด 120–165% (เลเวล 1–18) พลังโจมตี หน่วย",
+            "details": "สร้างความเสียหายแก่มินเนี่ยนและมอนสเตอร์ได้ต่ำสุด 60 หน่วย และสูงสุดที่ 150 หน่วย",
+            "markup": "Pantheon กระโดดเข้าหาเป้าหมายของเขา <status>สตัน</status>เป้าหมายเป็นเวลา <number of=\"StunDuration\">1</number> วินาที และสร้าง<physicalDamage>ความเสียหายกายภาพจากพลังชีวิตสูงสุด <number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+1.5% / 100 พลังเวท) (+0.4% / 100 โบนัสพลังชีวิต)</number></physicalDamage><br><br><keywordMajor>โบนัส Mortal Will:</keywordMajor> การโจมตีครั้งถัดไปของ Pantheon จะโจมตี <number of=\"EmpoweredNumHits\">3</number> ครั้ง สร้าง<physicalDamage>ความเสียหายกายภาพทั้งหมด <number of=\"EmpoweredDamageMultCalcModified\">120–165% (เลเวล 1–18) พลังโจมตี</number> หน่วย</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "พลังชีวิตสูงสุด %",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    0
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "EmpoweredDamageMult": [
+                    0.6
+                ],
+                "EmpoweredNumHits": [
+                    3
+                ],
+                "MaxHealthDamage": [
+                    0.06,
+                    0.065,
+                    0.07,
+                    0.075,
+                    0.08
+                ],
+                "MaxHealthPer100AP": [
+                    0.00015
+                ],
+                "MonsterDamageCap": [
+                    150
+                ],
+                "MonsterDamageMin": [
+                    60
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "100% พลังเวท",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredDamageMultCalcModified": {
+                    "text": "120–165% (เลเวล 1–18) พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120–165% (เลเวล 1–18) พลังโจมตี",
+                            "levels": [
+                                1.2,
+                                1.22647,
+                                1.25294,
+                                1.27941,
+                                1.30588,
+                                1.33235,
+                                1.35882,
+                                1.38529,
+                                1.41176,
+                                1.43824,
+                                1.46471,
+                                1.49118,
+                                1.51765,
+                                1.54412,
+                                1.57059,
+                                1.59706,
+                                1.62353,
+                                1.65
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "6/6.5/7/7.5/8% (+1.5% / 100 พลังเวท) (+0.4% / 100 โบนัสพลังชีวิต)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 พลังเวท",
+                            "values": [
+                                0.00015
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% / 100 โบนัสพลังชีวิต",
+                            "values": [
+                                4e-05
+                            ]
+                        }
+                    ]
+                },
+                "{1b016817}": {
+                    "text": "40–55% (เลเวล 1–18) พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40–55% (เลเวล 1–18) พลังโจมตี",
+                            "levels": [
+                                0.4,
+                                0.408824,
+                                0.417647,
+                                0.426471,
+                                0.435294,
+                                0.444118,
+                                0.452941,
+                                0.461765,
+                                0.470588,
+                                0.479412,
+                                0.488235,
+                                0.497059,
+                                0.505882,
+                                0.514706,
+                                0.523529,
+                                0.532353,
+                                0.541176,
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthPer100AP": [
+                            0.0002
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthDamageCalc": {
+                            "text": "6/6.5/7/7.5/8% (+2% / 100 พลังเวท) (+0.4% / 100 โบนัสพลังชีวิต)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06,
+                                        0.065,
+                                        0.07,
+                                        0.075,
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% / 100 พลังเวท",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.4% / 100 โบนัสพลังชีวิต",
+                                    "values": [
+                                        4e-05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pantheon กระโดดเข้าหาเป้าหมายของเขา สตันเป้าหมายเป็นเวลา 1 วินาที และสร้างความเสียหายกายภาพจากพลังชีวิตสูงสุด 6/6.5/7/7.5/8% (+2% / 100 พลังเวท) (+0.4% / 100 โบนัสพลังชีวิต)\nโบนัส Mortal Will: การโจมตีครั้งถัดไปของ Pantheon จะโจมตี 3 ครั้ง สร้างความเสียหายกายภาพทั้งหมด 120–165% (เลเวล 1–18) พลังโจมตี หน่วย",
+                    "markup": "Pantheon กระโดดเข้าหาเป้าหมายของเขา <status>สตัน</status>เป้าหมายเป็นเวลา <number of=\"StunDuration\">1</number> วินาที และสร้าง<physicalDamage>ความเสียหายกายภาพจากพลังชีวิตสูงสุด <number of=\"MaxHealthDamageCalc\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+2% / 100 พลังเวท) (+0.4% / 100 โบนัสพลังชีวิต)</number></physicalDamage><br><br><keywordMajor>โบนัส Mortal Will:</keywordMajor> การโจมตีครั้งถัดไปของ Pantheon จะโจมตี <number of=\"EmpoweredNumHits\">3</number> ครั้ง สร้าง<physicalDamage>ความเสียหายกายภาพทั้งหมด <number of=\"EmpoweredDamageMultCalcModified\">120–165% (เลเวล 1–18) พลังโจมตี</number> หน่วย</physicalDamage>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PantheonE",
+            "name": "Aegis Assault",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 มานา",
+            "range": [
+                400
+            ],
+            "summary": "Pantheon ตั้งโล่ของเขาขึ้นมา ต้านทานความเสียหายทั้งหมดจากด้านหน้า และโจมตีอย่างต่อเนื่องด้วยหอกของเขา",
+            "description": "Pantheon ตั้งโล่ของเขาขึ้นมาและจู่โจมศัตรูในทิศทางที่เลือกเป็นเวลา 1.5 วินาที ทำให้เขาไม่ได้รับความเสียหายที่ไม่ได้มาจากป้อมปราการในทิศทางนั้น และสร้างความเสียหายกายภาพ 100% พลังโจมตี หน่วยภายในช่วงเวลานั้น เมื่อร่ายเสร็จ Pantheon จะกระแทกโล่ของเขาออกไป สร้างความเสียหายกายภาพ 55/105/155/205/255 (+150% โบนัสพลังโจมตี) หน่วย\nโบนัส Mortal Will: เมื่อ Pantheon กระแทกโล่ของเขา เขาจะได้รับเกราะ 5–30 (เลเวล 1–18) (+2.5% โบนัสพลังชีวิต) หน่วย และต้านทานเวท 5–30 (เลเวล 1–18) (+2.5% โบนัสพลังชีวิต) หน่วยเป็นเวลา 4 วินาที และได้รับความเร็วเคลื่อนที่ 60% เป็นเวลา 1.5 วินาที",
+            "details": "กดใช้ซ้ำเพื่อหยุดสกิลก่อนเวลา (Pantheon จะยังคงกระแทกโล่ของเขาเป็นการโจมตีครั้งสุดท้าย)\nความเสียหายต่อมินเนี่ยนจะถูกลดลง 50%",
+            "markup": "Pantheon ตั้งโล่ของเขาขึ้นมาและจู่โจมศัตรูในทิศทางที่เลือกเป็นเวลา <number of=\"ShieldDuration\">1.5</number> วินาที ทำให้เขาไม่ได้รับความเสียหายที่ไม่ได้มาจากป้อมปราการในทิศทางนั้น และสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"DamageCalc\">100% พลังโจมตี</number> หน่วย</physicalDamage>ภายในช่วงเวลานั้น เมื่อร่ายเสร็จ Pantheon จะกระแทกโล่ของเขาออกไป สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"ShieldDamageCalc\">55/105/155/205/255 (+150% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> <br><br><font color='#EDDA74'>โบนัส Mortal Will:</font> เมื่อ Pantheon กระแทกโล่ของเขา เขาจะได้รับ<scaleArmor>เกราะ <number of=\"ResistsCalc\">5–30 (เลเวล 1–18) (+2.5% โบนัสพลังชีวิต)</number> หน่วย</scaleArmor> และ<scaleMR>ต้านทานเวท <number of=\"ResistsCalc\">5–30 (เลเวล 1–18) (+2.5% โบนัสพลังชีวิต)</number> หน่วย</scaleMR>เป็นเวลา <number of=\"ResistsDuration\">4</number> วินาที และได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"SpeedAmount\" times=\"100\" unit=\"%\">60%</number></speed> เป็นเวลา <number of=\"SpeedDuration\">1.5</number> วินาที<br>",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Shield Slam Damage",
+                    "text": "55/105/155/205/255"
+                }
+            ],
+            "values": {
+                "AttacksPerSecond": [
+                    4
+                ],
+                "MinionDamageReduction": [
+                    0.5
+                ],
+                "RecastLockout": [
+                    0.3
+                ],
+                "ResistsDuration": [
+                    4
+                ],
+                "SelfSlowAmount": [
+                    0
+                ],
+                "ShieldBaseDamage": [
+                    55,
+                    105,
+                    155,
+                    205,
+                    255
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldSwipeRadius": [
+                    375
+                ],
+                "SpearStrikesRadius": [
+                    525
+                ],
+                "SpeedAmount": [
+                    0.6
+                ],
+                "SpeedDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "100% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredDamageCalc": {
+                    "text": "167% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "167% พลังโจมตี",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                },
+                "HealCalc": {
+                    "text": "40–215 (เลเวล 1–18) (+150% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                155,
+                                175,
+                                195,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% โบนัสพลังโจมตี",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "ResistsCalc": {
+                    "text": "5–30 (เลเวล 1–18) (+2.5% โบนัสพลังชีวิต)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.47059,
+                                7.94118,
+                                9.41176,
+                                10.8824,
+                                12.3529,
+                                13.8235,
+                                15.2941,
+                                16.7647,
+                                18.2353,
+                                19.7059,
+                                21.1765,
+                                22.6471,
+                                24.1176,
+                                25.5882,
+                                27.0588,
+                                28.5294,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% โบนัสพลังชีวิต",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "ShieldDamageCalc": {
+                    "text": "55/105/155/205/255 (+150% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                105,
+                                155,
+                                205,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% โบนัสพลังโจมตี",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{e62bc5e9}": {
+                    "text": "16.7% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "16.7% พลังโจมตี",
+                            "values": [
+                                0.167
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.5
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                400
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PantheonR",
+            "name": "Grand Starfall",
+            "icon": "game/assets/characters/pantheon/hud/icons2d/pantheon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                165,
+                150
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                5500
+            ],
+            "summary": "Pantheon รวบรวมพลังในตัวเขาและกระโดดขึ้นไปในอากาศ แล้วพุ่งลงมายังพื้นที่เป้าหมายเหมือนดาวตก",
+            "description": "ติดตัว: Pantheon ได้รับเจาะเกราะ 10/20/30%\nกดใช้: Pantheon รวบรวมพลังของเขาเพื่อทะยานขึ้นไปในอากาศ เขาจะปาหอกของเขาจากข้างบนซึ่งสร้างความเสียหายกายภาพ 70/100/130/160/190 (+50% พลังเวท) (+115% โบนัสพลังโจมตี) หน่วย ในพื้นที่เล็ก ๆ และสโลว์ศัตรู 50% เป็นเวลา 2 วินาที\nจากนั้น Pantheon จะพุ่งลงมาเหมือนอุกกาบาตไปยังพื้นที่เป้าหมาย สร้างความเสียหายเวทได้สูงสุดถึง 300/500/700 (+100% พลังเวท) หน่วยกับศัตรูเป็นเส้นตรง (ลดลงได้ถึง 50% ในบริเวณขอบของสกิล)\nสกิลนี้ จะทำให้ Mortal Will พร้อมใช้งานทันที",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> Pantheon ได้รับเจาะเกราะ <number of=\"ArmorPenetration\" times=\"100\" unit=\"%\">10/20/30%</number><br><br><spellActive>กดใช้:</spellActive> Pantheon รวบรวมพลังของเขาเพื่อทะยานขึ้นไปในอากาศ เขาจะปาหอกของเขาจากข้างบนซึ่งสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"PantheonQ:HoldDamageCalc\">70/100/130/160/190 (+50% พลังเวท) (+115% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> ในพื้นที่เล็ก ๆ และ<status>สโลว์</status>ศัตรู <number of=\"SpearSlow\" times=\"100\" unit=\"%\">50%</number> เป็นเวลา <number of=\"SpearSlowDuration\">2</number> วินาที <br><br>จากนั้น Pantheon จะพุ่งลงมาเหมือนอุกกาบาตไปยังพื้นที่เป้าหมาย สร้าง<magicDamage>ความเสียหายเวทได้สูงสุดถึง <number of=\"DamageCalc\">300/500/700 (+100% พลังเวท)</number> หน่วย</magicDamage>กับศัตรูเป็นเส้นตรง (ลดลงได้ถึง <number of=\"EdgeDamageReduction\" times=\"100\" unit=\"%\">50%</number> ในบริเวณขอบของสกิล)<br><br>สกิลนี้ จะทำให้ <font color='#EDDA74'>Mortal Will</font> พร้อมใช้งานทันที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "180/165/150"
+                },
+                {
+                    "name": "เจาะเกราะ",
+                    "text": "10/20/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ArmorPenetration": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "BaseDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "CancelCooldown": [
+                    30
+                ],
+                "EdgeDamageReduction": [
+                    0.5
+                ],
+                "Radius": [
+                    450
+                ],
+                "SpearSlow": [
+                    0.5
+                ],
+                "SpearSlowDuration": [
+                    2
+                ],
+                "SweetSpotRadius": [
+                    125
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "300/500/700 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "150/250/350 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PantheonQ:HoldDamageCalc": {
+                    "text": "70/100/130/160/190 (+50% พลังเวท) (+115% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "115% โบนัสพลังโจมตี",
+                            "values": [
+                                1.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "DamageCalc": {
+                            "text": "300/500/700 (+150% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        500,
+                                        700
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% พลังเวท",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinDamage": {
+                            "text": "150/250/350 (+75% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% พลังเวท",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: Pantheon ได้รับเจาะเกราะ 10/20/30%\nกดใช้: Pantheon รวบรวมพลังของเขาเพื่อทะยานขึ้นไปในอากาศ เขาจะปาหอกของเขาจากข้างบนซึ่งสร้างความเสียหายกายภาพ 70/100/130/160/190 (+50% พลังเวท) (+115% โบนัสพลังโจมตี) หน่วย ในพื้นที่เล็ก ๆ และสโลว์ศัตรู 50% เป็นเวลา 2 วินาที\nจากนั้น Pantheon จะพุ่งลงมาเหมือนอุกกาบาตไปยังพื้นที่เป้าหมาย สร้างความเสียหายเวทได้สูงสุดถึง 300/500/700 (+150% พลังเวท) หน่วยกับศัตรูเป็นเส้นตรง (ลดลงได้ถึง 50% ในบริเวณขอบของสกิล)\nสกิลนี้ จะทำให้ Mortal Will พร้อมใช้งานทันที",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> Pantheon ได้รับเจาะเกราะ <number of=\"ArmorPenetration\" times=\"100\" unit=\"%\">10/20/30%</number><br><br><spellActive>กดใช้:</spellActive> Pantheon รวบรวมพลังของเขาเพื่อทะยานขึ้นไปในอากาศ เขาจะปาหอกของเขาจากข้างบนซึ่งสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"PantheonQ:HoldDamageCalc\">70/100/130/160/190 (+50% พลังเวท) (+115% โบนัสพลังโจมตี)</number> หน่วย</physicalDamage> ในพื้นที่เล็ก ๆ และ<status>สโลว์</status>ศัตรู <number of=\"SpearSlow\" times=\"100\" unit=\"%\">50%</number> เป็นเวลา <number of=\"SpearSlowDuration\">2</number> วินาที <br><br>จากนั้น Pantheon จะพุ่งลงมาเหมือนอุกกาบาตไปยังพื้นที่เป้าหมาย สร้าง<magicDamage>ความเสียหายเวทได้สูงสุดถึง <number of=\"DamageCalc\">300/500/700 (+150% พลังเวท)</number> หน่วย</magicDamage>กับศัตรูเป็นเส้นตรง (ลดลงได้ถึง <number of=\"EdgeDamageReduction\" times=\"100\" unit=\"%\">50%</number> ในบริเวณขอบของสกิล)<br><br>สกิลนี้ จะทำให้ <font color='#EDDA74'>Mortal Will</font> พร้อมใช้งานทันที"
+                }
+            },
+            "castTime": 0.1,
+            "missiles": [
+                {
+                    "spell": "PantheonRMissile",
+                    "speed": 5000,
+                    "width": 250,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "PantheonRMissile2",
+                    "movement": "accelerating",
+                    "speed": 3400,
+                    "width": 450,
+                    "minSpeed": 180,
+                    "maxSpeed": 4000,
+                    "acceleration": -4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "PantheonRMissile3",
+                    "speed": 14000,
+                    "width": 55,
+                    "castRange": [
+                        3350
+                    ]
+                }
+            ],
+            "castRange": [
+                5500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedArea",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "ไดฟ์",
+        "นักดวล"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0181
+        },
+        {
+            "position": "TOP",
+            "share": 0.01529
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PantheonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "PantheonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "PantheonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

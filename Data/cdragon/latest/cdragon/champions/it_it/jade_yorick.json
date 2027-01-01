@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "Yorick",
+    "title": "Il necroforo",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "Alleanza maledetta",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "Yorick subisce danni ridotti e i suoi attacchi base infliggono più danni per ogni evocazione attiva. Nel frattempo, i ghoul di Yorick crescono in proporzione all'attacco fisico e alla salute di Yorick.",
+            "description": "Le abilità di base di Yorick evocano ghoul che hanno 35% attacco fisico attacco fisico, 35% salute massima salute e 0/40/90/150 (Livello 1/6/9/12) velocità di movimento bonus.\nYorick subisce un 5% di danni in meno e i suoi attacchi base infliggono un 5% di danni aggiuntivi per ogni ghoul attivo.",
+            "details": "I ghoul perdono 20% salute massima al secondo.\nI ghoul subiscono 50% danni dalle abilità ad area.\nI ghoul sono immuni ai rallentamenti.",
+            "markup": "Le abilità di base di Yorick evocano <keywordMajor>ghoul</keywordMajor> che hanno <physicalDamage><number of=\"{6a50b248}\">35% attacco fisico</number> attacco fisico</physicalDamage>, <scaleHealth><number of=\"{1b1dbaeb}\">35% salute massima</number> salute</scaleHealth> e <speed><number of=\"{72c6b852}\">0/40/90/150 (Livello 1/6/9/12)</number> velocità di movimento bonus</speed>.<br><br>Yorick subisce un <number of=\"PassiveDamageReductionPerGhoul\" times=\"100\" unit=\"%\">5%</number> di danni in meno e i suoi attacchi base infliggono un <number of=\"PassiveDamageAmpPerGhoul\" times=\"100\" unit=\"%\">5%</number> di danni aggiuntivi per ogni <keywordMajor>ghoul</keywordMajor> attivo.",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% salute massima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% salute massima",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% attacco fisico",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (Livello 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "Segno della guerra",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "Il prossimo attacco di Yorick infligge danni bonus ed evoca un Ghoul spettrale che infligge danni in più e si muove più velocemente dei suoi altri ghoul. Mentre il Ghoul spettrale è vivo, anche Yorick si muove più velocemente.",
+            "description": "L'attacco successivo di Yorick infligge 30/60/90/120/150 (+120% attacco fisico) danni fisici ed evoca un Ghoul spettrale per 5 secondi.\nI Ghoul spettrali hanno 8/16/24/32/40 attacco fisico bonus e 15/20/25/30/35% velocità di movimento bonus. Mentre il ghoul è attivo, Yorick ottiene anche un 15/20/25/30/35% di velocità di movimento.",
+            "details": "30/60/90/120/150 (+240% attacco fisico) danni fisici inflitti con un colpo critico.",
+            "markup": "L'attacco successivo di Yorick infligge <scaleAD><number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% attacco fisico)</number> danni fisici</scaleAD> ed evoca un <keywordMajor>Ghoul spettrale</keywordMajor> per <number of=\"GhoulTime\">5</number> secondi.<br><br>I <keywordMajor>Ghoul spettrali</keywordMajor> hanno <scaleAD><number of=\"BaseSpectralAD\">8/16/24/32/40</number> attacco fisico bonus</scaleAD> e <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> velocità di movimento bonus</speed>. Mentre il ghoul è attivo, Yorick ottiene anche un <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> di velocità di movimento</speed>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Attacco fisico spettrale",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% attacco fisico",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% attacco fisico",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% attacco fisico",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% attacco fisico",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "Segno della pestilenza",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick evoca un Ghoul in putrefazione che appare con una violenta esplosione, danneggiando e rallentando i nemici nelle vicinanze. Il Ghoul in putrefazione rallenta i nemici nelle vicinanze.",
+            "description": "Yorick provoca una violenta esplosione che infligge 60/95/130/165/200 (+100% potere magico) danni magici e rallenta i nemici nell'area di un 20/25/30/35/40% per 1.5 secondo/i, poi evoca un Ghoul in putrefazione per 5 secondi.\nI Ghoul in putrefazione rallentano i nemici nelle vicinanze di un 10/12.5/15/17.5/20%.",
+            "markup": "Yorick provoca una violenta esplosione che infligge <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% potere magico)</number> danni magici</magicDamage> e <status>rallenta</status> i nemici nell'area di un <number of=\"ActiveSlow\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> per <number of=\"ActiveSlowDuration\">1.5</number> secondo/i, poi evoca un <keywordMajor>Ghoul in putrefazione</keywordMajor> per <number of=\"GhoulTime\">5</number> secondi.<br><br>I <keywordMajor>Ghoul in putrefazione</keywordMajor> <status>rallentano</status> i nemici nelle vicinanze di un <number of=\"PersistentSlow\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Rallentamento iniziale",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Rallentamento persistente",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% potere magico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "Segno della carestia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Yorick ruba la vita dal suo bersaglio ed evoca un Ghoul affamato che guarisce Yorick per i danni che infligge.",
+            "description": "Yorick infligge 55/85/115/145/175 (+100% attacco fisico bonus) danni magici e cura fino a un 40% dei danni inflitti. Viene evocato un Ghoul affamato alle spalle del suo bersaglio per un massimo di 5 secondi.\nI Ghoul affamati curano Yorick di un 40% dei danni inflitti. La guarigione è efficace solo a un 50% contro i minion.",
+            "markup": "Yorick infligge <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+100% attacco fisico bonus)</number> danni magici</magicDamage> e <healing>cura</healing> fino a un <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> dei danni inflitti. Viene evocato un <keywordMajor>Ghoul affamato</keywordMajor> alle spalle del suo bersaglio per un massimo di <number of=\"GhoulTime\">5</number> secondi.<br><br>I <keywordMajor>Ghoul affamati</keywordMajor> curano Yorick di un <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> dei danni inflitti. La guarigione è efficace solo a un <number of=\"MinionHealEffectiveness\" times=\"100\" unit=\"%\">50%</number> contro i minion.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% attacco fisico bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "Segno della morte",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Yorick evoca un redivivo con le sembianze di uno dei suoi alleati. Se l'alleato muore mentre il redivivo è ancora in vita, questo si sacrifica per rianimare l'alleato e gli dà il tempo di vendicarsi.",
+            "description": "Yorick evoca un redivivo con le sembianze di un campione alleato, che infligge un 45/60/75% dell'attacco fisico dell'alleato bersaglio e dura per 10 secondo/i. Se l'alleato muore mentre il redivivo è ancora in vita, questo si sacrifica per rianimare l'alleato per 10 secondo/i.\nIl redivivo può essere controllato tenendo premuto il tasto Alt e usando il tasto destro del mouse o riattivando questa abilità.",
+            "markup": "Yorick evoca un redivivo con le sembianze di un campione alleato, che infligge un <scaleAD><number of=\"DamagePercent\" times=\"100\" unit=\"%\">45/60/75%</number> dell'attacco fisico dell'alleato bersaglio</scaleAD> e dura per <number of=\"CloneDuration\">10</number> secondo/i. Se l'alleato muore mentre il redivivo è ancora in vita, questo si sacrifica per rianimare l'alleato per <number of=\"ReviveDuration\">10</number> secondo/i.<br><br>Il redivivo può essere controllato tenendo premuto il tasto Alt e usando il tasto destro del mouse o riattivando questa abilità.",
+            "levelUp": [
+                {
+                    "name": "Percentuale danni",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Evocazione",
+        "Duellante"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

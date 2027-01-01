@@ -1,0 +1,1155 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "Elise",
+    "title": "La Reina de las Arañas",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "Reina de las Arañas",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "Forma Humana: Los impactos de habilidades almacenan Arañitas dormidas. Forma Arácnida: Los ataques infligen daño mágico adicional y las Arañitas atacan a su lado.",
+            "description": "Forma Humana: Al impactar a un enemigo con una habilidad, Elise obtiene Arañitas dormidas. Puede reunir hasta 2/3/4/5 Arañitas.\nForma Arácnida: Los ataques infligen 10/20/30/40 (+30% PH) de daño mágico adicional. Además, las Arañitas atacan a los enemigos cercanos y les infligen 10/20/30/40 (+10% PH) de daño físico cada una.",
+            "details": "Las Arañitas tienen 90–260 (Nivel 1–18) de Vida, 30/50/70/90 de Armadura, 50/70/90/110 de Resistencia Mágica, y solo reciben un 75% de daño de área de efecto.",
+            "markup": "<keywordMajor>Forma Humana</keywordMajor>: Al impactar a un enemigo con una habilidad, Elise obtiene <keywordMajor>Arañitas</keywordMajor> dormidas. Puede reunir hasta <scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus> Arañitas.<br><br><keywordMajor>Forma Arácnida</keywordMajor>: Los ataques infligen <magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% PH)</number> de daño mágico adicional</magicDamage>. Además, las <keywordMajor>Arañitas</keywordMajor> atacan a los enemigos cercanos y les infligen <physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% PH)</number> de daño físico</physicalDamage> cada una.",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "Neurotoxina / Mordida Venenosa",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Maná",
+            "range": [
+                615
+            ],
+            "summary": "Forma Humana: El daño aumenta con la vida actual del enemigo. Forma Arácnida: Embiste a un enemigo, lo que inflige más daño a medida que su vida disminuye.",
+            "description": "Forma Humana: Escupe una neurotoxina que inflige 40/80/120/160/200 más el 8% (+3% / 100 PH) de la Vida actual del objetivo como daño mágico. El daño infligido según la vida tiene un límite de 60/120/180/240/300 contra monstruos.",
+            "details": "Forma Arácnida: Embiste a un enemigo, lo que inflige 60/110/160/210/260 más el 8% (+3% / 100 PH) de la Vida faltante del objetivo como daño mágico. El daño infligido según la vida tiene un límite de 60/120/180/240/300 contra monstruos.",
+            "markup": "<keywordMajor>Forma Humana</keywordMajor>: Escupe una neurotoxina que inflige <magicDamage><number of=\"BaseDamage\">40/80/120/160/200</number> más el <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 PH)</number> de la Vida actual del objetivo como daño mágico</magicDamage>. El daño infligido según la vida tiene un límite de <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> contra monstruos.",
+            "levelUp": [
+                {
+                    "name": "Daño de Neurotoxina",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Límite de daño a monstruos de Neurotoxina",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "Daño de Mordida Venenosa",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Límite de daño a monstruos de Mordida Venenosa",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 PH",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% vida actual del objetivo) (+0.03% PH × vida actual del objetivo)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% PH × vida actual del objetivo",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% vida actual del objetivo",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "Mordida Venenosa / Neurotoxina",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "Embiste a un enemigo, lo que inflige más daño a medida que su vida disminuye.",
+                    "description": "Forma Arácnida: Embiste a un enemigo, lo que inflige 60/110/160/210/260 más el 8% (+3% / 100 PH) de la Vida faltante del objetivo como daño mágico. El daño infligido según la vida tiene un límite de 60/120/180/240/300 contra monstruos.",
+                    "details": "Forma Humana: Escupe una neurotoxina que inflige 40/80/120/160/200 más el 8% (+3% / 100 PH) de la Vida actual del objetivo como daño mágico. El daño infligido según la vida tiene un límite de 60/120/180/240/300 contra monstruos.",
+                    "markup": "<keywordMajor>Forma Arácnida</keywordMajor>: Embiste a un enemigo, lo que inflige <magicDamage><number of=\"BaseDamage\">60/110/160/210/260</number> más el <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 PH)</number> de la Vida faltante del objetivo como daño mágico</magicDamage>. El daño infligido según la vida tiene un límite de <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> contra monstruos.",
+                    "levelUp": [
+                        {
+                            "name": "Daño de Neurotoxina",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "Límite de daño a monstruos de Neurotoxina",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "Costo de maná",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "Daño de Mordida Venenosa",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "Límite de daño a monstruos de Mordida Venenosa",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 PH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 PH",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% vida faltante del objetivo) (+0.03% PH × vida faltante del objetivo)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% PH × vida faltante del objetivo",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% vida faltante del objetivo",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "Araña Volátil / Raudo Frenesí",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                950
+            ],
+            "summary": "Libera una Arañita explosiva que persigue a los enemigos cercanos.",
+            "description": "Forma Humana: Invoca una Arañita explosiva que persigue a los enemigos cercanos. Esta explota al contacto o después de 3 seg e inflige 75/125/175/225/275 (+80% PH) de daño mágico.",
+            "details": "Forma Arácnida Pasiva: Las Arañitas obtienen un 5/10/15/20/25% de Velocidad de Ataque.\nActiva: Otorga a Elise y a sus Arañitas un 60/80/100/120/140% de Velocidad de Ataque durante 3 seg. Durante el frenesí, sus ataques y los de sus Arañitas le restauran 4 (+4% PH) de Vida.",
+            "markup": "<keywordMajor>Forma Humana</keywordMajor>: Invoca una Arañita explosiva que persigue a los enemigos cercanos. Esta explota al contacto o después de <number of=\"TimeToExplode\">3</number> seg e inflige <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daño de Araña Volátil",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Costo de maná de Araña Volátil",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Velocidad de ataque pasiva de las Arañitas",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Velocidad de ataque de Raudo Frenesí",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "Raudo Frenesí",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Aumenta la velocidad de ataque pasiva de las Arañitas. Al activarse, aumenta la velocidad de ataque de Elise y sus crías, y otorga curación a Elise cuando estas atacan.",
+                    "description": "Forma Arácnida Pasiva: Las Arañitas obtienen un 5/10/15/20/25% de Velocidad de Ataque.\nActiva: Otorga a Elise y a sus Arañitas un 60/80/100/120/140% de Velocidad de Ataque durante 3 seg. Durante el frenesí, sus ataques y los de sus Arañitas le restauran 4 (+4% PH) de Vida.",
+                    "details": "Forma Humana: Invoca una Arañita explosiva que persigue a los enemigos cercanos. Esta explota al contacto o después de 3 seg e inflige 75/125/175/225/275 (+80% PH) de daño mágico.",
+                    "markup": "<keywordMajor>Forma Arácnida</keywordMajor> <spellPassive>Pasiva:</spellPassive> <keywordMajor>Las Arañitas</keywordMajor> obtienen un <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> de Velocidad de Ataque</attackSpeed>.<br><br><spellActive>Activa:</spellActive> Otorga a Elise y a sus <keywordMajor>Arañitas</keywordMajor> un <attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number> de Velocidad de Ataque</attackSpeed> durante <number of=\"SpiderWDuration\">3</number> seg. Durante el frenesí, sus ataques y los de sus Arañitas le restauran <healing><number of=\"TotalHealing\">4 (+4% PH)</number> de Vida</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "Daño de Araña Volátil",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "Costo de maná de Araña Volátil",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "Velocidad de ataque pasiva de las Arañitas",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "Velocidad de ataque de Raudo Frenesí",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% PH",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "Capullo / Rápel",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "range": [
+                1075
+            ],
+            "summary": "Dispara un capullo que aturde al primer enemigo alcanzado y lo revela si es visible.",
+            "description": "Forma Humana: Dispara un capullo que aturde durante 1.5 seg y revela al objetivo.",
+            "details": "Capullo no revela unidades invisibles.",
+            "markup": "<keywordMajor>Forma Humana</keywordMajor>: Dispara un capullo que <status>aturde</status> durante <number of=\"HumanEDuration\">1.5</number> seg y <status>revela</status> al objetivo.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento de Capullo",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Enfriamiento de Rápel",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "Rápel / Capullo",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "Asciende con sus crías, lo que la vuelve inalcanzable para luego caer sobre un enemigo.",
+                    "description": "Forma Arácnida: Asciende con sus Arañitas, lo que la vuelve inalcanzable y revela a los enemigos cercanos. Al relanzar contra un enemigo, cae sobre él.",
+                    "details": "Forma Humana: Dispara un capullo que aturde durante 1.5 seg y revela al objetivo.",
+                    "markup": "<keywordMajor>Forma Arácnida</keywordMajor>: Asciende con sus <keywordMajor>Arañitas</keywordMajor>, lo que la vuelve inalcanzable y revela a los enemigos cercanos. Al <recast>relanzar</recast> contra un enemigo, cae sobre él.",
+                    "levelUp": [
+                        {
+                            "name": "Enfriamiento de Capullo",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "Enfriamiento de Rápel",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "Forma Arácnida",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Se transforma en una araña, con lo que obtiene ataques cuerpo a cuerpo, velocidad de movimiento, nuevas habilidades y Arañitas dormidas.",
+            "description": "Elise adopta su Forma Arácnida, lo que le permite atacar cuerpo a cuerpo e infligir 10/20/30/40 (+30% PH) de daño mágico adicional al impacto. Además, invoca a sus Arañitas dormidas, que atacan a los enemigos y les infligen 10/20/30/40 (+10% PH) de daño físico cada una.",
+            "details": "Regresa a la Forma Humana. Sus Arañitas quedan inactivas.",
+            "markup": "Elise adopta su <keywordMajor>Forma Arácnida</keywordMajor>, lo que le permite atacar cuerpo a cuerpo e infligir <magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% PH)</number> de daño mágico adicional</magicDamage> al impacto. Además, invoca a sus <keywordMajor>Arañitas</keywordMajor> dormidas, que atacan a los enemigos y les infligen <physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% PH)</number> de daño físico</physicalDamage> cada una.",
+            "levelUp": [
+                {
+                    "name": "Daño de ataque de la Forma Arácnida",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Daño de ataque de las Arañitas",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Máximo de Arañitas",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "Armadura de las Arañitas",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "Resistencia mágica de las Arañitas",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "Forma Humana",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "Regresa a la Forma Humana y guarda a sus Arañitas para su próxima transformación.",
+                    "description": "Regresa a la Forma Humana. Sus Arañitas quedan inactivas.",
+                    "details": "Elise adopta su Forma Arácnida, lo que le permite atacar cuerpo a cuerpo e infligir 10/20/30/40 (+30% PH) de daño mágico adicional al impacto. Además, invoca a sus Arañitas dormidas, que atacan a los enemigos y les infligen 10/20/30/40 (+10% PH) de daño físico cada una.",
+                    "markup": "Regresa a la <keywordMajor>Forma Humana</keywordMajor>. Sus <keywordMajor>Arañitas</keywordMajor> quedan inactivas.",
+                    "levelUp": [
+                        {
+                            "name": "Daño de ataque de la Forma Arácnida",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Daño de ataque de las Arañitas",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Máximo de Arañitas",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "Armadura de las Arañitas",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "Resistencia mágica de las Arañitas",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Cambiaformas",
+        "Ráfaga"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

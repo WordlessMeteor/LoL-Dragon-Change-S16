@@ -1,0 +1,559 @@
+{
+    "id": 60053,
+    "alias": "Jade_Blitzcrank",
+    "name": "Μπλίτζκρανκ",
+    "title": "Το Μεγάλο Ατμοκίνητο Γκόλεμ",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60053.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.16,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 95,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BlitzcrankManaBarrierIcon",
+            "name": "Πλέγμα Μάνα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_manabarrier.png",
+            "ranks": 1,
+            "summary": "Όταν δέχεται ζημιά ενώ έχει λίγη Ζωή, ο Μπλίτζκρανκ αποκτά πρώτα μια Ασπίδα ίση με ένα ποσοστό του τρέχοντος Μάνα του. Αυτή η επίδραση έχει Χρόνο Επαναφόρτισης.",
+            "description": "Όταν δέχεται ζημιά ενώ έχει λιγότερο από 20% Ζωή, ο Μπλίτζκρανκ αποκτά πρώτα Ασπίδα ίση με το 50% του τρέχοντος Μάνα του για 10 δευτερόλεπτα. Το Πλέγμα Μάνα μπορεί να ενεργοποιηθεί μία φορά κάθε 90 δευτερόλεπτα.",
+            "markup": "Όταν δέχεται ζημιά ενώ έχει λιγότερο από <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">20%</number> Ζωή, ο Μπλίτζκρανκ αποκτά πρώτα <shield>Ασπίδα</shield> ίση με το <number of=\"ManaRatio\" times=\"100\" unit=\"%\">50%</number> του τρέχοντος Μάνα του για <number of=\"ShieldDuration\">10</number> δευτερόλεπτα. Το <spellName>Πλέγμα Μάνα</spellName> μπορεί να ενεργοποιηθεί μία φορά κάθε <number of=\"Cooldown\">90</number> δευτερόλεπτα.",
+            "values": {
+                "Cooldown": [
+                    90
+                ],
+                "HealthThreshold": [
+                    0.2
+                ],
+                "ManaRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "MaxHealthThreshold": {
+                    "text": "20% μέγιστης Ζωής",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "20% μέγιστης Ζωής",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BlitzcrankRocketGrab",
+            "name": "Ρουκετο-Αρπαγή",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_rocketgrab.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                140
+            ],
+            "costText": "140 Μάνα",
+            "range": [
+                1025
+            ],
+            "summary": "Ο Μπλίτζκρανκ εξαπολύει το δεξί του χέρι για να αρπάξει έναν αντίπαλο που βρίσκεται στη διαδρομή του, κίνηση που προκαλεί ζημιά και μεταφέρει τον αντίπαλο κοντά στον Μπλίτζκρανκ.",
+            "description": "Ο Μπλίτζκρανκ ρίχνει το δεξί του χέρι, προκαλώντας 60/120/180/240/300 (+100% Ισχύος Ικανότητας) Μαγική Ζημιά, Ακινητοποιεί τον στόχο και τον Τραβά προς το μέρος του.",
+            "markup": "Ο Μπλίτζκρανκ ρίχνει το δεξί του χέρι, προκαλώντας <magicDamage><number of=\"TotalDamage\">60/120/180/240/300 (+100% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>, <status>Ακινητοποιεί</status> τον στόχο και τον <status>Τραβά</status> προς το μέρος του.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/120/180/240/300 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BlitzcrankRocketGrabMissile",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BlitzcrankOverdrive",
+            "name": "Υπερ-ταχύτητα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_overdrive.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Μάνα",
+            "range": [
+                1
+            ],
+            "summary": "Ο Μπλίτζκρανκ υπερφορτίζει τον εαυτό του, αυξάνοντας σημαντικά την Ταχύτητα Κίνησης και Επίθεσής του.",
+            "description": "Ο Μπλίτζκρανκ υπερφορτίζει τον εαυτό του για να αυξήσει την Ταχύτητα Κίνησης κατά 16/20/24/28/32% και την Ταχύτητα Επίθεσης κατά 30/38/46/54/62% για 8 δευτ.",
+            "markup": "Ο Μπλίτζκρανκ υπερφορτίζει τον εαυτό του για να αυξήσει την <speed>Ταχύτητα Κίνησης</speed> κατά <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">16/20/24/28/32%</number> και την <attackSpeed>Ταχύτητα Επίθεσης</attackSpeed> κατά <number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/38/46/54/62%</number> για <number of=\"Duration\">8</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ταχύτητα Κίνησης",
+                    "text": "16/20/24/28/32%"
+                },
+                {
+                    "name": "Ταχύτητα Επίθεσης",
+                    "text": "30/38/46/54/62%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ],
+                "Duration": [
+                    8
+                ],
+                "MoveSpeedMod": [
+                    0.16,
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BlitzcrankPowerFist",
+            "name": "Γροθιά Δύναμης",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_powerfist.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Μάνα",
+            "range": [
+                300
+            ],
+            "summary": "Ο Μπλίτζκρανκ φορτίζει τη γροθιά του για να προκαλέσει μπόνους ζημιά με την επόμενη επίθεσή του και να εκτοξεύσει τον στόχο του στον αέρα.",
+            "description": "Ο Μπλίτζκρανκ φορτίζει τη γροθιά του. Η επόμενη επίθεσή του προκαλεί 200% Ζημιάς Επίθεσης Σωματική Ζημιά και Εκτοξεύει στον Αέρα τον στόχο του.",
+            "markup": "Ο Μπλίτζκρανκ φορτίζει τη γροθιά του. Η επόμενη επίθεσή του προκαλεί <physicalDamage><number of=\"TotalDamage\">200% Ζημιάς Επίθεσης</number> Σωματική Ζημιά</physicalDamage> και <status>Εκτοξεύει στον Αέρα</status> τον στόχο του.",
+            "levelUp": [
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200% Ζημιάς Επίθεσης",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% Ζημιάς Επίθεσης",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BlitzcrankStaticField",
+            "name": "Στατικό Πεδίο",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_staticfield.png",
+            "ranks": 3,
+            "cooldown": [
+                40
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Μάνα",
+            "range": [
+                600
+            ],
+            "summary": "Καλεί παθητικά κεραυνούς που προκαλούν ζημιά σε έναν κοντινό εχθρό. Επιπλέον, ο Μπλίτζκρανκ μπορεί να ενεργοποιήσει αυτή την ικανότητα για να προκαλέσει ζημιά στους κοντινούς εχθρούς και να τους αναγκάσει να σιγήσουν για σύντομο χρονικό διάστημα.",
+            "description": "Παθητική: Κεραυνοί εκτοξεύονται από τον Μπλίτζκρανκ και χτυπούν τυχαία έναν κοντινό εχθρό, προκαλώντας 100/200/300 (+20% Ισχύος Ικανότητας) Μαγική Ζημιά κάθε 2.5 δευτερόλεπτα.\nΕνεργή: Προκαλεί 150/275/400 (+100% Ισχύος Ικανότητας) Μαγική Ζημιά και αναγκάζει τις εχθρικές μονάδες στη γύρω περιοχή να σιγήσουν για 0.5 δευτερόλεπτα. Η παθητική απενεργοποιείται όσο το Στατικό Πεδίο έχει Χρόνο Επαναφόρτισης.",
+            "markup": "<spellPassive>Παθητική: </spellPassive>Κεραυνοί εκτοξεύονται από τον Μπλίτζκρανκ και χτυπούν τυχαία έναν κοντινό εχθρό, προκαλώντας <magicDamage><number of=\"PassiveDamage\">100/200/300 (+20% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> κάθε <number of=\"PassiveHitRate\">2.5</number> δευτερόλεπτα.<br><br><spellActive>Ενεργή: </spellActive>Προκαλεί <magicDamage><number of=\"ActiveDamage\">150/275/400 (+100% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και αναγκάζει τις εχθρικές μονάδες στη γύρω περιοχή να <status>σιγήσουν</status> για <number of=\"SilenceDuration\">0.5</number> δευτερόλεπτα. Η παθητική απενεργοποιείται όσο το Στατικό Πεδίο έχει Χρόνο Επαναφόρτισης.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά Κεραυνού",
+                    "text": "100/200/300"
+                },
+                {
+                    "name": "Βασική ζημιά Ενεργής",
+                    "text": "150/275/400"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveBaseDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "ActiveRange": [
+                    600
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "PassiveHitRate": [
+                    2.5
+                ],
+                "SilenceDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "150/275/400 (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "100/200/300 (+20% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% Ισχύος Ικανότητας",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Πρώτος στη Μάχη",
+        "Καταστολή Πλήθους"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BlitzcrankBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BlitzcrankCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BlitzcrankBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

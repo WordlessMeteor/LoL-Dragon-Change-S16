@@ -1,0 +1,879 @@
+{
+    "id": 22,
+    "alias": "Ashe",
+    "name": "Ashe",
+    "title": "arcașa ghețurilor",
+    "roles": [
+        "marksman",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/22.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 1,
+        "health": 610,
+        "healthPerLevel": 101,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AshePassive",
+            "name": "Lovitura înghețului",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_p.png",
+            "ranks": 1,
+            "summary": "Atacurile lui Ashe încetinesc ținta, iar Ashe le provoacă daune crescute acestor ținte.\nAtacurile critice ale lui Ashe nu provoacă daune bonus, dar îi aplică țintei o încetinire mai mare.",
+            "description": "Atacurile și abilitățile lui Ashe încetinesc inamicii cu 20–30% (Nivel 1–18) timp de 2 secunde. Atacurile provoacă 100% (+100% × șansă de lovitură critică) (+100% × daune bonus din lovitură critică × șansă de lovitură critică) daune.\nLoviturile critice ale lui Ashe nu provoacă daune suplimentare, ci cresc efectul de încetinire până la 40–60% (Nivel 1–18), valoare ce scade în timp.",
+            "details": "Daunele bonus cresc în funcție de șansele de lovitură critică și daunele bonus din lovituri critice.",
+            "markup": "Atacurile și abilitățile lui Ashe <status>încetinesc</status> inamicii cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20–30% (Nivel 1–18)</number> timp de <number of=\"SlowDuration\">2</number> secunde. Atacurile provoacă <number of=\"DamageBonus\" times=\"100\" unit=\"%\">100% (+100% × șansă de lovitură critică) (+100% × daune bonus din lovitură critică × șansă de lovitură critică)</number> daune.<br><br>Loviturile critice ale lui Ashe nu provoacă daune suplimentare, ci cresc efectul de <status>încetinire</status> până la <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">40–60% (Nivel 1–18)</number>, valoare ce scade în timp.",
+            "values": {
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageBonus": {
+                    "text": "100% (+100% × șansă de lovitură critică) (+100% × daune bonus din lovitură critică × șansă de lovitură critică)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "100% × daune bonus din lovitură critică × șansă de lovitură critică",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "100% × șansă de lovitură critică",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredSlowAmount": {
+                    "text": "40–60% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.411765,
+                                0.423529,
+                                0.435294,
+                                0.447059,
+                                0.458824,
+                                0.470588,
+                                0.482353,
+                                0.494118,
+                                0.505882,
+                                0.517647,
+                                0.529412,
+                                0.541176,
+                                0.552941,
+                                0.564706,
+                                0.576471,
+                                0.588235,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmount": {
+                    "text": "20–30% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.205882,
+                                0.211765,
+                                0.217647,
+                                0.223529,
+                                0.229412,
+                                0.235294,
+                                0.241176,
+                                0.247059,
+                                0.252941,
+                                0.258824,
+                                0.264706,
+                                0.270588,
+                                0.276471,
+                                0.282353,
+                                0.288235,
+                                0.294118,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{da9201cc}": {
+                    "text": "10000% / 100 AD (+10000% / 100 AD × șansă de lovitură critică) (+10000% / 100 AD × daune bonus din lovitură critică × șansă de lovitură critică)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10000% / 100 AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage*crit chance",
+                            "text": "10000% / 100 AD × daune bonus din lovitură critică × șansă de lovitură critică",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "10000% / 100 AD × șansă de lovitură critică",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowDuration": [
+                            1.5
+                        ]
+                    },
+                    "description": "Atacurile și abilitățile lui Ashe încetinesc inamicii cu 20–30% (Nivel 1–18) timp de 1.5 secunde. Atacurile provoacă 100% (+100% × șansă de lovitură critică) (+100% × daune bonus din lovitură critică × șansă de lovitură critică) daune.\nLoviturile critice ale lui Ashe nu provoacă daune suplimentare, ci cresc efectul de încetinire până la 40–60% (Nivel 1–18), valoare ce scade în timp.",
+                    "markup": "Atacurile și abilitățile lui Ashe <status>încetinesc</status> inamicii cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20–30% (Nivel 1–18)</number> timp de <number of=\"SlowDuration\">1.5</number> secunde. Atacurile provoacă <number of=\"DamageBonus\" times=\"100\" unit=\"%\">100% (+100% × șansă de lovitură critică) (+100% × daune bonus din lovitură critică × șansă de lovitură critică)</number> daune.<br><br>Loviturile critice ale lui Ashe nu provoacă daune suplimentare, ci cresc efectul de <status>încetinire</status> până la <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">40–60% (Nivel 1–18)</number>, valoare ce scade în timp."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AsheQ",
+            "name": "Concentrare de neclintit",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_q.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 Mană",
+            "summary": "Când atacă, Ashe adună cumuluri de ''concentrare''. La nivelul maxim de ''concentrare'', poate activa abilitatea, consumând toate cumulurile pentru a primi un bonus temporar la viteza de atac și a-și transforma atacurile de bază într-o salvă de săgeți.",
+            "description": "Pasivă: atacurile lui Ashe oferă un cumul timp de 4 secunde. La 4 cumuluri, poate activa această abilitate.\nActivă: Ashe primește 20/30/40/50/60% viteză de atac, iar atacurile ei provoacă în schimb 110/115/120/125/130% AD daune timp de 6 secunde.",
+            "details": "Atacurile îmbunătățite sunt compuse dintr-o rafală de 5 atacuri mici. Acestea aplică efecte la impact doar o dată per atac.",
+            "markup": "<spellPassive>Pasivă: </spellPassive>atacurile lui Ashe oferă un cumul timp de <number of=\"StackDuration\">4</number> secunde. La <number of=\"MaxStacks\">4</number> cumuluri, poate activa această abilitate.<br><br><spellPassive>Activă:</spellPassive> Ashe primește <attackSpeed><number of=\"BonusAS\" unit=\"%\">20/30/40/50/60%</number> viteză de atac</attackSpeed>, iar atacurile ei provoacă în schimb <physicalDamage><number of=\"EmpoweredDamage\">110/115/120/125/130% AD</number> daune</physicalDamage> timp de <number of=\"BuffDuration\">6</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Viteză de atac",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Raport daune din atac pentru salva de săgeți",
+                    "text": "110/115/120/125/130%"
+                }
+            ],
+            "values": {
+                "BonusAS": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamagePerStrike": [
+                    1.1,
+                    1.15,
+                    1.2,
+                    1.25,
+                    1.3
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "ShotsPerStrike": [
+                    5
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackFalloffDuration": [
+                    1
+                ],
+                "TimerDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "110/115/120/125/130% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110/115/120/125/130% AD",
+                            "values": [
+                                1.1,
+                                1.15,
+                                1.2,
+                                1.25,
+                                1.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AsheQAttack",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AsheQAttackNoOnHit",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "W",
+            "spell": "Volley",
+            "name": "Roi de săgeți",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                14.5,
+                11,
+                7.5,
+                4
+            ],
+            "cost": [
+                75,
+                70,
+                65,
+                60,
+                55
+            ],
+            "costText": "75/70/65/60/55 Mană",
+            "range": [
+                1200
+            ],
+            "summary": "Ashe lansează săgeți într-o zonă în formă de con, provocând daune crescute. Acestea aplică și ''Lovitura înghețului''.",
+            "description": "Ashe lansează un roi de 7/8/9/10/11 săgeți, fiecare provocând 60/95/130/165/200 (+100% AD bonus) daune fizice. Inamicii pot fi loviți de mai multe săgeți, dar vor suferi daune doar de la prima.",
+            "details": "Săgețile care lovesc campionii sunt considerate lovituri critice pentru ''Lovitura înghețului''.",
+            "markup": "Ashe lansează un roi de <number of=\"NumberOfArrowsTooltip\">7/8/9/10/11</number> săgeți, fiecare provocând <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% AD bonus)</number> daune fizice</physicalDamage>. Inamicii pot fi loviți de mai multe săgeți, dar vor suferi daune doar de la prima.",
+            "levelUp": [
+                {
+                    "name": "Număr de săgeți trase",
+                    "text": "7/8/9/10/11"
+                },
+                {
+                    "name": "Daune",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "18/14.5/11/7.5/4"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "75/70/65/60/55"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "NumberOfArrowsTooltip": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1.2
+                        ],
+                        "BaseDamage": [
+                            65,
+                            105,
+                            145,
+                            185,
+                            225
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "65/105/145/185/225 (+120% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        105,
+                                        145,
+                                        185,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% AD bonus",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ashe lansează un roi de 7/8/9/10/11 săgeți, fiecare provocând 65/105/145/185/225 (+120% AD bonus) daune fizice. Inamicii pot fi loviți de mai multe săgeți, dar vor suferi daune doar de la prima.",
+                    "markup": "Ashe lansează un roi de <number of=\"NumberOfArrowsTooltip\">7/8/9/10/11</number> săgeți, fiecare provocând <physicalDamage><number of=\"TotalDamage\">65/105/145/185/225 (+120% AD bonus)</number> daune fizice</physicalDamage>. Inamicii pot fi loviți de mai multe săgeți, dar vor suferi daune doar de la prima."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VolleyAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "VolleyAttackWithSound",
+                    "speed": 1500,
+                    "width": 1,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "VolleyCenterAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "VolleyRightAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AsheSpiritOfTheHawk",
+            "name": "Zborul șoimului",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_e.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "costText": "Fără cost",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "Ashe își poate trimite Spiritul-Șoim ca iscoadă oriunde pe hartă.",
+            "description": "Ashe trimite un șoim oriunde pe hartă, care îi oferă viziune timp de 5 secunde și dezvăluie zona din jurul său pe măsură ce zboară.\nAceastă abilitate are 2 cumuluri (timp de reîncărcare: 90/80/70/60/50 sec.).",
+            "markup": "Ashe trimite un șoim oriunde pe hartă, care îi oferă viziune timp de 5 secunde și dezvăluie zona din jurul său pe măsură ce zboară.<br><br>Această abilitate are 2 cumuluri (timp de reîncărcare: <number of=\"ChargeCooldown\">90/80/70/60/50</number> sec.).",
+            "levelUp": [
+                {
+                    "name": "Timp de reîncărcare",
+                    "text": "90/80/70/60/50"
+                }
+            ],
+            "values": {
+                "BaseCooldown": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "VisionDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "ChargeCooldown": {
+                    "text": "90/80/70/60/50",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                80,
+                                70,
+                                60,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AsheSpiritOfTheHawk",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EnchantedCrystalArrow",
+            "name": "Săgeata fermecată de cristal",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                25000
+            ],
+            "summary": "Ashe lansează o săgeată de gheață în linie dreaptă. Dacă săgeata lovește un campion inamic, îi provoacă daune și îl amețește pe o durată ce crește proporțional cu distanța parcursă de săgeată. În plus, unitățile inamice din apropiere suferă daune și sunt încetinite.",
+            "description": "Ashe lansează o săgeată de cristal care amețește primul campion lovit și îi provoacă 200/400/600 (+120% AP) daune magice. Durata amețirii crește în funcție de distanța parcursă, până la 3.5 secunde. Inamicii din jur sunt încetiniți de ''Lovitura înghețului''.",
+            "details": "Durata minimă a amețirii este de 1 secunde.",
+            "markup": "Ashe lansează o săgeată de cristal care <status>amețește</status> primul campion lovit și îi provoacă <magicDamage><number of=\"RMainDamage\">200/400/600 (+120% AP)</number> daune magice</magicDamage>. Durata <status>amețirii</status> crește în funcție de distanța parcursă, până la <number of=\"MaxStunDuration\">3.5</number> secunde. Inamicii din jur sunt <status>încetiniți</status> de <spellName>''Lovitura înghețului''</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "AoECoefficient": [
+                    1
+                ],
+                "MaxStunDuration": [
+                    3.5
+                ],
+                "MinStunDuration": [
+                    1
+                ],
+                "RBaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "SlowRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "RMainDamage": {
+                    "text": "200/400/600 (+120% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% AP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{6b932875}": {
+                    "text": "200/400/600 (+120% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% AP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            2
+                        ],
+                        "MaxStunDuration": [
+                            4.5
+                        ],
+                        "MinStunDuration": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "RMainDamage": {
+                            "text": "200/400/600 (+200% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% AP",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{6b932875}": {
+                            "text": "200/400/600 (+200% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% AP",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ashe lansează o săgeată de cristal care amețește primul campion lovit și îi provoacă 200/400/600 (+200% AP) daune magice. Durata amețirii crește în funcție de distanța parcursă, până la 4.5 secunde. Inamicii din jur sunt încetiniți de ''Lovitura înghețului''.",
+                    "markup": "Ashe lansează o săgeată de cristal care <status>amețește</status> primul campion lovit și îi provoacă <magicDamage><number of=\"RMainDamage\">200/400/600 (+200% AP)</number> daune magice</magicDamage>. Durata <status>amețirii</status> crește în funcție de distanța parcursă, până la <number of=\"MaxStunDuration\">4.5</number> secunde. Inamicii din jur sunt <status>încetiniți</status> de <spellName>''Lovitura înghețului''</spellName>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EnchantedCrystalArrow",
+                    "movement": "accelerating",
+                    "speed": 1500,
+                    "width": 130,
+                    "minSpeed": 1500,
+                    "maxSpeed": 2100,
+                    "acceleration": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Atacuri automate",
+        "Controlul maselor"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.03242
+        }
+    ],
+    "attack": {
+        "castTime": 0.33328003,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AsheBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "AsheCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "AsheBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

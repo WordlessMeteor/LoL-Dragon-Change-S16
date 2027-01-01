@@ -1,0 +1,559 @@
+{
+    "id": 60053,
+    "alias": "Jade_Blitzcrank",
+    "name": "Blitzcrank",
+    "title": "Người Máy Hơi Nước",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60053.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.16,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 95,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BlitzcrankManaBarrierIcon",
+            "name": "Lá Chắn Năng Lượng",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_manabarrier.png",
+            "ranks": 1,
+            "summary": "Khi nhận sát thương lúc thấp Máu, Blitzcrank sẽ được tạo Lá Chắn bằng một phần Năng Lượng hiện tại của mình. Hiệu ứng này có thời gian hồi chiêu.",
+            "description": "Khi nhận sát thương lúc còn dưới 20% Máu, Blitzcrank sẽ được tạo Lá Chắn bằng 50% Năng Lượng hiện tại của mình trong 10 giây. Lá Chắn Năng Lượng có thể kích hoạt một lần mỗi 90 giây.",
+            "markup": "Khi nhận sát thương lúc còn dưới <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">20%</number> Máu, Blitzcrank sẽ được tạo <shield>Lá Chắn</shield> bằng <number of=\"ManaRatio\" times=\"100\" unit=\"%\">50%</number> Năng Lượng hiện tại của mình trong <number of=\"ShieldDuration\">10</number> giây. <spellName>Lá Chắn Năng Lượng</spellName> có thể kích hoạt một lần mỗi <number of=\"Cooldown\">90</number> giây.",
+            "values": {
+                "Cooldown": [
+                    90
+                ],
+                "HealthThreshold": [
+                    0.2
+                ],
+                "ManaRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "MaxHealthThreshold": {
+                    "text": "20% Máu tối đa",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "20% Máu tối đa",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BlitzcrankRocketGrab",
+            "name": "Bàn Tay Hỏa Tiễn",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_rocketgrab.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                140
+            ],
+            "costText": "140 Năng Lượng",
+            "range": [
+                1025
+            ],
+            "summary": "Blitzcrank bắn tay phải ra chộp lấy kẻ địch trên đường, gây sát thương rồi kéo mục tiêu về phía mình.",
+            "description": "Blitzcrank bắn tay phải ra, gây 60/120/180/240/300 (+100% SMPT) sát thương phép, Làm Choáng mục tiêu và Kéo họ về phía mình.",
+            "markup": "Blitzcrank bắn tay phải ra, gây <magicDamage><number of=\"TotalDamage\">60/120/180/240/300 (+100% SMPT)</number> sát thương phép</magicDamage>, <status>Làm Choáng</status> mục tiêu và <status>Kéo</status> họ về phía mình.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/120/180/240/300 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BlitzcrankRocketGrabMissile",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BlitzcrankOverdrive",
+            "name": "Tăng Tốc",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_overdrive.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Năng Lượng",
+            "range": [
+                1
+            ],
+            "summary": "Blitzcrank vận hành bộ biến áp khiến hắn được tăng mạnh tốc độ di chuyển và tốc độ đánh.",
+            "description": "Blitzcrank sạc điện bản thân, tăng 16/20/24/28/32% Tốc Độ Di Chuyển và 30/38/46/54/62% Tốc Độ Đánh trong 8 giây.",
+            "markup": "Blitzcrank sạc điện bản thân, tăng <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">16/20/24/28/32%</number> <speed>Tốc Độ Di Chuyển</speed> và <number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/38/46/54/62%</number> <attackSpeed>Tốc Độ Đánh</attackSpeed> trong <number of=\"Duration\">8</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Tốc độ Di chuyển",
+                    "text": "16/20/24/28/32%"
+                },
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "30/38/46/54/62%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ],
+                "Duration": [
+                    8
+                ],
+                "MoveSpeedMod": [
+                    0.16,
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BlitzcrankPowerFist",
+            "name": "Đấm Móc",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_powerfist.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Năng Lượng",
+            "range": [
+                300
+            ],
+            "summary": "Blitzcrank gồng nắm đấm khiến đòn đánh kế tiếp gây sát thương cộng thêm và hất kẻ địch lên trời.",
+            "description": "Blitzcrank gồng nắm đấm khiến đòn đánh kế tiếp gây 200% SMCK Sát Thương Vật Lý và mục tiêu bị Hất Tung.",
+            "markup": "Blitzcrank gồng nắm đấm khiến đòn đánh kế tiếp gây <physicalDamage><number of=\"TotalDamage\">200% SMCK</number> Sát Thương Vật Lý</physicalDamage> và mục tiêu bị <status>Hất Tung</status>.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% SMCK",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BlitzcrankStaticField",
+            "name": "Trường Điện Từ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_staticfield.png",
+            "ranks": 3,
+            "cooldown": [
+                40
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Năng Lượng",
+            "range": [
+                600
+            ],
+            "summary": "Phóng những luồng sét nội tại lên một kẻ địch ngẫu nhiên cạnh bên. Ngoài ra, Blitzcrank có thể kích hoạt kỹ năng này để gây sát thương và làm câm lặng kẻ địch xung quanh trong một thời gian ngắn.",
+            "description": "Nội Tại: Blitzcrank sẽ phóng điện vào một kẻ địch ngẫu nhiên ở gần, gây 100/200/300 (+20% SMPT) sát thương phép mỗi 2.5 giây.\nKích Hoạt: Gây 150/275/400 (+100% SMPT) sát thương phép và làm Câm Lặng các đơn vị địch xung quanh trong 0.5 giây. Nội tại sẽ bị vô hiệu hóa khi Trường Điện Từ đang hồi chiêu.",
+            "markup": "<spellPassive>Nội Tại: </spellPassive>Blitzcrank sẽ phóng điện vào một kẻ địch ngẫu nhiên ở gần, gây <magicDamage><number of=\"PassiveDamage\">100/200/300 (+20% SMPT)</number> sát thương phép</magicDamage> mỗi <number of=\"PassiveHitRate\">2.5</number> giây.<br><br><spellActive>Kích Hoạt: </spellActive>Gây <magicDamage><number of=\"ActiveDamage\">150/275/400 (+100% SMPT)</number> sát thương phép</magicDamage> và làm <status>Câm Lặng</status> các đơn vị địch xung quanh trong <number of=\"SilenceDuration\">0.5</number> giây. Nội tại sẽ bị vô hiệu hóa khi Trường Điện Từ đang hồi chiêu.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Sét",
+                    "text": "100/200/300"
+                },
+                {
+                    "name": "Sát thương Cơ bản Kích hoạt",
+                    "text": "150/275/400"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveBaseDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "ActiveRange": [
+                    600
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "PassiveHitRate": [
+                    2.5
+                ],
+                "SilenceDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "150/275/400 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "100/200/300 (+20% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Khởi Đầu Giao Tranh",
+        "Khống Chế"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BlitzcrankBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BlitzcrankCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BlitzcrankBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,705 @@
+{
+    "id": 60036,
+    "alias": "Jade_DrMundo",
+    "name": "Dr. Mundo",
+    "title": "O Louco de Zaun",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60036.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.23,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 560,
+        "healthPerLevel": 90,
+        "healthRegen": 1.4499999,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_DrMundoPassive",
+            "name": "Injetar Adrenalina",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_adrenalinerush.png",
+            "ranks": 1,
+            "summary": "Dr. Mundo regenera uma parte da Vida máxima a cada segundo.",
+            "description": "Dr. Mundo regenera 0.3% Vida máxima de Vida a cada segundo.",
+            "markup": "Dr. Mundo regenera <healing><number of=\"{0ee04500}\">0.3% Vida máxima</number> de Vida</healing> a cada segundo.",
+            "values": {
+                "MaxHealthRatio": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "{0ee04500}": {
+                    "text": "0.3% Vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.3% Vida máxima",
+                            "values": [
+                                0.003
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_DrMundoQ",
+            "name": "Cutelo Infectado",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_infectedcleaver.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "50/60/70/80/90 de Vida",
+            "range": [
+                975
+            ],
+            "summary": "Dr. Mundo arremessa o cutelo, causando dano com base na Vida máxima do alvo.",
+            "description": "Dr. Mundo arremessa o cutelo, causando Dano Mágico igual a 15/18/21/23/25% da Vida atual do alvo (mínimo de 80/130/180/230/280 de dano) e 40% de Lentidão por 2s.\nRestitui 25/30/35/40/45 de Vida se o cutelo atingir um alvo.",
+            "details": "Causa no máximo 300/400/500/600/700 de Dano Mágico.",
+            "markup": "Dr. Mundo arremessa o cutelo, causando <magicDamage>Dano Mágico</magicDamage> igual a <number of=\"DamageMod\" times=\"100\" unit=\"%\">15/18/21/23/25%</number> da Vida atual do alvo (mínimo de <number of=\"MinDamage\">80/130/180/230/280</number> de dano) e <number of=\"MoveMod\" times=\"-100\" unit=\"%\">40%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">2</number>s.<br><br>Restitui <healing><number of=\"HealthReturn\">25/30/35/40/45</number> de Vida</healing> se o cutelo atingir um alvo.",
+            "levelUp": [
+                {
+                    "name": "Dano mínimo",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Percentual de dano",
+                    "text": "15/18/21/23/25%"
+                },
+                {
+                    "name": "Custo de Vida",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Dano máximo",
+                    "text": "300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "DamageMod": [
+                    0.15,
+                    0.18,
+                    0.21,
+                    0.23,
+                    0.25
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthReturn": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MaxDamage": [
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "MinDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "MoveMod": [
+                    -0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/18/21/23/25% Vida atual do alvo",
+                    "parts": [
+                        {
+                            "by": "target's current health",
+                            "text": "15/18/21/23/25% Vida atual do alvo",
+                            "values": [
+                                0.15,
+                                0.18,
+                                0.21,
+                                0.23,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_DrMundoQ_Missile",
+                    "name": "Serra Infectada",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_infectedcleaver.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        4
+                    ],
+                    "costText": "50/60/70/80/90 de Vida",
+                    "range": [
+                        975
+                    ],
+                    "summary": "Dr. Mundo arremessa uma serra infectada, causando dano ao primeiro inimigo atingido com base na Vida atual do alvo e causando Lentidão a ele.",
+                    "description": "Dr. Mundo arremessa sua serra, causando 20/22.5/25/27.5/30% da Vida atual como Dano Mágico e 40% de Lentidão por 2s ao primeiro inimigo que atingir.\nSe a serra atingir um Campeão ou monstro, Dr. Mundo restaurará 50/60/70/80/90 de Vida. Se atingir um não Campeão ou não monstro, Dr. Mundo restaurará 25/30/35/40/45 de Vida.",
+                    "details": "Causa um mínimo de 80/130/180/230/280 de Dano Mágico e um máximo de 300/375/450/525/600 de Dano Mágico a monstros da selva.",
+                    "markup": "Dr. Mundo arremessa sua serra, causando <magicDamage><number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> da Vida atual como Dano Mágico</magicDamage> e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">2</number>s ao primeiro inimigo que atingir.<br><br>Se a serra atingir um Campeão ou monstro, Dr. Mundo restaurará <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number> de Vida</healing>. Se atingir um não Campeão ou não monstro, Dr. Mundo restaurará <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number> de Vida</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "Dano por Vida atual",
+                            "text": "20/22.5/25/27.5/30%"
+                        },
+                        {
+                            "name": "Dano mínimo",
+                            "text": "80/130/180/230/280"
+                        },
+                        {
+                            "name": "Limite de dano em monstro",
+                            "text": "300/375/450/525/600"
+                        },
+                        {
+                            "name": "Custo de Vida",
+                            "text": "50/60/70/80/90"
+                        }
+                    ],
+                    "values": {
+                        "CurrentHealthDamage": [
+                            0.2,
+                            0.225,
+                            0.25,
+                            0.275,
+                            0.3
+                        ],
+                        "HealthCost": [
+                            50,
+                            60,
+                            70,
+                            80,
+                            90
+                        ],
+                        "HealthRefundOnHitChampionMonsterPercent": [
+                            1
+                        ],
+                        "HealthRefundOnHitMinionPercent": [
+                            0.5
+                        ],
+                        "MaximumMonsterDamage": [
+                            300,
+                            375,
+                            450,
+                            525,
+                            600
+                        ],
+                        "MinimumDamage": [
+                            80,
+                            130,
+                            180,
+                            230,
+                            280
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ],
+                        "SlowDuration": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "HealthRestoreOnHitChampionMonster": {
+                            "text": "50/60/70/80/90",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealthRestoreOnHitMinion": {
+                            "text": "25/30/35/40/45",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        30,
+                                        35,
+                                        40,
+                                        45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "Jade_DrMundoQ_Missile",
+                            "speed": 2000,
+                            "width": 60,
+                            "castRange": [
+                                1050
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1050
+                    ],
+                    "displayRange": [
+                        975
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_DrMundoQ_Missile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_DrMundoW",
+            "name": "Agonia Ardente",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_burningagony.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "costText": "10/15/20/25/30 de Vida",
+            "range": [
+                325
+            ],
+            "summary": "Dr. Mundo drena a própria Vida para reduzir a duração de efeitos debilitantes e causar dano contínuo a inimigos próximos.",
+            "description": "Alternar: Dr. Mundo causa 40/55/70/85/100 (+20% PdH) de Dano Mágico a inimigos próximos e reduz a duração de efeitos debilitantes sobre si em 15/20/25/30/35%.",
+            "markup": "<toggle>Alternar: </toggle>Dr. Mundo causa <magicDamage><number of=\"TotalDamage\">40/55/70/85/100 (+20% PdH)</number> de Dano Mágico</magicDamage> a inimigos próximos e reduz a duração de efeitos debilitantes sobre si em <number of=\"DurationMod\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Redução do Controle de Grupo",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Custo de Vida",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DurationMod": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "HealthCost": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/55/70/85/100 (+20% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PdH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_DrMundoE",
+            "name": "Masoquismo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_masochism.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "25/35/45/55/65 de Vida",
+            "summary": "Dr. Mundo recebe Dano de Ataque por alguns segundos com base na Vida perdida.",
+            "description": "Dr. Mundo recebe 40/55/70/85/100 de Dano de Ataque por 5s. Dr. Mundo recebe +0.4/0.55/0.7/0.85/1 de Dano de Ataque adicional a cada 1% de Vida perdida.",
+            "markup": "Dr. Mundo recebe <physicalDamage><number of=\"BaseIncrease\">40/55/70/85/100</number> de Dano de Ataque</physicalDamage> por <number of=\"Duration\">5</number>s. Dr. Mundo recebe <physicalDamage>+<number of=\"DamageMod\">0.4/0.55/0.7/0.85/1</number> de Dano de Ataque</physicalDamage> adicional a cada 1% de Vida perdida.",
+            "levelUp": [
+                {
+                    "name": "Dano de Ataque adicional",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Multiplicador de DdA adicional",
+                    "text": "0.4/0.55/0.7/0.85/1"
+                },
+                {
+                    "name": "Custo de Vida",
+                    "text": "25/35/45/55/65"
+                }
+            ],
+            "values": {
+                "BaseIncrease": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DamageMod": [
+                    0.4,
+                    0.55,
+                    0.7,
+                    0.85,
+                    1
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealthCost": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_DrMundoR",
+            "name": "Sadismo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/drmundo_sadism.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "costText": "20% da Vida atual",
+            "range": [
+                20
+            ],
+            "summary": "Dr. Mundo sacrifica parte da Vida para aumentar a Velocidade de Movimento e aumentar drasticamente a Regeneração de Vida.",
+            "description": "Dr. Mundo regenera 40/55/70% Vida máxima de Vida e recebe 15/25/35% de Velocidade de Movimento ao longo de 12s.",
+            "markup": "Dr. Mundo regenera <healing><number of=\"{0ee04500}\">40/55/70% Vida máxima</number> de Vida</healing> e recebe <speed><number of=\"SpeedMod\" times=\"100\" unit=\"%\">15/25/35%</number> de Velocidade de Movimento</speed> ao longo de <number of=\"Duration\">12</number>s.",
+            "levelUp": [
+                {
+                    "name": "Curar",
+                    "text": "40/55/70%"
+                },
+                {
+                    "name": "Velocidade de Movimento",
+                    "text": "15/25/35%"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    12
+                ],
+                "HealthCost": [
+                    20
+                ],
+                "MaxHealthRegenPercent": [
+                    40,
+                    55,
+                    70
+                ],
+                "SpeedMod": [
+                    0.15,
+                    0.25,
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{0ee04500}": {
+                    "text": "40/55/70% Vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "40/55/70% Vida máxima",
+                            "values": [
+                                0.4,
+                                0.55,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Durável",
+        "Autocura"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

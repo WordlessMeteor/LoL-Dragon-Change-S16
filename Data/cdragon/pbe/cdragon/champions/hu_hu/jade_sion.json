@@ -1,0 +1,578 @@
+{
+    "id": 60014,
+    "alias": "Jade_Sion",
+    "name": "Sion",
+    "title": "Az élőholt bajnok",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60014.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 58.7075,
+        "attackDamagePerLevel": 3.1875,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.63,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 507,
+        "healthPerLevel": 104,
+        "healthRegen": 1.77,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SionPassive",
+            "name": "Nincs fájdalom",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_feelnopain.png",
+            "ranks": 1,
+            "summary": "Sion bizonyos eséllyel figyelmen kívül hagyhat némi sebzést, amikor támadás éri őt.",
+            "description": "Sionnak 40% esélye van arra, hogy 30/40/50 (Szint 1/7/13) ponttal csökkentse a beérkező sebzést.",
+            "markup": "Sionnak <number of=\"PassiveBlockChance\" unit=\"%\">40%</number> esélye van arra, hogy <number of=\"{6c3efacf}\">30/40/50 (Szint 1/7/13)</number> ponttal csökkentse a beérkező <physicalDamage>sebzést</physicalDamage>.",
+            "values": {
+                "PassiveBlockChance": [
+                    40
+                ]
+            },
+            "formulas": {
+                "{6c3efacf}": {
+                    "text": "30/40/50 (Szint 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SionQ",
+            "name": "Titokzatos tekintet",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_crypticgaze.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Sion megrémít egy ellenfelet a tekintetével, sebzést és kábítást okozva neki.",
+            "description": "Sion lesújt egy ellenfélre, 70/125/180/240/300 (+90% varázserő) varázssebzést okoz neki, és 1.5 másodpercre elkábítja őt.",
+            "markup": "Sion lesújt egy ellenfélre, <magicDamage><number of=\"TotalDamage\">70/125/180/240/300 (+90% varázserő)</number> varázssebzést</magicDamage> okoz neki, és <number of=\"StunDuration\">1.5</number> másodpercre <status>elkábítja</status> őt.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/125/180/240/300"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    125,
+                    180,
+                    240,
+                    300
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/125/180/240/300 (+90% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                125,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SionQ",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SionW",
+            "name": "A halál ölelése",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_deathscaress.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                100
+            ],
+            "summary": "Sion egy sebzést elnyelő pajzzsal veszi körbe magát. Ha a pajzs nem semmisül meg, felrobban, és sebzést okoz a közeli ellenfeleknek. Sion újraaktiválhatja a képességet, hogy idő előtt felrobbantsa a pajzsot.",
+            "description": "Sion egy pajzzsal veszi körbe magát, amely elnyel 100/150/200/250/300 (+90% varázserő) sebzést. Ha a pajzs 10 másodpercen belül nem semmisül meg, felrobban, és 100/150/200/250/300 (+90% varázserő) varázssebzést okoz a közeli ellenfeleknek.\nÚjraaktiválhatod 4 másodperc után, hogy manuálisan felrobbantsd.",
+            "markup": "Sion egy pajzzsal veszi körbe magát, amely elnyel <shield><number of=\"TotalShield\">100/150/200/250/300 (+90% varázserő)</number> sebzést</shield>. Ha a pajzs <number of=\"ShieldDuration\">10</number> másodpercen belül nem semmisül meg, felrobban, és <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek.<br><br><recast>Újraaktiválhatod</recast> <number of=\"RecastDelay\">4</number> másodperc után, hogy manuálisan felrobbantsd.",
+            "levelUp": [
+                {
+                    "name": "Pajzs mértéke",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Damage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "RecastDelay": [
+                    4
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/150/200/250/300 (+90% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SionE",
+            "name": "Feldühödés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_spiritrage.png",
+            "ranks": 5,
+            "costText": "Támadásonként 6/8/10/12/14 életerőbe kerül",
+            "summary": "Amíg aktív, Sion életerőért cserébe minden alaptámadással sebzésre tesz szert. Ezenkívül véglegesen megnő a maximális életereje, valahányszor megöl egy egységet.",
+            "description": "Kapcsoló: Sion sebzése 25/35/45/55/65 ponttal nő, és minden gyilkosság után véglegesen 1/1.5/2/2.5/3 maximális életerőt kap. Kétszeres bónusz érhető el hősök, nagy minionok és nagy szörnyek ellen\nÖsszes szerzett életerő: +@f1@",
+            "markup": "<toggle>Kapcsoló: </toggle>Sion <physicalDamage>sebzése</physicalDamage> <number of=\"BonusDamage\">25/35/45/55/65</number> ponttal nő, és minden gyilkosság után véglegesen <scaleHealth><number of=\"HPGainReduced\">1/1.5/2/2.5/3</number> maximális életerőt</scaleHealth> kap. Kétszeres bónusz érhető el hősök, nagy minionok és nagy szörnyek ellen<br><br><scaleHealth>Összes szerzett életerő: +@f1@</scaleHealth>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "Életerő gyilkosságonként",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Életerőköltség",
+                    "text": "6/8/10/12/14"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "HPGainBase": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "HPGainReduced": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "HealthCost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ]
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SionR",
+            "name": "Kannibalizmus",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_cannibalism.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                100
+            ],
+            "summary": "Sion minden támadással elfogyasztja az ellenfelei életerejének egy részét, amivel életerőt tölt vissza magának és a közeli szövetségeseknek. A hús szaga fellelkesíti Siont, és megnöveli a támadási sebességét.",
+            "description": "Sion 20 másodpercre 50/75/100% életlopásra és 50% támadási sebességre tesz szert. Sion alaptámadásai emellett az okozott sebzés 25/37.5/50%-ával gyógyítják a közeli szövetségeseket.",
+            "markup": "Sion <number of=\"BuffDuration\">20</number> másodpercre <lifeSteal><number of=\"LifestealPercent\" times=\"100\" unit=\"%\">50/75/100%</number> életlopásra</lifeSteal> és <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">50%</number> támadási sebességre</attackSpeed> tesz szert. Sion alaptámadásai emellett az okozott sebzés <number of=\"HealPercent\" times=\"100\" unit=\"%\">25/37.5/50%</number>-ával <healing>gyógyítják</healing> a közeli szövetségeseket.",
+            "levelUp": [
+                {
+                    "name": "Szövetségesek gyógyítása",
+                    "text": "25/37.5/50%"
+                },
+                {
+                    "name": "Életlopás",
+                    "text": "50/75/100%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    20
+                ],
+                "HealPercent": [
+                    0.25,
+                    0.375,
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.5,
+                    0.75,
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Szívós",
+        "Tömegirányítás"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SionBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SionCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower2",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

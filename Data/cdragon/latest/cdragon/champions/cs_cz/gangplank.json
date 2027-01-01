@@ -1,0 +1,852 @@
+{
+    "id": 41,
+    "alias": "Gangplank",
+    "name": "Gangplank",
+    "title": "Zhouba moří",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GangplankPassive",
+            "name": "Zkouška ohněm",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
+            "ranks": 1,
+            "summary": "Každých pár sekund dokáže Gangplank svým kontaktním útokem svého protivníka zapálit.",
+            "description": "Gangplankovy kontaktní útoky zapalují své cíle, čímž způsobují dodatečných 50–250 (Úroveň 1–18) (+100% bonusového ÚP) bodů přímého poškození rozloženého do 2.5 sek. a poskytují Gangplankovi na 2 sek. 15–30% (Úroveň 1–18) k rychlosti pohybu.\nZničení soudku s prachem obnoví přebíjecí dobu tohoto efektu a poskytne Gangplankovi stejný bonus k rychlosti pohybu.",
+            "details": "Způsobuje 50% poškození věžím.\nVyjednávání tuto schopnost neaplikuje.",
+            "markup": "Gangplankovy kontaktní útoky zapalují své cíle, čímž způsobují dodatečných <trueDamage><number of=\"TotalDamage\">50–250 (Úroveň 1–18) (+100% bonusového ÚP)</number> bodů přímého poškození</trueDamage> rozloženého do <number of=\"DoTDuration\">2.5</number> sek. a poskytují Gangplankovi na <number of=\"MoveSpeedDuration\">2</number> sek. <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15–30% (Úroveň 1–18)</number> k rychlosti pohybu</speed>.<br><br>Zničení <keywordMajor>soudku s prachem</keywordMajor> obnoví přebíjecí dobu tohoto efektu a poskytne Gangplankovi stejný bonus k <speed>rychlosti pohybu</speed>.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Cooldown": [
+                    15
+                ],
+                "DoTDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "TurretDamageMult": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "15–30% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.158824,
+                                0.167647,
+                                0.176471,
+                                0.185294,
+                                0.194118,
+                                0.202941,
+                                0.211765,
+                                0.220588,
+                                0.229412,
+                                0.238235,
+                                0.247059,
+                                0.255882,
+                                0.264706,
+                                0.273529,
+                                0.282353,
+                                0.291176,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–250 (Úroveň 1–18) (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                61.7647,
+                                73.5294,
+                                85.2941,
+                                97.0588,
+                                108.824,
+                                120.588,
+                                132.353,
+                                144.118,
+                                155.882,
+                                167.647,
+                                179.412,
+                                191.176,
+                                202.941,
+                                214.706,
+                                226.471,
+                                238.235,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            10
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GangplankQWrapper",
+            "name": "Vyjednávání",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4.5
+            ],
+            "cost": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "50/45/40/35/30 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Vystřelí na cíl a získá zlaťáky za zabití nepřátelských jednotek.",
+            "description": "Gangplank vypálí střelu, která způsobí 10/40/70/100/130 (+100% ÚP) bodů fyzického poškození. Pokud tím zabije svůj cíl, získá Gangplank bonus v podobě 3/4/5/6/7 zlaťáků a 4/5/6/7/8 stříbrných hadů.\nGangplank si může za stříbrné hady pořizovat v obchodě vylepšení pro schopnost Kanonová salva.",
+            "details": "Výstřel aplikuje zásahové efekty (s výjimkou efektu schopnosti Zkouška ohněm) a může způsobit kritický zásah ve výši 20/80/140/200/260 (+200% ÚP) bodů fyzického poškození.",
+            "markup": "Gangplank vypálí střelu, která způsobí <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% ÚP)</number> bodů fyzického poškození</physicalDamage>. Pokud tím zabije svůj cíl, získá Gangplank bonus v podobě 3/4/5/6/7 zlaťáků a 4/5/6/7/8 stříbrných hadů.<br><br>Gangplank si může za stříbrné hady pořizovat v obchodě vylepšení pro schopnost <spellName>Kanonová salva</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Zlaťáky získané rabováním",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Stříbrní hadi získaní rabováním",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CherryRatio": [
+                    0.07
+                ],
+                "CritDamageMod": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldProc": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "ManaRefundPercent": [
+                    0
+                ],
+                "PlunderThreshold": [
+                    500
+                ],
+                "SSProc": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "SpellDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "ShotCrit": {
+                    "text": "20/80/140/200/260 (+200% ÚP)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/80/140/200/260",
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "ShotDamage": {
+                    "text": "10/40/70/100/130 (+100% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Gangplank vypálí střelu, která způsobí 10/40/70/100/130 (+100% ÚP) bodů fyzického poškození. Při použití proti šampionům získá Gangplank zlaťáky a stříbrné hady ve výši 7% způsobeného poškození. Pokud tím zabije svůj cíl, získá Gangplank bonus v podobě 3/4/5/6/7 zlaťáků a 4/5/6/7/8 stříbrných hadů.\nGangplank si může za stříbrné hady pořizovat v obchodě vylepšení pro schopnost Kanonová salva.",
+                    "markup": "Gangplank vypálí střelu, která způsobí <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% ÚP)</number> bodů fyzického poškození</physicalDamage>. Při použití proti šampionům získá Gangplank zlaťáky a stříbrné hady ve výši <number of=\"CherryRatio\" times=\"100\" unit=\"%\">7%</number> způsobeného poškození. Pokud tím zabije svůj cíl, získá Gangplank bonus v podobě 3/4/5/6/7 zlaťáků a 4/5/6/7/8 stříbrných hadů.<br><br>Gangplank si může za stříbrné hady pořizovat v obchodě vylepšení pro schopnost <spellName>Kanonová salva</spellName>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "GangplankQProceed",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                },
+                {
+                    "spell": "GangplankQProceedCrit",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "GangplankW",
+            "name": "Zbavit se kurdějí",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "summary": "Sní citrusové plody, čímž se zbaví všech omezujících efektů a obnoví si část zdraví.",
+            "description": "Gangplank sní velké množství citrusových plodů, čímž se zbaví všech omezujících efektů a vyléčí si 45/70/95/120/145 (+90% SS) zdraví plus 13% chybějícího zdraví.",
+            "markup": "Gangplank sní velké množství citrusových plodů, čímž se zbaví všech <status>omezujících</status> efektů a vyléčí si <healing><number of=\"BaseHealth\">45/70/95/120/145 (+90% SS)</number> zdraví plus <number of=\"PercentHeal\" unit=\"%\">13%</number> chybějícího zdraví</healing>.",
+            "levelUp": [
+                {
+                    "name": "Léčení",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BuffDuration_unused": [
+                    0.25
+                ],
+                "HasteAmount": [
+                    200
+                ],
+                "PercentHeal": [
+                    13
+                ],
+                "SteroidAmount_unused": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "formulas": {
+                "BaseHealth": {
+                    "text": "45/70/95/120/145 (+90% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% SS",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GangplankE",
+            "name": "Soudek s prachem",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_e.png",
+            "ranks": 5,
+            "costText": "Bez ceny pro seslání",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Gangplank umístí na cílovou pozici soudek s prachem. Když na něj zaútočí, dojde k explozi, která způsobí nepřátelům v zasažené oblasti poškození a zpomalí je.",
+            "description": "Gangplank umístí soudek s prachem, na který může po dobu 25 sek. zaútočit on sám nebo nepřátelští šampioni. Když soudek zničí nepřátelé, zneškodní ho. Pokud jej zničí Gangplank, soudek vybuchne, na 2 sek. zpomalí zasažené nepřátele o 40/50/60/70/80% a zasáhne je silou Gangplankova útočného poškození, přičemž tento výbuch ignoruje 40% brnění. Šampionům je způsobováno dodatečných 75/95/115/135/155 bodů fyzického poškození.\nZdraví soudků se snižuje v intervalu 2/1/0.5 (Úroveň 1/7/13) sek. Výbuch odpálí i ostatní soudky, jejichž oblasti exploze se překrývají, každému cíli je však možné způsobit poškození jen jednou. Výbuchy soudků aktivované schopností Vyjednávání poskytnou bonusové zlaťáky za zabité cíle.",
+            "details": "Rychlost ubývání zdraví soudků se zvyšuje na úrovních 7 a 13.",
+            "markup": "Gangplank umístí soudek s prachem, na který může po dobu <number of=\"BarrelDuration\">25</number> sek. zaútočit on sám nebo nepřátelští šampioni. Když soudek zničí nepřátelé, zneškodní ho. Pokud jej zničí Gangplank, soudek vybuchne, na <number of=\"DebuffDuration\">2</number> sek. <status>zpomalí</status> zasažené nepřátele o <number of=\"FinalSlowAmount\" unit=\"%\">40/50/60/70/80%</number> a zasáhne je silou Gangplankova <physicalDamage>útočného poškození</physicalDamage>, přičemž tento výbuch ignoruje <number of=\"BarrelArmorPenetration\" unit=\"%\">40%</number> brnění. Šampionům je způsobováno dodatečných <physicalDamage><number of=\"BonusDamageToChampions\">75/95/115/135/155</number> bodů fyzického poškození</physicalDamage>.<br><br>Zdraví soudků se snižuje v intervalu <number of=\"BarrelDecayTime\">2/1/0.5 (Úroveň 1/7/13)</number> sek. Výbuch odpálí i ostatní soudky, jejichž oblasti exploze se překrývají, každému cíli je však možné způsobit poškození jen jednou. Výbuchy soudků aktivované schopností <spellName>Vyjednávání</spellName> poskytnou bonusové zlaťáky za zabité cíle.",
+            "levelUp": [
+                {
+                    "name": "Bonusové poškození vůči šampionům",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Maximální počet nabití",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Doba dobíjení",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "BarrelArmorPenetration": [
+                    40
+                ],
+                "BarrelBaseDecay": [
+                    2
+                ],
+                "BarrelDuration": [
+                    25
+                ],
+                "BarrelEnemyGoldBounty": [
+                    10
+                ],
+                "BarrelSlow": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "BonusDamageToChampions": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "CooldownBetweenBarrels": [
+                    0.5
+                ],
+                "DebuffDuration": [
+                    2
+                ],
+                "MaxBarrels": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MinionDamagePercentage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BarrelDecayTime": {
+                    "text": "2/1/0.5 (Úroveň 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FinalSlowAmount": {
+                    "text": "40/50/60/70/80",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GangplankEBarrelFuseMissile",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GangplankR",
+            "name": "Kanonová salva",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                30000
+            ],
+            "summary": "Gangplank vyšle signál své lodi, aby zasypala danou oblast střelbou. Zasaženým nepřátelům je způsobeno poškození a jsou zpomaleni.",
+            "description": "Gangplank vyšle signál své lodi, aby zasypala libovolnou oblast na mapě 12 salvami dělových koulí, kanonáda trvá 8 sek. Každá vlna zpomalí zasažené nepřátele na 0.5 sek. o 30% a způsobí jim 40/70/100 (+10% SS) bodů magického poškození. Maximální poškození: 480/840/1200 (+120% SS)\nTuto schopnost lze v obchodě vylepšit prostřednictvím Vyjednávání.\nPalte dle libosti: Vystřelí 6 dodatečných vln dělových koulí.\nDcera smrti: Vystřelí obří dělovou kouli, která způsobí 120/210/300 (+30% SS) bodů přímého poškození a 75% zpomalení na 1 sek.\nZvýšení morálky: Spojenci v oblasti zasažené Kanonovou salvou získají na 2 sek. 40% k rychlosti pohybu.",
+            "markup": "Gangplank vyšle signál své lodi, aby zasypala libovolnou oblast na mapě <number of=\"TotalWavesTooltip\">12</number> salvami dělových koulí, kanonáda trvá <number of=\"ZoneDuration\">8</number> sek. Každá vlna <status>zpomalí</status> zasažené nepřátele na <number of=\"SlowDuration\">0.5</number> sek. o <number of=\"SlowPercent\" unit=\"%\">30%</number> a způsobí jim <magicDamage><number of=\"OneWaveDamage\">40/70/100 (+10% SS)</number> bodů magického poškození</magicDamage>. Maximální poškození: <number of=\"TotalDamageTooltip\">480/840/1200 (+120% SS)</number><br><br>Tuto schopnost lze v obchodě vylepšit prostřednictvím <spellName>Vyjednávání</spellName>.<br><br><spellName>Palte dle libosti</spellName>: Vystřelí 6 dodatečných vln dělových koulí.<br><spellName>Dcera smrti</spellName>: Vystřelí obří dělovou kouli, která způsobí <trueDamage><number of=\"DeathsDaughterDamage\">120/210/300 (+30% SS)</number> bodů přímého poškození</trueDamage> a <number of=\"DeathsDaughterSlow\" unit=\"%\">75%</number> <status>zpomalení</status> na <number of=\"DeathsDaughterSlowDuration\">1</number> sek.<br><spellName>Zvýšení morálky</spellName>: Spojenci v oblasti zasažené Kanonovou salvou získají na <number of=\"RaiseMoraleHasteDuration\">2</number> sek. <speed><number of=\"RaiseMoraleHaste\" unit=\"%\">40%</number> k rychlosti pohybu</speed>.",
+            "levelUp": [
+                {
+                    "name": "Poškození každou salvou",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "CannonDelay": [
+                    0.5
+                ],
+                "CannonInterval": [
+                    2
+                ],
+                "DamagePerWave": [
+                    40,
+                    70,
+                    100
+                ],
+                "DeathsDaughterBaseDamage": [
+                    120,
+                    210,
+                    300
+                ],
+                "DeathsDaughterSlow": [
+                    75
+                ],
+                "DeathsDaughterSlowDuration": [
+                    1
+                ],
+                "RaiseMoraleHaste": [
+                    40
+                ],
+                "RaiseMoraleHasteDuration": [
+                    2
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    30
+                ],
+                "TotalWavesTooltip": [
+                    12
+                ],
+                "ZoneDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DeathsDaughterDamage": {
+                    "text": "120/210/300 (+30% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "OneWaveDamage": {
+                    "text": "40/70/100 (+10% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SS",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "480/840/1200 (+120% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                480,
+                                840,
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% SS",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                30000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Plošné poškození",
+        "Nárazové poškození"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02443
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

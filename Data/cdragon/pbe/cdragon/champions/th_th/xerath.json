@@ -1,0 +1,955 @@
+{
+    "id": 101,
+    "alias": "Xerath",
+    "name": "Xerath",
+    "title": "จอมเวทเทพจุติ",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/101.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 106,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 22,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "XerathAscended2",
+            "name": "Mana Surge",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_passive1.png",
+            "ranks": 1,
+            "summary": "การโจมตีปกติของ Xerath จะช่วยฟื้นฟูมานาเป็นระยะ เมื่อไหร่ก็ตามที่ Xerath สังหารยูนิต คูลดาวน์ของสกิลนี้จะลดลง",
+            "description": "ทุก 16 วินาที การโจมตีปกติครั้งถัดไปของ Xerath แก่แชมเปี้ยนจะฟื้นฟูมานา 60–390 (เลเวล 1–18) หน่วย และฟื้นฟู 30–195 (เลเวล 1–18) หน่วย หากเป้าหมายเป็นมินเนี่ยน มอนสเตอร์ป่า หรือสิ่งปลูกสร้าง\nหาก Xerath สังหารยูนิตได้ คูลดาวน์ของสกิลนี้จะลดลง 3.5 วินาที",
+            "markup": "ทุก 16 วินาที การโจมตีปกติครั้งถัดไปของ Xerath แก่แชมเปี้ยนจะฟื้นฟู<scaleMana>มานา <number of=\"ChampionManaRestoreTT\">60–390 (เลเวล 1–18)</number> หน่วย</scaleMana> และฟื้นฟู<scaleMana> <number of=\"MinionManaRestoreTT\">30–195 (เลเวล 1–18)</number> หน่วย</scaleMana> หากเป้าหมายเป็นมินเนี่ยน มอนสเตอร์ป่า หรือสิ่งปลูกสร้าง<br><br>หาก Xerath สังหารยูนิตได้ คูลดาวน์ของสกิลนี้จะลดลง <number of=\"CooldownKillRefund\">3.5</number> วินาที",
+            "values": {
+                "CooldownKillRefund": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "ChampionManaRestoreTT": {
+                    "text": "60–390 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                66,
+                                72,
+                                84,
+                                96,
+                                108,
+                                126,
+                                144,
+                                162,
+                                180,
+                                204,
+                                228,
+                                252,
+                                276,
+                                300,
+                                330,
+                                360,
+                                390
+                            ]
+                        }
+                    ]
+                },
+                "MinionManaRestoreTT": {
+                    "text": "30–195 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                33,
+                                36,
+                                42,
+                                48,
+                                54,
+                                63,
+                                72,
+                                81,
+                                90,
+                                102,
+                                114,
+                                126,
+                                138,
+                                150,
+                                165,
+                                180,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "XerathArcanopulseChargeUp",
+            "name": "Arcanopulse",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 มานา",
+            "recharge": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "range": [
+                750
+            ],
+            "summary": "ยิงลำแสงพลังงานออกมาจากระยะไกล สร้างความเสียหายเวทแก่ศัตรูทั้งหมดในระยะทาง",
+            "description": "เริ่มต้นชาร์จ: Xerath เริ่มชาร์จพลังเวทมนตร์สโลว์ตัวเขาเองสูงสุดถึง 50%\nปล่อย: Xerath ยิงลำแสงออกไป สร้างความเสียหายเวท 70/110/150/190/230 (+90% พลังเวท) หน่วย ระยะของสกิลเพิ่มขึ้นตามระยะเวลาชาร์จ",
+            "details": "หาก Xerath ไม่ปล่อยลำแสงออก จะได้รับมานาคืนครึ่งหนึ่ง",
+            "markup": "<charge>เริ่มต้นชาร์จ:</charge> Xerath เริ่มชาร์จพลังเวทมนตร์<status>สโลว์</status>ตัวเขาเองสูงสุดถึง 50% <br><br><release>ปล่อย:</release> Xerath ยิงลำแสงออกไป สร้างความเสียหายเวท <magicDamage><number of=\"TooltipTotalDamage\">70/110/150/190/230 (+90% พลังเวท)</number> หน่วย</magicDamage> ระยะของสกิลเพิ่มขึ้นตามระยะเวลาชาร์จ",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "ChargeTime": [
+                    4
+                ],
+                "ManaRefundFail": [
+                    0.5
+                ],
+                "RampingSlow": [
+                    0.1
+                ],
+                "RangeGrowthMult": [
+                    1.5
+                ],
+                "RectangleWidth": [
+                    145
+                ],
+                "StartRangePercent": [
+                    0.5
+                ],
+                "StartingSelfSlow": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/110/150/190/230 (+90% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% พลังเวท",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ]
+                    },
+                    "formulas": {
+                        "TooltipTotalDamage": {
+                            "text": "100/140/180/220/260 (+90% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% พลังเวท",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "เริ่มต้นชาร์จ: Xerath เริ่มชาร์จพลังเวทมนตร์สโลว์ตัวเขาเองสูงสุดถึง 50%\nปล่อย: Xerath ยิงลำแสงออกไป สร้างความเสียหายเวท 100/140/180/220/260 (+90% พลังเวท) หน่วย ระยะของสกิลเพิ่มขึ้นตามระยะเวลาชาร์จ",
+                    "markup": "<charge>เริ่มต้นชาร์จ:</charge> Xerath เริ่มชาร์จพลังเวทมนตร์<status>สโลว์</status>ตัวเขาเองสูงสุดถึง 50% <br><br><release>ปล่อย:</release> Xerath ยิงลำแสงออกไป สร้างความเสียหายเวท <magicDamage><number of=\"TooltipTotalDamage\">100/140/180/220/260 (+90% พลังเวท)</number> หน่วย</magicDamage> ระยะของสกิลเพิ่มขึ้นตามระยะเวลาชาร์จ"
+                }
+            },
+            "castTime": 0.005,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                750
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "XerathArcaneBarrage2",
+            "name": "Eye of Destruction",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "เรียกพลังงานออกมาลงมา สโลว์และสร้างความเสียหายเวทให้กับศัตรูทุกตัวที่อยู่บริเวณนั้น เป้าหมายที่อยู่ตรงกลางจะได้รับความเสียหายเพิ่มเติมและสโลว์มากกว่า",
+            "description": "Xerath เรียกกระแสแหล่งพลังเวทมนตร์ลงมา สร้างความเสียหายเวท 50/85/120/155/190 (+65% พลังเวท) หน่วย และสโลว์พวกเขา 25% เป็นเวลา 2.5 วินาที ศัตรูที่อยู่ในจุดศูนย์กลางของพื้นที่ จะโดนความเสียหายเวท 83.35/141.7/200/258.39/316.73 (+108.36% พลังเวท) หน่วย และถูกสโลว์ 60/65/70/75/80% โดยจะค่อย ๆ ลดน้อยลงในช่วงเวลา 2.5 วินาที",
+            "details": "สโลว์ที่ถูกเสริมพลังจะค่อย ๆ ลดลงไปเป็น 25%",
+            "markup": "Xerath เรียกกระแสแหล่งพลังเวทมนตร์ลงมา สร้างความเสียหายเวท <magicDamage><number of=\"TotalDamage\">50/85/120/155/190 (+65% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status>พวกเขา <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number> เป็นเวลา <number of=\"SlowDuration\">2.5</number> วินาที ศัตรูที่อยู่ในจุดศูนย์กลางของพื้นที่ จะโดนความเสียหายเวท <magicDamage><number of=\"SweetSpotTotalDamage\">83.35/141.7/200/258.39/316.73 (+108.36% พลังเวท)</number> หน่วย</magicDamage> และถูก<status>สโลว์</status> <number of=\"SweetSpotSlowAmount\" times=\"100\" unit=\"%\">60/65/70/75/80%</number> โดยจะค่อย ๆ ลดน้อยลงในช่วงเวลา <number of=\"SlowDuration\">2.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "สโลว์สูงสุด",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "DamageDelay": [
+                    0.5
+                ],
+                "MultiplicativeSlowDecayRate": [
+                    0.8
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SweetSpotMultiplier": [
+                    1.667
+                ],
+                "SweetSpotSlowAmount": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "SweetSpotTotalDamage": {
+                    "text": "83.35/141.7/200/258.39/316.73 (+108.36% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                83.35,
+                                141.695,
+                                200.04,
+                                258.385,
+                                316.73
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "108.36% พลังเวท",
+                            "values": [
+                                1.08355
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+65% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% พลังเวท",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "SweetSpotTotalDamage": {
+                            "text": "150/208.38/266.72/325.07/383.41 (+108.36% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150.03,
+                                        208.375,
+                                        266.72,
+                                        325.065,
+                                        383.41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108.36% พลังเวท",
+                                    "values": [
+                                        1.08355
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+65% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% พลังเวท",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Xerath เรียกกระแสแหล่งพลังเวทมนตร์ลงมา สร้างความเสียหายเวท 90/125/160/195/230 (+65% พลังเวท) หน่วย และสโลว์พวกเขา 40% เป็นเวลา 2.5 วินาที ศัตรูที่อยู่ในจุดศูนย์กลางของพื้นที่ จะโดนความเสียหายเวท 150/208.38/266.72/325.07/383.41 (+108.36% พลังเวท) หน่วย และถูกสโลว์ 60/65/70/75/80% โดยจะค่อย ๆ ลดน้อยลงในช่วงเวลา 2.5 วินาที",
+                    "markup": "Xerath เรียกกระแสแหล่งพลังเวทมนตร์ลงมา สร้างความเสียหายเวท <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+65% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status>พวกเขา <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> เป็นเวลา <number of=\"SlowDuration\">2.5</number> วินาที ศัตรูที่อยู่ในจุดศูนย์กลางของพื้นที่ จะโดนความเสียหายเวท <magicDamage><number of=\"SweetSpotTotalDamage\">150/208.38/266.72/325.07/383.41 (+108.36% พลังเวท)</number> หน่วย</magicDamage> และถูก<status>สโลว์</status> <number of=\"SweetSpotSlowAmount\" times=\"100\" unit=\"%\">60/65/70/75/80%</number> โดยจะค่อย ๆ ลดน้อยลงในช่วงเวลา <number of=\"SlowDuration\">2.5</number> วินาที"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "XerathMageSpear",
+            "name": "Shocking Orb",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 มานา",
+            "range": [
+                1050
+            ],
+            "summary": "สร้างความเสียหายเวทและสตันศัตรู",
+            "description": "Xerath ยิงลูกแก้วเวทออกไป สตันศัตรูที่โดนตัวแรกเป็นเวลาสูงสุด 2.25 วินาที ขึ้นอยู่กับระยะทางที่มันลอยไป และสร้างความเสียหายเวท 70/100/130/160/190 (+45% พลังเวท) หน่วย",
+            "details": "ระยะเวลาสตันต่ำสุดอยู่ที่ 0.75 วินาที",
+            "markup": "Xerath ยิงลูกแก้วเวทออกไป <status>สตัน</status>ศัตรูที่โดนตัวแรกเป็นเวลาสูงสุด <number of=\"MaxStunDuration\">2.25</number> วินาที ขึ้นอยู่กับระยะทางที่มันลอยไป และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxStunDuration": [
+                    2.25
+                ],
+                "MinStunDuration": [
+                    0.75
+                ],
+                "Range": [
+                    1125
+                ],
+                "StunScaling_RoughAverageWillBeThisNumber_Every100RangeForTheAdditionalStun_AddedTo_5_": [
+                    0.17
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/100/130/160/190 (+45% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% พลังเวท",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxStunDuration": [
+                            2.5
+                        ],
+                        "MinStunDuration": [
+                            1.25
+                        ]
+                    },
+                    "description": "Xerath ยิงลูกแก้วเวทออกไป สตันศัตรูที่โดนตัวแรกเป็นเวลาสูงสุด 2.5 วินาที ขึ้นอยู่กับระยะทางที่มันลอยไป และสร้างความเสียหายเวท 70/100/130/160/190 (+45% พลังเวท) หน่วย",
+                    "markup": "Xerath ยิงลูกแก้วเวทออกไป <status>สตัน</status>ศัตรูที่โดนตัวแรกเป็นเวลาสูงสุด <number of=\"MaxStunDuration\">2.5</number> วินาที ขึ้นอยู่กับระยะทางที่มันลอยไป และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% พลังเวท)</number> หน่วย</magicDamage>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "XerathMageSpearMissile",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "XerathLocusOfPower2",
+            "name": "Rite of the Arcane",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                5000
+            ],
+            "summary": "Xerath ตรึงตัวเองไว้กับที่ และยิงกระสุนพลังเวทออกไปในระยะไกล",
+            "description": "Xerath เข้าสู่ร่างที่แท้จริงและร่ายเวทเป็นเวลา 10 วินาที ในช่วงเวลานี้ เขาสามารถกดใช้ซ้ำได้สูงสุด 4/5/6 ครั้ง\nกดใช้ซ้ำ: Xerath ยิงปืนใหญ่เวทมนตร์ สร้างความเสียหายเวท 170/220/270 (+45% พลังเวท) หน่วย หากโจมตีโดนแชมเปี้ยน กระสุนจะสร้างความเสียหายเวทเพิ่มเติม 20/25/30 (+5% พลังเวท) หน่วย",
+            "details": "หาก Xerath ไม่กดใช้ซ้ำเลย คูลดาวน์ของสกิลนี้จะลดลง 50%",
+            "markup": "Xerath เข้าสู่ร่างที่แท้จริงและร่ายเวทเป็นเวลา <number of=\"Duration\">10</number> วินาที ในช่วงเวลานี้ เขาสามารถ<recast>กดใช้ซ้ำ</recast>ได้สูงสุด <number of=\"NumberOfShots\">4/5/6</number> ครั้ง<br><br><recast>กดใช้ซ้ำ:</recast> Xerath ยิงปืนใหญ่เวทมนตร์ สร้าง<magicDamage>ความเสียหายเวท <number of=\"TooltipTotalDamage\">170/220/270 (+45% พลังเวท)</number> หน่วย</magicDamage> หากโจมตีโดนแชมเปี้ยน กระสุนจะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"RampDamageCalc\">20/25/30 (+5% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "170/220/270"
+                },
+                {
+                    "name": "จำนวนครั้งที่ยิง",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "โบนัสความเสียหายต่อเนื่อง",
+                    "text": "20/25/30"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    200
+                ],
+                "BaseDamage": [
+                    170,
+                    220,
+                    270
+                ],
+                "CDPerShot": [
+                    0.6
+                ],
+                "Duration": [
+                    10
+                ],
+                "FailCastRefund": [
+                    0.5
+                ],
+                "NumberOfShots": [
+                    4,
+                    5,
+                    6
+                ],
+                "RampBaseDamage": [
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "formulas": {
+                "RampDamageCalc": {
+                    "text": "20/25/30 (+5% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% พลังเวท",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TooltipTotalDamage": {
+                    "text": "170/220/270 (+45% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% พลังเวท",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            250,
+                            300,
+                            350
+                        ],
+                        "RampBaseDamage": [
+                            30,
+                            35,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RampDamageCalc": {
+                            "text": "30/35/40 (+5% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% พลังเวท",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipTotalDamage": {
+                            "text": "250/300/350 (+45% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        250,
+                                        300,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% พลังเวท",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Xerath เข้าสู่ร่างที่แท้จริงและร่ายเวทเป็นเวลา 10 วินาที ในช่วงเวลานี้ เขาสามารถกดใช้ซ้ำได้สูงสุด 4/5/6 ครั้ง\nกดใช้ซ้ำ: Xerath ยิงปืนใหญ่เวทมนตร์ สร้างความเสียหายเวท 250/300/350 (+45% พลังเวท) หน่วย หากโจมตีโดนแชมเปี้ยน กระสุนจะสร้างความเสียหายเวทเพิ่มเติม 30/35/40 (+5% พลังเวท) หน่วย",
+                    "markup": "Xerath เข้าสู่ร่างที่แท้จริงและร่ายเวทเป็นเวลา <number of=\"Duration\">10</number> วินาที ในช่วงเวลานี้ เขาสามารถ<recast>กดใช้ซ้ำ</recast>ได้สูงสุด <number of=\"NumberOfShots\">4/5/6</number> ครั้ง<br><br><recast>กดใช้ซ้ำ:</recast> Xerath ยิงปืนใหญ่เวทมนตร์ สร้าง<magicDamage>ความเสียหายเวท <number of=\"TooltipTotalDamage\">250/300/350 (+45% พลังเวท)</number> หน่วย</magicDamage> หากโจมตีโดนแชมเปี้ยน กระสุนจะสร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"RampDamageCalc\">30/35/40 (+5% พลังเวท)</number> หน่วย</magicDamage>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "missiles": [
+                {
+                    "spell": "XerathLocusPulse",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ระยะไกล",
+        "โจมตีวงกว้าง"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01826
+        },
+        {
+            "position": "UTILITY",
+            "share": 0.01401
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "XerathBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "XerathCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "XerathBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

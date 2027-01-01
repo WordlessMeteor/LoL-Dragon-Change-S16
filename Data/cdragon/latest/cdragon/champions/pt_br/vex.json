@@ -1,0 +1,1050 @@
+{
+    "id": 711,
+    "alias": "Vex",
+    "name": "Vex",
+    "title": "a Melancolista",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/711.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 23,
+        "armorPerLevel": 4.45,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 490,
+        "manaPerLevel": 32,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VexP",
+            "name": "Destruição e Escuridão",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_passive.png",
+            "ranks": 1,
+            "range": [
+                1600
+            ],
+            "summary": "Periodicamente, Vex é fortalecida, fazendo com que a próxima Habilidade básica dela cause Temor aos inimigos e interrompa avanços. Sempre que um inimigo próximo avança, Vex aplica uma marca que é consumida para causar dano adicional, além de reduzir o Tempo de Recarga do estado fortalecido.",
+            "description": "A cada 25/22/19/16 (Nível 1/6/11/16)s, Vex é afetada por Destruição, fazendo com que sua próxima Habilidade básica Derrube e cause Temor aos inimigos por 0.75/1/1.25/1.5 (Nível 1/6/9/13)s.\nSempre que um inimigo próximo usa um Avanço ou Teleporte, Vex o marca com Escuridão por 6s. O próximo Ataque de Vex contra um inimigo marcado por Escuridão causa 40–150 (Nível 1–18) (+25% PdH) de Dano Mágico adicional e reduz o Tempo de Recarga da Habilidade em 25%.",
+            "details": "Alvos não Campeões sofrem 40/45/50/55/60% (Nível 1/6/9/13/16) de dano e restituem 10% do Tempo de Recarga da Habilidade.\nQuanto mais longe os inimigos sob o Temor causado por esta Habilidade estiverem de Vex, mais lentamente eles se movem.",
+            "markup": "A cada <number of=\"DoomCD\">25/22/19/16 (Nível 1/6/11/16)</number>s, Vex é afetada por Destruição, fazendo com que sua próxima Habilidade básica <status>Derrube</status> e cause <status>Temor</status> aos inimigos por <number of=\"FearDuration\">0.75/1/1.25/1.5 (Nível 1/6/9/13)</number>s.<br><br>Sempre que um inimigo próximo usa um Avanço ou Teleporte, Vex o marca com <keywordMajor>Escuridão</keywordMajor> por <number of=\"GloomDuration\">6</number>s. O próximo Ataque de Vex contra um inimigo marcado por <keywordMajor>Escuridão</keywordMajor> causa <magicDamage><number of=\"GloomProcCalc\">40–150 (Nível 1–18) (+25% PdH)</number> de Dano Mágico</magicDamage> adicional e reduz o Tempo de Recarga da Habilidade em <number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number>.",
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "DashListenerRange": [
+                    1600
+                ],
+                "DashLockoutTime": [
+                    0.5
+                ],
+                "EFearedMinionSpeed": [
+                    5
+                ],
+                "FearSlowPercentMax": [
+                    0.99
+                ],
+                "FearSlowPercentMin": [
+                    0.6
+                ],
+                "FearedMinionSpeed": [
+                    25
+                ],
+                "GloomCDChamp": [
+                    0.25
+                ],
+                "GloomCDNonChamp": [
+                    0.1
+                ],
+                "GloomDuration": [
+                    6
+                ],
+                "MaxDoomCD": [
+                    15
+                ],
+                "RangeOfMaxFearSlow": [
+                    800
+                ],
+                "RangeOfMinFearSlow": [
+                    250
+                ]
+            },
+            "formulas": {
+                "DoomCD": {
+                    "text": "25/22/19/16 (Nível 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                22,
+                                22,
+                                22,
+                                22,
+                                22,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                16,
+                                16,
+                                16
+                            ]
+                        }
+                    ]
+                },
+                "FearDuration": {
+                    "text": "0.75/1/1.25/1.5 (Nível 1/6/9/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "GloomMinionMod": {
+                    "text": "40/45/50/55/60% (Nível 1/6/9/13/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "GloomProcCalc": {
+                    "text": "40–150 (Nível 1–18) (+25% PdH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                46.4706,
+                                52.9412,
+                                59.4118,
+                                65.8824,
+                                72.3529,
+                                78.8235,
+                                85.2941,
+                                91.7647,
+                                98.2353,
+                                104.706,
+                                111.176,
+                                117.647,
+                                124.118,
+                                130.588,
+                                137.059,
+                                143.529,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PdH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{c21c264c}": {
+                    "text": "25000",
+                    "parts": [
+                        {
+                            "values": [
+                                25000
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "GloomProcCalc": {
+                            "text": "40–150 (Nível 1–18) (+40% PdH)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        46.4706,
+                                        52.9412,
+                                        59.4118,
+                                        65.8824,
+                                        72.3529,
+                                        78.8235,
+                                        85.2941,
+                                        91.7647,
+                                        98.2353,
+                                        104.706,
+                                        111.176,
+                                        117.647,
+                                        124.118,
+                                        130.588,
+                                        137.059,
+                                        143.529,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PdH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "A cada 25/22/19/16 (Nível 1/6/11/16)s, Vex é afetada por Destruição, fazendo com que sua próxima Habilidade básica Derrube e cause Temor aos inimigos por 0.75/1/1.25/1.5 (Nível 1/6/9/13)s.\nSempre que um inimigo próximo usa um Avanço ou Teleporte, Vex o marca com Escuridão por 6s. O próximo Ataque de Vex contra um inimigo marcado por Escuridão causa 40–150 (Nível 1–18) (+40% PdH) de Dano Mágico adicional e reduz o Tempo de Recarga da Habilidade em 25%.",
+                    "markup": "A cada <number of=\"DoomCD\">25/22/19/16 (Nível 1/6/11/16)</number>s, Vex é afetada por Destruição, fazendo com que sua próxima Habilidade básica <status>Derrube</status> e cause <status>Temor</status> aos inimigos por <number of=\"FearDuration\">0.75/1/1.25/1.5 (Nível 1/6/9/13)</number>s.<br><br>Sempre que um inimigo próximo usa um Avanço ou Teleporte, Vex o marca com <keywordMajor>Escuridão</keywordMajor> por <number of=\"GloomDuration\">6</number>s. O próximo Ataque de Vex contra um inimigo marcado por <keywordMajor>Escuridão</keywordMajor> causa <magicDamage><number of=\"GloomProcCalc\">40–150 (Nível 1–18) (+40% PdH)</number> de Dano Mágico</magicDamage> adicional e reduz o Tempo de Recarga da Habilidade em <number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number>."
+                }
+            },
+            "castRange": [
+                1600
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "VexQ",
+            "name": "Rajada Mistral",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_q01.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Lança um projétil que causa dano e acelera no meio do trajeto.",
+            "description": "Vex lança uma onda de névoa que causa 70/115/160/205/250 (+70% PdH) de Dano Mágico. Depois de um intervalo, a onda fica menor e mais rápida.\nConsome a Escuridão dos inimigos atingidos.",
+            "markup": "Vex lança uma onda de névoa que causa <magicDamage><number of=\"QDamageCalc\">70/115/160/205/250 (+70% PdH)</number> de Dano Mágico</magicDamage>. Depois de um intervalo, a onda fica menor e mais rápida.<br><br>Consome a <keywordMajor>Escuridão</keywordMajor> dos inimigos atingidos.",
+            "levelUp": [
+                {
+                    "name": "Custo de Mana",
+                    "text": "45/50/55/60/65"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Dano",
+                    "text": "70/115/160/205/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/115/160/205/250 (+70% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PdH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{7b4a4737}": {
+                    "text": "77/126.5/176/225.5/275 (+55% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                77,
+                                126.5,
+                                176,
+                                225.5,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PdH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseDamage": [
+                            90,
+                            135,
+                            180,
+                            225,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "QDamageCalc": {
+                            "text": "90/135/180/225/270 (+70% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        135,
+                                        180,
+                                        225,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PdH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "{7b4a4737}": {
+                            "text": "99/148.5/198/247.5/297 (+55% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        99,
+                                        148.5,
+                                        198,
+                                        247.5,
+                                        297
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55% PdH",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vex lança uma onda de névoa que causa 90/135/180/225/270 (+70% PdH) de Dano Mágico. Depois de um intervalo, a onda fica menor e mais rápida.\nConsome a Escuridão dos inimigos atingidos.",
+                    "markup": "Vex lança uma onda de névoa que causa <magicDamage><number of=\"QDamageCalc\">90/135/180/225/270 (+70% PdH)</number> de Dano Mágico</magicDamage>. Depois de um intervalo, a onda fica menor e mais rápida.<br><br>Consome a <keywordMajor>Escuridão</keywordMajor> dos inimigos atingidos."
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "VexQ",
+                    "speed": 600,
+                    "width": 180,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VexW",
+            "name": "Espaço Pessoal",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_w01.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Recebe um Escudo e causa dano a inimigos próximos.",
+            "description": "Vex recebe 50/75/100/125/150 (+75% PdH) de Escudo por 2.5s e emite uma onda de choque que causa 80/120/160/200/240 (+30% PdH) de Dano Mágico.\nConsome a Escuridão dos inimigos atingidos.",
+            "markup": "Vex recebe <shield><number of=\"ShieldCalc\">50/75/100/125/150 (+75% PdH)</number> de Escudo</shield> por <number of=\"ShieldDuration\">2.5</number>s e emite uma onda de choque que causa <magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+30% PdH)</number> de Dano Mágico</magicDamage>.<br><br>Consome a <keywordMajor>Escuridão</keywordMajor> dos inimigos atingidos.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Quantidade do escudo",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "AOERadius": [
+                    475
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAOERadiusVsDashes": [
+                    75
+                ],
+                "DamageAPRatio": [
+                    0.3
+                ],
+                "ShieldAmount": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/75/100/125/150 (+75% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PdH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "WDamageCalc": {
+                    "text": "80/120/160/200/240 (+30% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PdH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "WDamageCalc": {
+                            "text": "80/120/160/200/240 (+50% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PdH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vex recebe 50/75/100/125/150 (+75% PdH) de Escudo por 2.5s e emite uma onda de choque que causa 80/120/160/200/240 (+50% PdH) de Dano Mágico.\nConsome a Escuridão dos inimigos atingidos.",
+                    "markup": "Vex recebe <shield><number of=\"ShieldCalc\">50/75/100/125/150 (+75% PdH)</number> de Escudo</shield> por <number of=\"ShieldDuration\">2.5</number>s e emite uma onda de choque que causa <magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+50% PdH)</number> de Dano Mágico</magicDamage>.<br><br>Consome a <keywordMajor>Escuridão</keywordMajor> dos inimigos atingidos."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VexE",
+            "name": "Penumbra Iminente",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_e01.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Invoca uma área que causa dano e Lentidão aos inimigos, além de aplicar Escuridão.",
+            "description": "Vex faz a Sombra voar até um determinado local, aumentando de tamanho durante o trajeto. Ao chegar, ela causa 50/70/90/110/130 (+40/45/50/55/60% PdH) de Dano Mágico e 30/35/40/45/50% de Lentidão por 2s.\nAbater um inimigo com esta Habilidade reduz o Tempo de Recarga de Destruição e Escuridão em 10%.\nAplica Escuridão aos inimigos atingidos.",
+            "details": "Abater um Campeão restitui 25% do Tempo de Recarga de Destruição e Escuridão.\nInimigos sob o Temor causado por esta Habilidade se afastam do centro, e não da Vex.",
+            "markup": "Vex faz a Sombra voar até um determinado local, aumentando de tamanho durante o trajeto. Ao chegar, ela causa <magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">2</number>s.<br><br>Abater um inimigo com esta Habilidade reduz o Tempo de Recarga de <keywordMajor>Destruição e Escuridão</keywordMajor> em <number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number>.<br><br>Aplica <keywordMajor>Escuridão</keywordMajor> aos inimigos atingidos.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Total de Multiplicador de PdH",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "GloomCDChampTooltip": [
+                    0.25
+                ],
+                "GloomCDNonChampTooltip": [
+                    0.1
+                ],
+                "MaxRadius": [
+                    300
+                ],
+                "RadiusGrowthRate": [
+                    13
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StartingRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "50/70/90/110/130 (+40/45/50/55/60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40/45/50/55/60% PdH",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ]
+                    },
+                    "description": "Vex faz a Sombra voar até um determinado local, aumentando de tamanho durante o trajeto. Ao chegar, ela causa 50/70/90/110/130 (+40/45/50/55/60% PdH) de Dano Mágico e 40/45/50/55/60% de Lentidão por 2s.\nAbater um inimigo com esta Habilidade reduz o Tempo de Recarga de Destruição e Escuridão em 10%.\nAplica Escuridão aos inimigos atingidos.",
+                    "markup": "Vex faz a Sombra voar até um determinado local, aumentando de tamanho durante o trajeto. Ao chegar, ela causa <magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">2</number>s.<br><br>Abater um inimigo com esta Habilidade reduz o Tempo de Recarga de <keywordMajor>Destruição e Escuridão</keywordMajor> em <number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number>.<br><br>Aplica <keywordMajor>Escuridão</keywordMajor> aos inimigos atingidos."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexE",
+                    "speed": 1300,
+                    "width": 80,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VexR",
+            "name": "Onda Sombria",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_r01.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Dispara um projétil que marca um Campeão inimigo. Reconjure para avançar até o alvo e causar dano.",
+            "description": "A Sombra se empolga e avança, causando 75/125/175 (+20% PdH) de Dano Mágico e marcando o primeiro Campeão inimigo atingido por 4s.\nReconjuração: avança até o Campeão marcado, causando 150/250/350 (+50% PdH) de Dano Mágico ao chegar.\nSe o Campeão marcado morrer dentro de 8s depois de sofrer dano desta Habilidade, o Tempo de Recarga dela é temporariamente redefinido.",
+            "markup": "A Sombra se empolga e avança, causando <magicDamage><number of=\"RDamageCalc\">75/125/175 (+20% PdH)</number> de Dano Mágico</magicDamage> e marcando o primeiro Campeão inimigo atingido por 4s.<br><br><recast>Reconjuração</recast>: avança até o Campeão marcado, causando <magicDamage><number of=\"RecastDamageCalc\">150/250/350 (+50% PdH)</number> de Dano Mágico</magicDamage> ao chegar.<br><br>Se o Campeão marcado morrer dentro de <number of=\"TakedownWindow\">8</number>s depois de sofrer dano desta Habilidade, o Tempo de Recarga dela é temporariamente redefinido.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "Dano",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Dano da Reconjuração",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Alcance",
+                    "text": "2000/2500/3000"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "R2Duration": [
+                    4
+                ],
+                "RecastDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "ResetWindow": [
+                    12
+                ],
+                "TakedownWindow": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RDamageCalc": {
+                    "text": "75/125/175 (+20% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PdH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamageCalc": {
+                    "text": "150/250/350 (+50% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexR",
+                    "speed": 1600,
+                    "width": 130,
+                    "castRange": [
+                        2000,
+                        2500,
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Dano explosivo",
+        "Controle de Grupo"
+    ],
+    "since": "11.19",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01349
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VexBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VexCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VexBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

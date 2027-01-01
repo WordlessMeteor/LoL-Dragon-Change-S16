@@ -1,0 +1,1561 @@
+{
+    "id": 35,
+    "alias": "Shaco",
+    "name": "萨科",
+    "title": "恶魔小丑",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/35.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 297,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.07,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ShacoPassive",
+            "name": "背刺",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "在目标的背后时，萨科的普攻和【E双面毒刃】会造成额外伤害。",
+            "description": "在命中一名没有面朝萨科的敌人时：\n• 萨科的攻击造成额外的20–35 (等级 1–18) (+20% 额外攻击力)物理伤害且这个伤害可以暴击。\n• 并且双面毒刃造成额外的15–30 (等级 1–18) (+10% 法术强度) (+10% 额外攻击力)魔法伤害，并会在目标低于30%生命值时提升至22.5–45 (等级 1–18) (+15% 法术强度) (+15% 额外攻击力)魔法伤害。",
+            "markup": "在命中一名没有面朝萨科的敌人时：<li>萨科的攻击造成额外的<physicalDamage><number of=\"BasicAttackDamage\">20–35 (等级 1–18) (+20% 额外攻击力)</number>物理伤害</physicalDamage>且这个伤害可以暴击。<li>并且<spellName>双面毒刃</spellName>造成额外的<magicDamage><number of=\"ShivDamage\">15–30 (等级 1–18) (+10% 法术强度) (+10% 额外攻击力)</number>魔法伤害</magicDamage>，并会在目标低于30%生命值时提升至<magicDamage><number of=\"ShivDamageExecute\">22.5–45 (等级 1–18) (+15% 法术强度) (+15% 额外攻击力)</number>魔法伤害</magicDamage>。",
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackBonusADRatio": [
+                    0.2
+                ],
+                "CloneMult": [
+                    0.75
+                ],
+                "MonsterCritMod": [
+                    2
+                ],
+                "PerUnitCD": [
+                    3
+                ],
+                "ShivExecuteDamagePercent": [
+                    1.5
+                ],
+                "ShivSlowAmount": [
+                    -0.4
+                ],
+                "ShredDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicAttackDamage": {
+                    "text": "20–35 (等级 1–18) (+20% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 额外攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageTooltip": {
+                    "text": "200% 攻击力 (+40% 法术强度) (+100% 攻击力 × 额外暴击伤害)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% 攻击力",
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "100% 攻击力 × 额外暴击伤害",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamage": {
+                    "text": "15–30 (等级 1–18) (+10% 法术强度) (+10% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15.8824,
+                                16.7647,
+                                17.6471,
+                                18.5294,
+                                19.4118,
+                                20.2941,
+                                21.1765,
+                                22.0588,
+                                22.9412,
+                                23.8235,
+                                24.7059,
+                                25.5882,
+                                26.4706,
+                                27.3529,
+                                28.2353,
+                                29.1176,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% 额外攻击力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ShivDamageExecute": {
+                    "text": "22.5–45 (等级 1–18) (+15% 法术强度) (+15% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22.5,
+                                23.8235,
+                                25.1471,
+                                26.4706,
+                                27.7941,
+                                29.1176,
+                                30.4412,
+                                31.7647,
+                                33.0882,
+                                34.4118,
+                                35.7353,
+                                37.0588,
+                                38.3824,
+                                39.7059,
+                                41.0294,
+                                42.3529,
+                                43.6765,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 法术强度",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% 额外攻击力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (等级 1–18) (+40% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% 额外攻击力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "在命中一名没有面朝萨科的敌人时：\n• 萨科的攻击造成额外的20–35 (等级 1–18) (+40% 额外攻击力)物理伤害且这个伤害可以暴击。\n• 并且双面毒刃造成额外的15–30 (等级 1–18) (+10% 法术强度) (+10% 额外攻击力)魔法伤害，并会在目标低于30%生命值时提升至22.5–45 (等级 1–18) (+15% 法术强度) (+15% 额外攻击力)魔法伤害。",
+                    "markup": "在命中一名没有面朝萨科的敌人时：<li>萨科的攻击造成额外的<physicalDamage><number of=\"BasicAttackDamage\">20–35 (等级 1–18) (+40% 额外攻击力)</number>物理伤害</physicalDamage>且这个伤害可以暴击。<li>并且<spellName>双面毒刃</spellName>造成额外的<magicDamage><number of=\"ShivDamage\">15–30 (等级 1–18) (+10% 法术强度) (+10% 额外攻击力)</number>魔法伤害</magicDamage>，并会在目标低于30%生命值时提升至<magicDamage><number of=\"ShivDamageExecute\">22.5–45 (等级 1–18) (+15% 法术强度) (+15% 额外攻击力)</number>魔法伤害</magicDamage>。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (等级 1–18) (+40% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% 额外攻击力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "在命中一名没有面朝萨科的敌人时：\n• 萨科的攻击造成额外的20–35 (等级 1–18) (+40% 额外攻击力)物理伤害且这个伤害可以暴击。\n• 并且双面毒刃造成额外的15–30 (等级 1–18) (+10% 法术强度) (+10% 额外攻击力)魔法伤害，并会在目标低于30%生命值时提升至22.5–45 (等级 1–18) (+15% 法术强度) (+15% 额外攻击力)魔法伤害。",
+                    "markup": "在命中一名没有面朝萨科的敌人时：<li>萨科的攻击造成额外的<physicalDamage><number of=\"BasicAttackDamage\">20–35 (等级 1–18) (+40% 额外攻击力)</number>物理伤害</physicalDamage>且这个伤害可以暴击。<li>并且<spellName>双面毒刃</spellName>造成额外的<magicDamage><number of=\"ShivDamage\">15–30 (等级 1–18) (+10% 法术强度) (+10% 额外攻击力)</number>魔法伤害</magicDamage>，并会在目标低于30%生命值时提升至<magicDamage><number of=\"ShivDamageExecute\">22.5–45 (等级 1–18) (+15% 法术强度) (+15% 额外攻击力)</number>魔法伤害</magicDamage>。"
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "BasicAttackDamage": {
+                            "text": "20–35 (等级 1–18) (+40% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20.8824,
+                                        21.7647,
+                                        22.6471,
+                                        23.5294,
+                                        24.4118,
+                                        25.2941,
+                                        26.1765,
+                                        27.0588,
+                                        27.9412,
+                                        28.8235,
+                                        29.7059,
+                                        30.5882,
+                                        31.4706,
+                                        32.3529,
+                                        33.2353,
+                                        34.1176,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% 额外攻击力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "在命中一名没有面朝萨科的敌人时：\n• 萨科的攻击造成额外的20–35 (等级 1–18) (+40% 额外攻击力)物理伤害且这个伤害可以暴击。\n• 并且双面毒刃造成额外的15–30 (等级 1–18) (+10% 法术强度) (+10% 额外攻击力)魔法伤害，并会在目标低于30%生命值时提升至22.5–45 (等级 1–18) (+15% 法术强度) (+15% 额外攻击力)魔法伤害。",
+                    "markup": "在命中一名没有面朝萨科的敌人时：<li>萨科的攻击造成额外的<physicalDamage><number of=\"BasicAttackDamage\">20–35 (等级 1–18) (+40% 额外攻击力)</number>物理伤害</physicalDamage>且这个伤害可以暴击。<li>并且<spellName>双面毒刃</spellName>造成额外的<magicDamage><number of=\"ShivDamage\">15–30 (等级 1–18) (+10% 法术强度) (+10% 额外攻击力)</number>魔法伤害</magicDamage>，并会在目标低于30%生命值时提升至<magicDamage><number of=\"ShivDamageExecute\">22.5–45 (等级 1–18) (+15% 法术强度) (+15% 额外攻击力)</number>魔法伤害</magicDamage>。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Deceive",
+            "name": "欺诈魔术",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                400
+            ],
+            "summary": "萨科进入隐形状态并传送到目标位置。\n他在隐形状态下的第一次普攻将获得增强，造成额外伤害并在目标背后攻击时必定会暴击。",
+            "description": "萨科传送并变为隐形，持续2.5/2.75/3/3.25/3.5秒。使用惊吓魔盒或幻像不会打破隐形。\n萨科在隐形时的下次攻击造成额外的25/35/45/55/65 (+60% 额外攻击力)物理伤害。如果从背后进行打击，那么这个攻击会暴击，造成160%伤害。",
+            "details": "攻击附带的额外伤害可以暴击。\n隐形单位只会被【防御塔】或真实视野显形。",
+            "markup": "萨科传送并变为<keywordStealth>隐形</keywordStealth>，持续<number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number>秒。使用<spellName>惊吓魔盒</spellName>或<spellName>幻像</spellName>不会打破<keywordStealth>隐形</keywordStealth>。<br><br>萨科在<keywordStealth>隐形</keywordStealth>时的下次攻击造成额外的<physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+60% 额外攻击力)</number>物理伤害</physicalDamage>。如果从背后进行打击，那么这个攻击会暴击，造成<number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number>伤害。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "潜行时长",
+                    "text": "2.5/2.75/3/3.25/3.5"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "13/12.5/12/11.5/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "BonusADRatio": [
+                    0.6
+                ],
+                "CDRefund": [
+                    2.5
+                ],
+                "ExtraAATime": [
+                    0.25
+                ],
+                "NonCritBackstabMod": [
+                    0.6
+                ],
+                "PseudoCastTime": [
+                    0.125
+                ],
+                "StealthDuration": [
+                    2.5,
+                    2.75,
+                    3,
+                    3.25,
+                    3.5
+                ]
+            },
+            "formulas": {
+                "QCritDamageMod": {
+                    "text": "160%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "120%",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/35/45/55/65 (+60% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 额外攻击力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% 额外攻击力",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "萨科传送并变为隐形，持续2.5/2.75/3/3.25/3.5秒。使用惊吓魔盒或幻像不会打破隐形。\n萨科在隐形时的下次攻击造成额外的25/35/45/55/65 (+85% 额外攻击力)物理伤害。如果从背后进行打击，那么这个攻击会暴击，造成160%伤害。",
+                    "markup": "萨科传送并变为<keywordStealth>隐形</keywordStealth>，持续<number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number>秒。使用<spellName>惊吓魔盒</spellName>或<spellName>幻像</spellName>不会打破<keywordStealth>隐形</keywordStealth>。<br><br>萨科在<keywordStealth>隐形</keywordStealth>时的下次攻击造成额外的<physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% 额外攻击力)</number>物理伤害</physicalDamage>。如果从背后进行打击，那么这个攻击会暴击，造成<number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number>伤害。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            45,
+                            65,
+                            85,
+                            105,
+                            125
+                        ],
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "45/65/85/105/125 (+85% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        65,
+                                        85,
+                                        105,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% 额外攻击力",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "萨科传送并变为隐形，持续2.5/2.75/3/3.25/3.5秒。使用惊吓魔盒或幻像不会打破隐形。\n萨科在隐形时的下次攻击造成额外的45/65/85/105/125 (+85% 额外攻击力)物理伤害。如果从背后进行打击，那么这个攻击会暴击，造成160%伤害。",
+                    "markup": "萨科传送并变为<keywordStealth>隐形</keywordStealth>，持续<number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number>秒。使用<spellName>惊吓魔盒</spellName>或<spellName>幻像</spellName>不会打破<keywordStealth>隐形</keywordStealth>。<br><br>萨科在<keywordStealth>隐形</keywordStealth>时的下次攻击造成额外的<physicalDamage><number of=\"TotalDamage\">45/65/85/105/125 (+85% 额外攻击力)</number>物理伤害</physicalDamage>。如果从背后进行打击，那么这个攻击会暴击，造成<number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number>伤害。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.85
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "25/35/45/55/65 (+85% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45,
+                                        55,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "85% 额外攻击力",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "萨科传送并变为隐形，持续2.5/2.75/3/3.25/3.5秒。使用惊吓魔盒或幻像不会打破隐形。\n萨科在隐形时的下次攻击造成额外的25/35/45/55/65 (+85% 额外攻击力)物理伤害。如果从背后进行打击，那么这个攻击会暴击，造成160%伤害。",
+                    "markup": "萨科传送并变为<keywordStealth>隐形</keywordStealth>，持续<number of=\"StealthDuration\">2.5/2.75/3/3.25/3.5</number>秒。使用<spellName>惊吓魔盒</spellName>或<spellName>幻像</spellName>不会打破<keywordStealth>隐形</keywordStealth>。<br><br>萨科在<keywordStealth>隐形</keywordStealth>时的下次攻击造成额外的<physicalDamage><number of=\"TotalDamage\">25/35/45/55/65 (+85% 额外攻击力)</number>物理伤害</physicalDamage>。如果从背后进行打击，那么这个攻击会暴击，造成<number of=\"QCritDamageMod\" times=\"100\" unit=\"%\">160%</number>伤害。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "JackInTheBox",
+            "name": "惊吓魔盒",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                65,
+                60,
+                55,
+                50
+            ],
+            "costText": "70/65/60/55/50 法力",
+            "range": [
+                500
+            ],
+            "summary": "萨科丢出一个隐形且会动的惊吓魔盒。在触发时，盒子会恐惧附近的敌人，然后对其进行攻击。",
+            "description": "萨科生成一个会在2秒后潜行的陷阱，它持续40 (+10% 法术强度)秒。它会在有敌人靠近或显形时触发，恐惧附近的敌方英雄们0.5/0.75/1/1.25/1.5秒，或小兵和野怪2秒。\n一旦激活，陷阱就会在5秒里持续攻击所有附近的敌人们，造成10/15/20/25/30 (+10% 法术强度)魔法伤害，如果只攻击一个敌人则为25/40/55/70/85 (+15% 法术强度)伤害。\n惊吓魔盒的攻击对野怪造成额外的20/35/50/65/80伤害。",
+            "markup": "萨科生成一个会在<number of=\"ArmTime\">2</number>秒后潜行的陷阱，它持续<number of=\"TrapDuration\">40 (+10% 法术强度)</number>秒。它会在有敌人靠近或显形时触发，<status>恐惧</status>附近的敌方英雄们<number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number>秒，或小兵和野怪<number of=\"MinionFearDuration\">2</number>秒。<br><br>一旦激活，陷阱就会在5秒里持续攻击所有附近的敌人们，造成<magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% 法术强度)</number>魔法伤害</magicDamage>，如果只攻击一个敌人则为<magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% 法术强度)</number>伤害</magicDamage>。<br><br>惊吓魔盒的攻击对野怪造成额外的<magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage>伤害。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "伤害",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "额外野怪伤害",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "恐惧时长",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/65/60/55/50"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmTime": [
+                    2
+                ],
+                "BoxDuration": [
+                    40
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinionFearDuration": [
+                    2
+                ],
+                "MonsterBonusDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "STBaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "WAoEAPRatio": [
+                    0.1
+                ],
+                "WSingleTargetAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/15/20/25/30 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/40/55/70/85 (+15% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 法术强度",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TrapDuration": {
+                    "text": "40 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "FearDuration": [
+                            0.5,
+                            0.625,
+                            0.75,
+                            0.875,
+                            1
+                        ],
+                        "MaxTraps": [
+                            6
+                        ]
+                    },
+                    "description": "萨科生成一个会在2秒后潜行的陷阱，它持续40 (+10% 法术强度)秒。它会在有敌人靠近或显形时触发，恐惧附近的敌方英雄们0.5/0.625/0.75/0.875/1秒，或小兵和野怪2秒。\n一旦激活，陷阱就会在5秒里持续攻击所有附近的敌人们，造成10/15/20/25/30 (+10% 法术强度)魔法伤害，如果只攻击一个敌人则为25/40/55/70/85 (+15% 法术强度)伤害。\n惊吓魔盒的攻击对野怪造成额外的20/35/50/65/80伤害。",
+                    "markup": "萨科生成一个会在<number of=\"ArmTime\">2</number>秒后潜行的陷阱，它持续<number of=\"TrapDuration\">40 (+10% 法术强度)</number>秒。它会在有敌人靠近或显形时触发，<status>恐惧</status>附近的敌方英雄们<number of=\"FearDuration\">0.5/0.625/0.75/0.875/1</number>秒，或小兵和野怪<number of=\"MinionFearDuration\">2</number>秒。<br><br>一旦激活，陷阱就会在5秒里持续攻击所有附近的敌人们，造成<magicDamage><number of=\"AoEDamage\">10/15/20/25/30 (+10% 法术强度)</number>魔法伤害</magicDamage>，如果只攻击一个敌人则为<magicDamage><number of=\"STDamage\">25/40/55/70/85 (+15% 法术强度)</number>伤害</magicDamage>。<br><br>惊吓魔盒的攻击对野怪造成额外的<magicDamage><number of=\"MonsterBonusDamage\">20/35/50/65/80</number></magicDamage>伤害。"
+                },
+                "KIWI": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TwoShivPoison",
+            "name": "双面毒刃",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 法力",
+            "range": [
+                625
+            ],
+            "summary": "萨科的毒刃在命中时会被动地使目标中毒，减少目标的移动速度。他可以将毒刃扔向目标，造成伤害和中毒效果。扔出的毒刃会对生命值低于30%的目标造成额外伤害。",
+            "description": "被动：当这个技能未进入冷却阶段时，萨科的攻击会对目标造成持续2秒的20/22.5/25/27.5/30%减速。\n主动：萨科扔出一把毒刃，造成70/95/120/145/170 (+60% 法术强度) (+80% 额外攻击力)魔法伤害和持续3秒的20/22.5/25/27.5/30%减速。如果目标低于30%生命值，毒刃会转而造成105/142.5/180/217.5/255 (+90% 法术强度) (+120% 额外攻击力)伤害。",
+            "markup": "<spellPassive>被动：</spellPassive>当这个技能未进入冷却阶段时，萨科的攻击会对目标造成持续<number of=\"SlowDurationPassive\">2</number>秒的<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number><status>减速</status>。<br><br><spellActive>主动：</spellActive>萨科扔出一把毒刃，造成<magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% 法术强度) (+80% 额外攻击力)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDurationActive\">3</number>秒的<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number><status>减速</status>。如果目标低于<number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number>生命值，毒刃会转而造成<magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% 法术强度) (+120% 额外攻击力)</number>伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "减速",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "ExecuteDamagePercent": [
+                    1.5
+                ],
+                "ExecuteHealthThreshold": [
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.225,
+                    -0.25,
+                    -0.275,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+60% 法术强度) (+80% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 额外攻击力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalExecuteDamage": {
+                    "text": "105/142.5/180/217.5/255 (+90% 法术强度) (+120% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                142.5,
+                                180,
+                                217.5,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% 额外攻击力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% 法术强度) (+100% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% 法术强度) (+150% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 法术强度",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% 额外攻击力",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：当这个技能未进入冷却阶段时，萨科的攻击会对目标造成持续2秒的20/22.5/25/27.5/30%减速。\n主动：萨科扔出一把毒刃，造成70/95/120/145/170 (+60% 法术强度) (+100% 额外攻击力)魔法伤害和持续3秒的20/22.5/25/27.5/30%减速。如果目标低于30%生命值，毒刃会转而造成105/142.5/180/217.5/255 (+90% 法术强度) (+150% 额外攻击力)伤害。",
+                    "markup": "<spellPassive>被动：</spellPassive>当这个技能未进入冷却阶段时，萨科的攻击会对目标造成持续<number of=\"SlowDurationPassive\">2</number>秒的<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number><status>减速</status>。<br><br><spellActive>主动：</spellActive>萨科扔出一把毒刃，造成<magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% 法术强度) (+100% 额外攻击力)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDurationActive\">3</number>秒的<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number><status>减速</status>。如果目标低于<number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number>生命值，毒刃会转而造成<magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% 法术强度) (+150% 额外攻击力)</number>伤害</magicDamage>。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+50% 法术强度) (+100% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+75% 法术强度) (+150% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% 法术强度",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% 额外攻击力",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：当这个技能未进入冷却阶段时，萨科的攻击会对目标造成持续2秒的20/22.5/25/27.5/30%减速。\n主动：萨科扔出一把毒刃，造成70/95/120/145/170 (+50% 法术强度) (+100% 额外攻击力)魔法伤害和持续3秒的20/22.5/25/27.5/30%减速。如果目标低于30%生命值，毒刃会转而造成105/142.5/180/217.5/255 (+75% 法术强度) (+150% 额外攻击力)伤害。",
+                    "markup": "<spellPassive>被动：</spellPassive>当这个技能未进入冷却阶段时，萨科的攻击会对目标造成持续<number of=\"SlowDurationPassive\">2</number>秒的<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number><status>减速</status>。<br><br><spellActive>主动：</spellActive>萨科扔出一把毒刃，造成<magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+50% 法术强度) (+100% 额外攻击力)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDurationActive\">3</number>秒的<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number><status>减速</status>。如果目标低于<number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number>生命值，毒刃会转而造成<magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+75% 法术强度) (+150% 额外攻击力)</number>伤害</magicDamage>。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/95/120/145/170 (+60% 法术强度) (+100% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalExecuteDamage": {
+                            "text": "105/142.5/180/217.5/255 (+90% 法术强度) (+150% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        142.5,
+                                        180,
+                                        217.5,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 法术强度",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% 额外攻击力",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：当这个技能未进入冷却阶段时，萨科的攻击会对目标造成持续2秒的20/22.5/25/27.5/30%减速。\n主动：萨科扔出一把毒刃，造成70/95/120/145/170 (+60% 法术强度) (+100% 额外攻击力)魔法伤害和持续3秒的20/22.5/25/27.5/30%减速。如果目标低于30%生命值，毒刃会转而造成105/142.5/180/217.5/255 (+90% 法术强度) (+150% 额外攻击力)伤害。",
+                    "markup": "<spellPassive>被动：</spellPassive>当这个技能未进入冷却阶段时，萨科的攻击会对目标造成持续<number of=\"SlowDurationPassive\">2</number>秒的<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number><status>减速</status>。<br><br><spellActive>主动：</spellActive>萨科扔出一把毒刃，造成<magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+60% 法术强度) (+100% 额外攻击力)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDurationActive\">3</number>秒的<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/22.5/25/27.5/30%</number><status>减速</status>。如果目标低于<number of=\"ExecuteHealthThreshold\" times=\"100\" unit=\"%\">30%</number>生命值，毒刃会转而造成<magicDamage><number of=\"TotalExecuteDamage\">105/142.5/180/217.5/255 (+90% 法术强度) (+150% 额外攻击力)</number>伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HallucinateFull",
+            "name": "幻像",
+            "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                200
+            ],
+            "summary": "萨科在身边制造一个自己的幻像，幻像能够攻击周围的敌人（对防御塔造成较少伤害）。在死亡时爆炸，它会爆炸，生成三个小型惊吓魔盒并对附近的敌人造成伤害。",
+            "description": "萨科暂时消失，然后重新出现并制造一个持续18秒的幻像，幻像会在死亡时爆炸，对附近的敌人造成150/225/300 (+70% 法术强度)魔法伤害并生成三个立即触发的小型惊吓魔盒。幻像造成萨科60%的伤害并承受50%额外伤害。\n小型惊吓魔盒造成10/20/30 (+10% 法术强度)魔法伤害，如果只攻击一个敌人则为25/50/75 (+15% 法术强度)魔法伤害，并让敌人恐惧1秒。",
+            "details": "可以通过按住alt键的同时使用鼠标右键或再次施放此技能来控制幻像。",
+            "markup": "萨科暂时消失，然后重新出现并制造一个持续<number of=\"CloneLifetime\">18</number>秒的幻像，幻像会在死亡时爆炸，对附近的敌人造成<magicDamage><number of=\"ExplosionTotalDamage\">150/225/300 (+70% 法术强度)</number>魔法伤害</magicDamage>并生成三个立即触发的小型<spellName>惊吓魔盒</spellName>。幻像造成萨科<number of=\"CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number>的伤害并承受<number of=\"CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number>额外伤害。<br><br>小型<spellName>惊吓魔盒</spellName>造成<magicDamage><number of=\"AoEDamage\">10/20/30 (+10% 法术强度)</number>魔法伤害</magicDamage>，如果只攻击一个敌人则为<magicDamage><number of=\"STDamage\">25/50/75 (+15% 法术强度)</number>魔法伤害</magicDamage>，并让敌人<status>恐惧</status><number of=\"BoxFearDuration\">1</number>秒。<br>",
+            "levelUp": [
+                {
+                    "name": "死亡时伤害",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "小型魔盒伤害",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "AoEBaseDamage": [
+                    10,
+                    20,
+                    30
+                ],
+                "BoxArmTime": [
+                    2
+                ],
+                "BoxFearDuration": [
+                    1
+                ],
+                "BoxLifetime": [
+                    6
+                ],
+                "CloneAADamagePercent": [
+                    0.6
+                ],
+                "CloneIncomingDamagePercent": [
+                    0.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "STBaseDamage": [
+                    25,
+                    50,
+                    75
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "AoEDamage": {
+                    "text": "10/20/30 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionTotalDamage": {
+                    "text": "150/225/300 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "STDamage": {
+                    "text": "25/50/75 (+15% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 法术强度",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "HallucinateGuide",
+                    "name": "命令：幻象",
+                    "icon": "game/assets/characters/shaco/hud/icons2d/jester_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "无消耗",
+                    "range": [
+                        20000
+                    ],
+                    "description": "萨科命令他的幻像去移动到目标位置或攻击目标敌人。\n这个幻像最多可持续18秒，并在死亡时爆炸，对附近的敌人造成150/225/300 (+70% 法术强度)魔法伤害并生成三个小型惊吓魔盒。\n• 小型魔盒造成10/20/30 (+10% 法术强度)魔法伤害，或在仅攻击一名敌人时造成25/50/75 (+15% 法术强度)魔法伤害，并恐惧敌人们1秒。\n• 幻像造成萨科60%的伤害并承受50%额外伤害。\n可以通过按住Alt键的同时使用鼠标右键来控制幻像。",
+                    "markup": "萨科命令他的幻像去移动到目标位置或攻击目标敌人。<br><br>这个幻像最多可持续<number of=\"HallucinateFull:CloneLifetime\">18</number>秒，并在死亡时爆炸，对附近的敌人造成<magicDamage><number of=\"HallucinateFull:ExplosionTotalDamage\">150/225/300 (+70% 法术强度)</number>魔法伤害</magicDamage>并生成三个小型<spellName>惊吓魔盒</spellName>。<ul><li>小型魔盒造成<magicDamage><number of=\"HallucinateFull:AoEDamage\">10/20/30 (+10% 法术强度)</number>魔法伤害</magicDamage>，或在仅攻击一名敌人时造成<magicDamage><number of=\"HallucinateFull:STDamage\">25/50/75 (+15% 法术强度)</number>魔法伤害</magicDamage>，并<status>恐惧</status>敌人们<number of=\"HallucinateFull:BoxFearDuration\">1</number>秒。</li><li>幻像造成萨科<number of=\"HallucinateFull:CloneAADamagePercent\" times=\"100\" unit=\"%\">60%</number>的伤害并承受<number of=\"HallucinateFull:CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">50%</number>额外伤害。</li></ul><br>可以通过按住Alt键的同时使用鼠标右键来控制幻像。",
+                    "formulas": {
+                        "HallucinateFull:AoEDamage": {
+                            "text": "10/20/30 (+10% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% 法术强度",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:BoxFearDuration": {
+                            "text": "1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneAADamagePercent": {
+                            "text": "0.6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:ExplosionTotalDamage": {
+                            "text": "150/225/300 (+70% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 法术强度",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "HallucinateFull:STDamage": {
+                            "text": "25/50/75 (+15% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% 法术强度",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "潜行",
+        "召唤"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02289
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1036 @@
+{
+    "id": 11,
+    "alias": "MasterYi",
+    "name": "Master Yi",
+    "title": "Wuju Üstadı",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/11.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 251,
+        "manaPerLevel": 42,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MasterYiPassive",
+            "name": "Çift Saldırı",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_passive1.png",
+            "ranks": 1,
+            "summary": "Master Yi art arda gerçekleştirdiği her birkaç normal saldırıda bir iki kere vurur.",
+            "description": "Master Yi, her 4. normal saldırıda iki kere vurur. İkinci vuruş 50% SG Fiziksel Hasar verir.",
+            "details": "İkinci vuruş normal saldırı sayılır. Kritik vuruş gerçekleştirebilir ve isabet etkilerini uygulayabilir.",
+            "markup": "Master Yi, her <number of=\"AttackCount\">4</number>. normal saldırıda iki kere vurur. İkinci vuruş <physicalDamage><number of=\"TotalDamage\">50% SG</number> Fiziksel Hasar</physicalDamage> verir.",
+            "values": {
+                "AttackCount": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50% SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AlphaStrike",
+            "name": "Alfa Vuruşu",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_q.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19.5,
+                19,
+                18.5,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Master Yi savaş alanına gözle görülmeyecek bir hızla ışınlanarak, yoluna çıkan birden fazla birime fiziksel hasar verir ve bu esnada hedef alınamaz hale gelir. Alfa Vuruşu kritik vuruş gerçekleştirebilir ve canavarlara ilave fiziksel hasar verir. Normal saldırılar Alfa Vuruşu'nun bekleme süresini azaltır.",
+            "description": "Master Yi hedef alınamaz hale gelir ve ışınlanarak hedefinin etrafındaki rakiplere hızla saldırır. 4 saldırının ardından isabet alan tüm rakiplere 20/40/60/80/100 (+60% SG) Fiziksel Hasar verir.\nBu yetenek etrafta başka bir hedef yoksa aynı rakibe art arda saldırarak sonraki isabetler için %25 Fiziksel Hasar (5/10/15/20/25 (+15% SG)) verebilir. Tek bir hedefe toplamda en fazla 35/70/105/140/175 (+105% SG) Fiziksel Hasar verebilir.",
+            "details": "%75 Hasarla isabet etkilerini uygular. Bu oran sonraki isabetler için azalarak %25 olur.\nKritik vuruş yaparak fazladan 20/40/60/80/100 (+60% SG) Fiziksel Hasar verebilir. Bu oran sonraki isabetler için azalarak %25 olur. Tek bir hedefe toplamda en fazla 70/140/210/280/350 (+210% SG) Hasar verilebilir.\nOrman canavarları isabet başına 60/85/110/135/160 İlave Hasar alır.\nSaldırılar bu yeteneğin bekleme süresini 1 saniye azaltır.\nAlfa Vuruşu yeteneği kendi bekleme süresini azaltmaz veya Çift Saldırı isabet etkilerini biriktirmez.\nMaster Yi, ilk hedefin yakınında yeniden belirir.",
+            "markup": "Master Yi hedef alınamaz hale gelir ve ışınlanarak hedefinin etrafındaki rakiplere hızla saldırır. <number of=\"AlphaStrikeBounces\">4</number> saldırının ardından isabet alan tüm rakiplere <physicalDamage><number of=\"TotalDamage\">20/40/60/80/100 (+60% SG)</number> Fiziksel Hasar</physicalDamage> verir. <br><br>Bu yetenek etrafta başka bir hedef yoksa aynı rakibe art arda saldırarak sonraki isabetler için %<number of=\"SubsequentHitMultiplier\" times=\"100\">25</number> Fiziksel Hasar (<physicalDamage><number of=\"SubesquentDamage\">5/10/15/20/25 (+15% SG)</number></physicalDamage>) verebilir. Tek bir hedefe toplamda en fazla <physicalDamage><number of=\"SingleTotalDamage\">35/70/105/140/175 (+105% SG)</number> Fiziksel Hasar</physicalDamage> verebilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "İlave Canavar Hasarı",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "20/19.5/19/18.5/18"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AlphaStrikeBounces": [
+                    4
+                ],
+                "AttackDamageRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "BaseOnHitMultiplier": [
+                    0.75
+                ],
+                "BasicAttackCDR": [
+                    1
+                ],
+                "BonusCritDamageRatio": [
+                    1
+                ],
+                "BonusMonsterDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "SubsequentHitMultiplier": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritBonus": {
+                    "text": "20/40/60/80/100 (+60% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                -20,
+                                -40,
+                                -60,
+                                -80,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-60% SG",
+                            "values": [
+                                -0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "120% SG",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "40/80/120/160/200",
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "SingleCritTotalDamage": {
+                    "text": "70/140/210/280/350 (+210% SG)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% SG",
+                            "values": [
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "70/140/210/280/350",
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "SingleTotalDamage": {
+                    "text": "35/70/105/140/175 (+105% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% SG",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "SubesquentDamage": {
+                    "text": "5/10/15/20/25 (+15% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% SG",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/40/60/80/100 (+60% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% SG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{b0f66055}": {
+                    "text": "5/10/15/20/25 (+15% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                -5,
+                                -10,
+                                -15,
+                                -20,
+                                -25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-15% SG",
+                            "values": [
+                                -0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "30% SG",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10/20/30/40/50",
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackDamageRatio": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            20,
+                            45,
+                            70,
+                            95,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "CritBonus": {
+                            "text": "20/45/70/95/120 (+40% SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -20,
+                                        -45,
+                                        -70,
+                                        -95,
+                                        -120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-40% SG",
+                                    "values": [
+                                        -0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "80% SG",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "40/90/140/190/240",
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleCritTotalDamage": {
+                            "text": "70/157.5/245/332.5/420 (+140% SG)",
+                            "parts": [
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "140% SG",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "70/157.5/245/332.5/420",
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleTotalDamage": {
+                            "text": "35/78.75/122.5/166.25/210 (+70% SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70% SG",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "SubesquentDamage": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10% SG",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "20/45/70/95/120 (+40% SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% SG",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b0f66055}": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -5,
+                                        -11.25,
+                                        -17.5,
+                                        -23.75,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-10% SG",
+                                    "values": [
+                                        -0.1
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "20% SG",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "10/22.5/35/47.5/60",
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Master Yi hedef alınamaz hale gelir ve ışınlanarak hedefinin etrafındaki rakiplere hızla saldırır. 4 saldırının ardından isabet alan tüm rakiplere 20/45/70/95/120 (+40% SG) Fiziksel Hasar verir.\nBu yetenek etrafta başka bir hedef yoksa aynı rakibe art arda saldırarak sonraki isabetler için %25 Fiziksel Hasar (5/11.25/17.5/23.75/30 (+10% SG)) verebilir. Tek bir hedefe toplamda en fazla 35/78.75/122.5/166.25/210 (+70% SG) Fiziksel Hasar verebilir.",
+                    "markup": "Master Yi hedef alınamaz hale gelir ve ışınlanarak hedefinin etrafındaki rakiplere hızla saldırır. <number of=\"AlphaStrikeBounces\">4</number> saldırının ardından isabet alan tüm rakiplere <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+40% SG)</number> Fiziksel Hasar</physicalDamage> verir. <br><br>Bu yetenek etrafta başka bir hedef yoksa aynı rakibe art arda saldırarak sonraki isabetler için %<number of=\"SubsequentHitMultiplier\" times=\"100\">25</number> Fiziksel Hasar (<physicalDamage><number of=\"SubesquentDamage\">5/11.25/17.5/23.75/30 (+10% SG)</number></physicalDamage>) verebilir. Tek bir hedefe toplamda en fazla <physicalDamage><number of=\"SingleTotalDamage\">35/78.75/122.5/166.25/210 (+70% SG)</number> Fiziksel Hasar</physicalDamage> verebilir."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AlphaStrikeBounce",
+                    "movement": "time",
+                    "travelTime": 0.18,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissile",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissileReturn",
+                    "movement": "time",
+                    "travelTime": 0.15,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "MasterYi_Q_Reposition",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Meditate",
+            "name": "Meditasyon",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana (+ saniyede %6 Azami Mana)",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi zihnen odaklanarak bedenini dinçleştirir ve can yenilerken, kısa süreliğine daha az hasar alır. Ayrıca Master Yi, Çift Saldırı yükleri biriktirirken odaklandığı her saniye Wuju Stili ile Gözükara'nın kalan sürelerini duraklatır.",
+            "description": "Master Yi 4 saniyeliğine yoğunlaşarak 120/200/280/360/440 (+100% YG) Can yeniler. İyileştirme Master Yi'nin eksik canına bağlı olarak en fazla %100 artar.\nYoğunlaşma esnasında ve sonraki 0.5 saniye boyunca 70% daha az hasar alır. Bu miktar ilk 0.5 saniyenin ardından %45/47.5/50/52.5/55 değerine düşer.",
+            "details": "Master Yi, Çift Saldırı yükleri biriktirir.\nHasar azaltması kulelere karşı yarıya iner.",
+            "markup": "Master Yi <number of=\"HealDuration\">4</number> saniyeliğine yoğunlaşarak <healing><number of=\"TotalHeal\">120/200/280/360/440 (+100% YG)</number> Can</healing> yeniler. İyileştirme Master Yi'nin eksik canına bağlı olarak en fazla %<number of=\"MaxMissingHealthPercent\" times=\"100\">100</number> artar.<br><br>Yoğunlaşma esnasında ve sonraki <number of=\"DRLinger\">0.5</number> saniye boyunca <number of=\"InitialDR\" times=\"100\" unit=\"%\">70%</number> daha az hasar alır. Bu miktar ilk <number of=\"InitialExtraDRDuration\">0.5</number> saniyenin ardından %<number of=\"DamageReduction\" times=\"100\">45/47.5/50/52.5/55</number> değerine düşer.",
+            "levelUp": [
+                {
+                    "name": "Yenilenen Can",
+                    "text": "120/200/280/360/440"
+                },
+                {
+                    "name": "Hasar Azaltma",
+                    "text": "45/47.5/50/52.5/55%"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    120,
+                    200,
+                    280,
+                    360,
+                    440
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DRLinger": [
+                    0.5
+                ],
+                "DamageReduction": [
+                    0.45,
+                    0.475,
+                    0.5,
+                    0.525,
+                    0.55
+                ],
+                "DamageReductionTowerMod": [
+                    0.5
+                ],
+                "HealDuration": [
+                    4
+                ],
+                "InitialExtraDR": [
+                    0.25,
+                    0.225,
+                    0.2,
+                    0.175,
+                    0.15
+                ],
+                "InitialExtraDRDuration": [
+                    0.5
+                ],
+                "MaxMissingHealthPercent": [
+                    1
+                ],
+                "PercentManaCostPerSecond": [
+                    0.06
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "InitialDR": {
+                    "text": "70%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "120/200/280/360/440 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280,
+                                360,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WujuStyle",
+            "name": "Wuju Stili",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                20
+            ],
+            "summary": "Normal saldırılara ilave gerçek hasar ekler.",
+            "description": "Master Yi'nin saldırıları 5 saniyeliğine fazladan 20/25/30/35/40 (+35% ilave SG) Gerçek Hasar verir.",
+            "details": "Wuju Stili yeteneğinin süresi Alfa Vuruşu ve Meditasyon sırasında duraklatılır.",
+            "markup": "Master Yi'nin saldırıları <number of=\"Duration\">5</number> saniyeliğine fazladan <trueDamage><number of=\"TotalDamage\">20/25/30/35/40 (+35% ilave SG)</number> Gerçek Hasar</trueDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "Duration": [
+                    5
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/25/30/35/40 (+35% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% ilave SG",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "15/20/25/30/35 (+20% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% ilave SG",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Master Yi'nin saldırıları 5 saniyeliğine fazladan 15/20/25/30/35 (+20% ilave SG) Gerçek Hasar verir.",
+                    "markup": "Master Yi'nin saldırıları <number of=\"Duration\">5</number> saniyeliğine fazladan <trueDamage><number of=\"TotalDamage\">15/20/25/30/35 (+20% ilave SG)</number> Gerçek Hasar</trueDamage> verir."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Highlander",
+            "name": "Gözükara",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_r.png",
+            "ranks": 3,
+            "cooldown": [
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Master Yi eşi benzeri olmayan bir çevikliğe kavuşur. Hareket ve saldırı hızını geçici olarak arttırır ve tüm yavaşlatma etkilerine karşı bağışıklık kazanır. Yetenek etkinken şampiyon katletmek veya asist almak Gözükara'nın süresini uzatır. Katletme veya asist halinde diğer yeteneklerinin bekleme süresini pasif olarak azaltır.",
+            "description": "Pasif: Şampiyon alt etmek Master Yi'nin temel yeteneklerinin kalan bekleme sürelerini %70 azaltır.\nAktif: Master Yi transa geçerek 7 saniyeliğine %40/50/60 Hareket Hızı, %25/45/65 Saldırı Hızı ve yavaşlatma etkilerine karşı bağışıklık kazanır. Şampiyonları alt etmek bu yeteneğin süresini 7 saniye uzatır.",
+            "details": "Gözükara yeteneğinin süresi Alfa Vuruşu ve Meditasyon sırasında duraklatılır.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Şampiyon alt etmek Master Yi'nin temel yeteneklerinin kalan bekleme sürelerini %<number of=\"RCooldownRefund\" times=\"100\">70</number> azaltır.<br><br><spellActive>Aktif:</spellActive> Master Yi transa geçerek <number of=\"RDuration\">7</number> saniyeliğine <speed>%<number of=\"RMSBonus\">40/50/60</number> Hareket Hızı</speed>, %<attackSpeed><number of=\"RASBonus\">25/45/65</number> Saldırı Hızı</attackSpeed> ve <status>yavaşlatma</status> etkilerine karşı bağışıklık kazanır. Şampiyonları alt etmek bu yeteneğin süresini <number of=\"RKillAssistExtension\">7</number> saniye uzatır.",
+            "levelUp": [
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "25/45/65%"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    25,
+                    45,
+                    65
+                ],
+                "RCooldownRefund": [
+                    0.7
+                ],
+                "RDuration": [
+                    7
+                ],
+                "RKillAssistExtension": [
+                    7
+                ],
+                "RMSBonus": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RCooldownRefund": [
+                            0.5
+                        ],
+                        "RDuration": [
+                            5
+                        ],
+                        "RKillAssistExtension": [
+                            5
+                        ]
+                    },
+                    "description": "Pasif: Şampiyon alt etmek Master Yi'nin temel yeteneklerinin kalan bekleme sürelerini %50 azaltır.\nAktif: Master Yi transa geçerek 5 saniyeliğine %40/50/60 Hareket Hızı, %25/45/65 Saldırı Hızı ve yavaşlatma etkilerine karşı bağışıklık kazanır. Şampiyonları alt etmek bu yeteneğin süresini 5 saniye uzatır.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Şampiyon alt etmek Master Yi'nin temel yeteneklerinin kalan bekleme sürelerini %<number of=\"RCooldownRefund\" times=\"100\">50</number> azaltır.<br><br><spellActive>Aktif:</spellActive> Master Yi transa geçerek <number of=\"RDuration\">5</number> saniyeliğine <speed>%<number of=\"RMSBonus\">40/50/60</number> Hareket Hızı</speed>, %<attackSpeed><number of=\"RASBonus\">25/45/65</number> Saldırı Hızı</attackSpeed> ve <status>yavaşlatma</status> etkilerine karşı bağışıklık kazanır. Şampiyonları alt etmek bu yeteneğin süresini <number of=\"RKillAssistExtension\">5</number> saniye uzatır."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Normal Saldırı",
+        "Hiper Taşıyıcı"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

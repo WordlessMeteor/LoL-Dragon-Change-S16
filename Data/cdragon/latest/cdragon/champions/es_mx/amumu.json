@@ -1,0 +1,631 @@
+{
+    "id": 32,
+    "alias": "Amumu",
+    "name": "Amumu",
+    "title": "la Momia Triste",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/32.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.736,
+        "attackSpeedPerLevel": 2.18,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 685,
+        "healthPerLevel": 94,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 285,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmumuP",
+            "name": "Toque Maldito",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_passive.png",
+            "ranks": 1,
+            "summary": "Los ataques básicos de Amumu infligen Maldición a sus enemigos, lo que hace que reciban daño verdadero adicional con el daño mágico que reciban.",
+            "description": "Los ataques de Amumu Maldicen a sus enemigos durante 3 seg, lo que hace que reciban un 10% daño verdadero adicional de todo el daño mágico que reciban.",
+            "markup": "Los ataques de Amumu <keywordMajor>Maldicen</keywordMajor> a sus enemigos durante <number of=\"DebuffDuration\">3</number> seg, lo que hace que reciban un <trueDamage><number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> daño verdadero adicional</trueDamage> de todo el daño mágico que reciban.",
+            "values": {
+                "DamageAmp": [
+                    0.1
+                ],
+                "DebuffDuration": [
+                    3
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BandageToss",
+            "name": "Lanzamiento de Vendas",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Maná",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "range": [
+                1100
+            ],
+            "summary": "Amumu lanza una venda adhesiva a un objetivo que lo aturde y lo desplaza hacia él.",
+            "description": "Amumu lanza un vendaje, lo que lo impulsa al primer enemigo alcanzado, al cual aturde por 1 seg y le inflige 70/95/120/145/170 (+85% PH) de daño mágico.\nEsta habilidad tiene 2 cargas.",
+            "markup": "Amumu lanza un vendaje, lo que lo impulsa al primer enemigo alcanzado, al cual <status>aturde</status> por <number of=\"StunDuration\">1</number> seg y le inflige <magicDamage><number of=\"TotalDamage\">70/95/120/145/170 (+85% PH)</number> de daño mágico</magicDamage>.<br><br>Esta habilidad tiene 2 cargas.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Tiempo de recarga",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/95/120/145/170 (+85% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% PH",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SadMummyBandageToss",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuraofDespair",
+            "name": "Desesperanza",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 Maná por seg",
+            "range": [
+                300
+            ],
+            "summary": "Abrumados por la angustia, los enemigos cercanos pierden parte de su vida máxima por seg y sus Maldiciones se reinician.",
+            "description": "Activación: Amumu comienza a llorar, lo que inflige 10 más un 1/1.25/1.5/1.75/2% (+0.5% / 100 PH) de la Vida Máxima como daño mágico a los enemigos cercanos cada segundo y restaura Maldición.",
+            "markup": "<toggle>Activación:</toggle> Amumu comienza a llorar, lo que inflige <magicDamage><number of=\"BaseDamage\">10</number> más un <number of=\"TotalHealthDamage\" unit=\"%\">1/1.25/1.5/1.75/2% (+0.5% / 100 PH)</number> de la Vida Máxima como daño mágico</magicDamage> a los enemigos cercanos cada segundo y restaura <keywordMajor>Maldición</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "% de daño de vida",
+                    "text": "1/1.25/1.5/1.75/2%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.005
+                ],
+                "BaseDamage": [
+                    10
+                ],
+                "HealthDamage": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "1/1.25/1.5/1.75/2 (+0.5% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                1,
+                                1.25,
+                                1.5,
+                                1.75,
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% PH",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "{8a96509c}": {
+                    "text": "0.005/0.00625/0.0075/0.00875/0.01 (+0.0025% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005,
+                                0.00625,
+                                0.0075,
+                                0.00875,
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.0025% PH",
+                            "values": [
+                                2.5e-05
+                            ]
+                        }
+                    ]
+                },
+                "{c8e45bc3}": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Tantrum",
+            "name": "Berrinche",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Maná",
+            "range": [
+                350
+            ],
+            "summary": "Reduce permanentemente el daño físico que recibe Amumu. Amumu desata su ira e inflige daño a los enemigos que lo rodean. Cada vez que Amumu recibe un golpe, se reduce el enfriamiento de Berrinche.",
+            "description": "Pasiva: Amumu recibe 5/7/9/11/13 (+3% armadura adicional) (+3% resistencia mágica adicional) de daño físico reducido. Además, cuando Amumu es impactado por un ataque, el enfriamiento de esta habilidad se reduce en 0.75 seg.\nActiva: Amumu hace un berrinche e inflige 65/95/125/155/185 (+50% PH) de daño mágico a enemigos cercanos.",
+            "details": "El efecto de reducción de daño no puede reducir el daño a menos del 50%.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Amumu recibe <number of=\"DamageReduction\">5/7/9/11/13 (+3% armadura adicional) (+3% resistencia mágica adicional)</number> de daño físico reducido. Además, cuando Amumu es impactado por un ataque, el enfriamiento de esta habilidad se reduce en <number of=\"CDROnHit\">0.75</number> seg.<br><br><spellActive>Activa:</spellActive> Amumu hace un berrinche e inflige <magicDamage><number of=\"TantrumDamage\">65/95/125/155/185 (+50% PH)</number> de daño mágico</magicDamage> a enemigos cercanos.",
+            "levelUp": [
+                {
+                    "name": "Daño reducido",
+                    "text": "5/7/9/11/13"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Daño",
+                    "text": "65/95/125/155/185"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamageReduction": [
+                    5,
+                    7,
+                    9,
+                    11,
+                    13
+                ],
+                "CDROnHit": [
+                    0.75
+                ],
+                "FlatDamageReductionMax": [
+                    0.5
+                ],
+                "PassiveScaling": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "5/7/9/11/13 (+3% armadura adicional) (+3% resistencia mágica adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                7,
+                                9,
+                                11,
+                                13
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "3% armadura adicional",
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "3% resistencia mágica adicional",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "TantrumDamage": {
+                    "text": "65/95/125/155/185 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CurseoftheSadMummy",
+            "name": "Maldición de la Momia Triste",
+            "icon": "game/assets/characters/amumu/hud/icons2d/amumu_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                125,
+                100
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 Maná",
+            "range": [
+                550
+            ],
+            "summary": "Amumu envuelve en vendas a las unidades enemigas cercanas, lo que les aplica Maldición, les inflige daño y las aturde.",
+            "description": "Amumu hace arder sus vendas, lo que aturde durante 1.5 seg, inflige 200/300/400 (+80% PH) de daño mágico y aplica Maldición.",
+            "details": "Esta habilidad derriba enemigos.",
+            "markup": "Amumu hace arder sus vendas, lo que <status>aturde</status> durante <number of=\"RDuration\">1.5</number> seg, inflige <magicDamage><number of=\"RCalculatedDamage\">200/300/400 (+80% PH)</number> de daño mágico</magicDamage> y aplica <keywordMajor>Maldición</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Costo de Maná",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "150/125/100"
+                },
+                {
+                    "name": "Daño",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "RCoefficient": [
+                    0.8
+                ],
+                "RDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "200/300/400 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Control de masas",
+        "Iniciador"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01064
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmumuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "AmumuCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "AmumuBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

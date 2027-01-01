@@ -1,0 +1,609 @@
+{
+    "id": 60001,
+    "alias": "Jade_Annie",
+    "name": "Annie",
+    "title": "Das Kind der Finsternis",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60001.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16.5,
+        "armorPerLevel": 4,
+        "attackDamage": 50.625,
+        "attackDamagePerLevel": 2.625,
+        "attackRange": 625,
+        "attackSpeed": 0.579,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.579,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AnniePassive",
+            "name": "Pyromanie",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_passive.png",
+            "ranks": 1,
+            "summary": "Annies offensive Fähigkeiten betäuben gelegentlich ihr(e) Ziel(e).",
+            "description": "Nach dem Wirken von 4 Fähigkeiten betäubt Annies nächste offensive Fähigkeit das Ziel/die Ziele 1.75 Sekunden lang.",
+            "markup": "Nach dem Wirken von <number of=\"MaxStacks\">4</number> Fähigkeiten <status>betäubt</status> Annies nächste offensive Fähigkeit das Ziel/die Ziele <number of=\"StunDuration\">1.75</number> Sekunden lang.",
+            "values": {
+                "MaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.75",
+                    "parts": [
+                        {
+                            "values": [
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AnnieQ",
+            "name": "Auflösung",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Annie schleudert einen von Mana durchdrungenen Feuerball, der Schaden verursacht. Wenn der Treffer tödlich ist, werden die Manakosten erstattet.",
+            "description": "Annie schleudert einen Feuerball, der 90/130/170/210/250 (+75% AP) magischen Schaden verursacht. Die Manakosten werden zurückerstattet, wenn das Ziel durch Auflösung getötet wird.",
+            "markup": "Annie schleudert einen Feuerball, der <magicDamage><number of=\"TotalDamage\">90/130/170/210/250 (+75% AP)</number> magischen Schaden</magicDamage> verursacht. Die Manakosten werden zurückerstattet, wenn das Ziel durch <spellName>Auflösung</spellName> getötet wird.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AnnieQ",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AnnieW",
+            "name": "Verbrennen",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Annie wirft einen flammenden Feuerkegel, der allen Gegnern in der Nähe Schaden zufügt.",
+            "description": "Annie entfesselt einen Feuerkegel, der allen Gegnern im Bereich 85/135/185/235/285 (+80% AP) magischen Schaden zufügt.",
+            "markup": "Annie entfesselt einen Feuerkegel, der allen Gegnern im Bereich <magicDamage><number of=\"TotalDamage\">85/135/185/235/285 (+80% AP)</number> magischen Schaden</magicDamage> zufügt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "85/135/185/235/285"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    85,
+                    135,
+                    185,
+                    235,
+                    285
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/135/185/235/285 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                135,
+                                185,
+                                235,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AnnieE",
+            "name": "Geschmolzener Schild",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Erhöht Annies Rüstung und Magieresistenz und fügt Gegnern, die Annie treffen, Schaden durch normale Angriffe zu.",
+            "description": "Annie hüllt sich in eine Flammenbarriere, die ihre Rüstung und Magieresistenz um 20/30/40/50/60 für 5 Sekunden erhöht. Gegner, die Annie angreifen, erleiden 20/30/40/50/60 (+20% AP) magischen Schaden.",
+            "markup": "Annie hüllt sich in eine Flammenbarriere, die ihre <scaleArmor>Rüstung</scaleArmor> und <scaleMR>Magieresistenz um <number of=\"Resistances\">20/30/40/50/60</number></scaleMR> für <number of=\"ShieldDuration\">5</number> Sekunden erhöht. Gegner, die Annie angreifen, erleiden <magicDamage><number of=\"DamageReturn\">20/30/40/50/60 (+20% AP)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Zusätzliche Rüstung",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Zusätzliche Magieresistenz",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "DamageReflection": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "Resistances": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "DamageReturn": {
+                    "text": "20/30/40/50/60 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AnnieR",
+            "name": "Tibbers beschwören",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Annie erweckt ihren Bären Tibbers zum Leben, um Einheiten in der Nähe Schaden zuzufügen. Tibbers kann angreifen und außerdem nahe Gegner verbrennen.",
+            "description": "Tibbers erscheint in einer Feuerexplosion und fügt Gegnern im Zielbereich 200/325/450 (+70% AP) magischen Schaden zu.\nIn den nächsten 45 Sekunden jagt Tibbers Gegner und fügt Gegnern in der Nähe jede Sekunde 35 (+20% AP) magischen Schaden zu.",
+            "details": "Tibbers kann gesteuert werden, indem die Alt-Taste bei einem Rechtsklick gehalten oder die Fähigkeit erneut aktiviert wird.",
+            "markup": "Tibbers erscheint in einer Feuerexplosion und fügt Gegnern im Zielbereich <magicDamage><number of=\"InitialBurstDamage\">200/325/450 (+70% AP)</number> magischen Schaden</magicDamage> zu.<br><br>In den nächsten <number of=\"TibbersLifetime\">45</number> Sekunden jagt Tibbers Gegner und fügt Gegnern in der Nähe jede Sekunde <magicDamage><number of=\"TibbersAuraDamage\">35 (+20% AP)</number> magischen Schaden</magicDamage> zu.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Tibbers' Leben",
+                    "text": "1200/2100/3000"
+                },
+                {
+                    "name": "Tibbers' Rüstung und Magieresistenz",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Tibbers' Angriffsschaden",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "AuraDamage": [
+                    35
+                ],
+                "Health": [
+                    1200,
+                    2100,
+                    3000
+                ],
+                "InitialDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "TibbersAA": [
+                    80,
+                    105,
+                    130
+                ],
+                "TibbersAttackSpeedDecay": [
+                    -0.1
+                ],
+                "TibbersLifetime": [
+                    45
+                ],
+                "TibbersTotalResists": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "formulas": {
+                "InitialBurstDamage": {
+                    "text": "200/325/450 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TibbersAuraDamage": {
+                    "text": "35 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Beschwören",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.33816022,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AnnieBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AnnieCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AnnieBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

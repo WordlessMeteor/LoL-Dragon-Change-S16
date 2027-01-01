@@ -1,0 +1,608 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "غارين",
+    "title": "جبروت ديماسيا",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "المثابرة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "إذا لم يتلق غارين أي ضرر أو قدرة عدو مؤخرًا، فهو يعيد توليد نسبة مئوية من صحته الإجمالية كل ثانية.",
+            "description": "إن لم يُصب غارين بأي ضرر أو قدرات معادية خلال آخر 9ث، يجدد 0.5% الصحة القصوى كل ثانية. لا يوقف ضرر الأتباع تعويذة المثابرة.",
+            "markup": "إن لم يُصب غارين بأي ضرر أو قدرات معادية خلال آخر <number of=\"DamageTimer\">9</number>ث، <healing>يجدد <number of=\"{ee20c691}\">0.5% الصحة القصوى</number></healing> كل ثانية. لا يوقف ضرر الأتباع تعويذة <spellName>المثابرة</spellName>.",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% الصحة القصوى",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% الصحة القصوى",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "الضربة الحاسمة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                300
+            ],
+            "summary": "يكسب غارين دفقةً من سرعة الحركة، ويتحرر من جميع آثار الإبطاء عليه. يضرب هجومه التالي منطقة حيوية لدى خصمه، مما يلحق ضررًا إضافيًا به ويكتمه.",
+            "description": "يتحرر غارين من جميع تأثيرات الإبطاء المؤثرة عليه ويكسب 35% سرعة حركة لمدة 1.5/2.25/3/3.75/4.5ث.\nيلحق هجومه الأساسي التالي 30/55/80/105/130 (+140% ضرر الهجوم) ضرر مادي و يسكت هدفه لمدة 1.5/1.75/2/2.25/2.5ث.",
+            "markup": "يتحرر غارين من جميع تأثيرات الإبطاء المؤثرة عليه ويكسب <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> سرعة حركة</speed> لمدة <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number>ث.<br><br>يلحق هجومه الأساسي التالي <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% ضرر الهجوم)</number> ضرر مادي</physicalDamage> و <status>يسكت</status> هدفه لمدة <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "مدة سرعة الحركة",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "مدة الكتم",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% ضرر الهجوم",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "شجاعة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "بلا تكاليف",
+            "summary": "يكسب غارين تلقائيًا قيمة إضافية من الدروع ومقاومة السحر الإضافية.\nتأثير نشط: يقلص غارين الضرر المتلقى مؤقتًا ويكسب التماسك.",
+            "description": "تأثير كامن: يكسب غارين 30% إضافية من الدروع ومقاومة السحر الإضافيين.\nتأثير نشط: يكسب غارين درعًا دفاعيًا لمدة 2/3/4/5/6ث، يقلص الضرر المتلقى بنسبة 30% ويمنحه تقليصًا بنسبة 30% لتأثيرات إعاقة التحكم.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> يكسب غارين <number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number> إضافية من <scaleArmor>الدروع</scaleArmor> و<scaleMR>مقاومة السحر</scaleMR> الإضافيين.<br><br><spellActive>تأثير نشط: </spellActive>يكسب غارين درعًا دفاعيًا لمدة <number of=\"BuffDuration\">2/3/4/5/6</number>ث، يقلص الضرر المتلقى بنسبة <number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number> ويمنحه تقليصًا بنسبة <number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number> لتأثيرات إعاقة التحكم.",
+            "levelUp": [
+                {
+                    "name": "المدة",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "الحساب",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                325
+            ],
+            "summary": "يدوّر غارين سيفه حول نفسه بسرعة، فيلحق الضرر المادي بالأعداء في الجوار.",
+            "description": "يدوّر غارين سيفه حول نفسه بسرعة لمدة 3ث، فيلحق 20/45/70/95/120 (+80/90/100/110/120% ضرر الهجوم) ضرر مادي بالأعداء في الجوار كل ثانية. (الضرر الأقصى: 60/135/210/285/360 (+240/270/300/330/360% ضرر الهجوم))",
+            "details": "يستطيع غارين المرور عبر الوحدات أثناء الدوران، لكنه يتحرك أبطأ بنسبة 20% عند القيام بذلك.\nيمكن لقدرة الحساب تحقيق ضربة حرجة لإلحاق 40/45/50/55/60% ضرر الهجوم (+80/90/100/110/120% ضرر الهجوم × ضرر الضربة الحرجة الإضافي) ضرر إضافي كل ثانية.\nتلحق قدرة الحساب 75% من الضرر بالأتباع والوحوش.",
+            "markup": "يدوّر غارين سيفه حول نفسه بسرعة لمدة <number of=\"Duration\">3</number>ث، فيلحق <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% ضرر الهجوم)</number> ضرر مادي</physicalDamage> بالأعداء في الجوار كل ثانية. (الضرر الأقصى: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% ضرر الهجوم)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي لكل ثانية",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "معدل الضرر الهجوم الإجمالي",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% ضرر الهجوم",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% ضرر الهجوم",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% ضرر الهجوم (+80/90/100/110/120% ضرر الهجوم × ضرر الضربة الحرجة الإضافي)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% ضرر الهجوم",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% ضرر الهجوم × ضرر الضربة الحرجة الإضافي",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "إلغاء الحساب",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "بلا تكلفة",
+                    "description": "يتوقف غارين عن تأدية هذه القدرة.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "عدالة ديماسيا",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "بلا تكاليف",
+            "summary": "يناشد غارين جبروت ديماسيا للإجهاز على بطل معادٍ،",
+            "description": "يناشد غارين جبروت ديماسيا للإجهاز على بطل معادٍ، فيلحق 175/350/525 ضرر سحر بالإضافة إلى 1 ضرر مقابل كل 3.5/3/2.5 من صحته الناقصة.",
+            "markup": "يناشد غارين جبروت ديماسيا للإجهاز على بطل معادٍ، فيلحق <magicDamage><number of=\"BaseDamage\">175/350/525</number> ضرر سحر </magicDamage> بالإضافة إلى 1 ضرر مقابل كل <number of=\"ExecuteDamage\">3.5/3/2.5</number> من صحته الناقصة.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "ضرر الصحة الناقصة",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "قوة تحمل",
+        "ضرر متواصل"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

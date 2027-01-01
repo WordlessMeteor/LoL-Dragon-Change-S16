@@ -1,0 +1,714 @@
+{
+    "id": 60085,
+    "alias": "Jade_Kennen",
+    "name": "كينين",
+    "title": "قلب العاصفة",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60085.png",
+    "resource": "الطاقة",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 17.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 482,
+        "healthPerLevel": 79,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KennenPassive",
+            "name": "علامة العاصفة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_markofstorm.png",
+            "ranks": 1,
+            "summary": "يضع كينين علامة على الأعداء عند إصابتهم بالقدرات. عند تطبيق ثلاث علامات، يصبح الهدف مصعوقًا.",
+            "description": "تضيف قدرات كينين علامة العاصفة على الخصوم لمدة 6.25ث. عند تلقي 3 من علامة العاصفة، يصبح الخصم مصعوقًا لمدة 1.25ث ويحصل كينين على 25 طاقة.\nإذا أصبح نفس الهدف مصعوقًا مجددًا بفعل علامة العاصفة خلال 6ث، يصبح الهدف مصعوقًا لمدة 0.5ث بدلًا من ذلك.",
+            "markup": "تضيف قدرات كينين <spellName>علامة العاصفة</spellName> على الخصوم لمدة <number of=\"MarkDuration\">6.25</number>ث. عند تلقي 3 من <spellName>علامة العاصفة</spellName>، يصبح الخصم <status>مصعوقًا</status> لمدة <number of=\"StunDuration\">1.25</number>ث ويحصل كينين على <keywordMajor><number of=\"EnergyRestore\">25</number> طاقة</keywordMajor>.<br><br>إذا أصبح نفس الهدف <status>مصعوقًا</status> مجددًا بفعل <spellName>علامة العاصفة</spellName> خلال <number of=\"DiminishingReturnDuration\">6</number>ث، يصبح الهدف <status>مصعوقًا</status> لمدة <number of=\"ReducedStunDuration\">0.5</number>ث بدلًا من ذلك.",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6.25
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KennenQ",
+            "name": "الشوريكن الهادر",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_thunderingshuriken.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                65,
+                60,
+                55,
+                50,
+                45
+            ],
+            "costText": "65/60/55/50/45 الطاقة",
+            "range": [
+                1000
+            ],
+            "summary": "يرمي كينين نجمة شوريكن سريعة الحركة باتجاه موقع معين، فتسبب الضرر وتطبق علامة العاصفة على أي خصم تصيبه.",
+            "description": "يرمي كينين نجمة شوريكن تلحق 75/115/155/195/235 (+75% قوة القدرة) ضرر سحر بأول عدو تصيبه.",
+            "markup": "يرمي كينين نجمة شوريكن تلحق <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+75% قوة القدرة)</number> ضرر سحر</magicDamage> بأول عدو تصيبه.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "تكلفة الطاقة",
+                    "text": "65/60/55/50/45"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+75% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% قوة القدرة",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenQ",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KennenW",
+            "name": "العاصفة الكهربائية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_electricalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 الطاقة",
+            "range": [
+                725
+            ],
+            "summary": "يلحق كينين زيادةً تلقائيةً في الضرر، ويضع علامة العاصفة على هدفه كل بضعة هجمات، كما يمكنه تفعيل هذه القدرة لإلحاق الضرر بالأهداف الموسومة مسبقًا وإضافة علامة عاصفة أخرى إليها.",
+            "description": "تأثير كامن: كل 5 من الهجمات، يلحق كينين 25/40/55/70/85 (+100% ضرر الهجوم الإضافي) ضرر سحر ويضيف علامة العاصفة إلى هدفه.\nتأثير نشط: يمرر تيارًا كهربائيًا عبر جميع الأهداف القريبة التي تم وضع علامة العاصفة عليها، مما يلحق 65/95/125/155/185 (+55% قوة القدرة) ضرر سحر.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> كل <number of=\"PassiveHitsRequired\">5</number> من الهجمات، يلحق كينين <magicDamage><number of=\"TotalDamagePassive\">25/40/55/70/85 (+100% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> ويضيف <spellName>علامة العاصفة</spellName> إلى هدفه.<br><br><spellActive>تأثير نشط:</spellActive> يمرر تيارًا كهربائيًا عبر جميع الأهداف القريبة التي تم وضع <spellName>علامة العاصفة</spellName> عليها، مما يلحق <magicDamage><number of=\"TotalDamageActive\">65/95/125/155/185 (+55% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "ضرر التأثير الكامن",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.55
+                ],
+                "BaseDamageActive": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamagePassive": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "PassiveHitsRequired": [
+                    5
+                ],
+                "PassiveOnHitADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "65/95/125/155/185 (+55% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% قوة القدرة",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "25/40/55/70/85 (+100% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ضرر الهجوم الإضافي",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenWPassiveProc",
+                    "speed": 1700,
+                    "castRange": [
+                        200
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KennenE",
+            "name": "انقضاض البرق",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lightningrush.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                100,
+                95,
+                90,
+                85,
+                80
+            ],
+            "costText": "100/95/90/85/80 الطاقة",
+            "range": [
+                170
+            ],
+            "summary": "يتحول كينين إلى هيئة البرق، مما يمكنه من اختراق الوحدات. تتلقى أي وحدة معادية يمر عبرها ضررًا وتحصل على علامة العاصفة.",
+            "description": "يتحول كينين إلى كرة من البرق، فيكسب 100% سرعة حركة، ويلحق 85/125/165/205/245 (+60% قوة القدرة) ضرر سحر بأي عدو يمر عبره، ويمتلك تأثيرًا شبحيًا لمدة 2.2ث. إضافة إلى ذلك، يكسب كينين 10/20/30/40/50 دروع و 10/20/30/40/50 مقاومة سحر لمدة 4ث.\nيسترد كينين 40 طاقة إذا مر عبر عدو، لكن يمكنه كسب هذا التأثير مرة واحدة فقط. تلحق هذه القدرة نصف الضرر بالأتباع (42.5/62.5/82.5/102.5/122.5 (+30% قوة القدرة)).",
+            "details": "تتجاهل الوحدات الشبحية الاصطدام بالوحدات الأخرى.",
+            "markup": "يتحول كينين إلى كرة من البرق، فيكسب <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number> سرعة حركة</speed>، ويلحق <magicDamage><number of=\"TotalDamage\">85/125/165/205/245 (+60% قوة القدرة)</number> ضرر سحر</magicDamage> بأي عدو يمر عبره، ويمتلك تأثيرًا شبحيًا لمدة <number of=\"DurationAsBall\">2.2</number>ث. إضافة إلى ذلك، يكسب كينين <scaleArmor><number of=\"Resists\">10/20/30/40/50</number> دروع</scaleArmor> و <scaleMR><number of=\"Resists\">10/20/30/40/50</number> مقاومة سحر</scaleMR> لمدة <number of=\"ResistancesDuration\">4</number>ث. <br><br>يسترد كينين <keywordMajor><number of=\"EnergyRefund\">40</number> طاقة</keywordMajor> إذا مر عبر عدو، لكن يمكنه كسب هذا التأثير مرة واحدة فقط. تلحق هذه القدرة نصف الضرر بالأتباع (<magicDamage><number of=\"{341aec2a}\">42.5/62.5/82.5/102.5/122.5 (+30% قوة القدرة)</number></magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "85/125/165/205/245"
+                },
+                {
+                    "name": "المكافأة الدفاعية",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "تكلفة الطاقة",
+                    "text": "100/95/90/85/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.5
+                ],
+                "DurationAsBall": [
+                    2.2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "ResistancesDuration": [
+                    4
+                ],
+                "Resists": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/125/165/205/245 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "42.5/62.5/82.5/102.5/122.5 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                42.5,
+                                62.5,
+                                82.5,
+                                102.5,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_KennenECancel",
+                    "name": "إلغاء انقضاض البرق",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lrcancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "إلغاء انقضاض البرق",
+                    "markup": "إلغاء <spellName>انقضاض البرق</spellName>",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KennenR",
+            "name": "دوامة التمزيق",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_slicingmaelstrom.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "range": [
+                550
+            ],
+            "summary": "يستدعي كينين عاصفة تضرب أبطال العدو في الجوار بشكل عشوائي لإلحاق ضرر سحر.",
+            "description": "يستدعي عاصفة سحرية لمدة 3ث، فتلحق 80/145/210 (+40% قوة القدرة) ضرر سحر ببطل عدو عشوائي قرب كينين كل 0.5/0.4/0.3ث. لا يمكن لهذه العاصفة إصابة نفس الهدف أكثر من 3 من المرات.",
+            "markup": "يستدعي عاصفة سحرية لمدة <number of=\"Jade_KennenRDuration\">3</number>ث، فتلحق <magicDamage><number of=\"PerTickDamageCalculated\">80/145/210 (+40% قوة القدرة)</number> ضرر سحر</magicDamage> ببطل عدو عشوائي قرب كينين كل <number of=\"Jade_KennenRTickRate\">0.5/0.4/0.3</number>ث. لا يمكن لهذه العاصفة إصابة نفس الهدف أكثر من <number of=\"MaximumHitsPerCast\">3</number> من المرات.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/145/210"
+                },
+                {
+                    "name": "الوقت بين التفعيلات",
+                    "text": "0.5/0.4/0.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    80,
+                    145,
+                    210
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "Jade_KennenRDefenses": [
+                    20,
+                    40,
+                    60
+                ],
+                "Jade_KennenRDuration": [
+                    3
+                ],
+                "Jade_KennenRTickRate": [
+                    0.5,
+                    0.4,
+                    0.3
+                ],
+                "MaximumHitsPerCast": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "80/145/210 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                145,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "دفقات ضرر",
+        "تأثير منطقة"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

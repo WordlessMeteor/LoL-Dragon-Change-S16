@@ -1,0 +1,1145 @@
+{
+    "id": 804,
+    "alias": "Yunara",
+    "name": "Yunara",
+    "title": "la Fe Inquebrantable",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/804.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 575,
+        "attackSpeed": 0.65,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.65,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 275,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 325,
+        "selectionHeight": 125,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YunaraPassive",
+            "name": "Juramento a las Tierras Primigenias",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_passive.png",
+            "ranks": 1,
+            "summary": "Los impactos críticos de Yunara infligen daño mágico adicional.",
+            "description": "Los impactos críticos de Yunara infligen un 10% (+10% / 100 PH) de daño mágico adicional.",
+            "markup": "Los impactos críticos de Yunara infligen un <magicDamage><number of=\"Calc_Damage_Amp\" times=\"100\" unit=\"%\">10% (+10% / 100 PH)</number> de daño mágico</magicDamage> adicional.",
+            "formulas": {
+                "Calc_Damage_Amp": {
+                    "text": "10% (+10% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% / 100 PH",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YunaraQ",
+            "name": "Florescencia del espíritu",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_q.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 Maná",
+            "summary": "Yunara obtiene velocidad de ataque y daño adicional al golpear, y sus ataques se propagan a los enemigos cercanos.",
+            "description": "Pasiva: Yunara inflige 3/8/13/18/23 (+20% PH) de daño mágico al impactar y los ataques otorgan 1 acumulación(es) de Desatar (2 contra campeones).\nActiva: Yunara consume 8 acumulaciones de Desatar y, durante 5 s, obtiene un 20/30/40/50/60% de velocidad de ataque e inflige 3/8/13/18/23 (+20% PH) de daño mágico adicional al impactar. Durante este tiempo, sus ataques se propagan a los enemigos cercanos y les infligen 30% DA de daño físico.\nEstado de trascendencia: Esta habilidad se activa al instante durante 15 s.",
+            "details": "Los ataques propagados pueden infligir impacto crítico y aplican efectos de impacto con un 30% de su efectividad. Los ataques propagados infligen un 250% de daño a los súbditos con menos del 30% de vida.",
+            "markup": "<spellPassive>Pasiva</spellPassive>: Yunara inflige <magicDamage><number of=\"Calc_Passive_Damage\">3/8/13/18/23 (+20% PH)</number> de daño mágico</magicDamage> <OnHit> al impactar</OnHit> y los ataques otorgan <evolve><number of=\"Resource_Nonchampion\">1</number> acumulación(es) de Desatar</evolve> (<evolve><number of=\"Resource_Champion\">2</number></evolve> contra campeones).<br><br><spellPassive>Activa</spellPassive>: Yunara consume <evolve><number of=\"Resource_Max\">8</number> acumulaciones de Desatar</evolve> y, durante <number of=\"Buff_Duration\">5</number> s, obtiene un <attackSpeed><number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> de velocidad de ataque</attackSpeed> e inflige <magicDamage><number of=\"Calc_Damage\">3/8/13/18/23 (+20% PH)</number> de daño mágico</magicDamage> adicional <OnHit> al impactar</OnHit>. Durante este tiempo, sus ataques se propagan a los enemigos cercanos y les infligen <physicalDamage><number of=\"Calc_Damage_Spread\">30% DA</number> de daño físico</physicalDamage>.<br><br><keywordMajor>Estado de trascendencia</keywordMajor>: Esta habilidad se activa al instante durante <number of=\"YunaraR:Buff_Duration\">15</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño de impacto de la pasiva",
+                    "text": "3/8/13/18/23"
+                },
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Daño de impacto de la activa",
+                    "text": "3/8/13/18/23"
+                }
+            ],
+            "values": {
+                "Attack_Speed": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "Buff_Duration": [
+                    5
+                ],
+                "Damage": [
+                    3,
+                    8,
+                    13,
+                    18,
+                    23
+                ],
+                "Damage_Passive": [
+                    3,
+                    8,
+                    13,
+                    18,
+                    23
+                ],
+                "Resource_Champion": [
+                    2
+                ],
+                "Resource_Duration": [
+                    6
+                ],
+                "Resource_Loss": [
+                    1
+                ],
+                "Resource_Loss_Interval": [
+                    0.5
+                ],
+                "Resource_Max": [
+                    8
+                ],
+                "Resource_Nonchampion": [
+                    1
+                ],
+                "Spread_AD_Ratio": [
+                    0.3
+                ],
+                "Spread_Lifesteal_Efficacy": [
+                    1
+                ],
+                "Spread_Onhit_Efficacy": [
+                    0.3
+                ],
+                "Spread_Radius": [
+                    300
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "20/30/40/50/60%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage": {
+                    "text": "3/8/13/18/23 (+20% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                8,
+                                13,
+                                18,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Spread": {
+                    "text": "30% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% DA",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Minion_Execute_Amp": {
+                    "text": "250%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Minion_Execute_Threshold": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Passive_Damage": {
+                    "text": "3/8/13/18/23 (+20% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                8,
+                                13,
+                                18,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:Buff_Duration": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YunaraQBounceCritMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "YunaraQBounceMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YunaraW",
+            "name": "Arco del juicio | Arco de la ruina",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                1150
+            ],
+            "summary": "Yunara lanza una cuenta giratoria que inflige daño y ralentiza a los enemigos. Mientras está en estado de trascendencia, dispara un láser que inflige daño y ralentiza a los enemigos.",
+            "description": "Yunara arranca una cuenta que inflige 55/95/135/175/215 (+50% PH) (+85% DA adicional) de daño mágico y ralentiza un 99%, que disminuye a lo largo de 1.5 s. Inflige 33/57/81/105/129 (+30% PH) (+51% DA adicional) de daño mágico adicional por segundo.\nEstado de trascendencia - Arco de la ruina: Yunara dispara un láser que inflige 160/320/480 (+75% PH) (+120% DA adicional) de daño mágico y ralentiza un 99%, que disminuye a lo largo de 1 s.",
+            "details": "El tiempo de lanzamiento progresa con la velocidad de ataque (@f3.0@% / 100%). Arco del juicio inflige un 50/75/100% (Nivel 1/9/13) de daño a los súbditos, y el daño por activación ejecuta a los súbditos con poca vida. Arco de la ruina obtiene los beneficios de las habilidades definitivas.",
+            "markup": "Yunara arranca una cuenta que inflige <magicDamage><number of=\"Calc_Damage_Initial\">55/95/135/175/215 (+50% PH) (+85% DA adicional)</number> de daño mágico</magicDamage> y <status>ralentiza un <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">99%</number>, que disminuye a lo largo de <number of=\"Slow_Duration\">1.5</number> s.</status> Inflige <magicDamage><number of=\"Calc_Damage_Per_Second\">33/57/81/105/129 (+30% PH) (+51% DA adicional)</number> de daño mágico</magicDamage> adicional por segundo.<br><br><keywordMajor>Estado de trascendencia - Arco de la ruina</keywordMajor>: Yunara dispara un láser que inflige <magicDamage><number of=\"YunaraR:Calc_RW_Damage\">160/320/480 (+75% PH) (+120% DA adicional)</number> de daño mágico</magicDamage> y <status>ralentiza un <number of=\"YunaraR:Calc_RW_Slow_Amount\" times=\"100\" unit=\"%\">99%</number>, que disminuye a lo largo de <number of=\"YunaraR:RW_Slow_Duration\">1</number> s.</status>",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "55/95/135/175/215"
+                },
+                {
+                    "name": "Daño por segundo",
+                    "text": "33/57/81/105/129"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.85
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap_Empowered": [
+                    100
+                ],
+                "Cast_Time_Base": [
+                    0.45
+                ],
+                "Cast_Time_Base_Empowered": [
+                    0.6
+                ],
+                "Cast_Time_Min": [
+                    0.225
+                ],
+                "Cast_Time_Min_Empowered": [
+                    0.45
+                ],
+                "DPS_Modifier": [
+                    0.6
+                ],
+                "Damage": [
+                    55,
+                    95,
+                    135,
+                    175,
+                    215
+                ],
+                "Linger_Duration": [
+                    1
+                ],
+                "Minion_Execute_Tick_Count": [
+                    6
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Initial": {
+                    "text": "55/95/135/175/215 (+50% PH) (+85% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                135,
+                                175,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% DA adicional",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Per_Second": {
+                    "text": "33/57/81/105/129 (+30% PH) (+51% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                33,
+                                57,
+                                81,
+                                105,
+                                129
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "51% DA adicional",
+                            "values": [
+                                0.51
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Minion_Damage_Mod": {
+                    "text": "50/75/100% (Nivel 1/9/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "99%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.99
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:Calc_RW_Damage": {
+                    "text": "160/320/480 (+75% PH) (+120% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                320,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PH",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% DA adicional",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:Calc_RW_Slow_Amount": {
+                    "text": "99%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.99
+                            ]
+                        }
+                    ]
+                },
+                "YunaraR:RW_Slow_Duration": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{669adf33}": {
+                    "text": "27.5–55/47.5–95/67.5–135/87.5–175/107.5–215 (Nivel 1–18) (+25/37.5/50% (Nivel 1/9/13) PH) (+42.5/63.75/85% (Nivel 1/9/13) DA adicional)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    27.5,
+                                    41.25,
+                                    41.25,
+                                    41.25,
+                                    41.25,
+                                    55,
+                                    55,
+                                    55,
+                                    55,
+                                    55,
+                                    55
+                                ],
+                                [
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    47.5,
+                                    71.25,
+                                    71.25,
+                                    71.25,
+                                    71.25,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95
+                                ],
+                                [
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    67.5,
+                                    101.25,
+                                    101.25,
+                                    101.25,
+                                    101.25,
+                                    135,
+                                    135,
+                                    135,
+                                    135,
+                                    135,
+                                    135
+                                ],
+                                [
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    87.5,
+                                    131.25,
+                                    131.25,
+                                    131.25,
+                                    131.25,
+                                    175,
+                                    175,
+                                    175,
+                                    175,
+                                    175,
+                                    175
+                                ],
+                                [
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    107.5,
+                                    161.25,
+                                    161.25,
+                                    161.25,
+                                    161.25,
+                                    215,
+                                    215,
+                                    215,
+                                    215,
+                                    215,
+                                    215
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25/37.5/50% (Nivel 1/9/13) PH",
+                            "levels": [
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.375,
+                                0.375,
+                                0.375,
+                                0.375,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "42.5/63.75/85% (Nivel 1/9/13) DA adicional",
+                            "levels": [
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.425,
+                                0.6375,
+                                0.6375,
+                                0.6375,
+                                0.6375,
+                                0.85,
+                                0.85,
+                                0.85,
+                                0.85,
+                                0.85,
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f3.0"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "YunaraW",
+                    "speed": 2150,
+                    "width": 60,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YunaraE",
+            "name": "Presteza kanmei | Sombras incorpóreas",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "summary": "Yunara obtiene velocidad de movimiento y se vuelve fantasmal. Mientras está en estado de trascendencia, se desliza en una dirección.",
+            "description": "Yunara obtiene un 30/35/40/45/50% de velocidad de movimiento, que aumenta a un 45/52.5/60/67.5/75% de velocidad de movimiento al moverse hacia un campeón enemigo durante 1.5 s.\nEstado de trascendencia - Sombras incorpóreas: Yunara se desliza en una dirección.",
+            "details": "Presteza kanmei hace que Yunara entre en estado fantasmal. Sombras incorpóreas obtiene los beneficios de las habilidades definitivas.",
+            "markup": "Yunara obtiene un <speed><number of=\"Calc_Move_Speed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> de velocidad de movimiento</speed>, que aumenta a un <speed><number of=\"Calc_Move_Speed_Enhanced\" times=\"100\" unit=\"%\">45/52.5/60/67.5/75%</number> de velocidad de movimiento</speed> al moverse hacia un campeón enemigo durante <number of=\"Buff_Duration\">1.5</number> s.<br><br><keywordMajor>Estado de trascendencia - Sombras incorpóreas</keywordMajor>: Yunara se desliza en una dirección.",
+            "levelUp": [
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Velocidad de movimiento máxima",
+                    "text": "45/52.5/60/67.5/75%"
+                }
+            ],
+            "values": {
+                "Buff_Duration": [
+                    1.5
+                ],
+                "Move_Speed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "Move_Speed_Modifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Move_Speed": {
+                    "text": "30/35/40/45/50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Move_Speed_Enhanced": {
+                    "text": "45/52.5/60/67.5/75%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.45,
+                                0.525,
+                                0.6,
+                                0.675,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "Move_Speed": [
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Move_Speed": {
+                            "text": "40/45/50/55/60%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4,
+                                        0.45,
+                                        0.5,
+                                        0.55,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Move_Speed_Enhanced": {
+                            "text": "60/67.5/75/82.5/90%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6,
+                                        0.675,
+                                        0.75,
+                                        0.825,
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yunara obtiene un 40/45/50/55/60% de velocidad de movimiento, que aumenta a un 60/67.5/75/82.5/90% de velocidad de movimiento al moverse hacia un campeón enemigo durante 1.5 s.\nEstado de trascendencia - Sombras incorpóreas: Yunara se desliza en una dirección.",
+                    "markup": "Yunara obtiene un <speed><number of=\"Calc_Move_Speed\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> de velocidad de movimiento</speed>, que aumenta a un <speed><number of=\"Calc_Move_Speed_Enhanced\" times=\"100\" unit=\"%\">60/67.5/75/82.5/90%</number> de velocidad de movimiento</speed> al moverse hacia un campeón enemigo durante <number of=\"Buff_Duration\">1.5</number> s.<br><br><keywordMajor>Estado de trascendencia - Sombras incorpóreas</keywordMajor>: Yunara se desliza en una dirección."
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "R",
+            "spell": "YunaraR",
+            "name": "Trascender",
+            "icon": "game/assets/characters/yunara/hud/icons2d/yunara_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "summary": "Yunara entra en un estado de trascendencia que mejora sus habilidades básicas.",
+            "description": "Yunara entra en un estado de trascendencia durante 15 s que mejora sus habilidades básicas durante este periodo.",
+            "markup": "Yunara entra en un <keywordMajor>estado de trascendencia</keywordMajor> durante <number of=\"Buff_Duration\">15</number> s que mejora sus habilidades básicas durante este periodo.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "100/90/80"
+                },
+                {
+                    "name": "Arco de la ruina | Daño",
+                    "text": "160/320/480"
+                },
+                {
+                    "name": "Sombras incorpóreas | Velocidad del deslizamiento",
+                    "text": "1350/1500/1650"
+                }
+            ],
+            "values": {
+                "Buff_Duration": [
+                    15
+                ],
+                "RE_Dash_Speed": [
+                    1350,
+                    1500,
+                    1650
+                ],
+                "RW_ADRatio": [
+                    1.2
+                ],
+                "RW_APRatio": [
+                    0.75
+                ],
+                "RW_CDR": [
+                    0.8
+                ],
+                "RW_Damage_Base": [
+                    160,
+                    320,
+                    480
+                ],
+                "RW_Slow_Amount": [
+                    0.99
+                ],
+                "RW_Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_RW_Cooldown_Reduction": {
+                    "text": "80%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_RW_Damage": {
+                    "text": "160/320/480 (+75% PH) (+120% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                320,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PH",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% DA adicional",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_RW_Slow_Amount": {
+                    "text": "99%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.99
+                            ]
+                        }
+                    ]
+                },
+                "{42964db5}": {
+                    "text": "1350/1500/1650",
+                    "parts": [
+                        {
+                            "values": [
+                                1350,
+                                1500,
+                                1650
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2
+    },
+    "tags": [
+        "Autoataque",
+        "Daño continuo"
+    ],
+    "since": "15.14",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.04733
+        }
+    ],
+    "attack": {
+        "castTime": 0.250075,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YunaraBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.538,
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraCritAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraQCrit",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        },
+        {
+            "kind": "critical",
+            "spell": "YunaraQCrit2",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        },
+        {
+            "kind": "extra",
+            "spell": "YunaraBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "YunaraQAttack",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        },
+        {
+            "kind": "extra",
+            "spell": "YunaraQAttack2",
+            "spellSpeed": 10000,
+            "missileSpeed": 10000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

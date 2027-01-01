@@ -1,0 +1,795 @@
+{
+    "id": 60005,
+    "alias": "Jade_XinZhao",
+    "name": "Xin Zhao",
+    "title": "The Seneschal of Demacia",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60005.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.672,
+        "attackSpeedPerLevel": 2.6,
+        "attackSpeedRatio": 0.672,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 532,
+        "healthPerLevel": 87,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 35,
+        "manaRegen": 1.3,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_XinZhaoPassive",
+            "name": "Challenge",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xinzhao_tirelesswarrior.png",
+            "ranks": 1,
+            "summary": "Xin Zhao menantang targetnya dengan basic attack dan Audacious Charge, mengurangi armor mereka.",
+            "description": "Xin Zhao memberi Challenge pada target dengan Basic Attack dan Audacious Charge, mengurangi Armornya sebesar 15% selama 3 detik.",
+            "details": "Hanya satu target yang bisa diberi Challenge dalam satu waktu.",
+            "markup": "Xin Zhao memberi <keywordMajor>Challenge</keywordMajor> pada target dengan Basic Attack dan <spellName>Audacious Charge</spellName>, mengurangi <scaleArmor>Armornya sebesar <number of=\"ArmorReductionPercent\" times=\"-100\" unit=\"%\">15%</number></scaleArmor> selama <number of=\"Duration\">3</number> detik.",
+            "values": {
+                "ArmorReductionPercent": [
+                    -0.15
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "HealAPRatio": {
+                    "text": "0.5/0.65/0.9 (Level 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "HealHPRatio": {
+                    "text": "0.03/0.04/0.05 (Level 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.04,
+                                0.04,
+                                0.04,
+                                0.04,
+                                0.04,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "15/30/45/60% (Level 1/6/11/16) AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "15/30/45/60% (Level 1/6/11/16) AD",
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "50/65/90% (Level 1/6/11) AP (+3/4/5% (Level 1/6/11) health maksimum)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "50/65/90% (Level 1/6/11) AP",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "3/4/5% (Level 1/6/11) health maksimum",
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.04,
+                                0.04,
+                                0.04,
+                                0.04,
+                                0.04,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_XinZhaoQ",
+            "name": "Three Talon Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xinzhao_threetalon.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                375
+            ],
+            "summary": "3 serangan standar Xin Zhao berikutnya menghasilkan peningkatan damage yang mengurangi cooldown ability-nya yang lain, dan serangan ketiganya melontarkan musuh ke udara.",
+            "description": "3 Basic Attack Xin Zhao berikutnya menghasilkan 15/30/45/60/75 (+20% AD) physical damage bonus dan mengurangi cooldown ability-nya yang lain sebanyak 1 detik. Serangan terakhir juga menerapkan Knock Up selama 0.8 detik.",
+            "markup": "<mainText>3 Basic Attack Xin Zhao berikutnya menghasilkan <physicalDamage><number of=\"{9e8f4b61}\">15/30/45/60/75 (+20% AD)</number> physical damage bonus</physicalDamage> dan mengurangi cooldown ability-nya yang lain sebanyak 1 detik. Serangan terakhir juga menerapkan <status>Knock Up</status> selama <number of=\"KnockUpDuration\">0.8</number> detik.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Damage Bonus",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "CooldownReduction": [
+                    1
+                ],
+                "KnockUpDuration": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "{9e8f4b61}": {
+                    "text": "15/30/45/60/75 (+20% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45,
+                                60,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_XinZhaoW",
+            "name": "Battle Cry",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xinzhao_battlecry.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Xin Zhao secara pasif memberi heal setiap 3 serangan dan bisa mengaktifkan ability ini untuk menyerang lebih cepat.",
+            "description": "Pasif: Xin Zhao memberi heal ke dirinya sendiri sebesar 26/32/38/44/50 (+70% AP) setiap basic attack ketiga.\nAktif: Xin Zhao mengeluarkan Battle Cry, meningkatkan Attack Speed sebesar 40/50/60/70/80% selama 5 detik.",
+            "markup": "<mainText><spellPassive>Pasif:</spellPassive> Xin Zhao memberi heal ke dirinya sendiri sebesar <healing><number of=\"TotalHealAmount\">26/32/38/44/50 (+70% AP)</number></healing> setiap basic attack ketiga.<br><br><spellActive>Aktif:</spellActive> Xin Zhao mengeluarkan Battle Cry, meningkatkan <attackSpeed>Attack Speed sebesar <number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">40/50/60/70/80%</number></attackSpeed> selama <number of=\"Duration\">5</number> detik.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Heal Pasif",
+                    "text": "26/32/38/44/50"
+                },
+                {
+                    "name": "Attack Speed Aktif",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "AttackSpeedBonus": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealAPMod": [
+                    0.7
+                ],
+                "HealAmount": [
+                    26,
+                    32,
+                    38,
+                    44,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalHealAmount": {
+                    "text": "26/32/38/44/50 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                26,
+                                32,
+                                38,
+                                44,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_XinZhaoE",
+            "name": "Audacious Charge",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xinzhao_charge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Xin Zhao menerjang musuh, menghasilkan damage dan menerapkan slow pada semua musuh di area tersebut.",
+            "description": "Xin Zhao menerjang dan memberi Challenge pada musuh. Charge menghasilkan 70/105/140/175/210 (+60% AP) magic damage pada semua musuh di sekitar dan menerapkan Slow pada mereka sebesar 25/30/35/40/45% selama 2 detik.",
+            "markup": "<mainText>Xin Zhao menerjang dan memberi <keywordMajor>Challenge</keywordMajor> pada musuh. Charge menghasilkan <magicDamage><number of=\"TotalMagicDamage\">70/105/140/175/210 (+60% AP)</number> magic damage</magicDamage> pada semua musuh di sekitar dan menerapkan <status>Slow</status> pada mereka sebesar <number of=\"SlowAmount\" unit=\"%\">25/30/35/40/45%</number> selama <number of=\"SlowDuration\">2</number> detik. </mainText>",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Slow",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "AoERadius": [
+                    250
+                ],
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "DashSpeed": [
+                    3000
+                ],
+                "SlowAmount": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalMagicDamage": {
+                    "text": "70/105/140/175/210 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_XinZhaoR",
+            "name": "Crescent Sweep",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xinzhao_crescentsweep.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                465
+            ],
+            "summary": "Xin Zhao menghasilkan damage pada musuh di sekitar berdasarkan Health musuh saat itu dan knock back musuh yang tidak diberi challenge. Xin Zhao mendapatkan bonus Armor dan Magic Resist berdasarkan jumlah champion yang terkena.",
+            "description": "Xin Zhao melepaskan ayunan ke sekelilingnya yang menghasilkan 75/175/275 (+100% AD bonus) plus physical damage sebesar 15% Health saat ini dan menerapkan Knock Back pada semua musuh yang tidak diberi Challenge. Xin Zhao mendapatkan 15/20/25 Armor dan Magic Resist selama 6 detik untuk setiap champion yang terkena.",
+            "markup": "Xin Zhao melepaskan ayunan ke sekelilingnya yang menghasilkan <physicalDamage><number of=\"TotalDamage\">75/175/275 (+100% AD bonus)</number> plus physical damage sebesar <number of=\"PercentCurrentHealthDamage\" times=\"100\" unit=\"%\">15%</number> Health saat ini</physicalDamage> dan menerapkan <status>Knock Back</status> pada semua musuh yang <keywordMajor>tidak diberi Challenge</keywordMajor>. Xin Zhao mendapatkan <number of=\"ScalingResist\">15/20/25</number> <scaleArmor>Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR> selama <number of=\"ResistDuration\">6</number> detik untuk setiap champion yang terkena.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "75/175/275"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    175,
+                    275
+                ],
+                "MarkDuration": [
+                    3
+                ],
+                "MissileDefenseBaseDuration": [
+                    4
+                ],
+                "MissileDefenseRadius": [
+                    450
+                ],
+                "PercentCurrentHealthDamage": [
+                    0.15
+                ],
+                "ResistDuration": [
+                    6
+                ],
+                "ScalingResist": [
+                    15,
+                    20,
+                    25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/175/275 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                175,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.325,
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                465
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_XinZhaoBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XinZhaoCritAttack",
+            "castTime": 0.32,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XinZhaoQ_Thrust",
+            "castTime": 0.2,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XinZhaoQ_Thrust2",
+            "castTime": 0.2,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XinZhaoQ_Thrust3",
+            "castTime": 0.2,
+            "totalTime": 1.55,
+            "spellSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XinZhaoPassiveCritAttack",
+            "castTime": 0.29,
+            "totalTime": 1.55
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XinZhaoBasicAttack2",
+            "probability": 0.5,
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XinZhaoQ_Thrust",
+            "castTime": 0.2,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XinZhaoQ_Thrust2",
+            "castTime": 0.2,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XinZhaoQ_Thrust3",
+            "castTime": 0.2,
+            "totalTime": 1.55,
+            "spellSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XinZhaoPassiveCritAttack",
+            "castTime": 0.29,
+            "totalTime": 1.55
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XinZhaoEBasicAttack",
+            "castTime": 0.29,
+            "totalTime": 1.55
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

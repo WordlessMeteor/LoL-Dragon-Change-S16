@@ -1,0 +1,711 @@
+{
+    "id": 60098,
+    "alias": "Jade_Shen",
+    "name": "Шен",
+    "title": "Око сумрака",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60098.png",
+    "resource": "Энергия",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 19,
+        "armorPerLevel": 4,
+        "attackDamage": 57.875,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 175,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShenPassive",
+            "name": "Удар Ци",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_kistrike.png",
+            "ranks": 1,
+            "cooldown": [
+                11
+            ],
+            "summary": "Периодически следующая автоатака Шена наносит доп. урон. Каждая автоатака Шена по миньону, монстру или чемпиону сокращает перезарядку Удара Ци.",
+            "description": "Раз в 9 сек. следующая автоатака Шена восстанавливает 10/20/30 (Уровень 1/7/13) энергии и дополнительно наносит 8–76 (Уровень 1–18) (+10% доп. здоровья) ед. маг. урона. Каждая автоатака Шена по миньону, монстру или чемпиону сокращает перезарядку пасс. умения Шена на 1 сек.",
+            "markup": "Раз в <number of=\"PassiveCooldown\">9</number> сек. следующая автоатака Шена восстанавливает <number of=\"{f1de9730}\">10/20/30 (Уровень 1/7/13)</number> энергии и дополнительно наносит <magicDamage><number of=\"{5abc5b7f}\">8–76 (Уровень 1–18) (+10% доп. здоровья)</number> ед. маг. урона</magicDamage>. Каждая автоатака Шена по миньону, монстру или чемпиону сокращает перезарядку пасс. умения Шена на <number of=\"CooldownReduction\">1</number> сек.",
+            "values": {
+                "CooldownReduction": [
+                    1
+                ],
+                "HealthPercentDamageMod": [
+                    0.1
+                ],
+                "PassiveCooldown": [
+                    9
+                ]
+            },
+            "formulas": {
+                "{5abc5b7f}": {
+                    "text": "8–76 (Уровень 1–18) (+10% доп. здоровья)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                12,
+                                16,
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60,
+                                64,
+                                68,
+                                72,
+                                76
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% доп. здоровья",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{f1de9730}": {
+                    "text": "10/20/30 (Уровень 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShenQ",
+            "name": "Безупречный клинок",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_vorpalblade.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Энергия",
+            "range": [
+                475
+            ],
+            "summary": "Шен наносит урон цели и помечает ее – атакующие ее союзники восстанавливают здоровье.",
+            "description": "Шен бросает безупречный клинок, нанося цели 60/100/140/180/220 (+60% силы умений) ед. маг. урона и помечая ее на 5 сек. При попадании по цели умениями и автоатаками союзники восстанавливают 6/10/14/18/22 (+1.5% макс. здоровья) здоровья в течение 3 сек. При убийстве врага этим умением вместо этого мгновенно восстанавливает 2/3.33/4.67/6/7.33 (+0.5% макс. здоровья) здоровья.",
+            "markup": "Шен бросает безупречный клинок, нанося цели <magicDamage><number of=\"{bea6a524}\">60/100/140/180/220 (+60% силы умений)</number> ед. маг. урона</magicDamage> и помечая ее на <number of=\"MarkDuration_Jade\">5</number> сек. При попадании по цели умениями и автоатаками союзники восстанавливают <healing><number of=\"{3a1fcf2b}\">6/10/14/18/22 (+1.5% макс. здоровья)</number></healing> здоровья в течение <number of=\"HealDuration_Jade\">3</number> сек. При убийстве врага этим умением вместо этого мгновенно восстанавливает <healing><number of=\"{01153b5e}\">2/3.33/4.67/6/7.33 (+0.5% макс. здоровья)</number> здоровья</healing>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Базовое лечение",
+                    "text": "6/10/14/18/22"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "APRatio_Jade": [
+                    0.6
+                ],
+                "BaseDamage_Jade": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BaseHealAmount_Jade": [
+                    6,
+                    10,
+                    14,
+                    18,
+                    22
+                ],
+                "HealDuration_Jade": [
+                    3
+                ],
+                "HealthPercentBonus_Jade": [
+                    0.015
+                ],
+                "InstantHealMod": [
+                    0.33333
+                ],
+                "MarkDuration_Jade": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{01153b5e}": {
+                    "text": "2/3.33/4.67/6/7.33 (+0.5% макс. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.99998,
+                                3.3333,
+                                4.66662,
+                                5.99994,
+                                7.33326
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "0.5% макс. здоровья",
+                            "values": [
+                                0.00499995
+                            ]
+                        }
+                    ]
+                },
+                "{3a1fcf2b}": {
+                    "text": "6/10/14/18/22 (+1.5% макс. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10,
+                                14,
+                                18,
+                                22
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1.5% макс. здоровья",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "{bea6a524}": {
+                    "text": "60/100/140/180/220 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShenQ",
+                    "speed": 1500,
+                    "castRange": [
+                        475
+                    ]
+                }
+            ],
+            "castRange": [
+                475
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShenW",
+            "name": "Финт",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_feint.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Энергия",
+            "range": [
+                20
+            ],
+            "summary": "Шен получает поглощающий урон щит на несколько секунд.",
+            "description": "Шен получает щит прочностью 60/100/140/180/220 (+60% силы умений) на 3 сек. Пока щит действует, автоатаки дополнительно сокращают перезарядку Удара Ци на 1 сек.",
+            "markup": "Шен получает <shield>щит прочностью <number of=\"TotalShieldAmount\">60/100/140/180/220 (+60% силы умений)</number></shield> на <number of=\"ShieldDuration\">3</number> сек. Пока щит действует, автоатаки дополнительно сокращают перезарядку <keywordMajor>Удара Ци</keywordMajor> на <number of=\"PassiveCooldownReduction\">1</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Блокировано урона",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APShieldMod": [
+                    0.6
+                ],
+                "BaseShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "PassiveCooldownReduction": [
+                    1
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalShieldAmount": {
+                    "text": "60/100/140/180/220 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShenE",
+            "name": "Теневой рывок",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_shadowdash.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Энергия",
+            "range": [
+                575
+            ],
+            "summary": "Шен совершает стремительный рывок в указанную точку, провоцируя встречных вражеских чемпионов и нанося им небольшой урон.",
+            "description": "Шен совершает рывок, провоцируя задетых вражеских чемпионов в течение 1.5 сек. и нанося им 50/85/120/155/190 (+50% силы умений) ед. маг. урона. Спровоцированные чемпионы вынуждены атаковать Шена, нанося на 50% меньше физ. урона. Восстанавливает 40 энергии за пораженного чемпиона.",
+            "markup": "Шен совершает рывок, <status>провоцируя</status> задетых вражеских чемпионов в течение <number of=\"TauntDuration\">1.5</number> сек. и нанося им <magicDamage><number of=\"{05bf97a8}\">50/85/120/155/190 (+50% силы умений)</number> ед. маг. урона</magicDamage>. <status>Спровоцированные</status> чемпионы вынуждены атаковать Шена, нанося на <number of=\"PhysDamageReductionRatio\" times=\"100\" unit=\"%\">50%</number> меньше физ. урона. Восстанавливает <keywordMajor><number of=\"EnergyRestore\">40</number> энергии</keywordMajor> за пораженного чемпиона.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Нанесенный урон",
+                    "text": "50/85/120/155/190"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "CollisionPadding": [
+                    15
+                ],
+                "DashBonusSpeed": [
+                    800
+                ],
+                "EndRadius": [
+                    200
+                ],
+                "EnergyRestore": [
+                    40
+                ],
+                "MaximumDistance": [
+                    575
+                ],
+                "MinimumDistance": [
+                    300
+                ],
+                "PhysDamageReductionRatio": [
+                    0.5
+                ],
+                "StartRadius": [
+                    150
+                ],
+                "TauntDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{05bf97a8}": {
+                    "text": "50/85/120/155/190 (+50% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% силы умений",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                575
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShenR",
+            "name": "Плечом к плечу",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_standunited.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "Шен защищает союзного чемпиона поглощающим урон щитом и через некоторое время телепортируется к нему на помощь.",
+            "description": "Шен дает союзному чемпиону щит прочностью 250/550/850 (+135% силы умений) на 5 сек. После 3 сек. подготовки Шен телепортируется к цели.",
+            "markup": "Шен дает союзному чемпиону <shield>щит прочностью <number of=\"TotalShield\">250/550/850 (+135% силы умений)</number></shield> на <number of=\"ShieldDuration\">5</number> сек. После <number of=\"ChannelDuration\">3</number> сек. подготовки Шен телепортируется к цели.",
+            "levelUp": [
+                {
+                    "name": "Прочность щита",
+                    "text": "250/550/850"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "ArrivalCheckRadiusInvisible": [
+                    600
+                ],
+                "ArrivalCheckRadiusVisible": [
+                    2000
+                ],
+                "ArrivalPersonalSpace": [
+                    175
+                ],
+                "BaseShieldAmount": [
+                    250,
+                    550,
+                    850
+                ],
+                "ChannelDuration": [
+                    3
+                ],
+                "ShieldAPRatio": [
+                    1.35
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "250/550/850 (+135% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                550,
+                                850
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "135% силы умений",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                25000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Защита",
+        "Дуэлянт"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShenBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.26666,
+            "totalTime": 1.536
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShenBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

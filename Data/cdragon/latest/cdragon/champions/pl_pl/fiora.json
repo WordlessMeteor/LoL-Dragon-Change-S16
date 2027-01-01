@@ -1,0 +1,838 @@
+{
+    "id": 114,
+    "alias": "Fiora",
+    "name": "Fiora",
+    "title": "Mistrzyni Fechtunku",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/114.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FioraPassive",
+            "name": "Taniec Fechmistrzyni",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_p.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "Fiora ujawniła Wrażliwy Punkt tego bohatera. Jeśli trafi Wrażliwy Punkt, odzyska zdrowie i zyska prędkość ruchu.",
+            "description": "Fiora rozpoznaje Wrażliwe Punkty wrogich bohaterów. Trafienie we Wrażliwy Punkt atakiem lub umiejętnością zadaje dodatkowo obrażenia nieuchronne równe 3% (+4% / 100 dodatkowych obrażeń od ataku) maks. zdrowia celu, zapewnia Fiorze 30/40/50% prędkości ruchu zanikającej w ciągu 2 sek. i przywraca jej 35–100 (Poziom 1–18) pkt. zdrowia.\nFiora rozpoznaje nowy Wrażliwy Punkt po 15 sek. od trafienia w poprzedni.",
+            "markup": "Fiora rozpoznaje <keywordMajor>Wrażliwe Punkty</keywordMajor> wrogich bohaterów. Trafienie we <keywordMajor>Wrażliwy Punkt</keywordMajor> atakiem lub umiejętnością zadaje dodatkowo <trueDamage>obrażenia nieuchronne równe <number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">3% (+4% / 100 dodatkowych obrażeń od ataku)</number> maks. zdrowia celu</trueDamage>, zapewnia Fiorze <speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number> prędkości ruchu</speed> zanikającej w ciągu <number of=\"MovementSpeedDuration\">2</number> sek. i przywraca jej <healing><number of=\"PassiveHealAmount\">35–100 (Poziom 1–18)</number> pkt. zdrowia</healing>.<br><br>Fiora rozpoznaje nowy <keywordMajor>Wrażliwy Punkt</keywordMajor> po 15 sek. od trafienia w poprzedni.",
+            "values": {
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "PassiveDamageADRatio": [
+                    0.0004
+                ],
+                "PassiveDamageBase": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "FioraR:PercentMS": {
+                    "text": "0.3/0.4/0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamageTotal": {
+                    "text": "3% (+4% / 100 dodatkowych obrażeń od ataku)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealAmount": {
+                    "text": "35–100 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.8235,
+                                42.6471,
+                                46.4706,
+                                50.2941,
+                                54.1176,
+                                57.9412,
+                                61.7647,
+                                65.5882,
+                                69.4118,
+                                73.2353,
+                                77.0588,
+                                80.8824,
+                                84.7059,
+                                88.5294,
+                                92.3529,
+                                96.1765,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "RDamageTotal": {
+                    "text": "12% (+16% / 100 dodatkowych obrażeń od ataku)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveDamageADRatio": [
+                            0.0002
+                        ],
+                        "PassiveDamageBase": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveDamageTotal": {
+                            "text": "2% (+2% / 100 dodatkowych obrażeń od ataku)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "RDamageTotal": {
+                            "text": "8% (+8% / 100 dodatkowych obrażeń od ataku)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Fiora rozpoznaje Wrażliwe Punkty wrogich bohaterów. Trafienie we Wrażliwy Punkt atakiem lub umiejętnością zadaje dodatkowo obrażenia nieuchronne równe 2% (+2% / 100 dodatkowych obrażeń od ataku) maks. zdrowia celu, zapewnia Fiorze 30/40/50% prędkości ruchu zanikającej w ciągu 2 sek. i przywraca jej 35–100 (Poziom 1–18) pkt. zdrowia.\nFiora rozpoznaje nowy Wrażliwy Punkt po 15 sek. od trafienia w poprzedni.",
+                    "markup": "Fiora rozpoznaje <keywordMajor>Wrażliwe Punkty</keywordMajor> wrogich bohaterów. Trafienie we <keywordMajor>Wrażliwy Punkt</keywordMajor> atakiem lub umiejętnością zadaje dodatkowo <trueDamage>obrażenia nieuchronne równe <number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">2% (+2% / 100 dodatkowych obrażeń od ataku)</number> maks. zdrowia celu</trueDamage>, zapewnia Fiorze <speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number> prędkości ruchu</speed> zanikającej w ciągu <number of=\"MovementSpeedDuration\">2</number> sek. i przywraca jej <healing><number of=\"PassiveHealAmount\">35–100 (Poziom 1–18)</number> pkt. zdrowia</healing>.<br><br>Fiora rozpoznaje nowy <keywordMajor>Wrażliwy Punkt</keywordMajor> po 15 sek. od trafienia w poprzedni."
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "FioraQ",
+            "name": "Wypad",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_q.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "summary": "Fiora wykonuje wypad w wybranym kierunku i wyprowadza pchnięcie w pobliskiego wroga, zadając mu obrażenia fizyczne i nakładając efekty przy trafieniu.",
+            "description": "Fiora wykonuje wypad w wybranym kierunku i dźga najbliższego wroga, totem lub budowlę, zadając 70/80/90/100/110 (+90/95/100/105/110% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych. Ten atak priorytetowo traktuje Wrażliwe Punkty i wrogów, których zabije.\nJeśli Fiora trafi wroga, czas odnowienia tej umiejętności zostanie skrócony o 50%.",
+            "details": "To uderzenie nakłada efekty przy trafieniu.",
+            "markup": "Fiora wykonuje wypad w wybranym kierunku i dźga najbliższego wroga, totem lub budowlę, zadając <physicalDamage><number of=\"TotalDamage\">70/80/90/100/110 (+90/95/100/105/110% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Ten atak priorytetowo traktuje <keywordMajor>Wrażliwe Punkty</keywordMajor> i wrogów, których zabije.<br><br>Jeśli Fiora trafi wroga, czas odnowienia tej umiejętności zostanie skrócony o <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "Skalowanie z dodatkowymi obrażeniami od ataku",
+                    "text": "90/95/100/105/110%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "CDRefundPercent": [
+                    0.5
+                ],
+                "Damage": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "bADRatio": [
+                    0.9,
+                    0.95,
+                    1,
+                    1.05,
+                    1.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/80/90/100/110 (+90/95/100/105/110% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                80,
+                                90,
+                                100,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90/95/100/105/110% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.9,
+                                0.95,
+                                1,
+                                1.05,
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            55,
+                            65,
+                            75,
+                            85,
+                            95
+                        ],
+                        "bADRatio": [
+                            0.7,
+                            0.75,
+                            0.8,
+                            0.85,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/65/75/85/95 (+70/75/80/85/90% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        65,
+                                        75,
+                                        85,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70/75/80/85/90% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.7,
+                                        0.75,
+                                        0.8,
+                                        0.85,
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Fiora wykonuje wypad w wybranym kierunku i dźga najbliższego wroga, totem lub budowlę, zadając 55/65/75/85/95 (+70/75/80/85/90% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych. Ten atak priorytetowo traktuje Wrażliwe Punkty i wrogów, których zabije.\nJeśli Fiora trafi wroga, czas odnowienia tej umiejętności zostanie skrócony o 50%.",
+                    "markup": "Fiora wykonuje wypad w wybranym kierunku i dźga najbliższego wroga, totem lub budowlę, zadając <physicalDamage><number of=\"TotalDamage\">55/65/75/85/95 (+70/75/80/85/90% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Ten atak priorytetowo traktuje <keywordMajor>Wrażliwe Punkty</keywordMajor> i wrogów, których zabije.<br><br>Jeśli Fiora trafi wroga, czas odnowienia tej umiejętności zostanie skrócony o <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FioraW",
+            "name": "Riposta",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_w.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Fiora paruje wszelkie nadchodzące obrażenia oraz osłabienia, a następnie wyprowadza pchnięcie w wybranym kierunku. Pchnięcie spowolni pierwszego trafionego wrogiego bohatera. Jednak jeśli Fiora dzięki tej umiejętności zablokuje efekt unieruchamiający, to pchnięcie ogłuszy wroga.",
+            "description": "Fiora paruje wszelkie nadchodzące obrażenia, osłabienia i negatywne efekty przez 0.75 sek., po czym dźga. Dźgnięcie zadaje 110/150/190/230/270 (+100% mocy umiejętności) pkt. obrażeń magicznych pierwszemu trafionemu bohaterowi oraz spowalnia prędkość ruchu o 50% i prędkość ataku o 25% na 2 sek. Jeśli Fiora sparuje efekt unieruchamiający, dźgnięty wróg zostaje ogłuszony zamiast być spowolnionym.",
+            "markup": "Fiora paruje wszelkie nadchodzące obrażenia, osłabienia i negatywne efekty przez <number of=\"ParryDuration\">0.75</number> sek., po czym dźga. Dźgnięcie zadaje <magicDamage><number of=\"StabDamage\">110/150/190/230/270 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pierwszemu trafionemu bohaterowi oraz <status>spowalnia</status> <speed>prędkość ruchu</speed> o <number of=\"MSSlowPercent\" times=\"-100\" unit=\"%\">50%</number> i <attackSpeed>prędkość ataku o <number of=\"AttackSlowPercent\" times=\"-100\" unit=\"%\">25%</number></attackSpeed> na <number of=\"CCDuration\">2</number> sek. Jeśli Fiora sparuje efekt <status>unieruchamiający</status>, dźgnięty wróg zostaje <status>ogłuszony</status> zamiast być <status>spowolnionym</status>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "AttackSlowPercent": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "BigBlockPercent": [
+                    0.15
+                ],
+                "CCDuration": [
+                    2
+                ],
+                "MSSlowPercent": [
+                    -0.5
+                ],
+                "ParryDuration": [
+                    0.75
+                ],
+                "SmallBlockPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "StabDamage": {
+                    "text": "110/150/190/230/270 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "FioraWMissile",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                },
+                {
+                    "spell": "FioraWMissile2",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FioraE",
+            "name": "Szermierka",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                425
+            ],
+            "summary": "Fiora zyskuje premię do prędkości ataku na kolejne dwa ataki. Pierwszy atak spowolni cel, a drugi zada obrażenia krytyczne.",
+            "description": "Fiora zyskuje 50/60/70/80/90% prędkości ataku na swoje kolejne dwa ataki. Pierwszy atak spowalnia o 30% na 1 sek. Drugi atak zawsze trafia krytycznie, zadając 160/170/180/190/200% obrażeń.",
+            "markup": "Fiora zyskuje <attackSpeed><number of=\"ASPercent\" times=\"100\" unit=\"%\">50/60/70/80/90%</number> prędkości ataku</attackSpeed> na swoje kolejne dwa ataki. Pierwszy atak <status>spowalnia</status> o <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> na <number of=\"SlowDuration\">1</number> sek. Drugi atak zawsze trafia krytycznie, zadając <physicalDamage><number of=\"AttackTwoPercentTAD\" times=\"100\" unit=\"%\">160/170/180/190/200%</number> obrażeń</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia trafienia krytycznego",
+                    "text": "160/170/180/190/200%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "50/60/70/80/90%"
+                }
+            ],
+            "values": {
+                "ASPercent": [
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9
+                ],
+                "AttackOnePercentTAD": [
+                    1
+                ],
+                "AttackTwoPercentTAD": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FioraR",
+            "name": "Wielkie Wyzwanie",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Fiora identyfikuje wszystkie cztery Wrażliwe Punkty na wrogim bohaterze i zyskuje premię do prędkości ruchu, gdy znajduje się w jego pobliżu. Jeżeli trafi we wszystkie cztery Wrażliwe Punkty lub jeśli cel zginie po trafieniu w przynajmniej jeden z punktów, Fiora i jej pobliscy sojusznicy będą leczeni przez kilka kolejnych sekund.",
+            "description": "Biernie: Premia do prędkości ruchu (umiejętności biernej Taniec Fechmistrzyni) jest zwiększona do 30/40/50%.\nUżycie: Fiora rozpoznaje wszystkie cztery Wrażliwe Punkty bohatera, zadając obrażenia nieuchronne równe do 12% (+16% / 100 dodatkowych obrażeń od ataku) maks. zdrowia celu, i zyskuje premię do prędkości ruchu umiejętności biernej Taniec Fechmistrzyni, gdy znajduje się w pobliżu celu.\nJeśli Fiora uderzy we wszystkie cztery Wrażliwe Punkty w ciągu 8 sek. lub gdy cel zginie po trafieniu w co najmniej jeden z nich, bohaterka będzie przywracać co sekundę 80/105/130 (+70% dodatkowych obrażeń od ataku) pkt. zdrowia pobliskim sojuszniczym bohaterom przez 5 sek.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Premia do <speed>prędkości ruchu</speed> (umiejętności biernej <spellName>Taniec Fechmistrzyni</spellName>) jest zwiększona do <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>.<br><br><spellActive>Użycie:</spellActive> Fiora rozpoznaje wszystkie cztery <keywordMajor>Wrażliwe Punkty</keywordMajor> bohatera, zadając <trueDamage>obrażenia nieuchronne równe do <number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">12% (+16% / 100 dodatkowych obrażeń od ataku)</number> maks. zdrowia celu</trueDamage>, i zyskuje premię do <speed>prędkości ruchu</speed> <spellName>umiejętności biernej Taniec Fechmistrzyni</spellName>, gdy znajduje się w pobliżu celu.<br><br>Jeśli Fiora uderzy we wszystkie cztery <keywordMajor>Wrażliwe Punkty</keywordMajor> w ciągu <number of=\"MarkDuration\">8</number> sek. lub gdy cel zginie po trafieniu w co najmniej jeden z nich, bohaterka będzie <healing>przywracać co sekundę <number of=\"HealPerSecondCalc\">80/105/130 (+70% dodatkowych obrażeń od ataku)</number> pkt. zdrowia</healing> pobliskim sojuszniczym bohaterom przez <number of=\"HealDuration\">5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "110/90/70"
+                },
+                {
+                    "name": "Prędkość ruchu z Tańca Fechmistrzyni",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Leczenie na sekundę",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "HealDuration": [
+                    5
+                ],
+                "HealDurationExtension": [
+                    1
+                ],
+                "HealPerSecond": [
+                    80,
+                    105,
+                    130
+                ],
+                "HealRingRadius": [
+                    600
+                ],
+                "MSRingRadius": [
+                    500
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinHealDuration": [
+                    0
+                ],
+                "PassiveAS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "PercentMS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "Ratio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "FioraPassive:RDamageTotal": {
+                    "text": "12% (+16% / 100 dodatkowych obrażeń od ataku)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                },
+                "HealPerSecondCalc": {
+                    "text": "80/105/130 (+70% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "FioraPassive:RDamageTotal": {
+                            "text": "8% (+8% / 100 dodatkowych obrażeń od ataku)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Biernie: Premia do prędkości ruchu (umiejętności biernej Taniec Fechmistrzyni) jest zwiększona do 30/40/50%.\nUżycie: Fiora rozpoznaje wszystkie cztery Wrażliwe Punkty bohatera, zadając obrażenia nieuchronne równe do 8% (+8% / 100 dodatkowych obrażeń od ataku) maks. zdrowia celu, i zyskuje premię do prędkości ruchu umiejętności biernej Taniec Fechmistrzyni, gdy znajduje się w pobliżu celu.\nJeśli Fiora uderzy we wszystkie cztery Wrażliwe Punkty w ciągu 8 sek. lub gdy cel zginie po trafieniu w co najmniej jeden z nich, bohaterka będzie przywracać co sekundę 80/105/130 (+70% dodatkowych obrażeń od ataku) pkt. zdrowia pobliskim sojuszniczym bohaterom przez 5 sek.",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Premia do <speed>prędkości ruchu</speed> (umiejętności biernej <spellName>Taniec Fechmistrzyni</spellName>) jest zwiększona do <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>.<br><br><spellActive>Użycie:</spellActive> Fiora rozpoznaje wszystkie cztery <keywordMajor>Wrażliwe Punkty</keywordMajor> bohatera, zadając <trueDamage>obrażenia nieuchronne równe do <number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">8% (+8% / 100 dodatkowych obrażeń od ataku)</number> maks. zdrowia celu</trueDamage>, i zyskuje premię do <speed>prędkości ruchu</speed> <spellName>umiejętności biernej Taniec Fechmistrzyni</spellName>, gdy znajduje się w pobliżu celu.<br><br>Jeśli Fiora uderzy we wszystkie cztery <keywordMajor>Wrażliwe Punkty</keywordMajor> w ciągu <number of=\"MarkDuration\">8</number> sek. lub gdy cel zginie po trafieniu w co najmniej jeden z nich, bohaterka będzie <healing>przywracać co sekundę <number of=\"HealPerSecondCalc\">80/105/130 (+70% dodatkowych obrażeń od ataku)</number> pkt. zdrowia</healing> pobliskim sojuszniczym bohaterom przez <number of=\"HealDuration\">5</number> sek."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Pojedynkowicz",
+        "Mobilny"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02072
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

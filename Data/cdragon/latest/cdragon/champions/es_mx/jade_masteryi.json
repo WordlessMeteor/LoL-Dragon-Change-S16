@@ -1,0 +1,580 @@
+{
+    "id": 60011,
+    "alias": "Jade_MasterYi",
+    "name": "Maestro Yi",
+    "title": "La Espada Wuju",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60011.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.98,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 530,
+        "healthPerLevel": 86,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 36,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MasterYiPassive",
+            "name": "Golpe Doble",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_doublestrike.png",
+            "ranks": 1,
+            "summary": "De vez en cuando, Maestro Yi asesta dos golpes.",
+            "description": "Maestro Yi tiene un 15% de probabilidad de asestar dos golpes.",
+            "markup": "Maestro Yi tiene un <number of=\"DoubleStrikeChance\" unit=\"%\">15%</number> de probabilidad de asestar dos golpes.",
+            "values": {
+                "DoubleStrikeChance": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MasterYiAlphaStrike",
+            "name": "Golpe Alfa",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_leapstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Maestro Yi se desplaza por el campo de batalla a toda velocidad e inflige daño físico a varias unidades a su paso. Golpe Alfa puede asestar un golpe crítico e inflige daño físico adicional contra súbditos y monstruos. Los ataques básicos reducen el enfriamiento de Golpe Alfa.",
+            "description": "Maestro Yi se desplaza por el campo de batalla, ataca a un máximo de 4 enemigos y les inflige 100/150/200/250/300 (+100% PH) de daño mágico a cada uno. La habilidad tiene un 50% de probabilidad de infligir 260/320/380/440/500 de daño mágico adicional contra súbditos y monstruos.",
+            "markup": "Maestro Yi se desplaza por el campo de batalla, ataca a un máximo de 4 enemigos y les inflige <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% PH)</number> de daño mágico</magicDamage> a cada uno. La habilidad tiene un <number of=\"MonsterDamageProcChance\" times=\"100\" unit=\"%\">50%</number> de probabilidad de infligir <magicDamage><number of=\"TotalMonsterDamage\">260/320/380/440/500</number> de daño mágico adicional</magicDamage> contra súbditos y monstruos.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Daño adicional a monstruos",
+                    "text": "260/320/380/440/500"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "MonsterDamageProcChance": [
+                    0.5
+                ],
+                "TotalMonsterDamage": [
+                    260,
+                    320,
+                    380,
+                    440,
+                    500
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "360/470/580/690/800 (+100% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                360,
+                                470,
+                                580,
+                                690,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "missiles": [
+                {
+                    "spell": "Jade_MasterYiAlphaStrike",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_MasterYiAlphaStrikeBounce",
+                    "speed": 2000,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MasterYiMeditate",
+            "name": "Meditación",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus.png",
+            "ranks": 5,
+            "cooldown": [
+                35
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 Maná",
+            "range": [
+                20
+            ],
+            "summary": "Maestro Yi se concentra en rejuvenecer su cuerpo, lo que le restaura vida y reduce el daño que recibe durante un lapso de tiempo breve.",
+            "description": "Maestro Yi canaliza y, con ello, recupera 200/350/500/650/800 (+200% PH) de Vida a lo largo de 5 seg. Mientras canaliza, obtiene 100/150/200/250/300 de Armadura y Resistencia Mágica.",
+            "markup": "Maestro Yi canaliza y, con ello, recupera <healing><number of=\"TotalHeal\">200/350/500/650/800 (+200% PH)</number> de Vida</healing> a lo largo de <number of=\"Duration\">5</number> seg. Mientras canaliza, obtiene <scaleArmor><number of=\"DefenseStat\">100/150/200/250/300</number> de Armadura</scaleArmor> y <scaleMR>Resistencia Mágica</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Vida restaurada",
+                    "text": "200/350/500/650/800"
+                },
+                {
+                    "name": "Armadura y resistencia mágica",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "BaseHeal": [
+                    200,
+                    350,
+                    500,
+                    650,
+                    800
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DefenseStat": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    5
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "200/350/500/650/800 (+200% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500,
+                                650,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% PH",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MasterYiWujuStyle",
+            "name": "Estilo Wuju",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_sunderingstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "range": [
+                20
+            ],
+            "summary": "Maestro Yi perfecciona su dominio del arte del Wuju, lo que aumenta su daño de ataque de forma pasiva. Al lanzar Estilo Wuju, Maestro Yi inflige daño verdadero adicional con los ataques básicos, pero pierde el beneficio de la pasiva mientras la habilidad está en enfriamiento.",
+            "description": "Pasiva: Maestro Yi obtiene 15/20/25/30/35 de Daño de Ataque.\nActiva: Maestro Yi obtiene 30/40/50/60/70 de Daño de Ataque durante 10 seg, pero pierde la bonificación pasiva hasta que la habilidad salga de enfriamiento.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Maestro Yi obtiene <physicalDamage><number of=\"PassiveAD\">15/20/25/30/35</number> de Daño de Ataque</physicalDamage>.<br><br><spellActive>Activa:</spellActive> Maestro Yi obtiene <physicalDamage><number of=\"PassiveAD\" times=\"2\">30/40/50/60/70</number> de Daño de Ataque</physicalDamage> durante <number of=\"Duration\">10</number> seg, pero pierde la bonificación pasiva hasta que la habilidad salga de enfriamiento.",
+            "levelUp": [
+                {
+                    "name": "Daño de Ataque",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    10
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ],
+                "PassiveAD": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MasterYiHighlander",
+            "name": "Imparable",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus2.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1
+            ],
+            "summary": "Maestro Yi se mueve con una agilidad inigualable, lo que le otorga velocidad de ataque y de movimiento adicionales e inmunidad a todos los efectos de ralentización durante cierto tiempo. Mientras la habilidad está activa, los derribos de campeones y las asistencias extienden la duración del efecto. Además, los derribos de campeones y las asistencias reducen el enfriamiento de las demás habilidades de forma pasiva.",
+            "description": "Maestro Yi obtiene un 40% de Velocidad de Movimiento, un 40/60/80% de Velocidad de Ataque e inmunidad a todos los efectos de ralentización durante 8/10/12 seg.\nMientras la habilidad está activa, los derribos de campeones restablecen el enfriamiento de todas las habilidades, y las asistencias reducen el enfriamiento básico a la mitad.",
+            "markup": "Maestro Yi obtiene un <number of=\"RMSBonus\" times=\"100\" unit=\"%\">40%</number> de <speed>Velocidad de Movimiento</speed>, un <number of=\"RASBonus\" times=\"100\" unit=\"%\">40/60/80%</number> de <attackSpeed>Velocidad de Ataque</attackSpeed> e inmunidad a todos los efectos de ralentización durante <number of=\"RDuration\">8/10/12</number> seg. <br><br>Mientras la habilidad está activa, los derribos de campeones restablecen el enfriamiento de todas las habilidades, y las asistencias reducen el enfriamiento básico a la mitad.",
+            "levelUp": [
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "40/60/80%"
+                },
+                {
+                    "name": "Duración",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "RDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "RMSBonus": [
+                    0.4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Autoataque",
+        "Hipercarry"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

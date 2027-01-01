@@ -1,0 +1,1019 @@
+{
+    "id": 1,
+    "alias": "Annie",
+    "name": "Annie",
+    "title": "Dziecko Ciemności",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/1.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 23,
+        "armorPerLevel": 4,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.65,
+        "attackRange": 625,
+        "attackSpeed": 0.61,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 560,
+        "healthPerLevel": 96,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AnniePassive",
+            "name": "Piromania",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_passive.png",
+            "ranks": 1,
+            "summary": "Po rzuceniu czterech zaklęć Annie ogłuszy cel swojego następnego ofensywnego zaklęcia.\nAnnie zaczyna grę i odradza się z dostępną Piromanią.",
+            "description": "Po użyciu czterech umiejętności kolejna zadająca obrażenia umiejętność Annie ogłuszy na 1.25/1.5/1.75 (Poziom 1/6/11) sek.\nAnnie zaczyna grę i odradza się z dostępną Piromanią.",
+            "markup": "Po użyciu czterech umiejętności kolejna zadająca obrażenia umiejętność Annie <status>ogłuszy</status> na <number of=\"StunDuration\">1.25/1.5/1.75 (Poziom 1/6/11)</number> sek.<br><br>Annie zaczyna grę i odradza się z dostępną <spellName>Piromanią</spellName>.",
+            "values": {
+                "MaxStacks": [
+                    4
+                ],
+                "StunBaseDuration": [
+                    1.25
+                ],
+                "StunDurationPerTier": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.25/1.5/1.75 (Poziom 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StunBaseDuration": [
+                            1
+                        ]
+                    }
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "AnnieQ",
+            "name": "Dezintegracja",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Annie rzuca wzmocnioną kulę ognia, która zadaje obrażenia. Dodatkowo zwraca koszt many, jeżeli kula zabije cel.",
+            "description": "Annie ciska kulą ognia, zadając 80/125/170/215/260 (+80% mocy umiejętności) pkt. obrażeń magicznych. Jeśli cel ginie, Annie zwraca sobie koszt many i zmniejsza czas odnowienia tej umiejętności o 50%.",
+            "markup": "Annie ciska kulą ognia, zadając <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Jeśli cel ginie, Annie zwraca sobie koszt many i zmniejsza czas odnowienia tej umiejętności o 50%.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "BaseDamage": [
+                            60,
+                            95,
+                            130,
+                            165,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/95/130/165/200 (+65% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% mocy umiejętności",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Annie ciska kulą ognia, zadając 60/95/130/165/200 (+65% mocy umiejętności) pkt. obrażeń magicznych. Jeśli cel ginie, Annie zwraca sobie koszt many i zmniejsza czas odnowienia tej umiejętności o 50%.",
+                    "markup": "Annie ciska kulą ognia, zadając <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+65% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Jeśli cel ginie, Annie zwraca sobie koszt many i zmniejsza czas odnowienia tej umiejętności o 50%."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AnnieQ",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AnnieW",
+            "name": "Spopielenie",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Annie tworzy stożek płomieni, zadając obrażenia objętym nim wrogom.",
+            "description": "Annie tworzy falę ognia zadającą 70/110/150/190/230 (+80% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "Annie tworzy falę ognia zadającą <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            60,
+                            100,
+                            140,
+                            180,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/100/140/180/220 (+75% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        100,
+                                        140,
+                                        180,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% mocy umiejętności",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Annie tworzy falę ognia zadającą 60/100/140/180/220 (+75% mocy umiejętności) pkt. obrażeń magicznych.",
+                    "markup": "Annie tworzy falę ognia zadającą <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AnnieE",
+            "name": "Płonąca Tarcza",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Przyznaje Annie lub sojusznikowi tarczę i premię do prędkości ruchu oraz zadaje obrażenia wrogom, którzy trafią Annie atakami lub zaklęciami.",
+            "description": "Annie zapewnia sojuszniczemu bohaterowi 60/95/130/165/200 (+40% mocy umiejętności) pkt. tarczy na 3 sek. oraz 20–50% (Poziom 1–18) zanikającej prędkości ruchu na 1.5 sek. Gdy tarcza jest aktywna, wrogowie, którzy trafią osłoniętego sojusznika atakiem lub umiejętnością, otrzymają 25/35/45/55/65 (+40% mocy umiejętności) pkt. obrażeń magicznych raz na tarczę.\nTibbers zawsze otrzymuje efekty Płonącej Tarczy, gdy zostaje przywołany.",
+            "markup": "Annie zapewnia sojuszniczemu bohaterowi <shield><number of=\"ShieldBlockTotal\">60/95/130/165/200 (+40% mocy umiejętności)</number> pkt. tarczy</shield> na <number of=\"ShieldDuration\">3</number> sek. oraz <speed><number of=\"MoveSpeedCalc\" times=\"100\" unit=\"%\">20–50% (Poziom 1–18)</number> zanikającej prędkości ruchu</speed> na <number of=\"MovementSpeedDuration\">1.5</number> sek. Gdy tarcza jest aktywna, wrogowie, którzy trafią osłoniętego sojusznika atakiem lub umiejętnością, otrzymają <magicDamage><number of=\"DamageReturn\">25/35/45/55/65 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> raz na tarczę.<br><br>Tibbers zawsze otrzymuje efekty <spellName>Płonącej Tarczy</spellName>, gdy zostaje przywołany.",
+            "levelUp": [
+                {
+                    "name": "Wytrzymałość tarczy",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Odbijanie obrażeń",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "CastRangeGenerosity": [
+                    225
+                ],
+                "DamageReduction": [
+                    13,
+                    17,
+                    21,
+                    25,
+                    29
+                ],
+                "DamageReflection": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5
+                ],
+                "ShieldAmount": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "DamageReturn": {
+                    "text": "25/35/45/55/65 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedCalc": {
+                    "text": "20–50% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.217647,
+                                0.235294,
+                                0.252941,
+                                0.270588,
+                                0.288235,
+                                0.305882,
+                                0.323529,
+                                0.341176,
+                                0.358824,
+                                0.376471,
+                                0.394118,
+                                0.411765,
+                                0.429412,
+                                0.447059,
+                                0.464706,
+                                0.482353,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "ShieldBlockTotal": {
+                    "text": "60/95/130/165/200 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AnnieR",
+            "name": "Przywołanie: Tibbers",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Annie przywołuje do życia swojego niedźwiedzia, Tibbersa, zadając obrażenia na danym obszarze. Tibbers potrafi atakować, a ponadto podpala przeciwników, którzy znajdują się koło niego.",
+            "description": "Biernie: Annie zyskuje 10/15/20% przebicia odporności na magię.\nAnnie przyzywa swojego misia Tibbersa, zadając 150/275/400 (+75% mocy umiejętności) pkt. obrażeń magicznych. Przez następne 45 sek. Tibbers spala pobliskich wrogów, zadając 10/15/20 (+4% mocy umiejętności) pkt. obrażeń magicznych na sekundę.\nPo przywołaniu Tibbers wpada w Szał, jeśli Annie zginie lub ogłuszy wrogiego bohatera. Podczas trwania Szału Tibbers zyskuje 275% prędkości ataku i 100% prędkości ruchu. Premie te zanikają w ciągu następnych 3 sek.\nPonowne użycie: Ręcznie wydaje polecenia Tibbersowi.",
+            "details": "Tibbers ma:\n1275–4000 (Poziom 1–18) (+50% mocy umiejętności) (+150% dodatkowego zdrowia) pkt. zdrowia\n30–90 (Poziom 1–18) pkt. pancerza\n30–90 (Poziom 1–18) pkt. odporności na magię\n30/50/70 (+10% mocy umiejętności) pkt. obrażeń od ataku",
+            "markup": "<spellPassive>Biernie:</spellPassive> Annie zyskuje <magicPen><number of=\"RPercentPenBuff\" times=\"100\" unit=\"%\">10/15/20%</number> przebicia odporności na magię</magicPen>.<br><br>Annie przyzywa swojego misia Tibbersa, zadając <magicDamage><number of=\"InitialBurstDamage\">150/275/400 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Przez następne <number of=\"TibbersLifetime\">45</number> sek. Tibbers spala pobliskich wrogów, zadając <magicDamage><number of=\"TibbersAuraDamage\">10/15/20 (+4% mocy umiejętności)</number> pkt. obrażeń magicznych na sekundę</magicDamage>.<br><br>Po przywołaniu Tibbers wpada w Szał, jeśli Annie zginie lub ogłuszy wrogiego bohatera. Podczas trwania Szału Tibbers zyskuje <attackSpeed>275% prędkości ataku</attackSpeed> i <speed>100% prędkości ruchu</speed>. Premie te zanikają w ciągu następnych 3 sek.<br><br><recast>Ponowne użycie:</recast> Ręcznie wydaje polecenia Tibbersowi.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia początkowe",
+                    "text": "150/275/400"
+                },
+                {
+                    "name": "Obrażenia aury",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "Obrażenia od ataku",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Dodatkowa prędkość ruchu",
+                    "text": "0/25/50"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Przebicie odporności na magię",
+                    "text": "10/15/20%"
+                }
+            ],
+            "values": {
+                "AuraDamage": [
+                    10,
+                    15,
+                    20
+                ],
+                "AvengerEnrageDuration": [
+                    10
+                ],
+                "EnrageDuration": [
+                    3
+                ],
+                "InitialDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "MovespeedBurst": [
+                    1
+                ],
+                "RPercentPenBuff": [
+                    0.1,
+                    0.15,
+                    0.2
+                ],
+                "TibbersAttackAPRatio": [
+                    0.1
+                ],
+                "TibbersAttackDamage": [
+                    30,
+                    50,
+                    70
+                ],
+                "TibbersAttackSpeedDecay": [
+                    -0.1
+                ],
+                "TibbersBonusMS": [
+                    0,
+                    25,
+                    50
+                ],
+                "TibbersLifetime": [
+                    45
+                ],
+                "TibbersModeSpecificHPMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "InitialBurstDamage": {
+                    "text": "150/275/400 (+75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% mocy umiejętności",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TibbersAADamage": {
+                    "text": "30/50/70 (+10% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% mocy umiejętności",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TibbersAuraDamage": {
+                    "text": "10/15/20 (+4% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% mocy umiejętności",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "TibbersTotalHP": {
+                    "text": "1275–4000 (Poziom 1–18) (+50% mocy umiejętności) (+150% dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1275,
+                                1275,
+                                1275,
+                                1275,
+                                1275,
+                                1275,
+                                1350,
+                                1425,
+                                1500,
+                                1575,
+                                1850,
+                                2125,
+                                2400,
+                                2675,
+                                2950,
+                                3300,
+                                3650,
+                                4000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "150% dodatkowego zdrowia",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TibbersTotalResists": {
+                    "text": "30–90 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamage": [
+                            125,
+                            225,
+                            325
+                        ],
+                        "TibbersAttackAPRatio": [
+                            0.1
+                        ],
+                        "TibbersAttackDamage": [
+                            25,
+                            50,
+                            75
+                        ],
+                        "TibbersModeSpecificHPMod": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "InitialBurstDamage": {
+                            "text": "125/225/325 (+75% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        225,
+                                        325
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% mocy umiejętności",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "TibbersAADamage": {
+                            "text": "25/50/75 (+10% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% mocy umiejętności",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TibbersTotalHP": {
+                            "text": "637.5–2000 (Poziom 1–18) (+50% mocy umiejętności) (+150% dodatkowego zdrowia)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        637.5,
+                                        637.5,
+                                        637.5,
+                                        637.5,
+                                        637.5,
+                                        637.5,
+                                        675,
+                                        712.5,
+                                        750,
+                                        787.5,
+                                        925,
+                                        1062.5,
+                                        1200,
+                                        1337.5,
+                                        1475,
+                                        1650,
+                                        1825,
+                                        2000
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% mocy umiejętności",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "150% dodatkowego zdrowia",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Biernie: Annie zyskuje 10/15/20% przebicia odporności na magię.\nAnnie przyzywa swojego misia Tibbersa, zadając 125/225/325 (+75% mocy umiejętności) pkt. obrażeń magicznych. Przez następne 45 sek. Tibbers spala pobliskich wrogów, zadając 10/15/20 (+4% mocy umiejętności) pkt. obrażeń magicznych na sekundę.\nPo przywołaniu Tibbers wpada w Szał, jeśli Annie zginie lub ogłuszy wrogiego bohatera. Podczas trwania Szału Tibbers zyskuje 275% prędkości ataku i 100% prędkości ruchu. Premie te zanikają w ciągu następnych 3 sek.\nPonowne użycie: Ręcznie wydaje polecenia Tibbersowi.",
+                    "markup": "<spellPassive>Biernie:</spellPassive> Annie zyskuje <magicPen><number of=\"RPercentPenBuff\" times=\"100\" unit=\"%\">10/15/20%</number> przebicia odporności na magię</magicPen>.<br><br>Annie przyzywa swojego misia Tibbersa, zadając <magicDamage><number of=\"InitialBurstDamage\">125/225/325 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Przez następne <number of=\"TibbersLifetime\">45</number> sek. Tibbers spala pobliskich wrogów, zadając <magicDamage><number of=\"TibbersAuraDamage\">10/15/20 (+4% mocy umiejętności)</number> pkt. obrażeń magicznych na sekundę</magicDamage>.<br><br>Po przywołaniu Tibbers wpada w Szał, jeśli Annie zginie lub ogłuszy wrogiego bohatera. Podczas trwania Szału Tibbers zyskuje <attackSpeed>275% prędkości ataku</attackSpeed> i <speed>100% prędkości ruchu</speed>. Premie te zanikają w ciągu następnych 3 sek.<br><br><recast>Ponowne użycie:</recast> Ręcznie wydaje polecenia Tibbersowi."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Przywoływanie",
+        "Obrażenia eksplozywne"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0142
+        }
+    ],
+    "attack": {
+        "castTime": 0.320975,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AnnieBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "AnnieCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "AnnieBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

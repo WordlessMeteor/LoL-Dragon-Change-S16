@@ -1,0 +1,1017 @@
+{
+    "id": 555,
+    "alias": "Pyke",
+    "name": "Pyke",
+    "title": "Rozparovač z Krvavého přístavu",
+    "roles": [
+        "support",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/555.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 150,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 415,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "PykePassive",
+            "name": "Dar utopených",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykepassive.png",
+            "ranks": 1,
+            "description": "Pyke si ukládá 9% (+20% / 100 vražednosti) poškození utrpěného od šampionů, v blízkosti více než jednoho nepřítele se tato hodnota zvyšuje na 40% (+40% / 100 vražednosti). Pyke si může uložit až 80 (+800% bonusového ÚP) bodů poškození. Když jej protivníci nevidí, rychle si toto uložené poškození obnoví jako zdraví.\nPyke navíc převádí veškeré své zvýšení maximálního zdraví na útočné poškození, a to v poměru 14 zdraví na +1 k útočnému poškození.",
+            "details": "Bonusové útočné poškození: @f1@ k útočnému poškození",
+            "markup": "Pyke si ukládá <number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">9% (+20% / 100 vražednosti)</number> poškození utrpěného od šampionů, v blízkosti více než jednoho nepřítele se tato hodnota zvyšuje na <number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">40% (+40% / 100 vražednosti)</number>. Pyke si může uložit až <number of=\"DamageStorageMax\">80 (+800% bonusového ÚP)</number> bodů poškození. Když jej protivníci <unique>nevidí</unique>, rychle si toto uložené poškození obnoví jako zdraví.<br><br>Pyke navíc převádí veškeré své zvýšení maximálního zdraví na útočné poškození, a to v poměru <healing>14 zdraví</healing> na <physicalDamage>+1 k útočnému poškození</physicalDamage>.",
+            "values": {
+                "AdditionalBonus": [
+                    0.4
+                ],
+                "AmmoCooldown": [
+                    30
+                ],
+                "BonusADGain": [
+                    0
+                ],
+                "BonusDamagePercent": [
+                    0
+                ],
+                "BonusDamagePercentPerLevel": [
+                    0
+                ],
+                "CooldownPerChamp": [
+                    1
+                ],
+                "DamageStoreMaxBonusADRatio": [
+                    8
+                ],
+                "HPPerBAD": [
+                    14
+                ],
+                "OneEnemy": [
+                    0.09
+                ]
+            },
+            "formulas": {
+                "AdditionalBonusCalc": {
+                    "text": "40% (+40% / 100 vražednosti)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "40% / 100 vražednosti",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                },
+                "DamageStorageMax": {
+                    "text": "80 (+800% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "800% bonusového ÚP",
+                            "values": [
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "OneEnemyCalc": {
+                    "text": "9% (+20% / 100 vražednosti)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "20% / 100 vražednosti",
+                            "values": [
+                                0.002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonus": [
+                            0.6
+                        ],
+                        "OneEnemy": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalBonusCalc": {
+                            "text": "60% (+40% / 100 vražednosti)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "40% / 100 vražednosti",
+                                    "values": [
+                                        0.004
+                                    ]
+                                }
+                            ]
+                        },
+                        "OneEnemyCalc": {
+                            "text": "30% (+20% / 100 vražednosti)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "20% / 100 vražednosti",
+                                    "values": [
+                                        0.002
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pyke si ukládá 30% (+20% / 100 vražednosti) poškození utrpěného od šampionů, v blízkosti více než jednoho nepřítele se tato hodnota zvyšuje na 60% (+40% / 100 vražednosti). Pyke si může uložit až 80 (+800% bonusového ÚP) bodů poškození. Když jej protivníci nevidí, rychle si toto uložené poškození obnoví jako zdraví.\nPyke navíc převádí veškeré své zvýšení maximálního zdraví na útočné poškození, a to v poměru 14 zdraví na +1 k útočnému poškození.",
+                    "markup": "Pyke si ukládá <number of=\"OneEnemyCalc\" times=\"100\" unit=\"%\">30% (+20% / 100 vražednosti)</number> poškození utrpěného od šampionů, v blízkosti více než jednoho nepřítele se tato hodnota zvyšuje na <number of=\"AdditionalBonusCalc\" times=\"100\" unit=\"%\">60% (+40% / 100 vražednosti)</number>. Pyke si může uložit až <number of=\"DamageStorageMax\">80 (+800% bonusového ÚP)</number> bodů poškození. Když jej protivníci <unique>nevidí</unique>, rychle si toto uložené poškození obnoví jako zdraví.<br><br>Pyke navíc převádí veškeré své zvýšení maximálního zdraví na útočné poškození, a to v poměru <healing>14 zdraví</healing> na <physicalDamage>+1 k útočnému poškození</physicalDamage>."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PykeQ",
+            "name": "Kostěná harpuna",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykeq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "summary": "Pyke buď probodne nepřítele před sebou, nebo si ho k sobě přitáhne.",
+            "description": "Klepnutí: Pyke bodne a prvnímu zasaženému protivníkovi způsobí 100/150/200/250/300 (+75% bonusového ÚP) bodů fyzického poškození, zasáhnout se snaží především šampiony. Cíl bude následně na 1 sek. zpomalen o 90%.\nPodržení: Pyke hodí svou harpunu, prvnímu zasaženému nepříteli způsobí 100/150/200/250/300 (+75% bonusového ÚP) bodů fyzického poškození a přitáhne si ho k sobě. Cíl pak bude na 1 sek. zpomalen o 90%.\nPokud Pyke úspěšně zasáhne nepřátelského šampiona nebo se soustředění nepodaří dokončit, schopnosti se vrátí 75% many spotřebované na její seslání.",
+            "markup": "<tap>Klepnutí:</tap> Pyke bodne a prvnímu zasaženému protivníkovi způsobí <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>, zasáhnout se snaží především šampiony. Cíl bude následně na <number of=\"SlowDuration\">1</number> sek. <status>zpomalen</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number>.<br><br><hold>Podržení:</hold> Pyke hodí svou harpunu, prvnímu zasaženému nepříteli způsobí <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+75% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a <status>přitáhne</status> si ho k sobě. Cíl pak bude na <number of=\"SlowDuration\">1</number> sek. <status>zpomalen</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number>.<br><br>Pokud Pyke úspěšně zasáhne nepřátelského šampiona nebo se soustředění nepodaří dokončit, schopnosti se vrátí <number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number> many spotřebované na její seslání.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BonusADRatio": [
+                    0.75
+                ],
+                "ChargeTimeToGetMaxRange": [
+                    1
+                ],
+                "ManaRefund": [
+                    0.75
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxRangeDistance": [
+                    1100
+                ],
+                "MinChargeTime": [
+                    0.5
+                ],
+                "MinRangeDistance": [
+                    500
+                ],
+                "PullDistance": [
+                    500
+                ],
+                "SelfSlow": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.9
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+75% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bonusového ÚP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            120,
+                            175,
+                            230,
+                            285,
+                            340
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "120/175/230/285/340 (+75% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        175,
+                                        230,
+                                        285,
+                                        340
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% bonusového ÚP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Klepnutí: Pyke bodne a prvnímu zasaženému protivníkovi způsobí 120/175/230/285/340 (+75% bonusového ÚP) bodů fyzického poškození, zasáhnout se snaží především šampiony. Cíl bude následně na 1 sek. zpomalen o 90%.\nPodržení: Pyke hodí svou harpunu, prvnímu zasaženému nepříteli způsobí 120/175/230/285/340 (+75% bonusového ÚP) bodů fyzického poškození a přitáhne si ho k sobě. Cíl pak bude na 1 sek. zpomalen o 90%.\nPokud Pyke úspěšně zasáhne nepřátelského šampiona nebo se soustředění nepodaří dokončit, schopnosti se vrátí 75% many spotřebované na její seslání.",
+                    "markup": "<tap>Klepnutí:</tap> Pyke bodne a prvnímu zasaženému protivníkovi způsobí <physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>, zasáhnout se snaží především šampiony. Cíl bude následně na <number of=\"SlowDuration\">1</number> sek. <status>zpomalen</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number>.<br><br><hold>Podržení:</hold> Pyke hodí svou harpunu, prvnímu zasaženému nepříteli způsobí <physicalDamage><number of=\"TotalDamage\">120/175/230/285/340 (+75% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a <status>přitáhne</status> si ho k sobě. Cíl pak bude na <number of=\"SlowDuration\">1</number> sek. <status>zpomalen</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">90%</number>.<br><br>Pokud Pyke úspěšně zasáhne nepřátelského šampiona nebo se soustředění nepodaří dokončit, schopnosti se vrátí <number of=\"ManaRefund\" times=\"100\" unit=\"%\">75%</number> many spotřebované na její seslání."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "PykeQRange",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PykeW",
+            "name": "Hladina duchů",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykew.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Pyke získá kamufláž a výrazný bonus k rychlosti pohybu, který postupně mizí.",
+            "description": "Pyke získá kamufláž a 45% (+200% / 100 vražednosti) k rychlosti pohybu, tento bonus během 5 sek. postupně odeznívá.",
+            "details": "Výše bonusu k rychlosti pohybu se odvíjí od vražednosti.\nZakamuflované jednotky nelze spatřit, dokud do jejich detekčního okruhu nevstoupí nepřátelský šampion.",
+            "markup": "Pyke získá <keywordStealth>kamufláž</keywordStealth> a <speed><number of=\"MoveSpeed\" unit=\"%\">45% (+200% / 100 vražednosti)</number> k rychlosti pohybu</speed>, tento bonus během <number of=\"CamoDuration\">5</number> sek. postupně odeznívá.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseHealCap": [
+                    80
+                ],
+                "BaseMoveSpeed": [
+                    45
+                ],
+                "CamoDuration": [
+                    5
+                ],
+                "CooldownPerChamp": [
+                    0
+                ],
+                "HealADRatio": [
+                    8
+                ],
+                "HealRampBase": [
+                    0.01
+                ],
+                "HealRampPerTick": [
+                    1.15
+                ],
+                "MaxHPHealCap": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "45 (+200% vražednosti)",
+                    "parts": [
+                        {
+                            "values": [
+                                45
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "200% vražednosti",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{601654a1}": {
+                    "text": "25–50% (Úroveň 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.25,
+                                0.28,
+                                0.31,
+                                0.33,
+                                0.35,
+                                0.37,
+                                0.39,
+                                0.4,
+                                0.41,
+                                0.42,
+                                0.43,
+                                0.44,
+                                0.45,
+                                0.46,
+                                0.47,
+                                0.48,
+                                0.49,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "PykeE",
+            "name": "Přízračný protiproud",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pykee.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Pyke popoběhne vpřed a zanechá za sebou přízrak, který se k němu vrátí a omráčí všechny nepřátelské šampiony, jimiž při tom projde.",
+            "description": "Pyke se rychle přesune a zanechá za sebou utopený přízrak, který se k němu po chvíli vrátí. Šampioni, které tím přízrak zasáhne, budou na 1.25 (+1% vražednosti) sek. omráčeni a utrpí 100/150/200/250/300 (+100% bonusového ÚP) bodů fyzického poškození.",
+            "details": "Trvání omráčení se prodlužuje v závislosti na vražednosti.",
+            "markup": "Pyke se rychle přesune a zanechá za sebou utopený přízrak, který se k němu po chvíli vrátí. Šampioni, které tím přízrak zasáhne, budou na <number of=\"StunDuration\">1.25 (+1% vražednosti)</number> sek. <status>omráčeni</status> a utrpí <physicalDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "BaseStunDuration": [
+                    1.25
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "DashDistance": [
+                    550
+                ],
+                "ELethalityRatio": [
+                    0.01
+                ],
+                "StunDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.25 (+1% vražednosti)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "1% vražednosti",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.275,
+            "missiles": [
+                {
+                    "spell": "PykeEMissile",
+                    "speed": 3000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "PykeR",
+            "name": "Smrt z hlubin",
+            "icon": "game/assets/characters/pyke/hud/icons2d/pyker.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Pyke skočí k nepřátelům s nízkým zdravím a popraví je, čímž bude moci toto kouzlo použít znovu. Spojenci, který si připsal asistenci, poskytne dodatečné zlaťáky.",
+            "description": "Pyke zasáhne všechny nepřátelské šampiony v oblasti ve tvaru X. K cílům s méně než 250–550 (Úroveň 1–18) (+80% bonusového ÚP) (+150% vražednosti) zdraví se teleportuje a popraví je. Šampioni, kteří mají více zdraví, a jiné jednotky než šampioni místo toho utrpí fyzické poškození ve výši 50% této hodnoty (125–275 (Úroveň 1–18) (+40% bonusového ÚP) (+75% vražednosti) bodů).\nKdyž uvnitř oblasti ve tvaru X zemře nepřátelský šampion, může Pyke během 20 sek. tuto schopnost seslat znovu, a to zcela zdarma. Jestliže šampiona popraví, poslední spojenec, který si připsal asistenci, získá také zlaťáky za zabití. V opačném případě stejně získá zlaťáky za zabití, jako by se mu to podařilo.",
+            "details": "Celkem zlaťáků udělených spojencům: @f9@\nCelkem zlaťáků ponechaných pro sebe: @f10@",
+            "markup": "Pyke zasáhne všechny nepřátelské šampiony v oblasti ve tvaru X. K cílům s méně než <scaleAD><number of=\"RDamage\">250–550 (Úroveň 1–18) (+80% bonusového ÚP) (+150% vražednosti)</number></scaleAD> zdraví se teleportuje a <danger>popraví</danger> je. Šampioni, kteří mají více zdraví, a jiné jednotky než šampioni místo toho utrpí fyzické poškození ve výši <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number> této hodnoty (<physicalDamage><number of=\"ReducedDamageFinal\">125–275 (Úroveň 1–18) (+40% bonusového ÚP) (+75% vražednosti)</number></physicalDamage> bodů). <br><br>Když uvnitř oblasti ve tvaru X zemře nepřátelský šampion, může Pyke během <number of=\"RRecastDuration\">20</number> sek. tuto schopnost <recast>seslat znovu</recast>, a to zcela zdarma. Jestliže šampiona popraví, poslední spojenec, který si připsal asistenci, získá také zlaťáky za zabití. V opačném případě stejně získá zlaťáky za zabití, jako by se mu to podařilo.<br>",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "DamageCap": [
+                    0.5
+                ],
+                "RRecastDuration": [
+                    20
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "RADDamage": {
+                    "text": "80% bonusového ÚP",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "80% bonusového ÚP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "RBaseDamage": {
+                    "text": "250–550 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        }
+                    ]
+                },
+                "RDamage": {
+                    "text": "250–550 (Úroveň 1–18) (+80% bonusového ÚP) (+150% vražednosti)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                250,
+                                290,
+                                330,
+                                370,
+                                400,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                540,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% bonusového ÚP",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "150% vražednosti",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "RLethalityDamage": {
+                    "text": "150% vražednosti",
+                    "parts": [
+                        {
+                            "by": "lethality",
+                            "text": "150% vražednosti",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "ReducedDamageFinal": {
+                    "text": "125–275 (Úroveň 1–18) (+40% bonusového ÚP) (+75% vražednosti)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                125,
+                                145,
+                                165,
+                                185,
+                                200,
+                                215,
+                                225,
+                                235,
+                                245,
+                                255,
+                                265,
+                                270,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% bonusového ÚP",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "lethality",
+                            "text": "75% vražednosti",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ReducedDamage": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ReducedDamageFinal": {
+                            "text": "150–330 (Úroveň 1–18) (+48% bonusového ÚP) (+90% vražednosti)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        150,
+                                        174,
+                                        198,
+                                        222,
+                                        240,
+                                        258,
+                                        270,
+                                        282,
+                                        294,
+                                        306,
+                                        318,
+                                        324,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "48% bonusového ÚP",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "lethality",
+                                    "text": "90% vražednosti",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pyke zasáhne všechny nepřátelské šampiony v oblasti ve tvaru X. K cílům s méně než 250–550 (Úroveň 1–18) (+80% bonusového ÚP) (+150% vražednosti) zdraví se teleportuje a popraví je. Šampioni, kteří mají více zdraví, a jiné jednotky než šampioni místo toho utrpí fyzické poškození ve výši 60% této hodnoty (150–330 (Úroveň 1–18) (+48% bonusového ÚP) (+90% vražednosti) bodů).\nKdyž uvnitř oblasti ve tvaru X zemře nepřátelský šampion, může Pyke během 20 sek. tuto schopnost seslat znovu, a to zcela zdarma. Jestliže šampiona popraví, poslední spojenec, který si připsal asistenci, získá také zlaťáky za zabití. V opačném případě stejně získá zlaťáky za zabití, jako by se mu to podařilo.",
+                    "markup": "Pyke zasáhne všechny nepřátelské šampiony v oblasti ve tvaru X. K cílům s méně než <scaleAD><number of=\"RDamage\">250–550 (Úroveň 1–18) (+80% bonusového ÚP) (+150% vražednosti)</number></scaleAD> zdraví se teleportuje a <danger>popraví</danger> je. Šampioni, kteří mají více zdraví, a jiné jednotky než šampioni místo toho utrpí fyzické poškození ve výši <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">60%</number> této hodnoty (<physicalDamage><number of=\"ReducedDamageFinal\">150–330 (Úroveň 1–18) (+48% bonusového ÚP) (+90% vražednosti)</number></physicalDamage> bodů). <br><br>Když uvnitř oblasti ve tvaru X zemře nepřátelský šampion, může Pyke během <number of=\"RRecastDuration\">20</number> sek. tuto schopnost <recast>seslat znovu</recast>, a to zcela zdarma. Jestliže šampiona popraví, poslední spojenec, který si připsal asistenci, získá také zlaťáky za zabití. V opačném případě stejně získá zlaťáky za zabití, jako by se mu to podařilo.<br>"
+                }
+            },
+            "live": [
+                "f9",
+                "f10"
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "PykeRSpellPassive",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "PykeRTrail",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilní",
+        "Neviditelnost"
+    ],
+    "since": "8.11",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02966
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "PykeBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "PykeCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "PykeBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

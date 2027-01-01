@@ -1,0 +1,838 @@
+{
+    "id": 114,
+    "alias": "Fiora",
+    "name": "Fiora",
+    "title": "inegalabilul duelist",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/114.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FioraPassive",
+            "name": "Dansul săbiilor",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_p.png",
+            "ranks": 1,
+            "range": [
+                1100
+            ],
+            "summary": "Fiora a dezvăluit un punct slab al acestui campion. Dacă lovește punctul slab, își reface viață și primește viteză de mișcare.",
+            "description": "Fiora identifică punctele slabe ale campionilor inamici. Dacă lovește acest punct slab cu un atac sau o abilitate, Fiora provoacă daune reale suplimentare în valoare de 3% (+4% / 100 AD bonus) din viața maximă, primește 30/40/50% viteză de mișcare, valoare ce scade de-a lungul a 2 secunde, și își reface 35–100 (Nivel 1–18) viață.\nFiora dezvăluie un punct slab nou după 15 secunde sau după ce lovește unul.",
+            "markup": "Fiora identifică <keywordMajor>punctele slabe</keywordMajor> ale campionilor inamici. Dacă lovește acest <keywordMajor>punct slab</keywordMajor> cu un atac sau o abilitate, Fiora provoacă <trueDamage>daune reale suplimentare în valoare de <number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">3% (+4% / 100 AD bonus)</number> din viața maximă</trueDamage>, primește <speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number> viteză de mișcare</speed>, valoare ce scade de-a lungul a <number of=\"MovementSpeedDuration\">2</number> secunde, și își reface <healing><number of=\"PassiveHealAmount\">35–100 (Nivel 1–18)</number> viață</healing>.<br><br>Fiora dezvăluie un <keywordMajor>punct slab</keywordMajor> nou după 15 secunde sau după ce lovește unul.",
+            "values": {
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "PassiveDamageADRatio": [
+                    0.0004
+                ],
+                "PassiveDamageBase": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "FioraR:PercentMS": {
+                    "text": "0.3/0.4/0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamageTotal": {
+                    "text": "3% (+4% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 AD bonus",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealAmount": {
+                    "text": "35–100 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.8235,
+                                42.6471,
+                                46.4706,
+                                50.2941,
+                                54.1176,
+                                57.9412,
+                                61.7647,
+                                65.5882,
+                                69.4118,
+                                73.2353,
+                                77.0588,
+                                80.8824,
+                                84.7059,
+                                88.5294,
+                                92.3529,
+                                96.1765,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "RDamageTotal": {
+                    "text": "12% (+16% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 AD bonus",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveDamageADRatio": [
+                            0.0002
+                        ],
+                        "PassiveDamageBase": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveDamageTotal": {
+                            "text": "2% (+2% / 100 AD bonus)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 AD bonus",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "RDamageTotal": {
+                            "text": "8% (+8% / 100 AD bonus)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 AD bonus",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Fiora identifică punctele slabe ale campionilor inamici. Dacă lovește acest punct slab cu un atac sau o abilitate, Fiora provoacă daune reale suplimentare în valoare de 2% (+2% / 100 AD bonus) din viața maximă, primește 30/40/50% viteză de mișcare, valoare ce scade de-a lungul a 2 secunde, și își reface 35–100 (Nivel 1–18) viață.\nFiora dezvăluie un punct slab nou după 15 secunde sau după ce lovește unul.",
+                    "markup": "Fiora identifică <keywordMajor>punctele slabe</keywordMajor> ale campionilor inamici. Dacă lovește acest <keywordMajor>punct slab</keywordMajor> cu un atac sau o abilitate, Fiora provoacă <trueDamage>daune reale suplimentare în valoare de <number of=\"PassiveDamageTotal\" times=\"100\" unit=\"%\">2% (+2% / 100 AD bonus)</number> din viața maximă</trueDamage>, primește <speed><number of=\"FioraR:PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number> viteză de mișcare</speed>, valoare ce scade de-a lungul a <number of=\"MovementSpeedDuration\">2</number> secunde, și își reface <healing><number of=\"PassiveHealAmount\">35–100 (Nivel 1–18)</number> viață</healing>.<br><br>Fiora dezvăluie un <keywordMajor>punct slab</keywordMajor> nou după 15 secunde sau după ce lovește unul."
+                }
+            },
+            "castRange": [
+                1100
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "FioraQ",
+            "name": "Năpustire",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_q.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mană",
+            "summary": "Fiora se năpustește într-o direcție-țintă, apoi atacă un inamic din apropiere, provocându-i daune fizice și aplicându-i efecte la impact.",
+            "description": "Fiora se năpustește într-o direcție și înjunghie cel mai apropiat inamic sau cea mai apropiată gardă sau structură, provocându-i 70/80/90/100/110 (+90/95/100/105/110% AD bonus) daune fizice. Atacul țintește cu prioritate punctele slabe și inamicii pe care îi va ucide.\nDacă Fiora lovește un inamic, timpul de reactivare al acestei abilități se reduce cu 50%.",
+            "details": "Lovitura aplică efectele la impact.",
+            "markup": "Fiora se năpustește într-o direcție și înjunghie cel mai apropiat inamic sau cea mai apropiată gardă sau structură, provocându-i <physicalDamage><number of=\"TotalDamage\">70/80/90/100/110 (+90/95/100/105/110% AD bonus)</number> daune fizice</physicalDamage>. Atacul țintește cu prioritate <keywordMajor>punctele slabe</keywordMajor> și inamicii pe care îi va ucide.<br><br>Dacă Fiora lovește un inamic, timpul de reactivare al acestei abilități se reduce cu <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/80/90/100/110"
+                },
+                {
+                    "name": "Raport daune bonus din atac",
+                    "text": "90/95/100/105/110%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "CDRefundPercent": [
+                    0.5
+                ],
+                "Damage": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "bADRatio": [
+                    0.9,
+                    0.95,
+                    1,
+                    1.05,
+                    1.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/80/90/100/110 (+90/95/100/105/110% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                80,
+                                90,
+                                100,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90/95/100/105/110% AD bonus",
+                            "values": [
+                                0.9,
+                                0.95,
+                                1,
+                                1.05,
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            55,
+                            65,
+                            75,
+                            85,
+                            95
+                        ],
+                        "bADRatio": [
+                            0.7,
+                            0.75,
+                            0.8,
+                            0.85,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/65/75/85/95 (+70/75/80/85/90% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        65,
+                                        75,
+                                        85,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70/75/80/85/90% AD bonus",
+                                    "values": [
+                                        0.7,
+                                        0.75,
+                                        0.8,
+                                        0.85,
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Fiora se năpustește într-o direcție și înjunghie cel mai apropiat inamic sau cea mai apropiată gardă sau structură, provocându-i 55/65/75/85/95 (+70/75/80/85/90% AD bonus) daune fizice. Atacul țintește cu prioritate punctele slabe și inamicii pe care îi va ucide.\nDacă Fiora lovește un inamic, timpul de reactivare al acestei abilități se reduce cu 50%.",
+                    "markup": "Fiora se năpustește într-o direcție și înjunghie cel mai apropiat inamic sau cea mai apropiată gardă sau structură, provocându-i <physicalDamage><number of=\"TotalDamage\">55/65/75/85/95 (+70/75/80/85/90% AD bonus)</number> daune fizice</physicalDamage>. Atacul țintește cu prioritate <keywordMajor>punctele slabe</keywordMajor> și inamicii pe care îi va ucide.<br><br>Dacă Fiora lovește un inamic, timpul de reactivare al acestei abilități se reduce cu <number of=\"CDRefundPercent\" times=\"100\" unit=\"%\">50%</number>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FioraW",
+            "name": "Ripostă",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_w.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                750
+            ],
+            "summary": "Fiora parează toate daunele și efectele de neutralizare pentru un scurt timp, apoi atacă într-o direcție-țintă. Atacul încetinește primul campion inamic lovit sau, dacă Fiora a blocat un efect de imobilizare, îl amețește.",
+            "description": "Fiora parează toate daunele, neutralizările și efectele negative timp de 0.75 secunde, apoi lovește. Lovitura îi provoacă 110/150/190/230/270 (+100% AP) daune magice primului campion lovit și îl încetinește, scăzându-i viteza de mișcare cu 50% și viteza de atac cu 25% timp de 2 secunde. Dacă Fiora parează un efect de imobilizare, inamicul lovit este amețit în loc să fie încetinit.",
+            "markup": "Fiora parează toate daunele, neutralizările și efectele negative timp de <number of=\"ParryDuration\">0.75</number> secunde, apoi lovește. Lovitura îi provoacă <magicDamage><number of=\"StabDamage\">110/150/190/230/270 (+100% AP)</number> daune magice</magicDamage> primului campion lovit și îl <status>încetinește</status>, scăzându-i <speed>viteza de mișcare</speed> cu <number of=\"MSSlowPercent\" times=\"-100\" unit=\"%\">50%</number> și <attackSpeed>viteza de atac cu <number of=\"AttackSlowPercent\" times=\"-100\" unit=\"%\">25%</number></attackSpeed> timp de <number of=\"CCDuration\">2</number> secunde. Dacă Fiora parează un efect de <status>imobilizare</status>, inamicul lovit este <status>amețit</status> în loc să fie <status>încetinit</status>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "110/150/190/230/270"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "24/22/20/18/16"
+                }
+            ],
+            "values": {
+                "AttackSlowPercent": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    110,
+                    150,
+                    190,
+                    230,
+                    270
+                ],
+                "BigBlockPercent": [
+                    0.15
+                ],
+                "CCDuration": [
+                    2
+                ],
+                "MSSlowPercent": [
+                    -0.5
+                ],
+                "ParryDuration": [
+                    0.75
+                ],
+                "SmallBlockPercent": [
+                    0.03
+                ]
+            },
+            "formulas": {
+                "StabDamage": {
+                    "text": "110/150/190/230/270 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "FioraWMissile",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                },
+                {
+                    "spell": "FioraWMissile2",
+                    "speed": 3200,
+                    "width": 70,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FioraE",
+            "name": "Arta atacului",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "range": [
+                425
+            ],
+            "summary": "Fiora primește un bonus la viteza de atac pentru următoarele două atacuri. Primul atac încetinește ținta, iar cel de-al doilea va fi o lovitură critică garantată.",
+            "description": "Fiora primește 50/60/70/80/90% viteză de atac pentru următoarele două atacuri. Primul atac încetinește ținta cu 30% timp de 1 secundă. Al doilea atac lovește mereu critic, provocând 160/170/180/190/200% daune.",
+            "markup": "Fiora primește <attackSpeed><number of=\"ASPercent\" times=\"100\" unit=\"%\">50/60/70/80/90%</number> viteză de atac</attackSpeed> pentru următoarele două atacuri. Primul atac <status>încetinește</status> ținta cu <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> timp de <number of=\"SlowDuration\">1</number> secundă. Al doilea atac lovește mereu critic, provocând <physicalDamage><number of=\"AttackTwoPercentTAD\" times=\"100\" unit=\"%\">160/170/180/190/200%</number> daune</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune din lovitură critică",
+                    "text": "160/170/180/190/200%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Viteză de atac",
+                    "text": "50/60/70/80/90%"
+                }
+            ],
+            "values": {
+                "ASPercent": [
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9
+                ],
+                "AttackOnePercentTAD": [
+                    1
+                ],
+                "AttackTwoPercentTAD": [
+                    1.6,
+                    1.7,
+                    1.8,
+                    1.9,
+                    2
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.3
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FioraR",
+            "name": "Provocare la duel",
+            "icon": "game/assets/characters/fiora/hud/icons2d/fiora_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                500
+            ],
+            "summary": "Fiora dezvăluie toate cele patru puncte slabe ale unui campion inamic și primește un bonus la viteza de mișcare atunci când se află în apropierea acestuia. Dacă lovește toate punctele slabe sau dacă ținta moare după ce i-a fost lovit măcar unul dintre ele, Fiora și aliații ei din apropiere se vindecă de-a lungul următoarelor câteva secunde.",
+            "description": "Pasivă: Dansul săbiilor Bonusul la viteza de mișcare crește la 30/40/50%.\nActivă: Fiora dezvăluie toate cele patru puncte slabe ale unui campion, putându-i provoca acestuia daune reale de cel mult 12% (+16% / 100 AD bonus) din viața maximă, și primește bonusul la viteza de mișcare oferit de ''Dansul săbiilor'' când se află în apropierea țintei.\nDacă Fiora lovește toate cele patru puncte slabe în decurs de 8 secunde sau dacă ținta moare după ce i-a lovit cel puțin unul, Fiora le reface 80/105/130 (+70% AD bonus) viață pe secundă campionilor aliați din apropiere timp de 5 secunde.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> <spellName>Dansul săbiilor</spellName> Bonusul la <speed>viteza de mișcare</speed> crește la <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>.<br><br><spellActive>Activă:</spellActive> Fiora dezvăluie toate cele patru <keywordMajor>puncte slabe</keywordMajor> ale unui campion, putându-i provoca acestuia <trueDamage>daune reale de cel mult <number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">12% (+16% / 100 AD bonus)</number> din viața maximă</trueDamage>, și primește bonusul la <speed>viteza de mișcare</speed> oferit de ''<spellName>Dansul săbiilor</spellName>'' când se află în apropierea țintei.<br><br>Dacă Fiora lovește toate cele patru <keywordMajor>puncte slabe</keywordMajor> în decurs de <number of=\"MarkDuration\">8</number> secunde sau dacă ținta moare după ce i-a lovit cel puțin unul, Fiora le reface <healing><number of=\"HealPerSecondCalc\">80/105/130 (+70% AD bonus)</number> viață pe secundă</healing> campionilor aliați din apropiere timp de <number of=\"HealDuration\">5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "110/90/70"
+                },
+                {
+                    "name": "Viteză mișcare Dansul săbiilor",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Vindecare pe secundă",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "HealDuration": [
+                    5
+                ],
+                "HealDurationExtension": [
+                    1
+                ],
+                "HealPerSecond": [
+                    80,
+                    105,
+                    130
+                ],
+                "HealRingRadius": [
+                    600
+                ],
+                "MSRingRadius": [
+                    500
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinHealDuration": [
+                    0
+                ],
+                "PassiveAS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "PercentMS": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "Ratio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "FioraPassive:RDamageTotal": {
+                    "text": "12% (+16% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "16% / 100 AD bonus",
+                            "values": [
+                                0.0016
+                            ]
+                        }
+                    ]
+                },
+                "HealPerSecondCalc": {
+                    "text": "80/105/130 (+70% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% AD bonus",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "FioraPassive:RDamageTotal": {
+                            "text": "8% (+8% / 100 AD bonus)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% / 100 AD bonus",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: Dansul săbiilor Bonusul la viteza de mișcare crește la 30/40/50%.\nActivă: Fiora dezvăluie toate cele patru puncte slabe ale unui campion, putându-i provoca acestuia daune reale de cel mult 8% (+8% / 100 AD bonus) din viața maximă, și primește bonusul la viteza de mișcare oferit de ''Dansul săbiilor'' când se află în apropierea țintei.\nDacă Fiora lovește toate cele patru puncte slabe în decurs de 8 secunde sau dacă ținta moare după ce i-a lovit cel puțin unul, Fiora le reface 80/105/130 (+70% AD bonus) viață pe secundă campionilor aliați din apropiere timp de 5 secunde.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> <spellName>Dansul săbiilor</spellName> Bonusul la <speed>viteza de mișcare</speed> crește la <number of=\"PercentMS\" times=\"100\" unit=\"%\">30/40/50%</number>.<br><br><spellActive>Activă:</spellActive> Fiora dezvăluie toate cele patru <keywordMajor>puncte slabe</keywordMajor> ale unui campion, putându-i provoca acestuia <trueDamage>daune reale de cel mult <number of=\"FioraPassive:RDamageTotal\" times=\"100\" unit=\"%\">8% (+8% / 100 AD bonus)</number> din viața maximă</trueDamage>, și primește bonusul la <speed>viteza de mișcare</speed> oferit de ''<spellName>Dansul săbiilor</spellName>'' când se află în apropierea țintei.<br><br>Dacă Fiora lovește toate cele patru <keywordMajor>puncte slabe</keywordMajor> în decurs de <number of=\"MarkDuration\">8</number> secunde sau dacă ținta moare după ce i-a lovit cel puțin unul, Fiora le reface <healing><number of=\"HealPerSecondCalc\">80/105/130 (+70% AD bonus)</number> viață pe secundă</healing> campionilor aliați din apropiere timp de <number of=\"HealDuration\">5</number> secunde."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Duelist",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02072
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FioraBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.2,
+            "totalTime": 1.45,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "FioraCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "FioraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

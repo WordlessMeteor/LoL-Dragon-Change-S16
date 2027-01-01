@@ -1,0 +1,1086 @@
+{
+    "id": 10,
+    "alias": "Kayle",
+    "name": "Kayle",
+    "title": "Spravedlivá",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/10.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 92,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 22,
+        "magicResistPerLevel": 1.3,
+        "mana": 330,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 240,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaylePassive",
+            "name": "Vzestup božství",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_p.png",
+            "ranks": 1,
+            "summary": "Jak Kayle získává úrovně a investuje body schopností, nebesa posilují její útoky. Plameny na jejích křídlech jsou stále výraznější a ona sama postupně získává bonus k rychlosti útoků, rychlosti pohybu a dosahu útoků a ohnivé vlny při útocích.",
+            "description": "Jak Kayle získává úrovně a investuje body schopností, její útoky postupně posilují.\n• 1. úroveň – Horlivá: Útoky na 5 sek. poskytují 6% k rychlosti útoků (max. 5 stupňů). Při dosažení maximálního počtu stupňů se Kayle stane Povznesenou, čímž získá 10% k rychlosti pohybu.\n• 6. úroveň – Probuzená: Dosah útoků se prodlužuje na 525 jednotek.\n• 11. úroveň – Zapálená: Útoky při Povznesení vysílají ohnivé vlny, jež způsobují 20–41 (Úroveň 1–18) (+25% SS) (+10% bonusového ÚP) bodů magického poškození.\n• 16. úroveň – Nebeská: Kayle se stane trvale Povznesenou. Dosah útoků se prodlužuje na 625 jednotek.",
+            "details": "Ohnivé vlny aplikují efekty kouzel a mohou způsobit kritický zásah.",
+            "markup": "Jak Kayle získává úrovně a investuje body schopností, její útoky postupně posilují.<br><br><ul><li><scaleLevel><number of=\"LevelForPassiveRank0\">1</number>. úroveň – Horlivá:</scaleLevel> Útoky na <number of=\"EnrageDuration\">5</number> sek. poskytují <attackSpeed><number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number> k rychlosti útoků</attackSpeed> (max. 5 stupňů). Při dosažení maximálního počtu stupňů se Kayle stane Povznesenou, čímž získá <speed><number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number> k rychlosti pohybu</speed>.<br></li><li><scaleLevel><number of=\"LevelForPassiveRank1\">6</number>. úroveň – Probuzená: </scaleLevel>Dosah útoků se prodlužuje na <number of=\"UpgradedAttackRange\">525</number> jednotek.<br></li><li><scaleLevel><number of=\"LevelForPassiveRank2\">11</number>. úroveň – Zapálená:</scaleLevel> Útoky při Povznesení vysílají ohnivé vlny, jež způsobují <magicDamage><number of=\"PassiveWaveDamage\">20–41 (Úroveň 1–18) (+25% SS) (+10% bonusového ÚP)</number> bodů magického poškození</magicDamage>.<br></li><li><scaleLevel><number of=\"LevelForPassiveRank3\">16</number>. úroveň – Nebeská:</scaleLevel> Kayle se stane trvale Povznesenou. Dosah útoků se prodlužuje na <number of=\"FinalAttackRange\">625</number> jednotek.</li></ul>",
+            "values": {
+                "EnrageASPerStack": [
+                    6
+                ],
+                "EnrageDuration": [
+                    5
+                ],
+                "EnrageMaxStacks": [
+                    5
+                ],
+                "FinalAttackRange": [
+                    625
+                ],
+                "LevelForPassiveRank0": [
+                    1
+                ],
+                "LevelForPassiveRank1": [
+                    6
+                ],
+                "LevelForPassiveRank2": [
+                    11
+                ],
+                "LevelForPassiveRank3": [
+                    16
+                ],
+                "MSTowardsEnemy": [
+                    0.1
+                ],
+                "MSTowardsEnemyRadius": [
+                    2000
+                ],
+                "PassiveWaveAPRatio": [
+                    0.25
+                ],
+                "PassiveWaveBonusADRatio": [
+                    0.1
+                ],
+                "UpgradedAttackRange": [
+                    525
+                ]
+            },
+            "formulas": {
+                "EnrageTotalASPerStack": {
+                    "text": "6",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PassiveWaveDamage": {
+                    "text": "20–41 (Úroveň 1–18) (+25% SS) (+10% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                41
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% bonusového ÚP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveWaveAPRatio": [
+                            0.17
+                        ],
+                        "PassiveWaveBonusADRatio": [
+                            0.07
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveWaveDamage": {
+                            "text": "20–41 (Úroveň 1–18) (+17% SS) (+7% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        23,
+                                        26,
+                                        29,
+                                        32,
+                                        35,
+                                        38,
+                                        41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "17% SS",
+                                    "values": [
+                                        0.17
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% bonusového ÚP",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jak Kayle získává úrovně a investuje body schopností, její útoky postupně posilují.\n• 1. úroveň – Horlivá: Útoky na 5 sek. poskytují 6% k rychlosti útoků (max. 5 stupňů). Při dosažení maximálního počtu stupňů se Kayle stane Povznesenou, čímž získá 10% k rychlosti pohybu.\n• 6. úroveň – Probuzená: Dosah útoků se prodlužuje na 525 jednotek.\n• 11. úroveň – Zapálená: Útoky při Povznesení vysílají ohnivé vlny, jež způsobují 20–41 (Úroveň 1–18) (+17% SS) (+7% bonusového ÚP) bodů magického poškození.\n• 16. úroveň – Nebeská: Kayle se stane trvale Povznesenou. Dosah útoků se prodlužuje na 625 jednotek.",
+                    "markup": "Jak Kayle získává úrovně a investuje body schopností, její útoky postupně posilují.<br><br><ul><li><scaleLevel><number of=\"LevelForPassiveRank0\">1</number>. úroveň – Horlivá:</scaleLevel> Útoky na <number of=\"EnrageDuration\">5</number> sek. poskytují <attackSpeed><number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number> k rychlosti útoků</attackSpeed> (max. 5 stupňů). Při dosažení maximálního počtu stupňů se Kayle stane Povznesenou, čímž získá <speed><number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number> k rychlosti pohybu</speed>.<br></li><li><scaleLevel><number of=\"LevelForPassiveRank1\">6</number>. úroveň – Probuzená: </scaleLevel>Dosah útoků se prodlužuje na <number of=\"UpgradedAttackRange\">525</number> jednotek.<br></li><li><scaleLevel><number of=\"LevelForPassiveRank2\">11</number>. úroveň – Zapálená:</scaleLevel> Útoky při Povznesení vysílají ohnivé vlny, jež způsobují <magicDamage><number of=\"PassiveWaveDamage\">20–41 (Úroveň 1–18) (+17% SS) (+7% bonusového ÚP)</number> bodů magického poškození</magicDamage>.<br></li><li><scaleLevel><number of=\"LevelForPassiveRank3\">16</number>. úroveň – Nebeská:</scaleLevel> Kayle se stane trvale Povznesenou. Dosah útoků se prodlužuje na <number of=\"FinalAttackRange\">625</number> jednotek.</li></ul>"
+                }
+            },
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "KayleQ",
+            "name": "Zářivý úder",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Kayle otevře portál a vyvolá nebeský meč, který probodne nepřátele a všechny zasažené jednotky zpomalí, způsobí jim poškození a sníží jim odolnosti.",
+            "description": "Kayle vyšle nebeský meč, který se zastaví o prvního zasaženého nepřítele, způsobí mu 60/90/120/150/180 (+50% SS) (+60% bonusového ÚP) bodů magického poškození, na 2 sek. ho zpomalí o 25/30/35/40/45% a navíc cíl i všechny nepřátele za ním připraví na 4 sek. o 15% brnění a odolnosti vůči magii.",
+            "markup": "Kayle vyšle nebeský meč, který se zastaví o prvního zasaženého nepřítele, způsobí mu <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+50% SS) (+60% bonusového ÚP)</number> bodů magického poškození</magicDamage>, na <number of=\"SlowDuration\">2</number> sek. ho <status>zpomalí</status> o <number of=\"SlowPercent\" unit=\"%\">25/30/35/40/45%</number> a navíc cíl i všechny nepřátele za ním připraví na <number of=\"ShredDuration\">4</number> sek. o <scaleArmor><number of=\"ShredPercent\" unit=\"%\">15%</number> brnění</scaleArmor> a <scaleMR>odolnosti vůči magii</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "CastDelay": [
+                    0.25
+                ],
+                "Damage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ExplosionBackwardDist": [
+                    100
+                ],
+                "ExplosionCenterAoERadius": [
+                    100
+                ],
+                "ExplosionForwardBackWidth": [
+                    90
+                ],
+                "ExplosionForwardDist": [
+                    400
+                ],
+                "ExplosionForwardOffset": [
+                    100
+                ],
+                "ExplosionLeftRightDist": [
+                    150
+                ],
+                "ExplosionLeftRightWidth": [
+                    125
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MissileSpawnOffset": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "ShredPercent": [
+                    15
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+50% SS) (+60% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bonusového ÚP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Damage": [
+                            60,
+                            95,
+                            130,
+                            165,
+                            200
+                        ],
+                        "SlowPercent": [
+                            25,
+                            29,
+                            33,
+                            37,
+                            41
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/95/130/165/200 (+50% SS) (+60% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% SS",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% bonusového ÚP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle vyšle nebeský meč, který se zastaví o prvního zasaženého nepřítele, způsobí mu 60/95/130/165/200 (+50% SS) (+60% bonusového ÚP) bodů magického poškození, na 2 sek. ho zpomalí o 25/29/33/37/41% a navíc cíl i všechny nepřátele za ním připraví na 4 sek. o 15% brnění a odolnosti vůči magii.",
+                    "markup": "Kayle vyšle nebeský meč, který se zastaví o prvního zasaženého nepřítele, způsobí mu <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% SS) (+60% bonusového ÚP)</number> bodů magického poškození</magicDamage>, na <number of=\"SlowDuration\">2</number> sek. ho <status>zpomalí</status> o <number of=\"SlowPercent\" unit=\"%\">25/29/33/37/41%</number> a navíc cíl i všechny nepřátele za ním připraví na <number of=\"ShredDuration\">4</number> sek. o <scaleArmor><number of=\"ShredPercent\" unit=\"%\">15%</number> brnění</scaleArmor> a <scaleMR>odolnosti vůči magii</scaleMR>."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KayleQMis",
+                    "speed": 1600,
+                    "width": 75,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KayleW",
+            "name": "Požehnání nebes",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Kayle povolá požehnání nebes, čímž sebe a nejbližšího spojence vyléčí a poskytne oběma bonus k rychlosti pohybu.",
+            "description": "Kayle naplní sebe a spojeneckého šampiona světlem, které jim obnoví 55/80/105/130/155 (+25% SS) zdraví a na 2 sek. jim poskytne 24/28/32/36/40% (+8% / 100 SS) k rychlosti pohybu.",
+            "details": "Pokud bude tato schopnost seslána bez konkrétního cíle, vyléčí nejzraněnějšího spojence v dosahu.",
+            "markup": "Kayle naplní sebe a spojeneckého šampiona světlem, které jim obnoví <healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% SS)</number> zdraví</healing> a na <number of=\"HasteDuration\">2</number> sek. jim poskytne <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/28/32/36/40% (+8% / 100 SS)</number> k rychlosti pohybu</speed>.",
+            "levelUp": [
+                {
+                    "name": "Léčení",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Haste": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "Heal": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "TotalHaste": {
+                    "text": "24/28/32/36/40% (+8% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% / 100 SS",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "55/80/105/130/155 (+25% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Haste": [
+                            0.24,
+                            0.26,
+                            0.28,
+                            0.3,
+                            0.32
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHaste": {
+                            "text": "24/26/28/30/32% (+8% / 100 SS)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.24,
+                                        0.26,
+                                        0.28,
+                                        0.3,
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 SS",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle naplní sebe a spojeneckého šampiona světlem, které jim obnoví 55/80/105/130/155 (+25% SS) zdraví a na 2 sek. jim poskytne 24/26/28/30/32% (+8% / 100 SS) k rychlosti pohybu.",
+                    "markup": "Kayle naplní sebe a spojeneckého šampiona světlem, které jim obnoví <healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% SS)</number> zdraví</healing> a na <number of=\"HasteDuration\">2</number> sek. jim poskytne <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/26/28/30/32% (+8% / 100 SS)</number> k rychlosti pohybu</speed>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "targetOrLocation",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KayleE",
+            "name": "Meč hvězdného ohně",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_e.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                550
+            ],
+            "summary": "Pasivní efekt: Nebeský meč Ctnost způsobuje bonusové magické poškození nepřátelům, na které Kayle útočí.\nAktivace: Kaylin následující útok zasáhne její cíl nebeským ohněm a způsobí mu bonusové poškození, jehož výše se odvíjí od protivníkova chybějícího zdraví.",
+            "description": "Pasivní efekt: Útoky způsobují dodatečných 15/20/25/30/35 (+20% SS) (+10% bonusového ÚP) bodů magického poškození.\nAktivace: Kaylin příští útok bude na dálku a způsobí dodatečné magické poškození ve výši 8/8.5/9/9.5/10% (+1.5% / 100 SS) chybějícího zdraví. Když Kayle dosáhne 11. úrovně, tento útok se vylepší – po zásahu cíle pak dojde k explozi, která způsobí poškození okolním nepřátelům.",
+            "details": "Tato schopnost aplikuje zásahové efekty a efekty kouzel. Příšerám v džungli může způsobit maximálně 400 bodů bonusového poškození.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Útoky způsobují dodatečných <magicDamage><number of=\"EPassiveTotalDamage\">15/20/25/30/35 (+20% SS) (+10% bonusového ÚP)</number> bodů magického poškození</magicDamage>.<br><br><spellActive>Aktivace:</spellActive> Kaylin příští útok bude na dálku a způsobí dodatečné <magicDamage>magické poškození ve výši <number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">8/8.5/9/9.5/10% (+1.5% / 100 SS)</number> chybějícího zdraví</magicDamage>. Když Kayle dosáhne <scaleLevel><number of=\"KaylePassive:LevelForPassiveRank2\">11</number>. úrovně</scaleLevel>, tento útok se vylepší – po zásahu cíle pak dojde k explozi, která způsobí poškození okolním nepřátelům.",
+            "levelUp": [
+                {
+                    "name": "Pasivní poškození",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Poškození v závislosti na chybějícím zdraví",
+                    "text": "8/8.5/9/9.5/10%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "ActiveExecutePercent": [
+                    8,
+                    8.5,
+                    9,
+                    9.5,
+                    10
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "ExplosionRadius": [
+                    350
+                ],
+                "MaxExecuteVsMonsters": [
+                    400
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBonusADRatio": [
+                    0.1
+                ],
+                "PassiveDamage": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "formulas": {
+                "ActiveTotalExecuteDamage": {
+                    "text": "8/8.5/9/9.5/10% (+1.5% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.095,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 SS",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "EPassiveTotalDamage": {
+                    "text": "15/20/25/30/35 (+20% SS) (+10% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SS",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% bonusového ÚP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "KaylePassive:LevelForPassiveRank2": {
+                    "text": "11",
+                    "parts": [
+                        {
+                            "values": [
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "{266027bf}": {
+                    "text": "100% ÚP",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveExecutePercent": [
+                            6.5,
+                            7,
+                            7.5,
+                            8,
+                            8.5
+                        ],
+                        "PassiveAPRatio": [
+                            0.14
+                        ],
+                        "PassiveBonusADRatio": [
+                            0.07
+                        ],
+                        "PassiveDamage": [
+                            5,
+                            10,
+                            15,
+                            20,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveTotalExecuteDamage": {
+                            "text": "6.5/7/7.5/8/8.5% (+1.5% / 100 SS)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.065,
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 SS",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "EPassiveTotalDamage": {
+                            "text": "5/10/15/20/25 (+14% SS) (+7% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "14% SS",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% bonusového ÚP",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Útoky způsobují dodatečných 5/10/15/20/25 (+14% SS) (+7% bonusového ÚP) bodů magického poškození.\nAktivace: Kaylin příští útok bude na dálku a způsobí dodatečné magické poškození ve výši 6.5/7/7.5/8/8.5% (+1.5% / 100 SS) chybějícího zdraví. Když Kayle dosáhne 11. úrovně, tento útok se vylepší – po zásahu cíle pak dojde k explozi, která způsobí poškození okolním nepřátelům.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Útoky způsobují dodatečných <magicDamage><number of=\"EPassiveTotalDamage\">5/10/15/20/25 (+14% SS) (+7% bonusového ÚP)</number> bodů magického poškození</magicDamage>.<br><br><spellActive>Aktivace:</spellActive> Kaylin příští útok bude na dálku a způsobí dodatečné <magicDamage>magické poškození ve výši <number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">6.5/7/7.5/8/8.5% (+1.5% / 100 SS)</number> chybějícího zdraví</magicDamage>. Když Kayle dosáhne <scaleLevel><number of=\"KaylePassive:LevelForPassiveRank2\">11</number>. úrovně</scaleLevel>, tento útok se vylepší – po zásahu cíle pak dojde k explozi, která způsobí poškození okolním nepřátelům."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KayleR",
+            "name": "Svatý soud",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100,
+                50,
+                0
+            ],
+            "costText": "100/50/0 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Kayle učiní zvoleného spojence nezranitelným a povolá bývalý Aspekt spravedlnosti, aby očistil oblast kolem cíle svatým deštěm mečů.",
+            "description": "Kayle učiní spojeneckého šampiona na 2.5 sek. nezranitelným a poté očistí oblast kolem něj, čímž způsobí 200/300/400 (+70% SS) (+100% bonusového ÚP) bodů magického poškození okolním nepřátelům.",
+            "markup": "Kayle učiní spojeneckého šampiona na <number of=\"InvulnDuration\">2.5</number> sek. nezranitelným a poté očistí oblast kolem něj, čímž způsobí <magicDamage><number of=\"TotalDamage\">200/300/400 (+70% SS) (+100% bonusového ÚP)</number> bodů magického poškození</magicDamage> okolním nepřátelům.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Velikost oblasti",
+                    "text": "675/675/775"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "140/110/80"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "100/50/0"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    675,
+                    675,
+                    775
+                ],
+                "Damage": [
+                    200,
+                    300,
+                    400
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+70% SS) (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            150,
+                            225,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/225/300 (+70% SS) (+100% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SS",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bonusového ÚP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle učiní spojeneckého šampiona na 2.5 sek. nezranitelným a poté očistí oblast kolem něj, čímž způsobí 150/225/300 (+70% SS) (+100% bonusového ÚP) bodů magického poškození okolním nepřátelům.",
+                    "markup": "Kayle učiní spojeneckého šampiona na <number of=\"InvulnDuration\">2.5</number> sek. nezranitelným a poté očistí oblast kolem něj, čímž způsobí <magicDamage><number of=\"TotalDamage\">150/225/300 (+70% SS) (+100% bonusového ÚP)</number> bodů magického poškození</magicDamage> okolním nepřátelům."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                900
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Hypertahoun",
+        "Automatický útok"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01384
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KayleBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KayleCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

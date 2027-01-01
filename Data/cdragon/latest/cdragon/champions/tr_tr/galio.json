@@ -1,0 +1,1084 @@
+{
+    "id": 3,
+    "alias": "Galio",
+    "name": "Galio",
+    "title": "Heybetli Muhafız",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/3.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 126,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 40,
+        "manaRegen": 1.9,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GalioPassive",
+            "name": "Ezen Darbe",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_passive.png",
+            "ranks": 1,
+            "summary": "Birkaç saniyede bir Galio'nun sıradaki normal saldırısı belli bir alana ilave büyü hasarı verir.",
+            "description": "Galio saldırı hızı kazanır ve etraftaki rakiplere 15–115 (Seviye 1–18) (+100% SG) (+40% YG) (+60% ilave Büyü Direnci) Büyü Hasarı verir.\nBu etkinin bekleme süresi Galio rakip şampiyon veya destansı canavarlara yetenek isabet ettirdiğinde 3 saniye azalır. Yetenek kullanımı başına bir kere tetiklenebilir.",
+            "markup": "Galio saldırı hızı kazanır ve etraftaki rakiplere <magicDamage><number of=\"TotalDamage\">15–115 (Seviye 1–18) (+100% SG) (+40% YG) (+60% ilave Büyü Direnci)</number> Büyü Hasarı</magicDamage> verir. <br><br>Bu etkinin bekleme süresi Galio rakip şampiyon veya destansı canavarlara yetenek isabet ettirdiğinde <number of=\"ChargeRatePerHit\">3</number> saniye azalır. Yetenek kullanımı başına bir kere tetiklenebilir.",
+            "values": {
+                "ChargeRatePerHit": [
+                    3
+                ],
+                "PassiveCooldown": [
+                    5
+                ]
+            },
+            "formulas": {
+                "PassiveCooldownModified": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "15–115 (Seviye 1–18) (+100% SG) (+40% YG) (+60% ilave Büyü Direnci)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                20.8824,
+                                26.7647,
+                                32.6471,
+                                38.5294,
+                                44.4118,
+                                50.2941,
+                                56.1765,
+                                62.0588,
+                                67.9412,
+                                73.8235,
+                                79.7059,
+                                85.5882,
+                                91.4706,
+                                97.3529,
+                                103.235,
+                                109.118,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "60% ilave Büyü Direnci",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GalioQ",
+            "name": "Savaş Yelleri",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Galio iki rüzgâr öbeği savurur ve öbekler birleştiğinde zaman içinde hasar veren bir hortuma dönüşür.",
+            "description": "Galio her biri 70/105/140/175/210 (+70% YG) Büyü Hasarı veren iki rüzgâr öbeği gönderir. Rüzgâr öbekleri birleştiğinde 2 saniye boyunca rakiplerin azami canının %8 (+4% YG) kadarına eşdeğer büyü hasarı veren dev bir hortuma dönüşür.",
+            "details": "Yüzdelik can hasarı orman canavarlarına en fazla 200 Hasar verebilir.",
+            "markup": "Galio her biri <magicDamage><number of=\"QMissileDamage\">70/105/140/175/210 (+70% YG)</number> Büyü Hasarı</magicDamage> veren iki rüzgâr öbeği gönderir. Rüzgâr öbekleri birleştiğinde <number of=\"SuperQDuration\">2</number> saniye boyunca rakiplerin <magicDamage>azami canının %<number of=\"PercentSuperQDamageTT\">8 (+4% YG)</number> kadarına eşdeğer büyü hasarı</magicDamage> veren dev bir hortuma dönüşür.",
+            "levelUp": [
+                {
+                    "name": "Rüzgâr Öbeği Hasarı",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "SuperQBasePercentage": [
+                    2
+                ],
+                "SuperQDuration": [
+                    2
+                ],
+                "SuperQMonsterMaxDamage": [
+                    50
+                ],
+                "TornadoTicks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PercentSuperQDamageTT": {
+                    "text": "8 (+4% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% YG",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "QMissileDamage": {
+                    "text": "70/105/140/175/210 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "SuperQMonsterMaxDamageTotal": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "{85f4c0e9}": {
+                    "text": "2 (+1% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% YG",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GalioQMissile",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQMissileR",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQSuper",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 2.1,
+                    "castRange": [
+                        120
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GalioW",
+            "name": "Durand Kalkanı",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                275
+            ],
+            "summary": "Galio savunma için güç toplayıp yavaş hareket etmeye başlar. Topladığı gücü serbest bıraktığında yakındaki rakipleri kışkırtır ve onlara hasar verir.",
+            "description": "Pasif: Galio 12/11/8 (Seviye 1/6/11) saniye boyunca hasar almadığında 8/11/14/17/20% azami can Büyü Kalkanı kazanır.\nGüç Toplamaya Başla: Galio aldığı büyü hasarını 25/30/35/40/45% (+4% / 100 YG) (+1% / 100 ilave can) (+8% / 100 ilave Büyü Direnci), fiziksel hasarı ise 12.5/15/17.5/20/22.5% (+2% / 100 YG) (+0.5% / 100 ilave can) (+4% / 100 ilave Büyü Direnci) azaltır ve kendisini %15 yavaşlatır.\nBırak: Galio rakip şampiyonları 0.5 ila 1.5 saniyeliğine kışkırtır, onlara 20/30/40/50/60 (+30% YG) ila 60/90/120/150/180 (+90% YG) Büyü Hasarı verir ve hasar azaltma etkisini 2 saniyeliğine yeniler. Kışkırtma süresi, hasar ve menzili güç toplama süresiyle bağlantılı olarak artar.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Galio <number of=\"PassiveShieldOOCTimer\">12/11/8 (Seviye 1/6/11)</number> saniye boyunca hasar almadığında <shield><number of=\"TotalPassiveShield\">8/11/14/17/20% azami can</number> Büyü Kalkanı</shield> kazanır.<br><br><charge>Güç Toplamaya Başla:</charge> Galio aldığı büyü hasarını <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 YG) (+1% / 100 ilave can) (+8% / 100 ilave Büyü Direnci)</number>, fiziksel hasarı ise <number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 YG) (+0.5% / 100 ilave can) (+4% / 100 ilave Büyü Direnci)</number> azaltır ve kendisini %<number of=\"SelfSlowPercent\">15</number> <status>yavaşlatır</status>.<br><br><release>Bırak:</release> Galio rakip şampiyonları <number of=\"CCDurationMin\">0.5</number> ila <number of=\"CCDurationMax\">1.5</number> saniyeliğine <status>kışkırtır</status>, onlara <magicDamage><number of=\"MinTotalDamage\">20/30/40/50/60 (+30% YG)</number></magicDamage> ila <magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% YG)</number> Büyü Hasarı</magicDamage> verir ve hasar azaltma etkisini <number of=\"DRLingerDuration\">2</number> saniyeliğine yeniler. Kışkırtma süresi, hasar ve menzili güç toplama süresiyle bağlantılı olarak artar.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Can Oranı",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Büyü Hasarı Azaltma",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Fiziksel Hasar Azaltma",
+                    "text": "12.5/15/17.5/20/22.5%"
+                },
+                {
+                    "name": "En Fazla Hasar",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "ApRatio": [
+                    0.0004
+                ],
+                "CCDurationMax": [
+                    1.5
+                ],
+                "CCDurationMin": [
+                    0.5
+                ],
+                "DRLingerDuration": [
+                    2
+                ],
+                "DamageReductionBase": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "HpRatio": [
+                    0.0001
+                ],
+                "MRRatio": [
+                    0.0008
+                ],
+                "MaxChargeDuration": [
+                    2
+                ],
+                "MaximumWBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MinimumWBaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "PassiveShieldHealthRatio": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "PhysicalDRPercent": [
+                    0.5
+                ],
+                "SelfSlowPercent": [
+                    15
+                ]
+            },
+            "formulas": {
+                "MagicDamageReduction": {
+                    "text": "25/30/35/40/45% (+4% / 100 YG) (+1% / 100 ilave can) (+8% / 100 ilave Büyü Direnci)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 YG",
+                            "values": [
+                                0.0004
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% / 100 ilave can",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "8% / 100 ilave Büyü Direnci",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "MaxTotalDamage": {
+                    "text": "60/90/120/150/180 (+90% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% YG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MinTotalDamage": {
+                    "text": "20/30/40/50/60 (+30% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveShieldOOCTimer": {
+                    "text": "12/11/8 (Seviye 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamageReduction": {
+                    "text": "12.5/15/17.5/20/22.5% (+2% / 100 YG) (+0.5% / 100 ilave can) (+4% / 100 ilave Büyü Direnci)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2,
+                                0.225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 YG",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 ilave can",
+                            "values": [
+                                5e-05
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "4% / 100 ilave Büyü Direnci",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassiveShield": {
+                    "text": "8/11/14/17/20% azami can",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8/11/14/17/20% azami can",
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{7a7521c1}": {
+                    "text": "2500/3000/3500/4000/4500% (+400% / 100 YG) (+100% / 100 ilave can) (+800% / 100 ilave Büyü Direnci)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "400% / 100 YG",
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "100% / 100 ilave can",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "800% / 100 ilave Büyü Direnci",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{c9a870dd}": {
+                    "text": "1250/1500/1750/2000/2250% (+200% / 100 YG) (+50% / 100 ilave can) (+400% / 100 ilave Büyü Direnci)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                12.5,
+                                15,
+                                17.5,
+                                20,
+                                22.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% / 100 YG",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "50% / 100 ilave can",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "400% / 100 ilave Büyü Direnci",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDurationMax": [
+                            1
+                        ],
+                        "PassiveShieldHealthRatio": [
+                            0.06,
+                            0.07,
+                            0.08,
+                            0.09,
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalPassiveShield": {
+                            "text": "6/7/8/9/10% azami can",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "6/7/8/9/10% azami can",
+                                    "values": [
+                                        0.06,
+                                        0.07,
+                                        0.08,
+                                        0.09,
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Galio 12/11/8 (Seviye 1/6/11) saniye boyunca hasar almadığında 6/7/8/9/10% azami can Büyü Kalkanı kazanır.\nGüç Toplamaya Başla: Galio aldığı büyü hasarını 25/30/35/40/45% (+4% / 100 YG) (+1% / 100 ilave can) (+8% / 100 ilave Büyü Direnci), fiziksel hasarı ise 12.5/15/17.5/20/22.5% (+2% / 100 YG) (+0.5% / 100 ilave can) (+4% / 100 ilave Büyü Direnci) azaltır ve kendisini %15 yavaşlatır.\nBırak: Galio rakip şampiyonları 0.5 ila 1 saniyeliğine kışkırtır, onlara 20/30/40/50/60 (+30% YG) ila 60/90/120/150/180 (+90% YG) Büyü Hasarı verir ve hasar azaltma etkisini 2 saniyeliğine yeniler. Kışkırtma süresi, hasar ve menzili güç toplama süresiyle bağlantılı olarak artar.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Galio <number of=\"PassiveShieldOOCTimer\">12/11/8 (Seviye 1/6/11)</number> saniye boyunca hasar almadığında <shield><number of=\"TotalPassiveShield\">6/7/8/9/10% azami can</number> Büyü Kalkanı</shield> kazanır.<br><br><charge>Güç Toplamaya Başla:</charge> Galio aldığı büyü hasarını <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 YG) (+1% / 100 ilave can) (+8% / 100 ilave Büyü Direnci)</number>, fiziksel hasarı ise <number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 YG) (+0.5% / 100 ilave can) (+4% / 100 ilave Büyü Direnci)</number> azaltır ve kendisini %<number of=\"SelfSlowPercent\">15</number> <status>yavaşlatır</status>.<br><br><release>Bırak:</release> Galio rakip şampiyonları <number of=\"CCDurationMin\">0.5</number> ila <number of=\"CCDurationMax\">1</number> saniyeliğine <status>kışkırtır</status>, onlara <magicDamage><number of=\"MinTotalDamage\">20/30/40/50/60 (+30% YG)</number></magicDamage> ila <magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% YG)</number> Büyü Hasarı</magicDamage> verir ve hasar azaltma etkisini <number of=\"DRLingerDuration\">2</number> saniyeliğine yeniler. Kışkırtma süresi, hasar ve menzili güç toplama süresiyle bağlantılı olarak artar."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                275
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GalioE",
+            "name": "Adalet Yumruğu",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Galio kısa süreliğine gerilip hücuma geçer ve karşısına çıkan ilk rakip şampiyonu havaya savurur.",
+            "description": "Galio devasa bir yumrukla ileri fırlar ve vurduğu ilk şampiyonu 0.75 saniyeliğine havaya savurur ve ona 100/135/170/205/240 (+100% YG) Büyü Hasarı verir. Yoluna çıkan diğer rakipler 80/108/136/164/192 (+80% YG) Büyü Hasarı alır.\nGalio bir yüzey şekline çarptığında durur.",
+            "markup": "Galio devasa bir yumrukla ileri fırlar ve vurduğu ilk şampiyonu <number of=\"KnockupDuration\">0.75</number> saniyeliğine <status>havaya savurur</status> ve ona <magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+100% YG)</number> Büyü Hasarı</magicDamage> verir. Yoluna çıkan diğer rakipler <magicDamage><number of=\"PVEDamage\">80/108/136/164/192 (+80% YG)</number> Büyü Hasarı</magicDamage> alır.<br><br>Galio bir yüzey şekline çarptığında durur.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "MinRange": [
+                    250
+                ]
+            },
+            "formulas": {
+                "PVEDamage": {
+                    "text": "80/108/136/164/192 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                108,
+                                136,
+                                164,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GalioR",
+            "name": "Kahraman Dalışı",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                4000,
+                4750,
+                5500
+            ],
+            "summary": "Galio bir takım arkadaşının konumunu iniş noktası olarak belirleyerek bölgedeki tüm takım arkadaşlarına büyü kalkanı kazandırır. Kısa bir gecikmenin ardından Galio bu konuma şiddetle inip yakınındaki rakipleri havaya savurur.",
+            "description": "Galio bir takım arkadaşının konumunu iniş noktası olarak belirleyerek bölgedeki tüm takım arkadaşlarına 5 saniyeliğine Durand Kalkanı'nın pasif kalkanını kazandırır. Daha sonra Galio iniş noktasına uçar.\nGalio yere indiğinde rakipleri 0.75 saniyeliğine havaya savurur ve onlara 150/250/350 (+70% YG) (+100% ilave Büyü Direnci) Büyü Hasarı verir.",
+            "markup": "Galio bir takım arkadaşının konumunu iniş noktası olarak belirleyerek bölgedeki tüm takım arkadaşlarına <number of=\"TemporaryWShieldDuration\">5</number> saniyeliğine <spellName>Durand Kalkanı</spellName>'nın pasif <shield>kalkanını</shield> kazandırır. Daha sonra Galio iniş noktasına uçar.<br><br>Galio yere indiğinde rakipleri <number of=\"StunDurationOuter\">0.75</number> saniyeliğine <status>havaya savurur</status> ve onlara <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% YG) (+100% ilave Büyü Direnci)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Menzil",
+                    "text": "4000/4750/5500"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "180/160/140"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDurationOuter": [
+                    0.75
+                ],
+                "TemporaryWShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% YG) (+100% ilave Büyü Direnci)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "100% ilave Büyü Direnci",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            150,
+                            300,
+                            450
+                        ],
+                        "StunDurationOuter": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/300/450 (+70% YG) (+100% ilave Büyü Direnci)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        300,
+                                        450
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% YG",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "100% ilave Büyü Direnci",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Galio bir takım arkadaşının konumunu iniş noktası olarak belirleyerek bölgedeki tüm takım arkadaşlarına 5 saniyeliğine Durand Kalkanı'nın pasif kalkanını kazandırır. Daha sonra Galio iniş noktasına uçar.\nGalio yere indiğinde rakipleri 1 saniyeliğine havaya savurur ve onlara 150/300/450 (+70% YG) (+100% ilave Büyü Direnci) Büyü Hasarı verir.",
+                    "markup": "Galio bir takım arkadaşının konumunu iniş noktası olarak belirleyerek bölgedeki tüm takım arkadaşlarına <number of=\"TemporaryWShieldDuration\">5</number> saniyeliğine <spellName>Durand Kalkanı</spellName>'nın pasif <shield>kalkanını</shield> kazandırır. Daha sonra Galio iniş noktasına uçar.<br><br>Galio yere indiğinde rakipleri <number of=\"StunDurationOuter\">1</number> saniyeliğine <status>havaya savurur</status> ve onlara <magicDamage><number of=\"TotalDamage\">150/300/450 (+70% YG) (+100% ilave Büyü Direnci)</number> Büyü Hasarı</magicDamage> verir."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.75
+            ],
+            "castRange": [
+                4000,
+                4750,
+                5500
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Savaş Büyücüsü",
+        "Kitle Kontrolü"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02337
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

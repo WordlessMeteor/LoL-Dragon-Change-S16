@@ -1,0 +1,1195 @@
+{
+    "id": 887,
+    "alias": "Gwen",
+    "name": "关",
+    "title": "圣启织偶",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/887.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 5.2,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 115,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 330,
+        "manaPerLevel": 40,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GwenP",
+            "name": "千刀万剐",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_passive.png",
+            "ranks": 1,
+            "summary": "关的攻击会根据目标生命造成额外魔法伤害。她自身会获得相当于此效果对英雄造成部分伤害的回复量。",
+            "description": "关的普攻在命中时会造成额外1% (+0.6% / 100 法术强度)最大生命值的魔法伤害。如果攻击的目标是敌方英雄，会为关提供治疗效果，治疗量相当于该技能伤害的67%。最多可获得12–40 (等级 1–18) (+7% 法术强度)治疗。",
+            "details": "对野怪最大伤害：3 (+5% 法术强度)。对低于 40% 生命的小兵造成 8–30 (等级 1–18) 额外伤害。",
+            "markup": "关的普攻在命中时会造成额外<magicDamage><number of=\"PercentHealth1000Cuts\" times=\"100\" unit=\"%\">1% (+0.6% / 100 法术强度)</number>最大生命值的魔法伤害</magicDamage>。如果攻击的目标是敌方英雄，会为关提供治疗效果，治疗量相当于该技能<healing>伤害的<number of=\"HealingPercent\" times=\"100\" unit=\"%\">67%</number></healing>。最多可获得<healing><number of=\"HealCap\">12–40 (等级 1–18) (+7% 法术强度)</number></healing>治疗。<br>",
+            "values": {
+                "ExecuteThreshold": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "ExecuteDamage": {
+                    "text": "8–30 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9.29412,
+                                10.5882,
+                                11.8824,
+                                13.1765,
+                                14.4706,
+                                15.7647,
+                                17.0588,
+                                18.3529,
+                                19.6471,
+                                20.9412,
+                                22.2353,
+                                23.5294,
+                                24.8235,
+                                26.1176,
+                                27.4118,
+                                28.7059,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "HealCap": {
+                    "text": "12–40 (等级 1–18) (+7% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                13.6471,
+                                15.2941,
+                                16.9412,
+                                18.5882,
+                                20.2353,
+                                21.8824,
+                                23.5294,
+                                25.1765,
+                                26.8235,
+                                28.4706,
+                                30.1176,
+                                31.7647,
+                                33.4118,
+                                35.0588,
+                                36.7059,
+                                38.3529,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% 法术强度",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                },
+                "HealingPercent": {
+                    "text": "67%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.67
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "3 (+5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 法术强度",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxQTooltip": {
+                    "text": "6% (+3.6% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.6% / 100 法术强度",
+                            "values": [
+                                0.00036
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxRTooltip": {
+                    "text": "9% (+5.4% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5.4% / 100 法术强度",
+                            "values": [
+                                0.00054
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealth1000Cuts": {
+                    "text": "1% (+0.6% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.6% / 100 法术强度",
+                            "values": [
+                                6e-05
+                            ]
+                        }
+                    ]
+                },
+                "{4097817a}": {
+                    "text": "5% (+3% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 法术强度",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "{4197830d}": {
+                    "text": "3% (+1.8% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.8% / 100 法术强度",
+                            "values": [
+                                0.00018
+                            ]
+                        }
+                    ]
+                },
+                "{540bce84}": {
+                    "text": "100% (+60% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% / 100 法术强度",
+                            "values": [
+                                0.006
+                            ]
+                        }
+                    ]
+                },
+                "{5bade13c}": {
+                    "text": "1/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1/层",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GwenQ",
+            "name": "剪剪！",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6.5,
+                5.75,
+                5,
+                4.25,
+                3.5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                450
+            ],
+            "summary": "关在一个锥形范围裁剪她的剪刀最多 6 次，造成魔法伤害。关的每次裁剪会对正中央的敌人造成真实伤害并对他们附加她的被动技能。",
+            "description": "被动：关的每次普攻在命中敌人时会获得 1 层叠层（最多 4 层，持续 6 秒）。\n主动：消耗所有叠层。关进行一次裁剪，造成 10/14/18/22/26 (+5% 法术强度) 魔法伤害，每消耗 1 层叠层便会多进行一次裁剪。接着会进行一次最终裁剪，造成 60/85/110/135/160 (+35% 法术强度) 魔法伤害。\n每次裁剪的中央区域会将伤害的 50% 改为造成真实伤害，并对命中的敌人附加千刀万剐。\n对小兵造成 80% 伤害。\n低于 20% 生命的小兵将改为受到 1000% 额外伤害，而不是减少伤害。",
+            "details": "最大伤害：110/155/200/245/290 (+60% 法术强度)，再加上来自千刀万剐的 6% (+3.6% / 100 法术强度) 比例生命。",
+            "markup": "<spellPassive>被动</spellPassive>：关的每次普攻在命中敌人时会获得 1 层叠层（最多 4 层，持续 <number of=\"BuffDuration\">6</number> 秒）。<br><br><spellActive>主动</spellActive>：消耗所有叠层。关进行一次裁剪，造成 <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% 法术强度)</number> 魔法伤害</magicDamage>，每消耗 1 层叠层便会多进行一次裁剪。接着会进行一次最终裁剪，造成 <magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+35% 法术强度)</number> 魔法伤害</magicDamage>。<br><br>每次裁剪的中央区域会将伤害的 <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number> 改为造成<trueDamage>真实伤害</trueDamage>，并对命中的敌人附加<spellName>千刀万剐</spellName>。<br><rules><br>对小兵造成 <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> 伤害。<br>低于 <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> 生命的小兵将改为受到 <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> 额外伤害，而不是减少伤害。</rules>",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "6.5/5.75/5/4.25/3.5"
+                },
+                {
+                    "name": "起始伤害",
+                    "text": "10/14/18/22/26"
+                },
+                {
+                    "name": "最终剪裁的伤害",
+                    "text": "60/85/110/135/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "ExecuteBonus": [
+                    1000
+                ],
+                "ExecuteThreshold": [
+                    0.2
+                ],
+                "InitialArcLength": [
+                    475
+                ],
+                "MiniDamageRatio": [
+                    0.2
+                ],
+                "MiniSwipeAPRatio": [
+                    0.05
+                ],
+                "MiniSwipeBaseDamage": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "MinionMod": [
+                    0.8
+                ],
+                "SwipeDamageBase": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "TrueDamageConversion": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "FinalSwipeDamage": {
+                    "text": "60/85/110/135/160 (+35% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 法术强度",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "110/155/200/245/290 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                155,
+                                200,
+                                245,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MiniSwipeDamage": {
+                    "text": "10/14/18/22/26 (+5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                14,
+                                18,
+                                22,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 法术强度",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "60/85/110/135/160 (+40% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "110/155/200/245/290 (+65% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        155,
+                                        200,
+                                        245,
+                                        290
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 法术强度",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：关的每次普攻在命中敌人时会获得 1 层叠层（最多 4 层，持续 6 秒）。\n主动：消耗所有叠层。关进行一次裁剪，造成 10/14/18/22/26 (+5% 法术强度) 魔法伤害，每消耗 1 层叠层便会多进行一次裁剪。接着会进行一次最终裁剪，造成 60/85/110/135/160 (+40% 法术强度) 魔法伤害。\n每次裁剪的中央区域会将伤害的 50% 改为造成真实伤害，并对命中的敌人附加千刀万剐。\n对小兵造成 80% 伤害。\n低于 20% 生命的小兵将改为受到 1000% 额外伤害，而不是减少伤害。",
+                    "markup": "<spellPassive>被动</spellPassive>：关的每次普攻在命中敌人时会获得 1 层叠层（最多 4 层，持续 <number of=\"BuffDuration\">6</number> 秒）。<br><br><spellActive>主动</spellActive>：消耗所有叠层。关进行一次裁剪，造成 <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% 法术强度)</number> 魔法伤害</magicDamage>，每消耗 1 层叠层便会多进行一次裁剪。接着会进行一次最终裁剪，造成 <magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+40% 法术强度)</number> 魔法伤害</magicDamage>。<br><br>每次裁剪的中央区域会将伤害的 <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number> 改为造成<trueDamage>真实伤害</trueDamage>，并对命中的敌人附加<spellName>千刀万剐</spellName>。<br><rules><br>对小兵造成 <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> 伤害。<br>低于 <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> 生命的小兵将改为受到 <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> 额外伤害，而不是减少伤害。</rules>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.25
+                        ],
+                        "SwipeDamageBase": [
+                            50,
+                            70,
+                            90,
+                            110,
+                            130
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "50/70/90/110/130 (+25% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% 法术强度",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "100/140/180/220/260 (+50% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：关的每次普攻在命中敌人时会获得 1 层叠层（最多 4 层，持续 6 秒）。\n主动：消耗所有叠层。关进行一次裁剪，造成 10/14/18/22/26 (+5% 法术强度) 魔法伤害，每消耗 1 层叠层便会多进行一次裁剪。接着会进行一次最终裁剪，造成 50/70/90/110/130 (+25% 法术强度) 魔法伤害。\n每次裁剪的中央区域会将伤害的 50% 改为造成真实伤害，并对命中的敌人附加千刀万剐。\n对小兵造成 80% 伤害。\n低于 20% 生命的小兵将改为受到 1000% 额外伤害，而不是减少伤害。",
+                    "markup": "<spellPassive>被动</spellPassive>：关的每次普攻在命中敌人时会获得 1 层叠层（最多 4 层，持续 <number of=\"BuffDuration\">6</number> 秒）。<br><br><spellActive>主动</spellActive>：消耗所有叠层。关进行一次裁剪，造成 <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% 法术强度)</number> 魔法伤害</magicDamage>，每消耗 1 层叠层便会多进行一次裁剪。接着会进行一次最终裁剪，造成 <magicDamage><number of=\"FinalSwipeDamage\">50/70/90/110/130 (+25% 法术强度)</number> 魔法伤害</magicDamage>。<br><br>每次裁剪的中央区域会将伤害的 <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number> 改为造成<trueDamage>真实伤害</trueDamage>，并对命中的敌人附加<spellName>千刀万剐</spellName>。<br><rules><br>对小兵造成 <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> 伤害。<br>低于 <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> 生命的小兵将改为受到 <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> 额外伤害，而不是减少伤害。</rules>"
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "GwenQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GwenW",
+            "name": "圣雾丝缕",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "summary": "关召唤圣雾来保护自己免受圣雾外敌人的伤害。她只会被进入圣雾内的敌人选为目标。",
+            "description": "关召唤圣雾，使她在离开前对圣雾之外的所有敌人（防御塔除外）来说处于无法被锁定的状态，持续 4 秒或直到她离开圣雾为止。在身处圣雾内时，关获得 22/24/26/28/30 (+7% 法术强度) 物理防御和 魔法防御。\n关可以再次施放此技能，来将圣雾召唤到她所在的位置，但只有一次机会。关在第一次尝试离开圣雾时会自动再次施放。",
+            "markup": "关召唤圣雾，使她在离开前对圣雾之外的所有敌人（防御塔除外）来说处于无法被锁定的状态，持续 <number of=\"ZoneDuration\">4</number> 秒或直到她离开圣雾为止。在身处圣雾内时，关获得 <number of=\"TotalResists\">22/24/26/28/30 (+7% 法术强度)</number> <scaleArmor> 物理防御</scaleArmor>和 <scaleMR> 魔法防御</scaleMR>。<br><br>关可以<recast>再次施放</recast>此技能，来将圣雾召唤到她所在的位置，但只有一次机会。关在第一次尝试离开圣雾时会自动<recast>再次施放</recast>。",
+            "levelUp": [
+                {
+                    "name": "额外双防",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "BaseResists": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "DashTargetForgiveness": [
+                    125
+                ],
+                "NewDashCooldown": [
+                    2
+                ],
+                "PullOffset": [
+                    75
+                ],
+                "RecastDelay": [
+                    0.5
+                ],
+                "ZONE_VARS": [
+                    0
+                ],
+                "ZoneDuration": [
+                    4
+                ],
+                "ZonePullSpeed": [
+                    2000
+                ],
+                "ZoneRadius": [
+                    370
+                ],
+                "ZoneWallOffset": [
+                    -100
+                ]
+            },
+            "formulas": {
+                "TotalResists": {
+                    "text": "22/24/26/28/30 (+7% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% 法术强度",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GwenE",
+            "name": "剪步如飞",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 魔力",
+            "summary": "关短距离冲刺并强化她的攻击距离、攻击速度以及附加魔法伤害的命中效果，持续数秒。如果在持续时间内攻击到一名敌人会返还此技能部分冷却时间。",
+            "description": "关冲刺并强化她的攻击 4 秒。\n强化攻击获得30/42.5/55/67.5/80% 攻击速度、 15 (+20% 法术强度) 魔法伤害附加 命中效果与75 攻击距离，并且首次攻击在命中一名敌人时会返还此技能25/35/45/55/65% 冷却时间。",
+            "markup": "关冲刺并强化她的攻击 <number of=\"BuffDuration\">4</number> 秒。<br><br>强化攻击获得<attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">30/42.5/55/67.5/80%</number> 攻击速度</attackSpeed>、 <magicDamage><number of=\"OnHitDamage\">15 (+20% 法术强度)</number> 魔法伤害</magicDamage>附加 <OnHit>命中效果</OnHit>与<number of=\"BonusAttackRange\">75</number> 攻击距离，并且首次攻击在命中一名敌人时会返还此技能<number of=\"CDRefund\" times=\"100\" unit=\"%\">25/35/45/55/65%</number> 冷却时间。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "30/42.5/55/67.5/80%"
+                },
+                {
+                    "name": "冷却时间返还",
+                    "text": "0.25/0.35/0.45/0.55/0.65"
+                }
+            ],
+            "values": {
+                "BaseAttackSpeed": [
+                    30,
+                    42.5,
+                    55,
+                    67.5,
+                    80
+                ],
+                "BaseDamage": [
+                    15
+                ],
+                "BonusAttackRange": [
+                    75
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CDRefund": [
+                    0.25,
+                    0.35,
+                    0.45,
+                    0.55,
+                    0.65
+                ],
+                "DashRange": [
+                    350
+                ],
+                "DashSpeed": [
+                    800
+                ],
+                "WallCheatDistance": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "30/42.5/55/67.5/80%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.425,
+                                0.55,
+                                0.675,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "15 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GwenR",
+            "name": "飞针走线",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1200
+            ],
+            "summary": "关掷出一根针，使被击中的敌人减速，对其造成魔法伤害，并对命中的英雄施加千刀万剐。\n此技能最多可以再施放两次，每次施放都会掷出额外的针，并造成额外伤害。",
+            "description": "第一次施放：投掷出 1 根针，对命中的所有敌人造成 30/50/70 (+10% 法术强度) 魔法伤害，持续 1.5 秒的 40/50/60%缓速，并附加千刀万剐。关可以在 6 秒内再次施放此技能，最多再施放 2 次（每次施放之间有 1 秒的冷却时间）。\n第二次施放：发射出 3 根针，造成 90/150/210 (+30% 法术强度) 魔法伤害\n第三次施放：发射出 5 根针，造成 150/250/350 (+50% 法术强度) 魔法伤害",
+            "details": "命中相同单位的后续飞针改为造成 15/20/25% 缓速效果。\n最大伤害：270/450/630 (+90% 法术强度)，加上来自的千刀万剐的 9% (+5.4% / 100 法术强度) 最大生命伤害。",
+            "markup": "<spellActive>第一次施放：</spellActive>投掷出 1 根针，对命中的所有敌人造成 <magicDamage><number of=\"TotalDamage\">30/50/70 (+10% 法术强度)</number> 魔法伤害</magicDamage>，持续 <number of=\"DebuffDuration\">1.5</number> 秒的 <number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number><status>缓速</status>，并附加<spellName>千刀万剐</spellName>。关可以在 6 秒内<recast>再次施放</recast>此技能，最多再施放 2 次（每次施放之间有 <number of=\"LockoutTime\">1</number> 秒的冷却时间）。<br><br><recast>第二次施放：</recast>发射出 3 根针，造成 <magicDamage><number of=\"TotalDamage3\">90/150/210 (+30% 法术强度)</number> 魔法伤害</magicDamage><br><recast>第三次施放：</recast>发射出 5 根针，造成 <magicDamage><number of=\"TotalDamage5\">150/250/350 (+50% 法术强度)</number> 魔法伤害</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "基础伤害",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "缓速",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70
+                ],
+                "DebuffDuration": [
+                    1.5
+                ],
+                "InitialSlow": [
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "LockoutTime": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.15
+                ],
+                "SubsequentSlow": [
+                    -0.15,
+                    -0.2,
+                    -0.25
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "270/450/630 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                270,
+                                450,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage3": {
+                    "text": "90/150/210 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                150,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage5": {
+                    "text": "150/250/350 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            25,
+                            50,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "225/450/675 (+90% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        225,
+                                        450,
+                                        675
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 法术强度",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "25/50/75 (+10% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% 法术强度",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage3": {
+                            "text": "75/150/225 (+30% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        150,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 法术强度",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage5": {
+                            "text": "125/250/375 (+50% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        250,
+                                        375
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "第一次施放：投掷出 1 根针，对命中的所有敌人造成 25/50/75 (+10% 法术强度) 魔法伤害，持续 1.5 秒的 40/50/60%缓速，并附加千刀万剐。关可以在 6 秒内再次施放此技能，最多再施放 2 次（每次施放之间有 1 秒的冷却时间）。\n第二次施放：发射出 3 根针，造成 75/150/225 (+30% 法术强度) 魔法伤害\n第三次施放：发射出 5 根针，造成 125/250/375 (+50% 法术强度) 魔法伤害",
+                    "markup": "<spellActive>第一次施放：</spellActive>投掷出 1 根针，对命中的所有敌人造成 <magicDamage><number of=\"TotalDamage\">25/50/75 (+10% 法术强度)</number> 魔法伤害</magicDamage>，持续 <number of=\"DebuffDuration\">1.5</number> 秒的 <number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number><status>缓速</status>，并附加<spellName>千刀万剐</spellName>。关可以在 6 秒内<recast>再次施放</recast>此技能，最多再施放 2 次（每次施放之间有 <number of=\"LockoutTime\">1</number> 秒的冷却时间）。<br><br><recast>第二次施放：</recast>发射出 3 根针，造成 <magicDamage><number of=\"TotalDamage3\">75/150/225 (+30% 法术强度)</number> 魔法伤害</magicDamage><br><recast>第三次施放：</recast>发射出 5 根针，造成 <magicDamage><number of=\"TotalDamage5\">125/250/375 (+50% 法术强度)</number> 魔法伤害</magicDamage>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GwenRMis",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "GwenRRecast",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "持续伤害",
+        "决斗型"
+    ],
+    "since": "11.7",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0149
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GwenBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "GwenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

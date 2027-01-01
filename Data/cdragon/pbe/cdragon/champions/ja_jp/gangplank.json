@@ -1,0 +1,852 @@
+{
+    "id": 41,
+    "alias": "Gangplank",
+    "name": "ガングプランク",
+    "title": "大海原の大災厄",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GangplankPassive",
+            "name": "背水の銃剣",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
+            "ranks": 1,
+            "summary": "数秒毎に近接攻撃で敵に火を点ける。",
+            "description": "近接通常攻撃で対象に火を点け、2.5秒かけて50–250 (レベル 1–18) (+100% 増加攻撃力)の確定ダメージを追加で与える。また、2秒間、自身の移動速度が15–30% (レベル 1–18)増加する。\n「火薬樽」を破壊すると、このスキルのクールダウンが解消されて、同じように移動速度が増加する。",
+            "details": "タワーに対するダメージは50%になる。\n偽りの発砲ではこのスキルは適用されない。",
+            "markup": "近接通常攻撃で対象に火を点け、<number of=\"DoTDuration\">2.5</number>秒かけて<trueDamage><number of=\"TotalDamage\">50–250 (レベル 1–18) (+100% 増加攻撃力)</number>の確定ダメージ</trueDamage>を追加で与える。また、<number of=\"MoveSpeedDuration\">2</number>秒間、自身の<speed>移動速度が<number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15–30% (レベル 1–18)</number></speed>増加する。<br><br><keywordMajor>「火薬樽」</keywordMajor>を破壊すると、このスキルのクールダウンが解消されて、同じように<speed>移動速度</speed>が増加する。",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Cooldown": [
+                    15
+                ],
+                "DoTDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "TurretDamageMult": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "15–30% (レベル 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.158824,
+                                0.167647,
+                                0.176471,
+                                0.185294,
+                                0.194118,
+                                0.202941,
+                                0.211765,
+                                0.220588,
+                                0.229412,
+                                0.238235,
+                                0.247059,
+                                0.255882,
+                                0.264706,
+                                0.273529,
+                                0.282353,
+                                0.291176,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–250 (レベル 1–18) (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                61.7647,
+                                73.5294,
+                                85.2941,
+                                97.0588,
+                                108.824,
+                                120.588,
+                                132.353,
+                                144.118,
+                                155.882,
+                                167.647,
+                                179.412,
+                                191.176,
+                                202.941,
+                                214.706,
+                                226.471,
+                                238.235,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            10
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GangplankQWrapper",
+            "name": "偽りの発砲",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4.5
+            ],
+            "cost": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "50/45/40/35/30 マナ",
+            "range": [
+                625
+            ],
+            "summary": "対象を撃ち抜き、そのユニットを倒すことでゴールドを奪うことができる。",
+            "description": "弾丸を発射し10/40/70/100/130 (+100% 攻撃力)の物理ダメージを与える。このスキルで対象を倒すと、追加で3/4/5/6/7ゴールドと4/5/6/7/8シルバーサーペントを獲得する。\nシルバーサーペントはショップで「一斉砲撃」をアップグレードする際に使用する。",
+            "details": "弾丸には通常攻撃時効果(「背水の銃剣」は除く)が適用される。またクリティカル判定を持ち、クリティカル時は20/80/140/200/260 (+200% 攻撃力)の物理ダメージを与える。",
+            "markup": "弾丸を発射し<physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。このスキルで対象を倒すと、追加で3/4/5/6/7ゴールドと4/5/6/7/8シルバーサーペントを獲得する。<br><br>シルバーサーペントはショップで<spellName>「一斉砲撃」</spellName>をアップグレードする際に使用する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "追加ゴールド",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "追加シルバーサーペント",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CherryRatio": [
+                    0.07
+                ],
+                "CritDamageMod": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldProc": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "ManaRefundPercent": [
+                    0
+                ],
+                "PlunderThreshold": [
+                    500
+                ],
+                "SSProc": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "SpellDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "ShotCrit": {
+                    "text": "20/80/140/200/260 (+200% 攻撃力)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/80/140/200/260",
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "ShotDamage": {
+                    "text": "10/40/70/100/130 (+100% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "弾丸を発射し10/40/70/100/130 (+100% 攻撃力)の物理ダメージを与える。対象がチャンピオンの場合、与えたダメージの7%にあたるゴールドとシルバーサーペントを獲得する。このスキルで対象を倒すと、追加で3/4/5/6/7ゴールドと4/5/6/7/8シルバーサーペントを獲得する。\nシルバーサーペントはショップで「一斉砲撃」をアップグレードする際に使用する。",
+                    "markup": "弾丸を発射し<physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。対象がチャンピオンの場合、与えたダメージの<number of=\"CherryRatio\" times=\"100\" unit=\"%\">7%</number>にあたるゴールドとシルバーサーペントを獲得する。このスキルで対象を倒すと、追加で3/4/5/6/7ゴールドと4/5/6/7/8シルバーサーペントを獲得する。<br><br>シルバーサーペントはショップで<spellName>「一斉砲撃」</spellName>をアップグレードする際に使用する。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "GangplankQProceed",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                },
+                {
+                    "spell": "GangplankQProceedCrit",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "GangplankW",
+            "name": "壊血病治癒",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 マナ",
+            "summary": "オレンジをかじり、自身が受けている行動妨害効果を解消し、体力を回復する。",
+            "description": "オレンジを大量摂取して、行動妨害効果をすべて解除し、45/70/95/120/145 (+90% 魔力)(+減少体力の13%)を回復する。",
+            "markup": "オレンジを大量摂取して、<status>行動妨害効果</status>をすべて解除し、<healing><number of=\"BaseHealth\">45/70/95/120/145 (+90% 魔力)</number>(+減少体力の<number of=\"PercentHeal\" unit=\"%\">13%</number>)</healing>を回復する。",
+            "levelUp": [
+                {
+                    "name": "体力回復量",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BuffDuration_unused": [
+                    0.25
+                ],
+                "HasteAmount": [
+                    200
+                ],
+                "PercentHeal": [
+                    13
+                ],
+                "SteroidAmount_unused": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "formulas": {
+                "BaseHealth": {
+                    "text": "45/70/95/120/145 (+90% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GangplankE",
+            "name": "火薬樽",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_e.png",
+            "ranks": 5,
+            "costText": "コスト無し",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "指定地点に火薬樽を設置する。火薬樽はガングプランクが攻撃すると爆発し、範囲内の敵にその攻撃と同じダメージを与え、スロウ効果を付与する。",
+            "description": "自身および敵チャンピオンが通常攻撃可能な「火薬樽」を25秒間設置する。敵が破壊した場合、樽はそのまま消滅する。自身が破壊した場合、樽は爆発して2秒間40/50/60/70/80%のスロウ効果を付与し、物理防御の40%を無視して通常攻撃のダメージを与える。チャンピオンに対しては、追加で75/95/115/135/155の物理ダメージを与える。\n樽の体力は2/1/0.5 (レベル 1/7/13)秒ごとに減少していく。爆発した樽と爆発範囲が重なっている樽は誘爆するが、同じ対象には1回しかダメージを与えない。「偽りの発砲」による樽の爆発で対象を倒した場合、追加ゴールドを獲得する。",
+            "details": "樽の体力減少値は、チャンピオンレベルが7および13になった際に増加する。",
+            "markup": "自身および敵チャンピオンが通常攻撃可能な「火薬樽」を<number of=\"BarrelDuration\">25</number>秒間設置する。敵が破壊した場合、樽はそのまま消滅する。自身が破壊した場合、樽は爆発して<number of=\"DebuffDuration\">2</number>秒間<number of=\"FinalSlowAmount\" unit=\"%\">40/50/60/70/80%</number>の<status>スロウ効果</status>を付与し、物理防御の<number of=\"BarrelArmorPenetration\" unit=\"%\">40%</number>を無視して<physicalDamage>通常攻撃のダメージ</physicalDamage>を与える。チャンピオンに対しては、追加で<physicalDamage><number of=\"BonusDamageToChampions\">75/95/115/135/155</number>の物理ダメージ</physicalDamage>を与える。<br><br>樽の体力は<number of=\"BarrelDecayTime\">2/1/0.5 (レベル 1/7/13)</number>秒ごとに減少していく。爆発した樽と爆発範囲が重なっている樽は誘爆するが、同じ対象には1回しかダメージを与えない。<spellName>「偽りの発砲」</spellName>による樽の爆発で対象を倒した場合、追加ゴールドを獲得する。",
+            "levelUp": [
+                {
+                    "name": "チャンピオンへの追加ダメージ",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "最大チャージ数",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "リチャージ時間",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "BarrelArmorPenetration": [
+                    40
+                ],
+                "BarrelBaseDecay": [
+                    2
+                ],
+                "BarrelDuration": [
+                    25
+                ],
+                "BarrelEnemyGoldBounty": [
+                    10
+                ],
+                "BarrelSlow": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "BonusDamageToChampions": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "CooldownBetweenBarrels": [
+                    0.5
+                ],
+                "DebuffDuration": [
+                    2
+                ],
+                "MaxBarrels": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MinionDamagePercentage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BarrelDecayTime": {
+                    "text": "2/1/0.5 (レベル 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FinalSlowAmount": {
+                    "text": "40/50/60/70/80",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GangplankEBarrelFuseMissile",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GangplankR",
+            "name": "一斉砲撃",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                30000
+            ],
+            "summary": "海賊船に合図を送って指定したエリアを砲撃させ、効果範囲内の敵にスロウ効果とダメージを与える。",
+            "description": "海賊船に合図を送り、8秒かけてマップ上の任意の場所を12回砲撃させる。それぞれの砲撃で0.5秒間30%のスロウ効果と40/70/100 (+10% 魔力)の魔法ダメージを与える。最大ダメージ: 480/840/1200 (+120% 魔力)\nこのスキルは「偽りの発砲」で集めたシルバーサーペントを使ってショップでアップグレードできる。\n乱れ撃ち: 砲撃回数が6回増加する。\n死の女神: 巨大な砲弾を放ち、120/210/300 (+30% 魔力)の確定ダメージを与え、1秒間、75%のスロウ効果を付与する。\n士気上昇: 2秒間、「一斉砲撃」の範囲内の味方の移動速度が40%増加する。",
+            "markup": "海賊船に合図を送り、<number of=\"ZoneDuration\">8</number>秒かけてマップ上の任意の場所を<number of=\"TotalWavesTooltip\">12</number>回砲撃させる。それぞれの砲撃で<number of=\"SlowDuration\">0.5</number>秒間<number of=\"SlowPercent\" unit=\"%\">30%</number>の<status>スロウ効果</status>と<magicDamage><number of=\"OneWaveDamage\">40/70/100 (+10% 魔力)</number>の魔法ダメージ</magicDamage>を与える。最大ダメージ: <number of=\"TotalDamageTooltip\">480/840/1200 (+120% 魔力)</number><br><br>このスキルは<spellName>「偽りの発砲」</spellName>で集めたシルバーサーペントを使ってショップでアップグレードできる。<br><br><spellName>乱れ撃ち</spellName>: 砲撃回数が6回増加する。<br><spellName>死の女神</spellName>: 巨大な砲弾を放ち、<trueDamage><number of=\"DeathsDaughterDamage\">120/210/300 (+30% 魔力)</number>の確定ダメージ</trueDamage>を与え、<number of=\"DeathsDaughterSlowDuration\">1</number>秒間、<number of=\"DeathsDaughterSlow\" unit=\"%\">75%</number>の<status>スロウ効果</status>を付与する。<br><spellName>士気上昇</spellName>: <number of=\"RaiseMoraleHasteDuration\">2</number>秒間、「一斉砲撃」の範囲内の味方の<speed>移動速度が<number of=\"RaiseMoraleHaste\" unit=\"%\">40%</number></speed>増加する。",
+            "levelUp": [
+                {
+                    "name": "砲撃毎のダメージ",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "CannonDelay": [
+                    0.5
+                ],
+                "CannonInterval": [
+                    2
+                ],
+                "DamagePerWave": [
+                    40,
+                    70,
+                    100
+                ],
+                "DeathsDaughterBaseDamage": [
+                    120,
+                    210,
+                    300
+                ],
+                "DeathsDaughterSlow": [
+                    75
+                ],
+                "DeathsDaughterSlowDuration": [
+                    1
+                ],
+                "RaiseMoraleHaste": [
+                    40
+                ],
+                "RaiseMoraleHasteDuration": [
+                    2
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    30
+                ],
+                "TotalWavesTooltip": [
+                    12
+                ],
+                "ZoneDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DeathsDaughterDamage": {
+                    "text": "120/210/300 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "OneWaveDamage": {
+                    "text": "40/70/100 (+10% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "480/840/1200 (+120% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                480,
+                                840,
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 魔力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                30000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "範囲効果",
+        "バースト"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

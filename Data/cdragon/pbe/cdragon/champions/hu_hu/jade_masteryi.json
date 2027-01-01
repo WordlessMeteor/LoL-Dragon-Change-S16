@@ -1,0 +1,572 @@
+{
+    "id": 60011,
+    "alias": "Jade_MasterYi",
+    "name": "Master Yi",
+    "title": "A wuju nagymester",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60011.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.98,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 530,
+        "healthPerLevel": 86,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 36,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MasterYiPassive",
+            "name": "Kettős vágás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_doublestrike.png",
+            "ranks": 1,
+            "summary": "Master Yi támadása időnként kétszer talál be.",
+            "description": "Master Yi támadása 15% eséllyel kétszer talál be.",
+            "markup": "Master Yi támadása <number of=\"DoubleStrikeChance\" unit=\"%\">15%</number> eséllyel kétszer talál be.",
+            "values": {
+                "DoubleStrikeChance": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MasterYiAlphaStrike",
+            "name": "Alfa-csapás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_leapstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Master Yi szemkápráztató sebességgel átugorja a harcmezőt, és fizikai sebzést okoz az útjába eső ellenfeleknek. Az Alfa-csapás kritikus csapást érhet el, valamint bónusz fizikai sebzést okoz a minionoknak és a szörnyeknek. Az alaptámadások csökkentik az Alfa-csapás töltési idejét.",
+            "description": "Master Yi átugorja a harcmezőt, és legfeljebb 4 ellenfélre lesújt, 100/150/200/250/300 (+100% varázserő) varázssebzést okozva nekik. 50% eséllyel 260/320/380/440/500 bónusz varázssebzést okoz a minionoknak és a szörnyeknek.",
+            "markup": "Master Yi átugorja a harcmezőt, és legfeljebb 4 ellenfélre lesújt, <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% varázserő)</number> varázssebzést</magicDamage> okozva nekik. <number of=\"MonsterDamageProcChance\" times=\"100\" unit=\"%\">50%</number> eséllyel <magicDamage><number of=\"TotalMonsterDamage\">260/320/380/440/500</number> bónusz varázssebzést</magicDamage> okoz a minionoknak és a szörnyeknek.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Szörnyek elleni bónusz sebzés",
+                    "text": "260/320/380/440/500"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "MonsterDamageProcChance": [
+                    0.5
+                ],
+                "TotalMonsterDamage": [
+                    260,
+                    320,
+                    380,
+                    440,
+                    500
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "360/470/580/690/800 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                360,
+                                470,
+                                580,
+                                690,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "missiles": [
+                {
+                    "spell": "Jade_MasterYiAlphaStrike",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_MasterYiAlphaStrikeBounce",
+                    "speed": 2000,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MasterYiMeditate",
+            "name": "Meditáció",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus.png",
+            "ranks": 5,
+            "cooldown": [
+                35
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi pusztán a tudata erejével felfrissíti magát, visszatölti az életerejét, valamint a töltés ideje alatt kevesebb sebzést szenved el.",
+            "description": "Master Yi varázsolni kezd, és 5 másodperc alatt 200/350/500/650/800 (+200% varázserő) életerőt nyer vissza. Varázslás közben Master Yi 100/150/200/250/300 páncélt és varázsellenállást kap.",
+            "markup": "Master Yi varázsolni kezd, és <number of=\"Duration\">5</number> másodperc alatt <healing><number of=\"TotalHeal\">200/350/500/650/800 (+200% varázserő)</number> életerőt</healing> nyer vissza. Varázslás közben Master Yi <scaleArmor><number of=\"DefenseStat\">100/150/200/250/300</number> páncélt</scaleArmor> és <scaleMR>varázsellenállást</scaleMR> kap.",
+            "levelUp": [
+                {
+                    "name": "Visszanyert életerő",
+                    "text": "200/350/500/650/800"
+                },
+                {
+                    "name": "Páncél és varázsellenállás",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "BaseHeal": [
+                    200,
+                    350,
+                    500,
+                    650,
+                    800
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DefenseStat": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    5
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "200/350/500/650/800 (+200% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500,
+                                650,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% varázserő",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MasterYiWujuStyle",
+            "name": "Wuju stílus",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_sunderingstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi megtanulja a Wuju fogásait, ezzel passzívan növeli a sebzését. A Wuju stílus aktiválása az alaptámadásokra bónusz tényleges sebzést ad, de ekkor a passzív bónusz elveszik a töltési idő alatt.",
+            "description": "Passzív: Master Yi 15/20/25/30/35 sebzésre tesz szert.\nAktív: Master Yi 10 másodpercig 30/40/50/60/70 sebzésre tesz szert, de elveszíti a passzív bónuszt, amíg újra elérhetővé nem válik a képesség.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Master Yi <physicalDamage><number of=\"PassiveAD\">15/20/25/30/35</number> sebzésre</physicalDamage> tesz szert.<br><br><spellActive>Aktív:</spellActive> Master Yi <number of=\"Duration\">10</number> másodpercig <physicalDamage><number of=\"PassiveAD\" times=\"2\">30/40/50/60/70</number> sebzésre</physicalDamage> tesz szert, de elveszíti a passzív bónuszt, amíg újra elérhetővé nem válik a képesség.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    10
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ],
+                "PassiveAD": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MasterYiHighlander",
+            "name": "Hegylakó",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus2.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Master Yi páratlan ügyességgel mozog, átmenetileg megnő a mozgási és a támadási sebessége, és immunissá válik a lassító hatásokra. Mialatt a képesség aktív, a hősgyilkosságok és az asszisztok meghosszabbítják a Hegylakó időtartamát. A gyilkosságok és az asszisztok passzívan csökkentik a többi képessége töltési idejét.",
+            "description": "40%-kal növeli Master Yi mozgási sebességét, és 40/60/80%-kal a támadási sebességét. 8/10/12 másodpercre immunissá válik a lassító hatásokra.\nAmíg aktív, a hősök megölése nullázza Master Yi összes töltési idejét (az asszisztok felezik az alap töltési időt).",
+            "markup": "<number of=\"RMSBonus\" times=\"100\" unit=\"%\">40%</number>-kal növeli Master Yi <speed>mozgási sebességét</speed>, és <number of=\"RASBonus\" times=\"100\" unit=\"%\">40/60/80%</number>-kal a <attackSpeed>támadási sebességét</attackSpeed>. <number of=\"RDuration\">8/10/12</number> másodpercre immunissá válik a lassító hatásokra. <br><br>Amíg aktív, a hősök megölése nullázza Master Yi összes töltési idejét (az asszisztok felezik az alap töltési időt).",
+            "levelUp": [
+                {
+                    "name": "Támadási sebesség",
+                    "text": "40/60/80%"
+                },
+                {
+                    "name": "Időtartam",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "RDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "RMSBonus": [
+                    0.4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Alaptámadás",
+        "Szuperlövész"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

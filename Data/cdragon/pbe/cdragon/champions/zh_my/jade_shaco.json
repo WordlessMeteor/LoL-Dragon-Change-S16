@@ -1,0 +1,736 @@
+{
+    "id": 60035,
+    "alias": "Jade_Shaco",
+    "name": "萨科",
+    "title": "恶魔小丑",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60035.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 84,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 40,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 350,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShacoPassive",
+            "name": "背刺",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "萨科的普攻和技能从背后造成额外伤害。",
+            "description": "萨科的普攻和技能从背后造成20%额外伤害。",
+            "markup": "萨科的普攻和技能从背后造成<number of=\"BonusDamagePercent\" times=\"100\" unit=\"%\">20%</number>额外伤害。",
+            "values": {
+                "BonusDamagePercent": [
+                    0.2
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShacoDeceive",
+            "name": "欺诈魔术",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "costText": "90/80/70/60/50 魔力",
+            "range": [
+                400
+            ],
+            "summary": "萨科进入隐形状态并瞬移至目标位置。他的下一次普攻必定触发暴击。",
+            "description": "萨科会瞬移至附近位置，并进入隐形状态，持续3.5秒。\n他在接下来6秒内的下一次普攻将触发暴击，造成140/160/180/200/220%伤害。",
+            "details": "隐形单位只会被防御塔或真视视野现形。",
+            "markup": "萨科会瞬移至附近位置，并进入<keywordStealth>隐形</keywordStealth>状态，持续<number of=\"StealthDuration\">3.5</number>秒。<br><br>他在接下来<number of=\"EnhancedAttackDuration\">6</number>秒内的下一次普攻将触发暴击，造成<number of=\"{80835cbf}\" times=\"100\" unit=\"%\">140/160/180/200/220%</number>伤害。<br>",
+            "levelUp": [
+                {
+                    "name": "暴击伤害",
+                    "text": "140/160/180/200/220%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "90/80/70/60/50"
+                }
+            ],
+            "values": {
+                "CritDamageBonus": [
+                    -0.6,
+                    -0.4,
+                    -0.2,
+                    0,
+                    0.2
+                ],
+                "CritDamageBonusLevelUpTooltip": [
+                    140,
+                    160,
+                    180,
+                    200,
+                    220
+                ],
+                "EnhancedAttackDuration": [
+                    6
+                ],
+                "StealthDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "{80835cbf}": {
+                    "text": "140/160/180/200/220%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.6,
+                                -0.4,
+                                -0.2,
+                                0,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShacoJackInTheBox",
+            "name": "惊吓魔盒",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                425
+            ],
+            "summary": "萨科在指定位置放置一个活灵活现的惊吓魔盒，盒子会隐形埋伏，并在附近有单位靠近时将其恐惧和发起攻击。",
+            "description": "萨科制造一个陷阱。陷阱会在2秒后进入隐形状态，持续60秒。当敌人靠近时会激活陷阱，对附近敌人造成恐惧效果，持续0.5/0.75/1/1.25/1.5秒。\n激活后，陷阱会在5秒内攻击附近的敌人，造成35/50/65/80/95 (+20% 法术强度)魔法伤害。",
+            "markup": "萨科制造一个陷阱。陷阱会在<number of=\"StealthTImer\">2</number>秒后进入<keywordStealth>隐形</keywordStealth>状态，持续<number of=\"TrapDuration\">60</number>秒。当敌人靠近时会激活陷阱，对附近敌人造成<status>恐惧</status>效果，持续<number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number>秒。<br><br>激活后，陷阱会在<number of=\"TrapTriggeredLifetime\">5</number>秒内攻击附近的敌人，造成<magicDamage><number of=\"{77ed806c}\">35/50/65/80/95 (+20% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "35/50/65/80/95"
+                },
+                {
+                    "name": "恐惧持续时间",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BoxAPScaling_Jade": [
+                    0.2
+                ],
+                "BoxBaseDamage_Jade": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "BoxBonusHP": [
+                    0,
+                    100,
+                    200,
+                    300,
+                    400
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "StealthTImer": [
+                    2
+                ],
+                "TrapDuration": [
+                    60
+                ],
+                "TrapTriggeredLifetime": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{77ed806c}": {
+                    "text": "35/50/65/80/95 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShacoBoxSpell",
+                    "speed": 1500,
+                    "castRange": [
+                        450
+                    ]
+                }
+            ],
+            "castRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShacoTwoShivPoison",
+            "name": "双面毒刃",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                625
+            ],
+            "summary": "萨科的飞刀会在命中时为目标施加被动中毒效果和减速效果，并使士兵的攻击有一定机率落空。他可以投掷飞刀，对目标造成伤害和中毒效果。",
+            "description": "被动：当此技能没有冷却时，萨科的普攻会对目标造成10/15/20/25/30%减速效果，持续2秒。同时使士兵的命中机率降低20/22.5/25/27.5/30%，持续2秒。\n主动：萨科投掷一把飞刀，对目标敌人造成50/90/130/170/210 (+100% 法术强度) (+100% 额外攻击力)魔法伤害和10/15/20/25/30%减速效果，持续3秒。",
+            "markup": "<spellPassive>被动：</spellPassive>当此技能没有冷却时，萨科的普攻会对目标造成<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">10/15/20/25/30%</number><status>减速</status>效果，持续<number of=\"SlowDurationPassive\">2</number>秒。同时使士兵的命中机率降低<number of=\"MissChance\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number>，持续<number of=\"SlowDurationPassive\">2</number>秒。<br><br><spellActive>主动：</spellActive>萨科投掷一把飞刀，对目标敌人造成<magicDamage><number of=\"TotalDamage\">50/90/130/170/210 (+100% 法术强度) (+100% 额外攻击力)</number>魔法伤害</magicDamage>和<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">10/15/20/25/30%</number><status>减速</status>效果，持续<number of=\"SlowDurationActive\">3</number>秒。",
+            "levelUp": [
+                {
+                    "name": "飞刀伤害",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "缓速",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "落空机率",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "MissChance": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.1,
+                    -0.15,
+                    -0.2,
+                    -0.25,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/90/130/170/210 (+100% 法术强度) (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShacoTwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShacoHallucinateFull",
+            "name": "幻像",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                200
+            ],
+            "summary": "萨科在身边制造一个自己的幻像，幻像可以攻击附近的敌人。幻像死亡时会爆炸，对附近敌人造成伤害。",
+            "description": "萨科短暂消失，并带着一个最多持续18秒的幻像重新现身。幻像可造成相当于萨科75%的伤害，并承受50%的额外伤害。\n幻像死亡时会爆炸，对附近敌人造成300/450/600 (+100% 法术强度)魔法伤害。",
+            "details": "按住Alt键搭配鼠标右键，或重新施放此技能，即可控制幻像。",
+            "markup": "萨科短暂消失，并带着一个最多持续<number of=\"CloneLifetime\">18</number>秒的幻像重新现身。幻像可造成相当于萨科<number of=\"CloneAADamagePercent\" times=\"100\" unit=\"%\">75%</number>的伤害，并承受<number of=\"{76c2c8d6}\" times=\"100\" unit=\"%\">50%</number>的额外伤害。<br><br>幻像死亡时会爆炸，对附近敌人造成<magicDamage><number of=\"ExplosionTotalDamage\">300/450/600 (+100% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "死后造成伤害",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "CloneAADamagePercent": [
+                    0.75
+                ],
+                "CloneIncomingDamagePercent": [
+                    1.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    300,
+                    450,
+                    600
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "ExplosionTotalDamage": {
+                    "text": "300/450/600 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{76c2c8d6}": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_ShacoHallucinateGuide",
+                    "name": "幻像指南",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/shaco_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "无消耗",
+                    "range": [
+                        20000
+                    ],
+                    "description": "萨科指挥他的幻像移动到目标位置或攻击目标敌人。\n幻像最多可持续18秒，并在死亡时爆炸，对附近敌人造成300/450/600 (+100% 法术强度)魔法伤害。\n分身可造成相当于萨科75%的伤害，并承受150%的额外伤害。\n按住Alt键搭配鼠标右键可控制幻像。",
+                    "markup": "萨科指挥他的幻像移动到目标位置或攻击目标敌人。<br><br>幻像最多可持续<number of=\"Jade_ShacoHallucinateFull:CloneLifetime\">18</number>秒，并在死亡时爆炸，对附近敌人造成<magicDamage><number of=\"Jade_ShacoHallucinateFull:ExplosionTotalDamage\">300/450/600 (+100% 法术强度)</number>魔法伤害</magicDamage>。<br><br>分身可造成相当于萨科<number of=\"Jade_ShacoHallucinateFull:CloneAADamagePercent\" times=\"100\" unit=\"%\">75%</number>的伤害，并承受<number of=\"Jade_ShacoHallucinateFull:CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">150%</number>的额外伤害。<br><br>按住Alt键搭配鼠标右键可控制幻像。",
+                    "formulas": {
+                        "Jade_ShacoHallucinateFull:CloneAADamagePercent": {
+                            "text": "0.75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:ExplosionTotalDamage": {
+                            "text": "300/450/600 (+100% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        450,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 法术强度",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "潜行型",
+        "召唤型"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

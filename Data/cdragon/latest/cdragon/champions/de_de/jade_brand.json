@@ -1,0 +1,626 @@
+{
+    "id": 60063,
+    "alias": "Jade_Brand",
+    "name": "Brand",
+    "title": "Die brennende Vergeltung",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60063.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 456,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BrandPassive",
+            "name": "Glut",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandblaze.png",
+            "ranks": 1,
+            "summary": "Brands Zauber hüllen seine Ziele in Flammen, wodurch diese einen Prozentsatz ihres maximalen Lebens als magischen Schaden erleiden.",
+            "description": "Brands Zauber setzen seine Ziele in Flammen und fügen ihnen über 4 Sekunden 8% ihres max. Lebens als magischen Schaden zu.",
+            "details": "(max. 80 Schaden pro Sekunde gegen Monster).",
+            "markup": "Brands Zauber setzen seine Ziele <keywordMajor>in Flammen</keywordMajor> und fügen ihnen über <number of=\"Duration\">4</number> Sekunden <magicDamage><number of=\"PercentHealthDamage\" times=\"4\" unit=\"%\">8%</number> ihres max. Lebens als magischen Schaden</magicDamage> zu.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "MaxDamageVsMonsters": [
+                    80
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BrandQ",
+            "name": "Versengen",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandsear.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Brand schleudert einen Feuerball, der magischen Schaden verursacht. Ist das Ziel in Flammen gehüllt, wird es durch „Versengen“ betäubt.",
+            "description": "Brand schleudert einen Feuerball, der 80/120/160/200/240 (+65% AP) magischen Schaden verursacht.\nGlut: Ist das Ziel in Flammen gehüllt, wird es durch Versengen 2 Sekunden lang betäubt.",
+            "markup": "Brand schleudert einen Feuerball, der <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+65% AP)</number> magischen Schaden</magicDamage> verursacht.<br><br><spellPassive>Glut:</spellPassive> Ist das Ziel <keywordMajor>in Flammen gehüllt</keywordMajor>, wird es durch <spellName>Versengen</spellName> <number of=\"StunDuration\">2</number> Sekunden lang <status>betäubt</status>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "StunDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BrandW",
+            "name": "Flammensäule",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpillarofflame.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Nach kurzer Verzögerung erschafft Brand eine Flammensäule im Zielbereich, die an allen Gegnern in ihr magischen Schaden verursacht. Ist eine Einheit in Flammen gehüllt, erleidet sie zusätzlichen Schaden.",
+            "description": "Nach kurzer Verzögerung erschafft Brand eine Flammensäule im Zielbereich, die an allen Gegnern in ihr 75/120/165/210/255 (+60% AP) magischen Schaden verursacht.\nGlut: Flammensäule fügt Einheiten, die in Flammen stehen, stattdessen 93.75/150/206.25/262.5/318.75 (+75% AP) magischen Schaden zu.",
+            "markup": "Nach kurzer Verzögerung erschafft Brand eine Flammensäule im Zielbereich, die an allen Gegnern in ihr <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+60% AP)</number> magischen Schaden</magicDamage> verursacht.<br><br><spellPassive>Glut:</spellPassive> <spellName>Flammensäule</spellName> fügt Einheiten, die <keywordMajor>in Flammen</keywordMajor> stehen, stattdessen <magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+75% AP)</number> magischen Schaden</magicDamage> zu.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EmpoweredScaling": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BrandE",
+            "name": "Feuersbrunst",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandconflagration.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Brand beschwört eine gewaltige Explosion bei seinem Ziel, wodurch dieses magischen Schaden erleidet. Ist das Ziel in Flammen gehüllt, breitet sich „Feuersbrunst“ auf nahe Gegner aus.",
+            "description": "Brand beschwört eine gewaltige Explosion bei seinem Ziel, wodurch dieses 70/105/140/175/210 (+55% AP) magischen Schaden erleidet.\nGlut: Ist das Ziel in Flammen gehüllt, breitet sich Feuersbrunst auf nahe Gegner aus.",
+            "markup": "<mainText>Brand beschwört eine gewaltige Explosion bei seinem Ziel, wodurch dieses <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+55% AP)</number> magischen Schaden</magicDamage> erleidet. <br><br><spellPassive>Glut:</spellPassive> Ist das Ziel <keywordMajor>in Flammen gehüllt</keywordMajor>, breitet sich <spellName>Feuersbrunst</spellName> auf nahe Gegner aus.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.55
+                ],
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BrandR",
+            "name": "Pyroklasmus",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpyroclasm.png",
+            "ranks": 3,
+            "cooldown": [
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Brand entfesselt einen vernichtenden Feuerwirbel, der auf Gegner überspringt und dabei magischen Schaden verursacht. Wenn ein Ziel in Flammen steht, bevorzugt Pyroklasmus für den nächsten Sprung Champions.",
+            "description": "Brand entfesselt einen vernichtenden Feuerwirbel, der bis zu 5-mal auf Gegner überspringt und dabei 150/250/350 (+50% AP) magischen Schaden verursacht.\nGlut: Wenn ein Ziel in Flammen steht, bevorzugt Pyroklasmus für den nächsten Sprung Champions.",
+            "markup": "<mainText>Brand entfesselt einen vernichtenden Feuerwirbel, der bis zu <number of=\"Bounces\">5</number>-mal auf Gegner überspringt und dabei <magicDamage><number of=\"TotalDamage\">150/250/350 (+50% AP)</number> magischen Schaden</magicDamage> verursacht.<br><br><spellPassive>Glut:</spellPassive> Wenn ein Ziel <keywordMajor>in Flammen</keywordMajor> steht, bevorzugt <spellName>Pyroklasmus</spellName> für den nächsten Sprung Champions.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Schaden pro Überspringen",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "105/90/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Bounces": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Schaden über Zeit",
+        "Flächenschaden"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,738 @@
+{
+    "id": 122,
+    "alias": "Darius",
+    "name": "德莱厄斯",
+    "title": "诺克萨斯之手",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/122.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 37,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "health": 652,
+        "healthPerLevel": 114,
+        "healthRegen": 2,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 263,
+        "manaPerLevel": 58,
+        "manaRegen": 1.32,
+        "manaRegenPerLevel": 0.07,
+        "moveSpeed": 340,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DariusHemoMarker",
+            "name": "出血",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_hemorrhage.png",
+            "ranks": 1,
+            "summary": "德莱厄斯的攻击和伤害技能会导致敌人流血，在5秒里持续造成物理伤害，最多叠加5次。在他的目标达到最大层数后，德莱厄斯会进入激怒状态并获得巨额攻击力。",
+            "description": "德莱厄斯的攻击和伤害型技能会使目标出血，在5秒里持续造成共13–30 (等级 1–18) (+25% 额外攻击力)物理伤害，至多可叠加5层。\n当一名敌人达到满层或被诺克萨斯断头台击杀时，德莱厄斯就会获得额外的30–230 (等级 1–18)攻击力并且所有攻击或伤害型技能都会施加5层出血，持续5秒。",
+            "details": "出血对野怪造成250%伤害。",
+            "markup": "德莱厄斯的攻击和伤害型技能会使目标<keywordMajor>出血</keywordMajor>，在<number of=\"BleedDuration\">5</number>秒里持续造成共<physicalDamage><number of=\"BleedDamagePerStack\">13–30 (等级 1–18) (+25% 额外攻击力)</number>物理伤害</physicalDamage>，至多可叠加<number of=\"MaxStacks\">5</number>层。<br><br>当一名敌人达到满层或被<spellName>诺克萨斯断头台</spellName>击杀时，德莱厄斯就会获得额外的<scaleAD><number of=\"NoxianMightBonusAD\">30–230 (等级 1–18)</number>攻击力</scaleAD>并且所有攻击或伤害型技能都会施加<number of=\"MaxStacks\">5</number>层<keywordMajor>出血</keywordMajor>，持续<number of=\"BleedDuration\">5</number>秒。",
+            "values": {
+                "BleedDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "MonsterMod": [
+                    2.5
+                ],
+                "SecondsPerTick": [
+                    1.26
+                ]
+            },
+            "formulas": {
+                "BleedDamagePerStack": {
+                    "text": "13–30 (等级 1–18) (+25% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25,
+                                26,
+                                27,
+                                28,
+                                29,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% 额外攻击力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "NoxianMightBonusAD": {
+                    "text": "30–230 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                85,
+                                95,
+                                105,
+                                130,
+                                155,
+                                180,
+                                205,
+                                230
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "DariusCleave",
+            "name": "大杀四方",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_decimate.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                7.75,
+                6.5,
+                5.25,
+                4
+            ],
+            "cost": [
+                25,
+                30,
+                35,
+                40,
+                45
+            ],
+            "costText": "25/30/35/40/45 法力",
+            "range": [
+                1
+            ],
+            "summary": "德莱厄斯蓄力然后将他的斧头挥舞成一个大圈。被斧刃击中的敌人会比被斧柄击中的敌人受到更多伤害。德莱厄斯会基于被斧刃击中的敌方英雄或大型野怪的数量来获得治疗效果。",
+            "description": "德莱厄斯举起他的斧头然后挥舞一圈，斧刃造成50/80/110/140/170 (+100/110/120/130/140% 攻击力)物理伤害并且斧柄造成17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% 攻击力)伤害。被斧柄命中的敌人不会被施加出血层数。\n德莱厄斯每用斧刃命中一个敌方英雄或大型野怪就会回复17%已损失生命值，至多回复51%。",
+            "markup": "德莱厄斯举起他的斧头然后挥舞一圈，斧刃造成<physicalDamage><number of=\"BladeDamage\">50/80/110/140/170 (+100/110/120/130/140% 攻击力)</number>物理伤害</physicalDamage>并且斧柄造成<physicalDamage><number of=\"HandleDamage\">17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% 攻击力)</number>伤害</physicalDamage>。被斧柄命中的敌人不会被施加<keywordMajor>出血</keywordMajor>层数。<br><br>德莱厄斯每用斧刃命中一个敌方英雄或大型野怪就会回复<healing><number of=\"MissingHealthHeal\" unit=\"%\">17%</number>已损失生命值</healing>，至多回复<healing><number of=\"MissingHealPercent\" unit=\"%\">51%</number></healing>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "总攻击力收益",
+                    "text": "100/110/120/130/140%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "9/7.75/6.5/5.25/4"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "25/30/35/40/45"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "InnerCircleDamagePercent": [
+                    35
+                ],
+                "MissingHealPercent": [
+                    51
+                ],
+                "MissingHealthHeal": [
+                    17
+                ],
+                "TotalADRatio": [
+                    100,
+                    110,
+                    120,
+                    130,
+                    140
+                ]
+            },
+            "formulas": {
+                "BladeDamage": {
+                    "text": "50/80/110/140/170 (+100/110/120/130/140% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100/110/120/130/140% 攻击力",
+                            "values": [
+                                1,
+                                1.1,
+                                1.2,
+                                1.3,
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "HandleDamage": {
+                    "text": "17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                28,
+                                38.5,
+                                49,
+                                59.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "35/38.5/42/45.5/49% 攻击力",
+                            "values": [
+                                0.35,
+                                0.385,
+                                0.42,
+                                0.455,
+                                0.49
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MissingHealthHeal": [
+                            10
+                        ],
+                        "TotalADRatio": [
+                            80,
+                            90,
+                            100,
+                            110,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "BladeDamage": {
+                            "text": "50/80/110/140/170 (+80/90/100/110/120% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "80/90/100/110/120% 攻击力",
+                                    "values": [
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "HandleDamage": {
+                            "text": "17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17.5,
+                                        28,
+                                        38.5,
+                                        49,
+                                        59.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "28/31.5/35/38.5/42% 攻击力",
+                                    "values": [
+                                        0.28,
+                                        0.315,
+                                        0.35,
+                                        0.385,
+                                        0.42
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "德莱厄斯举起他的斧头然后挥舞一圈，斧刃造成50/80/110/140/170 (+80/90/100/110/120% 攻击力)物理伤害并且斧柄造成17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% 攻击力)伤害。被斧柄命中的敌人不会被施加出血层数。\n德莱厄斯每用斧刃命中一个敌方英雄或大型野怪就会回复10%已损失生命值，至多回复51%。",
+                    "markup": "德莱厄斯举起他的斧头然后挥舞一圈，斧刃造成<physicalDamage><number of=\"BladeDamage\">50/80/110/140/170 (+80/90/100/110/120% 攻击力)</number>物理伤害</physicalDamage>并且斧柄造成<physicalDamage><number of=\"HandleDamage\">17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% 攻击力)</number>伤害</physicalDamage>。被斧柄命中的敌人不会被施加<keywordMajor>出血</keywordMajor>层数。<br><br>德莱厄斯每用斧刃命中一个敌方英雄或大型野怪就会回复<healing><number of=\"MissingHealthHeal\" unit=\"%\">10%</number>已损失生命值</healing>，至多回复<healing><number of=\"MissingHealPercent\" unit=\"%\">51%</number></healing>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                270
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DariusNoxianTacticsONH",
+            "name": "致残打击",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_hamstring.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "range": [
+                300
+            ],
+            "summary": "德莱厄斯的下一次攻击会打向敌人的大动脉。在目标流血不止的同时，目标的移动速度也会被减缓。",
+            "description": "德莱厄斯的下次攻击造成140/145/150/155/160% 攻击力物理伤害和持续1秒的90%减速。\n如果这个技能击杀了目标，那么会返还其法力消耗并缩短其50%的冷却时间。\n这个技能会在造成伤害时触发技能特效。",
+            "markup": "德莱厄斯的下次攻击造成<physicalDamage><number of=\"EmpoweredAttackDamage\">140/145/150/155/160% 攻击力</number>物理伤害</physicalDamage>和持续<number of=\"SlowDuration\">1</number>秒的<number of=\"SlowPercent\" unit=\"%\">90%</number><status>减速</status>。<br><br>如果这个技能击杀了目标，那么会返还其法力消耗并缩短其<number of=\"PercentCDRefund\" unit=\"%\">50%</number>的冷却时间。<br><br><rules>这个技能会在造成伤害时触发技能特效。</rules>",
+            "levelUp": [
+                {
+                    "name": "总攻击力收益",
+                    "text": "140/145/150/155/160"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.4,
+                    1.45,
+                    1.5,
+                    1.55,
+                    1.6
+                ],
+                "PercentCDRefund": [
+                    50
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    90
+                ]
+            },
+            "formulas": {
+                "EmpoweredAttackDamage": {
+                    "text": "140/145/150/155/160% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "140/145/150/155/160% 攻击力",
+                            "values": [
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "DariusAxeGrabCone",
+            "name": "无情铁手",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_axe_grab.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23.5,
+                21,
+                18.5,
+                16
+            ],
+            "cost": [
+                70,
+                60,
+                50,
+                40,
+                30
+            ],
+            "costText": "70/60/50/40/30 法力",
+            "range": [
+                535
+            ],
+            "summary": "德莱厄斯磨利他的巨斧，被动地让他的物理伤害无视目标一部分护甲。在主动施放时，德莱厄斯会用斧头上的钩子横扫他的敌人，并将他们拉到德莱厄斯身边。",
+            "description": "被动：德莱厄斯获得20/25/30/35/40%护甲穿透。\n主动：德莱厄斯用他的斧头进行钩拽，造成拖拽、击飞和持续1秒的40%减速。",
+            "markup": "<spellPassive>被动：</spellPassive>德莱厄斯获得<number of=\"PassivePercentArmorPen\" unit=\"%\">20/25/30/35/40%</number>护甲穿透。<br><br><spellActive>主动：</spellActive>德莱厄斯用他的斧头进行钩拽，造成<status>拖拽</status>、<status>击飞</status>和持续<number of=\"SlowDuration\">1</number>秒的<number of=\"SlowPercent\" unit=\"%\">40%</number><status>减速</status>。",
+            "levelUp": [
+                {
+                    "name": "百分比护甲穿透",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/60/50/40/30"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "26/23.5/21/18.5/16"
+                }
+            ],
+            "values": {
+                "PassivePercentArmorPen": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    40
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                535
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DariusExecute",
+            "name": "诺克萨斯断头台",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_sudden_death.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100,
+                100,
+                0
+            ],
+            "costText": "100/100/0 法力",
+            "range": [
+                460
+            ],
+            "summary": "德莱厄斯跃向目标英雄并进行致命打击，造成真实伤害。目标身上的每层出血效果都会提升这个技能的伤害。如果诺克萨斯断头台完成了一次击杀，那么它的冷却时间会暂时被重置。",
+            "description": "德莱厄斯跳向一名敌人并进行一次致命猛击，造成125/250/375 (+75% 额外攻击力)真实伤害。目标身上每有一层出血，这个技能就会造成额外的20%伤害，至多达到250/500/750 (+150% 额外攻击力)伤害。\n如果这个技能击杀了目标，那么德莱厄斯就可以在20秒内再次施放这个技能。这个技能在技能等级达到3时，即可无需消耗法力并在击杀时完全刷新技能的冷却时间。",
+            "markup": "德莱厄斯跳向一名敌人并进行一次致命猛击，造成<trueDamage><number of=\"Damage\">125/250/375 (+75% 额外攻击力)</number>真实伤害</trueDamage>。目标身上每有一层<keywordMajor>出血</keywordMajor>，这个技能就会造成额外的<number of=\"RDamagePercentPerHemoStack\" times=\"100\" unit=\"%\">20%</number>伤害，至多达到<trueDamage><number of=\"MaximumDamage\">250/500/750 (+150% 额外攻击力)</number>伤害</trueDamage>。<br><br>如果这个技能击杀了目标，那么德莱厄斯就可以在<number of=\"RRecastDuration\">20</number>秒内<recast>再次施放</recast>这个技能。这个技能在技能等级达到3时，即可无需消耗法力并在击杀时完全刷新技能的冷却时间。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "RDamagePercentPerHemoStack": [
+                    0.2
+                ],
+                "RRecastDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "125/250/375 (+75% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 额外攻击力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MaximumDamage": {
+                    "text": "250/500/750 (+150% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                500,
+                                750
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 额外攻击力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3667,
+            "castRange": [
+                475
+            ],
+            "displayRange": [
+                460
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "单挑",
+        "自我治疗"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03744
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DariusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DariusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DariusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,787 @@
+{
+    "id": 517,
+    "alias": "Sylas",
+    "name": "塞拉斯",
+    "title": "解脱者",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/517.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 5.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.645,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.645,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 122,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.55,
+        "mana": 400,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SylasPassive",
+            "name": "破敌禁法",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasp.png",
+            "ranks": 1,
+            "range": [
+                300
+            ],
+            "summary": "在施放一次技能后，塞拉斯会储存一层【破敌禁法】效果。塞拉斯的普攻将消耗一层效果并环绕自身挥舞他的盈能锁链来对命中的敌人造成额外魔法伤害。当塞拉斯拥有一层【破敌禁法】效果时，他会获得攻击速度。",
+            "description": "在施放一个技能后，塞拉斯会获得一层充能(至多3层充能)。塞拉斯的攻击会花费一层充能来挥舞他的锁链，对主要目标造成130% 攻击力 (+30% 法术强度)魔法伤害， 并对身边的其它敌人造成40% 攻击力 (+20% 法术强度)魔法伤害。\n在拥有至少1层充能时，塞拉斯获得125%攻击速度。",
+            "details": "在使用一个技能后，塞拉斯会获得一层充能(最大3层充能)。塞拉斯的攻击会花费一层充能来挥舞他的锁链，对主要目标造成130% 攻击力 (+30% 法术强度)魔法伤害， 并对身边的其它敌人造成40% 攻击力 (+20% 法术强度)魔法伤害。\n在拥有至少1层充能时，塞拉斯获得125%攻击速度。\n在强化状态时，塞拉斯的攻击会处决低生命值的小兵。\n对野怪造成115%伤害。",
+            "markup": "在施放一个技能后，塞拉斯会获得一层充能(至多<number of=\"PassiveCharges\">3</number>层充能)。塞拉斯的攻击会花费一层充能来挥舞他的锁链，对主要目标造成<magicDamage><number of=\"PassiveDamage\">130% 攻击力 (+30% 法术强度)</number>魔法伤害</magicDamage>， 并对身边的其它敌人造成<magicDamage><number of=\"PassiveAoEDamage\">40% 攻击力 (+20% 法术强度)</number>魔法伤害</magicDamage>。<br><br>在拥有至少1层充能时，塞拉斯获得<attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">125%</number>攻击速度</attackSpeed>。",
+            "values": {
+                "AoE": [
+                    300
+                ],
+                "CheatingThreshold": [
+                    25
+                ],
+                "MonsterDamageMulti": [
+                    1.15
+                ],
+                "PassiveAttackSpeed": [
+                    1.25
+                ],
+                "PassiveCharges": [
+                    3
+                ],
+                "PassiveDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PassiveAoEDamage": {
+                    "text": "40% 攻击力 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% 攻击力",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "130% 攻击力 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "130% 攻击力",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "displayRange": [
+                300
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "SylasQ",
+            "name": "锁链鞭击",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 法力",
+            "range": [
+                775
+            ],
+            "summary": "塞拉斯甩出他的锁链，锁链会在目标区域交叉，并对敌人造成伤害和减速效果。\n在一段延迟后，魔法能量将从交叉点迸发，造成伤害。",
+            "description": "塞拉斯甩出他的锁链，造成40/60/80/100/120 (+40% 法术强度)魔法伤害和持续1.5秒的15/20/25/30/35%减速。锁链交叉的位置会被引爆，进一步造成60/115/170/225/280 (+80% 法术强度)魔法伤害。",
+            "details": "爆炸对小兵造成40%伤害。",
+            "markup": "塞拉斯甩出他的锁链，造成<magicDamage><number of=\"Damage\">40/60/80/100/120 (+40% 法术强度)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDuration\">1.5</number>秒的<number of=\"SlowAmountCalc\" times=\"100\" unit=\"%\">15/20/25/30/35%</number><status>减速</status>。锁链交叉的位置会被引爆，进一步造成<magicDamage><number of=\"ExplosionDamage\">60/115/170/225/280 (+80% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "爆炸伤害",
+                    "text": "60/115/170/225/280"
+                },
+                {
+                    "name": "减速",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio1": [
+                    0.4
+                ],
+                "APRatio2": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DetonationDelay": [
+                    0.6
+                ],
+                "ExplosionBaseDamage": [
+                    60,
+                    115,
+                    170,
+                    225,
+                    280
+                ],
+                "MinionMod": [
+                    0.4
+                ],
+                "MonsterMod": [
+                    1
+                ],
+                "Q2AoE": [
+                    180
+                ],
+                "SlowAmount": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "40/60/80/100/120 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ExplosionDamage": {
+                    "text": "60/115/170/225/280 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                115,
+                                170,
+                                225,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmountCalc": {
+                    "text": "15/20/25/30/35%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "SylasQ",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                775
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SylasW",
+            "name": "弑君突刺",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 法力",
+            "summary": "塞拉斯带着魔法之力跃向一名敌人，造成伤害，并且在对抗敌方英雄时治疗自身。",
+            "description": "塞拉斯带着魔法之力跃向一名敌人，造成75/110/145/180/215 (+60% 法术强度)魔法伤害。如果对敌方英雄造成伤害，那么会基于塞拉斯的已损失生命值来治疗塞拉斯20/40/60/80/100 (+30% 法术强度) (+5% 额外生命值)到40/80/120/160/200 (+60% 法术强度) (+10% 额外生命值)生命值(在40%生命值或以下时达到最大值)。",
+            "markup": "塞拉斯带着魔法之力跃向一名敌人，造成<magicDamage><number of=\"MinDamage\">75/110/145/180/215 (+60% 法术强度)</number>魔法伤害</magicDamage>。如果对敌方英雄造成伤害，那么会基于塞拉斯的已损失生命值来治疗塞拉斯<healing><number of=\"MinHealing\">20/40/60/80/100 (+30% 法术强度) (+5% 额外生命值)</number></healing>到<healing><number of=\"MaxHealing\">40/80/120/160/200 (+60% 法术强度) (+10% 额外生命值)</number>生命值</healing>(在<number of=\"MaxExecuteThreshold\" times=\"100\" unit=\"%\">40%</number>生命值或以下时达到最大值)。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "75/110/145/180/215"
+                },
+                {
+                    "name": "治疗效果",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    75,
+                    110,
+                    145,
+                    180,
+                    215
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "HealMinAPRatio": [
+                    0.3
+                ],
+                "HealMinHPRatio": [
+                    0.05
+                ],
+                "Healing": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "MaxExecuteThreshold": [
+                    0.4
+                ],
+                "MaxHealingPercentAmp": [
+                    2
+                ]
+            },
+            "formulas": {
+                "MaxHealing": {
+                    "text": "40/80/120/160/200 (+60% 法术强度) (+10% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% 额外生命值",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "75/110/145/180/215 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                110,
+                                145,
+                                180,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinHealing": {
+                    "text": "20/40/60/80/100 (+30% 法术强度) (+5% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% 额外生命值",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SylasE",
+            "name": "潜掠/强掳",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylase.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 法力",
+            "summary": "塞拉斯突进至一个位置。塞拉斯可以再次施放来将他的锁链向一个方向挥出，将他自身拉向命中的第一个敌人。",
+            "description": "塞拉斯快速突进至一个位置，并准备好一次再次施放，持续3.5秒。\n再次施放：塞拉斯挥出他的锁链，将他自身拉向命中的第一个敌人并造成80/130/180/230/280 (+80% 法术强度)魔法伤害和0.5秒击飞。",
+            "markup": "塞拉斯快速突进至一个位置，并准备好一次<recast>再次施放</recast>，持续3.5秒。<br><br><recast>再次施放：</recast>塞拉斯挥出他的锁链，将他自身拉向命中的第一个敌人并造成<magicDamage><number of=\"Damage\">80/130/180/230/280 (+80% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"KnockUpDuration\">0.5</number>秒<status>击飞</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "KnockUpDuration": [
+                    0.5
+                ],
+                "PullDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/130/180/230/280 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SylasE",
+                    "speed": 1600,
+                    "width": 60
+                },
+                {
+                    "spell": "SylasE2",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 60,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SylasR",
+            "name": "其人之道",
+            "icon": "game/assets/characters/sylas/hud/icons2d/sylasr.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                55,
+                30
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 法力",
+            "range": [
+                950
+            ],
+            "summary": "塞拉斯窃取一名敌人的终极技能，然后可以免费施放该技能。",
+            "description": "塞拉斯劫掠一位敌方英雄，以使他自身可以施放该敌人的终极技能，基于他自身的终极技能等级并使用他自身的属性。\n从一名敌人处劫掠技能后，会进入一段相当于200%目标终极技能冷却时间的、只针对该名敌人的冷却阶段(基于塞拉斯的技能急速)，最小值为40秒，期间无法再次劫掠该名敌人的终极技能。",
+            "details": "塞拉斯会使用一部分法术强度来为那些纯靠攻击力收益的敌方技能增加伤害，转化率为0.4法术强度：1额外攻击力，相应地，0.6法术强度：1总攻击力。",
+            "markup": "塞拉斯劫掠一位敌方英雄，以使他自身可以施放该敌人的终极技能，基于他自身的终极技能等级并使用他自身的属性。<br><br>从一名敌人处劫掠技能后，会进入一段相当于<number of=\"PerTargetCooldown\" unit=\"%\">200%</number>目标终极技能冷却时间的、只针对该名敌人的冷却阶段(基于塞拉斯的技能急速)，最小值为<number of=\"MinimumEnemyCooldown\">40</number>秒，期间无法再次劫掠该名敌人的终极技能。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "80/55/30"
+                }
+            ],
+            "values": {
+                "EnemyCooldownPercent": [
+                    2
+                ],
+                "EnemyCooldownTooltip": [
+                    200
+                ],
+                "MinimumEnemyCooldown": [
+                    40
+                ],
+                "UltHoldDuration": [
+                    90
+                ]
+            },
+            "formulas": {
+                "PerTargetCooldown": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SylasR",
+                    "speed": 2200,
+                    "width": 100,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "单挑",
+        "战斗法师"
+    ],
+    "since": "9.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03249
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.03007
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SylasBasicAttack",
+            "probability": 1,
+            "castTime": 0.26,
+            "totalTime": 1.55,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SylasCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SylasBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,966 @@
+{
+    "id": 62,
+    "alias": "MonkeyKing",
+    "name": "ウーコン",
+    "title": "美猴王",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/62.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 4.7,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 175,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 99,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 65,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MonkeyKingPassive",
+            "name": "岩の皮膚",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingstoneskin.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "summary": "チャンピオンまたはモンスターと戦闘中は、スタック可能な物理防御と最大体力に応じた自動回復を獲得する。",
+            "description": "4.5–10 (レベル 1–18)の物理防御を獲得して、5秒ごとに最大体力の0.35%を回復する。自身または分身が、敵チャンピオンもしくはジャングルモンスターに通常攻撃を行うかスキルを使用するたびに、これらのボーナスが5秒間100%増加して、最大5回までスタックする。",
+            "markup": "<scaleArmor><number of=\"BonusArmor\">4.5–10 (レベル 1–18)</number>の物理防御</scaleArmor>を獲得して、<healing>5秒ごとに最大体力の<number of=\"HealthPercentPer5\" times=\"100\" unit=\"%\">0.35%</number></healing>を回復する。自身または<keywordMajor>分身</keywordMajor>が、敵チャンピオンもしくはジャングルモンスターに通常攻撃を行うかスキルを使用するたびに、これらのボーナスが<number of=\"StackDuration\">5</number>秒間<number of=\"StackMultiplier\" times=\"100\" unit=\"%\">100%</number>増加して、最大<number of=\"MaxStacks\">5</number>回までスタックする。",
+            "values": {
+                "CombatDuration": [
+                    3
+                ],
+                "FallOffRate": [
+                    1
+                ],
+                "HealthPercentPer5": [
+                    0.0035
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ],
+                "StackMultiplier": [
+                    1
+                ],
+                "TooltipMaxHealthPercentPer5": [
+                    2.1
+                ],
+                "TooltipMult": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BonusArmor": {
+                    "text": "4.5–10 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4.5,
+                                4.82353,
+                                5.14706,
+                                5.47059,
+                                5.79412,
+                                6.11765,
+                                6.44118,
+                                6.76471,
+                                7.08824,
+                                7.41176,
+                                7.73529,
+                                8.05882,
+                                8.38235,
+                                8.70588,
+                                9.02941,
+                                9.35294,
+                                9.67647,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "TooltipMaxArmor": {
+                    "text": "27–60 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                27,
+                                28.9412,
+                                30.8824,
+                                32.8235,
+                                34.7647,
+                                36.7059,
+                                38.6471,
+                                40.5882,
+                                42.5294,
+                                44.4706,
+                                46.4118,
+                                48.3529,
+                                50.2941,
+                                52.2353,
+                                54.1765,
+                                56.1176,
+                                58.0588,
+                                60
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MonkeyKingDoubleAttack",
+            "name": "強棒打",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingcrushingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 マナ",
+            "range": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "summary": "次の通常攻撃の射程が増加して追加ダメージを与え、対象の物理防御を数秒間低下させる。",
+            "description": "自身と分身が行う次の通常攻撃の射程距離が135/145/155/165/175増加する。また対象に20/45/70/95/120 (+50% 増加攻撃力)の物理ダメージを追加で与えて、3秒間物理防御を10/15/20/25/30%低下させる。\n自身または分身が敵を通常効果かスキルで攻撃するたびに、このスキルのクールダウンが0.5秒短縮される。\nこのスキルはダメージを与えた際にスキル命中時効果を発動する。",
+            "markup": "自身と<keywordMajor>分身</keywordMajor>が行う次の通常攻撃の射程距離が<number of=\"AttackRangeBonus\">135/145/155/165/175</number>増加する。また対象に<physicalDamage><number of=\"BonusDamageTT\">20/45/70/95/120 (+50% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を追加で与えて、<number of=\"ShredDuration\">3</number>秒間<scaleArmor>物理防御を<number of=\"ArmorShredPercent\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></scaleArmor>低下させる。<br><br>自身または<keywordMajor>分身</keywordMajor>が敵を通常効果かスキルで攻撃するたびに、このスキルのクールダウンが<number of=\"CooldownDecrease\">0.5</number>秒短縮される。<br><br><rules>このスキルはダメージを与えた際にスキル命中時効果を発動する。</rules>",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "物理防御低下率",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "射程",
+                    "text": "135/145/155/165/175"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "ArmorShredPercent": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "AttackRangeBonus": [
+                    135,
+                    145,
+                    155,
+                    165,
+                    175
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "CooldownDecrease": [
+                    0.5
+                ],
+                "ShredDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "BonusDamageTT": {
+                    "text": "20/45/70/95/120 (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.35
+                        ],
+                        "BaseDamage": [
+                            10,
+                            30,
+                            50,
+                            70,
+                            90
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamageTT": {
+                            "text": "10/30/50/70/90 (+35% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        30,
+                                        50,
+                                        70,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% 増加攻撃力",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "10/30/50/70/90 (+35% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        30,
+                                        50,
+                                        70,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% 増加攻撃力",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自身と分身が行う次の通常攻撃の射程距離が135/145/155/165/175増加する。また対象に10/30/50/70/90 (+35% 増加攻撃力)の物理ダメージを追加で与えて、3秒間物理防御を10/15/20/25/30%低下させる。\n自身または分身が敵を通常効果かスキルで攻撃するたびに、このスキルのクールダウンが0.5秒短縮される。\nこのスキルはダメージを与えた際にスキル命中時効果を発動する。",
+                    "markup": "自身と<keywordMajor>分身</keywordMajor>が行う次の通常攻撃の射程距離が<number of=\"AttackRangeBonus\">135/145/155/165/175</number>増加する。また対象に<physicalDamage><number of=\"BonusDamageTT\">10/30/50/70/90 (+35% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を追加で与えて、<number of=\"ShredDuration\">3</number>秒間<scaleArmor>物理防御を<number of=\"ArmorShredPercent\" times=\"100\" unit=\"%\">10/15/20/25/30%</number></scaleArmor>低下させる。<br><br>自身または<keywordMajor>分身</keywordMajor>が敵を通常効果かスキルで攻撃するたびに、このスキルのクールダウンが<number of=\"CooldownDecrease\">0.5</number>秒短縮される。<br><br><rules>このスキルはダメージを与えた際にスキル命中時効果を発動する。</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MonkeyKingDecoy",
+            "name": "戦士の幻惑",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingdecoy.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 マナ",
+            "range": [
+                275
+            ],
+            "summary": "インビジブル状態になって指定方向にダッシュする。元いた場所には近くの敵を攻撃する分身が残る。",
+            "description": "ダッシュして1秒間インビジブル状態になり、発動地点に自身の動かない分身を4秒間出現させる。\n分身はウーコンが直前にダメージを与えた近くにいる敵を攻撃し、ウーコンがアルティメットスキルを使用するとそれを模倣する。分身の与えるダメージは通常の35/40/45/50/55%になる。",
+            "details": "インビジブル状態のユニットは、タワーまたは真の視界によってのみ可視化される。",
+            "markup": "ダッシュして<number of=\"StealthDuration\">1</number>秒間<keywordStealth>インビジブル</keywordStealth>状態になり、発動地点に自身の動かない<keywordMajor>分身</keywordMajor>を<number of=\"CloneDuration\">4</number>秒間出現させる。<br><br><keywordMajor>分身</keywordMajor>はウーコンが直前にダメージを与えた近くにいる敵を攻撃し、ウーコンがアルティメットスキルを使用するとそれを模倣する。<keywordMajor>分身</keywordMajor>の与えるダメージは通常の<number of=\"CloneDamageMod\" times=\"100\" unit=\"%\">35/40/45/50/55%</number>になる。",
+            "levelUp": [
+                {
+                    "name": "ダメージ割合",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/55/50/45/40"
+                }
+            ],
+            "values": {
+                "CloneDamageMod": [
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55
+                ],
+                "CloneDuration": [
+                    4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MinRange": [
+                    100
+                ],
+                "RangeClamp": [
+                    300
+                ],
+                "StealthDuration": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                275
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MonkeyKingNimbus",
+            "name": "乱像猿技",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingnimbusstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.25,
+                8.5,
+                7.75,
+                7
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 マナ",
+            "range": [
+                650
+            ],
+            "summary": "指定した対象に向かって突撃し、複数の残像を発生させる。残像は対象の近くにいる敵ユニットを攻撃し、対象それぞれにダメージを与える。",
+            "description": "敵1体に向かってダッシュし、分身を放つ。分身は対象の近くにいる別の敵に向かって同じようにダッシュする(最大2体まで)。命中した敵にはそれぞれ80/120/160/200/240 (+100% 魔力)の魔法ダメージを与える。その後、自身と分身が5秒間40/45/50/55/60%の攻撃速度を獲得する。",
+            "markup": "敵1体に向かってダッシュし、<keywordMajor>分身</keywordMajor>を放つ。<keywordMajor>分身</keywordMajor>は対象の近くにいる別の敵に向かって同じようにダッシュする(最大<number of=\"ExtraTargets\">2</number>体まで)。命中した敵にはそれぞれ<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与える。その後、自身と分身が<number of=\"AttackSpeedDuration\">5</number>秒間<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">40/45/50/55/60%</number>の攻撃速度</attackSpeed>を獲得する。<br><br>",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9.25/8.5/7.75/7"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "EndPointOffsetDistance": [
+                    75
+                ],
+                "ExtraTargetRange": [
+                    700
+                ],
+                "ExtraTargets": [
+                    2
+                ],
+                "MonsterDamageRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageMonsters": {
+                    "text": "80/120/160/200/240 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.2,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MonkeyKingSpinToWin",
+            "name": "旋風猿舞",
+            "icon": "game/assets/characters/monkeyking/hud/icons2d/monkeykingcyclone.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                120,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                315
+            ],
+            "summary": "如意棒を伸ばして回転し、自身の移動速度が増加する。\n如意棒に触れた敵にダメージを与えてノックアップさせる。",
+            "description": "20%の移動速度を獲得して如意棒を振り回し、周囲の敵を0.6秒間ノックアップさせて275% 攻撃力(+最大体力の8/12/16%)の物理ダメージを2秒かけて与える。\nこのスキルは8秒以内であれば再び発動させることが可能で、その後クールダウンに入る。",
+            "details": "ジャングルモンスターに対するダメージは2秒間で最大400/800/1200 (レベル 1/11/16)まで。",
+            "markup": "<speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">20%</number>の移動速度</speed>を獲得して如意棒を振り回し、周囲の敵を<number of=\"KnockupDuration\">0.6</number>秒間<status>ノックアップ</status>させて<physicalDamage><number of=\"TotalDamageTT\">275% 攻撃力</number>(+最大体力の<number of=\"PercentHPDamageTT\" times=\"100\" unit=\"%\">8/12/16%</number>)の物理ダメージ</physicalDamage>を<number of=\"SpinDuration\">2</number>秒かけて与える。<br><br>このスキルは<number of=\"RecastWindow\">8</number>秒以内であれば再び発動させることが可能で、その後クールダウンに入る。",
+            "levelUp": [
+                {
+                    "name": "最大体力ダメージ",
+                    "text": "8/12/16%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "130/120/110"
+                }
+            ],
+            "values": {
+                "ADRatioPerSecond": [
+                    1.375
+                ],
+                "BasePercentMaxHPDmgPerSec": [
+                    0.04,
+                    0.06,
+                    0.08
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "LockoutTimeBetweenCasts": [
+                    1
+                ],
+                "MoveSpeed": [
+                    0.2
+                ],
+                "RecastWindow": [
+                    8
+                ],
+                "SecondsPerTick": [
+                    0.25
+                ],
+                "SpinDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "DamagePerSecondTotal": {
+                    "text": "137.5% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "137.5% 攻撃力",
+                            "values": [
+                                1.375
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "200/400/600 (レベル 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                600,
+                                600,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCapTT": {
+                    "text": "400/800/1200 (レベル 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                1200,
+                                1200,
+                                1200
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamageTT": {
+                    "text": "8/12/16%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.12,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "275% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "275% 攻撃力",
+                            "values": [
+                                2.75
+                            ]
+                        }
+                    ]
+                },
+                "{26c20668}": {
+                    "text": "4/6/8%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatioPerSecond": [
+                            1.1
+                        ],
+                        "BasePercentMaxHPDmgPerSec": [
+                            0.03,
+                            0.045,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecondTotal": {
+                            "text": "110% 攻撃力",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "110% 攻撃力",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHPDamageTT": {
+                            "text": "6/9/12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06,
+                                        0.09,
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTT": {
+                            "text": "220% 攻撃力",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "220% 攻撃力",
+                                    "values": [
+                                        2.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{26c20668}": {
+                            "text": "3/4.5/6%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.045,
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "20%の移動速度を獲得して如意棒を振り回し、周囲の敵を0.6秒間ノックアップさせて220% 攻撃力(+最大体力の6/9/12%)の物理ダメージを2秒かけて与える。\nこのスキルは8秒以内であれば再び発動させることが可能で、その後クールダウンに入る。",
+                    "markup": "<speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">20%</number>の移動速度</speed>を獲得して如意棒を振り回し、周囲の敵を<number of=\"KnockupDuration\">0.6</number>秒間<status>ノックアップ</status>させて<physicalDamage><number of=\"TotalDamageTT\">220% 攻撃力</number>(+最大体力の<number of=\"PercentHPDamageTT\" times=\"100\" unit=\"%\">6/9/12%</number>)の物理ダメージ</physicalDamage>を<number of=\"SpinDuration\">2</number>秒かけて与える。<br><br>このスキルは<number of=\"RecastWindow\">8</number>秒以内であれば再び発動させることが可能で、その後クールダウンに入る。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                315
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "ダイブ",
+        "範囲効果"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03213
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MonkeyKingBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "MonkeyKingCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MonkeyKingBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

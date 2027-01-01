@@ -1,0 +1,1063 @@
+{
+    "id": 268,
+    "alias": "Azir",
+    "name": "阿兹尔",
+    "title": "沙漠皇帝",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/268.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 700,
+        "armor": 25,
+        "armorPerLevel": 5,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 108,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 320,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AzirPassive",
+            "name": "恕瑞玛的传承",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_passive.png",
+            "ranks": 1,
+            "cooldown": [
+                90
+            ],
+            "range": [
+                700
+            ],
+            "summary": "阿兹尔可以从友方或敌方防御塔的废墟中召唤太阳圆盘。",
+            "description": "阿兹尔能够在一座防御塔的废墟上召唤太阳圆盘。太阳圆盘造成230–410 (等级 1–18) (+40% 法术强度)魔法伤害并且拥有30–90 (等级 1–18) 护甲和魔法抗性，但会在45秒里持续瓦解。",
+            "details": "你不能将敌方的枢纽防御塔和水晶防御塔作为这个技能的目标。\n如果你阵亡了或着过于远离，那么太阳圆盘就会损失100护甲和魔法抗性。",
+            "markup": "阿兹尔能够在一座防御塔的废墟上召唤<keywordMajor>太阳圆盘</keywordMajor>。<keywordMajor>太阳圆盘</keywordMajor>造成<magicDamage><number of=\"TowerDamage\">230–410 (等级 1–18) (+40% 法术强度)</number>魔法伤害</magicDamage>并且拥有<number of=\"BonusResists\">30–90 (等级 1–18)</number> <scaleArmor>护甲</scaleArmor>和<scaleMR>魔法抗性</scaleMR>，但会在<number of=\"TowerDisintegrationTime\">45</number>秒里持续瓦解。",
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "SoldierDeactivationRange": [
+                    660
+                ],
+                "SoldierStabRange": [
+                    350
+                ],
+                "TowerDisintegrationTime": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BonusResists": {
+                    "text": "30–90 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamage": {
+                    "text": "230–410 (等级 1–18) (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                230,
+                                230,
+                                230,
+                                230,
+                                230,
+                                230,
+                                245,
+                                260,
+                                275,
+                                290,
+                                305,
+                                320,
+                                335,
+                                350,
+                                365,
+                                380,
+                                395,
+                                410
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                700
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AzirQWrapper",
+            "name": "狂沙猛攻",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 法力",
+            "range": [
+                740
+            ],
+            "summary": "阿兹尔把所有黄沙士兵派往一个地点。黄沙士兵会对沿途的所有敌人造成魔法伤害，并施加持续1秒的减速效果。",
+            "description": "阿兹尔把所有黄沙士兵派往一个区域，从而对它们途经的所有敌人造成75/95/115/135/155 (+35/40/45/50/55% 法术强度)魔法伤害，并施加持续1秒的25%减速。",
+            "details": "被多个黄沙士兵命中的敌人们将不会受到额外伤害。",
+            "markup": "阿兹尔把所有<keywordMajor>黄沙士兵</keywordMajor>派往一个区域，从而对它们途经的所有敌人造成<magicDamage><number of=\"TotalDamage\">75/95/115/135/155 (+35/40/45/50/55% 法术强度)</number>魔法伤害</magicDamage>，并施加持续1秒的<number of=\"SlowAmount\" times=\"-100\" unit=\"%\">25%</number><status>减速</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "总法强收益",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "SlowAmount": [
+                    -0.25
+                ],
+                "SoldierDashSpeed": [
+                    1600
+                ],
+                "SoldierFormationClumpDistance": [
+                    200
+                ],
+                "SpearLength": [
+                    325
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/95/115/135/155 (+35/40/45/50/55% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/40/45/50/55% 法术强度",
+                            "values": [
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                720
+            ],
+            "displayRange": [
+                740
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AzirW",
+            "name": "沙兵现身",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                40,
+                35,
+                30,
+                25,
+                20
+            ],
+            "costText": "40/35/30/25/20 法力",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "range": [
+                525
+            ],
+            "summary": "阿兹尔召唤一个黄沙士兵来为他攻击附近的敌方单位。如果敌方单位在士兵的攻击距离内，那么士兵会代替阿兹尔进行普攻。士兵的攻击会对一条直线上的敌人造成魔法伤害。",
+            "description": "阿兹尔召唤一个持续10秒的黄沙士兵。当阿兹尔攻击处在一个沙漠士兵附近的敌人时，他会转而命令该士兵进行戳刺，在其方向上造成50–122/65–137/80–152/95–167/110–182 (等级 1–18) (+35/42.5/50/57.5/65% 法术强度)魔法伤害。\n这个技能拥有2层充能。",
+            "details": "黄沙士兵的每次攻击对阿兹尔的主要目标附带67%伤害的攻击特效。\n黄沙士兵在攻击相同目标时，第一个之后的士兵造成25%伤害。\n黄沙士兵对非阿兹尔攻击目标的那些敌人造成20–100% (等级 1–18)伤害。\n黄沙士兵在敌方防御塔附近时会以双倍速度消散。",
+            "markup": "阿兹尔召唤一个持续<number of=\"SoldierDuration\">10</number>秒的<keywordMajor>黄沙士兵</keywordMajor>。当阿兹尔攻击处在一个<keywordMajor>沙漠士兵</keywordMajor>附近的敌人时，他会转而命令该士兵进行戳刺，在其方向上造成<magicDamage><number of=\"TotalDamage\">50–122/65–137/80–152/95–167/110–182 (等级 1–18) (+35/42.5/50/57.5/65% 法术强度)</number>魔法伤害</magicDamage>。<br><br>这个技能拥有2层充能。",
+            "levelUp": [
+                {
+                    "name": "沙兵攻击力",
+                    "text": "50/65/80/95/110"
+                },
+                {
+                    "name": "总法强收益",
+                    "text": "0.35/0.425/0.5/0.575/0.65"
+                },
+                {
+                    "name": "充能时间",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "40/35/30/25/20"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.425,
+                    0.5,
+                    0.575,
+                    0.65
+                ],
+                "BaseDamage": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "InputBufferProtection": [
+                    0.5
+                ],
+                "OnHitMultiplier": [
+                    0.67
+                ],
+                "SoldierDuration": [
+                    10
+                ],
+                "SubsequentDamageMod": [
+                    25
+                ],
+                "URFManaCost": [
+                    0
+                ]
+            },
+            "formulas": {
+                "SecondaryTargetDamageMod": {
+                    "text": "20–100% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.28,
+                                0.36,
+                                0.44,
+                                0.52,
+                                0.6,
+                                0.68,
+                                0.76,
+                                0.84,
+                                0.92,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–122/65–137/80–152/95–167/110–182 (等级 1–18) (+35/42.5/50/57.5/65% 法术强度)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    58,
+                                    66,
+                                    74,
+                                    82,
+                                    90,
+                                    98,
+                                    106,
+                                    114,
+                                    122
+                                ],
+                                [
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    73,
+                                    81,
+                                    89,
+                                    97,
+                                    105,
+                                    113,
+                                    121,
+                                    129,
+                                    137
+                                ],
+                                [
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    88,
+                                    96,
+                                    104,
+                                    112,
+                                    120,
+                                    128,
+                                    136,
+                                    144,
+                                    152
+                                ],
+                                [
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    103,
+                                    111,
+                                    119,
+                                    127,
+                                    135,
+                                    143,
+                                    151,
+                                    159,
+                                    167
+                                ],
+                                [
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    118,
+                                    126,
+                                    134,
+                                    142,
+                                    150,
+                                    158,
+                                    166,
+                                    174,
+                                    182
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/42.5/50/57.5/65% 法术强度",
+                            "values": [
+                                0.35,
+                                0.425,
+                                0.5,
+                                0.575,
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            55,
+                            72,
+                            89,
+                            106,
+                            123
+                        ],
+                        "OnHitMultiplier": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55–127/72–144/89–161/106–178/123–195 (等级 1–18) (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            63,
+                                            71,
+                                            79,
+                                            87,
+                                            95,
+                                            103,
+                                            111,
+                                            119,
+                                            127
+                                        ],
+                                        [
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            80,
+                                            88,
+                                            96,
+                                            104,
+                                            112,
+                                            120,
+                                            128,
+                                            136,
+                                            144
+                                        ],
+                                        [
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            97,
+                                            105,
+                                            113,
+                                            121,
+                                            129,
+                                            137,
+                                            145,
+                                            153,
+                                            161
+                                        ],
+                                        [
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            114,
+                                            122,
+                                            130,
+                                            138,
+                                            146,
+                                            154,
+                                            162,
+                                            170,
+                                            178
+                                        ],
+                                        [
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            131,
+                                            139,
+                                            147,
+                                            155,
+                                            163,
+                                            171,
+                                            179,
+                                            187,
+                                            195
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "阿兹尔召唤一个持续10秒的黄沙士兵。当阿兹尔攻击处在一个沙漠士兵附近的敌人时，他会转而命令该士兵进行戳刺，在其方向上造成55–127/72–144/89–161/106–178/123–195 (等级 1–18) (+60% 法术强度)魔法伤害。\n这个技能拥有2层充能。",
+                    "markup": "阿兹尔召唤一个持续<number of=\"SoldierDuration\">10</number>秒的<keywordMajor>黄沙士兵</keywordMajor>。当阿兹尔攻击处在一个<keywordMajor>沙漠士兵</keywordMajor>附近的敌人时，他会转而命令该士兵进行戳刺，在其方向上造成<magicDamage><number of=\"TotalDamage\">55–127/72–144/89–161/106–178/123–195 (等级 1–18) (+60% 法术强度)</number>魔法伤害</magicDamage>。<br><br>这个技能拥有2层充能。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AzirWSelfMissile",
+                    "movement": "time",
+                    "travelTime": 0.38,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AzirEWrapper",
+            "name": "流沙移形",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20.5,
+                19,
+                17.5,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 法力",
+            "range": [
+                1100
+            ],
+            "summary": "阿兹尔暂时套上一层护盾并冲向他的一个黄沙士兵，伤害敌人。如果他命中了一位敌方英雄，那么他就会准备好一个新的黄沙士兵并中断他的位移。",
+            "description": "阿兹尔为他自身提供持续1.5秒的70/110/150/190/230 (+60% 法术强度)护盾值并冲刺至他的一个黄沙士兵处，从而对他途经的敌人们造成70/110/150/190/230 (+60% 法术强度)魔法伤害。\n如果阿兹尔命中了一个敌方英雄，那么他会停下并获得一个黄沙士兵充能。",
+            "markup": "阿兹尔为他自身提供持续<number of=\"ShieldDuration\">1.5</number>秒的<shield><number of=\"TotalShield\">70/110/150/190/230 (+60% 法术强度)</number>护盾值</shield>并冲刺至他的一个<keywordMajor>黄沙士兵</keywordMajor>处，从而对他途经的敌人们造成<magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% 法术强度)</number>魔法伤害</magicDamage>。<br><br>如果阿兹尔命中了一个敌方英雄，那么他会停下并获得一个<keywordMajor>黄沙士兵</keywordMajor>充能。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "伤害",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "22/20.5/19/17.5/16"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BaseShield": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "CastRange": [
+                    1100
+                ],
+                "DamageRatio": [
+                    0.6
+                ],
+                "DashSpeed": [
+                    1700
+                ],
+                "ShieldAPRatio": [
+                    0.6
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "70/110/150/190/230 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/110/150/190/230 (+75% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% 法术强度",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "阿兹尔为他自身提供持续1.5秒的70/110/150/190/230 (+75% 法术强度)护盾值并冲刺至他的一个黄沙士兵处，从而对他途经的敌人们造成70/110/150/190/230 (+60% 法术强度)魔法伤害。\n如果阿兹尔命中了一个敌方英雄，那么他会停下并获得一个黄沙士兵充能。",
+                    "markup": "阿兹尔为他自身提供持续<number of=\"ShieldDuration\">1.5</number>秒的<shield><number of=\"TotalShield\">70/110/150/190/230 (+75% 法术强度)</number>护盾值</shield>并冲刺至他的一个<keywordMajor>黄沙士兵</keywordMajor>处，从而对他途经的敌人们造成<magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% 法术强度)</number>魔法伤害</magicDamage>。<br><br>如果阿兹尔命中了一个敌方英雄，那么他会停下并获得一个<keywordMajor>黄沙士兵</keywordMajor>充能。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AzirR",
+            "name": "禁军之墙",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                250
+            ],
+            "summary": "阿兹尔召唤一道由禁军组成的人墙向前冲锋，对敌人造成伤害和击退效果。",
+            "description": "阿兹尔召唤一道由披甲士兵组成的人墙向前冲锋，对敌人造成200/400/600 (+75% 法术强度)魔法伤害和击退效果。这些士兵会存留5秒，从而阻挡敌人的路径。",
+            "markup": "阿兹尔召唤一道由披甲士兵组成的人墙向前冲锋，对敌人造成<magicDamage><number of=\"TotalDamage\">200/400/600 (+75% 法术强度)</number>魔法伤害</magicDamage>和<status>击退</status>效果。这些士兵会存留<number of=\"WallDuration\">5</number>秒，从而阻挡敌人的路径。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "士兵数量",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "NumberOfSoldiers": [
+                    6,
+                    7,
+                    8
+                ],
+                "WallDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/400/600 (+75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "大后期",
+        "普攻"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0138
+        }
+    ],
+    "attack": {
+        "castTime": 0.25
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AzirBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "AzirCritAttack",
+            "spellSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "AzirBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "AzirBasicAttackSoldier"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

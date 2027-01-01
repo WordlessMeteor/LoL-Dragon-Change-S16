@@ -1,0 +1,1556 @@
+{
+    "id": 20,
+    "alias": "Nunu",
+    "name": "Nunu e Willump",
+    "title": "o Garoto e seu Yeti",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/20.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 29,
+        "armorPerLevel": 4.2,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 90,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 42,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NunuPassive",
+            "name": "Chamado de Freljord",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunupassive.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Nunu aumenta as Velocidades de Ataque e de Movimento de Willump e de um aliado próximo, além de fazer com que os ataques básicos de Willump causem dano a inimigos ao redor do alvo.",
+            "description": "Quando Nunu e Willump causam dano a Campeões, monstros grandes da selva ou estruturas, ele e um aliado próximo recebem 20% de Velocidade de Ataque e 10% de Velocidade de Movimento por 4s.\nOs ataques de Willump causam 30% DdA de Dano Físico adicional a outros inimigos próximos enquanto este efeito positivo estiver ativo.",
+            "details": "O alcance do efeito positivo é aumentado contra Campeões e estruturas.\nA duração acumula, mas o efeito só pode ocorrer uma vez a cada 10s por alvo.\nO efeito positivo tende a ser concedido a Campeões que farão melhor uso dele.",
+            "markup": "Quando Nunu e Willump causam dano a Campeões, monstros grandes da selva ou estruturas, ele e um aliado próximo recebem <attackSpeed><number of=\"ASIncrease\" times=\"100\" unit=\"%\">20%</number> de Velocidade de Ataque</attackSpeed> e <speed><number of=\"MSIncrease\" times=\"100\" unit=\"%\">10%</number> de Velocidade de Movimento</speed> por 4s.<br><br>Os ataques de Willump causam <physicalDamage><number of=\"CleaveDamage\">30% DdA</number> de Dano Físico</physicalDamage> adicional a outros inimigos próximos enquanto este efeito positivo estiver ativo.",
+            "values": {
+                "ADRatioForAOE": [
+                    0.3
+                ],
+                "ASIncrease": [
+                    0.2
+                ],
+                "BloodBoilBaseDuration": [
+                    4
+                ],
+                "LargeRadius": [
+                    1000
+                ],
+                "MSIncrease": [
+                    0.1
+                ],
+                "MonsterRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "CleaveDamage": {
+                    "text": "30% DdA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% DdA",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "NunuPBloodBoilMissile",
+                    "speed": 1250,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "NunuQ",
+            "name": "Consumir",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunuq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 de Mana",
+            "range": [
+                125
+            ],
+            "summary": "Willump dá uma mordida em uma tropa, monstro ou Campeão inimigo, causando dano e se curando.",
+            "description": "Nunu pede a Willump que morda o inimigo, causando 400/600/800/1000/1200 de Dano Verdadeiro e restaurando 65/95/125/155/185 (+90% PdH) (+10% Vida adicional) de Vida ao ser usado contra uma tropa ou monstro da selva. Contra um Campeão, causa 60/100/140/180/220 (+65% PdH) (+5% Vida adicional) de Dano Mágico e restaura 39/57/75/93/111 (+54% PdH) (+6% Vida adicional) de Vida.\nA cura é aumentada em 50% quando Nunu e Willump estão com menos de 50% de Vida.",
+            "markup": "Nunu pede a Willump que morda o inimigo, causando <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> de Dano Verdadeiro</trueDamage> e restaurando <healing><number of=\"MonsterHealing\">65/95/125/155/185 (+90% PdH) (+10% Vida adicional)</number> de Vida</healing> ao ser usado contra uma tropa ou monstro da selva. Contra um Campeão, causa <magicDamage><number of=\"TotalChampionDamage\">60/100/140/180/220 (+65% PdH) (+5% Vida adicional)</number> de Dano Mágico</magicDamage> e restaura <healing><number of=\"ChampionHealing\">39/57/75/93/111 (+54% PdH) (+6% Vida adicional)</number> de Vida</healing>.<br><br>A <healing>cura</healing> é aumentada em <number of=\"LowHealthHealingScalar\" times=\"100\" unit=\"%\">50%</number> quando Nunu e Willump estão com menos de <number of=\"LowHealthThreshhold\" times=\"100\" unit=\"%\">50%</number> de Vida.",
+            "levelUp": [
+                {
+                    "name": "Dano contra monstros",
+                    "text": "400/600/800/1000/1200"
+                },
+                {
+                    "name": "Dano em Campeões",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Curar",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseHealing": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BonusMaxHPDamage": [
+                    0.05
+                ],
+                "ChampDamageAPRatio": [
+                    0.65
+                ],
+                "ChampionDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "ChampionHealingScalar": [
+                    0.6
+                ],
+                "LowHealthHealingScalar": [
+                    0.5
+                ],
+                "LowHealthThreshhold": [
+                    0.5
+                ],
+                "MonsterHealingAPRatio": [
+                    0.9
+                ],
+                "MonsterMinionDamage": [
+                    400,
+                    600,
+                    800,
+                    1000,
+                    1200
+                ],
+                "PercentageOfBonusHP": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "ChampionHealing": {
+                    "text": "39/57/75/93/111 (+54% PdH) (+6% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                39,
+                                57,
+                                75,
+                                93,
+                                111
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "54% PdH",
+                            "values": [
+                                0.54
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% Vida adicional",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealing": {
+                    "text": "65/95/125/155/185 (+90% PdH) (+10% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PdH",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% Vida adicional",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalChampionDamage": {
+                    "text": "60/100/140/180/220 (+65% PdH) (+5% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% PdH",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% Vida adicional",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MonsterHealingAPRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionHealing": {
+                            "text": "39/57/75/93/111 (+66% PdH) (+6% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        39,
+                                        57,
+                                        75,
+                                        93,
+                                        111
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66% PdH",
+                                    "values": [
+                                        0.66
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "6% Vida adicional",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterHealing": {
+                            "text": "65/95/125/155/185 (+110% PdH) (+10% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        95,
+                                        125,
+                                        155,
+                                        185
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% PdH",
+                                    "values": [
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% Vida adicional",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu pede a Willump que morda o inimigo, causando 400/600/800/1000/1200 de Dano Verdadeiro e restaurando 65/95/125/155/185 (+110% PdH) (+10% Vida adicional) de Vida ao ser usado contra uma tropa ou monstro da selva. Contra um Campeão, causa 60/100/140/180/220 (+65% PdH) (+5% Vida adicional) de Dano Mágico e restaura 39/57/75/93/111 (+66% PdH) (+6% Vida adicional) de Vida.\nA cura é aumentada em 50% quando Nunu e Willump estão com menos de 50% de Vida.",
+                    "markup": "Nunu pede a Willump que morda o inimigo, causando <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> de Dano Verdadeiro</trueDamage> e restaurando <healing><number of=\"MonsterHealing\">65/95/125/155/185 (+110% PdH) (+10% Vida adicional)</number> de Vida</healing> ao ser usado contra uma tropa ou monstro da selva. Contra um Campeão, causa <magicDamage><number of=\"TotalChampionDamage\">60/100/140/180/220 (+65% PdH) (+5% Vida adicional)</number> de Dano Mágico</magicDamage> e restaura <healing><number of=\"ChampionHealing\">39/57/75/93/111 (+66% PdH) (+6% Vida adicional)</number> de Vida</healing>.<br><br>A <healing>cura</healing> é aumentada em <number of=\"LowHealthHealingScalar\" times=\"100\" unit=\"%\">50%</number> quando Nunu e Willump estão com menos de <number of=\"LowHealthThreshhold\" times=\"100\" unit=\"%\">50%</number> de Vida."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseHealing": [
+                            85,
+                            135,
+                            185,
+                            235,
+                            285
+                        ],
+                        "BonusMaxHPDamage": [
+                            0.07
+                        ],
+                        "ChampDamageAPRatio": [
+                            0.7
+                        ],
+                        "ChampionDamage": [
+                            120,
+                            180,
+                            240,
+                            300,
+                            360
+                        ],
+                        "ChampionHealingScalar": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionHealing": {
+                            "text": "85/135/185/235/285 (+90% PdH) (+10% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        135,
+                                        185,
+                                        235,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% PdH",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% Vida adicional",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterHealing": {
+                            "text": "85/135/185/235/285 (+90% PdH) (+10% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        135,
+                                        185,
+                                        235,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% PdH",
+                                    "values": [
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% Vida adicional",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalChampionDamage": {
+                            "text": "120/180/240/300/360 (+70% PdH) (+7% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        180,
+                                        240,
+                                        300,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PdH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "7% Vida adicional",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu pede a Willump que morda o inimigo, causando 400/600/800/1000/1200 de Dano Verdadeiro e restaurando 85/135/185/235/285 (+90% PdH) (+10% Vida adicional) de Vida ao ser usado contra uma tropa ou monstro da selva. Contra um Campeão, causa 120/180/240/300/360 (+70% PdH) (+7% Vida adicional) de Dano Mágico e restaura 85/135/185/235/285 (+90% PdH) (+10% Vida adicional) de Vida.\nA cura é aumentada em 50% quando Nunu e Willump estão com menos de 50% de Vida.",
+                    "markup": "Nunu pede a Willump que morda o inimigo, causando <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> de Dano Verdadeiro</trueDamage> e restaurando <healing><number of=\"MonsterHealing\">85/135/185/235/285 (+90% PdH) (+10% Vida adicional)</number> de Vida</healing> ao ser usado contra uma tropa ou monstro da selva. Contra um Campeão, causa <magicDamage><number of=\"TotalChampionDamage\">120/180/240/300/360 (+70% PdH) (+7% Vida adicional)</number> de Dano Mágico</magicDamage> e restaura <healing><number of=\"ChampionHealing\">85/135/185/235/285 (+90% PdH) (+10% Vida adicional)</number> de Vida</healing>.<br><br>A <healing>cura</healing> é aumentada em <number of=\"LowHealthHealingScalar\" times=\"100\" unit=\"%\">50%</number> quando Nunu e Willump estão com menos de <number of=\"LowHealthThreshhold\" times=\"100\" unit=\"%\">50%</number> de Vida."
+                },
+                "KIWI": {
+                    "values": {
+                        "MonsterHealingAPRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionHealing": {
+                            "text": "39/57/75/93/111 (+66% PdH) (+6% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        39,
+                                        57,
+                                        75,
+                                        93,
+                                        111
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66% PdH",
+                                    "values": [
+                                        0.66
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "6% Vida adicional",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterHealing": {
+                            "text": "65/95/125/155/185 (+110% PdH) (+10% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        95,
+                                        125,
+                                        155,
+                                        185
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% PdH",
+                                    "values": [
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% Vida adicional",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu pede a Willump que morda o inimigo, causando 400/600/800/1000/1200 de Dano Verdadeiro e restaurando 65/95/125/155/185 (+110% PdH) (+10% Vida adicional) de Vida ao ser usado contra uma tropa ou monstro da selva. Contra um Campeão, causa 60/100/140/180/220 (+65% PdH) (+5% Vida adicional) de Dano Mágico e restaura 39/57/75/93/111 (+66% PdH) (+6% Vida adicional) de Vida.\nA cura é aumentada em 50% quando Nunu e Willump estão com menos de 50% de Vida.",
+                    "markup": "Nunu pede a Willump que morda o inimigo, causando <trueDamage><number of=\"MonsterMinionDamage\">400/600/800/1000/1200</number> de Dano Verdadeiro</trueDamage> e restaurando <healing><number of=\"MonsterHealing\">65/95/125/155/185 (+110% PdH) (+10% Vida adicional)</number> de Vida</healing> ao ser usado contra uma tropa ou monstro da selva. Contra um Campeão, causa <magicDamage><number of=\"TotalChampionDamage\">60/100/140/180/220 (+65% PdH) (+5% Vida adicional)</number> de Dano Mágico</magicDamage> e restaura <healing><number of=\"ChampionHealing\">39/57/75/93/111 (+66% PdH) (+6% Vida adicional)</number> de Vida</healing>.<br><br>A <healing>cura</healing> é aumentada em <number of=\"LowHealthHealingScalar\" times=\"100\" unit=\"%\">50%</number> quando Nunu e Willump estão com menos de <number of=\"LowHealthThreshhold\" times=\"100\" unit=\"%\">50%</number> de Vida."
+                }
+            },
+            "castTime": 0.3,
+            "castRange": [
+                125
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NunuW",
+            "name": "A Maior Bola de Neve de Todas!",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunuw1.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                7500
+            ],
+            "summary": "Willump cria uma bola de neve que aumenta em velocidade e tamanho conforme ele a rola. Ela causa dano a inimigos e os arremessa ao ar.",
+            "description": "Nunu e Willump criam uma bola de neve que aumenta em velocidade e tamanho conforme eles a rolam. Eles tornam-se mais lentos enquanto preparam a bola de neve, mas a velocidade aumenta ao longo da Habilidade.\nEla causa 59.94/74.93/89.91/104.9/119.88 (+49.95% PdH) - 180/225/270/315/360 (+150% PdH) de Dano Mágico e Arremessa ao ar por 0.5s - 1.25s ao colidir com um Campeão, monstro grande ou terreno. Esses valores escalam de acordo com a distância percorrida.\nNunu e Willump podem Reconjurar para permitir que a bola de neve seja lançada antes do tempo.",
+            "markup": "Nunu e Willump criam uma bola de neve que aumenta em velocidade e tamanho conforme eles a rolam. Eles tornam-se mais lentos enquanto preparam a bola de neve, mas a velocidade aumenta ao longo da Habilidade.<br><br>Ela causa <magicDamage><number of=\"NoImpactSnowballDamage\">59.94/74.93/89.91/104.9/119.88 (+49.95% PdH)</number></magicDamage> - <magicDamage><number of=\"MaximumSnowballDamage\">180/225/270/315/360 (+150% PdH)</number> de Dano Mágico</magicDamage> e <status>Arremessa ao ar</status> por <number of=\"BaseKnockupDuration\">0.5</number>s - <number of=\"MaximumStunDuration\">1.25</number>s ao colidir com um Campeão, monstro grande ou terreno. Esses valores escalam de acordo com a distância percorrida.<br><br>Nunu e Willump podem <recast>Reconjurar</recast> para permitir que a bola de neve seja lançada antes do tempo.",
+            "levelUp": [
+                {
+                    "name": "Dano base",
+                    "text": "180/225/270/315/360"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AdditionalKnockupOverTime": [
+                    0.25
+                ],
+                "AdditionalSpeedCapPerLevel": [
+                    10
+                ],
+                "AdditionalSpeedPerLevel": [
+                    10
+                ],
+                "AdditionalStartingSpeed": [
+                    75
+                ],
+                "AdditionalStunDurationOverTime": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    180,
+                    225,
+                    270,
+                    315,
+                    360
+                ],
+                "BaseKnockupDuration": [
+                    0.5
+                ],
+                "InitialCastRadiusScalar": [
+                    2.5
+                ],
+                "LargeSnowballMissileWidth": [
+                    200
+                ],
+                "LargeSnowballTime": [
+                    5
+                ],
+                "MaxDamageScalar": [
+                    1
+                ],
+                "MaxDamageTime": [
+                    5
+                ],
+                "MaxDuration": [
+                    10
+                ],
+                "MaximumAPRatio": [
+                    1.5
+                ],
+                "MaximumSnowballRadius": [
+                    200
+                ],
+                "MaximumSnowballRollDistance": [
+                    1750
+                ],
+                "MediumSnowballMissileWidth": [
+                    137.5
+                ],
+                "MediumSnowballTime": [
+                    2.5
+                ],
+                "MinimumSnowballMissileSpeed": [
+                    350
+                ],
+                "MinimumSnowballRadius": [
+                    75
+                ],
+                "MinimumSnowballRollDistance": [
+                    750
+                ],
+                "MonsterCollisionRadiusScalar": [
+                    1.25
+                ],
+                "MonsterImpactRadiusScalar": [
+                    1.75
+                ],
+                "NoImpactDamageScalar": [
+                    0.333
+                ],
+                "SlowAmount": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SmallSnowballMissileWidth": [
+                    75
+                ],
+                "TurnRateMultTime1": [
+                    1
+                ],
+                "TurnRateMultTime2": [
+                    2
+                ],
+                "TurnRateMultTime3": [
+                    3
+                ],
+                "TurnRateMultiplier1": [
+                    1.75
+                ],
+                "TurnRateMultiplier2": [
+                    2.5
+                ],
+                "TurnRateMultiplier3": [
+                    3.25
+                ],
+                "WalkDistanceAfterThrow": [
+                    350
+                ]
+            },
+            "formulas": {
+                "MaximumSnowballDamage": {
+                    "text": "180/225/270/315/360 (+150% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                225,
+                                270,
+                                315,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% PdH",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaximumStunDuration": {
+                    "text": "1.25",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "NoImpactSnowballDamage": {
+                    "text": "59.94/74.93/89.91/104.9/119.88 (+49.95% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                59.94,
+                                74.925,
+                                89.91,
+                                104.895,
+                                119.88
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "49.95% PdH",
+                            "values": [
+                                0.4995
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaximumAPRatio": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumSnowballDamage": {
+                            "text": "180/225/270/315/360 (+200% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        225,
+                                        270,
+                                        315,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% PdH",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "NoImpactSnowballDamage": {
+                            "text": "59.94/74.93/89.91/104.9/119.88 (+66.6% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        59.94,
+                                        74.925,
+                                        89.91,
+                                        104.895,
+                                        119.88
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66.6% PdH",
+                                    "values": [
+                                        0.666
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu e Willump criam uma bola de neve que aumenta em velocidade e tamanho conforme eles a rolam. Eles tornam-se mais lentos enquanto preparam a bola de neve, mas a velocidade aumenta ao longo da Habilidade.\nEla causa 59.94/74.93/89.91/104.9/119.88 (+66.6% PdH) - 180/225/270/315/360 (+200% PdH) de Dano Mágico e Arremessa ao ar por 0.5s - 1.25s ao colidir com um Campeão, monstro grande ou terreno. Esses valores escalam de acordo com a distância percorrida.\nNunu e Willump podem Reconjurar para permitir que a bola de neve seja lançada antes do tempo.",
+                    "markup": "Nunu e Willump criam uma bola de neve que aumenta em velocidade e tamanho conforme eles a rolam. Eles tornam-se mais lentos enquanto preparam a bola de neve, mas a velocidade aumenta ao longo da Habilidade.<br><br>Ela causa <magicDamage><number of=\"NoImpactSnowballDamage\">59.94/74.93/89.91/104.9/119.88 (+66.6% PdH)</number></magicDamage> - <magicDamage><number of=\"MaximumSnowballDamage\">180/225/270/315/360 (+200% PdH)</number> de Dano Mágico</magicDamage> e <status>Arremessa ao ar</status> por <number of=\"BaseKnockupDuration\">0.5</number>s - <number of=\"MaximumStunDuration\">1.25</number>s ao colidir com um Campeão, monstro grande ou terreno. Esses valores escalam de acordo com a distância percorrida.<br><br>Nunu e Willump podem <recast>Reconjurar</recast> para permitir que a bola de neve seja lançada antes do tempo."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            215,
+                            260,
+                            305,
+                            350,
+                            395
+                        ],
+                        "MaximumAPRatio": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumSnowballDamage": {
+                            "text": "215/260/305/350/395 (+250% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        215,
+                                        260,
+                                        305,
+                                        350,
+                                        395
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "250% PdH",
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "NoImpactSnowballDamage": {
+                            "text": "71.6/86.58/101.57/116.55/131.54 (+83.25% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.595,
+                                        86.58,
+                                        101.565,
+                                        116.55,
+                                        131.535
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "83.25% PdH",
+                                    "values": [
+                                        0.8325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu e Willump criam uma bola de neve que aumenta em velocidade e tamanho conforme eles a rolam. Eles tornam-se mais lentos enquanto preparam a bola de neve, mas a velocidade aumenta ao longo da Habilidade.\nEla causa 71.6/86.58/101.57/116.55/131.54 (+83.25% PdH) - 215/260/305/350/395 (+250% PdH) de Dano Mágico e Arremessa ao ar por 0.5s - 1.25s ao colidir com um Campeão, monstro grande ou terreno. Esses valores escalam de acordo com a distância percorrida.\nNunu e Willump podem Reconjurar para permitir que a bola de neve seja lançada antes do tempo.",
+                    "markup": "Nunu e Willump criam uma bola de neve que aumenta em velocidade e tamanho conforme eles a rolam. Eles tornam-se mais lentos enquanto preparam a bola de neve, mas a velocidade aumenta ao longo da Habilidade.<br><br>Ela causa <magicDamage><number of=\"NoImpactSnowballDamage\">71.6/86.58/101.57/116.55/131.54 (+83.25% PdH)</number></magicDamage> - <magicDamage><number of=\"MaximumSnowballDamage\">215/260/305/350/395 (+250% PdH)</number> de Dano Mágico</magicDamage> e <status>Arremessa ao ar</status> por <number of=\"BaseKnockupDuration\">0.5</number>s - <number of=\"MaximumStunDuration\">1.25</number>s ao colidir com um Campeão, monstro grande ou terreno. Esses valores escalam de acordo com a distância percorrida.<br><br>Nunu e Willump podem <recast>Reconjurar</recast> para permitir que a bola de neve seja lançada antes do tempo."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaximumAPRatio": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumSnowballDamage": {
+                            "text": "180/225/270/315/360 (+200% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        225,
+                                        270,
+                                        315,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% PdH",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "NoImpactSnowballDamage": {
+                            "text": "59.94/74.93/89.91/104.9/119.88 (+66.6% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        59.94,
+                                        74.925,
+                                        89.91,
+                                        104.895,
+                                        119.88
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "66.6% PdH",
+                                    "values": [
+                                        0.666
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu e Willump criam uma bola de neve que aumenta em velocidade e tamanho conforme eles a rolam. Eles tornam-se mais lentos enquanto preparam a bola de neve, mas a velocidade aumenta ao longo da Habilidade.\nEla causa 59.94/74.93/89.91/104.9/119.88 (+66.6% PdH) - 180/225/270/315/360 (+200% PdH) de Dano Mágico e Arremessa ao ar por 0.5s - 1.25s ao colidir com um Campeão, monstro grande ou terreno. Esses valores escalam de acordo com a distância percorrida.\nNunu e Willump podem Reconjurar para permitir que a bola de neve seja lançada antes do tempo.",
+                    "markup": "Nunu e Willump criam uma bola de neve que aumenta em velocidade e tamanho conforme eles a rolam. Eles tornam-se mais lentos enquanto preparam a bola de neve, mas a velocidade aumenta ao longo da Habilidade.<br><br>Ela causa <magicDamage><number of=\"NoImpactSnowballDamage\">59.94/74.93/89.91/104.9/119.88 (+66.6% PdH)</number></magicDamage> - <magicDamage><number of=\"MaximumSnowballDamage\">180/225/270/315/360 (+200% PdH)</number> de Dano Mágico</magicDamage> e <status>Arremessa ao ar</status> por <number of=\"BaseKnockupDuration\">0.5</number>s - <number of=\"MaximumStunDuration\">1.25</number>s ao colidir com um Campeão, monstro grande ou terreno. Esses valores escalam de acordo com a distância percorrida.<br><br>Nunu e Willump podem <recast>Reconjurar</recast> para permitir que a bola de neve seja lançada antes do tempo."
+                }
+            },
+            "castTime": 0.125,
+            "channel": [
+                10
+            ],
+            "missiles": [
+                {
+                    "spell": "NunuWCircleMissile2",
+                    "movement": "circle",
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "NunuWSnowballMissile",
+                    "speed": 50,
+                    "width": 137.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                7500
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NunuE",
+            "name": "Rajada de Bolas de Neve",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunue.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Nunu arremessa múltiplas bolas de neve que causam dano a inimigos. Ao terminar, Willump enraíza quaisquer Campeões ou monstros grandes que foram atingidos por uma delas.",
+            "description": "Nunu arremessa três bolas de neve, causando 15/22.5/30/37.5/45 (+12% PdH) de Dano Mágico por bola de neve e 30/35/40/45/50% de Lentidão aos inimigos atingidos três vezes por 1s. Nunu pode Reconjurar a Habilidade mais duas vezes.\nApós 3s, Nunu Enraíza todos os inimigos próximos que sofreram Lentidão pelas bolas de neve por 0.5–1.5 (Nível 1–18)s e causa 20/30/40/50/60 (+80% PdH) de Dano Mágico adicional.",
+            "details": "Nunu só pode causar Lentidão uma vez a cada inimigo com esta Habilidade.",
+            "markup": "Nunu arremessa três bolas de neve, causando <magicDamage><number of=\"TotalSnowballDamage\">15/22.5/30/37.5/45 (+12% PdH)</number> de Dano Mágico</magicDamage> por bola de neve e <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> de <status>Lentidão</status> aos inimigos atingidos três vezes por <number of=\"SlowDuration\">1</number>s. Nunu pode <recast>Reconjurar</recast> a Habilidade mais duas vezes.<br><br>Após <number of=\"TotalSpellDuration\">3</number>s, Nunu <status>Enraíza</status> todos os inimigos próximos que sofreram <status>Lentidão</status> pelas bolas de neve por <number of=\"RootDuration\">0.5–1.5 (Nível 1–18)</number>s e causa <magicDamage><number of=\"TotalRootDamage\">20/30/40/50/60 (+80% PdH)</number> de Dano Mágico</magicDamage> adicional.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "DelayBetweenSnowballs": [
+                    0.15
+                ],
+                "RootDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "SlowAmount": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SplashConeAngle": [
+                    22.5
+                ],
+                "SplashConeLength": [
+                    225
+                ],
+                "TotalSpellDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "RootDuration": {
+                    "text": "0.5–1.5 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.558824,
+                                0.617647,
+                                0.676471,
+                                0.735294,
+                                0.794118,
+                                0.852941,
+                                0.911765,
+                                0.970588,
+                                1.02941,
+                                1.08824,
+                                1.14706,
+                                1.20588,
+                                1.26471,
+                                1.32353,
+                                1.38235,
+                                1.44118,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalRootDamage": {
+                    "text": "20/30/40/50/60 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalSnowballDamage": {
+                    "text": "15/22.5/30/37.5/45 (+12% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% PdH",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "NunuESnowballBurstFire",
+                    "name": "Rajada de Bolas de Neve",
+                    "icon": "game/assets/characters/nunu/hud/icons2d/nunue.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        0.9
+                    ],
+                    "range": [
+                        625
+                    ],
+                    "summary": "Nunu arremessa múltiplas bolas de neve que causam dano a inimigos. Ao terminar, Willump enraíza quaisquer Campeões ou monstros grandes que foram atingidos por uma delas.",
+                    "description": "Guerra de bola de neve!",
+                    "levelUp": [
+                        {
+                            "name": "Tempo de Recarga",
+                            "text": "0.9"
+                        }
+                    ],
+                    "values": {
+                        "MaxBursts": [
+                            3
+                        ]
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "MaxBursts": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "NunuESnowballMissile",
+                            "speed": 2000,
+                            "width": 40,
+                            "castRange": [
+                                700
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        700
+                    ],
+                    "displayRange": [
+                        625
+                    ],
+                    "queueThreshold": 0.3,
+                    "targeting": "location",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NunuESnowballMissile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                625
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "R",
+            "spell": "NunuR",
+            "name": "Zero Absoluto",
+            "icon": "game/assets/characters/nunu/hud/icons2d/nunu_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Nunu e Willump criam uma poderosa nevasca em uma área, causando lentidão aos inimigos e um dano massivo quando se encerrar.",
+            "description": "Nunu e Willump canalizam uma poderosa nevasca por até 3s. Inimigos dentro da área sofrem 50% de Lentidão, que aumenta para 95% ao longo da duração. Nunu e Willump também recebem 65/75/85 (+150% PdH) (+30/40/50% Vida adicional) de Escudo pela duração, antes de decair depois de 3s.\nQuando a nevasca termina, ela detona, causando até 750/1100/1450 (+300% PdH) de Dano Mágico com base no tempo de canalização. Nunu e Willump podem Reconjurar para encerrar a nevasca antes do tempo.",
+            "markup": "Nunu e Willump canalizam uma poderosa nevasca por até <number of=\"ChannelDuration\">3</number>s. Inimigos dentro da área sofrem <number of=\"SlowStartAmount\" times=\"-100\" unit=\"%\">50%</number> de <status>Lentidão</status>, que aumenta para <number of=\"MaxSlowAmount\" times=\"-100\" unit=\"%\">95%</number> ao longo da duração. Nunu e Willump também recebem <shield><number of=\"TotalShieldAmount\">65/75/85 (+150% PdH) (+30/40/50% Vida adicional)</number> de Escudo</shield> pela duração, antes de decair depois de <number of=\"ShieldDecayDuration\">3</number>s.<br><br>Quando a nevasca termina, ela detona, causando até <magicDamage><number of=\"MaximumDamage\">750/1100/1450 (+300% PdH)</number> de Dano Mágico</magicDamage> com base no tempo de canalização. Nunu e Willump podem <recast>Reconjurar</recast> para encerrar a nevasca antes do tempo.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "750/1100/1450"
+                },
+                {
+                    "name": "Quantidade do escudo",
+                    "text": "65/75/85"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    750,
+                    1100,
+                    1450
+                ],
+                "BaseShieldAmount": [
+                    65,
+                    75,
+                    85
+                ],
+                "ChannelDuration": [
+                    3
+                ],
+                "MaxShieldDuration": [
+                    6
+                ],
+                "MaxSlowAmount": [
+                    -0.95
+                ],
+                "ShieldBonusHealthPercent": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "ShieldDecayDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowStartAmount": [
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "MaximumDamage": {
+                    "text": "750/1100/1450 (+300% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                750,
+                                1100,
+                                1450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "300% PdH",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "375/550/725 (+150% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                375,
+                                550,
+                                725
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% PdH",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldAmount": {
+                    "text": "65/75/85 (+150% PdH) (+30/40/50% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                75,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% PdH",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "30/40/50% Vida adicional",
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            750,
+                            1100,
+                            1450
+                        ],
+                        "BaseShieldAmount": [
+                            85,
+                            95,
+                            105
+                        ],
+                        "ShieldBonusHealthPercent": [
+                            0.4,
+                            0.5,
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShieldAmount": {
+                            "text": "85/95/105 (+150% PdH) (+40/50/60% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        95,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% PdH",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "40/50/60% Vida adicional",
+                                    "values": [
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nunu e Willump canalizam uma poderosa nevasca por até 3s. Inimigos dentro da área sofrem 50% de Lentidão, que aumenta para 95% ao longo da duração. Nunu e Willump também recebem 85/95/105 (+150% PdH) (+40/50/60% Vida adicional) de Escudo pela duração, antes de decair depois de 3s.\nQuando a nevasca termina, ela detona, causando até 750/1100/1450 (+300% PdH) de Dano Mágico com base no tempo de canalização. Nunu e Willump podem Reconjurar para encerrar a nevasca antes do tempo.",
+                    "markup": "Nunu e Willump canalizam uma poderosa nevasca por até <number of=\"ChannelDuration\">3</number>s. Inimigos dentro da área sofrem <number of=\"SlowStartAmount\" times=\"-100\" unit=\"%\">50%</number> de <status>Lentidão</status>, que aumenta para <number of=\"MaxSlowAmount\" times=\"-100\" unit=\"%\">95%</number> ao longo da duração. Nunu e Willump também recebem <shield><number of=\"TotalShieldAmount\">85/95/105 (+150% PdH) (+40/50/60% Vida adicional)</number> de Escudo</shield> pela duração, antes de decair depois de <number of=\"ShieldDecayDuration\">3</number>s.<br><br>Quando a nevasca termina, ela detona, causando até <magicDamage><number of=\"MaximumDamage\">750/1100/1450 (+300% PdH)</number> de Dano Mágico</magicDamage> com base no tempo de canalização. Nunu e Willump podem <recast>Reconjurar</recast> para encerrar a nevasca antes do tempo."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Iniciadora",
+        "Máquinas de Combate"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0113
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NunuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "NunuCritAttack",
+            "probability": 1
+        },
+        {
+            "kind": "extra",
+            "spell": "NunuBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "NunuBloodBoilAttack1",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NunuBloodBoilAttack2",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

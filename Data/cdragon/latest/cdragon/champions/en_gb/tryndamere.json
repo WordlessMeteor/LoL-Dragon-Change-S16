@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "Tryndamere",
+    "title": "the Barbarian King",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "Fury",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.8,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "Battle Fury",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "Tryndamere's Attacks grant him 5 Fury or 10 Fury for a critical strike, and 10 Fury for killing a unit. After 8 seconds of being out of combat, Tryndamere loses 5 Fury every second.\nEach point of Fury grants 0.5% Critical Strike Chance.",
+            "markup": "Tryndamere's Attacks grant him <keywordMajor>5 Fury</keywordMajor> or <keywordMajor>10 Fury</keywordMajor> for a critical strike, and <keywordMajor>10 Fury</keywordMajor> for killing a unit. After 8 seconds of being out of combat, Tryndamere loses <keywordMajor>5 Fury</keywordMajor> every second.<br><br>Each point of <keywordMajor>Fury</keywordMajor> grants <number of=\"PassiveCritConversionTooltip\" unit=\"%\">0.5%</number> Critical Strike Chance.",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "Bloodlust",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "No Cost",
+            "summary": "Tryndamere thrives on the thrills of combat, increasing his Attack Damage as he is more and more wounded. He can cast Bloodlust to consume his Fury and heal himself.",
+            "description": "Passive: Tryndamere thirsts for blood, gaining up to 20/35/50/65/80 Attack Damage based on his missing Health.\nActive: Tryndamere consumes his Fury, restoring 30/40/50/60/70 (+30% AP) plus 0.5/0.95/1.4/1.85/2.3 (+1.2% AP) Health per Fury (max: 30/40/50/60/70 (+30% AP) (+50/95/140/185/230% max mana) (+1.2% AP × max mana)).",
+            "details": "Maximum Attack Damage gained at 10% remaining Health.",
+            "markup": "<spellPassive>Passive:</spellPassive> Tryndamere thirsts for blood, gaining up to <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> Attack Damage</scaleAD> based on his missing Health.<br><br><spellActive>Active:</spellActive> Tryndamere consumes his <keywordMajor>Fury</keywordMajor>, restoring <healing><number of=\"BaseHeal\">30/40/50/60/70 (+30% AP)</number> plus <number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% AP)</number> Health per Fury (max: <number of=\"MaximumHeal\">30/40/50/60/70 (+30% AP) (+50/95/140/185/230% max mana) (+1.2% AP × max mana)</number>)</healing>.",
+            "levelUp": [
+                {
+                    "name": "Maximum Damage",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Healing",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Heal Per Fury",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% AP",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% AP) (+50/95/140/185/230% max mana) (+1.2% AP × max mana)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% AP × max mana",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% max mana",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% AP",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% AP) (+100/175/250/325/400% max mana) (+2% AP × max mana)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% AP × max mana",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% max mana",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive: Tryndamere thirsts for blood, gaining up to 20/35/50/65/80 Attack Damage based on his missing Health.\nActive: Tryndamere consumes his Fury, restoring 60/80/100/120/140 (+50% AP) plus 1/1.75/2.5/3.25/4 (+2% AP) Health per Fury (max: 60/80/100/120/140 (+50% AP) (+100/175/250/325/400% max mana) (+2% AP × max mana)).",
+                    "markup": "<spellPassive>Passive:</spellPassive> Tryndamere thirsts for blood, gaining up to <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> Attack Damage</scaleAD> based on his missing Health.<br><br><spellActive>Active:</spellActive> Tryndamere consumes his <keywordMajor>Fury</keywordMajor>, restoring <healing><number of=\"BaseHeal\">60/80/100/120/140 (+50% AP)</number> plus <number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% AP)</number> Health per Fury (max: <number of=\"MaximumHeal\">60/80/100/120/140 (+50% AP) (+100/175/250/325/400% max mana) (+2% AP × max mana)</number>)</healing>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "Mocking Shout",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "No Cost",
+            "range": [
+                850
+            ],
+            "summary": "Tryndamere lets out an insulting cry, decreasing surrounding champions' Attack Damage. Enemies with their backs turned to Tryndamere also have their Move Speed reduced.",
+            "description": "Tryndamere hurls insults, reducing champions' Attack Damage by 20/35/50/65/80 for 4 seconds and Slowing by 30/35/40/45/50% while cowering from him for 3.25 seconds.",
+            "markup": "Tryndamere hurls insults, reducing champions' Attack Damage by <number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number> for <number of=\"ReductionDuration\">4</number> seconds and <status>Slowing</status> by <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> while cowering from him for <number of=\"SlowDuration\">3.25</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Physical Damage Reduction",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Slow",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "Spinning Slash",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "No Cost",
+            "range": [
+                650
+            ],
+            "summary": "Tryndamere slices toward a target unit, dealing damage to enemies in his path.",
+            "description": "Tryndamere spins through his enemies, dealing 80/120/160/200/240 (+80% AP) (+100% bonus AD) physical damage and generating 2 Fury per enemy hit, increased to 5 Fury against enemy champions.\nThis Ability's Cooldown is reduced by 0.75 seconds when Tryndamere critically strikes, and reduced by 1.5 seconds when critically striking a champion.",
+            "markup": "Tryndamere spins through his enemies, dealing <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% AP) (+100% bonus AD)</number> physical damage</physicalDamage> and generating <keywordMajor><number of=\"NonChampFuryGain\">2</number> Fury</keywordMajor> per enemy hit, increased to <keywordMajor><number of=\"ChampFuryGain\">5</number> Fury</keywordMajor> against enemy champions.<br><br>This Ability's Cooldown is reduced by <number of=\"NonChampCDRefund\">0.75</number> seconds when Tryndamere critically strikes, and reduced by <number of=\"ChampCDRefund\">1.5</number> seconds when critically striking a champion.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% AP) (+100% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonus AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "Undying Rage",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "No Cost",
+            "summary": "Tryndamere's lust for battle becomes so strong that he is unable to die, no matter how wounded he becomes.",
+            "description": "Tryndamere becomes completely immune to death for 5 seconds, refusing to be reduced below 30/50/70 Health, and instantly gains 50/75/100 Fury.",
+            "details": "This Ability can be used while Disabled.",
+            "markup": "Tryndamere becomes completely immune to death for <number of=\"TryndRDuration\">5</number> seconds, refusing to be reduced below <number of=\"TryndRMinHealth\">30/50/70</number> Health, and instantly gains <keywordMajor><number of=\"TryndRFuryGain\">50/75/100</number> Fury</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Minimum Health",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Fury Gained",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelist",
+        "Auto-attack"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

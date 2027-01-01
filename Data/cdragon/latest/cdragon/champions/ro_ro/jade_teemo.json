@@ -1,0 +1,647 @@
+{
+    "id": 60017,
+    "alias": "Jade_Teemo",
+    "name": "Teemo",
+    "title": "cercetașul ager",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60017.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 21.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 47.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 82,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TeemoPassive",
+            "name": "Camuflaj",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_camouflage.png",
+            "ranks": 1,
+            "summary": "Dacă Teemo stă nemișcat și nu face nicio acțiune pentru un scurt timp, devine invizibil pe termen nedefinit. După ce devine vizibil, Teemo câștigă ''Elementul surpriză'', care-i dă un bonus la viteza de atac timp de câteva secunde.",
+            "description": "Dacă Teemo stă nemișcat timp de 2 secunde fără a suferi daune, devine invizibil până când se mișcă.\nDupă ce nu mai este invizibil, Teemo primește 40% viteză de atac timp de 3 secunde.",
+            "details": "Unitățile invizibile nu pot fi dezvăluite decât de turnuri sau prin ''viziune supranaturală''.",
+            "markup": "Dacă Teemo stă nemișcat timp de <number of=\"StealthCooldownDuration\">2</number> secunde fără a suferi daune, devine <keywordStealth>invizibil</keywordStealth> până când se mișcă.<br><br>După ce nu mai este <keywordStealth>invizibil</keywordStealth>, Teemo primește <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">40%</number> viteză de atac</attackSpeed> timp de <number of=\"AttackSpeedDuration\">3</number> secunde.",
+            "values": {
+                "AttackSpeedBonus": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "StealthCooldownDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TeemoQ",
+            "name": "Săgeată orbitoare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_tranquilizingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mană",
+            "range": [
+                680
+            ],
+            "summary": "Aplică un venin puternic, provocând daune unității inamice țintă și orbind-o pe întreaga durată a efectului.",
+            "description": "Provoacă 80/125/170/215/260 (+70% AP) daune magice și orbește ținta timp de 1.5/1.75/2/2.25/2.5 secunde.",
+            "markup": "<mainText>Provoacă <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% AP)</number> daune magice</magicDamage> și <status>orbește</status> ținta timp de <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number> secunde. </mainText>",
+            "levelUp": [
+                {
+                    "name": "Daune de bază",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Durată",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TeemoW",
+            "name": "Țopăială",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_movequick.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mană",
+            "summary": "Teemo țopăie de jur împrejur, mărindu-și în mod pasiv viteza de mișcare până e lovit de un campion inamic sau de un turn. Teemo poate sprinta, câștigând viteză de mișcare bonus pentru scurt timp; aceasta nu va fi anulată dacă e lovit.",
+            "description": "Pasivă: dacă Teemo nu a suferit daune din partea unui campion inamic sau a unui turn în ultimele 5 secunde, viteza lui de mișcare crește cu 10/14/18/22/26%.\nActivă: Teemo sprintează timp de 3 secunde, primind 20/28/36/44/52% viteză de mișcare. Acest bonus nu este anulat dacă suferă daune.",
+            "markup": "<mainText><spellPassive>Pasivă: </spellPassive>dacă Teemo nu a suferit daune din partea unui campion inamic sau a unui turn în ultimele <number of=\"PassiveCooldownOnDamageTaken\">5</number> secunde, <speed>viteza lui de mișcare</speed> crește cu <number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">10/14/18/22/26%</number>.<br><br><spellActive>Activă: </spellActive>Teemo sprintează timp de <number of=\"ActiveMoveSpeedBuffDuration\">3</number> secunde, primind <speed><number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> viteză de mișcare</speed>. Acest bonus nu este anulat dacă suferă daune.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Viteză de mișcare pasivă",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Viteză de mișcare activă",
+                    "text": "20/28/36/44/52%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TeemoE",
+            "name": "Lovitură toxică",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_poisoneddart.png",
+            "ranks": 5,
+            "range": [
+                680
+            ],
+            "summary": "Fiecare atac al lui Teemo otrăvește ținta, provocând daune la impact și în timp.",
+            "description": "Atacurile de bază ale lui Teemo otrăvesc ținta și provoacă 10/20/30/40/50 (+30% AP) daune magice la impact și 6/12/18/24/30 (+10% AP) daune magice în fiecare secundă, timp de 4 secunde.",
+            "markup": "Atacurile de bază ale lui Teemo otrăvesc ținta și provoacă <magicDamage><number of=\"ImpactCalculatedDamage\">10/20/30/40/50 (+30% AP)</number> daune magice</magicDamage> la impact și <magicDamage><number of=\"TickCalculatedDamage\">6/12/18/24/30 (+10% AP)</number> daune magice</magicDamage> în fiecare secundă, timp de <number of=\"PoisonDuration\">4</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune la impact",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Daune pe secundă",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "MonsterMod": [
+                    1.45
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "10/20/30/40/50 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Attack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Crit",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TeemoR",
+            "name": "Capcană otrăvitoare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_archersmark.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                75,
+                100,
+                125
+            ],
+            "costText": "75/100/125 Mană",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                35,
+                31,
+                27
+            ],
+            "range": [
+                230
+            ],
+            "summary": "Teemo aruncă o capcană otrăvitoare, folosind una dintre ciupercile pe care le are în rucsac. Atunci când un inamic calcă pe o capcană, aceasta degajează un nor otrăvitor care încetinește inamicii și le provoacă daune în timp.",
+            "description": "Teemo plantează o ciupercă care se detonează când un inamic calcă pe ea. Ciupercile încetinesc inamicii cu 30/40/50% și le provoacă 200/325/450 (+50% AP) daune magice de-a lungul a 4 secunde. Inamicii sunt dezvăluiți pe durata efectului.\nCiupercile rezistă 10 minute și au prezența mascată. Această abilitate are 3 cumuluri (timp de reîncărcare: 35/31/27 sec.).",
+            "markup": "Teemo plantează o ciupercă care se detonează când un inamic calcă pe ea. Ciupercile <status>încetinesc</status> inamicii cu <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> și le provoacă <magicDamage><number of=\"TotalDamage\">200/325/450 (+50% AP)</number> daune magice</magicDamage> de-a lungul a <number of=\"DebuffDuration\">4</number> secunde. Inamicii sunt dezvăluiți pe durata efectului.<br><br>Ciupercile rezistă <number of=\"MushroomDuration\">10</number> minute și au prezența mascată. Această abilitate are 3 cumuluri (timp de reîncărcare: 35/31/27 sec.).",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Cost de mană",
+                    "text": "75/100/125"
+                },
+                {
+                    "name": "Reîncărcare muniție",
+                    "text": "35/31/27"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxAmmo": [
+                    3
+                ],
+                "MushroomDuration": [
+                    10
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                230
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Daune în timp",
+        "Camuflare"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1300
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1300
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

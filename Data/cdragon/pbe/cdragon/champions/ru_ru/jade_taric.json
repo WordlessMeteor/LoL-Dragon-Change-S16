@@ -1,0 +1,700 @@
+{
+    "id": 60044,
+    "alias": "Jade_Taric",
+    "name": "Тарик",
+    "title": "Самоцветный рыцарь",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60044.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 23.7,
+        "armorPerLevel": 3.2,
+        "attackDamage": 55.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.02,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 558,
+        "healthPerLevel": 90,
+        "healthRegen": 1.52,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 311,
+        "manaPerLevel": 56,
+        "manaRegen": 0.9,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TaricPassive",
+            "name": "Инкрустация",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_gemcraft.png",
+            "ranks": 1,
+            "summary": "Тарик обожает вставлять волшебные самоцветы в любое оружие, благодаря чему его автоатаки наносят дополнительный магический урон, зависящий от его максимальной маны.",
+            "description": "Автоатаки Тарика дополнительно наносят 2% макс. маны ед. маг. урона. Чемпионам наносится 4% макс. маны ед. маг. урона.",
+            "markup": "<mainText>Автоатаки Тарика дополнительно наносят <magicDamage><number of=\"{0f379d64}\">2% макс. маны</number> ед. маг. урона</magicDamage>. Чемпионам наносится <magicDamage><number of=\"{321779cc}\">4% макс. маны</number> ед. маг. урона</magicDamage>.</mainText>",
+            "values": {
+                "ChampionRatioTT": [
+                    0.04
+                ],
+                "RatioTT": [
+                    0.02
+                ]
+            },
+            "formulas": {
+                "{0f379d64}": {
+                    "text": "2% макс. маны",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% макс. маны",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{321779cc}": {
+                    "text": "4% макс. маны",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "4% макс. маны",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TaricQ",
+            "name": "Насыщение",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_imbue.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                95,
+                110,
+                125,
+                140
+            ],
+            "costText": "80/95/110/125/140 Мана",
+            "recharge": [
+                15
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Тарик призывает силу земли, леча себя и союзника. Одного себя он лечит сильнее. Автоатаки Тарика сокращают перезарядку Насыщения.",
+            "description": "Тарик призывает силу земли, восстанавливая 60/100/140/180/220 (+60% силы умений) здоровья себе и союзнику. Леча лишь себя, он восстанавливает 84/140/196/252/308 (+84% силы умений) здоровья.\nАвтоатаки Тарика сокращают перезарядку Насыщения на 1 сек. (3 сек. при атаке враж. чемпиона).",
+            "markup": "Тарик призывает силу земли, восстанавливая <healing><number of=\"HealAmount\">60/100/140/180/220 (+60% силы умений)</number> здоровья</healing> себе и союзнику. Леча лишь себя, он восстанавливает <healing><number of=\"{41769c81}\">84/140/196/252/308 (+84% силы умений)</number> здоровья</healing>.<br><br>Автоатаки Тарика сокращают перезарядку <spellName>Насыщения</spellName> на <number of=\"BasicAttackCooldownReduction\">1</number> сек. (<number of=\"ChampionBasicAttackCooldownReduction\">3</number> сек. при атаке враж. чемпиона).",
+            "levelUp": [
+                {
+                    "name": "Исцеление",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseHeal": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BasicAttackCooldownReduction": [
+                    1
+                ],
+                "ChampionBasicAttackCooldownReduction": [
+                    3
+                ],
+                "SelfCastHealMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "60/100/140/180/220 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{41769c81}": {
+                    "text": "84/140/196/252/308 (+84% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                84,
+                                140,
+                                196,
+                                252,
+                                308
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% силы умений",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TaricW",
+            "name": "Разбивание",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_shatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Мана",
+            "summary": "Тарик защищен аурой, дающей броню ему и союзным чемпионам поблизости. Он может разбить окружающие его зачарованные камни, нанося урон врагам вокруг и снижая их броню на некоторое время, ненадолго теряя бонус к броне.",
+            "description": "Пассивно: самоцветы Тарика дают ему 10/15/20/25/30 брони, а союзным чемпионам рядом – 10% брони брони (10% от брони Тарика).\nАктивно: Тарик разбивает свою броню, нанося 50/90/130/170/210 (+60% силы умений) (+20% брони) ед. маг. урона врагам поблизости и ослабляя их броню на 10/15/20/25/30 на 4 сек. Тарик теряет 10/15/20/25/30 брони, пока Разбивание перезаряжается.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> самоцветы Тарика дают ему <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number></scaleArmor> брони, а союзным чемпионам рядом – <scaleArmor><number of=\"{6d035af7}\">10% брони</number> брони</scaleArmor> (<number of=\"ArmorBonusCoefficient\" times=\"100\" unit=\"%\">10%</number> от брони Тарика).<br><br><spellActive>Активно:</spellActive> Тарик разбивает свою броню, нанося <magicDamage><number of=\"TotalDamage\">50/90/130/170/210 (+60% силы умений) (+20% брони)</number> ед. маг. урона</magicDamage> врагам поблизости и ослабляя их <scaleArmor>броню на <number of=\"ArmorShred\" times=\"-1\">10/15/20/25/30</number></scaleArmor> на <number of=\"ArmorShredDuration\">4</number> сек. Тарик теряет <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number> брони</scaleArmor>, пока <spellName>Разбивание</spellName> перезаряжается.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Базовое увеличение брони",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Уменьшение брони",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmorBonusCoefficient": [
+                    0.1
+                ],
+                "ArmorRatio": [
+                    0.2
+                ],
+                "ArmorShred": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/90/130/170/210 (+60% силы умений) (+20% брони)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "20% брони",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{6d035af7}": {
+                    "text": "10% брони",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "10% брони",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TaricE",
+            "name": "Ослепление",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_dazzle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Мана",
+            "range": [
+                650
+            ],
+            "summary": "Тарик испускает сияющий шар света из своего щита, оглушая врага и нанося ему урон (чем ближе враг, тем больше урон).",
+            "description": "Tарик выпускает во врага шар света, наносящий 35/65/95/125/155 (+40% силы умений)–70/130/190/250/310 (+80% силы умений) ед. маг. урона и оглушающий цель на 1–2 сек.\nЧем ближе Тарик к цели, тем выше урон и тем меньше срок оглушения.",
+            "markup": "Tарик выпускает во врага шар света, наносящий <magicDamage><number of=\"TotalDamage\">35/65/95/125/155 (+40% силы умений)</number></magicDamage>–<magicDamage><number of=\"{14982b14}\">70/130/190/250/310 (+80% силы умений)</number> ед. маг. урона</magicDamage> и <status>оглушающий</status> цель на <number of=\"MinStunLength\">1</number>–<number of=\"MaxStunLength\">2</number> сек.<br><br>Чем ближе Тарик к цели, тем выше урон и тем меньше срок оглушения.",
+            "levelUp": [
+                {
+                    "name": "Минимальный урон",
+                    "text": "35/65/95/125/155"
+                },
+                {
+                    "name": "Максимальный урон",
+                    "text": "70/130/190/250/310"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "MaxAPRatio": [
+                    0.8
+                ],
+                "MaxDmageTT": [
+                    70,
+                    130,
+                    190,
+                    250,
+                    310
+                ],
+                "MaxStunLength": [
+                    2
+                ],
+                "MinAPRatio": [
+                    0.4
+                ],
+                "MinDamage": [
+                    35,
+                    65,
+                    95,
+                    125,
+                    155
+                ],
+                "MinStunLength": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/65/95/125/155 (+40% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                65,
+                                95,
+                                125,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% силы умений",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{14982b14}": {
+                    "text": "70/130/190/250/310 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                130,
+                                190,
+                                250,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TaricE",
+                    "speed": 1050,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TaricR",
+            "name": "Сияние",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_radiance.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "summary": "Тарик бьет молотом по земле, нанося урон врагам вокруг. Некоторое время после удара самоцветы Тарика излучают энергию, увеличивая силу атаки и силу умений Тарика и окружающих его союзников.",
+            "description": "Тарик бьет молотом по земле, нанося 150/250/350 (+70% силы умений) ед. маг. урона ближайшим врагам.\nПосле этого в течение 10 сек. самоцветы Тарика излучают энергию, давая ему 20/40/60 силы атаки и силы умений. Окружающие его союзники получают 10/20/30 силы атаки и силы умений.",
+            "markup": "Тарик бьет молотом по земле, нанося <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% силы умений)</number> ед. маг. урона</magicDamage> ближайшим врагам.<br><br>После этого в течение <number of=\"RadianceDuration\">10</number> сек. самоцветы Тарика излучают энергию, давая ему <physicalDamage><number of=\"DamageIncrease\">20/40/60</number> силы атаки</physicalDamage> и <magicDamage>силы умений</magicDamage>. Окружающие его союзники получают <physicalDamage><number of=\"AllyBonus\">10/20/30</number> силы атаки</physicalDamage> и <magicDamage>силы умений</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Сила атаки",
+                    "text": "20/40/60"
+                },
+                {
+                    "name": "Силы умений",
+                    "text": "20/40/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AllyBonus": [
+                    10,
+                    20,
+                    30
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DamageIncrease": [
+                    20,
+                    40,
+                    60
+                ],
+                "RadianceDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Живучесть",
+        "Защита"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TaricBasicAttack",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricBasicAttack2",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricBasicAttack3",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

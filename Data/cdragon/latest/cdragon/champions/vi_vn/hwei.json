@@ -1,0 +1,2762 @@
+{
+    "id": 910,
+    "alias": "Hwei",
+    "name": "Hwei",
+    "title": "Họa Sĩ Vạn Cảnh",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/910.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 109,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 480,
+        "manaPerLevel": 30,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 330,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HweiPassive",
+            "name": "Chữ Ký Của Họa Sĩ",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweipassive.png",
+            "ranks": 1,
+            "summary": "Hwei ký họa chữ ký của mình lên những tướng địch nhận sát thương từ kỹ năng của hắn.\nChữ ký sẽ hoàn thành và hiện lên dưới chân kẻ địch nếu chúng dính một kỹ năng gây sát thương thứ hai. Chữ ký phát nổ sau một khoảng chờ ngắn, gây sát thương phép lên tất cả kẻ địch gần đó.",
+            "description": "Các Kỹ Năng gây sát thương của Hwei đánh dấu tướng địch trong 4 giây.\nTrúng 1 kỹ năng gây sát thương nữa từ Hwei sẽ tạo ra 1 dấu ấn dưới chân chúng, gây 40–285 (Cấp độ 1–18) (+35% SMPT) sát thương phép lên tất cả kẻ địch gần đó.",
+            "details": "Mỗi Kỹ Năng chỉ có thể kích hoạt hiệu ứng này một lần cho mỗi mục tiêu.\nHiệu ứng làm chậm từ các kỹ năng của Hwei cộng dồn với nhau theo tỉ lệ giảm dần (nhưng không cộng dồn với trang bị hoặc các nguồn khác)",
+            "markup": "Các Kỹ Năng gây sát thương của Hwei đánh dấu tướng địch trong <number of=\"Duration\">4</number> giây.<br><br>Trúng 1 kỹ năng gây sát thương nữa từ Hwei sẽ tạo ra 1 dấu ấn dưới chân chúng, gây <magicDamage><number of=\"TotalDamage\">40–285 (Cấp độ 1–18) (+35% SMPT)</number> sát thương phép</magicDamage> lên tất cả kẻ địch gần đó.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "InkTimeout": [
+                    25000
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40–285 (Cấp độ 1–18) (+35% SMPT)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                54.4118,
+                                68.8235,
+                                83.2353,
+                                97.6471,
+                                112.059,
+                                126.471,
+                                140.882,
+                                155.294,
+                                169.706,
+                                184.118,
+                                198.529,
+                                212.941,
+                                227.353,
+                                241.765,
+                                256.176,
+                                270.588,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% SMPT",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HweiQ",
+            "name": "Trường Phái: Thảm Họa",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweiq.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Năng Lượng",
+            "summary": "Hwei hình dung về những thảm họa, cho phép hắn vẽ ra một cảnh tượng kinh hoàng.\nKỹ năng này thay thế các kỹ năng của Hwei bằng những kỹ năng gây sát thương: Lửa Tàn Phá, Sấm Sét Hủy Diệt và Vết Nứt Bỏng Cháy.",
+            "description": "Hwei vẽ ra những viễn cảnh thảm họa, gây một lượng sát thương lớn lên kẻ địch.\nLửa Tàn Phá\nHwei vẽ ra một quả cầu lửa rực cháy, nó sẽ phát nổ khi trúng phải kẻ địch đầu tiên, gây sát thương phép tương đương 50/80/110/140/170 (+80% SMPT) + 3/4/5/6/7% máu tối đa.\nSấm Sét Hủy Diệt\nHwei tấn công từ xa bằng một tia sét sau một khoảng trễ, gây 60/85/110/135/160 (+30% SMPT) sát thương phép. Đánh trúng mục tiêu bị Cô Lập hoặc Bất Động sẽ tăng sát thương lên tối đa 120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% SMPT) sát thương phép theo máu đã mất.\nVết Nứt Bỏng Cháy\nHwei giải phóng một đường núi lửa phun trào, gây 20/35/50/65/80 (+30% SMPT) sát thương phép trong một khu vực và tạo ra các bãi dung nham Làm Chậm kẻ địch đi 35% và gây 20/35/50/65/80 (+24% SMPT) sát thương phép mỗi giây trong vòng 2.5 giây.",
+            "details": "Hwei vẽ ra những viễn cảnh thảm họa, gây một lượng sát thương lớn lên kẻ địch.\nLửa Tàn Phá\nHwei vẽ ra một quả cầu lửa rực cháy bay về hướng chỉ định. Nó phát nổ khi chạm phải kẻ địch đầu tiên, gây sát thương phép tương đương 50/80/110/140/170 (+80% SMPT) + 3/4/5/6/7% máu tối đa lên tất cả kẻ địch xung quanh.\nSấm Sét Hủy Diệt\nHwei vẽ ra một tia sét ở tầm xa, sẽ tấn công vị trí chỉ định sau một khoảng trễ, gây 60/85/110/135/160 (+30% SMPT) sát thương phép. Những kẻ địch Bất Động hoặc bị Cô Lập sẽ nhận thêm sát thương theo máu đã mất, tối đa 120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% SMPT) sát thương phép.\nVết Nứt Bỏng Cháy\nHwei vẽ ra một đợt núi lửa phun trào, để lại dung nham trên đường nó đi qua. Mỗi đợt phun trào gây 20/35/50/65/80 (+30% SMPT) sát thương phép lên những kẻ địch trúng chiêu. Kẻ địch đứng trong dung nham nhận 20/35/50/65/80 (+24% SMPT) sát thương phép mỗi giây và bị Làm Chậm đi 35%. Mỗi bãi dung nham tồn tại trong 2.5 giây.",
+            "markup": "Hwei vẽ ra những viễn cảnh thảm họa, gây một lượng sát thương lớn lên kẻ địch.<br><br><spellName>Lửa Tàn Phá</spellName><br>Hwei vẽ ra một quả cầu lửa rực cháy, nó sẽ phát nổ khi trúng phải kẻ địch đầu tiên, gây <magicDamage>sát thương phép tương đương <number of=\"Tooltip_QQDamage\">50/80/110/140/170 (+80% SMPT)</number> + <number of=\"Tooltip_QQBonusDamage\" unit=\"%\">3/4/5/6/7%</number> máu tối đa</magicDamage>.<br><br><spellName>Sấm Sét Hủy Diệt</spellName><br>Hwei tấn công từ xa bằng một tia sét sau một khoảng trễ, gây <magicDamage><number of=\"Tooltip_QWDamage\">60/85/110/135/160 (+30% SMPT)</number> sát thương phép</magicDamage>. Đánh trúng mục tiêu bị Cô Lập hoặc <status>Bất Động</status> sẽ tăng sát thương lên tối đa <magicDamage><number of=\"Tooltip_QWBonusDamage\">120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% SMPT)</number> sát thương phép</magicDamage> theo máu đã mất.<br><br><spellName>Vết Nứt Bỏng Cháy</spellName><br>Hwei giải phóng một đường núi lửa phun trào, gây <magicDamage><number of=\"Tooltip_QEDamage\">20/35/50/65/80 (+30% SMPT)</number> sát thương phép</magicDamage> trong một khu vực và tạo ra các bãi dung nham <status>Làm Chậm</status> kẻ địch đi <number of=\"HweiQE:SlowPercent\" unit=\"%\">35%</number> và gây <magicDamage><number of=\"Tooltip_QEDamagePerSecond\">20/35/50/65/80 (+24% SMPT)</number> sát thương phép mỗi giây</magicDamage> trong vòng <number of=\"HweiQE:Duration\">2.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Lửa Tàn Phá | Sát thương",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Lửa Tàn Phá | Sát thương máu tối đa",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "Sấm Sét Hủy Diệt | Sát thương",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Sấm Sét Hủy Diệt | Sát thương Cộng thêm Tối đa",
+                    "text": "200/237.5/275/312.5/350%"
+                },
+                {
+                    "name": "Vết Nứt Bỏng Cháy | Sát Thương Kích Nổ",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Vết Nứt Bỏng Cháy | Sát thương mỗi giây",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "Tooltip_QEBaseDPS": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "Tooltip_QEBaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "Tooltip_QQBaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "Tooltip_QQBonusDamage": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "Tooltip_QWBaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "Tooltip_QWBonusDamageMult": [
+                    2,
+                    2.375,
+                    2.75,
+                    3.125,
+                    3.5
+                ]
+            },
+            "formulas": {
+                "HweiQE:Duration": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "HweiQE:SlowPercent": {
+                    "text": "35",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QEDamage": {
+                    "text": "20/35/50/65/80 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QEDamagePerSecond": {
+                    "text": "20/35/50/65/80 (+24% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "24% SMPT",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QQDamage": {
+                    "text": "50/80/110/140/170 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QWBonusDamage": {
+                    "text": "120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                201.875,
+                                302.5,
+                                421.875,
+                                560
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60/71.25/82.5/93.75/105% SMPT",
+                            "values": [
+                                0.6,
+                                0.7125,
+                                0.825,
+                                0.9375,
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_QWDamage": {
+                    "text": "60/85/110/135/160 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "HweiQE",
+                    "name": "Vết Nứt Bỏng Cháy",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiqe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "cost": [
+                        80,
+                        90,
+                        100,
+                        110,
+                        120
+                    ],
+                    "costText": "80/90/100/110/120 Năng Lượng",
+                    "range": [
+                        1200
+                    ],
+                    "summary": "Hwei vẽ ra một đợt núi lửa phun trào, để lại dung nham trên đường nó đi qua.",
+                    "description": "Hwei vẽ ra một đợt núi lửa phun trào, để lại dung nham trên đường nó đi qua. Mỗi đợt phun trào gây 20/35/50/65/80 (+30% SMPT) sát thương phép lên những kẻ địch trúng chiêu. Kẻ địch đứng trong dung nham nhận 20/35/50/65/80 (+24% SMPT) sát thương phép mỗi giây và bị Làm Chậm đi 35%. Mỗi bãi dung nham tồn tại trong 2.5 giây.",
+                    "details": "Lính nhận 60% sát thương; quái rừng nhận 135% sát thương.",
+                    "markup": "Hwei vẽ ra một đợt núi lửa phun trào, để lại dung nham trên đường nó đi qua. Mỗi đợt phun trào gây <magicDamage><number of=\"HweiQ:Tooltip_QEDamage\">20/35/50/65/80 (+30% SMPT)</number> sát thương phép</magicDamage> lên những kẻ địch trúng chiêu. Kẻ địch đứng trong dung nham nhận <magicDamage><number of=\"HweiQ:Tooltip_QEDamagePerSecond\">20/35/50/65/80 (+24% SMPT)</number> sát thương phép mỗi giây</magicDamage> và bị <status>Làm Chậm</status> đi <number of=\"SlowPercent\" unit=\"%\">35%</number>. Mỗi bãi dung nham tồn tại trong <number of=\"Duration\">2.5</number> giây.",
+                    "levelUp": [
+                        {
+                            "name": "Sát Thương Kích Nổ",
+                            "text": "20/35/50/65/80"
+                        },
+                        {
+                            "name": "Sát thương mỗi giây",
+                            "text": "20/35/50/65/80"
+                        },
+                        {
+                            "name": "Hồi chiêu",
+                            "text": "10/9/8/7/6"
+                        },
+                        {
+                            "name": "Tiêu hao Năng Lượng",
+                            "text": "80/90/100/110/120"
+                        }
+                    ],
+                    "values": {
+                        "BaseDPS": [
+                            20,
+                            35,
+                            50,
+                            65,
+                            80
+                        ],
+                        "BaseDamage": [
+                            20,
+                            35,
+                            50,
+                            65,
+                            80
+                        ],
+                        "DamageDuration": [
+                            0.5
+                        ],
+                        "Duration": [
+                            2.5
+                        ],
+                        "JungleDamageRatio": [
+                            1.35
+                        ],
+                        "MinionDamageRatio": [
+                            0.6
+                        ],
+                        "Radius": [
+                            225
+                        ],
+                        "SlowPercent": [
+                            35
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "20/35/50/65/80 (+30% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SMPT",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "20/35/50/65/80 (+24% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24% SMPT",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QEDamage": {
+                            "text": "20/35/50/65/80 (+30% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SMPT",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QEDamagePerSecond": {
+                            "text": "20/35/50/65/80 (+24% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        35,
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24% SMPT",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a8f705ac}": {
+                            "text": "15–30 (Cấp độ 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        15.8824,
+                                        16.7647,
+                                        17.6471,
+                                        18.5294,
+                                        19.4118,
+                                        20.2941,
+                                        21.1765,
+                                        22.0588,
+                                        22.9412,
+                                        23.8235,
+                                        24.7059,
+                                        25.5882,
+                                        26.4706,
+                                        27.3529,
+                                        28.2353,
+                                        29.1176,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.35,
+                    "missiles": [
+                        {
+                            "spell": "HweiQE",
+                            "speed": 800,
+                            "width": 90,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiQETell",
+                            "speed": 1500,
+                            "width": 90,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiQQ",
+                            "speed": 2000,
+                            "width": 70,
+                            "castRange": [
+                                800
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "Q",
+                    "spell": "HweiQQ",
+                    "name": "Lửa Tàn Phá",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiqq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "cost": [
+                        80,
+                        90,
+                        100,
+                        110,
+                        120
+                    ],
+                    "costText": "80/90/100/110/120 Năng Lượng",
+                    "range": [
+                        800
+                    ],
+                    "summary": "Hwei vẽ ra một quả cầu lửa rực cháy, nó sẽ phát nổ ở cuối đường bay hoặc khi trúng phải một đơn vị địch.",
+                    "description": "Hwei vẽ ra một quả cầu lửa rực cháy bay về hướng chỉ định. Nó phát nổ khi chạm phải kẻ địch đầu tiên, gây sát thương phép tương đương 50/80/110/140/170 (+80% SMPT) + 3/4/5/6/7% máu tối đa lên tất cả kẻ địch xung quanh.",
+                    "details": "Gây tối đa 250 sát thương phép cộng thêm với quái rừng.",
+                    "markup": "Hwei vẽ ra một quả cầu lửa rực cháy bay về hướng chỉ định. Nó phát nổ khi chạm phải kẻ địch đầu tiên, gây <magicDamage>sát thương phép tương đương <number of=\"HweiQ:Tooltip_QQDamage\">50/80/110/140/170 (+80% SMPT)</number> + <number of=\"HweiQ:Tooltip_QQBonusDamage\" unit=\"%\">3/4/5/6/7%</number> máu tối đa</magicDamage> lên tất cả kẻ địch xung quanh.",
+                    "levelUp": [
+                        {
+                            "name": "Sát thương",
+                            "text": "50/80/110/140/170"
+                        },
+                        {
+                            "name": "Sát thương máu tối đa",
+                            "text": "3/4/5/6/7%"
+                        },
+                        {
+                            "name": "Hồi chiêu",
+                            "text": "10/9/8/7/6"
+                        },
+                        {
+                            "name": "Tiêu hao Năng Lượng",
+                            "text": "80/90/100/110/120"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ],
+                        "BonusDamage": [
+                            3,
+                            4,
+                            5,
+                            6,
+                            7
+                        ],
+                        "MaxBonusDamage": [
+                            250
+                        ],
+                        "Radius": [
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/80/110/140/170 (+80% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% SMPT",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QQBonusDamage": {
+                            "text": "3/4/5/6/7",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        4,
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QQDamage": {
+                            "text": "50/80/110/140/170 (+80% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% SMPT",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiQE",
+                            "speed": 800,
+                            "width": 90,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiQETell",
+                            "speed": 1500,
+                            "width": 90,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiQQ",
+                            "speed": 2000,
+                            "width": 70,
+                            "castRange": [
+                                800
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "Q",
+                    "spell": "HweiQW",
+                    "name": "Sấm Sét Hủy Diệt",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiqw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "cost": [
+                        80,
+                        90,
+                        100,
+                        110,
+                        120
+                    ],
+                    "costText": "80/90/100/110/120 Năng Lượng",
+                    "range": [
+                        1900
+                    ],
+                    "summary": "Hwei vẽ ra một tia sét tầm xa với thời gian vận sức dài, gây thêm sát thương lên những mục tiêu bất động hoặc bị cô lập và thấp máu.",
+                    "description": "Hwei vẽ ra một tia sét ở tầm xa, sẽ tấn công vị trí chỉ định sau một khoảng trễ, gây 60/85/110/135/160 (+30% SMPT) sát thương phép. Những kẻ địch Bất Động hoặc bị Cô Lập sẽ nhận thêm sát thương theo máu đã mất, tối đa 120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% SMPT) sát thương phép.",
+                    "details": "Gây 50% sát thương lên lính và quái thường.\nGây tối đa 300 sát thương phép cộng thêm lên quái rừng.",
+                    "markup": "Hwei vẽ ra một tia sét ở tầm xa, sẽ tấn công vị trí chỉ định sau một khoảng trễ, gây <magicDamage><number of=\"HweiQ:Tooltip_QWDamage\">60/85/110/135/160 (+30% SMPT)</number> sát thương phép</magicDamage>. Những kẻ địch <status>Bất Động</status> hoặc bị Cô Lập sẽ nhận thêm sát thương theo máu đã mất, tối đa <magicDamage><number of=\"HweiQ:Tooltip_QWBonusDamage\">120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% SMPT)</number> sát thương phép</magicDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Sát thương",
+                            "text": "60/85/110/135/160"
+                        },
+                        {
+                            "name": "Sát thương Cộng thêm Tối đa",
+                            "text": "200/237.5/275/312.5/350%"
+                        },
+                        {
+                            "name": "Hồi chiêu",
+                            "text": "10/9/8/7/6"
+                        },
+                        {
+                            "name": "Tiêu hao Năng Lượng",
+                            "text": "80/90/100/110/120"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            60,
+                            85,
+                            110,
+                            135,
+                            160
+                        ],
+                        "BonusDamageMult": [
+                            2,
+                            2.375,
+                            2.75,
+                            3.125,
+                            3.5
+                        ],
+                        "Delay": [
+                            1
+                        ],
+                        "MinionDamageMod": [
+                            0.5
+                        ],
+                        "Radius": [
+                            225
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        201.875,
+                                        302.5,
+                                        421.875,
+                                        560
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60/71.25/82.5/93.75/105% SMPT",
+                                    "values": [
+                                        0.6,
+                                        0.7125,
+                                        0.825,
+                                        0.9375,
+                                        1.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "Damage": {
+                            "text": "60/85/110/135/160 (+30% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SMPT",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QWBonusDamage": {
+                            "text": "120/201.88/302.5/421.88/560 (+60/71.25/82.5/93.75/105% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        201.875,
+                                        302.5,
+                                        421.875,
+                                        560
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60/71.25/82.5/93.75/105% SMPT",
+                                    "values": [
+                                        0.6,
+                                        0.7125,
+                                        0.825,
+                                        0.9375,
+                                        1.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiQ:Tooltip_QWDamage": {
+                            "text": "60/85/110/135/160 (+30% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SMPT",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.5,
+                    "missiles": [
+                        {
+                            "spell": "HweiQE",
+                            "speed": 800,
+                            "width": 90,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiQETell",
+                            "speed": 1500,
+                            "width": 90,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiQQ",
+                            "speed": 2000,
+                            "width": 70,
+                            "castRange": [
+                                800
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1900
+                    ],
+                    "queueThreshold": 0.35,
+                    "targeting": "area",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiQE",
+                    "speed": 800,
+                    "width": 90,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "HweiQETell",
+                    "speed": 1500,
+                    "width": 90,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "HweiQQ",
+                    "speed": 2000,
+                    "width": 70,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HweiW",
+            "name": "Trường Phái: Bình Yên",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweiw.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17.5,
+                17,
+                16.5,
+                16
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 Năng Lượng",
+            "summary": "Hwei hình dung về một khung cảnh bình yên, cho phép hắn vẽ ra những bức họa khích lệ tinh thần.\nKỹ năng này thay thế các kỹ năng của Hwei bằng những kỹ năng hỗ trợ: Nước Chảy Thoáng Qua, Ánh Nước Phản Chiếu và Tia Sáng Khuấy Động.",
+            "description": "Hwei vẽ những viễn cảnh bình yên để hỗ trợ bản thân và tướng đồng minh.\nNước Chảy Thoáng Qua\nHwei vẽ ra một dòng nước siết thẳng tắp, tăng 30/32.5/35/37.5/40% (+3% / 100 SMPT) Tốc Độ Di Chuyển cho đồng minh.\nÁnh Nước Phản Chiếu\nHwei tạo ra một giếng nước bảo hộ, trao 100/140/180/220/260 (+60% SMPT) Lá Chắn cho tướng đồng minh đứng bên trong theo thời gian. Đồng minh nhận 15% Lá Chắn.\nTia Sáng Khuấy Động\nHwei tạo ra 3 tia sáng xoay vòng, cường hóa 3 Kỹ Năng hoặc Đòn Đánh tiếp theo của bản thân để gây thêm 20/30/40/50/60 (+15% SMPT) sát thương phép và hồi lại 45/50/55/60/65 Năng Lượng.",
+            "details": "Hwei vẽ những viễn cảnh bình yên để hỗ trợ bản thân và tướng đồng minh.\nNước Chảy Thoáng Qua\nHwei vẽ ra một dòng nước siết thẳng tắp duy trì trong 4/4.5/5/5.5/6 giây, tăng 30/32.5/35/37.5/40% (+3% / 100 SMPT) Tốc Độ Di Chuyển cho bản thân và tướng đồng minh.\nÁnh Nước Phản Chiếu\nHwei vẽ ra một giếng nước bảo hộ tại vị trí chỉ định, duy trì trong 3 giây, trao 50/70/90/110/130 (+30% SMPT) Lá Chắn ngay lập tức, trao tối đa 100/140/180/220/260 (+60% SMPT) Lá Chắn trong 3 giây đối với tướng đồng minh trong khu vực. Đồng minh nhận 15% Lá Chắn.\nTia Sáng Khuấy Động\nHwei vẽ ra 3 tia sáng xoay vòng, cho phép 3 Kỹ Năng hoặc Đòn Đánh tiếp theo của bản thân gây thêm 20/30/40/50/60 (+15% SMPT) sát thương phép, đồng thời đòn đánh cho 45/50/55/60/65 Năng Lượng.",
+            "markup": "Hwei vẽ những viễn cảnh bình yên để hỗ trợ bản thân và tướng đồng minh.<br><br><spellName>Nước Chảy Thoáng Qua</spellName><br>Hwei vẽ ra một dòng nước siết thẳng tắp, tăng <speed><number of=\"Tooltip_WQMoveSpeed\" times=\"100\" unit=\"%\">30/32.5/35/37.5/40% (+3% / 100 SMPT)</number> Tốc Độ Di Chuyển</speed> cho đồng minh.<br><br><spellName>Ánh Nước Phản Chiếu</spellName><br>Hwei tạo ra một giếng nước bảo hộ, trao <shield><number of=\"Tooltip_WWShieldAmount\">100/140/180/220/260 (+60% SMPT)</number> Lá Chắn</shield> cho tướng đồng minh đứng bên trong theo thời gian. Đồng minh nhận <number of=\"HweiWW:ToolTipAllyMod\" times=\"100\" unit=\"%\">15%</number> Lá Chắn.<br><br><spellName>Tia Sáng Khuấy Động</spellName><br>Hwei tạo ra 3 tia sáng xoay vòng, cường hóa 3 Kỹ Năng hoặc Đòn Đánh tiếp theo của bản thân để gây thêm <magicDamage><number of=\"Tooltip_WEOnHitDamage\">20/30/40/50/60 (+15% SMPT)</number> sát thương phép</magicDamage> và hồi lại <scaleMana><number of=\"Tooltip_WEOnHitManaRestore\">45/50/55/60/65</number> Năng Lượng</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Nước Chảy Thoáng Qua | Tốc độ Di chuyển",
+                    "text": "30/32.5/35/37.5/40%"
+                },
+                {
+                    "name": "Nước Chảy Thoáng Qua | Thời gian hiệu lực",
+                    "text": "4/4.5/5/5.5/6"
+                },
+                {
+                    "name": "Ánh Nước Phản Chiếu | Lá chắn",
+                    "text": "100/140/180/220/260"
+                },
+                {
+                    "name": "Tia Sáng Khuấy Động | Sát thương",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Tia Sáng Khuấy Động | Tổng Cộng Năng Lượng Phục Hồi",
+                    "text": "135/150/165/180/195"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "18/17.5/17/16.5/16"
+                },
+                {
+                    "name": "Tiêu hao",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "Tooltip_WEBaseOnHitDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "Tooltip_WEOnHitManaRestore": [
+                    45,
+                    50,
+                    55,
+                    60,
+                    65
+                ],
+                "Tooltip_WQAreaDuration": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "Tooltip_WQBaseMoveSpeed": [
+                    30,
+                    32.5,
+                    35,
+                    37.5,
+                    40
+                ],
+                "Tooltip_WWShieldAmountBase": [
+                    100,
+                    140,
+                    180,
+                    220,
+                    260
+                ]
+            },
+            "formulas": {
+                "HweiWW:ToolTipAllyMod": {
+                    "text": "0.15",
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WEOnHitDamage": {
+                    "text": "20/30/40/50/60 (+15% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% SMPT",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WQMoveSpeed": {
+                    "text": "30/32.5/35/37.5/40% (+3% / 100 SMPT)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.325,
+                                0.35,
+                                0.375,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 SMPT",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WWShieldAmount": {
+                    "text": "100/140/180/220/260 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180,
+                                220,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_WWStartShieldAmount": {
+                    "text": "50/70/90/110/130 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "HweiWE",
+                    "name": "Tia Sáng Khuấy Động",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiwe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        18,
+                        17.5,
+                        17,
+                        16.5,
+                        16
+                    ],
+                    "cost": [
+                        90,
+                        95,
+                        100,
+                        105,
+                        110
+                    ],
+                    "costText": "90/95/100/105/110 Năng Lượng",
+                    "range": [
+                        500
+                    ],
+                    "summary": "Hwei vẽ ra ba tia sáng xoay vòng, cho phép ba kỹ năng hoặc đòn đánh tiếp theo của hắn gây thêm sát thương phép và hồi lại năng lượng.",
+                    "description": "Hwei vẽ ra 3 tia sáng xoay vòng, cho phép 3 Kỹ Năng hoặc Đòn Đánh tiếp theo của bản thân gây thêm 20/30/40/50/60 (+15% SMPT) sát thương phép, đồng thời đòn đánh cho 45/50/55/60/65 Năng Lượng.",
+                    "details": "Chỉ đòn đánh thường có thể áp dụng hoặc kích nổ Chữ Ký Của Họa Sĩ từ Kỹ Năng này.\nGiảm 50% sát thương cộng thêm lên lính và quái đối với Kỹ Năng có hiệu ứng diện rộng.",
+                    "markup": "Hwei vẽ ra 3 tia sáng xoay vòng, cho phép 3 Kỹ Năng hoặc Đòn Đánh tiếp theo của bản thân gây thêm <magicDamage><number of=\"HweiW:Tooltip_WEOnHitDamage\">20/30/40/50/60 (+15% SMPT)</number> sát thương phép</magicDamage>, đồng thời đòn đánh cho <scaleMana><number of=\"HweiW:Tooltip_WEOnHitManaRestore\">45/50/55/60/65</number> Năng Lượng</scaleMana>.",
+                    "levelUp": [
+                        {
+                            "name": "Sát thương",
+                            "text": "20/30/40/50/60"
+                        },
+                        {
+                            "name": "Tổng Cộng Năng Lượng Phục Hồi",
+                            "text": "135/150/165/180/195"
+                        },
+                        {
+                            "name": "Hồi chiêu",
+                            "text": "18/17.5/17/16.5/16"
+                        },
+                        {
+                            "name": "Tiêu hao",
+                            "text": "90/95/100/105/110"
+                        }
+                    ],
+                    "values": {
+                        "BaseOnHitDamage": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "Duration": [
+                            9
+                        ],
+                        "ManaCostHelper": [
+                            -90,
+                            -95,
+                            -100,
+                            -105,
+                            -110
+                        ],
+                        "OnHitManaRestore": [
+                            45,
+                            50,
+                            55,
+                            60,
+                            65
+                        ]
+                    },
+                    "formulas": {
+                        "HweiW:Tooltip_WEOnHitDamage": {
+                            "text": "20/30/40/50/60 (+15% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% SMPT",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiW:Tooltip_WEOnHitManaRestore": {
+                            "text": "45/50/55/60/65",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        50,
+                                        55,
+                                        60,
+                                        65
+                                    ]
+                                }
+                            ]
+                        },
+                        "OnHitDamage": {
+                            "text": "20/30/40/50/60 (+15% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% SMPT",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalOnHitDamage": {
+                            "text": "60/90/120/150/180 (+45% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% SMPT",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a14e3318}": {
+                            "text": "48/53/58/63/68",
+                            "parts": [
+                                {
+                                    "values": [
+                                        48,
+                                        53,
+                                        58,
+                                        63,
+                                        68
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "HweiWEFoxfireMis",
+                            "movement": "circle",
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "HweiWQ",
+                            "speed": 1700,
+                            "width": 145,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiWW",
+                            "speed": 0.5,
+                            "castRange": [
+                                650
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        500
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "W",
+                    "spell": "HweiWQ",
+                    "name": "Nước Chảy Thoáng Qua",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiwq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        18,
+                        17.5,
+                        17,
+                        16.5,
+                        16
+                    ],
+                    "cost": [
+                        90,
+                        95,
+                        100,
+                        105,
+                        110
+                    ],
+                    "costText": "90/95/100/105/110 Năng Lượng",
+                    "range": [
+                        1200
+                    ],
+                    "summary": "Hwei vẽ ra một dòng nước siết thẳng tắp, tăng tốc độ di chuyển cho bản thân và các đồng đội.",
+                    "description": "Hwei vẽ ra một dòng nước siết thẳng tắp duy trì trong 4/4.5/5/5.5/6 giây, tăng 30/32.5/35/37.5/40% (+3% / 100 SMPT) Tốc Độ Di Chuyển cho bản thân và tướng đồng minh.",
+                    "markup": "Hwei vẽ ra một dòng nước siết thẳng tắp duy trì trong <number of=\"HweiW:Tooltip_WQAreaDuration\">4/4.5/5/5.5/6</number> giây, tăng <speed><number of=\"HweiW:Tooltip_WQMoveSpeed\" times=\"100\" unit=\"%\">30/32.5/35/37.5/40% (+3% / 100 SMPT)</number> Tốc Độ Di Chuyển</speed> cho bản thân và tướng đồng minh.",
+                    "levelUp": [
+                        {
+                            "name": "Tốc độ Di chuyển",
+                            "text": "30/32.5/35/37.5/40%"
+                        },
+                        {
+                            "name": "Thời gian hiệu lực",
+                            "text": "4/4.5/5/5.5/6"
+                        },
+                        {
+                            "name": "Hồi chiêu",
+                            "text": "18/17.5/17/16.5/16"
+                        },
+                        {
+                            "name": "Tiêu hao",
+                            "text": "90/95/100/105/110"
+                        }
+                    ],
+                    "values": {
+                        "AreaDuration": [
+                            4,
+                            4.5,
+                            5,
+                            5.5,
+                            6
+                        ],
+                        "AreaWidth": [
+                            300
+                        ],
+                        "BaseMoveSpeed": [
+                            30,
+                            32.5,
+                            35,
+                            37.5,
+                            40
+                        ],
+                        "Duration": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HweiW:Tooltip_WQAreaDuration": {
+                            "text": "4/4.5/5/5.5/6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4,
+                                        4.5,
+                                        5,
+                                        5.5,
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiW:Tooltip_WQMoveSpeed": {
+                            "text": "30/32.5/35/37.5/40% (+3% / 100 SMPT)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3,
+                                        0.325,
+                                        0.35,
+                                        0.375,
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 SMPT",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MoveSpeed": {
+                            "text": "30/32.5/35/37.5/40% (+3% / 100 SMPT)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3,
+                                        0.325,
+                                        0.35,
+                                        0.375,
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 SMPT",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiWEFoxfireMis",
+                            "movement": "circle",
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "HweiWQ",
+                            "speed": 1700,
+                            "width": 145,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiWW",
+                            "speed": 0.5,
+                            "castRange": [
+                                650
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "clampedLocation",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "W",
+                    "spell": "HweiWW",
+                    "name": "Ánh Nước Phản Chiếu",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiww.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        18,
+                        17.5,
+                        17,
+                        16.5,
+                        16
+                    ],
+                    "cost": [
+                        90,
+                        95,
+                        100,
+                        105,
+                        110
+                    ],
+                    "costText": "90/95/100/105/110 Năng Lượng",
+                    "range": [
+                        650
+                    ],
+                    "summary": "Hwei vẽ ra một giếng nước bảo hộ tại vị trí mục tiêu, trao lá chắn cho các đồng đội.",
+                    "description": "Hwei vẽ ra một giếng nước bảo hộ tại vị trí chỉ định, duy trì trong 3 giây, trao 50/70/90/110/130 (+30% SMPT) Lá Chắn ngay lập tức, trao tối đa 100/140/180/220/260 (+60% SMPT) Lá Chắn trong 3 giây đối với tướng đồng minh trong khu vực. Đồng minh nhận 15% Lá Chắn.",
+                    "markup": "Hwei vẽ ra một giếng nước bảo hộ tại vị trí chỉ định, duy trì trong <number of=\"AreaDuration\">3</number> giây, trao <shield><number of=\"HweiW:Tooltip_WWStartShieldAmount\">50/70/90/110/130 (+30% SMPT)</number> Lá Chắn</shield> ngay lập tức, trao tối đa <shield><number of=\"HweiW:Tooltip_WWShieldAmount\">100/140/180/220/260 (+60% SMPT)</number> Lá Chắn</shield> trong <number of=\"SecsToFullStack\">3</number> giây đối với tướng đồng minh trong khu vực. Đồng minh nhận <number of=\"ToolTipAllyMod\" times=\"100\" unit=\"%\">15%</number> Lá Chắn.",
+                    "levelUp": [
+                        {
+                            "name": "Lá chắn",
+                            "text": "100/140/180/220/260"
+                        },
+                        {
+                            "name": "Hồi chiêu",
+                            "text": "18/17.5/17/16.5/16"
+                        },
+                        {
+                            "name": "Tiêu hao Năng Lượng",
+                            "text": "90/95/100/105/110"
+                        }
+                    ],
+                    "values": {
+                        "AllyMod": [
+                            0.85
+                        ],
+                        "AreaDuration": [
+                            3
+                        ],
+                        "SecsToFullStack": [
+                            3
+                        ],
+                        "ShieldAPRatio": [
+                            0.6
+                        ],
+                        "ShieldAmountBase": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ],
+                        "ShieldDuration": [
+                            1
+                        ],
+                        "ToolTipAllyMod": [
+                            0.15
+                        ],
+                        "ZoneRadius": [
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "HweiW:Tooltip_WWShieldAmount": {
+                            "text": "100/140/180/220/260 (+60% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SMPT",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiW:Tooltip_WWStartShieldAmount": {
+                            "text": "50/70/90/110/130 (+30% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SMPT",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ShieldAmount": {
+                            "text": "100/140/180/220/260 (+60% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SMPT",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "{20a3d822}": {
+                            "text": "50/70/90/110/130 (+30% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% SMPT",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.3,
+                    "missiles": [
+                        {
+                            "spell": "HweiWEFoxfireMis",
+                            "movement": "circle",
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "HweiWQ",
+                            "speed": 1700,
+                            "width": 145,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "HweiWW",
+                            "speed": 0.5,
+                            "castRange": [
+                                650
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        650
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiWEFoxfireMis",
+                    "movement": "circle",
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "HweiWQ",
+                    "speed": 1700,
+                    "width": 145,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "HweiWW",
+                    "speed": 0.5,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HweiE",
+            "name": "Trường Phái: Thống Khổ",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweie.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "summary": "Hwei hình dung về sự dằn vặt và khổ đau, cho phép hắn vẽ ra những khuôn mặt có khả năng khống chế kẻ địch.\nKỹ năng này thay thế các kỹ năng với hiệu ứng khống chế của Hwei: Khuôn Mặt U Ám, Địa Ngục Nhãn và Hàm Nhai Kinh Hãi.",
+            "description": "Hwei vẽ ra những viễn cảnh đày đọa để khống chế kẻ địch.\nKhuôn Mặt U Ám\nHwei phóng ra một khuôn mặt đáng sợ, làm Hoảng Sợ kẻ địch đầu tiên trúng chiêu trong 1/1.13/1.25/1.38/1.5 giây và gây 70/110/150/190/230 (+65% SMPT) sát thương phép.\nĐịa Ngục Nhãn\nHwei tạo ra một con mắt tồn tại tạm thời, cung cấp tầm nhìn lên kẻ địch đầu tiên bước vào khu vực và phóng ra một đường đạn đuổi Trói Chân kẻ địch đầu tiên trúng chiêu trong 1.2/1.4/1.6/1.8/2 giây, gây 70/110/150/190/230 (+65% SMPT) sát thương phép.\nHàm Nhai Kinh Hãi\nHwei vẽ ra một loạt bộ hàm tại vị trí mục tiêu có khả năng Kéo kẻ địch về phía trung tâm, gây 70/110/150/190/230 (+65% SMPT) sát thương phép và Làm Chậm kẻ địch trúng chiêu đi 40/47.5/55/62.5/70%, giảm dần trong 1,25 giây.",
+            "details": "Hwei vẽ ra những viễn cảnh đày đọa để khống chế kẻ địch.\nKhuôn Mặt U Ám\nHwei phóng ra một khuôn mặt đáng sợ, làm Hoảng Sợ kẻ địch đầu tiên trúng chiêu trong 1/1.13/1.25/1.38/1.5 giây và gây 70/110/150/190/230 (+65% SMPT) sát thương phép.\nĐịa Ngục Nhãn\nHwei vẽ ra một con mắt địa ngục tại vị trí mục tiêu, cho tầm nhìn và khóa ánh mắt vào tướng địch gần nhất, đồng thời phóng ra một đường đạn đuổi Trói Chân kẻ địch đầu tiên trên đường đạn trong 1.2/1.4/1.6/1.8/2 giây và gây 70/110/150/190/230 (+65% SMPT) sát thương phép.\nHàm Nhai Kinh Hãi\nHwei vẽ ra một bộ hàm nghiền nát kẻ địch, gây 70/110/150/190/230 (+65% SMPT) sát thương phép và Kéo chúng về điểm trung tâm, Làm Chậm đi 40/47.5/55/62.5/70%, giảm dần trong 1,25 giây.",
+            "markup": "Hwei vẽ ra những viễn cảnh đày đọa để khống chế kẻ địch.<br><br><spellName>Khuôn Mặt U Ám</spellName><br>Hwei phóng ra một khuôn mặt đáng sợ, làm <status>Hoảng Sợ</status> kẻ địch đầu tiên trúng chiêu trong <number of=\"Tooltip_EQFleeDuration\">1/1.13/1.25/1.38/1.5</number> giây và gây <magicDamage><number of=\"Tooltip_EQDamage\">70/110/150/190/230 (+65% SMPT)</number> sát thương phép</magicDamage>.<br><br><spellName>Địa Ngục Nhãn</spellName><br>Hwei tạo ra một con mắt tồn tại tạm thời, cung cấp tầm nhìn lên kẻ địch đầu tiên bước vào khu vực và phóng ra một đường đạn đuổi <status>Trói Chân</status> kẻ địch đầu tiên trúng chiêu trong <number of=\"Tooltip_EWRootDuration\">1.2/1.4/1.6/1.8/2</number> giây, gây <magicDamage><number of=\"Tooltip_EWDamage\">70/110/150/190/230 (+65% SMPT)</number> sát thương phép</magicDamage>.<br><br><spellName>Hàm Nhai Kinh Hãi</spellName><br>Hwei vẽ ra một loạt bộ hàm tại vị trí mục tiêu có khả năng <status>Kéo</status> kẻ địch về phía trung tâm, gây <magicDamage><number of=\"Tooltip_EEDamage\">70/110/150/190/230 (+65% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch trúng chiêu đi <number of=\"Tooltip_EESlowAmount\" unit=\"%\">40/47.5/55/62.5/70%</number>, giảm dần trong 1,25 giây.",
+            "levelUp": [
+                {
+                    "name": "Khuôn Mặt U Ám | Sát thương",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Khuôn Mặt U Ám | Thời gian hiệu lực",
+                    "text": "1/1.13/1.25/1.38/1.5"
+                },
+                {
+                    "name": "Địa Ngục Nhãn | Sát thương",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Địa Ngục Nhãn | Thời gian Trói chân",
+                    "text": "1.2/1.4/1.6/1.8/2"
+                },
+                {
+                    "name": "Hàm Nhai Kinh Hãi | Sát thương",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Hàm Nhai Kinh Hãi | Lượng Làm Chậm",
+                    "text": "40/47.5/55/62.5/70%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Tiêu hao",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "Tooltip_EEBaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Tooltip_EESlowAmount": [
+                    40,
+                    47.5,
+                    55,
+                    62.5,
+                    70
+                ],
+                "Tooltip_EQBaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Tooltip_EQFleeDuration": [
+                    1,
+                    1.125,
+                    1.25,
+                    1.375,
+                    1.5
+                ],
+                "Tooltip_EWBaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "Tooltip_EWRootDuration": [
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8,
+                    2
+                ]
+            },
+            "formulas": {
+                "Tooltip_EEDamage": {
+                    "text": "70/110/150/190/230 (+65% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% SMPT",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_EQDamage": {
+                    "text": "70/110/150/190/230 (+65% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% SMPT",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "Tooltip_EWDamage": {
+                    "text": "70/110/150/190/230 (+65% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% SMPT",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "HweiEE",
+                    "name": "Hàm Nhai Kinh Hãi",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiee.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "cost": [
+                        50,
+                        55,
+                        60,
+                        65,
+                        70
+                    ],
+                    "costText": "50/55/60/65/70 Năng Lượng",
+                    "range": [
+                        800
+                    ],
+                    "summary": "Hwei vẽ ra một loạt bộ hàm và nhai lấy kẻ địch, kéo mục tiêu về phía trung tâm và làm chậm chúng.",
+                    "description": "Hwei vẽ ra một bộ hàm nghiền nát kẻ địch, gây 70/110/150/190/230 (+65% SMPT) sát thương phép và Kéo chúng về điểm trung tâm, Làm Chậm đi 40/47.5/55/62.5/70%, giảm dần trong 1,25 giây.",
+                    "markup": "Hwei vẽ ra một bộ hàm nghiền nát kẻ địch, gây <magicDamage><number of=\"HweiE:Tooltip_EEDamage\">70/110/150/190/230 (+65% SMPT)</number> sát thương phép</magicDamage> và <status>Kéo</status> chúng về điểm trung tâm, <status>Làm Chậm</status> đi <number of=\"HweiE:Tooltip_EESlowAmount\" unit=\"%\">40/47.5/55/62.5/70%</number>, giảm dần trong 1,25 giây.",
+                    "levelUp": [
+                        {
+                            "name": "Sát thương",
+                            "text": "70/110/150/190/230"
+                        },
+                        {
+                            "name": "Lượng Làm Chậm",
+                            "text": "40/47.5/55/62.5/70%"
+                        },
+                        {
+                            "name": "Hồi chiêu",
+                            "text": "12/11.5/11/10.5/10"
+                        },
+                        {
+                            "name": "Tiêu hao",
+                            "text": "50/55/60/65/70"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "Delay": [
+                            0.6
+                        ],
+                        "Depth": [
+                            340
+                        ],
+                        "SlowAmount": [
+                            40,
+                            47.5,
+                            55,
+                            62.5,
+                            70
+                        ],
+                        "Width": [
+                            320
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/110/150/190/230 (+65% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% SMPT",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EEDamage": {
+                            "text": "70/110/150/190/230 (+65% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% SMPT",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EESlowAmount": {
+                            "text": "40/47.5/55/62.5/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        47.5,
+                                        55,
+                                        62.5,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.35,
+                    "missiles": [
+                        {
+                            "spell": "HweiEQ",
+                            "speed": 1300,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiEW",
+                            "speed": 1700,
+                            "castRange": [
+                                900
+                            ]
+                        },
+                        {
+                            "spell": "HweiEWTriggerMissile",
+                            "movement": "accelerating",
+                            "speed": 1300,
+                            "width": 30,
+                            "minSpeed": 1300,
+                            "maxSpeed": 2100,
+                            "acceleration": 2100,
+                            "castRange": [
+                                600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "area",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "E",
+                    "spell": "HweiEQ",
+                    "name": "Khuôn Mặt U Ám",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweieq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "cost": [
+                        50,
+                        55,
+                        60,
+                        65,
+                        70
+                    ],
+                    "costText": "50/55/60/65/70 Năng Lượng",
+                    "range": [
+                        1100
+                    ],
+                    "summary": "Hwei vẽ ra một khuôn mặt đáng sợ, gây sát thương và hiệu ứng hoảng sợ lên kẻ địch đầu tiên trúng chiêu.",
+                    "description": "Hwei phóng ra một khuôn mặt đáng sợ, làm Hoảng Sợ kẻ địch đầu tiên trúng chiêu trong 1/1.13/1.25/1.38/1.5 giây và gây 70/110/150/190/230 (+65% SMPT) sát thương phép.",
+                    "markup": "Hwei phóng ra một khuôn mặt đáng sợ, làm <status>Hoảng Sợ</status> kẻ địch đầu tiên trúng chiêu trong <number of=\"FleeDuration\">1/1.13/1.25/1.38/1.5</number> giây và gây <magicDamage><number of=\"HweiE:Tooltip_EQDamage\">70/110/150/190/230 (+65% SMPT)</number> sát thương phép</magicDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Sát thương",
+                            "text": "70/110/150/190/230"
+                        },
+                        {
+                            "name": "Thời gian hiệu lực",
+                            "text": "1/1.13/1.25/1.38/1.5"
+                        },
+                        {
+                            "name": "Hồi chiêu",
+                            "text": "12/11.5/11/10.5/10"
+                        },
+                        {
+                            "name": "Tiêu hao Năng Lượng",
+                            "text": "50/55/60/65/70"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "FleeDuration": [
+                            1,
+                            1.125,
+                            1.25,
+                            1.375,
+                            1.5
+                        ],
+                        "MaxSlow": [
+                            99
+                        ],
+                        "MinSlow": [
+                            70
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/110/150/190/230 (+65% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% SMPT",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EQDamage": {
+                            "text": "70/110/150/190/230 (+65% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% SMPT",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiEQ",
+                            "speed": 1300,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiEW",
+                            "speed": 1700,
+                            "castRange": [
+                                900
+                            ]
+                        },
+                        {
+                            "spell": "HweiEWTriggerMissile",
+                            "movement": "accelerating",
+                            "speed": 1300,
+                            "width": 30,
+                            "minSpeed": 1300,
+                            "maxSpeed": 2100,
+                            "acceleration": 2100,
+                            "castRange": [
+                                600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1100
+                    ],
+                    "queueThreshold": 0.25,
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "E",
+                    "spell": "HweiEW",
+                    "name": "Địa Ngục Nhãn",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiew.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "cost": [
+                        50,
+                        55,
+                        60,
+                        65,
+                        70
+                    ],
+                    "costText": "50/55/60/65/70 Năng Lượng",
+                    "range": [
+                        900
+                    ],
+                    "summary": "Hwei vẽ ra một con mắt tại vị trí mục tiêu, cho tầm nhìn và khóa ánh mắt vào tướng địch đầu tiên bước vào phạm vi của nó. Con mắt sau đó sẽ lao về phía tướng đó, trói chân kẻ địch đầu tiên đụng phải.",
+                    "description": "Hwei vẽ ra một con mắt địa ngục tại vị trí mục tiêu, cho tầm nhìn và khóa ánh mắt vào tướng địch gần nhất, đồng thời phóng ra một đường đạn đuổi Trói Chân kẻ địch đầu tiên trên đường đạn trong 1.2/1.4/1.6/1.8/2 giây và gây 70/110/150/190/230 (+65% SMPT) sát thương phép.",
+                    "markup": "Hwei vẽ ra một con mắt địa ngục tại vị trí mục tiêu, cho tầm nhìn và khóa ánh mắt vào tướng địch gần nhất, đồng thời phóng ra một đường đạn đuổi <status>Trói Chân</status> kẻ địch đầu tiên trên đường đạn trong <number of=\"HweiE:Tooltip_EWRootDuration\">1.2/1.4/1.6/1.8/2</number> giây và gây <magicDamage><number of=\"HweiE:Tooltip_EWDamage\">70/110/150/190/230 (+65% SMPT)</number> sát thương phép</magicDamage>.",
+                    "levelUp": [
+                        {
+                            "name": "Sát thương",
+                            "text": "70/110/150/190/230"
+                        },
+                        {
+                            "name": "Thời gian Trói chân",
+                            "text": "1.2/1.4/1.6/1.8/2"
+                        },
+                        {
+                            "name": "Hồi chiêu",
+                            "text": "12/11.5/11/10.5/10"
+                        },
+                        {
+                            "name": "Tiêu hao Năng Lượng",
+                            "text": "50/55/60/65/70"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "FireDelay": [
+                            0.3
+                        ],
+                        "MinSetupDelay": [
+                            0.65
+                        ],
+                        "MinStareDuration": [
+                            3
+                        ],
+                        "RootDuration": [
+                            1.2,
+                            1.4,
+                            1.6,
+                            1.8,
+                            2
+                        ],
+                        "SetupDelay": [
+                            0.65
+                        ],
+                        "StareDuration": [
+                            3
+                        ],
+                        "StareRadius": [
+                            350
+                        ],
+                        "VisibilityRadius": [
+                            450
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/110/150/190/230 (+65% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% SMPT",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EWDamage": {
+                            "text": "70/110/150/190/230 (+65% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% SMPT",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "HweiE:Tooltip_EWRootDuration": {
+                            "text": "1.2/1.4/1.6/1.8/2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.2,
+                                        1.4,
+                                        1.6,
+                                        1.8,
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "HweiEQ",
+                            "speed": 1300,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "HweiEW",
+                            "speed": 1700,
+                            "castRange": [
+                                900
+                            ]
+                        },
+                        {
+                            "spell": "HweiEWTriggerMissile",
+                            "movement": "accelerating",
+                            "speed": 1300,
+                            "width": 30,
+                            "minSpeed": 1300,
+                            "maxSpeed": 2100,
+                            "acceleration": 2100,
+                            "castRange": [
+                                600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        900
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiEQ",
+                    "speed": 1300,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "HweiEW",
+                    "speed": 1700,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "HweiEWTriggerMissile",
+                    "movement": "accelerating",
+                    "speed": 1300,
+                    "width": 30,
+                    "minSpeed": 1300,
+                    "maxSpeed": 2100,
+                    "acceleration": 2100,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HweiR",
+            "name": "Vòng Xoáy Tuyệt Vọng",
+            "icon": "game/assets/characters/hwei/hud/icons2d/hweir.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                1300
+            ],
+            "summary": "Hwei vẽ ra một khung cảnh tuyệt vọng cùng cực. Tướng địch đầu tiên trúng chiêu sẽ trở thành trung tâm của một bức họa mở rộng dần, gây sát thương và làm chậm những kẻ địch gần bên. Khung cảnh sẽ phát nổ sau khi đạt kích thước tối đa hoặc nếu tướng địch hy sinh.",
+            "description": "Hwei phóng ra một viễn cảnh tuyệt vọng cùng cực, bám lấy 1 tướng địch trong 3 giây. Viễn cảnh mở rộng theo thời gian, Làm Chậm kẻ địch đi 10%, cộng dồn mỗi 0,25 giây, đồng thời gây 10/20/30 (+5% SMPT) sát thương phép mỗi giây.\nKhi hết hiệu lực, viễn cảnh sẽ tan vỡ, gây 200/325/450 (+80% SMPT) sát thương phép.",
+            "details": "Mức sát thương tối đa khả thi là 230/385/540 (+95% SMPT) sát thương phép.",
+            "markup": "Hwei phóng ra một viễn cảnh tuyệt vọng cùng cực, bám lấy 1 tướng địch trong <number of=\"Duration\">3</number> giây. Viễn cảnh mở rộng theo thời gian, <status>Làm Chậm</status> kẻ địch đi <number of=\"SlowPercentPerStack\" unit=\"%\">10%</number>, cộng dồn mỗi 0,25 giây, đồng thời gây <magicDamage><number of=\"DamageOverTime\">10/20/30 (+5% SMPT)</number> sát thương phép mỗi giây</magicDamage>.<br><br>Khi hết hiệu lực, viễn cảnh sẽ tan vỡ, gây <magicDamage><number of=\"Damage\">200/325/450 (+80% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Sát thương mỗi giây",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BaseDamageOverTime": [
+                    10,
+                    20,
+                    30
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxDamageHelper": [
+                    230,
+                    360,
+                    490
+                ],
+                "RBaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SlowDuration": [
+                    0.35
+                ],
+                "SlowPercentPerStack": [
+                    10
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/325/450 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "DamageOverTime": {
+                    "text": "10/20/30 (+5% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% SMPT",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "230/385/540 (+95% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                230,
+                                385,
+                                540
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% SMPT",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "HweiWashBrush",
+                    "name": "Rửa Cọ",
+                    "icon": "game/assets/characters/hwei/hud/icons2d/hweiwashbrush.png",
+                    "ranks": 3,
+                    "summary": "Hwei vẩy sạch cây cọ vẽ của mình và mở lại các kỹ năng cơ bản mà không tiêu tốn năng lượng hoặc hồi chiêu. Chỉ khả dụng khi Trường Phái: Thảm Họa, Trường Phái: Bình Yên, hoặc Trường Phái: Thống Khổ đang kích hoạt.",
+                    "description": "Hwei vẩy sạch cây cọ vẽ của mình và mở lại các Kỹ Năng cơ bản. Không tiêu hao Năng Lượng hoặc Hồi Chiêu.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "HweiR",
+                            "speed": 1400,
+                            "width": 90,
+                            "castRange": [
+                                1300
+                            ]
+                        }
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HweiR",
+                    "speed": 1400,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1300
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Hiệu Ứng Diện Rộng",
+        "Tấn Công Tầm Xa"
+    ],
+    "since": "13.24",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01747
+        }
+    ],
+    "attack": {
+        "castTime": 0.27143618,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HweiBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.495,
+            "spellSpeed": 347.8,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "HweiCritAttack",
+            "castTime": 0.28,
+            "totalTime": 1.8,
+            "spellSpeed": 347.8,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "HweiBasicAttack2",
+            "spellSpeed": 347.8,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

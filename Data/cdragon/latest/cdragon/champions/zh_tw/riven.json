@@ -1,0 +1,622 @@
+{
+    "id": 92,
+    "alias": "Riven",
+    "name": "雷玟",
+    "title": "破刃放逐者",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/92.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RivenPassive",
+            "name": "符文破刃",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenrunicblades.png",
+            "ranks": 1,
+            "summary": "雷玟使用技能後，可將能量注入到刀中，讓她的基本攻擊獲得額外物理傷害。",
+            "description": "使用一個技能後，會為雷玟提供一層持續 6 秒的充能（最多 3 層）。她的攻擊會花費一層充能來造成額外 30–45% (等級 1–18) 物理攻擊 物理傷害。",
+            "details": "額外傷害可以造成暴擊。\n對野怪造成50額外傷害。",
+            "markup": "使用一個技能後，會為雷玟提供一層持續 6 秒的充能（最多 <number of=\"Charges\">3</number> 層）。她的攻擊會花費一層充能來造成額外 <physicalDamage><number of=\"TotalDamage\">30–45% (等級 1–18) 物理攻擊</number> 物理傷害</physicalDamage>。",
+            "values": {
+                "Charges": [
+                    3
+                ],
+                "MonsterBonusDamage": [
+                    50
+                ],
+                "TowerRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–45% (等級 1–18) 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30–45% (等級 1–18) 物理攻擊",
+                            "levels": [
+                                0.3,
+                                0.308824,
+                                0.317647,
+                                0.326471,
+                                0.335294,
+                                0.344118,
+                                0.352941,
+                                0.361765,
+                                0.370588,
+                                0.379412,
+                                0.388235,
+                                0.397059,
+                                0.405882,
+                                0.414706,
+                                0.423529,
+                                0.432353,
+                                0.441176,
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RivenTriCleave",
+            "name": "斷罪之翼",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbrokenwings.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "costText": "無消耗",
+            "range": [
+                275
+            ],
+            "summary": "雷玟使用一連串的攻擊。此技能能夠在短時間內連續使用 3 次，第三次的攻擊可以將鄰近敵人全數擊退。",
+            "description": "雷玟向前衝刺，造成 45/75/105/135/165 (+60/65/70/75/80% 額外物理攻擊) 物理傷害。她可以重新施放這個技能兩次。第一次重新施放和原始效果相同，但第二次會有不同的效果：\n重新施放: 雷玟跳躍到空中並且重擊地面，對附近的敵人造成 45/75/105/135/165 (+60/65/70/75/80% 額外物理攻擊) 物理傷害和 0.75 秒的擊飛效果。",
+            "details": "這個技能只有最後一段可以穿過地形。\n雷玟會以被你的游標所在的單位為目標，或在沒有目標時向前衝刺。",
+            "markup": "雷玟向前衝刺，造成 <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% 額外物理攻擊)</number> 物理傷害</physicalDamage>。她可以<recast>重新施放</recast>這個技能兩次。第一次<recast>重新施放</recast>和原始效果相同，但第二次會有不同的效果：<br><br><recast>重新施放</recast>: 雷玟跳躍到空中並且重擊地面，對附近的敵人造成 <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% 額外物理攻擊)</number> 物理傷害</physicalDamage>和 0.75 秒的<status>擊飛</status>效果。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "物理攻擊係數",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "FirstSlashDamage": {
+                    "text": "45/75/105/135/165 (+60/65/70/75/80% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/65/70/75/80% 額外物理攻擊",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                275
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RivenMartyr",
+            "name": "符文衝擊",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenkishout.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "無消耗",
+            "range": [
+                260
+            ],
+            "summary": "雷玟爆氣，造成傷害並且暈眩周圍敵人。",
+            "description": "雷玟的斷刃引爆符文的能量，造成65/95/125/155/185 (+100% 額外物理攻擊)物理傷害和0.75秒的暈眩。",
+            "markup": "雷玟的斷刃引爆符文的能量，造成<physicalDamage><number of=\"TotalDamage\">65/95/125/155/185 (+100% 額外物理攻擊)</number>物理傷害</physicalDamage>和<number of=\"StunDuration\">0.75</number>秒的<status>暈眩</status>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+100% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 額外物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2667,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                260
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RivenFeint",
+            "name": "勇者無敵",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenpathoftheexile.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "無消耗",
+            "range": [
+                250
+            ],
+            "summary": "雷玟向前衝刺一小段距離，並且抵擋接下來的傷害。",
+            "description": "雷玟快速衝刺並獲得持續 1.5 秒的 70/95/120/145/170 (+110% 額外物理攻擊) 護盾。",
+            "details": "這個衝刺不能穿越地形。",
+            "markup": "雷玟快速衝刺並獲得持續 1.5 秒的<shield> <number of=\"TotalShield\">70/95/120/145/170 (+110% 額外物理攻擊)</number> 護盾</shield>。",
+            "levelUp": [
+                {
+                    "name": "護盾值",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/95/120/145/170 (+110% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% 額外物理攻擊",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RivenFengShuiEngine",
+            "name": "放逐之刃",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbladeoftheexile.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "無消耗",
+            "range": [
+                200
+            ],
+            "summary": "雷玟使用能量強化武器，獲得物理攻擊與攻擊範圍加成。除此之外，在這段期間她可以使用一次強力的遠距離攻擊－暴風斬。",
+            "description": "雷玟的武器湧現靈魂能量，使她獲得 20% 物理攻擊 物理攻擊，並提升普攻和傷害性技能的攻擊距離，持續 15 秒。技能啟動中，她可以重新施放。\n重新施放：雷玟發射一道疾風斬，造成 100/150/200 (+55% 額外物理攻擊) 到 300/450/600 (+165% 額外物理攻擊) 物理傷害，傷害根據目標的已損失生命而定。",
+            "details": "獲得 75 普攻距離。",
+            "markup": "雷玟的武器湧現靈魂能量，使她獲得 <physicalDamage><number of=\"BonusAD\">20% 物理攻擊</number> 物理攻擊</physicalDamage>，並提升普攻和傷害性技能的攻擊距離，持續 <number of=\"Duration\">15</number> 秒。技能啟動中，她可以<recast>重新施放</recast>。<br><br><recast>重新施放：</recast>雷玟發射一道疾風斬，造成 <physicalDamage><number of=\"MinDamage\">100/150/200 (+55% 額外物理攻擊)</number></physicalDamage> 到 <physicalDamage><number of=\"MaxDamage\">300/450/600 (+165% 額外物理攻擊)</number> 物理傷害</physicalDamage>，傷害根據目標的已損失生命而定。",
+            "levelUp": [
+                {
+                    "name": "最小衝擊波傷害",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "最大衝擊波傷害",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/90/60"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    15
+                ],
+                "MaxBase": [
+                    300,
+                    450,
+                    600
+                ],
+                "MinBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentBonusAD": [
+                    0.2
+                ],
+                "TooltipAttackRange": [
+                    75
+                ]
+            },
+            "formulas": {
+                "BonusAD": {
+                    "text": "20% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% 物理攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "300/450/600 (+165% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% 額外物理攻擊",
+                            "values": [
+                                1.65
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "100/150/200 (+55% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% 額外物理攻擊",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "高機動性",
+        "決鬥者"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01346
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RivenBasicAttack",
+            "probability": 0.34,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RivenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack3",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1071 @@
+{
+    "id": 202,
+    "alias": "Jhin",
+    "name": "진",
+    "title": "잔혹극의 거장",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/202.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4.4,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedRatio": 0,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JhinPassive",
+            "name": "속삭임",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_p.png",
+            "ranks": 1,
+            "description": "진이 사용하는 총은 공격 속도가 고정되어 있으며 4발을 발사한 후엔 재장전해야 합니다. 4번째 총탄은 언제나 치명타가 발동되며, 대상이 잃은 체력의 15/20/25% (레벨 1/6/11)만큼 추가 물리 피해를 입힙니다.\n추가 효과:\n• 진이 4–44% (레벨 1–18) (+30% × 추가 공격 속도) (+35% × 치명타 확률)의 추가 공격력을 얻습니다.\n• 진의 치명타 피해량이 25% 감소하지만, 2초 동안 이동 속도가 14% (+44% × 추가 공격 속도) 증가합니다.",
+            "details": "공격력은 치명타 확률과 추가 공격 속도에 비례합니다.\n이동 속도는 추가 공격 속도에 비례합니다.\n잃은 체력 비례 피해량은 몬스터를 상대로 최대 800입니다.",
+            "markup": "진이 사용하는 총은 공격 속도가 고정되어 있으며 <number of=\"MaxAmmo\">4</number>발을 발사한 후엔 재장전해야 합니다. <number of=\"MaxAmmo\">4</number>번째 총탄은 언제나 치명타가 발동되며, <physicalDamage>대상이 잃은 체력의 <number of=\"FourthShotExecutePercent\" times=\"100\" unit=\"%\">15/20/25% (레벨 1/6/11)</number>만큼 추가 물리 피해</physicalDamage>를 입힙니다.<br><br>추가 효과:<li>진이 <physicalDamage><number of=\"TotalADPercent\" times=\"100\" unit=\"%\">4–44% (레벨 1–18) (+30% × 추가 공격 속도) (+35% × 치명타 확률)</number>의 추가 공격력</physicalDamage>을 얻습니다.<li>진의 치명타 피해량이 <number of=\"CritReductionPercent\" times=\"100\" unit=\"%\">25%</number> 감소하지만, <number of=\"HasteDuration\">2</number>초 동안 <speed>이동 속도가 <number of=\"CritMoveSpeedPercent\" times=\"100\" unit=\"%\">14% (+44% × 추가 공격 속도)</number></speed> 증가합니다.<br><br>",
+            "values": {
+                "BaseAttackSpeed": [
+                    0.625
+                ],
+                "CritMoveSpeedPercentASRatio": [
+                    0.44
+                ],
+                "CritReductionPercent": [
+                    0.25
+                ],
+                "FourthShotDamageMult": [
+                    1.5
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "MaxAmmo": [
+                    4
+                ],
+                "OutOfCombatTimeBeforeReload": [
+                    8
+                ],
+                "PercentAttackSpeedPerLevel": [
+                    0.03
+                ],
+                "ReloadTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CritMoveSpeedPercent": {
+                    "text": "14% (+44% × 추가 공격 속도)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "44% × 추가 공격 속도",
+                            "values": [
+                                0.44
+                            ]
+                        }
+                    ]
+                },
+                "FourthShotExecutePercent": {
+                    "text": "15/20/25% (레벨 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalADPercent": {
+                    "text": "4–44% (레벨 1–18) (+30% × 추가 공격 속도) (+35% × 치명타 확률)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12,
+                                0.14,
+                                0.16,
+                                0.2,
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "30% × 추가 공격 속도",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "35% × 치명타 확률",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CritMoveSpeedPercentASRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "CritMoveSpeedPercent": {
+                            "text": "14% (+60% × 추가 공격 속도)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "60% × 추가 공격 속도",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "진이 사용하는 총은 공격 속도가 고정되어 있으며 4발을 발사한 후엔 재장전해야 합니다. 4번째 총탄은 언제나 치명타가 발동되며, 대상이 잃은 체력의 15/20/25% (레벨 1/6/11)만큼 추가 물리 피해를 입힙니다.\n추가 효과:\n• 진이 4–44% (레벨 1–18) (+30% × 추가 공격 속도) (+35% × 치명타 확률)의 추가 공격력을 얻습니다.\n• 진의 치명타 피해량이 25% 감소하지만, 2초 동안 이동 속도가 14% (+60% × 추가 공격 속도) 증가합니다.",
+                    "markup": "진이 사용하는 총은 공격 속도가 고정되어 있으며 <number of=\"MaxAmmo\">4</number>발을 발사한 후엔 재장전해야 합니다. <number of=\"MaxAmmo\">4</number>번째 총탄은 언제나 치명타가 발동되며, <physicalDamage>대상이 잃은 체력의 <number of=\"FourthShotExecutePercent\" times=\"100\" unit=\"%\">15/20/25% (레벨 1/6/11)</number>만큼 추가 물리 피해</physicalDamage>를 입힙니다.<br><br>추가 효과:<li>진이 <physicalDamage><number of=\"TotalADPercent\" times=\"100\" unit=\"%\">4–44% (레벨 1–18) (+30% × 추가 공격 속도) (+35% × 치명타 확률)</number>의 추가 공격력</physicalDamage>을 얻습니다.<li>진의 치명타 피해량이 <number of=\"CritReductionPercent\" times=\"100\" unit=\"%\">25%</number> 감소하지만, <number of=\"HasteDuration\">2</number>초 동안 <speed>이동 속도가 <number of=\"CritMoveSpeedPercent\" times=\"100\" unit=\"%\">14% (+60% × 추가 공격 속도)</number></speed> 증가합니다.<br><br>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "JhinPassiveAttack",
+                    "speed": 3000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JhinQ",
+            "name": "춤추는 유탄",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 마나",
+            "range": [
+                550
+            ],
+            "summary": "진이 마법 폭탄을 적에게 던집니다. 최대 네 명의 대상에게 적중하며, 적을 처치할 때마다 피해량이 증가합니다.",
+            "description": "진이 폭탄을 던져 44/69/94/119/144 (+44/51.5/59/66.5/74% 공격력) (+60% 주문력)의 물리 피해를 입힌 후 아직 폭탄에 맞지 않은 근처의 적에게 튕깁니다.\n폭탄은 최대 4번까지 적을 맞힐 수 있으며, 폭탄으로 적을 처치할 때마다 그다음 타격의 피해량이 35%씩 늘어납니다.",
+            "markup": "진이 폭탄을 던져 <physicalDamage><number of=\"TotalDamage\">44/69/94/119/144 (+44/51.5/59/66.5/74% 공격력) (+60% 주문력)</number>의 물리 피해</physicalDamage>를 입힌 후 아직 폭탄에 맞지 않은 근처의 적에게 튕깁니다.<br><br>폭탄은 최대 <number of=\"TooltipMaxTargetsHit\">4</number>번까지 적을 맞힐 수 있으며, 폭탄으로 적을 처치할 때마다 그다음 타격의 피해량이 <number of=\"PercentAmpOnKill\" times=\"100\" unit=\"%\">35%</number>씩 늘어납니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "44/69/94/119/144"
+                },
+                {
+                    "name": "총 공격력 %",
+                    "text": "44/51.5/59/66.5/74%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.44,
+                    0.515,
+                    0.59,
+                    0.665,
+                    0.74
+                ],
+                "BaseDamage": [
+                    44,
+                    69,
+                    94,
+                    119,
+                    144
+                ],
+                "BounceRange": [
+                    450
+                ],
+                "NumberOfBounces": [
+                    3
+                ],
+                "PercentAmpOnKill": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "TooltipMaxTargetsHit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "44/69/94/119/144 (+44/51.5/59/66.5/74% 공격력) (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                44,
+                                69,
+                                94,
+                                119,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "44/51.5/59/66.5/74% 공격력",
+                            "values": [
+                                0.44,
+                                0.515,
+                                0.59,
+                                0.665,
+                                0.74
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7,
+                            0.8,
+                            0.9,
+                            1,
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            65,
+                            110,
+                            155,
+                            200,
+                            245
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+70/80/90/100/110% 공격력) (+60% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70/80/90/100/110% 공격력",
+                                    "values": [
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 주문력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "진이 폭탄을 던져 65/110/155/200/245 (+70/80/90/100/110% 공격력) (+60% 주문력)의 물리 피해를 입힌 후 아직 폭탄에 맞지 않은 근처의 적에게 튕깁니다.\n폭탄은 최대 4번까지 적을 맞힐 수 있으며, 폭탄으로 적을 처치할 때마다 그다음 타격의 피해량이 35%씩 늘어납니다.",
+                    "markup": "진이 폭탄을 던져 <physicalDamage><number of=\"TotalDamage\">65/110/155/200/245 (+70/80/90/100/110% 공격력) (+60% 주문력)</number>의 물리 피해</physicalDamage>를 입힌 후 아직 폭탄에 맞지 않은 근처의 적에게 튕깁니다.<br><br>폭탄은 최대 <number of=\"TooltipMaxTargetsHit\">4</number>번까지 적을 맞힐 수 있으며, 폭탄으로 적을 처치할 때마다 그다음 타격의 피해량이 <number of=\"PercentAmpOnKill\" times=\"100\" unit=\"%\">35%</number>씩 늘어납니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "JhinQ",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "JhinQMisBounce",
+                    "movement": "accelerating",
+                    "speed": 600,
+                    "minSpeed": 600,
+                    "maxSpeed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JhinW",
+            "name": "살상연희",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                3000
+            ],
+            "summary": "진이 지휘봉을 휘두르며 엄청난 사거리를 지닌 한 발의 탄환을 발사합니다. 미니언과 몬스터는 관통하지만 챔피언에 맞으면 정지합니다. 적중한 대상이 좀 전에 연꽃 함정에 걸렸거나 진의 아군 또는 진에게 피해를 입었다면 속박됩니다.",
+            "description": "진이 원거리 공격을 가하여 처음 적중한 챔피언과 경로상에 있는 다른 모든 적에게 70/105/140/175/210 (+50% 공격력)의 물리 피해를 입힙니다.\n이 스킬로 아군 챔피언에게 공격당한 챔피언을 4초 안에 공격했다면 대상을 1.25/1.5/1.75/2/2.25초 동안 속박하고 속삭임의 이동 속도 증가 효과를 얻습니다.",
+            "details": "미니언에게는 75%의 피해를 입힙니다.\n강제 관람으로 설치한 함정을 밟은 챔피언들도 속박됩니다.",
+            "markup": "진이 원거리 공격을 가하여 처음 적중한 챔피언과 경로상에 있는 다른 모든 적에게 <physicalDamage><number of=\"TotalDamage\">70/105/140/175/210 (+50% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>이 스킬로 아군 챔피언에게 공격당한 챔피언을 <number of=\"SpottingDuration\">4</number>초 안에 공격했다면 대상을 <number of=\"RootDuration\">1.25/1.5/1.75/2/2.25</number>초 동안 <status>속박</status>하고 <spellName>속삭임</spellName>의 이동 속도 증가 효과를 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "속박 지속시간",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MinionMod": [
+                    0.75
+                ],
+                "RootDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "SpottingDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+50% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            115,
+                            160,
+                            205,
+                            250
+                        ],
+                        "RootDuration": [
+                            1.75,
+                            2.125,
+                            2.5,
+                            2.875,
+                            3.25
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/115/160/205/250 (+50% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        115,
+                                        160,
+                                        205,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% 공격력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "진이 원거리 공격을 가하여 처음 적중한 챔피언과 경로상에 있는 다른 모든 적에게 70/115/160/205/250 (+50% 공격력)의 물리 피해를 입힙니다.\n이 스킬로 아군 챔피언에게 공격당한 챔피언을 4초 안에 공격했다면 대상을 1.75/2.13/2.5/2.88/3.25초 동안 속박하고 속삭임의 이동 속도 증가 효과를 얻습니다.",
+                    "markup": "진이 원거리 공격을 가하여 처음 적중한 챔피언과 경로상에 있는 다른 모든 적에게 <physicalDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>이 스킬로 아군 챔피언에게 공격당한 챔피언을 <number of=\"SpottingDuration\">4</number>초 안에 공격했다면 대상을 <number of=\"RootDuration\">1.75/2.13/2.5/2.88/3.25</number>초 동안 <status>속박</status>하고 <spellName>속삭임</spellName>의 이동 속도 증가 효과를 얻습니다."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JhinE",
+            "name": "강제 관람",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 마나",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                24,
+                21.5,
+                19,
+                16.5,
+                14
+            ],
+            "range": [
+                750
+            ],
+            "summary": "진이 은신 상태에 있다가 밟으면 작동하는 연꽃 함정을 설치합니다. 함정이 작동하면 주위 적을 둔화시킨 후 날카로운 꽃잎들이 폭발하며 피해를 입힙니다.\n죽음의 미학 - 진이 적 챔피언을 처치하면 사망한 챔피언 주위에 연꽃 함정이 피어납니다.",
+            "description": "기본 지속 효과: 진이 적 챔피언을 처치하면 해당 위치에 연꽃 함정이 설치되어 폭발합니다.\n사용 시: 진이 3분 동안 유지되는 보이지 않는 연꽃 함정을 설치합니다. 함정을 밟은 적은 35% 둔화됩니다. 함정은 2초 후 폭발하여 20/80/140/200/260 (+120% 공격력) (+100% 주문력)의 마법 피해를 입힙니다.\n이 스킬은 2회까지 충전됩니다. (24/21.5/19/16.5/14초마다 충전)",
+            "details": "연꽃 함정은 미니언과 최근에 다른 연꽃 함정에 적중한 적에게 65%의 피해를 입힙니다.",
+            "markup": "<passive>기본 지속 효과:</passive> 진이 적 챔피언을 처치하면 해당 위치에 연꽃 함정이 설치되어 폭발합니다.<br><br><active>사용 시:</active> 진이 <number of=\"TrapDuration\">3</number>분 동안 유지되는 보이지 않는 연꽃 함정을 설치합니다. 함정을 밟은 적은 <number of=\"TrapSlowAmount\" times=\"100\" unit=\"%\">35%</number> <status>둔화</status>됩니다. 함정은 <number of=\"TrapDetonationTime\">2</number>초 후 폭발하여 <magicDamage><number of=\"TotalDamage\">20/80/140/200/260 (+120% 공격력) (+100% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>이 스킬은 2회까지 충전됩니다. (<number of=\"AmmoRechargeRateTooltip\">24/21.5/19/16.5/14</number>초마다 충전)",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "20/80/140/200/260"
+                },
+                {
+                    "name": "재충전 시간",
+                    "text": "24/21.5/19/16.5/14"
+                }
+            ],
+            "values": {
+                "AmmoRechargeRateBaseTooltip": [
+                    24,
+                    21.5,
+                    19,
+                    16.5,
+                    14
+                ],
+                "BaseDamage": [
+                    20,
+                    80,
+                    140,
+                    200,
+                    260
+                ],
+                "ReducedDamagePercent": [
+                    0.65
+                ],
+                "TrapAoERadius": [
+                    260
+                ],
+                "TrapArmTime": [
+                    0.75
+                ],
+                "TrapDetonationTime": [
+                    2
+                ],
+                "TrapDuration": [
+                    3
+                ],
+                "TrapRevealDuration": [
+                    4
+                ],
+                "TrapSlowAmount": [
+                    0.35
+                ],
+                "TrapTriggerRadius": [
+                    160
+                ]
+            },
+            "formulas": {
+                "AmmoRechargeRateTooltip": {
+                    "text": "24/21.5/19/16.5/14",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                21.5,
+                                19,
+                                16.5,
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/80/140/200/260 (+120% 공격력) (+100% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                80,
+                                140,
+                                200,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% 공격력",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TrapSlowAmount": [
+                            0.5
+                        ]
+                    },
+                    "description": "기본 지속 효과: 진이 적 챔피언을 처치하면 해당 위치에 연꽃 함정이 설치되어 폭발합니다.\n사용 시: 진이 3분 동안 유지되는 보이지 않는 연꽃 함정을 설치합니다. 함정을 밟은 적은 50% 둔화됩니다. 함정은 2초 후 폭발하여 20/80/140/200/260 (+120% 공격력) (+100% 주문력)의 마법 피해를 입힙니다.\n이 스킬은 2회까지 충전됩니다. (24/21.5/19/16.5/14초마다 충전)",
+                    "markup": "<passive>기본 지속 효과:</passive> 진이 적 챔피언을 처치하면 해당 위치에 연꽃 함정이 설치되어 폭발합니다.<br><br><active>사용 시:</active> 진이 <number of=\"TrapDuration\">3</number>분 동안 유지되는 보이지 않는 연꽃 함정을 설치합니다. 함정을 밟은 적은 <number of=\"TrapSlowAmount\" times=\"100\" unit=\"%\">50%</number> <status>둔화</status>됩니다. 함정은 <number of=\"TrapDetonationTime\">2</number>초 후 폭발하여 <magicDamage><number of=\"TotalDamage\">20/80/140/200/260 (+120% 공격력) (+100% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>이 스킬은 2회까지 충전됩니다. (<number of=\"AmmoRechargeRateTooltip\">24/21.5/19/16.5/14</number>초마다 충전)"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "JhinETrap",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JhinR",
+            "name": "커튼 콜",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                25000
+            ],
+            "summary": "진이 정신 집중을 해 속삭임을 견착식 저격포로 변신시킵니다. 엄청난 사거리에서 4발의 강력한 탄환을 발사하며, 탄환은 미니언과 몬스터는 관통하지만 챔피언에 맞으면 정지합니다. 적중당한 적은 둔화되며 잃은 체력에 비례한 추가 피해를 입습니다. 특별히 완벽하게 세공된 4번째 탄환은 더욱 강력하여 항상 치명타가 적용됩니다.",
+            "description": "진이 자세를 잡고 정신을 집중해 4발의 강력한 탄환을 발사하며, 각 탄환은 처음 적중한 챔피언에게 대상이 잃은 체력에 비례해 64/128/192 (+25% 공격력)~256/512/768 (+100% 공격력)의 물리 피해를 입히고 0.5초 동안 80% 둔화시킵니다. 4번째 총탄은 치명타가 발동되며 200%만큼 피해를 입힙니다.",
+            "markup": "진이 자세를 잡고 정신을 집중해 4발의 강력한 탄환을 발사하며, 각 탄환은 처음 적중한 챔피언에게 대상이 잃은 체력에 비례해 <physicalDamage><number of=\"DamageCalc\">64/128/192 (+25% 공격력)</number></physicalDamage>~<physicalDamage><number of=\"MaxIncreaseCalc\">256/512/768 (+100% 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"SlowDuration\">0.5</number>초 동안 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> <status>둔화</status>시킵니다. 4번째 총탄은 치명타가 발동되며 <number of=\"FourthShotMultiplier\" times=\"100\" unit=\"%\">200%</number>만큼 피해를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "64/128/192"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "Damage": [
+                    64,
+                    128,
+                    192
+                ],
+                "FourthShotMultiplier": [
+                    2
+                ],
+                "MInimumDelayBetweenShots": [
+                    1
+                ],
+                "PercentMissingAmp": [
+                    3
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "64/128/192 (+25% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                64,
+                                128,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% 공격력",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "MaxIncreaseCalc": {
+                    "text": "256/512/768 (+100% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                256,
+                                512,
+                                768
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.44
+                        ],
+                        "Damage": [
+                            144,
+                            294,
+                            444
+                        ]
+                    },
+                    "formulas": {
+                        "DamageCalc": {
+                            "text": "144/294/444 (+44% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        144,
+                                        294,
+                                        444
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "44% 공격력",
+                                    "values": [
+                                        0.44
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxIncreaseCalc": {
+                            "text": "576/1176/1776 (+176% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        576,
+                                        1176,
+                                        1776
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "176% 공격력",
+                                    "values": [
+                                        1.76
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "진이 자세를 잡고 정신을 집중해 4발의 강력한 탄환을 발사하며, 각 탄환은 처음 적중한 챔피언에게 대상이 잃은 체력에 비례해 144/294/444 (+44% 공격력)~576/1176/1776 (+176% 공격력)의 물리 피해를 입히고 0.5초 동안 80% 둔화시킵니다. 4번째 총탄은 치명타가 발동되며 200%만큼 피해를 입힙니다.",
+                    "markup": "진이 자세를 잡고 정신을 집중해 4발의 강력한 탄환을 발사하며, 각 탄환은 처음 적중한 챔피언에게 대상이 잃은 체력에 비례해 <physicalDamage><number of=\"DamageCalc\">144/294/444 (+44% 공격력)</number></physicalDamage>~<physicalDamage><number of=\"MaxIncreaseCalc\">576/1176/1776 (+176% 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"SlowDuration\">0.5</number>초 동안 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> <status>둔화</status>시킵니다. 4번째 총탄은 치명타가 발동되며 <number of=\"FourthShotMultiplier\" times=\"100\" unit=\"%\">200%</number>만큼 피해를 입힙니다."
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "JhinRShotMis",
+                    "speed": 5000,
+                    "width": 80,
+                    "castRange": [
+                        3500
+                    ]
+                },
+                {
+                    "spell": "JhinRShotMis4",
+                    "speed": 5000,
+                    "width": 80,
+                    "castRange": [
+                        3500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "장거리",
+        "폭발적 피해"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.08938
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JhinBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "JhinCritAttack",
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "extra",
+            "spell": "JhinBasicAttack2",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "JhinBasicAttack3",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

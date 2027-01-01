@@ -1,0 +1,887 @@
+{
+    "id": 54,
+    "alias": "Malphite",
+    "name": "Μάλφαϊτ",
+    "title": "το Θραύσμα του Μονόλιθου",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/54.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 40,
+        "armorPerLevel": 4.95,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.736,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 665,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.46,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MalphiteShield",
+            "name": "Ασπίδα από Γρανίτη",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_passive.png",
+            "ranks": 1,
+            "summary": "Ο Μάλφαϊτ προστατεύεται από ένα στρώμα πέτρας που απορροφά ζημιά ίση μέχρι και το 10% της μέγιστης Ζωής του. Αν ο Μάλφαϊτ δεν δεχτεί κάποιο χτύπημα για λίγα δευτερόλεπτα, η επίδραση ανανεώνεται.",
+            "description": "Ο Μάλφαϊτ δίνει στον εαυτό του 10% μέγιστης Ζωής ασπίδα, όταν δεν δέχεται ζημιά για 8/7/6 (Επίπεδο 1/7/13) δευτ.",
+            "markup": "Ο Μάλφαϊτ δίνει στον εαυτό του <shield><number of=\"TotalShield\">10% μέγιστης Ζωής</number> ασπίδα</shield>, όταν δεν δέχεται ζημιά για <number of=\"PassiveCooldown\">8/7/6 (Επίπεδο 1/7/13)</number> δευτ.",
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "8/7/6 (Επίπεδο 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "10% μέγιστης Ζωής",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% μέγιστης Ζωής",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SeismicShard",
+            "name": "Σεισμικό Θραύσμα",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Μάνα",
+            "range": [
+                625
+            ],
+            "summary": "Ο Μάλφαϊτ στέλνει στον εχθρό του ένα κομμάτι γης μέσα από το έδαφος, το οποίο προκαλεί ζημιά κατά την πρόσκρουση και κλέβει Ταχύτητα Κίνησης για 3 δευτ.",
+            "description": "Ο Μάλφαϊτ πετάει ένα κομμάτι γης σε έναν εχθρό, προκαλώντας 70/120/170/220/270 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά και Επιβραδύνοντάς τον κατά 20/25/30/35/40% για 3 δευτ. Επιπλέον, ο Μάλφαϊτ κλέβει Ταχύτητα Κίνησης ίση με την Επιβράδυνση που προκάλεσε για 3 δευτ.",
+            "markup": "Ο Μάλφαϊτ πετάει ένα κομμάτι γης σε έναν εχθρό, προκαλώντας <magicDamage><number of=\"QDamageCalc\">70/120/170/220/270 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Επιβραδύνοντάς</status> τον κατά <number of=\"SpeedSteal\" unit=\"%\">20/25/30/35/40%</number> για <number of=\"SlowDuration\">3</number> δευτ. Επιπλέον, ο Μάλφαϊτ κλέβει <speed>Ταχύτητα Κίνησης</speed> ίση με την <status>Επιβράδυνση</status> που προκάλεσε για <number of=\"SlowDuration\">3</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "Ζημιά",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SpeedSteal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/120/170/220/270 (+60% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            150,
+                            200,
+                            250,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "QDamageCalc": {
+                            "text": "100/150/200/250/300 (+60% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ο Μάλφαϊτ πετάει ένα κομμάτι γης σε έναν εχθρό, προκαλώντας 100/150/200/250/300 (+60% Ισχύος Ικανότητας) Μαγική Ζημιά και Επιβραδύνοντάς τον κατά 20/25/30/35/40% για 3 δευτ. Επιπλέον, ο Μάλφαϊτ κλέβει Ταχύτητα Κίνησης ίση με την Επιβράδυνση που προκάλεσε για 3 δευτ.",
+                    "markup": "Ο Μάλφαϊτ πετάει ένα κομμάτι γης σε έναν εχθρό, προκαλώντας <magicDamage><number of=\"QDamageCalc\">100/150/200/250/300 (+60% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Επιβραδύνοντάς</status> τον κατά <number of=\"SpeedSteal\" unit=\"%\">20/25/30/35/40%</number> για <number of=\"SlowDuration\">3</number> δευτ. Επιπλέον, ο Μάλφαϊτ κλέβει <speed>Ταχύτητα Κίνησης</speed> ίση με την <status>Επιβράδυνση</status> που προκάλεσε για <number of=\"SlowDuration\">3</number> δευτ."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SeismicShard",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "minSpeed": 1200,
+                    "maxSpeed": 1200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Obduracy",
+            "name": "Βροντή",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Μάνα",
+            "summary": "Ο Μάλφαϊτ επιτίθεται με τέτοια δύναμη που δημιουργεί μια ηχητική έκρηξη. Για τα επόμενα δευτερόλεπτα, οι επιθέσεις του δημιουργούν ωστικά κύματα μπροστά του.",
+            "description": "Παθητική: Ο Μάλφαϊτ κερδίζει 10/15/20/25/30% Θωράκιση (@f1@). Αυτή η επίδραση αυξάνεται σε 30/45/60/75/90% (@f2@) όταν η Ασπίδα από Γρανίτη είναι ενεργή.\nΕνεργή: Η επόμενη επίθεση του Μάλφαϊτ προκαλεί επιπλέον 30/40/50/60/70 (+20% Ισχύος Ικανότητας) (+15% Θωράκισης) Σωματική Ζημιά και δημιουργεί ένα ωστικό κύμα προς την κατεύθυνσή του εχθρού, που προκαλεί 15/25/35/45/55 (+30% Ισχύος Ικανότητας) (+15% Θωράκισης) Σωματική Ζημιά Κατά το χτύπημα. Οι επιθέσεις του συνεχίζουν να δημιουργούν ωστικά κύματα Κατά το χτύπημα για τα επόμενα 5 δευτ.",
+            "details": "Προκαλεί 180% ζημιά σε τέρατα της Ζούγκλας.",
+            "markup": "<spellPassive>Παθητική: </spellPassive>Ο Μάλφαϊτ κερδίζει <scaleArmor><number of=\"BonusArmorPassive\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> Θωράκιση (@f1@)</scaleArmor>. Αυτή η επίδραση αυξάνεται σε <scaleArmor><number of=\"BonusArmorPassive\" times=\"300\" unit=\"%\">30/45/60/75/90%</number> (@f2@)</scaleArmor> όταν η <spellName>Ασπίδα από Γρανίτη</spellName> είναι ενεργή.<br><br><spellPassive>Ενεργή: </spellPassive>Η επόμενη επίθεση του Μάλφαϊτ προκαλεί επιπλέον <physicalDamage><number of=\"TotalBonusDamage\">30/40/50/60/70 (+20% Ισχύος Ικανότητας) (+15% Θωράκισης)</number> Σωματική Ζημιά</physicalDamage> και δημιουργεί ένα ωστικό κύμα προς την κατεύθυνσή του εχθρού, που προκαλεί <physicalDamage><number of=\"ThunderclapSplash\">15/25/35/45/55 (+30% Ισχύος Ικανότητας) (+15% Θωράκισης)</number> Σωματική Ζημιά</physicalDamage>  <OnHit>Κατά το χτύπημα</OnHit>. Οι επιθέσεις του συνεχίζουν να δημιουργούν ωστικά κύματα  <OnHit>Κατά το χτύπημα</OnHit> για τα επόμενα <number of=\"ThunderclapBuffDuration\">5</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Θωράκιση",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Ζημιά",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Ζημιά διασποράς από Μετασεισμό",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BonusArmorPassive": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "BonusArmorPassiveMultiplier": [
+                    3
+                ],
+                "MonsterDamageMod": [
+                    1.8
+                ],
+                "ThunderClapSplashRange": [
+                    400
+                ],
+                "ThunderclapBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "ThunderclapBaseDamageAPRatio": [
+                    0.2
+                ],
+                "ThunderclapBaseDamageArmorRatio": [
+                    0.15
+                ],
+                "ThunderclapBuffDuration": [
+                    5
+                ],
+                "ThunderclapSlowDamage": [
+                    2
+                ],
+                "ThunderclapSplashAP": [
+                    0.3
+                ],
+                "ThunderclapSplashArmor": [
+                    0.15
+                ],
+                "ThunderclapSplashDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "ThunderclapSplash": {
+                    "text": "15/25/35/45/55 (+30% Ισχύος Ικανότητας) (+15% Θωράκισης)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "15% Θωράκισης",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "30/40/50/60/70 (+20% Ισχύος Ικανότητας) (+15% Θωράκισης)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% Ισχύος Ικανότητας",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "15% Θωράκισης",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{185669f9}": {
+                    "text": "60/80/100/120/140 (+40% Ισχύος Ικανότητας) (+30% Θωράκισης)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% Ισχύος Ικανότητας",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30% Θωράκισης",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{71941255}": {
+                    "text": "0.3/0.45/0.6/0.75/0.9",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75,
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusArmorPassive": [
+                            0.15,
+                            0.2,
+                            0.25,
+                            0.3,
+                            0.35
+                        ],
+                        "ThunderclapBaseDamageAPRatio": [
+                            0.3
+                        ],
+                        "ThunderclapSplashAP": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "ThunderclapSplash": {
+                            "text": "15/25/35/45/55 (+40% Ισχύος Ικανότητας) (+15% Θωράκισης)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        25,
+                                        35,
+                                        45,
+                                        55
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "armor",
+                                    "text": "15% Θωράκισης",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalBonusDamage": {
+                            "text": "30/40/50/60/70 (+30% Ισχύος Ικανότητας) (+15% Θωράκισης)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        40,
+                                        50,
+                                        60,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "armor",
+                                    "text": "15% Θωράκισης",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{185669f9}": {
+                            "text": "60/80/100/120/140 (+60% Ισχύος Ικανότητας) (+30% Θωράκισης)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "armor",
+                                    "text": "30% Θωράκισης",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "{71941255}": {
+                            "text": "0.45/0.6/0.75/0.9/1.05",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.45,
+                                        0.6,
+                                        0.75,
+                                        0.9,
+                                        1.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Παθητική: Ο Μάλφαϊτ κερδίζει 15/20/25/30/35% Θωράκιση (@f1@). Αυτή η επίδραση αυξάνεται σε 45/60/75/90/105% (@f2@) όταν η Ασπίδα από Γρανίτη είναι ενεργή.\nΕνεργή: Η επόμενη επίθεση του Μάλφαϊτ προκαλεί επιπλέον 30/40/50/60/70 (+30% Ισχύος Ικανότητας) (+15% Θωράκισης) Σωματική Ζημιά και δημιουργεί ένα ωστικό κύμα προς την κατεύθυνσή του εχθρού, που προκαλεί 15/25/35/45/55 (+40% Ισχύος Ικανότητας) (+15% Θωράκισης) Σωματική Ζημιά Κατά το χτύπημα. Οι επιθέσεις του συνεχίζουν να δημιουργούν ωστικά κύματα Κατά το χτύπημα για τα επόμενα 5 δευτ.",
+                    "markup": "<spellPassive>Παθητική: </spellPassive>Ο Μάλφαϊτ κερδίζει <scaleArmor><number of=\"BonusArmorPassive\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> Θωράκιση (@f1@)</scaleArmor>. Αυτή η επίδραση αυξάνεται σε <scaleArmor><number of=\"BonusArmorPassive\" times=\"300\" unit=\"%\">45/60/75/90/105%</number> (@f2@)</scaleArmor> όταν η <spellName>Ασπίδα από Γρανίτη</spellName> είναι ενεργή.<br><br><spellPassive>Ενεργή: </spellPassive>Η επόμενη επίθεση του Μάλφαϊτ προκαλεί επιπλέον <physicalDamage><number of=\"TotalBonusDamage\">30/40/50/60/70 (+30% Ισχύος Ικανότητας) (+15% Θωράκισης)</number> Σωματική Ζημιά</physicalDamage> και δημιουργεί ένα ωστικό κύμα προς την κατεύθυνσή του εχθρού, που προκαλεί <physicalDamage><number of=\"ThunderclapSplash\">15/25/35/45/55 (+40% Ισχύος Ικανότητας) (+15% Θωράκισης)</number> Σωματική Ζημιά</physicalDamage>  <OnHit>Κατά το χτύπημα</OnHit>. Οι επιθέσεις του συνεχίζουν να δημιουργούν ωστικά κύματα  <OnHit>Κατά το χτύπημα</OnHit> για τα επόμενα <number of=\"ThunderclapBuffDuration\">5</number> δευτ."
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Landslide",
+            "name": "Κοπάνημα Εδάφους",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_e.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Μάνα",
+            "summary": "Ο Μάλφαϊτ χτυπά το έδαφος και δημιουργεί ωστικό κύμα που προκαλεί Μαγική Ζημιά βάσει της Θωράκισής του και μειώνει την Ταχύτητα Επίθεσης των εχθρών για μικρό χρονικό διάστημα.",
+            "description": "Ο Μάλφαϊτ χτυπά το έδαφος, προκαλεί 60/95/130/165/200 (+60% Ισχύος Ικανότητας) (+40% Θωράκισης) Μαγική Ζημιά και μειώνει την Ταχύτητα Επίθεσης κατά 30/35/40/45/50% για 3 δευτ.",
+            "markup": "Ο Μάλφαϊτ χτυπά το έδαφος, προκαλεί <magicDamage><number of=\"EDamageCalc\">60/95/130/165/200 (+60% Ισχύος Ικανότητας) (+40% Θωράκισης)</number> Μαγική Ζημιά</magicDamage> και μειώνει την <attackSpeed>Ταχύτητα Επίθεσης κατά <number of=\"ASReduction\" unit=\"%\">30/35/40/45/50%</number></attackSpeed> για <number of=\"Duration\">3</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Μείωση ταχύτητας επίθεσης",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ASReduction": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/95/130/165/200 (+60% Ισχύος Ικανότητας) (+40% Θωράκισης)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "40% Θωράκισης",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UFSlash",
+            "name": "Ασταμάτητη Δύναμη",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                1000
+            ],
+            "summary": "Ο Μάλφαϊτ εκτινάσσεται σε μια τοποθεσία με τρομερή ταχύτητα, προκαλώντας ζημιά στους εχθρούς και εκτοξεύοντάς τους στον αέρα.",
+            "description": "Ο Μάλφαϊτ εφορμά με τη δύναμη μιας κατολίσθησης και είναι Ασταμάτητος. Στο τέλος της εφόρμησης, ο Μάλφαϊτ πετάει εχθρικές μονάδες στον Αέρα για 1.5 δευτ. και προκαλεί 200/300/400 (+90% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "markup": "Ο Μάλφαϊτ εφορμά με τη δύναμη μιας κατολίσθησης και είναι Ασταμάτητος. Στο τέλος της εφόρμησης, ο Μάλφαϊτ πετάει εχθρικές μονάδες <status>στον Αέρα</status> για <number of=\"KnockupDuration\">1.5</number> δευτ. και προκαλεί <magicDamage><number of=\"TotalDamage\">200/300/400 (+90% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Ζημιά",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+90% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% Ισχύος Ικανότητας",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Πρώτος στη Μάχη",
+        "Καταστολή Πλήθους"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03224
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MalphiteBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "MalphiteCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "MalphiteBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

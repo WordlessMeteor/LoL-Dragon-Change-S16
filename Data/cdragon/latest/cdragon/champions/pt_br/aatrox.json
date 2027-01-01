@@ -1,0 +1,829 @@
+{
+    "id": 266,
+    "alias": "Aatrox",
+    "name": "Aatrox",
+    "title": "a Espada Darkin",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/266.png",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 38,
+        "armorPerLevel": 4.8,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 114,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AatroxPassive",
+            "name": "Postura do Arauto da Morte",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Periodicamente, o próximo ataque básico de Aatrox causa Dano Mágico adicional e o cura com base na Vida máxima do alvo.",
+            "description": "Os Ataques de Aatrox causam 4–10% (Nível 1–18) da Vida máxima como Dano Mágico adicional e restauram 100% do dano causado como Vida, reduzido a 25% contra tropas. O efeito tem 22–10 (Nível 1–18)s de Tempo de Recarga.\nAtaques e Habilidades contra Campeões e monstros grandes da selva reduzem o Tempo de Recarga do efeito em 2s. Golpes com a ponta de A Espada Darkin reduzem em 4s.",
+            "details": "Causa até 100–320 (Nível 1–18) a monstros.\nAtaques múltiplos com Habilidades reduzem o Tempo de Recarga apenas uma vez.",
+            "markup": "Os Ataques de Aatrox causam <magicDamage><number of=\"PDamage\" times=\"100\" unit=\"%\">4–10% (Nível 1–18)</number> da Vida máxima como Dano Mágico</magicDamage> adicional e restauram <healing><number of=\"PHealingRatio\" times=\"100\" unit=\"%\">100%</number> do dano causado como Vida</healing>, reduzido a <number of=\"PHealingMinionMod\" times=\"100\" unit=\"%\">25%</number> contra tropas. O efeito tem <number of=\"PCooldown\">22–10 (Nível 1–18)</number>s de Tempo de Recarga.<br><br>Ataques e Habilidades contra Campeões e monstros grandes da selva reduzem o Tempo de Recarga do efeito em 2s. Golpes com a ponta de <spellName>A Espada Darkin</spellName> reduzem em 4s.",
+            "values": {
+                "PBonusAARange": [
+                    50
+                ],
+                "PChargeRate": [
+                    2
+                ],
+                "PDamageTADBonusLevel1": [
+                    0.15
+                ],
+                "PDamageTADBonusLevel18": [
+                    0.25
+                ],
+                "PDebuffDuration": [
+                    3
+                ],
+                "PHealShieldReduction": [
+                    0.4
+                ],
+                "PHealingMinionMod": [
+                    0.25
+                ],
+                "PHealingRatio": [
+                    1
+                ],
+                "PStructureCap": [
+                    100
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCap": {
+                    "text": "100–320 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                112.941,
+                                125.882,
+                                138.824,
+                                151.765,
+                                164.706,
+                                177.647,
+                                190.588,
+                                203.529,
+                                216.471,
+                                229.412,
+                                242.353,
+                                255.294,
+                                268.235,
+                                281.176,
+                                294.118,
+                                307.059,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "PCooldown": {
+                    "text": "22–10 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                21.2941,
+                                20.5882,
+                                19.8824,
+                                19.1765,
+                                18.4706,
+                                17.7647,
+                                17.0588,
+                                16.3529,
+                                15.6471,
+                                14.9412,
+                                14.2353,
+                                13.5294,
+                                12.8235,
+                                12.1176,
+                                11.4118,
+                                10.7059,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "PDamage": {
+                    "text": "4–10% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.0435294,
+                                0.0470588,
+                                0.0505882,
+                                0.0541176,
+                                0.0576471,
+                                0.0611765,
+                                0.0647059,
+                                0.0682353,
+                                0.0717647,
+                                0.0752941,
+                                0.0788235,
+                                0.0823529,
+                                0.0858824,
+                                0.0894118,
+                                0.0929412,
+                                0.0964706,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AatroxQ",
+            "name": "A Espada Darkin",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Sem custo",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox bate sua espada no chão, causando Dano Físico. Ele pode bater até três vezes, cada vez em uma área de ação diferente.",
+            "description": "Aatrox bate com sua espada no chão, causando 10/25/40/55/70 (+60/67.5/75/82.5/90% DdA) de Dano Físico. Inimigos atingidos na área exterior são Arremessados ao ar brevemente e sofrem 17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% DdA) de Dano Físico. A Habilidade pode ser Reconjurada duas vezes, alterando o formato do golpe e causando 25% de dano a mais do que o golpe anterior.",
+            "details": "Causa 55/60/65/70% (Nível 1/6/11/16) de dano a tropas.\nA duração do Arremesso ao ar contra monstros é dobrada e causa 25 de dano adicional.",
+            "markup": "Aatrox bate com sua espada no chão, causando <physicalDamage><number of=\"QDamage\">10/25/40/55/70 (+60/67.5/75/82.5/90% DdA)</number> de Dano Físico</physicalDamage>. Inimigos atingidos na área exterior são <status>Arremessados ao ar</status> brevemente e sofrem <physicalDamage><number of=\"QEdgeDamage\">17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% DdA)</number> de Dano Físico</physicalDamage>. A Habilidade pode ser <recast>Reconjurada</recast> duas vezes, alterando o formato do golpe e causando 25% de dano a mais do que o golpe anterior.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "Dano",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Multiplicador de DdA total",
+                    "text": "60/67.5/75/82.5/90%"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "QExtensionTime": [
+                    4
+                ],
+                "QKnockupDuration": [
+                    0.25
+                ],
+                "QMonsterBonus": [
+                    25
+                ],
+                "QRampBonus": [
+                    0.25
+                ],
+                "QSweetSpotBonus": [
+                    0.75
+                ],
+                "QTotalADRatio": [
+                    0.6,
+                    0.675,
+                    0.75,
+                    0.825,
+                    0.9
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+60/67.5/75/82.5/90% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60/67.5/75/82.5/90% DdA",
+                            "values": [
+                                0.6,
+                                0.675,
+                                0.75,
+                                0.825,
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "QEdgeDamage": {
+                    "text": "17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                43.75,
+                                70,
+                                96.25,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105/118.13/131.25/144.38/157.5% DdA",
+                            "values": [
+                                1.05,
+                                1.18125,
+                                1.3125,
+                                1.44375,
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "QMinionDamage": {
+                    "text": "55/60/65/70% (Nível 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "W",
+            "spell": "AatroxW",
+            "name": "Correntes Infernais",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "costText": "Sem custo",
+            "range": [
+                825
+            ],
+            "summary": "Aatrox bate no chão, causando dano ao primeiro inimigo atingido. Campeões e Monstros Grandes precisam sair da área de impacto rapidamente ou serão arrastados para o centro e receberão dano novamente.",
+            "description": "Aatrox arremessa uma corrente, causando ao primeiro inimigo atingido 25/27.5/30/32.5/35% de Lentidão por 1.5s e 30/40/50/60/70 (+40% DdA) de Dano Físico. Campeões e monstros grandes da selva devem sair da área de impacto em até 1.5s ou serão Puxados de volta ao centro, sofrendo o mesmo dano novamente.",
+            "details": "Causa dano dobrado em tropas.",
+            "markup": "Aatrox arremessa uma corrente, causando ao primeiro inimigo atingido <number of=\"WSlowPercentage\" times=\"-100\" unit=\"%\">25/27.5/30/32.5/35%</number> de <status>Lentidão</status> por <number of=\"WSlowDuration\">1.5</number>s e <physicalDamage><number of=\"WDamage\">30/40/50/60/70 (+40% DdA)</number> de Dano Físico</physicalDamage>. Campeões e monstros grandes da selva devem sair da área de impacto em até <number of=\"WSlowDuration\">1.5</number>s ou serão <status>Puxados</status> de volta ao centro, sofrendo o mesmo dano novamente.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Dano",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "25/27.5/30/32.5/35%"
+                }
+            ],
+            "values": {
+                "WBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "WBonusADRatio": [
+                    0.4
+                ],
+                "WSlowDuration": [
+                    1.5
+                ],
+                "WSlowPercentage": [
+                    -0.25,
+                    -0.275,
+                    -0.3,
+                    -0.325,
+                    -0.35
+                ],
+                "WTotalADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "30/40/50/60/70 (+40% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% DdA",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AatroxW",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AatroxE",
+            "name": "Avanço Umbral",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "costText": "Sem custo",
+            "range": [
+                25000
+            ],
+            "summary": "Passivamente, Aatrox se cura quando causa dano a Campeões inimigos. Quando ativado, ele avança em uma direção.",
+            "description": "Passivo: Aatrox se cura em 16% (+1.3% / 100 Vida adicional) do dano causado a Campeões.\nAtivo: Aatrox avança. Ele pode usar essa Habilidade durante as animações das outras Habilidades.",
+            "markup": "<spellPassive>Passivo:</spellPassive> Aatrox se cura em <lifeSteal><number of=\"TotalEVamp\" times=\"100\" unit=\"%\">16% (+1.3% / 100 Vida adicional)</number></lifeSteal> do dano causado a Campeões.<br><br><spellActive>Ativo:</spellActive> Aatrox avança. Ele pode usar essa Habilidade durante as animações das outras Habilidades.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "EBaseRechargeTime": [
+                    26,
+                    22,
+                    18,
+                    14,
+                    10
+                ],
+                "EBonusAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "EDashSpeed": [
+                    800
+                ],
+                "EDuration": [
+                    1.5
+                ],
+                "EMaxRange": [
+                    300
+                ],
+                "EMinRange": [
+                    75
+                ],
+                "EResistancePerAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ESpellVamp": [
+                    16
+                ],
+                "ESpellVampEmpowered": [
+                    16
+                ],
+                "EVampHPRatio": [
+                    0.013
+                ]
+            },
+            "formulas": {
+                "TotalEVamp": {
+                    "text": "16% (+1.3% / 100 Vida adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.3% / 100 Vida adicional",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EBaseRechargeTime": [
+                            22,
+                            19,
+                            16,
+                            13,
+                            10
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AatroxR",
+            "name": "Aniquilador de Mundos",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Sem custo",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox libera sua forma demoníaca, aterrorizando tropas inimigas próximas, ganhando Dano de Ataque, cura aumentada e Velocidade de Movimento. Se ele conseguir uma eliminação, este efeito é estendido.",
+            "description": "Aatrox revela sua verdadeira forma demoníaca, causando Temor às tropas próximas por 3s e recebendo 60/80/100% de Velocidade de Movimento que decai ao longo de 10s. Ele também recebe 20/30/40% de Dano de Ataque e aumenta a própria cura em 50/75/100% ao longo da duração.\nEliminar Campeões aumenta a duração desse efeito em 5s e redefine o aumento de Velocidade de Movimento.",
+            "details": "A duração não pode ser maior que 10s.",
+            "markup": "Aatrox revela sua verdadeira forma demoníaca, causando <status>Temor</status> às tropas próximas por <number of=\"RMinionFearDuration\">3</number>s e recebendo <speed><number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number> de Velocidade de Movimento</speed> que decai ao longo de <number of=\"RDuration\">10</number>s. Ele também recebe <scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">20/30/40%</number> de Dano de Ataque</scaleAD> e aumenta a <healing>própria cura em <number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number></healing> ao longo da duração.<br><br>Eliminar Campeões aumenta a duração desse efeito em <number of=\"RExtension\">5</number>s e redefine o aumento de <speed>Velocidade de Movimento</speed>.",
+            "levelUp": [
+                {
+                    "name": "Dano de Ataque total aumentado",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Aumento de cura",
+                    "text": "50/75/100%"
+                },
+                {
+                    "name": "Velocidade de Movimento",
+                    "text": "60/80/100%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBonusADRange": [
+                    75
+                ],
+                "RChampionFearDuration": [
+                    1
+                ],
+                "RDuration": [
+                    10
+                ],
+                "RERechargeBonus": [
+                    0.5
+                ],
+                "RExtension": [
+                    5
+                ],
+                "RFXExtraDuration": [
+                    0.6
+                ],
+                "RFearRadius": [
+                    600
+                ],
+                "RHealingAmp": [
+                    0.5,
+                    0.75,
+                    1
+                ],
+                "RMinionFearDuration": [
+                    3
+                ],
+                "RMovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "RMovementSpeedBonus": [
+                    0.6,
+                    0.8,
+                    1
+                ],
+                "RPercentBloodWellToBoostToMax": [
+                    0.8
+                ],
+                "RSpeedMinDuration": [
+                    3
+                ],
+                "RTotalADAmp": [
+                    0.2,
+                    0.3,
+                    0.4
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RTotalADAmp": [
+                            0.3,
+                            0.425,
+                            0.55
+                        ]
+                    },
+                    "description": "Aatrox revela sua verdadeira forma demoníaca, causando Temor às tropas próximas por 3s e recebendo 60/80/100% de Velocidade de Movimento que decai ao longo de 10s. Ele também recebe 30/42.5/55% de Dano de Ataque e aumenta a própria cura em 50/75/100% ao longo da duração.\nEliminar Campeões aumenta a duração desse efeito em 5s e redefine o aumento de Velocidade de Movimento.",
+                    "markup": "Aatrox revela sua verdadeira forma demoníaca, causando <status>Temor</status> às tropas próximas por <number of=\"RMinionFearDuration\">3</number>s e recebendo <speed><number of=\"RMovementSpeedBonus\" times=\"100\" unit=\"%\">60/80/100%</number> de Velocidade de Movimento</speed> que decai ao longo de <number of=\"RDuration\">10</number>s. Ele também recebe <scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">30/42.5/55%</number> de Dano de Ataque</scaleAD> e aumenta a <healing>própria cura em <number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number></healing> ao longo da duração.<br><br>Eliminar Campeões aumenta a duração desse efeito em <number of=\"RExtension\">5</number>s e redefine o aumento de <speed>Velocidade de Movimento</speed>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Dano de sustentação",
+        "Autocura"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "AatroxCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxPassiveAttack",
+            "castTime": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

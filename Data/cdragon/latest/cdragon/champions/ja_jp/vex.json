@@ -1,0 +1,1050 @@
+{
+    "id": 711,
+    "alias": "Vex",
+    "name": "ヴェックス",
+    "title": "終わりなき憂鬱",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/711.png",
+    "resource": "マナ",
+    "stats": {
+        "armor": 23,
+        "armorPerLevel": 4.45,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 490,
+        "manaPerLevel": 32,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VexP",
+            "name": "フコウとユーウツ",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_passive.png",
+            "ranks": 1,
+            "range": [
+                1600
+            ],
+            "summary": "一定時間ごとに強化され、次の通常スキルが敵にフィアー効果を与えてダッシュを阻止する。周囲の敵がダッシュするたびにマークを付与する。マークを消費すると追加ダメージを与え、強化効果のクールダウンも短縮される。",
+            "description": "25/22/19/16 (レベル 1/6/11/16)秒ごとに「フコウ」に悩まされ、自身の次の通常スキルが敵をノックダウンして、0.75/1/1.25/1.5 (レベル 1/6/9/13)秒間フィアー効果を付与する。\n周囲の敵がダッシュまたはブリンクするたびに、6秒間、その敵を「ユーウツ」でマークする。「ユーウツ」でマークされた敵に対する自身の次の通常攻撃は、40–150 (レベル 1–18) (+25% 魔力)の魔法ダメージを追加で与え、このスキルのクールダウンを25%短縮する。",
+            "details": "チャンピオン以外の対象には40/45/50/55/60% (レベル 1/6/9/13/16)のダメージを与え、このスキルのクールダウンが10%短縮される。\nこのスキルでフィアー効果を受けた敵は、ヴェックスから離れるほど移動速度が遅くなる。",
+            "markup": "<number of=\"DoomCD\">25/22/19/16 (レベル 1/6/11/16)</number>秒ごとに「フコウ」に悩まされ、自身の次の通常スキルが敵を<status>ノックダウン</status>して、<number of=\"FearDuration\">0.75/1/1.25/1.5 (レベル 1/6/9/13)</number>秒間<status>フィアー効果</status>を付与する。<br><br>周囲の敵がダッシュまたはブリンクするたびに、<number of=\"GloomDuration\">6</number>秒間、その敵を<keywordMajor>「ユーウツ」</keywordMajor>でマークする。<keywordMajor>「ユーウツ」</keywordMajor>でマークされた敵に対する自身の次の通常攻撃は、<magicDamage><number of=\"GloomProcCalc\">40–150 (レベル 1–18) (+25% 魔力)</number>の魔法ダメージ</magicDamage>を追加で与え、このスキルのクールダウンを<number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number>短縮する。",
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "DashListenerRange": [
+                    1600
+                ],
+                "DashLockoutTime": [
+                    0.5
+                ],
+                "EFearedMinionSpeed": [
+                    5
+                ],
+                "FearSlowPercentMax": [
+                    0.99
+                ],
+                "FearSlowPercentMin": [
+                    0.6
+                ],
+                "FearedMinionSpeed": [
+                    25
+                ],
+                "GloomCDChamp": [
+                    0.25
+                ],
+                "GloomCDNonChamp": [
+                    0.1
+                ],
+                "GloomDuration": [
+                    6
+                ],
+                "MaxDoomCD": [
+                    15
+                ],
+                "RangeOfMaxFearSlow": [
+                    800
+                ],
+                "RangeOfMinFearSlow": [
+                    250
+                ]
+            },
+            "formulas": {
+                "DoomCD": {
+                    "text": "25/22/19/16 (レベル 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                22,
+                                22,
+                                22,
+                                22,
+                                22,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                16,
+                                16,
+                                16
+                            ]
+                        }
+                    ]
+                },
+                "FearDuration": {
+                    "text": "0.75/1/1.25/1.5 (レベル 1/6/9/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "GloomMinionMod": {
+                    "text": "40/45/50/55/60% (レベル 1/6/9/13/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "GloomProcCalc": {
+                    "text": "40–150 (レベル 1–18) (+25% 魔力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                46.4706,
+                                52.9412,
+                                59.4118,
+                                65.8824,
+                                72.3529,
+                                78.8235,
+                                85.2941,
+                                91.7647,
+                                98.2353,
+                                104.706,
+                                111.176,
+                                117.647,
+                                124.118,
+                                130.588,
+                                137.059,
+                                143.529,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{c21c264c}": {
+                    "text": "25000",
+                    "parts": [
+                        {
+                            "values": [
+                                25000
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "GloomProcCalc": {
+                            "text": "40–150 (レベル 1–18) (+40% 魔力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        46.4706,
+                                        52.9412,
+                                        59.4118,
+                                        65.8824,
+                                        72.3529,
+                                        78.8235,
+                                        85.2941,
+                                        91.7647,
+                                        98.2353,
+                                        104.706,
+                                        111.176,
+                                        117.647,
+                                        124.118,
+                                        130.588,
+                                        137.059,
+                                        143.529,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔力",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "25/22/19/16 (レベル 1/6/11/16)秒ごとに「フコウ」に悩まされ、自身の次の通常スキルが敵をノックダウンして、0.75/1/1.25/1.5 (レベル 1/6/9/13)秒間フィアー効果を付与する。\n周囲の敵がダッシュまたはブリンクするたびに、6秒間、その敵を「ユーウツ」でマークする。「ユーウツ」でマークされた敵に対する自身の次の通常攻撃は、40–150 (レベル 1–18) (+40% 魔力)の魔法ダメージを追加で与え、このスキルのクールダウンを25%短縮する。",
+                    "markup": "<number of=\"DoomCD\">25/22/19/16 (レベル 1/6/11/16)</number>秒ごとに「フコウ」に悩まされ、自身の次の通常スキルが敵を<status>ノックダウン</status>して、<number of=\"FearDuration\">0.75/1/1.25/1.5 (レベル 1/6/9/13)</number>秒間<status>フィアー効果</status>を付与する。<br><br>周囲の敵がダッシュまたはブリンクするたびに、<number of=\"GloomDuration\">6</number>秒間、その敵を<keywordMajor>「ユーウツ」</keywordMajor>でマークする。<keywordMajor>「ユーウツ」</keywordMajor>でマークされた敵に対する自身の次の通常攻撃は、<magicDamage><number of=\"GloomProcCalc\">40–150 (レベル 1–18) (+40% 魔力)</number>の魔法ダメージ</magicDamage>を追加で与え、このスキルのクールダウンを<number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number>短縮する。"
+                }
+            },
+            "castRange": [
+                1600
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "VexQ",
+            "name": "無気力ショット",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_q01.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 マナ",
+            "range": [
+                1200
+            ],
+            "summary": "途中で加速する飛翔物を発射してダメージを与える。",
+            "description": "霧の波動を発射して、70/115/160/205/250 (+70% 魔力)の魔法ダメージを与える。波動は発射から少しすると、サイズが小さくなって加速する。\n命中した敵の「ユーウツ」を消費する。",
+            "markup": "霧の波動を発射して、<magicDamage><number of=\"QDamageCalc\">70/115/160/205/250 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与える。波動は発射から少しすると、サイズが小さくなって加速する。<br><br>命中した敵の<keywordMajor>「ユーウツ」</keywordMajor>を消費する。",
+            "levelUp": [
+                {
+                    "name": "マナコスト",
+                    "text": "45/50/55/60/65"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "70/115/160/205/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/115/160/205/250 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{7b4a4737}": {
+                    "text": "77/126.5/176/225.5/275 (+55% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                77,
+                                126.5,
+                                176,
+                                225.5,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔力",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseDamage": [
+                            90,
+                            135,
+                            180,
+                            225,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "QDamageCalc": {
+                            "text": "90/135/180/225/270 (+70% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        135,
+                                        180,
+                                        225,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 魔力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "{7b4a4737}": {
+                            "text": "99/148.5/198/247.5/297 (+55% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        99,
+                                        148.5,
+                                        198,
+                                        247.5,
+                                        297
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55% 魔力",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "霧の波動を発射して、90/135/180/225/270 (+70% 魔力)の魔法ダメージを与える。波動は発射から少しすると、サイズが小さくなって加速する。\n命中した敵の「ユーウツ」を消費する。",
+                    "markup": "霧の波動を発射して、<magicDamage><number of=\"QDamageCalc\">90/135/180/225/270 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与える。波動は発射から少しすると、サイズが小さくなって加速する。<br><br>命中した敵の<keywordMajor>「ユーウツ」</keywordMajor>を消費する。"
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "VexQ",
+                    "speed": 600,
+                    "width": 180,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VexW",
+            "name": "パーソナルスペース",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_w01.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 マナ",
+            "range": [
+                475
+            ],
+            "summary": "シールドを獲得して周囲の敵にダメージを与える。",
+            "description": "2.5秒間耐久値50/75/100/125/150 (+75% 魔力)のシールドを獲得し、80/120/160/200/240 (+30% 魔力)の魔法ダメージを与える衝撃波を放つ。\n命中した敵の「ユーウツ」を消費する。",
+            "markup": "<number of=\"ShieldDuration\">2.5</number>秒間<shield>耐久値<number of=\"ShieldCalc\">50/75/100/125/150 (+75% 魔力)</number>のシールド</shield>を獲得し、<magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える衝撃波を放つ。<br><br>命中した敵の<keywordMajor>「ユーウツ」</keywordMajor>を消費する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "シールド量",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "AOERadius": [
+                    475
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAOERadiusVsDashes": [
+                    75
+                ],
+                "DamageAPRatio": [
+                    0.3
+                ],
+                "ShieldAmount": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/75/100/125/150 (+75% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "WDamageCalc": {
+                    "text": "80/120/160/200/240 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "WDamageCalc": {
+                            "text": "80/120/160/200/240 (+50% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔力",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "2.5秒間耐久値50/75/100/125/150 (+75% 魔力)のシールドを獲得し、80/120/160/200/240 (+50% 魔力)の魔法ダメージを与える衝撃波を放つ。\n命中した敵の「ユーウツ」を消費する。",
+                    "markup": "<number of=\"ShieldDuration\">2.5</number>秒間<shield>耐久値<number of=\"ShieldCalc\">50/75/100/125/150 (+75% 魔力)</number>のシールド</shield>を獲得し、<magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+50% 魔力)</number>の魔法ダメージ</magicDamage>を与える衝撃波を放つ。<br><br>命中した敵の<keywordMajor>「ユーウツ」</keywordMajor>を消費する。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VexE",
+            "name": "ヤミとばし",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_e01.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 マナ",
+            "range": [
+                800
+            ],
+            "summary": "敵にダメージとスロウ効果を与えて、「ユーウツ」を付与するゾーンを発生させる。",
+            "description": "移動中にサイズが増加するシャドウを指定地点に向かわせる。指定地点に到着すると50/70/90/110/130 (+40/45/50/55/60% 魔力)の魔法ダメージを与え、2秒間30/35/40/45/50%のスロウ効果を付与する。\nこのスキルで敵をキルすると「フコウとユーウツ」のクールダウンが10%短縮される。\n命中した敵に「ユーウツ」を付与する。",
+            "details": "チャンピオンをキルすると「フコウとユーウツ」のクールダウンが25%短縮される。\nこのスキルでフィアー効果を受けた敵は、ヴェックスからではなく、中心から外に向かって移動させられる。",
+            "markup": "移動中にサイズが増加するシャドウを指定地点に向かわせる。指定地点に到着すると<magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">2</number>秒間<number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>の<status>スロウ効果</status>を付与する。<br><br>このスキルで敵をキルすると<keywordMajor>「フコウとユーウツ」</keywordMajor>のクールダウンが<number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number>短縮される。<br><br>命中した敵に<keywordMajor>「ユーウツ」</keywordMajor>を付与する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "合計魔力反映率",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "GloomCDChampTooltip": [
+                    0.25
+                ],
+                "GloomCDNonChampTooltip": [
+                    0.1
+                ],
+                "MaxRadius": [
+                    300
+                ],
+                "RadiusGrowthRate": [
+                    13
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StartingRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "50/70/90/110/130 (+40/45/50/55/60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40/45/50/55/60% 魔力",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ]
+                    },
+                    "description": "移動中にサイズが増加するシャドウを指定地点に向かわせる。指定地点に到着すると50/70/90/110/130 (+40/45/50/55/60% 魔力)の魔法ダメージを与え、2秒間40/45/50/55/60%のスロウ効果を付与する。\nこのスキルで敵をキルすると「フコウとユーウツ」のクールダウンが10%短縮される。\n命中した敵に「ユーウツ」を付与する。",
+                    "markup": "移動中にサイズが増加するシャドウを指定地点に向かわせる。指定地点に到着すると<magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">2</number>秒間<number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number>の<status>スロウ効果</status>を付与する。<br><br>このスキルで敵をキルすると<keywordMajor>「フコウとユーウツ」</keywordMajor>のクールダウンが<number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number>短縮される。<br><br>命中した敵に<keywordMajor>「ユーウツ」</keywordMajor>を付与する。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexE",
+                    "speed": 1300,
+                    "width": 80,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VexR",
+            "name": "影法師",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_r01.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "敵チャンピオンをマークする飛翔物を発射する。再発動すると対象までダッシュしてダメージを与える。",
+            "description": "シャドウが興奮して突撃し、75/125/175 (+20% 魔力)の魔法ダメージを与えて、最初に命中した敵チャンピオンを4秒間マークする。\n再発動: マークしたチャンピオンまでダッシュして、到着時に150/250/350 (+50% 魔力)の魔法ダメージを与える。\nこのスキルでダメージを受けてから、8秒以内にマークしたチャンピオンがデスすると、一時的にクールダウンがリセットされる。",
+            "markup": "シャドウが興奮して突撃し、<magicDamage><number of=\"RDamageCalc\">75/125/175 (+20% 魔力)</number>の魔法ダメージ</magicDamage>を与えて、最初に命中した敵チャンピオンを4秒間マークする。<br><br><recast>再発動</recast>: マークしたチャンピオンまでダッシュして、到着時に<magicDamage><number of=\"RecastDamageCalc\">150/250/350 (+50% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<br><br>このスキルでダメージを受けてから、<number of=\"TakedownWindow\">8</number>秒以内にマークしたチャンピオンがデスすると、一時的にクールダウンがリセットされる。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "再発動時ダメージ",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "射程",
+                    "text": "2000/2500/3000"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "R2Duration": [
+                    4
+                ],
+                "RecastDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "ResetWindow": [
+                    12
+                ],
+                "TakedownWindow": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RDamageCalc": {
+                    "text": "75/125/175 (+20% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamageCalc": {
+                    "text": "150/250/350 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexR",
+                    "speed": 1600,
+                    "width": 130,
+                    "castRange": [
+                        2000,
+                        2500,
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "バースト",
+        "行動妨害"
+    ],
+    "since": "11.19",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01349
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VexBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VexCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VexBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

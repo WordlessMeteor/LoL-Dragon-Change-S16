@@ -1,0 +1,1001 @@
+{
+    "id": 234,
+    "alias": "Viego",
+    "name": "فييغو",
+    "title": "الملك المحطّم",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/234.png",
+    "stats": {
+        "acquisitionRange": 775,
+        "armor": 34,
+        "armorPerLevel": 4.6,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4,
+        "attackRange": 200,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViegoPassive",
+            "name": "سيطرة المتسيد",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_passive.png",
+            "ranks": 1,
+            "summary": "الأعداء الذين يقضي عليهم فييغو يصبحون أشباحًا. من خلال مهاجمة الشبح، يسيطر فييغو بشكل مؤقت على جسد العدو الميت، ويُعالَج بنسبة من الصحة القصوى لهدفه ويمكنه الوصول إلى قدراته وعناصره الأساسية. ويستبدل قدرة العدو الخارقة بمرة إلقاء مجانية من اختياره.",
+            "description": "تتحول أرواح الأبطال المعادين الذين يموتون في غضون 3ث من إصابة فييغو لهم إلى أشباح. يستطيع فييغو مهاجمة الأشباح ويستحوذ عليها ويستعيد 2% (+2% / 100 قوة القدرة) (+2.5% / 100 ضرر الهجوم الإضافي) (+5% × سرعة الهجوم الإضافية) (+0.4% / 100 الصحة الإضافية) من الصحة القصوى للعدو ويحوز على تعويذاته غير الخارقة وهجماته وعناصره لمدة 10ث. يستبدل في أثناء هذا الوقت قدرة العدو الخارقة بمرة إلقاء مجانية ويكسب 10سرعة حركة نحو الأبطال المعادين.",
+            "details": "يحتفظ فييغو بتعويذات المستدعي والرونز والحلي في أثناء الاستحواذ ولا يمكنه استخدام العناصر النشطة أو القابلة للاستهلاك. تتم مشاركة فترات تبريد عناصر التأثير الكامن من خلال الاستحواذ.",
+            "markup": "تتحول أرواح الأبطال المعادين الذين يموتون في غضون <number of=\"TakedownWindow\">3</number>ث من إصابة فييغو لهم إلى أشباح. يستطيع فييغو مهاجمة الأشباح <keywordMajor>ويستحوذ</keywordMajor> عليها ويستعيد <healing><number of=\"PercentHealthHeal\" unit=\"%\">2% (+2% / 100 قوة القدرة) (+2.5% / 100 ضرر الهجوم الإضافي) (+5% × سرعة الهجوم الإضافية) (+0.4% / 100 الصحة الإضافية)</number> من الصحة القصوى للعدو</healing> ويحوز على تعويذاته غير الخارقة وهجماته وعناصره لمدة <number of=\"TransformDuration\">10</number>ث. يستبدل في أثناء هذا الوقت قدرة العدو الخارقة بمرة إلقاء مجانية ويكسب <speed><number of=\"MoveSpeedPercent\" times=\"100\">10</number>سرعة حركة</speed> نحو الأبطال المعادين.",
+            "values": {
+                "BaseHealPercent": [
+                    2
+                ],
+                "InvulnTimeWhileAttackingSoul": [
+                    1
+                ],
+                "MoveSpeedPercent": [
+                    0.1
+                ],
+                "SoulDuration": [
+                    8
+                ],
+                "TakedownWindow": [
+                    3
+                ],
+                "TransformDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PercentHealthHeal": {
+                    "text": "2 (+2% قوة القدرة) (+2.5% ضرر الهجوم الإضافي) (+5 × سرعة الهجوم الإضافية) (+0.4% الصحة الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% قوة القدرة",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "5 × سرعة الهجوم الإضافية",
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% الصحة الإضافية",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViegoQ",
+            "name": "نصل الملك المحطَم",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                600
+            ],
+            "summary": "يلحق نصل فييغو الطيفي زيادة في نسبة ضرر الصحة الحالية بصورة كامنة عند الإصابة ويضرب الأعداء الذين ضربهم مؤخرًا بقدرة مرتين، ويسرق صحتهم.\nيستطيع فييغو تنشيط هذه القدرة ويدفع السيف ذي المقبضين للأمام ويخترق الأعداء الموجودين أمامه.",
+            "description": "تأثير كامن: تلحق هجمات فييغو نسبة إضافيةً قدرها 2/3/4/5/6% من الصحة الحالية على شكل ضرر مادي. يكرر هجومه الأول للمرة الثانية ضد عدو ألحق به الضرر مؤخرًا باستخدام قدرة، ملحقًا 20% ضرر الهجوم (+15% قوة القدرة) ضرر مادي ويستعيد 150% من الضرر الملحق على شكل صحة. يحتفظ بهذه الإضافات أثناء الاستحواذ.\nتأثير نشط: يطعن فييغو للأمام ملحقًا 25/40/55/70/85 (+70% ضرر الهجوم) (+15/24/33/42/51 × فرصة الضربة الحرجة) (+42% ضرر الهجوم × فرصة الضربة الحرجة) ضرر مادي.",
+            "details": "يمكن أن تكون الضربة الثانية ضربة حرجة وتطبق تأثيرات الإصابة في حالة عدم تقمص عدو. يتم تخفيض نسبة علاجها إلى 125% ضد وحوش الأدغال وإلى 100% ضد الأتباع.\nيمكن أن يتسبب ضرر الإصابة الإضافي في إلحاق ضربة حرجة بمقدار 3.4/5.1/6.8/8.5/10.2% من الصحة الحالية ويلحق ما لا يقل عن 10/15/20/25/30 ضرر. تلحق 80 ضرر بحد أقصى ضد وحوش الأدغال.\nتتقلص مدة إلقاء هذه القدرة مع سرعة الهجوم. يزداد ضررها مع فرصة الضربة الحرجة والضرر بنسبة فعالية تبلغ 60%.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> تلحق هجمات فييغو نسبة إضافيةً قدرها <physicalDamage><number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> من الصحة الحالية على شكل ضرر مادي</physicalDamage>. يكرر هجومه الأول للمرة الثانية ضد عدو ألحق به الضرر مؤخرًا باستخدام قدرة، ملحقًا <physicalDamage><number of=\"SecondAttackDamage\">20% ضرر الهجوم (+15% قوة القدرة)</number> ضرر مادي</physicalDamage> ويستعيد <healing><number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> من الضرر الملحق على شكل صحة</healing>. يحتفظ بهذه الإضافات أثناء <keywordMajor>الاستحواذ</keywordMajor>.<br><br><spellActive>تأثير نشط: </spellActive>يطعن فييغو للأمام ملحقًا <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% ضرر الهجوم) (+15/24/33/42/51 × فرصة الضربة الحرجة) (+42% ضرر الهجوم × فرصة الضربة الحرجة)</number> ضرر مادي</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "% الصحة الحالية",
+                    "text": "2/3/4/5/6%"
+                },
+                {
+                    "name": "الحد الأدنى من ضرر الصحة الحالية",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    0.7
+                ],
+                "ActiveCritMod": [
+                    0.6
+                ],
+                "BonusDamageVsMonsters": [
+                    0
+                ],
+                "Damage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "HealModVsChamps": [
+                    1.5
+                ],
+                "HealModVsMinions": [
+                    1
+                ],
+                "HealModVsMonsters": [
+                    1.25
+                ],
+                "HealthCritMod": [
+                    0.7
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MinDamageOnHit": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MonsterCapOnHit": [
+                    80
+                ],
+                "PercentHealthOnHit": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "RectangleRange": [
+                    600
+                ],
+                "RectangleWidth": [
+                    125
+                ],
+                "SecondAttackAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "HealthCritDamage": {
+                    "text": "3.4/5.1/6.8/8.5/10.2%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.006,
+                                0.009,
+                                0.012,
+                                0.015,
+                                0.018
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.8/4.2/5.6/7/8.4%",
+                            "values": [
+                                0.014,
+                                0.021,
+                                0.028,
+                                0.035,
+                                0.042
+                            ]
+                        }
+                    ]
+                },
+                "SecondAttackDamage": {
+                    "text": "20% ضرر الهجوم (+15% قوة القدرة)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% ضرر الهجوم",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% قوة القدرة",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+70% ضرر الهجوم) (+15/24/33/42/51 × فرصة الضربة الحرجة) (+42% ضرر الهجوم × فرصة الضربة الحرجة)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% ضرر الهجوم",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-42% ضرر الهجوم × فرصة الضربة الحرجة",
+                            "values": [
+                                -0.42
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "84% ضرر الهجوم × فرصة الضربة الحرجة",
+                            "values": [
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-15/-24/-33/-42/-51 × فرصة الضربة الحرجة",
+                            "values": [
+                                -15,
+                                -24,
+                                -33,
+                                -42,
+                                -51
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "30/48/66/84/102 × فرصة الضربة الحرجة",
+                            "values": [
+                                15,
+                                24,
+                                33,
+                                42,
+                                51
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealthOnHit": {
+                    "text": "2/3/4/5/6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondAttackAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "SecondAttackDamage": {
+                            "text": "20% ضرر الهجوم (+30% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "20% ضرر الهجوم",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% قوة القدرة",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تأثير كامن: تلحق هجمات فييغو نسبة إضافيةً قدرها 2/3/4/5/6% من الصحة الحالية على شكل ضرر مادي. يكرر هجومه الأول للمرة الثانية ضد عدو ألحق به الضرر مؤخرًا باستخدام قدرة، ملحقًا 20% ضرر الهجوم (+30% قوة القدرة) ضرر مادي ويستعيد 150% من الضرر الملحق على شكل صحة. يحتفظ بهذه الإضافات أثناء الاستحواذ.\nتأثير نشط: يطعن فييغو للأمام ملحقًا 25/40/55/70/85 (+70% ضرر الهجوم) (+15/24/33/42/51 × فرصة الضربة الحرجة) (+42% ضرر الهجوم × فرصة الضربة الحرجة) ضرر مادي.",
+                    "markup": "<spellPassive>تأثير كامن:</spellPassive> تلحق هجمات فييغو نسبة إضافيةً قدرها <physicalDamage><number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> من الصحة الحالية على شكل ضرر مادي</physicalDamage>. يكرر هجومه الأول للمرة الثانية ضد عدو ألحق به الضرر مؤخرًا باستخدام قدرة، ملحقًا <physicalDamage><number of=\"SecondAttackDamage\">20% ضرر الهجوم (+30% قوة القدرة)</number> ضرر مادي</physicalDamage> ويستعيد <healing><number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> من الضرر الملحق على شكل صحة</healing>. يحتفظ بهذه الإضافات أثناء <keywordMajor>الاستحواذ</keywordMajor>.<br><br><spellActive>تأثير نشط: </spellActive>يطعن فييغو للأمام ملحقًا <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% ضرر الهجوم) (+15/24/33/42/51 × فرصة الضربة الحرجة) (+42% ضرر الهجوم × فرصة الضربة الحرجة)</number> ضرر مادي</physicalDamage>."
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViegoW",
+            "name": "الفك الطيفي",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "بلا تكاليف",
+            "summary": "يشحن فييغو قبل الاندفاع للأمام، ويطلق كرة من الضباب الأسود المركز تصعق أول عدو تصيبه.",
+            "description": "بدء الشحن: يبدأ فييغو في جمع الضباب ويبطئ نفسه بنسبة 10%.\nالإطلاق: يندفع فييغو للأمام ويقذف الضباب الذي جمعه. يلحق 80/135/190/245/300 (+100% قوة القدرة) ضرر سحر ويصعق أول عدو مصاب لمدة من 0.25 إلى 1.25ث بناءً على فترة الشحن.",
+            "details": "تم ضبط فترة تبريد هذه القدرة على 3ث عند توقفها.",
+            "markup": "<charge>بدء الشحن:</charge> يبدأ فييغو في جمع الضباب و<status>يبطئ</status> نفسه بنسبة <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>الإطلاق:</release> يندفع فييغو للأمام ويقذف الضباب الذي جمعه. يلحق <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+100% قوة القدرة)</number> ضرر سحر</magicDamage> و<status>يصعق</status> أول عدو مصاب لمدة من <number of=\"StunDuration\">0.25</number> إلى <number of=\"MaxStunTT\">1.25</number>ث بناءً على فترة الشحن.<br>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "CDWheninterrupted": [
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DashDistance": [
+                    300
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "MaxBonusMissileRange": [
+                    400
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxStunTT": [
+                    1.25
+                ],
+                "MinMissileRange": [
+                    500
+                ],
+                "SelfSlowPercent": [
+                    0.1
+                ],
+                "StunDuration": [
+                    0.25
+                ],
+                "StunMultPercent": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/135/190/245/300 (+150% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        135,
+                                        190,
+                                        245,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% قوة القدرة",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "بدء الشحن: يبدأ فييغو في جمع الضباب ويبطئ نفسه بنسبة 10%.\nالإطلاق: يندفع فييغو للأمام ويقذف الضباب الذي جمعه. يلحق 80/135/190/245/300 (+150% قوة القدرة) ضرر سحر ويصعق أول عدو مصاب لمدة من 0.25 إلى 1.25ث بناءً على فترة الشحن.",
+                    "markup": "<charge>بدء الشحن:</charge> يبدأ فييغو في جمع الضباب و<status>يبطئ</status> نفسه بنسبة <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>الإطلاق:</release> يندفع فييغو للأمام ويقذف الضباب الذي جمعه. يلحق <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+150% قوة القدرة)</number> ضرر سحر</magicDamage> و<status>يصعق</status> أول عدو مصاب لمدة من <number of=\"StunDuration\">0.25</number> إلى <number of=\"MaxStunTT\">1.25</number>ث بناءً على فترة الشحن.<br>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ViegoWMis",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViegoE",
+            "name": "مسار مروع",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                750
+            ],
+            "summary": "يأمر فييغو الضباب الأسود بمهاجمة جزء من التضاريس وإحاطتها. يستطيع فييغو الاختباء في الضباب كشبح وكسب تمويه وسرعة حركة وسرعة هجوم.",
+            "description": "يرسل فييغو سبيكتر لمهاجمة أول تضاريس يصيبها، ويحيطها بالضباب لمدة 8ث. يكسب فييغو التمويه و25/27.5/30/32.5/35% (+4% / 100 قوة القدرة) سرعة حركة و30/35/40/45/50% سرعة هجوم أثناء وجوده داخل الضباب.",
+            "details": "لا يمكن رؤية الوحدات المموهة إلا إذا كان بطل عدو معين داخل نطاق رصدها.\nيكشف فييغو نفسه لمدة 0.6ث كلما هاجم أو استخدم قدرة.",
+            "markup": "يرسل فييغو سبيكتر لمهاجمة أول تضاريس يصيبها، ويحيطها بالضباب لمدة <number of=\"MistDuration\">8</number>ث. يكسب فييغو <keywordStealth>التمويه</keywordStealth> و<speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+4% / 100 قوة القدرة)</number> سرعة حركة</speed> و<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> سرعة هجوم</attackSpeed> أثناء وجوده داخل الضباب.",
+            "levelUp": [
+                {
+                    "name": "سرعة الحركة",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "CamoRadius": [
+                    450
+                ],
+                "MSAPRatio": [
+                    0.0004
+                ],
+                "MistDuration": [
+                    8
+                ],
+                "MoveSpeed": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "RestealthTime": [
+                    0.6
+                ],
+                "RestealthTimeAfterHittingLargeMonster": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalMovespeed": {
+                    "text": "25/27.5/30/32.5/35% (+4% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.275,
+                                0.3,
+                                0.325,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 قوة القدرة",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSAPRatio": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMovespeed": {
+                            "text": "25/27.5/30/32.5/35% (+5% / 100 قوة القدرة)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 قوة القدرة",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يرسل فييغو سبيكتر لمهاجمة أول تضاريس يصيبها، ويحيطها بالضباب لمدة 8ث. يكسب فييغو التمويه و25/27.5/30/32.5/35% (+5% / 100 قوة القدرة) سرعة حركة و30/35/40/45/50% سرعة هجوم أثناء وجوده داخل الضباب.",
+                    "markup": "يرسل فييغو سبيكتر لمهاجمة أول تضاريس يصيبها، ويحيطها بالضباب لمدة <number of=\"MistDuration\">8</number>ث. يكسب فييغو <keywordStealth>التمويه</keywordStealth> و<speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+5% / 100 قوة القدرة)</number> سرعة حركة</speed> و<attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> سرعة هجوم</attackSpeed> أثناء وجوده داخل الضباب."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ViegoEMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        775
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMis",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwise",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwiseHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViegoR",
+            "name": "محطم القلوب",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                500
+            ],
+            "summary": "ينتقل فييغو سريعًا إلى موقع قريب ويعدم بطل معادٍ عند وصوله، ويخترق قلبه ويسبب بموجة ارتجاجية مدمرة تطيح بحلفائه.",
+            "description": "يتخلص فييغو من أي أرواح مستحوذ عليها حاليًا وينتقل سريعًا. يهاجم عند وصوله البطل صاحب أقل نسبة صحة، ويبطئه لفترة وجيزة بنسبة 99% ويلحق 120% ضرر الهجوم (+84% ضرر الهجوم × فرصة الضربة الحرجة) + 12/16/20% (+5% / 100 ضرر الهجوم الإضافي) من الصحة الناقصة كضرر مادي. يطيح إلى الخلف ببقية الأعداء القريبين ويلحق بهم 120% ضرر الهجوم (+84% ضرر الهجوم × فرصة الضربة الحرجة) ضرر مادي.",
+            "details": "تطبق هذه القدرة تأثيرات الإصابة على الهدف الأساسي وتأثيرات التعويذة على كل ما عداه.\nيتزايد الضرر مع فرصة الضربة الحرجة والضربة بنسبة فعالية تبلغ 70%.",
+            "markup": "يتخلص فييغو من أي أرواح <keywordMajor>مستحوذ</keywordMajor> عليها حاليًا وينتقل سريعًا. يهاجم عند وصوله البطل صاحب أقل نسبة صحة، و<status>يبطئه</status> لفترة وجيزة بنسبة <number of=\"SlowPercent\" times=\"100\" unit=\"%\">99%</number> ويلحق <physicalDamage><number of=\"TotalDamage\">120% ضرر الهجوم (+84% ضرر الهجوم × فرصة الضربة الحرجة)</number> + <number of=\"TotalPercentHealth\" unit=\"%\">12/16/20% (+5% / 100 ضرر الهجوم الإضافي)</number> من الصحة الناقصة كضرر مادي</physicalDamage>. <status>يطيح إلى الخلف</status> ببقية الأعداء القريبين ويلحق بهم <physicalDamage><number of=\"TotalDamage\">120% ضرر الهجوم (+84% ضرر الهجوم × فرصة الضربة الحرجة)</number> ضرر مادي</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "ضرر الصحة الناقصة",
+                    "text": "12/16/20%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "CritMod": [
+                    0.7
+                ],
+                "KnockbackBonusRange": [
+                    100
+                ],
+                "KnockbackGravity": [
+                    15
+                ],
+                "KnockbackSpeed": [
+                    1000
+                ],
+                "LockoutTime": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    12,
+                    16,
+                    20
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120% ضرر الهجوم (+84% ضرر الهجوم × فرصة الضربة الحرجة)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% ضرر الهجوم",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-84% ضرر الهجوم × فرصة الضربة الحرجة",
+                            "values": [
+                                -0.84
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "168% ضرر الهجوم × فرصة الضربة الحرجة",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "12/16/20 (+5% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                16,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6666667,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "أشكال متغيرة",
+        "فئة مبارز"
+    ],
+    "since": "11.2",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.04051
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViegoBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

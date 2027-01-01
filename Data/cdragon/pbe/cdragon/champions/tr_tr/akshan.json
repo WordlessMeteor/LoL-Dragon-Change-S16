@@ -1,0 +1,1557 @@
+{
+    "id": 166,
+    "alias": "Akshan",
+    "name": "Akshan",
+    "title": "Efendisiz Muhafız",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/166.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 26,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.4,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AkshanPassive",
+            "name": "Kirli Dövüş",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_p.png",
+            "ranks": 1,
+            "summary": "Akshan'ın isabet ettirdiği her üçüncü saldırı veya yetenek ilave hasar verir ve hedef bir şampiyonsa ona kalkan sağlar.\nAkshan saldırdığında daha az hasar veren ilave bir saldırı daha yapar. İlave saldırıyı iptal ederse hareket hızı kazanır.",
+            "description": "Akshan bir saldırı yaptıktan sonra fazladan 50% SG Fiziksel Hasar veren bir atış yapar. Bu atışı iptal ederek 1 saniye içinde azalarak kaybolacak şekilde 20–75 (Seviye 1–18) (+20–75 (Seviye 1–18) × ilave Saldırı Hızı) Hareket Hızı kazanabilir.\nİsabet eden her üçüncü saldırı veya yetenek fazladan 15/40/80/150 (Seviye 1/6/11/16) (+60% YG) Büyü Hasarı verir. Ayrıca Akshan şampiyonlara karşı 2 saniyeliğine 40–280 (Seviye 1–18) (+35% ilave SG) Kalkan kazanır (16/12/8/4 (Seviye 1/6/11/16) saniye bekleme süresi).",
+            "details": "İkinci saldırı %100 etkili kritik vuruş yapabilir.\nİkinci saldırı minyonlara toplam saldırı gücünün %100 kadarına eşdeğer hasar verir.\nİlk saldırının hareket hızı, saldırı hızının %100'üne eşdeğer miktarda artar.",
+            "markup": "Akshan bir saldırı yaptıktan sonra fazladan <physicalDamage><number of=\"SecondAutoDamage\">50% SG</number> Fiziksel Hasar</physicalDamage> veren bir atış yapar. Bu atışı iptal ederek <number of=\"HasteDuration\">1</number> saniye içinde azalarak kaybolacak şekilde <speed><number of=\"ASModdedMS\">20–75 (Seviye 1–18) (+20–75 (Seviye 1–18) × ilave Saldırı Hızı)</number> Hareket Hızı</speed> kazanabilir.<br><br>İsabet eden her üçüncü saldırı veya yetenek fazladan <magicDamage><number of=\"PassiveProcDamage\">15/40/80/150 (Seviye 1/6/11/16) (+60% YG)</number> Büyü Hasarı</magicDamage> verir. Ayrıca Akshan şampiyonlara karşı <number of=\"ShieldDuration\">2</number> saniyeliğine <shield><number of=\"TotalShieldAmount\">40–280 (Seviye 1–18) (+35% ilave SG)</number> Kalkan</shield> kazanır (<number of=\"PassiveCooldown\">16/12/8/4 (Seviye 1/6/11/16)</number> saniye bekleme süresi).<br><br>",
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "DebuffDuration": [
+                    4.5
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "SecondAutoADRatio": [
+                    0.5
+                ],
+                "SecondAutoCritRatio": [
+                    1
+                ],
+                "SecondAutoFlexedAttackRange": [
+                    200
+                ],
+                "ShieldBADRatio": [
+                    0.35
+                ],
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ASModdedMS": {
+                    "text": "20–75 (Seviye 1–18) (+20–75 (Seviye 1–18) × ilave Saldırı Hızı)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "20–75 (Seviye 1–18) × ilave Saldırı Hızı",
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "MS": {
+                    "text": "20–75 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "16/12/8/4 (Seviye 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                4,
+                                4,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveProcDamage": {
+                    "text": "15/40/80/150 (Seviye 1/6/11/16) (+60% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                80,
+                                80,
+                                80,
+                                80,
+                                80,
+                                150,
+                                150,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SecondAutoDamage": {
+                    "text": "50% SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldAmount": {
+                    "text": "40–280 (Seviye 1–18) (+35% ilave SG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                50.1647,
+                                60.8235,
+                                71.9765,
+                                83.6235,
+                                95.7647,
+                                108.4,
+                                121.529,
+                                135.153,
+                                149.271,
+                                163.882,
+                                178.988,
+                                194.588,
+                                210.682,
+                                227.271,
+                                244.353,
+                                261.929,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% ilave SG",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{82593567}": {
+                    "text": "100% SG",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AkshanPassiveAttack",
+                    "speed": 5000,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AkshanQ",
+            "name": "İntikam Bumerangı",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Akshan hem ileri giderken hem de geri dönerken hasar veren bir bumerang fırlatır. Bumerangın menzili, isabet ettiği her rakiple birlikte artar.",
+            "description": "Akshan 45/75/105/135/165 (+70% ilave SG) Fiziksel Hasar veren ve isabet ettiği her rakip başına menzili artan bir bumerang fırlatır.\nŞampiyonlara yönelik isabetler Akshan'a 1 saniye içinde azalarak kaybolacak şekilde 20% (+5% / 100 YG) Hareket Hızı sağlar.",
+            "details": "Şampiyonlar dışındaki birimlere %40/50/60/70/80 Hasar verir. İsabet alan rakipler kısa süreliğine açığa çıkar.",
+            "markup": "Akshan <physicalDamage><number of=\"FinalDamage\">45/75/105/135/165 (+70% ilave SG)</number> Fiziksel Hasar</physicalDamage> veren ve isabet ettiği her rakip başına menzili artan bir bumerang fırlatır.<br><br>Şampiyonlara yönelik isabetler Akshan'a <number of=\"HasteDuration\">1</number> saniye içinde azalarak kaybolacak şekilde <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">20% (+5% / 100 YG)</number> Hareket Hızı</speed> sağlar.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Minyon Hasarı Yüzdesi",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "ExtensionDistance": [
+                    500
+                ],
+                "HasteAPRatio": [
+                    0.0005
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "HasteValue": [
+                    0.2
+                ],
+                "RevealDuration": [
+                    1
+                ],
+                "SecondaryTargetDamage": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "45/75/105/135/165 (+70% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% ilave SG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHaste": {
+                    "text": "20% (+5% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 YG",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            55,
+                            95,
+                            135,
+                            175,
+                            215
+                        ],
+                        "HasteValue": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "55/95/135/175/215 (+90% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        95,
+                                        135,
+                                        175,
+                                        215
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% ilave SG",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHaste": {
+                            "text": "40% (+5% / 100 YG)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 YG",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akshan 55/95/135/175/215 (+90% ilave SG) Fiziksel Hasar veren ve isabet ettiği her rakip başına menzili artan bir bumerang fırlatır.\nŞampiyonlara yönelik isabetler Akshan'a 1 saniye içinde azalarak kaybolacak şekilde 40% (+5% / 100 YG) Hareket Hızı sağlar.",
+                    "markup": "Akshan <physicalDamage><number of=\"FinalDamage\">55/95/135/175/215 (+90% ilave SG)</number> Fiziksel Hasar</physicalDamage> veren ve isabet ettiği her rakip başına menzili artan bir bumerang fırlatır.<br><br>Şampiyonlara yönelik isabetler Akshan'a <number of=\"HasteDuration\">1</number> saniye içinde azalarak kaybolacak şekilde <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">40% (+5% / 100 YG)</number> Hareket Hızı</speed> sağlar."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkshanQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanQMissileReturn",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AkshanW",
+            "name": "Görünmez Muhafız",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                14,
+                10,
+                6,
+                2
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Akshan, takım arkadaşlarını katleden rakip şampiyonları kendiliğinden madrabaz olarak işaretler. Akshan bir madrabazı katlettiğinde katledilen takım arkadaşlarını diriltir, ilave altın kazanır ve tüm işaretleri kaldırır.\nYetenek etkinleştirildiğinde Akshan kamuflaja bürünür ve madrabazlara doğru ilerlerken hareket hızı ve mana yenilenmesi kazanır. Akshan kamuflaj etkisini bir çalı veya yüzey şeklinin yakınında değilken çabucak kaybeder.",
+            "description": "Pasif: Akshan'ın takım arkadaşlarını katleden rakip şampiyonlar 60 saniyeliğine madrabaz olur. Akshan'ın hasar verdiği madrabaz sonraki 3 saniye içinde alt edilirse Akshan 100 Altın kazanır, katledilen takım arkadaşlarını diriltir ve diğer tüm madrabaz işaretleri kaldırılır.\nAktif: Akshan 2 saniyeliğine veya bir duvarın ya da çalının yakınındaysa sınırsız süreliğine kamuflaja bürünür. Ayrıca Akshan bu şekilde kamuflaja bürünmüş halde madrabazlara doğru ilerlerken 80/90/100/110/120 Hareket Hızı kazanır ve eksik manasının %12 kadarını yeniler.",
+            "details": "Kamuflaja bürünmüş birimler, rakip şampiyonlar tespit mesafesinin dışında kaldığı sürece görünmez.\nYetenek etkinken Akshan madrabazların arkalarında bıraktığı izleri görebilir.\nAkshan yalnızca hayattayken madrabazları avlayabilir.\nKazanılan Toplam Altın: @f2@",
+            "markup": "<spellPassive>Pasif:</spellPassive> Akshan'ın takım arkadaşlarını katleden rakip şampiyonlar <number of=\"VengeanceDuration\">60</number> saniyeliğine <keywordMajor>madrabaz</keywordMajor> olur. Akshan'ın hasar verdiği <keywordMajor>madrabaz</keywordMajor> sonraki <number of=\"RecentlyDamagedWindow\">3</number> saniye içinde alt edilirse Akshan <number of=\"GoldReward\">100</number> Altın kazanır, katledilen takım arkadaşlarını diriltir ve diğer tüm <keywordMajor>madrabaz</keywordMajor> işaretleri kaldırılır.<br><br><spellActive>Aktif:</spellActive> Akshan <number of=\"WallGracePeriod\">2</number> saniyeliğine veya bir duvarın ya da çalının yakınındaysa sınırsız süreliğine <keywordStealth>kamuflaja bürünür</keywordStealth>. Ayrıca Akshan bu şekilde <keywordStealth>kamuflaja bürünmüş</keywordStealth> halde <keywordMajor>madrabazlara</keywordMajor> doğru ilerlerken <speed><number of=\"MSValue\">80/90/100/110/120</number> Hareket Hızı</speed> kazanır ve <scaleMana>eksik manasının %<number of=\"MissingManaRegen\" times=\"100\">12</number> kadarını yeniler</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "18/14/10/6/2"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "40/30/20/10/0"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "DeathTimer": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldReward": [
+                    100
+                ],
+                "MSValue": [
+                    80,
+                    90,
+                    100,
+                    110,
+                    120
+                ],
+                "MissingManaRegen": [
+                    0.12
+                ],
+                "PassiveSecondAutoRatio": [
+                    0.46,
+                    0.52,
+                    0.58,
+                    0.64,
+                    0.7
+                ],
+                "PassiveWallRange": [
+                    175
+                ],
+                "RecentlyDamagedWindow": [
+                    3
+                ],
+                "ReviveHealthPercent": [
+                    1
+                ],
+                "ShredValue": [
+                    15,
+                    17.5,
+                    20,
+                    22.5,
+                    25
+                ],
+                "StealthDetectionRange": [
+                    800
+                ],
+                "VFXTrailSpeed": [
+                    3
+                ],
+                "VengeanceDuration": [
+                    60
+                ],
+                "WallGracePeriod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "SecondAutoDamage": {
+                    "text": "46/52/58/64/70% SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "46/52/58/64/70% SG",
+                            "values": [
+                                0.46,
+                                0.52,
+                                0.58,
+                                0.64,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "Pasif: Akshan'ın takım arkadaşlarını katleden rakip şampiyonlar 10 saniyeliğine madrabaz olur. Akshan'ın hasar verdiği madrabaz sonraki 3 saniye içinde alt edilirse Akshan 100 Altın kazanır, katledilen takım arkadaşlarını diriltir ve diğer tüm madrabaz işaretleri kaldırılır.\nAktif: Akshan 2 saniyeliğine veya bir duvarın ya da çalının yakınındaysa sınırsız süreliğine kamuflaja bürünür. Ayrıca Akshan bu şekilde kamuflaja bürünmüş halde madrabazlara doğru ilerlerken 80/90/100/110/120 Hareket Hızı kazanır ve eksik manasının %12 kadarını yeniler.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Akshan'ın takım arkadaşlarını katleden rakip şampiyonlar <number of=\"VengeanceDuration\">10</number> saniyeliğine <keywordMajor>madrabaz</keywordMajor> olur. Akshan'ın hasar verdiği <keywordMajor>madrabaz</keywordMajor> sonraki <number of=\"RecentlyDamagedWindow\">3</number> saniye içinde alt edilirse Akshan <number of=\"GoldReward\">100</number> Altın kazanır, katledilen takım arkadaşlarını diriltir ve diğer tüm <keywordMajor>madrabaz</keywordMajor> işaretleri kaldırılır.<br><br><spellActive>Aktif:</spellActive> Akshan <number of=\"WallGracePeriod\">2</number> saniyeliğine veya bir duvarın ya da çalının yakınındaysa sınırsız süreliğine <keywordStealth>kamuflaja bürünür</keywordStealth>. Ayrıca Akshan bu şekilde <keywordStealth>kamuflaja bürünmüş</keywordStealth> halde <keywordMajor>madrabazlara</keywordMajor> doğru ilerlerken <speed><number of=\"MSValue\">80/90/100/110/120</number> Hareket Hızı</speed> kazanır ve <scaleMana>eksik manasının %<number of=\"MissingManaRegen\" times=\"100\">12</number> kadarını yeniler</scaleMana>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ],
+                        "GoldReward": [
+                            200
+                        ],
+                        "ReviveHealthPercent": [
+                            0.6
+                        ],
+                        "StealthDetectionRange": [
+                            600
+                        ]
+                    },
+                    "description": "Pasif: Akshan'ın takım arkadaşlarını katleden rakip şampiyonlar 60 saniyeliğine madrabaz olur. Akshan'ın hasar verdiği madrabaz sonraki 3 saniye içinde alt edilirse Akshan ile ortağı 200 Altın kazanır ve diğer tüm madrabaz işaretleri kaldırılır.\nAktif: Akshan 2 saniyeliğine veya bir duvarın ya da çalının yakınındaysa sınırsız süreliğine kamuflaja bürünür. Ayrıca Akshan bu şekilde kamuflaja bürünmüş halde madrabazlara doğru ilerlerken 80/90/100/110/120 Hareket Hızı kazanır ve eksik manasının %12 kadarını yeniler.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Akshan'ın takım arkadaşlarını katleden rakip şampiyonlar <number of=\"VengeanceDuration\">60</number> saniyeliğine <keywordMajor>madrabaz</keywordMajor> olur. Akshan'ın hasar verdiği <keywordMajor>madrabaz</keywordMajor> sonraki <number of=\"RecentlyDamagedWindow\">3</number> saniye içinde alt edilirse Akshan ile ortağı <number of=\"GoldReward\">200</number> Altın kazanır ve diğer tüm <keywordMajor>madrabaz</keywordMajor> işaretleri kaldırılır.<br><br><spellActive>Aktif:</spellActive> Akshan <number of=\"WallGracePeriod\">2</number> saniyeliğine veya bir duvarın ya da çalının yakınındaysa sınırsız süreliğine <keywordStealth>kamuflaja bürünür</keywordStealth>. Ayrıca Akshan bu şekilde <keywordStealth>kamuflaja bürünmüş</keywordStealth> halde <keywordMajor>madrabazlara</keywordMajor> doğru ilerlerken <speed><number of=\"MSValue\">80/90/100/110/120</number> Hareket Hızı</speed> kazanır ve <scaleMana>eksik manasının %<number of=\"MissingManaRegen\" times=\"100\">12</number> kadarını yeniler</scaleMana>."
+                },
+                "KIWI": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "Pasif: Akshan'ın takım arkadaşlarını katleden rakip şampiyonlar 10 saniyeliğine madrabaz olur. Akshan'ın hasar verdiği madrabaz sonraki 3 saniye içinde alt edilirse Akshan 100 Altın kazanır, katledilen takım arkadaşlarını diriltir ve diğer tüm madrabaz işaretleri kaldırılır.\nAktif: Akshan 2 saniyeliğine veya bir duvarın ya da çalının yakınındaysa sınırsız süreliğine kamuflaja bürünür. Ayrıca Akshan bu şekilde kamuflaja bürünmüş halde madrabazlara doğru ilerlerken 80/90/100/110/120 Hareket Hızı kazanır ve eksik manasının %12 kadarını yeniler.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Akshan'ın takım arkadaşlarını katleden rakip şampiyonlar <number of=\"VengeanceDuration\">10</number> saniyeliğine <keywordMajor>madrabaz</keywordMajor> olur. Akshan'ın hasar verdiği <keywordMajor>madrabaz</keywordMajor> sonraki <number of=\"RecentlyDamagedWindow\">3</number> saniye içinde alt edilirse Akshan <number of=\"GoldReward\">100</number> Altın kazanır, katledilen takım arkadaşlarını diriltir ve diğer tüm <keywordMajor>madrabaz</keywordMajor> işaretleri kaldırılır.<br><br><spellActive>Aktif:</spellActive> Akshan <number of=\"WallGracePeriod\">2</number> saniyeliğine veya bir duvarın ya da çalının yakınındaysa sınırsız süreliğine <keywordStealth>kamuflaja bürünür</keywordStealth>. Ayrıca Akshan bu şekilde <keywordStealth>kamuflaja bürünmüş</keywordStealth> halde <keywordMajor>madrabazlara</keywordMajor> doğru ilerlerken <speed><number of=\"MSValue\">80/90/100/110/120</number> Hareket Hızı</speed> kazanır ve <scaleMana>eksik manasının %<number of=\"MissingManaRegen\" times=\"100\">12</number> kadarını yeniler</scaleMana>."
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.5,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5500
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AkshanE",
+            "name": "Kahraman Sallanışı",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Akshan kancasıyla bir yüzey şekline bağlanır ve daha sonra onun etrafında sallanarak en yakınındaki rakibe art arda ateş eder. Halatı erken bırakabilir veya bir şampiyon ya da yüzey şekline çarparsa yere iner.",
+            "description": "İlk Kullanım: Akshan isabet ettiği ilk yüzey şekline tutunan bir kanca atar.\nİkinci Kullanım: Akshan yüzey şeklinin etrafında sallanarak en yakındaki rakibe durmadan ateş açar. Atış başına 12/21/30/39/48 (+25% SG) (+3.6/6.3/9/11.7/14.4 × ilave Saldırı Hızı) (+7.5% SG × ilave Saldırı Hızı) Fiziksel Hasar verir.\nÜçüncü Kullanım: Akshan son bir atış yaparak ipten atlar.\nBir rakip şampiyona veya yüzey şekline çarpmak sallanmayı erken sonlandırır.\nŞampiyon alt etmek bu yeteneğin bekleme süresini yeniler.",
+            "details": "Akshan ateş ederken Kirli Dövüş'le işaretlenen şampiyonlara öncelik verir.\nHasarı ilave saldırı hızının %30 kadarına eşdeğer miktarda artar.\nSaldırılar isabet ve saldırı etkilerini %30 verimlilikle uygular.\nSaldırılar kritik vuruş yaparak 18/31.5/45/58.5/72 (+37.5% SG) (+5.4/9.45/13.5/17.55/21.6 × ilave Saldırı Hızı) (+11.25% SG × ilave Saldırı Hızı) Fiziksel Hasar verir.",
+            "markup": "<spellActive>İlk Kullanım:</spellActive> Akshan isabet ettiği ilk yüzey şekline tutunan bir kanca atar.<br><br><spellActive>İkinci Kullanım:</spellActive> Akshan yüzey şeklinin etrafında sallanarak en yakındaki rakibe durmadan ateş açar. Atış başına <physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+25% SG) (+3.6/6.3/9/11.7/14.4 × ilave Saldırı Hızı) (+7.5% SG × ilave Saldırı Hızı)</number> Fiziksel Hasar</physicalDamage> verir.<br><br><spellActive>Üçüncü Kullanım:</spellActive> Akshan son bir atış yaparak ipten atlar.<br><br>Bir rakip şampiyona veya yüzey şekline çarpmak sallanmayı erken sonlandırır.<br><br>Şampiyon alt etmek bu yeteneğin bekleme süresini yeniler.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "12/21/30/39/48"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "AnchorLifetime": [
+                    3
+                ],
+                "AttackFrequency": [
+                    0.2
+                ],
+                "AttackSpeedCoefficient": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    12,
+                    21,
+                    30,
+                    39,
+                    48
+                ],
+                "CritDamageMod": [
+                    0.5
+                ],
+                "DistanceShiftTowardsWall": [
+                    175
+                ],
+                "E3LockoutDuration": [
+                    0.5
+                ],
+                "EdgeToEdgeCollisionRadius": [
+                    50
+                ],
+                "MinJumpbackDistance": [
+                    250
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "ResetCooldownToSet": [
+                    0.5
+                ],
+                "SpinDuration": [
+                    25000
+                ],
+                "TimeToCastE2": [
+                    2
+                ]
+            },
+            "formulas": {
+                "CriticalCalc": {
+                    "text": "18/31.5/45/58.5/72 (+37.5% SG) (+5.4/9.45/13.5/17.55/21.6 × ilave Saldırı Hızı) (+11.25% SG × ilave Saldırı Hızı)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12.5% SG",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "3.75% SG × ilave Saldırı Hızı",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed*crit damage",
+                            "text": "7.5% SG × ilave Saldırı Hızı",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "25% SG",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.8/3.15/4.5/5.85/7.2 × ilave Saldırı Hızı",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed*crit damage",
+                            "text": "3.6/6.3/9/11.7/14.4 × ilave Saldırı Hızı",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "12/21/30/39/48",
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        }
+                    ]
+                },
+                "DamageToDeal": {
+                    "text": "12/21/30/39/48 (+25% SG) (+3.6/6.3/9/11.7/14.4 × ilave Saldırı Hızı) (+7.5% SG × ilave Saldırı Hızı)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                21,
+                                30,
+                                39,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% SG",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "7.5% SG × ilave Saldırı Hızı",
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "3.6/6.3/9/11.7/14.4 × ilave Saldırı Hızı",
+                            "values": [
+                                3.6,
+                                6.3,
+                                9,
+                                11.7,
+                                14.4
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.225
+                        ],
+                        "EdgeToEdgeCollisionRadius": [
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalCalc": {
+                            "text": "18/31.5/45/58.5/72 (+33.75% SG) (+5.4/9.45/13.5/17.55/21.6 × ilave Saldırı Hızı) (+10.13% SG × ilave Saldırı Hızı)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "11.25% SG",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "3.38% SG × ilave Saldırı Hızı",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed*crit damage",
+                                    "text": "6.75% SG × ilave Saldırı Hızı",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "22.5% SG",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "1.8/3.15/4.5/5.85/7.2 × ilave Saldırı Hızı",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed*crit damage",
+                                    "text": "3.6/6.3/9/11.7/14.4 × ilave Saldırı Hızı",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "12/21/30/39/48",
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamageToDeal": {
+                            "text": "12/21/30/39/48 (+22.5% SG) (+3.6/6.3/9/11.7/14.4 × ilave Saldırı Hızı) (+6.75% SG × ilave Saldırı Hızı)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        21,
+                                        30,
+                                        39,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "22.5% SG",
+                                    "values": [
+                                        0.225
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "6.75% SG × ilave Saldırı Hızı",
+                                    "values": [
+                                        0.0675
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "3.6/6.3/9/11.7/14.4 × ilave Saldırı Hızı",
+                                    "values": [
+                                        3.6,
+                                        6.3,
+                                        9,
+                                        11.7,
+                                        14.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "İlk Kullanım: Akshan isabet ettiği ilk yüzey şekline tutunan bir kanca atar.\nİkinci Kullanım: Akshan yüzey şeklinin etrafında sallanarak en yakındaki rakibe durmadan ateş açar. Atış başına 12/21/30/39/48 (+22.5% SG) (+3.6/6.3/9/11.7/14.4 × ilave Saldırı Hızı) (+6.75% SG × ilave Saldırı Hızı) Fiziksel Hasar verir.\nÜçüncü Kullanım: Akshan son bir atış yaparak ipten atlar.\nBir rakip şampiyona veya yüzey şekline çarpmak sallanmayı erken sonlandırır.\nŞampiyon alt etmek bu yeteneğin bekleme süresini yeniler.",
+                    "markup": "<spellActive>İlk Kullanım:</spellActive> Akshan isabet ettiği ilk yüzey şekline tutunan bir kanca atar.<br><br><spellActive>İkinci Kullanım:</spellActive> Akshan yüzey şeklinin etrafında sallanarak en yakındaki rakibe durmadan ateş açar. Atış başına <physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+22.5% SG) (+3.6/6.3/9/11.7/14.4 × ilave Saldırı Hızı) (+6.75% SG × ilave Saldırı Hızı)</number> Fiziksel Hasar</physicalDamage> verir.<br><br><spellActive>Üçüncü Kullanım:</spellActive> Akshan son bir atış yaparak ipten atlar.<br><br>Bir rakip şampiyona veya yüzey şekline çarpmak sallanmayı erken sonlandırır.<br><br>Şampiyon alt etmek bu yeteneğin bekleme süresini yeniler."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AkshanEAttack",
+                    "speed": 3000,
+                    "width": 60,
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "AkshanEMissile",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalCounterClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "AkshanR",
+            "name": "Kısasa Kısas",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2500
+            ],
+            "summary": "Akshan bir rakip şampiyona kilitlenerek silahına mermi doldurmaya başlar. Yoğunlaşma sona erdiğinde doldurduğu tüm mermileri ateşleyerek isabet alan ilk şampiyona, minyona veya yapıya eksik cana bağlı olarak hasar verir.",
+            "description": "Akshan bir şampiyona kilitlenir ve silahını 2.5 saniyeye kadar aşırı yükleyerek en fazla 5/6/7 mermi doldurur.\nYeniden Kullanım: Akshan doldurduğu mermileri ateşler. Mermilerin her biri isabet ettiği ilk rakibe veya yapıya en az 25/35/45 (+15% SG) (+7.5/10.5/13.5 × Kritik Vuruş İhtimali) (+4.5% SG × Kritik Vuruş İhtimali) Fiziksel Hasar verir. Bu hasar hedefin eksik canına bağlı olarak artarak en fazla 75/105/135 (+45% SG) (+22.5/31.5/40.5 × Kritik Vuruş İhtimali) (+13.5% SG × Kritik Vuruş İhtimali) Fiziksel Hasar olabilir.",
+            "details": "Mermiler minyonları infaz eder ve isabet ile saldırı etkilerini %30 Hasar ile, can çalma etkisini ise tam verimlilikle uygular.\nMermi hasarı, kritik vuruş ihtimalinin ve kritik vuruş hasarının %30 kadarına bağlı olarak artar.",
+            "markup": "Akshan bir şampiyona kilitlenir ve silahını <number of=\"ChannelDuration\">2.5</number> saniyeye kadar aşırı yükleyerek en fazla <number of=\"NumberOfBullets\">5/6/7</number> mermi doldurur.<br><br><recast>Yeniden Kullanım:</recast> Akshan doldurduğu mermileri ateşler. Mermilerin her biri isabet ettiği ilk rakibe veya yapıya en az <physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+15% SG) (+7.5/10.5/13.5 × Kritik Vuruş İhtimali) (+4.5% SG × Kritik Vuruş İhtimali)</number> Fiziksel Hasar</physicalDamage> verir. Bu hasar hedefin eksik canına bağlı olarak artarak en fazla <physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+45% SG) (+22.5/31.5/40.5 × Kritik Vuruş İhtimali) (+13.5% SG × Kritik Vuruş İhtimali)</number> Fiziksel Hasar</physicalDamage> olabilir.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Azami Mermi",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "25/35/45"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "BonusDamage": [
+                    25,
+                    35,
+                    45
+                ],
+                "CastTimePerBullet": [
+                    0.15
+                ],
+                "ChannelDuration": [
+                    2.5
+                ],
+                "CritDamageMod": [
+                    0.3
+                ],
+                "GraceCooldown": [
+                    5
+                ],
+                "MaxIncrease": [
+                    3
+                ],
+                "MinimumChannelDuration": [
+                    0.5
+                ],
+                "NumberOfBullets": [
+                    5,
+                    6,
+                    7
+                ],
+                "OnHitRatio": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "DamagePerBulletWithCrit": {
+                    "text": "25/35/45 (+15% SG) (+7.5/10.5/13.5 × Kritik Vuruş İhtimali) (+4.5% SG × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% SG",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-4.5% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                -0.045
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "9% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-7.5/-10.5/-13.5 × Kritik Vuruş İhtimali",
+                            "values": [
+                                -7.5,
+                                -10.5,
+                                -13.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "15/21/27 × Kritik Vuruş İhtimali",
+                            "values": [
+                                7.5,
+                                10.5,
+                                13.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerBullet": {
+                    "text": "75/105/135 (+45% SG) (+22.5/31.5/40.5 × Kritik Vuruş İhtimali) (+13.5% SG × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "45% SG",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-13.5% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                -0.135
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "27% SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22.5/-31.5/-40.5 × Kritik Vuruş İhtimali",
+                            "values": [
+                                -22.5,
+                                -31.5,
+                                -40.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "45/63/81 × Kritik Vuruş İhtimali",
+                            "values": [
+                                22.5,
+                                31.5,
+                                40.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerBulletWithCrit": {
+                            "text": "25/35/45 (+20% SG) (+7.5/10.5/13.5 × Kritik Vuruş İhtimali) (+6% SG × Kritik Vuruş İhtimali)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "20% SG",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-6% SG × Kritik Vuruş İhtimali",
+                                    "values": [
+                                        -0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "12% SG × Kritik Vuruş İhtimali",
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-7.5/-10.5/-13.5 × Kritik Vuruş İhtimali",
+                                    "values": [
+                                        -7.5,
+                                        -10.5,
+                                        -13.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "15/21/27 × Kritik Vuruş İhtimali",
+                                    "values": [
+                                        7.5,
+                                        10.5,
+                                        13.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamagePerBullet": {
+                            "text": "75/105/135 (+60% SG) (+22.5/31.5/40.5 × Kritik Vuruş İhtimali) (+18% SG × Kritik Vuruş İhtimali)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "60% SG",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-18% SG × Kritik Vuruş İhtimali",
+                                    "values": [
+                                        -0.18
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "36% SG × Kritik Vuruş İhtimali",
+                                    "values": [
+                                        0.18
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22.5/-31.5/-40.5 × Kritik Vuruş İhtimali",
+                                    "values": [
+                                        -22.5,
+                                        -31.5,
+                                        -40.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "45/63/81 × Kritik Vuruş İhtimali",
+                                    "values": [
+                                        22.5,
+                                        31.5,
+                                        40.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akshan bir şampiyona kilitlenir ve silahını 2.5 saniyeye kadar aşırı yükleyerek en fazla 5/6/7 mermi doldurur.\nYeniden Kullanım: Akshan doldurduğu mermileri ateşler. Mermilerin her biri isabet ettiği ilk rakibe veya yapıya en az 25/35/45 (+20% SG) (+7.5/10.5/13.5 × Kritik Vuruş İhtimali) (+6% SG × Kritik Vuruş İhtimali) Fiziksel Hasar verir. Bu hasar hedefin eksik canına bağlı olarak artarak en fazla 75/105/135 (+60% SG) (+22.5/31.5/40.5 × Kritik Vuruş İhtimali) (+18% SG × Kritik Vuruş İhtimali) Fiziksel Hasar olabilir.",
+                    "markup": "Akshan bir şampiyona kilitlenir ve silahını <number of=\"ChannelDuration\">2.5</number> saniyeye kadar aşırı yükleyerek en fazla <number of=\"NumberOfBullets\">5/6/7</number> mermi doldurur.<br><br><recast>Yeniden Kullanım:</recast> Akshan doldurduğu mermileri ateşler. Mermilerin her biri isabet ettiği ilk rakibe veya yapıya en az <physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+20% SG) (+7.5/10.5/13.5 × Kritik Vuruş İhtimali) (+6% SG × Kritik Vuruş İhtimali)</number> Fiziksel Hasar</physicalDamage> verir. Bu hasar hedefin eksik canına bağlı olarak artarak en fazla <physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+60% SG) (+22.5/31.5/40.5 × Kritik Vuruş İhtimali) (+18% SG × Kritik Vuruş İhtimali)</number> Fiziksel Hasar</physicalDamage> olabilir."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.5
+            ],
+            "missiles": [
+                {
+                    "spell": "AkshanRAmmo",
+                    "movement": "circle",
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanRMissile",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Hareketli",
+        "Görünmezlik"
+    ],
+    "since": "11.15",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01639
+        }
+    ],
+    "attack": {
+        "castTime": 0.20898642,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AkshanBasicAttack",
+            "castTime": 0.2,
+            "totalTime": 1.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "AkshanCritAttack",
+            "spellSpeed": 20,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack2",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack3",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

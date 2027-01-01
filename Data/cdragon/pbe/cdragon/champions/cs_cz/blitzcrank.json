@@ -1,0 +1,802 @@
+{
+    "id": 53,
+    "alias": "Blitzcrank",
+    "name": "Blitzcrank",
+    "title": "Velký parní golem",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/53.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 109,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 267,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ManaBarrierIcon",
+            "name": "Manová bariéra",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankp.png",
+            "ranks": 1,
+            "summary": "Když Blitzcrankovi povážlivě klesne zdraví, získá štít, jehož síla se odvíjí od jeho many.",
+            "description": "Když Blitzcrankovi klesne zdraví pod 10%, získá na 30 sek. štít o síle 35% maximální many bodů.",
+            "markup": "Když Blitzcrankovi klesne zdraví pod <number of=\"ShieldDuration\" unit=\"%\">10%</number>, získá na <number of=\"HealthThreshold\" times=\"100\">30</number> sek. <shield>štít o síle <number of=\"ShieldAmount\">35% maximální many</number> bodů</shield>.",
+            "values": {
+                "Cooldown": [
+                    90
+                ],
+                "HealthThreshold": [
+                    0.3
+                ],
+                "ManaPercent": [
+                    0.35
+                ],
+                "ManaRatio": [
+                    1
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "35% maximální many",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% maximální many",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            20
+                        ],
+                        "ManaRatio": [
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RocketGrab",
+            "name": "Raketový úchop",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankq.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1079
+            ],
+            "summary": "Blitzcrank vystřelí svou pravou ruku, která popadne prvního protivníka, na kterého narazí. Způsobí mu tím poškození a přitáhne jej k sobě.",
+            "description": "Blitzcrank vystřelí svou pravačku, přitáhne k sobě prvního zasaženého nepřítele a způsobí mu 110/160/210/260/310 (+120% SS) bodů magického poškození.",
+            "markup": "Blitzcrank vystřelí svou pravačku, <status>přitáhne</status> k sobě prvního zasaženého nepřítele a způsobí mu <magicDamage><number of=\"TotalDamage\">110/160/210/260/310 (+120% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "110/160/210/260/310"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "CherryBonusHaste": [
+                    0
+                ],
+                "LolipopLength": [
+                    70
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "110/160/210/260/310 (+120% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% SS",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ],
+                        "CherryBonusHaste": [
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "110/160/210/260/310 (+150% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        160,
+                                        210,
+                                        260,
+                                        310
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% SS",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Blitzcrank vystřelí svou pravačku, přitáhne k sobě prvního zasaženého nepřítele a způsobí mu 110/160/210/260/310 (+150% SS) bodů magického poškození.",
+                    "markup": "Blitzcrank vystřelí svou pravačku, <status>přitáhne</status> k sobě prvního zasaženého nepřítele a způsobí mu <magicDamage><number of=\"TotalDamage\">110/160/210/260/310 (+150% SS)</number> bodů magického poškození</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RocketGrabMissile",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1079
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Overdrive",
+            "name": "Turbo",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankw.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Blitzcrank aktivuje turbodmychadlo, čímž se mu výrazně zvýší rychlost pohybu i útoků. Po skončení efektu je dočasně zpomalený.",
+            "description": "Blitzcrank se uvede do stavu superrychlosti, čímž na 5 sek. získá 60/65/70/75/80%, postupně se snižující bonus k rychlosti pohybu a 30/40/50/60/70% k rychlosti útoků.\nPoté bude Blitzcrank na 1.5 sek. zpomalený o 30%.",
+            "details": "Bonus k rychlosti pohybu se během 2.5 sek. sníží na 10%.",
+            "markup": "Blitzcrank se uvede do stavu superrychlosti, čímž na <number of=\"Duration\">5</number> sek. získá <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">60/65/70/75/80%</number>, postupně se snižující bonus k rychlosti pohybu</speed> a <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> k rychlosti útoků</attackSpeed>.<br><br>Poté bude Blitzcrank na <number of=\"SlowDuration\">1.5</number> sek. <status>zpomalený</status> o <number of=\"MoveSpeedModReduction\" times=\"100\" unit=\"%\">30%</number>.",
+            "levelUp": [
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Rychlost útoků",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "Duration": [
+                    5
+                ],
+                "MoveSpeedMod": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "MoveSpeedModMin": [
+                    0.1
+                ],
+                "MoveSpeedModMinTime": [
+                    2.5
+                ],
+                "MoveSpeedModReduction": [
+                    0.3
+                ],
+                "PercentHealthDamage": [
+                    0.01
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{c01903c1}": {
+                    "text": "60–220 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140,
+                                160,
+                                165,
+                                170,
+                                175,
+                                180,
+                                185,
+                                190,
+                                195,
+                                200,
+                                205,
+                                210,
+                                215,
+                                220
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackSpeedMod": [
+                            0.7,
+                            0.75,
+                            0.8,
+                            0.85,
+                            0.9
+                        ],
+                        "MoveSpeedModReduction": [
+                            0.2
+                        ],
+                        "SlowDuration": [
+                            1
+                        ]
+                    },
+                    "description": "Blitzcrank se uvede do stavu superrychlosti, čímž na 5 sek. získá 60/65/70/75/80%, postupně se snižující bonus k rychlosti pohybu a 70/75/80/85/90% k rychlosti útoků.\nPoté bude Blitzcrank na 1 sek. zpomalený o 20%.",
+                    "markup": "Blitzcrank se uvede do stavu superrychlosti, čímž na <number of=\"Duration\">5</number> sek. získá <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">60/65/70/75/80%</number>, postupně se snižující bonus k rychlosti pohybu</speed> a <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">70/75/80/85/90%</number> k rychlosti útoků</attackSpeed>.<br><br>Poté bude Blitzcrank na <number of=\"SlowDuration\">1</number> sek. <status>zpomalený</status> o <number of=\"MoveSpeedModReduction\" times=\"100\" unit=\"%\">20%</number>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PowerFist",
+            "name": "Silopěst",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcranke.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Blitzcrank nabije svou pěst, jeho následující útok tak způsobí dvojnásobné poškození a vyhodí cíl do vzduchu.",
+            "description": "Blitzcrank nabije svou pěst, takže příštím útokem svůj cíl na 1 sek. vyhodí do vzduchu a způsobí mu 200% ÚP (+25% SS) bodů fyzického poškození.",
+            "markup": "Blitzcrank nabije svou pěst, takže příštím útokem svůj cíl na <number of=\"CCDuration\">1</number> sek. <status>vyhodí do vzduchu</status> a způsobí mu <physicalDamage><number of=\"TotalDamage\">200% ÚP (+25% SS)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "7/6.5/6/5.5/5"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200% ÚP (+25% SS)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% ÚP",
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{a9d6b924}": {
+                    "text": "175% ÚP (+125% SS)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "175% ÚP",
+                            "values": [
+                                1.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% SS",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "StaticField",
+            "name": "Statické pole",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankr.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                40,
+                20
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Nepřátelé, na které Blitzcrank zaútočí, budou označení a po 1 sek. utrpí poškození elektrickým výbojem. Blitzcrank může tuto schopnost také aktivovat, čímž z okolních nepřátel odstraní štíty, způsobí jim poškození a na chvíli je umlčí.",
+            "description": "Pasivní efekt: Když je tato schopnost k dispozici, jsou Blitzcrankovy pěsti nabité energií a označují nepřátele, na které zaútočí. Po uplynutí 1 sekundy projde protivníky výboj, který jim způsobí 50/100/150 (+30/40/50% SS) (+2% maximální many) bodů magického poškození.\nAktivace: Blitzcrank se nabije energií, čímž způsobí okolním nepřátelům 275/400/525 (+100% SS) bodů magického poškození a na 0.5 sek. je umlčí. Zároveň jim zničí štíty.",
+            "details": "Příšerám schopnost neničí štíty.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Když je tato schopnost k dispozici, jsou Blitzcrankovy pěsti nabité energií a označují nepřátele, na které zaútočí. Po uplynutí 1 sekundy projde protivníky výboj, který jim způsobí <magicDamage><number of=\"PassiveDamage\">50/100/150 (+30/40/50% SS) (+2% maximální many)</number> bodů magického poškození</magicDamage>.<br><br><spellActive>Aktivace:</spellActive> Blitzcrank se nabije energií, čímž způsobí okolním nepřátelům <magicDamage><number of=\"ActiveDamage\">275/400/525 (+100% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SilenceDuration\">0.5</number> sek. je <status>umlčí</status>. Zároveň jim zničí štíty.",
+            "levelUp": [
+                {
+                    "name": "Základní pasivní poškození",
+                    "text": "50/100/150"
+                },
+                {
+                    "name": "Závislost pasivní schopnosti na síle schopností",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Základní aktivovatelné poškození",
+                    "text": "275/400/525"
+                },
+                {
+                    "name": "Přebíjecí doba aktivovatelného efektu",
+                    "text": "60/40/20"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveBaseDamage": [
+                    275,
+                    400,
+                    525
+                ],
+                "ActiveRange": [
+                    600
+                ],
+                "PassiveAPRatio": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "PassiveBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "PassiveManaRatio": [
+                    0.05
+                ],
+                "SilenceDuration": [
+                    0.5
+                ],
+                "ZapCountdown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "275/400/525 (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                275,
+                                400,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "50/100/150 (+30/40/50% SS) (+2% maximální many)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30/40/50% SS",
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% maximální many",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveAPRatio": [
+                            1.3
+                        ],
+                        "PassiveAPRatio": [
+                            0.4,
+                            0.5,
+                            0.6
+                        ],
+                        "PassiveBaseDamage": [
+                            60,
+                            110,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "275/400/525 (+130% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        275,
+                                        400,
+                                        525
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% SS",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveDamage": {
+                            "text": "60/110/160 (+40/50/60% SS) (+2% maximální many)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40/50/60% SS",
+                                    "values": [
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% maximální many",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivní efekt: Když je tato schopnost k dispozici, jsou Blitzcrankovy pěsti nabité energií a označují nepřátele, na které zaútočí. Po uplynutí 1 sekundy projde protivníky výboj, který jim způsobí 60/110/160 (+40/50/60% SS) (+2% maximální many) bodů magického poškození.\nAktivace: Blitzcrank se nabije energií, čímž způsobí okolním nepřátelům 275/400/525 (+130% SS) bodů magického poškození a na 0.5 sek. je umlčí. Zároveň jim zničí štíty.",
+                    "markup": "<spellPassive>Pasivní efekt:</spellPassive> Když je tato schopnost k dispozici, jsou Blitzcrankovy pěsti nabité energií a označují nepřátele, na které zaútočí. Po uplynutí 1 sekundy projde protivníky výboj, který jim způsobí <magicDamage><number of=\"PassiveDamage\">60/110/160 (+40/50/60% SS) (+2% maximální many)</number> bodů magického poškození</magicDamage>.<br><br><spellActive>Aktivace:</spellActive> Blitzcrank se nabije energií, čímž způsobí okolním nepřátelům <magicDamage><number of=\"ActiveDamage\">275/400/525 (+130% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SilenceDuration\">0.5</number> sek. je <status>umlčí</status>. Zároveň jim zničí štíty."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Zahajovač bojů",
+        "Omezující efekty"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0417
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BlitzcrankBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "BlitzcrankCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BlitzcrankBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

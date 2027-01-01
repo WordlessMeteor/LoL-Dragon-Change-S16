@@ -1,0 +1,722 @@
+{
+    "id": 60021,
+    "alias": "Jade_MissFortune",
+    "name": "好运姐",
+    "title": "赏金猎人",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60021.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 22,
+        "armorPerLevel": 3,
+        "attackDamage": 49.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3.01,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 250,
+        "manaPerLevel": 38,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MissFortunePassive",
+            "name": "趾高气扬",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_strut.png",
+            "ranks": 1,
+            "summary": "好运姐的移动速度已提升，持续至她在战斗中受到攻击为止。",
+            "description": "如果在5秒内未受到攻击，好运姐额外获得25移动速度。此加成每秒都会提升，最高可达到70点。",
+            "markup": "如果在<number of=\"DurationMin\">5</number>秒内未受到攻击，好运姐额外获得<speed><number of=\"MinimumSpeed\">25</number>移动速度</speed>。此加成每秒都会提升，最高可达到<number of=\"MaximumSpeed\">70</number>点。",
+            "values": {
+                "DurationMin": [
+                    5
+                ],
+                "MaximumSpeed": [
+                    70
+                ],
+                "MinimumSpeed": [
+                    25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MissFortuneRicochetShot",
+            "name": "弹射",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_doubleup.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                650
+            ],
+            "summary": "好运姐向敌人射出一颗子弹，伤害敌人及其身后的目标。",
+            "description": "好运姐朝一个敌方目标射击，造成35/70/105/140/175 (+75% 攻击力)物理伤害，并对第一个目标身后的另一个敌方目标造成42/84/126/168/210 (+90% 攻击力)物理伤害。施加命中效果。",
+            "markup": "好运姐朝一个敌方目标射击，造成<physicalDamage><number of=\"TotalDamage\">35/70/105/140/175 (+75% 攻击力)</number>物理伤害</physicalDamage>，并对第一个目标身后的另一个敌方目标造成<physicalDamage><number of=\"{ce5e078d}\">42/84/126/168/210 (+90% 攻击力)</number>物理伤害</physicalDamage>。施加命中效果。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "伤害",
+                    "text": "35/70/105/140/175"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.75
+                ],
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    35,
+                    70,
+                    105,
+                    140,
+                    175
+                ],
+                "BounceRange": [
+                    500
+                ],
+                "RicochetBonus": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/70/105/140/175 (+75% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% 攻击力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{ce5e078d}": {
+                    "text": "42/84/126/168/210 (+90% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                84,
+                                126,
+                                168,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% 攻击力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_MissFortuneRShotExtra",
+                    "speed": 1400,
+                    "castRange": [
+                        575
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneRicochetShot",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneRicochetShotDud",
+                    "speed": 400,
+                    "width": 60,
+                    "castRange": [
+                        176
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MissFortuneViciousStrikes",
+            "name": "厄运连射",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_impureshots.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                600
+            ],
+            "summary": "好运姐每次普攻都会被动提高对同一目标造成的伤害。此技能可以主动激活，提升好运姐的攻击速度，并使她的普攻降低目标受到的治疗效果。",
+            "description": "被动：好运姐每次普攻都会对目标造成6/8/10/12/14 (+5% 法术强度)魔法伤害，可在同一目标身上叠加最多4层。\n最大额外伤害：24/32/40/48/56 (+20% 法术强度)\n主动：好运姐的攻击速度提升30/35/40/45/50%，持续6秒，且她的普攻会对目标施加50%重创效果，持续3秒。",
+            "details": "重创：降低治疗和回复效果的效能。",
+            "markup": "<font color='#FF9900'>被动：</font>好运姐每次普攻都会对目标造成<magicDamage><number of=\"{7a5be266}\">6/8/10/12/14 (+5% 法术强度)</number>魔法伤害</magicDamage>，可在同一目标身上叠加最多<number of=\"MaxStacks\">4</number>层。<br><magicDamage>最大额外伤害：<number of=\"{9926de8a}\">24/32/40/48/56 (+20% 法术强度)</number></magicDamage><br><br><font color='#FF9900'>主动：</font>好运姐的<attackSpeed>攻击速度</attackSpeed>提升<attackSpeed><number of=\"ASMod\" unit=\"%\">30/35/40/45/50%</number></attackSpeed>，持续<number of=\"ActiveDuration\">6</number>秒，且她的普攻会对目标施加<keyword>50%重创</keyword>效果，持续3秒。",
+            "levelUp": [
+                {
+                    "name": "每层叠加伤害",
+                    "text": "6/8/10/12/14"
+                },
+                {
+                    "name": "最高额外伤害",
+                    "text": "24/32/40/48/56"
+                },
+                {
+                    "name": "攻速%",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ASMod": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "ActiveDuration": [
+                    6
+                ],
+                "DamageOnHItPerStack": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ],
+                "DamageOnHitPerStackAPRatio": [
+                    0.05
+                ],
+                "GrievousAmount": [
+                    0.5
+                ],
+                "GrievousDuration": [
+                    3
+                ],
+                "MaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{7a5be266}": {
+                    "text": "6/8/10/12/14 (+5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                8,
+                                10,
+                                12,
+                                14
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 法术强度",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "{9926de8a}": {
+                    "text": "24/32/40/48/56 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                32,
+                                40,
+                                48,
+                                56
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MissFortuneScattershot",
+            "name": "枪林弹雨",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_makeitrain.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                800
+            ],
+            "summary": "好运姐朝一个区域发射弹雨，对敌人造成数波伤害和减速效果。",
+            "description": "好运姐向空中射出数百发子弹，在2秒内造成95/155/215/275/335 (+80% 法术强度)魔法伤害，并使被命中的敌人减速20/28/36/44/52%。",
+            "markup": "好运姐向空中射出数百发子弹，在<number of=\"Duration\">2</number>秒内造成<magicDamage><number of=\"TotalDamage\">95/155/215/275/335 (+80% 法术强度)</number>魔法伤害</magicDamage>，并使被命中的敌人<status>减速</status><number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/28/36/44/52%</number>。",
+            "levelUp": [
+                {
+                    "name": "每秒造成伤害",
+                    "text": "95/155/215/275/335"
+                },
+                {
+                    "name": "缓速",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    95,
+                    155,
+                    215,
+                    275,
+                    335
+                ],
+                "Duration": [
+                    2
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.28,
+                    -0.36,
+                    -0.44,
+                    -0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "95/155/215/275/335 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                155,
+                                215,
+                                275,
+                                335
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MissFortuneBulletTime",
+            "name": "弹幕",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_bullettime.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "好运姐在她前方的锥形范围内倾泻弹幕，对敌人造成大量伤害。",
+            "description": "好运姐在她前方的锥形范围内倾泻弹幕，持续2秒，每颗子弹造成65/95/125 (+30% 法术强度) (+45% 额外攻击力)物理伤害（总伤害：520/760/1000 (+240% 法术强度) (+360% 额外攻击力)）。",
+            "markup": "好运姐在她前方的锥形范围内倾泻弹幕，持续<number of=\"ChannelDuration\">2</number>秒，每颗子弹造成<physicalDamage><number of=\"PhysicalDamagePerWave\">65/95/125 (+30% 法术强度) (+45% 额外攻击力)</number>物理伤害</physicalDamage>（<physicalDamage>总伤害：<number of=\"TotalDamage\">520/760/1000 (+240% 法术强度) (+360% 额外攻击力)</number></physicalDamage>）。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "65/95/125"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.45
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamagePerWave": [
+                    65,
+                    95,
+                    125
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "TotalWaves": [
+                    8
+                ]
+            },
+            "formulas": {
+                "PhysicalDamagePerWave": {
+                    "text": "65/95/125 (+30% 法术强度) (+45% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% 额外攻击力",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "520/760/1000 (+240% 法术强度) (+360% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                520,
+                                760,
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "240% 法术强度",
+                            "values": [
+                                2.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "360% 额外攻击力",
+                            "values": [
+                                3.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.001,
+            "missiles": [
+                {
+                    "spell": "Jade_MissFortuneBulletEMPTY",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneBullets",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "范围伤害",
+        "爆发型"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.22561988,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MissFortuneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MissFortuneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MissFortuneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

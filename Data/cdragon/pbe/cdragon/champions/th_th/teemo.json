@@ -1,0 +1,1187 @@
+{
+    "id": 17,
+    "alias": "Teemo",
+    "name": "Teemo",
+    "title": "หน่วยสอดแนมผู้ว่องไว",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/17.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 615,
+        "healthPerLevel": 104,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 334,
+        "manaPerLevel": 25,
+        "manaRegen": 1.92,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TeemoPassive",
+            "name": "Guerrilla Warfare",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemopassive.png",
+            "ranks": 1,
+            "summary": "หาก Teemo ยืนนิ่งโดยไม่ได้ทำอะไรในระยะเวลาสั้น ๆ เขาจะหายตัวไปอย่างแนบเนียน และหากเขายังอยู่ในพุ่มไม้ Teemo จะสามารถหายตัวและคงการหายตัวนั้นได้แม้จะเคลื่อนที่อยู่ เมื่อออกจากการหายตัว Teemo จะได้รับ Element of Surprise ทำให้มีความเร็วโจมตีเพิ่มขึ้นชั่วขณะ",
+            "description": "หาก Teemo ยืนเฉย ๆ เป็นเวลา 1.5 วินาที โดยไม่ได้รับความเสียหายใด ๆ เขาจะได้รับสถานะล่องหนจนกว่าเขาจะเคลื่อนที่ ในระหว่างที่อยู่ในพุ่มไม้ เขายังคงล่องหนในขณะที่สามารถเคลื่อนที่ได้\nเมื่อออกจากเอฟเฟกต์ล่องหน Teemo จะได้รับความเร็วโจมตี 20/40/60/80% (เลเวล 1/5/10/15) เป็นเวลา 5 วินาที",
+            "details": "ยูนิตล่องหนจะไม่ถูกเผยตัวนอกจากป้อมปราการหรือ True Sight",
+            "markup": "หาก Teemo ยืนเฉย ๆ เป็นเวลา <number of=\"StealthCooldownDuration\">1.5</number> วินาที โดยไม่ได้รับความเสียหายใด ๆ เขาจะได้รับสถานะ<keywordStealth>ล่องหน</keywordStealth>จนกว่าเขาจะเคลื่อนที่ ในระหว่างที่อยู่ในพุ่มไม้ เขายังคง<keywordStealth>ล่องหน</keywordStealth>ในขณะที่สามารถเคลื่อนที่ได้<br><br>เมื่อออกจากเอฟเฟกต์<keywordStealth>ล่องหน</keywordStealth> Teemo จะได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">20/40/60/80% (เลเวล 1/5/10/15)</number></attackSpeed> เป็นเวลา <number of=\"AttackSpeedDuration\">5</number> วินาที",
+            "values": {
+                "AttackSpeedDuration": [
+                    5
+                ],
+                "StealthCooldownDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "20/40/60/80% (เลเวล 1/5/10/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.8,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "TeemoQ",
+            "name": "Blinding Dart",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemoq.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 มานา",
+            "range": [
+                680
+            ],
+            "summary": "บดบังวิสัยทัศน์ของศัตรูด้วยพิษที่รุนแรง สร้างความเสียหายแก่เป้าหมาย และทำให้ศัตรูติดสถานะตาบอด เป็นระยะเวลาหนึ่ง",
+            "description": "Teemo ยิงลูกดอกออกไป ทำให้เป้าหมายตาบอดเป็นเวลา 2/2.25/2.5/2.75/3 วินาที และสร้างความเสียหายเวท 80/125/170/215/260 (+70% พลังเวท) หน่วย",
+            "details": "มินเนี่ยนและมอนสเตอร์ป่าจะติดสถานะตาบอดนานขึ้น 200%",
+            "markup": "Teemo ยิงลูกดอกออกไป ทำให้เป้าหมาย<status>ตาบอด</status>เป็นเวลา <number of=\"BlindDuration\">2/2.25/2.5/2.75/3</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"CalculatedDamage\">80/125/170/215/260 (+70% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ใช้ มานา",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "ระยะเวลา",
+                    "text": "2/2.25/2.5/2.75/3"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    2,
+                    2.25,
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "MinionMonsterDurationMod": [
+                    2
+                ],
+                "MissChance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{0f87e4ba}": {
+                    "text": "4/4.5/5/5.5/6",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                4.5,
+                                5,
+                                5.5,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BlindDuration": [
+                            1.5,
+                            1.75,
+                            2,
+                            2.25,
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "{0f87e4ba}": {
+                            "text": "3/3.5/4/4.5/5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3,
+                                        3.5,
+                                        4,
+                                        4.5,
+                                        5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo ยิงลูกดอกออกไป ทำให้เป้าหมายตาบอดเป็นเวลา 1.5/1.75/2/2.25/2.5 วินาที และสร้างความเสียหายเวท 80/125/170/215/260 (+70% พลังเวท) หน่วย",
+                    "markup": "Teemo ยิงลูกดอกออกไป ทำให้เป้าหมาย<status>ตาบอด</status>เป็นเวลา <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"CalculatedDamage\">80/125/170/215/260 (+70% พลังเวท)</number> หน่วย</magicDamage>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TeemoW",
+            "name": "Move Quick",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemow.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "range": [
+                20
+            ],
+            "summary": "Teemo วิ่งเล่นไปรอบ ๆ เพิ่มความเร็วเคลื่อนที่จนกว่าเขาจะได้รับความเสียหายจากแชมเปี้ยนหรือป้อมปราการ Teemo สามารถวิ่งเต็มฝีเท้าได้เพื่อเพิ่มโบนัสความเร็วเคลื่อนที่ชั่วครู่หนึ่งซึ่งจะไม่สูญเสียความเร็วเคลื่อนที่ไปแม้ว่าจะได้รับความเสียหายก็ตาม",
+            "description": "ติดตัว: Teemo ได้รับความเร็วเคลื่อนที่ 12/16/20/24/28% ขณะที่เขาไม่ได้รับความเสียหายจากแชมเปี้ยนหรือป้อมปราการมาเป็นเวลา 5 วินาที\nกดใช้: Teemo ออกวิ่ง ได้รับความเร็วเคลื่อนที่ 24/32/40/48/56% และจะไม่ลดลงแม้ว่าจะถูกโจมตี เป็นเวลา 3 วินาที",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> Teemo ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">12/16/20/24/28%</number></speed> ขณะที่เขาไม่ได้รับความเสียหายจากแชมเปี้ยนหรือป้อมปราการมาเป็นเวลา <number of=\"PassiveCooldownOnDamageTaken\">5</number> วินาที<br><br><spellActive>กดใช้:</spellActive> Teemo ออกวิ่ง ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">24/32/40/48/56%</number></speed> และจะไม่ลดลงแม้ว่าจะถูกโจมตี เป็นเวลา <number of=\"ActiveMoveSpeedBuffDuration\">3</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเร็วเคลื่อนที่แบบติดตัว",
+                    "text": "12/16/20/24/28%"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่แบบกดใช้",
+                    "text": "24/32/40/48/56%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.24,
+                    0.32,
+                    0.4,
+                    0.48,
+                    0.56
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.12,
+                    0.16,
+                    0.2,
+                    0.24,
+                    0.28
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "TeemoE",
+            "name": "Toxic Shot",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemoe.png",
+            "ranks": 5,
+            "costText": "ติดตัว",
+            "range": [
+                680
+            ],
+            "summary": "การโจมตีปกติแต่ละครั้งของ Teemo ทำให้ศัตรูติดพิษ สร้างความเสียหายแบบ On-Hit ทันทีที่โดน และสร้างความเสียหายต่อเนื่องไปอีก 4 วินาที",
+            "description": "ติดตัว: การโจมตีของ Teemo จะติดพิษใส่เป้าหมายแบบ On-Hit สร้างความเสียหายเวทเพิ่มเติม 9/23/37/51/65 (+30% พลังเวท) (+5% โบนัสพลังโจมตี) หน่วย บวกอีก 24/48/72/96/120 (+40% พลังเวท) (+10% โบนัสพลังโจมตี) หน่วย ในช่วงเวลา 4 วินาที",
+            "details": "พิษนี้สร้างความเสียหาย 160% เมื่อเป้าหมายเป็นมอนสเตอร์ป่า",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> การโจมตีของ Teemo จะติดพิษใส่เป้าหมายแบบ <OnHit>On-Hit</OnHit>  สร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"ImpactCalculatedDamage\">9/23/37/51/65 (+30% พลังเวท) (+5% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> บวกอีก <magicDamage><number of=\"TotalDotDamage\">24/48/72/96/120 (+40% พลังเวท) (+10% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> ในช่วงเวลา <number of=\"PoisonDuration\">4</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายจากการใช้โดน",
+                    "text": "9/23/37/51/65"
+                },
+                {
+                    "name": "ความเสียหายต่อวินาที",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    9,
+                    23,
+                    37,
+                    51,
+                    65
+                ],
+                "ImpactBonusADRatio": [
+                    0.05
+                ],
+                "MonsterMod": [
+                    1.6
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickBonusADRatio": [
+                    0.025
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "9/23/37/51/65 (+30% พลังเวท) (+5% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                9,
+                                23,
+                                37,
+                                51,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% โบนัสพลังโจมตี",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% พลังเวท) (+2.5% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% พลังเวท",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% โบนัสพลังโจมตี",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% พลังเวท) (+10% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% โบนัสพลังโจมตี",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{8b70cfd6}": {
+                    "text": "14.4/36.8/59.2/81.6/104 (+48% พลังเวท) (+8% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                14.4,
+                                36.8,
+                                59.2,
+                                81.6,
+                                104
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% พลังเวท",
+                            "values": [
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "8% โบนัสพลังโจมตี",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{938cba49}": {
+                    "text": "9.6/19.2/28.8/38.4/48 (+16% พลังเวท) (+4% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                9.6,
+                                19.2,
+                                28.8,
+                                38.4,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% พลังเวท",
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% โบนัสพลังโจมตี",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ImpactBonusADRatio": [
+                            0.1
+                        ],
+                        "TickBonusADRatio": [
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "ImpactCalculatedDamage": {
+                            "text": "9/23/37/51/65 (+30% พลังเวท) (+10% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9,
+                                        23,
+                                        37,
+                                        51,
+                                        65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% พลังเวท",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TickCalculatedDamage": {
+                            "text": "6/12/18/24/30 (+10% พลังเวท) (+5% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        12,
+                                        18,
+                                        24,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% พลังเวท",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDotDamage": {
+                            "text": "24/48/72/96/120 (+40% พลังเวท) (+20% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% พลังเวท",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{8b70cfd6}": {
+                            "text": "14.4/36.8/59.2/81.6/104 (+48% พลังเวท) (+16% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14.4,
+                                        36.8,
+                                        59.2,
+                                        81.6,
+                                        104
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "48% พลังเวท",
+                                    "values": [
+                                        0.48
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "16% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.16
+                                    ]
+                                }
+                            ]
+                        },
+                        "{938cba49}": {
+                            "text": "9.6/19.2/28.8/38.4/48 (+16% พลังเวท) (+8% โบนัสพลังโจมตี)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9.6,
+                                        19.2,
+                                        28.8,
+                                        38.4,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "16% พลังเวท",
+                                    "values": [
+                                        0.16
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "8% โบนัสพลังโจมตี",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: การโจมตีของ Teemo จะติดพิษใส่เป้าหมายแบบ On-Hit สร้างความเสียหายเวทเพิ่มเติม 9/23/37/51/65 (+30% พลังเวท) (+10% โบนัสพลังโจมตี) หน่วย บวกอีก 24/48/72/96/120 (+40% พลังเวท) (+20% โบนัสพลังโจมตี) หน่วย ในช่วงเวลา 4 วินาที",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> การโจมตีของ Teemo จะติดพิษใส่เป้าหมายแบบ <OnHit>On-Hit</OnHit>  สร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"ImpactCalculatedDamage\">9/23/37/51/65 (+30% พลังเวท) (+10% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> บวกอีก <magicDamage><number of=\"TotalDotDamage\">24/48/72/96/120 (+40% พลังเวท) (+20% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> ในช่วงเวลา <number of=\"PoisonDuration\">4</number> วินาที"
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "TeemoEAttack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "TeemoECrit",
+                    "speed": 1500,
+                    "castRange": [
+                        200
+                    ]
+                },
+                {
+                    "spell": "TeemoEDot",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TeemoR",
+            "name": "Noxious Trap",
+            "icon": "game/assets/characters/teemo/hud/icons2d/teemor.png",
+            "ranks": 3,
+            "cooldown": [
+                0.25
+            ],
+            "cost": [
+                75,
+                55,
+                35
+            ],
+            "costText": "75/55/35 มานา",
+            "charges": [
+                3,
+                4,
+                5
+            ],
+            "recharge": [
+                35,
+                30,
+                25
+            ],
+            "range": [
+                600,
+                750,
+                900
+            ],
+            "summary": "Teemo ขว้างกับดักพิษระเบิดโดยใช้เห็ดที่เก็บไว้ในกระเป๋าของเขา หากศัตรูเหยียบกับดัก มันจะปล่อยควันพิษออกมา ทำให้ศัตรูเคลื่อนที่ช้าลงและสร้างความเสียหายต่อเนื่อง หาก Teemo ขว้างเห็ดไปโดนเห็ดอันอื่น มันจะกระเด้งออกไปเพื่อเพิ่มระยะเพิ่มเติม",
+            "description": "Teemo โยนกับดักเห็ดที่จะระเบิดเมื่อถูกเหยียบ กับดักจะสโลว์ 30/40/50% และสร้างความเสียหายเวท 200/325/450 (+50% พลังเวท) หน่วย เป็นเวลา 4 วินาที โดยศัตรูจะถูกเปิดเผยตัวด้วยระยะเวลาเท่ากัน\nกับดักจะคงอยู่เป็นเวลา 5 นาทีและจะอยู่ในสถานะล่องหน เห็ดที่ถูกโยนไปบนเห็ดอีกอันจะกระเด้งก่อนที่จะตกลงสู่ตำแหน่งของมัน สกิลนี้สามารถเก็บสะสมได้ 3/4/5 ชาร์จ (รีเฟรช 35/30/25 วินาที)",
+            "markup": "Teemo โยนกับดักเห็ดที่จะระเบิดเมื่อถูกเหยียบ กับดักจะ<status>สโลว์</status> <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">200/325/450 (+50% พลังเวท)</number> หน่วย</magicDamage> เป็นเวลา <number of=\"DebuffDuration\">4</number> วินาที โดยศัตรูจะถูกเปิดเผยตัวด้วยระยะเวลาเท่ากัน<br><br>กับดักจะคงอยู่เป็นเวลา <number of=\"MushroomDuration\">5</number> นาทีและจะอยู่ในสถานะล่องหน เห็ดที่ถูกโยนไปบนเห็ดอีกอันจะกระเด้งก่อนที่จะตกลงสู่ตำแหน่งของมัน สกิลนี้สามารถเก็บสะสมได้ 3/4/5 ชาร์จ (รีเฟรช 35/30/25 วินาที)<br>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "ระยะการขว้าง",
+                    "text": "600/750/900"
+                },
+                {
+                    "name": "ระยะการเด้งสูงสุด",
+                    "text": "360/440/550"
+                },
+                {
+                    "name": "จำนวนกับดักสูงสุด",
+                    "text": "3/4/5"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "75/55/35"
+                }
+            ],
+            "values": {
+                "APRatioPerTick": [
+                    0.5
+                ],
+                "ArmTime": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "ExplosionRadius": [
+                    450
+                ],
+                "MaxAmmo": [
+                    3,
+                    4,
+                    5
+                ],
+                "MaxBounceDistance": [
+                    360,
+                    440,
+                    550
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "MinTossDistanceBounceThreshold": [
+                    220,
+                    500,
+                    500
+                ],
+                "MushroomDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ],
+                "TriggerRadius": [
+                    160
+                ],
+                "VisionRadius": [
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            180,
+                            290,
+                            400
+                        ],
+                        "MushroomDuration": [
+                            3
+                        ],
+                        "SlowAmount": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "180/290/400 (+40% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        290,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% พลังเวท",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo โยนกับดักเห็ดที่จะระเบิดเมื่อถูกเหยียบ กับดักจะสโลว์ 20% และสร้างความเสียหายเวท 180/290/400 (+40% พลังเวท) หน่วย เป็นเวลา 4 วินาที โดยศัตรูจะถูกเปิดเผยตัวด้วยระยะเวลาเท่ากัน\nกับดักจะคงอยู่เป็นเวลา 3 นาทีและจะอยู่ในสถานะล่องหน เห็ดที่ถูกโยนไปบนเห็ดอีกอันจะกระเด้งก่อนที่จะตกลงสู่ตำแหน่งของมัน สกิลนี้สามารถเก็บสะสมได้ 3/4/5 ชาร์จ (รีเฟรช 35/30/25 วินาที)",
+                    "markup": "Teemo โยนกับดักเห็ดที่จะระเบิดเมื่อถูกเหยียบ กับดักจะ<status>สโลว์</status> <number of=\"SlowAmount\" unit=\"%\">20%</number> และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">180/290/400 (+40% พลังเวท)</number> หน่วย</magicDamage> เป็นเวลา <number of=\"DebuffDuration\">4</number> วินาที โดยศัตรูจะถูกเปิดเผยตัวด้วยระยะเวลาเท่ากัน<br><br>กับดักจะคงอยู่เป็นเวลา <number of=\"MushroomDuration\">3</number> นาทีและจะอยู่ในสถานะล่องหน เห็ดที่ถูกโยนไปบนเห็ดอีกอันจะกระเด้งก่อนที่จะตกลงสู่ตำแหน่งของมัน สกิลนี้สามารถเก็บสะสมได้ 3/4/5 ชาร์จ (รีเฟรช 35/30/25 วินาที)<br>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.45
+                        ],
+                        "BaseDamage": [
+                            150,
+                            250,
+                            350
+                        ],
+                        "SlowAmount": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/250/350 (+45% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% พลังเวท",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo โยนกับดักเห็ดที่จะระเบิดเมื่อถูกเหยียบ กับดักจะสโลว์ 20/30/40% และสร้างความเสียหายเวท 150/250/350 (+45% พลังเวท) หน่วย เป็นเวลา 4 วินาที โดยศัตรูจะถูกเปิดเผยตัวด้วยระยะเวลาเท่ากัน\nกับดักจะคงอยู่เป็นเวลา 5 นาทีและจะอยู่ในสถานะล่องหน เห็ดที่ถูกโยนไปบนเห็ดอีกอันจะกระเด้งก่อนที่จะตกลงสู่ตำแหน่งของมัน สกิลนี้สามารถเก็บสะสมได้ 3/4/5 ชาร์จ (รีเฟรช 35/30/25 วินาที)",
+                    "markup": "Teemo โยนกับดักเห็ดที่จะระเบิดเมื่อถูกเหยียบ กับดักจะ<status>สโลว์</status> <number of=\"SlowAmount\" unit=\"%\">20/30/40%</number> และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">150/250/350 (+45% พลังเวท)</number> หน่วย</magicDamage> เป็นเวลา <number of=\"DebuffDuration\">4</number> วินาที โดยศัตรูจะถูกเปิดเผยตัวด้วยระยะเวลาเท่ากัน<br><br>กับดักจะคงอยู่เป็นเวลา <number of=\"MushroomDuration\">5</number> นาทีและจะอยู่ในสถานะล่องหน เห็ดที่ถูกโยนไปบนเห็ดอีกอันจะกระเด้งก่อนที่จะตกลงสู่ตำแหน่งของมัน สกิลนี้สามารถเก็บสะสมได้ 3/4/5 ชาร์จ (รีเฟรช 35/30/25 วินาที)<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            180,
+                            290,
+                            400
+                        ],
+                        "MushroomDuration": [
+                            3
+                        ],
+                        "SlowAmount": [
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "180/290/400 (+40% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        180,
+                                        290,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% พลังเวท",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo โยนกับดักเห็ดที่จะระเบิดเมื่อถูกเหยียบ กับดักจะสโลว์ 20% และสร้างความเสียหายเวท 180/290/400 (+40% พลังเวท) หน่วย เป็นเวลา 4 วินาที โดยศัตรูจะถูกเปิดเผยตัวด้วยระยะเวลาเท่ากัน\nกับดักจะคงอยู่เป็นเวลา 3 นาทีและจะอยู่ในสถานะล่องหน เห็ดที่ถูกโยนไปบนเห็ดอีกอันจะกระเด้งก่อนที่จะตกลงสู่ตำแหน่งของมัน สกิลนี้สามารถเก็บสะสมได้ 3/4/5 ชาร์จ (รีเฟรช 35/30/25 วินาที)",
+                    "markup": "Teemo โยนกับดักเห็ดที่จะระเบิดเมื่อถูกเหยียบ กับดักจะ<status>สโลว์</status> <number of=\"SlowAmount\" unit=\"%\">20%</number> และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">180/290/400 (+40% พลังเวท)</number> หน่วย</magicDamage> เป็นเวลา <number of=\"DebuffDuration\">4</number> วินาที โดยศัตรูจะถูกเปิดเผยตัวด้วยระยะเวลาเท่ากัน<br><br>กับดักจะคงอยู่เป็นเวลา <number of=\"MushroomDuration\">3</number> นาทีและจะอยู่ในสถานะล่องหน เห็ดที่ถูกโยนไปบนเห็ดอีกอันจะกระเด้งก่อนที่จะตกลงสู่ตำแหน่งของมัน สกิลนี้สามารถเก็บสะสมได้ 3/4/5 ชาร์จ (รีเฟรช 35/30/25 วินาที)<br>"
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerTick": [
+                            0.45
+                        ],
+                        "BaseDamage": [
+                            200,
+                            300,
+                            400
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "200/300/400 (+45% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        300,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% พลังเวท",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Teemo โยนกับดักเห็ดที่จะระเบิดเมื่อถูกเหยียบ กับดักจะสโลว์ 30/40/50% และสร้างความเสียหายเวท 200/300/400 (+45% พลังเวท) หน่วย เป็นเวลา 4 วินาที โดยศัตรูจะถูกเปิดเผยตัวด้วยระยะเวลาเท่ากัน\nกับดักจะคงอยู่เป็นเวลา 5 นาทีและจะอยู่ในสถานะล่องหน เห็ดที่ถูกโยนไปบนเห็ดอีกอันจะกระเด้งก่อนที่จะตกลงสู่ตำแหน่งของมัน สกิลนี้สามารถเก็บสะสมได้ 3/4/5 ชาร์จ (รีเฟรช 35/30/25 วินาที)",
+                    "markup": "Teemo โยนกับดักเห็ดที่จะระเบิดเมื่อถูกเหยียบ กับดักจะ<status>สโลว์</status> <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">200/300/400 (+45% พลังเวท)</number> หน่วย</magicDamage> เป็นเวลา <number of=\"DebuffDuration\">4</number> วินาที โดยศัตรูจะถูกเปิดเผยตัวด้วยระยะเวลาเท่ากัน<br><br>กับดักจะคงอยู่เป็นเวลา <number of=\"MushroomDuration\">5</number> นาทีและจะอยู่ในสถานะล่องหน เห็ดที่ถูกโยนไปบนเห็ดอีกอันจะกระเด้งก่อนที่จะตกลงสู่ตำแหน่งของมัน สกิลนี้สามารถเก็บสะสมได้ 3/4/5 ชาร์จ (รีเฟรช 35/30/25 วินาที)<br>"
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            12
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TeemoRTrap",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                600,
+                750,
+                900
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "ความเสียหายต่อเนื่อง",
+        "ซ่อนเร้น"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02106
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

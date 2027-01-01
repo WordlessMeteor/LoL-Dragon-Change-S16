@@ -1,0 +1,747 @@
+{
+    "id": 60096,
+    "alias": "Jade_KogMaw",
+    "name": "Kog'Maw",
+    "title": "Chřtán propasti",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60096.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 17.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 524,
+        "healthPerLevel": 84,
+        "healthRegen": 1.11,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KogMawPassive",
+            "name": "Ikacijské překvapení",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "Když Kog'Maw umírá, spustí ve svém těle řetězovou reakci, díky které po několika sekundách vybuchne a způsobí poškození všem okolním nepřátelům.",
+            "description": "Kog'Maw se může ještě 4 sek. po smrti pohybovat s využitím efektu Duch, během této doby se mu zvyšuje rychlost pohybu až o 37.5%. Poté vybuchne a způsobí okolním nepřátelům 125–550 (Úroveň 1–18) bodů přímého poškození.",
+            "details": "Jednotky s efektem Duch mohou procházet ostatními jednotkami.",
+            "markup": "Kog'Maw se může ještě <number of=\"passiveDuration\">4</number> sek. po smrti pohybovat s využitím efektu Duch, během této doby se mu zvyšuje <speed>rychlost pohybu</speed> až o <number of=\"TooltipMS\" times=\"100\" unit=\"%\">37.5%</number>. Poté vybuchne a způsobí okolním nepřátelům <trueDamage><number of=\"PassiveDamage\">125–550 (Úroveň 1–18)</number> bodů přímého poškození</trueDamage>.",
+            "values": {
+                "TooltipMS": [
+                    0.375
+                ],
+                "passiveDuration": [
+                    4
+                ],
+                "scalingMS": [
+                    0.025
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "125–550 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                150,
+                                175,
+                                200,
+                                225,
+                                250,
+                                275,
+                                300,
+                                325,
+                                350,
+                                375,
+                                400,
+                                425,
+                                450,
+                                475,
+                                500,
+                                525,
+                                550
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawPassiveBuff",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KogMawQ",
+            "name": "Žíravé sliny",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Kog'Maw vypálí žíravou střelu, která způsobí cíli poškození a sníží mu hodnoty brnění a odolnosti vůči magii.",
+            "description": "Pasivní efekt: Kog'Maw získává 10/15/20/25/30% k rychlosti útoků.\nAktivace: Kog'Maw vyzvrátí žíravý projektil, který prvnímu zasaženému nepříteli způsobí 60/110/160/210/260 (+70% SS) bodů magického poškození a na 4 sek. ho připraví o 5/10/15/20/25 brnění a odolnosti vůči magii.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Kog'Maw získává <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> k rychlosti útoků</attackSpeed>.<br><br><spellActive>Aktivace:</spellActive> Kog'Maw vyzvrátí žíravý projektil, který prvnímu zasaženému nepříteli způsobí <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"DebuffDuration\">4</number> sek. ho připraví o <scaleArmor><number of=\"ArmorShred\">5/10/15/20/25</number> brnění</scaleArmor> a <scaleMR>odolnosti vůči magii</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "% k rychlosti útoků",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Snížení brnění a odolnosti vůči magii",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "ArmorShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MagicShred": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawQ",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KogMawW",
+            "name": "Biomagická salva",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                530
+            ],
+            "summary": "Kog'Mawovy útoky získají větší dosah a způsobují magické poškození v hodnotě určitého procenta maximálního zdraví cíle.",
+            "description": "Kog'Maw získá na 8 sek. 130/150/170/190/210 k dosahu útoků a jeho útoky při zásahu způsobují dodatečné magické poškození ve výši 2/3/4/5/6% (+1% / 100 SS) maximálního zdraví.",
+            "details": "Příšerám lze způsobit maximálně 100 bodů magického poškození.",
+            "markup": "Kog'Maw získá na <number of=\"Duration\">8</number> sek. <number of=\"Range\">130/150/170/190/210</number> k dosahu útoků a jeho útoky <OnHit>při zásahu</OnHit> způsobují dodatečné <magicDamage>magické poškození ve výši <number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/3/4/5/6% (+1% / 100 SS)</number> maximálního zdraví</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dosah",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "Poškození v závislosti na maximálním zdraví",
+                    "text": "2/3/4/5/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "2/3/4/5/6% (+1% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 SS",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawWAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KogMawE",
+            "name": "Sliz Prázdnoty",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Kog'Maw vypustí zvláštní sliz, který poškodí všechny nepřátele, jimiž projde, a zanechá za sebou stopu zpomalující všechny protivníky, kteří na ní stojí.",
+            "description": "Kog'Maw vyplivne žlučovitou slinu, která způsobí 60/110/160/210/260 (+70% SS) bodů magického poškození a na 3 sek. po sobě zanechá stezku pokrytou slizem. Nepřátelé, kteří se v tomto slizu nacházejí, budou zpomaleni o 20/28/36/44/52%.",
+            "markup": "Kog'Maw vyplivne žlučovitou slinu, která způsobí <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+70% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"TrailDuration\">3</number> sek. po sobě zanechá stezku pokrytou slizem. Nepřátelé, kteří se v tomto slizu nacházejí, budou <status>zpomaleni</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20/28/36/44/52%</number>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "LingeringSlowDuration": [
+                    0.25
+                ],
+                "SlowAmount": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KogMawEMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1280
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KogMawR",
+            "name": "Živá artilerie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                1400,
+                1700,
+                2000
+            ],
+            "summary": "Kog'Maw vystřelí na obrovskou vzdálenost živoucí dělostřeleckou patronu, která způsobí poškození a odhalí cíle. V případě seslání většího počtu Živé artilerie během krátké doby se zvýší množství many, jež je pro aktivaci této schopnosti zapotřebí.",
+            "description": "Kog'Maw na velkou vzdálenost vystřelí kyselinu, která exploduje a v zasažené oblasti způsobí 80/120/160 (+30% SS) (+50% bonusového ÚP) bodů magického poškození. Proti šampionům se toto poškození zvyšuje na 180/270/360 (+30% SS) (+50% bonusového ÚP). Zasažení nepřátelé jsou na 4 sek. odhaleni.\nDalší dělostřelecké výstřely provedené během 6 sek. stojí o 40 many více (maximálně: 400 many).",
+            "markup": "Kog'Maw na velkou vzdálenost vystřelí kyselinu, která exploduje a v zasažené oblasti způsobí <magicDamage><number of=\"TotalDamage\">80/120/160 (+30% SS) (+50% bonusového ÚP)</number> bodů magického poškození</magicDamage>. Proti šampionům se toto poškození zvyšuje na <magicDamage><number of=\"{5d79b569}\">180/270/360 (+30% SS) (+50% bonusového ÚP)</number></magicDamage>. Zasažení nepřátelé jsou na <number of=\"VisionDebuffDuration\">4</number> sek. odhaleni.<br><br>Další dělostřelecké výstřely provedené během <number of=\"ManaCostDuration\">6</number> sek. stojí o <scaleMana><number of=\"BaseCost\">40</number> many více</scaleMana> (maximálně: <scaleMana><number of=\"ManaCostCap\">400</number> many</scaleMana>).",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Dosah",
+                    "text": "1400/1700/2000"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "2/1.5/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "AOERadius": [
+                    240
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "ChampionDamageMultiplier": [
+                    2.25
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    6
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "VisionDebuffDuration": [
+                    4
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+30% SS) (+50% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonusového ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{3196f833}": {
+                    "text": "180/270/360",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        }
+                    ]
+                },
+                "{5d79b569}": {
+                    "text": "180/270/360 (+30% SS) (+50% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                270,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SS",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonusového ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1400,
+                1700,
+                2000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hypertahoun",
+        "Automatický útok"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

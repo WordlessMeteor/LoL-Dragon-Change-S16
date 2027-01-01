@@ -1,0 +1,1084 @@
+{
+    "id": 3,
+    "alias": "Galio",
+    "name": "Galio",
+    "title": "ยักษ์ศิลา",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/3.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 126,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 40,
+        "manaRegen": 1.9,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GalioPassive",
+            "name": "Colossal Smash",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_passive.png",
+            "ranks": 1,
+            "summary": "ทุก ๆ ไม่กี่วินาที การโจมตีปกติครั้งต่อไปของ Galio จะสร้างโบนัสความเสียหายเวทในพื้นที่หนึ่ง",
+            "description": "การโจมตีของ Galio ได้รับความเร็วโจมตีเพิ่มและสร้างความเสียหายเวท 15–115 (เลเวล 1–18) (+100% พลังโจมตี) (+40% พลังเวท) (+60% โบนัสต้านทานเวท) หน่วย แก่ศัตรูรอบข้าง\nคูลดาวน์ของเอฟเฟกต์นี้จะลดลง 3 วินาทีในทุกครั้งที่ Galio ใช้สกิลโดนแชมเปี้ยนศัตรู หรือมอนสเตอร์ในตำนาน โดยลดได้หนึ่งครั้งต่อการร่าย",
+            "markup": "การโจมตีของ Galio ได้รับความเร็วโจมตีเพิ่มและสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">15–115 (เลเวล 1–18) (+100% พลังโจมตี) (+40% พลังเวท) (+60% โบนัสต้านทานเวท)</number> หน่วย</magicDamage> แก่ศัตรูรอบข้าง <br><br>คูลดาวน์ของเอฟเฟกต์นี้จะลดลง <number of=\"ChargeRatePerHit\">3</number> วินาทีในทุกครั้งที่ Galio ใช้สกิลโดนแชมเปี้ยนศัตรู หรือมอนสเตอร์ในตำนาน โดยลดได้หนึ่งครั้งต่อการร่าย",
+            "values": {
+                "ChargeRatePerHit": [
+                    3
+                ],
+                "PassiveCooldown": [
+                    5
+                ]
+            },
+            "formulas": {
+                "PassiveCooldownModified": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "15–115 (เลเวล 1–18) (+100% พลังโจมตี) (+40% พลังเวท) (+60% โบนัสต้านทานเวท)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                20.8824,
+                                26.7647,
+                                32.6471,
+                                38.5294,
+                                44.4118,
+                                50.2941,
+                                56.1765,
+                                62.0588,
+                                67.9412,
+                                73.8235,
+                                79.7059,
+                                85.5882,
+                                91.4706,
+                                97.3529,
+                                103.235,
+                                109.118,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "60% โบนัสต้านทานเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GalioQ",
+            "name": "Winds of War",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 มานา",
+            "range": [
+                825
+            ],
+            "summary": "Galio ยิงคลื่นลมออกไป 2 ลูก ซึ่งมันจะรวมกันกลายเป็นพายุลูกใหญ่ที่สร้างความเสียหายในระยะเวลาหนึ่ง",
+            "description": "Galio ยิงคลื่นลมออกไป 2 ลูก สร้างความเสียหายเวท 70/105/140/175/210 (+70% พลังเวท) หน่วย เมื่อคลื่นลมมาบรรจบกัน มันจะรวมตัวกลายเป็นพายุลูกใหญ่ สร้างความเสียหายเวท 8% (+4% / 100 พลังเวท) จากพลังชีวิตสูงสุด ภายในเวลา 2 วินาที",
+            "details": "สัดส่วนความเสียหายต่อพลังชีวิตสูงสุดอยู่ที่ 200 หน่วยเมื่อเป้าหมายเป็นมอนสเตอร์ป่า",
+            "markup": "Galio ยิงคลื่นลมออกไป 2 ลูก สร้าง<magicDamage>ความเสียหายเวท <number of=\"QMissileDamage\">70/105/140/175/210 (+70% พลังเวท)</number> หน่วย</magicDamage> เมื่อคลื่นลมมาบรรจบกัน มันจะรวมตัวกลายเป็นพายุลูกใหญ่ สร้าง<magicDamage>ความเสียหายเวท <number of=\"PercentSuperQDamageTT\" unit=\"%\">8% (+4% / 100 พลังเวท)</number> จากพลังชีวิตสูงสุด</magicDamage> ภายในเวลา <number of=\"SuperQDuration\">2</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายของคลื่นลม",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "SuperQBasePercentage": [
+                    2
+                ],
+                "SuperQDuration": [
+                    2
+                ],
+                "SuperQMonsterMaxDamage": [
+                    50
+                ],
+                "TornadoTicks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PercentSuperQDamageTT": {
+                    "text": "8 (+4% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% พลังเวท",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "QMissileDamage": {
+                    "text": "70/105/140/175/210 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "SuperQMonsterMaxDamageTotal": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "{85f4c0e9}": {
+                    "text": "2 (+1% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% พลังเวท",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GalioQMissile",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQMissileR",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQSuper",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 2.1,
+                    "castRange": [
+                        120
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GalioW",
+            "name": "Shield of Durand",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                275
+            ],
+            "summary": "Galio ชาร์จพลังในท่าป้องกันและเคลื่อนที่ช้าลง หลังจากที่ปลดปล่อยชาร์จ Galio จะยั่วยุและสร้างความเสียหายให้กับศัตรูในบริเวณใกล้เคียง",
+            "description": "ติดตัว: Galio ได้รับโล่ป้องกันเวท 8/11/14/17/20% พลังชีวิตสูงสุด หน่วย หลังจากไม่ได้รับความเสียหายเป็นเวลา 12/11/8 (เลเวล 1/6/11) วินาที\nเริ่มชาร์จ: Galio ลดความเสียหายเวทที่ได้รับลง 25/30/35/40/45% (+4% / 100 พลังเวท) (+1% / 100 โบนัสพลังชีวิต) (+8% / 100 โบนัสต้านทานเวท) และความเสียหายกายภาพที่ได้รับ 12.5/15/17.5/20/22.5% (+2% / 100 พลังเวท) (+0.5% / 100 โบนัสพลังชีวิต) (+4% / 100 โบนัสต้านทานเวท) รวมถึงสโลว์ตัวเอง 15%\nปล่อย: Galio ยั่วยุแชมเปี้ยนศัตรูเป็นเวลา 0.5 ถึง 1.5 วินาที สร้างความเสียหายเวท 20/30/40/50/60 (+30% พลังเวท) ถึง 60/90/120/150/180 (+90% พลังเวท) หน่วย และรีเฟรชระยะเวลาลดความเสียหายเพิ่มเป็นเวลา 2 วินาที ระยะเวลายั่วยุ ความเสียหาย และระยะสกิลเพิ่มขึ้นตามเวลาที่ชาร์จ",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> Galio ได้รับ<shield>โล่ป้องกันเวท <number of=\"TotalPassiveShield\">8/11/14/17/20% พลังชีวิตสูงสุด</number> หน่วย</shield> หลังจากไม่ได้รับความเสียหายเป็นเวลา <number of=\"PassiveShieldOOCTimer\">12/11/8 (เลเวล 1/6/11)</number> วินาที<br><br><charge>เริ่มชาร์จ:</charge> Galio ลดความเสียหายเวทที่ได้รับลง <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 พลังเวท) (+1% / 100 โบนัสพลังชีวิต) (+8% / 100 โบนัสต้านทานเวท)</number> และความเสียหายกายภาพที่ได้รับ <number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 พลังเวท) (+0.5% / 100 โบนัสพลังชีวิต) (+4% / 100 โบนัสต้านทานเวท)</number> รวมถึง<status>สโลว์</status>ตัวเอง <number of=\"SelfSlowPercent\" unit=\"%\">15%</number><br><br><release>ปล่อย:</release> Galio <status>ยั่วยุ</status>แชมเปี้ยนศัตรูเป็นเวลา <number of=\"CCDurationMin\">0.5</number> ถึง <number of=\"CCDurationMax\">1.5</number> วินาที สร้าง<magicDamage>ความเสียหายเวท <number of=\"MinTotalDamage\">20/30/40/50/60 (+30% พลังเวท)</number></magicDamage> ถึง <magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% พลังเวท)</number> หน่วย</magicDamage> และรีเฟรชระยะเวลาลดความเสียหายเพิ่มเป็นเวลา <number of=\"DRLingerDuration\">2</number> วินาที ระยะเวลายั่วยุ ความเสียหาย และระยะสกิลเพิ่มขึ้นตามเวลาที่ชาร์จ",
+            "levelUp": [
+                {
+                    "name": "อัตราของโล่พลังชีวิต",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "ลดความเสียหายเวท",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "ลดความเสียหายกายภาพ",
+                    "text": "12.5/15/17.5/20/22.5%"
+                },
+                {
+                    "name": "ความเสียหายสูงสุด",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "ApRatio": [
+                    0.0004
+                ],
+                "CCDurationMax": [
+                    1.5
+                ],
+                "CCDurationMin": [
+                    0.5
+                ],
+                "DRLingerDuration": [
+                    2
+                ],
+                "DamageReductionBase": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "HpRatio": [
+                    0.0001
+                ],
+                "MRRatio": [
+                    0.0008
+                ],
+                "MaxChargeDuration": [
+                    2
+                ],
+                "MaximumWBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MinimumWBaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "PassiveShieldHealthRatio": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "PhysicalDRPercent": [
+                    0.5
+                ],
+                "SelfSlowPercent": [
+                    15
+                ]
+            },
+            "formulas": {
+                "MagicDamageReduction": {
+                    "text": "25/30/35/40/45% (+4% / 100 พลังเวท) (+1% / 100 โบนัสพลังชีวิต) (+8% / 100 โบนัสต้านทานเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 พลังเวท",
+                            "values": [
+                                0.0004
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% / 100 โบนัสพลังชีวิต",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "8% / 100 โบนัสต้านทานเวท",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "MaxTotalDamage": {
+                    "text": "60/90/120/150/180 (+90% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% พลังเวท",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MinTotalDamage": {
+                    "text": "20/30/40/50/60 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveShieldOOCTimer": {
+                    "text": "12/11/8 (เลเวล 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamageReduction": {
+                    "text": "12.5/15/17.5/20/22.5% (+2% / 100 พลังเวท) (+0.5% / 100 โบนัสพลังชีวิต) (+4% / 100 โบนัสต้านทานเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2,
+                                0.225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 พลังเวท",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 โบนัสพลังชีวิต",
+                            "values": [
+                                5e-05
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "4% / 100 โบนัสต้านทานเวท",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassiveShield": {
+                    "text": "8/11/14/17/20% พลังชีวิตสูงสุด",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8/11/14/17/20% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{7a7521c1}": {
+                    "text": "2500/3000/3500/4000/4500% (+400% / 100 พลังเวท) (+100% / 100 โบนัสพลังชีวิต) (+800% / 100 โบนัสต้านทานเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "400% / 100 พลังเวท",
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "100% / 100 โบนัสพลังชีวิต",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "800% / 100 โบนัสต้านทานเวท",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{c9a870dd}": {
+                    "text": "1250/1500/1750/2000/2250% (+200% / 100 พลังเวท) (+50% / 100 โบนัสพลังชีวิต) (+400% / 100 โบนัสต้านทานเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                12.5,
+                                15,
+                                17.5,
+                                20,
+                                22.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% / 100 พลังเวท",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "50% / 100 โบนัสพลังชีวิต",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "400% / 100 โบนัสต้านทานเวท",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDurationMax": [
+                            1
+                        ],
+                        "PassiveShieldHealthRatio": [
+                            0.06,
+                            0.07,
+                            0.08,
+                            0.09,
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalPassiveShield": {
+                            "text": "6/7/8/9/10% พลังชีวิตสูงสุด",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "6/7/8/9/10% พลังชีวิตสูงสุด",
+                                    "values": [
+                                        0.06,
+                                        0.07,
+                                        0.08,
+                                        0.09,
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: Galio ได้รับโล่ป้องกันเวท 6/7/8/9/10% พลังชีวิตสูงสุด หน่วย หลังจากไม่ได้รับความเสียหายเป็นเวลา 12/11/8 (เลเวล 1/6/11) วินาที\nเริ่มชาร์จ: Galio ลดความเสียหายเวทที่ได้รับลง 25/30/35/40/45% (+4% / 100 พลังเวท) (+1% / 100 โบนัสพลังชีวิต) (+8% / 100 โบนัสต้านทานเวท) และความเสียหายกายภาพที่ได้รับ 12.5/15/17.5/20/22.5% (+2% / 100 พลังเวท) (+0.5% / 100 โบนัสพลังชีวิต) (+4% / 100 โบนัสต้านทานเวท) รวมถึงสโลว์ตัวเอง 15%\nปล่อย: Galio ยั่วยุแชมเปี้ยนศัตรูเป็นเวลา 0.5 ถึง 1 วินาที สร้างความเสียหายเวท 20/30/40/50/60 (+30% พลังเวท) ถึง 60/90/120/150/180 (+90% พลังเวท) หน่วย และรีเฟรชระยะเวลาลดความเสียหายเพิ่มเป็นเวลา 2 วินาที ระยะเวลายั่วยุ ความเสียหาย และระยะสกิลเพิ่มขึ้นตามเวลาที่ชาร์จ",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> Galio ได้รับ<shield>โล่ป้องกันเวท <number of=\"TotalPassiveShield\">6/7/8/9/10% พลังชีวิตสูงสุด</number> หน่วย</shield> หลังจากไม่ได้รับความเสียหายเป็นเวลา <number of=\"PassiveShieldOOCTimer\">12/11/8 (เลเวล 1/6/11)</number> วินาที<br><br><charge>เริ่มชาร์จ:</charge> Galio ลดความเสียหายเวทที่ได้รับลง <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 พลังเวท) (+1% / 100 โบนัสพลังชีวิต) (+8% / 100 โบนัสต้านทานเวท)</number> และความเสียหายกายภาพที่ได้รับ <number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 พลังเวท) (+0.5% / 100 โบนัสพลังชีวิต) (+4% / 100 โบนัสต้านทานเวท)</number> รวมถึง<status>สโลว์</status>ตัวเอง <number of=\"SelfSlowPercent\" unit=\"%\">15%</number><br><br><release>ปล่อย:</release> Galio <status>ยั่วยุ</status>แชมเปี้ยนศัตรูเป็นเวลา <number of=\"CCDurationMin\">0.5</number> ถึง <number of=\"CCDurationMax\">1</number> วินาที สร้าง<magicDamage>ความเสียหายเวท <number of=\"MinTotalDamage\">20/30/40/50/60 (+30% พลังเวท)</number></magicDamage> ถึง <magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% พลังเวท)</number> หน่วย</magicDamage> และรีเฟรชระยะเวลาลดความเสียหายเพิ่มเป็นเวลา <number of=\"DRLingerDuration\">2</number> วินาที ระยะเวลายั่วยุ ความเสียหาย และระยะสกิลเพิ่มขึ้นตามเวลาที่ชาร์จ"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                275
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GalioE",
+            "name": "Justice Punch",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 มานา",
+            "range": [
+                650
+            ],
+            "summary": "Galio จะเคลื่อนที่ถอยหลังเล็กน้อยและพุ่งชาร์จไปด้านหน้า กระแทกแชมเปี้ยนศัตรูตัวแรกที่โดนให้ลอยขึ้น",
+            "description": "Galio พุ่งไปด้านหน้าและต่อยด้วยหมัดอันหนักหน่วง กระแทกศัตรูให้ลอยขึ้นเป็นเวลา 0.75 วินาที และสร้างความเสียหายเวท 100/135/170/205/240 (+100% พลังเวท) หน่วยให้กับแชมเปี้ยนตัวแรกที่โดน ศัตรูอื่น ๆ ที่อยู่ในเส้นทางจะได้รับความเสียหายเวท 80/108/136/164/192 (+80% พลังเวท) หน่วย\nการพุ่งของ Galio จะหยุดลงเมื่อพุ่งโดนสิ่งกีดขวาง",
+            "markup": "Galio พุ่งไปด้านหน้าและต่อยด้วยหมัดอันหนักหน่วง <status>กระแทกศัตรูให้ลอยขึ้น</status>เป็นเวลา <number of=\"KnockupDuration\">0.75</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">100/135/170/205/240 (+100% พลังเวท)</number> หน่วย</magicDamage>ให้กับแชมเปี้ยนตัวแรกที่โดน ศัตรูอื่น ๆ ที่อยู่ในเส้นทางจะได้รับ<magicDamage>ความเสียหายเวท <number of=\"PVEDamage\">80/108/136/164/192 (+80% พลังเวท)</number> หน่วย</magicDamage><br><br>การพุ่งของ Galio จะหยุดลงเมื่อพุ่งโดนสิ่งกีดขวาง",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "MinRange": [
+                    250
+                ]
+            },
+            "formulas": {
+                "PVEDamage": {
+                    "text": "80/108/136/164/192 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                108,
+                                136,
+                                164,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GalioR",
+            "name": "Hero's Entrance",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                4000,
+                4750,
+                5500
+            ],
+            "summary": "Galio เลือกตำแหน่งของแชมเปี้ยนเพื่อนร่วมทีมที่จะเป็นจุดที่เขาจะกระโดดไป ทำให้เพื่อนร่วมทีมทั้งหมดที่อยู่ในพื้นที่ได้รับโล่ป้องกันความเสียหายเวท หลังจาก Galio ลงสู่พื้นดิน เขาจะกระแทกศัตรูที่อยู่ใกล้ ๆ ให้ลอยขึ้น",
+            "description": "Galio เลือกตำแหน่งของแชมเปี้ยนเพื่อนร่วมทีมเป็นจุดที่เขาจะกระโดดไป ทำให้เพื่อนร่วมทีมทั้งหมดที่อยู่ในพื้นที่นั้นได้รับโล่ป้องกันความเสียหายของสกิลติดตัว Shield of Durand เป็นเวลา 5 วินาที จากนั้น Galio จะบินลงมาพื้นที่ของเขา\nเมื่อ Galio ลงสู่พื้นดิน เขาจะกระแทกศัตรูให้ลอยขึ้นเป็นเวลา 0.75 วินาที และสร้างความเสียหายเวท 150/250/350 (+70% พลังเวท) (+100% โบนัสต้านทานเวท) หน่วย",
+            "markup": "Galio เลือกตำแหน่งของแชมเปี้ยนเพื่อนร่วมทีมเป็นจุดที่เขาจะกระโดดไป ทำให้เพื่อนร่วมทีมทั้งหมดที่อยู่ในพื้นที่นั้นได้รับ<shield>โล่ป้องกันความเสียหาย</shield>ของสกิลติดตัว <spellName>Shield of Durand</spellName> เป็นเวลา <number of=\"TemporaryWShieldDuration\">5</number> วินาที จากนั้น Galio จะบินลงมาพื้นที่ของเขา <br><br>เมื่อ Galio ลงสู่พื้นดิน เขาจะ<status>กระแทกศัตรูให้ลอยขึ้น</status>เป็นเวลา <number of=\"StunDurationOuter\">0.75</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">150/250/350 (+70% พลังเวท) (+100% โบนัสต้านทานเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "ระยะทาง",
+                    "text": "4000/4750/5500"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "180/160/140"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDurationOuter": [
+                    0.75
+                ],
+                "TemporaryWShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% พลังเวท) (+100% โบนัสต้านทานเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "100% โบนัสต้านทานเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            150,
+                            300,
+                            450
+                        ],
+                        "StunDurationOuter": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/300/450 (+70% พลังเวท) (+100% โบนัสต้านทานเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        300,
+                                        450
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% พลังเวท",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "100% โบนัสต้านทานเวท",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Galio เลือกตำแหน่งของแชมเปี้ยนเพื่อนร่วมทีมเป็นจุดที่เขาจะกระโดดไป ทำให้เพื่อนร่วมทีมทั้งหมดที่อยู่ในพื้นที่นั้นได้รับโล่ป้องกันความเสียหายของสกิลติดตัว Shield of Durand เป็นเวลา 5 วินาที จากนั้น Galio จะบินลงมาพื้นที่ของเขา\nเมื่อ Galio ลงสู่พื้นดิน เขาจะกระแทกศัตรูให้ลอยขึ้นเป็นเวลา 1 วินาที และสร้างความเสียหายเวท 150/300/450 (+70% พลังเวท) (+100% โบนัสต้านทานเวท) หน่วย",
+                    "markup": "Galio เลือกตำแหน่งของแชมเปี้ยนเพื่อนร่วมทีมเป็นจุดที่เขาจะกระโดดไป ทำให้เพื่อนร่วมทีมทั้งหมดที่อยู่ในพื้นที่นั้นได้รับ<shield>โล่ป้องกันความเสียหาย</shield>ของสกิลติดตัว <spellName>Shield of Durand</spellName> เป็นเวลา <number of=\"TemporaryWShieldDuration\">5</number> วินาที จากนั้น Galio จะบินลงมาพื้นที่ของเขา <br><br>เมื่อ Galio ลงสู่พื้นดิน เขาจะ<status>กระแทกศัตรูให้ลอยขึ้น</status>เป็นเวลา <number of=\"StunDurationOuter\">1</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">150/300/450 (+70% พลังเวท) (+100% โบนัสต้านทานเวท)</number> หน่วย</magicDamage>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.75
+            ],
+            "castRange": [
+                4000,
+                4750,
+                5500
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "นักเวทแนวหน้า",
+        "ควบคุมการเคลื่อนไหว"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02337
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

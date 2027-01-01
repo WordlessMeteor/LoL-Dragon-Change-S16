@@ -1,0 +1,1146 @@
+{
+    "id": 200,
+    "alias": "Belveth",
+    "name": "벨베스",
+    "title": "공허의 여제",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/200.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 28,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 1.5,
+        "attackRange": 150,
+        "attackSpeed": 0.67,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 105,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BelvethPassive",
+            "name": "연보랏빛 죽음",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belveth_passive.png",
+            "ranks": 1,
+            "summary": "벨베스가 대형 미니언과 몬스터 및 챔피언 처치에 관여한 후 공격 속도 영구 중첩을 얻습니다. 또한 스킬을 사용한 후 일시적인 추가 공격 속도를 얻습니다.",
+            "description": "스킬 사용 후 벨베스가 유체화 상태가 되며 3초 동안 공격 속도가 20% 증가합니다.\n벨베스가 대형 미니언과 몬스터 처치에 관여하면 1개의 연보라 중첩이, 챔피언 및 에픽 몬스터 처치에 관여하면 2개의 연보라 중첩이 쌓입니다. 각 중첩당 공격 속도가 0.1–2% (레벨 1–18)씩 영구히 증가합니다.\n추가 공격 속도: 총 0.1–2% (레벨 1–18)/중첩",
+            "details": "벨베스는 레벨 업 시 공격 속도가 증가하지 않으며 공격 속도 상한이 없습니다.\n유체화 상태인 유닛은 다른 유닛을 통과할 수 있습니다.",
+            "markup": "스킬 사용 후 벨베스가 유체화 상태가 되며 <number of=\"SheenDuration\">3</number>초 동안 <attackSpeed>공격 속도가 <number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number></attackSpeed> 증가합니다.<br><br>벨베스가 대형 미니언과 몬스터 처치에 관여하면 <keywordMajor><number of=\"MonsterStacks\">1</number>개의 연보라</keywordMajor> 중첩이, 챔피언 및 에픽 몬스터 처치에 관여하면 <keywordMajor><number of=\"ChampionStacks\">2</number>개의 연보라</keywordMajor> 중첩이 쌓입니다. 각 중첩당 <attackSpeed>공격 속도가 <number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–2% (레벨 1–18)</number></attackSpeed>씩 영구히 증가합니다.<br><br>추가 <attackSpeed>공격 속도</attackSpeed>: 총 <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–2% (레벨 1–18)/중첩</number></attackSpeed>",
+            "values": {
+                "ARAMBonusStacks": [
+                    1
+                ],
+                "ASPerStackInitialBonusPerLevel": [
+                    0.05
+                ],
+                "ASPerStackLevel11BonusPerLevel": [
+                    0.15
+                ],
+                "ASPerStackLevel1Value": [
+                    0.1
+                ],
+                "ASPerStackLevel6BonusPerLevel": [
+                    0.1
+                ],
+                "AdditionalBonusAtThisLevel": [
+                    0
+                ],
+                "AttackADRatio": [
+                    1
+                ],
+                "BaronBuffDuration": [
+                    180
+                ],
+                "BrawlBonusStacks": [
+                    2
+                ],
+                "ChampionStacks": [
+                    2
+                ],
+                "MonsterStacks": [
+                    1
+                ],
+                "OnHitRatio": [
+                    1
+                ],
+                "SheenDuration": [
+                    3
+                ],
+                "SheenNumberOfAttacks": [
+                    2
+                ],
+                "TakedownDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AttackSpeedPerStack": {
+                    "text": "0.1–2 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "SheenSpeedPerStack": {
+                    "text": "20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackSpeedFromStacks": {
+                    "text": "0.1–2 (레벨 1–18)/중첩",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.1–2 (레벨 1–18)/중첩",
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ASPerStackLevel11BonusPerLevel": [
+                            0.1
+                        ],
+                        "ASPerStackLevel6BonusPerLevel": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "AttackSpeedPerStack": {
+                            "text": "0.1–1.5 (레벨 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalAttackSpeedFromStacks": {
+                            "text": "0.1–1.5 (레벨 1–18)/중첩",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.1–1.5 (레벨 1–18)/중첩",
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "스킬 사용 후 벨베스가 유체화 상태가 되며 3초 동안 공격 속도가 20% 증가합니다.\n벨베스가 대형 미니언과 몬스터 처치에 관여하면 1개의 연보라 중첩이, 챔피언 및 에픽 몬스터 처치에 관여하면 2개의 연보라 중첩이 쌓입니다. 각 중첩당 공격 속도가 0.1–1.5% (레벨 1–18)씩 영구히 증가합니다.\n추가 공격 속도: 총 0.1–1.5% (레벨 1–18)/중첩",
+                    "markup": "스킬 사용 후 벨베스가 유체화 상태가 되며 <number of=\"SheenDuration\">3</number>초 동안 <attackSpeed>공격 속도가 <number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number></attackSpeed> 증가합니다.<br><br>벨베스가 대형 미니언과 몬스터 처치에 관여하면 <keywordMajor><number of=\"MonsterStacks\">1</number>개의 연보라</keywordMajor> 중첩이, 챔피언 및 에픽 몬스터 처치에 관여하면 <keywordMajor><number of=\"ChampionStacks\">2</number>개의 연보라</keywordMajor> 중첩이 쌓입니다. 각 중첩당 <attackSpeed>공격 속도가 <number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–1.5% (레벨 1–18)</number></attackSpeed>씩 영구히 증가합니다.<br><br>추가 <attackSpeed>공격 속도</attackSpeed>: 총 <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–1.5% (레벨 1–18)/중첩</number></attackSpeed>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "BelvethPassiveMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "BelvethQ",
+            "name": "공허 쇄도",
+            "icon": "game/assets/characters/belveth/hud/icons2d/bv_q_1.png",
+            "ranks": 5,
+            "cooldown": [
+                4,
+                3.25,
+                2.5,
+                1.75,
+                1
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                450
+            ],
+            "summary": "벨베스가 선택한 방향으로 돌진해 경로상의 모든 적에게 피해를 입힙니다.",
+            "description": "벨베스가 돌진하여 경로상에 있는 적들에게 12/14/16/18/20 (+105% 공격력)의 물리 피해를 입힙니다.\n재사용 대기시간은 방향마다 @f1@초씩 따로 적용되며 공격 속도에 비례해 감소합니다.",
+            "details": "처음 적중한 대상에게 적중 시 효과가 적용됩니다.\n공격 속도 1%는 이 스킬의 방향당 재사용 대기시간에서 스킬 가속 0.2에 해당합니다.\n벨베스가 몬스터에게 70의 물리 피해를 추가로 입힙니다.",
+            "markup": "벨베스가 돌진하여 경로상에 있는 적들에게 <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+105% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>재사용 대기시간은 방향마다 @f1@초씩 따로 적용되며 <attackSpeed>공격 속도</attackSpeed>에 비례해 감소합니다.<br>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "방향당 재사용 대기시간",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "4/3.25/2.5/1.75/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "AttackSpeed": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    2
+                ],
+                "BaseDashSpeed": [
+                    850
+                ],
+                "BaseHealthSteal": [
+                    0.01,
+                    0.02,
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "CDReduction": [
+                    0.5
+                ],
+                "Damage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "DashDistance": [
+                    400
+                ],
+                "MaxDistanceOverWalls": [
+                    625
+                ],
+                "MinonMod": [
+                    1
+                ],
+                "MonsterMod": [
+                    70
+                ],
+                "NumberOfAttacks": [
+                    2
+                ],
+                "PerSideCDAttackSpeedMultiplier": [
+                    0.2
+                ],
+                "PerSideCooldown": [
+                    16,
+                    15,
+                    14,
+                    13,
+                    12
+                ],
+                "RiftDashSpeed": [
+                    1500
+                ],
+                "SpeedDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "12/14/16/18/20 (+105% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% 공격력",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{290ee56e}": {
+                    "text": "100% × 공격 속도",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "100% × 공격 속도",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "12/14/16/18/20 (+95% 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        14,
+                                        16,
+                                        18,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "95% 공격력",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "벨베스가 돌진하여 경로상에 있는 적들에게 12/14/16/18/20 (+95% 공격력)의 물리 피해를 입힙니다.\n재사용 대기시간은 방향마다 @f1@초씩 따로 적용되며 공격 속도에 비례해 감소합니다.",
+                    "markup": "벨베스가 돌진하여 경로상에 있는 적들에게 <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+95% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>재사용 대기시간은 방향마다 @f1@초씩 따로 적용되며 <attackSpeed>공격 속도</attackSpeed>에 비례해 감소합니다.<br>"
+                },
+                "URF": {
+                    "values": {
+                        "PerSideCooldown": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation"
+        },
+        {
+            "slot": "W",
+            "spell": "BelvethW",
+            "name": "위와 아래",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                715
+            ],
+            "summary": "벨베스가 지면에 꼬리를 내리쳐 적에게 피해를 입히며 공중으로 띄워 올리고 둔화시킵니다.",
+            "description": "벨베스가 꼬리를 내리쳐 80/140/200/260/320 (+150% 추가 주문력)의 마법 피해를 입히고 적을 0.6/0.7/0.8/0.9/1초 동안 공중으로 띄워 올리며 2초 동안 30% 둔화시킵니다. 챔피언을 맞히면 해당 방향의 공허 쇄도 재사용 대기시간이 초기화됩니다.",
+            "markup": "벨베스가 꼬리를 내리쳐 <magicDamage><number of=\"Damage\">80/140/200/260/320 (+150% 추가 주문력)</number>의 마법 피해</magicDamage>를 입히고 적을 <number of=\"Duration\">0.6/0.7/0.8/0.9/1</number>초 동안 <status>공중으로 띄워 올리며</status> <number of=\"SlowDuration\">2</number>초 동안 <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30%</number> <status>둔화</status>시킵니다. 챔피언을 맞히면 해당 방향의 <spellName>공허 쇄도</spellName> 재사용 대기시간이 초기화됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "띄워올리기 지속시간",
+                    "text": "0.6/0.7/0.8/0.9/1"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "Duration": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+150% 추가 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "150% 추가 주문력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BelvethW",
+                    "speed": 300000,
+                    "width": 100,
+                    "castRange": [
+                        715
+                    ]
+                }
+            ],
+            "castRange": [
+                715
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BelvethE",
+            "name": "여제의 소용돌이",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethe.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                500
+            ],
+            "summary": "벨베스가 제자리에 가만히 서서 정신을 집중하며 가장 체력이 낮은 적을 노리고 생명력 흡수와 피해량 감소 효과를 부여하는 칼바람 소용돌이를 일으킵니다.",
+            "description": "벨베스가 정신을 집중해 주변에 칼바람을 일으켜 1.5초 동안 받는 피해량 감소 20/30/40/50/60%, 생명력 흡수 효과를 20/25/30/35/40%만큼 얻으며 @f2.0@회 공격합니다. 공격 횟수는 벨베스의 공격 속도에 비례해 증가합니다. 각 공격은 체력이 가장 낮은 적에게 대상이 잃은 체력에 비례해 10/12/14/16/18 (+12% 공격력)~20/24/28/32/36 (+24% 공격력)의 물리 피해를 입힙니다.\n다른 스킬을 사용하거나 재사용하면 이 스킬을 일찍 종료합니다.",
+            "details": "이 스킬로 가하는 공격은 몬스터에게 200%의 피해를 입히며 대상이 잃은 체력에 비례해 12%~24%의 적중 시 효과를 적용합니다.",
+            "markup": "벨베스가 정신을 집중해 주변에 칼바람을 일으켜 <number of=\"TotalDuration\">1.5</number>초 동안 받는 피해량 감소 <number of=\"DRPercent\" times=\"100\" unit=\"%\">20/30/40/50/60%</number>, 생명력 흡수 효과를 <number of=\"TotalLifesteal\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>만큼 얻으며 @f2.0@회 공격합니다. 공격 횟수는 벨베스의 <attackSpeed>공격 속도</attackSpeed>에 비례해 증가합니다. 각 공격은 체력이 가장 낮은 적에게 대상이 잃은 체력에 비례해 <physicalDamage><number of=\"DamagePerStrike\">10/12/14/16/18 (+12% 공격력)</number></physicalDamage>~<physicalDamage><number of=\"MaxDamagePerStrikeTooltip\">20/24/28/32/36 (+24% 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>다른 스킬을 사용하거나 <recast>재사용</recast>하면 이 스킬을 일찍 종료합니다.<br>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "10/12/14/16/18"
+                },
+                {
+                    "name": "피해량 감소",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "생명력 흡수",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "24/21/18/15/12"
+                }
+            ],
+            "values": {
+                "AttackSpeedMult": [
+                    8
+                ],
+                "BonusLifeSteal": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "DRPercent": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "DamagePerHit": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18
+                ],
+                "MissingHealthMult": [
+                    1
+                ],
+                "MonsterMod": [
+                    2
+                ],
+                "NumberOfStrikes": [
+                    6
+                ],
+                "OnHitRatio": [
+                    0.12
+                ],
+                "TotalDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamagePerStrike": {
+                    "text": "10/12/14/16/18 (+12% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% 공격력",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerStrikeTooltip": {
+                    "text": "20/24/28/32/36 (+24% 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "24% 공격력",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalLifesteal": {
+                    "text": "20/25/30/35/40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalStrikes": {
+                    "text": "6 (+2.4 × 추가 공격 속도)",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "2.4 × 추가 공격 속도",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitRatio": [
+                            0.08
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f2.0"
+            ],
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "self",
+            "isChannel": true
+        },
+        {
+            "slot": "R",
+            "spell": "BelvethR",
+            "name": "끝없는 연회",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethr.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                450
+            ],
+            "summary": "벨베스가 공허 산호 잔해를 소모해 본모습으로 변신하며 최대 체력, 공격 사거리, 공격 속도가 증가합니다. 공허 에픽 몬스터의 공허 산호 잔해를 소모하면 공허 빨판상어를 소환할 힘이 생깁니다.",
+            "description": "기본 지속 효과: 기본 공격 시 무한히 중첩되는 2/4/6 (+3% 추가 공격력)의 고정 피해를 추가로 입힙니다. 챔피언과 에픽 몬스터 처치에 관여하면 공허 산호 조각이 떨어집니다.\n사용 시: 벨베스가 공허 산호를 소모하여 1개의 연보라 중첩을 얻고 본모습을 드러냅니다. 공허 에픽 몬스터가 남긴 공허 산호는 근처에서 죽는 미니언을 공허 빨판상어로 만듭니다. 이 스킬을 사용하는 동안 주변 적을 둔화시킨 후 폭발을 일으켜 150/200/250 (+150% 주문력)+잃은 체력의 20%에 해당하는 고정 피해를 입힙니다.\n본모습으로 변신한 벨베스는 최대 체력이 100/250/400 (+150% 주문력) (+150% 추가 공격력), 공격 사거리가 25/75/125, 총공격 속도가 6/13/20% 증가하며 공허 쇄도로 벽을 통과할 수 있습니다.\n본모습은 45초 동안 유지되며 연보라 40중첩 시 90초로 증가합니다. 연보라 80중첩 시 본모습이 죽을 때까지 유지됩니다.",
+            "details": "공허 빨판 상어는 20/45/70%의 체력과 110%의 공격력을 가진 공격로 미니언으로 취급됩니다.\n벨베스가 공허 산호를 소모하는 동안 적용된 둔화는 최대 99%까지 증가합니다.\n기본 지속 효과는 에픽 몬스터에게 최대 16/32/48 (+24% 추가 공격력)의 고정 피해를 입힙니다.\n본모습 상태에서 공허 산호를 소모하면 본모습의 지속시간이 연장되고 100/250/400 체력을 회복합니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 기본 공격 시 무한히 중첩되는 <trueDamage><number of=\"FinalOnHitDamage\">2/4/6 (+3% 추가 공격력)</number>의 고정 피해</trueDamage>를 추가로 입힙니다. 챔피언과 에픽 몬스터 처치에 관여하면 공허 산호 조각이 떨어집니다.<br><br><spellActive>사용 시:</spellActive> 벨베스가 공허 산호를 소모하여 <keywordMajor><number of=\"PassiveStacksOnDevour\">1</number>개의 연보라</keywordMajor> 중첩을 얻고 본모습을 드러냅니다. 공허 에픽 몬스터가 남긴 공허 산호는 근처에서 죽는 미니언을 공허 빨판상어로 만듭니다. 이 스킬을 사용하는 동안 주변 적을 <status>둔화</status>시킨 후 폭발을 일으켜 <trueDamage><number of=\"TotalExplosionDamage\">150/200/250 (+150% 주문력)</number>+잃은 체력의 <number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">20%</number>에 해당하는 고정 피해</trueDamage>를 입힙니다.<br><br>본모습으로 변신한 벨베스는 <healing>최대 체력이 <number of=\"MaxHealthOnDevour\">100/250/400 (+150% 주문력) (+150% 추가 공격력)</number></healing>, 공격 사거리가 <number of=\"BonusAARange\">25/75/125</number>, <attackSpeed>총공격 속도가 <number of=\"TotalASMod\" times=\"100\" unit=\"%\">6/13/20%</number></attackSpeed> 증가하며 <spellName>공허 쇄도</spellName>로 벽을 통과할 수 있습니다.<br><br><rules>본모습은 <number of=\"SteroidDuration\">45</number>초 동안 유지되며 <keywordMajor>연보라 <number of=\"StackThresholdForUpgrade\">40</number></keywordMajor>중첩 시 <number of=\"SteroidDurationUpgrade\">90</number>초로 증가합니다. <keywordMajor>연보라 <number of=\"StackThresholdForPermanent\">80</number></keywordMajor>중첩 시 본모습이 죽을 때까지 유지됩니다.</rules><br><br><br>",
+            "levelUp": [
+                {
+                    "name": "적중 시 피해량",
+                    "text": "2/4/6"
+                },
+                {
+                    "name": "폭발 피해량",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "추가 체력",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "6/13/20%"
+                },
+                {
+                    "name": "사거리",
+                    "text": "25/75/125"
+                },
+                {
+                    "name": "공허 빨판 상어 체력",
+                    "text": "20/45/70%"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    500
+                ],
+                "BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "BaseMaxHealth": [
+                    100,
+                    250,
+                    400
+                ],
+                "BonusAARange": [
+                    25,
+                    75,
+                    125
+                ],
+                "CorpseDuration": [
+                    15
+                ],
+                "MaxEpicMonsterStacks": [
+                    8
+                ],
+                "MaxExecuteVsMonsters": [
+                    1500
+                ],
+                "MeleeVoidlingSkinScaleMod": [
+                    0.15
+                ],
+                "MinionRadius": [
+                    1000
+                ],
+                "MissingHealthDamage": [
+                    0.2
+                ],
+                "OOCMS": [
+                    0
+                ],
+                "OnHitDamage": [
+                    2,
+                    4,
+                    6
+                ],
+                "PassiveStacksOnDevour": [
+                    1
+                ],
+                "RPassiveStackDuration": [
+                    5
+                ],
+                "SizeIncreasePercent": [
+                    0.05,
+                    0.13,
+                    0.21
+                ],
+                "StackThresholdForPermanent": [
+                    80
+                ],
+                "StackThresholdForUpgrade": [
+                    40
+                ],
+                "SteroidDuration": [
+                    45
+                ],
+                "SteroidDurationUpgrade": [
+                    90
+                ],
+                "TotalASMod": [
+                    0.06,
+                    0.13,
+                    0.2
+                ],
+                "VoidDuration": [
+                    180
+                ],
+                "VoidlingADScale": [
+                    1.1
+                ],
+                "VoidlingHPScale": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "VoidlingMovementSpeedMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "FinalOnHitDamage": {
+                    "text": "2/4/6 (+3% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                4,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% 추가 공격력",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthOnDevour": {
+                    "text": "100/250/400 (+150% 주문력) (+150% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                250,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 주문력",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 추가 공격력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxMonsterOnHitTooltip": {
+                    "text": "16/32/48 (+24% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                32,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "24% 추가 공격력",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "150/200/250 (+150% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 주문력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "기본 공격",
+        "기동력"
+    ],
+    "since": "12.11",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01355
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BelvethBasicAttack",
+            "probability": 1,
+            "castTime": 0.22,
+            "totalTime": 1.493,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "BelvethBasicAttack2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

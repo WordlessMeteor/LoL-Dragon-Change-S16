@@ -1,0 +1,884 @@
+{
+    "id": 121,
+    "alias": "Khazix",
+    "name": "Kha'Zix",
+    "title": "Plenitel z Prázdnoty",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/121.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 643,
+        "healthPerLevel": 99,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 327,
+        "manaPerLevel": 40,
+        "manaRegen": 1.518,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KhazixPassive",
+            "name": "Neviditelná hrozba",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_p.png",
+            "ranks": 1,
+            "summary": "Okolní nepřátelé, kteří jsou izolovaní od svých spojenců, jsou označeni. Kha'Zixovy schopnosti interagují s izolovanými cíli.\nKdyž nepřátelský tým Kha'Zixe nevidí, stává se z něj Neviditelná hrozba a jeho příští základní útok způsobí nepřátelskému šampionovi bonusové magické poškození a na několik sekund jej zpomalí.",
+            "description": "Když nepřátelský tým Kha'Zixe nevidí, jeho příští útok vedený proti šampionovi způsobí dodatečných 22–141 (Úroveň 1–18) (+50% bonusového ÚP) bodů magického poškození a na 2 sek. cíl zpomalí o 25%.\nNepřátelé, kteří ve své blízkosti nemají žádné své spojence, se stanou izolovanými.",
+            "markup": "Když nepřátelský tým Kha'Zixe nevidí, jeho příští útok vedený proti šampionovi způsobí dodatečných <magicDamage><number of=\"TotalDamage\">22–141 (Úroveň 1–18) (+50% bonusového ÚP)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">2</number> sek. cíl <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number>.<br><br>Nepřátelé, kteří ve své blízkosti nemají žádné své spojence, se stanou <keywordMajor>izolovanými</keywordMajor>.",
+            "values": {
+                "BonusADRatio": [
+                    0.5
+                ],
+                "IsolationRange": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "22–141 (Úroveň 1–18) (+50% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                29,
+                                36,
+                                43,
+                                50,
+                                57,
+                                64,
+                                71,
+                                78,
+                                85,
+                                92,
+                                99,
+                                106,
+                                113,
+                                120,
+                                127,
+                                134,
+                                141
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonusového ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.55
+                        ],
+                        "SlowAmount": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "22–141 (Úroveň 1–18) (+55% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        22,
+                                        29,
+                                        36,
+                                        43,
+                                        50,
+                                        57,
+                                        64,
+                                        71,
+                                        78,
+                                        85,
+                                        92,
+                                        99,
+                                        106,
+                                        113,
+                                        120,
+                                        127,
+                                        134,
+                                        141
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% bonusového ÚP",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Když nepřátelský tým Kha'Zixe nevidí, jeho příští útok vedený proti šampionovi způsobí dodatečných 22–141 (Úroveň 1–18) (+55% bonusového ÚP) bodů magického poškození a na 2 sek. cíl zpomalí o 35%.\nNepřátelé, kteří ve své blízkosti nemají žádné své spojence, se stanou izolovanými.",
+                    "markup": "Když nepřátelský tým Kha'Zixe nevidí, jeho příští útok vedený proti šampionovi způsobí dodatečných <magicDamage><number of=\"TotalDamage\">22–141 (Úroveň 1–18) (+55% bonusového ÚP)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">2</number> sek. cíl <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number>.<br><br>Nepřátelé, kteří ve své blízkosti nemají žádné své spojence, se stanou <keywordMajor>izolovanými</keywordMajor>."
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "KhazixQ",
+            "name": "Hoduj na jejich strachu",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Způsobí cíli fyzické poškození. U izolovaných cílů je poškození vyšší. Pokud se rozhodne vyvinout prodloužené spáry, vrátí se mu část přebíjecí doby, když schopnost použije na izolované cíle. Kha'Zix také získá zvýšení dosahu svých základních útoků a schopnosti Hoduj na jejich strachu.",
+            "description": "Kha'Zix sekne po nedalekém nepříteli a způsobí mu 80/105/130/155/180 (+105% bonusového ÚP) bodů fyzického poškození. Cílům, které jsou izolované od svých spojenců, způsobí tato schopnost 168/220.5/273/325.5/378 (+220.5% bonusového ÚP) bodů poškození.",
+            "details": "Vyvinutá schopnost – pasivní efekt: Kha'Zix prodlouží dosah této schopnosti a svých útoků.\nVyvinutá schopnost – aktivace: Kha'Zix sekne vylepšenými drápy a způsobí 80/105/130/155/180 (+105% bonusového ÚP) bodů poškození. Izolovaným cílům způsobuje tato schopnost 168/220.5/273/325.5/378 (+220.5% bonusového ÚP) bodů poškození a přebíjecí doba se tím zkrátí o 45%.",
+            "markup": "Kha'Zix sekne po nedalekém nepříteli a způsobí mu <physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+105% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>. Cílům, které jsou <keywordMajor>izolované</keywordMajor> od svých spojenců, způsobí tato schopnost <physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+220.5% bonusového ÚP)</number> bodů poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/105/130/155/180"
+                }
+            ],
+            "values": {
+                "BonusADRatio": [
+                    1.05
+                ],
+                "EvolutionIsolationCDRPercentage": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/105/130/155/180 (+105% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "105% bonusového ÚP",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "IsoDamage": {
+                    "text": "168/220.5/273/325.5/378 (+220.5% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                168,
+                                220.5,
+                                273,
+                                325.5,
+                                378
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "220.5% bonusového ÚP",
+                            "values": [
+                                2.205
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.15
+                        ],
+                        "EvolutionIsolationCDRPercentage": [
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/105/130/155/180 (+115% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        105,
+                                        130,
+                                        155,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "115% bonusového ÚP",
+                                    "values": [
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "IsoDamage": {
+                            "text": "168/220.5/273/325.5/378 (+241.5% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        168,
+                                        220.5,
+                                        273,
+                                        325.5,
+                                        378
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "241.5% bonusového ÚP",
+                                    "values": [
+                                        2.415
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kha'Zix sekne po nedalekém nepříteli a způsobí mu 80/105/130/155/180 (+115% bonusového ÚP) bodů fyzického poškození. Cílům, které jsou izolované od svých spojenců, způsobí tato schopnost 168/220.5/273/325.5/378 (+241.5% bonusového ÚP) bodů poškození.",
+                    "markup": "Kha'Zix sekne po nedalekém nepříteli a způsobí mu <physicalDamage><number of=\"BaseDamage\">80/105/130/155/180 (+115% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>. Cílům, které jsou <keywordMajor>izolované</keywordMajor> od svých spojenců, způsobí tato schopnost <physicalDamage><number of=\"IsoDamage\">168/220.5/273/325.5/378 (+241.5% bonusového ÚP)</number> bodů poškození</physicalDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KhazixW",
+            "name": "Osten Prázdnoty",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Kha'Zix vystřelí výbušné ostny, které zasaženým nepřátelům způsobí fyzické poškození. Pokud se Kha'Zix také nachází v dosahu výbuchu, vyléčí se. Rozhodne-li se vyvinout sady ostnů, Osten Prázdnoty nyní vystřelí tři bodce v kuželové výseči, zpomalí zasažené protivníky a na 2 sekundy odhalí nepřátelské šampiony. Zpomalení izolovaných cílů je výraznější.",
+            "description": "Kha'Zix vystřelí osten, který způsobí 75/105/135/165/195 (+100% bonusového ÚP) bodů fyzického poškození prvnímu zasaženému nepříteli v malé oblasti. Pokud se v této oblasti nachází i Kha'Zix, obnoví si 55/75/95/115/135 (+50% SS) zdraví.",
+            "details": "Vyvinutá schopnost: Kha'Zix vystřelí 3 ostny, z nichž každý způsobí 75/105/135/165/195 (+100% bonusového ÚP) bodů fyzického poškození prvnímu zasaženému nepříteli v malé oblasti, odhalí ho a na 2.25 sek. jej zpomalí o 40%. Pokud se Kha'Zix nachází v oblasti výbuchu, obnoví si 55/75/95/115/135 (+50% SS) zdraví. Izolovaní nepřátelé budou místo uvedené hodnoty zpomaleni o 60%.",
+            "markup": "Kha'Zix vystřelí osten, který způsobí <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> prvnímu zasaženému nepříteli v malé oblasti. Pokud se v této oblasti nachází i Kha'Zix, obnoví si <healing><number of=\"HealAmount\">55/75/95/115/135 (+50% SS)</number> zdraví</healing>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "75/105/135/165/195"
+                },
+                {
+                    "name": "Léčení",
+                    "text": "55/75/95/115/135"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    55,
+                    75,
+                    95,
+                    115,
+                    135
+                ],
+                "HealAPRatio": [
+                    0.5
+                ],
+                "IsolatedSlowDuration": [
+                    2.25
+                ],
+                "IsolatedSlowPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    2.25
+                ],
+                "SlowPercentage": [
+                    40
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "75/105/135/165/195 (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "55/75/95/115/135 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                75,
+                                95,
+                                115,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseHeal": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ],
+                        "HealAPRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "HealAmount": {
+                            "text": "70/110/150/190/230 (+100% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% SS",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kha'Zix vystřelí osten, který způsobí 75/105/135/165/195 (+100% bonusového ÚP) bodů fyzického poškození prvnímu zasaženému nepříteli v malé oblasti. Pokud se v této oblasti nachází i Kha'Zix, obnoví si 70/110/150/190/230 (+100% SS) zdraví.",
+                    "markup": "Kha'Zix vystřelí osten, který způsobí <physicalDamage><number of=\"BaseDamage\">75/105/135/165/195 (+100% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> prvnímu zasaženému nepříteli v malé oblasti. Pokud se v této oblasti nachází i Kha'Zix, obnoví si <healing><number of=\"HealAmount\">70/110/150/190/230 (+100% SS)</number> zdraví</healing>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KhazixWMissile",
+                    "speed": 1700,
+                    "width": 70,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KhazixE",
+            "name": "Skočit",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Kha'Zix vskočí do oblasti, kde po dopadu způsobí fyzické poškození. Pokud se rozhodne vyvinout křídla, dosah schopnosti Skočit se prodlouží, a pokud zabije šampiona či u zabití asistuje, resetuje se mu přebíjecí doba.",
+            "description": "Kha'Zix skočí a po dopadu způsobí 65/100/135/170/205 (+40% bonusového ÚP) bodů fyzického poškození.",
+            "details": "Vyvinutá schopnost: Kha'Zix doskočí dál a po dopadu způsobí 65/100/135/170/205 (+40% bonusového ÚP) bodů fyzického poškození. Při likvidaci šampiona se přebíjecí doba této schopnosti obnoví.",
+            "markup": "Kha'Zix skočí a po dopadu způsobí <physicalDamage><number of=\"TotalDamage\">65/100/135/170/205 (+40% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "65/100/135/170/205"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "20/18/16/14/12"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    65,
+                    100,
+                    135,
+                    170,
+                    205
+                ],
+                "EvolvedLeapRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "TotalDamage": {
+                    "text": "65/100/135/170/205 (+40% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                100,
+                                135,
+                                170,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% bonusového ÚP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KhazixEInvisMissile",
+                    "speed": 1000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KhazixR",
+            "name": "Úder z Prázdnoty",
+            "icon": "game/assets/characters/khazix/hud/icons2d/khazix_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Každý stupeň Kha'Zixovi umožňuje vyvinout jednu z jeho schopností, díky čemuž získá jedinečný účinek navíc. Po aktivaci se Kha'Zix stane neviditelným, čímž aktivuje Neviditelnou hrozbu a zvýší se mu rychlost pohybu. Pokud se rozhodne vyvinout Přizpůsobivé maskování, bude mít neviditelnost z Úderu z Prázdnoty delší trvání a bude ji možné použít ještě jednou.",
+            "description": "Aktivace: Kha'Zix se stane na 1.25 sek. neviditelným a získá 40% k rychlosti pohybu. Během 12 sek. může Kha'Zix tuto schopnost jednou seslat znovu.\nPasivní efekt: Vylepšením této schopnosti získá Kha'Zix možnost vyvinout jednu ze svých schopností, která tak získá dodatečné efekty.\n• Hoduj na jejich strachu: Prodlouží se dosah schopnosti i útoků a při použití proti izolovaným cílům se přebíjecí doba zkrátí o 45%.\n• Osten Prázdnoty: Vystřelí 3 ostny a zpomalí cíl o 40%, vůči izolovaným jednotkám je tento efekt výraznější.\n• Skočit: Prodlouží se dosah a přebíjecí doba se při likvidaci šampiona obnoví.\n• Úder z Prázdnoty: Neviditelnost trvá 2 sek. a schopnost získá možnost ještě jednoho opětovného seslání.",
+            "details": "Neviditelné jednotky mohou odhalit pouze věže a pravé vidění.",
+            "markup": "<spellActive>Aktivace:</spellActive> Kha'Zix se stane na <number of=\"StealthDuration\">1.25</number> sek. <keywordStealth>neviditelným</keywordStealth> a získá <speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number> k rychlosti pohybu</speed>. Během <number of=\"RecastWindow\">12</number> sek. může Kha'Zix tuto schopnost jednou <recast>seslat znovu</recast>.<br><br><spellPassive>Pasivní efekt:</spellPassive> Vylepšením této schopnosti získá Kha'Zix možnost <evolve>vyvinout</evolve> jednu ze svých schopností, která tak získá dodatečné efekty.<li><spellName>Hoduj na jejich strachu:</spellName> Prodlouží se dosah schopnosti i útoků a při použití proti <keywordMajor>izolovaným</keywordMajor> cílům se přebíjecí doba zkrátí o 45%.<li><spellName>Osten Prázdnoty:</spellName> Vystřelí 3 ostny a <status>zpomalí</status> cíl o 40%, vůči <keywordMajor>izolovaným</keywordMajor> jednotkám je tento efekt výraznější.<li><spellName>Skočit:</spellName> Prodlouží se dosah a přebíjecí doba se při likvidaci šampiona obnoví.<li><spellName>Úder z Prázdnoty:</spellName> <keywordStealth>Neviditelnost</keywordStealth> trvá <number of=\"EvolvedStealthDuration\">2</number> sek. a schopnost získá možnost ještě jednoho <recast>opětovného seslání</recast>.",
+            "levelUp": [
+                {
+                    "name": "Dostupná vyvinutí",
+                    "text": "1/2/3"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "BonusMovementSpeedPercent": [
+                    0.4
+                ],
+                "EvolutionsAvailable": [
+                    1,
+                    2,
+                    3
+                ],
+                "EvolvedNumberOfCasts": [
+                    3
+                ],
+                "EvolvedStealthDuration": [
+                    2
+                ],
+                "NumberOfCasts": [
+                    2
+                ],
+                "RecastCD": [
+                    2
+                ],
+                "RecastWindow": [
+                    12
+                ],
+                "StealthDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "IsEvolved": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{8b6fe763}": {
+                    "text": "0",
+                    "parts": []
+                },
+                "{ba2719ef}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EvolvedNumberOfCasts": [
+                            4
+                        ],
+                        "EvolvedStealthDuration": [
+                            3
+                        ],
+                        "RecastWindow": [
+                            18
+                        ]
+                    },
+                    "description": "Aktivace: Kha'Zix se stane na 1.25 sek. neviditelným a získá 40% k rychlosti pohybu. Během 18 sek. může Kha'Zix tuto schopnost jednou seslat znovu.\nPasivní efekt: Vylepšením této schopnosti získá Kha'Zix možnost vyvinout jednu ze svých schopností, která tak získá dodatečné efekty.\n• Hoduj na jejich strachu: Prodlouží se dosah schopnosti i útoků a při použití proti izolovaným cílům se přebíjecí doba zkrátí o 45%.\n• Osten Prázdnoty: Vystřelí 3 ostny a zpomalí cíl o 40%, vůči izolovaným jednotkám je tento efekt výraznější.\n• Skočit: Prodlouží se dosah a přebíjecí doba se při likvidaci šampiona obnoví.\n• Úder z Prázdnoty: Neviditelnost trvá 3 sek. a schopnost získá možnost ještě jednoho opětovného seslání.",
+                    "markup": "<spellActive>Aktivace:</spellActive> Kha'Zix se stane na <number of=\"StealthDuration\">1.25</number> sek. <keywordStealth>neviditelným</keywordStealth> a získá <speed><number of=\"BonusMovementSpeedPercent\" times=\"100\" unit=\"%\">40%</number> k rychlosti pohybu</speed>. Během <number of=\"RecastWindow\">18</number> sek. může Kha'Zix tuto schopnost jednou <recast>seslat znovu</recast>.<br><br><spellPassive>Pasivní efekt:</spellPassive> Vylepšením této schopnosti získá Kha'Zix možnost <evolve>vyvinout</evolve> jednu ze svých schopností, která tak získá dodatečné efekty.<li><spellName>Hoduj na jejich strachu:</spellName> Prodlouží se dosah schopnosti i útoků a při použití proti <keywordMajor>izolovaným</keywordMajor> cílům se přebíjecí doba zkrátí o 45%.<li><spellName>Osten Prázdnoty:</spellName> Vystřelí 3 ostny a <status>zpomalí</status> cíl o 40%, vůči <keywordMajor>izolovaným</keywordMajor> jednotkám je tento efekt výraznější.<li><spellName>Skočit:</spellName> Prodlouží se dosah a přebíjecí doba se při likvidaci šampiona obnoví.<li><spellName>Úder z Prázdnoty:</spellName> <keywordStealth>Neviditelnost</keywordStealth> trvá <number of=\"EvolvedStealthDuration\">3</number> sek. a schopnost získá možnost ještě jednoho <recast>opětovného seslání</recast>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Nárazové poškození",
+        "Neviditelnost"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02645
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KhazixBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "KhazixCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "KhazixBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

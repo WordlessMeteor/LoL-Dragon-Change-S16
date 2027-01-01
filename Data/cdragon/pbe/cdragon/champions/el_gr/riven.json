@@ -1,0 +1,622 @@
+{
+    "id": 92,
+    "alias": "Riven",
+    "name": "Ρίβεν",
+    "title": "η Εξόριστη",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/92.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RivenPassive",
+            "name": "Ρουνική Λεπίδα",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenrunicblades.png",
+            "ranks": 1,
+            "summary": "Οι ικανότητες της Ρίβεν φορτίζουν τη λεπίδα της και οι βασικές της επιθέσεις καταναλώνουν φορτίσεις για να προκαλέσουν επιπλέον ζημιά.",
+            "description": "Η χρήση μιας ικανότητας δίνει στη Ρίβεν μια φόρτιση για 6 δευτ. (μέγιστη τιμή 3). Οι επιθέσεις της δαπανούν μια φόρτιση για να προκαλέσουν επιπλέον 30–45% (Επίπεδο 1–18) Ζημιάς Επίθεσης Σωματική Ζημιά.",
+            "details": "Η μπόνους ζημιά μπορεί να προκαλέσει Καίριο Χτύπημα.\nΠροκαλεί 50 μπόνους ζημιά σε τέρατα.",
+            "markup": "Η χρήση μιας ικανότητας δίνει στη Ρίβεν μια φόρτιση για 6 δευτ. (μέγιστη τιμή <number of=\"Charges\">3</number>). Οι επιθέσεις της δαπανούν μια φόρτιση για να προκαλέσουν επιπλέον <physicalDamage><number of=\"TotalDamage\">30–45% (Επίπεδο 1–18) Ζημιάς Επίθεσης</number> Σωματική Ζημιά</physicalDamage>.",
+            "values": {
+                "Charges": [
+                    3
+                ],
+                "MonsterBonusDamage": [
+                    50
+                ],
+                "TowerRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–45% (Επίπεδο 1–18) Ζημιάς Επίθεσης",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30–45% (Επίπεδο 1–18) Ζημιάς Επίθεσης",
+                            "levels": [
+                                0.3,
+                                0.308824,
+                                0.317647,
+                                0.326471,
+                                0.335294,
+                                0.344118,
+                                0.352941,
+                                0.361765,
+                                0.370588,
+                                0.379412,
+                                0.388235,
+                                0.397059,
+                                0.405882,
+                                0.414706,
+                                0.423529,
+                                0.432353,
+                                0.441176,
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RivenTriCleave",
+            "name": "Σπασμένα Φτερά",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbrokenwings.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                275
+            ],
+            "summary": "Η Ρίβεν επιτίθεται με μια σειρά από χτυπήματα. Αυτή η ικανότητα μπορεί να ενεργοποιηθεί τρεις φορές μέσα σε μικρό χρονικό διάστημα, με την τρίτη ενεργοποίηση να σπρώχνει προς τα πίσω τους κοντινούς εχθρούς.",
+            "description": "Η Ρίβεν εφορμά προς τα εμπρός, προκαλώντας 45/75/105/135/165 (+60/65/70/75/80% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά. Μπορεί να κάνει Νέα Χρήση αυτής της ικανότητας δύο φορές. Η πρώτη Νέα Χρήση είναι ίδια με την αρχική, όμως η δεύτερη έχει διαφορετική επίδραση:\nΝέα Χρήση: Η Ρίβεν πηδά προς τα εμπρός και χτυπά, προκαλώντας 45/75/105/135/165 (+60/65/70/75/80% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά και Εκτοξεύοντας στον Αέρα τους κοντινούς εχθρούς για 0,75 δευτ.",
+            "details": "Μόνο η τελευταία χρήση αυτής της ικανότητας μπορεί να διασχίσει εμπόδια.\nΗ Ρίβεν στοχεύει τη μονάδα πάνω στην οποία βρίσκεται ο δείκτης του ποντικιού σας ή, αν δεν υπάρχει στόχος, εφορμά προς τα εμπρός.",
+            "markup": "Η Ρίβεν εφορμά προς τα εμπρός, προκαλώντας <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage>. Μπορεί να κάνει <recast>Νέα Χρήση</recast> αυτής της ικανότητας δύο φορές. Η πρώτη <recast>Νέα Χρήση</recast> είναι ίδια με την αρχική, όμως η δεύτερη έχει διαφορετική επίδραση:<br><br><recast>Νέα Χρήση</recast>: Η Ρίβεν πηδά προς τα εμπρός και χτυπά, προκαλώντας <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> και <status>Εκτοξεύοντας στον Αέρα</status> τους κοντινούς εχθρούς για 0,75 δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Αναλογία Ζημιάς Επίθεσης",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "FirstSlashDamage": {
+                    "text": "45/75/105/135/165 (+60/65/70/75/80% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/65/70/75/80% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                275
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RivenMartyr",
+            "name": "Έκρηξη Κι",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenkishout.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                260
+            ],
+            "summary": "Η Ρίβεν εκπέμπει μια Έκρηξη Κι, η οποία προκαλεί ζημιά και ακινητοποιεί τους εχθρούς.",
+            "description": "Το σπαθί της Ρίβεν εκπέμπει ρουνική ενέργεια, που προκαλεί 65/95/125/155/185 (+100% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά και Ακινητοποίηση για 0.75 δευτ.",
+            "markup": "Το σπαθί της Ρίβεν εκπέμπει ρουνική ενέργεια, που προκαλεί <physicalDamage><number of=\"TotalDamage\">65/95/125/155/185 (+100% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> και <status>Ακινητοποίηση</status> για <number of=\"StunDuration\">0.75</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+100% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2667,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                260
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RivenFeint",
+            "name": "Θάρρος",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenpathoftheexile.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                250
+            ],
+            "summary": "Η Ρίβεν προχωρά μπροστά για λίγο και μπλοκάρει τη ζημιά που δέχεται.",
+            "description": "Η Ρίβεν εφορμά γρήγορα και αποκτά 70/95/120/145/170 (+110% μπόνους Ζημιάς Επίθεσης) Ασπίδα για 1,5 δευτ.",
+            "details": "Αυτή η εφόρμηση δεν μπορεί να περάσει πάνω από εμπόδια.",
+            "markup": "Η Ρίβεν εφορμά γρήγορα και αποκτά <shield><number of=\"TotalShield\">70/95/120/145/170 (+110% μπόνους Ζημιάς Επίθεσης)</number> Ασπίδα</shield> για 1,5 δευτ.",
+            "levelUp": [
+                {
+                    "name": "Αντοχή Ασπίδας",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/95/120/145/170 (+110% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RivenFengShuiEngine",
+            "name": "Λεπίδα του Εξόριστου",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbladeoftheexile.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                200
+            ],
+            "summary": "Η Ρίβεν ενδυναμώνει το όπλο της με ενέργεια και αυξάνει τη Ζημιά Επίθεσης και την εμβέλειά της. Κατά τη διάρκεια αυτής της διαδικασίας, μπορεί να χρησιμοποιήσει μία φορά την ικανότητα Ανεμοχτύπημα, που είναι μια ισχυρή επίθεση από μακριά.",
+            "description": "Το όπλο της Ρίβεν ξεχειλίζει από πνευματική ενέργεια, δίνοντάς της 20% Ζημιάς Επίθεσης Ζημιά Επίθεσης και αυξημένη εμβέλεια στις ικανότητες και επιθέσεις που προκαλούν ζημιά για 15 δευτ. Όσο είναι ενεργή, μπορεί να κάνει Νέα Χρήση αυτής της ικανότητας.\nΝέα Χρήση: Η Ρίβεν ρίχνει ένα χτύπημα ανέμου που προκαλεί από 100/150/200 (+55% μπόνους Ζημιάς Επίθεσης) έως 300/450/600 (+165% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά, ανάλογα με τη Ζωή που λείπει από τον εχθρό.",
+            "details": "Αποκτά 75 Εμβέλεια Επίθεσης",
+            "markup": "Το όπλο της Ρίβεν ξεχειλίζει από πνευματική ενέργεια, δίνοντάς της <physicalDamage><number of=\"BonusAD\">20% Ζημιάς Επίθεσης</number> Ζημιά Επίθεσης</physicalDamage> και αυξημένη εμβέλεια στις ικανότητες και επιθέσεις που προκαλούν ζημιά για <number of=\"Duration\">15</number> δευτ. Όσο είναι ενεργή, μπορεί να κάνει <recast>Νέα Χρήση</recast> αυτής της ικανότητας.<br><br><recast>Νέα Χρήση</recast>: Η Ρίβεν ρίχνει ένα χτύπημα ανέμου που προκαλεί από <physicalDamage><number of=\"MinDamage\">100/150/200 (+55% μπόνους Ζημιάς Επίθεσης)</number></physicalDamage> έως <physicalDamage><number of=\"MaxDamage\">300/450/600 (+165% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage>, ανάλογα με τη Ζωή που λείπει από τον εχθρό.",
+            "levelUp": [
+                {
+                    "name": "Ελάχιστη Ζημιά Ωστικού Κύματος",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Μέγιστη Ζημιά Ωστικού Κύματος",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "120/90/60"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    15
+                ],
+                "MaxBase": [
+                    300,
+                    450,
+                    600
+                ],
+                "MinBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentBonusAD": [
+                    0.2
+                ],
+                "TooltipAttackRange": [
+                    75
+                ]
+            },
+            "formulas": {
+                "BonusAD": {
+                    "text": "20% Ζημιάς Επίθεσης",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% Ζημιάς Επίθεσης",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "300/450/600 (+165% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1.65
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "100/150/200 (+55% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Κινητικότητα",
+        "Μονομαχία"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01422
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RivenBasicAttack",
+            "probability": 0.34,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RivenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack3",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

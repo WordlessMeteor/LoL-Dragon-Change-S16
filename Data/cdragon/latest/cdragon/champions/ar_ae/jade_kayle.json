@@ -1,0 +1,628 @@
+{
+    "id": 60010,
+    "alias": "Jade_Kayle",
+    "name": "كايل",
+    "title": "القاضية",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60010.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.3,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 501,
+        "healthPerLevel": 93,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "magicResistPerLevel": 0.75,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.485,
+        "manaRegenPerLevel": 0.065,
+        "moveSpeed": 335,
+        "selectionHeight": 240,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KaylePassive",
+            "name": "الحماس السامي",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_eyeforaneye.png",
+            "ranks": 1,
+            "summary": "تكسب كايل نسبة من قوة القدرة على شكل ضرر هجوم ونسبة من ضرر الهجوم على شكل قوة قدرة.",
+            "description": "تكسب كايل 15% من قوة قدرتها على شكل ضرر هجوم و 30% من ضرر هجومها على شكل قوة قدرة.\nالمكافآت الحالية: @f1@ قوة قدرة و @f2@ ضرر هجوم.",
+            "markup": "تكسب كايل <number of=\"ADfromAP\" times=\"100\" unit=\"%\">15%</number> من قوة قدرتها على شكل <physicalDamage>ضرر هجوم</physicalDamage> و <number of=\"APfromAD\" times=\"100\" unit=\"%\">30%</number> من ضرر هجومها على شكل <magicDamage>قوة قدرة</magicDamage>.<br><br>المكافآت الحالية: <magicDamage>@f1@ قوة قدرة</magicDamage> و <physicalDamage>@f2@ ضرر هجوم</physicalDamage>.",
+            "values": {
+                "ADfromAP": [
+                    0.15
+                ],
+                "APfromAD": [
+                    0.3
+                ],
+                "LevelOneAP": [
+                    16.89
+                ]
+            },
+            "formulas": {
+                "{2c5d3763}": {
+                    "text": "16.89–32.19 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16.89,
+                                17.79,
+                                18.69,
+                                19.59,
+                                20.49,
+                                21.39,
+                                22.29,
+                                23.19,
+                                24.09,
+                                24.99,
+                                25.89,
+                                26.79,
+                                27.69,
+                                28.59,
+                                29.49,
+                                30.39,
+                                31.29,
+                                32.19
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KayleQ",
+            "name": "الحساب",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_reckoning.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 المانا",
+            "range": [
+                625
+            ],
+            "summary": "تضرب كايل هدفًا، فتلحق به الضرر وتبطئ سرعة حركته، كما تطبق تكدسًا من الحماس السامي عليه.",
+            "description": "تضرب كايل هدفًا، فتلحق به 60/110/160/210/260 (+80% قوة القدرة) ضرر سحر وتبطئه بنسبة 35/40/45/50/55%، كما يزداد ضرر كايل الملحق به بنسبة 8/10/12/14/16% لمدة 3ث.",
+            "markup": "تضرب كايل هدفًا، فتلحق به <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> و<status>تبطئه</status> بنسبة <number of=\"SlowPercent\" unit=\"%\">35/40/45/50/55%</number>، كما يزداد ضرر كايل الملحق به بنسبة <number of=\"DamageAmp\" times=\"100\" unit=\"%\">8/10/12/14/16%</number> لمدة <number of=\"Duration\">3</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "تضخيم الضرر",
+                    "text": "8/10/12/14/16%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "DamageAmp": [
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16
+                ],
+                "Duration": [
+                    3
+                ],
+                "SlowPercent": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_KayleQ",
+                    "speed": 1000,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KayleW",
+            "name": "العطية السامية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_angelicembrace.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                700
+            ],
+            "summary": "تبارك كايل بطلًا حليفًا، فتزيد سرعة حركته وتعالجه.",
+            "description": "تبارك كايل بطلًا حليفًا، فتزيد سرعة حركته بنسبة 12% لمدة 10ث وتعالجه بمقدار 65/105/145/185/225 (+50% قوة القدرة) صحة.",
+            "markup": "تبارك كايل بطلًا حليفًا، فتزيد <speed>سرعة حركته</speed> بنسبة <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">12%</number> لمدة <number of=\"Duration\">10</number>ث وتعالجه بمقدار <healing><number of=\"TotalHeal\">65/105/145/185/225 (+50% قوة القدرة)</number> صحة</healing>.",
+            "levelUp": [
+                {
+                    "name": "العلاج",
+                    "text": "65/105/145/185/225"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseHeal": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "Duration": [
+                    10
+                ],
+                "MoveSpeed": [
+                    0.12
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "65/105/145/185/225 (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                700
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KayleE",
+            "name": "فورة الشرفاء",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_righteousfury.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 المانا",
+            "summary": "تزيد كايل مدى هجومها وتُلحق هجماتها الأساسية ضررًا إضافيًا بهدفها وبالأعداء المجاورين.",
+            "description": "تزيد كايل مدى هجومها بمقدار 400 لمدة 10ث وتُلحق هجماتها الأساسية 4/10/16/22/28 (+30% قوة القدرة) ضرر سحر إضافي عند الإصابة. يتلقى الأعداء القريبون 4/10/16/22/28 (+20/25/30/35/40% ضرر الهجوم) (+30% قوة القدرة) ضرر سحر عند الهجوم.",
+            "markup": "تزيد كايل مدى هجومها بمقدار <number of=\"BonusRange\">400</number> لمدة <number of=\"Duration\">10</number>ث وتُلحق هجماتها الأساسية <magicDamage><number of=\"TargetDamage\">4/10/16/22/28 (+30% قوة القدرة)</number> ضرر سحر إضافي</magicDamage> عند الإصابة. يتلقى الأعداء القريبون <magicDamage><number of=\"SplashDamage\">4/10/16/22/28 (+20/25/30/35/40% ضرر الهجوم) (+30% قوة القدرة)</number> ضرر سحر</magicDamage> عند الهجوم.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "ضرر تناثر",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "BonusRange": [
+                    400
+                ],
+                "Duration": [
+                    10
+                ],
+                "SplashADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "SplashRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "SplashDamage": {
+                    "text": "4/10/16/22/28 (+20/25/30/35/40% ضرر الهجوم) (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% ضرر الهجوم",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TargetDamage": {
+                    "text": "4/10/16/22/28 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.1,
+            "targeting": "self",
+            "canCancelChannel": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KayleR",
+            "name": "الاعتراض",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kayle_intervention.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100,
+                75,
+                50
+            ],
+            "costText": "100/75/50 المانا",
+            "range": [
+                1200
+            ],
+            "summary": "تغمر كايل هدفها بالضوء السامي، فيصبح منيعًا ضد كل أنواع الضرر لمدةٍ قصيرة.",
+            "description": "تغمر كايل بطلًا حليفًا بالضوء السامي، فيصبح منيعًا لمدة 2.5ث.",
+            "markup": "تغمر كايل بطلًا حليفًا بالضوء السامي، فيصبح منيعًا لمدة <number of=\"Duration\">2.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "90/75/60"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    2.5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "كاري فائق",
+        "هجوم تلقائي"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KayleBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KayleCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

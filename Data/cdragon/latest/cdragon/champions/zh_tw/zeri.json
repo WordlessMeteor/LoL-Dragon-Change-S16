@@ -1,0 +1,1515 @@
+{
+    "id": 221,
+    "alias": "Zeri",
+    "name": "婕莉",
+    "title": "佐恩電光",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/221.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 40,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 110,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 250,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZeriPassive",
+            "name": "人體蓄電池",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriqpassivecharged.png",
+            "ranks": 1,
+            "summary": "婕莉的普攻視作技能，且會造成魔法傷害。移動和施放激電連彈會為婕莉的電光蓄能包儲存能量。充能完畢後，她的下一次普攻會造成額外傷害。",
+            "description": "婕莉的普攻視作技能，可藉由移動和施放來充能激電連彈。未充能的普攻會消耗少量充能，造成10–25 (等級 1–18) (+3% 魔法攻擊)魔法傷害，並處決生命低於70–160 (等級 1–18) (+20% 魔法攻擊)的敵軍。完全充能的普攻會造成75–160 (等級 1–18) (+110% 魔法攻擊) + 1–11% (等級 1–18)最大生命的魔法傷害並消耗所有充能。",
+            "details": "對野怪的最大生命傷害的最大值為300。",
+            "markup": "婕莉的普攻視作技能，可藉由移動和施放來充能<spellName>激電連彈</spellName>。未充能的普攻會消耗少量充能，造成<magicDamage><number of=\"ZeriQ:MinDamage\">10–25 (等級 1–18) (+3% 魔法攻擊)</number>魔法傷害</magicDamage>，並<danger>處決</danger>生命低於<attention><number of=\"ZeriQ:PassiveExecuteThreshold\">70–160 (等級 1–18) (+20% 魔法攻擊)</number>的敵軍</attention>。完全充能的普攻會造成<magicDamage><number of=\"ZeriQ:PassiveMaxDamage\">75–160 (等級 1–18) (+110% 魔法攻擊)</number> + <number of=\"ZeriQ:PassiveMaxChargePercentHealth\" times=\"100\" unit=\"%\">1–11% (等級 1–18)</number>最大生命的魔法傷害</magicDamage>並消耗所有充能。",
+            "values": {
+                "ChampHitHasteDuration": [
+                    1.5
+                ],
+                "EnergizedDuration": [
+                    2
+                ],
+                "HastePercent": [
+                    0.1
+                ],
+                "PercentShieldSteal": [
+                    0.45
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PassiveAttackSpeed": {
+                    "text": "0.2/0.25/0.3 (等級 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:MinDamage": {
+                    "text": "10–25 (等級 1–18) (+3% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% 魔法攻擊",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveExecuteThreshold": {
+                    "text": "70–160 (等級 1–18) (+20% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔法攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (等級 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "ZeriQ:PassiveMaxDamage": {
+                    "text": "75–160 (等級 1–18) (+110% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 魔法攻擊",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriPShieldMissile",
+                    "movement": "time",
+                    "travelTime": 0.3,
+                    "castRange": [
+                        80000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "ZeriQ",
+            "name": "激電連彈",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriq.png",
+            "ranks": 5,
+            "costText": "無消耗",
+            "range": [
+                700
+            ],
+            "summary": "激電連彈會快速連射出7發雷電彈，對第一位命中的敵人造成物理傷害。此技能視作普攻。",
+            "description": "婕莉發射7連彈，對擊中的第一位敵軍造成22/26/30/34/38 (+102/104/106/108/110% 物理攻擊)物理傷害。此技能視作普攻。",
+            "details": "此技能可暴擊，對每個目標附加一次命中效果，並可命中所有可被普攻命中的目標。冷卻時間與施放時間會隨著攻速降低(上限為每秒1.5次普攻）。溢出攻速的60%將轉換為物理攻擊。",
+            "markup": "婕莉發射<number of=\"NumberOfMissiles\">7</number>連彈，對擊中的第一位敵軍造成<physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+102/104/106/108/110% 物理攻擊)</number>物理傷害</physicalDamage>。此技能視作普攻。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "22/26/30/34/38"
+                },
+                {
+                    "name": "總物理攻擊係數",
+                    "text": "102/104/106/108/110%"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    1.02,
+                    1.04,
+                    1.06,
+                    1.08,
+                    1.1
+                ],
+                "ActivePercentDamageToTowers": [
+                    1
+                ],
+                "AttackSpeedCap": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    22,
+                    26,
+                    30,
+                    34,
+                    38
+                ],
+                "ChargeDistanceMultiplier": [
+                    0.025
+                ],
+                "ChargePerAttack": [
+                    10
+                ],
+                "EnergizedMissiles": [
+                    3
+                ],
+                "ExcessAttackSpeedToADMult": [
+                    0.6
+                ],
+                "MaxPercentHealthToMonsters": [
+                    300
+                ],
+                "MinCooldown": [
+                    0.5
+                ],
+                "NumberOfMissiles": [
+                    7
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "ActiveDamageThatCanCrit": {
+                    "text": "22/26/30/34/38 (+102/104/106/108/110% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                26,
+                                30,
+                                34,
+                                38
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "102/104/106/108/110% 物理攻擊",
+                            "values": [
+                                1.02,
+                                1.04,
+                                1.06,
+                                1.08,
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "CurrentCritDamage": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "10–25 (等級 1–18) (+3% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.6353,
+                                11.3015,
+                                11.9985,
+                                12.7265,
+                                13.4853,
+                                14.275,
+                                15.0956,
+                                15.9471,
+                                16.8294,
+                                17.7426,
+                                18.6868,
+                                19.6618,
+                                20.6676,
+                                21.7044,
+                                22.7721,
+                                23.8706,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% 魔法攻擊",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "PassiveExecuteThreshold": {
+                    "text": "70–160 (等級 1–18) (+20% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75.2941,
+                                80.5882,
+                                85.8824,
+                                91.1765,
+                                96.4706,
+                                101.765,
+                                107.059,
+                                112.353,
+                                117.647,
+                                122.941,
+                                128.235,
+                                133.529,
+                                138.824,
+                                144.118,
+                                149.412,
+                                154.706,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔法攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxChargePercentHealth": {
+                    "text": "1–11% (等級 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0158824,
+                                0.0217647,
+                                0.0276471,
+                                0.0335294,
+                                0.0394118,
+                                0.0452941,
+                                0.0511765,
+                                0.0570588,
+                                0.0629412,
+                                0.0688235,
+                                0.0747059,
+                                0.0805882,
+                                0.0864706,
+                                0.0923529,
+                                0.0982353,
+                                0.104118,
+                                0.11
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxDamage": {
+                    "text": "75–160 (等級 1–18) (+110% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 魔法攻擊",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveADRatio": [
+                            1.07,
+                            1.09,
+                            1.11,
+                            1.13,
+                            1.15
+                        ],
+                        "ExcessAttackSpeedToADMult": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamageThatCanCrit": {
+                            "text": "22/26/30/34/38 (+107/109/111/113/115% 物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        26,
+                                        30,
+                                        34,
+                                        38
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "107/109/111/113/115% 物理攻擊",
+                                    "values": [
+                                        1.07,
+                                        1.09,
+                                        1.11,
+                                        1.13,
+                                        1.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "婕莉發射7連彈，對擊中的第一位敵軍造成22/26/30/34/38 (+107/109/111/113/115% 物理攻擊)物理傷害。此技能視作普攻。",
+                    "markup": "婕莉發射<number of=\"NumberOfMissiles\">7</number>連彈，對擊中的第一位敵軍造成<physicalDamage><number of=\"ActiveDamageThatCanCrit\">22/26/30/34/38 (+107/109/111/113/115% 物理攻擊)</number>物理傷害</physicalDamage>。此技能視作普攻。"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "ZeriQMis",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpowered",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierce",
+                    "speed": 3400,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisEmpoweredPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        825
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierce",
+                    "speed": 2600,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "ZeriQMisPierceParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZeriW",
+            "name": "超激爆電磁炮",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zeriw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 魔力",
+            "range": [
+                1150
+            ],
+            "summary": "婕莉射出一道電力脈衝，緩速並傷害首個命中的敵人。如果脈衝命中一堵牆壁，將會增長為一道長距離的雷射。",
+            "description": "婕莉射出一道電力脈衝，對第一位命中的敵軍造成30/70/110/150/190 (+100% 物理攻擊) (+50% 魔法攻擊)物理傷害，並緩速30/35/40/45/50%，持續2秒。\n若脈衝命中地形，將會擴展為一道在廣範圍附加效果的雷射，並對英雄與野怪造成45/105/165/225/285 (+150% 物理攻擊) (+75% 魔法攻擊)物理傷害暴擊。",
+            "details": "此技能的施放時間會隨著攻速降低。\n強化傷害會隨暴擊傷害提升，效果為50%。",
+            "markup": "婕莉射出一道電力脈衝，對第一位命中的敵軍造成<physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% 物理攻擊) (+50% 魔法攻擊)</number>物理傷害</physicalDamage>，並<status>緩速</status><number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>，持續<number of=\"SlowDuration\">2</number>秒。<br><br>若脈衝命中地形，將會擴展為一道在廣範圍附加效果的雷射，並對英雄與野怪造成<physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% 物理攻擊) (+75% 魔法攻擊)</number>物理傷害</physicalDamage>暴擊。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "30/70/110/150/190"
+                },
+                {
+                    "name": "緩速",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "ASpeedCastTimeScalarPerHundrethSecond": [
+                    0.09
+                ],
+                "BaseCastTime": [
+                    0.55
+                ],
+                "BeamCastTime": [
+                    0.85
+                ],
+                "BeamWidth": [
+                    200
+                ],
+                "CriticalEffectiveness": [
+                    0.5
+                ],
+                "Damage": [
+                    30,
+                    70,
+                    110,
+                    150,
+                    190
+                ],
+                "MinCastTime": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "WallBeamRange": [
+                    1500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/70/110/150/190 (+100% 物理攻擊) (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                70,
+                                110,
+                                150,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "WallDamage": {
+                    "text": "45/105/165/225/285 (+150% 物理攻擊) (+75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% 物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔法攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "30/70/110/150/190",
+                            "values": [
+                                15,
+                                35,
+                                55,
+                                75,
+                                95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "30/70/110/150/190 (+100% 物理攻擊) (+100% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        70,
+                                        110,
+                                        150,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% 物理攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 魔法攻擊",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "WallDamage": {
+                            "text": "45/105/165/225/285 (+150% 物理攻擊) (+150% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% 物理攻擊",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "100% 物理攻擊",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 魔法攻擊",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "100% 魔法攻擊",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "30/70/110/150/190",
+                                    "values": [
+                                        15,
+                                        35,
+                                        55,
+                                        75,
+                                        95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "婕莉射出一道電力脈衝，對第一位命中的敵軍造成30/70/110/150/190 (+100% 物理攻擊) (+100% 魔法攻擊)物理傷害，並緩速30/35/40/45/50%，持續2秒。\n若脈衝命中地形，將會擴展為一道在廣範圍附加效果的雷射，並對英雄與野怪造成45/105/165/225/285 (+150% 物理攻擊) (+150% 魔法攻擊)物理傷害暴擊。",
+                    "markup": "婕莉射出一道電力脈衝，對第一位命中的敵軍造成<physicalDamage><number of=\"TotalDamage\">30/70/110/150/190 (+100% 物理攻擊) (+100% 魔法攻擊)</number>物理傷害</physicalDamage>，並<status>緩速</status><number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>，持續<number of=\"SlowDuration\">2</number>秒。<br><br>若脈衝命中地形，將會擴展為一道在廣範圍附加效果的雷射，並對英雄與野怪造成<physicalDamage><number of=\"WallDamage\">45/105/165/225/285 (+150% 物理攻擊) (+150% 魔法攻擊)</number>物理傷害</physicalDamage>暴擊。"
+                }
+            },
+            "castTime": 0.55,
+            "missiles": [
+                {
+                    "spell": "ZeriW",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "wallDetection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZeriE",
+            "name": "電光石火",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerie.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "cost": [
+                90,
+                85,
+                80,
+                75,
+                70
+            ],
+            "costText": "90/85/80/75/70 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "婕莉向前衝刺一小段距離，並強化激電連彈，使其能夠射穿敵軍。不管遇到任何地形，她都能滑行或翻越過去。",
+            "description": "婕莉衝刺一段短距離，並會翻越任何碰到的地形，大幅延長衝刺距離。在接下來5秒內，她的激電連彈可以穿透敵軍，對第一位以外的後續敵軍造成80/85/90/95/100%傷害，並對第一個命中的目標造成額外22/24/26/28/30 (+20% 魔法攻擊) (+22/24/26/28/30 × 暴擊率) (+20% 魔法攻擊 × 暴擊率)魔法傷害。\n使用普攻命中敵軍，可使此技能的冷卻時間縮短0.5秒。暴擊則改為縮短1.5秒。",
+            "details": "命中傷害會隨婕莉的暴擊率和暴擊傷害提升，效果為100%。\n穿透傷害可造成暴擊，但不會附加命中效果。",
+            "markup": "婕莉衝刺一段短距離，並會翻越任何碰到的地形，大幅延長衝刺距離。在接下來<number of=\"BuffDuration\">5</number>秒內，她的<spellName>激電連彈</spellName>可以穿透敵軍，對第一位以外的後續敵軍造成<number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number>傷害，並對第一個命中的目標造成額外<magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+20% 魔法攻擊) (+22/24/26/28/30 × 暴擊率) (+20% 魔法攻擊 × 暴擊率)</number>魔法傷害</magicDamage>。<br><br>使用普攻命中敵軍，可使此技能的冷卻時間縮短<number of=\"CDReductionPerHit\">0.5</number>秒。暴擊則改為縮短<number of=\"CritCDReductionPerHit\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "百分比傷害",
+                    "text": "80/85/90/95/100%"
+                },
+                {
+                    "name": "基礎傷害",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "24/22.5/21/19.5/18"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "90/85/80/75/70"
+                }
+            ],
+            "values": {
+                "BonusAPRatio": [
+                    0.2
+                ],
+                "BonusDamageBase": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CDReductionModNonChamp": [
+                    1
+                ],
+                "CDReductionPerHit": [
+                    0.5
+                ],
+                "CritCDReductionPerHit": [
+                    1.5
+                ],
+                "CritScalingMod": [
+                    1
+                ],
+                "IndicatorRevealTime": [
+                    0.75
+                ],
+                "MaxDistance": [
+                    300
+                ],
+                "MaxDistanceOverWalls": [
+                    3000
+                ],
+                "MediumHopAnimCutoff": [
+                    550
+                ],
+                "NumberOfPierceShots": [
+                    3
+                ],
+                "PenDamagePercent": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "RevealRangeOverWalls": [
+                    1500
+                ],
+                "ShortHopAnimCutoff": [
+                    250
+                ]
+            },
+            "formulas": {
+                "BonusDamageTotal": {
+                    "text": "22/24/26/28/30 (+20% 魔法攻擊) (+22/24/26/28/30 × 暴擊率) (+20% 魔法攻擊 × 暴擊率)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔法攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-20% 魔法攻擊 × 暴擊率",
+                            "values": [
+                                -0.2
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "40% 魔法攻擊 × 暴擊率",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22/-24/-26/-28/-30 × 暴擊率",
+                            "values": [
+                                -22,
+                                -24,
+                                -26,
+                                -28,
+                                -30
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "44/48/52/56/60 × 暴擊率",
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "600 (+100% 跑速)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 跑速",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{93e3e1a0}": {
+                    "text": "600 (+100% 跑速)",
+                    "parts": [
+                        {
+                            "values": [
+                                600
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 跑速",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusAPRatio": [
+                            0.3
+                        ],
+                        "CDReductionPerHit": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamageTotal": {
+                            "text": "22/24/26/28/30 (+30% 魔法攻擊) (+22/24/26/28/30 × 暴擊率) (+30% 魔法攻擊 × 暴擊率)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔法攻擊",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-30% 魔法攻擊 × 暴擊率",
+                                    "values": [
+                                        -0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "60% 魔法攻擊 × 暴擊率",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22/-24/-26/-28/-30 × 暴擊率",
+                                    "values": [
+                                        -22,
+                                        -24,
+                                        -26,
+                                        -28,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "44/48/52/56/60 × 暴擊率",
+                                    "values": [
+                                        22,
+                                        24,
+                                        26,
+                                        28,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "婕莉衝刺一段短距離，並會翻越任何碰到的地形，大幅延長衝刺距離。在接下來5秒內，她的激電連彈可以穿透敵軍，對第一位以外的後續敵軍造成80/85/90/95/100%傷害，並對第一個命中的目標造成額外22/24/26/28/30 (+30% 魔法攻擊) (+22/24/26/28/30 × 暴擊率) (+30% 魔法攻擊 × 暴擊率)魔法傷害。\n使用普攻命中敵軍，可使此技能的冷卻時間縮短1秒。暴擊則改為縮短1.5秒。",
+                    "markup": "婕莉衝刺一段短距離，並會翻越任何碰到的地形，大幅延長衝刺距離。在接下來<number of=\"BuffDuration\">5</number>秒內，她的<spellName>激電連彈</spellName>可以穿透敵軍，對第一位以外的後續敵軍造成<number of=\"PenDamagePercent\" times=\"100\" unit=\"%\">80/85/90/95/100%</number>傷害，並對第一個命中的目標造成額外<magicDamage><number of=\"BonusDamageTotal\">22/24/26/28/30 (+30% 魔法攻擊) (+22/24/26/28/30 × 暴擊率) (+30% 魔法攻擊 × 暴擊率)</number>魔法傷害</magicDamage>。<br><br>使用普攻命中敵軍，可使此技能的冷卻時間縮短<number of=\"CDReductionPerHit\">1</number>秒。暴擊則改為縮短<number of=\"CritCDReductionPerHit\">1.5</number>秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "wallDetection",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ZeriR",
+            "name": "雷霆萬鈞",
+            "icon": "game/assets/characters/zeri/hud/icons2d/zerir.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                75,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                800
+            ],
+            "summary": "婕莉釋放出一陣雷電衝擊，並使自身超載，提升傷害並累加跑速，每次命中敵方英雄可刷新並強化跑速加成。超載期間，激電連彈匯集為更快速的三連射，在敵人之間產生連鎖閃電。",
+            "description": "婕莉釋放出一陣雷電衝擊，對附近敵人造成 150/250/350 (+110% 魔法攻擊) (+60% 額外物理攻擊) 魔法傷害。如果婕莉命中了一名敵方英雄，她會獲得 30% 攻速及 15% 跑速，持續 5 秒。以普攻或技能命中一名敵方英雄可延長此技能的持續時間並增加 1 層超載，持續 2.5 秒。暴擊可額外增加 2 層超載。每層提供 1.5% 跑速。\n在此期間，激電連彈變為更快速的三連射，並產生連鎖閃電，對附近敵人造成 40% 物理攻擊 物理傷害。",
+            "details": "該攻速也會提升婕莉的最大攻速。連鎖閃電可以暴擊，但不會附加命中效果。未充能普攻無法累加或刷新此技能。\n此技能的持續時間延長無法超過其原先的 5 秒持續時間。",
+            "markup": "婕莉釋放出一陣雷電衝擊，對附近敵人造成 <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% 魔法攻擊) (+60% 額外物理攻擊)</number> 魔法傷害</magicDamage>。如果婕莉命中了一名敵方英雄，她會獲得 <attackSpeed><number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number> 攻速</attackSpeed>及 <speed><number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">15%</number> 跑速</speed>，持續 <number of=\"RDuration\">5</number> 秒。以普攻或技能命中一名敵方英雄可延長此技能的持續時間並增加 1 層超載，持續 <number of=\"MaxHyperchargeDuration\">2.5</number> 秒。暴擊可額外增加 2 層超載。每層提供 <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">1.5%</number> 跑速</speed>。<br><br>在此期間，<spellName>激電連彈</spellName>變為更快速的三連射，並產生連鎖閃電，對附近敵人造成 <physicalDamage><number of=\"ChainPhysicalDamage\">40% 物理攻擊</number> 物理傷害</physicalDamage>。<br><br>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "跑速",
+                    "text": "1.5%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "80/75/70"
+                }
+            ],
+            "values": {
+                "ActiveDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "BaseASPercent": [
+                    0.3
+                ],
+                "BaseBonusMS": [
+                    0.15
+                ],
+                "BonusMagicDamage": [
+                    5,
+                    10,
+                    15
+                ],
+                "ChainADRatio": [
+                    0.4
+                ],
+                "DurationIncreasePerHit": [
+                    2.5
+                ],
+                "MSPercent": [
+                    0.015
+                ],
+                "MaxChainTargets": [
+                    5
+                ],
+                "MaxHyperchargeDuration": [
+                    2.5
+                ],
+                "MaxStacks": [
+                    100000
+                ],
+                "NovaRange": [
+                    825
+                ],
+                "RDuration": [
+                    5
+                ],
+                "StackDuration": [
+                    5
+                ],
+                "StacksPerHit": [
+                    0
+                ]
+            },
+            "formulas": {
+                "ChainPhysicalDamage": {
+                    "text": "40% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40% 物理攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalActiveDamage": {
+                    "text": "150/250/350 (+110% 魔法攻擊) (+60% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% 魔法攻擊",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 額外物理攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "5/10/15 (+15% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 魔法攻擊",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseBonusMS": [
+                            0.2
+                        ],
+                        "MSPercent": [
+                            0.02
+                        ]
+                    },
+                    "description": "婕莉釋放出一陣雷電衝擊，對附近敵人造成 150/250/350 (+110% 魔法攻擊) (+60% 額外物理攻擊) 魔法傷害。如果婕莉命中了一名敵方英雄，她會獲得 30% 攻速及 20% 跑速，持續 5 秒。以普攻或技能命中一名敵方英雄可延長此技能的持續時間並增加 1 層超載，持續 2.5 秒。暴擊可額外增加 2 層超載。每層提供 2% 跑速。\n在此期間，激電連彈變為更快速的三連射，並產生連鎖閃電，對附近敵人造成 40% 物理攻擊 物理傷害。",
+                    "markup": "婕莉釋放出一陣雷電衝擊，對附近敵人造成 <magicDamage><number of=\"TotalActiveDamage\">150/250/350 (+110% 魔法攻擊) (+60% 額外物理攻擊)</number> 魔法傷害</magicDamage>。如果婕莉命中了一名敵方英雄，她會獲得 <attackSpeed><number of=\"BaseASPercent\" times=\"100\" unit=\"%\">30%</number> 攻速</attackSpeed>及 <speed><number of=\"BaseBonusMS\" times=\"100\" unit=\"%\">20%</number> 跑速</speed>，持續 <number of=\"RDuration\">5</number> 秒。以普攻或技能命中一名敵方英雄可延長此技能的持續時間並增加 1 層超載，持續 <number of=\"MaxHyperchargeDuration\">2.5</number> 秒。暴擊可額外增加 2 層超載。每層提供 <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">2%</number> 跑速</speed>。<br><br>在此期間，<spellName>激電連彈</spellName>變為更快速的三連射，並產生連鎖閃電，對附近敵人造成 <physicalDamage><number of=\"ChainPhysicalDamage\">40% 物理攻擊</number> 物理傷害</physicalDamage>。<br><br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 3
+    },
+    "tags": [
+        "高機動性",
+        "爆發"
+    ],
+    "since": "12.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02208
+        }
+    ],
+    "attack": {
+        "castTime": 0.237462
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "ZeriBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 8000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1039 @@
+{
+    "id": 4,
+    "alias": "TwistedFate",
+    "name": "트위스티드 페이트",
+    "title": "카드의 달인",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/4.png",
+    "resource": "마나",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4.35,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 604,
+        "healthPerLevel": 108,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 333,
+        "manaPerLevel": 39,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SecondSight",
+            "name": "사기 주사위",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_sealfate.png",
+            "ranks": 1,
+            "summary": "트위스티드 페이트는 유닛을 하나 처치할 때마다 '행운'의 주사위를 굴려 1에서 6까지의 골드를 추가로 얻습니다.",
+            "description": "트위스티드 페이트는 유닛을 하나 처치할 때마다 '행운'의 주사위를 굴려 1에서 6까지의 골드를 추가로 얻습니다.",
+            "details": "속임수로 얻은 골드: 총 @f1@\n속임수 치명타로 얻은 골드: 총 @f2@\n이 스킬에는 치명타가 적용될 수 있습니다.",
+            "values": {
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldRatioMaxCherry": [
+                    0.08
+                ],
+                "GoldRatioMinCherry": [
+                    0.02
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "트위스티드 페이트가 적 챔피언에게 입힌 피해량의 2%~8%에 해당하는 무작위 골드를 획득합니다.",
+                    "markup": "트위스티드 페이트가 적 챔피언에게 입힌 피해량의 <number of=\"GoldRatioMinCherry\" times=\"100\" unit=\"%\">2%</number>~<number of=\"GoldRatioMaxCherry\" times=\"100\" unit=\"%\">8%</number>에 해당하는 무작위 골드를 획득합니다."
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "WildCards",
+            "name": "와일드 카드",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.75,
+                5.5,
+                5.25,
+                5
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 마나",
+            "range": [
+                10000
+            ],
+            "summary": "트위스티드 페이트는 카드 세 장을 던져 지나가는 카드에 맞은 각 적 유닛에게 피해를 입힙니다.",
+            "description": "트위스티드 페이트가 카드 세 장을 던져 각각 60/105/150/195/240 (+85% 주문력) (+50% 추가 공격력)의 마법 피해를 입힙니다.",
+            "details": "적은 한 카드로만 피해를 입을 수 있습니다.",
+            "markup": "트위스티드 페이트가 카드 세 장을 던져 각각 <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+85% 주문력) (+50% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "6/5.75/5.5/5.25/5"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+85% 주문력) (+50% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% 주문력",
+                            "values": [
+                                0.85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 추가 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "BaseDamage": [
+                            70,
+                            120,
+                            170,
+                            220,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/120/170/220/270 (+100% 주문력) (+50% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        120,
+                                        170,
+                                        220,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 주문력",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% 추가 공격력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "트위스티드 페이트가 카드 세 장을 던져 각각 70/120/170/220/270 (+100% 주문력) (+50% 추가 공격력)의 마법 피해를 입힙니다.",
+                    "markup": "트위스티드 페이트가 카드 세 장을 던져 각각 <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% 주문력) (+50% 추가 공격력)</number>의 마법 피해</magicDamage>를 입힙니다."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PickACard",
+            "name": "카드 뽑기",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                200
+            ],
+            "summary": "트위스티드 페이트가 카드 더미에서 다음 공격에 쓸 마법 카드를 한 장 골라 공격 시 추가 효과를 부여합니다.",
+            "description": "트위스티드 페이트가 덱을 섞고 재사용하면 세 카드 중 하나를 정해 다음 기본 공격을 강화합니다.\n• 푸른색 카드는 40/60/80/100/120 (+100% 공격력) (+100% 주문력) (+23/34.5/46/57.5/69 × 치명타 확률) (+57.5% 공격력 × 치명타 확률) (+57.5% 주문력 × 치명타 확률)의 마법 피해를 입히고 마나를 70/90/110/130/150 회복시킵니다.\n• 붉은색 카드는 주변 적에게 30/45/60/75/90 (+100% 공격력) (+70% 주문력) (+10.5/15.75/21/26.25/31.5 × 치명타 확률) (+35% 공격력 × 치명타 확률) (+24.5% 주문력 × 치명타 확률)의 피해를 입히고 2.5초 동안 30/35/40/45/50% 둔화시킵니다.\n• 황금색 카드는 15/22.5/30/37.5/45 (+100% 공격력) (+50% 주문력) (+3.75/5.63/7.5/9.38/11.25 × 치명타 확률) (+25% 공격력 × 치명타 확률) (+12.5% 주문력 × 치명타 확률)의 피해를 입히고 1/1.25/1.5/1.75/2초 동안 기절시킵니다.",
+            "details": "트위스티드 페이트가 덱을 섞고 재사용하면 세 카드 중 하나를 정해 다음 기본 공격을 강화합니다.\n• 푸른색 카드는 40/60/80/100/120 (+100% 공격력) (+100% 주문력) (+23/34.5/46/57.5/69 × 치명타 확률) (+57.5% 공격력 × 치명타 확률) (+57.5% 주문력 × 치명타 확률)=(40/60/80/100/120+100% +100%)의 마법 피해(에 따라 최대 57.5% 증가)를 입히고 마나를 70/90/110/130/150 회복시킵니다.\n• 붉은색 카드는 주변 적에게 30/45/60/75/90 (+100% 공격력) (+70% 주문력) (+10.5/15.75/21/26.25/31.5 × 치명타 확률) (+35% 공격력 × 치명타 확률) (+24.5% 주문력 × 치명타 확률)=(30/45/60/75/90+100% +70%)의 마법 피해(에 따라 최대 35% 증가)를 입히고 2.5초 동안 30/35/40/45/50% 둔화시킵니다.\n• 황금색 카드는 15/22.5/30/37.5/45 (+100% 공격력) (+50% 주문력) (+3.75/5.63/7.5/9.38/11.25 × 치명타 확률) (+25% 공격력 × 치명타 확률) (+12.5% 주문력 × 치명타 확률)=(15/22.5/30/37.5/45+100% +50%)의 마법 피해(에 따라 최대 25% 증가)를 입히고 1/1.25/1.5/1.75/2초 동안 기절시킵니다.",
+            "markup": "트위스티드 페이트가 덱을 섞고 <recast>재사용</recast>하면 세 카드 중 하나를 정해 다음 기본 공격을 강화합니다.<br><li>푸른색 카드는 <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% 공격력) (+100% 주문력) (+23/34.5/46/57.5/69 × 치명타 확률) (+57.5% 공격력 × 치명타 확률) (+57.5% 주문력 × 치명타 확률)</number>의 마법 피해</magicDamage>를 입히고 <scaleMana>마나를 70/90/110/130/150</scaleMana> 회복시킵니다.<li>붉은색 카드는 주변 적에게 <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% 공격력) (+70% 주문력) (+10.5/15.75/21/26.25/31.5 × 치명타 확률) (+35% 공격력 × 치명타 확률) (+24.5% 주문력 × 치명타 확률)</number></magicDamage>의 피해를 입히고 2.5초 동안 30/35/40/45/50% <status>둔화</status>시킵니다.<li>황금색 카드는 <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% 공격력) (+50% 주문력) (+3.75/5.63/7.5/9.38/11.25 × 치명타 확률) (+25% 공격력 × 치명타 확률) (+12.5% 주문력 × 치명타 확률)</number></magicDamage>의 피해를 입히고 1/1.25/1.5/1.75/2초 동안 <status>기절</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "푸른색 카드 피해량",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "푸른색 카드 마나 회복량",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "붉은색 카드 피해량",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "붉은색 카드 둔화 %",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "황금색 카드 피해량",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "황금색 카드 기절 지속시간",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BlueCritMultiplier": [
+                    0.575
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "GoldCritMultiplier": [
+                    0.25
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "RedCritMultiplier": [
+                    0.35
+                ],
+                "ttAD": [
+                    1
+                ],
+                "ttBlueAP": [
+                    1
+                ],
+                "ttGoldAP": [
+                    0.5
+                ],
+                "ttRedAP": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% 공격력) (+100% 주문력) (+23/34.5/46/57.5/69 × 치명타 확률) (+57.5% 공격력 × 치명타 확률) (+57.5% 주문력 × 치명타 확률)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% 공격력 × 치명타 확률",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% 주문력 × 치명타 확률",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × 치명타 확률",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% 공격력) (+50% 주문력) (+3.75/5.63/7.5/9.38/11.25 × 치명타 확률) (+25% 공격력 × 치명타 확률) (+12.5% 주문력 × 치명타 확률)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% 공격력 × 치명타 확률",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% 주문력 × 치명타 확률",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × 치명타 확률",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% 공격력) (+70% 주문력) (+10.5/15.75/21/26.25/31.5 × 치명타 확률) (+35% 공격력 × 치명타 확률) (+24.5% 주문력 × 치명타 확률)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% 공격력 × 치명타 확률",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% 주문력 × 치명타 확률",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × 치명타 확률",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                },
+                "ttBlueDamage": {
+                    "text": "40/60/80/100/120 (+100% 공격력) (+100% 주문력) (+23/34.5/46/57.5/69 × 치명타 확률) (+57.5% 공격력 × 치명타 확률) (+57.5% 주문력 × 치명타 확률)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% 공격력 × 치명타 확률",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 주문력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% 주문력 × 치명타 확률",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × 치명타 확률",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "ttGoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% 공격력) (+50% 주문력) (+3.75/5.63/7.5/9.38/11.25 × 치명타 확률) (+25% 공격력 × 치명타 확률) (+12.5% 주문력 × 치명타 확률)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% 공격력 × 치명타 확률",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% 주문력 × 치명타 확률",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × 치명타 확률",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "ttRedDamage": {
+                    "text": "30/45/60/75/90 (+100% 공격력) (+70% 주문력) (+10.5/15.75/21/26.25/31.5 × 치명타 확률) (+35% 공격력 × 치명타 확률) (+24.5% 주문력 × 치명타 확률)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% 공격력 × 치명타 확률",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% 주문력 × 치명타 확률",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × 치명타 확률",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CardmasterStack",
+            "name": "속임수 덱",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_rapidtoss.png",
+            "ranks": 5,
+            "costText": "기본 지속 효과",
+            "summary": "4번째 공격마다 트위스티드 페이트가 추가 피해를 입힙니다. 또한 공격 속도가 증가합니다.",
+            "description": "기본 지속 효과: 공격 속도가 15/25/35/45/55% 증가하고 4번째 기본 공격마다 65/90/115/140/165 (+40% 주문력) (+20% 추가 공격력)의 마법 피해를 추가로 입힙니다.",
+            "details": "대상이 구조물일 경우 50%의 효과로 적용됩니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> <attackSpeed>공격 속도가 <number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number></attackSpeed> 증가하고 4번째 기본 공격마다 <magicDamage><number of=\"BonusDamage\">65/90/115/140/165 (+40% 주문력) (+20% 추가 공격력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "추가 피해량",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "15/25/35/45/55%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedBonus": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BonusADRatio": [
+                    0.2
+                ],
+                "Damage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "TowerEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "65/90/115/140/165 (+40% 주문력) (+20% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 주문력",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 추가 공격력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "Damage": [
+                            65,
+                            115,
+                            165,
+                            215,
+                            265
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "65/115/165/215/265 (+40% 주문력) (+20% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        115,
+                                        165,
+                                        215,
+                                        265
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% 추가 공격력",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 공격 속도가 15/25/35/45/55% 증가하고 4번째 기본 공격마다 65/115/165/215/265 (+40% 주문력) (+20% 추가 공격력)의 마법 피해를 추가로 입힙니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> <attackSpeed>공격 속도가 <number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number></attackSpeed> 증가하고 4번째 기본 공격마다 <magicDamage><number of=\"BonusDamage\">65/115/165/215/265 (+40% 주문력) (+20% 추가 공격력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Destiny",
+            "name": "운명",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                140,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                5500
+            ],
+            "summary": "트위스티드 페이트가 적의 미래를 점치면서 모든 적 챔피언의 위치를 탐지해내고, 어디든지 이동할 수 있는 관문 스킬을 1.5초 동안 사용할 수 있게 됩니다.",
+            "description": "트위스티드 페이트가 카드에 집중하여 6/8/10초 동안 맵에 있는 모든 적 챔피언에 대한 절대 시야를 얻고 해당 스킬을 재사용할 수 있습니다.\n재사용 시: 트위스티드 페이트가 최대 5500의 거리만큼 순간이동합니다.",
+            "details": "방해 효과가 적용되면 순간이동이 취소됩니다.",
+            "markup": "트위스티드 페이트가 카드에 집중하여 6/8/10초 동안 맵에 있는 모든 적 챔피언에 대한 <keywordStealth>절대 시야</keywordStealth>를 얻고 해당 스킬을 <recast>재사용</recast>할 수 있습니다.<br><br><recast>재사용 시</recast>: 트위스티드 페이트가 최대 5500의 거리만큼 순간이동합니다.",
+            "levelUp": [
+                {
+                    "name": "지속시간",
+                    "text": "6/8/10"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "170/140/110"
+                }
+            ],
+            "values": {
+                "RecastDuration": [
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RecastDuration": [
+                            3,
+                            4,
+                            5
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Gate",
+                    "name": "관문",
+                    "icon": "game/assets/spells/icons2d/cardmaster_premonition.png",
+                    "ranks": 3,
+                    "range": [
+                        5500
+                    ],
+                    "description": "트위스티드 페이트가 1.5초 안에 지정한 장소로 순간 이동합니다.",
+                    "castTime": 0,
+                    "castRange": [
+                        5500
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                5500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "폭발적 피해",
+        "기본 공격"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0318
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

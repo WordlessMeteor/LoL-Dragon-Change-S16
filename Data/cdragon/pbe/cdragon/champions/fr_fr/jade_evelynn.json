@@ -1,0 +1,659 @@
+{
+    "id": 60028,
+    "alias": "Jade_Evelynn",
+    "name": "Evelynn",
+    "title": "Faiseuse de veuves",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60028.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 20,
+        "armorPerLevel": 4,
+        "attackDamage": 51.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 90,
+        "healthRegen": 1.89,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 45,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_EvelynnPassive",
+            "name": "Marche des ombres",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_shadowwalk.png",
+            "ranks": 1,
+            "summary": "En dehors des combats, Evelynn se camoufle et ne peut être vue que par les champions ennemis proches ou la vision pure. Camouflée, elle régénère rapidement son mana.",
+            "description": "Evelynn se cache dans l'ombre, ce qui lui permet de se camoufler et de régénérer 0.8% PM max de mana chaque seconde.\nLancer des compétences, subir des dégâts ou infliger des dégâts dissipe le camouflage pendant 6 secondes.",
+            "details": "Les unités camouflées ne peuvent être vues que si un champion ennemi se trouve dans leur rayon de détection.",
+            "markup": "Evelynn se cache dans l'ombre, ce qui lui permet de se <keywordStealth>camoufler</keywordStealth> et de régénérer <scaleMana><number of=\"{1200d33e}\">0.8% PM max</number> de mana</scaleMana> chaque seconde.<br><br>Lancer des compétences, subir des dégâts ou infliger des dégâts dissipe le <keywordStealth>camouflage</keywordStealth> pendant <number of=\"StealthLockoutTimer\">6</number> secondes.",
+            "values": {
+                "ManaRegenRatio": [
+                    0.8
+                ],
+                "StealthLockoutTimer": [
+                    6
+                ]
+            },
+            "formulas": {
+                "{1200d33e}": {
+                    "text": "0.8% PM max",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "0.8% PM max",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EvelynnQ",
+            "name": "Piques de haine",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_onlyhelltopay.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                16,
+                22,
+                28,
+                34,
+                40
+            ],
+            "costText": "16/22/28/34/40 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Evelynn tire une ligne de piques sur un ennemi, infligeant des dégâts à tous les ennemis sur son chemin.",
+            "description": "Evelynn tire une ligne de piques sur un ennemi à proximité, infligeant 40/60/80/100/120 (+45% AP) (+50% dégâts d'attaque supplémentaires) pts de dégâts magiques à tous les ennemis sur son chemin.\nPiques de haine frappe en priorité les cibles qu'Evelynn a récemment attaquées.",
+            "markup": "Evelynn tire une ligne de piques sur un ennemi à proximité, infligeant <magicDamage><number of=\"TotalDamage\">40/60/80/100/120 (+45% AP) (+50% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage> à tous les ennemis sur son chemin.<br><br><spellName>Piques de haine</spellName> frappe en priorité les cibles qu'Evelynn a récemment attaquées.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+45% AP) (+50% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_EvelynnQMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 2000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                525
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EvelynnW",
+            "name": "Frénésie lugubre",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_readytobetray.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "La vitesse de déplacement d'Evelynn augmente passivement lorsqu'elle touche des champions ennemis avec ses compétences. À l'activation, Evelynn dissipe les ralentissements dont elle est victime et gagne un important bonus de vitesse de déplacement pendant une courte durée.",
+            "description": "Passif : les compétences d'Evelynn touchant des champions ennemis lui confèrent 4/8/12/16/20 vitesse de déplacement pendant 3 sec (cumulable jusqu'à 4 fois).\nActif : Evelynn dissipe tous les effets de ralentissement qui l'affectent et gagne 30/40/50/60/70% de vitesse de déplacement pendant 3 sec.\nParticiper à l'élimination d'un champion annule le délai de récupération de Frénésie lugubre.",
+            "markup": "<spellPassive>Passif :</spellPassive> les compétences d'Evelynn touchant des champions ennemis lui confèrent <speed><number of=\"PassiveMS\">4/8/12/16/20</number> vitesse de déplacement</speed> pendant <number of=\"PassiveDuration\">3</number> sec (cumulable jusqu'à <number of=\"MaxPassiveStacks\">4</number> fois).<br><br><spellActive>Actif :</spellActive> Evelynn dissipe tous les effets de ralentissement qui l'affectent et gagne <speed><number of=\"ActiveMS\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> de vitesse de déplacement</speed> pendant <number of=\"ActiveDuration\">3</number> sec.<br><br>Participer à l'élimination d'un champion annule le délai de récupération de <spellName>Frénésie lugubre</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Vitesse de déplacement du passif",
+                    "text": "4/8/12/16/20"
+                },
+                {
+                    "name": "Vitesse de déplacement de l'actif",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    3
+                ],
+                "ActiveMS": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "MaxPassiveStacks": [
+                    4
+                ],
+                "PassiveDuration": [
+                    3
+                ],
+                "PassiveMS": [
+                    4,
+                    8,
+                    12,
+                    16,
+                    20
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EvelynnE",
+            "name": "Ravages",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_ravage.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                225
+            ],
+            "summary": "Evelynn taillade deux fois sa cible, lui infligeant des dégâts à chaque taillade. Elle gagne ensuite un bonus de vitesse d'attaque pendant une courte durée.",
+            "description": "Evelynn lacère une cible 2 fois, infligeant un total de 70/110/150/190/230 (+100% AP) (+100% dégâts d'attaque supplémentaires) pts de dégâts magiques. Evelynn gagne ensuite 60/75/90/105/120% de vitesse d'attaque pendant 3 sec.",
+            "markup": "Evelynn lacère une cible <number of=\"NumberOfStrikes\">2</number> fois, infligeant un total de <magicDamage><number of=\"TotalDamageTooltip\">70/110/150/190/230 (+100% AP) (+100% dégâts d'attaque supplémentaires)</number> pts de dégâts magiques</magicDamage>. Evelynn gagne ensuite <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">60/75/90/105/120%</number> de vitesse d'attaque</attackSpeed> pendant <number of=\"AttackSpeedDuration\">3</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts par frappe",
+                    "text": "35/55/75/95/115"
+                },
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "AttackSpeed": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "DamagePerStrike": [
+                    35,
+                    55,
+                    75,
+                    95,
+                    115
+                ],
+                "NumberOfStrikes": [
+                    2
+                ],
+                "TooltipADRatio": [
+                    1
+                ],
+                "TooltipAPRatio": [
+                    1
+                ],
+                "TooltipDamageMax": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/110/150/190/230 (+100% AP) (+100% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{bc63ae25}": {
+                    "text": "35/55/75/95/115 (+50% AP) (+50% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                55,
+                                75,
+                                95,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                225
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EvelynnR",
+            "name": "Démon sadique",
+            "icon": "game/assets/ux/jade/s3icons/samesized/evelynn_agonysembrace.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                120,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Evelynn fait surgir des piques du sol pour infliger des dégâts et ralentir les ennemis dans la zone. Elle reçoit ensuite un bouclier en fonction du nombre de champions ennemis touchés.",
+            "description": "Evelynn empale tous les ennemis dans la zone ciblée, leur infligeant 15/20/25% (+1% / 100 AP) de leurs PV actuels en dégâts magiques et les ralentissant de 30/50/70% pendant 2 sec.\nEvelynn siphonne leur douleur et obtient un bouclier de 150/225/300 PV pour chaque champion ennemi touché. Dure jusqu'à 6 secondes.",
+            "markup": "Evelynn empale tous les ennemis dans la zone ciblée, leur infligeant <magicDamage><number of=\"TotalDamage\" unit=\"%\">15/20/25% (+1% / 100 AP)</number> de leurs PV actuels en dégâts magiques</magicDamage> et les <status>ralentissant</status> de <number of=\"Slow\" times=\"100\" unit=\"%\">30/50/70%</number> pendant <number of=\"SlowDuration\">2</number> sec.<br><br>Evelynn siphonne leur douleur et obtient un <shield>bouclier de <number of=\"ShieldAmount\">150/225/300</number> PV</shield> pour chaque champion ennemi touché. Dure jusqu'à <number of=\"ShieldDuration\">6</number> secondes.",
+            "levelUp": [
+                {
+                    "name": "% des PV actuels",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Ralentissement",
+                    "text": "30/50/70%"
+                },
+                {
+                    "name": "PV du bouclier",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "150/120/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    15,
+                    20,
+                    25
+                ],
+                "ShieldAmount": [
+                    150,
+                    225,
+                    300
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "Slow": [
+                    0.3,
+                    0.5,
+                    0.7
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15/20/25 (+1% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% AP",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "Jade_EvelynnRShield_FakeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        9999
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Furtivité",
+        "Burst"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

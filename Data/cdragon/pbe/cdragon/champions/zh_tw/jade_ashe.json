@@ -1,0 +1,668 @@
+{
+    "id": 60022,
+    "alias": "Jade_Ashe",
+    "name": "艾希",
+    "title": "冰霜射手",
+    "roles": [
+        "marksman",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60022.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18.9,
+        "armorPerLevel": 3.4,
+        "attackDamage": 49.15,
+        "attackDamagePerLevel": 2.85,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 474,
+        "healthPerLevel": 79,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AsheFocus",
+            "name": "專注",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_bullseye.png",
+            "ranks": 1,
+            "summary": "脫離戰鬥時，艾希會累加專注堆層。艾希擁有100層專注時，下次普攻會造成暴擊。",
+            "description": "脫離戰鬥時，艾希會累加專注堆層。艾希擁有100層專注時，下次普攻會造成暴擊。",
+            "markup": "脫離戰鬥時，艾希會累加<spellName>專注</spellName>堆層。艾希擁有100層<spellName>專注</spellName>時，下次普攻會造成暴擊。",
+            "values": {
+                "CritChance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "DamageBonus": {
+                    "text": "100% (+100% × 暴擊率) (+100% × 額外暴擊傷害 × 暴擊率)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "100% × 額外暴擊傷害 × 暴擊率",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "100% × 暴擊率",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{5d2404d2}": {
+                    "text": "4/5/6/7/8 (等級 1/5/9/13/17)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5,
+                                5,
+                                5,
+                                6,
+                                6,
+                                6,
+                                6,
+                                7,
+                                7,
+                                7,
+                                7,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "{da9201cc}": {
+                    "text": "10000% / 100 物理攻擊 (+10000% / 100 物理攻擊 × 暴擊率) (+10000% / 100 物理攻擊 × 額外暴擊傷害 × 暴擊率)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10000% / 100 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage*crit chance",
+                            "text": "10000% / 100 物理攻擊 × 額外暴擊傷害 × 暴擊率",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "10000% / 100 物理攻擊 × 暴擊率",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AsheQ",
+            "name": "冰霜射擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_icearrow.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 魔力",
+            "summary": "發動時，艾希每次普攻都會緩速目標。每次普攻都會消耗魔力。",
+            "description": "切換：普攻使敵軍在2秒內緩速15/20/25/30/35%。",
+            "markup": "<mainText><toggle>切換：</toggle>普攻使敵軍在<number of=\"SlowDuration\">2</number>秒內<status>緩速</status><number of=\"SlowPercent\" times=\"-100\" unit=\"%\">15/20/25/30/35%</number>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "緩速",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.15,
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AsheVolley",
+            "name": "萬箭齊發",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_volley.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                13,
+                10,
+                7,
+                4
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                1250
+            ],
+            "summary": "艾希朝扇形範圍射出7支箭，造成額外傷害。「萬箭齊發」也會套用艾希當前等級的冰霜射擊效果。",
+            "description": "朝扇形範圍射出箭矢，造成40/55/70/85/100 (+100% 物理攻擊)物理傷害。萬箭齊發會附加冰霜射擊的緩速效果。",
+            "details": "敵軍無論中幾支箭，只會受到第一支箭的傷害。",
+            "markup": "<mainText>朝扇形範圍射出箭矢，造成<physicalDamage><number of=\"TotalDamage\">40/55/70/85/100 (+100% 物理攻擊)</number>物理傷害</physicalDamage>。<spellName>萬箭齊發</spellName>會附加<spellName>冰霜射擊</spellName>的<status>緩速</status>效果。</mainText>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "16/13/10/7/4"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/55/70/85/100 (+100% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheVolleyAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "Jade_AsheVolleyAttackWithSound",
+                    "speed": 1500,
+                    "width": 1,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AsheSpiritOfTheHawk",
+            "name": "鷹擊長空",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_hawkshot.png",
+            "ranks": 5,
+            "cooldown": [
+                60
+            ],
+            "charges": [
+                1
+            ],
+            "recharge": [
+                60
+            ],
+            "range": [
+                2500,
+                3250,
+                4000,
+                4750,
+                5500
+            ],
+            "summary": "每當艾希擊殺單位時，便會額外獲得金錢。使用時，艾希會釋放獵鷹之靈進行偵察，範圍可達全地圖。",
+            "description": "被動：每當艾希擊殺敵軍，額外獲得1/2/3/4/5金錢。\n主動：艾希釋放獵鷹，獲得範圍內的視野，持續5秒。此外，也會揭露獵鷹飛過的區域。",
+            "details": "總共獲得：@f1@金錢。",
+            "markup": "<spellPassive>被動：</spellPassive>每當艾希擊殺敵軍，額外獲得<gold><number of=\"AdditionalGold\">1/2/3/4/5</number>金錢</gold>。<br><br><spellActive>主動：</spellActive>艾希釋放獵鷹，獲得範圍內的視野，持續<number of=\"RevealDuration\">5</number>秒。此外，也會揭露獵鷹飛過的區域。",
+            "levelUp": [
+                {
+                    "name": "意外之財",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "距離",
+                    "text": "2500/3250/4000/4750/5500"
+                }
+            ],
+            "values": {
+                "AdditionalGold": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "BaseCooldown": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "RevealDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "ChargeCooldown": {
+                    "text": "90/80/70/60/50",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                80,
+                                70,
+                                60,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheSpiritOfTheHawk",
+                    "speed": 1400,
+                    "castRange": [
+                        2500,
+                        3250,
+                        4000,
+                        4750,
+                        5500
+                    ]
+                }
+            ],
+            "castRange": [
+                2500,
+                3250,
+                4000,
+                4750,
+                5500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AsheEnchantedCrystalArrow",
+            "name": "魔法水晶箭",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_enchantedarrow.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "艾希射出直線飛行的魔法水晶箭。如果箭矢擊中敵方英雄，造成傷害並暈眩該英雄；根據箭矢飛行距離，暈眩時間最長可達3.5秒。同時，對該英雄附近的敵軍造成傷害和緩速效果。",
+            "description": "艾希射出一支直線飛行的水晶箭，暈眩命中的敵方英雄並造成250/425/600 (+100% 魔法攻擊)魔法傷害。飛行距離越長，暈眩越久，最久達3.5秒。周圍敵軍會被緩速50%，持續3秒，並受到125/212.5/300 (+50% 魔法攻擊)魔法傷害。",
+            "details": "最短暈眩時間為 1 秒。",
+            "markup": "艾希射出一支直線飛行的水晶箭，<status>暈眩</status>命中的敵方英雄並造成<magicDamage><number of=\"RMainDamage\">250/425/600 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>。飛行距離越長，<status>暈眩</status>越久，最久達<number of=\"MaxStunDuration\">3.5</number>秒。周圍敵軍會被<status>緩速</status><number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">50%</number>，持續<number of=\"SlowDuration\">3</number>秒，並受到<magicDamage><number of=\"{6b932875}\">125/212.5/300 (+50% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "250/425/600"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "AreaDamageMod": [
+                    0.5
+                ],
+                "MaxStunDuration": [
+                    3.5
+                ],
+                "MinStunDuration": [
+                    1
+                ],
+                "MovementSpeedMod": [
+                    -0.5
+                ],
+                "RBaseDamage": [
+                    250,
+                    425,
+                    600
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowRadius": [
+                    400
+                ],
+                "StunDurationPerDistance": [
+                    0.00125
+                ]
+            },
+            "formulas": {
+                "RMainDamage": {
+                    "text": "250/425/600 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                425,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{6b932875}": {
+                    "text": "125/212.5/300 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                212.5,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheEnchantedCrystalArrow",
+                    "movement": "accelerating",
+                    "speed": 1500,
+                    "width": 130,
+                    "minSpeed": 1500,
+                    "maxSpeed": 2100,
+                    "acceleration": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "普攻",
+        "控場"
+    ],
+    "attack": {
+        "castTime": 0.33328003,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AsheBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AsheCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AsheBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

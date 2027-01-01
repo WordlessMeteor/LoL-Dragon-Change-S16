@@ -1,0 +1,899 @@
+{
+    "id": 111,
+    "alias": "Nautilus",
+    "name": "Nautilus",
+    "title": "Derinliklerin Devi",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/111.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 39,
+        "armorPerLevel": 4.95,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.706,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.612,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 646,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.73,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NautilusPassive",
+            "name": "Afallatan Vuruş",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "Nautilus'ün bir hedefe yönelik ilk saldırısı ona fazladan fiziksel hasar verir ve onu kısa süreliğine sabitler.",
+            "description": "Nautilus'ün bir hedefe yönelik ilk saldırısı 14–116 (Seviye 1–18) (+100% SG) Fiziksel Hasar verir ve hedefi 0.75/1/1.25/1.5 (Seviye 1/6/11/16) saniyeliğine sabitler.",
+            "details": "Bu etki, aynı hedef üstünde her 6 saniyede bir defadan fazla tetiklenemez.",
+            "markup": "Nautilus'ün bir hedefe yönelik ilk saldırısı <physicalDamage><number of=\"TotalDamageTooltip\">14–116 (Seviye 1–18) (+100% SG)</number> Fiziksel Hasar</physicalDamage> verir ve hedefi <number of=\"RootDuration\">0.75/1/1.25/1.5 (Seviye 1/6/11/16)</number> saniyeliğine <status>sabitler</status>.",
+            "values": {
+                "PerTargetCD": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "14–116 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110,
+                                116
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.75/1/1.25/1.5 (Seviye 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "14–116 (Seviye 1–18) (+100% SG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110,
+                                116
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerTargetCD": [
+                            5
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NautilusAnchorDrag",
+            "name": "Demir At",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Nautilus çapasını ileri savurur. Çapa bir rakibe çarparsa, rakiple Nautilus birbirine çekilir ve hedef büyü hasarı alır. Çapa bir yüzey şekline çarparsa, Nautilus ona doğru çekilir.",
+            "description": "Nautilus çapasını ileri savurur. Çapa bir rakibe çarparsa, Nautilus ile hedefi birbirine çekilir ve rakibi 85/125/165/205/245 (+90% YG) Büyü Hasarı alarak kısa süreliğine sersemler. Çapa bir yüzey şekline isabet ederse, Nautilus kendini ona doğru çeker.",
+            "details": "Nautilus'ün çapası bir yüzey şekline çarparsa, yeteneğin bekleme süresi %50 azalır ve mana bedelinin %50 kadarı iade edilir.",
+            "markup": "Nautilus çapasını ileri savurur. Çapa bir rakibe çarparsa, Nautilus ile hedefi birbirine çekilir ve rakibi <magicDamage><number of=\"QDamageCalc\">85/125/165/205/245 (+90% YG)</number> Büyü Hasarı</magicDamage> alarak kısa süreliğine <status>sersemler</status>. Çapa bir yüzey şekline isabet ederse, Nautilus kendini ona doğru çeker.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "85/125/165/205/245"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ],
+                "TerrainManaRefund": [
+                    0.5
+                ],
+                "TerrainReduction": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "85/125/165/205/245 (+90% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% YG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NautilusAnchorDragMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NautilusPiercingGaze",
+            "name": "Titan'ın Gazabı",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Nautilus geçici bir kalkan kazanır. Kalkan etkinken, Nautilus'ün saldırıları hedefine ve çevresindeki rakiplere zamanla hasar verir.",
+            "description": "Nautilus 6 saniyeliğine 50/60/70/80/90 (+8/9/10/11/12% azami can) Kalkan kazanır. Kalkan etkinken, Nautilus'ün saldırıları hedefine ve çevresindeki rakiplere 2 saniye boyunca fazladan 30/40/50/60/70 (+40% YG) Büyü Hasarı verir.",
+            "markup": "Nautilus <number of=\"ShieldDuration\">6</number> saniyeliğine <shield><number of=\"ShieldCalc\">50/60/70/80/90 (+8/9/10/11/12% azami can)</number> Kalkan</shield> kazanır. <shield>Kalkan</shield> etkinken, Nautilus'ün saldırıları hedefine ve çevresindeki rakiplere 2 saniye boyunca fazladan <magicDamage><number of=\"DotDamageCalc\">30/40/50/60/70 (+40% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Büyü Hasarı",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Yüzdelik Azami Can",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "ShieldBase": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "ShieldHealthRatio": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "30/40/50/60/70 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "50/60/70/80/90 (+8/9/10/11/12% azami can)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8/9/10/11/12% azami can",
+                            "values": [
+                                0.08,
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DotDamageAPRatio": [
+                            0.55
+                        ],
+                        "DotDamageBase": [
+                            40,
+                            55,
+                            70,
+                            85,
+                            100
+                        ],
+                        "ShieldBase": [
+                            80,
+                            100,
+                            120,
+                            140,
+                            160
+                        ],
+                        "ShieldHealthRatio": [
+                            0.09,
+                            0.1,
+                            0.11,
+                            0.12,
+                            0.13
+                        ]
+                    },
+                    "formulas": {
+                        "DotDamageCalc": {
+                            "text": "40/55/70/85/100 (+55% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        55,
+                                        70,
+                                        85,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55% YG",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "ShieldCalc": {
+                            "text": "80/100/120/140/160 (+9/10/11/12/13% azami can)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        100,
+                                        120,
+                                        140,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "9/10/11/12/13% azami can",
+                                    "values": [
+                                        0.09,
+                                        0.1,
+                                        0.11,
+                                        0.12,
+                                        0.13
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nautilus 6 saniyeliğine 80/100/120/140/160 (+9/10/11/12/13% azami can) Kalkan kazanır. Kalkan etkinken, Nautilus'ün saldırıları hedefine ve çevresindeki rakiplere 2 saniye boyunca fazladan 40/55/70/85/100 (+55% YG) Büyü Hasarı verir.",
+                    "markup": "Nautilus <number of=\"ShieldDuration\">6</number> saniyeliğine <shield><number of=\"ShieldCalc\">80/100/120/140/160 (+9/10/11/12/13% azami can)</number> Kalkan</shield> kazanır. <shield>Kalkan</shield> etkinken, Nautilus'ün saldırıları hedefine ve çevresindeki rakiplere 2 saniye boyunca fazladan <magicDamage><number of=\"DotDamageCalc\">40/55/70/85/100 (+55% YG)</number> Büyü Hasarı</magicDamage> verir."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700,
+                800,
+                900,
+                1000,
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NautilusSplashZone",
+            "name": "Gelgit",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Nautilus çevresinde patlayan üç dalga oluşturur. Her bir patlama rakiplere hasar verir ve onları yavaşlatır.",
+            "description": "Nautilus çevresinde patlayan üç dalga oluşturur. Her bir dalga bölgedeki rakiplere 55/90/125/160/195 (+50% YG) Büyü Hasarı verir ve onları 1.25 saniye boyunca azalarak kaybolacak şekilde %30/35/40/45/50 yavaşlatır.",
+            "details": "İlkinden sonra isabet eden dalgalar %50 daha az hasar verir.\nBu yetenek ilk isabetinde orman canavarlarına 125/165/205/245/285 (+50% YG) İlave Hasar verir.",
+            "markup": "Nautilus çevresinde patlayan üç dalga oluşturur. Her bir dalga bölgedeki rakiplere <magicDamage><number of=\"DamageCalc\">55/90/125/160/195 (+50% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"SlowDuration\">1.25</number> saniye boyunca azalarak kaybolacak şekilde %<number of=\"SlowPercent\" times=\"100\">30/35/40/45/50</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "55/90/125/160/195"
+                },
+                {
+                    "name": "Canavarlara Hasar",
+                    "text": "125/165/205/245/285"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MonsterBonusDamage": [
+                    125,
+                    165,
+                    205,
+                    245,
+                    285
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1.25
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "55/90/125/160/195 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "125/165/205/245/285 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                165,
+                                205,
+                                245,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NautilusSplashZoneSplash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NautilusGrandLine",
+            "name": "Derin Darbe",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Nautilus bir rakibini yeraltından takip eden bir şok dalgası gönderir. Bu şok dalgası, üstündeki yerkabuğunu parçalayarak ilerlerken yoluna çıkan rakipleri de havaya savurur. Dalga rakibe ulaştığında patlayarak yüzeye çıkar ve hedefini havaya savurarak sersemletir.",
+            "description": "Nautilus bir rakip şampiyonun peşine düşen bir şok dalgası göndererek ona 150/275/400 (+80% YG) Büyü Hasarı verir, onu havaya savurur ve 1/1.5/2 saniyeliğine sersemletir. Şok dalgasından isabet alan diğer rakipler de havaya savrulur, sersemler ve 125/175/225 (+40% YG) Büyü Hasarı alır.",
+            "markup": "Nautilus bir rakip şampiyonun peşine düşen bir şok dalgası göndererek ona <magicDamage><number of=\"PrimaryTargetDamage\">150/275/400 (+80% YG)</number> Büyü Hasarı</magicDamage> verir, onu <status>havaya</status> <status>savurur</status> ve <number of=\"StunDuration\">1/1.5/2</number> saniyeliğine <status>sersemletir</status>. Şok dalgasından isabet alan diğer rakipler de <status>havaya savrulur</status>, <status>sersemler</status> ve <magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% YG)</number> Büyü Hasarı</magicDamage> alır.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Geçiş Hasarı",
+                    "text": "150/275/400"
+                },
+                {
+                    "name": "Sersemletme Süresi",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "Patlama Hasarı",
+                    "text": "125/175/225"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "150/275/400 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Çatışma Başlatma",
+        "Kitle Kontrolü"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.05165
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

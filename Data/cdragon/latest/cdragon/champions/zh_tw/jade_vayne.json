@@ -1,0 +1,642 @@
+{
+    "id": 60067,
+    "alias": "Jade_Vayne",
+    "name": "汎",
+    "title": "暗夜獵人",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60067.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 16.7,
+        "armorPerLevel": 3.4,
+        "attackDamage": 53.25,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 442,
+        "healthPerLevel": 83,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VaynePassive",
+            "name": "夜之狩獵",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_nighthunter.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "汎無情地獵殺邪惡事物。她往鄰近敵方英雄移動時，會增加跑速。",
+            "description": "汎無情地獵殺邪惡事物。她往鄰近敵方英雄移動時，增加30跑速。",
+            "markup": "汎無情地獵殺邪惡事物。她往鄰近敵方英雄移動時，增加<speed><number of=\"MovementSpeed\">30</number>跑速</speed>。",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VayneQ",
+            "name": "翻滾瞄準",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_tumble.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 魔力",
+            "range": [
+                300
+            ],
+            "summary": "汎向前翻滾，並為下一次普攻做好準備。她的下一次普攻會造成額外傷害。",
+            "description": "翻滾一小段距離。在接下來7秒內的下一次普攻會造成30/35/40/45/50% 物理攻擊額外物理傷害。",
+            "markup": "翻滾一小段距離。在接下來<number of=\"BuffDuration\">7</number>秒內的下一次普攻會造成<physicalDamage><number of=\"{7f17b837}\">30/35/40/45/50% 物理攻擊</number>額外物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "物理攻擊係數",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "Cooldown": [
+                    6,
+                    5,
+                    4,
+                    3,
+                    2
+                ],
+                "ScalingDamage": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "scalingDamageUlt": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "500 (+100% 跑速)",
+                    "parts": [
+                        {
+                            "values": [
+                                500
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 跑速",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{7f17b837}": {
+                    "text": "30/35/40/45/50% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30/35/40/45/50% 物理攻擊",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_Attack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VayneW",
+            "name": "神聖銀箭",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_silveredbolts.png",
+            "ranks": 5,
+            "costText": "被動",
+            "range": [
+                750
+            ],
+            "summary": "汎在箭尖塗上了對所有邪惡事物有害的稀有金屬。連續對同一目標普攻或使用技能3次，會對目標造成其最大生命一定百分比的額外真實傷害。",
+            "description": "每連續對一名敵軍普攻或使用技能3次，會額外造成20/30/40/50/60 + 4/5/6/7/8%敵軍最大生命的真實傷害(對野怪的傷害上限：200)。",
+            "markup": "每連續對一名敵軍普攻或使用技能3次，會額外造成<number of=\"BaseDamage\">20/30/40/50/60</number> + <number of=\"MaxHealthRatio\" times=\"100\" unit=\"%\">4/5/6/7/8%</number>敵軍最大生命的<trueDamage>真實傷害</trueDamage>(對野怪的傷害上限：<number of=\"MonsterDamageCap\">200</number>)。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "最大生命傷害",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MonsterDamageCap": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/30/40/50/60 (+4/5/6/7/8% 目標最大生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "4/5/6/7/8% 目標最大生命",
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VayneE",
+            "name": "重型弩箭",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_condemn.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 魔力",
+            "range": [
+                550
+            ],
+            "summary": "汎拿出背後的重弩對目標發射巨大弩箭，造成傷害並將其擊退。如果目標與地形發生碰撞，便會遭到刺穿，受到額外傷害並且被擊暈。",
+            "description": "發射一支箭矢，造成45/80/115/150/185 (+50% 額外物理攻擊)物理傷害並擊退敵軍。與地形碰撞的敵軍會額外受到45/80/115/150/185 (+50% 額外物理攻擊)物理傷害，並暈眩1.5秒。",
+            "markup": "發射一支箭矢，造成<physicalDamage><number of=\"TotalDamage\">45/80/115/150/185 (+50% 額外物理攻擊)</number>物理傷害</physicalDamage>並擊退敵軍。與地形碰撞的敵軍會額外受到<physicalDamage><number of=\"{d1c3872a}\">45/80/115/150/185 (+50% 額外物理攻擊)</number>物理傷害</physicalDamage>，並<status>暈眩</status><number of=\"StunDuration\">1.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "基礎傷害",
+                    "text": "45/80/115/150/185"
+                }
+            ],
+            "values": {
+                "FirstHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "SecondHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "45/80/115/150/185 (+50% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 額外物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{d1c3872a}": {
+                    "text": "45/80/115/150/185 (+50% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 額外物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneE_Missile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VayneR",
+            "name": "死亡通緝",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_inquisition.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 魔力",
+            "range": [
+                1
+            ],
+            "summary": "汎提升物攻準備展開史詩對決，使用「翻滾瞄準」時附加潛隱效果，並從「夜之狩獵」獲得大幅跑速提升。",
+            "description": "汎準備展開史詩對決，獲得25/40/55額外物攻，持續8/10/12秒。發動期間，「翻滾瞄準」賦予潛隱效果1秒，且「夜之狩獵」提供的額外跑速提升至90。",
+            "details": "隱形單位只會因防禦塔或真視視野現形。",
+            "markup": "汎準備展開史詩對決，獲得<physicalDamage><number of=\"ADMod\">25/40/55</number>額外物攻</physicalDamage>，持續<number of=\"Duration\">8/10/12</number>秒。發動期間，「翻滾瞄準」賦予<keywordStealth>潛隱</keywordStealth>效果<number of=\"InvisibilityDuration\">1</number>秒，且「<spellName>夜之狩獵</spellName>」提供的額外<speed>跑速</speed>提升至<number of=\"UltimateMovementSpeed\">90</number>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "持續時間",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "物理攻擊",
+                    "text": "25/40/55"
+                }
+            ],
+            "values": {
+                "ADMod": [
+                    25,
+                    40,
+                    55
+                ],
+                "Duration": [
+                    8,
+                    10,
+                    12
+                ],
+                "InvisibilityDuration": [
+                    1
+                ],
+                "UltimateMovementSpeed": [
+                    90
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_VayneR_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "超級主C",
+        "潛行"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

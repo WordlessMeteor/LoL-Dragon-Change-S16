@@ -1,0 +1,788 @@
+{
+    "id": 103,
+    "alias": "Ahri",
+    "name": "Ahri",
+    "title": "Hồ Ly Chín Đuôi",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 21,
+        "armorPerLevel": 4.2,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AhriPassive",
+            "name": "Hút Hồn",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_passive.png",
+            "ranks": 1,
+            "summary": "Sau khi hạ 9 lính hoặc quái, Ahri sẽ được hồi máu.\nKhi tham gia hạ gục tướng, Ahri sẽ được hồi máu nhiều hơn.",
+            "description": "Hạ gục lính hoặc quái cho Ahri Mảnh Linh Hồn. Sau khi sở hữu 9 Mảnh Linh Hồn, Ahri sẽ tiêu thụ chúng để hồi 35–95 (Cấp độ 1–18) (+20% SMPT) Máu.\nKhi Ahri tham gia hạ gục tướng trong vòng 3 giây sau khi gây sát thương lên chúng, cô ta sẽ nuốt chửng Linh Hồn của họ, hồi lại 75–165 (Cấp độ 1–18) (+30% SMPT) Máu.",
+            "markup": "Hạ gục lính hoặc quái cho Ahri Mảnh Linh Hồn. Sau khi sở hữu <number of=\"MaxStacks\">9</number> Mảnh Linh Hồn, Ahri sẽ tiêu thụ chúng để <healing>hồi <number of=\"MinionHeal\">35–95 (Cấp độ 1–18) (+20% SMPT)</number> Máu</healing>.<br><br>Khi Ahri tham gia hạ gục tướng trong vòng <number of=\"TakedownWindow\">3</number> giây sau khi gây sát thương lên chúng, cô ta sẽ nuốt chửng Linh Hồn của họ, hồi lại  <healing><number of=\"ChampionHeal\">75–165 (Cấp độ 1–18) (+30% SMPT)</number> Máu</healing>.",
+            "values": {
+                "MaxStacks": [
+                    9
+                ],
+                "TakedownWindow": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "75–165 (Cấp độ 1–18) (+30% SMPT)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80.2941,
+                                85.5882,
+                                90.8824,
+                                96.1765,
+                                101.471,
+                                106.765,
+                                112.059,
+                                117.353,
+                                122.647,
+                                127.941,
+                                133.235,
+                                138.529,
+                                143.824,
+                                149.118,
+                                154.412,
+                                159.706,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionHeal": {
+                    "text": "35–95 (Cấp độ 1–18) (+20% SMPT)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.5294,
+                                42.0588,
+                                45.5882,
+                                49.1176,
+                                52.6471,
+                                56.1765,
+                                59.7059,
+                                63.2353,
+                                66.7647,
+                                70.2941,
+                                73.8235,
+                                77.3529,
+                                80.8824,
+                                84.4118,
+                                87.9412,
+                                91.4706,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AhriPassiveMissile",
+                    "movement": "accelerating",
+                    "speed": 1800,
+                    "minSpeed": 1200,
+                    "maxSpeed": 8000,
+                    "acceleration": 800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AhriQ",
+            "name": "Quả Cầu Ma Thuật",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                55,
+                65,
+                75,
+                85,
+                95
+            ],
+            "costText": "55/65/75/85/95 Năng Lượng",
+            "range": [
+                970
+            ],
+            "summary": "Ahri phóng ra và thu lại quả cầu ma thuật của mình, gây sát thương phép trên đường phóng đi và sát thương chuẩn trên đường thu về.",
+            "description": "Ahri phóng ra và thu lại quả cầu ma thuật của mình, gây 35/60/85/110/135 (+50% SMPT) sát thương phép trên đường phóng đi và 35/60/85/110/135 (+50% SMPT) sát thương chuẩn trên đường thu về.",
+            "markup": "Ahri phóng ra và thu lại quả cầu ma thuật của mình, gây <magicDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% SMPT)</number> sát thương phép</magicDamage> trên đường phóng đi và <trueDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% SMPT)</number> sát thương chuẩn</trueDamage> trên đường thu về.",
+            "levelUp": [
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "55/65/75/85/95"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "35/60/85/110/135"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriQMissile",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 100,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "AhriQReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 60,
+                    "width": 100,
+                    "minSpeed": 60,
+                    "maxSpeed": 2600,
+                    "acceleration": 1900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AhriW",
+            "name": "Lửa Hồ Ly",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Năng Lượng",
+            "range": [
+                700
+            ],
+            "summary": "Ahri nhận thêm Tốc độ Di chuyển và triệu hồi ra ba ngọn lửa hồ ly, tự động khóa mục tiêu và tấn công những kẻ địch ở gần.",
+            "description": "Ahri triệu hồi ra 3 lửa hồ ly sẽ tự động tìm kiếm kẻ địch ở gần và gây 40/60/80/100/120 (+40% SMPT) sát thương phép, giảm xuống 16/24/32/40/48 (+16% SMPT) sát thương sau lửa đầu tiên. Cô cũng nhận 40% Tốc độ Di chuyển giảm dần trong 2 giây.",
+            "details": "Lửa hồ ly sẽ ưu tiên tấn công tướng dính phải Hôn Gió, kẻ địch Ahri tấn công, rồi đến các tướng khác. Lính dưới 20% Máu sẽ chịu 200% sát thương.",
+            "markup": "Ahri triệu hồi ra 3 lửa hồ ly sẽ tự động tìm kiếm kẻ địch ở gần và gây <magicDamage><number of=\"SingleFireDamage\">40/60/80/100/120 (+40% SMPT)</number> sát thương phép</magicDamage>, giảm xuống <magicDamage><number of=\"MultiFireDamage\">16/24/32/40/48 (+16% SMPT)</number> sát thương</magicDamage> sau lửa đầu tiên. Cô cũng nhận <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">40%</number> Tốc độ Di chuyển</speed> giảm dần trong <number of=\"MovementSpeedDuration\">2</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AcquisitionRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusAcquisitionRange": [
+                    725
+                ],
+                "FlameDuration": [
+                    2.5
+                ],
+                "InitialDelay": [
+                    0.25
+                ],
+                "MinionBonusDamageMultiplier": [
+                    2
+                ],
+                "MinionBonusDamageThreshold": [
+                    0.2
+                ],
+                "MovementSpeed": [
+                    0.4
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "OrbitRadius": [
+                    150
+                ],
+                "RepeatDamageMod": [
+                    0.4
+                ],
+                "SecondaryDelay": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "MultiFireDamage": {
+                    "text": "16/24/32/40/48 (+16% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                24,
+                                32,
+                                40,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% SMPT",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "SingleFireDamage": {
+                    "text": "40/60/80/100/120 (+40% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriWDamageMissile",
+                    "movement": "variable",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AhriWMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AhriE",
+            "name": "Hôn Gió",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                975
+            ],
+            "summary": "Ahri hôn gió, gây sát thương và mê hoặc kẻ địch đầu tiên trúng chiêu, ngay lập tức ngắt quãng kỹ năng di chuyển và khiến chúng bước về phía cô một cách vô hại.",
+            "description": "Ahri thổi một nụ hôn, khiến kẻ địch đầu tiên trúng phải bị Mê Hoặc trong 1.2/1.35/1.5/1.65/1.8 giây và gây 80/120/160/200/240 (+85% SMPT) sát thương phép.",
+            "details": "Kỹ Năng này sẽ Chặn Đứng kẻ địch.",
+            "markup": "Ahri thổi một nụ hôn, khiến kẻ địch đầu tiên trúng phải bị <status>Mê Hoặc </status>trong <number of=\"CharmDuration\">1.2/1.35/1.5/1.65/1.8</number> giây và gây <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+85% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "1.2/1.35/1.5/1.65/1.8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CharmDuration": [
+                    1.2,
+                    1.35,
+                    1.5,
+                    1.65,
+                    1.8
+                ],
+                "SlowPercent": [
+                    -0.65
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+85% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% SMPT",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriEMissile",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AhriR",
+            "name": "Phi Hồ",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                450
+            ],
+            "summary": "Ahri lướt đi và bắn ra những tia sét linh hồn, gây sát thương lên kẻ địch xung quanh. Phi Hồ có thể được sử dụng tối đa ba lần trước khi hồi chiêu, và nhận được thêm một lần tái sử dụng với mỗi mạng tham gia hạ gục tướng địch.",
+            "description": "Ahri lướt tới, bắn ra 3 luồng năng lượng vào các kẻ địch gần đó, ưu tiên tướng. Mỗi luồng năng lượng gây 75/125/175 (+35% SMPT) sát thương phép. Phi Hồ có thể được Tái Kích Hoạt thêm hai lần nữa trong vòng 15 giây.\nHấp thụ Linh Hồn của một tướng địch với Hút Hồn trong thời gian này sẽ kéo dài thời gian tái kích hoạt lên đến tối đa 10 giây và cho cô thêm một lần tái kích hoạt Phi Hồ (tối đa 3 tích trữ).",
+            "markup": "Ahri lướt tới, bắn ra <number of=\"RMaxTargetsPerCast\">3</number> luồng năng lượng vào các kẻ địch gần đó, ưu tiên tướng. Mỗi luồng năng lượng gây <magicDamage><number of=\"RCalculatedDamage\">75/125/175 (+35% SMPT)</number> sát thương phép</magicDamage>. <spellName>Phi Hồ</spellName> có thể được <recast>Tái Kích Hoạt</recast> thêm hai lần nữa trong vòng <number of=\"RRecastWindow\">15</number> giây.<br><br>Hấp thụ Linh Hồn của một tướng địch với <spellName>Hút Hồn</spellName> trong thời gian này sẽ kéo dài thời gian tái kích hoạt lên đến tối đa <number of=\"PDurationExtension\">10</number> giây và cho cô thêm một lần tái kích hoạt <spellName>Phi Hồ</spellName> (tối đa <number of=\"RMaxCasts\">3</number> tích trữ).",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "PDurationExtension": [
+                    10
+                ],
+                "RAPCoefficient": [
+                    0.35
+                ],
+                "RAcquisitionRange": [
+                    600
+                ],
+                "RBaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "RBaseDashSpeed": [
+                    1200
+                ],
+                "RDashCooldown": [
+                    1
+                ],
+                "RDashDistance": [
+                    500
+                ],
+                "RMaxCasts": [
+                    3
+                ],
+                "RMaxTargetsPerCast": [
+                    3
+                ],
+                "RRecastWindow": [
+                    15
+                ],
+                "RResetCasts": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "75/125/175 (+35% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% SMPT",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RResetCasts": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriRMissile",
+                    "speed": 1400,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Cơ Động",
+        "Dồn Sát Thương"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.05421
+        }
+    ],
+    "attack": {
+        "castTime": 0.2994012,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AhriBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AhriCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AhriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

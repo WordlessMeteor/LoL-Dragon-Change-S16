@@ -1,0 +1,808 @@
+{
+    "id": 2,
+    "alias": "Olaf",
+    "name": "Olaf",
+    "title": "berserkerul",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.7,
+        "attackRange": 125,
+        "attackSpeed": 0.72,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 119,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 316,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OlafBerzerkerRage",
+            "name": "Berserker turbat",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafp.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "Olaf primește viteză de atac și furt de viață, în funcție de viața lipsă.",
+            "description": "Olaf primește până la 50–100% (Nivel 1–18) viteză de atac și 8–25% (Nivel 1–18) furt de viață, în funcție de viața lipsă.",
+            "details": "Atinge maximul la 30% viață.",
+            "markup": "Olaf primește până la <attackSpeed><number of=\"MaxAttackSpeed\" times=\"100\" unit=\"%\">50–100% (Nivel 1–18)</number> viteză de atac</attackSpeed> și <number of=\"MaxLifeSteal\" times=\"100\" unit=\"%\">8–25% (Nivel 1–18)</number> furt de viață, în funcție de viața lipsă.",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.009
+                ],
+                "MaxStatsThreshold": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxAttackSpeed": {
+                    "text": "50–100% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.521176,
+                                0.543382,
+                                0.566618,
+                                0.590882,
+                                0.616176,
+                                0.6425,
+                                0.669853,
+                                0.698235,
+                                0.727647,
+                                0.758088,
+                                0.789559,
+                                0.822059,
+                                0.855588,
+                                0.890147,
+                                0.925735,
+                                0.962353,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaxLifeSteal": {
+                    "text": "8–25% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0872,
+                                0.09475,
+                                0.10265,
+                                0.1109,
+                                0.1195,
+                                0.12845,
+                                0.13775,
+                                0.1474,
+                                0.1574,
+                                0.16775,
+                                0.17845,
+                                0.1895,
+                                0.2009,
+                                0.21265,
+                                0.22475,
+                                0.2372,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "OlafAxeThrowCast",
+            "name": "Securea zburătoare",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafq.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "range": [
+                1000
+            ],
+            "summary": "Olaf aruncă o secure în locația-țintă, care le provoacă daune inamicilor prin care trece și le reduce armura și viteza de mișcare. Dacă Olaf ridică securea, timpul de reactivare al abilității este resetat.",
+            "description": "Olaf aruncă o secure, provocându-le inamicilor 70/120/170/220/270 (+100% AD bonus) daune fizice și încetinindu-i cu 30/35/40/45/50% timp de 3 secunde (în funcție de distanța parcursă). Campionii loviți pierd 20% din armură timp de 4 secunde.\nDacă Olaf ridică securea, timpul de reactivare al acestei abilități este redus la 2.5 secunde sau resetat complet dacă au trecut 2.5 secunde.",
+            "details": "Provoacă 20/45/70/95/120 daune bonus împotriva monștrilor.",
+            "markup": "Olaf aruncă o secure, provocându-le inamicilor <physicalDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% AD bonus)</number> daune fizice</physicalDamage> și <status>încetinindu-i</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> timp de <number of=\"MaxSlowDuration\">3</number> secunde (în funcție de distanța parcursă). Campionii loviți pierd <scaleArmor><number of=\"ShredAmount\" times=\"100\" unit=\"%\">20%</number> din armură</scaleArmor> timp de <number of=\"DebuffDuration\">4</number> secunde.<br><br>Dacă Olaf ridică securea, timpul de reactivare al acestei abilități este redus la <number of=\"TooltipCDRefund\">2.5</number> secunde sau resetat complet dacă au trecut <number of=\"TooltipCDRefund\">2.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Daune împotriva monștrilor",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Cost de mană",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxSlowDistance": [
+                    800
+                ],
+                "MaxSlowDuration": [
+                    3
+                ],
+                "MinSlowDistance": [
+                    400
+                ],
+                "MinSlowDuration": [
+                    1
+                ],
+                "MinimumCooldown": [
+                    2.5
+                ],
+                "MinimumRange": [
+                    425
+                ],
+                "MonsterDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "ShredAmount": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TooltipCDRefund": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "OlafAxeThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "OlafAxeThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OlafFrenziedStrikes",
+            "name": "Îmbărbătare",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafw.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                700
+            ],
+            "summary": "Olaf își mărește viteza de atac și primește un scut.",
+            "description": "Olaf primește 40/50/60/70/80% viteză de atac timp de 5 secunde și un scut în valoare de 10/40/70/100/130 plus 17.5% din viața lipsă (până la cel mult 10/40/70/100/130 (+12.25% viață maximă) când are sub 30% viață) timp de 2.5 secunde.",
+            "markup": "Olaf primește <attackSpeed><number of=\"Attackspeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> viteză de atac</attackSpeed> timp de <number of=\"Duration\">5</number> secunde și un <shield>scut în valoare de <number of=\"BaseShield\">10/40/70/100/130</number> plus <number of=\"ShieldPercMissingHP\" times=\"100\" unit=\"%\">17.5%</number> din viața lipsă (până la cel mult <number of=\"MaxShieldCalc\">10/40/70/100/130 (+12.25% viață maximă)</number> când are sub <number of=\"ThresholdForMax\" times=\"100\" unit=\"%\">30%</number> viață)</shield> timp de <number of=\"ShieldDuration\">2.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Viteză de atac",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Scut de bază",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "Attackspeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "BaseShield": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "Duration": [
+                    5
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldPercMissingHP": [
+                    0.175
+                ],
+                "ThresholdForMax": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxShieldCalc": {
+                    "text": "10/40/70/100/130 (+12.25% viață maximă)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.25% viață maximă",
+                            "values": [
+                                0.1225
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "10/40/70/100/130 (+17.5% viață lipsă)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "missing health",
+                            "text": "17.5% viață lipsă",
+                            "values": [
+                                0.175
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OlafRecklessStrike",
+            "name": "Avânt nesăbuit",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafe.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Costă 28/46/64/82/100 (+20% AD) viață",
+            "range": [
+                325
+            ],
+            "summary": "Olaf atacă cu atâta forță încât provoacă daune reale țintei și lui însuși, recuperându-și viața consumată dacă distruge ținta.",
+            "description": "Olaf își rotește fioros securile, provocând 70/115/160/205/250 (+50% AD) daune reale. Dacă inamicul moare, costul este rambursat.\nAtacurile reduc timpul de reactivare al acestei abilități cu 1 secundă. Valoarea crește la 2 secunde pentru atacurile împotriva monștrilor.",
+            "details": "Timpul de pregătire scade în funcție de viteza de atac bonus.",
+            "markup": "Olaf își rotește fioros securile, provocând <trueDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% AD)</number> daune reale</trueDamage>. Dacă inamicul moare, costul este rambursat.<br><br>Atacurile reduc timpul de reactivare al acestei abilități cu 1 secundă. Valoarea crește la 2 secunde pentru atacurile împotriva monștrilor.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseHealthCost": [
+                    28,
+                    46,
+                    64,
+                    82,
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    125
+                ],
+                "Cast_Time_Base": [
+                    0.25
+                ],
+                "Cast_Time_Min": [
+                    0.175
+                ],
+                "ChampionRefresh": [
+                    1
+                ],
+                "HealthCostADRatio": [
+                    0.2
+                ],
+                "HealthCostPercent": [
+                    0.4
+                ],
+                "MonsterRefresh": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthCostCalc": {
+                    "text": "28/46/64/82/100 (+20% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% AD",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{fcf1daee}": {
+                    "text": "28/46/64/82/100 (+20% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OlafRagnarok",
+            "name": "Ragnarok",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "summary": "Olaf primește armură și rezistență la magie în mod pasiv. Poate activa această abilitate pentru a deveni imun la neutralizări atât timp cât continuă să atace.",
+            "description": "Pasivă: Olaf primește 10/15/20 armură și 10/15/20 rezistență la magie.\nActivă: Olaf se purifică de toate efectele de imobilizare și neutralizare și devine imun la ele timp de 3 secunde. Pe durata abilității, Olaf primește 10/20/30 (+25% AD) daune din atac. Dacă lovește un campion cu un atac sau cu ''Avântul nesăbuit'', prelungește durata cu 2.5 secunde.\nÎn plus, Olaf primește 20/45/70% viteză de mișcare spre campionii inamici timp de 1 secundă.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> Olaf primește <scaleArmor><number of=\"Resists\">10/15/20</number> armură</scaleArmor> și <scaleMR><number of=\"Resists\">10/15/20</number> rezistență la magie</scaleMR>.<br><br><spellActive>Activă: </spellActive>Olaf se purifică de toate efectele de <status>imobilizare</status> și <status>neutralizare</status> și devine imun la ele timp de <number of=\"Duration\">3</number> secunde. Pe durata abilității, Olaf primește <scaleAD><number of=\"AD\">10/20/30 (+25% AD)</number> daune din atac</scaleAD>. Dacă lovește un campion cu un atac sau cu <spellName>''Avântul nesăbuit''</spellName>, prelungește durata cu <number of=\"DurationExtension\">2.5</number> secunde.<br><br>În plus, Olaf primește <speed><number of=\"Haste\" times=\"100\" unit=\"%\">20/45/70%</number> viteză de mișcare</speed> spre campionii inamici timp de <number of=\"HasteDuration\">1</number> secundă.",
+            "levelUp": [
+                {
+                    "name": "Armură și rezistență la magie",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "Daune din atac",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "20/45/70"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "DurationExtension": [
+                    2.5
+                ],
+                "FlatAD": [
+                    10,
+                    20,
+                    30
+                ],
+                "Haste": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "PercentTotalADAmp": [
+                    0.25
+                ],
+                "Resists": [
+                    10,
+                    15,
+                    20
+                ]
+            },
+            "formulas": {
+                "AD": {
+                    "text": "10/20/30 (+25% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% AD",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OlafRagnarokPassiveBuff",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Duelist",
+        "Auto-vindecare"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

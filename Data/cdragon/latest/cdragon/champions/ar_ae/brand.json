@@ -1,0 +1,915 @@
+{
+    "id": 63,
+    "alias": "Brand",
+    "name": "براند",
+    "title": "الانتقام الملتهب",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/63.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.681,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 105,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 469,
+        "manaPerLevel": 21,
+        "manaRegen": 2.2,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BrandPassive",
+            "name": "اللهيب",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandp.png",
+            "ranks": 1,
+            "summary": "تشعل تعويذات براند النار في أهدافه، حيث تلحق الضرر خلال 4 ثواني، ويمكن تكدسها حتى 3 مرات. وإن قتل براند أحد الأعداء وهو يحترق، يستعيد المانا. وعندما يبلغ تأثير اللهيب الحد الأقصى من الرزم على أحد الأبطال أو على وحش كبير، فهو يفقد استقراره. وينفجر خلال ثانيتين، حيث يطبق تأثيرات التعويذة ويلحق ضررًا هائلًا بمنطقة تحيط بالضحية.",
+            "description": "تشعل قدرات براند اللهيب في أهدافه، حيث تلحق الضرر بنسبة 2% من ضرر سحر يتناسب مع الصحة القصوى خلال 4 ثواني. إذا قتل براند وحدة مشتعلة سيكسب من جديد 20–40 (المستوى 1–18) مانا. ويمكن تكديس اللهيب 3 مرات كحد أقصى.\nعندما يبلغ بطل أو وحش أدغال كبير 3 تكدسات، سينفجر اللهيب بعد 2 ثانية وسيلحق 6–12% (المستوى 1–18) (+2% / 100 قوة القدرة) ضرر سحر يتناسب مع الصحة القصوى بالأعداء المحيطين.",
+            "details": "تزيد هذه القدرة من الضرر ضد الوحوش، بحدٍ أقصى مقداره 50 ضرر في الثانية، يزداد ليصل إلى 80 ضد وحوش الأدغال الخارقة.\nيصل الحد الأقصى للانفجار الناتج عن التكدس الثالث لتأثير اللهيب إلى 270/355/440/525 (المستوى 1/6/11/16) ضد وحوش الأدغال",
+            "markup": "تشعل قدرات براند <keywordMajor>اللهيب</keywordMajor> في أهدافه، حيث تلحق الضرر بنسبة <magicDamage><number of=\"PercentHealthDamage\" unit=\"%\">2%</number> من ضرر سحر يتناسب مع الصحة القصوى</magicDamage> خلال 4 ثواني. إذا قتل براند وحدة <keywordMajor>مشتعلة</keywordMajor> سيكسب من جديد <scaleMana><number of=\"ManaRestore\">20–40 (المستوى 1–18)</number> مانا</scaleMana>. ويمكن تكديس <keywordMajor>اللهيب</keywordMajor> 3 مرات كحد أقصى.<br><br>عندما يبلغ بطل أو وحش أدغال كبير 3 تكدسات، سينفجر <keywordMajor>اللهيب</keywordMajor> بعد 2 ثانية وسيلحق <magicDamage><number of=\"ExplosionDamage\" times=\"100\" unit=\"%\">6–12% (المستوى 1–18) (+2% / 100 قوة القدرة)</number> ضرر سحر يتناسب مع الصحة القصوى</magicDamage> بالأعداء المحيطين.",
+            "values": {
+                "EpicMonsterDPSCap": [
+                    80
+                ],
+                "JungleMonsterDPSCap": [
+                    50
+                ],
+                "ManaRestoration": [
+                    20
+                ],
+                "MonsterMod": [
+                    270
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "6–12% (المستوى 1–18) (+2% / 100 قوة القدرة)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.06,
+                                0.0635294,
+                                0.0670588,
+                                0.0705882,
+                                0.0741176,
+                                0.0776471,
+                                0.0811765,
+                                0.0847059,
+                                0.0882353,
+                                0.0917647,
+                                0.0952941,
+                                0.0988235,
+                                0.102353,
+                                0.105882,
+                                0.109412,
+                                0.112941,
+                                0.116471,
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 قوة القدرة",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "JungleMonsterExplosionFlatCap": {
+                    "text": "270/355/440/525 (المستوى 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                270,
+                                270,
+                                270,
+                                270,
+                                270,
+                                355,
+                                355,
+                                355,
+                                355,
+                                355,
+                                440,
+                                440,
+                                440,
+                                440,
+                                440,
+                                525,
+                                525,
+                                525
+                            ]
+                        }
+                    ]
+                },
+                "ManaRestore": {
+                    "text": "20–40 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                23.33,
+                                23.33,
+                                23.33,
+                                26.66,
+                                26.66,
+                                26.66,
+                                29.99,
+                                29.99,
+                                29.99,
+                                33.32,
+                                33.32,
+                                33.32,
+                                36.653,
+                                36.653,
+                                36.653,
+                                39.983
+                            ]
+                        }
+                    ]
+                },
+                "{4124b2bf}": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "{afbf404a}": {
+                    "text": "12.5",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHealthDamage": [
+                            1.5
+                        ]
+                    },
+                    "description": "تشعل قدرات براند اللهيب في أهدافه، حيث تلحق الضرر بنسبة 1.5% من ضرر سحر يتناسب مع الصحة القصوى خلال 4 ثواني. إذا قتل براند وحدة مشتعلة سيكسب من جديد 20–40 (المستوى 1–18) مانا. ويمكن تكديس اللهيب 3 مرات كحد أقصى.\nعندما يبلغ بطل أو وحش أدغال كبير 3 تكدسات، سينفجر اللهيب بعد 2 ثانية وسيلحق 6–12% (المستوى 1–18) (+2% / 100 قوة القدرة) ضرر سحر يتناسب مع الصحة القصوى بالأعداء المحيطين.",
+                    "markup": "تشعل قدرات براند <keywordMajor>اللهيب</keywordMajor> في أهدافه، حيث تلحق الضرر بنسبة <magicDamage><number of=\"PercentHealthDamage\" unit=\"%\">1.5%</number> من ضرر سحر يتناسب مع الصحة القصوى</magicDamage> خلال 4 ثواني. إذا قتل براند وحدة <keywordMajor>مشتعلة</keywordMajor> سيكسب من جديد <scaleMana><number of=\"ManaRestore\">20–40 (المستوى 1–18)</number> مانا</scaleMana>. ويمكن تكديس <keywordMajor>اللهيب</keywordMajor> 3 مرات كحد أقصى.<br><br>عندما يبلغ بطل أو وحش أدغال كبير 3 تكدسات، سينفجر <keywordMajor>اللهيب</keywordMajor> بعد 2 ثانية وسيلحق <magicDamage><number of=\"ExplosionDamage\" times=\"100\" unit=\"%\">6–12% (المستوى 1–18) (+2% / 100 قوة القدرة)</number> ضرر سحر يتناسب مع الصحة القصوى</magicDamage> بالأعداء المحيطين."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BrandQ",
+            "name": "الحرق",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 المانا",
+            "range": [
+                1050
+            ],
+            "summary": "يطلق براند كرة من النار إلى الأمام تلحق ضرر سحر. إذا اشتعل الهدف بالنيران، يصعق الحرق الهدف.",
+            "description": "يطلق براند كرة نارية تلحق 70/100/130/160/190 (+65% قوة القدرة) ضرر سحر بأول عدو تصيبه.\nإذا اشتعل الهدف بالنيران، يُصعق لمدة 1.75ث.",
+            "markup": "يطلق براند كرة نارية تلحق <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% قوة القدرة)</number> ضرر سحر</magicDamage> بأول عدو تصيبه.<br><br>إذا <keywordMajor>اشتعل</keywordMajor> الهدف بالنيران، <status>يُصعق</status> لمدة <number of=\"StunDuration\">1.75</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "SpellBaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "StunDuration": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+65% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% قوة القدرة",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StunDuration": [
+                            1.5
+                        ]
+                    },
+                    "description": "يطلق براند كرة نارية تلحق 70/100/130/160/190 (+65% قوة القدرة) ضرر سحر بأول عدو تصيبه.\nإذا اشتعل الهدف بالنيران، يُصعق لمدة 1.5ث.",
+                    "markup": "يطلق براند كرة نارية تلحق <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% قوة القدرة)</number> ضرر سحر</magicDamage> بأول عدو تصيبه.<br><br>إذا <keywordMajor>اشتعل</keywordMajor> الهدف بالنيران، <status>يُصعق</status> لمدة <number of=\"StunDuration\">1.5</number>ث."
+                },
+                "URF": {
+                    "values": {
+                        "StunDuration": [
+                            1
+                        ]
+                    },
+                    "description": "يطلق براند كرة نارية تلحق 70/100/130/160/190 (+65% قوة القدرة) ضرر سحر بأول عدو تصيبه.\nإذا اشتعل الهدف بالنيران، يُصعق لمدة 1ث.",
+                    "markup": "يطلق براند كرة نارية تلحق <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% قوة القدرة)</number> ضرر سحر</magicDamage> بأول عدو تصيبه.<br><br>إذا <keywordMajor>اشتعل</keywordMajor> الهدف بالنيران، <status>يُصعق</status> لمدة <number of=\"StunDuration\">1</number>ث."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BrandW",
+            "name": "عمود النار",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandw.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 المانا",
+            "range": [
+                900
+            ],
+            "summary": "بعد فترة قصيرة، ينشر براند عمودًا ملتهبًا في المنطقة المستهدفة، مما يلحق ضرر السحر بوحدات العدو ضمن المنطقة. وتتلقى الوحدات الملتهبة ضرر %25 إضافي.",
+            "description": "يوّلد براند عمودًا من النار الصافية، فيلحق 75/120/165/210/255 (+70% قوة القدرة) ضرر سحر.\nوتتلقى الوحدات الملتهبة 93.75/150/206.25/262.5/318.75 (+87.5% قوة القدرة) ضرر بدلًا من ذلك.",
+            "markup": "يوّلد براند عمودًا من النار الصافية، فيلحق <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+70% قوة القدرة)</number> ضرر سحر</magicDamage>.<br><br>وتتلقى الوحدات <keywordMajor>الملتهبة</keywordMajor> <magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+87.5% قوة القدرة)</number> ضرر</magicDamage> بدلًا من ذلك.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "PDamageBonus": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+87.5% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "87.5% قوة القدرة",
+                            "values": [
+                                0.875
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "87.5/137.5/187.5/237.5/287.5 (+62.5% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        87.5,
+                                        137.5,
+                                        187.5,
+                                        237.5,
+                                        287.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "62.5% قوة القدرة",
+                                    "values": [
+                                        0.625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+50% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% قوة القدرة",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يوّلد براند عمودًا من النار الصافية، فيلحق 70/110/150/190/230 (+50% قوة القدرة) ضرر سحر.\nوتتلقى الوحدات الملتهبة 87.5/137.5/187.5/237.5/287.5 (+62.5% قوة القدرة) ضرر بدلًا من ذلك.",
+                    "markup": "يوّلد براند عمودًا من النار الصافية، فيلحق <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% قوة القدرة)</number> ضرر سحر</magicDamage>.<br><br>وتتلقى الوحدات <keywordMajor>الملتهبة</keywordMajor> <magicDamage><number of=\"EmpoweredDamage\">87.5/137.5/187.5/237.5/287.5 (+62.5% قوة القدرة)</number> ضرر</magicDamage> بدلًا من ذلك."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BrandE",
+            "name": "الحريق الكبير",
+            "icon": "game/assets/characters/brand/hud/icons2d/brande.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 المانا",
+            "range": [
+                625
+            ],
+            "summary": "يستحضر براند انفجاراً قوياً يصيب به هدفه وينتشر تأثيره إلى الأعداء القريبين فيلحق ضرر السحر بهم. يتضاعف انتشار الحريق الكبير إن كان الهدف ملتهباً.",
+            "description": "يستحضر براند تفجيرًا قويًا لدى هدفه، مما يلحق 55/80/105/130/155 (+60% قوة القدرة) ضرر سحر بالوحدات المحيطة.\nإذا كان الهدف ملتهبًا يتضاعف نطاق الانتشار.",
+            "markup": "يستحضر براند تفجيرًا قويًا لدى هدفه، مما يلحق <magicDamage><number of=\"EDamageCalc\">55/80/105/130/155 (+60% قوة القدرة)</number> ضرر سحر</magicDamage> بالوحدات المحيطة.<br><br>إذا كان الهدف <keywordMajor>ملتهبًا</keywordMajor> يتضاعف نطاق الانتشار.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "55/80/105/130/155 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.45
+                        ]
+                    },
+                    "formulas": {
+                        "EDamageCalc": {
+                            "text": "55/80/105/130/155 (+45% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        80,
+                                        105,
+                                        130,
+                                        155
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% قوة القدرة",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يستحضر براند تفجيرًا قويًا لدى هدفه، مما يلحق 55/80/105/130/155 (+45% قوة القدرة) ضرر سحر بالوحدات المحيطة.\nإذا كان الهدف ملتهبًا يتضاعف نطاق الانتشار.",
+                    "markup": "يستحضر براند تفجيرًا قويًا لدى هدفه، مما يلحق <magicDamage><number of=\"EDamageCalc\">55/80/105/130/155 (+45% قوة القدرة)</number> ضرر سحر</magicDamage> بالوحدات المحيطة.<br><br>إذا كان الهدف <keywordMajor>ملتهبًا</keywordMajor> يتضاعف نطاق الانتشار."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BrandR",
+            "name": "كارثة الحريق",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                750
+            ],
+            "summary": "يطلق براند عنان سيل مدمر من النار، حيث يقفز فيها 5 مرات كحد أقصى على براند والأعداء في الجوار، فيلحق ضرر السحر بالأعداء في كل مرة يقفز فيها. وتعطي القفزات الأولوية لتكديس الحد الأقصى من اللهيب على الأبطال. وإن أصبح هدف ملتهبًا، تتسبب كارثة الحريق في إبطائه لفترة قصيرة.",
+            "description": "يطلق براند عنان سيل مدمر من النار، حيث يمكنه أن يقفز فيها 5 مرات كحد أقصى على براند أو على أعداء آخرين، فيلحق 100/175/250 (+30% قوة القدرة) ضرر السحر بالأعداء في كل مرة يقفز فيها. وتعطي القفزات الأولوية لتكديس الحد الأقصى من اللهيب على الأبطال.\nإن أصبح الهدف ملتهبًا فسوف يتم إبطاؤه لفترة وجيزة بنسبة 30/45/60%.",
+            "markup": "يطلق براند عنان سيل مدمر من النار، حيث يمكنه أن يقفز فيها 5 مرات كحد أقصى على براند أو على أعداء آخرين، فيلحق <magicDamage><number of=\"TotalDamage\">100/175/250 (+30% قوة القدرة)</number> ضرر السحر</magicDamage> بالأعداء في كل مرة يقفز فيها. وتعطي القفزات الأولوية لتكديس الحد الأقصى من <keywordMajor>اللهيب</keywordMajor> على الأبطال.<br><br>إن أصبح الهدف <keywordMajor>ملتهبًا</keywordMajor> فسوف يتم <status>إبطاؤه</status> لفترة وجيزة بنسبة <number of=\"SlowAmount\" unit=\"%\">30/45/60%</number>.",
+            "levelUp": [
+                {
+                    "name": "الضرر لكل ارتداد",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    100,
+                    175,
+                    250
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/175/250 (+30% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            100,
+                            150,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200 (+20% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% قوة القدرة",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يطلق براند عنان سيل مدمر من النار، حيث يمكنه أن يقفز فيها 5 مرات كحد أقصى على براند أو على أعداء آخرين، فيلحق 100/150/200 (+20% قوة القدرة) ضرر السحر بالأعداء في كل مرة يقفز فيها. وتعطي القفزات الأولوية لتكديس الحد الأقصى من اللهيب على الأبطال.\nإن أصبح الهدف ملتهبًا فسوف يتم إبطاؤه لفترة وجيزة بنسبة 30/45/60%.",
+                    "markup": "يطلق براند عنان سيل مدمر من النار، حيث يمكنه أن يقفز فيها 5 مرات كحد أقصى على براند أو على أعداء آخرين، فيلحق <magicDamage><number of=\"TotalDamage\">100/150/200 (+20% قوة القدرة)</number> ضرر السحر</magicDamage> بالأعداء في كل مرة يقفز فيها. وتعطي القفزات الأولوية لتكديس الحد الأقصى من <keywordMajor>اللهيب</keywordMajor> على الأبطال.<br><br>إن أصبح الهدف <keywordMajor>ملتهبًا</keywordMajor> فسوف يتم <status>إبطاؤه</status> لفترة وجيزة بنسبة <number of=\"SlowAmount\" unit=\"%\">30/45/60%</number>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ضرر بمرور الوقت",
+        "تأثير منطقة"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0114
+        }
+    ],
+    "attack": {
+        "castTime": 0.2753304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

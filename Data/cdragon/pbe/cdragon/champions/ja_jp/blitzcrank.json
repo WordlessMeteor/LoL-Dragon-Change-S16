@@ -1,0 +1,802 @@
+{
+    "id": 53,
+    "alias": "Blitzcrank",
+    "name": "ブリッツクランク",
+    "title": "偉大なるスチームゴーレム",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/53.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 109,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 267,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ManaBarrierIcon",
+            "name": "マナバリア",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankp.png",
+            "ranks": 1,
+            "summary": "体力が低下すると、マナの量に応じたシールドを獲得する。",
+            "description": "体力が30%未満になると、10秒間耐久値35% 最大マナのシールドを獲得する。",
+            "markup": "体力が<number of=\"HealthThreshold\" times=\"100\" unit=\"%\">30%</number>未満になると、<number of=\"ShieldDuration\">10</number>秒間<shield>耐久値<number of=\"ShieldAmount\">35% 最大マナ</number>のシールド</shield>を獲得する。",
+            "values": {
+                "Cooldown": [
+                    90
+                ],
+                "HealthThreshold": [
+                    0.3
+                ],
+                "ManaPercent": [
+                    0.35
+                ],
+                "ManaRatio": [
+                    1
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "35% 最大マナ",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% 最大マナ",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            20
+                        ],
+                        "ManaRatio": [
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RocketGrab",
+            "name": "ロケットグラブ",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankq.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                1079
+            ],
+            "summary": "指定方向に右手を発射する。最初に触れた敵ユニットを掴んでダメージを与え、スタン効果を付与して自身のそばに引き寄せる。",
+            "description": "右手を発射して最初に命中した敵を自身の方向に引き寄せ、110/160/210/260/310 (+120% 魔力)の魔法ダメージを与える。",
+            "markup": "右手を発射して最初に命中した敵を自身の方向に<status>引き寄せ</status>、<magicDamage><number of=\"TotalDamage\">110/160/210/260/310 (+120% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "110/160/210/260/310"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "CherryBonusHaste": [
+                    0
+                ],
+                "LolipopLength": [
+                    70
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "110/160/210/260/310 (+120% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 魔力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ],
+                        "CherryBonusHaste": [
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "110/160/210/260/310 (+150% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        160,
+                                        210,
+                                        260,
+                                        310
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% 魔力",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "右手を発射して最初に命中した敵を自身の方向に引き寄せ、110/160/210/260/310 (+150% 魔力)の魔法ダメージを与える。",
+                    "markup": "右手を発射して最初に命中した敵を自身の方向に<status>引き寄せ</status>、<magicDamage><number of=\"TotalDamage\">110/160/210/260/310 (+150% 魔力)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RocketGrabMissile",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1079
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Overdrive",
+            "name": "オーバードライブ",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankw.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 マナ",
+            "range": [
+                1
+            ],
+            "summary": "エネルギーをスーパーチャージして、移動速度と攻撃速度を大幅に上げる。効果終了後、エネルギーが切れて一時的にスロウ状態になる。",
+            "description": "エネルギーをスーパーチャージして、5秒間、移動速度を60/65/70/75/80%、攻撃速度を30/40/50/60/70%増加させる。増加した移動速度は効果時間中に徐々に元に戻る。\nその後、自身が1.5秒間、30%のスロウ効果を受ける。",
+            "details": "移動速度は2.5秒かけて10%まで低下する。",
+            "markup": "エネルギーをスーパーチャージして、<number of=\"Duration\">5</number>秒間、<speed>移動速度を<number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">60/65/70/75/80%</number></speed>、<attackSpeed>攻撃速度を<number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/40/50/60/70%</number></attackSpeed>増加させる。増加した移動速度は効果時間中に徐々に元に戻る。<br><br>その後、自身が<number of=\"SlowDuration\">1.5</number>秒間、<number of=\"MoveSpeedModReduction\" times=\"100\" unit=\"%\">30%</number>の<status>スロウ効果</status>を受ける。",
+            "levelUp": [
+                {
+                    "name": "移動速度",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "30/40/50/60/70%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "Duration": [
+                    5
+                ],
+                "MoveSpeedMod": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "MoveSpeedModMin": [
+                    0.1
+                ],
+                "MoveSpeedModMinTime": [
+                    2.5
+                ],
+                "MoveSpeedModReduction": [
+                    0.3
+                ],
+                "PercentHealthDamage": [
+                    0.01
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{c01903c1}": {
+                    "text": "60–220 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140,
+                                160,
+                                165,
+                                170,
+                                175,
+                                180,
+                                185,
+                                190,
+                                195,
+                                200,
+                                205,
+                                210,
+                                215,
+                                220
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackSpeedMod": [
+                            0.7,
+                            0.75,
+                            0.8,
+                            0.85,
+                            0.9
+                        ],
+                        "MoveSpeedModReduction": [
+                            0.2
+                        ],
+                        "SlowDuration": [
+                            1
+                        ]
+                    },
+                    "description": "エネルギーをスーパーチャージして、5秒間、移動速度を60/65/70/75/80%、攻撃速度を70/75/80/85/90%増加させる。増加した移動速度は効果時間中に徐々に元に戻る。\nその後、自身が1秒間、20%のスロウ効果を受ける。",
+                    "markup": "エネルギーをスーパーチャージして、<number of=\"Duration\">5</number>秒間、<speed>移動速度を<number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">60/65/70/75/80%</number></speed>、<attackSpeed>攻撃速度を<number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">70/75/80/85/90%</number></attackSpeed>増加させる。増加した移動速度は効果時間中に徐々に元に戻る。<br><br>その後、自身が<number of=\"SlowDuration\">1</number>秒間、<number of=\"MoveSpeedModReduction\" times=\"100\" unit=\"%\">20%</number>の<status>スロウ効果</status>を受ける。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PowerFist",
+            "name": "パワーフィスト",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcranke.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 マナ",
+            "range": [
+                300
+            ],
+            "summary": "拳にエネルギーを充填して次の通常攻撃のダメージを2倍にし、対象をノックアップする。",
+            "description": "拳にエネルギーを充填する。次の通常攻撃で対象を1秒間ノックアップさせ、200% 攻撃力 (+25% 魔力)の物理ダメージを与える。",
+            "markup": "拳にエネルギーを充填する。次の通常攻撃で対象を<number of=\"CCDuration\">1</number>秒間<status>ノックアップ</status>させ、<physicalDamage><number of=\"TotalDamage\">200% 攻撃力 (+25% 魔力)</number>の物理ダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "7/6.5/6/5.5/5"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200% 攻撃力 (+25% 魔力)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% 攻撃力",
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔力",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{a9d6b924}": {
+                    "text": "175% 攻撃力 (+125% 魔力)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "175% 攻撃力",
+                            "values": [
+                                1.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 魔力",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "StaticField",
+            "name": "イナズマフィールド",
+            "icon": "game/assets/characters/blitzcrank/hud/icons2d/blitzcrankr.png",
+            "ranks": 3,
+            "cooldown": [
+                60,
+                40,
+                20
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                600
+            ],
+            "summary": "通常攻撃した敵にマークを付け、1秒後に電撃のダメージを与える。また、発動すると周囲の敵ユニットのシールドを消滅させ、ダメージを与えて短時間のサイレンス効果を与える。",
+            "description": "自動効果: このスキルが発動可能な間はブリッツクランクの拳が帯電し、通常攻撃を行った敵にマークを付ける。マークされた敵は1秒後に50/100/150 (+30/40/50% 魔力) (+2% 最大マナ)の魔法ダメージを受ける。\n発動効果: オーバーチャージして周囲の敵に275/400/525 (+100% 魔力)の魔法ダメージを与え、0.5秒間サイレンス状態にする。また、対象のシールドも消滅させる。",
+            "details": "モンスターのシールドは破壊しない。",
+            "markup": "<spellPassive>自動効果: </spellPassive>このスキルが発動可能な間はブリッツクランクの拳が帯電し、通常攻撃を行った敵にマークを付ける。マークされた敵は1秒後に<magicDamage><number of=\"PassiveDamage\">50/100/150 (+30/40/50% 魔力) (+2% 最大マナ)</number>の魔法ダメージ</magicDamage>を受ける。<br><br><spellActive>発動効果: </spellActive>オーバーチャージして周囲の敵に<magicDamage><number of=\"ActiveDamage\">275/400/525 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SilenceDuration\">0.5</number>秒間<status>サイレンス状態</status>にする。また、対象のシールドも消滅させる。",
+            "levelUp": [
+                {
+                    "name": "自動効果基本ダメージ",
+                    "text": "50/100/150"
+                },
+                {
+                    "name": "自動効果の魔力反映率",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "発動効果基本ダメージ",
+                    "text": "275/400/525"
+                },
+                {
+                    "name": "発動効果クールダウン",
+                    "text": "60/40/20"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveBaseDamage": [
+                    275,
+                    400,
+                    525
+                ],
+                "ActiveRange": [
+                    600
+                ],
+                "PassiveAPRatio": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "PassiveBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "PassiveManaRatio": [
+                    0.05
+                ],
+                "SilenceDuration": [
+                    0.5
+                ],
+                "ZapCountdown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "275/400/525 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                275,
+                                400,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "50/100/150 (+30/40/50% 魔力) (+2% 最大マナ)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30/40/50% 魔力",
+                            "values": [
+                                0.3,
+                                0.4,
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% 最大マナ",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveAPRatio": [
+                            1.3
+                        ],
+                        "PassiveAPRatio": [
+                            0.4,
+                            0.5,
+                            0.6
+                        ],
+                        "PassiveBaseDamage": [
+                            60,
+                            110,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "275/400/525 (+130% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        275,
+                                        400,
+                                        525
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% 魔力",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveDamage": {
+                            "text": "60/110/160 (+40/50/60% 魔力) (+2% 最大マナ)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40/50/60% 魔力",
+                                    "values": [
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% 最大マナ",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "自動効果: このスキルが発動可能な間はブリッツクランクの拳が帯電し、通常攻撃を行った敵にマークを付ける。マークされた敵は1秒後に60/110/160 (+40/50/60% 魔力) (+2% 最大マナ)の魔法ダメージを受ける。\n発動効果: オーバーチャージして周囲の敵に275/400/525 (+130% 魔力)の魔法ダメージを与え、0.5秒間サイレンス状態にする。また、対象のシールドも消滅させる。",
+                    "markup": "<spellPassive>自動効果: </spellPassive>このスキルが発動可能な間はブリッツクランクの拳が帯電し、通常攻撃を行った敵にマークを付ける。マークされた敵は1秒後に<magicDamage><number of=\"PassiveDamage\">60/110/160 (+40/50/60% 魔力) (+2% 最大マナ)</number>の魔法ダメージ</magicDamage>を受ける。<br><br><spellActive>発動効果: </spellActive>オーバーチャージして周囲の敵に<magicDamage><number of=\"ActiveDamage\">275/400/525 (+130% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SilenceDuration\">0.5</number>秒間<status>サイレンス状態</status>にする。また、対象のシールドも消滅させる。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "イニシエーター",
+        "行動妨害"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0417
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BlitzcrankBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "BlitzcrankCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "BlitzcrankBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

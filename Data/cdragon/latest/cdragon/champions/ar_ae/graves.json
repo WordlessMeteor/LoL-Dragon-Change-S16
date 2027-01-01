@@ -1,0 +1,811 @@
+{
+    "id": 104,
+    "alias": "Graves",
+    "name": "غرايفز",
+    "title": "الخارج عن القانون",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/104.png",
+    "resource": "المانا",
+    "stats": {
+        "armor": 33,
+        "armorPerLevel": 4.6,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 425,
+        "attackSpeed": 0.475,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.49,
+        "collisionRadius": 10,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 106,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 325,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GravesPassive",
+            "name": "قدر جديد",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesp.png",
+            "ranks": 1,
+            "summary": "تمتلك بندقية غرايفز بعض الخصائص الفريدة. إذ عليه إعادة تلقيمها كلما نفدت ذخيرته. تطلق الهجمات 4 طلقات، ولا يمكن لها اختراق الوحدات. عند ضرب غير الأبطال بعدة طلقات، تتم الإطاحة بهم إلى الخلف.",
+            "description": "تمتلك هجمات غرايفز خصائص فريدة:\n• إذ بوسعها إطلاق ما لا يزيد عن اثنتين من الطلقات قبل أن يتعين عليه إعادة التلقيم. تخفض سرعة الهجوم وقت إعادة التلقيم بشكل طيفي، لكنها تخفض الوقت الفاصل بين الطلقات بشكلٍ كبير.\n• كل هجوم يطلق 4 طلقات. إن أول طلقة على هدف تلحق 70–100% (المستوى 1–18) ضرر الهجوم ضرر مادي، فيما تلحق الطلقات التالية 23.31–33.3% (المستوى 1–18) ضرر الهجوم لكل منها. بدل التأثيرات الحرجة المعتادة، فإن الضربات الحرجة تطلق 6 طلقات وتلحق 50% ضررٍ أكثر. تتلقى الأبنية 25% ضرر مخفض.\n• تتوقف الطلقات عند إصابة أول وحدة. لدى ضرب غير الأبطال بعدة طلقات، تتم الإطاحة إلى الخلف بهم.",
+            "markup": "تمتلك هجمات غرايفز خصائص فريدة:<br><li>إذ بوسعها إطلاق ما لا يزيد عن اثنتين من <keywordMajor>الطلقات</keywordMajor> قبل أن يتعين عليه إعادة التلقيم. تخفض <attackSpeed>سرعة الهجوم</attackSpeed> وقت إعادة التلقيم بشكل طيفي، لكنها تخفض الوقت الفاصل بين الطلقات بشكلٍ كبير.<li>كل هجوم يطلق 4 طلقات. إن أول طلقة على هدف تلحق <physicalDamage><number of=\"SingleBulletDamage\">70–100% (المستوى 1–18) ضرر الهجوم</number> ضرر مادي</physicalDamage>، فيما تلحق الطلقات التالية <physicalDamage><number of=\"MultiBulletDamage\">23.31–33.3% (المستوى 1–18) ضرر الهجوم</number></physicalDamage> لكل منها. بدل التأثيرات الحرجة المعتادة، فإن الضربات الحرجة تطلق 6 طلقات وتلحق <number of=\"CritDamageMult\" times=\"100\" unit=\"%\">50%</number> ضررٍ أكثر. تتلقى الأبنية <number of=\"StructureDamageReduction\" times=\"100\" unit=\"%\">25%</number> ضرر مخفض.<li>تتوقف الطلقات عند إصابة أول وحدة. لدى ضرب غير الأبطال بعدة طلقات، تتم <status>الإطاحة إلى الخلف</status> بهم.",
+            "values": {
+                "CritDamageRatio": [
+                    0.5
+                ],
+                "StructureDamageReduction": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritDamageMult": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "100%",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MultiBulletDamage": {
+                    "text": "23.31–33.3% (المستوى 1–18) ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "23.31–33.3% (المستوى 1–18) ضرر الهجوم",
+                            "levels": [
+                                0.233101,
+                                0.236862,
+                                0.240888,
+                                0.245179,
+                                0.249734,
+                                0.254553,
+                                0.259637,
+                                0.264986,
+                                0.270599,
+                                0.276476,
+                                0.282618,
+                                0.289025,
+                                0.295695,
+                                0.302631,
+                                0.309831,
+                                0.317295,
+                                0.325024,
+                                0.333017
+                            ]
+                        }
+                    ]
+                },
+                "SingleBulletDamage": {
+                    "text": "70–100% (المستوى 1–18) ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "70–100% (المستوى 1–18) ضرر الهجوم",
+                            "levels": [
+                                0.700002,
+                                0.711298,
+                                0.723388,
+                                0.736272,
+                                0.749951,
+                                0.764424,
+                                0.779691,
+                                0.795753,
+                                0.812609,
+                                0.830259,
+                                0.848703,
+                                0.867942,
+                                0.887974,
+                                0.908801,
+                                0.930423,
+                                0.952838,
+                                0.976048,
+                                1.00005
+                            ]
+                        }
+                    ]
+                },
+                "{549cda4d}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GravesQLineSpell",
+            "name": "نهاية الرحلة",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesq.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 المانا",
+            "range": [
+                925
+            ],
+            "summary": "يطلق غرايفز قذيفة متفجرة تنفجر بعد ثانية واحدة أو عند ارتطامها بالتضاريس.",
+            "description": "يطلق غرايفز طلقة محشوةً بالبارود تلحق 50/75/100/125/150 (+55% ضرر الهجوم الإضافي) ضرر مادي. بعد 1 ثانية أو بعد الاصطدام بتضاريس، تنفجر، مما يلحق 80/125/170/215/260 (+45/60/75/90/105% ضرر الهجوم الإضافي) ضرر مادي على طول المسافة المقطوعة مجددًا وبالأعداء القريبين من الانفجار.",
+            "markup": "يطلق غرايفز طلقة محشوةً بالبارود تلحق <physicalDamage><number of=\"TotalDamage\">50/75/100/125/150 (+55% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage>. بعد 1 ثانية أو بعد الاصطدام بتضاريس، تنفجر، مما يلحق <physicalDamage><number of=\"TotalDetonationDamage\">80/125/170/215/260 (+45/60/75/90/105% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> على طول المسافة المقطوعة مجددًا وبالأعداء القريبين من الانفجار.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "ضرر التفجير",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "معدل ضرر هجوم الانفجار",
+                    "text": "45/60/75/90/105%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "13/11.25/9.5/7.75/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BaseDetonationDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "FirstADRatio": [
+                    0.55
+                ],
+                "TerrainCollisionDelay": [
+                    0.2
+                ],
+                "bADDetonationRatio": [
+                    0.45,
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+55% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDetonationDamage": {
+                    "text": "80/125/170/215/260 (+45/60/75/90/105% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45/60/75/90/105% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.45,
+                                0.6,
+                                0.75,
+                                0.9,
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesQLineMis",
+                    "speed": 3000,
+                    "width": 40,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GravesQReturn",
+                    "speed": 1600,
+                    "width": 100,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GravesQZoneMis",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 40,
+                    "minSpeed": 500,
+                    "maxSpeed": 2800,
+                    "acceleration": -2500,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GravesSmokeGrenade",
+            "name": "الستار الدخاني",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesw.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                24,
+                22,
+                20,
+                18
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 المانا",
+            "range": [
+                950
+            ],
+            "summary": "يطلق غرايفز قذيفة دخانية تنشر سحابة دخانية تقلص مدى الرؤية. ويتلقى الأعداء الذين يصيبهم الانفجار الأساسي ضرر سحر وتتقلص سرعة حركتهم لفترة وجيزة.",
+            "description": "ينشئ غرايفز سحابةً من الدخان الأسود لمدة 4ث، مما يتسبب في إبطاء الأعداء داخلها بنسبة 50% ويحجب عنهم الرؤية خارج المنطقة. يلحق التأثير الأولي 60/110/160/210/260 (+60% قوة القدرة) ضرر سحر.",
+            "markup": "ينشئ غرايفز سحابةً من الدخان الأسود لمدة 4ث، مما يتسبب في <status>إبطاء</status> الأعداء داخلها بنسبة <number of=\"SlowAmount\" unit=\"%\">50%</number> ويحجب عنهم الرؤية خارج المنطقة. يلحق التأثير الأولي <magicDamage><number of=\"ImpactDamage\">60/110/160/210/260 (+60% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "SlowAmount": [
+                    50
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SmokeDuration": [
+                    4
+                ],
+                "SmokeRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "ImpactDamage": {
+                    "text": "60/110/160/210/260 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesSmokeGrenadeBoom",
+                    "speed": 1500,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GravesMove",
+            "name": "السحب السريع",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravese.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                425
+            ],
+            "summary": "يندفع غرايفز إلى الأمام ويكسب تعزيزًا للدروع ومقاومة السحر لبضعة ثوان. إذا اندفع غرايفز باتجاه بطل معاد، يكسب تكدسين من الجسارة الحقيقية بدلًا من ذلك. وتؤدي إصابة الأعداء بالهجمات الأساسية إلى تقليص فترة تبريد هذه المهارة وتجدد تعزيز المقاومة.",
+            "description": "يندفع غرايفز ويعيد تلقيم رصاصةٍ واحدةٍ في بندقيته. يكسب كذلك تكدسًا لمدة 4ث (الحد الأقصى 8 من التكدسات) أو تكدسين إذا اندفع نحو بطلٍ معاد. تمنحه التكدسات 7/10/13/16/19 دروع و 3.5/5/6.5/8/9.5 مقاومة سحر. يتم تجديد التكدسات عند إلحاق الضرر بعدوٍ من غير الأتباع.\nكل طلقةٍ صائبةٍ من هجمات غرايفز تخفض فترة تبريد القدرة بمقدار 0.5ث.",
+            "markup": "يندفع غرايفز ويعيد تلقيم <keywordMajor>رصاصةٍ</keywordMajor> واحدةٍ في بندقيته. يكسب كذلك تكدسًا لمدة <number of=\"BuffDuration\">4</number>ث (الحد الأقصى <number of=\"MaxStacks\">8</number> من التكدسات) أو تكدسين إذا اندفع نحو بطلٍ معاد. تمنحه التكدسات <scaleArmor><number of=\"ArmorPerStack\">7/10/13/16/19</number> دروع</scaleArmor> و <scaleMR><number of=\"MRGrant\">3.5/5/6.5/8/9.5</number> مقاومة سحر</scaleMR>. يتم تجديد التكدسات عند إلحاق الضرر بعدوٍ من غير الأتباع.<br><br>كل طلقةٍ صائبةٍ من هجمات غرايفز تخفض فترة تبريد القدرة بمقدار <number of=\"CooldownPerHit\">0.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الدروع",
+                    "text": "7/10/13/16/19"
+                },
+                {
+                    "name": "مقاومة سحر",
+                    "text": "3.5/5/6.5/8/9.5"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "ArmorPerStack": [
+                    7,
+                    10,
+                    13,
+                    16,
+                    19
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CooldownPerHit": [
+                    0.5
+                ],
+                "DashAngle": [
+                    60
+                ],
+                "DashMaxDistance": [
+                    375
+                ],
+                "DashMinDistance": [
+                    275
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "MRGrantPercent": [
+                    0.5
+                ],
+                "MaxStacks": [
+                    8
+                ]
+            },
+            "formulas": {
+                "MRGrant": {
+                    "text": "3.5/5/6.5/8/9.5",
+                    "parts": [
+                        {
+                            "values": [
+                                3.5,
+                                5,
+                                6.5,
+                                8,
+                                9.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GravesChargeShot",
+            "name": "الأضرار الجانبية",
+            "icon": "game/assets/characters/graves/hud/icons2d/gravesr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "يطلق غرايفز قذيفة متفجرة تلحق ضررًا كبيرًا بأول بطل تصيبه. بعد إصابتها لبطل أو بلوغ نهاية مداها، تنفجر القذيفة ملحقة الضرر ضمن مخروط.",
+            "description": "يطلق غرايفز خرطوشًا متفجّرًا، مما يدفع به إلى الخلف. يلحق الخرطوش 275/425/575 (+150% ضرر الهجوم الإضافي) ضرر مادي بأول هدفٍ مصاب. بعد إصابة بطلٍ معاد أو بلوغ نهاية مداه، ينفجر الخرطوش إلى الخارج، فيلحق 200/320/440 (+120% ضرر الهجوم الإضافي) ضرر مادي.",
+            "markup": "يطلق غرايفز خرطوشًا متفجّرًا، مما يدفع به إلى الخلف. يلحق الخرطوش <physicalDamage><number of=\"Damage\">275/425/575 (+150% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بأول هدفٍ مصاب. بعد إصابة بطلٍ معاد أو بلوغ نهاية مداه، ينفجر الخرطوش إلى الخارج، فيلحق <physicalDamage><number of=\"FalloffDamage\">200/320/440 (+120% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر الرئيسي",
+                    "text": "275/425/575"
+                },
+                {
+                    "name": "ضرر المخروط",
+                    "text": "200/320/440"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    275,
+                    425,
+                    575
+                ],
+                "RFalloffDamage": [
+                    200,
+                    320,
+                    440
+                ],
+                "RKnockbackDistance": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "275/425/575 (+150% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                275,
+                                425,
+                                575
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% ضرر الهجوم الإضافي",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "FalloffDamage": {
+                    "text": "200/320/440 (+120% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                320,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% ضرر الهجوم الإضافي",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GravesChargeShotFxMissile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "GravesChargeShotFxMissile2",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "GravesChargeShotShot",
+                    "speed": 2100,
+                    "width": 100,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "دفقات ضرر",
+        "هجوم تلقائي"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03395
+        }
+    ],
+    "attack": {
+        "castTime": 0.010526316,
+        "missileSpeed": 3000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GravesBasicAttack",
+            "probability": 1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "GravesCritAttack",
+            "spellSpeed": 3400,
+            "missileSpeed": 3400
+        },
+        {
+            "kind": "extra",
+            "spell": "GravesBasicAttackSpread",
+            "spellSpeed": 3800,
+            "missileSpeed": 3800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,633 @@
+{
+    "id": 60038,
+    "alias": "Jade_Kassadin",
+    "name": "カサディン",
+    "title": "ヴォイドを歩む者",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60038.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21.2,
+        "armorPerLevel": 3.2,
+        "attackDamage": 56.2,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 125,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 511,
+        "healthPerLevel": 78,
+        "healthRegen": 1.49,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KassadinPassive",
+            "name": "ヴォイドストーン",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_netherburn.png",
+            "ranks": 1,
+            "summary": "受ける魔法ダメージが減少し、被魔法ダメージを増加攻撃速度に変換する。",
+            "description": "受ける魔法ダメージが15%減少し、4秒間、被魔法ダメージの15%を攻撃速度に変換する。",
+            "markup": "受ける<magicDamage>魔法ダメージ</magicDamage>が<number of=\"MagicDamageReduction\" unit=\"%\">15%</number>減少し、<number of=\"AttackSpeedBuffDuration\">4</number>秒間、被魔法ダメージの<number of=\"AttackSpeedConversion\" unit=\"%\">15%</number>を<speed>攻撃速度</speed>に変換する。",
+            "values": {
+                "AttackSpeedBuffDuration": [
+                    4
+                ],
+                "AttackSpeedConversion": [
+                    15
+                ],
+                "MagicDamageReduction": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KassadinQ",
+            "name": "ヴォイドスフィア",
+            "icon": "game/assets/ux/jade/s3icons/samesized/averdrian_astralbeam.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 マナ",
+            "range": [
+                650
+            ],
+            "summary": "ヴォイドエネルギーの弾を放ち、対象にダメージを与えて一定時間サイレンス状態にする。",
+            "description": "ヴォイドエネルギーの弾を放ち、対象に80/130/180/230/280 (+70% 魔力)の魔法ダメージ与えて、1/1.4/1.8/2.2/2.6秒間サイレンス状態にする。",
+            "markup": "ヴォイドエネルギーの弾を放ち、対象に<magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+70% 魔力)</number>の魔法ダメージ</magicDamage>与えて、<number of=\"SilenceDuration\">1/1.4/1.8/2.2/2.6</number>秒間<status>サイレンス</status>状態にする。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "サイレンス効果時間",
+                    "text": "1/1.4/1.8/2.2/2.6"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SilenceDuration": [
+                    1,
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KassadinQ",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KassadinW",
+            "name": "ネザーブレード",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_nullblade.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 マナ",
+            "range": [
+                1
+            ],
+            "summary": "自動効果: 通常攻撃でマナを回復する。発動効果: 通常攻撃が追加魔法ダメージを与える。",
+            "description": "自動効果: 通常攻撃でヴォイドエネルギーを吸収し、命中するたびに8/11/14/17/20マナを回復する。対象がチャンピオンの場合は24/33/42/51/60マナに増加する。\n発動効果: 5秒間ネザーブレードをチャージし、通常攻撃が30/45/60/75/90 (+30% 魔力)の魔法ダメージを追加で与えるようになる。",
+            "markup": "<spellPassive>自動効果: </spellPassive>通常攻撃でヴォイドエネルギーを吸収し、命中するたびに<scaleMana><number of=\"ManaGainAmount\">8/11/14/17/20</number>マナ</scaleMana>を回復する。対象がチャンピオンの場合は<scaleMana><number of=\"{d2436d75}\">24/33/42/51/60</number>マナ</scaleMana>に増加する。<br><br><spellActive>発動効果: </spellActive><number of=\"BuffDuration\">5</number>秒間ネザーブレードをチャージし、通常攻撃が<magicDamage><number of=\"TotalDamage\">30/45/60/75/90 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を追加で与えるようになる。",
+            "levelUp": [
+                {
+                    "name": "基本マナ回復率",
+                    "text": "8/11/14/17/20"
+                },
+                {
+                    "name": "基本ダメージ",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "ChampionManaMod": [
+                    3
+                ],
+                "ManaGainAmount": [
+                    8,
+                    11,
+                    14,
+                    17,
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/45/60/75/90 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{d2436d75}": {
+                    "text": "24/33/42/51/60",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                33,
+                                42,
+                                51,
+                                60
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KassadinE",
+            "name": "ヴォイドパルス",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_forcepulse.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 マナ",
+            "summary": "自身の付近でスキルが使用されると、そのエネルギーをチャージする。チャージが溜まると同時に「ヴォイドパルス」が発動可能になり、発動すると前方に広がる扇状の範囲内の敵にダメージを与え、スロウ効果を付与する。",
+            "description": "自身の付近でスキルが使用されるたび、そのエネルギーをチャージする。\n6回チャージするとヴォイドパルスが発動可能になり、発動すると前方に広がる扇状の範囲内の敵に80/130/180/230/280 (+70% 魔力)の魔法ダメージを与える。さらに3秒間、30/35/40/45/50%のスロウ効果を付与する。",
+            "details": "1800ユニット以内でスキルが使用されると「ヴォイドパルス」がチャージされる。",
+            "markup": "自身の付近でスキルが使用されるたび、そのエネルギーをチャージする。<br><br><number of=\"RequiredChargesTooltip\">6</number>回チャージすると<spellName>ヴォイドパルス</spellName>が発動可能になり、発動すると前方に広がる扇状の範囲内の敵に<magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与える。さらに<number of=\"SlowDuration\">3</number>秒間、<number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>の<status>スロウ効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "ChargeRange": [
+                    1800
+                ],
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "MoveSpeedMod": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "RequiredChargesTooltip": [
+                    6
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KassadinR",
+            "name": "リフトウォーク",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_riftwalk.png",
+            "ranks": 3,
+            "cooldown": [
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                700
+            ],
+            "summary": "近くの地点に瞬間移動し、周囲の敵ユニットにダメージを与える。また、連続して使うとマナコストが増加するが、同時に与えるダメージも増えていく。",
+            "description": "近くの地点に瞬間移動し、周囲の敵ユニットに60/70/80 (+80% 魔力)の魔法ダメージを与える。さらに、その後8秒以内に発動するリフトウォークはそれぞれコストが追加で100マナ増加し、60/70/80の追加ダメージを与える。",
+            "details": "「リフトウォーク」は最大10回までスタックする。",
+            "markup": "近くの地点に瞬間移動し、周囲の敵ユニットに<magicDamage><number of=\"TotalDamage\">60/70/80 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与える。さらに、その後<number of=\"BuffDuration\">8</number>秒以内に発動する<spellName>リフトウォーク</spellName>はそれぞれコストが<scaleMana>追加で<number of=\"AdditionalManaPerCast\">100</number>マナ</scaleMana>増加し、<magicDamage><number of=\"Damage\">60/70/80</number>の追加ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AdditionalManaPerCast": [
+                    100
+                ],
+                "BuffDuration": [
+                    8
+                ],
+                "Damage": [
+                    60,
+                    70,
+                    80
+                ],
+                "MaxDistance": [
+                    700
+                ],
+                "MaxStacks": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/70/80 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{40d36ab1}": {
+                    "text": "60/70/80 (+80% 魔力) (+60/70/80/スタック)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "60/70/80/スタック",
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "{50a3f8e1}": {
+                    "text": "60/70/80/スタック",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "60/70/80/スタック",
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "ハイパーキャリー",
+        "機動性"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

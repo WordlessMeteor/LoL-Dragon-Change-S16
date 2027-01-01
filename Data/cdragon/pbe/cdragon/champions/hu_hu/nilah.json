@@ -1,0 +1,841 @@
+{
+    "id": 895,
+    "alias": "Nilah",
+    "name": "Nilah",
+    "title": "a szabadjára engedett öröm",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/895.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 27,
+        "armorPerLevel": 4.5,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2,
+        "attackRange": 225,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 1.25,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 101,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 350,
+        "manaPerLevel": 35,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NilahPassive",
+            "name": "Végtelen öröm",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahp.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "Nilah több tapasztalati pontot kap a minionokra mért végső csapásai után, emellett felerősíti és megosztja a közeli szövetségesei gyógyítását és pajzsát.",
+            "description": "Amikor Nilah elpusztít egy miniont, a legközelebbi szövetségessel együtt megkapja a közös gyilkosság miatt egyébként elvesztendő tapasztalati pontok 50%-át.\nNilah szövetséges hősök képességeitől kapott gyógyításának megnövelt hatékonysági értéke 7.5, a pajzsoké pedig 15. Ha egy szövetséges gyógyítja vagy pajzzsal védi őt, a szövetséges is a megnövelt pajzsot vagy gyógyítást kapja meg. Ha egy szövetséges pajzzsal védi vagy gyógyítja magát, Nilah is megkapja a hatást.",
+            "details": "A Nilah által megosztott pajzsok maximális időtartama 4 másodperc.",
+            "markup": "Amikor Nilah elpusztít egy miniont, a legközelebbi szövetségessel együtt megkapja a közös gyilkosság miatt egyébként elvesztendő tapasztalati pontok <number of=\"ExperiencePercentage\" times=\"100\" unit=\"%\">50%</number>-át.<br><br>Nilah szövetséges hősök képességeitől kapott <healing>gyógyításának megnövelt hatékonysági értéke <number of=\"HealingIncrease\" times=\"100\">7.5</number></healing>, a <shield>pajzsoké pedig <number of=\"ShieldIncrease\" times=\"100\">15</number></shield>. Ha egy szövetséges gyógyítja vagy pajzzsal védi őt, a szövetséges is a megnövelt pajzsot vagy gyógyítást kapja meg. Ha egy szövetséges pajzzsal védi vagy gyógyítja magát, Nilah is megkapja a hatást.",
+            "values": {
+                "ExperiencePercentage": [
+                    0.5
+                ],
+                "HealDistance": [
+                    1000
+                ],
+                "HealingIncrease": [
+                    0.075
+                ],
+                "ShieldIncrease": [
+                    0.15
+                ],
+                "ShieldMaxDuration": [
+                    4
+                ]
+            },
+            "missiles": [
+                {
+                    "spell": "NilahPMissile",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "NilahPMissileSmall",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "NilahQ",
+            "name": "Alaktalan penge",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Nilah csap egyet az ostorkardjával, és a választott irányban egy egyenes vonal mentén minden eltalált ellenfelet megsebez. Ezután a támadási hatótávja egy rövid időre megnő.",
+            "description": "Passzív: Nilah 30% × kritikus csapási esély páncéltörést kap, és a hősök elleni támadásai 20% × kritikus csapási esély okozott sebzést életerővé alakítanak. Az ebből származó túlgyógyítás 4 másodpercre pajzzsá alakul.\nAktív: Nilah csattint egyet az ostorkardjával, 0/10/20/30/40 (+100% sebzés) (+0/7/14/21/28 × kritikus csapási esély) (+70% sebzés × kritikus csapási esély) fizikai sebzést okozva. Ha eltalál egy ellenfelet vagy építményt, Nilah 125 támadási hatótávra és 10–60% (Szint 1–18) támadási sebességre tesz szert, a támadásai pedig 4 másodpercig sebzést okoznak egy tölcsér alakú területen.",
+            "details": "A sebzés a kritikus csapási esélyével és sebzésével arányosan nő, 70%-os hatékonyság mellett.\nHa az elsütése közben aktív a Szélcsatorna képesség, Nilah egy hullámot idéz elő, amely minden útjába eső ellenfelet eltalál.\nA területre ható támadások a minionoknak 33%-os sebzést, a szörnyeknek pedig 100%-os sebzést okoznak.\nA képesség kivégzi az alacsony életerejű minionokat.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Nilah <number of=\"CritArmorPen\" times=\"100\" unit=\"%\">30% × kritikus csapási esély</number> páncéltörést kap, és a hősök elleni támadásai <healing><number of=\"CritLifesteal\" times=\"100\" unit=\"%\">20% × kritikus csapási esély</number> okozott sebzést életerővé alakítanak</healing>. Az ebből származó túlgyógyítás <number of=\"ShieldDuration\">4</number> másodpercre <shield>pajzzsá</shield> alakul.<br><br><spellActive>Aktív:</spellActive> Nilah csattint egyet az ostorkardjával, <physicalDamage><number of=\"DamageCalc\">0/10/20/30/40 (+100% sebzés) (+0/7/14/21/28 × kritikus csapási esély) (+70% sebzés × kritikus csapási esély)</number> fizikai sebzést</physicalDamage> okozva. Ha eltalál egy ellenfelet vagy építményt, Nilah 125 támadási hatótávra és <attackSpeed><number of=\"BonusAttackSpeedCalc\" unit=\"%\">10–60% (Szint 1–18)</number> támadási sebességre</attackSpeed> tesz szert, a támadásai pedig <number of=\"BuffDuration\">4</number> másodpercig sebzést okoznak egy tölcsér alakú területen.<br>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "0/10/20/30/40"
+                }
+            ],
+            "values": {
+                "ActiveCritScaling": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CastRange": [
+                    600
+                ],
+                "CheatingThreshold": [
+                    20
+                ],
+                "CritArmorPenScalar": [
+                    0.3
+                ],
+                "CritDamageRatio": [
+                    0
+                ],
+                "CritHealScalar": [
+                    0.2
+                ],
+                "MinionMod": [
+                    0.33
+                ],
+                "MonsterMod": [
+                    1
+                ],
+                "QADRatio": [
+                    1
+                ],
+                "RangeIncrease": [
+                    125
+                ],
+                "ShieldDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AttackTotalDamageTooltip": {
+                    "text": "100% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeedCalc": {
+                    "text": "10–60 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.9412,
+                                15.8824,
+                                18.8235,
+                                21.7647,
+                                24.7059,
+                                27.6471,
+                                30.5882,
+                                33.5294,
+                                36.4706,
+                                39.4118,
+                                42.3529,
+                                45.2941,
+                                48.2353,
+                                51.1765,
+                                54.1176,
+                                57.0588,
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "CritArmorPen": {
+                    "text": "30% × kritikus csapási esély",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "30% × kritikus csapási esély",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "CritLifesteal": {
+                    "text": "20% × kritikus csapási esély",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "20% × kritikus csapási esély",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DamageCalc": {
+                    "text": "0/10/20/30/40 (+100% sebzés) (+0/7/14/21/28 × kritikus csapási esély) (+70% sebzés × kritikus csapási esély)",
+                    "parts": [
+                        {
+                            "values": [
+                                0,
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-70% sebzés × kritikus csapási esély",
+                            "values": [
+                                -0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "140% sebzés × kritikus csapási esély",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "0/-7/-14/-21/-28 × kritikus csapási esély",
+                            "values": [
+                                0,
+                                -7,
+                                -14,
+                                -21,
+                                -28
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "0/14/28/42/56 × kritikus csapási esély",
+                            "values": [
+                                0,
+                                7,
+                                14,
+                                21,
+                                28
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NilahEQMis",
+                    "speed": 2400,
+                    "width": 125,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NilahW",
+            "name": "Ünnepi fátyol",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahw.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                25,
+                24,
+                23,
+                22
+            ],
+            "cost": [
+                60,
+                45,
+                30,
+                15,
+                0
+            ],
+            "costText": "60/45/30/15/0 Mana",
+            "range": [
+                150
+            ],
+            "summary": "Nilah ködbe burkolózik, amelyben megnő a mozgási sebessége, és kecsesen kikerüli az összes bejövő támadást. A köd időtartama alatt általa megérintett szövetségesek is megkapják ezt a hatást.",
+            "description": "Nilah 2.25 másodpercre ködbe burkolózik. Ekkor áthaladhat más egységeken, 15/17.5/20/22.5/25% mozgási sebességre tesz szert, kikerüli a támadásokat, és az őt érő varázssebzés 25%-kal csökken.\nAmíg ez a képesség aktív, a szövetséges hősök megérintésekor ők is ködbe burkolóznak, és 1.5 másodpercre megkapják ugyanazokat az előnyöket.",
+            "details": "Az anyagtalanná vált egységek áthaladhatnak más egységeken.",
+            "markup": "Nilah <number of=\"BaseDuration\">2.25</number> másodpercre ködbe burkolózik. Ekkor áthaladhat más egységeken, <speed><number of=\"MoveSpeedPercent\" times=\"100\" unit=\"%\">15/17.5/20/22.5/25%</number> mozgási sebességre</speed> tesz szert, kikerüli a támadásokat, és az őt érő <magicDamage>varázssebzés</magicDamage> <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25%</number>-kal csökken.<br><br>Amíg ez a képesség aktív, a szövetséges hősök megérintésekor ők is ködbe burkolóznak, és <number of=\"ShareBaseDuration\">1.5</number> másodpercre megkapják ugyanazokat az előnyöket.<br>",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "26/25/24/23/22"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "15/17.5/20/22.5/25%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/45/30/15/0"
+                }
+            ],
+            "values": {
+                "AreaTriggerSize": [
+                    150
+                ],
+                "BaseDuration": [
+                    2.25
+                ],
+                "ExtensionBonus": [
+                    0.75
+                ],
+                "MagicDamageReduction": [
+                    0.25
+                ],
+                "MoveSpeedPercent": [
+                    0.15,
+                    0.175,
+                    0.2,
+                    0.225,
+                    0.25
+                ],
+                "ShareBaseDuration": [
+                    1.5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                150
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "NilahE",
+            "name": "Szélcsatorna",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahe.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                26,
+                22.5,
+                19,
+                15.5,
+                12
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Nilah lelkesen megrohamozza a célpontját, és sebzést okoz minden ellenfélnek, akin eközben áthalad.",
+            "description": "Nilah keresztülront egy egységen, és 60/70/80/90/100 (+20% bónusz sebzés) fizikai sebzést okoz az összes útjába eső ellenfélnek.",
+            "markup": "Nilah keresztülront egy egységen, és <physicalDamage><number of=\"DashDamage\">60/70/80/90/100 (+20% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz az összes útjába eső ellenfélnek.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Újratöltési idő",
+                    "text": "26/22.5/19/15.5/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "DashSpeed": [
+                    2200
+                ],
+                "DashTotalDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "DashDamage": {
+                    "text": "60/70/80/90/100 (+20% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bónusz sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NilahE",
+                    "movement": "time",
+                    "travelTime": 0.065,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "target",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NilahR",
+            "name": "Apoteózis",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Nilah túláradó jókedvvel megpörgeti az ostorkardját, sebzést okoz a körülötte lévő ellenfeleknek, majd a fegyverével maga felé húzza őket.",
+            "description": "Nilah megpörgeti az ostorkardját, amivel 1 másodpercen át 60/100/140 (+40% bónusz sebzés) fizikai sebzést, majd egyszerre 125/225/325 (+100% bónusz sebzés) fizikai sebzést okoz, és ezzel egyidejűleg maga felé húzza a közeli ellenfeleket.\nAz Apoteózis Nilah-t és a közeli szövetségeseit az ellenséges hősöknek okozott sebzés 20% (+10% × kritikus csapási esély)-ával (+20% × kritikus csapási esély Alaktalan penge) gyógyítja, a túlgyógyítás pedig 6 másodpercre pajzzsá alakul.",
+            "details": "A gyógyítás 10%-ra csökken a nem hős típusú célpontok esetén",
+            "markup": "Nilah megpörgeti az ostorkardját, amivel 1 másodpercen át <physicalDamage><number of=\"DamagePerTickCalcTooltip\">60/100/140 (+40% bónusz sebzés)</number> fizikai sebzést</physicalDamage>, majd egyszerre <physicalDamage><number of=\"DamageCalc\">125/225/325 (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és ezzel egyidejűleg maga felé <status>húzza</status> a közeli ellenfeleket.<br><br>Az Apoteózis Nilah-t és a közeli szövetségeseit az ellenséges hősöknek okozott sebzés <healing><number of=\"ChampHealingPercent\" times=\"100\" unit=\"%\">20% (+10% × kritikus csapási esély)</number>-ával (+<number of=\"NilahQ:CritLifesteal\" times=\"100\" unit=\"%\">20% × kritikus csapási esély</number> Alaktalan penge)</healing> gyógyítja, a túlgyógyítás pedig <number of=\"Duration\">6</number> másodpercre <shield>pajzzsá</shield> alakul.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "110/95/80"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "125/225/325"
+                },
+                {
+                    "name": "Folyamatos sebzés",
+                    "text": "60/100/140"
+                }
+            ],
+            "values": {
+                "DamageBase": [
+                    125,
+                    225,
+                    325
+                ],
+                "DamagePerTick": [
+                    15,
+                    25,
+                    35
+                ],
+                "Duration": [
+                    6
+                ],
+                "Microslow": [
+                    -0.1
+                ],
+                "NumTicks": [
+                    6
+                ],
+                "OtherHealingPercent": [
+                    0.1
+                ],
+                "ShieldBase": [
+                    65,
+                    115,
+                    165
+                ],
+                "TickDelay": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ChampHealingPercent": {
+                    "text": "20% (+10% × kritikus csapási esély)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10% × kritikus csapási esély",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "DamageCalc": {
+                    "text": "125/225/325 (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                225,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTickCalc": {
+                    "text": "15/25/35 (+10% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% bónusz sebzés",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTickCalcTooltip": {
+                    "text": "60/100/140 (+40% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% bónusz sebzés",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "NilahQ:CritLifesteal": {
+                    "text": "20% × kritikus csapási esély",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "20% × kritikus csapási esély",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "65/115/165 (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                115,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Alaptámadás",
+        "Területre ható képesség"
+    ],
+    "since": "12.13",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.00619
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NilahBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "NilahCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "NilahCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "NilahBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

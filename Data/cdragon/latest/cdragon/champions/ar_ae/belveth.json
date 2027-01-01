@@ -1,0 +1,1146 @@
+{
+    "id": 200,
+    "alias": "Belveth",
+    "name": "بيلفيث",
+    "title": "إمبراطورة الفويد",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/200.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 28,
+        "armorPerLevel": 5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 1.5,
+        "attackRange": 150,
+        "attackSpeed": 0.67,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 105,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 340,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BelvethPassive",
+            "name": "الموت في الخزامى",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belveth_passive.png",
+            "ranks": 1,
+            "summary": "تكتسب بيلفيث سرعة هجوم دائمة تتكدس بعد القضاء على الأتباع والوحوش الكبيرة والأبطال. كما أنها تكتسب سرعة هجوم إضافية مؤقتة بعد استخدام إحدى قدراتها.",
+            "description": "بعد استخدام قدرة، تصبح بيلفيث شبحًا وتكسب 20% سرعة هجوم لمدة 3ث.\nتكسب بيلفيث تكدسات بقدر 1 من الخزامى مقابل الإطاحة بالأتباع الكبار والوحوش وتكدسات بقدر 2 من الخزامى مقابل الإطاحة بالأبطال والوحوش الخارقة. يمنح كل تكدس 0.1–2% (المستوى 1–18) سرعة هجوم بشكل دائم.\nإجمالي سرعة الهجوم الإضافية: 0.1–2% (المستوى 1–18) لكل تكدس",
+            "details": "لا تكسب بيلفيث سرعة هجوم عند ترقية المستوى، ولا تمتلك حدًا أقصى في سرعة الهجوم.\nيمكن للوحدات الشبحية المرور عبر الوحدات الأخرى.",
+            "markup": "بعد استخدام قدرة، تصبح بيلفيث شبحًا وتكسب <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> سرعة هجوم</attackSpeed> لمدة <number of=\"SheenDuration\">3</number>ث.<br><br>تكسب بيلفيث تكدسات بقدر <keywordMajor><number of=\"MonsterStacks\">1</number> من الخزامى</keywordMajor> مقابل الإطاحة بالأتباع الكبار والوحوش وتكدسات بقدر <keywordMajor><number of=\"ChampionStacks\">2</number> من الخزامى</keywordMajor> مقابل الإطاحة بالأبطال والوحوش الخارقة. يمنح كل تكدس <attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–2% (المستوى 1–18)</number> سرعة هجوم</attackSpeed> بشكل دائم.<br><br>إجمالي <attackSpeed>سرعة الهجوم</attackSpeed> الإضافية: <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–2% (المستوى 1–18) لكل تكدس</number></attackSpeed>",
+            "values": {
+                "ARAMBonusStacks": [
+                    1
+                ],
+                "ASPerStackInitialBonusPerLevel": [
+                    0.05
+                ],
+                "ASPerStackLevel11BonusPerLevel": [
+                    0.15
+                ],
+                "ASPerStackLevel1Value": [
+                    0.1
+                ],
+                "ASPerStackLevel6BonusPerLevel": [
+                    0.1
+                ],
+                "AdditionalBonusAtThisLevel": [
+                    0
+                ],
+                "AttackADRatio": [
+                    1
+                ],
+                "BaronBuffDuration": [
+                    180
+                ],
+                "BrawlBonusStacks": [
+                    2
+                ],
+                "ChampionStacks": [
+                    2
+                ],
+                "MonsterStacks": [
+                    1
+                ],
+                "OnHitRatio": [
+                    1
+                ],
+                "SheenDuration": [
+                    3
+                ],
+                "SheenNumberOfAttacks": [
+                    2
+                ],
+                "TakedownDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AttackSpeedPerStack": {
+                    "text": "0.1–2 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "SheenSpeedPerStack": {
+                    "text": "20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackSpeedFromStacks": {
+                    "text": "0.1–2 (المستوى 1–18) لكل تكدس",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.1–2 (المستوى 1–18) لكل تكدس",
+                            "levels": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8,
+                                0.95,
+                                1.1,
+                                1.25,
+                                1.4,
+                                1.55,
+                                1.7,
+                                1.85,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ASPerStackLevel11BonusPerLevel": [
+                            0.1
+                        ],
+                        "ASPerStackLevel6BonusPerLevel": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "AttackSpeedPerStack": {
+                            "text": "0.1–1.5 (المستوى 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalAttackSpeedFromStacks": {
+                            "text": "0.1–1.5 (المستوى 1–18) لكل تكدس",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "0.1–1.5 (المستوى 1–18) لكل تكدس",
+                                    "levels": [
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.38,
+                                        0.46,
+                                        0.54,
+                                        0.62,
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "بعد استخدام قدرة، تصبح بيلفيث شبحًا وتكسب 20% سرعة هجوم لمدة 3ث.\nتكسب بيلفيث تكدسات بقدر 1 من الخزامى مقابل الإطاحة بالأتباع الكبار والوحوش وتكدسات بقدر 2 من الخزامى مقابل الإطاحة بالأبطال والوحوش الخارقة. يمنح كل تكدس 0.1–1.5% (المستوى 1–18) سرعة هجوم بشكل دائم.\nإجمالي سرعة الهجوم الإضافية: 0.1–1.5% (المستوى 1–18) لكل تكدس",
+                    "markup": "بعد استخدام قدرة، تصبح بيلفيث شبحًا وتكسب <attackSpeed><number of=\"SheenSpeedPerStack\" times=\"100\" unit=\"%\">20%</number> سرعة هجوم</attackSpeed> لمدة <number of=\"SheenDuration\">3</number>ث.<br><br>تكسب بيلفيث تكدسات بقدر <keywordMajor><number of=\"MonsterStacks\">1</number> من الخزامى</keywordMajor> مقابل الإطاحة بالأتباع الكبار والوحوش وتكدسات بقدر <keywordMajor><number of=\"ChampionStacks\">2</number> من الخزامى</keywordMajor> مقابل الإطاحة بالأبطال والوحوش الخارقة. يمنح كل تكدس <attackSpeed><number of=\"AttackSpeedPerStack\" unit=\"%\">0.1–1.5% (المستوى 1–18)</number> سرعة هجوم</attackSpeed> بشكل دائم.<br><br>إجمالي <attackSpeed>سرعة الهجوم</attackSpeed> الإضافية: <attackSpeed><number of=\"TotalAttackSpeedFromStacks\" unit=\"%\">0.1–1.5% (المستوى 1–18) لكل تكدس</number></attackSpeed>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "BelvethPassiveMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BelvethPassiveMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "BelvethQ",
+            "name": "ثوران الفويد",
+            "icon": "game/assets/characters/belveth/hud/icons2d/bv_q_1.png",
+            "ranks": 5,
+            "cooldown": [
+                4,
+                3.25,
+                2.5,
+                1.75,
+                1
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                450
+            ],
+            "summary": "تندفع بيلفيث في اتجاه محدد وتلحق الضرر بكل الأعداء الذين تمر عبرهم.",
+            "description": "تندفع بيلفيث فتلحق 12/14/16/18/20 (+105% ضرر الهجوم) ضرر مادي بالأعداء الذين تمر عبرهم.\nلكل اتجاه فترة تبريد وحيدة مدتها @f1@ث تتناسب عكسًا مع سرعة الهجوم لديها.",
+            "details": "تطبق تأثيرات الإصابة على أول هدف تتم إصابته.\nيعادل كل 1% من سرعة الهجوم مقدار 0.2 من تسارع القدرة لفترة تبريد هذه القدرة لكل اتجاه.\nتلحق بيلفيث 70 ضرر مادي إضافي بالوحوش.",
+            "markup": "تندفع بيلفيث فتلحق <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+105% ضرر الهجوم)</number> ضرر مادي</physicalDamage> بالأعداء الذين تمر عبرهم.<br><br>لكل اتجاه فترة تبريد وحيدة مدتها @f1@ث تتناسب عكسًا مع <attackSpeed>سرعة الهجوم</attackSpeed> لديها.<br>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "فترة التبريد لكل جهة",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "4/3.25/2.5/1.75/1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "AttackSpeed": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    2
+                ],
+                "BaseDashSpeed": [
+                    850
+                ],
+                "BaseHealthSteal": [
+                    0.01,
+                    0.02,
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "CDReduction": [
+                    0.5
+                ],
+                "Damage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "DashDistance": [
+                    400
+                ],
+                "MaxDistanceOverWalls": [
+                    625
+                ],
+                "MinonMod": [
+                    1
+                ],
+                "MonsterMod": [
+                    70
+                ],
+                "NumberOfAttacks": [
+                    2
+                ],
+                "PerSideCDAttackSpeedMultiplier": [
+                    0.2
+                ],
+                "PerSideCooldown": [
+                    16,
+                    15,
+                    14,
+                    13,
+                    12
+                ],
+                "RiftDashSpeed": [
+                    1500
+                ],
+                "SpeedDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "12/14/16/18/20 (+105% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                14,
+                                16,
+                                18,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% ضرر الهجوم",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{290ee56e}": {
+                    "text": "100% × سرعة الهجوم",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "attack speed",
+                            "text": "100% × سرعة الهجوم",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "12/14/16/18/20 (+95% ضرر الهجوم)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        14,
+                                        16,
+                                        18,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "95% ضرر الهجوم",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تندفع بيلفيث فتلحق 12/14/16/18/20 (+95% ضرر الهجوم) ضرر مادي بالأعداء الذين تمر عبرهم.\nلكل اتجاه فترة تبريد وحيدة مدتها @f1@ث تتناسب عكسًا مع سرعة الهجوم لديها.",
+                    "markup": "تندفع بيلفيث فتلحق <physicalDamage><number of=\"BaseDamage\">12/14/16/18/20 (+95% ضرر الهجوم)</number> ضرر مادي</physicalDamage> بالأعداء الذين تمر عبرهم.<br><br>لكل اتجاه فترة تبريد وحيدة مدتها @f1@ث تتناسب عكسًا مع <attackSpeed>سرعة الهجوم</attackSpeed> لديها.<br>"
+                },
+                "URF": {
+                    "values": {
+                        "PerSideCooldown": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation"
+        },
+        {
+            "slot": "W",
+            "spell": "BelvethW",
+            "name": "مِن الأعلى ومِن الأسفل",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethw.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                715
+            ],
+            "summary": "تضرب بيلفيث بذيلها الأرض، فتلحق الضرر بأعدائها، وتطيح بهم إلى الأعلى وتبطئهم.",
+            "description": "تخبط بيلفيث بذيلها، فتلحق 80/140/200/260/320 (+150% قوة القدرة الإضافية) ضرر سحر كما تطيح في الهواء بالأعداء لمدة 0.6/0.7/0.8/0.9/1ث وكذلك تبطئهم بنسبة 30% لمدة 2ث. إذا أصيب بطل، يتكفل ذلك بتجديد فترة تبريد قدرة ثوران الفويد في ذلك الاتجاه.",
+            "markup": "تخبط بيلفيث بذيلها، فتلحق <magicDamage><number of=\"Damage\">80/140/200/260/320 (+150% قوة القدرة الإضافية)</number> ضرر سحر</magicDamage> كما <status>تطيح في الهواء</status> بالأعداء لمدة <number of=\"Duration\">0.6/0.7/0.8/0.9/1</number>ث وكذلك <status>تبطئهم</status> بنسبة <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30%</number> لمدة <number of=\"SlowDuration\">2</number>ث. إذا أصيب بطل، يتكفل ذلك بتجديد فترة تبريد قدرة <spellName>ثوران الفويد</spellName> في ذلك الاتجاه.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "مدة الإطاحة في الهواء",
+                    "text": "0.6/0.7/0.8/0.9/1"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "Duration": [
+                    0.6,
+                    0.7,
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/140/200/260/320 (+150% قوة القدرة الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "150% قوة القدرة الإضافية",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BelvethW",
+                    "speed": 300000,
+                    "width": 100,
+                    "castRange": [
+                        715
+                    ]
+                }
+            ],
+            "castRange": [
+                715
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BelvethE",
+            "name": "الدوامة الملكية",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethe.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                500
+            ],
+            "summary": "تثبت بيلفيث نفسها في مكانها أثناء توجيهها لعاصفة من الضربات حولها تستهدف العدو الأقل صحةً وتمنح سرقة الصحة وتقليص الضرر لديها.",
+            "description": "تقوم بيلفيث بالتوجيه والضرب حول نفسها، وتكسب 20/30/40/50/60% تقليل الضرر و 20/25/30/35/40% سرقة صحة، وتهاجم @f2.0@ مرات خلال 1.5ث مع زيادة عدد الهجمات بناءً على سرعة الهجوم الخاصة بها. يضرب كل هجوم العدو الأقل صحة، مما يلحق 10/12/14/16/18 (+12% ضرر الهجوم) بـ 20/24/28/32/36 (+24% ضرر الهجوم) ضرر مادي بناءً على الصحة المفقودة للهدف.\nاستخدام قدرة أخرى أو إعادة الإلقاء ينتهي هذه القدرة باكرًا.",
+            "details": "تلحق الهجمات من هذه القدرة 200% ضرر بالوحوش وتطبق تأثيرات الإصابة بفعالية تتراوح بين 12% و 24% حسب الصحة الناقصة للهدف.",
+            "markup": "تقوم بيلفيث بالتوجيه والضرب حول نفسها، وتكسب <number of=\"DRPercent\" times=\"100\" unit=\"%\">20/30/40/50/60%</number> تقليل الضرر و <number of=\"TotalLifesteal\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> سرقة صحة، وتهاجم @f2.0@ مرات خلال <number of=\"TotalDuration\">1.5</number>ث مع زيادة عدد الهجمات بناءً على <attackSpeed>سرعة الهجوم</attackSpeed> الخاصة بها. يضرب كل هجوم العدو الأقل صحة، مما يلحق <physicalDamage><number of=\"DamagePerStrike\">10/12/14/16/18 (+12% ضرر الهجوم)</number></physicalDamage> بـ <physicalDamage><number of=\"MaxDamagePerStrikeTooltip\">20/24/28/32/36 (+24% ضرر الهجوم)</number> ضرر مادي</physicalDamage> بناءً على الصحة المفقودة للهدف.<br><br>استخدام قدرة أخرى أو <recast>إعادة الإلقاء</recast> ينتهي هذه القدرة باكرًا.<br>",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "10/12/14/16/18"
+                },
+                {
+                    "name": "تقليص الضرر",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "سرقة الصحة",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "24/21/18/15/12"
+                }
+            ],
+            "values": {
+                "AttackSpeedMult": [
+                    8
+                ],
+                "BonusLifeSteal": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "DRPercent": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "DamagePerHit": [
+                    10,
+                    12,
+                    14,
+                    16,
+                    18
+                ],
+                "MissingHealthMult": [
+                    1
+                ],
+                "MonsterMod": [
+                    2
+                ],
+                "NumberOfStrikes": [
+                    6
+                ],
+                "OnHitRatio": [
+                    0.12
+                ],
+                "TotalDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamagePerStrike": {
+                    "text": "10/12/14/16/18 (+12% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% ضرر الهجوم",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerStrikeTooltip": {
+                    "text": "20/24/28/32/36 (+24% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "24% ضرر الهجوم",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalLifesteal": {
+                    "text": "20/25/30/35/40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalStrikes": {
+                    "text": "6 (+2.4 × سرعة الهجوم الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "2.4 × سرعة الهجوم الإضافية",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitRatio": [
+                            0.08
+                        ]
+                    }
+                }
+            },
+            "live": [
+                "f2.0"
+            ],
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "self",
+            "isChannel": true
+        },
+        {
+            "slot": "R",
+            "spell": "BelvethR",
+            "name": "وليمة بلا نهاية",
+            "icon": "game/assets/characters/belveth/hud/icons2d/belvethr.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                450
+            ],
+            "summary": "تستهلك بيلفيث بقايا شعاب الفويد المرجانية، فتتحول إلى هيئتها الحقيقية وتزداد صحتها القصوى ومدى هجومها وسرعة هجومها. يمنحها استهلاك بقايا شعاب الفويد المرجانية الخاصة بوحش فويد خارق القدرة على استدعاء أسماك الفويد.",
+            "description": "تأثير كامن: تلحق الهجمات 2/4/6 (+3% ضرر الهجوم الإضافي) ضرر حقيقي إضافي، ويتكدس هذا التأثير إلى ما لا نهاية. تترك الإطاحة بالأبطال والوحوش الخارقة خلفها قطعة من شعاب الفويد المرجانية.\nتأثير نشط: تستهلك بيلفيث قطعة من شعاب الفويد المرجانية، فتكسب تكدسات بقدر 1 من الخزامى وتفعّل هيئتها الحقيقية. تتسبب شعاب الفويد المرجانية الناتجة عن وحوش الفويد الخارقة في تحول الأتباع الذين يموتون في الجوار إلى أسماك الفويد. عند الإلقاء، تبطئ بيلفيث الأعداء في الجوار قبل أن تفجّرهم، فتلحق بهم 150/200/250 (+150% قوة القدرة) + 20% من الصحة الناقصة على شكل ضرر حقيقي.\nفي هيئتها الحقيقية، تكسب بيلفيث 100/250/400 (+150% قوة القدرة) (+150% ضرر الهجوم الإضافي) صحة قصوى و 25/75/125 مدى هجوم و 6/13/20% سرعة هجوم إجمالية ويمكن لتعويذة ثوران الفويد المرور عبر الجدران.\nتستمر الهيئة الحقيقية لمدة 45ث، وتزداد إلى 90ث عند امتلاك تكدسات بقدر 40 من الخزامى. وعند امتلاك تكدسات بقدر 80 من الخزامى، تستمر الهيئة الحقيقية حتى الموت.",
+            "details": "يُحسب سمك الفويد باعتباره مسار الأتباع مع 20/45/70% صحة و 110% ضرر هجوم.\nيصل معدل الإبطاء المطبق إلى 99% بينما تستهلك بيلفيث شعبة فويد مرجانية.\nيلحق التأثير الكامن حدًا أقصى من 16/32/48 (+24% ضرر الهجوم الإضافي) الضرر الحقيقي بالوحوش الخارقة.\nعندما تكون في هيئتها الحقيقية، فإن استهلاك شعاب الفويد المرجانية يجدد مدة الهئية ويستعيد 100/250/400 الصحة.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> تلحق الهجمات <trueDamage><number of=\"FinalOnHitDamage\">2/4/6 (+3% ضرر الهجوم الإضافي)</number> ضرر حقيقي</trueDamage> إضافي، ويتكدس هذا التأثير إلى ما لا نهاية. تترك الإطاحة بالأبطال والوحوش الخارقة خلفها قطعة من شعاب الفويد المرجانية.<br><br><spellActive>تأثير نشط:</spellActive> تستهلك بيلفيث قطعة من شعاب الفويد المرجانية، فتكسب تكدسات بقدر <keywordMajor><number of=\"PassiveStacksOnDevour\">1</number> من الخزامى</keywordMajor> وتفعّل هيئتها الحقيقية. تتسبب شعاب الفويد المرجانية الناتجة عن وحوش الفويد الخارقة في تحول الأتباع الذين يموتون في الجوار إلى أسماك الفويد. عند الإلقاء، <status>تبطئ</status> بيلفيث الأعداء في الجوار قبل أن تفجّرهم، فتلحق بهم <trueDamage><number of=\"TotalExplosionDamage\">150/200/250 (+150% قوة القدرة)</number> + <number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">20%</number> من الصحة الناقصة على شكل ضرر حقيقي</trueDamage>.<br><br>في هيئتها الحقيقية، تكسب بيلفيث <healing><number of=\"MaxHealthOnDevour\">100/250/400 (+150% قوة القدرة) (+150% ضرر الهجوم الإضافي)</number> صحة قصوى</healing> و <number of=\"BonusAARange\">25/75/125</number> مدى هجوم و <attackSpeed><number of=\"TotalASMod\" times=\"100\" unit=\"%\">6/13/20%</number> سرعة هجوم إجمالية</attackSpeed> ويمكن لتعويذة <spellName>ثوران الفويد</spellName> المرور عبر الجدران.<br><br><rules>تستمر الهيئة الحقيقية لمدة <number of=\"SteroidDuration\">45</number>ث، وتزداد إلى <number of=\"SteroidDurationUpgrade\">90</number>ث عند امتلاك تكدسات بقدر <keywordMajor><number of=\"StackThresholdForUpgrade\">40</number> من الخزامى</keywordMajor>. وعند امتلاك تكدسات بقدر <keywordMajor><number of=\"StackThresholdForPermanent\">80</number> من الخزامى</keywordMajor>، تستمر الهيئة الحقيقية حتى الموت.</rules><br><br><br>",
+            "levelUp": [
+                {
+                    "name": "الضرر لدى الإصابة",
+                    "text": "2/4/6"
+                },
+                {
+                    "name": "ضرر الانفجار",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "الصحة الإضافية",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "6/13/20%"
+                },
+                {
+                    "name": "المدى",
+                    "text": "25/75/125"
+                },
+                {
+                    "name": "صحة سمك الفويد",
+                    "text": "20/45/70%"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    500
+                ],
+                "BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "BaseMaxHealth": [
+                    100,
+                    250,
+                    400
+                ],
+                "BonusAARange": [
+                    25,
+                    75,
+                    125
+                ],
+                "CorpseDuration": [
+                    15
+                ],
+                "MaxEpicMonsterStacks": [
+                    8
+                ],
+                "MaxExecuteVsMonsters": [
+                    1500
+                ],
+                "MeleeVoidlingSkinScaleMod": [
+                    0.15
+                ],
+                "MinionRadius": [
+                    1000
+                ],
+                "MissingHealthDamage": [
+                    0.2
+                ],
+                "OOCMS": [
+                    0
+                ],
+                "OnHitDamage": [
+                    2,
+                    4,
+                    6
+                ],
+                "PassiveStacksOnDevour": [
+                    1
+                ],
+                "RPassiveStackDuration": [
+                    5
+                ],
+                "SizeIncreasePercent": [
+                    0.05,
+                    0.13,
+                    0.21
+                ],
+                "StackThresholdForPermanent": [
+                    80
+                ],
+                "StackThresholdForUpgrade": [
+                    40
+                ],
+                "SteroidDuration": [
+                    45
+                ],
+                "SteroidDurationUpgrade": [
+                    90
+                ],
+                "TotalASMod": [
+                    0.06,
+                    0.13,
+                    0.2
+                ],
+                "VoidDuration": [
+                    180
+                ],
+                "VoidlingADScale": [
+                    1.1
+                ],
+                "VoidlingHPScale": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "VoidlingMovementSpeedMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "FinalOnHitDamage": {
+                    "text": "2/4/6 (+3% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                4,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthOnDevour": {
+                    "text": "100/250/400 (+150% قوة القدرة) (+150% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                250,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% قوة القدرة",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% ضرر الهجوم الإضافي",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxMonsterOnHitTooltip": {
+                    "text": "16/32/48 (+24% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                32,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "24% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.24
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "150/200/250 (+150% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% قوة القدرة",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "CorpseDuration": [
+                            40
+                        ]
+                    }
+                }
+            },
+            "castTime": 1,
+            "castRange": [
+                450
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "هجوم تلقائي",
+        "حركة رشيقة"
+    ],
+    "since": "12.11",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01355
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BelvethBasicAttack",
+            "probability": 1,
+            "castTime": 0.22,
+            "totalTime": 1.493,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "BelvethCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "BelvethBasicAttack2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

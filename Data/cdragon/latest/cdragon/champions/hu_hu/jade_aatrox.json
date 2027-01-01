@@ -1,0 +1,806 @@
+{
+    "id": 60266,
+    "alias": "Jade_Aatrox",
+    "name": "Aatrox",
+    "title": "A darkin penge",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60266.png",
+    "resource": "Vérkút",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 17.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 150,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 480,
+        "healthPerLevel": 85,
+        "healthRegen": 1.25,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 75,
+        "manaPerLevel": 45,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AatroxPassive",
+            "name": "Vérkút",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Minden alkalommal, amikor olyan képességet használ, amely életerőbe kerül, Aatrox a magának okozott sebzést eltárolja a Vérkútban. Ha végzetes találatot szenved el, Aatrox kivonja a vért a kútból, és egy rövid idő alatt életerőként nyeri vissza. Ezenfelül Aatrox támadási sebessége 1%-kal nő a kútban tárolt minden 2%-nyi vér után.",
+            "description": "Aatrox a képességeivel önmagának okozott sebzést eltárolja a Vérkútban, amivel minden eltárolt 2% után 1% támadási sebességre tesz szert.\nAmikor halálos sebzést szenved el, Aatrox kiüríti a Vérkutat, hogy legyőzze a halált, amivel 3 másodperc alatt 35% maximális mana–135% maximális mana életerőt tölt vissza. Töltési idő: 225/200/175/150 (Szint 1/6/11/16) másodperc.",
+            "details": "Aatrox Vérkútja minden csatán kívül töltött másodperc után 2% maximális mana-kal apad.",
+            "markup": "Aatrox a képességeivel önmagának okozott sebzést eltárolja a <keywordMajor>Vérkútban</keywordMajor>, amivel minden eltárolt <number of=\"SpeedPerBloodWell\" unit=\"%\">2%</number> után <attackSpeed><number of=\"AttackSpeedGain\" unit=\"%\">1%</number> támadási sebességre</attackSpeed> tesz szert.<br><br>Amikor halálos sebzést szenved el, Aatrox kiüríti a <keywordMajor>Vérkutat</keywordMajor>, hogy legyőzze a halált, amivel <number of=\"HealthGainDuration\">3</number> másodperc alatt <healing><number of=\"{e8933305}\">35% maximális mana</number>–<number of=\"{735c0acf}\">135% maximális mana</number> életerőt</healing> tölt vissza. Töltési idő: <number of=\"PassiveCooldown\">225/200/175/150 (Szint 1/6/11/16)</number> másodperc.",
+            "values": {
+                "AttackSpeedGain": [
+                    1
+                ],
+                "DecayRate": [
+                    2
+                ],
+                "HealthGainDuration": [
+                    3
+                ],
+                "SpeedPerBloodWell": [
+                    2
+                ],
+                "TotalPoolPercentage": [
+                    35
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "225/200/175/150 (Szint 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                225,
+                                225,
+                                225,
+                                225,
+                                225,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                175,
+                                175,
+                                175,
+                                175,
+                                175,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{735c0acf}": {
+                    "text": "135% maximális mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "135% maximális mana",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                },
+                "{a95da23c}": {
+                    "text": "2% maximális mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% maximális mana",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{e8933305}": {
+                    "text": "35% maximális mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% maximális mana",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AatroxQ",
+            "name": "Sötét ugrás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "costText": "Az aktuális életerő 10%-ába kerül (10% aktuális életerő).",
+            "range": [
+                650
+            ],
+            "summary": "Aatrox felrepül, majd lecsap a kijelölt területre, ezzel megsebzi és a levegőbe löki a becsapódás területén lévő ellenségeket.",
+            "description": "Aatrox szárnyra kap, majd becsapódik, amivel 70/115/160/205/250 (+60% bónusz sebzés) fizikai sebzést okoz a közeli ellenfeleknek, a becsapódás középpontjában tartózkodó ellenfeleket pedig 1 másodpercre a levegőbe löki.",
+            "markup": "Aatrox szárnyra kap, majd becsapódik, amivel <physicalDamage><number of=\"QDamage\">70/115/160/205/250 (+60% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz a közeli ellenfeleknek, a becsapódás középpontjában tartózkodó ellenfeleket pedig <number of=\"QKnockupDuration\">1</number> másodpercre <status>a levegőbe löki</status>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "QBonusADRatio": [
+                    0.6
+                ],
+                "QDamageRadius": [
+                    310
+                ],
+                "QHealthCostPercent": [
+                    0.1
+                ],
+                "QKnockupDuration": [
+                    1
+                ],
+                "QKnockupRadius": [
+                    190
+                ],
+                "QMaxLeapRange": [
+                    650
+                ]
+            },
+            "formulas": {
+                "HealthCost": {
+                    "text": "10% aktuális életerő",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "10% aktuális életerő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "70/115/160/205/250 (+60% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bónusz sebzés",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "area"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AatroxW",
+            "name": "Vérszomj / Véráldozat",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_w2.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "Nincs költsége",
+            "summary": "Amíg be van kapcsolva, Aatrox minden harmadik támadása bónusz sebzést okoz, de csökkenti az életerejét. Ha ki van kapcsolva, Aatrox minden harmadik támadásával gyógyítja magát.",
+            "description": "Kapcsoló: Aatrox a Vérszomj és a Véráldozat között vált, és minden harmadik támadása bónusz hatásokkal egészül ki.\nVérszomj: Aatrox 20/25/30/35/40 (+25% bónusz sebzés) életerőt tölt vissza, ami 60/75/90/105/120 (+75% bónusz sebzés) értékre nő, ha 50%-os életerő alatt van.\nVéráldozat: Aatrox 60/95/130/165/200 (+100% bónusz sebzés) bónusz fizikai sebzést okoz, cserébe 15/23.75/32.5/41.25/50 (+25% bónusz sebzés) életerőt veszít.",
+            "markup": "<toggle>Kapcsoló:</toggle> Aatrox a <keywordMajor>Vérszomj</keywordMajor> és a <keywordMajor>Véráldozat</keywordMajor> között vált, és minden <attention>harmadik</attention> támadása bónusz hatásokkal egészül ki.<br><br><keywordMajor>Vérszomj: </keywordMajor>Aatrox <healing><number of=\"{fc3ca7f8}\">20/25/30/35/40 (+25% bónusz sebzés)</number> életerőt</healing> tölt vissza, ami <healing><number of=\"{049d8bc1}\">60/75/90/105/120 (+75% bónusz sebzés)</number></healing> értékre nő, ha <scaleHealth><number of=\"LowHealthPercent\" unit=\"%\">50%</number>-os életerő</scaleHealth> alatt van.<br><br><keywordMajor>Véráldozat:</keywordMajor> Aatrox <physicalDamage><number of=\"WDamage\">60/95/130/165/200 (+100% bónusz sebzés)</number> bónusz fizikai sebzést</physicalDamage> okoz, cserébe <font color='#FF3300'><number of=\"{10284fb6}\">15/23.75/32.5/41.25/50 (+25% bónusz sebzés)</number> életerőt veszít</font>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Gyógyítás",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "LowHealthPercent": [
+                    50
+                ],
+                "WBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "WBaseHeal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WDamageADRatio": [
+                    1
+                ],
+                "WHealADRatio": [
+                    0.25
+                ],
+                "WLowHealthHealBonus": [
+                    3
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "60/95/130/165/200 (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{049d8bc1}": {
+                    "text": "60/75/90/105/120 (+75% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bónusz sebzés",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{10284fb6}": {
+                    "text": "15/23.75/32.5/41.25/50 (+25% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                23.75,
+                                32.5,
+                                41.25,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% bónusz sebzés",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{4e552c11}": {
+                    "text": "60/75/90/105/120 (+75% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bónusz sebzés",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{fc3ca7f8}": {
+                    "text": "20/25/30/35/40 (+25% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% bónusz sebzés",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AatroxE",
+            "name": "A gyötrelem pengéi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Az aktuális életerő 5%-ába kerül (5% aktuális életerő).",
+            "range": [
+                1000
+            ],
+            "summary": "Aatrox szabadjára engedi pengéjének erejét, ezzel megsebzi és lelassítja az összes eltalált ellenséget.",
+            "description": "Aatrox szabadjára engedi pengéjének erejét, ezzel 75/120/165/210/255 (+60% varázserő) (+60% bónusz sebzés) varázssebzést okoz és 1.75/2/2.25/2.5/2.75 másodpercre 40%-kal lelassítja az összes eltalált ellenséget.",
+            "markup": "Aatrox szabadjára engedi pengéjének erejét, ezzel <magicDamage><number of=\"EDamage\">75/120/165/210/255 (+60% varázserő) (+60% bónusz sebzés)</number> varázssebzést</magicDamage> okoz és <number of=\"ESlowDuration\">1.75/2/2.25/2.5/2.75</number> másodpercre <number of=\"ESlowAmount\" unit=\"%\">40%</number>-kal <status>lelassítja</status> az összes eltalált ellenséget.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Időtartam",
+                    "text": "1.75/2/2.25/2.5/2.75"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "EAPRatio": [
+                    0.6
+                ],
+                "EBaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EBonusADRatio": [
+                    0.6
+                ],
+                "EHealthCostPercent": [
+                    0.05
+                ],
+                "ESlowAmount": [
+                    40
+                ],
+                "ESlowDuration": [
+                    1.75,
+                    2,
+                    2.25,
+                    2.5,
+                    2.75
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "75/120/165/210/255 (+60% varázserő) (+60% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bónusz sebzés",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "HealthCost": {
+                    "text": "5% aktuális életerő",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "5% aktuális életerő",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxEConeMissile",
+                    "speed": 1250,
+                    "width": 40,
+                    "castRange": [
+                        1080
+                    ]
+                },
+                {
+                    "spell": "Jade_AatroxEConeMissile2",
+                    "speed": 1250,
+                    "width": 15,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AatroxR",
+            "name": "Mészárlás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox magába szívja ellenfelei vérét, ezzel minden körülötte lévő ellenséges hőst megsebez, emellett támadási sebessége és csapásainak hatótávja is megnő.",
+            "description": "Aatrox magába szívja ellenfelei vérét, 200/300/400 (+100% varázserő) varázssebzést okozva a közelében lévő ellenséges hősöknek. A támadási sebessége 40/50/60%-kal megnő, a támadási hatótávja pedig 175 egységgel lesz nagyobb 12 másodpercig.",
+            "markup": "Aatrox magába szívja ellenfelei vérét, <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% varázserő)</number> varázssebzést</magicDamage> okozva a közelében lévő ellenséges hősöknek. A <attackSpeed>támadási sebessége <number of=\"RAttackSpeed\" times=\"100\" unit=\"%\">40/50/60%</number>-kal</attackSpeed> megnő, a <attention>támadási hatótávja pedig <number of=\"RBonusRange\">175</number> egységgel</attention> lesz nagyobb <number of=\"RDuration\">12</number> másodpercig.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Támadási sebesség",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RBonusRange": [
+                    175
+                ],
+                "RDuration": [
+                    12
+                ],
+                "RRadius": [
+                    550
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxRHeal",
+                    "speed": 1500,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Folyamatos sebzés",
+        "Öngyógyítás"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack"
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack1"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

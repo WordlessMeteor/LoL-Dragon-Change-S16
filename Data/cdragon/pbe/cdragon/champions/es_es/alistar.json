@@ -1,0 +1,724 @@
+{
+    "id": 12,
+    "alias": "Alistar",
+    "name": "Alistar",
+    "title": "El Minotauro",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/12.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 40,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 685,
+        "healthPerLevel": 120,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AlistarPassive",
+            "name": "Rugido triunfal",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_e.png",
+            "ranks": 1,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                950
+            ],
+            "summary": "Alistar carga su rugido al aturdir o desplazar a campeones enemigos o cuando los enemigos cercanos mueren. Cuando está cargado al máximo, se cura a sí mismo y a los campeones aliados cercanos.",
+            "description": "Alistar obtiene una acumulación cada vez que aturde o empuja a un campeón enemigo, o cuando muere un enemigo. Con 7 acumulaciones, Alistar ruge, recupera 5% vida máxima de vida y cura 7% vida máxima de vida a los campeones aliados cercanos.\nLas muertes de campeones enemigos y monstruos épicos de la jungla cargan por completo esta habilidad.",
+            "markup": "Alistar obtiene una acumulación cada vez que <status>aturde</status> o <status>empuja</status> a un campeón enemigo, o cuando muere un enemigo. Con <number of=\"PassiveMaxStacks\">7</number> acumulaciones, Alistar ruge, recupera <healing><number of=\"BaseHeal\">5% vida máxima</number> de vida</healing> y cura <healing><number of=\"AllyHeal\">7% vida máxima</number> de vida</healing> a los campeones aliados cercanos.<br><br>Las muertes de campeones enemigos y monstruos épicos de la jungla cargan por completo esta habilidad.",
+            "values": {
+                "AlistarPassiveAllyHealRatio": [
+                    1.4
+                ],
+                "AlistarPassiveHealRatio": [
+                    0.05
+                ],
+                "PassiveAllyNumHeal": [
+                    15
+                ],
+                "PassiveCooldown": [
+                    3
+                ],
+                "PassiveMaxStacks": [
+                    7
+                ],
+                "PassiveStacksChampionKill": [
+                    7
+                ]
+            },
+            "formulas": {
+                "AllyHeal": {
+                    "text": "7% vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "7% vida máxima",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                },
+                "BaseHeal": {
+                    "text": "5% vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% vida máxima",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AlistarPassiveHealMis",
+                    "speed": 700,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Pulverize",
+            "name": "Pulverización",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                365
+            ],
+            "summary": "Alistar golpea con fuerza el suelo, lo que inflige daño a los enemigos cercanos y los lanza por los aires.",
+            "description": "Alistar golpea el suelo, levanta por los aires a los enemigos durante 1 s e inflige 60/100/140/180/220 (+80% PH) de daño mágico.",
+            "markup": "Alistar golpea el suelo, <status>levanta por los aires</status> a los enemigos durante <number of=\"KnockupDuration\">1</number> s e inflige <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+80% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Daño",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AoERadius": [
+                    375
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "KnockupDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                330
+            ],
+            "displayRange": [
+                365
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Headbutt",
+            "name": "Testarazo",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                650
+            ],
+            "summary": "Alistar propina un cabezazo al objetivo, dañándolo y haciéndolo retroceder.",
+            "description": "Alistar embiste contra un enemigo, lo empuja hacia atrás y le inflige 55/110/165/220/275 (+100% PH) de daño mágico.",
+            "markup": "Alistar embiste contra un enemigo, lo <status>empuja</status> hacia <status>atrás</status> y le inflige <magicDamage><number of=\"TotalDamage\">55/110/165/220/275 (+100% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Daño",
+                    "text": "55/110/165/220/275"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "KnockBackDistance": [
+                    700
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/110/165/220/275 (+100% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                110,
+                                165,
+                                220,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "StunDuration": [
+                            0
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AlistarE",
+            "name": "Pisotear",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_passive.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                350
+            ],
+            "summary": "Alistar pisotea a las unidades enemigas cercanas, ignora la colisión con unidades y obtiene acumulaciones si daña a un campeón enemigo. Con el máximo de acumulaciones, el siguiente ataque básico de Alistar contra un campeón enemigo inflige daño mágico adicional y lo aturde.",
+            "description": "Alistar empieza a pisotear el suelo, se vuelve fantasmal e inflige 80/110/140/170/200 (+70% PH) de daño mágico a lo largo de 5 s a los enemigos cercanos. Cada pulso que daña a un campeón otorga una acumulación.\nAl llegar a 5 acumulaciones, el siguiente ataque de Alistar contra campeones aturde durante 1 s e inflige 20–275 (Nivel 1–18) de daño mágico adicional.",
+            "details": "Las unidades con Fantasmal ignoran la colisión con otras unidades.",
+            "markup": "Alistar empieza a pisotear el suelo, se vuelve fantasmal e inflige <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+70% PH)</number> de daño mágico</magicDamage> a lo largo de <number of=\"Duration\">5</number> s a los enemigos cercanos. Cada pulso que daña a un campeón otorga una acumulación.<br><br>Al llegar a <number of=\"MaxStacks\">5</number> acumulaciones, el siguiente ataque de Alistar contra campeones <status>aturde</status> durante <number of=\"StunDuration\">1</number> s e inflige <magicDamage><number of=\"AttackBonusDamage\">20–275 (Nivel 1–18)</number> de daño mágico adicional</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Daño",
+                    "text": "80/110/140/170/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BonusAARange": [
+                    50
+                ],
+                "Duration": [
+                    5
+                ],
+                "FullChargeDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "ProcDamageBase": [
+                    20
+                ],
+                "ProcDamageScale": [
+                    15
+                ],
+                "Radius": [
+                    350
+                ],
+                "StunDuration": [
+                    1
+                ],
+                "TrampleDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ]
+            },
+            "formulas": {
+                "AttackBonusDamage": {
+                    "text": "20–275 (Nivel 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215,
+                                230,
+                                245,
+                                260,
+                                275
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/110/140/170/200 (+100% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        110,
+                                        140,
+                                        170,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% PH",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Alistar empieza a pisotear el suelo, se vuelve fantasmal e inflige 80/110/140/170/200 (+100% PH) de daño mágico a lo largo de 5 s a los enemigos cercanos. Cada pulso que daña a un campeón otorga una acumulación.\nAl llegar a 5 acumulaciones, el siguiente ataque de Alistar contra campeones aturde durante 1 s e inflige 20–275 (Nivel 1–18) de daño mágico adicional.",
+                    "markup": "Alistar empieza a pisotear el suelo, se vuelve fantasmal e inflige <magicDamage><number of=\"TotalDamage\">80/110/140/170/200 (+100% PH)</number> de daño mágico</magicDamage> a lo largo de <number of=\"Duration\">5</number> s a los enemigos cercanos. Cada pulso que daña a un campeón otorga una acumulación.<br><br>Al llegar a <number of=\"MaxStacks\">5</number> acumulaciones, el siguiente ataque de Alistar contra campeones <status>aturde</status> durante <number of=\"StunDuration\">1</number> s e inflige <magicDamage><number of=\"AttackBonusDamage\">20–275 (Nivel 1–18)</number> de daño mágico adicional</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FerociousHowl",
+            "name": "Voluntad inquebrantable",
+            "icon": "game/assets/characters/alistar/hud/icons2d/alistar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                1
+            ],
+            "summary": "Alistar profiere un gran rugido con el que elimina todos los efectos de control de adversario que le afectan y reduce el daño físico y mágico recibido mientras dura el efecto.",
+            "description": "Alistar elimina inmediatamente todos los efectos de inhabilitación y recibe un 55/65/75% menos de daño durante 7 s.",
+            "markup": "Alistar elimina inmediatamente todos los efectos de <status>inhabilitación</status> y recibe un <number of=\"RDamageReduction\" unit=\"%\">55/65/75%</number> menos de daño durante <number of=\"RDuration\">7</number> s.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Reducción de daño",
+                    "text": "55/65/75%"
+                }
+            ],
+            "values": {
+                "RDamageReduction": [
+                    55,
+                    65,
+                    75
+                ],
+                "RDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RDamageReduction": [
+                            50,
+                            60,
+                            70
+                        ]
+                    },
+                    "description": "Alistar elimina inmediatamente todos los efectos de inhabilitación y recibe un 50/60/70% menos de daño durante 7 s.",
+                    "markup": "Alistar elimina inmediatamente todos los efectos de <status>inhabilitación</status> y recibe un <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> menos de daño durante <number of=\"RDuration\">7</number> s."
+                },
+                "URF": {
+                    "values": {
+                        "RDuration": [
+                            3.5
+                        ]
+                    },
+                    "description": "Alistar elimina inmediatamente todos los efectos de inhabilitación y recibe un 55/65/75% menos de daño durante 3.5 s.",
+                    "markup": "Alistar elimina inmediatamente todos los efectos de <status>inhabilitación</status> y recibe un <number of=\"RDamageReduction\" unit=\"%\">55/65/75%</number> menos de daño durante <number of=\"RDuration\">3.5</number> s."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Control de adversario",
+        "Iniciadora"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03235
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AlistarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "AlistarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "AlistarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

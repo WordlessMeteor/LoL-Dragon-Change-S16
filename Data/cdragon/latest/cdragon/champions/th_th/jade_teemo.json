@@ -1,0 +1,647 @@
+{
+    "id": 60017,
+    "alias": "Jade_Teemo",
+    "name": "Teemo",
+    "title": "หน่วยสอดแนมผู้ว่องไว",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60017.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 21.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 47.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 82,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TeemoPassive",
+            "name": "Camouflage",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_camouflage.png",
+            "ranks": 1,
+            "summary": "หาก Teemo ยืนนิ่งและไม่ทำอะไรเลยเป็นเวลาสั้น ๆ เขาจะเข้าสู่สถานะล่องหนอย่างถาวร หลังจากออกจากสถานะล่องหน Teemo จะได้รับ Element of Surprise ซึ่งเพิ่มความเร็วโจมตีของเขาในช่วงเวลาหนึ่ง",
+            "description": "หาก Teemo ยืนเฉย ๆ เป็นเวลา 2 วินาทีโดยไม่ได้รับความเสียหาย เขาจะล่องหนไปจนกว่าเขาจะขยับ\nเมื่อออกจากสถานะล่องหน Teemo จะได้รับความเร็วโจมตี 40% เป็นเวลา 3 วินาที",
+            "details": "ยูนิตล่องหนจะไม่ถูกเผยตัวนอกจากป้อมปราการหรือ True Sight",
+            "markup": "หาก Teemo ยืนเฉย ๆ เป็นเวลา <number of=\"StealthCooldownDuration\">2</number> วินาทีโดยไม่ได้รับความเสียหาย เขาจะ<keywordStealth>ล่องหน</keywordStealth>ไปจนกว่าเขาจะขยับ<br><br>เมื่อออกจากสถานะ<keywordStealth>ล่องหน</keywordStealth> Teemo จะได้รับ<attackSpeed>ความเร็วโจมตี <number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">40%</number></attackSpeed> เป็นเวลา <number of=\"AttackSpeedDuration\">3</number> วินาที",
+            "values": {
+                "AttackSpeedBonus": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "StealthCooldownDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TeemoQ",
+            "name": "Blinding Dart",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_tranquilizingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 มานา",
+            "range": [
+                680
+            ],
+            "summary": "บดบังทัศนวิสัยของศัตรูด้วยพิษที่รุนแรง พร้อมทั้งสร้างความเสียหายแก่เป้าหมาย และทำให้ศัตรูติดสถานะตาบอด เป็นระยะเวลาช่วงหนึ่ง",
+            "description": "สร้างความเสียหายเวท 80/125/170/215/260 (+70% พลังเวท) หน่วย และติดสถานะตาบอดให้กับเป้าหมายเป็นเวลา 1.5/1.75/2/2.25/2.5 วินาที",
+            "markup": "<mainText>สร้าง<magicDamage>ความเสียหายเวท <number of=\"CalculatedDamage\">80/125/170/215/260 (+70% พลังเวท)</number> หน่วย</magicDamage> และติดสถานะ<status>ตาบอด</status>ให้กับเป้าหมายเป็นเวลา <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number> วินาที </mainText>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายพื้นฐาน",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "ระยะเวลา",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TeemoW",
+            "name": "Move Quick",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_movequick.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "summary": "Teemo วิ่งเล่นไปรอบ ๆ เพิ่มความเร็วเคลื่อนที่จนกว่าเขาจะได้รับความเสียหายจากแชมเปี้ยนหรือป้อมปราการ Teemo สามารถวิ่งเต็มฝีเท้าได้เพื่อเพิ่มโบนัสความเร็วเคลื่อนที่ในช่วงเวลาสั้น ๆ และจะไม่สูญเสียโบนัสไปแม้ว่าจะได้รับความเสียหายก็ตาม",
+            "description": "ติดตัว: Teemo ได้รับความเร็วเคลื่อนที่เพิ่มขึ้น 10/14/18/22/26% เมื่อไม่ถูกโจมตีโดยแชมเปี้ยนศัตรูหรือป้อมปราการเป็นเวลา 5 วินาที\nกดใช้: Teemo วิ่งเต็มฝีเท้า ได้รับความเร็วเคลื่อนที่ 20/28/36/44/52% เป็นเวลา 3 วินาที โบนัสนี้ไม่หายไปเมื่อถูกโจมตี",
+            "markup": "<mainText><spellPassive>ติดตัว: </spellPassive>Teemo ได้รับ<speed>ความเร็วเคลื่อนที่</speed>เพิ่มขึ้น <number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> เมื่อไม่ถูกโจมตีโดยแชมเปี้ยนศัตรูหรือป้อมปราการเป็นเวลา <number of=\"PassiveCooldownOnDamageTaken\">5</number> วินาที<br><br><spellActive>กดใช้: </spellActive>Teemo วิ่งเต็มฝีเท้า ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">20/28/36/44/52%</number></speed> เป็นเวลา <number of=\"ActiveMoveSpeedBuffDuration\">3</number> วินาที โบนัสนี้ไม่หายไปเมื่อถูกโจมตี</mainText>",
+            "levelUp": [
+                {
+                    "name": "ความเร็วเคลื่อนที่ติดตัว",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่แบบกดใช้",
+                    "text": "20/28/36/44/52%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TeemoE",
+            "name": "Toxic Shot",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_poisoneddart.png",
+            "ranks": 5,
+            "range": [
+                680
+            ],
+            "summary": "การโจมตีแต่ละครั้งของ Teemo ติดพิษใส่เป้าหมาย สร้าง⁠ความ⁠เสีย⁠หายเมื่อโจมตีโดนและต่อเนื่องไปอีกระยะหนึ่ง",
+            "description": "การโจมตีปกติของ Teemo ติดพิษใส่เป้าหมาย สร้างความเสียหายเวท 10/20/30/40/50 (+30% พลังเวท) หน่วยทันทีเมื่อโดน และ 6/12/18/24/30 (+10% พลังเวท) หน่วยในทุกวินาที เป็นเวลา 4 วินาที",
+            "markup": "การโจมตีปกติของ Teemo ติดพิษใส่เป้าหมาย สร้าง<magicDamage>ความเสียหายเวท <number of=\"ImpactCalculatedDamage\">10/20/30/40/50 (+30% พลังเวท)</number> หน่วย</magicDamage>ทันทีเมื่อโดน และ <magicDamage><number of=\"TickCalculatedDamage\">6/12/18/24/30 (+10% พลังเวท)</number> หน่วย</magicDamage>ในทุกวินาที เป็นเวลา <number of=\"PoisonDuration\">4</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายจากการใช้โดน",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "ความเสียหายต่อวินาที",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "MonsterMod": [
+                    1.45
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "10/20/30/40/50 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% พลังเวท",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Attack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Crit",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TeemoR",
+            "name": "Noxious Trap",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_archersmark.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                75,
+                100,
+                125
+            ],
+            "costText": "75/100/125 มานา",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                35,
+                31,
+                27
+            ],
+            "range": [
+                230
+            ],
+            "summary": "Teemo วางกับดักพิษระเบิดโดยใช้เห็ดที่เก็บไว้ในกระเป๋าของเขา หากศัตรูเหยียบกับดัก มันจะปล่อยควันพิษออกมา ทำการสโลว์และสร้างความเสียหายต่อเนื่องแก่ศัตรู",
+            "description": "Teemo วางกับดักเห็ดที่จะระเบิดเมื่อถูกเหยียบ สโลว์ศัตรู 30/40/50% และสร้างความเสียหายเวท 200/325/450 (+50% พลังเวท) หน่วยในช่วงเวลา 4 วินาที โดยศัตรูจะถูกเปิดเผยตัวในระหว่างนี้\nกับดักคงอยู่เป็นเวลา 10 นาทีและอยู่ในสถานะล่องหน สกิลนี้เก็บสะสมได้ 3 ชาร์จ (รีเฟรชทุก 35/31/27 วินาที)",
+            "markup": "Teemo วางกับดักเห็ดที่จะระเบิดเมื่อถูกเหยียบ <status>สโลว์</status>ศัตรู <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">200/325/450 (+50% พลังเวท)</number> หน่วย</magicDamage>ในช่วงเวลา <number of=\"DebuffDuration\">4</number> วินาที โดยศัตรูจะถูกเปิดเผยตัวในระหว่างนี้<br><br>กับดักคงอยู่เป็นเวลา <number of=\"MushroomDuration\">10</number> นาทีและอยู่ในสถานะล่องหน สกิลนี้เก็บสะสมได้ 3 ชาร์จ (รีเฟรชทุก 35/31/27 วินาที)",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "75/100/125"
+                },
+                {
+                    "name": "ระยะเวลาเก็บชาร์จ",
+                    "text": "35/31/27"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxAmmo": [
+                    3
+                ],
+                "MushroomDuration": [
+                    10
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                230
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "ความเสียหายต่อเนื่อง",
+        "ซ่อนเร้น"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1300
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1300
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

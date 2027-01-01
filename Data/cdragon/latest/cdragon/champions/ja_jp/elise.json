@@ -1,0 +1,1342 @@
+{
+    "id": 60,
+    "alias": "Elise",
+    "name": "エリス",
+    "title": "蜘蛛の女帝",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 30,
+        "armorPerLevel": 4.5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 109,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 324,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ElisePassive",
+            "name": "蜘蛛の女帝",
+            "icon": "game/assets/characters/elise/hud/icons2d/elisepassive.png",
+            "ranks": 1,
+            "summary": "ヒト形態: スキルが敵に命中するたびに、幼体が1体誕生する。\n蜘蛛形態: 通常攻撃に追加魔法ダメージが付与され、攻撃のたびに体力が回復する。",
+            "description": "エリスは試合開始の時点でアルティメットスキルのレベルが1になっているため、最初からヒト形態と蜘蛛形態を切り替えることができる。\nヒト形態: スキルが命中するたび、眠った状態の幼体を1体獲得する(最大2/3/4/5体)。\n蜘蛛形態: 通常攻撃が14/24/34/44 (+15% 魔力)の魔法ダメージを追加で与え、体力が6/8/10/12 (+8% 魔力)回復する。",
+            "markup": "エリスは試合開始の時点でアルティメットスキルのレベルが1になっているため、最初から<keywordMajor>ヒト形態</keywordMajor>と<keywordMajor>蜘蛛形態</keywordMajor>を切り替えることができる。<br><br><keywordMajor>ヒト形態:</keywordMajor> スキルが命中するたび、眠った状態の<keywordMajor>幼体</keywordMajor>を1体獲得する(最大<number of=\"EliseR:BaseSpiderlingsStored\">2/3/4/5</number>体)。<br><br><keywordMajor>蜘蛛形態</keywordMajor>: 通常攻撃が<magicDamage><number of=\"EliseR:PassiveTotalDamage\">14/24/34/44 (+15% 魔力)</number>の魔法ダメージ</magicDamage>を追加で与え、<healing>体力が<number of=\"EliseR:PassiveTotalHealing\">6/8/10/12 (+8% 魔力)</number></healing>回復する。",
+            "values": {
+                "SpiderlingAPRatio": [
+                    0.15
+                ],
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "EliseR:PassiveTotalDamage": {
+                    "text": "14/24/34/44 (+15% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                24,
+                                34,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 魔力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "EliseR:PassiveTotalHealing": {
+                    "text": "6/8/10/12 (+8% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                8,
+                                10,
+                                12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% 魔力",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{38943004}": {
+                    "text": "5–305 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45,
+                                55,
+                                65,
+                                80,
+                                95,
+                                110,
+                                130,
+                                150,
+                                170,
+                                195,
+                                220,
+                                245,
+                                275,
+                                305
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "EliseR:BaseSpiderlingsStored": {
+                            "text": "4/6/8/10",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4,
+                                        6,
+                                        8,
+                                        10
+                                    ]
+                                }
+                            ]
+                        },
+                        "EliseR:PassiveTotalHealing": {
+                            "text": "10/15/20/25 (+8% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% 魔力",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "エリスは試合開始の時点でアルティメットスキルのレベルが1になっているため、最初からヒト形態と蜘蛛形態を切り替えることができる。\nヒト形態: スキルが命中するたび、眠った状態の幼体を1体獲得する(最大4/6/8/10体)。\n蜘蛛形態: 通常攻撃が14/24/34/44 (+15% 魔力)の魔法ダメージを追加で与え、体力が10/15/20/25 (+8% 魔力)回復する。",
+                    "markup": "エリスは試合開始の時点でアルティメットスキルのレベルが1になっているため、最初から<keywordMajor>ヒト形態</keywordMajor>と<keywordMajor>蜘蛛形態</keywordMajor>を切り替えることができる。<br><br><keywordMajor>ヒト形態:</keywordMajor> スキルが命中するたび、眠った状態の<keywordMajor>幼体</keywordMajor>を1体獲得する(最大<number of=\"EliseR:BaseSpiderlingsStored\">4/6/8/10</number>体)。<br><br><keywordMajor>蜘蛛形態</keywordMajor>: 通常攻撃が<magicDamage><number of=\"EliseR:PassiveTotalDamage\">14/24/34/44 (+15% 魔力)</number>の魔法ダメージ</magicDamage>を追加で与え、<healing>体力が<number of=\"EliseR:PassiveTotalHealing\">10/15/20/25 (+8% 魔力)</number></healing>回復する。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EliseHumanQ",
+            "name": "神経毒/毒牙",
+            "icon": "game/assets/characters/elise/hud/icons2d/elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 マナ",
+            "range": [
+                615
+            ],
+            "summary": "ヒト形態: 対象の敵ユニットにダメージを与える。対象の現在体力が多いほど与えるダメージが増加する。\n蜘蛛形態: 対象の敵ユニットに飛びかかって噛み付く。対象の現在体力が少ないほど与えるダメージが増加する。",
+            "description": "ヒト形態: 毒を注入し、40/70/100/130/160(+現在体力の4% (+3% / 100 魔力))の魔法ダメージを与える。",
+            "details": "対象がモンスターの場合、ヒト形態と蜘蛛形態での体力に応じた割合ダメージは65/85/105/125/145 (+90% 魔力)が上限となる。",
+            "markup": "<keywordMajor>ヒト形態</keywordMajor>: 毒を注入し、<magicDamage><number of=\"BaseDamage\">40/70/100/130/160</number>(+現在体力の<number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">4% (+3% / 100 魔力)</number>)の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "「神経毒」基本ダメージ",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "「毒牙」基本ダメージ",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "モンスターへのダメージ上限",
+                    "text": "65/85/105/125/145"
+                },
+                {
+                    "name": "マナコスト(神経毒)",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "MonsterCapDamage": [
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "SpiderBaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "TargetHPDamage": [
+                    4
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "4% (+3% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 魔力",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "65/85/105/125/145 (+90% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "EliseSpiderQCast",
+                    "name": "毒牙/神経毒",
+                    "icon": "game/assets/characters/elise/hud/icons2d/elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "コスト無し",
+                    "range": [
+                        475
+                    ],
+                    "summary": "蜘蛛形態: 対象の敵ユニットに飛びかかって噛み付く。対象の現在体力が少ないほど与えるダメージが増加する。\nヒト形態: 対象の敵ユニットにダメージを与える。対象の現在体力が多いほど与えるダメージが増加する。",
+                    "description": "蜘蛛形態: 飛びかかって毒の牙でかみつき、50/80/110/140/170(+減少体力の8% (+3% / 100 魔力))の魔法ダメージを与える。",
+                    "details": "「毒牙」は対象に対し、通常攻撃時効果を一度のみ付与する。",
+                    "markup": "<keywordMajor>蜘蛛形態:</keywordMajor> 飛びかかって毒の牙でかみつき、<magicDamage><number of=\"BaseDamage\">50/80/110/140/170</number>(+減少体力の<number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 魔力)</number>)の魔法ダメージ</magicDamage>を与える。",
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ],
+                        "DashSpeed": [
+                            1150
+                        ],
+                        "MonsterCapDamage": [
+                            65,
+                            85,
+                            105,
+                            125,
+                            145
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ],
+                        "UnnamedEffectAmount5": [
+                            0
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 魔力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 魔力",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "65/85/105/125/145 (+90% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 魔力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EliseHumanQ",
+                    "speed": 2200,
+                    "castRange": [
+                        575
+                    ]
+                }
+            ],
+            "castRange": [
+                575
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EliseHumanW",
+            "name": "子蜘蛛爆弾/猛食",
+            "icon": "game/assets/characters/elise/hud/icons2d/elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 マナ",
+            "range": [
+                950
+            ],
+            "summary": "ヒト形態: 毒液が詰まった幼体を放つ。幼体は敵ユニットに近づくと爆発する。\n蜘蛛形態: エリスと幼体の攻撃速度が増加する。",
+            "description": "ヒト形態: 子蜘蛛を1体放つ。この子蜘蛛は指定地点に向かって移動し、敵に接触するか3秒経過すると破裂して60/100/140/180/220 (+75% 魔力)の魔法ダメージを与える。",
+            "details": "蜘蛛形態での自動効果: 幼体の攻撃速度が5/10/15/20/25%増加する。\n蜘蛛形態での発動効果: 3秒間、自身と幼体の攻撃速度が70/85/100/115/130%増加する。",
+            "markup": "<keywordMajor>ヒト形態</keywordMajor>: 子蜘蛛を1体放つ。この子蜘蛛は指定地点に向かって移動し、敵に接触するか3秒経過すると破裂して<magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+75% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "ExplosionSize": [
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ],
+                "UnnamedEffectAmount2": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+75% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "EliseSpiderW",
+                    "name": "猛食/子蜘蛛爆弾",
+                    "icon": "game/assets/characters/elise/hud/icons2d/elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "コスト無し",
+                    "range": [
+                        700
+                    ],
+                    "summary": "エリスと幼体の攻撃速度が増加する。",
+                    "description": "蜘蛛形態での自動効果: 幼体の攻撃速度が5/10/15/20/25%増加する。\n蜘蛛形態での発動効果: 3秒間、自身と幼体の攻撃速度が70/85/100/115/130%増加する。",
+                    "details": "ヒト形態: 子蜘蛛を1体放つ。この子蜘蛛は指定地点に向かって移動し、敵に接触するか3秒経過すると破裂して60/100/140/180/220 (+75% 魔力)の魔法ダメージを与える。",
+                    "markup": "<keywordMajor>蜘蛛形態</keywordMajor>での<spellPassive>自動効果</spellPassive>: <keywordMajor>幼体</keywordMajor>の<attackSpeed>攻撃速度が<number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number></attackSpeed>増加する。<br><br><keywordMajor>蜘蛛形態</keywordMajor>での<spellActive>発動効果</spellActive>: <number of=\"BuffDuration\">3</number>秒間、自身と<keywordMajor>幼体</keywordMajor>の<attackSpeed>攻撃速度が<number of=\"ActiveAttackSpeed\" times=\"100\" unit=\"%\">70/85/100/115/130%</number></attackSpeed>増加する。",
+                    "levelUp": [
+                        {
+                            "name": "自動効果による幼体の攻撃速度増加率",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "発動効果による攻撃速度増加率",
+                            "text": "70/85/100/115/130%"
+                        }
+                    ],
+                    "values": {
+                        "ActiveAttackSpeed": [
+                            0.7,
+                            0.85,
+                            1,
+                            1.15,
+                            1.3
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EliseHumanE",
+            "name": "繭化/蜘蛛の糸",
+            "icon": "game/assets/characters/elise/hud/icons2d/elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                1075
+            ],
+            "summary": "ヒト形態: 繭を放って最初に命中した敵にスタン効果を付与し、ステルス状態の敵を除いて可視状態にする。\n蜘蛛形態: 幼体とともに空中に跳びあがり、指定した敵のもとへ降下し、「蜘蛛の女帝」から得られる追加ダメージと回復量が増加する。",
+            "description": "ヒト形態: 繭を放って最初に命中した敵を1.6/1.8/2/2.2/2.4秒間スタンさせて可視化する。",
+            "details": "蜘蛛形態: エリスと幼体が上空に跳びあがって、最大で2秒間対象指定されなくなり、指定した敵のそばに降下する。降下から5秒間は、「蜘蛛の女帝」による追加ダメージと体力回復効果が40/55/70/85/100%増加する。",
+            "markup": "<keywordMajor>ヒト形態</keywordMajor>: 繭を放って最初に命中した敵を<number of=\"TotalStunDuration\">1.6/1.8/2/2.2/2.4</number>秒間<status>スタン</status>させて可視化する。",
+            "levelUp": [
+                {
+                    "name": "スタン効果時間",
+                    "text": "1.6/1.8/2/2.2/2.4"
+                },
+                {
+                    "name": "クールダウン(繭化)",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "クールダウン(蜘蛛の糸)",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "ダメージと体力回復量増加",
+                    "text": "40/55/70/85/100%"
+                }
+            ],
+            "values": {
+                "BaseStunDuration": [
+                    1.6,
+                    1.8,
+                    2,
+                    2.2,
+                    2.4
+                ],
+                "RappelCooldown": [
+                    22,
+                    21,
+                    20,
+                    19,
+                    18
+                ],
+                "RappelDamageAmp": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalStunDuration": {
+                    "text": "1.6/1.8/2/2.2/2.4",
+                    "parts": [
+                        {
+                            "values": [
+                                1.6,
+                                1.8,
+                                2,
+                                2.2,
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseStunDuration": [
+                            1.9,
+                            2.05,
+                            2.2,
+                            2.35,
+                            2.5
+                        ],
+                        "RappelCooldown": [
+                            17,
+                            16,
+                            15,
+                            14,
+                            13
+                        ],
+                        "RappelDamageAmp": [
+                            60,
+                            75,
+                            90,
+                            105,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "TotalStunDuration": {
+                            "text": "1.9/2.05/2.2/2.35/2.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.9,
+                                        2.05,
+                                        2.2,
+                                        2.35,
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ヒト形態: 繭を放って最初に命中した敵を1.9/2.05/2.2/2.35/2.5秒間スタンさせて可視化する。",
+                    "markup": "<keywordMajor>ヒト形態</keywordMajor>: 繭を放って最初に命中した敵を<number of=\"TotalStunDuration\">1.9/2.05/2.2/2.35/2.5</number>秒間<status>スタン</status>させて可視化する。"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "EliseSpiderE",
+                    "name": "蜘蛛の糸/繭化",
+                    "icon": "game/assets/characters/elise/hud/icons2d/elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        22,
+                        21,
+                        20,
+                        19,
+                        18
+                    ],
+                    "costText": "コスト無し",
+                    "range": [
+                        200
+                    ],
+                    "summary": "空中に跳びあがって短時間敵から対象指定されなくなり、敵を頭上から襲う。",
+                    "description": "蜘蛛形態: エリスと幼体が上空に跳びあがって、最大で2秒間対象指定されなくなり、指定した敵のそばに降下する。降下から5秒間は、「蜘蛛の女帝」による追加ダメージと体力回復効果が40/55/70/85/100%増加する。",
+                    "markup": "<keywordMajor>蜘蛛形態</keywordMajor>: エリスと<keywordMajor>幼体</keywordMajor>が上空に跳びあがって、最大で2秒間対象指定されなくなり、指定した敵のそばに降下する。降下から<number of=\"BuffDuration\">5</number>秒間は、<spellName>「蜘蛛の女帝」</spellName>による追加ダメージと体力回復効果が<number of=\"PBonusIncrease\" times=\"100\" unit=\"%\">40/55/70/85/100%</number>増加する。<br>",
+                    "levelUp": [
+                        {
+                            "name": "クールダウン",
+                            "text": "22/21/20/19/18"
+                        },
+                        {
+                            "name": "「蜘蛛の女帝」効果増加率",
+                            "text": "0.4/0.55/0.7/0.85/1%"
+                        }
+                    ],
+                    "values": {
+                        "BuffDuration": [
+                            5
+                        ],
+                        "PBonusIncrease": [
+                            0.4,
+                            0.55,
+                            0.7,
+                            0.85,
+                            1
+                        ]
+                    },
+                    "modes": {
+                        "CHERRY": {
+                            "values": {
+                                "PBonusIncrease": [
+                                    0.6,
+                                    0.75,
+                                    0.9,
+                                    1.05,
+                                    1.2
+                                ]
+                            },
+                            "description": "蜘蛛形態: エリスと幼体が上空に跳びあがって、最大で2秒間対象指定されなくなり、指定した敵のそばに降下する。降下から5秒間は、「蜘蛛の女帝」による追加ダメージと体力回復効果が60/75/90/105/120%増加する。",
+                            "markup": "<keywordMajor>蜘蛛形態</keywordMajor>: エリスと<keywordMajor>幼体</keywordMajor>が上空に跳びあがって、最大で2秒間対象指定されなくなり、指定した敵のそばに降下する。降下から<number of=\"BuffDuration\">5</number>秒間は、<spellName>「蜘蛛の女帝」</spellName>による追加ダメージと体力回復効果が<number of=\"PBonusIncrease\" times=\"100\" unit=\"%\">60/75/90/105/120%</number>増加する。<br>"
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        900
+                    ],
+                    "displayRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EliseHumanEMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EliseR",
+            "name": "蜘蛛形態",
+            "icon": "game/assets/characters/elise/hud/icons2d/eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                3
+            ],
+            "costText": "コスト無し",
+            "range": [
+                20
+            ],
+            "summary": "恐ろしい蜘蛛の姿になる。射程距離は短くなるが、移動速度が増加して新しいスキルを使用できるようになり、エリスと共に敵を攻撃する幼体の群れを呼び出す。",
+            "description": "ヒト形態: 恐ろしい蜘蛛の姿になる。通常攻撃が近接に変化して、スキルも蜘蛛形態専用のものに変化する。さらに眠っている幼体をすべて呼び起こす。",
+            "details": "幼体は敵に10/20/30/40 (+15% 魔力)の魔法ダメージを与え、範囲攻撃スキルを受けた際はダメージが25%軽減される。\n蜘蛛形態: ヒト形態へと戻り、残されたすべての幼体は眠りにつく。",
+            "markup": "<keywordMajor>ヒト形態</keywordMajor>: 恐ろしい蜘蛛の姿になる。通常攻撃が近接に変化して、スキルも<keywordMajor>蜘蛛形態</keywordMajor>専用のものに変化する。さらに眠っている<keywordMajor>幼体</keywordMajor>をすべて呼び起こす。",
+            "levelUp": [
+                {
+                    "name": "「蜘蛛形態」の追加ダメージ",
+                    "text": "14/24/34/44"
+                },
+                {
+                    "name": "幼体の攻撃力",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "幼体の最大数",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "幼体の物理防御",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "幼体の魔法防御",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "PassiveBonusDamage": [
+                    14,
+                    24,
+                    34,
+                    44
+                ],
+                "PassiveHealing": [
+                    6,
+                    8,
+                    10,
+                    12
+                ],
+                "PassiveMSOnHit": [
+                    0.1
+                ],
+                "SpiderlingAPRatio": [
+                    0.15
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingBonusResist": [
+                    0,
+                    20,
+                    40,
+                    60
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "SpiderlingsStoredCap": [
+                    20
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "14/24/34/44 (+15% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                24,
+                                34,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 魔力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "PassiveTotalHealing": {
+                    "text": "6/8/10/12 (+8% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                8,
+                                10,
+                                12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% 魔力",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+15% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 魔力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{60195651}": {
+                    "text": "14/24/34/44 (+15% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                24,
+                                34,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 魔力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{84a53877}": {
+                    "text": "14/24/34/44 (+15% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                14,
+                                24,
+                                34,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 魔力",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{e5407a95}": {
+                    "text": "19.6/37.2/57.8/81.4/88 (+21/23.25/25.5/27.75/30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                19.6,
+                                37.2,
+                                57.8,
+                                81.4,
+                                88
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "21/23.25/25.5/27.75/30% 魔力",
+                            "values": [
+                                0.21,
+                                0.2325,
+                                0.255,
+                                0.2775,
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseSpiderlingsStored": [
+                            4,
+                            6,
+                            8,
+                            10
+                        ],
+                        "PassiveHealing": [
+                            10,
+                            15,
+                            20,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveTotalHealing": {
+                            "text": "10/15/20/25 (+8% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% 魔力",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "{e5407a95}": {
+                            "text": "22.4/42/64.6/90.2/96.8 (+24/26.25/28.5/30.75/33% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        22.4,
+                                        42,
+                                        64.6,
+                                        90.2,
+                                        96.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24/26.25/28.5/30.75/33% 魔力",
+                                    "values": [
+                                        0.24,
+                                        0.2625,
+                                        0.285,
+                                        0.3075,
+                                        0.33
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "EliseRSpider",
+                    "name": "ヒト形態",
+                    "icon": "game/assets/characters/elise/hud/icons2d/eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        3
+                    ],
+                    "costText": "コスト無し",
+                    "range": [
+                        20
+                    ],
+                    "summary": "ヒト形態に変身する。蜘蛛形態中のボーナスを失う代わりに、スキルを使用すると新たに幼体が誕生する。",
+                    "description": "蜘蛛形態: ヒト形態へと戻り、残されたすべての幼体は眠りにつく。",
+                    "details": "幼体は敵に10/20/30/40 (+15% 魔力)の魔法ダメージを与え、範囲攻撃スキルを受けた際はダメージが25%軽減される。\nヒト形態: 恐ろしい蜘蛛の姿になる。通常攻撃が近接に変化して、スキルも蜘蛛形態専用のものに変化する。さらに眠っている幼体をすべて呼び起こす。",
+                    "markup": "<keywordMajor>蜘蛛形態</keywordMajor>: <keywordMajor>ヒト形態</keywordMajor>へと戻り、残されたすべての<keywordMajor>幼体</keywordMajor>は眠りにつく。",
+                    "levelUp": [
+                        {
+                            "name": "「蜘蛛形態」の追加ダメージ",
+                            "text": "12/22/32/42"
+                        },
+                        {
+                            "name": "幼体の攻撃力",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "幼体の最大数",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "幼体の物理防御",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "幼体の魔法防御",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "modes": {
+                        "CHERRY": {
+                            "values": {
+                                "SpiderlingCap": [
+                                    4,
+                                    6,
+                                    8,
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "変身",
+        "バースト"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01305
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,551 @@
+{
+    "id": 60053,
+    "alias": "Jade_Blitzcrank",
+    "name": "بليتزكرانك",
+    "title": "الغولم البخاري العظيم",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60053.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.16,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.13,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 95,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BlitzcrankManaBarrierIcon",
+            "name": "حاجز المانا",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_manabarrier.png",
+            "ranks": 1,
+            "summary": "عندما يتلقى بليتزكرانك ضررًا أثناء انخفاض صحته، يحصل أولاً على درع يعادل نسبة مئوية من المانا الحالية لديه. يمتلك هذا التأثير فترة تبريد.",
+            "description": "عندما يتلقى بليتزكرانك ضررًا وصحته أقل من 20%، يحصل أولًا على درع يعادل 50% من المانا الحالية لديه لمدة 10ث. يمكن تفعيل حاجز المانا مرة كل 90ث.",
+            "markup": "عندما يتلقى بليتزكرانك ضررًا وصحته أقل من <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">20%</number>، يحصل أولًا على <shield>درع</shield> يعادل <number of=\"ManaRatio\" times=\"100\" unit=\"%\">50%</number> من المانا الحالية لديه لمدة <number of=\"ShieldDuration\">10</number>ث. يمكن تفعيل <spellName>حاجز المانا</spellName> مرة كل <number of=\"Cooldown\">90</number>ث.",
+            "values": {
+                "Cooldown": [
+                    90
+                ],
+                "HealthThreshold": [
+                    0.2
+                ],
+                "ManaRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "MaxHealthThreshold": {
+                    "text": "20% الصحة القصوى",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "20% الصحة القصوى",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BlitzcrankRocketGrab",
+            "name": "القبضة الصاروخية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_rocketgrab.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                140
+            ],
+            "costText": "140 المانا",
+            "range": [
+                1025
+            ],
+            "summary": "يطلق بليتزكرانك يده اليمنى للقبض على خصمٍ في طريقه، فيلحق الضرر به ويسحبه عائدًا إليه.",
+            "description": "يطلق بليتزكرانك يده اليمنى، فيلحق 60/120/180/240/300 (+100% قوة القدرة) ضرر سحر ويصعق الهدف ويسحبه إليه.",
+            "markup": "يطلق بليتزكرانك يده اليمنى، فيلحق <magicDamage><number of=\"TotalDamage\">60/120/180/240/300 (+100% قوة القدرة)</number> ضرر سحر</magicDamage> و<status>يصعق</status> الهدف و<status>يسحبه</status> إليه.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/120/180/240/300 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BlitzcrankRocketGrabMissile",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BlitzcrankOverdrive",
+            "name": "التسارع",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_overdrive.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 المانا",
+            "range": [
+                1
+            ],
+            "summary": "يشحن بليتزكرانك نفسه بشكل فائق ليحصل على سرعة حركة وسرعة هجوم أكبر بشكل واضح.",
+            "description": "يشحن بليتزكرانك نفسه بشكل فائق لزيادة سرعة الحركة بنسبة 16/20/24/28/32% وكذلك سرعة الهجوم بنسبة 30/38/46/54/62% لمدة 8ث.",
+            "markup": "يشحن بليتزكرانك نفسه بشكل فائق لزيادة <speed>سرعة الحركة</speed> بنسبة <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">16/20/24/28/32%</number> وكذلك <attackSpeed>سرعة الهجوم</attackSpeed> بنسبة <number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">30/38/46/54/62%</number> لمدة <number of=\"Duration\">8</number>ث.",
+            "levelUp": [
+                {
+                    "name": "سرعة الحركة",
+                    "text": "16/20/24/28/32%"
+                },
+                {
+                    "name": "سرعة الهجوم",
+                    "text": "30/38/46/54/62%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ],
+                "Duration": [
+                    8
+                ],
+                "MoveSpeedMod": [
+                    0.16,
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BlitzcrankPowerFist",
+            "name": "قبضة القوة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_powerfist.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 المانا",
+            "range": [
+                300
+            ],
+            "summary": "يشحن بليتزكرانك قبضته لجعل هجومه التالي يلحق ضررًا إضافيًا، ويقذف هدفه في الهواء.",
+            "description": "يشحن بليتزكرانك قبضته لجعل هجومه التالي يلحق 200% ضرر الهجوم ضرر مادي ويطيح إلى الأعلى بالهدف.",
+            "markup": "يشحن بليتزكرانك قبضته لجعل هجومه التالي يلحق <physicalDamage><number of=\"TotalDamage\">200% ضرر الهجوم</number> ضرر مادي</physicalDamage> و<status>يطيح إلى الأعلى</status> بالهدف.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "CCDuration": [
+                    0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "200% ضرر الهجوم",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BlitzcrankStaticField",
+            "name": "الحقل الساكن",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blitzcrank_staticfield.png",
+            "ranks": 3,
+            "cooldown": [
+                40
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 المانا",
+            "range": [
+                600
+            ],
+            "summary": "يجعل صواعق البرق تلحق الضرر تلقائيًا بعدو في الجوار. كما يستطيع بليتزكرانك تفعيل هذه القدرة لإلحاق الضرر بالأعداء القريبين وإسكاتهم لفترة وجيزة.",
+            "description": "تأثير كامن: تنطلق أقواس برق من بليتزكرانك لتصيب عدوًا عشوائيًا في الجوار، فتلحق به 100/200/300 (+20% قوة القدرة) ضرر سحر كل 2.5ث.\nتأثير نشط: يلحق 150/275/400 (+100% قوة القدرة) ضرر سحر ويسكت وحدات العدو المحيطة لمدة 0.5ث. يتم تعطيل التأثير الكامن أثناء فترة تبريد الحقل الساكن.",
+            "markup": "<spellPassive>تأثير كامن: </spellPassive>تنطلق أقواس برق من بليتزكرانك لتصيب عدوًا عشوائيًا في الجوار، فتلحق به <magicDamage><number of=\"PassiveDamage\">100/200/300 (+20% قوة القدرة)</number> ضرر سحر</magicDamage> كل <number of=\"PassiveHitRate\">2.5</number>ث.<br><br><spellActive>تأثير نشط: </spellActive>يلحق <magicDamage><number of=\"ActiveDamage\">150/275/400 (+100% قوة القدرة)</number> ضرر سحر</magicDamage> و<status>يسكت</status> وحدات العدو المحيطة لمدة <number of=\"SilenceDuration\">0.5</number>ث. يتم تعطيل التأثير الكامن أثناء فترة تبريد الحقل الساكن.",
+            "levelUp": [
+                {
+                    "name": "ضرر البرق",
+                    "text": "100/200/300"
+                },
+                {
+                    "name": "ضرر التأثير النشط الأساسي",
+                    "text": "150/275/400"
+                }
+            ],
+            "values": {
+                "ActiveAPRatio": [
+                    1
+                ],
+                "ActiveBaseDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "ActiveRange": [
+                    600
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "PassiveHitRate": [
+                    2.5
+                ],
+                "SilenceDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "150/275/400 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveDamage": {
+                    "text": "100/200/300 (+20% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "مبادر",
+        "إعاقة تحكم"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BlitzcrankBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BlitzcrankCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BlitzcrankBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

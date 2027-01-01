@@ -1,0 +1,1135 @@
+{
+    "id": 57,
+    "alias": "Maokai",
+    "name": "Maokai",
+    "title": "il treant demoniaco",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/57.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.8,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.695,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 665,
+        "healthPerLevel": 109,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 375,
+        "manaPerLevel": 43,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MaokaiPassive",
+            "name": "Assorbi magia",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_passive.png",
+            "ranks": 1,
+            "summary": "Inoltre gli attacchi base di Maokai lo curano e infliggono danni in più con una ricarica moderata. Ogni volta che Maokai lancia un'abilità o è colpito dall'abilità di un nemico, questa ricarica si riduce.",
+            "description": "Il prossimo attacco di Maokai ripristina 4–12.8% (Livello 1–18) salute massima salute.\nUsare un'abilità o essere colpito da un'abilità di un campione nemico riduce la ricarica di 4 secondi. Essere colpiti da attacchi o abilità di mostri grandi o epici riduce la ricarica di 1.5 secondo/i.",
+            "markup": "Il prossimo attacco di Maokai ripristina <healing><number of=\"PassiveHealingTotal\">4–12.8% (Livello 1–18) salute massima</number> salute</healing>.<br><br>Usare un'abilità o essere colpito da un'abilità di un campione nemico riduce la ricarica di <number of=\"PassiveCooldownReduction\">4</number> secondi. Essere colpiti da attacchi o abilità di mostri grandi o epici riduce la ricarica di <number of=\"JungPassCooldownReduction\">1.5</number> secondo/i.",
+            "values": {
+                "JungPassCooldownReduction": [
+                    1.5
+                ],
+                "PassiveCooldownReduction": [
+                    4
+                ],
+                "PassiveHealthThreshold": [
+                    0.95
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "30–20 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                29.4118,
+                                28.8235,
+                                28.2353,
+                                27.6471,
+                                27.0588,
+                                26.4706,
+                                25.8824,
+                                25.2941,
+                                24.7059,
+                                24.1176,
+                                23.5294,
+                                22.9412,
+                                22.3529,
+                                21.7647,
+                                21.1765,
+                                20.5882,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealingTotal": {
+                    "text": "4–12.8% (Livello 1–18) salute massima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "4–12.8% (Livello 1–18) salute massima",
+                            "levels": [
+                                0.04,
+                                0.042,
+                                0.044,
+                                0.046,
+                                0.048,
+                                0.05,
+                                0.0565,
+                                0.063,
+                                0.0695,
+                                0.076,
+                                0.0825,
+                                0.089,
+                                0.0955,
+                                0.102,
+                                0.1085,
+                                0.115,
+                                0.1215,
+                                0.128
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveCooldownReduction": [
+                            3
+                        ]
+                    },
+                    "description": "Il prossimo attacco di Maokai ripristina 4–12.8% (Livello 1–18) salute massima salute.\nUsare un'abilità o essere colpito da un'abilità di un campione nemico riduce la ricarica di 3 secondi. Essere colpiti da attacchi o abilità di mostri grandi o epici riduce la ricarica di 1.5 secondo/i.",
+                    "markup": "Il prossimo attacco di Maokai ripristina <healing><number of=\"PassiveHealingTotal\">4–12.8% (Livello 1–18) salute massima</number> salute</healing>.<br><br>Usare un'abilità o essere colpito da un'abilità di un campione nemico riduce la ricarica di <number of=\"PassiveCooldownReduction\">3</number> secondi. Essere colpiti da attacchi o abilità di mostri grandi o epici riduce la ricarica di <number of=\"JungPassCooldownReduction\">1.5</number> secondo/i."
+                },
+                "CHERRY": {
+                    "values": {
+                        "PassiveCooldownReduction": [
+                            3
+                        ]
+                    },
+                    "description": "Il prossimo attacco di Maokai ripristina 4–12.8% (Livello 1–18) salute massima salute.\nUsare un'abilità o essere colpito da un'abilità di un campione nemico riduce la ricarica di 3 secondi. Essere colpiti da attacchi o abilità di mostri grandi o epici riduce la ricarica di 1.5 secondo/i.",
+                    "markup": "Il prossimo attacco di Maokai ripristina <healing><number of=\"PassiveHealingTotal\">4–12.8% (Livello 1–18) salute massima</number> salute</healing>.<br><br>Usare un'abilità o essere colpito da un'abilità di un campione nemico riduce la ricarica di <number of=\"PassiveCooldownReduction\">3</number> secondi. Essere colpiti da attacchi o abilità di mostri grandi o epici riduce la ricarica di <number of=\"JungPassCooldownReduction\">1.5</number> secondo/i."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveCooldownReduction": [
+                            3
+                        ]
+                    },
+                    "description": "Il prossimo attacco di Maokai ripristina 4–12.8% (Livello 1–18) salute massima salute.\nUsare un'abilità o essere colpito da un'abilità di un campione nemico riduce la ricarica di 3 secondi. Essere colpiti da attacchi o abilità di mostri grandi o epici riduce la ricarica di 1.5 secondo/i.",
+                    "markup": "Il prossimo attacco di Maokai ripristina <healing><number of=\"PassiveHealingTotal\">4–12.8% (Livello 1–18) salute massima</number> salute</healing>.<br><br>Usare un'abilità o essere colpito da un'abilità di un campione nemico riduce la ricarica di <number of=\"PassiveCooldownReduction\">3</number> secondi. Essere colpiti da attacchi o abilità di mostri grandi o epici riduce la ricarica di <number of=\"JungPassCooldownReduction\">1.5</number> secondo/i."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MaokaiQ",
+            "name": "Legnata",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Maokai respinge i nemici nelle vicinanze con un'onda d'urto, infliggendo danni magici e rallentando i nemici.",
+            "description": "Maokai picchia per terra con i pugni, infliggendo 75/120/165/210/255 (+50% potere magico) più 2.5/3/3.5/4/4.5% della salute massima del bersaglio in danni magici e rallentando brevemente. I nemici nelle vicinanze vengono anche respinti.",
+            "details": "Quest'abilità infligge 150/160/170/180/190 danni magici in più ai mostri della giungla.",
+            "markup": "Maokai picchia per terra con i pugni, infliggendo <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+50% potere magico)</number> più <number of=\"BasePercentHealth\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5%</number> della salute massima del bersaglio in danni magici</magicDamage> e <status>rallentando</status> brevemente. I nemici nelle vicinanze vengono anche <status>respinti</status>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Salute massima",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "Danni ai mostri",
+                    "text": "150/160/170/180/190"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "7/6.5/6/5.5/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "BasePercentHealth": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "BonusMonsterDamage": [
+                    150,
+                    160,
+                    170,
+                    180,
+                    190
+                ],
+                "KnockbackDistance": [
+                    400
+                ],
+                "KnockbackSpeed": [
+                    950
+                ],
+                "LolipopRadius": [
+                    325
+                ],
+                "NonChampMax": [
+                    9999
+                ],
+                "SlowAmount": [
+                    0.99
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "2.5/3/3.5/4/4.5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/120/165/210/255 (+60% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        120,
+                                        165,
+                                        210,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% potere magico",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Maokai picchia per terra con i pugni, infliggendo 75/120/165/210/255 (+60% potere magico) più 2.5/3/3.5/4/4.5% della salute massima del bersaglio in danni magici e rallentando brevemente. I nemici nelle vicinanze vengono anche respinti.",
+                    "markup": "Maokai picchia per terra con i pugni, infliggendo <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+60% potere magico)</number> più <number of=\"BasePercentHealth\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5%</number> della salute massima del bersaglio in danni magici</magicDamage> e <status>rallentando</status> brevemente. I nemici nelle vicinanze vengono anche <status>respinti</status>."
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "MaokaiQMissile",
+                    "speed": 1600,
+                    "width": 110,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MaokaiW",
+            "name": "Avanzata turbinante",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Maokai si contorce in una massa di radici in movimento. Diventa non bersagliabile e scatta verso il bersaglio. All'arrivo, trattiene il bersaglio.",
+            "description": "Maokai si trasforma in una massa semovente di radici, diventando non bersagliabile e scattando verso un nemico. Quando lo raggiunge, trattiene il nemico per 1/1.1/1.2/1.3/1.4 secondo/i e infligge 60/85/110/135/160 (+40% potere magico) danni magici.",
+            "markup": "Maokai si trasforma in una massa semovente di radici, diventando non bersagliabile e scattando verso un nemico. Quando lo raggiunge, <status>trattiene</status> il nemico per <number of=\"RootDuration\">1/1.1/1.2/1.3/1.4</number> secondo/i e infligge <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Durata trattenimento",
+                    "text": "1/1.1/1.2/1.3/1.4"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DashAcceleration": [
+                    0
+                ],
+                "DashSpeed": [
+                    1300
+                ],
+                "RootDuration": [
+                    1,
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MaokaiE",
+            "name": "Lancio verde",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Maokai lancia un germoglio che sorveglia l'area bersaglio. Ha più effetto nell'erba alta.",
+            "description": "Maokai lancia un germoglio, che rimane di guardia per 30 secondi. I germogli inseguono i nemici vicini, esplodendo all'arrivo per infliggere 50/75/100/125/150 (+25% potere magico) (+5% salute bonus) danni magici e rallentando i nemici circostanti di un 45% per 2 secondi. Se il germoglio colpisce un campione nemico o un mostro epico, riduce di altri 4 secondi la ricarica di Assorbi magia.\nSe piazzati nell'erba alta, i germogli durano invece 30 (+1.5% salute bonus) secondi e causano un'esplosione più grande, infliggendo 100/150/200/250/300 (+50% potere magico) (+10% salute bonus) danni magici per 2 secondi e rallentando i nemici di 45% (+1% / 100 potere magico) (+1% / 100 salute bonus).",
+            "details": "I germogli si muovono con 400–485 (Livello 1–18) velocità di movimento. I germogli nell'erba alta non infliggono danni aumentati ai minion.",
+            "markup": "Maokai lancia un germoglio, che rimane di guardia per <number of=\"SaplingDuration\">30</number> secondi. I germogli inseguono i nemici vicini, esplodendo all'arrivo per infliggere <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+25% potere magico) (+5% salute bonus)</number> danni magici</magicDamage> e <status>rallentando</status> i nemici circostanti di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number> per <number of=\"SlowDuration\">2</number> secondi. Se il germoglio colpisce un campione nemico o un mostro epico, riduce di altri 4 secondi la ricarica di <keywordMajor>Assorbi magia</keywordMajor>.<br><br>Se piazzati nell'erba alta, i germogli durano invece <number of=\"EmpoweredSaplingDuration\">30 (+1.5% salute bonus)</number> secondi e causano un'esplosione più grande, infliggendo <magicDamage><number of=\"TotalEmpoweredDamage\">100/150/200/250/300 (+50% potere magico) (+10% salute bonus)</number> danni magici</magicDamage> per <number of=\"EmpoweredDoTDuration\">2</number> secondi e <status>rallentando</status> i nemici di <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">45% (+1% / 100 potere magico) (+1% / 100 salute bonus)</number>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Danni potenziati",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseAPRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BaseEmpoweredSlowAmount": [
+                    0.45
+                ],
+                "EmpoweredAPRatio": [
+                    0.5
+                ],
+                "EmpoweredBaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "EmpoweredDoTDuration": [
+                    2
+                ],
+                "GrowthDuration": [
+                    0.5
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "SaplingDetectionRadius": [
+                    550
+                ],
+                "SaplingDuration": [
+                    30
+                ],
+                "SlowAmount": [
+                    0.45
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "EmpoweredSaplingDuration": {
+                    "text": "30 (+1.5% salute bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.5% salute bonus",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredSlowAmount": {
+                    "text": "45% (+1% / 100 potere magico) (+1% / 100 salute bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 potere magico",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% / 100 salute bonus",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "SaplingMoveSpeed": {
+                    "text": "400–485 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                405,
+                                410,
+                                415,
+                                420,
+                                425,
+                                430,
+                                435,
+                                440,
+                                445,
+                                450,
+                                455,
+                                460,
+                                465,
+                                470,
+                                475,
+                                480,
+                                485
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+25% potere magico) (+5% salute bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% potere magico",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% salute bonus",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "100/150/200/250/300 (+50% potere magico) (+10% salute bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% salute bonus",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseAPRatio": [
+                            0.2
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "50/75/100/125/150 (+20% potere magico) (+5% salute bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% potere magico",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "5% salute bonus",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "100/150/200/250/300 (+40% potere magico) (+10% salute bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% potere magico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% salute bonus",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Maokai lancia un germoglio, che rimane di guardia per 30 secondi. I germogli inseguono i nemici vicini, esplodendo all'arrivo per infliggere 50/75/100/125/150 (+20% potere magico) (+5% salute bonus) danni magici e rallentando i nemici circostanti di un 45% per 2 secondi. Se il germoglio colpisce un campione nemico o un mostro epico, riduce di altri 4 secondi la ricarica di Assorbi magia.\nSe piazzati nell'erba alta, i germogli durano invece 30 (+1.5% salute bonus) secondi e causano un'esplosione più grande, infliggendo 100/150/200/250/300 (+40% potere magico) (+10% salute bonus) danni magici per 2 secondi e rallentando i nemici di 45% (+1% / 100 potere magico) (+1% / 100 salute bonus).",
+                    "markup": "Maokai lancia un germoglio, che rimane di guardia per <number of=\"SaplingDuration\">30</number> secondi. I germogli inseguono i nemici vicini, esplodendo all'arrivo per infliggere <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+20% potere magico) (+5% salute bonus)</number> danni magici</magicDamage> e <status>rallentando</status> i nemici circostanti di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number> per <number of=\"SlowDuration\">2</number> secondi. Se il germoglio colpisce un campione nemico o un mostro epico, riduce di altri 4 secondi la ricarica di <keywordMajor>Assorbi magia</keywordMajor>.<br><br>Se piazzati nell'erba alta, i germogli durano invece <number of=\"EmpoweredSaplingDuration\">30 (+1.5% salute bonus)</number> secondi e causano un'esplosione più grande, infliggendo <magicDamage><number of=\"TotalEmpoweredDamage\">100/150/200/250/300 (+40% potere magico) (+10% salute bonus)</number> danni magici</magicDamage> per <number of=\"EmpoweredDoTDuration\">2</number> secondi e <status>rallentando</status> i nemici di <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">45% (+1% / 100 potere magico) (+1% / 100 salute bonus)</number>."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseAPRatio": [
+                            0.2
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "50/75/100/125/150 (+20% potere magico) (+5% salute bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% potere magico",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "5% salute bonus",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "100/150/200/250/300 (+40% potere magico) (+10% salute bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% potere magico",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% salute bonus",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Maokai lancia un germoglio, che rimane di guardia per 30 secondi. I germogli inseguono i nemici vicini, esplodendo all'arrivo per infliggere 50/75/100/125/150 (+20% potere magico) (+5% salute bonus) danni magici e rallentando i nemici circostanti di un 45% per 2 secondi. Se il germoglio colpisce un campione nemico o un mostro epico, riduce di altri 4 secondi la ricarica di Assorbi magia.\nSe piazzati nell'erba alta, i germogli durano invece 30 (+1.5% salute bonus) secondi e causano un'esplosione più grande, infliggendo 100/150/200/250/300 (+40% potere magico) (+10% salute bonus) danni magici per 2 secondi e rallentando i nemici di 45% (+1% / 100 potere magico) (+1% / 100 salute bonus).",
+                    "markup": "Maokai lancia un germoglio, che rimane di guardia per <number of=\"SaplingDuration\">30</number> secondi. I germogli inseguono i nemici vicini, esplodendo all'arrivo per infliggere <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+20% potere magico) (+5% salute bonus)</number> danni magici</magicDamage> e <status>rallentando</status> i nemici circostanti di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number> per <number of=\"SlowDuration\">2</number> secondi. Se il germoglio colpisce un campione nemico o un mostro epico, riduce di altri 4 secondi la ricarica di <keywordMajor>Assorbi magia</keywordMajor>.<br><br>Se piazzati nell'erba alta, i germogli durano invece <number of=\"EmpoweredSaplingDuration\">30 (+1.5% salute bonus)</number> secondi e causano un'esplosione più grande, infliggendo <magicDamage><number of=\"TotalEmpoweredDamage\">100/150/200/250/300 (+40% potere magico) (+10% salute bonus)</number> danni magici</magicDamage> per <number of=\"EmpoweredDoTDuration\">2</number> secondi e <status>rallentando</status> i nemici di <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">45% (+1% / 100 potere magico) (+1% / 100 salute bonus)</number>."
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MaokaiEMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        20000
+                    ]
+                },
+                {
+                    "spell": "MaokaiEMissileBrush",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        20000
+                    ]
+                },
+                {
+                    "spell": "MaokaiEMissileBrushTiny",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.35,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MaokaiEMissileBrushTiny2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.35,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MaokaiR",
+            "name": "Presa della natura",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Maokai evoca un enorme muro di rovi e spine che avanza lentamente, danneggiando e trattenendo i nemici che incontra.",
+            "description": "Maokai evoca una colossale ondata di rovi e spine che trattiene i nemici per una durata da 0.75 a 2.25 secondi, aumentando con la distanza percorsa, e infligge 150/225/300 (+75% potere magico) danni magici. Se colpisce un campione, Maokai ottiene 40/50/60% velocità di movimento che decade nell'arco di 2 secondi.",
+            "markup": "Maokai evoca una colossale ondata di rovi e spine che <status>trattiene</status> i nemici per una durata da <number of=\"MinRootDuration\">0.75</number> a <number of=\"MaxRootDuration\">2.25</number> secondi, aumentando con la distanza percorsa, e infligge <magicDamage><number of=\"TotalDamage\">150/225/300 (+75% potere magico)</number> danni magici</magicDamage>. Se colpisce un campione, Maokai ottiene <speed><number of=\"MoveHaste\" times=\"100\" unit=\"%\">40/50/60%</number> velocità di movimento</speed> che decade nell'arco di <number of=\"HasteDuration\">2</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "130/110/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "MaxRootDuration": [
+                    2.25
+                ],
+                "MinRootDuration": [
+                    0.75
+                ],
+                "MoveHaste": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RootDuration": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/225/300 (+75% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% potere magico",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 1.1666666,
+            "missiles": [
+                {
+                    "spell": "MaokaiRMis",
+                    "movement": "accelerating",
+                    "speed": 100,
+                    "width": 120,
+                    "maxSpeed": 750,
+                    "acceleration": 300,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "MaokaiRMisExtra",
+                    "movement": "accelerating",
+                    "speed": 100,
+                    "width": 150,
+                    "maxSpeed": 750,
+                    "acceleration": 300,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "MaokaiRSoundMis",
+                    "movement": "accelerating",
+                    "speed": 150,
+                    "width": 120,
+                    "maxSpeed": 450,
+                    "acceleration": 150,
+                    "castRange": [
+                        2200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Iniziatore",
+        "Effetti di controllo"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00857
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MaokaiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MaokaiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MaokaiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MaokaiFastAttack",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

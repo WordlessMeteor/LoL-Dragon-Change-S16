@@ -1,0 +1,628 @@
+{
+    "id": 60041,
+    "alias": "Jade_Gangplank",
+    "name": "Gangplank",
+    "title": "Hiểm Họa Vùng Saltwater",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60041.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 23.8,
+        "armorPerLevel": 3.3,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 576,
+        "healthPerLevel": 89,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4399999,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GangplankPassive",
+            "name": "Lưỡi Dao Ngấm Rượu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_grogsoakedblade.png",
+            "ranks": 1,
+            "summary": "Các đòn đánh của Gangplank áp dụng hiệu ứng độc, gây sát thương phép mỗi giây và tăng theo cấp độ.",
+            "description": "Đòn đánh thường của Gangplank áp dụng hiệu ứng độc, Làm Chậm Tốc Độ Di Chuyển đi 7% và gây 4–21 (Cấp độ 1–18) sát thương phép mỗi giây trong 3 giây (hiệu ứng cộng dồn tối đa 4 lần).",
+            "markup": "Đòn đánh thường của Gangplank áp dụng hiệu ứng độc, <status>Làm Chậm</status> Tốc Độ Di Chuyển đi <number of=\"MovementSpeedDebuff\" times=\"100\" unit=\"%\">7%</number> và gây <magicDamage><number of=\"TotalDamage\">4–21 (Cấp độ 1–18)</number> sát thương phép</magicDamage> mỗi giây trong <number of=\"DebuffDuration\">3</number> giây (hiệu ứng cộng dồn tối đa <number of=\"MaxStacksTooltip\">4</number> lần).",
+            "values": {
+                "DebuffDuration": [
+                    3
+                ],
+                "MaxStacksTooltip": [
+                    4
+                ],
+                "MovementSpeedDebuff": [
+                    0.07
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "4–21 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GangplankQ",
+            "name": "Đàm Phán",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_parley.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Năng Lượng",
+            "range": [
+                625
+            ],
+            "summary": "Gangplank nhắm bắn và nổ súng vào một đơn vị kẻ địch bằng khẩu súng lục của mình. Nếu Đàm Phán kết liễu mục tiêu, hắn nhận thêm vàng và được hoàn trả một nửa năng lượng tiêu hao.",
+            "description": "Gangplank bắn vào một đơn vị mục tiêu, gây 20/45/70/95/120 (+100% SMCK) sát thương vật lý. Nếu Đàm Phán kết liễu mục tiêu, Gangplank nhận thêm 4/6/8/10/12 vàng và được hoàn lại một nửa năng lượng tiêu hao.\nĐàm Phán có thể chí mạng và áp dụng hiệu ứng đòn đánh như thể một đòn đánh thường cận chiến.\nTổng Vàng Cướp Được: @f2@ vàng",
+            "markup": "Gangplank bắn vào một đơn vị mục tiêu, gây <physicalDamage><number of=\"ShotDamage\">20/45/70/95/120 (+100% SMCK)</number> sát thương vật lý</physicalDamage>. Nếu <spellName>Đàm Phán</spellName> kết liễu mục tiêu, Gangplank nhận thêm <number of=\"GoldGain\">4/6/8/10/12</number> vàng và được hoàn lại một nửa năng lượng tiêu hao.<br><br><spellName>Đàm Phán</spellName> có thể chí mạng và áp dụng hiệu ứng đòn đánh như thể một đòn đánh thường cận chiến.<br><br><gold>Tổng Vàng Cướp Được: @f2@ vàng</gold>",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Vàng Thưởng",
+                    "text": "4/6/8/10/12"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "GoldGain": [
+                    4,
+                    6,
+                    8,
+                    10,
+                    12
+                ],
+                "SpellDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ]
+            },
+            "formulas": {
+                "ShotDamage": {
+                    "text": "20/45/70/95/120 (+100% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GangplankQ",
+                    "speed": 2000,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GangplankW",
+            "name": "Bổ Sung Vitamin",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_removescurvy.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Năng Lượng",
+            "range": [
+                20
+            ],
+            "summary": "Tiêu thụ một lượng lớn trái cây, thanh tẩy mọi hiệu ứng khống chế đang tác động lên bản thân và hồi máu.",
+            "description": "Tiêu thụ một lượng lớn trái cây, thanh tẩy mọi hiệu ứng khống chế đang tác động lên bản thân và hồi lại 80/150/220/290/360 (+100% SMPT) máu.",
+            "markup": "Tiêu thụ một lượng lớn trái cây, thanh tẩy mọi hiệu ứng khống chế đang tác động lên bản thân và <healing>hồi lại</healing> <number of=\"TotalHeal\">80/150/220/290/360 (+100% SMPT)</number> máu.",
+            "levelUp": [
+                {
+                    "name": "Hồi Máu",
+                    "text": "80/150/220/290/360"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    80,
+                    150,
+                    220,
+                    290,
+                    360
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "80/150/220/290/360 (+100% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                150,
+                                220,
+                                290,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GangplankE",
+            "name": "Hào Khí Dâng Cao",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_raisemorale.png",
+            "ranks": 5,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "range": [
+                1200
+            ],
+            "summary": "Gangplank bắn một phát súng lên không trung, tăng sức mạnh công kích và tốc độ di chuyển cho các tướng đồng minh ở gần.",
+            "description": "Nội Tại: Gangplank được tăng 8/10/12/14/16 Sức Mạnh Công Kích và 3/4/5/6/7% Tốc Độ Di Chuyển.\nKích Hoạt: Gangplank bắn súng lục lên không trung, vô hiệu hóa hiệu ứng cường hóa nội tại của bản thân và tăng 14/22/30/38/46 Sức Mạnh Công Kích cùng 10/14/18/22/26% Tốc Độ Di Chuyển trong 7 giây. Các tướng đồng minh ở gần nhận (một nửa chỉ số cộng thêm) 7/11/15/19/23 Sức Mạnh Công Kích và 5/7/9/11/13% Tốc Độ Di Chuyển trong 7 giây.",
+            "markup": "<spellPassive>Nội Tại: </spellPassive>Gangplank được tăng <physicalDamage><number of=\"PassiveAD\">8/10/12/14/16</number> Sức Mạnh Công Kích</physicalDamage> và <speed><number of=\"PassiveMS\" times=\"100\" unit=\"%\">3/4/5/6/7%</number> Tốc Độ Di Chuyển</speed>.<br><br><spellActive>Kích Hoạt: </spellActive>Gangplank bắn súng lục lên không trung, vô hiệu hóa hiệu ứng cường hóa nội tại của bản thân và tăng <physicalDamage><number of=\"ActiveAD\">14/22/30/38/46</number> Sức Mạnh Công Kích</physicalDamage> cùng <speed><number of=\"ActiveMS\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> Tốc Độ Di Chuyển</speed> trong <number of=\"Duration\">7</number> giây. Các tướng đồng minh ở gần nhận (một nửa chỉ số cộng thêm) <physicalDamage><number of=\"{2afc05a4}\">7/11/15/19/23</number> Sức Mạnh Công Kích</physicalDamage> và <speed><number of=\"AllyActiveMS\" times=\"100\" unit=\"%\">5/7/9/11/13%</number> Tốc Độ Di Chuyển</speed> trong <number of=\"Duration\">7</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sức Mạnh Công Kích Nội Tại",
+                    "text": "8/10/12/14/16"
+                },
+                {
+                    "name": "Tốc Độ Di Chuyển Nội Tại",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "Sức Mạnh Công Kích Kích Hoạt",
+                    "text": "14/22/30/38/46"
+                },
+                {
+                    "name": "Tốc Độ Di Chuyển Kích Hoạt",
+                    "text": "10/14/18/22/26%"
+                }
+            ],
+            "values": {
+                "ActiveAD": [
+                    14,
+                    22,
+                    30,
+                    38,
+                    46
+                ],
+                "ActiveMS": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ],
+                "AllyActiveMS": [
+                    0.05,
+                    0.07,
+                    0.09,
+                    0.11,
+                    0.13
+                ],
+                "AllyShareRatio": [
+                    0.5
+                ],
+                "Duration": [
+                    7
+                ],
+                "PassiveAD": [
+                    8,
+                    10,
+                    12,
+                    14,
+                    16
+                ],
+                "PassiveMS": [
+                    0.03,
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07
+                ]
+            },
+            "formulas": {
+                "{2afc05a4}": {
+                    "text": "7/11/15/19/23",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        }
+                    ]
+                },
+                "{a2a00bc1}": {
+                    "text": "0.05/0.07/0.09/0.11/0.13",
+                    "parts": [
+                        {
+                            "values": [
+                                0.05,
+                                0.07,
+                                0.09,
+                                0.11,
+                                0.13
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GangplankR",
+            "name": "Mưa Đại Bác",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gangplank_cannonbarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                20000
+            ],
+            "summary": "Gangplank ra hiệu cho tàu của mình bắn phá một khu vực bất kỳ trên bản đồ, làm chậm kẻ địch và gây sát thương theo thời gian.",
+            "description": "Ra hiệu cho tàu của Gangplank bắn phá một khu vực trong 7 giây, Làm Chậm kẻ địch trong khu vực đó đi 25% trong suốt thời gian hiệu lực. Những quả đại bác trút xuống khu vực, mỗi quả gây 75/120/165 (+20% SMPT) sát thương phép.",
+            "markup": "Ra hiệu cho tàu của Gangplank bắn phá một khu vực trong <number of=\"Duration\">7</number> giây, <status>Làm Chậm</status> kẻ địch trong khu vực đó đi <number of=\"Slow\" times=\"100\" unit=\"%\">25%</number> trong suốt thời gian hiệu lực. Những quả đại bác trút xuống khu vực, mỗi quả gây <magicDamage><number of=\"TotalDamage\">75/120/165 (+20% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "75/120/165"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165
+                ],
+                "Duration": [
+                    7
+                ],
+                "Slow": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165 (+20% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GangplankR_Ball",
+                    "speed": 500,
+                    "castRange": [
+                        20000
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Hiệu Ứng Diện Rộng",
+        "Dồn Sát Thương"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,848 @@
+{
+    "id": 893,
+    "alias": "Aurora",
+    "name": "Aurora",
+    "title": "Dünyalar Arasındaki Cadı",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/893.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 607,
+        "healthPerLevel": 110,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AuroraPassive",
+            "name": "Ruhsal Feragat",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorapassive.png",
+            "ranks": 1,
+            "summary": "Aurora'nın yetenekleri ve saldırıları, hasar verdikleri rakiplerden ruh çıkarır. Çıkarılmış ruhlar Aurora'yı takip eder ve iyileştirir.",
+            "description": "Bir rakibe yetenek veya saldırılarla 3 defa hasar vermek ondan ruh çıkararak azami canının 1% (+2.7% / 100 YG) kadarına eşdeğer miktarda büyü hasarı verir. Ayrıca rakip bir şampiyonsa 4 saniyeliğine bir ruhun Aurora'yı takip ederek onu her saniye 3–20 (Seviye 1–18) (+2% YG) Can iyileştirmesini sağlar.",
+            "details": "Canavarlara yönelik azami cana bağlı büyü hasarı, Aurora'nın seviyesine bağlı olarak en fazla 100-270 olabilir.",
+            "markup": "Bir rakibe yetenek veya saldırılarla 3 defa hasar vermek ondan ruh çıkararak <magicDamage>azami canının <number of=\"ProcDamage\" times=\"100\" unit=\"%\">1% (+2.7% / 100 YG)</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir. Ayrıca rakip bir şampiyonsa <number of=\"SpiritModeDuration\">4</number> saniyeliğine bir ruhun Aurora'yı takip ederek onu her saniye <healing><number of=\"HealCalc\">3–20 (Seviye 1–18) (+2% YG)</number> Can</healing> iyileştirmesini sağlar.",
+            "values": {
+                "BaseHPDamage": [
+                    0.01
+                ],
+                "BonusMsIncrease": [
+                    0.02
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MSIncrease": [
+                    5
+                ],
+                "MonsterMaxDamage": [
+                    90
+                ],
+                "SpiritModeDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusMSCalc": {
+                    "text": "2% (+1.5% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 YG",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "CooldownDuration": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealCalc": {
+                    "text": "3–20 (Seviye 1–18) (+2% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% YG",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedCalc": {
+                    "text": "5–8.6% (Seviye 1–18) (+3% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.054,
+                                0.056,
+                                0.058,
+                                0.06,
+                                0.062,
+                                0.064,
+                                0.066,
+                                0.068,
+                                0.07,
+                                0.072,
+                                0.074,
+                                0.076,
+                                0.078,
+                                0.08,
+                                0.082,
+                                0.084,
+                                0.086
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 YG",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "ProcDamage": {
+                    "text": "1% (+2.7% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.7% / 100 YG",
+                            "values": [
+                                0.00027
+                            ]
+                        }
+                    ]
+                },
+                "{394d1781}": {
+                    "text": "100–270 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270
+                            ]
+                        }
+                    ]
+                },
+                "{406b6e3e}": {
+                    "text": "1% hedefin azami canı (+0.027% YG × hedefin azami canı)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "0.027% YG × hedefin azami canı",
+                            "values": [
+                                0.00027
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1% hedefin azami canı",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AuroraQ",
+            "name": "Çifte Nazar",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraq.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Aurora, isabet alan rakiplere nazar değdiren bir atış yapar. Yeteneği yeniden kullanarak etkin nazarları kendine doğru geri çekebilir ve onun temas ettiği rakiplere hasar verir.",
+            "description": "Belli bir yöne doğru gönderdiği nazar enerjisi, rakiplere 45/70/95/120/145 (+40% YG) Büyü Hasarı verir ve onları 3.5 saniyeliğine lanetler.\nYeniden Kullanım: Nazarı sonlandırıp rakibin ruhunun bir parçasını kendisine doğru çekerek isabet alan rakiplere eksik canlarına bağlı olarak 67.5/105/142.5/180/217.5 (+60% YG) Büyü Hasarı verir. İlkinden sonraki isabetler %20 daha az hasar verir.\nYeteneğin süresi sona ererse Aurora yeteneği otomatik olarak yeniden kullanır.",
+            "details": "Yeniden kullanım minyonlara ve canavarlara %40 Hasar verir.",
+            "markup": "Belli bir yöne doğru gönderdiği nazar enerjisi, rakiplere <magicDamage><number of=\"Damage\">45/70/95/120/145 (+40% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"MarkDuration\">3.5</number> saniyeliğine lanetler.<br><br><recast>Yeniden Kullanım:</recast> Nazarı sonlandırıp rakibin ruhunun bir parçasını kendisine doğru çekerek isabet alan rakiplere eksik canlarına bağlı olarak <magicDamage><number of=\"Q2DamageMax\">67.5/105/142.5/180/217.5 (+60% YG)</number> Büyü Hasarı</magicDamage> verir. İlkinden sonraki isabetler %20 daha az hasar verir.<br><br>Yeteneğin süresi sona ererse Aurora yeteneği otomatik olarak <recast>yeniden kullanır</recast>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "DamageReduction": [
+                    0.2
+                ],
+                "MarkDuration": [
+                    3.5
+                ],
+                "MinionDamageReduction": [
+                    0.1
+                ],
+                "MissingHealthPercentMod": [
+                    0.5
+                ],
+                "Q2BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "Q2MinionMod": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Q2DamageMax": {
+                    "text": "67.5/105/142.5/180/217.5 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                67.5,
+                                105,
+                                142.5,
+                                180,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f7c018c7}": {
+                    "text": "45/70/95/120/145 (+40% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% YG",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AuroraQ",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "AuroraQReturnMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuroraW",
+            "name": "Perdenin Arkası",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Aurora seçili yöne doğru zıplayarak yere indiğinde ruhlar âlemine girer ve kısa süreliğine görünmez olup hareket hızı kazanır.",
+            "description": "Belli bir yöne doğru zıplar. Yere indiğinde 1/1.15/1.3/1.45/1.6 saniyeliğine ruhlar âlemine girerek görünmez olur ve Âlem Zıplayışı etkisi elde ederek %20/25/30/35/40 Hareket Hızı kazanır.\nBir rakip şampiyonu alt etmek bu yeteneğin bekleme süresini sıfırlar.",
+            "markup": "Belli bir yöne doğru zıplar. Yere indiğinde <number of=\"InvisDuration\">1/1.15/1.3/1.45/1.6</number> saniyeliğine ruhlar âlemine girerek <keywordStealth>görünmez</keywordStealth> olur ve <keywordMajor>Âlem Zıplayışı</keywordMajor> etkisi elde ederek <speed>%<number of=\"MoveSpeedBonus\">20/25/30/35/40</number> Hareket Hızı</speed> kazanır.<br><br>Bir rakip şampiyonu alt etmek bu yeteneğin bekleme süresini sıfırlar.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Süre",
+                    "text": "1/1.15/1.3/1.45/1.6"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DashBonusSpeed": [
+                    350
+                ],
+                "InvisDuration": [
+                    1,
+                    1.15,
+                    1.3,
+                    1.45,
+                    1.6
+                ],
+                "JumpDistance": [
+                    300
+                ],
+                "MoveSpeedBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WallCheatDistance": [
+                    450
+                ]
+            },
+            "castTime": 0,
+            "displayRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AuroraE",
+            "name": "Acayiplik",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorae.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Aurora âlemleri birleştirerek isabet alan rakiplere büyü hasarı veren ve onları yavaşlatan bir ruh sihri patlaması gönderir ve hemen ardından geriye zıplar.",
+            "description": "Âlemleri birleştirerek bir alana 80/120/160/200/240 (+70% YG) Büyü Hasarı veren ve isabet alan rakipleri 1 saniye içinde azalarak kaybolacak şekilde %80 yavaşlatan bir ruh büyüsü gönderir.\nAurora yeteneği kullandıktan sonra kısa bir mesafe geriye zıplar.",
+            "markup": "Âlemleri birleştirerek bir alana <magicDamage><number of=\"DamageCalc\">80/120/160/200/240 (+70% YG)</number> Büyü Hasarı</magicDamage> veren ve isabet alan rakipleri <number of=\"SlowDuration\">1</number> saniye içinde azalarak kaybolacak şekilde %<number of=\"SlowPercent\" times=\"-100\">80</number> <status>yavaşlatan</status> bir ruh büyüsü gönderir.<br><br>Aurora yeteneği kullandıktan sonra kısa bir mesafe geriye zıplar.<br>",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "AoELength": [
+                    825
+                ],
+                "AoEWidth": [
+                    175
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "SelfKnockBackDistance": [
+                    250
+                ],
+                "SlowDecay": [
+                    0.85
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160/200/240 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AuroraR",
+            "name": "Dünyalar Arasında",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorar.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Aurora seçili yöne doğru zıplayarak isabet alan rakiplere hasar veren ve onları yavaşlatan bir şok dalgası yayar. Daha sonra içindeki rakipleri yavaşlatan ve Aurora'nın bir ucundan diğerine ışınlanabilmesini sağlayan bir alan oluşturur.",
+            "description": "Belli bir yöne doğru zıplar. Aurora yere indiğinde âlemleri birleştirerek 175/275/375 (+70% YG) Büyü Hasarı veren ve isabet ettiği rakipleri 2 saniyeliğine %30 yavaşlatan bir ruh enerji dalgası gönderir.\nÂlemlerin birleştiği alan 3/3.5/4 saniye boyunca etkin kalıp Aurora'ya 3/3.5/4 saniyeliğine Âlem Zıplayışı etkisi kazandırır ve alanın bir ucundan diğerine gidebilmesini sağlar.\nAlandan çıkmaya veya alana girmeye çalışan rakipler 1.5/1.75/2 saniyeliğine %50 yavaşlar.\nAurora bu yeteneği yeniden kullanarak etkilerini erken sonlandırabilir.",
+            "markup": "Belli bir yöne doğru zıplar. Aurora yere indiğinde âlemleri birleştirerek <magicDamage><number of=\"DamageCalc\">175/275/375 (+70% YG)</number> Büyü Hasarı</magicDamage> veren ve isabet ettiği rakipleri 2 saniyeliğine %<number of=\"SlowPercent\" times=\"-100\">30</number> <status>yavaşlatan</status> bir ruh enerji dalgası gönderir.<br><br>Âlemlerin birleştiği alan <number of=\"AreaDuration\">3/3.5/4</number> saniye boyunca etkin kalıp Aurora'ya <number of=\"AreaDuration\">3/3.5/4</number> saniyeliğine <keywordMajor>Âlem Zıplayışı</keywordMajor> etkisi kazandırır ve alanın bir ucundan diğerine gidebilmesini sağlar.<br><br>Alandan çıkmaya veya alana girmeye çalışan rakipler <number of=\"StunDuration\">1.5/1.75/2</number> saniyeliğine %<number of=\"ExitSlowPercent\" times=\"-100\">50</number> <status>yavaşlar</status>.<br><br>Aurora bu yeteneği <recast>yeniden kullanarak</recast> etkilerini erken sonlandırabilir.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "175/275/375"
+                },
+                {
+                    "name": "Süre",
+                    "text": "3/3.5/4"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    700
+                ],
+                "AreaDuration": [
+                    3,
+                    3.5,
+                    4
+                ],
+                "BaseDamage": [
+                    175,
+                    275,
+                    375
+                ],
+                "ExitBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "ExitSlowPercent": [
+                    -0.5
+                ],
+                "JumpMaxDistance": [
+                    250
+                ],
+                "JumpMinDistance": [
+                    25
+                ],
+                "MSMultiplier": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "175/275/375 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                275,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AuroraRMissile",
+                    "speed": 700,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Anlık Hasar",
+        "Görünmezlik"
+    ],
+    "since": "14.14",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01254
+        }
+    ],
+    "attack": {
+        "castTime": 0.3002021,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AuroraBasicAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AuroraCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AuroraBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

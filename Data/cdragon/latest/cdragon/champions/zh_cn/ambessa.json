@@ -1,0 +1,1359 @@
+{
+    "id": 799,
+    "alias": "Ambessa",
+    "name": "安蓓萨",
+    "title": "铁血狼母",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/799.png",
+    "resource": "能量",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmbessaPassive",
+            "name": "龙犬诡步",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_passive.png",
+            "ranks": 1,
+            "range": [
+                350
+            ],
+            "summary": "在施放技能的同时输入攻击或移动指令，会使安蓓萨在施放技能后冲刺一小段距离，为她的下一次攻击提供额外的攻击距离、伤害和攻击速度，并返还能量。",
+            "description": "在安蓓萨施放技能的起手阶段，下达移动或攻击指令，会让她在技能施放完成后朝该方向冲刺一段距离。\n每次施放都会为她带来一层持续4秒的充能（最多3层）。安蓓萨拥有充能时，获得75攻击距离和50%攻击速度。攻击会消耗一层充能，造成5–25 (等级 1–18) (+20% 额外攻击力)物理伤害并回复40/55/70 (等级 1/7/13)能量。",
+            "details": "在技能或攻击的施放时间或持续时间内发出的指令会被储存。一旦技能或攻击结束，就会执行最近存储的指令。充能攻击的前摇无法取消。在施放技能期间，如果在发出攻击命令之后发出停止指令，将取消安蓓萨的冲刺，但如果目标在距离内，则维持她的攻击指令。",
+            "markup": "在安蓓萨施放技能的起手阶段，下达移动或攻击指令，会让她在技能施放完成后朝该方向冲刺一段距离。<br><br>每次施放都会为她带来一层持续<number of=\"Attack_Buff_Duration\">4</number>秒的充能（最多<number of=\"Attack_Buff_Max_Stacks\">3</number>层）。安蓓萨拥有充能时，获得<attention><number of=\"Attack_Range_Amount\">75</number>攻击距离</attention>和<attackSpeed><number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">50%</number>攻击速度</attackSpeed>。攻击会消耗一层充能，造成<physicalDamage><number of=\"Calc_OnHit_Damage_Flat\">5–25 (等级 1–18) (+20% 额外攻击力)</number>物理伤害</physicalDamage>并回复<keywordMajor><number of=\"Calc_OnHit_Energy_Refund\">40/55/70 (等级 1/7/13)</number>能量</keywordMajor>。",
+            "values": {
+                "Attack_Buff_Duration": [
+                    4
+                ],
+                "Attack_Buff_Max_Stacks": [
+                    3
+                ],
+                "Attack_Range_Amount": [
+                    75
+                ],
+                "Attack_Range_Total": [
+                    200
+                ],
+                "Attack_Speed": [
+                    0.5
+                ],
+                "Buffer_Dash_Distance": [
+                    350
+                ],
+                "Buffer_Dash_Forgiveness_Window": [
+                    0.275
+                ],
+                "Buffer_Dash_Min_Distance": [
+                    175
+                ],
+                "Buffer_Dash_Time": [
+                    0.3
+                ],
+                "Buffer_Dash_W_Forgiveness_Window": [
+                    0.25
+                ],
+                "Buffer_Dash_Wall_Forgiveness": [
+                    500
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Damage_Flat": {
+                    "text": "5–25 (等级 1–18) (+20% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 额外攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Energy_Refund": {
+                    "text": "40/55/70 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70
+                            ]
+                        }
+                    ]
+                },
+                "{01a5d393}": {
+                    "text": "10–50 (等级 1–18) (+40% 额外攻击力)",
+                    "parts": [
+                        {
+                            "by": "bonus ad*crit damage",
+                            "text": "40% 额外攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10–50 (等级 1–18)",
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "770/830/890/950 (等级 1/6/11/16) (+100% 移动速度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                770,
+                                770,
+                                770,
+                                770,
+                                770,
+                                830,
+                                830,
+                                830,
+                                830,
+                                830,
+                                890,
+                                890,
+                                890,
+                                890,
+                                890,
+                                950,
+                                950,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 移动速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d87d470b}": {
+                    "text": "0",
+                    "parts": []
+                }
+            },
+            "castRange": [
+                350
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AmbessaQ",
+            "name": "暗袭 / 裂斩",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 能量",
+            "range": [
+                650
+            ],
+            "summary": "安蓓萨甩出链刃横扫她前方的半圆区域，对被链刃命中的敌人造成额外伤害。击中一个敌人后，该技能在短时间内的下一次施放会发生变化，使她向前方的一条直线猛砸链刃，对命中的首个敌人造成额外伤害。",
+            "description": "暗袭：安蓓萨向前甩出链刃，对打击范围边缘区域的敌人们造成40/60/80/100/120 (+60% 额外攻击力)+4/4.5/5/5.5/6% (+3% / 100 额外攻击力)最大生命值的物理伤害。所有其他敌人受到50%伤害。击中敌人会让裂斩就绪。\n裂斩：安蓓萨向下猛砸她的链刃，对首个命中的敌人造成50/75/100/125/150 (+90% 额外攻击力)+4/4.5/5/5.5/6% (+4% / 100 额外攻击力)最大生命值的物理伤害。所有其他敌人受到50%伤害。",
+            "details": "对野怪额外造成75物理伤害。\n对野怪造成的最大生命值伤害百分比上限为100–300 (等级 1–18)。",
+            "markup": "<spellActive>暗袭</spellActive>：安蓓萨向前甩出链刃，对打击范围边缘区域的敌人们造成<physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+60% 额外攻击力)</number>+<number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+3% / 100 额外攻击力)</number>最大生命值的物理伤害</physicalDamage>。所有其他敌人受到<number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number>伤害。击中敌人会让<spellActive>裂斩</spellActive>就绪。<br><br><spellActive>裂斩</spellActive>：安蓓萨向下猛砸她的链刃，对首个命中的敌人造成<physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+90% 额外攻击力)</number>+<number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+4% / 100 额外攻击力)</number>最大生命值的物理伤害</physicalDamage>。所有其他敌人受到<number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number>伤害。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "暗袭 | 伤害",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "暗袭 | 最大生命值伤害",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "裂斩 | 伤害",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "裂斩 | 最大生命值伤害",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "Damage_1_BAD_Ratio": [
+                    0.6
+                ],
+                "Damage_1_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Damage_1_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_1_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Damage_2_BAD_Ratio": [
+                    0.9
+                ],
+                "Damage_2_Base": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Damage_2_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_2_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Swap_Duration": [
+                    4
+                ],
+                "Swap_Static_Cooldown": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_1_Max": {
+                    "text": "40/60/80/100/120 (+60% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% 额外攻击力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+3% / 100 额外攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 额外攻击力",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Max": {
+                    "text": "50/75/100/125/150 (+90% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 额外攻击力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+4% / 100 额外攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 额外攻击力",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Flat_Bonus": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Percent_Cap": {
+                    "text": "100–300 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "{1442dbe0}": {
+                    "text": "2/2.25/2.5/2.75/3% (+2% / 100 额外攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 额外攻击力",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "{17768f39}": {
+                    "text": "2/2.25/2.5/2.75/3% (+1.5% / 100 额外攻击力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.5% / 100 额外攻击力",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "{3ce89b9e}": {
+                    "text": "25/37.5/50/62.5/75 (+45% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                37.5,
+                                50,
+                                62.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% 额外攻击力",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{a7907b77}": {
+                    "text": "20/30/40/50/60 (+30% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% 额外攻击力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage_1_BAD_Ratio": [
+                            0.45
+                        ],
+                        "Damage_1_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ],
+                        "Damage_2_BAD_Ratio": [
+                            0.7
+                        ],
+                        "Damage_2_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage_1_Max": {
+                            "text": "40/60/80/100/120 (+45% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "45% 额外攻击力",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_1_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+3% / 100 额外攻击力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 额外攻击力",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Max": {
+                            "text": "50/75/100/125/150 (+70% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% 额外攻击力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+4% / 100 额外攻击力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "4% / 100 额外攻击力",
+                                    "values": [
+                                        0.0004
+                                    ]
+                                }
+                            ]
+                        },
+                        "{1442dbe0}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+2% / 100 额外攻击力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 额外攻击力",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "{17768f39}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+1.5% / 100 额外攻击力)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 额外攻击力",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "{3ce89b9e}": {
+                            "text": "25/37.5/50/62.5/75 (+35% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        37.5,
+                                        50,
+                                        62.5,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% 额外攻击力",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a7907b77}": {
+                            "text": "20/30/40/50/60 (+22.5% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "22.5% 额外攻击力",
+                                    "values": [
+                                        0.225
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "暗袭：安蓓萨向前甩出链刃，对打击范围边缘区域的敌人们造成40/60/80/100/120 (+45% 额外攻击力)+2/2.75/3.5/4.25/5% (+3% / 100 额外攻击力)最大生命值的物理伤害。所有其他敌人受到50%伤害。击中敌人会让裂斩就绪。\n裂斩：安蓓萨向下猛砸她的链刃，对首个命中的敌人造成50/75/100/125/150 (+70% 额外攻击力)+2/2.75/3.5/4.25/5% (+4% / 100 额外攻击力)最大生命值的物理伤害。所有其他敌人受到50%伤害。",
+                    "markup": "<spellActive>暗袭</spellActive>：安蓓萨向前甩出链刃，对打击范围边缘区域的敌人们造成<physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+45% 额外攻击力)</number>+<number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+3% / 100 额外攻击力)</number>最大生命值的物理伤害</physicalDamage>。所有其他敌人受到<number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number>伤害。击中敌人会让<spellActive>裂斩</spellActive>就绪。<br><br><spellActive>裂斩</spellActive>：安蓓萨向下猛砸她的链刃，对首个命中的敌人造成<physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+70% 额外攻击力)</number>+<number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+4% / 100 额外攻击力)</number>最大生命值的物理伤害</physicalDamage>。所有其他敌人受到<number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number>伤害。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AmbessaW",
+            "name": "铁令",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 能量",
+            "range": [
+                325
+            ],
+            "summary": "安蓓萨获得一道护盾，在短时间内摆出防守姿势，随后猛砸地面，对附近敌人造成伤害。如果她在防守姿势期间格挡了任何来自非小兵单位的伤害，该技能将造成额外伤害。",
+            "description": "安蓓萨获得持续1.5秒的50–320 (等级 1–18) (+150% 额外攻击力)护盾值，并摆出防守姿势0.5秒。随后猛砸地面，对附近的敌人造成50/75/100/125/150 (+50% 额外攻击力)物理伤害，如果她成功格挡了来自敌方英雄、大型野怪或建筑物的伤害，则造成的伤害值提升至75/112.5/150/187.5/225 (+75% 额外攻击力)物理伤害。",
+            "markup": "安蓓萨获得持续<number of=\"Shield_Duration\">1.5</number>秒的<shield><number of=\"Calc_Shield\">50–320 (等级 1–18) (+150% 额外攻击力)</number>护盾值</shield>，并摆出防守姿势<number of=\"Buff_Duration\">0.5</number>秒。随后猛砸地面，对附近的敌人造成<physicalDamage><number of=\"Calc_Damage_Low\">50/75/100/125/150 (+50% 额外攻击力)</number>物理伤害</physicalDamage>，如果她成功格挡了来自敌方英雄、大型野怪或建筑物的伤害，则造成的伤害值提升至<physicalDamage><number of=\"Calc_Damage_High\">75/112.5/150/187.5/225 (+75% 额外攻击力)</number>物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "伤害",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Buff_Duration": [
+                    0.5
+                ],
+                "DamageADRatio": [
+                    0.5
+                ],
+                "Dash_Delay": [
+                    0.225
+                ],
+                "HighDamageMultiplier": [
+                    1.5
+                ],
+                "Shield_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_High": {
+                    "text": "75/112.5/150/187.5/225 (+75% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 额外攻击力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Low": {
+                    "text": "50/75/100/125/150 (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield": {
+                    "text": "50–320 (等级 1–18) (+150% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65.8824,
+                                81.7647,
+                                97.6471,
+                                113.529,
+                                129.412,
+                                145.294,
+                                161.176,
+                                177.059,
+                                192.941,
+                                208.824,
+                                224.706,
+                                240.588,
+                                256.471,
+                                272.353,
+                                288.235,
+                                304.118,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 额外攻击力",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AmbessaE",
+            "name": "血戮",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 能量",
+            "range": [
+                325
+            ],
+            "summary": "安蓓萨环绕自身挥舞链刃，对附近的敌人们造成伤害和减速。若在施放该技能后使用【龙犬诡步】，则会在冲刺结束时进行第二次打击。",
+            "description": "安蓓萨环绕自身挥舞她的链刃，对敌人们造成40/60/80/100/120 (+50% 额外攻击力)物理伤害和99%减速，这个减速效果会在1秒内持续衰减。来自这个技能的第一段龙犬诡步会触发一次额外打击。",
+            "markup": "安蓓萨环绕自身挥舞她的链刃，对敌人们造成<physicalDamage><number of=\"Calc_Damage_Flat\">40/60/80/100/120 (+50% 额外攻击力)</number>物理伤害</physicalDamage>和<status><number of=\"Slow_Amount\" times=\"100\" unit=\"%\">99%</number></status><status>减速</status>，这个减速效果会在<number of=\"Slow_Duration\">1</number>秒内持续衰减。来自这个技能的第一段<spellName>龙犬诡步</spellName>会触发一次额外打击。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "伤害",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "Damage_Flat_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Flat": {
+                    "text": "40/60/80/100/120 (+50% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 额外攻击力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.225,
+            "castRange": [
+                325
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AmbessaR",
+            "name": "公开处刑",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "costText": "无消耗",
+            "range": [
+                1250
+            ],
+            "summary": "安蓓萨选择一条直线，然后瞬移到直线上相距最远的那个敌方英雄身旁，并在到达后压制该英雄。随后将目标砸向地面，对其造成伤害和晕眩。",
+            "description": "被动：安蓓萨获得10/20/30% 护甲穿透，她的技能会为自身回复生命值，回复量相当于15/17.5/20% (+50% × 生命偷取)的已造成伤害值。\n主动：安蓓萨进入不可阻挡状态，瞬移到一条直线上距离最远的敌方英雄身旁，压制目标0.75秒，然后将其砸向地面，对其造成150/250/350 (+80% 额外攻击力)物理伤害和0.4秒晕眩。",
+            "details": "对抗小兵时的治疗效能为25%，对抗野怪时的治疗效能为25%。",
+            "markup": "<spellPassive>被动：</spellPassive>安蓓萨获得<armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">10/20/30%</number> 护甲穿透</armorPen>，她的技能会为自身<healing>回复生命值，回复量相当于<number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × 生命偷取)</number>的已造成伤害值</healing>。<br><br><spellActive>主动</spellActive>：安蓓萨进入<attention>不可阻挡</attention>状态，瞬移到一条直线上距离最远的敌方英雄身旁，<status>压制</status>目标<number of=\"Suppress_Duration\">0.75</number>秒，然后将其砸向地面，对其造成<physicalDamage><number of=\"Calc_Damage\">150/250/350 (+80% 额外攻击力)</number>物理伤害</physicalDamage>和<number of=\"Stun_Duration\">0.4</number>秒<status>晕眩</status>。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "护甲穿透",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "治疗效果",
+                    "text": "15/17.5/20%"
+                },
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "Armor_Penetration": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Omnivamp": [
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "Omnivamp_LifeStealScaling": [
+                    0.5
+                ],
+                "Omnivamp_MinionMod": [
+                    0.25
+                ],
+                "Omnivamp_MonsterMod": [
+                    0.25
+                ],
+                "Stun_Duration": [
+                    0.4
+                ],
+                "Suppress_Duration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Calc_Damage": {
+                    "text": "150/250/350 (+80% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 额外攻击力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Omnivamp": {
+                    "text": "15/17.5/20% (+50% × 生命偷取)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "life steal",
+                            "text": "50% × 生命偷取",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ],
+                        "Armor_Penetration": [
+                            0.075,
+                            0.15,
+                            0.225
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage": {
+                            "text": "150/250/350 (+70% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% 额外攻击力",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：安蓓萨获得7.5/15/22.5% 护甲穿透，她的技能会为自身回复生命值，回复量相当于15/17.5/20% (+50% × 生命偷取)的已造成伤害值。\n主动：安蓓萨进入不可阻挡状态，瞬移到一条直线上距离最远的敌方英雄身旁，压制目标0.75秒，然后将其砸向地面，对其造成150/250/350 (+70% 额外攻击力)物理伤害和0.4秒晕眩。",
+                    "markup": "<spellPassive>被动：</spellPassive>安蓓萨获得<armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">7.5/15/22.5%</number> 护甲穿透</armorPen>，她的技能会为自身<healing>回复生命值，回复量相当于<number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × 生命偷取)</number>的已造成伤害值</healing>。<br><br><spellActive>主动</spellActive>：安蓓萨进入<attention>不可阻挡</attention>状态，瞬移到一条直线上距离最远的敌方英雄身旁，<status>压制</status>目标<number of=\"Suppress_Duration\">0.75</number>秒，然后将其砸向地面，对其造成<physicalDamage><number of=\"Calc_Damage\">150/250/350 (+70% 额外攻击力)</number>物理伤害</physicalDamage>和<number of=\"Stun_Duration\">0.4</number>秒<status>晕眩</status>。"
+                }
+            },
+            "castTime": 0.7,
+            "castRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "机动",
+        "陷阵"
+    ],
+    "since": "14.22",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0204
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmbessaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

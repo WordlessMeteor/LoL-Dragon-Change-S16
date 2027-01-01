@@ -1,0 +1,996 @@
+{
+    "id": 40,
+    "alias": "Janna",
+    "name": "잔나",
+    "title": "폭풍의 분노",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/40.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 28,
+        "armorPerLevel": 4.5,
+        "attackDamage": 47,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 360,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TailwindSelf",
+            "name": "순풍",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannap.png",
+            "ranks": 1,
+            "range": [
+                1200
+            ],
+            "summary": "아군이 잔나를 향해 움직일 때 이동 속도가 증가합니다.\n잔나가 적중 시 및 서풍으로 추가 이동 속도의 일정 비율만큼 추가 마법 피해를 입힙니다.",
+            "description": "아군 챔피언이 잔나를 향해 움직일 때 이동 속도가 6% 증가합니다.\n잔나가 서풍으로 30% 추가 이동 속도의 추가 마법 피해(적중 시 )를 입힙니다.",
+            "markup": "아군 챔피언이 잔나를 향해 움직일 때 <speed>이동 속도가 <number of=\"MSPercentAlly\" times=\"100\" unit=\"%\">6%</number></speed> 증가합니다.<br><br>잔나가 <keywordMajor>서풍</keywordMajor>으로 <magicDamage><number of=\"BonusDamage\">30% 추가 이동 속도</number>의 추가 마법 피해</magicDamage>(<OnHit>적중 시</OnHit> )를 입힙니다.",
+            "values": {
+                "MSBonusMagicDamage": [
+                    0.3
+                ],
+                "MSPercentAlly": [
+                    0.06
+                ],
+                "MSPercentSelf": [
+                    0
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30% 추가 이동 속도",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "30% 추가 이동 속도",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MSToOnHitConversionRate": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSBonusMagicDamage": [
+                            0.4
+                        ],
+                        "MSPercentAlly": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "40% 추가 이동 속도",
+                            "parts": [
+                                {
+                                    "by": "bonus move speed",
+                                    "text": "40% 추가 이동 속도",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MSToOnHitConversionRate": {
+                            "text": "40%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "아군 챔피언이 잔나를 향해 움직일 때 이동 속도가 8% 증가합니다.\n잔나가 서풍으로 40% 추가 이동 속도의 추가 마법 피해(적중 시 )를 입힙니다.",
+                    "markup": "아군 챔피언이 잔나를 향해 움직일 때 <speed>이동 속도가 <number of=\"MSPercentAlly\" times=\"100\" unit=\"%\">8%</number></speed> 증가합니다.<br><br>잔나가 <keywordMajor>서풍</keywordMajor>으로 <magicDamage><number of=\"BonusDamage\">40% 추가 이동 속도</number>의 추가 마법 피해</magicDamage>(<OnHit>적중 시</OnHit> )를 입힙니다."
+                }
+            },
+            "castRange": [
+                1200
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "HowlingGale",
+            "name": "울부짖는 돌풍",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 마나",
+            "range": [
+                1075
+            ],
+            "summary": "잔나가 기압과 온도를 국지적으로 변경하여 시간이 지나면 점점 커지는 작은 폭풍을 생성합니다. 스킬을 다시 사용하면 폭풍을 날려보낼 수 있습니다. 폭풍은 스킬을 사용한 방향으로 날아가며, 경로에 있는 적들에게 피해를 입히고 공중으로 띄워 올립니다.",
+            "description": "잔나가 3초에 걸쳐 점점 세진 후 경로를 따라 이동하는 회오리바람을 소환합니다. 회오리바람은 55/90/125/160/195 (+50% 주문력)~85/135/185/235/285 (+80% 주문력)의 마법 피해를 입히고 0.5~1.25초 동안 공중으로 띄워 올립니다. 거리, 피해량, 띄워 올리기 지속시간은 회오리바람이 커진 정도에 비례해 증가합니다. 재사용하면 회오리바람이 더 일찍 날아갑니다.",
+            "details": "회오리바람은 매초 커질수록 10/15/20/25/30 (+10% 주문력)의 마법 피해를 추가로 입히고 공중으로 띄워 올리는 시간이 0.25초 늘어나며 이동 거리가 20% 증가합니다. 또한 반드시 1.25초 안에 목표 지점에 도달합니다.",
+            "markup": "잔나가 <number of=\"MaxDuration\">3</number>초에 걸쳐 점점 세진 후 경로를 따라 이동하는 회오리바람을 소환합니다. 회오리바람은 <magicDamage><number of=\"MinimumDamage\">55/90/125/160/195 (+50% 주문력)</number>~<number of=\"MaxDamage\">85/135/185/235/285 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"BaseKnockup\">0.5</number>~<number of=\"MaxKnockup\">1.25</number>초 동안 <status>공중으로 띄워 올립니다</status>. 거리, 피해량, <status>띄워 올리기</status> 지속시간은 회오리바람이 커진 정도에 비례해 증가합니다. <recast>재사용</recast>하면 회오리바람이 더 일찍 날아갑니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "55/90/125/160/195"
+                },
+                {
+                    "name": "충전 시간당 피해 증가량",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "BaseKnockup": [
+                    0.5
+                ],
+                "BaseRange": [
+                    1100
+                ],
+                "BonusDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusRatio": [
+                    0.1
+                ],
+                "ChargeDistancePercent": [
+                    20
+                ],
+                "ChargeKnockup": [
+                    0.25
+                ],
+                "MaxDuration": [
+                    3
+                ],
+                "MinDamage": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "MinimumRatio": [
+                    0.5
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "MissileTravelTime": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "ExtraDamagePerSecondCharged": {
+                    "text": "10/15/20/25/30 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "85/135/185/235/285 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                135,
+                                185,
+                                235,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "MaxKnockup": {
+                    "text": "1.25",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "MinimumDamage": {
+                    "text": "55/90/125/160/195 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamage": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "BonusRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "ExtraDamagePerSecondCharged": {
+                            "text": "20/25/30/35/40 (+20% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 주문력",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "115/165/215/265/315 (+110% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        115,
+                                        165,
+                                        215,
+                                        265,
+                                        315
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% 주문력",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "잔나가 3초에 걸쳐 점점 세진 후 경로를 따라 이동하는 회오리바람을 소환합니다. 회오리바람은 55/90/125/160/195 (+50% 주문력)~115/165/215/265/315 (+110% 주문력)의 마법 피해를 입히고 0.5~1.25초 동안 공중으로 띄워 올립니다. 거리, 피해량, 띄워 올리기 지속시간은 회오리바람이 커진 정도에 비례해 증가합니다. 재사용하면 회오리바람이 더 일찍 날아갑니다.",
+                    "markup": "잔나가 <number of=\"MaxDuration\">3</number>초에 걸쳐 점점 세진 후 경로를 따라 이동하는 회오리바람을 소환합니다. 회오리바람은 <magicDamage><number of=\"MinimumDamage\">55/90/125/160/195 (+50% 주문력)</number>~<number of=\"MaxDamage\">115/165/215/265/315 (+110% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"BaseKnockup\">0.5</number>~<number of=\"MaxKnockup\">1.25</number>초 동안 <status>공중으로 띄워 올립니다</status>. 거리, 피해량, <status>띄워 올리기</status> 지속시간은 회오리바람이 커진 정도에 비례해 증가합니다. <recast>재사용</recast>하면 회오리바람이 더 일찍 날아갑니다."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "HowlingGaleSpell",
+                    "speed": 667.667,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "isChannel": true
+        },
+        {
+            "slot": "W",
+            "spell": "SowTheWind",
+            "name": "서풍",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                -1
+            ],
+            "summary": "잔나가 기본 지속 효과로 정령을 소환하여 이동 속도를 높이고 다른 유닛 사이로 지나갈 수 있게 됩니다. 스킬을 활성화할 경우 적에게 피해를 입히고 이동 속도를 늦출 수 있습니다.",
+            "description": "기본 지속 효과: 잔나의 이동 속도가 6/7/8/9/10% (+2% / 100 주문력) 증가하며 유체화 상태가 됩니다.\n사용 시: 잔나의 원소가 적을 공격하여 2초 동안 20/24/28/32/36% (+6% / 100 주문력) 둔화시키고 55/85/115/145/175 (+50% 주문력)+30% 추가 이동 속도의 마법 피해를 입힙니다.",
+            "details": "유체화 상태인 유닛은 다른 유닛과 충돌하지 않습니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 잔나의 <speed>이동 속도가 <number of=\"TotalMS\" times=\"100\" unit=\"%\">6/7/8/9/10% (+2% / 100 주문력)</number></speed> 증가하며 유체화 상태가 됩니다.<br><br><spellActive>사용 시:</spellActive> 잔나의 원소가 적을 공격하여 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"TotalSlow\" times=\"100\" unit=\"%\">20/24/28/32/36% (+6% / 100 주문력)</number> <status>둔화</status>시키고 <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% 주문력)</number>+<number of=\"TailwindSelf:BonusDamage\">30% 추가 이동 속도</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "둔화",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "기본 지속 효과 이동 속도",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "MSAPRatio": [
+                    0.0002
+                ],
+                "MSPercent": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ]
+            },
+            "formulas": {
+                "TailwindSelf:BonusDamage": {
+                    "text": "30% 추가 이동 속도",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "30% 추가 이동 속도",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "6/7/8/9/10% (+2% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 주문력",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "20/24/28/32/36% (+6% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 주문력",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "TailwindSelf:BonusDamage": {
+                            "text": "40% 추가 이동 속도",
+                            "parts": [
+                                {
+                                    "by": "bonus move speed",
+                                    "text": "40% 추가 이동 속도",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 잔나의 이동 속도가 6/7/8/9/10% (+2% / 100 주문력) 증가하며 유체화 상태가 됩니다.\n사용 시: 잔나의 원소가 적을 공격하여 2초 동안 20/24/28/32/36% (+6% / 100 주문력) 둔화시키고 55/85/115/145/175 (+50% 주문력)+40% 추가 이동 속도의 마법 피해를 입힙니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 잔나의 <speed>이동 속도가 <number of=\"TotalMS\" times=\"100\" unit=\"%\">6/7/8/9/10% (+2% / 100 주문력)</number></speed> 증가하며 유체화 상태가 됩니다.<br><br><spellActive>사용 시:</spellActive> 잔나의 원소가 적을 공격하여 <number of=\"SlowDuration\">2</number>초 동안 <number of=\"TotalSlow\" times=\"100\" unit=\"%\">20/24/28/32/36% (+6% / 100 주문력)</number> <status>둔화</status>시키고 <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% 주문력)</number>+<number of=\"TailwindSelf:BonusDamage\">40% 추가 이동 속도</number>의 마법 피해</magicDamage>를 입힙니다."
+                }
+            },
+            "castTime": 0.245,
+            "missiles": [
+                {
+                    "spell": "SowTheWind",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                -1
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EyeOfTheStorm",
+            "name": "폭풍의 눈",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannae.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 마나",
+            "range": [
+                800
+            ],
+            "summary": "잔나가 방어용 광풍을 만들어 아군 챔피언이나 포탑을 공격에서 보호하고 공격력을 높여줍니다.",
+            "description": "잔나가 4초 동안 아군 챔피언이나 포탑에 80/120/160/200/240 (+55% 주문력)의 피해를 흡수하는 보호막을 부여합니다. 대상은 보호막이 지속되는 동안 10/15/20/25/30 (+10% 주문력)의 공격력을 얻습니다.\n잔나가 스킬로 적 챔피언의 이동을 방해할 때마다 재사용 대기시간의 20%를 돌려받습니다.",
+            "markup": "잔나가 <number of=\"ShieldDuration\">4</number>초 동안 아군 챔피언이나 포탑에 <shield><number of=\"TotalShield\">80/120/160/200/240 (+55% 주문력)</number>의 피해를 흡수하는 보호막</shield>을 부여합니다. 대상은 보호막이 지속되는 동안 <scaleAD><number of=\"TotalAD\">10/15/20/25/30 (+10% 주문력)</number>의 공격력</scaleAD>을 얻습니다.<br><br>잔나가 스킬로 적 챔피언의 이동을 방해할 때마다 재사용 대기시간의 <number of=\"ECDRefundforCC\" times=\"100\" unit=\"%\">20%</number>를 돌려받습니다.",
+            "levelUp": [
+                {
+                    "name": "보호막 흡수량",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "공격력",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADAPRatio": [
+                    0.1
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DecayGracePeriod": [
+                    4
+                ],
+                "ECDRefundforCC": [
+                    0.2
+                ],
+                "EmpowerDuration": [
+                    5
+                ],
+                "EmpowerPercent": [
+                    0
+                ],
+                "ShieldAPRatio": [
+                    0.55
+                ],
+                "ShieldDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalAD": {
+                    "text": "10/15/20/25/30 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/120/160/200/240 (+55% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 주문력",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ReapTheWhirlwind",
+            "name": "계절풍",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannar.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                725
+            ],
+            "summary": "잔나가 자신을 마법의 폭풍으로 둘러싸며 적을 뒤로 밀어냅니다. 폭풍이 잦아들면 능력의 효과가 끝날 때까지 부드러운 바람이 아군을 치료합니다.",
+            "description": "잔나가 마법의 계절풍을 소환하여 주변 적들을 뒤로 밀어낸 후 3초에 걸쳐 주변 아군의 체력을 300/450/600 (+150% 주문력)만큼 회복시킵니다. 이동하거나 스킬을 사용하면 계절풍이 일찍 사라집니다.",
+            "details": "뒤로 밀려난 적은 벽 너머까지 밀려나지 않습니다.",
+            "markup": "잔나가 마법의 계절풍을 소환하여 주변 적들을 <status>뒤로 밀어낸</status> 후 <number of=\"Duration\">3</number>초에 걸쳐 주변 아군의 <healing>체력을 <number of=\"TotalHeal\">300/450/600 (+150% 주문력)</number></healing>만큼 회복시킵니다. 이동하거나 스킬을 사용하면 계절풍이 일찍 사라집니다.",
+            "levelUp": [
+                {
+                    "name": "초당 체력 회복량",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "HealBasePerSecond": [
+                    100,
+                    150,
+                    200
+                ],
+                "KnockbackBaseRange": [
+                    875
+                ],
+                "KnockbackDuration": [
+                    0.5
+                ],
+                "KnockbackGravity": [
+                    10
+                ],
+                "KnockbackSpeed": [
+                    1200
+                ],
+                "MaxKnockback": [
+                    875
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "HealPerSecond": {
+                    "text": "100/150/200 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "300/450/600 (+150% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 주문력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.001,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "군중 제어",
+        "아군 보호"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01818
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JannaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "JannaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "JannaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

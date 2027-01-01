@@ -1,0 +1,989 @@
+{
+    "id": 38,
+    "alias": "Kassadin",
+    "name": "Kassadin",
+    "title": "El Caminante del Vacío",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/38.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 150,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 113,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 87,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VoidStone",
+            "name": "Piedra del Vacío",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_passive.png",
+            "ranks": 1,
+            "summary": "Kassadin recibe menos daño mágico e ignora la colisión con unidades.",
+            "description": "Kassadin recibe un 10% menos de daño mágico y se vuelve fantasmal.",
+            "details": "Las unidades en estado fantasmal pueden atravesar otras unidades.",
+            "markup": "Kassadin recibe un <number of=\"DamageReductionPercent\" times=\"100\" unit=\"%\">10%</number> menos de daño mágico y se vuelve fantasmal.",
+            "values": {
+                "DamageReductionPercent": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NullLance",
+            "name": "Esfera negativa",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Maná",
+            "range": [
+                650
+            ],
+            "summary": "Kassadin dispara una esfera de energía del Vacío contra un objetivo que inflige daño e interrumpe canalizaciones. El excedente de energía envuelve a Kassadin y le otorga un escudo temporal que absorbe daño mágico.",
+            "description": "Kassadin dispara una esfera de energía del Vacío que inflige 65/95/125/155/185 (+80% PH) de daño mágico e interrumpe canalizaciones. Kassadin también obtiene un escudo mágico de 80/110/140/170/200 (+30% PH) durante 1,5 s.",
+            "markup": "Kassadin dispara una esfera de energía del Vacío que inflige <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+80% PH)</number> de daño mágico</magicDamage> e interrumpe canalizaciones. Kassadin también obtiene un <shield>escudo mágico de <number of=\"TotalShield\">80/110/140/170/200 (+30% PH)</number></shield> durante 1,5 s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Cantidad de escudo",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "ShieldAmount": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/110/140/170/200 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/130/160/190/220 (+80% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% PH",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin dispara una esfera de energía del Vacío que inflige 100/130/160/190/220 (+80% PH) de daño mágico e interrumpe canalizaciones. Kassadin también obtiene un escudo mágico de 80/110/140/170/200 (+30% PH) durante 1,5 s.",
+                    "markup": "Kassadin dispara una esfera de energía del Vacío que inflige <magicDamage><number of=\"TotalDamage\">100/130/160/190/220 (+80% PH)</number> de daño mágico</magicDamage> e interrumpe canalizaciones. Kassadin también obtiene un <shield>escudo mágico de <number of=\"TotalShield\">80/110/140/170/200 (+30% PH)</number></shield> durante 1,5 s."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NullLance",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NetherBlade",
+            "name": "Cuchilla infernal",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                1
+            ],
+            "costText": "1 Maná",
+            "range": [
+                1
+            ],
+            "summary": "Pasiva: Los ataques básicos de Kassadin infligen daño mágico adicional. Activa: Los ataques básicos de Kassadin infligen bastante daño mágico adicional y restauran maná.",
+            "description": "Pasiva: Los ataques de Kassadin infligen 25 (+10% PH) de daño mágico adicional.\nActiva: Kassadin carga su cuchilla, lo que provoca que su siguiente ataque inflija 50/75/100/125/150 (+80% PH) de daño mágico y restaure un 4/4.5/5/5.5/6% del maná que le falte, que aumenta hasta un 20/22.5/25/27.5/30% contra campeones.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Los ataques de Kassadin infligen <magicDamage><number of=\"OnHitDamage\">25 (+10% PH)</number> de daño mágico adicional</magicDamage>.<br><br><spellActive>Activa:</spellActive> Kassadin carga su cuchilla, lo que provoca que su siguiente ataque inflija <magicDamage><number of=\"ActiveDamage\">50/75/100/125/150 (+80% PH)</number> de daño mágico</magicDamage> y restaure un <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> del maná que le falte</scaleMana>, que aumenta hasta un <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> contra campeones.",
+            "levelUp": [
+                {
+                    "name": "Daño de la activa",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Restauración de maná básica",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "Restauración de maná contra campeones",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampionMissingManaRatio": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ],
+                "MissingManaRatio": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "PassiveBaseDamage": [
+                    25
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "25 (+10% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            75,
+                            100,
+                            125,
+                            150,
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "75/100/125/150/175 (+80% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% PH",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Los ataques de Kassadin infligen 25 (+10% PH) de daño mágico adicional.\nActiva: Kassadin carga su cuchilla, lo que provoca que su siguiente ataque inflija 75/100/125/150/175 (+80% PH) de daño mágico y restaure un 4/4.5/5/5.5/6% del maná que le falte, que aumenta hasta un 20/22.5/25/27.5/30% contra campeones.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Los ataques de Kassadin infligen <magicDamage><number of=\"OnHitDamage\">25 (+10% PH)</number> de daño mágico adicional</magicDamage>.<br><br><spellActive>Activa:</spellActive> Kassadin carga su cuchilla, lo que provoca que su siguiente ataque inflija <magicDamage><number of=\"ActiveDamage\">75/100/125/150/175 (+80% PH)</number> de daño mágico</magicDamage> y restaure un <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> del maná que le falte</scaleMana>, que aumenta hasta un <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> contra campeones."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "ForcePulse",
+            "name": "Pulso de fuerza",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Maná",
+            "summary": "Kassadin extrae energía de los hechizos lanzados cerca de él. Al cargarse, Kassadin puede utilizar Pulso de fuerza para infligir daño y ralentizar a los enemigos que se encuentren en un cono frente a él.",
+            "description": "Pasiva: Cada vez que se usa una habilidad cerca de Kassadin, se reduce el enfriamiento de Pulso de fuerza en 0.75 s.\nActiva: Kassadin libera un pulso del Vacío que inflige 70/100/130/160/190 (+70% PH) de daño mágico y ralentiza un 50/55/60/65/70% durante 1 s.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Cada vez que se usa una habilidad cerca de Kassadin, se reduce el enfriamiento de <spellName>Pulso de fuerza</spellName> en <number of=\"ReductionPerSpellCast\">0.75</number> s.<br><br><spellActive>Activa:</spellActive> Kassadin libera un pulso del Vacío que inflige <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+70% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> durante <number of=\"SlowDuration\">1</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "ReductionPerSpellCast": [
+                    0.75
+                ],
+                "SlowAmount": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% PH",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Cada vez que se usa una habilidad cerca de Kassadin, se reduce el enfriamiento de Pulso de fuerza en 0.75 s.\nActiva: Kassadin libera un pulso del Vacío que inflige 80/115/150/185/220 (+75% PH) de daño mágico y ralentiza un 50/55/60/65/70% durante 1 s.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Cada vez que se usa una habilidad cerca de Kassadin, se reduce el enfriamiento de <spellName>Pulso de fuerza</spellName> en <number of=\"ReductionPerSpellCast\">0.75</number> s.<br><br><spellActive>Activa:</spellActive> Kassadin libera un pulso del Vacío que inflige <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> durante <number of=\"SlowDuration\">1</number> s."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "ReductionPerSpellCast": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/100/130/160/190 (+65% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% PH",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Cada vez que se usa una habilidad cerca de Kassadin, se reduce el enfriamiento de Pulso de fuerza en 1.5 s.\nActiva: Kassadin libera un pulso del Vacío que inflige 70/100/130/160/190 (+65% PH) de daño mágico y ralentiza un 50/55/60/65/70% durante 1 s.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Cada vez que se usa una habilidad cerca de Kassadin, se reduce el enfriamiento de <spellName>Pulso de fuerza</spellName> en <number of=\"ReductionPerSpellCast\">1.5</number> s.<br><br><spellActive>Activa:</spellActive> Kassadin libera un pulso del Vacío que inflige <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> durante <number of=\"SlowDuration\">1</number> s."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% PH",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Cada vez que se usa una habilidad cerca de Kassadin, se reduce el enfriamiento de Pulso de fuerza en 0.75 s.\nActiva: Kassadin libera un pulso del Vacío que inflige 80/115/150/185/220 (+75% PH) de daño mágico y ralentiza un 50/55/60/65/70% durante 1 s.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Cada vez que se usa una habilidad cerca de Kassadin, se reduce el enfriamiento de <spellName>Pulso de fuerza</spellName> en <number of=\"ReductionPerSpellCast\">0.75</number> s.<br><br><spellActive>Activa:</spellActive> Kassadin libera un pulso del Vacío que inflige <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> durante <number of=\"SlowDuration\">1</number> s."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RiftWalk",
+            "name": "Camino del Vacío",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                5,
+                3.5,
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "range": [
+                500
+            ],
+            "summary": "Kassadin se teleporta a un lugar cercano e inflige daño a las unidades enemigas cercanas. Si se utiliza repetidamente Camino del Vacío en poco tiempo, costará más maná, pero también infligirá daño adicional.",
+            "description": "Kassadin se teleporta a un lugar cercano e inflige 80/95/110 (+50% PH) (+2% maná máximo) de daño mágico.\nCada nuevo uso de esta habilidad en los 15 s siguientes duplica el coste de maná e inflige 35/45/55 (+7% PH) (+1% maná máximo) de daño mágico adicional. El aumento de coste y daño se puede acumular hasta 4 veces.",
+            "markup": "Kassadin se teleporta a un lugar cercano e inflige <magicDamage><number of=\"BaseDamage\">80/95/110 (+50% PH) (+2% maná máximo)</number> de daño mágico</magicDamage>.<br><br>Cada nuevo uso de esta habilidad en los <number of=\"RStackDuration\">15</number> s siguientes duplica el coste de maná e inflige <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% PH) (+1% maná máximo)</number> de daño mágico</magicDamage> adicional. El aumento de coste y daño se puede acumular hasta <number of=\"MaxStacks\">4</number> veces.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/95/110"
+                },
+                {
+                    "name": "Daño por acumulación",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "5/3.5/2"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "APStackRatio": [
+                    0.07
+                ],
+                "BaseCD": [
+                    5,
+                    3.5,
+                    2
+                ],
+                "CastRange": [
+                    500
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "RBaseCost": [
+                    40
+                ],
+                "RBaseDamage": [
+                    80,
+                    95,
+                    110
+                ],
+                "RManaRatio": [
+                    2
+                ],
+                "RStackDuration": [
+                    15
+                ],
+                "RStackManaRatio": [
+                    1
+                ],
+                "RiftWalkBaseDamage": [
+                    70,
+                    90,
+                    110
+                ],
+                "StackDamage": [
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/95/110 (+50% PH) (+2% maná máximo)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% maná máximo",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamage": {
+                    "text": "35/45/55 (+7% PH) (+1% maná máximo)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% PH",
+                            "values": [
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% maná máximo",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            100,
+                            120,
+                            140
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "100/120/140 (+50% PH) (+2% maná máximo)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% maná máximo",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin se teleporta a un lugar cercano e inflige 100/120/140 (+50% PH) (+2% maná máximo) de daño mágico.\nCada nuevo uso de esta habilidad en los 15 s siguientes duplica el coste de maná e inflige 35/45/55 (+7% PH) (+1% maná máximo) de daño mágico adicional. El aumento de coste y daño se puede acumular hasta 4 veces.",
+                    "markup": "Kassadin se teleporta a un lugar cercano e inflige <magicDamage><number of=\"BaseDamage\">100/120/140 (+50% PH) (+2% maná máximo)</number> de daño mágico</magicDamage>.<br><br>Cada nuevo uso de esta habilidad en los <number of=\"RStackDuration\">15</number> s siguientes duplica el coste de maná e inflige <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% PH) (+1% maná máximo)</number> de daño mágico</magicDamage> adicional. El aumento de coste y daño se puede acumular hasta <number of=\"MaxStacks\">4</number> veces."
+                },
+                "URF": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseCD": [
+                            15,
+                            10,
+                            5
+                        ],
+                        "Cooldown": [
+                            4,
+                            3,
+                            2
+                        ],
+                        "MaxStacks": [
+                            2
+                        ],
+                        "RBaseCost": [
+                            50
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/95/110 (+20% PH) (+2% maná máximo)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% PH",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% maná máximo",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin se teleporta a un lugar cercano e inflige 80/95/110 (+20% PH) (+2% maná máximo) de daño mágico.\nCada nuevo uso de esta habilidad en los 15 s siguientes duplica el coste de maná e inflige 35/45/55 (+7% PH) (+1% maná máximo) de daño mágico adicional. El aumento de coste y daño se puede acumular hasta 2 veces.",
+                    "markup": "Kassadin se teleporta a un lugar cercano e inflige <magicDamage><number of=\"BaseDamage\">80/95/110 (+20% PH) (+2% maná máximo)</number> de daño mágico</magicDamage>.<br><br>Cada nuevo uso de esta habilidad en los <number of=\"RStackDuration\">15</number> s siguientes duplica el coste de maná e inflige <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% PH) (+1% maná máximo)</number> de daño mágico</magicDamage> adicional. El aumento de coste y daño se puede acumular hasta <number of=\"MaxStacks\">2</number> veces."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hipercarry",
+        "Movilidad"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01504
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

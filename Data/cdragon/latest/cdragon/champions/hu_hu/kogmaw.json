@@ -1,0 +1,1100 @@
+{
+    "id": 96,
+    "alias": "KogMaw",
+    "name": "Kog'Maw",
+    "title": "a végtelenség szája",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/96.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 4.45,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 500,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.65,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 635,
+        "healthPerLevel": 99,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 325,
+        "manaPerLevel": 40,
+        "manaRegen": 1.75,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KogMawIcathianSurpriseReady",
+            "name": "Ikáthiai meglepetés",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_icathiansurprise.png",
+            "ranks": 1,
+            "summary": "Halála után Kog'Maw 4 másodpercen belül felrobban, és ezzel tényleges sebzést okoz a körülötte álló ellenséges egységeknek.",
+            "description": "A halála után Kog'Maw 4 másodpercig tovább mozoghat, áthaladhat az egységeken, és 10%-kal nő a mozgási sebessége, ami az időtartam alatt 50% mozgási sebességre nő. Az időtartam végén felrobban, és 140–650 (Szint 1–18) tényleges sebzést okoz a közeli ellenfeleknek.",
+            "markup": "A halála után Kog'Maw <number of=\"TooltipPassiveDuration\">4</number> másodpercig tovább mozoghat, áthaladhat az egységeken, és <speed>10%-kal nő a mozgási sebessége</speed>, ami az időtartam alatt <speed><number of=\"TooltipPassiveMS\" times=\"100\" unit=\"%\">50%</number> mozgási sebességre</speed> nő. Az időtartam végén felrobban, és <trueDamage><number of=\"PassiveDamage\">140–650 (Szint 1–18)</number> tényleges sebzést</trueDamage> okoz a közeli ellenfeleknek.",
+            "values": {
+                "TooltipPassiveDuration": [
+                    4
+                ],
+                "TooltipPassiveMS": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PassiveDamage": {
+                    "text": "140–650 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                140,
+                                170,
+                                200,
+                                230,
+                                260,
+                                290,
+                                320,
+                                350,
+                                380,
+                                410,
+                                440,
+                                470,
+                                500,
+                                530,
+                                560,
+                                590,
+                                620,
+                                650
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KogMawIcathianSurprise",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KogMawQ",
+            "name": "Maró köpés",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_causticspittle.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                1175
+            ],
+            "summary": "Kog'Maw egy savas lövedéket lő ki, amely varázssebzést okoz, és rövid ideig emészti a célpont páncélját és varázsellenállását. Ezenkívül megnő Kog'Maw támadási sebessége.",
+            "description": "Passzív: Kog'Maw 5/10/15/20/25% támadási sebességre tesz szert.\nAktív: Kog'Maw maró anyagot köp, amely lövedéket formál, és 80/125/170/215/260 (+90% varázserő) varázssebzést okoz az első eltalált ellenfélnek, aki 4 másodpercre elveszít 16/20/24/28/32% páncélt és varázsellenállást.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Kog'Maw <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> támadási sebességre</attackSpeed> tesz szert.<br><br><spellActive>Aktív:</spellActive> Kog'Maw maró anyagot köp, amely lövedéket formál, és <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek, aki <number of=\"ShredDuration\">4</number> másodpercre elveszít <scaleArmor><number of=\"ShredAmount\" unit=\"%\">16/20/24/28/32%</number> páncélt</scaleArmor> és <scaleMR>varázsellenállást</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Támadási sebesség",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Páncél- és varázsellenállás-csökkentés",
+                    "text": "16/20/24/28/32%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "AttackSpeed": [
+                    0.05,
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "ShredAmount": [
+                    16,
+                    20,
+                    24,
+                    28,
+                    32
+                ],
+                "ShredDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+90% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShredAmount": [
+                            15,
+                            18,
+                            21,
+                            24,
+                            27
+                        ]
+                    },
+                    "description": "Passzív: Kog'Maw 5/10/15/20/25% támadási sebességre tesz szert.\nAktív: Kog'Maw maró anyagot köp, amely lövedéket formál, és 80/125/170/215/260 (+90% varázserő) varázssebzést okoz az első eltalált ellenfélnek, aki 4 másodpercre elveszít 15/18/21/24/27% páncélt és varázsellenállást.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> Kog'Maw <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> támadási sebességre</attackSpeed> tesz szert.<br><br><spellActive>Aktív:</spellActive> Kog'Maw maró anyagot köp, amely lövedéket formál, és <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek, aki <number of=\"ShredDuration\">4</number> másodpercre elveszít <scaleArmor><number of=\"ShredAmount\" unit=\"%\">15/18/21/24/27%</number> páncélt</scaleArmor> és <scaleMR>varázsellenállást</scaleMR>."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "ShredAmount": [
+                            15,
+                            17.5,
+                            20,
+                            22.5,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+100% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% varázserő",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: Kog'Maw 5/10/15/20/25% támadási sebességre tesz szert.\nAktív: Kog'Maw maró anyagot köp, amely lövedéket formál, és 80/125/170/215/260 (+100% varázserő) varázssebzést okoz az első eltalált ellenfélnek, aki 4 másodpercre elveszít 15/17.5/20/22.5/25% páncélt és varázsellenállást.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> Kog'Maw <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> támadási sebességre</attackSpeed> tesz szert.<br><br><spellActive>Aktív:</spellActive> Kog'Maw maró anyagot köp, amely lövedéket formál, és <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek, aki <number of=\"ShredDuration\">4</number> másodpercre elveszít <scaleArmor><number of=\"ShredAmount\" unit=\"%\">15/17.5/20/22.5/25%</number> páncélt</scaleArmor> és <scaleMR>varázsellenállást</scaleMR>."
+                },
+                "KIWI": {
+                    "values": {
+                        "ShredAmount": [
+                            15,
+                            18,
+                            21,
+                            24,
+                            27
+                        ]
+                    },
+                    "description": "Passzív: Kog'Maw 5/10/15/20/25% támadási sebességre tesz szert.\nAktív: Kog'Maw maró anyagot köp, amely lövedéket formál, és 80/125/170/215/260 (+90% varázserő) varázssebzést okoz az első eltalált ellenfélnek, aki 4 másodpercre elveszít 15/18/21/24/27% páncélt és varázsellenállást.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> Kog'Maw <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> támadási sebességre</attackSpeed> tesz szert.<br><br><spellActive>Aktív:</spellActive> Kog'Maw maró anyagot köp, amely lövedéket formál, és <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek, aki <number of=\"ShredDuration\">4</number> másodpercre elveszít <scaleArmor><number of=\"ShredAmount\" unit=\"%\">15/18/21/24/27%</number> páncélt</scaleArmor> és <scaleMR>varázsellenállást</scaleMR>."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KogMawCausticSpittle",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                },
+                {
+                    "spell": "KogMawQ",
+                    "speed": 1650,
+                    "width": 70,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "KogMawQMis",
+                    "speed": 1650,
+                    "width": 70,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KogMawBioArcaneBarrage",
+            "name": "Mágikus bioágyú",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_bioarcanebarrage.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                530
+            ],
+            "summary": "Kog'Maw támadásai nagyobb hatótávolsággal rendelkeznek, és a célpont maximális életerejével arányos találati varázssebzést is okoznak.",
+            "description": "Kog'Maw 8 másodpercre 130/150/170/190/210 támadási hatótávra tesz szert, és a támadásai a célpont maximális életerejének 3/3.75/4.5/5.25/6% (+1.5% / 100 varázserő)-ával egyenlő találati varázssebzést okoznak.",
+            "details": "Legfeljebb 100 varázssebzést okoz a szörnyeknek.",
+            "markup": "Kog'Maw <number of=\"Duration\">8</number> másodpercre <number of=\"Range\">130/150/170/190/210</number> támadási hatótávra tesz szert, és a támadásai a célpont maximális életerejének <magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">3/3.75/4.5/5.25/6% (+1.5% / 100 varázserő)</number>-ával egyenlő  <OnHit>találati</OnHit> varázssebzést</magicDamage> okoznak.",
+            "levelUp": [
+                {
+                    "name": "Hatótáv",
+                    "text": "130/150/170/190/210"
+                },
+                {
+                    "name": "Max. életerővel arányos sebzés",
+                    "text": "3/3.75/4.5/5.25/6%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.015
+                ],
+                "Duration": [
+                    8
+                ],
+                "MaxHealthDamage": [
+                    3,
+                    3.75,
+                    4.5,
+                    5.25,
+                    6
+                ],
+                "MonsterDamageCap": [
+                    100
+                ],
+                "Range": [
+                    130,
+                    150,
+                    170,
+                    190,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "3/3.75/4.5/5.25/6% (+1.5% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.0375,
+                                0.045,
+                                0.0525,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 varázserő",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2.5,
+                            3,
+                            3.5,
+                            4,
+                            4.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2.5/3/3.5/4/4.5% (+1.5% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.025,
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 varázserő",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw 8 másodpercre 130/150/170/190/210 támadási hatótávra tesz szert, és a támadásai a célpont maximális életerejének 2.5/3/3.5/4/4.5% (+1.5% / 100 varázserő)-ával egyenlő találati varázssebzést okoznak.",
+                    "markup": "Kog'Maw <number of=\"Duration\">8</number> másodpercre <number of=\"Range\">130/150/170/190/210</number> támadási hatótávra tesz szert, és a támadásai a célpont maximális életerejének <magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.5% / 100 varázserő)</number>-ával egyenlő  <OnHit>találati</OnHit> varázssebzést</magicDamage> okoznak."
+                },
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2,
+                            2.75,
+                            3.5,
+                            4.25,
+                            5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2/2.75/3.5/4.25/5% (+1.5% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 varázserő",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw 8 másodpercre 130/150/170/190/210 támadási hatótávra tesz szert, és a támadásai a célpont maximális életerejének 2/2.75/3.5/4.25/5% (+1.5% / 100 varázserő)-ával egyenlő találati varázssebzést okoznak.",
+                    "markup": "Kog'Maw <number of=\"Duration\">8</number> másodpercre <number of=\"Range\">130/150/170/190/210</number> támadási hatótávra tesz szert, és a támadásai a célpont maximális életerejének <magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+1.5% / 100 varázserő)</number>-ával egyenlő  <OnHit>találati</OnHit> varázssebzést</magicDamage> okoznak."
+                },
+                "KIWI": {
+                    "values": {
+                        "MaxHealthDamage": [
+                            2.5,
+                            3,
+                            3.5,
+                            4,
+                            4.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealthDamage": {
+                            "text": "2.5/3/3.5/4/4.5% (+1.5% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.025,
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 varázserő",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw 8 másodpercre 130/150/170/190/210 támadási hatótávra tesz szert, és a támadásai a célpont maximális életerejének 2.5/3/3.5/4/4.5% (+1.5% / 100 varázserő)-ával egyenlő találati varázssebzést okoznak.",
+                    "markup": "Kog'Maw <number of=\"Duration\">8</number> másodpercre <number of=\"Range\">130/150/170/190/210</number> támadási hatótávra tesz szert, és a támadásai a célpont maximális életerejének <magicDamage><number of=\"TotalHealthDamage\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.5% / 100 varázserő)</number>-ával egyenlő  <OnHit>találati</OnHit> varázssebzést</magicDamage> okoznak."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KogMawBioArcaneBarrageAttack",
+                    "speed": 1800,
+                    "width": 100,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                530
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KogMawVoidOoze",
+            "name": "Ürességnyálka",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_voidooze.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                55,
+                70,
+                85,
+                100
+            ],
+            "costText": "40/55/70/85/100 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Kog'Maw egy különleges nyálkát lő ki, ami sebez minden ellenséget, amelyen áthalad, és a maga után hagyott ragadós nyom lelassítja a rajta áthaladókat.",
+            "description": "Kog'Maw savat hány, ami 70/110/150/190/230 (+65% varázserő) varázssebzést okoz, és 3 másodpercre nyálkás nyomvonalat hagy hátra. A nyálkába lépő ellenfelek 40/45/50/55/60%-kal lelassulnak.",
+            "markup": "Kog'Maw savat hány, ami <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+65% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"TrailDuration\">3</number> másodpercre nyálkás nyomvonalat hagy hátra. A nyálkába lépő ellenfelek <number of=\"SlowAmount\" unit=\"%\">40/45/50/55/60%</number>-kal <status>lelassulnak</status>.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "40/55/70/85/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "SlowAmount": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+65% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% varázserő",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "SlowAmount": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+100% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% varázserő",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw savat hány, ami 70/110/150/190/230 (+100% varázserő) varázssebzést okoz, és 3 másodpercre nyálkás nyomvonalat hagy hátra. A nyálkába lépő ellenfelek 20/30/40/50/60%-kal lelassulnak.",
+                    "markup": "Kog'Maw savat hány, ami <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+100% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"TrailDuration\">3</number> másodpercre nyálkás nyomvonalat hagy hátra. A nyálkába lépő ellenfelek <number of=\"SlowAmount\" unit=\"%\">20/30/40/50/60%</number>-kal <status>lelassulnak</status>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KogMawVoidOozeMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1360
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KogMawLivingArtillery",
+            "name": "Lélegző ágyú",
+            "icon": "game/assets/characters/kogmaw/hud/icons2d/kogmaw_livingartillery.png",
+            "ranks": 3,
+            "cooldown": [
+                2,
+                1.5,
+                1
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                1300,
+                1550,
+                1800
+            ],
+            "summary": "Kog'Maw egy nagy hatótávolságú lövedéket lő ki, amellyel varázssebzést okoz (ez alacsony életerejű ellenfelek esetében jelentősen megnő), és felfedi a nem láthatatlan célpontokat. A rövid időn belül többször bevetett Lélegző ágyú több manába kerül.",
+            "description": "Kog'Maw savat köp a kijelölt területre, amivel 100/140/180 (+35/40/45% varázserő) (+75% bónusz sebzés) plusz a hiányzó életerő minden 1%-a után további 0.833% varázssebzést okoz, és 2 másodpercre felfedi az eltalált ellenfeleket. A képesség 200/280/360 (+70/80/90% varázserő) (+150% bónusz sebzés) varázssebzést okoz, ha a célpont életereje 40% alatt van.\nHa 8 másodpercen belül újabb lövéseket ad le, azok további 40 manát használnak fel (maximális költség: 400 mana).",
+            "markup": "Kog'Maw savat köp a kijelölt területre, amivel <magicDamage><number of=\"BaseDamageCalc\">100/140/180 (+35/40/45% varázserő) (+75% bónusz sebzés)</number> plusz a hiányzó életerő minden 1%-a után további <number of=\"TooltipMissingHealthDamageAmp\" unit=\"%\">0.833%</number> varázssebzést</magicDamage> okoz, és 2 másodpercre felfedi az eltalált ellenfeleket. A képesség <magicDamage><number of=\"MaxDamageCalc\">200/280/360 (+70/80/90% varázserő) (+150% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, ha a célpont <healing>életereje 40%</healing> alatt van.<br><br>Ha <number of=\"ManaCostDuration\">8</number> másodpercen belül újabb lövéseket ad le, azok további <scaleMana><number of=\"BaseCost\">40</number> manát</scaleMana> használnak fel (maximális költség: <scaleMana><number of=\"ManaCostCap\">400</number> mana</scaleMana>).",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "Hatótáv",
+                    "text": "1300/1550/1800"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "2/1.5/1"
+                },
+                {
+                    "name": "Teljes varázserőarány",
+                    "text": "35/40/45%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "BaseCost": [
+                    40
+                ],
+                "Damage": [
+                    100,
+                    140,
+                    180
+                ],
+                "FinalDamageMult": [
+                    2
+                ],
+                "ManaCostCap": [
+                    400
+                ],
+                "ManaCostDuration": [
+                    8
+                ],
+                "MaxExtraCost": [
+                    360
+                ],
+                "MidDamageMult": [
+                    1.5
+                ],
+                "Range": [
+                    130,
+                    155,
+                    180
+                ],
+                "TooltipMissingHealthDamageAmp": [
+                    0.83333
+                ],
+                "VisionDebuffDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "BaseDamageCalc": {
+                    "text": "100/140/180 (+35/40/45% varázserő) (+75% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/40/45% varázserő",
+                            "values": [
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bónusz sebzés",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "200/280/360 (+70/80/90% varázserő) (+150% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                280,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/80/90% varázserő",
+                            "values": [
+                                0.7,
+                                0.8,
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% bónusz sebzés",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MidDamageCalc": {
+                    "text": "150/210/270 (+52.5/60/67.5% varázserő) (+112.5% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                210,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "52.5/60/67.5% varázserő",
+                            "values": [
+                                0.525,
+                                0.6,
+                                0.675
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "112.5% bónusz sebzés",
+                            "values": [
+                                1.125
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.55,
+                            0.6,
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamageCalc": {
+                            "text": "100/140/180 (+55/60/65% varázserő) (+75% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55/60/65% varázserő",
+                                    "values": [
+                                        0.55,
+                                        0.6,
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% bónusz sebzés",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageCalc": {
+                            "text": "200/280/360 (+110/120/130% varázserő) (+150% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        280,
+                                        360
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110/120/130% varázserő",
+                                    "values": [
+                                        1.1,
+                                        1.2,
+                                        1.3
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% bónusz sebzés",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MidDamageCalc": {
+                            "text": "150/210/270 (+82.5/90/97.5% varázserő) (+112.5% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        210,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "82.5/90/97.5% varázserő",
+                                    "values": [
+                                        0.825,
+                                        0.9,
+                                        0.975
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "112.5% bónusz sebzés",
+                                    "values": [
+                                        1.125
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kog'Maw savat köp a kijelölt területre, amivel 100/140/180 (+55/60/65% varázserő) (+75% bónusz sebzés) plusz a hiányzó életerő minden 1%-a után további 0.833% varázssebzést okoz, és 2 másodpercre felfedi az eltalált ellenfeleket. A képesség 200/280/360 (+110/120/130% varázserő) (+150% bónusz sebzés) varázssebzést okoz, ha a célpont életereje 40% alatt van.\nHa 8 másodpercen belül újabb lövéseket ad le, azok további 40 manát használnak fel (maximális költség: 400 mana).",
+                    "markup": "Kog'Maw savat köp a kijelölt területre, amivel <magicDamage><number of=\"BaseDamageCalc\">100/140/180 (+55/60/65% varázserő) (+75% bónusz sebzés)</number> plusz a hiányzó életerő minden 1%-a után további <number of=\"TooltipMissingHealthDamageAmp\" unit=\"%\">0.833%</number> varázssebzést</magicDamage> okoz, és 2 másodpercre felfedi az eltalált ellenfeleket. A képesség <magicDamage><number of=\"MaxDamageCalc\">200/280/360 (+110/120/130% varázserő) (+150% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, ha a célpont <healing>életereje 40%</healing> alatt van.<br><br>Ha <number of=\"ManaCostDuration\">8</number> másodpercen belül újabb lövéseket ad le, azok további <scaleMana><number of=\"BaseCost\">40</number> manát</scaleMana> használnak fel (maximális költség: <scaleMana><number of=\"ManaCostCap\">400</number> mana</scaleMana>)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1300,
+                1550,
+                1800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Szuperlövész",
+        "Alaptámadás"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01211
+        }
+    ],
+    "attack": {
+        "castTime": 0.24996002,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KogMawBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "KogMawCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "KogMawBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

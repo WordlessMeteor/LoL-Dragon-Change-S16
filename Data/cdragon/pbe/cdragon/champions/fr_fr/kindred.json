@@ -1,0 +1,1267 @@
+{
+    "id": 203,
+    "alias": "Kindred",
+    "name": "Kindred",
+    "title": "Chasseurs éternels",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/203.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 29,
+        "armorPerLevel": 4.7,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KindredPassiveManager",
+            "name": "Marque de Kindred",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_passive.png",
+            "ranks": 1,
+            "summary": "Kindred peut marquer des cibles à chasser. Chaque chasse fructueuse renforce définitivement les compétences de base de Kindred. Toutes les 4 chasses menées à bien, la portée des attaques de base de Kindred augmente également.",
+            "description": "Kindred peut choisir un champion à chasser en cliquant sur les portraits au-dessus de l'inventaire. Kindred choisit également automatiquement certains monstres qui auront une icône sur la minicarte.\nParticiper à l'élimination d'une cible chassée octroie une marque qui renforce Kindred. Après avoir obtenu 4 marques, Kindred gagne 75 de portée d'attaque. Toutes les 3 marques après la quatrième, Kindred gagne 25 de portée d'attaque supplémentaires.\nLes marques renforcent les compétences de base de Kindred :\n• Danse des flèches octroie 5% par effet cumulé de vitesse d'attaque.\n• Frénésie de Loup inflige 1% par effet cumulé des PV actuels en dégâts bonus.\n• Terreur mortelle inflige 0.5% par effet cumulé des PV manquants en dégâts bonus.",
+            "details": "Octroie actuellement @f1@ de portée d'attaque.\nLes monstres chassés changent au fur et à mesure que Kindred gagne des marques. Kindred devra aller de plus en plus loin dans la jungle ennemie et chassera finalement des monstres épiques.",
+            "markup": "Kindred peut choisir un champion à chasser en cliquant sur les portraits au-dessus de l'inventaire. Kindred choisit également automatiquement certains monstres qui auront une icône sur la minicarte.<br><br>Participer à l'élimination d'une cible chassée octroie une <keywordMajor>marque</keywordMajor> qui renforce Kindred. Après avoir obtenu <number of=\"InitialMarkThreshold\">4</number> <keywordMajor>marques</keywordMajor>, Kindred gagne <number of=\"{d34fc902}\">75</number> de portée d'attaque. Toutes les <number of=\"AdditionalMarkThreshold\">3</number> <keywordMajor>marques</keywordMajor> après la quatrième, Kindred gagne <number of=\"RangeIncrease\">25</number> de portée d'attaque supplémentaires.<br><br>Les <keywordMajor>marques</keywordMajor> renforcent les compétences de base de Kindred : <li><spellName>Danse des flèches</spellName> octroie <attackSpeed><number of=\"QMarkBonus\" times=\"100\" unit=\"%\">5% par effet cumulé</number> de vitesse d'attaque</attackSpeed>. <li><spellName>Frénésie de Loup</spellName> inflige <magicDamage><number of=\"WMarkBonus\" times=\"100\" unit=\"%\">1% par effet cumulé</number> des PV actuels en dégâts bonus</magicDamage>. <li><spellName>Terreur mortelle</spellName> inflige <physicalDamage><number of=\"EMarkBonus\" times=\"100\" unit=\"%\">0.5% par effet cumulé</number> des PV manquants en dégâts bonus</physicalDamage>.",
+            "values": {
+                "ASPerMark": [
+                    0.05
+                ],
+                "AdditionalMarkThreshold": [
+                    3
+                ],
+                "BaseHealAmount": [
+                    45
+                ],
+                "EDamagePerMark": [
+                    0.5
+                ],
+                "FirstTierMultiplier": [
+                    3
+                ],
+                "HealAmountPerLevel": [
+                    2
+                ],
+                "InitialMarkThreshold": [
+                    4
+                ],
+                "RangeIncrease": [
+                    25
+                ]
+            },
+            "formulas": {
+                "EMarkBonus": {
+                    "text": "0.5% par effet cumulé",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.5% par effet cumulé",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "QMarkBonus": {
+                    "text": "5% par effet cumulé",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "5% par effet cumulé",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "WMarkBonus": {
+                    "text": "1% par effet cumulé",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1% par effet cumulé",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{d34fc902}": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KindredMonsterBountyLockout",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KindredQ",
+            "name": "Danse des flèches",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                340
+            ],
+            "summary": "Kindred fait une cabriole et tire sur un maximum de trois cibles proches.",
+            "description": "Kindred fait une cabriole et tire sur un maximum de 3 ennemis, infligeant 40/65/90/115/140 (+75% dégâts d'attaque supplémentaires) pts de dégâts physiques et gagnant 35% (+5% par effet cumulé) vitesse d'attaque pendant 4 sec.\nÀ l'intérieur de Frénésie de Loup, le délai de récupération de cette compétence est réduit à 4/3.5/3/2.5/2 sec.",
+            "details": "La vitesse d'attaque augmente avec le nombre de marques obtenues.",
+            "markup": "Kindred fait une cabriole et tire sur un maximum de 3 ennemis, infligeant <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> et gagnant <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% par effet cumulé)</number> vitesse d'attaque</attackSpeed> pendant <number of=\"BaseASDuration\">4</number> sec.<br><br>À l'intérieur de <spellName>Frénésie de Loup</spellName>, le délai de récupération de cette compétence est réduit à <number of=\"CDNewValue\">4/3.5/3/2.5/2</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Délai de récupération de Frénésie de Loup",
+                    "text": "4/3.5/3/2.5/2"
+                }
+            ],
+            "values": {
+                "BaseASDuration": [
+                    4
+                ],
+                "BaseBonusAS": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "CDNewValue": [
+                    4,
+                    3.5,
+                    3,
+                    2.5,
+                    2
+                ],
+                "DashSpeed": [
+                    500
+                ],
+                "DashSpeedScaling": [
+                    12
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/65/90/115/140 (+75% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalQAttackSpeed": {
+                    "text": "35% (+5% par effet cumulé)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "5% par effet cumulé",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "CDNewValue": [
+                            1.5,
+                            1.25,
+                            1,
+                            0.75,
+                            0.5
+                        ]
+                    },
+                    "description": "Kindred fait une cabriole et tire sur un maximum de 3 ennemis, infligeant 40/65/90/115/140 (+75% dégâts d'attaque supplémentaires) pts de dégâts physiques et gagnant 35% (+5% par effet cumulé) vitesse d'attaque pendant 4 sec.\nÀ l'intérieur de Frénésie de Loup, le délai de récupération de cette compétence est réduit à 1.5/1.25/1/0.75/0.5 sec.",
+                    "markup": "Kindred fait une cabriole et tire sur un maximum de 3 ennemis, infligeant <physicalDamage><number of=\"TotalDamage\">40/65/90/115/140 (+75% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> et gagnant <attackSpeed><number of=\"TotalQAttackSpeed\" times=\"100\" unit=\"%\">35% (+5% par effet cumulé)</number> vitesse d'attaque</attackSpeed> pendant <number of=\"BaseASDuration\">4</number> sec.<br><br>À l'intérieur de <spellName>Frénésie de Loup</spellName>, le délai de récupération de cette compétence est réduit à <number of=\"CDNewValue\">1.5/1.25/1/0.75/0.5</number> sec."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredQMissile",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQMissileMinor",
+                    "speed": 1600,
+                    "width": 80,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "KindredQSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                340
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KindredW",
+            "name": "Frénésie de Loup",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                560
+            ],
+            "summary": "Loup enrage et attaque les ennemis proches de lui. Agneau cumule passivement des effets en se déplaçant et en attaquant. Au maximum d'effets cumulés, la prochaine attaque d'Agneau lui rend des PV.",
+            "description": "Passive : Kindred gagne des effets en se déplaçant et en attaquant. À 100 effets cumulés, la prochaine attaque de Kindred lui permet de récupérer jusqu'à 47–81 (Niveau 1–18) PV selon ses PV manquants.\nActive : Kindred marque son territoire, ordonnant à Loup de mordre le dernier ennemi attaqué par Agneau. La morsure de Loup inflige 25/30/35/40/45 (+20% AP) (+20% dégâts d'attaque supplémentaires) plus 1.5% (+1% par effet cumulé) des PV actuels en dégâts magiques.",
+            "details": "Loup frappe plus rapidement selon la vitesse d'attaque de Kindred. Contre les monstres, Loup inflige 65% de dégâts bonus et les ralentit de 50% pendant 2 sec.",
+            "markup": "<spellPassive>Passive :</spellPassive> Kindred gagne des effets en se déplaçant et en attaquant. À 100 effets cumulés, la prochaine attaque de Kindred lui permet de récupérer jusqu'à <healing><number of=\"AttackHeal\">47–81 (Niveau 1–18)</number> PV</healing> selon ses PV manquants.<br><br><spellActive>Active :</spellActive> Kindred marque son territoire, ordonnant à Loup de mordre le dernier ennemi attaqué par Agneau. La morsure de Loup inflige <magicDamage><number of=\"BaseWolfDamage\">25/30/35/40/45 (+20% AP) (+20% dégâts d'attaque supplémentaires)</number></magicDamage> plus <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1.5% (+1% par effet cumulé)</number> des PV actuels en dégâts magiques</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "BaseCurrentHealthDamage": [
+                    1.5
+                ],
+                "CloneADRatio": [
+                    0.2
+                ],
+                "CloneBasePercentDamage": [
+                    0.015
+                ],
+                "CloneDamageFlat": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "ClonePercentDamagePerBounty": [
+                    0.01
+                ],
+                "LambToWolfAttackSpeedConversionPercent": [
+                    0.25
+                ],
+                "MonsterBonusDmg": [
+                    0.65
+                ],
+                "MonsterSlowAmount": [
+                    0.5
+                ],
+                "RingRange": [
+                    800
+                ],
+                "ZoneDuration": [
+                    8.5
+                ]
+            },
+            "formulas": {
+                "AttackHeal": {
+                    "text": "47–81 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                47,
+                                49,
+                                51,
+                                53,
+                                55,
+                                57,
+                                59,
+                                61,
+                                63,
+                                65,
+                                67,
+                                69,
+                                71,
+                                73,
+                                75,
+                                77,
+                                79,
+                                81
+                            ]
+                        }
+                    ]
+                },
+                "BaseWolfDamage": {
+                    "text": "25/30/35/40/45 (+20% AP) (+20% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentWolfDamage": {
+                    "text": "1.5% (+1% par effet cumulé)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.015
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1% par effet cumulé",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{fe248f68}": {
+                    "text": "150% / 100 PV actuels de la cible (+100% / 100 PV actuels de la cible par effet cumulé)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks*target's current health",
+                            "text": "100% / 100 PV actuels de la cible par effet cumulé",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "150% / 100 PV actuels de la cible",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CloneADRatio": [
+                            0.1
+                        ],
+                        "CloneBasePercentDamage": [
+                            0.01
+                        ],
+                        "CloneDamageFlat": [
+                            10,
+                            15,
+                            20,
+                            25,
+                            30
+                        ],
+                        "ClonePercentDamagePerBounty": [
+                            0.005
+                        ]
+                    },
+                    "formulas": {
+                        "BaseWolfDamage": {
+                            "text": "10/15/20/25/30 (+20% AP) (+10% dégâts d'attaque supplémentaires)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20,
+                                        25,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% AP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10% dégâts d'attaque supplémentaires",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentWolfDamage": {
+                            "text": "1% (+0.5% par effet cumulé)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% par effet cumulé",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        },
+                        "{fe248f68}": {
+                            "text": "100% / 100 PV actuels de la cible (+50% / 100 PV actuels de la cible par effet cumulé)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "stacks*target's current health",
+                                    "text": "50% / 100 PV actuels de la cible par effet cumulé",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "target's current health",
+                                    "text": "100% / 100 PV actuels de la cible",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive : Kindred gagne des effets en se déplaçant et en attaquant. À 100 effets cumulés, la prochaine attaque de Kindred lui permet de récupérer jusqu'à 47–81 (Niveau 1–18) PV selon ses PV manquants.\nActive : Kindred marque son territoire, ordonnant à Loup de mordre le dernier ennemi attaqué par Agneau. La morsure de Loup inflige 10/15/20/25/30 (+20% AP) (+10% dégâts d'attaque supplémentaires) plus 1% (+0.5% par effet cumulé) des PV actuels en dégâts magiques.",
+                    "markup": "<spellPassive>Passive :</spellPassive> Kindred gagne des effets en se déplaçant et en attaquant. À 100 effets cumulés, la prochaine attaque de Kindred lui permet de récupérer jusqu'à <healing><number of=\"AttackHeal\">47–81 (Niveau 1–18)</number> PV</healing> selon ses PV manquants.<br><br><spellActive>Active :</spellActive> Kindred marque son territoire, ordonnant à Loup de mordre le dernier ennemi attaqué par Agneau. La morsure de Loup inflige <magicDamage><number of=\"BaseWolfDamage\">10/15/20/25/30 (+20% AP) (+10% dégâts d'attaque supplémentaires)</number></magicDamage> plus <magicDamage><number of=\"PercentWolfDamage\" times=\"100\" unit=\"%\">1% (+0.5% par effet cumulé)</number> des PV actuels en dégâts magiques</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredWPassiveHealMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                560
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KindredEWrapper",
+            "name": "Terreur mortelle",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Agneau effectue un tir précis, ralentissant la cible. Si Agneau attaque la cible deux fois de plus, sa troisième attaque envoie Loup sur la cible pour lui infliger d'énormes dégâts.",
+            "description": "Kindred affaiblit un ennemi, le ralentissant de 30% (+5% / 100 AP) pendant 1.5 sec.\nLa troisième attaque de Kindred contre la cible en moins de 4 sec envoie Loup sur l'ennemi, infligeant 80/110/140/170/200 (+100% dégâts d'attaque supplémentaires) (+40/55/70/85/100 × chances de coup critique) (+50% dégâts d'attaque supplémentaires × chances de coup critique) plus 5% (+2.5% × chances de coup critique) (+0.5% par effet cumulé) (+0.25% × chances de coup critique par effet cumulé) des PV manquants en dégâts physiques.",
+            "details": "Les dégâts augmentent en fonction des chances de coup critique et des dégâts de coup critique avec une efficacité de 50%.\nLes dégâts selon les PV manquants sont limités à 200 contre les monstres.",
+            "markup": "Kindred affaiblit un ennemi, le <status>ralentissant</status> de <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 AP)</number> pendant <number of=\"SlowDuration\">1.5</number> sec.<br><br>La troisième attaque de Kindred contre la cible en moins de <number of=\"TotalDuration\">4</number> sec envoie Loup sur l'ennemi, infligeant <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% dégâts d'attaque supplémentaires) (+40/55/70/85/100 × chances de coup critique) (+50% dégâts d'attaque supplémentaires × chances de coup critique)</number></physicalDamage> plus <physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">5% (+2.5% × chances de coup critique) (+0.5% par effet cumulé) (+0.25% × chances de coup critique par effet cumulé)</number> des PV manquants en dégâts physiques</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "14/12.5/11/9.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BasePercentDamage": [
+                    0.05
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "CritMod": [
+                    0.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "SlowAPRatio": [
+                    0.05
+                ],
+                "SlowAmount": [
+                    30
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "StacksToProc": [
+                    4
+                ],
+                "TotalDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "80/110/140/170/200 (+100% dégâts d'attaque supplémentaires) (+40/55/70/85/100 × chances de coup critique) (+50% dégâts d'attaque supplémentaires × chances de coup critique)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-50% dégâts d'attaque supplémentaires × chances de coup critique",
+                            "values": [
+                                -0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "100% dégâts d'attaque supplémentaires × chances de coup critique",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-40/-55/-70/-85/-100 × chances de coup critique",
+                            "values": [
+                                -40,
+                                -55,
+                                -70,
+                                -85,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "80/110/140/170/200 × chances de coup critique",
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "CritDamage": {
+                    "text": "7.5% (+5% × dégâts critiques supplémentaires) (+3.75% × chances de coup critique) (+0.75% par effet cumulé) (+2.5% × dégâts critiques supplémentaires × chances de coup critique) (+0.5% × dégâts critiques supplémentaires par effet cumulé) (+0.375% × chances de coup critique par effet cumulé) (+0.25% × dégâts critiques supplémentaires × chances de coup critique par effet cumulé)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "5% × dégâts critiques supplémentaires",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "-2.5% × dégâts critiques supplémentaires × chances de coup critique",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage",
+                            "text": "5% × dégâts critiques supplémentaires × chances de coup critique",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*crit damage*stacks",
+                            "text": "0.5% × dégâts critiques supplémentaires × chances de coup critique par effet cumulé",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance*stacks",
+                            "text": "-0.25% × dégâts critiques supplémentaires × chances de coup critique par effet cumulé",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*stacks",
+                            "text": "0.5% × dégâts critiques supplémentaires par effet cumulé",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-3.75% × chances de coup critique",
+                            "values": [
+                                -0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "7.5% × chances de coup critique",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.75% × chances de coup critique par effet cumulé",
+                            "values": [
+                                0.00375
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.375% × chances de coup critique par effet cumulé",
+                            "values": [
+                                -0.00375
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.75% par effet cumulé",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PercentBiteDamage": {
+                    "text": "5% (+2.5% × chances de coup critique) (+0.5% par effet cumulé) (+0.25% × chances de coup critique par effet cumulé)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-2.5% × chances de coup critique",
+                            "values": [
+                                -0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "5% × chances de coup critique",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.5% × chances de coup critique par effet cumulé",
+                            "values": [
+                                0.0025
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.25% × chances de coup critique par effet cumulé",
+                            "values": [
+                                -0.0025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.5% par effet cumulé",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "30 (+5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentDamage": [
+                            0.02
+                        ]
+                    },
+                    "formulas": {
+                        "CritDamage": {
+                            "text": "3% (+2% × dégâts critiques supplémentaires) (+1.5% × chances de coup critique) (+0.75% par effet cumulé) (+1% × dégâts critiques supplémentaires × chances de coup critique) (+0.5% × dégâts critiques supplémentaires par effet cumulé) (+0.375% × chances de coup critique par effet cumulé) (+0.25% × dégâts critiques supplémentaires × chances de coup critique par effet cumulé)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "2% × dégâts critiques supplémentaires",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance",
+                                    "text": "-1% × dégâts critiques supplémentaires × chances de coup critique",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage",
+                                    "text": "2% × dégâts critiques supplémentaires × chances de coup critique",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*crit damage*stacks",
+                                    "text": "0.5% × dégâts critiques supplémentaires × chances de coup critique par effet cumulé",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*crit chance*stacks",
+                                    "text": "-0.25% × dégâts critiques supplémentaires × chances de coup critique par effet cumulé",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage*stacks",
+                                    "text": "0.5% × dégâts critiques supplémentaires par effet cumulé",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1.5% × chances de coup critique",
+                                    "values": [
+                                        -0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "3% × chances de coup critique",
+                                    "values": [
+                                        0.015
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.75% × chances de coup critique par effet cumulé",
+                                    "values": [
+                                        0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.375% × chances de coup critique par effet cumulé",
+                                    "values": [
+                                        -0.00375
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.75% par effet cumulé",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentBiteDamage": {
+                            "text": "2% (+1% × chances de coup critique) (+0.5% par effet cumulé) (+0.25% × chances de coup critique par effet cumulé)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-1% × chances de coup critique",
+                                    "values": [
+                                        -0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "2% × chances de coup critique",
+                                    "values": [
+                                        0.01
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage*stacks",
+                                    "text": "0.5% × chances de coup critique par effet cumulé",
+                                    "values": [
+                                        0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*stacks",
+                                    "text": "-0.25% × chances de coup critique par effet cumulé",
+                                    "values": [
+                                        -0.0025
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "0.5% par effet cumulé",
+                                    "values": [
+                                        0.005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kindred affaiblit un ennemi, le ralentissant de 30% (+5% / 100 AP) pendant 1.5 sec.\nLa troisième attaque de Kindred contre la cible en moins de 4 sec envoie Loup sur l'ennemi, infligeant 80/110/140/170/200 (+100% dégâts d'attaque supplémentaires) (+40/55/70/85/100 × chances de coup critique) (+50% dégâts d'attaque supplémentaires × chances de coup critique) plus 2% (+1% × chances de coup critique) (+0.5% par effet cumulé) (+0.25% × chances de coup critique par effet cumulé) des PV manquants en dégâts physiques.",
+                    "markup": "Kindred affaiblit un ennemi, le <status>ralentissant</status> de <number of=\"TotalSlow\" unit=\"%\">30% (+5% / 100 AP)</number> pendant <number of=\"SlowDuration\">1.5</number> sec.<br><br>La troisième attaque de Kindred contre la cible en moins de <number of=\"TotalDuration\">4</number> sec envoie Loup sur l'ennemi, infligeant <physicalDamage><number of=\"BaseBiteDamage\">80/110/140/170/200 (+100% dégâts d'attaque supplémentaires) (+40/55/70/85/100 × chances de coup critique) (+50% dégâts d'attaque supplémentaires × chances de coup critique)</number></physicalDamage> plus <physicalDamage><number of=\"PercentBiteDamage\" times=\"100\" unit=\"%\">2% (+1% × chances de coup critique) (+0.5% par effet cumulé) (+0.25% × chances de coup critique par effet cumulé)</number> des PV manquants en dégâts physiques</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredE",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredESpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                },
+                {
+                    "spell": "KindredEWolfMissile",
+                    "speed": 2000,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KindredR",
+            "name": "Repos d'Agneau",
+            "icon": "game/assets/characters/kindred/hud/icons2d/kindred_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Agneau offre à toutes les créatures vivantes dans une zone un refuge contre la mort. Jusqu'à la fin de l'effet, personne ne peut y mourir. Les unités sont ensuite soignées.",
+            "description": "Kindred bénit le sol pendant 4 sec, créant une zone dans laquelle aucune unité, alliée, ennemie ou neutre, ne peut mourir. Une fois à 10% de leurs PV max, les unités ne peuvent pas être blessées ou soignées lorsqu'elles sont dans la zone.\nQuand la bénédiction se termine, toutes les unités dans la zone récupèrent 225/300/375 PV.",
+            "markup": "Kindred bénit le sol pendant <number of=\"BuffDuration\">4</number> sec, créant une zone dans laquelle aucune unité, alliée, ennemie ou neutre, ne peut mourir. Une fois à 10% de leurs PV max, les unités ne peuvent pas être blessées ou soignées lorsqu'elles sont dans la zone.<br><br>Quand la bénédiction se termine, toutes les unités dans la zone récupèrent <healing><number of=\"HealFlat\">225/300/375</number> PV</healing>.",
+            "levelUp": [
+                {
+                    "name": "Soins",
+                    "text": "225/300/375"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    530
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "HealFlat": [
+                    225,
+                    300,
+                    375
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KindredRSpellPassive",
+                    "speed": 1600,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Attaque auto",
+        "Mobile"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01399
+        }
+    ],
+    "attack": {
+        "castTime": 0.28070176,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KindredBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KindredCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1071 @@
+{
+    "id": 202,
+    "alias": "Jhin",
+    "name": "Jhin",
+    "title": "der Virtuose",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/202.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4.4,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedRatio": 0,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JhinPassive",
+            "name": "Whisper",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_p.png",
+            "ranks": 1,
+            "description": "Jhins Handfeuerwaffe hat ein festgelegtes Angriffstempo und kann 4-mal abgefeuert werden, bis sie wieder nachgeladen werden muss. Der 4. Schuss trifft immer kritisch und verursacht zusätzlichen normalen Schaden in Höhe von 15/20/25% (Stufe 1/6/11) des fehlenden Lebens.\nAußerdem:\n• Jhin erhält 4–44% (Stufe 1–18) (+30% × zusätzliches Angriffstempo) (+35% × Chance auf kritische Treffer) zusätzlichen Angriffsschaden\n• Jhins kritische Treffer verursachen 25% weniger Schaden, gewähren ihm aber 2 Sekunden lang 14% (+44% × zusätzliches Angriffstempo) Lauftempo.",
+            "details": "Angriffsschaden skaliert mit der Chance auf kritische Treffer und zusätzlichem Angriffstempo.\nLauftempo skaliert mit zusätzlichem Angriffstempo.\nSchaden basierend auf fehlendem Leben beträgt gegen Monster maximal 800.",
+            "markup": "Jhins Handfeuerwaffe hat ein festgelegtes Angriffstempo und kann <number of=\"MaxAmmo\">4</number>-mal abgefeuert werden, bis sie wieder nachgeladen werden muss. Der <number of=\"MaxAmmo\">4</number>. Schuss trifft immer kritisch und verursacht zusätzlichen <physicalDamage>normalen Schaden in Höhe von <number of=\"FourthShotExecutePercent\" times=\"100\" unit=\"%\">15/20/25% (Stufe 1/6/11)</number> des fehlenden Lebens</physicalDamage>.<br><br>Außerdem:<li>Jhin erhält <physicalDamage><number of=\"TotalADPercent\" times=\"100\" unit=\"%\">4–44% (Stufe 1–18) (+30% × zusätzliches Angriffstempo) (+35% × Chance auf kritische Treffer)</number> zusätzlichen Angriffsschaden</physicalDamage><li>Jhins kritische Treffer verursachen <number of=\"CritReductionPercent\" times=\"100\" unit=\"%\">25%</number> weniger Schaden, gewähren ihm aber <number of=\"HasteDuration\">2</number> Sekunden lang <speed><number of=\"CritMoveSpeedPercent\" times=\"100\" unit=\"%\">14% (+44% × zusätzliches Angriffstempo)</number> Lauftempo</speed>.<br><br>",
+            "values": {
+                "BaseAttackSpeed": [
+                    0.625
+                ],
+                "CritMoveSpeedPercentASRatio": [
+                    0.44
+                ],
+                "CritReductionPercent": [
+                    0.25
+                ],
+                "FourthShotDamageMult": [
+                    1.5
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "MaxAmmo": [
+                    4
+                ],
+                "OutOfCombatTimeBeforeReload": [
+                    8
+                ],
+                "PercentAttackSpeedPerLevel": [
+                    0.03
+                ],
+                "ReloadTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CritMoveSpeedPercent": {
+                    "text": "14% (+44% × zusätzliches Angriffstempo)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "44% × zusätzliches Angriffstempo",
+                            "values": [
+                                0.44
+                            ]
+                        }
+                    ]
+                },
+                "FourthShotExecutePercent": {
+                    "text": "15/20/25% (Stufe 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalADPercent": {
+                    "text": "4–44% (Stufe 1–18) (+30% × zusätzliches Angriffstempo) (+35% × Chance auf kritische Treffer)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12,
+                                0.14,
+                                0.16,
+                                0.2,
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "30% × zusätzliches Angriffstempo",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "35% × Chance auf kritische Treffer",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CritMoveSpeedPercentASRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "CritMoveSpeedPercent": {
+                            "text": "14% (+60% × zusätzliches Angriffstempo)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "60% × zusätzliches Angriffstempo",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhins Handfeuerwaffe hat ein festgelegtes Angriffstempo und kann 4-mal abgefeuert werden, bis sie wieder nachgeladen werden muss. Der 4. Schuss trifft immer kritisch und verursacht zusätzlichen normalen Schaden in Höhe von 15/20/25% (Stufe 1/6/11) des fehlenden Lebens.\nAußerdem:\n• Jhin erhält 4–44% (Stufe 1–18) (+30% × zusätzliches Angriffstempo) (+35% × Chance auf kritische Treffer) zusätzlichen Angriffsschaden\n• Jhins kritische Treffer verursachen 25% weniger Schaden, gewähren ihm aber 2 Sekunden lang 14% (+60% × zusätzliches Angriffstempo) Lauftempo.",
+                    "markup": "Jhins Handfeuerwaffe hat ein festgelegtes Angriffstempo und kann <number of=\"MaxAmmo\">4</number>-mal abgefeuert werden, bis sie wieder nachgeladen werden muss. Der <number of=\"MaxAmmo\">4</number>. Schuss trifft immer kritisch und verursacht zusätzlichen <physicalDamage>normalen Schaden in Höhe von <number of=\"FourthShotExecutePercent\" times=\"100\" unit=\"%\">15/20/25% (Stufe 1/6/11)</number> des fehlenden Lebens</physicalDamage>.<br><br>Außerdem:<li>Jhin erhält <physicalDamage><number of=\"TotalADPercent\" times=\"100\" unit=\"%\">4–44% (Stufe 1–18) (+30% × zusätzliches Angriffstempo) (+35% × Chance auf kritische Treffer)</number> zusätzlichen Angriffsschaden</physicalDamage><li>Jhins kritische Treffer verursachen <number of=\"CritReductionPercent\" times=\"100\" unit=\"%\">25%</number> weniger Schaden, gewähren ihm aber <number of=\"HasteDuration\">2</number> Sekunden lang <speed><number of=\"CritMoveSpeedPercent\" times=\"100\" unit=\"%\">14% (+60% × zusätzliches Angriffstempo)</number> Lauftempo</speed>.<br><br>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "JhinPassiveAttack",
+                    "speed": 3000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JhinQ",
+            "name": "Tanzende Granate",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Jhin schießt eine magische Patrone auf einen Gegner. Diese kann bis zu vier Ziele treffen und ihr Schaden erhöht sich jedesmal, wenn sie tötet.",
+            "description": "Jhin feuert eine Patrone auf einen Gegner, die 44/69/94/119/144 (+44/51.5/59/66.5/74% AD) (+60% AP) normalen Schaden verursacht und dann zum nächsten Ziel springt, das noch nicht getroffen wurde.\nDie Patrone kann bis zu 4 Ziele treffen. Gegner, die kurz nachdem sie getroffen wurden sterben, erhöhen den Schaden von darauffolgenden Treffern um 35%.",
+            "markup": "Jhin feuert eine Patrone auf einen Gegner, die <physicalDamage><number of=\"TotalDamage\">44/69/94/119/144 (+44/51.5/59/66.5/74% AD) (+60% AP)</number> normalen Schaden</physicalDamage> verursacht und dann zum nächsten Ziel springt, das noch nicht getroffen wurde.<br><br>Die Patrone kann bis zu <number of=\"TooltipMaxTargetsHit\">4</number> Ziele treffen. Gegner, die kurz nachdem sie getroffen wurden sterben, erhöhen den Schaden von darauffolgenden Treffern um <number of=\"PercentAmpOnKill\" times=\"100\" unit=\"%\">35%</number>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "44/69/94/119/144"
+                },
+                {
+                    "name": "Skalierung mit Gesamtangriffsschaden",
+                    "text": "44/51.5/59/66.5/74%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.44,
+                    0.515,
+                    0.59,
+                    0.665,
+                    0.74
+                ],
+                "BaseDamage": [
+                    44,
+                    69,
+                    94,
+                    119,
+                    144
+                ],
+                "BounceRange": [
+                    450
+                ],
+                "NumberOfBounces": [
+                    3
+                ],
+                "PercentAmpOnKill": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "TooltipMaxTargetsHit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "44/69/94/119/144 (+44/51.5/59/66.5/74% AD) (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                44,
+                                69,
+                                94,
+                                119,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "44/51.5/59/66.5/74% AD",
+                            "values": [
+                                0.44,
+                                0.515,
+                                0.59,
+                                0.665,
+                                0.74
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7,
+                            0.8,
+                            0.9,
+                            1,
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            65,
+                            110,
+                            155,
+                            200,
+                            245
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+70/80/90/100/110% AD) (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70/80/90/100/110% AD",
+                                    "values": [
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin feuert eine Patrone auf einen Gegner, die 65/110/155/200/245 (+70/80/90/100/110% AD) (+60% AP) normalen Schaden verursacht und dann zum nächsten Ziel springt, das noch nicht getroffen wurde.\nDie Patrone kann bis zu 4 Ziele treffen. Gegner, die kurz nachdem sie getroffen wurden sterben, erhöhen den Schaden von darauffolgenden Treffern um 35%.",
+                    "markup": "Jhin feuert eine Patrone auf einen Gegner, die <physicalDamage><number of=\"TotalDamage\">65/110/155/200/245 (+70/80/90/100/110% AD) (+60% AP)</number> normalen Schaden</physicalDamage> verursacht und dann zum nächsten Ziel springt, das noch nicht getroffen wurde.<br><br>Die Patrone kann bis zu <number of=\"TooltipMaxTargetsHit\">4</number> Ziele treffen. Gegner, die kurz nachdem sie getroffen wurden sterben, erhöhen den Schaden von darauffolgenden Treffern um <number of=\"PercentAmpOnKill\" times=\"100\" unit=\"%\">35%</number>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "JhinQ",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "JhinQMisBounce",
+                    "movement": "accelerating",
+                    "speed": 600,
+                    "minSpeed": 600,
+                    "maxSpeed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JhinW",
+            "name": "Tödliche Fanfare",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Jhin schwingt seinen Stock und feuert einen einzigen Schuss mit unglaublicher Reichweite ab. Der Schuss durchschlägt Vasallen und Monster, bleibt aber im ersten getroffenen Champion stecken. Wenn das Ziel vor Kurzem von Jhins Verbündeten, Lotusfallen oder Jhin selbst Schaden erlitten hat, wird es festgewurzelt.",
+            "description": "Jhin feuert einen Schuss mit großer Reichweite ab, der dem ersten getroffenen Champion und anderen auf dem Weg getroffenen Gegnern 70/105/140/175/210 (+50% AD) normalen Schaden zufügt.\nWenn diese Fähigkeit einen gegnerischen Champion trifft, der in den letzten 4 Sekunden durch einen Verbündeten Schaden erlitten hat, wird der Gegner 1.25/1.5/1.75/2/2.25 Sekunden lang festgehalten und Jhin erhält das Lauftempo von Whisper.",
+            "details": "Diese Fähigkeit fügt Vasallen 75% des Schadens zu.\nChampions, die auf eine Falle von Gefesseltes Publikum treten, können ebenfalls festgehalten werden.",
+            "markup": "Jhin feuert einen Schuss mit großer Reichweite ab, der dem ersten getroffenen Champion und anderen auf dem Weg getroffenen Gegnern <physicalDamage><number of=\"TotalDamage\">70/105/140/175/210 (+50% AD)</number> normalen Schaden</physicalDamage> zufügt.<br><br>Wenn diese Fähigkeit einen gegnerischen Champion trifft, der in den letzten <number of=\"SpottingDuration\">4</number> Sekunden durch einen Verbündeten Schaden erlitten hat, wird der Gegner <number of=\"RootDuration\">1.25/1.5/1.75/2/2.25</number> Sekunden lang <status>festgehalten</status> und Jhin erhält das Lauftempo von <spellName>Whisper</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Festhaltedauer",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MinionMod": [
+                    0.75
+                ],
+                "RootDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "SpottingDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+50% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% AD",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            115,
+                            160,
+                            205,
+                            250
+                        ],
+                        "RootDuration": [
+                            1.75,
+                            2.125,
+                            2.5,
+                            2.875,
+                            3.25
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/115/160/205/250 (+50% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        115,
+                                        160,
+                                        205,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% AD",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin feuert einen Schuss mit großer Reichweite ab, der dem ersten getroffenen Champion und anderen auf dem Weg getroffenen Gegnern 70/115/160/205/250 (+50% AD) normalen Schaden zufügt.\nWenn diese Fähigkeit einen gegnerischen Champion trifft, der in den letzten 4 Sekunden durch einen Verbündeten Schaden erlitten hat, wird der Gegner 1.75/2.13/2.5/2.88/3.25 Sekunden lang festgehalten und Jhin erhält das Lauftempo von Whisper.",
+                    "markup": "Jhin feuert einen Schuss mit großer Reichweite ab, der dem ersten getroffenen Champion und anderen auf dem Weg getroffenen Gegnern <physicalDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% AD)</number> normalen Schaden</physicalDamage> zufügt.<br><br>Wenn diese Fähigkeit einen gegnerischen Champion trifft, der in den letzten <number of=\"SpottingDuration\">4</number> Sekunden durch einen Verbündeten Schaden erlitten hat, wird der Gegner <number of=\"RootDuration\">1.75/2.13/2.5/2.88/3.25</number> Sekunden lang <status>festgehalten</status> und Jhin erhält das Lauftempo von <spellName>Whisper</spellName>."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JhinE",
+            "name": "Gefesseltes Publikum",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                24,
+                21.5,
+                19,
+                16.5,
+                14
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Jhin platziert eine unsichtbare Lotusfalle, die erblüht, wenn jemand auf sie tritt. Sie verlangsamt Gegner in der Nähe, bevor sie durch eine Explosion aus gezackten Blättern Schaden verursacht.\nSchönheit des Todes – Wenn Jhin einen gegnerischen Champion tötet, erblüht neben der Leiche eine Lotusfalle.",
+            "description": "Passiv: Wenn Jhin einen Champion tötet, erscheint an dessen Position eine explodierende Lotusfalle.\nAktiv: Jhin platziert 3 Minuten lang eine unsichtbare Lotusfalle, die eine Zone erschafft, in der Gegner bei Berührung um 35% verlangsamt werden. Nach 2 Sekunden explodiert die Falle und verursacht 20/80/140/200/260 (+120% AD) (+100% AP) magischen Schaden.\nDiese Fähigkeit hat 2 Aufladungen (24/21.5/19/16.5/14 Sekunden Aufladungszeit).",
+            "details": "Treffer der Lotusfalle verursachen 65% Schaden an Vasallen und an Gegnern, die kürzlich von einer anderen Lotusfalle getroffen wurden.",
+            "markup": "<passive>Passiv:</passive> Wenn Jhin einen Champion tötet, erscheint an dessen Position eine explodierende Lotusfalle.<br><br><active>Aktiv:</active> Jhin platziert <number of=\"TrapDuration\">3</number> Minuten lang eine unsichtbare Lotusfalle, die eine Zone erschafft, in der Gegner bei Berührung um <number of=\"TrapSlowAmount\" times=\"100\" unit=\"%\">35%</number> <status>verlangsamt</status> werden. Nach <number of=\"TrapDetonationTime\">2</number> Sekunden explodiert die Falle und verursacht <magicDamage><number of=\"TotalDamage\">20/80/140/200/260 (+120% AD) (+100% AP)</number> magischen Schaden</magicDamage>. <br><br>Diese Fähigkeit hat 2 Aufladungen (<number of=\"AmmoRechargeRateTooltip\">24/21.5/19/16.5/14</number> Sekunden Aufladungszeit).",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "20/80/140/200/260"
+                },
+                {
+                    "name": "Wiederaufladungsrate",
+                    "text": "24/21.5/19/16.5/14"
+                }
+            ],
+            "values": {
+                "AmmoRechargeRateBaseTooltip": [
+                    24,
+                    21.5,
+                    19,
+                    16.5,
+                    14
+                ],
+                "BaseDamage": [
+                    20,
+                    80,
+                    140,
+                    200,
+                    260
+                ],
+                "ReducedDamagePercent": [
+                    0.65
+                ],
+                "TrapAoERadius": [
+                    260
+                ],
+                "TrapArmTime": [
+                    0.75
+                ],
+                "TrapDetonationTime": [
+                    2
+                ],
+                "TrapDuration": [
+                    3
+                ],
+                "TrapRevealDuration": [
+                    4
+                ],
+                "TrapSlowAmount": [
+                    0.35
+                ],
+                "TrapTriggerRadius": [
+                    160
+                ]
+            },
+            "formulas": {
+                "AmmoRechargeRateTooltip": {
+                    "text": "24/21.5/19/16.5/14",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                21.5,
+                                19,
+                                16.5,
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/80/140/200/260 (+120% AD) (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                80,
+                                140,
+                                200,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TrapSlowAmount": [
+                            0.5
+                        ]
+                    },
+                    "description": "Passiv: Wenn Jhin einen Champion tötet, erscheint an dessen Position eine explodierende Lotusfalle.\nAktiv: Jhin platziert 3 Minuten lang eine unsichtbare Lotusfalle, die eine Zone erschafft, in der Gegner bei Berührung um 50% verlangsamt werden. Nach 2 Sekunden explodiert die Falle und verursacht 20/80/140/200/260 (+120% AD) (+100% AP) magischen Schaden.\nDiese Fähigkeit hat 2 Aufladungen (24/21.5/19/16.5/14 Sekunden Aufladungszeit).",
+                    "markup": "<passive>Passiv:</passive> Wenn Jhin einen Champion tötet, erscheint an dessen Position eine explodierende Lotusfalle.<br><br><active>Aktiv:</active> Jhin platziert <number of=\"TrapDuration\">3</number> Minuten lang eine unsichtbare Lotusfalle, die eine Zone erschafft, in der Gegner bei Berührung um <number of=\"TrapSlowAmount\" times=\"100\" unit=\"%\">50%</number> <status>verlangsamt</status> werden. Nach <number of=\"TrapDetonationTime\">2</number> Sekunden explodiert die Falle und verursacht <magicDamage><number of=\"TotalDamage\">20/80/140/200/260 (+120% AD) (+100% AP)</number> magischen Schaden</magicDamage>. <br><br>Diese Fähigkeit hat 2 Aufladungen (<number of=\"AmmoRechargeRateTooltip\">24/21.5/19/16.5/14</number> Sekunden Aufladungszeit)."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "JhinETrap",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JhinR",
+            "name": "Letzte Verbeugung",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Jhin kanalisiert und transformiert Whisper in eine Megakanone, die er auf der Schulter trägt. Whisper kann 4 Superschüsse abfeuern, die eine extrem hohe Reichweite haben und Vasallen sowie Monster durchschlagen, jedoch im ersten getroffenen Champion steckenbleiben. Whisper verlangsamt die getroffenen Gegner und verursacht Schaden an Zielen mit niedrigem Leben. Der 4. Schuss ist perfekt, besonders mächtig und ein garantiert kritischer Treffer.",
+            "description": "Jhin geht in Position und kanalisiert, wodurch er 4 Superschüsse abfeuern kann, von denen jeder dem ersten getroffenen Champion zwischen 64/128/192 (+25% AD) und 256/512/768 (+100% AD) normalen Schaden zufügt (basierend auf dem Prozentsatz des fehlenden Lebens), und ihn 0.5 Sekunden lang um 80% verlangsamt. Der vierte Schuss trifft kritisch und verursacht 200% Schaden.",
+            "markup": "Jhin geht in Position und kanalisiert, wodurch er 4 Superschüsse abfeuern kann, von denen jeder dem ersten getroffenen Champion zwischen <physicalDamage><number of=\"DamageCalc\">64/128/192 (+25% AD)</number></physicalDamage> und <physicalDamage><number of=\"MaxIncreaseCalc\">256/512/768 (+100% AD)</number> normalen Schaden</physicalDamage> zufügt (basierend auf dem Prozentsatz des fehlenden Lebens), und ihn <number of=\"SlowDuration\">0.5</number> Sekunden lang um <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> <status>verlangsamt</status>. Der vierte Schuss trifft kritisch und verursacht <number of=\"FourthShotMultiplier\" times=\"100\" unit=\"%\">200%</number> Schaden.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "64/128/192"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "Damage": [
+                    64,
+                    128,
+                    192
+                ],
+                "FourthShotMultiplier": [
+                    2
+                ],
+                "MInimumDelayBetweenShots": [
+                    1
+                ],
+                "PercentMissingAmp": [
+                    3
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "64/128/192 (+25% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                64,
+                                128,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% AD",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "MaxIncreaseCalc": {
+                    "text": "256/512/768 (+100% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                256,
+                                512,
+                                768
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.44
+                        ],
+                        "Damage": [
+                            144,
+                            294,
+                            444
+                        ]
+                    },
+                    "formulas": {
+                        "DamageCalc": {
+                            "text": "144/294/444 (+44% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        144,
+                                        294,
+                                        444
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "44% AD",
+                                    "values": [
+                                        0.44
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxIncreaseCalc": {
+                            "text": "576/1176/1776 (+176% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        576,
+                                        1176,
+                                        1776
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "176% AD",
+                                    "values": [
+                                        1.76
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin geht in Position und kanalisiert, wodurch er 4 Superschüsse abfeuern kann, von denen jeder dem ersten getroffenen Champion zwischen 144/294/444 (+44% AD) und 576/1176/1776 (+176% AD) normalen Schaden zufügt (basierend auf dem Prozentsatz des fehlenden Lebens), und ihn 0.5 Sekunden lang um 80% verlangsamt. Der vierte Schuss trifft kritisch und verursacht 200% Schaden.",
+                    "markup": "Jhin geht in Position und kanalisiert, wodurch er 4 Superschüsse abfeuern kann, von denen jeder dem ersten getroffenen Champion zwischen <physicalDamage><number of=\"DamageCalc\">144/294/444 (+44% AD)</number></physicalDamage> und <physicalDamage><number of=\"MaxIncreaseCalc\">576/1176/1776 (+176% AD)</number> normalen Schaden</physicalDamage> zufügt (basierend auf dem Prozentsatz des fehlenden Lebens), und ihn <number of=\"SlowDuration\">0.5</number> Sekunden lang um <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> <status>verlangsamt</status>. Der vierte Schuss trifft kritisch und verursacht <number of=\"FourthShotMultiplier\" times=\"100\" unit=\"%\">200%</number> Schaden."
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "JhinRShotMis",
+                    "speed": 5000,
+                    "width": 80,
+                    "castRange": [
+                        3500
+                    ]
+                },
+                {
+                    "spell": "JhinRShotMis4",
+                    "speed": 5000,
+                    "width": 80,
+                    "castRange": [
+                        3500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Fernbeschuss",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.08938
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JhinBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "JhinCritAttack",
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "extra",
+            "spell": "JhinBasicAttack2",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "JhinBasicAttack3",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

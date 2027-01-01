@@ -1,0 +1,1162 @@
+{
+    "id": 110,
+    "alias": "Varus",
+    "name": "Varus",
+    "title": "săgeata răzbunării",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 575,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 105,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VarusPassive",
+            "name": "Răzbunare vie",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuspassive.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "Când ucide sau participă la o ucidere, Varus primește temporar daune din atac și puterea abilităților bonus. Bonusul este mai mare dacă inamicul este un campion.",
+            "description": "Când Varus ucide un inamic, primește 10/15/20% (Nivel 1/7/13) viteză de atac, 14 × viteză de atac bonus daune din atac și 14 × viteză de atac bonus puterea abilităților timp de 5/7/9/11 (Nivel 1/6/11/16) secunde.\nDoborârile de campioni oferă 30% viteză de atac (ce poate depăși limita maximă a vitezei de atac), 42 × viteză de atac bonus daune din atac și 42 × viteză de atac bonus puterea abilităților.",
+            "markup": "Când Varus ucide un inamic, primește <attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (Nivel 1/7/13)</number> viteză de atac</attackSpeed>, <scaleAD><number of=\"MinionAD\">14 × viteză de atac bonus</number> daune din atac</scaleAD> și <scaleAP><number of=\"MinionAP\">14 × viteză de atac bonus</number> puterea abilităților</scaleAP> timp de <number of=\"ASDuration\">5/7/9/11 (Nivel 1/6/11/16)</number> secunde.<br><br>Doborârile de campioni oferă <attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> viteză de atac</attackSpeed> (ce poate depăși limita maximă a vitezei de atac), <scaleAD><number of=\"ChampionAD\">42 × viteză de atac bonus</number> daune din atac</scaleAD> și <scaleAP><number of=\"ChampionAP\">42 × viteză de atac bonus</number> puterea abilităților</scaleAP>.",
+            "values": {
+                "AStoADChampion": [
+                    42
+                ],
+                "AStoADMinion": [
+                    14
+                ],
+                "AStoAPChampion": [
+                    42
+                ],
+                "AStoAPMinion": [
+                    14
+                ],
+                "NewASCap": [
+                    3.33
+                ],
+                "PassiveAS": [
+                    0.3
+                ],
+                "PassiveASMinion": [
+                    0.1
+                ],
+                "PassiveASRatio": [
+                    0.4
+                ],
+                "PassiveASRatioMinion": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ASDuration": {
+                    "text": "5/7/9/11 (Nivel 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                9,
+                                9,
+                                9,
+                                9,
+                                9,
+                                11,
+                                11,
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAD": {
+                    "text": "42 × viteză de atac bonus",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × viteză de atac bonus",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAP": {
+                    "text": "42 × viteză de atac bonus",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × viteză de atac bonus",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAS": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionAD": {
+                    "text": "14 × viteză de atac bonus",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × viteză de atac bonus",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAP": {
+                    "text": "14 × viteză de atac bonus",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × viteză de atac bonus",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAS": {
+                    "text": "10/15/20% (Nivel 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AStoADChampion": [
+                            30
+                        ],
+                        "AStoADMinion": [
+                            15
+                        ],
+                        "AStoAPChampion": [
+                            30
+                        ],
+                        "AStoAPMinion": [
+                            15
+                        ],
+                        "NewASCap": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionAD": {
+                            "text": "30 × viteză de atac bonus",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × viteză de atac bonus",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChampionAP": {
+                            "text": "30 × viteză de atac bonus",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × viteză de atac bonus",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAD": {
+                            "text": "15 × viteză de atac bonus",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × viteză de atac bonus",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAP": {
+                            "text": "15 × viteză de atac bonus",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × viteză de atac bonus",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Când Varus ucide un inamic, primește 10/15/20% (Nivel 1/7/13) viteză de atac, 15 × viteză de atac bonus daune din atac și 15 × viteză de atac bonus puterea abilităților timp de 5/7/9/11 (Nivel 1/6/11/16) secunde.\nDoborârile de campioni oferă 30% viteză de atac (ce poate depăși limita maximă a vitezei de atac), 30 × viteză de atac bonus daune din atac și 30 × viteză de atac bonus puterea abilităților.",
+                    "markup": "Când Varus ucide un inamic, primește <attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (Nivel 1/7/13)</number> viteză de atac</attackSpeed>, <scaleAD><number of=\"MinionAD\">15 × viteză de atac bonus</number> daune din atac</scaleAD> și <scaleAP><number of=\"MinionAP\">15 × viteză de atac bonus</number> puterea abilităților</scaleAP> timp de <number of=\"ASDuration\">5/7/9/11 (Nivel 1/6/11/16)</number> secunde.<br><br>Doborârile de campioni oferă <attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> viteză de atac</attackSpeed> (ce poate depăși limita maximă a vitezei de atac), <scaleAD><number of=\"ChampionAD\">30 × viteză de atac bonus</number> daune din atac</scaleAD> și <scaleAP><number of=\"ChampionAP\">30 × viteză de atac bonus</number> puterea abilităților</scaleAP>."
+                },
+                "KIWI": {
+                    "values": {
+                        "NewASCap": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castRange": [
+                650
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "VarusQ",
+            "name": "Săgeata sfredelitoare",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusq.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "range": [
+                925
+            ],
+            "summary": "Varus se pregătește pentru un atac puternic. Cu cât pregătirea este mai îndelungată, cu atât săgeata are raza și daunele mai mari.",
+            "description": "Începutul încărcării: Varus începe să încarce următoarea lovitură, încetinindu-se cu 20%. După 4 secunde, dacă nu trage, Varus va anula abilitatea și își va recupera 50% din costul de mană.\nEliberare: Varus lansează săgeata, provocând 50/100/150/200/250 (+80% AD bonus) daune fizice, valoare redusă cu 15% pentru fiecare inamic lovit (minimum 33%). Daunele și efectele detonării ''Năpastei'' cresc cu până la 70% în funcție de timpul de încărcare (maximum 85/170/255/340/425 (+136% AD bonus) daune fizice).",
+            "markup": "<attention>Începutul încărcării:</attention> Varus începe să încarce următoarea lovitură, <status>încetinindu-se</status> cu <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. După <number of=\"MaxChannelDuration\">4</number> secunde, dacă nu trage, Varus va anula abilitatea și își va recupera <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> din costul de mană.<br><br><attention>Eliberare:</attention> Varus lansează săgeata, provocând <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+80% AD bonus)</number> daune fizice</physicalDamage>, valoare redusă cu <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> pentru fiecare inamic lovit (minimum <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Daunele și efectele detonării <keywordMajor>''Năpastei''</keywordMajor> cresc cu până la <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> în funcție de timpul de încărcare (maximum <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+136% AD bonus)</number> daune fizice</physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamageMin": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "CDRefund": [
+                    3
+                ],
+                "FalloffPercent": [
+                    0.15
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "MaxChannelAmp": [
+                    0.7
+                ],
+                "MaxChannelDuration": [
+                    4
+                ],
+                "MinDamagePercent": [
+                    0.33
+                ],
+                "MoveSpeedMod": [
+                    -0.2
+                ],
+                "tADRatioMin": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamageMax": {
+                    "text": "85/170/255/340/425 (+136% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                170,
+                                255,
+                                340,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "136% AD bonus",
+                            "values": [
+                                1.36
+                            ]
+                        }
+                    ]
+                },
+                "{b3ef3984}": {
+                    "text": "50/100/150/200/250 (+80% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% AD bonus",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% AD bonus",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% AD bonus",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Începutul încărcării: Varus începe să încarce următoarea lovitură, încetinindu-se cu 20%. După 4 secunde, dacă nu trage, Varus va anula abilitatea și își va recupera 50% din costul de mană.\nEliberare: Varus lansează săgeata, provocând 50/100/150/200/250 (+90% AD bonus) daune fizice, valoare redusă cu 15% pentru fiecare inamic lovit (minimum 33%). Daunele și efectele detonării ''Năpastei'' cresc cu până la 70% în funcție de timpul de încărcare (maximum 85/170/255/340/425 (+153% AD bonus) daune fizice).",
+                    "markup": "<attention>Începutul încărcării:</attention> Varus începe să încarce următoarea lovitură, <status>încetinindu-se</status> cu <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. După <number of=\"MaxChannelDuration\">4</number> secunde, dacă nu trage, Varus va anula abilitatea și își va recupera <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> din costul de mană.<br><br><attention>Eliberare:</attention> Varus lansează săgeata, provocând <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% AD bonus)</number> daune fizice</physicalDamage>, valoare redusă cu <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> pentru fiecare inamic lovit (minimum <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Daunele și efectele detonării <keywordMajor>''Năpastei''</keywordMajor> cresc cu până la <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> în funcție de timpul de încărcare (maximum <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% AD bonus)</number> daune fizice</physicalDamage>)."
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% AD bonus",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% AD bonus",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Începutul încărcării: Varus începe să încarce următoarea lovitură, încetinindu-se cu 20%. După 4 secunde, dacă nu trage, Varus va anula abilitatea și își va recupera 50% din costul de mană.\nEliberare: Varus lansează săgeata, provocând 50/100/150/200/250 (+90% AD bonus) daune fizice, valoare redusă cu 15% pentru fiecare inamic lovit (minimum 33%). Daunele și efectele detonării ''Năpastei'' cresc cu până la 70% în funcție de timpul de încărcare (maximum 85/170/255/340/425 (+153% AD bonus) daune fizice).",
+                    "markup": "<attention>Începutul încărcării:</attention> Varus începe să încarce următoarea lovitură, <status>încetinindu-se</status> cu <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. După <number of=\"MaxChannelDuration\">4</number> secunde, dacă nu trage, Varus va anula abilitatea și își va recupera <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> din costul de mană.<br><br><attention>Eliberare:</attention> Varus lansează săgeata, provocând <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% AD bonus)</number> daune fizice</physicalDamage>, valoare redusă cu <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> pentru fiecare inamic lovit (minimum <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Daunele și efectele detonării <keywordMajor>''Năpastei''</keywordMajor> cresc cu până la <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> în funcție de timpul de încărcare (maximum <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% AD bonus)</number> daune fizice</physicalDamage>)."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VarusW",
+            "name": "Tremurul năpastei",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusw.png",
+            "ranks": 5,
+            "cooldown": [
+                40
+            ],
+            "costText": "Fără cost",
+            "range": [
+                750
+            ],
+            "summary": "Pasivă: atacurile de bază ale lui Varus provoacă daune magice bonus și aplică ''Năpasta''. Celelalte abilități ale lui Varus detonează ''Năpasta'', provocând daune magice în funcție de viața maximă a țintei. Activă: Varus își îmbunătățește următoarea ''Săgeată sfredelitoare''.",
+            "description": "Pasivă: atacurile lui Varus provoacă încă 4/10/16/22/28 (+30% AP) (+20% AD bonus) daune magice și aplică un cumul de ''Năpastă'' timp de 6 secunde (maximum 3 cumuluri).\nCelelalte abilități ale lui Varus detonează cumulurile de ''Năpastă'', provocând daune magice în valoare de 2.5/3/3.5/4/4.5% (+1.4% / 100 AP) din viața maximă per cumul (daune maxime de 7.5/9/10.5/12/13.5% (+4.2% / 100 AP) din viața maximă). Detonarea ''Năpastei'' aplicate campionilor și monștrilor epici reduce și timpii de reactivare ai abilităților de bază cu 11% din timpul maxim per cumul.\nActivă: următoarea folosire a abilității ''Săgeata sfredelitoare'' provoacă daune magice suplimentare în valoare de 6/7/8/9/10% din viața lipsă, crescute până la 10.2/11.9/13.6/15.3/17% din viața lipsă în funcție de timpul de încărcare.",
+            "details": "Daunele pasive din detonările cumulurilor de ''Năpastă'' sunt limitate la 120 daune per cumul împotriva monștrilor din junglă.",
+            "markup": "<spellPassive>Pasivă: </spellPassive>atacurile lui Varus provoacă încă <magicDamage><number of=\"OnHitDamage\">4/10/16/22/28 (+30% AP) (+20% AD bonus)</number> daune magice</magicDamage> și aplică un cumul de <keywordMajor>''Năpastă''</keywordMajor> timp de <number of=\"DebuffDuration\">6</number> secunde (maximum <number of=\"MaxStacks\">3</number> cumuluri).<br><br>Celelalte abilități ale lui Varus detonează cumulurile de <keywordMajor>''Năpastă''</keywordMajor>, provocând <magicDamage>daune magice în valoare de <number of=\"PercentHPPerStack\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.4% / 100 AP)</number> din viața maximă</magicDamage> per cumul (daune maxime de <magicDamage><number of=\"MaxPercentHPPerStack\" times=\"100\" unit=\"%\">7.5/9/10.5/12/13.5% (+4.2% / 100 AP)</number> din viața maximă</magicDamage>). Detonarea <keywordMajor>''Năpastei''</keywordMajor> aplicate campionilor și monștrilor epici reduce și timpii de reactivare ai abilităților de bază cu <number of=\"CDRPerBlightStack\" times=\"100\" unit=\"%\">11%</number> din timpul maxim per cumul.<br><br><spellActive>Activă:</spellActive> următoarea folosire a abilității ''<spellName>Săgeata sfredelitoare</spellName>'' provoacă <magicDamage>daune magice suplimentare în valoare de <number of=\"QEmpowerPercentHP\" times=\"100\" unit=\"%\">6/7/8/9/10%</number> din viața lipsă</magicDamage>, crescute până la <magicDamage><number of=\"MaxQEmpowerPercentHP\" times=\"100\" unit=\"%\">10.2/11.9/13.6/15.3/17%</number> din viața lipsă</magicDamage> în funcție de timpul de încărcare.",
+            "levelUp": [
+                {
+                    "name": "Daune la atac",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "Daune din viața maximă",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "Daune din viața lipsă",
+                    "text": "6/7/8/9/10%"
+                }
+            ],
+            "values": {
+                "BasePercentHPPerStack": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "CDRPerBlightStack": [
+                    0.11
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "MaxMonsterDamage": [
+                    120
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "OnHitADRatio": [
+                    0.2
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "QEmpowerMonsterCap": [
+                    360
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxChargeHPDamage": [
+                    1.7
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ],
+                "VarusWOnHitDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "WQHealthDamage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "MaxPercentHPPerStack": {
+                    "text": "7.5/9/10.5/12/13.5% (+4.2% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075,
+                                0.09,
+                                0.105,
+                                0.12,
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.2% / 100 AP",
+                            "values": [
+                                0.00042
+                            ]
+                        }
+                    ]
+                },
+                "MaxQEmpowerPercentHP": {
+                    "text": "10.2/11.9/13.6/15.3/17%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.102,
+                                0.119,
+                                0.136,
+                                0.153,
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "4/10/16/22/28 (+30% AP) (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPPerStack": {
+                    "text": "2.5/3/3.5/4/4.5% (+1.4% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.4% / 100 AP",
+                            "values": [
+                                0.00014
+                            ]
+                        }
+                    ]
+                },
+                "QEmpowerPercentHP": {
+                    "text": "6/7/8/9/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VarusE",
+            "name": "Grindină de săgeți",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuse.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mană",
+            "range": [
+                925
+            ],
+            "summary": "Varus lansează o salvă de săgeți care provoacă daune fizice și pângăresc zona afectată. Zona pângărită scade viteza de mișcare a inamicilor și le reduce capacitatea de auto-vindecare și regenerare.",
+            "description": "Varus lansează o salvă de săgeți care provoacă 60/90/120/150/180 (+90% AD bonus) daune fizice și pângăresc zona afectată timp de 4 secunde, încetinind inamicii cu 30/35/40/45/50% și aplicându-le ''Răni grave'' de 40%.",
+            "details": "Efectul ''Răni grave'' reduce eficiența efectelor de vindecare și regenerare.",
+            "markup": "Varus lansează o salvă de săgeți care provoacă <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+90% AD bonus)</number> daune fizice</physicalDamage> și pângăresc zona afectată timp de <number of=\"GroundDuration\">4</number> secunde, <status>încetinind</status> inamicii cu <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> și aplicându-le ''Răni grave'' de <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BonusADRatio": [
+                    0.9
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    0.5
+                ],
+                "GroundDuration": [
+                    4
+                ],
+                "SlowPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+90% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% AD bonus",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/90/120/150/180 (+110% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% AD bonus",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Varus lansează o salvă de săgeți care provoacă 60/90/120/150/180 (+110% AD bonus) daune fizice și pângăresc zona afectată timp de 4 secunde, încetinind inamicii cu 30/35/40/45/50% și aplicându-le ''Răni grave'' de 40%.",
+                    "markup": "Varus lansează o salvă de săgeți care provoacă <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+110% AD bonus)</number> daune fizice</physicalDamage> și pângăresc zona afectată timp de <number of=\"GroundDuration\">4</number> secunde, <status>încetinind</status> inamicii cu <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> și aplicându-le ''Răni grave'' de <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>."
+                }
+            },
+            "castTime": 0.2419,
+            "missiles": [
+                {
+                    "spell": "VarusEMissileDummy",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "VarusEMissileDummyMedium",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VarusR",
+            "name": "Lanțul alterării",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                1300
+            ],
+            "summary": "Varus lansează o spirală care imobilizează primul campion inamic lovit, apoi se extinde spre campionii neinfectați din apropiere, imobilizându-i și pe ei la contact.",
+            "description": "Varus își atacă inamicii cu o spirală de energie nocivă, țintuind primul campion lovit timp de 2 secunde și provocându-i 150/250/350 (+100% AP) daune magice. Inamicii țintuiți primesc 3 cumuluri de ''Năpastă'' de-a lungul duratei.\nSpirala se răspândește de la țintă spre campionii inamici neinfectați. Dacă îi atinge, le provoacă același daune și îi țintuiește.",
+            "markup": "Varus își atacă inamicii cu o spirală de energie nocivă, <status>țintuind</status> primul campion lovit timp de <number of=\"RootDuration\">2</number> secunde și provocându-i <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% AP)</number> daune magice</magicDamage>. Inamicii <status>țintuiți</status> primesc <number of=\"PassiveStacks\">3</number> cumuluri de <keywordMajor>''Năpastă''</keywordMajor> de-a lungul duratei.<br><br>Spirala se răspândește de la țintă spre campionii inamici neinfectați. Dacă îi atinge, le provoacă același daune și îi <status>țintuiește</status>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "PassiveStacks": [
+                    3
+                ],
+                "PassiveStacksAdded": [
+                    3
+                ],
+                "RootDuration": [
+                    2
+                ],
+                "TimeBetweenStackAddition": [
+                    0.5
+                ],
+                "VarusRLeashTimer": [
+                    1.75
+                ],
+                "VarusRTargetAcquisitionRange": [
+                    650
+                ],
+                "VarusRTargetLeashRange": [
+                    600
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Rază lungă",
+        "Atacuri automate"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01706
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VarusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VarusCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

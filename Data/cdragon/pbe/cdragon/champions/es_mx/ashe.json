@@ -1,0 +1,879 @@
+{
+    "id": 22,
+    "alias": "Ashe",
+    "name": "Ashe",
+    "title": "la Arquera de Hielo",
+    "roles": [
+        "marksman",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/22.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.6,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 1,
+        "health": 610,
+        "healthPerLevel": 101,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AshePassive",
+            "name": "Tiro Escarchado",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_p.png",
+            "ranks": 1,
+            "summary": "Los ataques de Ashe ralentizan a su objetivo, lo que ocasiona que inflija daño aumentado a dichos objetivos.\nLos golpes críticos de Ashe no infligen daño adicional, pero aplican una ralentización potenciada a sus objetivos.",
+            "description": "Los ataques y habilidades de Ashe ralentizan en un 20–30% (Nivel 1–18) durante 2 seg. Los ataques infligen 100% (+100% × probabilidad de golpe crítico) (+100% × daño de golpe crítico adicional × probabilidad de golpe crítico) de daño.\nLos golpes críticos de Ashe no infligen daño adicional, pero aumentan la ralentización a un 40–60% (Nivel 1–18) que decae.",
+            "details": "El daño adicional progresa con la probabilidad de golpe crítico y el daño crítico adicionales.",
+            "markup": "Los ataques y habilidades de Ashe <status>ralentizan</status> en un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20–30% (Nivel 1–18)</number> durante <number of=\"SlowDuration\">2</number> seg. Los ataques infligen <number of=\"DamageBonus\" times=\"100\" unit=\"%\">100% (+100% × probabilidad de golpe crítico) (+100% × daño de golpe crítico adicional × probabilidad de golpe crítico)</number> de daño.<br><br>Los golpes críticos de Ashe no infligen daño adicional, pero aumentan la <status>ralentización</status> a un <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">40–60% (Nivel 1–18)</number> que decae.",
+            "values": {
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageBonus": {
+                    "text": "100% (+100% × probabilidad de golpe crítico) (+100% × daño de golpe crítico adicional × probabilidad de golpe crítico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "100% × daño de golpe crítico adicional × probabilidad de golpe crítico",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "100% × probabilidad de golpe crítico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredSlowAmount": {
+                    "text": "40–60% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.411765,
+                                0.423529,
+                                0.435294,
+                                0.447059,
+                                0.458824,
+                                0.470588,
+                                0.482353,
+                                0.494118,
+                                0.505882,
+                                0.517647,
+                                0.529412,
+                                0.541176,
+                                0.552941,
+                                0.564706,
+                                0.576471,
+                                0.588235,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SlowAmount": {
+                    "text": "20–30% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.205882,
+                                0.211765,
+                                0.217647,
+                                0.223529,
+                                0.229412,
+                                0.235294,
+                                0.241176,
+                                0.247059,
+                                0.252941,
+                                0.258824,
+                                0.264706,
+                                0.270588,
+                                0.276471,
+                                0.282353,
+                                0.288235,
+                                0.294118,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{da9201cc}": {
+                    "text": "10000% / 100 DA (+10000% / 100 DA × probabilidad de golpe crítico) (+10000% / 100 DA × daño de golpe crítico adicional × probabilidad de golpe crítico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10000% / 100 DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage*crit chance",
+                            "text": "10000% / 100 DA × daño de golpe crítico adicional × probabilidad de golpe crítico",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "10000% / 100 DA × probabilidad de golpe crítico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowDuration": [
+                            1.5
+                        ]
+                    },
+                    "description": "Los ataques y habilidades de Ashe ralentizan en un 20–30% (Nivel 1–18) durante 1.5 seg. Los ataques infligen 100% (+100% × probabilidad de golpe crítico) (+100% × daño de golpe crítico adicional × probabilidad de golpe crítico) de daño.\nLos golpes críticos de Ashe no infligen daño adicional, pero aumentan la ralentización a un 40–60% (Nivel 1–18) que decae.",
+                    "markup": "Los ataques y habilidades de Ashe <status>ralentizan</status> en un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">20–30% (Nivel 1–18)</number> durante <number of=\"SlowDuration\">1.5</number> seg. Los ataques infligen <number of=\"DamageBonus\" times=\"100\" unit=\"%\">100% (+100% × probabilidad de golpe crítico) (+100% × daño de golpe crítico adicional × probabilidad de golpe crítico)</number> de daño.<br><br>Los golpes críticos de Ashe no infligen daño adicional, pero aumentan la <status>ralentización</status> a un <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">40–60% (Nivel 1–18)</number> que decae."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AsheQ",
+            "name": "Concentración de la Guardabosques",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_q.png",
+            "ranks": 5,
+            "cost": [
+                30
+            ],
+            "costText": "30 Maná",
+            "summary": "Ashe acumula Concentración al atacar. Cuando tiene Concentración máxima, Ashe puede activar Concentración de la Guardabosques, que consume todas las acumulaciones de Concentración y aumenta su velocidad de ataque, lo que transforma su ataque básico en un poderoso torbellino de golpes durante ese tiempo.",
+            "description": "Pasiva: Al asestar un ataque, Ashe obtiene una acumulación durante 4 seg. Tras reunir 4 acumulaciones, puede activar esta habilidad.\nActiva: Ashe obtiene un 20/30/40/50/60% de Velocidad de Ataque. Además, sus ataques infligen 110/115/120/125/130% DA de daño durante 6 seg.",
+            "details": "Los ataques potenciados se componen de una ráfaga de 5 ataques pequeños. Solo aplican efectos al impacto una vez por ataque.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Al asestar un ataque, Ashe obtiene una acumulación durante <number of=\"StackDuration\">4</number> seg. Tras reunir <number of=\"MaxStacks\">4</number> acumulaciones, puede activar esta habilidad.<br><br><spellPassive>Activa:</spellPassive> Ashe obtiene un <attackSpeed><number of=\"BonusAS\" unit=\"%\">20/30/40/50/60%</number> de Velocidad de Ataque</attackSpeed>. Además, sus ataques infligen <physicalDamage><number of=\"EmpoweredDamage\">110/115/120/125/130% DA</number> de daño</physicalDamage> durante <number of=\"BuffDuration\">6</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "Tasa de Daño de Ataque de Ráfaga",
+                    "text": "110/115/120/125/130%"
+                }
+            ],
+            "values": {
+                "BonusAS": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "DamagePerStrike": [
+                    1.1,
+                    1.15,
+                    1.2,
+                    1.25,
+                    1.3
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "ShotsPerStrike": [
+                    5
+                ],
+                "StackDuration": [
+                    4
+                ],
+                "StackFalloffDuration": [
+                    1
+                ],
+                "TimerDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "110/115/120/125/130% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "110/115/120/125/130% DA",
+                            "values": [
+                                1.1,
+                                1.15,
+                                1.2,
+                                1.25,
+                                1.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AsheQAttack",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AsheQAttackNoOnHit",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "W",
+            "spell": "Volley",
+            "name": "Descarga",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                14.5,
+                11,
+                7.5,
+                4
+            ],
+            "cost": [
+                75,
+                70,
+                65,
+                60,
+                55
+            ],
+            "costText": "75/70/65/60/55 Maná",
+            "range": [
+                1200
+            ],
+            "summary": "Ashe dispara un cono de flechas para infligir daño aumentado. También aplica Tiro Escarchado.",
+            "description": "Ashe dispara una ráfaga de 7/8/9/10/11 flechas. Cada una inflige 60/95/130/165/200 (+100% DA adicional) de daño físico. Los enemigos pueden recibir impactos de varias flechas, pero solo reciben daño de la primera.",
+            "details": "Los impactos contra campeones cuentan como golpes críticos para Tiro Escarchado.",
+            "markup": "Ashe dispara una ráfaga de <number of=\"NumberOfArrowsTooltip\">7/8/9/10/11</number> flechas. Cada una inflige <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% DA adicional)</number> de daño físico</physicalDamage>. Los enemigos pueden recibir impactos de varias flechas, pero solo reciben daño de la primera.",
+            "levelUp": [
+                {
+                    "name": "Flechas lanzadas",
+                    "text": "7/8/9/10/11"
+                },
+                {
+                    "name": "Daño",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "18/14.5/11/7.5/4"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "75/70/65/60/55"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "NumberOfArrowsTooltip": [
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1.2
+                        ],
+                        "BaseDamage": [
+                            65,
+                            105,
+                            145,
+                            185,
+                            225
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "65/105/145/185/225 (+120% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        105,
+                                        145,
+                                        185,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% DA adicional",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ashe dispara una ráfaga de 7/8/9/10/11 flechas. Cada una inflige 65/105/145/185/225 (+120% DA adicional) de daño físico. Los enemigos pueden recibir impactos de varias flechas, pero solo reciben daño de la primera.",
+                    "markup": "Ashe dispara una ráfaga de <number of=\"NumberOfArrowsTooltip\">7/8/9/10/11</number> flechas. Cada una inflige <physicalDamage><number of=\"TotalDamage\">65/105/145/185/225 (+120% DA adicional)</number> de daño físico</physicalDamage>. Los enemigos pueden recibir impactos de varias flechas, pero solo reciben daño de la primera."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VolleyAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "VolleyAttackWithSound",
+                    "speed": 1500,
+                    "width": 1,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "VolleyCenterAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "VolleyRightAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AsheSpiritOfTheHawk",
+            "name": "Tiro de Halcón",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_e.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "costText": "Sin costo",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "Ashe puede enviar su Espíritu Halcón a cualquier parte del mapa en misión de exploración.",
+            "description": "Ashe envía un halcón que otorga visión durante 5 segundos a cualquier parte del mapa. También revela el área a su alrededor mientras vuela.\nEsta Habilidad tiene 2 cargas (90/80/70/60/50 segundo de recarga).",
+            "markup": "Ashe envía un halcón que otorga visión durante 5 segundos a cualquier parte del mapa. También revela el área a su alrededor mientras vuela. <br><br>Esta Habilidad tiene 2 cargas (<number of=\"ChargeCooldown\">90/80/70/60/50</number> segundo de recarga).",
+            "levelUp": [
+                {
+                    "name": "Tiempo de recarga",
+                    "text": "90/80/70/60/50"
+                }
+            ],
+            "values": {
+                "BaseCooldown": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "VisionDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "ChargeCooldown": {
+                    "text": "90/80/70/60/50",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                80,
+                                70,
+                                60,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AsheSpiritOfTheHawk",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EnchantedCrystalArrow",
+            "name": "Flecha de Cristal Encantada",
+            "icon": "game/assets/characters/ashe/hud/icons2d/ashe_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                25000
+            ],
+            "summary": "Ashe dispara un proyectil de hielo en línea recta. Si la flecha impacta contra un campeón enemigo, inflige daño y lo aturde. El aturdimiento será mayor cuanto más larga sea la distancia que recorra la flecha. Además, las unidades enemigas circundantes reciben daño y se ralentizan.",
+            "description": "Ashe dispara una flecha de cristal de hielo que Aturde al primer campeón que impacta e inflige 200/400/600 (+120% PH) de daño mágico. La duración del aturdimiento aumenta según la distancia recorrida, hasta 3.5 seg. Los enemigos cercanos quedan ralentizados por Tiro Escarchado.",
+            "details": "La duración mínima del aturdimiento es de 1 seg.",
+            "markup": "Ashe dispara una flecha de cristal de hielo que <status>Aturde</status> al primer campeón que impacta e inflige <magicDamage><number of=\"RMainDamage\">200/400/600 (+120% PH)</number> de daño mágico</magicDamage>. La duración del <status>aturdimiento</status> aumenta según la distancia recorrida, hasta <number of=\"MaxStunDuration\">3.5</number> seg. Los enemigos cercanos quedan <status>ralentizados</status> por <spellName>Tiro Escarchado</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "AoECoefficient": [
+                    1
+                ],
+                "MaxStunDuration": [
+                    3.5
+                ],
+                "MinStunDuration": [
+                    1
+                ],
+                "RBaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "SlowRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "RMainDamage": {
+                    "text": "200/400/600 (+120% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% PH",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{6b932875}": {
+                    "text": "200/400/600 (+120% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% PH",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            2
+                        ],
+                        "MaxStunDuration": [
+                            4.5
+                        ],
+                        "MinStunDuration": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "RMainDamage": {
+                            "text": "200/400/600 (+200% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% PH",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "{6b932875}": {
+                            "text": "200/400/600 (+200% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "200% PH",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ashe dispara una flecha de cristal de hielo que Aturde al primer campeón que impacta e inflige 200/400/600 (+200% PH) de daño mágico. La duración del aturdimiento aumenta según la distancia recorrida, hasta 4.5 seg. Los enemigos cercanos quedan ralentizados por Tiro Escarchado.",
+                    "markup": "Ashe dispara una flecha de cristal de hielo que <status>Aturde</status> al primer campeón que impacta e inflige <magicDamage><number of=\"RMainDamage\">200/400/600 (+200% PH)</number> de daño mágico</magicDamage>. La duración del <status>aturdimiento</status> aumenta según la distancia recorrida, hasta <number of=\"MaxStunDuration\">4.5</number> seg. Los enemigos cercanos quedan <status>ralentizados</status> por <spellName>Tiro Escarchado</spellName>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EnchantedCrystalArrow",
+                    "movement": "accelerating",
+                    "speed": 1500,
+                    "width": 130,
+                    "minSpeed": 1500,
+                    "maxSpeed": 2100,
+                    "acceleration": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Autoataque",
+        "Control de masas"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.03106
+        }
+    ],
+    "attack": {
+        "castTime": 0.33328003,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AsheBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "AsheCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "AsheBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

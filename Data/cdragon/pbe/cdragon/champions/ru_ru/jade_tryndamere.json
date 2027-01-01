@@ -1,0 +1,518 @@
+{
+    "id": 60023,
+    "alias": "Jade_Tryndamere",
+    "name": "Триндамир",
+    "title": "Король варваров",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60023.png",
+    "resource": "Ярость",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 3.1,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 559,
+        "healthPerLevel": 95,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 8,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TryndamerePassive",
+            "name": "Боевой раж",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_fury.png",
+            "ranks": 1,
+            "summary": "Триндамир получает шанс крит. удара, зависящий от недост. здоровья.",
+            "description": "Триндамир получает 10–30% шанса крит. удара, зависящего от недост. здоровья.",
+            "markup": "Триндамир получает <number of=\"MinimumCrit\">10</number>–<number of=\"MaximumCrit\" unit=\"%\">30%</number> шанса крит. удара, зависящего от недост. здоровья.",
+            "values": {
+                "HealthPctForMaxCrit": [
+                    0.05
+                ],
+                "MaximumCrit": [
+                    30
+                ],
+                "MinimumCrit": [
+                    10
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TryndamereQ",
+            "name": "Жажда крови",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_bloodlust.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "summary": "Триндамир наслаждается битвой: убивая врагов и нанося крит. удары, он получает ярость, повышающую силу атаки и крит. урон. Он может применять Жажду крови, чтобы потратить ярость и вылечиться.",
+            "description": "Пассивно: Триндамир наслаждается битвой: убивая врагов и нанося крит. удары, он получает ярость, дающую 3 силы атаки и 1.5/2.25/3/3.75/4.5% крит. урона за единицу ярости.\nАктивно: Триндамир поглощает ярость, восстанавливая 150% силы умений здоровья плюс 10/20/30/40/50 здоровья за каждую единицу поглощенной ярости (макс. 150% силы умений (+1000/2000/3000/4000/5000% макс. маны)).",
+            "details": "Триндамир получает вдвое больше ярости, если ее нет.",
+            "markup": "<spellPassive>Пассивно</spellPassive>: Триндамир наслаждается битвой: убивая врагов и нанося крит. удары, он получает <keywordMajor>ярость</keywordMajor>, дающую <physicalDamage><number of=\"ADPerStack\">3</number> силы атаки</physicalDamage> и <number of=\"CritDamagePerStack\" times=\"100\" unit=\"%\">1.5/2.25/3/3.75/4.5%</number> крит. урона за единицу <keywordMajor>ярости</keywordMajor>.<br><br><spellActive>Активно</spellActive>: Триндамир поглощает <keywordMajor>ярость</keywordMajor>, восстанавливая <healing><number of=\"InitialHeal\">150% силы умений</number> здоровья плюс <number of=\"HealPerFury\">10/20/30/40/50</number> здоровья</healing> за каждую единицу поглощенной <keywordMajor>ярости</keywordMajor> (макс. <healing><number of=\"{3aa920de}\">150% силы умений (+1000/2000/3000/4000/5000% макс. маны)</number></healing>).",
+            "levelUp": [
+                {
+                    "name": "Крит. урон",
+                    "text": "1.5/2.25/3/3.75/4.5%"
+                },
+                {
+                    "name": "Восстановление здоровья за единицу ярости",
+                    "text": "10/20/30/40/50"
+                }
+            ],
+            "values": {
+                "ADPerStack": [
+                    3
+                ],
+                "APRatio": [
+                    1.5
+                ],
+                "CritDamagePerStack": [
+                    0.015,
+                    0.0225,
+                    0.03,
+                    0.0375,
+                    0.045
+                ],
+                "HealPerFury": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "OutOfCombatTimer": [
+                    15
+                ]
+            },
+            "formulas": {
+                "InitialHeal": {
+                    "text": "150% силы умений",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "150% силы умений",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{3aa920de}": {
+                    "text": "150% силы умений (+1000/2000/3000/4000/5000% макс. маны)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "150% силы умений",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1000/2000/3000/4000/5000% макс. маны",
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TryndamereW",
+            "name": "Вызывающий крик",
+            "icon": "game/assets/ux/jade/s3icons/samesized/48thslave_pacify.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "25 здоровья",
+            "range": [
+                800
+            ],
+            "summary": "Триндамир насмехается над вражескими чемпионами вокруг, снижая их силу атаки. У врагов, повернутых к Триндамиру спиной, также ненадолго падает скорость передвижения.",
+            "description": "Триндамир насмехается над вражескими чемпионами вокруг, снижая их силу атаки на 20/40/60/80/100 на 4 сек. Враги, повернутые к Триндамиру спиной, также замедляются на 30/37.5/45/52.5/60%.",
+            "markup": "Триндамир насмехается над вражескими чемпионами вокруг, снижая их <physicalDamage>силу атаки</physicalDamage> на <number of=\"ADReduction\" times=\"-1\">20/40/60/80/100</number> на <number of=\"DebuffDuration\">4</number> сек. Враги, повернутые к Триндамиру спиной, также <status>замедляются</status> на <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/37.5/45/52.5/60%</number>.",
+            "levelUp": [
+                {
+                    "name": "Уменьшение физического урона",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "30/37.5/45/52.5/60%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -40,
+                    -60,
+                    -80,
+                    -100
+                ],
+                "BaseHealthCost": [
+                    25
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.375,
+                    -0.45,
+                    -0.525,
+                    -0.6
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                800
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TryndamereE",
+            "name": "Удар вихря",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_slash.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "costText": "40/50/60/70/80 здоровья",
+            "range": [
+                650
+            ],
+            "summary": "Триндамир прорубается к цели, нанося урон всем на пути.",
+            "description": "Триндамир начинает крутиться, нанося 40/90/140/190/240 (+50% силы атаки) (+100% силы умений) ед. маг. урона врагам на своем пути.\nПерезарядка Удара вихря сокращается на 2 сек., когда Триндамир наносит крит. урон.",
+            "markup": "Триндамир начинает крутиться, нанося <magicDamage><number of=\"TotalDamage\">40/90/140/190/240 (+50% силы атаки) (+100% силы умений)</number> ед. маг. урона</magicDamage> врагам на своем пути.<br><br>Перезарядка <spellName>Удара вихря</spellName> сокращается на <number of=\"CooldownRefund\">2</number> сек., когда Триндамир наносит крит. урон.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "40/90/140/190/240"
+                },
+                {
+                    "name": "Затраты здоровья",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    40,
+                    90,
+                    140,
+                    190,
+                    240
+                ],
+                "BaseHealthCost": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "CooldownRefund": [
+                    2
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "DashSpeed": [
+                    900
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/90/140/190/240 (+50% силы атаки) (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                90,
+                                140,
+                                190,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TryndamereUndyingRage",
+            "name": "Неугасающая ярость",
+            "icon": "game/assets/ux/jade/s3icons/samesized/tryndamere_endlessrage.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "summary": "Жажда крови и ярость битвы настолько захватывают Триндамира, что он становится неубиваемым на некоторое время.",
+            "description": "Жажда крови и ярость битвы так захватывают Триндамира, что он становится неубиваемым на 5 сек. и получает 4/6/8 ярости.",
+            "markup": "Жажда крови и ярость битвы так захватывают Триндамира, что он становится неубиваемым на <number of=\"Duration\">5</number> сек. и получает <number of=\"FuryGained\">4/6/8</number> <keywordMajor>ярости</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Ярость",
+                    "text": "4/6/8"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "FuryGained": [
+                    4,
+                    6,
+                    8
+                ],
+                "HealAtEnd": [
+                    0.05
+                ],
+                "MinimumHealth": [
+                    1
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Дуэлянт",
+        "Автоатаки"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

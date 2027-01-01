@@ -1,0 +1,603 @@
+{
+    "id": 60086,
+    "alias": "Jade_Garen",
+    "name": "Garen",
+    "title": "Demacia ereje",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60086.png",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.7,
+        "armorPerLevel": 3,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 551,
+        "healthPerLevel": 96,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "moveSpeed": 345,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GarenPassive",
+            "name": "Kitartás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_perseverance.png",
+            "ranks": 1,
+            "cooldown": [
+                9
+            ],
+            "summary": "Ha az elmúlt időszakban semmilyen támadás vagy ellenséges képesség nem okozott sérülést Garennek, másodpercenként visszanyeri a teljes életerejének egy részét.",
+            "description": "Ha semmilyen támadás vagy ellenséges képesség nem okozott sérülést Garennek az elmúlt 9 másodpercben, másodpercenként visszanyer 0.5% maximális életerő életerőt. A minionok sebzése nem akadályozza meg a Kitartás érvényesülését.",
+            "markup": "Ha semmilyen támadás vagy ellenséges képesség nem okozott sérülést Garennek az elmúlt <number of=\"DamageTimer\">9</number> másodpercben, másodpercenként <healing>visszanyer <number of=\"{ee20c691}\">0.5% maximális életerő</number> életerőt</healing>. A minionok sebzése nem akadályozza meg a <spellName>Kitartás</spellName> érvényesülését.",
+            "values": {
+                "DamageTimer": [
+                    9
+                ],
+                "MaxHealthHealPercent": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{ee20c691}": {
+                    "text": "0.5% maximális életerő",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "0.5% maximális életerő",
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GarenQ",
+            "name": "Döntő csapás",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_decisivestrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                300
+            ],
+            "summary": "Garen mozgási sebességre tesz szert, és leráz magáról minden lassító hatást. A következő támadása bónusz sebzést okoz, és elnémítja a célpontot.",
+            "description": "Garen megszabadul minden lassító hatástól, és 1.5/2.25/3/3.75/4.5 másodperc erejéig 35% mozgási sebességre tesz szert.\nA következő alaptámadása 30/55/80/105/130 (+140% sebzés) fizikai sebzést okoz, és 1.5/1.75/2/2.25/2.5 másodpercre elnémítja a célpontját.",
+            "markup": "Garen megszabadul minden lassító hatástól, és <number of=\"MovementSpeedDuration\">1.5/2.25/3/3.75/4.5</number> másodperc erejéig <speed><number of=\"MovementSpeedAmount\" times=\"100\" unit=\"%\">35%</number> mozgási sebességre</speed> tesz szert.<br><br>A következő alaptámadása <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+140% sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number> másodpercre <status>elnémítja</status> a célpontját.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Mozgási sebesség időtartama",
+                    "text": "1.5/2.25/3/3.75/4.5"
+                },
+                {
+                    "name": "Némítás időtartama",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                }
+            ],
+            "values": {
+                "AttackWindow": [
+                    4.5
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "MovementSpeedAmount": [
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5,
+                    2.25,
+                    3,
+                    3.75,
+                    4.5
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ],
+                "tADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+140% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "140% sebzés",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GarenW",
+            "name": "Bátorság",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_commandingpresence.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                23,
+                22,
+                21,
+                20
+            ],
+            "costText": "Nincs költsége",
+            "summary": "Garen passzívan további bónuszokat kap a bónusz páncél és varázsellenállás után.\nAktív: Garen ideiglenesen kevesebb beérkező sebzést szenved el, és kitartást kap.",
+            "description": "Passzív: Garen 30%-kal nagyobb páncél- és varázsellenállás-bónuszt kap.\nAktív: Garen 2/3/4/5/6 másodpercre egy védelmező pajzsra tesz szert, és így az elszenvedett sebzést 30%-kal csökkenti, a tömegirányító hatásokat pedig 30%-kal gyengíti.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Garen <number of=\"ResistanceScaling\" times=\"100\" unit=\"%\">30%</number>-kal nagyobb <scaleArmor>páncél</scaleArmor>- és <scaleMR>varázsellenállás</scaleMR>-bónuszt kap.<br><br><spellActive>Aktív: </spellActive>Garen <number of=\"BuffDuration\">2/3/4/5/6</number> másodpercre egy védelmező pajzsra tesz szert, és így az elszenvedett sebzést <number of=\"DamageReduction\" times=\"100\" unit=\"%\">30%</number>-kal csökkenti, a tömegirányító hatásokat pedig <number of=\"TenacityBonus\" times=\"100\" unit=\"%\">30%</number>-kal gyengíti.",
+            "levelUp": [
+                {
+                    "name": "Időtartam",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "24/23/22/21/20"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "DamageReduction": [
+                    0.3
+                ],
+                "ResistanceScaling": [
+                    0.3
+                ],
+                "TenacityBonus": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GarenE",
+            "name": "Ítélet",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_keepingthepeace.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                325
+            ],
+            "summary": "Garen sebesen forgatja a kardját a teste körül, és fizikai sebzést okoz a közeli ellenfeleknek.",
+            "description": "Garen 3 másodpercig sebesen forgatja a kardját a teste körül, amivel másodpercenként 20/45/70/95/120 (+80/90/100/110/120% sebzés) fizikai sebzést okoz a közeli ellenfeleknek. (Maximális sebzés: 60/135/210/285/360 (+240/270/300/330/360% sebzés))",
+            "details": "Garen forgás közben képes áthaladni egységeken, de ilyenkor 20%-kal lassabban mozog.\nAz Ítélet kritikus csapásként másodpercenként 40/45/50/55/60% sebzés (+80/90/100/110/120% sebzés × kritikus csapás bónusz sebzése) bónusz sebzést okozhat.\nAz Ítélet 75% sebzést okoz a minionoknak és a szörnyeknek.",
+            "markup": "Garen <number of=\"Duration\">3</number> másodpercig sebesen forgatja a kardját a teste körül, amivel másodpercenként <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+80/90/100/110/120% sebzés)</number> fizikai sebzést</physicalDamage> okoz a közeli ellenfeleknek. (Maximális sebzés: <physicalDamage><number of=\"{442d07f7}\">60/135/210/285/360 (+240/270/300/330/360% sebzés)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "Alapsebzés másodpercenként",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Teljes sebzési arány",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseADRatioPerSecond": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "CritDamageBonus": [
+                    0.5
+                ],
+                "Duration": [
+                    3
+                ],
+                "MaxNumTicks": [
+                    6
+                ],
+                "MinionMonsterDamageMod": [
+                    0.75
+                ],
+                "MoveSpeedPenalty": [
+                    20
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+80/90/100/110/120% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80/90/100/110/120% sebzés",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "60/135/210/285/360 (+240/270/300/330/360% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                135,
+                                210,
+                                285,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240/270/300/330/360% sebzés",
+                            "values": [
+                                2.4,
+                                2.7,
+                                3,
+                                3.3,
+                                3.6
+                            ]
+                        }
+                    ]
+                },
+                "{c6c2d6f4}": {
+                    "text": "40/45/50/55/60% sebzés (+80/90/100/110/120% sebzés × kritikus csapás bónusz sebzése)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/45/50/55/60% sebzés",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage",
+                            "text": "80/90/100/110/120% sebzés × kritikus csapás bónusz sebzése",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_GarenECancel",
+                    "name": "Ítélet megszakítása",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/garen_bladestormleave.png",
+                    "ranks": 5,
+                    "costText": "Nincs költsége",
+                    "description": "Garen felhagy ennek a képességnek az alkalmazásával.",
+                    "castTime": 0,
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GarenR",
+            "name": "Demacia igazsága",
+            "icon": "game/assets/ux/jade/s3icons/samesized/garen_justice.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "costText": "Nincs költsége",
+            "summary": "Garen Demacia erejét hívja segítségül, hogy kivégezzen egy ellenséges hőst.",
+            "description": "Garen Demacia erejét hívja segítségül, hogy kivégezzen egy ellenséges hőst, amivel 175/350/525 varázssebzést és a célpont minden 3.5/3/2.5 hiányzó életerőpontja után további 1 sebzést okoz.",
+            "markup": "Garen Demacia erejét hívja segítségül, hogy kivégezzen egy ellenséges hőst, amivel <magicDamage><number of=\"BaseDamage\">175/350/525</number> varázssebzést</magicDamage> és a célpont minden <number of=\"ExecuteDamage\">3.5/3/2.5</number> hiányzó életerőpontja után további 1 sebzést okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Hiányzó életerővel arányos sebzés",
+                    "text": "3.5/3/2.5"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "ExecuteDamage": [
+                    3.5,
+                    3,
+                    2.5
+                ],
+                "RevealDuration": [
+                    1
+                ]
+            },
+            "castTime": 0.435,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Szívós",
+        "Folyamatos sebzés"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GarenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GarenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GarenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

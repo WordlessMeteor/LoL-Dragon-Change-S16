@@ -1,0 +1,690 @@
+{
+    "id": 60075,
+    "alias": "Jade_Nasus",
+    "name": "内瑟斯",
+    "title": "沙漠死神",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60075.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 56.8,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.48,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 500,
+        "healthPerLevel": 90,
+        "healthRegen": 1.6800001,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 45,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NasusPassive",
+            "name": "吞噬灵魂",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_souleater.png",
+            "ranks": 1,
+            "summary": "内瑟会从敌人身上吸取灵魂能量，从而获得额外生命偷取。",
+            "description": "内瑟斯汲取敌人的精神能量，获得额外10/15/20% (等级 1/6/11)生命偷取。",
+            "markup": "内瑟斯汲取敌人的精神能量，获得额外<number of=\"LifeSteal\" times=\"100\" unit=\"%\">10/15/20% (等级 1/6/11)</number>生命偷取。",
+            "formulas": {
+                "LifeSteal": {
+                    "text": "10/15/20% (等级 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NasusQ",
+            "name": "汲魂痛击",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_siphoningstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 法力",
+            "range": [
+                255
+            ],
+            "summary": "内瑟斯打击他的敌人以造成伤害，并且如果敌人死于【汲魂痛击】，则永久增加下次【汲魂痛击】的伤害。",
+            "description": "内瑟斯的下次攻击造成30/50/70/90/110 (+100% 攻击力) (+1/层)物理伤害。内瑟斯用此攻击击杀一名敌人后，会使其伤害永久提升3，击杀英雄、大型小兵和大型野怪获得的伤害提升为6。",
+            "markup": "内瑟斯的下次攻击造成<physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% 攻击力) (+1/层)</number>物理伤害</physicalDamage>。内瑟斯用此攻击击杀一名敌人后，会使其伤害永久提升<number of=\"BasicStacks\">3</number>，击杀英雄、大型小兵和大型野怪获得的伤害提升为<number of=\"BigStacks\">6</number>。",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "BasicStacks": [
+                    3
+                ],
+                "BigStacks": [
+                    6
+                ],
+                "BonusDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/50/70/90/110 (+100% 攻击力) (+1/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1/层",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d7740e71}": {
+                    "text": "60/100/140/180/220 (+200% 攻击力) (+1/层)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "60/100/140/180/220",
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1/层",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                255
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NasusW",
+            "name": "枯萎",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_wither.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                700
+            ],
+            "summary": "内瑟斯使目标陷入衰老，持续减少其移动速度和攻击速度。",
+            "description": "内瑟斯在5秒内令目标英雄陷入衰老，起始时使其移动速度降低35%，逐渐提升至47/59/71/83/95%，并使其攻击速度降低17.5%，逐渐提升至23.5/29.5/35.5/41.5/47.5%。",
+            "markup": "<mainText>内瑟斯在<number of=\"Duration\">5</number>秒内令目标英雄陷入衰老，起始时使其移动速度<status>降低</status><number of=\"SlowBase\" unit=\"%\">35%</number>，逐渐提升至<number of=\"MaxSlowTooltipOnly\" unit=\"%\">47/59/71/83/95%</number>，并使其攻击速度降低<number of=\"{e98773b5}\" unit=\"%\">17.5%</number>，逐渐提升至<number of=\"{99eb5a88}\" unit=\"%\">23.5/29.5/35.5/41.5/47.5%</number>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "最大减速效果",
+                    "text": "47/59/71/83/95%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "AttackSpeedSlowMult": [
+                    0.5
+                ],
+                "BBASpeedMod": [
+                    -0.175
+                ],
+                "BBBonusASpeedMod": [
+                    -0.015,
+                    -0.03,
+                    -0.045,
+                    -0.06,
+                    -0.075
+                ],
+                "BBBonusSpeedMod": [
+                    -0.03,
+                    -0.06,
+                    -0.09,
+                    -0.12,
+                    -0.15
+                ],
+                "BBSpeedMod": [
+                    -0.35
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxSlowTooltipOnly": [
+                    47,
+                    59,
+                    71,
+                    83,
+                    95
+                ],
+                "SlowBase": [
+                    35
+                ]
+            },
+            "formulas": {
+                "{99eb5a88}": {
+                    "text": "23.5/29.5/35.5/41.5/47.5",
+                    "parts": [
+                        {
+                            "values": [
+                                23.5,
+                                29.5,
+                                35.5,
+                                41.5,
+                                47.5
+                            ]
+                        }
+                    ]
+                },
+                "{e98773b5}": {
+                    "text": "17.5",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NasusE",
+            "name": "灵魂烈焰",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_spiritfire.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 法力",
+            "range": [
+                650
+            ],
+            "summary": "内瑟斯在目标区域施放灵魂烈焰，对范围内敌人造成伤害并削弱其护甲。",
+            "description": "内瑟斯在目标区域降下灵魂烈焰，造成55/95/135/175/215 (+60% 法术强度)初始魔法伤害。\n接下来5秒内，区域内敌人护甲降低20/25/30/35/40，并每秒额外受到11/19/27/35/43 (+12% 额外法术强度)魔法伤害。",
+            "markup": "<mainText>内瑟斯在目标区域降下灵魂烈焰，造成<magicDamage><number of=\"InitialDamage\">55/95/135/175/215 (+60% 法术强度)</number>初始魔法伤害</magicDamage>。<br><br>接下来<number of=\"Duration\">5</number>秒内，区域内敌人<status>护甲降低</status><number of=\"TotalArmorShred\">20/25/30/35/40</number>，并每秒额外受到<magicDamage><number of=\"{8ceed52a}\">11/19/27/35/43 (+12% 额外法术强度)</number>魔法伤害</magicDamage>。</mainText>",
+            "levelUp": [
+                {
+                    "name": "初始伤害",
+                    "text": "55/95/135/175/215"
+                },
+                {
+                    "name": "每秒伤害",
+                    "text": "11/19/27/35/43"
+                },
+                {
+                    "name": "护甲削减",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "InitialDamages": [
+                    55,
+                    95,
+                    135,
+                    175,
+                    215
+                ],
+                "TickDamage": [
+                    11,
+                    19,
+                    27,
+                    35,
+                    43
+                ],
+                "TotalArmorShred": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "55/95/135/175/215 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                135,
+                                175,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "55/95/135/175/215 (+60% 额外法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                135,
+                                175,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "60% 额外法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{8ceed52a}": {
+                    "text": "11/19/27/35/43 (+12% 额外法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                11,
+                                19,
+                                27,
+                                35,
+                                43
+                            ]
+                        },
+                        {
+                            "by": "bonus ap",
+                            "text": "12% 额外法术强度",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NasusR",
+            "name": "死神降临",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nasus_avatarofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "summary": "内瑟斯释放出强力的沙尘暴，席卷附近的敌人。风暴肆虐时，他会获得更高的生命值、攻击距离、施法距离，并汲取附近敌人的最大生命值，转化为持续时间内的额外伤害。",
+            "description": "沙漠风暴赐予内瑟斯力量，使他在15秒的持续时间内提升300/450/600最大生命值，50攻击距离、以及100施法距离。\n在风暴肆虐时，他每秒对周围目标造成目标3/4/5% (+1% / 100 法术强度)最大生命值的魔法伤害(每秒的伤害上限为240)，并将5%该伤害转化为攻击力。",
+            "markup": "沙漠风暴赐予内瑟斯力量，使他在<number of=\"Duration\">15</number>秒的持续时间内提升<scaleHealth><number of=\"BonusHealth\">300/450/600</number>最大生命值</scaleHealth>，<number of=\"AttackRangeIncrease\">50</number>攻击距离、以及100施法距离。<br><br>在风暴肆虐时，他每秒对周围目标造成目标<magicDamage><number of=\"DamageCalc\" times=\"100\" unit=\"%\">3/4/5% (+1% / 100 法术强度)</number>最大生命值的魔法伤害</magicDamage>(每秒的伤害上限为<number of=\"MaxDamageCap\">240</number>)，并将<number of=\"DamageToAD\" times=\"100\" unit=\"%\">5%</number>该伤害转化为<physicalDamage>攻击力</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "额外生命值",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "最大生命值百分比",
+                    "text": "3/4/5%"
+                }
+            ],
+            "values": {
+                "AOEDamagePercent": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "DamageToAD": [
+                    0.05
+                ],
+                "Duration": [
+                    15
+                ],
+                "MaxDamageCap": [
+                    240
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "3/4/5% (+1% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 法术强度",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "耐久",
+        "大后期"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NasusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NasusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NasusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1261 @@
+{
+    "id": 136,
+    "alias": "AurelionSol",
+    "name": "Aurelion Sol",
+    "title": "a csillagok kovácsa",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 530,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 0,
+        "selectionRadius": 150
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AurelionSolPassive",
+            "name": "Kozmikus alkotó",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolp.png",
+            "ranks": 1,
+            "summary": "Aurelion Sol sebző képességei Csillagporrá bontják az ellenfeleket, amellyel véglegesen fejlesztheti képességeit.",
+            "description": "Aurelion Sol sebző képességei Csillagporrá bontják az ellenfeleket, amellyel fejlesztheti képességeit.\n• Fénylehelet: A képesség hirtelen sebzés hatása a maximális életerő 0.031% jelzőnként-val egyenlő bónusz varázssebzést okoz\n• Csillagrepülés: @f2.1@%-kal nagyobb hatótáv.\n• Szingularitás: @f3.1@%-kal nagyobb terület és 0.026 jelzőnként bónusz kivégzési küszöbérték.\n• Hullócsillag és Égszakadás: @f4.1@%-kal nagyobb terület.\nAurelion Sol eddig gyűjtött Csillagpora: @f1@",
+            "markup": "Aurelion Sol sebző képességei <font color='#3458eb'>Csillagporrá</font> bontják az ellenfeleket, amellyel fejlesztheti képességeit.<li><spellName>Fénylehelet</spellName>: A képesség hirtelen sebzés hatása <magicDamage>a maximális életerő <number of=\"QPassiveScaling\" times=\"100\" unit=\"%\">0.031% jelzőnként</number>-val egyenlő bónusz varázssebzést</magicDamage> okoz</li><li><spellName>Csillagrepülés</spellName>: @f2.1@%-kal nagyobb hatótáv.</li><li><spellName>Szingularitás</spellName>: @f3.1@%-kal nagyobb terület és <scaleHealth><number of=\"EPassiveScalingExecute\">0.026 jelzőnként</number></scaleHealth> bónusz kivégzési küszöbérték.</li><li><spellName>Hullócsillag és Égszakadás</spellName>: @f4.1@%-kal nagyobb terület.</li><br><rules>Aurelion Sol eddig gyűjtött <font color='#3458eb'>Csillagpora</font>: <font color='#3458eb'>@f1@</font></rules>",
+            "values": {
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ]
+            },
+            "formulas": {
+                "EPassiveScalingExecute": {
+                    "text": "0.026 jelzőnként",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.026 jelzőnként",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteHealthThreshold": {
+                    "text": "5% célpont maximális életereje (+0.026% célpont maximális életereje jelzőnként)",
+                    "parts": [
+                        {
+                            "by": "stacks*target's health",
+                            "text": "0.026% célpont maximális életereje jelzőnként",
+                            "values": [
+                                0.00026
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "5% célpont maximális életereje",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QPassiveScaling": {
+                    "text": "0.031% jelzőnként",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% jelzőnként",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1",
+                "f3.1",
+                "f4.1",
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AurelionSolQ",
+            "name": "Fénylehelet",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 mana másodpercenként",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol néhány másodpercen át sárkánylehelettel támad, megsebezve az első eltalált egységet, és csökkentett sebzést okozva minden közeli ellenfélnek. A lehelet bónusz sebzést okoz minden másodpercben, amikor közvetlenül egy ellenfelet ér, amelyet tovább növelnek az összegyűjtött Csillagpor-jelzők. A képesség Csillagport ad, ha a célpont egy hős.",
+            "description": "Aurelion Sol legfeljebb 3.25/3.25/3.25/3.25/9999 másodpercig csillagtüzet lehel, amivel másodpercenként 45/60/75/90/105 (+55% varázserő) varázssebzést okoz az első eltalált ellenfélnek, és ennek 50%-át a célpont körüli ellenfeleknek.\nMinden teljes másodperc után, amelyben ugyanazt a célpontot támadja, további hirtelen sebzésként 60/70/80/90/100 (+30% varázserő) varázssebzést, plusz a maximális életerő 0.031% jelzőnként-val egyenlő varázssebzést okoz, és 2 Csillagport nyel el, ha a célpont egy hős.",
+            "details": "A képesség hatótávolsága 750–920 (Szint 1–18) egység.\nHa az elsütés előtt 0,25 másodperccel szakítod meg a varázslást, a képesség 1 másodpercig nem aktiválható újra.\nA manaköltsége elsütésenként legalább 30/35/40/45/50 mana.\nA százalékos sebzés a dzsungelszörnyek ellen legfeljebb 300 varázssebzést okoz.",
+            "markup": "Aurelion Sol legfeljebb <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> másodpercig csillagtüzet lehel, amivel másodpercenként <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek, és ennek <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number>-át a célpont körüli ellenfeleknek.<br><br>Minden teljes másodperc után, amelyben ugyanazt a célpontot támadja, további hirtelen sebzésként <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% varázserő)</number> varázssebzést</magicDamage>, plusz <magicDamage>a maximális életerő <number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% jelzőnként</number>-val egyenlő varázssebzést</magicDamage> okoz, és <font color='#3458eb'><number of=\"QMassStolen\">2</number> Csillagport</font> nyel el, ha a célpont egy hős.",
+            "levelUp": [
+                {
+                    "name": "Mana költség",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Másodpercenkénti sebzés",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Hirtelen sebzés",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Maximális varázslási időtartam",
+                    "text": "3.25/3.25/3.25/3.25/9999"
+                }
+            ],
+            "values": {
+                "AOEModifier": [
+                    0.5
+                ],
+                "APPerSecond": [
+                    0.55
+                ],
+                "AngularDegreesPerSec": [
+                    180
+                ],
+                "BeamSegments": [
+                    6
+                ],
+                "BeamWidth": [
+                    140
+                ],
+                "BurstAPRatio": [
+                    0.3
+                ],
+                "BurstAfter": [
+                    1
+                ],
+                "DistancePerMass": [
+                    0.375
+                ],
+                "ManaCostPerSecond": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MaxChannelDuration": [
+                    3.25,
+                    3.25,
+                    3.25,
+                    3.25,
+                    9999
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "QMassStolen": [
+                    2
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ],
+                "RankBurstDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "RankDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "WProcCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BurstBonusTrueDamageToChamps": {
+                    "text": "0.031% jelzőnként",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031% jelzőnként",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                },
+                "BurstDamage": {
+                    "text": "60/70/80/90/100 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "45/60/75/90/105 (+55% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% varázserő",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "description": "Aurelion Sol legfeljebb 3.25/3.25/3.25/3.25/9999 másodpercig csillagtüzet lehel, amivel másodpercenként 45/60/75/90/105 (+55% varázserő) varázssebzést okoz az első eltalált ellenfélnek, és ennek 50%-át a célpont körüli ellenfeleknek.\nMinden teljes másodperc után, amelyben ugyanazt a célpontot támadja, további hirtelen sebzésként 60/70/80/90/100 (+30% varázserő) varázssebzést, plusz a maximális életerő 0.031% jelzőnként-val egyenlő varázssebzést okoz, és 4 Csillagport nyel el, ha a célpont egy hős.",
+                    "markup": "Aurelion Sol legfeljebb <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> másodpercig csillagtüzet lehel, amivel másodpercenként <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek, és ennek <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number>-át a célpont körüli ellenfeleknek.<br><br>Minden teljes másodperc után, amelyben ugyanazt a célpontot támadja, további hirtelen sebzésként <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% varázserő)</number> varázssebzést</magicDamage>, plusz <magicDamage>a maximális életerő <number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% jelzőnként</number>-val egyenlő varázssebzést</magicDamage> okoz, és <font color='#3458eb'><number of=\"QMassStolen\">4</number> Csillagport</font> nyel el, ha a célpont egy hős."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APPerSecond": [
+                            0.6
+                        ],
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecond": {
+                            "text": "45/60/75/90/105 (+60% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% varázserő",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aurelion Sol legfeljebb 3.25/3.25/3.25/3.25/9999 másodpercig csillagtüzet lehel, amivel másodpercenként 45/60/75/90/105 (+60% varázserő) varázssebzést okoz az első eltalált ellenfélnek, és ennek 50%-át a célpont körüli ellenfeleknek.\nMinden teljes másodperc után, amelyben ugyanazt a célpontot támadja, további hirtelen sebzésként 60/70/80/90/100 (+30% varázserő) varázssebzést, plusz a maximális életerő 0.031% jelzőnként-val egyenlő varázssebzést okoz, és 4 Csillagport nyel el, ha a célpont egy hős.",
+                    "markup": "Aurelion Sol legfeljebb <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> másodpercig csillagtüzet lehel, amivel másodpercenként <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+60% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek, és ennek <number of=\"AOEModifier\" times=\"100\" unit=\"%\">50%</number>-át a célpont körüli ellenfeleknek.<br><br>Minden teljes másodperc után, amelyben ugyanazt a célpontot támadja, további hirtelen sebzésként <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% varázserő)</number> varázssebzést</magicDamage>, plusz <magicDamage>a maximális életerő <number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031% jelzőnként</number>-val egyenlő varázssebzést</magicDamage> okoz, és <font color='#3458eb'><number of=\"QMassStolen\">4</number> Csillagport</font> nyel el, ha a célpont egy hős."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3.25
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AurelionSolW",
+            "name": "Csillagrepülés",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolw1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1500
+            ],
+            "summary": "Aurelion Sol átrepül a tereptárgyak felett a megjelölt irányba. Ebben az állapotában elsütheti a többi képességét. Repülés közben a Fényleheletnek nincs töltési ideje vagy maximális varázslási ideje, és megnövelt sebzést okoz.\nA Csillaglehelet hátralévő töltési ideje azonnal csökken, ha meghal egy Aurelion Sol által nemrég megsebzett hős.\nA Csillagpor megnöveli a Csillagrepülés maximális hatótávolságát.",
+            "description": "Aurelion Sol a kijelölt irányba repül. Repülés közben a Fénylehelet képességnek nincs töltési ideje, maximális varázslási időtartama, a pontalapú sebzése pedig 8/9/10/11/12%-kal nagyobb.\nAz ellenséges hős megsebzése utáni 3 másodpercben elért kiiktatások 90%-kal csökkentik a képesség töltési idejét.\nÚjraaktiválás: megszakítja a repülést.",
+            "details": "A repülés közben elsütött Fénylehelet 50%-kal csökkenti a repülési sebességet.\nA repülési sebesség 340 (+100% mozgási sebesség).",
+            "markup": "Aurelion Sol a kijelölt irányba repül. Repülés közben a <spellName>Fénylehelet</spellName> képességnek nincs töltési ideje, maximális varázslási időtartama, a pontalapú sebzése pedig <number of=\"TrueDamageBonus\" times=\"100\" unit=\"%\">8/9/10/11/12%</number>-kal nagyobb.<br><br>Az ellenséges hős megsebzése utáni <number of=\"ResetWindow\">3</number> másodpercben elért kiiktatások <number of=\"TooltipTakedownCooldownMultiplier\" unit=\"%\">90%</number>-kal csökkentik a képesség töltési idejét.<br><br><recast>Újraaktiválás:</recast> megszakítja a repülést.",
+            "levelUp": [
+                {
+                    "name": "Százalékos bónusz varázssebzés",
+                    "text": "8/9/10/11/12%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "BaseCruiseMS": [
+                    340
+                ],
+                "BaseMS": [
+                    340
+                ],
+                "CD": [
+                    22,
+                    20.5,
+                    19,
+                    17.5,
+                    16
+                ],
+                "DistancePerMass": [
+                    7.5
+                ],
+                "FakeCastTime": [
+                    0.375
+                ],
+                "OverrideECastRange": [
+                    1100
+                ],
+                "ResetWindow": [
+                    3
+                ],
+                "TakedownCooldownMultiplier": [
+                    0.1
+                ],
+                "TooltipTakedownCooldownMultiplier": [
+                    90
+                ],
+                "TrueDamageBonus": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "340 (+100% mozgási sebesség)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% mozgási sebesség",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{70212d39}": {
+                    "text": "170 (+50% mozgási sebesség)",
+                    "parts": [
+                        {
+                            "values": [
+                                170
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "50% mozgási sebesség",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{e3ddb2ca}": {
+                    "text": "0.8–1.2 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.823529,
+                                0.847059,
+                                0.870588,
+                                0.894118,
+                                0.917647,
+                                0.941176,
+                                0.964706,
+                                0.988235,
+                                1.01176,
+                                1.03529,
+                                1.05882,
+                                1.08235,
+                                1.10588,
+                                1.12941,
+                                1.15294,
+                                1.17647,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{ffd78035}": {
+                    "text": "340 (+100% mozgási sebesség)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% mozgási sebesség",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.375,
+            "castRange": [
+                1500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AurelionSolE",
+            "name": "Szingularitás",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsole.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol megidéz egy fekete lyukat, amely sebzi és lassan a közepe felé húzza az ellenfeleket. A képesség Csillagport ad, valahányszor végez egy ellenféllel, illetve minden másodperc után, amit egy hős a területén tölt. A fekete lyuk közepe kivégzi az ellenfeleket, akik a maximális életerejük bizonyos százaléka alá kerültek. A Csillagpor megnöveli a Szingularitás területét és a kivégzési határértéket.",
+            "description": "Aurelion Sol megidéz egy fekete lyukat, amely 5 másodpercig másodpercenként 10/16/22/28/34 (+12/13/14/15/16% varázserő) varázssebzést okoz, és a közepe felé húzza az ellenfeleket. A középpontban lévő, a maximális életerejük 5% (+0.026% jelzőnként)-a alá került ellenfelek azonnal meghalnak.\nA fekete lyuk Csillagport nyel el, ha egy ellenfél meghal a területén, és minden másodpercben, amikor ellenséges hős van a területén.",
+            "details": "A képesség hatótávolsága 750–920 (Szint 1–18) egység.\nA területén belül az ösvényes minion és dzsungelszörnyek mozgási sebessége 0.\nA hatalmas szörnyeket nem lehet kivégezni.\nMásodpercenként 1 Csillagport nyel el a hősökből.\nCsillagport nyel el a fekete lyukban meghalt egységekből:\n• Hősök: 2 Csillagpor\n• Hatalmas szörnyek: 2 Csillagpor\n• Nagy szörnyek: 2 Csillagpor\n• Ostromminionok: 2 Csillagpor\n• Minionok és kis szörnyek: 1 Csillagpor",
+            "markup": "Aurelion Sol megidéz egy fekete lyukat, amely <number of=\"Duration\">5</number> másodpercig másodpercenként <magicDamage><number of=\"DamagePerSecond\">10/16/22/28/34 (+12/13/14/15/16% varázserő)</number> varázssebzést</magicDamage> okoz, és a közepe felé <status>húzza</status> az ellenfeleket. A középpontban lévő, a <scaleHealth>maximális életerejük <number of=\"CurrentExecutionThreshold\" unit=\"%\">5% (+0.026% jelzőnként)</number>-a</scaleHealth> alá került ellenfelek azonnal meghalnak.<br><br>A fekete lyuk <font color='#3458eb'>Csillagport</font> nyel el, ha egy ellenfél meghal a területén, és minden másodpercben, amikor ellenséges hős van a területén.",
+            "levelUp": [
+                {
+                    "name": "Másodpercenkénti sebzés",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "Teljes varázserőarány",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ChampionCountBonus": [
+                    2
+                ],
+                "ChampionMassPerSecond": [
+                    1
+                ],
+                "DamageAPRatioTT": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageperSecondAPRatio": [
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15,
+                    0.16
+                ],
+                "Duration": [
+                    5
+                ],
+                "EpicMonsterCountBonus": [
+                    2
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "GravityIncPerBreakpoint": [
+                    0
+                ],
+                "GrowthBreakPoint": [
+                    1
+                ],
+                "InnerRadiusAreaPerStack": [
+                    180
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "LargeMinionCountBonus": [
+                    2
+                ],
+                "LargeMonsterCountBonus": [
+                    2
+                ],
+                "MinionMassDeath": [
+                    1
+                ],
+                "NonChampGravity": [
+                    300
+                ],
+                "OuterRadiusAreaPerStack": [
+                    900
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "StartingGravity": [
+                    150
+                ],
+                "StartingInnerRadius": [
+                    120
+                ],
+                "StartingRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "CurrentExecutionThreshold": {
+                    "text": "5 (+0.026 jelzőnként)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.026 jelzőnként",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "10/16/22/28/34 (+12/13/14/15/16% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                16,
+                                22,
+                                28,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12/13/14/15/16% varázserő",
+                            "values": [
+                                0.12,
+                                0.13,
+                                0.14,
+                                0.15,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                },
+                "{57c521f0}": {
+                    "text": "150",
+                    "parts": [
+                        {
+                            "values": [
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{5dfac189}": {
+                    "text": "75625 (+286.48 jelzőnként)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 jelzőnként",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                },
+                "{7741d788}": {
+                    "text": "120/130/140/150 (Szint 1/6/7/8)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                120,
+                                120,
+                                120,
+                                120,
+                                130,
+                                140,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{94f76880}": {
+                    "text": "15125 (+57.3 jelzőnként)",
+                    "parts": [
+                        {
+                            "values": [
+                                15125
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "57.3 jelzőnként",
+                            "values": [
+                                57.2958
+                            ]
+                        }
+                    ]
+                },
+                "{b0a79c98}": {
+                    "text": "275 (+1 jelzőnként)",
+                    "parts": [
+                        {
+                            "values": [
+                                275
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 jelzőnként",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "ChampionCountBonus": [
+                            4
+                        ],
+                        "ChampionMassPerSecond": [
+                            2
+                        ],
+                        "LargeMinionCountBonus": [
+                            4
+                        ],
+                        "LargeMonsterCountBonus": [
+                            4
+                        ],
+                        "MinionMassDeath": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.2,
+            "missiles": [
+                {
+                    "spell": "AurelionSolE",
+                    "speed": 2500000,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AurelionSolR",
+            "name": "Hullócsillag/Égszakadás",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolr1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Hullócsillag: Aurelion Sol egy csillagot repít a földbe. A becsapódás varázssebzést okoz, elkábítja az ellenfeleket, továbbá Csillagport ad minden eltalált ellenséges hős után. Elég Csillagpor összegyűjtése után Aurelion Sol következő Hullócsillaga Égszakadássá alakul.\nÉgszakadás: Aurelion Sol egy hatalmas csillagot ránt le az égből, amely nagyobb területre hat, megnövelt sebzést okoz, és nem elkábítja, hanem fellöki az eltalált ellenfeleket. Ezután egy lökéshullám indul el a becsapódási terület pereméről, amely megsebzi és lelassítja az eltalált ellenfeleket. Az összegyűjtött Csillagpor megnöveli a Hullócsillag és az Égszakadás becsapódási területét.",
+            "description": "Aurelion Sol leránt egy csillagot az égből, és a földbe repíti, amivel 150/250/350 (+75% varázserő) varázssebzést okoz, 1 másodpercre elkábítja az ellenfeleket, és 5 Csillagport szerez minden eltalált hős után.\n75 Csillagpor összegyűjtése után a Hullócsillag következő aktiválása egy Égszakadás lesz.\nÉgszakadás: Aurelion Sol egy teljes csillagzattal sújt le ellenségeire, amivel 187.5/312.5/437.5 (+93.75% varázserő) varázssebzést okoz egy megnövelt területen, 1 másodpercre fellöki az eltalált ellenfeleket, és hatalmas lökéshullámot kelt, amely 135/225/315 (+67.5% varázserő) varázssebzést okoz a hősöknek és a hatalmas szörnyeknek, valamint 1 másodpercre 50%-kal lelassít minden eltalált ellenfelet.",
+            "details": "Összegyűjtött Csillagpor az Égszakadás aktiválásához: @f1@/75.",
+            "markup": "Aurelion Sol leránt egy csillagot az égből, és a földbe repíti, amivel <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% varázserő)</number> varázssebzést</magicDamage> okoz, <number of=\"StunDuration\">1</number> másodpercre <status>elkábítja</status> az ellenfeleket, és <font color='#3458eb'><number of=\"MassStolen\">5</number> Csillagport</font> szerez minden eltalált hős után.<br><br><font color='#3458eb'><number of=\"CalamityStacks\">75</number> Csillagpor</font> összegyűjtése után a <spellName>Hullócsillag</spellName> következő aktiválása egy <spellName>Égszakadás</spellName> lesz.<br><br><spellName>Égszakadás</spellName>: Aurelion Sol egy teljes csillagzattal sújt le ellenségeire, amivel <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% varázserő)</number> varázssebzést</magicDamage> okoz egy megnövelt területen, <number of=\"StunDuration\">1</number> másodpercre <status>fellöki</status> az eltalált ellenfeleket, és hatalmas lökéshullámot kelt, amely <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% varázserő)</number> varázssebzést</magicDamage> okoz a hősöknek és a hatalmas szörnyeknek, valamint 1 másodpercre <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number>-kal <status>lelassít</status> minden eltalált ellenfelet.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Felerősített sebzés",
+                    "text": "187.5/312.5/437.5"
+                },
+                {
+                    "name": "A lökéshullám sebzése",
+                    "text": "135/225/315"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "AreaPerPassiveStack": [
+                    900
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "CalamitySizeBonus": [
+                    2
+                ],
+                "CalamityStacks": [
+                    75
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "MassStolen": [
+                    5
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "R2DamageRatio": [
+                    1.25
+                ],
+                "ShockwaveDamageRatio": [
+                    0.9
+                ],
+                "ShockwaveSlow": [
+                    0.5
+                ],
+                "SkiesDescendStartingRadius": [
+                    550
+                ],
+                "StartingRadius": [
+                    275
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "150/250/350 (+75% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% varázserő",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "R2Damage": {
+                    "text": "187.5/312.5/437.5 (+93.75% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                187.5,
+                                312.5,
+                                437.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "93.75% varázserő",
+                            "values": [
+                                0.9375
+                            ]
+                        }
+                    ]
+                },
+                "ShockwaveDamage": {
+                    "text": "135/225/315 (+67.5% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                225,
+                                315
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "67.5% varázserő",
+                            "values": [
+                                0.675
+                            ]
+                        }
+                    ]
+                },
+                "{1d7ce9ef}": {
+                    "text": "75625 (+286.48 jelzőnként)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48 jelzőnként",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "MassStolen": [
+                            10
+                        ]
+                    },
+                    "description": "Aurelion Sol leránt egy csillagot az égből, és a földbe repíti, amivel 150/250/350 (+75% varázserő) varázssebzést okoz, 1 másodpercre elkábítja az ellenfeleket, és 10 Csillagport szerez minden eltalált hős után.\n75 Csillagpor összegyűjtése után a Hullócsillag következő aktiválása egy Égszakadás lesz.\nÉgszakadás: Aurelion Sol egy teljes csillagzattal sújt le ellenségeire, amivel 187.5/312.5/437.5 (+93.75% varázserő) varázssebzést okoz egy megnövelt területen, 1 másodpercre fellöki az eltalált ellenfeleket, és hatalmas lökéshullámot kelt, amely 135/225/315 (+67.5% varázserő) varázssebzést okoz a hősöknek és a hatalmas szörnyeknek, valamint 1 másodpercre 50%-kal lelassít minden eltalált ellenfelet.",
+                    "markup": "Aurelion Sol leránt egy csillagot az égből, és a földbe repíti, amivel <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% varázserő)</number> varázssebzést</magicDamage> okoz, <number of=\"StunDuration\">1</number> másodpercre <status>elkábítja</status> az ellenfeleket, és <font color='#3458eb'><number of=\"MassStolen\">10</number> Csillagport</font> szerez minden eltalált hős után.<br><br><font color='#3458eb'><number of=\"CalamityStacks\">75</number> Csillagpor</font> összegyűjtése után a <spellName>Hullócsillag</spellName> következő aktiválása egy <spellName>Égszakadás</spellName> lesz.<br><br><spellName>Égszakadás</spellName>: Aurelion Sol egy teljes csillagzattal sújt le ellenségeire, amivel <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% varázserő)</number> varázssebzést</magicDamage> okoz egy megnövelt területen, <number of=\"StunDuration\">1</number> másodpercre <status>fellöki</status> az eltalált ellenfeleket, és hatalmas lökéshullámot kelt, amely <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% varázserő)</number> varázssebzést</magicDamage> okoz a hősöknek és a hatalmas szörnyeknek, valamint 1 másodpercre <number of=\"ShockwaveSlow\" times=\"100\" unit=\"%\">50%</number>-kal <status>lelassít</status> minden eltalált ellenfelet."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AurelionSolR",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2Missile",
+                    "movement": "time",
+                    "travelTime": 2,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2SFXMissile",
+                    "movement": "time",
+                    "travelTime": 3,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolRMissile",
+                    "movement": "time",
+                    "travelTime": 1.25,
+                    "castRange": [
+                        400000
+                    ]
+                }
+            ],
+            "castRange": [
+                1250
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Szuperlövész",
+        "Területre ható képesség"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00877
+        }
+    ],
+    "attack": {
+        "castTime": 0.24533333,
+        "missileSpeed": 4000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AurelionSolBasicAttack",
+            "probability": 1,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        },
+        {
+            "kind": "critical",
+            "spell": "AurelionSolCritAttack",
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

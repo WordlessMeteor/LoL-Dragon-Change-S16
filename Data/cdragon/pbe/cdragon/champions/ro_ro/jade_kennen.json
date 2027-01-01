@@ -1,0 +1,706 @@
+{
+    "id": 60085,
+    "alias": "Jade_Kennen",
+    "name": "Kennen",
+    "title": "Inima furtunii",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60085.png",
+    "resource": "Energie",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 17.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 482,
+        "healthPerLevel": 79,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KennenPassive",
+            "name": "Însemnul furtunii",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_markofstorm.png",
+            "ranks": 1,
+            "summary": "Kennen însemnează inamicii când îi lovește cu abilități. După ce îi aplică trei însemne, ținta este amețită.",
+            "description": "Abilitățile lui Kennen le aplică adversarilor ''Însemnul furtunii'' timp de 6.25 secunde. Când un adversar are 3 ''Însemne ale furtunii'', acesta este amețit timp de 1.25 secunde, iar Kennen primește 25 energie.\nDacă aceeași țintă este amețită din nou cu ''Însemnul furtunii'' în decurs de 6 secunde, aceasta va fi amețită timp de 0.5 secunde în schimb.",
+            "markup": "Abilitățile lui Kennen le aplică adversarilor <spellName>''Însemnul furtunii''</spellName> timp de <number of=\"MarkDuration\">6.25</number> secunde. Când un adversar are 3 <spellName>''Însemne ale furtunii''</spellName>, acesta este <status>amețit</status> timp de <number of=\"StunDuration\">1.25</number> secunde, iar Kennen primește <keywordMajor><number of=\"EnergyRestore\">25</number> energie</keywordMajor>.<br><br>Dacă aceeași țintă este <status>amețită</status> din nou cu <spellName>''Însemnul furtunii''</spellName> în decurs de <number of=\"DiminishingReturnDuration\">6</number> secunde, aceasta va fi <status>amețită</status> timp de <number of=\"ReducedStunDuration\">0.5</number> secunde în schimb.",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6.25
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KennenQ",
+            "name": "Shuriken",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_thunderingshuriken.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                65,
+                60,
+                55,
+                50,
+                45
+            ],
+            "costText": "65/60/55/50/45 Energie",
+            "range": [
+                1000
+            ],
+            "summary": "Kennen aruncă o stea ninja rapidă către o locație, provocând daune și aplicând un ''Însemn al furtunii'' oricărui adversar lovit.",
+            "description": "Kennen aruncă o stea ninja, provocându-i 75/115/155/195/235 (+75% AP) daune magice primului inamic lovit.",
+            "markup": "Kennen aruncă o stea ninja, provocându-i <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+75% AP)</number> daune magice</magicDamage> primului inamic lovit.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "Cost de Energie",
+                    "text": "65/60/55/50/45"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenQ",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KennenW",
+            "name": "Supratensiune electrică",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_electricalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Energie",
+            "range": [
+                725
+            ],
+            "summary": "Kennen provoacă în mod pasiv daune suplimentare și aplică un ''Însemn al furtunii'' țintei sale la fiecare câteva atacuri; poate activa această abilitate pentru a provoca daune și a aplica încă un ''Însemn al furtunii'' țintelor deja însemnate.",
+            "description": "Pasivă: la fiecare 5 atacuri, Kennen provoacă 25/40/55/70/85 (+100% AD bonus) daune magice și adaugă un ''Însemn al furtunii'' țintei sale.\nActivă: trimite un șoc electric către toți inamicii din apropiere afectați de ''Însemnul furtunii'', provocând 65/95/125/155/185 (+55% AP) daune magice.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> la fiecare <number of=\"PassiveHitsRequired\">5</number> atacuri, Kennen provoacă <magicDamage><number of=\"TotalDamagePassive\">25/40/55/70/85 (+100% AD bonus)</number> daune magice</magicDamage> și adaugă un <spellName>''Însemn al furtunii''</spellName> țintei sale.<br><br><spellActive>Activă:</spellActive> trimite un șoc electric către toți inamicii din apropiere afectați de <spellName>''Însemnul furtunii''</spellName>, provocând <magicDamage><number of=\"TotalDamageActive\">65/95/125/155/185 (+55% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune pasive",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Daune",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.55
+                ],
+                "BaseDamageActive": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamagePassive": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "PassiveHitsRequired": [
+                    5
+                ],
+                "PassiveOnHitADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "65/95/125/155/185 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "25/40/55/70/85 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenWPassiveProc",
+                    "speed": 1700,
+                    "castRange": [
+                        200
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KennenE",
+            "name": "Goană fulgerătoare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lightningrush.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                100,
+                95,
+                90,
+                85,
+                80
+            ],
+            "costText": "100/95/90/85/80 Energie",
+            "range": [
+                170
+            ],
+            "summary": "Kennen se transformă în fulger, putând să treacă prin unități. Orice unitate inamică prin care trece suferă daune și primește un ''Însemn al furtunii''.",
+            "description": "Kennen se transformă într-o minge de fulgere, primind 100% viteză de mișcare, provocându-le 85/125/165/205/245 (+60% AP) daune magice inamicilor prin care trece și primind efectul ''Fantomă'' timp de 2.2 secunde. În plus, Kennen va primi 10/20/30/40/50 armură și 10/20/30/40/50 rezistență la magie timp de 4 secunde.\nKennen primește înapoi 40 energie dacă trece printr-un inamic, dar poate obține acest efect o singură dată. Această abilitate provoacă jumătate din daunele normale împotriva minionilor (42.5/62.5/82.5/102.5/122.5 (+30% AP)).",
+            "details": "Unitățile cu efectul ''Fantomă'' ignoră coliziunea cu alte unități.",
+            "markup": "Kennen se transformă într-o minge de fulgere, primind <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number> viteză de mișcare</speed>, provocându-le <magicDamage><number of=\"TotalDamage\">85/125/165/205/245 (+60% AP)</number> daune magice</magicDamage> inamicilor prin care trece și primind efectul ''Fantomă'' timp de <number of=\"DurationAsBall\">2.2</number> secunde. În plus, Kennen va primi <scaleArmor><number of=\"Resists\">10/20/30/40/50</number> armură</scaleArmor> și <scaleMR><number of=\"Resists\">10/20/30/40/50</number> rezistență la magie</scaleMR> timp de <number of=\"ResistancesDuration\">4</number> secunde. <br><br>Kennen primește înapoi <keywordMajor><number of=\"EnergyRefund\">40</number> energie</keywordMajor> dacă trece printr-un inamic, dar poate obține acest efect o singură dată. Această abilitate provoacă jumătate din daunele normale împotriva minionilor (<magicDamage><number of=\"{341aec2a}\">42.5/62.5/82.5/102.5/122.5 (+30% AP)</number></magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "85/125/165/205/245"
+                },
+                {
+                    "name": "Bonus defensiv",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Cost de Energie",
+                    "text": "100/95/90/85/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.5
+                ],
+                "DurationAsBall": [
+                    2.2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "ResistancesDuration": [
+                    4
+                ],
+                "Resists": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/125/165/205/245 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "42.5/62.5/82.5/102.5/122.5 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                42.5,
+                                62.5,
+                                82.5,
+                                102.5,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_KennenECancel",
+                    "name": "Anulează ''Goană fulgerătoare''",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lrcancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "Anulează ''Goană fulgerătoare''",
+                    "markup": "Anulează ''<spellName>Goană fulgerătoare</spellName>''",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KennenR",
+            "name": "Vortex tăios",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_slicingmaelstrom.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Kennen invocă o furtună care lovește aleatoriu campionii inamici din apropiere și le provoacă daune magice.",
+            "description": "Invoci o furtună magică timp de 3 secunde, care îi provoacă 80/145/210 (+40% AP) daune magice unui campion inamic aleatoriu de lângă Kennen la fiecare 0.5/0.4/0.3 secunde. Această furtună nu poate lovi aceeași țintă de mai mult de 3 ori.",
+            "markup": "Invoci o furtună magică timp de <number of=\"Jade_KennenRDuration\">3</number> secunde, care îi provoacă <magicDamage><number of=\"PerTickDamageCalculated\">80/145/210 (+40% AP)</number> daune magice</magicDamage> unui campion inamic aleatoriu de lângă Kennen la fiecare <number of=\"Jade_KennenRTickRate\">0.5/0.4/0.3</number> secunde. Această furtună nu poate lovi aceeași țintă de mai mult de <number of=\"MaximumHitsPerCast\">3</number> ori.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/145/210"
+                },
+                {
+                    "name": "Timp între declanșări",
+                    "text": "0.5/0.4/0.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    80,
+                    145,
+                    210
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "Jade_KennenRDefenses": [
+                    20,
+                    40,
+                    60
+                ],
+                "Jade_KennenRDuration": [
+                    3
+                ],
+                "Jade_KennenRTickRate": [
+                    0.5,
+                    0.4,
+                    0.3
+                ],
+                "MaximumHitsPerCast": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "80/145/210 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                145,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daune pe termen scurt",
+        "AoE"
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

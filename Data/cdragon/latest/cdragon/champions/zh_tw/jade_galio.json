@@ -1,0 +1,630 @@
+{
+    "id": 60003,
+    "alias": "Jade_Galio",
+    "name": "加里歐",
+    "title": "禦國巨像",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60003.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 1.2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.64,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "mana": 285,
+        "manaPerLevel": 50,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GalioPassive",
+            "name": "符文石膚",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_runicskin.png",
+            "ranks": 1,
+            "summary": "加里歐將其魔防轉化為魔攻。",
+            "description": "加里歐將其魔防轉化為50% 魔法防禦魔攻。",
+            "markup": "加里歐將其<scaleMR>魔防</scaleMR>轉化為<magicDamage><number of=\"{80ed5c28}\">50% 魔法防禦</number>魔攻</magicDamage>。",
+            "values": {
+                "ConversionRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{80ed5c28}": {
+                    "text": "50% 魔法防禦",
+                    "parts": [
+                        {
+                            "by": "magic resist",
+                            "text": "50% 魔法防禦",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GalioQ",
+            "name": "堅定重擊",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_resolutesmite.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                900
+            ],
+            "summary": "加里歐從雙眼發射震盪衝擊波，對命中地點附近的敵軍造成傷害和緩速效果。",
+            "description": "加里歐從雙眼發射震盪能量，對命中地點附近的敵軍造成80/135/190/245/300 (+60% 魔法攻擊)魔法傷害，並使其跑速減緩24/28/32/36/40%，持續2.5秒。",
+            "markup": "加里歐從雙眼發射震盪能量，對命中地點附近的敵軍造成<magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>，並使其<status>跑速</status>減緩<number of=\"SlowPercent\" unit=\"%\">24/28/32/36/40%</number>，持續<number of=\"SlowDuration\">2.5</number>秒。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "緩速",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "Coefficient": [
+                    0.6
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SlowPercent": [
+                    24,
+                    28,
+                    32,
+                    36,
+                    40
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioQ",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GalioW",
+            "name": "堅強壁壘",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_bulwark.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                800
+            ],
+            "summary": "加里歐為一名友方英雄施加護盾，提升其雙防，且該英雄受到傷害時，加里歐會回復生命。",
+            "description": "加里歐強化一名友方英雄或自身，賦予30/45/60/75/90物防和30/45/60/75/90魔防，持續4秒。受強化的目標每次受到傷害時，加里歐回復25/40/55/70/85 (+30% 魔法攻擊)生命值。",
+            "details": "每次後續受擊都會使回復效果降低20%。",
+            "markup": "加里歐強化一名友方英雄或自身，賦予<scaleArmor><number of=\"BonusDefense\">30/45/60/75/90</number>物防</scaleArmor>和<scaleMR><number of=\"BonusDefense\">30/45/60/75/90</number>魔防</scaleMR>，持續<number of=\"BuffDuration\">4</number>秒。受強化的目標每次受到傷害時，加里歐回復<healing><number of=\"TotalHeal\">25/40/55/70/85 (+30% 魔法攻擊)</number></healing>生命值。",
+            "levelUp": [
+                {
+                    "name": "物理防禦和魔法防禦",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "基礎治療量",
+                    "text": "25/40/55/70/85"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BonusDefense": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "ConsecutiveHealReduction": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "25/40/55/70/85 (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GalioE",
+            "name": "正義罡風",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_righteousgust.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                1125
+            ],
+            "summary": "加里歐拍動雙翼，釋放一陣震盪強風，對敵軍造成傷害，並在路徑上留下定向氣流，助友軍提升跑速。",
+            "description": "加里歐釋放一道強烈衝擊的狂風，對路徑上所有敵軍造成60/105/150/195/240 (+50% 魔法攻擊)魔法傷害。定向氣流持續5秒，友軍順著氣流移動可獲得20/28/36/44/52%跑速。",
+            "markup": "加里歐釋放一道強烈衝擊的狂風，對路徑上所有敵軍造成<magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+50% 魔法攻擊)</number>魔法傷害</magicDamage>。定向氣流持續<number of=\"DraftDuration\">5</number>秒，友軍順著氣流移動可獲得<speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20/28/36/44/52%</number>跑速</speed>。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "最高跑速",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DraftDuration": [
+                    5
+                ],
+                "MoveSpeedMod": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioE_Missile",
+                    "speed": 1300,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1175
+            ],
+            "displayRange": [
+                1125
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GalioR",
+            "name": "杜蘭德石像",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_idolofdurand.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                600
+            ],
+            "summary": "加里歐變身為石像，嘲諷鄰近敵軍，並在他們攻擊時儲存震盪能量。加里歐隨後打破石像外殼，釋放儲存的能量，傷害周圍敵軍。",
+            "description": "加里歐詠唱2秒，嘲諷附近的敵軍並使自身受到的傷害降低50%。\n加里歐詠唱結束後，對周圍敵軍造成220/330/440 (+60% 魔法攻擊)魔法傷害；詠唱期間每受到一次攻擊，此傷害額外提升5%。",
+            "details": "最大傷害：308/462/616 (+84% 魔法攻擊)。",
+            "markup": "加里歐詠唱<number of=\"ChannelDuration\">2</number>秒，嘲諷附近的敵軍並使自身受到的傷害降低<number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number>。<br><br>加里歐詠唱結束後，對周圍敵軍造成<magicDamage><number of=\"TotalDamage\">220/330/440 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>；詠唱期間每受到一次攻擊，此傷害額外提升<number of=\"PercentPerHitIncrease\" times=\"100\" unit=\"%\">5%</number>。",
+            "levelUp": [
+                {
+                    "name": "基礎傷害",
+                    "text": "220/330/440"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    220,
+                    330,
+                    440
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "MaxNumberOfHits": [
+                    8
+                ],
+                "PercentPerHitIncrease": [
+                    0.05
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "220/330/440 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                220,
+                                330,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "308/462/616 (+84% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                308,
+                                462,
+                                616
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% 魔法攻擊",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "戰鬥法師",
+        "控場"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

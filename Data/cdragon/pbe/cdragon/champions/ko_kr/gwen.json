@@ -1,0 +1,1195 @@
+{
+    "id": 887,
+    "alias": "Gwen",
+    "name": "그웬",
+    "title": "신성한 재봉사",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/887.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 5.2,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 115,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 330,
+        "manaPerLevel": 40,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GwenP",
+            "name": "가위 난도질",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_passive.png",
+            "ranks": 1,
+            "summary": "그웬의 기본 공격이 대상의 체력에 비례해 추가 마법 피해를 입힙니다. 챔피언을 상대로 기본 공격 시 해당 피해의 일부만큼 체력을 회복합니다.",
+            "description": "그웬의 기본 공격이 적중 시 최대 체력의 1% (+0.6% / 100 주문력)에 해당하는 마법 피해를 추가로 입힙니다. 그웬은 이 스킬로 챔피언에게 입힌 피해량의 67%만큼 체력을 회복합니다. (최대 12–40 (레벨 1–18) (+7% 주문력))",
+            "details": "몬스터에게 입히는 최대 피해량은 3 (+5% 주문력)입니다. 체력이 40% 미만인 미니언에게는 8–30 (레벨 1–18)의 추가 피해를 입힙니다.",
+            "markup": "그웬의 기본 공격이 적중 시 <magicDamage>최대 체력의 <number of=\"PercentHealth1000Cuts\" times=\"100\" unit=\"%\">1% (+0.6% / 100 주문력)</number>에 해당하는 마법 피해</magicDamage>를 추가로 입힙니다. 그웬은 이 스킬로 챔피언에게 입힌 <healing>피해량의 <number of=\"HealingPercent\" times=\"100\" unit=\"%\">67%</number></healing>만큼 체력을 회복합니다. (최대 <healing><number of=\"HealCap\">12–40 (레벨 1–18) (+7% 주문력)</number></healing>)<br>",
+            "values": {
+                "ExecuteThreshold": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "ExecuteDamage": {
+                    "text": "8–30 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9.29412,
+                                10.5882,
+                                11.8824,
+                                13.1765,
+                                14.4706,
+                                15.7647,
+                                17.0588,
+                                18.3529,
+                                19.6471,
+                                20.9412,
+                                22.2353,
+                                23.5294,
+                                24.8235,
+                                26.1176,
+                                27.4118,
+                                28.7059,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "HealCap": {
+                    "text": "12–40 (레벨 1–18) (+7% 주문력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                13.6471,
+                                15.2941,
+                                16.9412,
+                                18.5882,
+                                20.2353,
+                                21.8824,
+                                23.5294,
+                                25.1765,
+                                26.8235,
+                                28.4706,
+                                30.1176,
+                                31.7647,
+                                33.4118,
+                                35.0588,
+                                36.7059,
+                                38.3529,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% 주문력",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                },
+                "HealingPercent": {
+                    "text": "67%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.67
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "3 (+5% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 주문력",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxQTooltip": {
+                    "text": "6% (+3.6% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.6% / 100 주문력",
+                            "values": [
+                                0.00036
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxRTooltip": {
+                    "text": "9% (+5.4% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5.4% / 100 주문력",
+                            "values": [
+                                0.00054
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealth1000Cuts": {
+                    "text": "1% (+0.6% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.6% / 100 주문력",
+                            "values": [
+                                6e-05
+                            ]
+                        }
+                    ]
+                },
+                "{4097817a}": {
+                    "text": "5% (+3% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 주문력",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "{4197830d}": {
+                    "text": "3% (+1.8% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.8% / 100 주문력",
+                            "values": [
+                                0.00018
+                            ]
+                        }
+                    ]
+                },
+                "{540bce84}": {
+                    "text": "100% (+60% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% / 100 주문력",
+                            "values": [
+                                0.006
+                            ]
+                        }
+                    ]
+                },
+                "{5bade13c}": {
+                    "text": "1/중첩",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1/중첩",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GwenQ",
+            "name": "싹둑싹둑!",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6.5,
+                5.75,
+                5,
+                4.25,
+                3.5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                450
+            ],
+            "summary": "그웬이 최대 6회까지 가위질하여 원뿔 범위에 마법 피해를 입힙니다. 중앙에 있는 유닛에게는 고정 피해를 입히고 적중할 때마다 기본 지속 효과를 적용합니다.",
+            "description": "기본 지속 효과: 그웬이 적에게 기본 공격을 적중시키면 가위질이 1회 중첩됩니다. (최대 4회, 6초 동안 지속)\n사용 시: 중첩된 가위질 횟수를 소모합니다. 그웬이 한 번 가위질하여 10/14/18/22/26 (+5% 주문력)의 마법 피해를 입히고, 중첩된 가위질 횟수만큼 다시 가위질한 후 마지막 가위질로 60/85/110/135/160 (+35% 주문력)의 마법 피해를 입힙니다.\n가위질할 때마다 중앙에 있는 적에게는 입히는 피해의 50%를 고정 피해로 전환하고 적중 시 가위 난도질을 적용합니다.\n미니언에게는 80%의 피해를 입힙니다.\n체력이 20% 미만인 미니언은 감소한 피해 대신 1000%의 추가 피해를 입습니다.",
+            "details": "최대 피해량: 110/155/200/245/290 (+60% 주문력)+가위 난도질로 체력의 6% (+3.6% / 100 주문력)에 해당하는 피해량.",
+            "markup": "<spellPassive>기본 지속 효과</spellPassive>: 그웬이 적에게 기본 공격을 적중시키면 가위질이 1회 중첩됩니다. (최대 4회, <number of=\"BuffDuration\">6</number>초 동안 지속)<br><br><spellActive>사용 시</spellActive>: 중첩된 가위질 횟수를 소모합니다. 그웬이 한 번 가위질하여 <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% 주문력)</number>의 마법 피해</magicDamage>를 입히고, 중첩된 가위질 횟수만큼 다시 가위질한 후 마지막 가위질로 <magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+35% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. <br><br>가위질할 때마다 중앙에 있는 적에게는 입히는 피해의 <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number>를 <trueDamage>고정 피해</trueDamage>로 전환하고 적중 시 <spellName>가위 난도질</spellName>을 적용합니다.<br><rules><br>미니언에게는 <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number>의 피해를 입힙니다.<br>체력이 <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> 미만인 미니언은 감소한 피해 대신 <number of=\"ExecuteBonus\" unit=\"%\">1000%</number>의 추가 피해를 입습니다.</rules>",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "6.5/5.75/5/4.25/3.5"
+                },
+                {
+                    "name": "최초 피해량",
+                    "text": "10/14/18/22/26"
+                },
+                {
+                    "name": "마지막 공격 피해량",
+                    "text": "60/85/110/135/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "ExecuteBonus": [
+                    1000
+                ],
+                "ExecuteThreshold": [
+                    0.2
+                ],
+                "InitialArcLength": [
+                    475
+                ],
+                "MiniDamageRatio": [
+                    0.2
+                ],
+                "MiniSwipeAPRatio": [
+                    0.05
+                ],
+                "MiniSwipeBaseDamage": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "MinionMod": [
+                    0.8
+                ],
+                "SwipeDamageBase": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "TrueDamageConversion": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "FinalSwipeDamage": {
+                    "text": "60/85/110/135/160 (+35% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 주문력",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "110/155/200/245/290 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                155,
+                                200,
+                                245,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MiniSwipeDamage": {
+                    "text": "10/14/18/22/26 (+5% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                14,
+                                18,
+                                22,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 주문력",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "60/85/110/135/160 (+40% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 주문력",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "110/155/200/245/290 (+65% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        155,
+                                        200,
+                                        245,
+                                        290
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 주문력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 그웬이 적에게 기본 공격을 적중시키면 가위질이 1회 중첩됩니다. (최대 4회, 6초 동안 지속)\n사용 시: 중첩된 가위질 횟수를 소모합니다. 그웬이 한 번 가위질하여 10/14/18/22/26 (+5% 주문력)의 마법 피해를 입히고, 중첩된 가위질 횟수만큼 다시 가위질한 후 마지막 가위질로 60/85/110/135/160 (+40% 주문력)의 마법 피해를 입힙니다.\n가위질할 때마다 중앙에 있는 적에게는 입히는 피해의 50%를 고정 피해로 전환하고 적중 시 가위 난도질을 적용합니다.\n미니언에게는 80%의 피해를 입힙니다.\n체력이 20% 미만인 미니언은 감소한 피해 대신 1000%의 추가 피해를 입습니다.",
+                    "markup": "<spellPassive>기본 지속 효과</spellPassive>: 그웬이 적에게 기본 공격을 적중시키면 가위질이 1회 중첩됩니다. (최대 4회, <number of=\"BuffDuration\">6</number>초 동안 지속)<br><br><spellActive>사용 시</spellActive>: 중첩된 가위질 횟수를 소모합니다. 그웬이 한 번 가위질하여 <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% 주문력)</number>의 마법 피해</magicDamage>를 입히고, 중첩된 가위질 횟수만큼 다시 가위질한 후 마지막 가위질로 <magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+40% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. <br><br>가위질할 때마다 중앙에 있는 적에게는 입히는 피해의 <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number>를 <trueDamage>고정 피해</trueDamage>로 전환하고 적중 시 <spellName>가위 난도질</spellName>을 적용합니다.<br><rules><br>미니언에게는 <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number>의 피해를 입힙니다.<br>체력이 <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> 미만인 미니언은 감소한 피해 대신 <number of=\"ExecuteBonus\" unit=\"%\">1000%</number>의 추가 피해를 입습니다.</rules>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.25
+                        ],
+                        "SwipeDamageBase": [
+                            50,
+                            70,
+                            90,
+                            110,
+                            130
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "50/70/90/110/130 (+25% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% 주문력",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "100/140/180/220/260 (+50% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 주문력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 그웬이 적에게 기본 공격을 적중시키면 가위질이 1회 중첩됩니다. (최대 4회, 6초 동안 지속)\n사용 시: 중첩된 가위질 횟수를 소모합니다. 그웬이 한 번 가위질하여 10/14/18/22/26 (+5% 주문력)의 마법 피해를 입히고, 중첩된 가위질 횟수만큼 다시 가위질한 후 마지막 가위질로 50/70/90/110/130 (+25% 주문력)의 마법 피해를 입힙니다.\n가위질할 때마다 중앙에 있는 적에게는 입히는 피해의 50%를 고정 피해로 전환하고 적중 시 가위 난도질을 적용합니다.\n미니언에게는 80%의 피해를 입힙니다.\n체력이 20% 미만인 미니언은 감소한 피해 대신 1000%의 추가 피해를 입습니다.",
+                    "markup": "<spellPassive>기본 지속 효과</spellPassive>: 그웬이 적에게 기본 공격을 적중시키면 가위질이 1회 중첩됩니다. (최대 4회, <number of=\"BuffDuration\">6</number>초 동안 지속)<br><br><spellActive>사용 시</spellActive>: 중첩된 가위질 횟수를 소모합니다. 그웬이 한 번 가위질하여 <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% 주문력)</number>의 마법 피해</magicDamage>를 입히고, 중첩된 가위질 횟수만큼 다시 가위질한 후 마지막 가위질로 <magicDamage><number of=\"FinalSwipeDamage\">50/70/90/110/130 (+25% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. <br><br>가위질할 때마다 중앙에 있는 적에게는 입히는 피해의 <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number>를 <trueDamage>고정 피해</trueDamage>로 전환하고 적중 시 <spellName>가위 난도질</spellName>을 적용합니다.<br><rules><br>미니언에게는 <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number>의 피해를 입힙니다.<br>체력이 <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> 미만인 미니언은 감소한 피해 대신 <number of=\"ExecuteBonus\" unit=\"%\">1000%</number>의 추가 피해를 입습니다.</rules>"
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "GwenQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GwenW",
+            "name": "신성한 안개",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 마나",
+            "summary": "그웬이 안개를 소환하여 안개 밖에 있는 적으로부터 자신을 보호합니다. 안개에 들어오는 적만이 그웬을 대상으로 지정할 수 있습니다.",
+            "description": "그웬이 신성한 안개를 소환하여 안개 밖에 있는 모든 적(포탑 제외)으로부터 대상으로 지정될 수 없는 상태가 됩니다. 이 효과는 4초 동안 또는 그웬이 안개를 떠날 때까지 지속됩니다. 안개 속에서는 그웬의 방어력과 마법 저항력이 22/24/26/28/30 (+7% 주문력) 증가합니다.\n이 스킬을 한 번 재사용하면 안개를 불러올 수 있습니다. 그웬이 처음으로 안개를 떠나려고 하면 스킬이 자동으로 재사용됩니다.",
+            "markup": "그웬이 신성한 안개를 소환하여 안개 밖에 있는 모든 적(포탑 제외)으로부터 대상으로 지정될 수 없는 상태가 됩니다. 이 효과는 <number of=\"ZoneDuration\">4</number>초 동안 또는 그웬이 안개를 떠날 때까지 지속됩니다. 안개 속에서는 그웬의 <scaleArmor>방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>이 <number of=\"TotalResists\">22/24/26/28/30 (+7% 주문력)</number> 증가합니다.<br><br>이 스킬을 한 번 <recast>재사용</recast>하면 안개를 불러올 수 있습니다. 그웬이 처음으로 안개를 떠나려고 하면 스킬이 자동으로 <recast>재사용</recast>됩니다.",
+            "levelUp": [
+                {
+                    "name": "추가 저항력",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "BaseResists": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "DashTargetForgiveness": [
+                    125
+                ],
+                "NewDashCooldown": [
+                    2
+                ],
+                "PullOffset": [
+                    75
+                ],
+                "RecastDelay": [
+                    0.5
+                ],
+                "ZONE_VARS": [
+                    0
+                ],
+                "ZoneDuration": [
+                    4
+                ],
+                "ZonePullSpeed": [
+                    2000
+                ],
+                "ZoneRadius": [
+                    370
+                ],
+                "ZoneWallOffset": [
+                    -100
+                ]
+            },
+            "formulas": {
+                "TotalResists": {
+                    "text": "22/24/26/28/30 (+7% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% 주문력",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GwenE",
+            "name": "돌격가위",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 마나",
+            "summary": "짧은 거리를 돌진한 후 몇 초 동안 그웬의 공격 속도, 공격 사거리, 적중 시 마법 피해가 증가합니다. 이때 적에게 공격을 적중시키면 이 스킬의 재사용 대기시간을 일부 돌려받습니다.",
+            "description": "그웬이 돌진하며 4초 동안 기본 공격을 강화합니다.\n강화된 기본 공격은 공격 속도가 30/42.5/55/67.5/80%, 적중 시 마법 피해가 15 (+20% 주문력), 사거리가 75 증가합니다. 적에게 처음 적중 시 이 스킬의 재사용 대기시간을 25/35/45/55/65%만큼 돌려받습니다.",
+            "markup": "그웬이 돌진하며 <number of=\"BuffDuration\">4</number>초 동안 기본 공격을 강화합니다.<br><br>강화된 기본 공격은 <attackSpeed>공격 속도가 <number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">30/42.5/55/67.5/80%</number></attackSpeed>,  <OnHit>적중 시</OnHit> <magicDamage>마법 피해가 <number of=\"OnHitDamage\">15 (+20% 주문력)</number></magicDamage>, 사거리가 <number of=\"BonusAttackRange\">75</number> 증가합니다. 적에게 처음 적중 시 이 스킬의 재사용 대기시간을 <number of=\"CDRefund\" times=\"100\" unit=\"%\">25/35/45/55/65%</number>만큼 돌려받습니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "30/42.5/55/67.5/80%"
+                },
+                {
+                    "name": "돌려받는 재사용 대기시간",
+                    "text": "0.25/0.35/0.45/0.55/0.65"
+                }
+            ],
+            "values": {
+                "BaseAttackSpeed": [
+                    30,
+                    42.5,
+                    55,
+                    67.5,
+                    80
+                ],
+                "BaseDamage": [
+                    15
+                ],
+                "BonusAttackRange": [
+                    75
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CDRefund": [
+                    0.25,
+                    0.35,
+                    0.45,
+                    0.55,
+                    0.65
+                ],
+                "DashRange": [
+                    350
+                ],
+                "DashSpeed": [
+                    800
+                ],
+                "WallCheatDistance": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "30/42.5/55/67.5/80%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.425,
+                                0.55,
+                                0.675,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "15 (+20% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 주문력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GwenR",
+            "name": "바느질",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                1200
+            ],
+            "summary": "그웬이 바늘을 던져 적중한 적에게 마법 피해를 입히고 둔화시킵니다. 챔피언에게 적중 시 가위 난도질을 적용합니다.\n이 스킬은 최대 2회 더 사용할 수 있으며, 재사용할 때마다 추가 바늘을 던져 더 많은 피해를 입힙니다.",
+            "description": "첫 번째 사용: 바늘을 던져 적중한 모든 적에게 30/50/70 (+10% 주문력)의 마법 피해를 입히고, 1.5초 동안 40/50/60% 둔화시키며, 가위 난도질을 적용합니다. 이 스킬은 6초 안에 최대 2회까지 추가로 재사용할 수 있습니다. (추가 재사용 대기시간 1초)\n두 번째 사용: 바늘을 세 개 발사하여 90/150/210 (+30% 주문력)의 마법 피해를 입힙니다.\n세 번째 사용: 바늘을 다섯 개 발사하여 150/250/350 (+50% 주문력)의 마법 피해를 입힙니다.",
+            "details": "같은 유닛에게 바늘이 연달아 적중하면 15/20/25% 둔화시킵니다.\n최대 피해량: 270/450/630 (+90% 주문력)+가위 난도질로 최대 체력의 9% (+5.4% / 100 주문력)에 해당하는 피해량",
+            "markup": "<spellActive>첫 번째 사용:</spellActive> 바늘을 던져 적중한 모든 적에게 <magicDamage><number of=\"TotalDamage\">30/50/70 (+10% 주문력)</number>의 마법 피해</magicDamage>를 입히고, <number of=\"DebuffDuration\">1.5</number>초 동안 <number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number> <status>둔화</status>시키며, <spellName>가위 난도질</spellName>을 적용합니다. 이 스킬은 6초 안에 최대 2회까지 추가로 <recast>재사용</recast>할 수 있습니다. (추가 재사용 대기시간 <number of=\"LockoutTime\">1</number>초)<br><br><recast>두 번째 사용:</recast> 바늘을 세 개 발사하여 <magicDamage><number of=\"TotalDamage3\">90/150/210 (+30% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><recast>세 번째 사용:</recast> 바늘을 다섯 개 발사하여 <magicDamage><number of=\"TotalDamage5\">150/250/350 (+50% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "기본 피해량",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "둔화",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70
+                ],
+                "DebuffDuration": [
+                    1.5
+                ],
+                "InitialSlow": [
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "LockoutTime": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.15
+                ],
+                "SubsequentSlow": [
+                    -0.15,
+                    -0.2,
+                    -0.25
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "270/450/630 (+90% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                270,
+                                450,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 주문력",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage3": {
+                    "text": "90/150/210 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                150,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage5": {
+                    "text": "150/250/350 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            25,
+                            50,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "225/450/675 (+90% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        225,
+                                        450,
+                                        675
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 주문력",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "25/50/75 (+10% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% 주문력",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage3": {
+                            "text": "75/150/225 (+30% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        150,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 주문력",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage5": {
+                            "text": "125/250/375 (+50% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        250,
+                                        375
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 주문력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "첫 번째 사용: 바늘을 던져 적중한 모든 적에게 25/50/75 (+10% 주문력)의 마법 피해를 입히고, 1.5초 동안 40/50/60% 둔화시키며, 가위 난도질을 적용합니다. 이 스킬은 6초 안에 최대 2회까지 추가로 재사용할 수 있습니다. (추가 재사용 대기시간 1초)\n두 번째 사용: 바늘을 세 개 발사하여 75/150/225 (+30% 주문력)의 마법 피해를 입힙니다.\n세 번째 사용: 바늘을 다섯 개 발사하여 125/250/375 (+50% 주문력)의 마법 피해를 입힙니다.",
+                    "markup": "<spellActive>첫 번째 사용:</spellActive> 바늘을 던져 적중한 모든 적에게 <magicDamage><number of=\"TotalDamage\">25/50/75 (+10% 주문력)</number>의 마법 피해</magicDamage>를 입히고, <number of=\"DebuffDuration\">1.5</number>초 동안 <number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number> <status>둔화</status>시키며, <spellName>가위 난도질</spellName>을 적용합니다. 이 스킬은 6초 안에 최대 2회까지 추가로 <recast>재사용</recast>할 수 있습니다. (추가 재사용 대기시간 <number of=\"LockoutTime\">1</number>초)<br><br><recast>두 번째 사용:</recast> 바늘을 세 개 발사하여 <magicDamage><number of=\"TotalDamage3\">75/150/225 (+30% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><recast>세 번째 사용:</recast> 바늘을 다섯 개 발사하여 <magicDamage><number of=\"TotalDamage5\">125/250/375 (+50% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GwenRMis",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "GwenRRecast",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "지속 피해",
+        "결투가"
+    ],
+    "since": "11.7",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0149
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GwenBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "GwenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

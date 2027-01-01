@@ -1,0 +1,625 @@
+{
+    "id": 60013,
+    "alias": "Jade_Ryze",
+    "name": "Ryze",
+    "title": "El Mago Renegado",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60013.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 18.9,
+        "armorPerLevel": 3.9,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.112,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 446,
+        "healthPerLevel": 86,
+        "healthRegen": 0.98,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_RyzePassive",
+            "name": "Maestría Arcana",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_spellstrike.png",
+            "ranks": 1,
+            "summary": "Al lanzar habilidades, Ryze reduce el enfriamiento de sus otras habilidades.",
+            "description": "Al lanzar habilidades, Ryze reduce el enfriamiento de sus otras habilidades en 1 seg.",
+            "markup": "Al lanzar habilidades, Ryze reduce el enfriamiento de sus otras habilidades en <number of=\"CooldownPerSpell\">1</number> seg.",
+            "values": {
+                "CooldownPerSpell": [
+                    1
+                ]
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_RyzeQ",
+            "name": "Descarga Eléctrica",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_overload.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                600
+            ],
+            "summary": "Pasiva: El enfriamiento de las habilidades de Ryze se reduce de forma permanente.\nActiva: Ryze lanza un orbe de energía que inflige daño mágico al objetivo.",
+            "description": "Pasiva: El enfriamiento de las habilidades de Ryze se reduce un 2/4/6/8/10% de forma permanente.\nActiva: Ryze lanza un orbe de energía que inflige 60/85/110/135/160 (+40% PH) (+6.5% maná máximo) de daño mágico al objetivo.",
+            "markup": "<spellPassive>Pasiva</spellPassive>: El enfriamiento de las habilidades de Ryze se reduce un <number of=\"PassiveCooldown\" times=\"100\" unit=\"%\">2/4/6/8/10%</number> de forma permanente.<br><br><spellActive>Activa</spellActive>: Ryze lanza un orbe de energía que inflige <magicDamage><number of=\"DamageCalc\">60/85/110/135/160 (+40% PH) (+6.5% maná máximo)</number> de daño mágico</magicDamage> al objetivo.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Reducción de enfriamiento",
+                    "text": "2/4/6/8/10%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "PassiveCooldown": [
+                    0.02,
+                    0.04,
+                    0.06,
+                    0.08,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/85/110/135/160 (+40% PH) (+6.5% maná máximo)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "6.5% maná máximo",
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_RyzeQ",
+                    "speed": 1400,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_RyzeW",
+            "name": "Prisión Rúnica",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_poweroverwhelming.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                615
+            ],
+            "summary": "Ryze aprisiona a un enemigo con magia, lo que le inflige daño mágico y lo inmoviliza.",
+            "description": "Ryze aprisiona a un enemigo con magia, lo que le inflige 60/95/130/165/200 (+60% PH) (+4.5% maná máximo) de daño mágico y lo inmoviliza durante 0.75/1/1.25/1.5/1.75 seg.",
+            "markup": "Ryze aprisiona a un enemigo con magia, lo que le inflige <magicDamage><number of=\"DamageCalc\">60/95/130/165/200 (+60% PH) (+4.5% maná máximo)</number> de daño mágico</magicDamage> y lo <status>inmoviliza</status> durante <number of=\"CCDuration\">0.75/1/1.25/1.5/1.75</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Duración de inmovilización",
+                    "text": "0.75/1/1.25/1.5/1.75"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "CCDuration": [
+                    0.75,
+                    1,
+                    1.25,
+                    1.5,
+                    1.75
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/95/130/165/200 (+60% PH) (+4.5% maná máximo)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "4.5% maná máximo",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_RyzeE",
+            "name": "Flujo de Hechizos",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_lightningflux.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                615
+            ],
+            "summary": "Ryze lanza un proyectil caótico de magia que rebota contra los enemigos, les inflige daño mágico y reduce su resistencia mágica.",
+            "description": "Ryze lanza un proyectil caótico de magia que rebota contra los enemigos o contra sí mismo hasta 5 veces, inflige 50/70/90/110/130 (+35% PH) (+1% maná máximo) de daño mágico y reduce la Resistencia Mágica en 12/15/18/21/24.",
+            "markup": "Ryze lanza un proyectil caótico de magia que rebota contra los enemigos o contra sí mismo hasta <number of=\"MaximumHits\">5</number> veces, inflige <magicDamage><number of=\"DamageCalc\">50/70/90/110/130 (+35% PH) (+1% maná máximo)</number> de daño mágico</magicDamage> y reduce la <scaleMR>Resistencia Mágica</scaleMR> en <number of=\"ResistShred\">12/15/18/21/24</number>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Reducción de Resistencia Mágica",
+                    "text": "12/15/18/21/24"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "BounceRadius": [
+                    400
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaximumHits": [
+                    5
+                ],
+                "ResistShred": [
+                    12,
+                    15,
+                    18,
+                    21,
+                    24
+                ],
+                "UltDamageRadius": [
+                    375
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "50/70/90/110/130 (+35% PH) (+1% maná máximo)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PH",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% maná máximo",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_RyzeE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_RyzeEMissile",
+                    "speed": 1000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_RyzeR",
+            "name": "Poder Urgente",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ryze_desperatepower.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                60,
+                50
+            ],
+            "costText": "Sin costo",
+            "range": [
+                3000
+            ],
+            "summary": "Ryze desata todo su poder temporalmente y obtiene daño de área de efecto para todas las habilidades, vampirismo de hechizo y velocidad de movimiento durante un lapso de tiempo breve.",
+            "description": "Ryze desata todo su poder temporalmente y obtiene un 50% de daño de área de efecto para todas las habilidades, un 15/20/25% de Vampirismo de Hechizo y 60/70/80 de Velocidad de Movimiento durante 5/6/7 seg.",
+            "markup": "Ryze desata todo su poder temporalmente y obtiene un <magicDamage><number of=\"AreaDamageMod\" times=\"100\" unit=\"%\">50%</number> de daño de área de efecto</magicDamage> para todas las habilidades, un <healing><number of=\"SpellVamp\" times=\"100\" unit=\"%\">15/20/25%</number> de Vampirismo de Hechizo</healing> y <speed><number of=\"MovementSpeed\">60/70/80</number> de Velocidad de Movimiento</speed> durante <number of=\"Duration\">5/6/7</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Vampirismo de hechizo",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "Duración",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "70/60/50"
+                }
+            ],
+            "values": {
+                "AreaDamageMod": [
+                    0.5
+                ],
+                "DamageRadius": [
+                    300
+                ],
+                "Duration": [
+                    5,
+                    6,
+                    7
+                ],
+                "MovementSpeed": [
+                    60,
+                    70,
+                    80
+                ],
+                "SpellVamp": [
+                    0.15,
+                    0.2,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "self"
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Mago de ataque",
+        "Daño sostenido"
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_RyzeBasicAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack2",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack3",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_RyzeBasicAttack4",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

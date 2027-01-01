@@ -1,0 +1,798 @@
+{
+    "id": 60266,
+    "alias": "Jade_Aatrox",
+    "name": "Aatrox",
+    "title": "Darkin Kılıcı",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60266.png",
+    "resource": "Kan Kuyusu",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 17.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.2,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 150,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 480,
+        "healthPerLevel": 85,
+        "healthRegen": 1.25,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 75,
+        "manaPerLevel": 45,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AatroxPassive",
+            "name": "Kan Kuyusu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Aatrox, can tüketen bir yetenek kullanırken kendine verdiği hasarı Kan Kuyusu'nda depolar. Aatrox ölümcül hasar aldığında kuyudan kan çekerek kısa bir süre boyunca can yeniler. Ek olarak kuyuda bulunan her %2 kan için %1 Saldırı Hızı kazanır.",
+            "description": "Aatrox, yeteneklerini kullanırken kendine verdiği hasarı Kan Kuyusu'nda biriktirir ve %2 birikim için %1 Saldırı Hızı kazanır.\nAatrox ölümcül hasar aldığında ölümden kaçınmak için Kan Kuyusu'nu boşaltır ve 3 saniye içinde 35% azami mana ila 135% azami mana Can yeniler. 225/200/175/150 (Seviye 1/6/11/16) saniye bekleme süresi.",
+            "details": "Aatrox'un Kan Kuyusu çatışma dışındayken her saniye 2% azami mana azalır.",
+            "markup": "Aatrox, yeteneklerini kullanırken kendine verdiği hasarı <keywordMajor>Kan Kuyusu</keywordMajor>'nda biriktirir ve %<number of=\"SpeedPerBloodWell\">2</number> birikim için <attackSpeed>%<number of=\"AttackSpeedGain\">1</number> Saldırı Hızı</attackSpeed> kazanır.<br><br>Aatrox ölümcül hasar aldığında ölümden kaçınmak için <keywordMajor>Kan Kuyusu</keywordMajor>'nu boşaltır ve <number of=\"HealthGainDuration\">3</number> saniye içinde <healing><number of=\"{e8933305}\">35% azami mana</number> ila <number of=\"{735c0acf}\">135% azami mana</number> Can</healing> yeniler. <number of=\"PassiveCooldown\">225/200/175/150 (Seviye 1/6/11/16)</number> saniye bekleme süresi.",
+            "values": {
+                "AttackSpeedGain": [
+                    1
+                ],
+                "DecayRate": [
+                    2
+                ],
+                "HealthGainDuration": [
+                    3
+                ],
+                "SpeedPerBloodWell": [
+                    2
+                ],
+                "TotalPoolPercentage": [
+                    35
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "225/200/175/150 (Seviye 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                225,
+                                225,
+                                225,
+                                225,
+                                225,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                175,
+                                175,
+                                175,
+                                175,
+                                175,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{735c0acf}": {
+                    "text": "135% azami mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "135% azami mana",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                },
+                "{a95da23c}": {
+                    "text": "2% azami mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% azami mana",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{e8933305}": {
+                    "text": "35% azami mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "35% azami mana",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AatroxQ",
+            "name": "Karanlık Uçuş",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "costText": "Bedel: Mevcut canının %10 (10% mevcut can) kadarı.",
+            "range": [
+                650
+            ],
+            "summary": "Aatrox havalanıp hedef noktaya darbe indirerek çarpma alanının ortasındaki rakiplerin hasar görmesine ve savrulmasına yol açar.",
+            "description": "Aatrox havalanır ve darbe indirerek yakındaki tüm rakiplere 70/115/160/205/250 (+60% ilave SG) Fiziksel Hasar verir ve etkinin merkezindeki hedefleri 1 saniyeliğine havaya savurur.",
+            "markup": "Aatrox havalanır ve darbe indirerek yakındaki tüm rakiplere <physicalDamage><number of=\"QDamage\">70/115/160/205/250 (+60% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir ve etkinin merkezindeki hedefleri <number of=\"QKnockupDuration\">1</number> saniyeliğine <status>havaya savurur</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "QBonusADRatio": [
+                    0.6
+                ],
+                "QDamageRadius": [
+                    310
+                ],
+                "QHealthCostPercent": [
+                    0.1
+                ],
+                "QKnockupDuration": [
+                    1
+                ],
+                "QKnockupRadius": [
+                    190
+                ],
+                "QMaxLeapRange": [
+                    650
+                ]
+            },
+            "formulas": {
+                "HealthCost": {
+                    "text": "10% mevcut can",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "10% mevcut can",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "QDamage": {
+                    "text": "70/115/160/205/250 (+60% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% ilave SG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "area"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AatroxW",
+            "name": "Can Alan / Kan Bedeli",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_w2.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "Bedelsiz",
+            "summary": "Açıkken Aatrox her üçüncü saldırısında kendi canını feda ederek ilave hasar verir. Kapalıyken Aatrox sonraki her üçüncü saldırısında can yeniler.",
+            "description": "Aç/Kapat: Aatrox Can Alan ve Kan Bedeli arasında geçiş yaparak her üçüncü saldırısında ilave etkiler kazanır.\nCan Alan: Aatrox 20/25/30/35/40 (+25% ilave SG) Can yeniler ve bu miktar canı %50 değerinin altındayken artarak 60/75/90/105/120 (+75% ilave SG) olur.\nKan Bedeli: Aatrox 60/95/130/165/200 (+100% ilave SG) İlave Fiziksel Hasar verir ve 15/23.75/32.5/41.25/50 (+25% ilave SG) Can kaybeder.",
+            "markup": "<toggle>Aç/Kapat:</toggle> Aatrox <keywordMajor>Can Alan</keywordMajor> ve <keywordMajor>Kan Bedeli</keywordMajor> arasında geçiş yaparak her <attention>üçüncü</attention> saldırısında ilave etkiler kazanır.<br><br><keywordMajor>Can Alan:</keywordMajor> Aatrox <healing><number of=\"{fc3ca7f8}\">20/25/30/35/40 (+25% ilave SG)</number> Can</healing> yeniler ve bu miktar <scaleHealth>canı %<number of=\"LowHealthPercent\">50</number></scaleHealth> değerinin altındayken artarak <healing><number of=\"{049d8bc1}\">60/75/90/105/120 (+75% ilave SG)</number></healing> olur.<br><br><keywordMajor>Kan Bedeli:</keywordMajor> Aatrox <physicalDamage><number of=\"WDamage\">60/95/130/165/200 (+100% ilave SG)</number> İlave Fiziksel Hasar</physicalDamage> verir ve <font color='#FF3300'><number of=\"{10284fb6}\">15/23.75/32.5/41.25/50 (+25% ilave SG)</number> Can</font> kaybeder.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "İyileştirme",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "LowHealthPercent": [
+                    50
+                ],
+                "WBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "WBaseHeal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WDamageADRatio": [
+                    1
+                ],
+                "WHealADRatio": [
+                    0.25
+                ],
+                "WLowHealthHealBonus": [
+                    3
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "60/95/130/165/200 (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{049d8bc1}": {
+                    "text": "60/75/90/105/120 (+75% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% ilave SG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{10284fb6}": {
+                    "text": "15/23.75/32.5/41.25/50 (+25% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                23.75,
+                                32.5,
+                                41.25,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% ilave SG",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{4e552c11}": {
+                    "text": "60/75/90/105/120 (+75% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                75,
+                                90,
+                                105,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% ilave SG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{fc3ca7f8}": {
+                    "text": "20/25/30/35/40 (+25% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% ilave SG",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AatroxE",
+            "name": "Azap Kılıcı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Bedel: Mevcut canının %5 (5% mevcut can) kadarı.",
+            "range": [
+                1000
+            ],
+            "summary": "Aatrox kılıcının gücünü ortaya çıkararak isabet alan tüm rakiplere hasar verir ve onları yavaşlatır.",
+            "description": "Aatrox kılıcının gücünü ortaya çıkararak isabet alan tüm rakiplere 75/120/165/210/255 (+60% YG) (+60% ilave SG) Büyü Hasarı verir ve onları 1.75/2/2.25/2.5/2.75 saniyeliğine %40 yavaşlatır.",
+            "markup": "Aatrox kılıcının gücünü ortaya çıkararak isabet alan tüm rakiplere <magicDamage><number of=\"EDamage\">75/120/165/210/255 (+60% YG) (+60% ilave SG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"ESlowDuration\">1.75/2/2.25/2.5/2.75</number> saniyeliğine %<number of=\"ESlowAmount\">40</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Süre",
+                    "text": "1.75/2/2.25/2.5/2.75"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "EAPRatio": [
+                    0.6
+                ],
+                "EBaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EBonusADRatio": [
+                    0.6
+                ],
+                "EHealthCostPercent": [
+                    0.05
+                ],
+                "ESlowAmount": [
+                    40
+                ],
+                "ESlowDuration": [
+                    1.75,
+                    2,
+                    2.25,
+                    2.5,
+                    2.75
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "75/120/165/210/255 (+60% YG) (+60% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% ilave SG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "HealthCost": {
+                    "text": "5% mevcut can",
+                    "parts": [
+                        {
+                            "by": "current health",
+                            "text": "5% mevcut can",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxEConeMissile",
+                    "speed": 1250,
+                    "width": 40,
+                    "castRange": [
+                        1080
+                    ]
+                },
+                {
+                    "spell": "Jade_AatroxEConeMissile2",
+                    "speed": 1250,
+                    "width": 15,
+                    "castRange": [
+                        1080
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AatroxR",
+            "name": "Kıyım",
+            "icon": "game/assets/ux/jade/s3icons/samesized/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox rakiplerinin kanını çekip çevresindeki tüm rakip şampiyonlara hasar verirken kısa süreliğine saldırı hızı artışı ve ilave saldırı menzili elde eder.",
+            "description": "Aatrox rakiplerinin kanını çekerek etrafındaki tüm rakip şampiyonlara 200/300/400 (+100% YG) Büyü Hasarı verir, saldırı hızını %40/50/60 arttırır ve 12 saniyeliğine 175 Saldırı Menzili kazanır.",
+            "markup": "Aatrox rakiplerinin kanını çekerek etrafındaki tüm rakip şampiyonlara <magicDamage><number of=\"TotalDamage\">200/300/400 (+100% YG)</number> Büyü Hasarı</magicDamage> verir, <attackSpeed>saldırı hızını %<number of=\"RAttackSpeed\" times=\"100\">40/50/60</number></attackSpeed> arttırır ve <number of=\"RDuration\">12</number> saniyeliğine <attention><number of=\"RBonusRange\">175</number> Saldırı Menzili</attention> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "RAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "RBonusRange": [
+                    175
+                ],
+                "RDuration": [
+                    12
+                ],
+                "RRadius": [
+                    550
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AatroxRHeal",
+                    "speed": 1500,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Sürekli Hasar",
+        "Kendine Yönelik İyileştirme"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack"
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AatroxCritAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack1"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AatroxRAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

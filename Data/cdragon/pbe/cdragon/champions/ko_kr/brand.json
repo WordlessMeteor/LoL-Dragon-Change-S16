@@ -1,0 +1,915 @@
+{
+    "id": 63,
+    "alias": "Brand",
+    "name": "브랜드",
+    "title": "타오르는 복수",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/63.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4.2,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.681,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 105,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 469,
+        "manaPerLevel": 21,
+        "manaRegen": 2.2,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BrandPassive",
+            "name": "불길",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandp.png",
+            "ranks": 1,
+            "summary": "브랜드의 스킬이 적을 불길로 휘감아, 4초 동안 피해를 줍니다. 불길은 세 번까지 중첩되며, 적이 불타는 동안 브랜드가 적을 처치하면 마나를 회복합니다. 챔피언이나 대형 몬스터에 불길이 세 번 중첩되면 불안정해져 2초 후 폭발하고, 근처 적에게 스킬 효과를 적용하며 막대한 피해를 입힙니다.",
+            "description": "브랜드의 스킬이 적을 불태워 4초 동안 최대 체력의 2%에 해당하는 마법 피해를 입힙니다. 브랜드가 불타는 유닛을 처치하면 마나를 20–40 (레벨 1–18)만큼 회복합니다. 불길은 3회까지 중첩됩니다.\n챔피언이나 대형 정글 몬스터에게 3회 중첩되면 불길이 2초 후 폭발하여 주변 적에게 최대 체력에 비례해 6–12% (레벨 1–18) (+2% / 100 주문력)의 마법 피해를 입힙니다.",
+            "details": "몬스터 상대로 피해량이 증가해 초당 최대 50의 피해를 입히며, 에픽 정글 몬스터의 경우 80까지 증가합니다.\n불타오름의 세 번째 중첩으로 일어난 폭발이 정글 몬스터에게 최대 270/355/440/525 (레벨 1/6/11/16)의 피해를 입힙니다.",
+            "markup": "브랜드의 스킬이 적을 <keywordMajor>불태워</keywordMajor> 4초 동안 <magicDamage>최대 체력의 <number of=\"PercentHealthDamage\" unit=\"%\">2%</number>에 해당하는 마법 피해</magicDamage>를 입힙니다. 브랜드가 <keywordMajor>불타는</keywordMajor> 유닛을 처치하면 <scaleMana>마나를 <number of=\"ManaRestore\">20–40 (레벨 1–18)</number></scaleMana>만큼 회복합니다. <keywordMajor>불길</keywordMajor>은 3회까지 중첩됩니다.<br><br>챔피언이나 대형 정글 몬스터에게 3회 중첩되면 <keywordMajor>불길</keywordMajor>이 2초 후 폭발하여 주변 적에게 <magicDamage>최대 체력에 비례해 <number of=\"ExplosionDamage\" times=\"100\" unit=\"%\">6–12% (레벨 1–18) (+2% / 100 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "values": {
+                "EpicMonsterDPSCap": [
+                    80
+                ],
+                "JungleMonsterDPSCap": [
+                    50
+                ],
+                "ManaRestoration": [
+                    20
+                ],
+                "MonsterMod": [
+                    270
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "6–12% (레벨 1–18) (+2% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.06,
+                                0.0635294,
+                                0.0670588,
+                                0.0705882,
+                                0.0741176,
+                                0.0776471,
+                                0.0811765,
+                                0.0847059,
+                                0.0882353,
+                                0.0917647,
+                                0.0952941,
+                                0.0988235,
+                                0.102353,
+                                0.105882,
+                                0.109412,
+                                0.112941,
+                                0.116471,
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 주문력",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "JungleMonsterExplosionFlatCap": {
+                    "text": "270/355/440/525 (레벨 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                270,
+                                270,
+                                270,
+                                270,
+                                270,
+                                355,
+                                355,
+                                355,
+                                355,
+                                355,
+                                440,
+                                440,
+                                440,
+                                440,
+                                440,
+                                525,
+                                525,
+                                525
+                            ]
+                        }
+                    ]
+                },
+                "ManaRestore": {
+                    "text": "20–40 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                23.33,
+                                23.33,
+                                23.33,
+                                26.66,
+                                26.66,
+                                26.66,
+                                29.99,
+                                29.99,
+                                29.99,
+                                33.32,
+                                33.32,
+                                33.32,
+                                36.653,
+                                36.653,
+                                36.653,
+                                39.983
+                            ]
+                        }
+                    ]
+                },
+                "{4124b2bf}": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "{afbf404a}": {
+                    "text": "12.5",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHealthDamage": [
+                            1.5
+                        ]
+                    },
+                    "description": "브랜드의 스킬이 적을 불태워 4초 동안 최대 체력의 1.5%에 해당하는 마법 피해를 입힙니다. 브랜드가 불타는 유닛을 처치하면 마나를 20–40 (레벨 1–18)만큼 회복합니다. 불길은 3회까지 중첩됩니다.\n챔피언이나 대형 정글 몬스터에게 3회 중첩되면 불길이 2초 후 폭발하여 주변 적에게 최대 체력에 비례해 6–12% (레벨 1–18) (+2% / 100 주문력)의 마법 피해를 입힙니다.",
+                    "markup": "브랜드의 스킬이 적을 <keywordMajor>불태워</keywordMajor> 4초 동안 <magicDamage>최대 체력의 <number of=\"PercentHealthDamage\" unit=\"%\">1.5%</number>에 해당하는 마법 피해</magicDamage>를 입힙니다. 브랜드가 <keywordMajor>불타는</keywordMajor> 유닛을 처치하면 <scaleMana>마나를 <number of=\"ManaRestore\">20–40 (레벨 1–18)</number></scaleMana>만큼 회복합니다. <keywordMajor>불길</keywordMajor>은 3회까지 중첩됩니다.<br><br>챔피언이나 대형 정글 몬스터에게 3회 중첩되면 <keywordMajor>불길</keywordMajor>이 2초 후 폭발하여 주변 적에게 <magicDamage>최대 체력에 비례해 <number of=\"ExplosionDamage\" times=\"100\" unit=\"%\">6–12% (레벨 1–18) (+2% / 100 주문력)</number>의 마법 피해</magicDamage>를 입힙니다."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "BrandQ",
+            "name": "불태우기",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 마나",
+            "range": [
+                1050
+            ],
+            "summary": "브랜드가 불덩이를 발사하여 마법 피해를 입힙니다. 대상이 불타는 상태라면, 불태우기에 맞은 대상은 기절합니다.",
+            "description": "브랜드가 불덩이를 발사하여 처음 적중한 적에게 70/100/130/160/190 (+65% 주문력)의 마법 피해를 입힙니다.\n대상이 불타는 상태라면 1.75초 동안 기절합니다.",
+            "markup": "브랜드가 불덩이를 발사하여 처음 적중한 적에게 <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>대상이 <keywordMajor>불타는</keywordMajor> 상태라면 <number of=\"StunDuration\">1.75</number>초 동안 <status>기절</status>합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "SpellBaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "StunDuration": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+65% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 주문력",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StunDuration": [
+                            1.5
+                        ]
+                    },
+                    "description": "브랜드가 불덩이를 발사하여 처음 적중한 적에게 70/100/130/160/190 (+65% 주문력)의 마법 피해를 입힙니다.\n대상이 불타는 상태라면 1.5초 동안 기절합니다.",
+                    "markup": "브랜드가 불덩이를 발사하여 처음 적중한 적에게 <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>대상이 <keywordMajor>불타는</keywordMajor> 상태라면 <number of=\"StunDuration\">1.5</number>초 동안 <status>기절</status>합니다."
+                },
+                "URF": {
+                    "values": {
+                        "StunDuration": [
+                            1
+                        ]
+                    },
+                    "description": "브랜드가 불덩이를 발사하여 처음 적중한 적에게 70/100/130/160/190 (+65% 주문력)의 마법 피해를 입힙니다.\n대상이 불타는 상태라면 1초 동안 기절합니다.",
+                    "markup": "브랜드가 불덩이를 발사하여 처음 적중한 적에게 <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>대상이 <keywordMajor>불타는</keywordMajor> 상태라면 <number of=\"StunDuration\">1</number>초 동안 <status>기절</status>합니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BrandW",
+            "name": "화염 기둥",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandw.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 마나",
+            "range": [
+                900
+            ],
+            "summary": "잠시 후 목표 지점에 화염 기둥을 생성하여 해당 지역에 있는 적 유닛에게 마법 피해를 입힙니다. 불이 붙은 적은 25%의 추가 피해를 받습니다.",
+            "description": "브랜드가 순수한 화염 기둥을 생성하여 75/120/165/210/255 (+70% 주문력)의 마법 피해를 입힙니다.\n대상이 불타는 상태라면 93.75/150/206.25/262.5/318.75 (+87.5% 주문력)의 피해를 입습니다.",
+            "markup": "브랜드가 순수한 화염 기둥을 생성하여 <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>대상이 <keywordMajor>불타는</keywordMajor> 상태라면 <magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+87.5% 주문력)</number>의 피해</magicDamage>를 입습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "PDamageBonus": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+87.5% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "87.5% 주문력",
+                            "values": [
+                                0.875
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "BaseDamage": [
+                            70,
+                            110,
+                            150,
+                            190,
+                            230
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredDamage": {
+                            "text": "87.5/137.5/187.5/237.5/287.5 (+62.5% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        87.5,
+                                        137.5,
+                                        187.5,
+                                        237.5,
+                                        287.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "62.5% 주문력",
+                                    "values": [
+                                        0.625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "70/110/150/190/230 (+50% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 주문력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "브랜드가 순수한 화염 기둥을 생성하여 70/110/150/190/230 (+50% 주문력)의 마법 피해를 입힙니다.\n대상이 불타는 상태라면 87.5/137.5/187.5/237.5/287.5 (+62.5% 주문력)의 피해를 입습니다.",
+                    "markup": "브랜드가 순수한 화염 기둥을 생성하여 <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>대상이 <keywordMajor>불타는</keywordMajor> 상태라면 <magicDamage><number of=\"EmpoweredDamage\">87.5/137.5/187.5/237.5/287.5 (+62.5% 주문력)</number>의 피해</magicDamage>를 입습니다."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BrandE",
+            "name": "발화",
+            "icon": "game/assets/characters/brand/hud/icons2d/brande.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 마나",
+            "range": [
+                625
+            ],
+            "summary": "브랜드가 목표에 강력한 폭발을 일으켜 마법 피해를 입힙니다. 폭발은 주변 적들에게 퍼집니다. 대상이 불타는 상태라면 발화의 전파 범위가 두 배가 됩니다.",
+            "description": "브랜드가 목표에 강력한 폭발을 일으켜 주변 유닛에게 55/80/105/130/155 (+60% 주문력)의 마법 피해를 입힙니다.\n대상이 불타는 상태라면 전파 범위는 두 배가 됩니다.",
+            "markup": "브랜드가 목표에 강력한 폭발을 일으켜 주변 유닛에게 <magicDamage><number of=\"EDamageCalc\">55/80/105/130/155 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>대상이 <keywordMajor>불타는</keywordMajor> 상태라면 전파 범위는 두 배가 됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "55/80/105/130/155 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.45
+                        ]
+                    },
+                    "formulas": {
+                        "EDamageCalc": {
+                            "text": "55/80/105/130/155 (+45% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        80,
+                                        105,
+                                        130,
+                                        155
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% 주문력",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "브랜드가 목표에 강력한 폭발을 일으켜 주변 유닛에게 55/80/105/130/155 (+45% 주문력)의 마법 피해를 입힙니다.\n대상이 불타는 상태라면 전파 범위는 두 배가 됩니다.",
+                    "markup": "브랜드가 목표에 강력한 폭발을 일으켜 주변 유닛에게 <magicDamage><number of=\"EDamageCalc\">55/80/105/130/155 (+45% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>대상이 <keywordMajor>불타는</keywordMajor> 상태라면 전파 범위는 두 배가 됩니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BrandR",
+            "name": "파멸의 불덩이",
+            "icon": "game/assets/characters/brand/hud/icons2d/brandr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                750
+            ],
+            "summary": "브랜드가 파괴적인 화염을 발사합니다. 화염은 브랜드와 주변 적들에게 최대 5번 튕기며, 튕길 때마다 마법 피해를 입힙니다. 화염은 불길 중첩이 적은 챔피언에게 우선적으로 튕깁니다. 불타고 있는 적이 파멸의 불덩이를 맞으면 잠깐 동안 이동 속도가 느려집니다.",
+            "description": "브랜드가 파괴적인 화염을 발사합니다. 화염은 브랜드나 다른 적에게 최대 5번 튕기며, 튕길 때마다 100/175/250 (+30% 주문력)의 마법 피해를 입힙니다. 화염은 불길 중첩이 적은 챔피언에게 우선적으로 튕깁니다.\n대상이 불타는 상태라면 잠시 30/45/60% 둔화됩니다.",
+            "markup": "브랜드가 파괴적인 화염을 발사합니다. 화염은 브랜드나 다른 적에게 최대 5번 튕기며, 튕길 때마다 <magicDamage><number of=\"TotalDamage\">100/175/250 (+30% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 화염은 <keywordMajor>불길</keywordMajor> 중첩이 적은 챔피언에게 우선적으로 튕깁니다.<br><br>대상이 <keywordMajor>불타는</keywordMajor> 상태라면 잠시 <number of=\"SlowAmount\" unit=\"%\">30/45/60%</number> <status>둔화</status>됩니다.",
+            "levelUp": [
+                {
+                    "name": "공격당 피해량",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "둔화",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    100,
+                    175,
+                    250
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/175/250 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            100,
+                            150,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200 (+20% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 주문력",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "브랜드가 파괴적인 화염을 발사합니다. 화염은 브랜드나 다른 적에게 최대 5번 튕기며, 튕길 때마다 100/150/200 (+20% 주문력)의 마법 피해를 입힙니다. 화염은 불길 중첩이 적은 챔피언에게 우선적으로 튕깁니다.\n대상이 불타는 상태라면 잠시 30/45/60% 둔화됩니다.",
+                    "markup": "브랜드가 파괴적인 화염을 발사합니다. 화염은 브랜드나 다른 적에게 최대 5번 튕기며, 튕길 때마다 <magicDamage><number of=\"TotalDamage\">100/150/200 (+20% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 화염은 <keywordMajor>불길</keywordMajor> 중첩이 적은 챔피언에게 우선적으로 튕깁니다.<br><br>대상이 <keywordMajor>불타는</keywordMajor> 상태라면 잠시 <number of=\"SlowAmount\" unit=\"%\">30/45/60%</number> <status>둔화</status>됩니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "지속 피해",
+        "광역"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01123
+        }
+    ],
+    "attack": {
+        "castTime": 0.2753304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1143 @@
+{
+    "id": 39,
+    "alias": "Irelia",
+    "name": "Irelia",
+    "title": "Tańcząca z Ostrzami",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/39.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 200,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 115,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.15,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "IreliaPassive",
+            "name": "Ioniański Zapał",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_passive.png",
+            "ranks": 1,
+            "summary": "Kiedy Irelia trafia wrogów umiejętnościami, jej ataki podstawowe zyskują kumulującą się, dodatkową prędkość ataku. Gdy bohaterka zdobędzie maksymalną liczbę ładunków, zyska również dodatkowe obrażenia przy trafieniu.",
+            "description": "Irelia zyskuje ładunek na 6 sek., kiedy trafi wroga umiejętnością (maks. liczba ładunków: 4). Zyskuje 10–25% (Poziom 1–18) prędkości ataku za każdy ładunek. Przy maksymalnej liczbie ładunków jej ataki zadają dodatkowo 10–61 (Poziom 1–18) (+20% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych.\nTrafienie bohatera, budowli lub dużego potwora z dżungli odświeża czas trwania ładunków. Irelia zyskuje ładunek za każdego trafionego bohatera lub jeśli trafi co najmniej jednego wroga niebędącego bohaterem.",
+            "details": "Zadaje 50% obrażeń budowlom.",
+            "markup": "Irelia zyskuje ładunek na <number of=\"BuffDuration\">6</number> sek., kiedy trafi wroga umiejętnością (maks. liczba ładunków: <number of=\"MaxStacks\">4</number>). Zyskuje <attackSpeed><number of=\"SingleStackAS\" unit=\"%\">10–25% (Poziom 1–18)</number> prędkości ataku</attackSpeed> za każdy ładunek. Przy maksymalnej liczbie ładunków jej ataki zadają dodatkowo <magicDamage><number of=\"OnHitBonus\">10–61 (Poziom 1–18) (+20% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Trafienie bohatera, budowli lub dużego potwora z dżungli odświeża czas trwania ładunków. Irelia zyskuje ładunek za każdego trafionego bohatera lub jeśli trafi co najmniej jednego wroga niebędącego bohaterem.",
+            "values": {
+                "BuffDuration": [
+                    6
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "OnHitBaseDamage": [
+                    10
+                ],
+                "OnHitPerLevel": [
+                    3
+                ],
+                "OnHitStructureMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "OnHitBonus": {
+                    "text": "10–61 (Poziom 1–18) (+20% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                13,
+                                16,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                43,
+                                46,
+                                49,
+                                52,
+                                55,
+                                58,
+                                61
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SingleStackAS": {
+                    "text": "10–25 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.8824,
+                                11.7647,
+                                12.6471,
+                                13.5294,
+                                14.4118,
+                                15.2941,
+                                16.1765,
+                                17.0588,
+                                17.9412,
+                                18.8235,
+                                19.7059,
+                                20.5882,
+                                21.4706,
+                                22.3529,
+                                23.2353,
+                                24.1176,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitBaseDamage": [
+                            15
+                        ],
+                        "OnHitPerLevel": [
+                            5
+                        ]
+                    },
+                    "formulas": {
+                        "OnHitBonus": {
+                            "text": "15–100 (Poziom 1–18) (+20% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40,
+                                        45,
+                                        50,
+                                        55,
+                                        60,
+                                        65,
+                                        70,
+                                        75,
+                                        80,
+                                        85,
+                                        90,
+                                        95,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Irelia zyskuje ładunek na 6 sek., kiedy trafi wroga umiejętnością (maks. liczba ładunków: 4). Zyskuje 10–25% (Poziom 1–18) prędkości ataku za każdy ładunek. Przy maksymalnej liczbie ładunków jej ataki zadają dodatkowo 15–100 (Poziom 1–18) (+20% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych.\nTrafienie bohatera, budowli lub dużego potwora z dżungli odświeża czas trwania ładunków. Irelia zyskuje ładunek za każdego trafionego bohatera lub jeśli trafi co najmniej jednego wroga niebędącego bohaterem.",
+                    "markup": "Irelia zyskuje ładunek na <number of=\"BuffDuration\">6</number> sek., kiedy trafi wroga umiejętnością (maks. liczba ładunków: <number of=\"MaxStacks\">4</number>). Zyskuje <attackSpeed><number of=\"SingleStackAS\" unit=\"%\">10–25% (Poziom 1–18)</number> prędkości ataku</attackSpeed> za każdy ładunek. Przy maksymalnej liczbie ładunków jej ataki zadają dodatkowo <magicDamage><number of=\"OnHitBonus\">15–100 (Poziom 1–18) (+20% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Trafienie bohatera, budowli lub dużego potwora z dżungli odświeża czas trwania ładunków. Irelia zyskuje ładunek za każdego trafionego bohatera lub jeśli trafi co najmniej jednego wroga niebędącego bohaterem."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "IreliaQ",
+            "name": "Fala Ostrzy",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                15
+            ],
+            "costText": "15 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Irelia doskakuje do przodu, by uderzyć w cel i się uleczyć. Jeśli cel był Oznaczony lub zginie od Fali Ostrzy, umiejętność zostanie odnowiona.",
+            "description": "Irelia doskakuje do wroga, zadając 5/25/45/65/85 (+80% obrażeń od ataku) pkt. obrażeń fizycznych i przywracając sobie 9/10/11/12/13% obrażeń od ataku pkt. zdrowia. Jeżeli wróg zginie lub był niestabilny, umiejętność zostanie odnowiona.\nZadaje 55–242/75–262/95–282/115–302/135–322 (Poziom 1–18) (+80% obrażeń od ataku) pkt. obrażeń stworom.",
+            "details": "Ta umiejętność nakłada efekty przy trafieniu.",
+            "markup": "Irelia doskakuje do wroga, zadając <physicalDamage><number of=\"ChampionDamage\">5/25/45/65/85 (+80% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i przywracając sobie <healing><number of=\"HealAmount\">9/10/11/12/13% obrażeń od ataku</number> pkt. zdrowia</healing>. Jeżeli wróg zginie lub był <keywordMajor>niestabilny</keywordMajor>, umiejętność zostanie odnowiona.<br><br>Zadaje <number of=\"MinionDamage\">55–242/75–262/95–282/115–302/135–322 (Poziom 1–18) (+80% obrażeń od ataku)</number> pkt. obrażeń stworom.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Skalowanie leczenia",
+                    "text": "9/10/11/12/13%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "DashSpeedBonus": [
+                    1400
+                ],
+                "HealTADCoefficient": [
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12,
+                    0.13
+                ]
+            },
+            "formulas": {
+                "ChampionDamage": {
+                    "text": "5/25/45/65/85 (+80% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80% obrażeń od ataku",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "9/10/11/12/13% obrażeń od ataku",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "9/10/11/12/13% obrażeń od ataku",
+                            "values": [
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12,
+                                0.13
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "55–242/75–262/95–282/115–302/135–322 (Poziom 1–18) (+80% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    55,
+                                    66,
+                                    77,
+                                    88,
+                                    99,
+                                    110,
+                                    121,
+                                    132,
+                                    143,
+                                    154,
+                                    165,
+                                    176,
+                                    187,
+                                    198,
+                                    209,
+                                    220,
+                                    231,
+                                    242
+                                ],
+                                [
+                                    75,
+                                    86,
+                                    97,
+                                    108,
+                                    119,
+                                    130,
+                                    141,
+                                    152,
+                                    163,
+                                    174,
+                                    185,
+                                    196,
+                                    207,
+                                    218,
+                                    229,
+                                    240,
+                                    251,
+                                    262
+                                ],
+                                [
+                                    95,
+                                    106,
+                                    117,
+                                    128,
+                                    139,
+                                    150,
+                                    161,
+                                    172,
+                                    183,
+                                    194,
+                                    205,
+                                    216,
+                                    227,
+                                    238,
+                                    249,
+                                    260,
+                                    271,
+                                    282
+                                ],
+                                [
+                                    115,
+                                    126,
+                                    137,
+                                    148,
+                                    159,
+                                    170,
+                                    181,
+                                    192,
+                                    203,
+                                    214,
+                                    225,
+                                    236,
+                                    247,
+                                    258,
+                                    269,
+                                    280,
+                                    291,
+                                    302
+                                ],
+                                [
+                                    135,
+                                    146,
+                                    157,
+                                    168,
+                                    179,
+                                    190,
+                                    201,
+                                    212,
+                                    223,
+                                    234,
+                                    245,
+                                    256,
+                                    267,
+                                    278,
+                                    289,
+                                    300,
+                                    311,
+                                    322
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80% obrażeń od ataku",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "IreliaW",
+            "name": "Buntowniczy Taniec",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Irelia przygotowuje atak, który zadaje tym więcej obrażeń, im dłużej będzie przygotowywany. Bohaterka otrzymuje zmniejszone obrażenia fizyczne podczas przygotowywania.",
+            "description": "Ładowanie: Irelia przyjmuje defensywną postawę na maks. 1.5 sek. W tym czasie nie może podejmować żadnych działań, ale otrzymuje o 40–70% (Poziom 1–18) (+8% / 100 mocy umiejętności) zmniejszone obrażenia fizyczne oraz o 20–35% (Poziom 1–18) (+4% / 100 mocy umiejętności) zmniejszone obrażenia magiczne.\nWypuszczenie: Irelia atakuje swoimi ostrzami, zadając 10/20/30/40/50 (+40% obrażeń od ataku) (+50% mocy umiejętności) pkt. obrażeń fizycznych. Obrażenia zwiększają się wraz z czasem ładowania do maks. 30/60/90/120/150 (+120% obrażeń od ataku) (+150% mocy umiejętności) pkt.",
+            "details": "Wypuszczenie nastąpi automatycznie przy zakończeniu ładowania i nie może zostać przerwane. Osiąga maksymalne obrażenia po 0.75 sek.",
+            "markup": "<charge>Ładowanie:</charge> Irelia przyjmuje defensywną postawę na maks. <number of=\"MaxDuration\">1.5</number> sek. W tym czasie nie może podejmować żadnych działań, ale otrzymuje o <number of=\"FinalPhysicalDR\" unit=\"%\">40–70% (Poziom 1–18) (+8% / 100 mocy umiejętności)</number> zmniejszone obrażenia fizyczne oraz o <number of=\"FinalMagicDR\" unit=\"%\">20–35% (Poziom 1–18) (+4% / 100 mocy umiejętności)</number> zmniejszone obrażenia magiczne.<br><br><release>Wypuszczenie:</release> Irelia atakuje swoimi ostrzami, zadając <physicalDamage><number of=\"MinDamageCalc\">10/20/30/40/50 (+40% obrażeń od ataku) (+50% mocy umiejętności)</number> pkt. obrażeń fizycznych</physicalDamage>. Obrażenia zwiększają się wraz z czasem ładowania do maks. <physicalDamage><number of=\"MaxDamageCalc\">30/60/90/120/150 (+120% obrażeń od ataku) (+150% mocy umiejętności)</number> pkt.</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Koszt many",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BasePhysicalDR": [
+                    50
+                ],
+                "ChargeTimeForMax": [
+                    0.75
+                ],
+                "MRReductionAmount": [
+                    0.5
+                ],
+                "MaxBonusRatio": [
+                    2
+                ],
+                "MaxDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MaxDuration": [
+                    1.5
+                ],
+                "MinDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "FinalMagicDR": {
+                    "text": "20–35 (Poziom 1–18) (+4% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% mocy umiejętności",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "FinalPhysicalDR": {
+                    "text": "40–70 (Poziom 1–18) (+8% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                41.7647,
+                                43.5294,
+                                45.2941,
+                                47.0588,
+                                48.8235,
+                                50.5882,
+                                52.3529,
+                                54.1176,
+                                55.8824,
+                                57.6471,
+                                59.4118,
+                                61.1765,
+                                62.9412,
+                                64.7059,
+                                66.4706,
+                                68.2353,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% mocy umiejętności",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "30/60/90/120/150 (+120% obrażeń od ataku) (+150% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% obrażeń od ataku",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% mocy umiejętności",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "10/20/30/40/50 (+40% obrażeń od ataku) (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% obrażeń od ataku",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MRReductionAmount": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "FinalMagicDR": {
+                            "text": "30–52.5 (Poziom 1–18) (+6% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        31.3235,
+                                        32.6471,
+                                        33.9706,
+                                        35.2941,
+                                        36.6176,
+                                        37.9412,
+                                        39.2647,
+                                        40.5882,
+                                        41.9118,
+                                        43.2353,
+                                        44.5588,
+                                        45.8824,
+                                        47.2059,
+                                        48.5294,
+                                        49.8529,
+                                        51.1765,
+                                        52.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "6% mocy umiejętności",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ładowanie: Irelia przyjmuje defensywną postawę na maks. 1.5 sek. W tym czasie nie może podejmować żadnych działań, ale otrzymuje o 40–70% (Poziom 1–18) (+8% / 100 mocy umiejętności) zmniejszone obrażenia fizyczne oraz o 30–52.5% (Poziom 1–18) (+6% / 100 mocy umiejętności) zmniejszone obrażenia magiczne.\nWypuszczenie: Irelia atakuje swoimi ostrzami, zadając 10/20/30/40/50 (+40% obrażeń od ataku) (+50% mocy umiejętności) pkt. obrażeń fizycznych. Obrażenia zwiększają się wraz z czasem ładowania do maks. 30/60/90/120/150 (+120% obrażeń od ataku) (+150% mocy umiejętności) pkt.",
+                    "markup": "<charge>Ładowanie:</charge> Irelia przyjmuje defensywną postawę na maks. <number of=\"MaxDuration\">1.5</number> sek. W tym czasie nie może podejmować żadnych działań, ale otrzymuje o <number of=\"FinalPhysicalDR\" unit=\"%\">40–70% (Poziom 1–18) (+8% / 100 mocy umiejętności)</number> zmniejszone obrażenia fizyczne oraz o <number of=\"FinalMagicDR\" unit=\"%\">30–52.5% (Poziom 1–18) (+6% / 100 mocy umiejętności)</number> zmniejszone obrażenia magiczne.<br><br><release>Wypuszczenie:</release> Irelia atakuje swoimi ostrzami, zadając <physicalDamage><number of=\"MinDamageCalc\">10/20/30/40/50 (+40% obrażeń od ataku) (+50% mocy umiejętności)</number> pkt. obrażeń fizycznych</physicalDamage>. Obrażenia zwiększają się wraz z czasem ładowania do maks. <physicalDamage><number of=\"MaxDamageCalc\">30/60/90/120/150 (+120% obrażeń od ataku) (+150% mocy umiejętności)</number> pkt.</physicalDamage>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.5
+            ],
+            "missiles": [
+                {
+                    "spell": "IreliaW2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.05,
+                    "castRange": [
+                        775
+                    ]
+                }
+            ],
+            "castRange": [
+                775
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "IreliaE",
+            "name": "Obłędny Duet",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Irelia wysyła dwa ostrza, które się łączą. Trafieni nimi wrogowie otrzymają obrażenia i zostaną ogłuszeni oraz Oznaczeni.",
+            "description": "Irelia rzuca ostrzem w ziemię i może ponownie użyć tej umiejętności przez 3.5 sek.\nPonownie użycie: Irelia rzuca drugim ostrzem, po czym obydwa lecą do siebie, ogłuszając na 0.75 sek. i zadając 70/110/150/190/230 (+100% mocy umiejętności) pkt. obrażeń magicznych. Bohaterowie i duże potwory z dżungli stają się niestabilni na 5 sek.",
+            "details": "Po 3.5 sek. Irelia automatycznie ponownie używa tej umiejętności w miejscu, w którym stoi.",
+            "markup": "Irelia rzuca ostrzem w ziemię i może <recast>ponownie użyć</recast> tej umiejętności przez <number of=\"BuffDuration\">3.5</number> sek. <br><br><recast>Ponownie użycie:</recast> Irelia rzuca drugim ostrzem, po czym obydwa lecą do siebie, <status>ogłuszając</status> na <number of=\"StunDuration\">0.75</number> sek. i zadając <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Bohaterowie i duże potwory z dżungli stają się <keywordMajor>niestabilni</keywordMajor> na <number of=\"MarkDuration\">5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BuffDuration": [
+                    3.5
+                ],
+                "CDBetweenCast": [
+                    0.25
+                ],
+                "MarkDuration": [
+                    5
+                ],
+                "MaxRange": [
+                    775
+                ],
+                "MinRange": [
+                    50
+                ],
+                "RevTime": [
+                    0.35
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "IreliaEMissile",
+                    "movement": "time",
+                    "width": 90,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "IreliaEParticleMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "IreliaESecondary",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.1,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "IreliaR",
+            "name": "Ostrze Obrończyni",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_r.png",
+            "ranks": 3,
+            "cooldown": [
+                125,
+                105,
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                950
+            ],
+            "summary": "Irelia wystrzeliwuje mnóstwo ostrzy, które wybuchają na zewnątrz po trafieniu wrogiego bohatera. Wrogowie trafieni ostrzami otrzymują obrażenia i zostają Oznaczeni. Następnie ostrza tworzą ścianę zadającą obrażenia i spowolniającą wrogów, którzy przez nią przejdą.",
+            "description": "Irelia posyła nawałnicę ostrzy, zadając 125/200/275 (+100% mocy umiejętności) pkt. obrażeń magicznych i sprawiając, że trafieni bohaterowie i duże potwory z dżungli są niestabilni na 5 sek. Nawałnica tworzy klatkę wokół pierwszego trafionego bohatera na 2.5 sek. Klatka zadaje 125/200/275 (+100% mocy umiejętności) pkt. obrażeń magicznych i spowalnia o 90% na 1.5 sek.",
+            "details": "Gdy nawałnica wybucha, pobliscy wrogowie również zostają trafieni.",
+            "markup": "Irelia posyła nawałnicę ostrzy, zadając <magicDamage><number of=\"MissileDamage\">125/200/275 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i sprawiając, że trafieni bohaterowie i duże potwory z dżungli są <keywordMajor>niestabilni</keywordMajor> na <number of=\"MarkDuration\">5</number> sek. Nawałnica tworzy klatkę wokół pierwszego trafionego bohatera na <number of=\"ZoneDuration\">2.5</number> sek. Klatka zadaje <magicDamage><number of=\"ZoneDamage\">125/200/275 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalnia</status> o <number of=\"SlowAmount\" unit=\"%\">90%</number> na <number of=\"CCDuration\">1.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Obrażenia ściany",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "125/105/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseMissileDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseZoneDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "CooldownAmount": [
+                    0.5,
+                    1,
+                    1.5
+                ],
+                "MarkDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    90
+                ],
+                "ZoneDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "125/200/275 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ZoneDamage": {
+                    "text": "125/200/275 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "CooldownAmount": [
+                            1.5,
+                            2.5,
+                            3.5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "IreliaR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "IreliaR2",
+                    "movement": "time",
+                    "width": 150,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Mobilny",
+        "Pojedynkowicz"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02138
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01396
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "IreliaBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "IreliaCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

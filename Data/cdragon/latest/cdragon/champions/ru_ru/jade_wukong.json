@@ -1,0 +1,835 @@
+{
+    "id": 60062,
+    "alias": "Jade_Wukong",
+    "name": "Вуконг",
+    "title": "Царь обезьян",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60062.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.7,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 38,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_WukongPassive",
+            "name": "Каменная кожа",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongstoneskin.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "range": [
+                1400
+            ],
+            "summary": "Вуконг получает броню и сопр. магии за каждого вражеского чемпиона поблизости.",
+            "description": "Вуконг получает 4/6/8 (Уровень 1/7/13) брони и 4/6/8 (Уровень 1/7/13) сопр. магии за каждого вражеского чемпиона поблизости.",
+            "markup": "Вуконг получает <scaleArmor><number of=\"{4bc56931}\">4/6/8 (Уровень 1/7/13)</number> брони</scaleArmor> и <scaleMR><number of=\"{4bc56931}\">4/6/8 (Уровень 1/7/13)</number> сопр. магии</scaleMR> за каждого вражеского чемпиона поблизости.",
+            "formulas": {
+                "{4bc56931}": {
+                    "text": "4/6/8 (Уровень 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1400
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_WukongQ",
+            "name": "Сокрушительный удар",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongcrushingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "summary": "Следующая автоатака Вуконга имеет повышенную дальность, наносит доп. урон и снижает броню цели.",
+            "description": "Дальность следующей автоатаки Вуконга выше на 125, она дополнительно наносит 30/60/90/120/150 (+110% силы атаки) ед. физ. урона и снижает броню цели на 30% на 3 сек.",
+            "markup": "Дальность следующей автоатаки Вуконга выше на <number of=\"BonusAttackRange\">125</number>, она дополнительно наносит <physicalDamage><number of=\"TotalDamage\">30/60/90/120/150 (+110% силы атаки)</number> ед. физ. урона</physicalDamage> и снижает <scaleArmor>броню цели на <number of=\"ArmorShredPercent\" times=\"-100\" unit=\"%\">30%</number></scaleArmor> на <number of=\"ShredDuration\">3</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Доп. урон",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ArmorShredPercent": [
+                    -0.3
+                ],
+                "BonusADPercent": [
+                    1.1
+                ],
+                "BonusAttackRange": [
+                    125
+                ],
+                "BonusDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "Duration": [
+                    6
+                ],
+                "ShredDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+110% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% силы атаки",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_WukongW",
+            "name": "Воин-обманщик",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongdecoy.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                275
+            ],
+            "summary": "Вуконг получает невидимость и создает неуправляемую копию, после небольшой задержки наносящую урон врагам поблизости.",
+            "description": "Вуконг получает невидимость на 1.5 сек. На его месте остается неуправляемый двойник, наносящий 70/115/160/205/250 (+60% силы умений) ед. маг. урона врагам поблизости через 1.5 сек.",
+            "markup": "<mainText>Вуконг получает <keywordStealth>невидимость</keywordStealth> на <number of=\"StealthDuration\">1.5</number> сек. На его месте остается неуправляемый двойник, наносящий <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% силы умений)</number> ед. маг. урона</magicDamage> врагам поблизости через <number of=\"CloneDuration\">1.5</number> сек.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "CloneAPMod": [
+                    0.6
+                ],
+                "CloneBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "CloneDuration": [
+                    1.5
+                ],
+                "StealthDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                275
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_WukongE",
+            "name": "Верхом на облаке",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongnimbusstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Мана",
+            "range": [
+                650
+            ],
+            "summary": "Вуконг совершает рывок к выбранному врагу, создавая копии рядом с 2 врагами поблизости. Вуконг и копии наносят целям физ. урон.",
+            "description": "Вуконг совершает рывок к выбранному врагу и создает копии, атакующие до 2 врагов рядом с целью. Вуконг и копии наносят целям по 60/105/150/195/240 (+80% доп. силы атаки) ед. физ. урона. Поразив цель, Вуконг получает 30/35/40/45/50% скорости атаки на 4 сек.",
+            "markup": "<mainText>Вуконг совершает рывок к выбранному врагу и создает копии, атакующие до 2 врагов рядом с целью. Вуконг и копии наносят целям по <physicalDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% доп. силы атаки)</number> ед. физ. урона</physicalDamage>. Поразив цель, Вуконг получает <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> скорости атаки</attackSpeed> на <number of=\"AttackSpeedDuration\">4</number> сек.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Базовый урон",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Скорость атаки",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "AttackSpeedDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "EndPointOffsetDistance": [
+                    75
+                ],
+                "ExtraTargetRange": [
+                    320
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% доп. силы атаки",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.2,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_WukongR",
+            "name": "Циклон",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongcyclone.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                315
+            ],
+            "summary": "Вуконг удлиняет свой посох и вращает его вокруг себя, нанося урон, подбрасывая врагов и получая скорость передвижения.",
+            "description": "Вуконг удлиняет свой посох и в течение 4 сек. вращает его вокруг себя, нанося 20/110/200 (+120% силы атаки) ед. физ. урона в секунду, подбрасывая пораженных врагов и получая скорость передвижения. Повторное применение: прерывает умение досрочно.",
+            "markup": "<mainText>Вуконг удлиняет свой посох и в течение <number of=\"SpinDuration\">4</number> сек. вращает его вокруг себя, нанося <physicalDamage><number of=\"DamagePerSecondTotal\">20/110/200 (+120% силы атаки)</number> ед. физ. урона</physicalDamage> в секунду, <status>подбрасывая</status> пораженных врагов и получая <speed>скорость передвижения</speed>. <recast>Повторное применение:</recast> прерывает умение досрочно.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Базовый урон",
+                    "text": "20/110/200"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "ADRatioPerSecond": [
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    110,
+                    200
+                ],
+                "BasePercentMaxHPDmgPerSec": [
+                    0.04,
+                    0.06,
+                    0.08
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "LockoutTimeBetweenCasts": [
+                    1
+                ],
+                "MoveSpeedModPerTick": [
+                    0.015
+                ],
+                "RecastWindow": [
+                    8
+                ],
+                "SecondsPerTick": [
+                    0.5
+                ],
+                "SpinDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecondTotal": {
+                    "text": "20/110/200 (+120% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                110,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% силы атаки",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "200/400/600 (Уровень 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                600,
+                                600,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCapTT": {
+                    "text": "800/1600/2400 (Уровень 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                1600,
+                                1600,
+                                1600,
+                                1600,
+                                1600,
+                                2400,
+                                2400,
+                                2400
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamageTT": {
+                    "text": "16/24/32%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16,
+                                0.24,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "80/440/800 (+480% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                440,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "480% силы атаки",
+                            "values": [
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "{26c20668}": {
+                    "text": "4/6/8%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatioPerSecond": [
+                            1.1
+                        ],
+                        "BasePercentMaxHPDmgPerSec": [
+                            0.03,
+                            0.045,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecondTotal": {
+                            "text": "20/110/200 (+110% силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        110,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110% силы атаки",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHPDamageTT": {
+                            "text": "12/18/24%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12,
+                                        0.18,
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTT": {
+                            "text": "80/440/800 (+440% силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        440,
+                                        800
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "440% силы атаки",
+                                    "values": [
+                                        4.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{26c20668}": {
+                            "text": "3/4.5/6%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.045,
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Вуконг удлиняет свой посох и в течение 4 сек. вращает его вокруг себя, нанося 20/110/200 (+110% силы атаки) ед. физ. урона в секунду, подбрасывая пораженных врагов и получая скорость передвижения. Повторное применение: прерывает умение досрочно.",
+                    "markup": "<mainText>Вуконг удлиняет свой посох и в течение <number of=\"SpinDuration\">4</number> сек. вращает его вокруг себя, нанося <physicalDamage><number of=\"DamagePerSecondTotal\">20/110/200 (+110% силы атаки)</number> ед. физ. урона</physicalDamage> в секунду, <status>подбрасывая</status> пораженных врагов и получая <speed>скорость передвижения</speed>. <recast>Повторное применение:</recast> прерывает умение досрочно.</mainText>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                315
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Дайв",
+        "УпП"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_WukongBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WukongCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WukongBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

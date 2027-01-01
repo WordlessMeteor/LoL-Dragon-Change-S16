@@ -1,0 +1,955 @@
+{
+    "id": 101,
+    "alias": "Xerath",
+    "name": "Xerath",
+    "title": "az emelkedett mágus",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/101.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 106,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 22,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "XerathAscended2",
+            "name": "Manatöltés",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_passive1.png",
+            "ranks": 1,
+            "summary": "Xerath alaptámadásai időnként manát töltenek vissza. Amikor Xerath megöl egy ellenfelet, ez a töltési idő csökken.",
+            "description": "Xerath következő támadása 16 másodpercenként 60–390 (Szint 1–18) manát tölt vissza. Minionok, dzsungelszörnyek vagy építmények megtámadása esetén 30–195 (Szint 1–18) manát tölt vissza.\nAmikor Xerath megöl egy ellenfelet, ez a töltési idő 3.5 másodperccel csökken.",
+            "markup": "Xerath következő támadása 16 másodpercenként <scaleMana><number of=\"ChampionManaRestoreTT\">60–390 (Szint 1–18)</number> manát</scaleMana> tölt vissza. Minionok, dzsungelszörnyek vagy építmények megtámadása esetén <scaleMana><number of=\"MinionManaRestoreTT\">30–195 (Szint 1–18)</number> manát</scaleMana> tölt vissza.<br><br>Amikor Xerath megöl egy ellenfelet, ez a töltési idő <number of=\"CooldownKillRefund\">3.5</number> másodperccel csökken.",
+            "values": {
+                "CooldownKillRefund": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "ChampionManaRestoreTT": {
+                    "text": "60–390 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                66,
+                                72,
+                                84,
+                                96,
+                                108,
+                                126,
+                                144,
+                                162,
+                                180,
+                                204,
+                                228,
+                                252,
+                                276,
+                                300,
+                                330,
+                                360,
+                                390
+                            ]
+                        }
+                    ]
+                },
+                "MinionManaRestoreTT": {
+                    "text": "30–195 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                33,
+                                36,
+                                42,
+                                48,
+                                54,
+                                63,
+                                72,
+                                81,
+                                90,
+                                102,
+                                114,
+                                126,
+                                138,
+                                150,
+                                165,
+                                180,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "XerathArcanopulseChargeUp",
+            "name": "Arkanopulzus",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "recharge": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Kilő egy nagy hatótávolságú energiasugarat, amely varázssebzést okoz minden eltalált célpontnak.",
+            "description": "Feltöltés megkezdése: Xerath elkezd feltölteni egy arcane sugarat, fokozatosan legfeljebb 50%-kal lelassítva a saját mozgását.\nElsütés: Xerath kilövi a sugarat, amely 70/110/150/190/230 (+90% varázserő) varázssebzést okoz. A hatótáv a feltöltésre szánt idővel nő.",
+            "details": "Ha Xerath nem lövi ki a sugarat, visszanyeri a költség felét.",
+            "markup": "<charge>Feltöltés megkezdése:</charge> Xerath elkezd feltölteni egy arcane sugarat, fokozatosan legfeljebb 50%-kal <status>lelassítva</status> a saját mozgását. <br><br><release>Elsütés:</release> Xerath kilövi a sugarat, amely <magicDamage><number of=\"TooltipTotalDamage\">70/110/150/190/230 (+90% varázserő)</number> varázssebzést</magicDamage> okoz. A hatótáv a feltöltésre szánt idővel nő.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "ChargeTime": [
+                    4
+                ],
+                "ManaRefundFail": [
+                    0.5
+                ],
+                "RampingSlow": [
+                    0.1
+                ],
+                "RangeGrowthMult": [
+                    1.5
+                ],
+                "RectangleWidth": [
+                    145
+                ],
+                "StartRangePercent": [
+                    0.5
+                ],
+                "StartingSelfSlow": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/110/150/190/230 (+90% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ]
+                    },
+                    "formulas": {
+                        "TooltipTotalDamage": {
+                            "text": "100/140/180/220/260 (+90% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% varázserő",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Feltöltés megkezdése: Xerath elkezd feltölteni egy arcane sugarat, fokozatosan legfeljebb 50%-kal lelassítva a saját mozgását.\nElsütés: Xerath kilövi a sugarat, amely 100/140/180/220/260 (+90% varázserő) varázssebzést okoz. A hatótáv a feltöltésre szánt idővel nő.",
+                    "markup": "<charge>Feltöltés megkezdése:</charge> Xerath elkezd feltölteni egy arcane sugarat, fokozatosan legfeljebb 50%-kal <status>lelassítva</status> a saját mozgását. <br><br><release>Elsütés:</release> Xerath kilövi a sugarat, amely <magicDamage><number of=\"TooltipTotalDamage\">100/140/180/220/260 (+90% varázserő)</number> varázssebzést</magicDamage> okoz. A hatótáv a feltöltésre szánt idővel nő."
+                }
+            },
+            "castTime": 0.005,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                750
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "XerathArcaneBarrage2",
+            "name": "A pusztítás szeme",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Arcane energiacsapást hív le az égből, amely lassítja a területen tartózkodó összes ellenfelet, és varázssebzést okoz nekik. A középen lévő célpontok további sebzést és erőteljesebb lassító hatást szenvednek el.",
+            "description": "Xerath egy arcane sugarat hív le az égből, amely 50/85/120/155/190 (+65% varázserő) varázssebzést okoz, és 2.5 másodpercig 25%-kal lelassítja az eltalált célpontokat. A sugár középpontjában álló ellenfelek 83.35/141.7/200/258.39/316.73 (+108.36% varázserő) varázssebzést szenvednek el, és 60/65/70/75/80%-kal lassulnak. Ez a hatás 2.5 másodperc alatt fokozatosan megszűnik.",
+            "details": "A felerősített lassítás fokozatosan 25%-ra csökken.",
+            "markup": "Xerath egy arcane sugarat hív le az égből, amely <magicDamage><number of=\"TotalDamage\">50/85/120/155/190 (+65% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"SlowDuration\">2.5</number> másodpercig <number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number>-kal <status>lelassítja</status> az eltalált célpontokat. A sugár középpontjában álló ellenfelek <magicDamage><number of=\"SweetSpotTotalDamage\">83.35/141.7/200/258.39/316.73 (+108.36% varázserő)</number> varázssebzést</magicDamage> szenvednek el, és <number of=\"SweetSpotSlowAmount\" times=\"100\" unit=\"%\">60/65/70/75/80%</number>-kal <status>lassulnak</status>. Ez a hatás <number of=\"SlowDuration\">2.5</number> másodperc alatt fokozatosan megszűnik.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "Maximális lassítás",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "DamageDelay": [
+                    0.5
+                ],
+                "MultiplicativeSlowDecayRate": [
+                    0.8
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SweetSpotMultiplier": [
+                    1.667
+                ],
+                "SweetSpotSlowAmount": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "SweetSpotTotalDamage": {
+                    "text": "83.35/141.7/200/258.39/316.73 (+108.36% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                83.35,
+                                141.695,
+                                200.04,
+                                258.385,
+                                316.73
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "108.36% varázserő",
+                            "values": [
+                                1.08355
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+65% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% varázserő",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "SweetSpotTotalDamage": {
+                            "text": "150/208.38/266.72/325.07/383.41 (+108.36% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150.03,
+                                        208.375,
+                                        266.72,
+                                        325.065,
+                                        383.41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108.36% varázserő",
+                                    "values": [
+                                        1.08355
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+65% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% varázserő",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Xerath egy arcane sugarat hív le az égből, amely 90/125/160/195/230 (+65% varázserő) varázssebzést okoz, és 2.5 másodpercig 40%-kal lelassítja az eltalált célpontokat. A sugár középpontjában álló ellenfelek 150/208.38/266.72/325.07/383.41 (+108.36% varázserő) varázssebzést szenvednek el, és 60/65/70/75/80%-kal lassulnak. Ez a hatás 2.5 másodperc alatt fokozatosan megszűnik.",
+                    "markup": "Xerath egy arcane sugarat hív le az égből, amely <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+65% varázserő)</number> varázssebzést</magicDamage> okoz, és <number of=\"SlowDuration\">2.5</number> másodpercig <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>-kal <status>lelassítja</status> az eltalált célpontokat. A sugár középpontjában álló ellenfelek <magicDamage><number of=\"SweetSpotTotalDamage\">150/208.38/266.72/325.07/383.41 (+108.36% varázserő)</number> varázssebzést</magicDamage> szenvednek el, és <number of=\"SweetSpotSlowAmount\" times=\"100\" unit=\"%\">60/65/70/75/80%</number>-kal <status>lassulnak</status>. Ez a hatás <number of=\"SlowDuration\">2.5</number> másodperc alatt fokozatosan megszűnik."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "XerathMageSpear",
+            "name": "Sokkoló gömb",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Varázssebzést okoz egy ellenségnek, és elkábítja.",
+            "description": "Xerath egy nyers, mágikus erő alkotta gömböt lő ki, amely a megtett úttól függően legfeljebb 2.25 másodpercre elkábítja az első eltalált ellenfelet, és 70/100/130/160/190 (+45% varázserő) varázssebzést okoz.",
+            "details": "A kábítás minimális időtartama 0,75 másodperc.",
+            "markup": "Xerath egy nyers, mágikus erő alkotta gömböt lő ki, amely a megtett úttól függően legfeljebb <number of=\"MaxStunDuration\">2.25</number> másodpercre <status>elkábítja</status> az első eltalált ellenfelet, és <magicDamage><number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% varázserő)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxStunDuration": [
+                    2.25
+                ],
+                "MinStunDuration": [
+                    0.75
+                ],
+                "Range": [
+                    1125
+                ],
+                "StunScaling_RoughAverageWillBeThisNumber_Every100RangeForTheAdditionalStun_AddedTo_5_": [
+                    0.17
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/100/130/160/190 (+45% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% varázserő",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxStunDuration": [
+                            2.5
+                        ],
+                        "MinStunDuration": [
+                            1.25
+                        ]
+                    },
+                    "description": "Xerath egy nyers, mágikus erő alkotta gömböt lő ki, amely a megtett úttól függően legfeljebb 2.5 másodpercre elkábítja az első eltalált ellenfelet, és 70/100/130/160/190 (+45% varázserő) varázssebzést okoz.",
+                    "markup": "Xerath egy nyers, mágikus erő alkotta gömböt lő ki, amely a megtett úttól függően legfeljebb <number of=\"MaxStunDuration\">2.5</number> másodpercre <status>elkábítja</status> az első eltalált ellenfelet, és <magicDamage><number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% varázserő)</number> varázssebzést</magicDamage> okoz."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "XerathMageSpearMissile",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "XerathLocusOfPower2",
+            "name": "Leszögezett erő",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5000
+            ],
+            "summary": "Xerath lecövekel egy helyben, és számos nagy hatótávú lövedék fölött rendelkezhet.",
+            "description": "Xerath felveszi valódi alakját, és 10 másodpercig felkészül. Ezalatt legfeljebb 4/5/6 alkalommal újraaktiválhatja a képességet.\nÚjraaktiválás: Xerath varázslövedékeket bocsát ki, amelyek 170/220/270 (+45% varázserő) varázssebzést okoznak. Minden eltalált hős után a lövedékek további 20/25/30 (+5% varázserő) varázssebzést okoznak.",
+            "details": "Ha Xerath nem aktiválja újra a képességet, annak töltési ideje 50%-kal csökken.",
+            "markup": "Xerath felveszi valódi alakját, és <number of=\"Duration\">10</number> másodpercig felkészül. Ezalatt legfeljebb <number of=\"NumberOfShots\">4/5/6</number> alkalommal <recast>újraaktiválhatja</recast> a képességet.<br><br><recast>Újraaktiválás:</recast> Xerath varázslövedékeket bocsát ki, amelyek <magicDamage><number of=\"TooltipTotalDamage\">170/220/270 (+45% varázserő)</number> varázssebzést</magicDamage> okoznak. Minden eltalált hős után a lövedékek további <magicDamage><number of=\"RampDamageCalc\">20/25/30 (+5% varázserő)</number> varázssebzést</magicDamage> okoznak.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "170/220/270"
+                },
+                {
+                    "name": "Lövések száma",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "Egymást követő bónusz sebzés",
+                    "text": "20/25/30"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    200
+                ],
+                "BaseDamage": [
+                    170,
+                    220,
+                    270
+                ],
+                "CDPerShot": [
+                    0.6
+                ],
+                "Duration": [
+                    10
+                ],
+                "FailCastRefund": [
+                    0.5
+                ],
+                "NumberOfShots": [
+                    4,
+                    5,
+                    6
+                ],
+                "RampBaseDamage": [
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "formulas": {
+                "RampDamageCalc": {
+                    "text": "20/25/30 (+5% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% varázserő",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TooltipTotalDamage": {
+                    "text": "170/220/270 (+45% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% varázserő",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            250,
+                            300,
+                            350
+                        ],
+                        "RampBaseDamage": [
+                            30,
+                            35,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RampDamageCalc": {
+                            "text": "30/35/40 (+5% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% varázserő",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipTotalDamage": {
+                            "text": "250/300/350 (+45% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        250,
+                                        300,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% varázserő",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Xerath felveszi valódi alakját, és 10 másodpercig felkészül. Ezalatt legfeljebb 4/5/6 alkalommal újraaktiválhatja a képességet.\nÚjraaktiválás: Xerath varázslövedékeket bocsát ki, amelyek 250/300/350 (+45% varázserő) varázssebzést okoznak. Minden eltalált hős után a lövedékek további 30/35/40 (+5% varázserő) varázssebzést okoznak.",
+                    "markup": "Xerath felveszi valódi alakját, és <number of=\"Duration\">10</number> másodpercig felkészül. Ezalatt legfeljebb <number of=\"NumberOfShots\">4/5/6</number> alkalommal <recast>újraaktiválhatja</recast> a képességet.<br><br><recast>Újraaktiválás:</recast> Xerath varázslövedékeket bocsát ki, amelyek <magicDamage><number of=\"TooltipTotalDamage\">250/300/350 (+45% varázserő)</number> varázssebzést</magicDamage> okoznak. Minden eltalált hős után a lövedékek további <magicDamage><number of=\"RampDamageCalc\">30/35/40 (+5% varázserő)</number> varázssebzést</magicDamage> okoznak."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "missiles": [
+                {
+                    "spell": "XerathLocusPulse",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hosszú hatótávú",
+        "Területre ható képesség"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01826
+        },
+        {
+            "position": "UTILITY",
+            "share": 0.01401
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "XerathBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "XerathCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "XerathBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

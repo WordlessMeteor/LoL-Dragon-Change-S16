@@ -1,0 +1,1173 @@
+{
+    "id": 901,
+    "alias": "Smolder",
+    "name": "Smolder",
+    "title": "Ohnivé mládě",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/901.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.3,
+        "attackRange": 550,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SmolderP",
+            "name": "Dračí výcvik",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_passive.png",
+            "ranks": 1,
+            "summary": "Zasahování šampionů schopnostmi a zabíjení nepřátel schopností Super ohnivý dech uděluje stupně efektu Dračí výcvik. Stupně zvyšují poškození Smolderových základních schopností.",
+            "description": "Zasahování šampionů schopnostmi a zabíjení nepřátel schopností Super ohnivý dech uděluje stupně efektu Dračí výcvik, který vylepšuje Smolderovy základní schopnosti.\n• Super ohnivý dech: Způsobí dodatečných 0.25 za stupeň (+0.35 × šance na kritický zásah za stupeň) bodů magického poškození a při 25, 125 a 225 stupních získá nové efekty.\n• Hepčííí!: Výbuchy způsobují dodatečných 0.55 za stupeň bodů magického poškození.\n• Plác, plác, plác: Každý zásah způsobí dodatečných 0.08 za stupeň (+0.06 × šance na kritický zásah za stupeň) bodů magického poškození a každých 100 stupňů přidá jeden další výboj.\nSmolderův získaný Dračí výcvik: @f1.0@.",
+            "details": "Když Smolder zasáhne nějakého šampiona schopností nebo zabije nepřítele schopností Super ohnivý dech, získá stupeň Dračího výcviku. Tyto stupně zvyšují poškození způsobované Smolderovými základními schopnostmi.\n• Super ohnivý dech: Způsobí dodatečných 0.25 za stupeň (+0.35 × šance na kritický zásah za stupeň) = (25% za stupeň * (1 + 140% za stupeň)) bodů magického poškození a při @Tier3_Breakpoint@ stupních Dračího výcviku způsobí jeho popálení dodatečné přímé poškození ve výši @Q_tier3_bonus_burn@ maximálního zdraví.\n• Hepčííí!: Výbuchy způsobí dodatečných 0.55 za stupeň bodů magického poškození.\n• Plác, plác, plác: Každý zásah způsobuje dodatečných 0.08 za stupeň (+0.06 × šance na kritický zásah za stupeň) bodů magického poškození.\nSmolderovy stupně Dračího výcviku: @f1.0@.",
+            "markup": "Zasahování šampionů schopnostmi a zabíjení nepřátel schopností <spellName>Super ohnivý dech</spellName> uděluje stupně efektu <spellName>Dračí výcvik</spellName>, který vylepšuje Smolderovy základní schopnosti.<br><li><spellName>Super ohnivý dech</spellName>: Způsobí dodatečných <magicDamage><number of=\"Passive_QDamageIncrease\">0.25 za stupeň (+0.35 × šance na kritický zásah za stupeň)</number> bodů magického poškození</magicDamage> a při <number of=\"SmolderQ:StackTier1\">25</number>, <number of=\"SmolderQ:StackTier2\">125</number> a <number of=\"SmolderQ:StackTier3\">225</number> stupních získá nové efekty.<li><spellName>Hepčííí!</spellName>: Výbuchy způsobují dodatečných <magicDamage><number of=\"Passive_WDamageIncrease\">0.55 za stupeň</number> bodů magického poškození</magicDamage>.<li><spellName>Plác, plác, plác</spellName>: Každý zásah způsobí dodatečných <magicDamage><number of=\"EBonusDamage\">0.08 za stupeň (+0.06 × šance na kritický zásah za stupeň)</number> bodů magického poškození</magicDamage> a každých <number of=\"EStacksPerAttackTooltip\">100</number> stupňů přidá jeden další výboj.<br><br><rules>Smolderův získaný <font color='#c93c3c'>Dračí výcvik:</font> <font color='#c93c3c'>@f1.0@</font>.</rules>",
+            "values": {
+                "EDamagePerStack": [
+                    0.08
+                ],
+                "EStacksPerAttackTooltip": [
+                    100
+                ],
+                "QCritRatio": [
+                    1.4
+                ],
+                "QDamagePerStack": [
+                    0.25
+                ],
+                "WDamagePerStack": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "EBonusDamage": {
+                    "text": "0.08 za stupeň (+0.06 × šance na kritický zásah za stupeň)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × šance na kritický zásah za stupeň",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × šance na kritický zásah za stupeň",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08 za stupeň",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Passive_QDamageIncrease": {
+                    "text": "0.25 za stupeň (+0.35 × šance na kritický zásah za stupeň)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × šance na kritický zásah za stupeň",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × šance na kritický zásah za stupeň",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25 za stupeň",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Passive_WDamageIncrease": {
+                    "text": "0.55 za stupeň",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55 za stupeň",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier1": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier2": {
+                    "text": "125",
+                    "parts": [
+                        {
+                            "values": [
+                                125
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier3": {
+                    "text": "225",
+                    "parts": [
+                        {
+                            "values": [
+                                225
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QCritMultiplier": {
+                    "text": "140% za stupeň",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "140% za stupeň",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QStacks": {
+                    "text": "25% za stupeň",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "25% za stupeň",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1.0",
+                "Tier3_Breakpoint",
+                "Q_tier3_bonus_burn"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SmolderQ",
+            "name": "Super ohnivý dech",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                5.5,
+                5,
+                4.5,
+                4,
+                3.5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Smolder vychrlí na nepřítele oheň. Postupným nasčítáváním stupňů nabírá tato schopnost na síle.",
+            "description": "Smolder vychrlí plamen, kterým způsobí 60/70/80/90/100 (+130% bonusového ÚP) (+45/52.5/60/67.5/75 × šance na kritický zásah) (+97.5% bonusového ÚP × šance na kritický zásah) bodů fyzického + 0.25 za stupeň (+0.35 × šance na kritický zásah za stupeň) bodů magického poškození. Pokud cíl zemře, vrátí se Smolderovi jednou za seslání 15 many.\nTato schopnost se vyvíjí s počtem stupňů Dračího výcviku a může získat následující efekty:\n• 25 stupňů: Způsobí poškození všem nepřátelům kolem cíle.\n• 125 stupňů: Vyšle za cíl 2 (+0.008 za stupeň) výbuchy, které způsobí 50% poškození této schopnosti.\n• 225 stupňů: Sežehne cíl a po dobu 3 sek. mu bude způsobovat přímé poškození ve výši 2.5% / 100 bonusového ÚP (+0.005% za stupeň) maximálního zdraví. Nepřátelští šampioni, kterým během hoření klesne celkové zdraví pod 6.5%, budou okamžitě zabiti.",
+            "details": "Schopnost Super ohnivý dech se bere jako základní útok, aplikuje zásahové efekty a léčení útoky má 50% efektivitu.\nPoškození se zvyšuje v závislosti na šanci na kritický zásah a poškození kritickým zásahem, a to s 75% účinností.\nTato schopnost může způsobit každému cíli poškození jen jednou za seslání.",
+            "markup": "Smolder vychrlí plamen, kterým způsobí <physicalDamage><number of=\"TotalDamage\">60/70/80/90/100 (+130% bonusového ÚP) (+45/52.5/60/67.5/75 × šance na kritický zásah) (+97.5% bonusového ÚP × šance na kritický zásah)</number> bodů fyzického</physicalDamage> + <magicDamage><number of=\"SmolderP:Passive_QDamageIncrease\">0.25 za stupeň (+0.35 × šance na kritický zásah za stupeň)</number> bodů magického poškození</magicDamage>. Pokud cíl zemře, vrátí se Smolderovi jednou za seslání <scaleMana><number of=\"ManaRestore\">15</number> many</scaleMana>.<br><br>Tato schopnost se vyvíjí s počtem stupňů <spellName>Dračího výcviku</spellName> a může získat následující efekty:<li><keywordMajor><number of=\"StackTier1\">25</number> stupňů</keywordMajor>: Způsobí poškození všem nepřátelům kolem cíle.<li><keywordMajor><number of=\"StackTier2\">125</number> stupňů</keywordMajor>: Vyšle za cíl <spellName><number of=\"Tier2_NumberOfBlowback\">2 (+0.008 za stupeň)</number></spellName> výbuchy, které způsobí <number of=\"Tier2_BlowbackPercentageDamage\" unit=\"%\">50%</number> poškození této schopnosti.<li><keywordMajor><number of=\"StackTier3\">225</number> stupňů</keywordMajor>: Sežehne cíl a po dobu <number of=\"Tier3_DotLength\">3</number> sek. mu bude způsobovat <trueDamage>přímé poškození ve výši <number of=\"Tier3_Burn\" times=\"100\" unit=\"%\">2.5% / 100 bonusového ÚP (+0.005% za stupeň)</number> maximálního zdraví</trueDamage>. Nepřátelští šampioni, kterým během hoření klesne celkové zdraví pod <trueDamage><number of=\"Tier3_ExecuteThreshold\" times=\"100\" unit=\"%\">6.5%</number></trueDamage>, budou okamžitě zabiti.",
+            "levelUp": [
+                {
+                    "name": "Základní poškození",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "5.5/5/4.5/4/3.5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "CritRatio": [
+                    0.75
+                ],
+                "LifestealMod": [
+                    0.5
+                ],
+                "ManaRestore": [
+                    15
+                ],
+                "StackTier1": [
+                    25
+                ],
+                "StackTier2": [
+                    125
+                ],
+                "StackTier3": [
+                    225
+                ],
+                "Tier1_ExplosionRadius": [
+                    285
+                ],
+                "Tier2_BlowbackAmountBase": [
+                    2
+                ],
+                "Tier2_BlowbackDistance": [
+                    500
+                ],
+                "Tier2_BlowbackExplosionRadius": [
+                    150
+                ],
+                "Tier2_BlowbackPercentageDamage": [
+                    50
+                ],
+                "Tier2_BlowbackSpreadAngle": [
+                    15
+                ],
+                "Tier3_Burn_Stack_Mult": [
+                    5e-05
+                ],
+                "Tier3_DotLength": [
+                    3
+                ],
+                "Tier3_ExecuteThresholdStart": [
+                    6.5
+                ],
+                "Tier3_MonsterCap": [
+                    300
+                ],
+                "Tier3_TrueDamagePercent": [
+                    0.01
+                ],
+                "minionmod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "SmolderP:Passive_QDamageIncrease": {
+                    "text": "0.25 za stupeň (+0.35 × šance na kritický zásah za stupeň)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × šance na kritický zásah za stupeň",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × šance na kritický zásah za stupeň",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25 za stupeň",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Tier2_NumberOfBlowback": {
+                    "text": "2 (+0.008 za stupeň)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.008 za stupeň",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_Burn": {
+                    "text": "2.5% / 100 bonusového ÚP (+0.005% za stupeň)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 bonusového ÚP",
+                            "values": [
+                                0.00025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.005% za stupeň",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_ExecuteThreshold": {
+                    "text": "6.5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/70/80/90/100 (+130% bonusového ÚP) (+45/52.5/60/67.5/75 × šance na kritický zásah) (+97.5% bonusového ÚP × šance na kritický zásah)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "130% bonusového ÚP",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-97.5% bonusového ÚP × šance na kritický zásah",
+                            "values": [
+                                -0.975
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "195% bonusového ÚP × šance na kritický zásah",
+                            "values": [
+                                0.975
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-45/-52.5/-60/-67.5/-75 × šance na kritický zásah",
+                            "values": [
+                                -45,
+                                -52.5,
+                                -60,
+                                -67.5,
+                                -75
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "90/105/120/135/150 × šance na kritický zásah",
+                            "values": [
+                                45,
+                                52.5,
+                                60,
+                                67.5,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SmolderQ",
+                    "speed": 1800,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileA",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileB",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.36,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileC",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.21,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SmolderW",
+            "name": "Hepčííí!",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1500
+            ],
+            "summary": "Smolder si rozkošně ohnivě kýchne, načež poškodí a zpomalí zasažené nepřátele.",
+            "description": "Smolder si rozkošně ohnivě kýchne, čímž způsobí 60/70/80/90/100 (+60% bonusového ÚP) bodů fyzického poškození a 35% zpomalení na dobu 1.5 sek.\nPokud zasáhne nějakého šampiona, dojde k výbuchu, který způsobí 25/50/75/100/125 (+80% SS) (+50% bonusového ÚP) bodů fyzického + 0.55 za stupeň bodů magického poškození.",
+            "details": "Každý další výbuch způsobuje 75% poškození.\nSmolder může za každého zasaženého šampiona získat jen jeden stupeň Dračího výcviku.",
+            "markup": "Smolder si rozkošně ohnivě kýchne, čímž způsobí <physicalDamage><number of=\"InitialDamage\">60/70/80/90/100 (+60% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number> <status>zpomalení</status> na dobu <number of=\"SlowDuration\">1.5</number> sek.<br><br>Pokud zasáhne nějakého šampiona, dojde k výbuchu, který způsobí <physicalDamage><number of=\"ExplosionDamage\">25/50/75/100/125 (+80% SS) (+50% bonusového ÚP)</number> bodů fyzického</physicalDamage> + <magicDamage><number of=\"SmolderP:Passive_WDamageIncrease\">0.55 za stupeň</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Poškození výbuchem",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "ExplosionBaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "ExplosionDamageMult": [
+                    1
+                ],
+                "ExplosionDamageMultihitPenalty": [
+                    0.75
+                ],
+                "ExplosionRadius": [
+                    385
+                ],
+                "HitADRatio": [
+                    0.6
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "25/50/75/100/125 (+80% SS) (+50% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% bonusového ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/70/80/90/100 (+60% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bonusového ÚP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:Passive_WDamageIncrease": {
+                    "text": "0.55 za stupeň",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55 za stupeň",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SmolderW",
+                    "movement": "slowing",
+                    "speed": 2000,
+                    "width": 115,
+                    "minSpeed": 400,
+                    "maxSpeed": 2000,
+                    "acceleration": -1600,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1500
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SmolderE",
+            "name": "Plác, plác, plác",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Smolder vzlétne, ignoruje terénní překážky a bombarduje nepřítele s nejnižším zdravím.",
+            "description": "Smolder vzlétne, na 1.25 sek. tak získá 75% k rychlosti pohybu a ignoruje terénní překážky.\nBěhem letu Smolder 5 (+0.01 za stupeň)x (zaokrouhleno dolů) zaútočí bombardováním na nepřítele s nejnižším zdravím, každým zásahem mu způsobí 10/15/20/25/30 (+30% ÚP) bodů fyzického + 0.08 za stupeň (+0.06 × šance na kritický zásah za stupeň) bodů magického poškození.",
+            "details": "Tato schopnost se snaží zaměřovat především šampiony.\nBěhem letu má Smolder prodloužený výhled na mapu.",
+            "markup": "Smolder vzlétne, na <number of=\"Duration\">1.25</number> sek. tak získá <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">75%</number> k rychlosti pohybu</speed> a ignoruje terénní překážky.<br><br>Během letu Smolder <spellName><number of=\"TotalNumberOfAttacks\">5 (+0.01 za stupeň)</number></spellName>x (zaokrouhleno dolů) zaútočí bombardováním na nepřítele s nejnižším zdravím, každým zásahem mu způsobí <physicalDamage><number of=\"DamagePerHit\">10/15/20/25/30 (+30% ÚP)</number> bodů fyzického</physicalDamage> + <magicDamage><number of=\"SmolderP:EBonusDamage\">0.08 za stupeň (+0.06 × šance na kritický zásah za stupeň)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "24/22/20/18/16"
+                },
+                {
+                    "name": "Základní poškození",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    1.25
+                ],
+                "MoveSpeed": [
+                    0.75
+                ],
+                "NumAttackStackRatio": [
+                    0.01
+                ],
+                "NumOfAttacksBase": [
+                    5
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "DamagePerHit": {
+                    "text": "10/15/20/25/30 (+30% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% ÚP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:EBonusDamage": {
+                    "text": "0.08 za stupeň (+0.06 × šance na kritický zásah za stupeň)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × šance na kritický zásah za stupeň",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × šance na kritický zásah za stupeň",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08 za stupeň",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumberOfAttacks": {
+                    "text": "5 (+0.01 za stupeň)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.01 za stupeň",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SmolderEAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SmolderR",
+            "name": "MAAAMIII!",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                4200
+            ],
+            "summary": "Smolder přivolá svou matku, která vychrlí shůry oheň, čímž způsobí dodatečné poškození a zpomalí nepřátele uprostřed svého ohně.",
+            "description": "Smolderova matka vychrlí shůry oheň, čímž způsobí 150/250/350 (+100% SS) (+100% bonusového ÚP) bodů fyzického poškození. Nepřátelé, kteří se nacházejí uprostřed oblasti, utrpí místo uvedené hodnoty 225/375/525 (+150% SS) (+150% bonusového ÚP) bodů fyzického poškození a budou na 2 sek. zpomaleni o 40%.\nPokud Smolderova matka zasáhne svého syna, vyléčí mu 100/175/250 (+75% SS) (+75% bonusového ÚP) zdraví.",
+            "details": "Poskokům a příšerám způsobuje schopnost 50% poškození.",
+            "markup": "Smolderova matka vychrlí shůry oheň, čímž způsobí <physicalDamage><number of=\"TotalDamage\">150/250/350 (+100% SS) (+100% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>. Nepřátelé, kteří se nacházejí uprostřed oblasti, utrpí místo uvedené hodnoty <physicalDamage><number of=\"TooltipOnly_TotalSweetspotDamage\">225/375/525 (+150% SS) (+150% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a budou na <number of=\"SlowDuration\">2</number> sek. <status>zpomaleni</status> o <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>.<br><br>Pokud Smolderova matka zasáhne svého syna, vyléčí mu <healing><number of=\"MomHealCalc\">100/175/250 (+75% SS) (+75% bonusového ÚP)</number> zdraví</healing>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Léčení",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "LingeringSimmerSoundAmount": [
+                    3
+                ],
+                "LingeringSimmerSoundDebug": [
+                    0
+                ],
+                "LingeringSimmerSoundDelay": [
+                    1
+                ],
+                "LingeringSimmerSoundOffset": [
+                    1500
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "MissileLandingSound": [
+                    500
+                ],
+                "MomDistBehindOffset": [
+                    600
+                ],
+                "MomHeal": [
+                    100,
+                    175,
+                    250
+                ],
+                "MomSpawnDelay": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SoundDistanceBehindSmolder": [
+                    100
+                ],
+                "SoundDistanceBehindSmolderSelfOnly": [
+                    1000
+                ],
+                "SweetspotPercentageIncrease": [
+                    1.5
+                ],
+                "VFXNorthAngleReplacement": [
+                    90
+                ]
+            },
+            "formulas": {
+                "MomHealCalc": {
+                    "text": "100/175/250 (+75% SS) (+75% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SS",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% bonusového ÚP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_TotalSweetspotDamage": {
+                    "text": "225/375/525 (+150% SS) (+150% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% SS",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% bonusového ÚP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% SS) (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "SmolderRMomMissile",
+                    "speed": 1700,
+                    "width": 300,
+                    "castRange": [
+                        4250
+                    ]
+                },
+                {
+                    "spell": "SmolderRMomMissileSweetspot",
+                    "speed": 1700,
+                    "width": 125,
+                    "castRange": [
+                        4250
+                    ]
+                }
+            ],
+            "castRange": [
+                4200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hypertahoun",
+        "Plošné poškození"
+    ],
+    "since": "14.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.03337
+        }
+    ],
+    "attack": {
+        "castTime": 0.2500635,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SmolderBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "SmolderCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "SmolderBasicAttack2",
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

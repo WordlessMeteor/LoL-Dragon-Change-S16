@@ -1,0 +1,730 @@
+{
+    "id": 60133,
+    "alias": "Jade_Quinn",
+    "name": "クイン",
+    "title": "デマーシアの両翼",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60133.png",
+    "resource": "マナ",
+    "stats": {
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 85,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 245,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_QuinnPassive",
+            "name": "鷲匠",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_passive.png",
+            "ranks": 1,
+            "summary": "ヴァロールが定期的に周囲の敵に「弱点」のマークを付与する。クインがその敵に通常攻撃を行うと追加ダメージを与える。",
+            "description": "ヴァロールが4.5秒間、定期的に周囲の敵に弱点のマークを付与する。クインが弱点でマークされた敵に通常攻撃を行うと、25–215 (レベル 1–18) (+50% 増加攻撃力)の追加物理ダメージを与える。",
+            "details": "クールダウンは10秒。クインがマークを消費すると7.5–4.5 (レベル 1–18)秒に短縮される。",
+            "markup": "ヴァロールが<number of=\"MarkDuration\">4.5</number>秒間、定期的に周囲の敵に<keywordMajor>弱点</keywordMajor>のマークを付与する。クインが<keywordMajor>弱点</keywordMajor>でマークされた敵に通常攻撃を行うと、<physicalDamage><number of=\"BonusDamage\">25–215 (レベル 1–18) (+50% 増加攻撃力)</number>の追加物理ダメージ</physicalDamage>を与える。",
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "MarkCooldownPassive": [
+                    10
+                ],
+                "MarkCooldownRandomAdd": [
+                    2
+                ],
+                "MarkDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "25–215 (レベル 1–18) (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{66b382eb}": {
+                    "text": "7.5–4.5 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7.5,
+                                7.32353,
+                                7.14706,
+                                6.97059,
+                                6.79412,
+                                6.61765,
+                                6.44118,
+                                6.26471,
+                                6.08824,
+                                5.91176,
+                                5.73529,
+                                5.55882,
+                                5.38235,
+                                5.20588,
+                                5.02941,
+                                4.85294,
+                                4.67647,
+                                4.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_QuinnQ",
+            "name": "暗闇の強襲",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                1025
+            ],
+            "summary": "ヴァロールが飛んでいき、最初に触れた敵を攻撃して周囲にいるすべての敵にダメージとブラインド効果を与える。",
+            "description": "クイン: ヴァロールが飛んでいき、最初に触れた敵を攻撃する。その後、周囲にいるすべての敵を攻撃して70/110/150/190/230 (+50% 魔力) (+65% 増加攻撃力)の物理ダメージを与え、1.5秒間ブラインド効果を付与する。\nヴァロール: 周囲にいるすべての敵を攻撃して70/110/150/190/230 (+50% 魔力) (+65% 増加攻撃力)の物理ダメージを与え、1.5秒間ブラインド効果を付与する。",
+            "markup": "<keywordMajor>クイン</keywordMajor>: ヴァロールが飛んでいき、最初に触れた敵を攻撃する。その後、周囲にいるすべての敵を攻撃して<physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% 魔力) (+65% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<number of=\"BlindDuration\">1.5</number>秒間<status>ブラインド効果</status>を付与する。<br><br><keywordMajor>ヴァロール</keywordMajor>: 周囲にいるすべての敵を攻撃して<physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% 魔力) (+65% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、<number of=\"BlindDuration\">1.5</number>秒間<status>ブラインド効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.65
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BlindDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% 魔力) (+65% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% 増加攻撃力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnQ",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        1050
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnQMelee",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        275
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_QuinnW",
+            "name": "鷲の眼",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "コスト無し",
+            "range": [
+                2100
+            ],
+            "summary": "クインの自動効果: 「鷲匠」を発動すると、数秒間攻撃速度と移動速度が増加する。\nヴァロールの自動効果: 攻撃速度が増加する。\n発動効果: クインとヴァロールの付近の広い視界を得る。",
+            "description": "クインの自動効果: 弱点のマークを付与された対象に通常攻撃を行うと、3秒間、攻撃速度が20/25/30/35/40%、移動速度が20/30/40/50/60増加する。\nヴァロールの自動効果: 攻撃速度が40/50/60/70/80%増加する。\n発動効果: ヴァロールが周囲を偵察し、2秒間、自身を中心とした広範囲の視界を確保する。",
+            "markup": "<keywordMajor>クインの自動効果</keywordMajor>: <keywordMajor>弱点</keywordMajor>のマークを付与された対象に通常攻撃を行うと、<number of=\"BuffDuration\">3</number>秒間、<speed>攻撃速度が<number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></speed>、<speed>移動速度が<number of=\"MovespeedAmount\">20/30/40/50/60</number></speed>増加する。<br><br><keywordMajor>ヴァロールの自動効果</keywordMajor>: <speed>攻撃速度が<number of=\"ValorAttackSpeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number></speed>増加する。<br><br><keywordMajor>発動効果</keywordMajor>: ヴァロールが周囲を偵察し、<number of=\"VisionDuration\">2</number>秒間、自身を中心とした広範囲の視界を確保する。",
+            "levelUp": [
+                {
+                    "name": "攻撃速度",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "AttackSpeedBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "MovespeedAmount": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ValorAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "VisionDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    1950
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnWEnhanced",
+                    "speed": 2000,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnWTimingMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        150
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2100
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_QuinnE",
+            "name": "飛翔撃",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                700
+            ],
+            "summary": "クインまたはヴァロールが敵に向かってダッシュし、対象にダメージを与えてノックバックし、スロウ効果を付与する。クインとして発動した場合、対象を蹴って跳び退き距離を取る。ヴァロールは対象に「鷲匠」のマークを付与する。",
+            "description": "クインまたはヴァロール: 敵に向かってダッシュし、対象に40/70/100/130/160 (+20% 増加攻撃力)の物理ダメージを与えてノックバックし、50%のスロウ効果を付与する。このスロウ効果は2秒かけて減衰する。\nクイン: 対象から飛び降りた後にヴァロールがその対象に弱点のマークをつける。",
+            "details": "対象との距離が近かった場合、クインはより遠くまでダッシュする。",
+            "markup": "<keywordMajor>クインまたはヴァロール</keywordMajor>: 敵に向かってダッシュし、対象に<physicalDamage><number of=\"TotalDamage\">40/70/100/130/160 (+20% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えて<status>ノックバック</status>し、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>の<status>スロウ効果</status>を付与する。このスロウ効果は<number of=\"SlowDecayTime\">2</number>秒かけて減衰する。<br><br><keywordMajor>クイン</keywordMajor>: 対象から飛び降りた後にヴァロールがその対象に<keywordMajor>弱点</keywordMajor>のマークをつける。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDecayTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/70/100/130/160 (+20% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 増加攻撃力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                725
+            ],
+            "displayRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_QuinnR",
+            "name": "タッグチーム",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                700
+            ],
+            "summary": "ヴァロールが高機動型の近接アタッカーとしてクインと入れ替わる。入れ替わっている間は、移動速度が増加し、スキルが変化する。再発動すると「スカイストライク」を繰り出し、周囲にいるすべての敵にダメージを与える。",
+            "description": "クインの場合: ヴァロールが20秒間、高機動型の近接アタッカーとしてクインと入れ替わる。ヴァロールがゴースト化して、移動速度が80/90/100%増加する。戦闘状態に入ると、移動速度が徐々に20/30/40%まで減少する。その後、ヴァロールはスカイストライクが発動可能になる。\nヴァロール: スカイストライク: クインが戦場に戻り、広範囲内のすべての敵に100/150/200 (+50% 増加攻撃力) - 200/300/400 (+100% 増加攻撃力)の物理ダメージを与える。このダメージ量は、対象の減少体力に応じて変化する。",
+            "details": "「スカイストライク」はこのスキルが終了する前に発動しなかった場合、自動的に発動される。\n現在体力が25%で、与えるダメージが最大になる。",
+            "markup": "<keywordMajor>クインの場合</keywordMajor>: ヴァロールが<number of=\"TransformDuration\">20</number>秒間、高機動型の近接アタッカーとしてクインと入れ替わる。ヴァロールが<status>ゴースト化</status>して、<speed>移動速度が<number of=\"OoCMoveSpeed\" times=\"100\" unit=\"%\">80/90/100%</number>増加</speed>する。戦闘状態に入ると、移動速度が徐々に<number of=\"CombatMoveSpeed\" times=\"100\" unit=\"%\">20/30/40%</number>まで減少する。その後、ヴァロールは<keywordMajor>スカイストライク</keywordMajor>が発動可能になる。<br><br><keywordMajor>ヴァロール: スカイストライク</keywordMajor>: クインが戦場に戻り、広範囲内のすべての敵に<physicalDamage><number of=\"TotalDamage\">100/150/200 (+50% 増加攻撃力)</number> - <number of=\"{ea331176}\">200/300/400 (+100% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。このダメージ量は、対象の減少体力に応じて変化する。",
+            "levelUp": [
+                {
+                    "name": "移動速度",
+                    "text": "80/90/100%"
+                },
+                {
+                    "name": "最低移動速度",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "最小ダメージ",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "BonusAttackRange": [
+                    -400
+                ],
+                "CombatMoveSpeed": [
+                    0.2,
+                    0.3,
+                    0.4
+                ],
+                "MSLossPerSecond": [
+                    0.5
+                ],
+                "MaximumDamageMod": [
+                    2
+                ],
+                "OoCMoveSpeed": [
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "OoCTimer": [
+                    4
+                ],
+                "TargetHPforMaxDamage": [
+                    0.25
+                ],
+                "TransformDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+50% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 増加攻撃力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{ea331176}": {
+                    "text": "200/300/400 (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "機動性",
+        "デュエリスト"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attack": {
+        "castTime": 0.26263264,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_QuinnBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_QuinnCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

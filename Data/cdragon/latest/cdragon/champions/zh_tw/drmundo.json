@@ -1,0 +1,842 @@
+{
+    "id": 36,
+    "alias": "DrMundo",
+    "name": "蒙多醫生",
+    "title": "佐恩狂人",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/36.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 29,
+        "magicResistPerLevel": 2.3,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DrMundoP",
+            "name": "想去哪就去哪",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_p.png",
+            "ranks": 1,
+            "summary": "蒙多醫生抵擋下一個命中他的硬控場效果，轉而失去當前生命並在附近丟下一罐化學藥劑。移動到化學藥劑上可使此技能的冷卻時間縮短並回復生命。\n蒙多也會顯著地提升生命回復。",
+            "description": "蒙多醫生抵擋他所承受的第一個硬控場效果，改為失去 4% 當前生命並在附近掉落一罐持續存在 7 秒的化學藥劑。移動到化學藥劑上可使這個技能的冷卻時間縮短 15 秒並回復 4% 最大生命。敵方英雄在移動到化學藥劑上後會將其摧毀。\n蒙多醫生每 5 秒回復 0.4–2.3% (等級 1–18) 最大生命。",
+            "markup": "蒙多醫生抵擋他所承受的第一個<status>硬控場</status>效果，改為失去 <healing><number of=\"CurrentHealthLoss\" times=\"100\" unit=\"%\">4%</number> 當前生命</healing>並在附近掉落一罐持續存在 <number of=\"CannisterGroundDuration\">7</number> 秒的化學藥劑。移動到化學藥劑上可使這個技能的冷卻時間縮短 <number of=\"PassiveCooldownRefund\">15</number> 秒並回復 <healing><number of=\"MaxHealthGain\" times=\"100\" unit=\"%\">4%</number> 最大生命</healing>。敵方英雄在移動到化學藥劑上後會將其摧毀。<br><br>蒙多醫生每 5 秒回復 <healing><number of=\"MaxHealthRegen\" times=\"100\" unit=\"%\">0.4–2.3% (等級 1–18)</number> 最大生命</healing>。",
+            "values": {
+                "CannisterDistanceAway": [
+                    525
+                ],
+                "CannisterGroundDuration": [
+                    7
+                ],
+                "CannisterMaxAngle": [
+                    70
+                ],
+                "CannisterPickupRadius": [
+                    115
+                ],
+                "CurrentHealthLoss": [
+                    0.04
+                ],
+                "MaxHealthGain": [
+                    0.04
+                ],
+                "PassiveCooldownRefund": [
+                    15
+                ],
+                "VFXLineIndicatorRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "MaxHealthRegen": {
+                    "text": "0.4–2.3% (等級 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.004,
+                                0.0045,
+                                0.005,
+                                0.0055,
+                                0.006,
+                                0.0065,
+                                0.0075,
+                                0.0085,
+                                0.0095,
+                                0.0105,
+                                0.0115,
+                                0.0125,
+                                0.014,
+                                0.0155,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "60/51/42/33/24/15 (等級 1/3/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                60,
+                                51,
+                                51,
+                                51,
+                                42,
+                                42,
+                                42,
+                                33,
+                                33,
+                                33,
+                                24,
+                                24,
+                                24,
+                                15,
+                                15,
+                                15,
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "DrMundoPObjectMissile",
+                    "speed": 400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "DrMundoQ",
+            "name": "病毒骨鋸",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "50/60/70/80/90 生命",
+            "range": [
+                975
+            ],
+            "summary": "蒙多醫生投擲一柄病毒骨鋸，根據當前生命對首個命中的敵人造成魔法傷害，並對其造成緩速。",
+            "description": "蒙多醫生投擲一柄病毒骨鋸，對首個命中的敵人造成 20/22.5/25/27.5/30% 當前生命的魔法傷害，並緩速他們 40%，持續 2 秒。\n如果骨鋸命中英雄或野怪，蒙多醫生會回復 50/60/70/80/90 生命。如果骨鋸命中了非英雄或非野怪單位，則蒙多醫生改為回復 25/30/35/40/45 生命。",
+            "details": "至少造成 80/130/180/230/280 魔法傷害，並且對野怪至多造成 250/325/400/475/550 魔法傷害。",
+            "markup": "蒙多醫生投擲一柄病毒骨鋸，對首個命中的敵人造成 <magicDamage><number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> 當前生命的魔法傷害</magicDamage>，並<status>緩速</status>他們 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>，持續 <number of=\"SlowDuration\">2</number> 秒。<br><br>如果骨鋸命中英雄或野怪，蒙多醫生會回復 <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number> 生命</healing>。如果骨鋸命中了非英雄或非野怪單位，則蒙多醫生改為回復 <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number> 生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "當前生命傷害",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "最小傷害",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "對野怪最大傷害",
+                    "text": "250/325/400/475/550"
+                },
+                {
+                    "name": "生命消耗",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "CurrentHealthDamage": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthRefundOnHitChampionMonsterPercent": [
+                    1
+                ],
+                "HealthRefundOnHitMinionPercent": [
+                    0.5
+                ],
+                "MaximumMonsterDamage": [
+                    250,
+                    325,
+                    400,
+                    475,
+                    550
+                ],
+                "MinimumDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthRestoreOnHitChampionMonster": {
+                    "text": "50/60/70/80/90",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "HealthRestoreOnHitMinion": {
+                    "text": "25/30/35/40/45",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "DrMundoQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DrMundoW",
+            "name": "心臟電擊器",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "costText": "8%當前生命",
+            "range": [
+                325
+            ],
+            "summary": "蒙多醫生電擊自己，對附近的敵人造成持續的魔法傷害，並將其所承受的一部分傷害轉化為灰色生命條。在持續時間結束時，蒙多醫生會對附近的敵人造成爆發性的魔法傷害，並且如果有命中一名敵人的話，能夠治療一定百分比已儲存的傷害。",
+            "description": "蒙多醫生將去顫器充電，對附近敵人每秒造成 20/35/50/65/80 魔法傷害，最多持續 3 秒。此外，他會將最初 0.75 秒承受的 80–95% (等級 1–18) 傷害以及剩餘持續時間承受的 25% 傷害儲存為灰色生命條，並可以重新施放。\n重新施放：引爆去顫器，對附近敵人造成 20/35/50/65/80 (+7% 額外生命) 魔法傷害。如果此攻擊命中了至少一名敵方英雄，則蒙多醫生會回復 100% 灰色生命條；否則將改為回復 50% 灰色生命條。",
+            "markup": "蒙多醫生將去顫器充電，對附近敵人每秒造成 <magicDamage><number of=\"DamagePerTick\" times=\"4\">20/35/50/65/80</number> 魔法傷害</magicDamage>，最多持續 <number of=\"Duration\">3</number> 秒。此外，他會將最初 <number of=\"GrayHealthInitialDuration\">0.75</number> 秒承受的 <number of=\"GrayHealthStorageInitial\" times=\"100\" unit=\"%\">80–95% (等級 1–18)</number> 傷害以及剩餘持續時間承受的 <number of=\"GrayHealthStorage\" times=\"100\" unit=\"%\">25%</number> 傷害儲存為灰色生命條，並可以<recast>重新施放</recast>。<br><br><recast>重新施放：</recast>引爆去顫器，對附近敵人造成 <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+7% 額外生命)</number> 魔法傷害</magicDamage>。如果此攻擊命中了至少一名敵方英雄，則蒙多醫生會回復 <healing><number of=\"GrayHealthBigMod\" times=\"100\" unit=\"%\">100%</number> 灰色生命條</healing>；否則將改為回復 <healing><number of=\"GrayHealthSmallMod\" times=\"100\" unit=\"%\">50%</number> 灰色生命條</healing>。",
+            "levelUp": [
+                {
+                    "name": "每段傷害",
+                    "text": "5/8.75/12.5/16.25/20"
+                },
+                {
+                    "name": "重新施放傷害",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "CurrentHealthCost": [
+                    0.08
+                ],
+                "DamagePerTick": [
+                    5,
+                    8.75,
+                    12.5,
+                    16.25,
+                    20
+                ],
+                "Duration": [
+                    3
+                ],
+                "GrayHealthBigMod": [
+                    1
+                ],
+                "GrayHealthInitialDuration": [
+                    0.75
+                ],
+                "GrayHealthSmallMod": [
+                    0.5
+                ],
+                "GrayHealthStorage": [
+                    0.25
+                ],
+                "RecastBaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "SecondCastLockout": [
+                    0.5
+                ],
+                "SecondCastRange": [
+                    325
+                ]
+            },
+            "formulas": {
+                "GrayHealthStorageInitial": {
+                    "text": "80–95% (等級 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.808824,
+                                0.817647,
+                                0.826471,
+                                0.835294,
+                                0.844118,
+                                0.852941,
+                                0.861765,
+                                0.870588,
+                                0.879412,
+                                0.888235,
+                                0.897059,
+                                0.905882,
+                                0.914706,
+                                0.923529,
+                                0.932353,
+                                0.941176,
+                                0.95
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+7% 額外生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "7% 額外生命",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "DrMundoE",
+            "name": "鈍擊創傷",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "10/25/40/55/70 生命",
+            "summary": "被動：蒙多醫生增加額外物理攻擊，增加量根據最大生命而定。\n主動：蒙多醫生將他的「醫藥箱」砸在一個敵人身上，根據他的已損失生命造成額外傷害。若擊殺了目標敵人，蒙多還會將其打飛，對其身軀所穿過的所有敵人造成傷害。",
+            "description": "被動：蒙多醫生增加2/2.3/2.6/2.9/3.2% 最大生命物理攻擊。\n主動：蒙多醫生粗暴地揮舞他的「醫藥箱」，使他的下次普攻造成額外 5/15/25/35/45 (+5% 額外生命)物理傷害，根據自身失去生命最多提升40%傷害。如果該敵人被擊殺，蒙多會將其打飛，對該單位沿途穿過的敵人造成5/15/25/35/45 (+5% 額外生命)物理傷害。",
+            "details": "來自被動的加成會在 70% 已損失生命時達到最大值。\n對士兵造成 140% 傷害；對野怪造成 140% 傷害。",
+            "markup": "<spellPassive>被動：</spellPassive>蒙多醫生增加<physicalDamage><number of=\"PassiveBonusAD\">2/2.3/2.6/2.9/3.2% 最大生命</number>物理攻擊</physicalDamage>。<br><br><spellActive>主動：</spellActive>蒙多醫生粗暴地揮舞他的「醫藥箱」，使他的下次普攻造成額外 <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% 額外生命)</number>物理傷害</physicalDamage>，根據自身失去生命最多提升<number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number>傷害。如果該敵人被擊殺，蒙多會將其打飛，對該單位沿途穿過的敵人造成<physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% 額外生命)</number>物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "9/8.25/7.5/6.75/6"
+                },
+                {
+                    "name": "基礎傷害",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "生命消耗",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "生命轉物理攻擊",
+                    "text": "2/2.3/2.6/2.9/3.2%"
+                }
+            ],
+            "values": {
+                "AttackOverrideDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BonusHealthRatio": [
+                    0.05
+                ],
+                "FlatHealthCost": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "HealthToADRatio": [
+                    2,
+                    2.3,
+                    2.6,
+                    2.9,
+                    3.2
+                ],
+                "MaxDamageAmp": [
+                    1.4
+                ],
+                "MaxMissingHealthThreshold": [
+                    0.7
+                ],
+                "MinionMod": [
+                    1.4
+                ],
+                "MissileDistance": [
+                    800
+                ],
+                "MonsterMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "5/15/25/35/45 (+5% 額外生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% 額外生命",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageAmpTooltip": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusAD": {
+                    "text": "2/2.3/2.6/2.9/3.2% 最大生命",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "2/2.3/2.6/2.9/3.2% 最大生命",
+                            "values": [
+                                0.02,
+                                0.023,
+                                0.026,
+                                0.029,
+                                0.032
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusHealthRatio": [
+                            0.04
+                        ],
+                        "HealthToADRatio": [
+                            1.5,
+                            1.8,
+                            2.1,
+                            2.4,
+                            2.7
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalDamage": {
+                            "text": "5/15/25/35/45 (+4% 額外生命)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        15,
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "4% 額外生命",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveBonusAD": {
+                            "text": "1.5/1.8/2.1/2.4/2.7% 最大生命",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "1.5/1.8/2.1/2.4/2.7% 最大生命",
+                                    "values": [
+                                        0.015,
+                                        0.018,
+                                        0.021,
+                                        0.024,
+                                        0.027
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：蒙多醫生增加1.5/1.8/2.1/2.4/2.7% 最大生命物理攻擊。\n主動：蒙多醫生粗暴地揮舞他的「醫藥箱」，使他的下次普攻造成額外 5/15/25/35/45 (+4% 額外生命)物理傷害，根據自身失去生命最多提升40%傷害。如果該敵人被擊殺，蒙多會將其打飛，對該單位沿途穿過的敵人造成5/15/25/35/45 (+4% 額外生命)物理傷害。",
+                    "markup": "<spellPassive>被動：</spellPassive>蒙多醫生增加<physicalDamage><number of=\"PassiveBonusAD\">1.5/1.8/2.1/2.4/2.7% 最大生命</number>物理攻擊</physicalDamage>。<br><br><spellActive>主動：</spellActive>蒙多醫生粗暴地揮舞他的「醫藥箱」，使他的下次普攻造成額外 <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% 額外生命)</number>物理傷害</physicalDamage>，根據自身失去生命最多提升<number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number>傷害。如果該敵人被擊殺，蒙多會將其打飛，對該單位沿途穿過的敵人造成<physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% 額外生命)</number>物理傷害</physicalDamage>。"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DrMundoR",
+            "name": "最大劑量",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "無消耗",
+            "range": [
+                20
+            ],
+            "summary": "蒙多醫生為自己灌注大量化學藥劑，立即回復一部分已損失生命。他接著會在一長段持續時間內回復自身最大生命的一部分，並在期間增加跑速。",
+            "description": "蒙多醫生為自己灌注大量化學藥劑，獲得等同於自身15/20/25%失去生命的最大生命、15/25/35%跑速，並在10秒內回復 20/40/60%最大生命。\n此技能3級時，兩項治療效果都會根據每名附近敵方英雄額外提升5%。",
+            "markup": "蒙多醫生為自己灌注大量化學藥劑，獲得<healing>等同於自身<number of=\"MissingHealthHeal\" times=\"100\" unit=\"%\">15/20/25%</number>失去生命的最大生命</healing>、<speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">15/25/35%</number>跑速</speed>，並在<number of=\"Duration\">10</number>秒內回復 <healing><number of=\"MaxHealthHoT\" times=\"100\" unit=\"%\">20/40/60%</number>最大生命</healing>。<br><br>此技能3級時，兩項治療效果都會根據每名附近敵方英雄額外提升<number of=\"BonusPerNearbyChampion\" times=\"100\" unit=\"%\">5%</number>。",
+            "levelUp": [
+                {
+                    "name": "額外生命",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "跑速",
+                    "text": "15/25/35%"
+                },
+                {
+                    "name": "最大生命百分比",
+                    "text": "20/40/60%"
+                }
+            ],
+            "values": {
+                "BonusPerNearbyChampion": [
+                    0.05
+                ],
+                "Duration": [
+                    10
+                ],
+                "MaxHealthHoT": [
+                    0.2,
+                    0.4,
+                    0.6
+                ],
+                "MissingHealthHeal": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "SpeedBoostAmount": [
+                    0.15,
+                    0.25,
+                    0.35
+                ],
+                "TakedownDurationExtension": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "耐戰型",
+        "自我治療"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01702
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttackTower",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

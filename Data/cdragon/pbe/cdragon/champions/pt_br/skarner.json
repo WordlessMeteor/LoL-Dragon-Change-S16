@@ -1,0 +1,979 @@
+{
+    "id": 72,
+    "alias": "Skarner",
+    "name": "Skarner",
+    "title": "o Soberano Primordial",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/72.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SkarnerPassive",
+            "name": "Linhas de Vibração",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_passive.png",
+            "ranks": 1,
+            "summary": "Os Ataques do Skarner, Terra Arrasada, Sublevação e Empalar, aplicam Tremor. Com o máximo de acúmulos de Tremor, os inimigos sofrem Dano Mágico com base na Vida máxima ao longo da duração.",
+            "description": "Os Ataques do Skarner, Terra Arrasada, Sublevação e Empalar, aplicam Tremor por 4s. Com 3 acúmulos de Tremor, os inimigos sofrem 5–9% (Nível 1–18) de Dano Mágico com base na Vida máxima ao longo da duração.",
+            "details": "O total de dano tem um limite de 100–300 (Nível 1–18) contra monstros.",
+            "markup": "Os Ataques do Skarner, <spellName>Terra Arrasada</spellName>, <spellName>Sublevação</spellName> e <spellName>Empalar</spellName>, aplicam <keywordMajor>Tremor</keywordMajor> por <number of=\"Duration\">4</number>s. Com <number of=\"StacksToTriggerPassive\">3</number> acúmulos de <keywordMajor>Tremor</keywordMajor>, os inimigos sofrem <magicDamage><number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">5–9% (Nível 1–18)</number> de Dano Mágico com base na Vida máxima</magicDamage> ao longo da duração.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "StacksToTriggerPassive": [
+                    3
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageMonsterCap": {
+                    "text": "100–300 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "5–9% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.0523529,
+                                0.0547059,
+                                0.0570588,
+                                0.0594118,
+                                0.0617647,
+                                0.0641176,
+                                0.0664706,
+                                0.0688235,
+                                0.0711765,
+                                0.0735294,
+                                0.0758824,
+                                0.0782353,
+                                0.0805882,
+                                0.0829412,
+                                0.0852941,
+                                0.0876471,
+                                0.09
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SkarnerQ",
+            "name": "Terra Arrasada/Sublevação",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                6.75,
+                5.5,
+                4.25,
+                3
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "summary": "Skarner arranca um pedregulho do chão que fortalece seus Ataques e pode ser arremessado como um projétil poderoso.",
+            "description": "Skarner arranca um pedregulho do chão, fortalecendo seus próximos 3 Ataques com 20/25/30/35/40% de Velocidade de Ataque e causando 10/20/30/40/50 (+90% DdA adicional) (+3% Vida adicional) de Dano Físico a inimigos próximos. O último Ataque causa 11% da Vida máxima como Dano Físico adicional e 40% de Lentidão por 1s a inimigos atingidos.\nReconjurar: Skarner encerra esta Habilidade e arremessa o pedregulho, causando 10/20/30/40/50 (+90% DdA adicional) (+3% Vida adicional) + 11% da Vida máxima como Dano Físico, além de 40% de Lentidão ao primeiro inimigo atingido e aos inimigos próximos por 1s.",
+            "details": "O dano com base na porcentagem de Vida tem um limite de 150/200/250/300/350 contra monstros.\nEsta Habilidade causa 100% de dano a estruturas.",
+            "markup": "Skarner arranca um pedregulho do chão, fortalecendo seus próximos 3 Ataques com <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> de Velocidade de Ataque</attackSpeed> e causando <physicalDamage><number of=\"AbilityDamage\">10/20/30/40/50 (+90% DdA adicional) (+3% Vida adicional)</number> de Dano Físico</physicalDamage> a inimigos próximos. O último Ataque causa <physicalDamage><number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">11%</number> da Vida máxima como Dano Físico</physicalDamage> adicional e <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">1</number>s a inimigos atingidos.<br><br><recast>Reconjurar:</recast> Skarner encerra esta Habilidade e arremessa o pedregulho, causando <physicalDamage><number of=\"AbilityDamage\">10/20/30/40/50 (+90% DdA adicional) (+3% Vida adicional)</number> + <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">11%</number> da Vida máxima como Dano Físico</physicalDamage>, além de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> de <status>Lentidão</status> ao primeiro inimigo atingido e aos inimigos próximos por <number of=\"SlowDuration\">1</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Velocidade de Ataque",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Limite contra monstros",
+                    "text": "150/200/250/300/350"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "8/6.75/5.5/4.25/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "AttackRadius": [
+                    300
+                ],
+                "AttackRange": [
+                    25
+                ],
+                "AttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusHealthRatio": [
+                    0.03
+                ],
+                "MaxHPPercent": [
+                    0.11
+                ],
+                "MonsterDamageCap": [
+                    150,
+                    200,
+                    250,
+                    300,
+                    350
+                ],
+                "RockHoldDuration": [
+                    5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    0.4
+                ],
+                "TurretDamageMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "AbilityDamage": {
+                    "text": "10/20/30/40/50 (+90% DdA adicional) (+3% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% DdA adicional",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3% Vida adicional",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1.5
+                        ],
+                        "BaseDamage": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ],
+                        "MaxHPPercent": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "AbilityDamage": {
+                            "text": "20/40/60/80/100 (+150% DdA adicional) (+3% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% DdA adicional",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "3% Vida adicional",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner arranca um pedregulho do chão, fortalecendo seus próximos 3 Ataques com 20/25/30/35/40% de Velocidade de Ataque e causando 20/40/60/80/100 (+150% DdA adicional) (+3% Vida adicional) de Dano Físico a inimigos próximos. O último Ataque causa 12% da Vida máxima como Dano Físico adicional e 40% de Lentidão por 1s a inimigos atingidos.\nReconjurar: Skarner encerra esta Habilidade e arremessa o pedregulho, causando 20/40/60/80/100 (+150% DdA adicional) (+3% Vida adicional) + 12% da Vida máxima como Dano Físico, além de 40% de Lentidão ao primeiro inimigo atingido e aos inimigos próximos por 1s.",
+                    "markup": "Skarner arranca um pedregulho do chão, fortalecendo seus próximos 3 Ataques com <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> de Velocidade de Ataque</attackSpeed> e causando <physicalDamage><number of=\"AbilityDamage\">20/40/60/80/100 (+150% DdA adicional) (+3% Vida adicional)</number> de Dano Físico</physicalDamage> a inimigos próximos. O último Ataque causa <physicalDamage><number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">12%</number> da Vida máxima como Dano Físico</physicalDamage> adicional e <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">1</number>s a inimigos atingidos.<br><br><recast>Reconjurar:</recast> Skarner encerra esta Habilidade e arremessa o pedregulho, causando <physicalDamage><number of=\"AbilityDamage\">20/40/60/80/100 (+150% DdA adicional) (+3% Vida adicional)</number> + <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">12%</number> da Vida máxima como Dano Físico</physicalDamage>, além de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> de <status>Lentidão</status> ao primeiro inimigo atingido e aos inimigos próximos por <number of=\"SlowDuration\">1</number>s."
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SkarnerQClawAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        50
+                    ]
+                },
+                {
+                    "spell": "SkarnerQRockThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SkarnerW",
+            "name": "Bastião Sísmico",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Skarner recebe um Escudo e cria um terremoto cuja onda de choque causa dano e Lentidão aos inimigos.",
+            "description": "Skarner recebe 8% Vida máxima de Escudo por 2.5s e gera um terremoto que causa 50/70/90/110/130 (+80% PdH) de Dano Mágico e 20% de Lentidão aos inimigos próximos por 1s.",
+            "markup": "Skarner recebe <shield><number of=\"InitialShield\">8% Vida máxima</number> de Escudo</shield> por <number of=\"ShieldDuration\">2.5</number>s e gera um terremoto que causa <magicDamage><number of=\"Damage\">50/70/90/110/130 (+80% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowEffect\" times=\"-100\" unit=\"%\">20%</number> de <status>Lentidão</status> aos inimigos próximos por <number of=\"SlowDuration\">1</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "DamageAPRatio": [
+                    0.8
+                ],
+                "InitialShieldRatio": [
+                    0.08
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowEffect": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/70/90/110/130 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialShield": {
+                    "text": "8% Vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8% Vida máxima",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/70/90/110/130 (+120% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% PdH",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner recebe 8% Vida máxima de Escudo por 2.5s e gera um terremoto que causa 50/70/90/110/130 (+120% PdH) de Dano Mágico e 20% de Lentidão aos inimigos próximos por 1s.",
+                    "markup": "Skarner recebe <shield><number of=\"InitialShield\">8% Vida máxima</number> de Escudo</shield> por <number of=\"ShieldDuration\">2.5</number>s e gera um terremoto que causa <magicDamage><number of=\"Damage\">50/70/90/110/130 (+120% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowEffect\" times=\"-100\" unit=\"%\">20%</number> de <status>Lentidão</status> aos inimigos próximos por <number of=\"SlowDuration\">1</number>s."
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "SkarnerW",
+                    "speed": 1650,
+                    "width": 200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SkarnerE",
+            "name": "Impacto de Ixtal",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1700
+            ],
+            "summary": "Skarner avança e atravessa o terreno. Se colidir com um Campeão ou monstro grande, ele o empurrará contra uma parede próxima para causar dano e atordoá-lo.",
+            "description": "Skarner avança, seguindo na direção escolhida e ignorando o terreno. Se cruzar com um Campeão ou monstro grande, Skarner o arrastará pelo restante da investida.\nColidir com uma parede enquanto segura um inimigo causa 30/60/90/120/150 (+120% DdA adicional) (+6% Vida máxima) de Dano Físico ao inimigo e o Atordoa por 1.1s.\nSkarner pode Reconjurar esta Habilidade para encerrar a investida mais cedo.",
+            "details": "Colidir com uma parede reduz o Tempo de Recarga desta Habilidade em 65%.",
+            "markup": "Skarner avança, seguindo na direção escolhida e ignorando o terreno. Se cruzar com um Campeão ou monstro grande, Skarner o arrastará pelo restante da investida.<br><br>Colidir com uma parede enquanto segura um inimigo causa <physicalDamage><number of=\"PinDamage\">30/60/90/120/150 (+120% DdA adicional) (+6% Vida máxima)</number> de Dano Físico</physicalDamage> ao inimigo e o <status>Atordoa</status> por <number of=\"StunDuration\">1.1</number>s.<br><br>Skarner pode <recast>Reconjurar</recast> esta Habilidade para encerrar a investida mais cedo.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "Acceleration": [
+                    100
+                ],
+                "ChargeDuration": [
+                    2.75
+                ],
+                "DistancePostGrab": [
+                    675
+                ],
+                "FinalHitboxDelay": [
+                    0.4
+                ],
+                "GrabHitboxOffset": [
+                    90
+                ],
+                "GrabHitboxRadius": [
+                    160
+                ],
+                "GrabbedMoveSpeedBonus": [
+                    200
+                ],
+                "InitialHitboxOffset": [
+                    90
+                ],
+                "InitialHitboxRadius": [
+                    160
+                ],
+                "InitialSpeed": [
+                    150
+                ],
+                "MaximumSpeed": [
+                    950
+                ],
+                "MinGrabbedSpeed": [
+                    650
+                ],
+                "MinimumQRenew": [
+                    1.5
+                ],
+                "PinBaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "PinDamageRatio": [
+                    0.06
+                ],
+                "RefundPercent": [
+                    0.65
+                ],
+                "SecondHitboxDelay": [
+                    0.3
+                ],
+                "SecondHitboxOffset": [
+                    150
+                ],
+                "SecondHitboxRadius": [
+                    100
+                ],
+                "StunDuration": [
+                    1.1
+                ],
+                "VictimOffsetIncrease": [
+                    200
+                ],
+                "WallRevealRadius": [
+                    650
+                ],
+                "WallWarningRadius": [
+                    1750
+                ]
+            },
+            "formulas": {
+                "PinDamage": {
+                    "text": "30/60/90/120/150 (+120% DdA adicional) (+6% Vida máxima)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% DdA adicional",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% Vida máxima",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DistancePostGrab": [
+                            1000
+                        ],
+                        "PinBaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "PinDamage": {
+                            "text": "50/80/110/140/170 (+120% DdA adicional) (+6% Vida máxima)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% DdA adicional",
+                                    "values": [
+                                        1.2
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "6% Vida máxima",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner avança, seguindo na direção escolhida e ignorando o terreno. Se cruzar com um Campeão ou monstro grande, Skarner o arrastará pelo restante da investida.\nColidir com uma parede enquanto segura um inimigo causa 50/80/110/140/170 (+120% DdA adicional) (+6% Vida máxima) de Dano Físico ao inimigo e o Atordoa por 1.1s.\nSkarner pode Reconjurar esta Habilidade para encerrar a investida mais cedo.",
+                    "markup": "Skarner avança, seguindo na direção escolhida e ignorando o terreno. Se cruzar com um Campeão ou monstro grande, Skarner o arrastará pelo restante da investida.<br><br>Colidir com uma parede enquanto segura um inimigo causa <physicalDamage><number of=\"PinDamage\">50/80/110/140/170 (+120% DdA adicional) (+6% Vida máxima)</number> de Dano Físico</physicalDamage> ao inimigo e o <status>Atordoa</status> por <number of=\"StunDuration\">1.1</number>s.<br><br>Skarner pode <recast>Reconjurar</recast> esta Habilidade para encerrar a investida mais cedo."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SkarnerECancel",
+                    "name": "Impacto de Ixtal",
+                    "icon": "game/assets/characters/skarner/hud/icons2d/skarner_charge_cancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "description": "Skarner encerra a investida e libera qualquer vítima presa.",
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                1700
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "SkarnerR",
+            "name": "Empalar",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                625
+            ],
+            "summary": "As caudas de Skarner atacam e suprimem Campeões inimigos. Após serem suprimidas, as vítimas serão arrastadas por Skarner enquanto ele se movimenta.",
+            "description": "As caudas de Skarner atacam, causando 150/250/350 (+100% PdH) de Dano Mágico e Suprimindo os 3 primeiros Campeões atingidos por 1.5s. Os Campeões atingidos são arrastados por Skarner pela duração da Habilidade.\nSe Skarner atingir ao menos um Campeão, ele recebe 40% de Velocidade de Movimento por 1.5s.\nSe Terra Arrasada estiver ativa, Skarner conjurará Sublevação primeiro.",
+            "markup": "As caudas de Skarner atacam, causando <magicDamage><number of=\"Damage\">150/250/350 (+100% PdH)</number> de Dano Mágico</magicDamage> e <status>Suprimindo</status> os 3 primeiros Campeões atingidos por <number of=\"Duration\">1.5</number>s. Os Campeões atingidos são arrastados por Skarner pela duração da Habilidade.<br><br>Se Skarner atingir ao menos um Campeão, ele recebe <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">40%</number> de Velocidade de Movimento</speed> por <number of=\"SpeedBoostDuration\">1.5</number>s.<br><br>Se <spellName>Terra Arrasada</spellName> estiver ativa, Skarner conjurará <spellName>Sublevação</spellName> primeiro.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BackwardOffset": [
+                    50
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DropDistance": [
+                    200
+                ],
+                "Duration": [
+                    1.5
+                ],
+                "HitboxEndHalfWidth": [
+                    100
+                ],
+                "HitboxStartHalfWidth": [
+                    175
+                ],
+                "HoldDistance": [
+                    300
+                ],
+                "SpeedBoostAmount": [
+                    0.4
+                ],
+                "SpeedBoostDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+100% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            350,
+                            450,
+                            550
+                        ],
+                        "SpeedBoostAmount": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "350/450/550 (+100% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        450,
+                                        550
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% PdH",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "As caudas de Skarner atacam, causando 350/450/550 (+100% PdH) de Dano Mágico e Suprimindo os 3 primeiros Campeões atingidos por 1.5s. Os Campeões atingidos são arrastados por Skarner pela duração da Habilidade.\nSe Skarner atingir ao menos um Campeão, ele recebe 60% de Velocidade de Movimento por 1.5s.\nSe Terra Arrasada estiver ativa, Skarner conjurará Sublevação primeiro.",
+                    "markup": "As caudas de Skarner atacam, causando <magicDamage><number of=\"Damage\">350/450/550 (+100% PdH)</number> de Dano Mágico</magicDamage> e <status>Suprimindo</status> os 3 primeiros Campeões atingidos por <number of=\"Duration\">1.5</number>s. Os Campeões atingidos são arrastados por Skarner pela duração da Habilidade.<br><br>Se Skarner atingir ao menos um Campeão, ele recebe <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">60%</number> de Velocidade de Movimento</speed> por <number of=\"SpeedBoostDuration\">1.5</number>s.<br><br>Se <spellName>Terra Arrasada</spellName> estiver ativa, Skarner conjurará <spellName>Sublevação</spellName> primeiro."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                625
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Controle de Grupo",
+        "Iniciadora"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00581
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SkarnerBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

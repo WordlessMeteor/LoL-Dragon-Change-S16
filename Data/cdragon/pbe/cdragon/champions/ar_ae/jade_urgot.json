@@ -1,0 +1,635 @@
+{
+    "id": 60006,
+    "alias": "Jade_Urgot",
+    "name": "أورغوت",
+    "title": "فخر الجلاد",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60006.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 22.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 51.6,
+        "attackDamagePerLevel": 3.6,
+        "attackRange": 425,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 526,
+        "healthPerLevel": 89,
+        "healthRegen": 1.22,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 275,
+        "manaPerLevel": 55,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 155.5556,
+        "selectionRadius": 136.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_UrgotPassive",
+            "name": "محسّن صواعق زون",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgot_passive.png",
+            "ranks": 1,
+            "summary": "تقلص هجمات أورغوت الأساسية وقذائف الأسيد ضرر أهدافه لفترة وجيزة.",
+            "description": "تقلص هجمات أورغوت وقذائف الأسيد ضرر أهدافه بنسبة 15% لمدة 2.5ث.",
+            "markup": "تقلص هجمات أورغوت و<spellName>قذائف الأسيد</spellName> ضرر أهدافه بنسبة <number of=\"DamageReduction\" times=\"100\" unit=\"%\">15%</number> لمدة <number of=\"Duration\">2.5</number>ث.",
+            "values": {
+                "DamageReduction": [
+                    0.15
+                ],
+                "Duration": [
+                    2.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_UrgotQ",
+            "name": "قذائف الأسيد",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotacidhunter.png",
+            "ranks": 5,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "يطلق أورغوت قذيفة أسيد تلحق الضرر بأول عدو تصيبه. تثبت قذائف الأسيد استهدافها على الأعداء المصابين بشحنة نوكسوس المدمرة.",
+            "description": "يطلق أورغوت قذيفة تلحق 10/40/70/100/130 (+85% ضرر الهجوم) ضرر مادي.\nعند التصويب نحو هدف مصاب بقدرة شحنة نوكسوس المدمرة تثبت القذيفة استهدافها عليه.",
+            "markup": "يطلق أورغوت قذيفة تلحق <physicalDamage><number of=\"TotalDamage\">10/40/70/100/130 (+85% ضرر الهجوم)</number> ضرر مادي</physicalDamage>.<br><br>عند التصويب نحو هدف مصاب بقدرة <spellName>شحنة نوكسوس المدمرة</spellName> تثبت القذيفة استهدافها عليه.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "10/40/70/100/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/40/70/100/130 (+85% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "85% ضرر الهجوم",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotQ_Home",
+                    "speed": 1800,
+                    "width": 10,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotQ_Line",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_UrgotW",
+            "name": "مكثف الرعب",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotterrorcapacitor.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 المانا",
+            "range": [
+                490
+            ],
+            "summary": "يشحن أورغوت مكثف الرعب ليكسب درعًا. أثناء تفعيل الدرع، تُبطئ هجمات أورغوت وقذائف الأسيد الأعداء.",
+            "description": "يكسب أورغوت 60/100/140/180/220 (+80% قوة القدرة) (+8% المانا القصوى) درع لمدة 7ث. أثناء صمود الدرع، تطبق هجمات أورغوت وقدرة قذائف الأسيد تأثير إبطاء بنسبة 20/25/30/35/40% لمدة 1.5ث.",
+            "markup": "يكسب أورغوت <shield><number of=\"TotalShield\">60/100/140/180/220 (+80% قوة القدرة) (+8% المانا القصوى)</number> درع</shield> لمدة <number of=\"Duration\">7</number>ث. أثناء صمود الدرع، تطبق هجمات أورغوت وقدرة <spellName>قذائف الأسيد</spellName> تأثير <status>إبطاء</status> بنسبة <number of=\"MoveSpeedModifier\" unit=\"%\">20/25/30/35/40%</number> لمدة <number of=\"SlowDuration\">1.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "مقدار الدرع",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    7
+                ],
+                "ManaRatio": [
+                    0.08
+                ],
+                "MoveSpeedModifier": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "60/100/140/180/220 (+80% قوة القدرة) (+8% المانا القصوى)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "8% المانا القصوى",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "displayRange": [
+                490
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_UrgotE",
+            "name": "شحنة نوكسوس المدمرة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotcorrosivecharge.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "يطلق أورغوت شحنة مدمرة تلحق الضرر بالأعداء في منطقة معينة وتقلص دروعهم.",
+            "description": "يطلق أورغوت شحنة مدمرة تقلص دروع الأعداء بنسبة 12/14/16/18/20% وتلحق 75/130/185/240/295 (+60% ضرر الهجوم الإضافي) ضرر مادي خلال 5ث.",
+            "markup": "يطلق أورغوت شحنة مدمرة تقلص دروع الأعداء بنسبة <number of=\"ArmourReduction\" times=\"-100\" unit=\"%\">12/14/16/18/20%</number> وتلحق <physicalDamage><number of=\"TotalDamage\">75/130/185/240/295 (+60% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> خلال <number of=\"Duration\">5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "75/130/185/240/295"
+                },
+                {
+                    "name": "% تقليص الدروع",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -0.12,
+                    -0.14,
+                    -0.16,
+                    -0.18,
+                    -0.2
+                ],
+                "BaseDamage": [
+                    75,
+                    130,
+                    185,
+                    240,
+                    295
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/130/185/240/295 (+60% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                130,
+                                185,
+                                240,
+                                295
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotCorrosiveDebuff",
+                    "speed": 1750,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotE_Boom",
+                    "speed": 1500,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_UrgotR",
+            "name": "عاكس الموقع الحركي الفائق",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotpositionreverser.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                550,
+                700,
+                850
+            ],
+            "summary": "يشحن أورغوت عاكس الموقع الحركي الفائق، فيبدل موقعه مع الهدف. يتعرض هدفه للقمع طوال مدة التحضير. يكسب أورغوت زيادة في الدروع ومقاومة السحر بعد التبديل.",
+            "description": "يقمع أورغوت بطلًا معاديًا ويحضّر القدرة لمدة 1ث، فيتبادل المواقع مع هدفه ويبطئه بنسبة 40% لمدة 3ث إذا نجحت القدرة.\nيكسب أورغوت 60/90/120 دروع ومقاومة سحر لمدة 5ث في بداية التحضير.",
+            "markup": "<status>يقمع</status> أورغوت بطلًا معاديًا ويحضّر القدرة لمدة <number of=\"ChannelDuration\">1</number>ث، فيتبادل المواقع مع هدفه و<status>يبطئه</status> بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> لمدة <number of=\"SlowDuration\">3</number>ث إذا نجحت القدرة.<br><br>يكسب أورغوت <scaleArmor><number of=\"DefenseIncrease\">60/90/120</number> دروع</scaleArmor> و<scaleMR>مقاومة سحر</scaleMR> لمدة <number of=\"DefenseDuration\">5</number>ث في بداية التحضير.",
+            "levelUp": [
+                {
+                    "name": "المدى",
+                    "text": "550/700/850"
+                },
+                {
+                    "name": "الدروع ومقاومة السحر",
+                    "text": "60/90/120"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ChannelDuration": [
+                    1
+                ],
+                "DefenseDuration": [
+                    5
+                ],
+                "DefenseIncrease": [
+                    60,
+                    90,
+                    120
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotR_Missile",
+                    "speed": 1000,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotR_Missile2",
+                    "speed": 1000,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550,
+                700,
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "فئة مبارز",
+        "ضرر متواصل"
+    ],
+    "attack": {
+        "castTime": 0.20010245,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_UrgotBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_UrgotCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UrgotBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UrgotBasicAttack3_JAde",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

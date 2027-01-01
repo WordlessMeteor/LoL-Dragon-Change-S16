@@ -1,0 +1,874 @@
+{
+    "id": 42,
+    "alias": "Corki",
+    "name": "库奇",
+    "title": "英勇投弹手",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/42.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.5,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 100,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.48,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RapidReload",
+            "name": "海克斯科技军备",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_rapidreload.png",
+            "ranks": 1,
+            "summary": "库奇普通攻击的一部分伤害会转化为真实伤害。",
+            "description": "库奇的攻击和咒刃造成20%额外真实伤害。\n攻击次数：20% 攻击力。\n暴击次数：40% 攻击力。",
+            "markup": "库奇的攻击和<keywordMajor>咒刃</keywordMajor>造成<trueDamage><number of=\"AttackConversion\" times=\"100\" unit=\"%\">20%</number>额外真实伤害</trueDamage>。<br>攻击次数：<trueDamage><number of=\"BasicAttackTOOLTIP\">20% 攻击力</number></trueDamage>。<br>暴击次数：<trueDamage><number of=\"CriticalStrikeTOOLTIP\">40% 攻击力</number></trueDamage>。",
+            "values": {
+                "AttackConversion": [
+                    0.2
+                ],
+                "BonusMS": [
+                    0.4
+                ],
+                "InitialCD": [
+                    10
+                ],
+                "PackageDuration": [
+                    45
+                ],
+                "SubsequentCD": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BasicAttackTOOLTIP": {
+                    "text": "20% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% 攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "CriticalStrikeTOOLTIP": {
+                    "text": "40% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "40% 攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "PhosphorusBomb",
+            "name": "磷光炸弹",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_phosphorusbomb.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 法力",
+            "range": [
+                825
+            ],
+            "summary": "库奇向目标区域发射一枚闪光弹，对范围内的敌人造成魔法伤害。这个技能还会暂时让目标区域附近的非隐形的单位和英雄现形。",
+            "description": "库奇抛射一颗炸弹，造成60/105/150/195/240 (+100% 法术强度) (+125% 额外攻击力)魔法伤害。该区域及命中的敌方英雄会被显形6秒。",
+            "markup": "库奇抛射一颗炸弹，造成<magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+100% 法术强度) (+125% 额外攻击力)</number>魔法伤害</magicDamage>。该区域及命中的敌方英雄会被显形<number of=\"RevealDuration\">6</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.25
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+100% 法术强度) (+125% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "125% 额外攻击力",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "PhosphorusBombMissile",
+                    "speed": 1100,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "PhosphorusBombMissileMin",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.227,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CarpetBomb",
+            "name": "瓦尔基里俯冲",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_valkyrie.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 法力",
+            "range": [
+                600
+            ],
+            "summary": "库奇飞行一小段距离，同时投下炸弹。炸弹会制造出一条毁灭与死亡的路径，对留在路径中的敌人造成伤害。",
+            "description": "库奇飞越并烧焦一条路径，使其灼烧2.5秒。火焰中的敌人们在此期间至多受到150/225/300/375/450 (+150% 法术强度) (+200% 额外攻击力)魔法伤害。",
+            "markup": "库奇飞越并烧焦一条路径，使其灼烧<number of=\"TrailDuration\">2.5</number>秒。火焰中的敌人们在此期间至多受到<magicDamage><number of=\"MaximumDamage\">150/225/300/375/450 (+150% 法术强度) (+200% 额外攻击力)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "持续伤害",
+                    "text": "150/225/300/375/450"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    2
+                ],
+                "APRatio": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    150,
+                    225,
+                    300,
+                    375,
+                    450
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DashSpeedBase": [
+                    650
+                ],
+                "DashSpeedRatio": [
+                    1
+                ],
+                "MaximumRange": [
+                    600
+                ],
+                "MaximumTicks": [
+                    5
+                ],
+                "MinimumRange": [
+                    300
+                ],
+                "TicksPerSecond": [
+                    2
+                ],
+                "TrailDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "650 (+100% 移动速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                650
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% 移动速度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaximumDamage": {
+                    "text": "150/225/300/375/450 (+150% 法术强度) (+200% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300,
+                                375,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% 法术强度",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% 额外攻击力",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.8
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumDamage": {
+                            "text": "150/225/300/375/450 (+180% 法术强度) (+200% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300,
+                                        375,
+                                        450
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "180% 法术强度",
+                                    "values": [
+                                        1.8
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "200% 额外攻击力",
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "库奇飞越并烧焦一条路径，使其灼烧2.5秒。火焰中的敌人们在此期间至多受到150/225/300/375/450 (+180% 法术强度) (+200% 额外攻击力)魔法伤害。",
+                    "markup": "库奇飞越并烧焦一条路径，使其灼烧<number of=\"TrailDuration\">2.5</number>秒。火焰中的敌人们在此期间至多受到<magicDamage><number of=\"MaximumDamage\">150/225/300/375/450 (+180% 法术强度) (+200% 额外攻击力)</number>魔法伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GGun",
+            "name": "格林机枪",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_gatlinggun.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                600
+            ],
+            "summary": "库奇使用格林机枪扫射他面前锥形范围内的敌人，造成伤害并降低敌人护甲和魔法抗性。",
+            "description": "库奇朝他的前方发射加特林机枪，在4秒里持续造成共80/130/180/230/280 (+240% 额外攻击力)物理伤害并至多击碎12/14/16/18/20护甲和魔法抗性。",
+            "details": "击碎效果会在命中后存留2秒。",
+            "markup": "库奇朝他的前方发射加特林机枪，在<number of=\"SprayDuration\">4</number>秒里持续造成共<physicalDamage><number of=\"TotalDamage\">80/130/180/230/280 (+240% 额外攻击力)</number>物理伤害</physicalDamage>并至多击碎<scaleArmor><number of=\"ShredMax\" times=\"-1\">12/14/16/18/20</number>护甲</scaleArmor>和<scaleMR>魔法抗性</scaleMR>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "防御削减",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    2.4
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "ShredCap": [
+                    4
+                ],
+                "ShredDuration": [
+                    2
+                ],
+                "ShredMax": [
+                    -12,
+                    -14,
+                    -16,
+                    -18,
+                    -20
+                ],
+                "SprayDuration": [
+                    4
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+240% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "240% 额外攻击力",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MissileBarrage",
+            "name": "火箭轰击",
+            "icon": "game/assets/characters/corki/hud/icons2d/corki_missilebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 法力",
+            "charges": [
+                4
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                1225
+            ],
+            "summary": "库奇朝着他的目标地点发射一枚导弹。导弹会在命中第一个敌人后爆炸，并对目标周围单位造成伤害。库奇每隔一段时间就会挂载一枚导弹，最多挂载7枚。每发射2枚导弹后，下一次就会发射超级导弹，造成额外伤害。",
+            "description": "库奇发射一颗导弹，导弹会在命中第一个敌人时爆炸，对周围的敌人们造成100/190/280 (+90% 额外攻击力)物理伤害。每第三颗导弹会转而造成200/380/560 (+180% 额外攻击力)物理伤害。\n这个技能至多有4层充能。每次对英雄的普攻在命中时会使充能时间缩短2 (+4 × 暴击几率)秒。",
+            "markup": "库奇发射一颗导弹，导弹会在命中第一个敌人时爆炸，对周围的敌人们造成<physicalDamage><number of=\"RSmallMissileDamage\">100/190/280 (+90% 额外攻击力)</number>物理伤害</physicalDamage>。每第三颗导弹会转而造成<physicalDamage><number of=\"RBigMissileDamage\">200/380/560 (+180% 额外攻击力)</number>物理伤害</physicalDamage>。<br><br>这个技能至多有<number of=\"MaxAmmoTOOLTIP\">4</number>层充能。每次对英雄的普攻在命中时会使充能时间缩短<attention><number of=\"AttackRefund\">2 (+4 × 暴击几率)</number></attention>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "100/190/280"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "AmmoWhenLearned": [
+                    2
+                ],
+                "BaseDamage": [
+                    100,
+                    190,
+                    280
+                ],
+                "CDReductionOnHit": [
+                    2
+                ],
+                "MaxAmmoTOOLTIP": [
+                    4
+                ],
+                "RBaseMissileRadius": [
+                    200
+                ],
+                "RBigOneMissileRadius": [
+                    300
+                ],
+                "RBigOneMultiplier": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AttackRefund": {
+                    "text": "2 (+4 × 暴击几率)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "4 × 暴击几率",
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "RBigMissileDamage": {
+                    "text": "200/380/560 (+180% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                380,
+                                560
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "180% 额外攻击力",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "RSmallMissileDamage": {
+                    "text": "100/190/280 (+90% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                190,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 额外攻击力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.8
+                        ],
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            100,
+                            200,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "RBigMissileDamage": {
+                            "text": "200/400/600 (+160% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "160% 额外攻击力",
+                                    "values": [
+                                        1.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "RSmallMissileDamage": {
+                            "text": "100/200/300 (+80% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "80% 额外攻击力",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "库奇发射一颗导弹，导弹会在命中第一个敌人时爆炸，对周围的敌人们造成100/200/300 (+80% 额外攻击力)物理伤害。每第三颗导弹会转而造成200/400/600 (+160% 额外攻击力)物理伤害。\n这个技能至多有4层充能。每次对英雄的普攻在命中时会使充能时间缩短2 (+4 × 暴击几率)秒。",
+                    "markup": "库奇发射一颗导弹，导弹会在命中第一个敌人时爆炸，对周围的敌人们造成<physicalDamage><number of=\"RSmallMissileDamage\">100/200/300 (+80% 额外攻击力)</number>物理伤害</physicalDamage>。每第三颗导弹会转而造成<physicalDamage><number of=\"RBigMissileDamage\">200/400/600 (+160% 额外攻击力)</number>物理伤害</physicalDamage>。<br><br>这个技能至多有<number of=\"MaxAmmoTOOLTIP\">4</number>层充能。每次对英雄的普攻在命中时会使充能时间缩短<attention><number of=\"AttackRefund\">2 (+4 × 暴击几率)</number></attention>秒。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MissileBarrageMissile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "MissileBarrageMissile2",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1225
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "普攻",
+        "群体效果"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02974
+        }
+    ],
+    "attack": {
+        "castTime": 0.17997624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CorkiBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.18,
+            "totalTime": 1.553,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "CorkiCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "CorkiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,650 @@
+{
+    "id": 60072,
+    "alias": "Jade_Skarner",
+    "name": "スカーナー",
+    "title": "水晶の尖兵",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60072.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.3,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 536,
+        "healthPerLevel": 96,
+        "healthRegen": 1.67,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SkarnerPassive",
+            "name": "エナジャイズ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerenergize.png",
+            "ranks": 1,
+            "summary": "通常攻撃時、すべてのスキルのクールダウンが短縮される。この効果はチャンピオンに対してはより強力になる。",
+            "description": "通常攻撃を行うと、すべてのスキルのクールダウンが0.5秒短縮される。対象がチャンピオンの場合は1秒短縮される。",
+            "details": "どこに行けばよいのだ？乗せていたヨードルが見当たらぬ…",
+            "markup": "通常攻撃を行うと、すべてのスキルのクールダウンが<number of=\"CooldownReduction\">0.5</number>秒短縮される。対象がチャンピオンの場合は<number of=\"ChampionCooldownReduction\">1</number>秒短縮される。",
+            "values": {
+                "ChampionCooldownReduction": [
+                    1
+                ],
+                "CooldownReduction": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SkarnerQ",
+            "name": "クリスタルスラッシュ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnervirulentslash.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20,
+                22,
+                24,
+                26,
+                28
+            ],
+            "costText": "20/22/24/26/28 マナ",
+            "range": [
+                325
+            ],
+            "summary": "爪を振り、周囲の敵すべてに物理ダメージを与える。攻撃が命中した場合は数秒間、「クリスタルエナジー」をチャージする。「クリスタルエナジー」で強化中に「クリスタルスラッシュ」を再び発動すると追加魔法ダメージを与え、命中したすべての対象にスロウ効果を付与する。",
+            "description": "周囲の敵すべてに25/40/55/70/85 (+80% 増加攻撃力)の物理ダメージを与え、攻撃が命中した場合は5秒間、クリスタルエナジーをチャージする。\nチャージ中は、クリスタルスラッシュが24/36/48/60/72 (+40% 魔力)の追加魔法ダメージを与え、対象に2秒間、25/30/35/40/45%のスロウ効果を付与する。",
+            "markup": "周囲の敵すべてに<physicalDamage><number of=\"TotalBaseDamage\">25/40/55/70/85 (+80% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、攻撃が命中した場合は<number of=\"CrystalEnergyDuration\">5</number>秒間、<keywordMajor>クリスタルエナジー</keywordMajor>をチャージする。<br><br>チャージ中は、<spellName>クリスタルスラッシュ</spellName>が<magicDamage><number of=\"TotalProcDamage\">24/36/48/60/72 (+40% 魔力)</number>の追加魔法ダメージ</magicDamage>を与え、対象に<number of=\"SlowDuration\">2</number>秒間、<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">25/30/35/40/45%</number>の<status>スロウ効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "追加ダメージ",
+                    "text": "24/36/48/60/72"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "20/22/24/26/28"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "CrystalEnergyDuration": [
+                    5
+                ],
+                "ProcDamage": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45
+                ]
+            },
+            "formulas": {
+                "TotalBaseDamage": {
+                    "text": "25/40/55/70/85 (+80% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 増加攻撃力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalProcDamage": {
+                    "text": "24/36/48/60/72 (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                36,
+                                48,
+                                60,
+                                72
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SkarnerW",
+            "name": "クリスタリング",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerexoskeleton.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 マナ",
+            "range": [
+                700
+            ],
+            "summary": "シールドを獲得し、シールド展開中は移動速度と攻撃速度が両方ともに増加する。",
+            "description": "6秒間、耐久値70/115/160/205/250 (+60% 魔力)のシールドを獲得する。このシールドが持続している間は、攻撃速度が30/35/40/45/50%、移動速度が15/17/19/21/23%増加する。",
+            "markup": "<number of=\"ShieldDuration\">6</number>秒間、耐久値<number of=\"{b7ea64af}\">70/115/160/205/250 (+60% 魔力)</number>の<shield>シールド</shield>を獲得する。このシールドが持続している間は、<attackSpeed>攻撃速度が<number of=\"ASBonus\" times=\"100\" unit=\"%\">30/35/40/45/50%</number></attackSpeed>、<speed>移動速度が<number of=\"MSBonus\" times=\"100\" unit=\"%\">15/17/19/21/23%</number></speed>増加する。",
+            "levelUp": [
+                {
+                    "name": "シールド量",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "15/17/19/21/23%"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "MSBonus": [
+                    0.15,
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "baseBlockDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "{b7ea64af}": {
+                    "text": "70/115/160/205/250 (+60% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔力",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SkarnerW",
+                    "speed": 1650,
+                    "width": 200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SkarnerE",
+            "name": "フラクチャー",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerfracture.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                800
+            ],
+            "summary": "貫通する水晶エネルギーの砲弾を発射し、当たった敵ユニットにダメージを与えてマークする。敵を攻撃するとマークを消費して、自身の体力が回復する。対象を直ちにキルした場合も、この回復効果が発動する。",
+            "description": "直線上にいる敵に80/120/160/200/240 (+70% 魔力)の魔法ダメージを与え6秒間マークする。\n敵を攻撃するとマークを消費して、自身の体力が30/45/60/75/90 (+30% 魔力)回復する。対象を直ちにキルした場合も、この体力回復効果が発動する(発動ごとに回復量が50%ずつ減少する)。",
+            "markup": "直線上にいる敵に<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与え<number of=\"MarkDuration\">6</number>秒間マークする。<br><br>敵を攻撃するとマークを消費して、自身の体力が<number of=\"TotalHealing\">30/45/60/75/90 (+30% 魔力)</number><healing>回復</healing>する。対象を直ちにキルした場合も、この体力回復効果が発動する(発動ごとに回復量が<number of=\"SubsequentHealMultiplier\" times=\"100\" unit=\"%\">50%</number>ずつ減少する)。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "体力回復量",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "HealingAmount": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "MarkDuration": [
+                    6
+                ],
+                "MinimumHealingMultiplier": [
+                    0.0625
+                ],
+                "SubsequentHealMultiplier": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "30/45/60/75/90 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SkarnerE_Missile",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SkarnerR",
+            "name": "インペイル",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerimpale.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                120,
+                110
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 マナ",
+            "range": [
+                350
+            ],
+            "summary": "敵チャンピオンにサプレッション効果を与えて、魔法ダメージを与える。この効果時間中は、無力化した敵を自由に引きずり回すことができる。効果が終了すると、対象に追加ダメージを与える。",
+            "description": "敵チャンピオンに1.75秒間サプレッション効果を与えて、100/150/200 (+50% 魔力)の魔法ダメージを与える。この効果時間中は自由に移動することができ、無力化した敵を引きずり回す。効果が終了すると、対象に追加で100/150/200 (+50% 魔力)の魔法ダメージを与える。",
+            "markup": "敵チャンピオンに<number of=\"SuppressionDuration\">1.75</number>秒間<status>サプレッション効果</status>を与えて、<magicDamage><number of=\"{44692fb2}\">100/150/200 (+50% 魔力)</number>の魔法ダメージ</magicDamage>を与える。この効果時間中は自由に移動することができ、無力化した敵を引きずり回す。効果が終了すると、対象に追加で<magicDamage><number of=\"{44692fb2}\">100/150/200 (+50% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "基本ダメージ",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "130/120/110"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "SuppressionDuration": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "{44692fb2}": {
+                    "text": "100/150/200 (+50% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔力",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "行動妨害",
+        "イニシエーター"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SkarnerBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

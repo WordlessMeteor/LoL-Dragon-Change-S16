@@ -1,0 +1,880 @@
+{
+    "id": 888,
+    "alias": "Renata",
+    "name": "Renata Glasc",
+    "title": "Chemobaronka",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/888.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 27,
+        "armorPerLevel": 4.7,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 545,
+        "healthPerLevel": 94,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenataPassive",
+            "name": "Vliv",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_p.png",
+            "ranks": 1,
+            "summary": "Renatiny útoky způsobují bonusové poškození a označují nepřátele. Renatini spojenci mohou poškozením označených nepřátel způsobit bonusové poškození.",
+            "description": "Renatiny útoky na 6 sek. označí nepřátele, a pokud ještě nebyli označeni, způsobí jim dodatečné magické poškození ve výši 1–3.3% (Úroveň 1–18) (+2% / 100 SS) maximálního zdraví.\nÚtoky a schopnosti spojeneckých šampionů označení spotřebují a způsobí magické poškození ve výši 1–3.3% (Úroveň 1–18) (+2% / 100 SS) maximálního zdraví.\nRenata může v jeden okamžik označit jen jediný cíl.",
+            "markup": "Renatiny útoky na <number of=\"PassiveDuration\">6</number> sek. označí nepřátele, a pokud ještě nebyli označeni, způsobí jim dodatečné <magicDamage>magické poškození ve výši <number of=\"PercentAmpCalcSelf\" times=\"100\" unit=\"%\">1–3.3% (Úroveň 1–18) (+2% / 100 SS)</number> maximálního zdraví</magicDamage>.<br><br>Útoky a schopnosti spojeneckých šampionů označení spotřebují a způsobí <magicDamage>magické poškození ve výši <number of=\"PercentAmpCalc\" times=\"100\" unit=\"%\">1–3.3% (Úroveň 1–18) (+2% / 100 SS)</number> maximálního zdraví</magicDamage>.<br><br><rules>Renata může v jeden okamžik označit jen jediný cíl.</rules>",
+            "values": {
+                "APToPercentRatio": [
+                    0.0002
+                ],
+                "MonsterDamageCap": [
+                    150
+                ],
+                "PassiveDuration": [
+                    6
+                ],
+                "PercentAmp": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "PercentAmpCalc": {
+                    "text": "1–3.3% (Úroveň 1–18) (+2% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 SS",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "PercentAmpCalcSelf": {
+                    "text": "1–3.3% (Úroveň 1–18) (+2% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.01,
+                                0.0112,
+                                0.0124,
+                                0.0136,
+                                0.0148,
+                                0.0161,
+                                0.0174,
+                                0.0187,
+                                0.0213,
+                                0.0226,
+                                0.0239,
+                                0.0252,
+                                0.0265,
+                                0.0278,
+                                0.0291,
+                                0.0304,
+                                0.0317,
+                                0.033
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 SS",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "RenataPassiveBasicAttack",
+                    "speed": 1800
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "RenataQ",
+            "name": "Ruku na to",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Renata vystřelí raketu, která znehybní prvního zasaženého nepřítele. Poté může schopnost seslat znovu a mrštit jednotku zvoleným směrem.",
+            "description": "Renata vystřelí z paže raketu, která na 1 sek. znehybní prvního zasaženého nepřítele a způsobí mu 80/125/170/215/260 (+80% SS) bodů magického poškození.\nOpětovné seslání: Renata přitáhne nepřítele zvoleným směrem, způsobí tak 80/125/170/215/260 (+80% SS) bodů magického poškození nepřátelům, do kterých byl protivník hozen, a jednalo-li se o šampiona, na 0.5 sek. je omráčí.",
+            "markup": "Renata vystřelí z paže raketu, která na <number of=\"RootDuration\">1</number> sek. <status>znehybní</status> prvního zasaženého nepřítele a způsobí mu <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% SS)</number></magicDamage> <magicDamage>bodů magického poškození</magicDamage>.<br><br><recast>Opětovné seslání:</recast> Renata <status>přitáhne</status> nepřítele zvoleným směrem, způsobí tak <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% SS)</number> bodů magického poškození</magicDamage> nepřátelům, do kterých byl protivník hozen, a jednalo-li se o šampiona, na <number of=\"StunDuration\">0.5</number> sek. je <status>omráčí</status>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "Damage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "PullDistance": [
+                    275
+                ],
+                "RootDuration": [
+                    1
+                ],
+                "SelfSlow": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/125/170/215/260 (+90% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% SS",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Renata vystřelí z paže raketu, která na 1 sek. znehybní prvního zasaženého nepřítele a způsobí mu 80/125/170/215/260 (+90% SS) bodů magického poškození.\nOpětovné seslání: Renata přitáhne nepřítele zvoleným směrem, způsobí tak 80/125/170/215/260 (+90% SS) bodů magického poškození nepřátelům, do kterých byl protivník hozen, a jednalo-li se o šampiona, na 0.5 sek. je omráčí.",
+                    "markup": "Renata vystřelí z paže raketu, která na <number of=\"RootDuration\">1</number> sek. <status>znehybní</status> prvního zasaženého nepřítele a způsobí mu <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% SS)</number></magicDamage> <magicDamage>bodů magického poškození</magicDamage>.<br><br><recast>Opětovné seslání:</recast> Renata <status>přitáhne</status> nepřítele zvoleným směrem, způsobí tak <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+90% SS)</number> bodů magického poškození</magicDamage> nepřátelům, do kterých byl protivník hozen, a jednalo-li se o šampiona, na <number of=\"StunDuration\">0.5</number> sek. je <status>omráčí</status>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataQ",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenataW",
+            "name": "Kauce",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_w.png",
+            "ranks": 5,
+            "cooldown": [
+                28,
+                27,
+                26,
+                25,
+                24
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Renata posílí spojeneckého šampiona, aby bojoval usilovněji, oddálí tak jeho smrt a umožní mu se zachránit, pokud si připíše likvidaci.",
+            "description": "Renata posílí spojeneckého šampiona – poskytne mu 10/15/20/25/30% (+1% / 100 SS) k rychlosti útoků a 10/12.5/15/17.5/20% (+1% / 100 SS) k rychlosti pohybu směrem k nepřátelům, tento bonus se během 5 sek. zvyšuje až na 20/30/40/50/60% (+2% / 100 SS) k rychlosti útoků a 20/25/30/35/40% (+2% / 100 SS) k rychlosti pohybu. Provedené likvidace trvání tohoto buffu obnovují.\nPokud by měl spojenec zemřít, obnoví si místo toho plné zdraví, které po dobu 3 sek. postupně mizí.\nJestliže si jednotka během ubývání zdraví připíše likvidaci, nastaví se její zdraví na 20% maximálního zdraví a jeho hodnota přestane klesat.\nSmrt šampiona lze během ubývání zdraví oddálit léčením a podobnými efekty, nelze jí však zabránit jinak než připsáním likvidace. Šampioni mohou pozdržet svou smrt jen jednou.",
+            "markup": "Renata posílí spojeneckého šampiona – poskytne mu <attackSpeed><number of=\"ASCalc\" times=\"100\" unit=\"%\">10/15/20/25/30% (+1% / 100 SS)</number> k rychlosti útoků</attackSpeed> a <speed><number of=\"MSCalc\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20% (+1% / 100 SS)</number> k rychlosti pohybu</speed> směrem k nepřátelům, tento bonus se během <number of=\"Duration\">5</number> sek. zvyšuje až na <attackSpeed><number of=\"FinalASCalc\" times=\"100\" unit=\"%\">20/30/40/50/60% (+2% / 100 SS)</number> k rychlosti útoků</attackSpeed> a <speed><number of=\"FinalMSCalc\" times=\"100\" unit=\"%\">20/25/30/35/40% (+2% / 100 SS)</number> k rychlosti pohybu</speed>. Provedené likvidace trvání tohoto buffu obnovují.<br><br>Pokud by měl spojenec zemřít, obnoví si místo toho plné zdraví, které po dobu 3 sek. postupně mizí.<br><br>Jestliže si jednotka během ubývání zdraví připíše likvidaci, nastaví se její zdraví na <healing><number of=\"TriumphPercent\" unit=\"%\">20%</number> maximálního zdraví</healing> a jeho hodnota přestane klesat.<br><br><rules>Smrt šampiona lze během ubývání zdraví oddálit léčením a podobnými efekty, nelze jí však zabránit jinak než připsáním likvidace. Šampioni mohou pozdržet svou smrt jen jednou.</rules>",
+            "levelUp": [
+                {
+                    "name": "Rychlost útoků",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "10/12.5/15/17.5/20%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "28/27/26/25/24"
+                }
+            ],
+            "values": {
+                "APToPercentRatio": [
+                    0.01
+                ],
+                "BonusAttackSpeed": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusMoveSpeed": [
+                    10,
+                    12.5,
+                    15,
+                    17.5,
+                    20
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStatMultiplier": [
+                    2
+                ],
+                "TagDuration": [
+                    6
+                ],
+                "TicksBeforeDeath": [
+                    10
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "TriumphPercent": [
+                    20
+                ]
+            },
+            "formulas": {
+                "ASCalc": {
+                    "text": "10/15/20/25/30% (+1% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2,
+                                0.25,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 SS",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "FinalASCalc": {
+                    "text": "20/30/40/50/60% (+2% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.3,
+                                0.4,
+                                0.5,
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 SS",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "FinalMSCalc": {
+                    "text": "20/25/30/35/40% (+2% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 SS",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "MSCalc": {
+                    "text": "10/12.5/15/17.5/20% (+1% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 SS",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "{85d7d7f0}": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenataE",
+            "name": "Věrnostní program",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Renata vystřelí dvojici chemotechnických raket, které poskytnou spojencům štít a zasažené nepřátele poškodí a zpomalí.",
+            "description": "Renata vystřelí dvojici chemotechnických raket, které okolním a zasaženým nepřátelům způsobí 65/95/125/155/185 (+55% SS) bodů magického poškození a na 2 sek. je zpomalí o 30 %. Zasažení spojenci získají na 3 sek. štít o síle 50/65/80/95/110 (+50% SS) bodů.",
+            "markup": "Renata vystřelí dvojici chemotechnických raket, které okolním a zasaženým nepřátelům způsobí <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">2</number> sek. je <status>zpomalí</status> o 30 %. Zasažení spojenci získají na <number of=\"ShieldDuration\">3</number> sek. <shield>štít o síle <number of=\"ShieldCalc\">50/65/80/95/110 (+50% SS)</number> bodů</shield>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Síla štítu",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "EndAoE": [
+                    225
+                ],
+                "InitialAoE": [
+                    325
+                ],
+                "ShieldAPRatio": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldValue": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    30
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/65/80/95/110 (+50% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SS",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+55% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% SS",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{fe737c05}": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldCalc": {
+                            "text": "50/65/80/95/110 (+60% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% SS",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Renata vystřelí dvojici chemotechnických raket, které okolním a zasaženým nepřátelům způsobí 65/95/125/155/185 (+55% SS) bodů magického poškození a na 2 sek. je zpomalí o 30 %. Zasažení spojenci získají na 3 sek. štít o síle 50/65/80/95/110 (+60% SS) bodů.",
+                    "markup": "Renata vystřelí dvojici chemotechnických raket, které okolním a zasaženým nepřátelům způsobí <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+55% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">2</number> sek. je <status>zpomalí</status> o 30 %. Zasažení spojenci získají na <number of=\"ShieldDuration\">3</number> sek. <shield>štít o síle <number of=\"ShieldCalc\">50/65/80/95/110 (+60% SS)</number> bodů</shield>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RenataE",
+                    "speed": 1450,
+                    "width": 110,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenataR",
+            "name": "Násilné převzetí",
+            "icon": "game/assets/characters/renata/hud/icons2d/renata_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2000
+            ],
+            "summary": "Renata vyšle zvoleným směrem vlnu chemikálií a všichni zasažení nepřátelé propadnou běsnění.",
+            "description": "Renata vyšle zvoleným směrem vlnu chemikálií. Zasažení nepřátelé budou po dobu 1.25/1.75/2.25 sek. běsnit a útočit na nejbližší jednotku, primárně na své vlastní spojence.\nPo dobu běsnění získávají nepřátelé 100% k rychlosti útoků.",
+            "markup": "Renata vyšle zvoleným směrem vlnu chemikálií. Zasažení nepřátelé budou po dobu <number of=\"BerserkDuration\">1.25/1.75/2.25</number> sek. <status>běsnit</status> a útočit na nejbližší jednotku, primárně na své vlastní spojence.<br><br>Po dobu <status>běsnění</status> získávají nepřátelé <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">100%</number> k rychlosti útoků</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "Trvání",
+                    "text": "1.25/1.75/2.25"
+                }
+            ],
+            "values": {
+                "BerserkDuration": [
+                    1.25,
+                    1.75,
+                    2.25
+                ],
+                "BonusAttackSpeed": [
+                    1
+                ]
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "RenataRMissile",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "RenataRMissileSides",
+                    "movement": "accelerating",
+                    "speed": 650,
+                    "width": 250,
+                    "minSpeed": 650,
+                    "maxSpeed": 1000,
+                    "acceleration": 50,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Omezující efekty",
+        "Ochrana spojence"
+    ],
+    "since": "12.4",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00932
+        }
+    ],
+    "attack": {
+        "castTime": 0.3008,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenataBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "RenataBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

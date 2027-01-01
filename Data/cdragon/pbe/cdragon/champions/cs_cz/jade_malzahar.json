@@ -1,0 +1,712 @@
+{
+    "id": 60090,
+    "alias": "Jade_Malzahar",
+    "name": "Malzahar",
+    "title": "Prorok z Prázdnoty",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60090.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.66,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 80,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MalzaharPassive",
+            "name": "Vyvolat stvoření z Prázdnoty",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_summonvoidling.png",
+            "ranks": 1,
+            "summary": "Vždy po seslání několika schopností vyvolá Malzahar neovladatelné stvoření z Prázdnoty, které se pustí do boje s jeho nepřáteli. Stvoření z Prázdnoty postupem času rostou a zvyšují se jim hodnoty brnění, poškození a rychlosti útoků.",
+            "description": "Po seslání 4 schopností vyvolá Malzahar neovladatelné stvoření z Prázdnoty, které se na 21 sek. pustí do boje s nepřátelskými jednotkami. Stvoření z Prázdnoty mají 250–1100 (Úroveň 1–18) zdraví a způsobují 25–110 (Úroveň 1–18) (+100% bonusového ÚP) bodů fyzického poškození.\nStvoření z Prázdnoty po uplynutí 7 sek. vyrostou a získají 50% k poškození/brnění. Po dalších 14 sek. se zvětší znovu, čímž obdrží 100% k rychlosti útoků.",
+            "markup": "Po seslání <number of=\"SpellsNeeded\">4</number> schopností vyvolá Malzahar neovladatelné stvoření z Prázdnoty, které se na <number of=\"Duration\">21</number> sek. pustí do boje s nepřátelskými jednotkami. Stvoření z Prázdnoty mají <healing><number of=\"{759d6d61}\">250–1100 (Úroveň 1–18)</number> zdraví</healing> a způsobují <physicalDamage><number of=\"{00443cd6}\">25–110 (Úroveň 1–18) (+100% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>.<br><br>Stvoření z Prázdnoty po uplynutí <number of=\"FirstEvolveTime\">7</number> sek. vyrostou a získají <physicalDamage><number of=\"FirstEvolveBonus\" unit=\"%\">50%</number> k poškození/brnění</physicalDamage>. Po dalších <number of=\"SecondEvolveTime\">14</number> sek. se zvětší znovu, čímž obdrží <attackSpeed><number of=\"SecondEvolveBonus\" unit=\"%\">100%</number> k rychlosti útoků</attackSpeed>.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Duration": [
+                    21
+                ],
+                "FirstEvolveBonus": [
+                    50
+                ],
+                "FirstEvolveTime": [
+                    7
+                ],
+                "LeashRange": [
+                    2000
+                ],
+                "SecondEvolveBonus": [
+                    100
+                ],
+                "SecondEvolveTime": [
+                    14
+                ],
+                "SoftReturnRange": [
+                    900
+                ],
+                "SpellsNeeded": [
+                    4
+                ],
+                "VoidlingArmor": [
+                    30
+                ],
+                "VoidlingMR": [
+                    50
+                ]
+            },
+            "formulas": {
+                "{00443cd6}": {
+                    "text": "25–110 (Úroveň 1–18) (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{759d6d61}": {
+                    "text": "250–1100 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                300,
+                                350,
+                                400,
+                                450,
+                                500,
+                                550,
+                                600,
+                                650,
+                                700,
+                                750,
+                                800,
+                                850,
+                                900,
+                                950,
+                                1000,
+                                1050,
+                                1100
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MalzaharQ",
+            "name": "Volání Prázdnoty",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_callofthevoid.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Malzahar otevře dva portály do Prázdnoty. Ty po krátké době vystřelí dva projektily, které způsobí magické poškození a umlčí nepřátelské šampiony.",
+            "description": "Malzahar otevře dva portály do Prázdnoty. Ty po krátké době vystřelí dva projektily, které způsobí 80/135/190/245/300 (+70% SS) bodů magického poškození a na 1.4/1.8/2.2/2.6/3 sek. umlčí nepřátele.",
+            "markup": "Malzahar otevře dva portály do Prázdnoty. Ty po krátké době vystřelí dva projektily, které způsobí <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+70% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SilenceDuration\">1.4/1.8/2.2/2.6/3</number> sek. <status>umlčí</status> nepřátele.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Trvání umlčení",
+                    "text": "1.4/1.8/2.2/2.6/3"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DelayPostCast": [
+                    0.6
+                ],
+                "SilenceDuration": [
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6,
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MalzaharQMissile",
+                    "speed": 1600,
+                    "width": 85,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MalzaharW",
+            "name": "Zóna nicoty",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_nullzone.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Malzahar vytvoří oblast negativní energie, která každou sekundu způsobí poškození nepřátelům ve svém okolí.",
+            "description": "Malzahar vytvoří na 5 sek. oblast negativní energie, která každou sekundu způsobí nepřátelům ve svém okolí magické poškození ve výši 4/5/6/7/8% (+1% / 100 SS) maximálního zdraví.",
+            "details": "Vůči příšerám nemůže poškození za sekundu překročit hodnotu 120 bodů.",
+            "markup": "Malzahar vytvoří na <number of=\"ZoneDuration\">5</number> sek. oblast negativní energie, která každou sekundu způsobí nepřátelům ve svém okolí <magicDamage>magické poškození ve výši <number of=\"TotalDamage\" times=\"100\" unit=\"%\">4/5/6/7/8% (+1% / 100 SS)</number> maximálního zdraví</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "% maximálního zdraví",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "MonsterDamageCap": [
+                    120
+                ],
+                "ZoneDamageTicks": [
+                    5
+                ],
+                "ZoneDuration": [
+                    5
+                ],
+                "ZoneRadius": [
+                    280
+                ]
+            },
+            "formulas": {
+                "DamagePerTick": {
+                    "text": "2/2.5/3/3.5/4% (+0.5% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% / 100 SS",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "4/5/6/7/8% (+1% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 SS",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MalzaharE",
+            "name": "Zákeřné vidiny",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_maleficvisions.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                13,
+                11,
+                9,
+                7
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Malzahar nakazí mysl svého cíle a bude mu způsobovat postupné poškození. Jestliže cíl během této doby zemře, přejdou vidiny na dalšího nedalekého protivníka a Malzahar získá určité množství many.",
+            "description": "Malzahar nakazí mysl svého cíle a v průběhu 4 sek. mu způsobí 80/140/200/260/320 (+80% SS) bodů magického poškození. Jestliže cíl během této doby zemře, přejdou vidiny na dalšího nedalekého protivníka a Malzahar získá 10/14/18/22/26 many.\nNakažené jednotky přitahují pozornost Malzaharových stvoření z Prázdnoty.",
+            "markup": "Malzahar nakazí mysl svého cíle a v průběhu <number of=\"Duration\">4</number> sek. mu způsobí <magicDamage><number of=\"TotalDamage\">80/140/200/260/320 (+80% SS)</number> bodů magického poškození</magicDamage>. Jestliže cíl během této doby zemře, přejdou vidiny na dalšího nedalekého protivníka a Malzahar získá <scaleMana><number of=\"ManaRestore\">10/14/18/22/26</number> many</scaleMana>.<br><br>Nakažené jednotky přitahují pozornost Malzaharových stvoření z Prázdnoty.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "80/140/200/260/320"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "15/13/11/9/7"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "60/75/90/105/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    80,
+                    140,
+                    200,
+                    260,
+                    320
+                ],
+                "BounceRadius": [
+                    500
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaRestore": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "SecondsPerTick": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/140/200/260/320 (+80% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                140,
+                                200,
+                                260,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SS",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MalzaharR",
+            "name": "Spáry hlubin",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malzahar_nethergrasp.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Malzahar soustředí esenci Prázdnoty, která potlačí zaměřeného šampiona a způsobí mu postupné magické poškození.",
+            "description": "Malzahar soustředí esenci Prázdnoty, která potlačí zaměřeného šampiona a během 2.5 sek. mu způsobí 250/400/550 (+130% SS) bodů magického poškození.",
+            "details": "Tato schopnost sráží nepřátele k zemi.",
+            "markup": "Malzahar soustředí esenci Prázdnoty, která <status>potlačí</status> zaměřeného šampiona a během <number of=\"SuppressDuration\">2.5</number> sek. mu způsobí <magicDamage><number of=\"TotalDamage\">250/400/550 (+130% SS)</number> bodů magického poškození</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Poškození Spáry hlubin",
+                    "text": "250/400/550"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BeamAPRatio": [
+                    1.3
+                ],
+                "BeamDamage": [
+                    250,
+                    400,
+                    550
+                ],
+                "BeamDamageTicks": [
+                    5
+                ],
+                "BeamTetherRange": [
+                    1250
+                ],
+                "SuppressDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "250/400/550 (+130% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                400,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% SS",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Postupné poškození",
+        "Vyvolávání"
+    ],
+    "attack": {
+        "castTime": 0.304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MalzaharBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MalzaharCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MalzaharBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,635 @@
+{
+    "id": 60006,
+    "alias": "Jade_Urgot",
+    "name": "Ургот",
+    "title": "Почетный палач",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60006.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 22.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 51.6,
+        "attackDamagePerLevel": 3.6,
+        "attackRange": 425,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 526,
+        "healthPerLevel": 89,
+        "healthRegen": 1.22,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 275,
+        "manaPerLevel": 55,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 155.5556,
+        "selectionRadius": 136.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_UrgotPassive",
+            "name": "Модифицированный заунитами усилитель зарядов",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgot_passive.png",
+            "ranks": 1,
+            "summary": "Автоатаки и Кислотные охотники Ургота ненадолго снижают урон целей.",
+            "description": "Автотаки и Кислотные охотники Ургота снижают урон его целей на 15% на 2.5 сек.",
+            "markup": "Автотаки и <spellName>Кислотные охотники</spellName> Ургота снижают урон его целей на <number of=\"DamageReduction\" times=\"100\" unit=\"%\">15%</number> на <number of=\"Duration\">2.5</number> сек.",
+            "values": {
+                "DamageReduction": [
+                    0.15
+                ],
+                "Duration": [
+                    2.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_UrgotQ",
+            "name": "Кислотный охотник",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotacidhunter.png",
+            "ranks": 5,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Ургот выпускает ракету модели ''Кислотный охотник'', наносящую урон 1-му пораженному врагу. Ракеты наводятся на врагов, пораженных Ноксианским коррозийным зарядом.",
+            "description": "Ургот выпускает ракету, наносящую 10/40/70/100/130 (+85% силы атаки) ед. физ. урона.\nПри обстреле цели, пораженной Ноксианским коррозийным зарядом, ракета наводится на нее.",
+            "markup": "Ургот выпускает ракету, наносящую <physicalDamage><number of=\"TotalDamage\">10/40/70/100/130 (+85% силы атаки)</number> ед. физ. урона</physicalDamage>.<br><br>При обстреле цели, пораженной <spellName>Ноксианским коррозийным зарядом</spellName>, ракета наводится на нее.",
+            "levelUp": [
+                {
+                    "name": "Базовый урон",
+                    "text": "10/40/70/100/130"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/40/70/100/130 (+85% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "85% силы атаки",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotQ_Home",
+                    "speed": 1800,
+                    "width": 10,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotQ_Line",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_UrgotW",
+            "name": "Батарея ''Ужас''",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotterrorcapacitor.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Мана",
+            "range": [
+                490
+            ],
+            "summary": "Ургот задействует свою батарею, получая щит. Пока щит действует, автоатаки и Кислотные охотники Ургота замедляют врагов.",
+            "description": "Ургот получает щит прочностью 60/100/140/180/220 (+80% силы умений) (+8% макс. маны) на 7 сек. Пока щит существует, автоатаки и Кислотные охотники Ургота замедляют врагов на 20/25/30/35/40% на 1.5 сек.",
+            "markup": "Ургот получает <shield>щит прочностью <number of=\"TotalShield\">60/100/140/180/220 (+80% силы умений) (+8% макс. маны)</number></shield> на <number of=\"Duration\">7</number> сек. Пока щит существует, автоатаки и <spellName>Кислотные охотники</spellName> Ургота <status>замедляют</status> врагов на <number of=\"MoveSpeedModifier\" unit=\"%\">20/25/30/35/40%</number> на <number of=\"SlowDuration\">1.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Прочность щита",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    7
+                ],
+                "ManaRatio": [
+                    0.08
+                ],
+                "MoveSpeedModifier": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "60/100/140/180/220 (+80% силы умений) (+8% макс. маны)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "8% макс. маны",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "displayRange": [
+                490
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_UrgotE",
+            "name": "Ноксианский коррозийный заряд",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotcorrosivecharge.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Ургот выпускает коррозийный заряд, наносящий урон всем врагам в области поражения и снижающий их броню.",
+            "description": "Ургот выпускает Коррозийный заряд, снижающий броню врагов на 12/14/16/18/20% и наносящий 75/130/185/240/295 (+60% доп. силы атаки) ед. физ. урона за 5 сек.",
+            "markup": "Ургот выпускает Коррозийный заряд, снижающий броню врагов на <number of=\"ArmourReduction\" times=\"-100\" unit=\"%\">12/14/16/18/20%</number> и наносящий <physicalDamage><number of=\"TotalDamage\">75/130/185/240/295 (+60% доп. силы атаки)</number> ед. физ. урона</physicalDamage> за <number of=\"Duration\">5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Базовый урон",
+                    "text": "75/130/185/240/295"
+                },
+                {
+                    "name": "Уменьшение брони",
+                    "text": "12/14/16/18/20%"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "ArmourReduction": [
+                    -0.12,
+                    -0.14,
+                    -0.16,
+                    -0.18,
+                    -0.2
+                ],
+                "BaseDamage": [
+                    75,
+                    130,
+                    185,
+                    240,
+                    295
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/130/185/240/295 (+60% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                130,
+                                185,
+                                240,
+                                295
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% доп. силы атаки",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotCorrosiveDebuff",
+                    "speed": 1750,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotE_Boom",
+                    "speed": 1500,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_UrgotR",
+            "name": "Гиперкинетический обмен координатами",
+            "icon": "game/assets/ux/jade/s3icons/samesized/urgotpositionreverser.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                550,
+                700,
+                850
+            ],
+            "summary": "Ургот заряжает устройство обмена координатами, меняясь местами с целью. Цель на это время подавлена. После перемещения Ургот получает броню и сопр. магии.",
+            "description": "Ургот подавляет враж. чемпиона и готовится 1 сек., меняясь местами с целью и замедляя ее на 40% на 3 сек. по завершении подготовки.\nВ начале подготовки Ургот получает 60/90/120 брони и сопр. магии на 5 сек.",
+            "markup": "Ургот <status>подавляет</status> враж. чемпиона и готовится <number of=\"ChannelDuration\">1</number> сек., меняясь местами с целью и <status>замедляя</status> ее на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> на <number of=\"SlowDuration\">3</number> сек. по завершении подготовки.<br><br>В начале подготовки Ургот получает <scaleArmor><number of=\"DefenseIncrease\">60/90/120</number> брони</scaleArmor> и <scaleMR>сопр. магии</scaleMR> на <number of=\"DefenseDuration\">5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Дальность",
+                    "text": "550/700/850"
+                },
+                {
+                    "name": "Броня и сопротивление магии",
+                    "text": "60/90/120"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ChannelDuration": [
+                    1
+                ],
+                "DefenseDuration": [
+                    5
+                ],
+                "DefenseIncrease": [
+                    60,
+                    90,
+                    120
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_UrgotR_Missile",
+                    "speed": 1000,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "Jade_UrgotR_Missile2",
+                    "speed": 1000,
+                    "width": 80,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550,
+                700,
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Дуэлянт",
+        "Стаб. урон"
+    ],
+    "attack": {
+        "castTime": 0.20010245,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_UrgotBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_UrgotCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UrgotBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1300,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_UrgotBasicAttack3_JAde",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

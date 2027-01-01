@@ -1,0 +1,1318 @@
+{
+    "id": 74,
+    "alias": "Heimerdinger",
+    "name": "Heimerdinger",
+    "title": "Inventeur réputé",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/74.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 558,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 385,
+        "manaPerLevel": 20,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeimerdingerPassive",
+            "name": "Affinité Hextech",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_passive.png",
+            "ranks": 1,
+            "description": "Heimerdinger gagne +20% de vitesse de déplacement près de ses tourelles et près des tourelles alliées.",
+            "markup": "Heimerdinger gagne <speed>+<number of=\"MovementSpeed\" times=\"100\" unit=\"%\">20%</number> de vitesse de déplacement</speed> près de ses <keywordMajor>tourelles</keywordMajor> et près des tourelles alliées.",
+            "values": {
+                "MovementSpeed": [
+                    0.2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HeimerdingerQ",
+            "name": "Tourelle H-28G Évolution",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "1 kit de tourelle et 20 pts de mana",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                350
+            ],
+            "summary": "Heimerdinger déploie une tourelle équipée d'un laser secondaire perforant (elle inflige 50% de dégâts aux tourelles ennemies).",
+            "description": "Heimerdinger construit une tourelle qui attaque les ennemis proches. Heimerdinger peut avoir jusqu'à 3 tourelles actives à la fois. Les tourelles se chargent petit à petit. Une fois qu'une tourelle est pleinement chargée, sa prochaine attaque est plus puissante.\nSi Heimerdinger s'éloigne trop, ses tourelles se désactivent au bout de 8 sec.\nCette compétence a 3 charges.",
+            "details": "Les tourelles attaquent en priorité les ennemis qu'Heimerdinger a récemment blessés et les ennemis qui attaquent Heimerdinger.\nStats des tourelles :\n130–640 (Niveau 1–18) (+5–45% (Niveau 1–18) AP) PV\n7/11/15/19/23 (+35% AP) pts de dégâts magiques par tir normal\n40/60/80/100/120 (+55% AP) pts de dégâts magiques par tir chargé",
+            "markup": "Heimerdinger construit une <keywordMajor>tourelle</keywordMajor> qui attaque les ennemis proches. Heimerdinger peut avoir jusqu'à <number of=\"MaxTurrets\">3</number> tourelles actives à la fois. Les <keywordMajor>tourelles</keywordMajor> se chargent petit à petit. Une fois qu'une tourelle est pleinement chargée, sa prochaine attaque est plus puissante.<br><br>Si Heimerdinger s'éloigne trop, ses <keywordMajor>tourelles</keywordMajor> se désactivent au bout de 8 sec.<br><br>Cette compétence a <number of=\"MaxKits\">3</number> charges.",
+            "levelUp": [
+                {
+                    "name": "Dégâts du canon",
+                    "text": "7/11/15/19/23"
+                },
+                {
+                    "name": "Dégâts du rayon laser",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    7,
+                    11,
+                    15,
+                    19,
+                    23
+                ],
+                "BaseDamageBeam": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BeamAPRatio": [
+                    0.55
+                ],
+                "DistanceToHeimer": [
+                    900
+                ],
+                "KitCost": [
+                    1
+                ],
+                "MaxKits": [
+                    3
+                ],
+                "MaxTurrets": [
+                    3
+                ],
+                "TurretAPRatio": [
+                    0.35
+                ],
+                "TurretHealthMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BeamCooldown": {
+                    "text": "90",
+                    "parts": [
+                        {
+                            "values": [
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "7/11/15/19/23 (+35% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "DamageBeam": {
+                    "text": "40/60/80/100/120 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "KitCooldown": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TurretHealth": {
+                    "text": "130–640 (Niveau 1–18) (+5–45% (Niveau 1–18) AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                130,
+                                160,
+                                190,
+                                220,
+                                250,
+                                280,
+                                310,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520,
+                                550,
+                                580,
+                                610,
+                                640
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5–45% (Niveau 1–18) AP",
+                            "levels": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.13,
+                                0.17,
+                                0.21,
+                                0.25,
+                                0.29,
+                                0.33,
+                                0.37,
+                                0.41,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{8109ae7b}": {
+                    "text": "0–41 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                6,
+                                11,
+                                16,
+                                21,
+                                26,
+                                31,
+                                41
+                            ]
+                        }
+                    ]
+                },
+                "{f0517331}": {
+                    "text": "0–80 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                5,
+                                5,
+                                10,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TurretAPRatio": [
+                            0.25
+                        ],
+                        "TurretHealthMod": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "7/11/15/19/23 (+25% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7,
+                                        11,
+                                        15,
+                                        19,
+                                        23
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% AP",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "TurretHealth": {
+                            "text": "91–448 (Niveau 1–18) (+3.5–31.5% (Niveau 1–18) AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        91,
+                                        112,
+                                        133,
+                                        154,
+                                        175,
+                                        196,
+                                        217,
+                                        238,
+                                        259,
+                                        280,
+                                        301,
+                                        322,
+                                        343,
+                                        364,
+                                        385,
+                                        406,
+                                        427,
+                                        448
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3.5–31.5% (Niveau 1–18) AP",
+                                    "levels": [
+                                        0.035,
+                                        0.0385,
+                                        0.042,
+                                        0.0455,
+                                        0.049,
+                                        0.0525,
+                                        0.056,
+                                        0.0595,
+                                        0.063,
+                                        0.091,
+                                        0.119,
+                                        0.147,
+                                        0.175,
+                                        0.203,
+                                        0.231,
+                                        0.259,
+                                        0.287,
+                                        0.315
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerQSpell1",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell2",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell3",
+                    "speed": 1600
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HeimerdingerW",
+            "name": "Micro-roquettes Hextech",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1325
+            ],
+            "summary": "Heimerdinger lance des roquettes à longue portée qui convergent vers son curseur.",
+            "description": "Heimerdinger lance un barrage de 5 roquettes qui infligent 50/75/100/125/150 (+55% AP) pts de dégâts magiques au premier ennemi touché. Les roquettes supplémentaires contre une même unité infligent moins de dégâts.\nDégâts max : 90/135/180/225/270 (+103% AP) pts de dégâts magiques.\nLes tourelles proches gagnent 20% de charge par roquette qui touche un champion.",
+            "details": "Les ennemis touchés par plusieurs roquettes subissent 10/15/20/25/30 (+12% AP) pts de dégâts magiques au-delà de la première. Les sbires subissent quant à eux 30/45/60/75/90 (+36% AP) pts de dégâts magiques au-delà de la première.",
+            "markup": "Heimerdinger lance un barrage de <number of=\"Rockets\">5</number> roquettes qui infligent <magicDamage><number of=\"Damage\">50/75/100/125/150 (+55% AP)</number> pts de dégâts magiques</magicDamage> au premier ennemi touché. Les roquettes supplémentaires contre une même unité infligent moins de dégâts.<br><br>Dégâts max : <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% AP)</number> pts de dégâts magiques</magicDamage>.<br><br>Les <keywordMajor>tourelles</keywordMajor> proches gagnent 20% de charge par roquette qui touche un champion.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Dégâts",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ExtraHitBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "InitialDamageAPRatio": [
+                    0.55
+                ],
+                "Rockets": [
+                    5
+                ],
+                "TotalBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/75/100/125/150 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamage": {
+                    "text": "10/15/20/25/30 (+12% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% AP",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamageMinions": {
+                    "text": "30/45/60/75/90 (+36% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "36% AP",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/135/180/225/270 (+103% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "103% AP",
+                            "values": [
+                                1.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamageAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/75/100/125/150 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger lance un barrage de 5 roquettes qui infligent 50/75/100/125/150 (+65% AP) pts de dégâts magiques au premier ennemi touché. Les roquettes supplémentaires contre une même unité infligent moins de dégâts.\nDégâts max : 90/135/180/225/270 (+103% AP) pts de dégâts magiques.\nLes tourelles proches gagnent 20% de charge par roquette qui touche un champion.",
+                    "markup": "Heimerdinger lance un barrage de <number of=\"Rockets\">5</number> roquettes qui infligent <magicDamage><number of=\"Damage\">50/75/100/125/150 (+65% AP)</number> pts de dégâts magiques</magicDamage> au premier ennemi touché. Les roquettes supplémentaires contre une même unité infligent moins de dégâts.<br><br>Dégâts max : <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% AP)</number> pts de dégâts magiques</magicDamage>.<br><br>Les <keywordMajor>tourelles</keywordMajor> proches gagnent 20% de charge par roquette qui touche un champion."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerWAttack2",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 40,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2_Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1325
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HeimerdingerE",
+            "name": "Grenade électro-tempête CH-2",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                85
+            ],
+            "costText": "85 Mana",
+            "range": [
+                970
+            ],
+            "summary": "Heimerdinger lance une grenade vers l'endroit ciblé, infligeant des dégâts aux unités ennemies. Cela étourdit aussi les unités touchées directement et ralentit les unités proches.",
+            "description": "Heimerdinger lance une grenade qui inflige 60/100/140/180/220 (+60% AP) pts de dégâts magiques dans une zone et qui ralentit les ennemis de 35% pendant 2 sec. Les ennemis au centre de l'explosion sont également étourdis pendant 1.5 sec.\nToucher un champion charge complètement les tourelles proches.",
+            "markup": "Heimerdinger lance une grenade qui inflige <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% AP)</number> pts de dégâts magiques</magicDamage> dans une zone et qui <status>ralentit</status> les ennemis de <number of=\"SlowPercent\" times=\"100\" unit=\"%\">35%</number> pendant <number of=\"SlowDuration\">2</number> sec. Les ennemis au centre de l'explosion sont également <status>étourdis</status> pendant <number of=\"StunDuration\">1.5</number> sec.<br><br>Toucher un champion charge complètement les <keywordMajor>tourelles</keywordMajor> proches.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.35
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerESpell",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HeimerdingerR",
+            "name": "AMÉLIORATION !",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Heimerdinger invente une amélioration, ce qui permet à son prochain sort d'avoir des effets augmentés.",
+            "description": "Heimerdinger améliore sa prochaine compétence non ultime.\nTourelle H-28Q Apogée : place une tourelle améliorée pendant 8 sec. Celle-ci ne compte pas dans la limite des tourelles d'Heimerdinger, et elle inflige 80/100/120 (+35% AP) pts de dégâts magiques par tir et 100/140/180 (+70% AP) pts de dégâts magiques par tir chargé. Ses attaques infligent des dégâts de zone et ralentissent les ennemis de 25% pendant 2 sec. La tourelle est immunisée contre les contrôles de foule.\nNuée de roquettes Hextech : tire 4 vagues de roquettes qui infligent chacune 135/180/225 (+45% AP) pts de dégâts magiques. Au-delà de la première, les roquettes subséquentes contre un même champion ou monstre de la jungle infligent moins de dégâts, mais les sbires subissent plus de dégâts. Dégâts max : 503/697.5/892 (+183% AP) pts de dégâts magiques.\nGrenade éclair CH-3X : lance une grenade rebondissante qui se déclenche trois fois, infligeant 100/200/300 (+60% AP) pts de dégâts magiques. Les zones d'étourdissement et de ralentissement sont plus grandes.\nRéactivation : annule cette compétence.",
+            "details": "La compétence améliorée n'a aucun coût.\nLes roquettes améliorées infligent 2000% de dégâts aux sbires.\nStats de la Tourelle Apogée :\n725–1525 (Niveau 1–18) (+50% AP) PV\n30–90 (Niveau 1–18) armure\n30–90 (Niveau 1–18) résistance magique\n80/100/120 (+35% AP) pts de dégâts magiques par tir normal\n100/140/180 (+70% AP) pts de dégâts magiques par tir chargé",
+            "markup": "Heimerdinger améliore sa prochaine compétence non ultime.<br><br><spellName>Tourelle H-28Q Apogée :</spellName> place une <keywordMajor>tourelle</keywordMajor> améliorée pendant 8 sec. Celle-ci ne compte pas dans la limite des tourelles d'Heimerdinger, et elle inflige <magicDamage><number of=\"QUltDamage\">80/100/120 (+35% AP)</number> pts de dégâts magiques</magicDamage> par tir et <magicDamage><number of=\"QUltDamageBeam\">100/140/180 (+70% AP)</number> pts de dégâts magiques</magicDamage> par tir chargé. Ses attaques infligent des dégâts de zone et <status>ralentissent</status> les ennemis de 25% pendant 2 sec. La tourelle est immunisée contre les contrôles de foule.<br><br><spellName>Nuée de roquettes Hextech :</spellName> tire 4 vagues de roquettes qui infligent chacune <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% AP)</number> pts de dégâts magiques</magicDamage>. Au-delà de la première, les roquettes subséquentes contre un même champion ou monstre de la jungle infligent moins de dégâts, mais les sbires subissent plus de dégâts. Dégâts max : <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% AP)</number> pts de dégâts magiques</magicDamage>. <br><br><spellName>Grenade éclair CH-3X :</spellName> lance une grenade rebondissante qui se déclenche trois fois, infligeant <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% AP)</number> pts de dégâts magiques</magicDamage>. Les zones d'<status>étourdissement</status> et de <status>ralentissement</status> sont plus grandes.<br><br><recast>Réactivation :</recast> annule cette compétence.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Dégâts du canon de la Tourelle Apogée",
+                    "text": "80/100/120"
+                },
+                {
+                    "name": "Dégâts du rayon laser de la tourelle",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "Dégâts de la Nuée de roquettes",
+                    "text": "135/180/225"
+                },
+                {
+                    "name": "Dégâts max de la Nuée de roquettes",
+                    "text": "503/697.5/892"
+                },
+                {
+                    "name": "Dégâts de la Grenade éclair",
+                    "text": "100/200/300"
+                }
+            ],
+            "values": {
+                "EUltBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "QUltBaseDamage": [
+                    80,
+                    100,
+                    120
+                ],
+                "QUltBaseDamageBeam": [
+                    100,
+                    140,
+                    180
+                ],
+                "WUltBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltExtraHitBaseDamage": [
+                    32,
+                    45,
+                    58
+                ],
+                "WUltPrimaryAPRatio": [
+                    0.45
+                ],
+                "WUltPrimaryBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltSecondaryAPRatio": [
+                    0.12
+                ],
+                "WUltSecondaryBaseDamage": [
+                    28,
+                    39,
+                    49
+                ],
+                "WUltTotalBaseDamage": [
+                    503,
+                    697.5,
+                    892
+                ]
+            },
+            "formulas": {
+                "EUltDamage": {
+                    "text": "100/200/300 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamage": {
+                    "text": "80/100/120 (+35% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamageBeam": {
+                    "text": "100/140/180 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "QUltTurretHealth": {
+                    "text": "725–1525 (Niveau 1–18) (+50% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                750,
+                                775,
+                                800,
+                                825,
+                                875,
+                                925,
+                                975,
+                                1025,
+                                1075,
+                                1225,
+                                1375,
+                                1525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQTurretResists": {
+                    "text": "30–90 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "WUltDamage": {
+                    "text": "135/180/225 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                180,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "WUltTotalDamage": {
+                    "text": "503/697.5/892 (+183% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                503,
+                                697.5,
+                                892
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "183% AP",
+                            "values": [
+                                1.83
+                            ]
+                        }
+                    ]
+                },
+                "{0df0e2e2}": {
+                    "text": "10060/13950/17840 (+3660% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10060,
+                                13950,
+                                17840
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3660% AP",
+                            "values": [
+                                36.6
+                            ]
+                        }
+                    ]
+                },
+                "{a8af07ef}": {
+                    "text": "32/45/58 (+12% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                32,
+                                45,
+                                58
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% AP",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "{f058914b}": {
+                    "text": "16/22.5/29 (+6% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                22.5,
+                                29
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% AP",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "QUltBaseDamage": [
+                            50,
+                            65,
+                            80
+                        ],
+                        "QUltBaseDamageBeam": [
+                            90,
+                            125,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "QUltDamage": {
+                            "text": "50/65/80 (+35% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% AP",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "QUltDamageBeam": {
+                            "text": "90/125/160 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger améliore sa prochaine compétence non ultime.\nTourelle H-28Q Apogée : place une tourelle améliorée pendant 8 sec. Celle-ci ne compte pas dans la limite des tourelles d'Heimerdinger, et elle inflige 50/65/80 (+35% AP) pts de dégâts magiques par tir et 90/125/160 (+70% AP) pts de dégâts magiques par tir chargé. Ses attaques infligent des dégâts de zone et ralentissent les ennemis de 25% pendant 2 sec. La tourelle est immunisée contre les contrôles de foule.\nNuée de roquettes Hextech : tire 4 vagues de roquettes qui infligent chacune 135/180/225 (+45% AP) pts de dégâts magiques. Au-delà de la première, les roquettes subséquentes contre un même champion ou monstre de la jungle infligent moins de dégâts, mais les sbires subissent plus de dégâts. Dégâts max : 503/697.5/892 (+183% AP) pts de dégâts magiques.\nGrenade éclair CH-3X : lance une grenade rebondissante qui se déclenche trois fois, infligeant 100/200/300 (+60% AP) pts de dégâts magiques. Les zones d'étourdissement et de ralentissement sont plus grandes.\nRéactivation : annule cette compétence.",
+                    "markup": "Heimerdinger améliore sa prochaine compétence non ultime.<br><br><spellName>Tourelle H-28Q Apogée :</spellName> place une <keywordMajor>tourelle</keywordMajor> améliorée pendant 8 sec. Celle-ci ne compte pas dans la limite des tourelles d'Heimerdinger, et elle inflige <magicDamage><number of=\"QUltDamage\">50/65/80 (+35% AP)</number> pts de dégâts magiques</magicDamage> par tir et <magicDamage><number of=\"QUltDamageBeam\">90/125/160 (+70% AP)</number> pts de dégâts magiques</magicDamage> par tir chargé. Ses attaques infligent des dégâts de zone et <status>ralentissent</status> les ennemis de 25% pendant 2 sec. La tourelle est immunisée contre les contrôles de foule.<br><br><spellName>Nuée de roquettes Hextech :</spellName> tire 4 vagues de roquettes qui infligent chacune <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% AP)</number> pts de dégâts magiques</magicDamage>. Au-delà de la première, les roquettes subséquentes contre un même champion ou monstre de la jungle infligent moins de dégâts, mais les sbires subissent plus de dégâts. Dégâts max : <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% AP)</number> pts de dégâts magiques</magicDamage>. <br><br><spellName>Grenade éclair CH-3X :</spellName> lance une grenade rebondissante qui se déclenche trois fois, infligeant <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% AP)</number> pts de dégâts magiques</magicDamage>. Les zones d'<status>étourdissement</status> et de <status>ralentissement</status> sont plus grandes.<br><br><recast>Réactivation :</recast> annule cette compétence."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocation",
+        "Dégâts réguliers"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00618
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

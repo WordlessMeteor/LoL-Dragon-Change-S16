@@ -1,0 +1,955 @@
+{
+    "id": 101,
+    "alias": "Xerath",
+    "name": "ゼラス",
+    "title": "超越魔神",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/101.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 106,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 22,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "XerathAscended2",
+            "name": "マナサージ",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_passive1.png",
+            "ranks": 1,
+            "summary": "一定時間ごとに、通常攻撃でダメージを与えると自身のマナを回復する。ユニットをキルするたびに、このクールダウンが短縮される。",
+            "description": "16秒ごとに、次にチャンピオンに対して行う通常攻撃で60–390 (レベル 1–18)マナを回復する。対象がミニオン、ジャングルモンスター、建造物だった場合は30–195 (レベル 1–18)マナを回復する。\nユニットをキルするたびに、このクールダウンが3.5秒短縮される。",
+            "markup": "16秒ごとに、次にチャンピオンに対して行う通常攻撃で<scaleMana><number of=\"ChampionManaRestoreTT\">60–390 (レベル 1–18)</number>マナ</scaleMana>を回復する。対象がミニオン、ジャングルモンスター、建造物だった場合は<scaleMana><number of=\"MinionManaRestoreTT\">30–195 (レベル 1–18)</number>マナ</scaleMana>を回復する。<br><br>ユニットをキルするたびに、このクールダウンが<number of=\"CooldownKillRefund\">3.5</number>秒短縮される。",
+            "values": {
+                "CooldownKillRefund": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "ChampionManaRestoreTT": {
+                    "text": "60–390 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                66,
+                                72,
+                                84,
+                                96,
+                                108,
+                                126,
+                                144,
+                                162,
+                                180,
+                                204,
+                                228,
+                                252,
+                                276,
+                                300,
+                                330,
+                                360,
+                                390
+                            ]
+                        }
+                    ]
+                },
+                "MinionManaRestoreTT": {
+                    "text": "30–195 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                33,
+                                36,
+                                42,
+                                48,
+                                54,
+                                63,
+                                72,
+                                81,
+                                90,
+                                102,
+                                114,
+                                126,
+                                138,
+                                150,
+                                165,
+                                180,
+                                195
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "XerathArcanopulseChargeUp",
+            "name": "アルカノパルス",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 マナ",
+            "recharge": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "range": [
+                750
+            ],
+            "summary": "長射程のエネルギービームを発射し、命中したすべての敵ユニットに魔法ダメージを与える。",
+            "description": "チャージ開始: 蒼いビームのチャージを開始して、自身の移動速度が最大50%まで徐々に低下する。\n解放: ビームを発射して70/110/150/190/230 (+90% 魔力)の魔法ダメージを与える。チャージした時間に応じて射程が増加する。",
+            "details": "ビームを発射しなかった場合は、マナコストの半分を回復する。",
+            "markup": "<charge>チャージ開始:</charge> 蒼いビームのチャージを開始して、自身の<status>移動速度</status>が最大50%まで徐々に低下する。<br><br><release>解放:</release> ビームを発射して<magicDamage><number of=\"TooltipTotalDamage\">70/110/150/190/230 (+90% 魔力)</number>の魔法ダメージ</magicDamage>を与える。チャージした時間に応じて射程が増加する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "ChargeTime": [
+                    4
+                ],
+                "ManaRefundFail": [
+                    0.5
+                ],
+                "RampingSlow": [
+                    0.1
+                ],
+                "RangeGrowthMult": [
+                    1.5
+                ],
+                "RectangleWidth": [
+                    145
+                ],
+                "StartRangePercent": [
+                    0.5
+                ],
+                "StartingSelfSlow": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/110/150/190/230 (+90% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 魔力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ]
+                    },
+                    "formulas": {
+                        "TooltipTotalDamage": {
+                            "text": "100/140/180/220/260 (+90% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 魔力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "チャージ開始: 蒼いビームのチャージを開始して、自身の移動速度が最大50%まで徐々に低下する。\n解放: ビームを発射して100/140/180/220/260 (+90% 魔力)の魔法ダメージを与える。チャージした時間に応じて射程が増加する。",
+                    "markup": "<charge>チャージ開始:</charge> 蒼いビームのチャージを開始して、自身の<status>移動速度</status>が最大50%まで徐々に低下する。<br><br><release>解放:</release> ビームを発射して<magicDamage><number of=\"TooltipTotalDamage\">100/140/180/220/260 (+90% 魔力)</number>の魔法ダメージ</magicDamage>を与える。チャージした時間に応じて射程が増加する。"
+                }
+            },
+            "castTime": 0.005,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                750
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "XerathArcaneBarrage2",
+            "name": "デストラクションアイ",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 マナ",
+            "range": [
+                1000
+            ],
+            "summary": "神秘のエネルギーを空から撃ち落とし、範囲内の敵ユニットにスロウと魔法ダメージを与える。範囲内の中心にいる敵ユニットは、より大きなダメージとスロウを受ける。",
+            "description": "神秘のエネルギーを空から降らせて50/85/120/155/190 (+65% 魔力)の魔法ダメージを与え、2.5秒間25%のスロウ効果を付与する。効果範囲の中心にいた敵には代わりに83.35/141.7/200/258.39/316.73 (+108.36% 魔力)の魔法ダメージを与え、60/65/70/75/80%のスロウ効果を付与する。この効果は2.5秒かけて元に戻る。",
+            "details": "強化されたスロウ効果は25%まで徐々に減衰する。",
+            "markup": "神秘のエネルギーを空から降らせて<magicDamage><number of=\"TotalDamage\">50/85/120/155/190 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">2.5</number>秒間<number of=\"SlowAmount\" times=\"100\" unit=\"%\">25%</number>の<status>スロウ効果</status>を付与する。効果範囲の中心にいた敵には代わりに<magicDamage><number of=\"SweetSpotTotalDamage\">83.35/141.7/200/258.39/316.73 (+108.36% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SweetSpotSlowAmount\" times=\"100\" unit=\"%\">60/65/70/75/80%</number>の<status>スロウ効果</status>を付与する。この効果は<number of=\"SlowDuration\">2.5</number>秒かけて元に戻る。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "最大スロウ効果",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "DamageDelay": [
+                    0.5
+                ],
+                "MultiplicativeSlowDecayRate": [
+                    0.8
+                ],
+                "SlowAmount": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SweetSpotMultiplier": [
+                    1.667
+                ],
+                "SweetSpotSlowAmount": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "SweetSpotTotalDamage": {
+                    "text": "83.35/141.7/200/258.39/316.73 (+108.36% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                83.35,
+                                141.695,
+                                200.04,
+                                258.385,
+                                316.73
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "108.36% 魔力",
+                            "values": [
+                                1.08355
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+65% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 魔力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "SweetSpotTotalDamage": {
+                            "text": "150/208.38/266.72/325.07/383.41 (+108.36% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150.03,
+                                        208.375,
+                                        266.72,
+                                        325.065,
+                                        383.41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108.36% 魔力",
+                                    "values": [
+                                        1.08355
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+65% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 魔力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "神秘のエネルギーを空から降らせて90/125/160/195/230 (+65% 魔力)の魔法ダメージを与え、2.5秒間40%のスロウ効果を付与する。効果範囲の中心にいた敵には代わりに150/208.38/266.72/325.07/383.41 (+108.36% 魔力)の魔法ダメージを与え、60/65/70/75/80%のスロウ効果を付与する。この効果は2.5秒かけて元に戻る。",
+                    "markup": "神秘のエネルギーを空から降らせて<magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">2.5</number>秒間<number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>の<status>スロウ効果</status>を付与する。効果範囲の中心にいた敵には代わりに<magicDamage><number of=\"SweetSpotTotalDamage\">150/208.38/266.72/325.07/383.41 (+108.36% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SweetSpotSlowAmount\" times=\"100\" unit=\"%\">60/65/70/75/80%</number>の<status>スロウ効果</status>を付与する。この効果は<number of=\"SlowDuration\">2.5</number>秒かけて元に戻る。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "XerathMageSpear",
+            "name": "ショックオーブ",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 マナ",
+            "range": [
+                1050
+            ],
+            "summary": "敵ユニットに魔法ダメージとスタンを与える。",
+            "description": "荒れ狂う魔力の弾を放ち、弾の移動距離に応じて最初に当たった敵を最大2.25秒間スタンさせて、70/100/130/160/190 (+45% 魔力)の魔法ダメージを与える。",
+            "details": "最小スタン効果時間は0.75秒。",
+            "markup": "荒れ狂う魔力の弾を放ち、弾の移動距離に応じて最初に当たった敵を最大<number of=\"MaxStunDuration\">2.25</number>秒間<status>スタン</status>させて、<magicDamage><number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxStunDuration": [
+                    2.25
+                ],
+                "MinStunDuration": [
+                    0.75
+                ],
+                "Range": [
+                    1125
+                ],
+                "StunScaling_RoughAverageWillBeThisNumber_Every100RangeForTheAdditionalStun_AddedTo_5_": [
+                    0.17
+                ]
+            },
+            "formulas": {
+                "TooltipTotalDamage": {
+                    "text": "70/100/130/160/190 (+45% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔力",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxStunDuration": [
+                            2.5
+                        ],
+                        "MinStunDuration": [
+                            1.25
+                        ]
+                    },
+                    "description": "荒れ狂う魔力の弾を放ち、弾の移動距離に応じて最初に当たった敵を最大2.5秒間スタンさせて、70/100/130/160/190 (+45% 魔力)の魔法ダメージを与える。",
+                    "markup": "荒れ狂う魔力の弾を放ち、弾の移動距離に応じて最初に当たった敵を最大<number of=\"MaxStunDuration\">2.5</number>秒間<status>スタン</status>させて、<magicDamage><number of=\"TooltipTotalDamage\">70/100/130/160/190 (+45% 魔力)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "XerathMageSpearMissile",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "XerathLocusOfPower2",
+            "name": "アーケーンライト",
+            "icon": "game/assets/characters/xerath/hud/icons2d/xerath_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                5000
+            ],
+            "summary": "移動できなくなるかわりに、超長距離射程の攻撃を行えるようになる。",
+            "description": "魔力を開放して真の姿をあらわし、10秒間詠唱する。この間、最大4/5/6回まで再発動できる。\n再発動: 魔弾を発射して170/220/270 (+45% 魔力)の魔法ダメージを与える。チャンピオンに命中するたび、魔弾が追加で20/25/30 (+5% 魔力)の魔法ダメージを与える。",
+            "details": "再発動しなかった場合は、このスキルのクールダウンが50%短縮される。",
+            "markup": "魔力を開放して真の姿をあらわし、<number of=\"Duration\">10</number>秒間詠唱する。この間、最大<number of=\"NumberOfShots\">4/5/6</number>回まで<recast>再発動</recast>できる。<br><br><recast>再発動:</recast> 魔弾を発射して<magicDamage><number of=\"TooltipTotalDamage\">170/220/270 (+45% 魔力)</number>の魔法ダメージ</magicDamage>を与える。チャンピオンに命中するたび、魔弾が追加で<magicDamage><number of=\"RampDamageCalc\">20/25/30 (+5% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "170/220/270"
+                },
+                {
+                    "name": "弾数",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "命中ごとの追加ダメージ",
+                    "text": "20/25/30"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    200
+                ],
+                "BaseDamage": [
+                    170,
+                    220,
+                    270
+                ],
+                "CDPerShot": [
+                    0.6
+                ],
+                "Duration": [
+                    10
+                ],
+                "FailCastRefund": [
+                    0.5
+                ],
+                "NumberOfShots": [
+                    4,
+                    5,
+                    6
+                ],
+                "RampBaseDamage": [
+                    20,
+                    25,
+                    30
+                ]
+            },
+            "formulas": {
+                "RampDamageCalc": {
+                    "text": "20/25/30 (+5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TooltipTotalDamage": {
+                    "text": "170/220/270 (+45% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 魔力",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            250,
+                            300,
+                            350
+                        ],
+                        "RampBaseDamage": [
+                            30,
+                            35,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RampDamageCalc": {
+                            "text": "30/35/40 (+5% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% 魔力",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipTotalDamage": {
+                            "text": "250/300/350 (+45% 魔力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        250,
+                                        300,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "45% 魔力",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "魔力を開放して真の姿をあらわし、10秒間詠唱する。この間、最大4/5/6回まで再発動できる。\n再発動: 魔弾を発射して250/300/350 (+45% 魔力)の魔法ダメージを与える。チャンピオンに命中するたび、魔弾が追加で30/35/40 (+5% 魔力)の魔法ダメージを与える。",
+                    "markup": "魔力を開放して真の姿をあらわし、<number of=\"Duration\">10</number>秒間詠唱する。この間、最大<number of=\"NumberOfShots\">4/5/6</number>回まで<recast>再発動</recast>できる。<br><br><recast>再発動:</recast> 魔弾を発射して<magicDamage><number of=\"TooltipTotalDamage\">250/300/350 (+45% 魔力)</number>の魔法ダメージ</magicDamage>を与える。チャンピオンに命中するたび、魔弾が追加で<magicDamage><number of=\"RampDamageCalc\">30/35/40 (+5% 魔力)</number>の魔法ダメージ</magicDamage>を与える。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "missiles": [
+                {
+                    "spell": "XerathLocusPulse",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5000
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "長射程",
+        "範囲効果"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01826
+        },
+        {
+            "position": "UTILITY",
+            "share": 0.01401
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "XerathBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "XerathCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "XerathBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

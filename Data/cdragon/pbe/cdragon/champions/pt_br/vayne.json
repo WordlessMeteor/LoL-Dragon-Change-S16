@@ -1,0 +1,702 @@
+{
+    "id": 67,
+    "alias": "Vayne",
+    "name": "Vayne",
+    "title": "a Caçadora Noturna",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/67.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 23,
+        "armorPerLevel": 4.6,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.35,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 98,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.08,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 232,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VaynePassive",
+            "name": "Caçadora Noturna",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_p.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "Vayne caça implacavelmente os malfeitores, ganhando Velocidade de Movimento ao se deslocar em direção a Campeões inimigos próximos.",
+            "description": "Vayne caça implacavelmente os malfeitores, ganhando 30 de Velocidade de Movimento ao se deslocar em direção a Campeões inimigos próximos.",
+            "markup": "Vayne caça implacavelmente os malfeitores, ganhando <number of=\"MovementSpeed\">30</number> de Velocidade de Movimento ao se deslocar em direção a Campeões inimigos próximos.",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "VayneTumble",
+            "name": "Rolamento",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Vayne dá uma cambalhota, equilibrando-se para efetuar seu próximo disparo. Seu próximo ataque causará dano adicional.",
+            "description": "Vayne faz um rolamento curto e causa 85/95/105/115/125% DdA (+50% PdH) de Dano Físico adicional no próximo Ataque.\nEsta Habilidade ativa efeitos ao causar dano.",
+            "markup": "Vayne faz um rolamento curto e causa <physicalDamage><number of=\"ADRatioBonus\">85/95/105/115/125% DdA (+50% PdH)</number> de Dano Físico</physicalDamage> adicional no próximo Ataque.<br><br><rules>Esta Habilidade ativa efeitos ao causar dano.</rules>",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "Percentagem de multiplicador de DdA",
+                    "text": "85/95/105/115/125%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "CanBonusDamageCrit": [
+                    0
+                ],
+                "Duration": [
+                    3
+                ],
+                "TotalADRatio": [
+                    0.85,
+                    0.95,
+                    1.05,
+                    1.15,
+                    1.25
+                ]
+            },
+            "formulas": {
+                "ADRatioBonus": {
+                    "text": "85/95/105/115/125% DdA (+50% PdH)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "85/95/105/115/125% DdA",
+                            "values": [
+                                0.85,
+                                0.95,
+                                1.05,
+                                1.15,
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TotalADRatio": [
+                            0.5,
+                            0.6,
+                            0.7,
+                            0.8,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioBonus": {
+                            "text": "50/60/70/80/90% DdA (+50% PdH)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "50/60/70/80/90% DdA",
+                                    "values": [
+                                        0.5,
+                                        0.6,
+                                        0.7,
+                                        0.8,
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PdH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vayne faz um rolamento curto e causa 50/60/70/80/90% DdA (+50% PdH) de Dano Físico adicional no próximo Ataque.\nEsta Habilidade ativa efeitos ao causar dano.",
+                    "markup": "Vayne faz um rolamento curto e causa <physicalDamage><number of=\"ADRatioBonus\">50/60/70/80/90% DdA (+50% PdH)</number> de Dano Físico</physicalDamage> adicional no próximo Ataque.<br><br><rules>Esta Habilidade ativa efeitos ao causar dano.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VayneSilveredBolts",
+            "name": "Dardos de Prata",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_w.png",
+            "ranks": 5,
+            "costText": "Passiva",
+            "range": [
+                750
+            ],
+            "summary": "Vayne aprimora suas flechas com um metal raro, tóxico a qualquer coisa maligna. A cada terceiro ataque consecutivo ou habilidade contra o mesmo alvo causa um percentual da Vida máxima do alvo como Dano Verdadeiro adicional.",
+            "description": "Passivo: cada terceiro Ataque ou Habilidade consecutivo contra um inimigo causa 4/5.5/7/8.5/10% da Vida máxima como Dano Verdadeiro adicional.",
+            "details": "Causa um mínimo de 40/55/70/85/100 de dano.\nCausa 140/155/170/185/200 de dano contra monstros da selva.",
+            "markup": "<spellPassive>Passivo</spellPassive>: cada terceiro Ataque ou Habilidade consecutivo contra um inimigo causa <trueDamage><number of=\"TotalDamage\" times=\"100\" unit=\"%\">4/5.5/7/8.5/10%</number> da Vida máxima como Dano Verdadeiro</trueDamage> adicional.",
+            "levelUp": [
+                {
+                    "name": "Percentagem de Dano Verdadeiro",
+                    "text": "4/5.5/7/8.5/10%"
+                },
+                {
+                    "name": "Dano mínimo",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Dano em Monstro",
+                    "text": "140/155/170/185/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "DamageFloor": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DamageVsMonsters": [
+                    140,
+                    155,
+                    170,
+                    185,
+                    200
+                ],
+                "DebuffDuration": [
+                    3.5
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.055,
+                    0.07,
+                    0.085,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "4/5.5/7/8.5/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.055,
+                                0.07,
+                                0.085,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthRatio": [
+                            0.03,
+                            0.035,
+                            0.04,
+                            0.045,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "3/3.5/4/4.5/5%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045,
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passivo: cada terceiro Ataque ou Habilidade consecutivo contra um inimigo causa 3/3.5/4/4.5/5% da Vida máxima como Dano Verdadeiro adicional.",
+                    "markup": "<spellPassive>Passivo</spellPassive>: cada terceiro Ataque ou Habilidade consecutivo contra um inimigo causa <trueDamage><number of=\"TotalDamage\" times=\"100\" unit=\"%\">3/3.5/4/4.5/5%</number> da Vida máxima como Dano Verdadeiro</trueDamage> adicional."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VayneCondemn",
+            "name": "Condenar",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Vayne puxa uma pesada besta de suas costas e dispara um gigantesco projétil em seu alvo, arremessando-o para trás e causando dano. Caso colida com terreno, ele fica empalado, o que lhe causa dano adicional e atordoamento.",
+            "description": "Vayne dispara um projétil que Empurra e causa 50/85/120/155/190 (+50% DdA adicional) de Dano Físico. Se o alvo colidir com um terreno, ele sofrerá 75/127.5/180/232.5/285 (+75% DdA adicional) de Dano Físico adicional e será Atordoado por 1.5s.",
+            "markup": "Vayne dispara um projétil que <status>Empurra</status> e causa <physicalDamage><number of=\"TotalDamage\">50/85/120/155/190 (+50% DdA adicional)</number> de Dano Físico</physicalDamage>. Se o alvo colidir com um terreno, ele sofrerá <physicalDamage><number of=\"EmpoweredDamageTT\">75/127.5/180/232.5/285 (+75% DdA adicional)</number> de Dano Físico adicional</physicalDamage> e será <status>Atordoado</status> por <number of=\"StunDuration\">1.5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Dano",
+                    "text": "50/85/120/155/190"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "KnockbackDistance": [
+                    475
+                ],
+                "StunDamage": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageTT": {
+                    "text": "75/127.5/180/232.5/285 (+75% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                127.5,
+                                180,
+                                232.5,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% DdA adicional",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+50% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% DdA adicional",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VayneCondemnMissile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VayneInquisition",
+            "name": "Hora Final",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Preparando-se para um confronto épico, Vayne recebe Dano de Ataque aumentado, invisibilidade durante o Rolamento, Tempo de Recarga do Rolamento reduzido e mais Velocidade de Movimento adicional de Caçadora Noturna",
+            "description": "Vayne recebe 35/50/65 de Dano de Ataque por 8/10/12s, estendendo-se em 4s sempre que um Campeão a quem ela tiver causado dano for abatido dentro de 3s. Além disso, durante esse efeito:\n• Caçadora Noturna concede 90 de Velocidade de Movimento.\n• O Tempo de Recarga de Rolamento é reduzido em 30/40/50% e concede Invisibilidade por 1s.",
+            "details": "Unidades Invisíveis só podem ser reveladas por torres ou Visão Mágica.\nA duração da Habilidade não pode exceder sua duração máxima.",
+            "markup": "Vayne recebe <physicalDamage><number of=\"BonusAttackDamage\">35/50/65</number> de Dano de Ataque</physicalDamage> por <number of=\"BaseDuration\">8/10/12</number>s, estendendo-se em <number of=\"DurationToAdd\">4</number>s sempre que um Campeão a quem ela tiver causado dano for abatido dentro de <number of=\"DamagedMarkerDuration\">3</number>s. Além disso, durante esse efeito:<li><spellName>Caçadora Noturna</spellName> concede <speed><number of=\"MovementSpeed\">90</number> de Velocidade de Movimento</speed>.<li>O Tempo de Recarga de <spellName>Rolamento</spellName> é reduzido em <number of=\"TumbleCDReduction\" unit=\"%\">30/40/50%</number> e concede <keywordStealth>Invisibilidade</keywordStealth> por <number of=\"TumbleStealthDuration\">1</number>s.",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Duração",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "DdA adicional",
+                    "text": "35/50/65"
+                },
+                {
+                    "name": "Redução de Tempo de Recarga de Rolamento",
+                    "text": "30/40/50%"
+                }
+            ],
+            "values": {
+                "BaseDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "BonusAttackDamage": [
+                    35,
+                    50,
+                    65
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "DurationToAdd": [
+                    4
+                ],
+                "MovementSpeed": [
+                    90
+                ],
+                "TumbleCDReduction": [
+                    30,
+                    40,
+                    50
+                ],
+                "TumbleStealthDuration": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusAttackDamage": [
+                            10,
+                            20,
+                            30
+                        ]
+                    },
+                    "description": "Vayne recebe 10/20/30 de Dano de Ataque por 8/10/12s, estendendo-se em 4s sempre que um Campeão a quem ela tiver causado dano for abatido dentro de 3s. Além disso, durante esse efeito:\n• Caçadora Noturna concede 90 de Velocidade de Movimento.\n• O Tempo de Recarga de Rolamento é reduzido em 30/40/50% e concede Invisibilidade por 1s.",
+                    "markup": "Vayne recebe <physicalDamage><number of=\"BonusAttackDamage\">10/20/30</number> de Dano de Ataque</physicalDamage> por <number of=\"BaseDuration\">8/10/12</number>s, estendendo-se em <number of=\"DurationToAdd\">4</number>s sempre que um Campeão a quem ela tiver causado dano for abatido dentro de <number of=\"DamagedMarkerDuration\">3</number>s. Além disso, durante esse efeito:<li><spellName>Caçadora Noturna</spellName> concede <speed><number of=\"MovementSpeed\">90</number> de Velocidade de Movimento</speed>.<li>O Tempo de Recarga de <spellName>Rolamento</spellName> é reduzido em <number of=\"TumbleCDReduction\" unit=\"%\">30/40/50%</number> e concede <keywordStealth>Invisibilidade</keywordStealth> por <number of=\"TumbleStealthDuration\">1</number>s."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Furtividade"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02622
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

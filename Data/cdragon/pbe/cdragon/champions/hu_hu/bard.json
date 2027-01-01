@@ -1,0 +1,1365 @@
+{
+    "id": 432,
+    "alias": "Bard",
+    "name": "Bard",
+    "title": "a vigyázó vándor",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/432.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 103,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BardPTooltip_D_nS",
+            "name": "Útra hívás",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_passive.png",
+            "ranks": 1,
+            "summary": "Énkék: Bard alacsonyabb rendű szellemeket vonz magához, akik bónusz varázssebzést okozva segítik az alaptámadásait. Ha Bard elég csengettyűt gyűjt össze, az énkék területre ható sebzést okoznak, és lelassítják az eltalált ellenfeleket.\nCsengettyűk: véletlenszerűen ősi csengettyűk jelennek meg, amelyeket Bard begyűjthet. Ezek tapasztalatot adnak, manát töltenek vissza, és növelik a harcon kívüli mozgási sebességet.",
+            "description": "Bard magához vonzza a térképen véletlenszerűen megjelenő csengettyűket. Amikor Bard egy csengettyű közelébe kerül, felveszi azt, és a következő 20 másodpercben 24% mozgási sebességre tesz szert harcon kívül (10 alkalommal halmozódhat), @f1@ tapasztalati pontot kap, valamint visszanyeri a maximális manája 12%-át.\nBard @f5@ másodpercenként egy énkét vonz magához (legfeljebb: @f4@). Bard támadásai felemésztik az énkéket, további 30 (+40% varázserő) plusz 5 csengettyűnként 6 varázssebzést okozva, illetve további hatásokat alkalmaznak az összegyűjtött csengettyűk számától függően.",
+            "details": "Az énkék megjelenési ideje és maximális száma a csengettyűk számával nő.\n5 begyűjtött csengettyűnél az énkék 1 másodpercre @f2@%-kal lelassítják a célpontot.\n15 csengettyűnél az énkék az ellenfél körüli és mögötti területen is kifejtik a hatásukat.\n35 csengettyűnél megnő a hatóterület.\nA bónusz mozgási sebesség maximális értéke 150%.\nAz 5. perc után a megszerzett tapasztalat mennyisége 1 percenként eggyel növekszik.",
+            "markup": "Bard magához vonzza a térképen véletlenszerűen megjelenő <font color='#cccc00'>csengettyűket</font>. Amikor Bard egy <font color='#cccc00'>csengettyű</font> közelébe kerül, felveszi azt, és a következő <number of=\"SpeedStackDuration\">20</number> másodpercben <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> mozgási sebességre</speed> tesz szert harcon kívül (<number of=\"MaxSpeedStacks\">10</number> alkalommal halmozódhat), @f1@ tapasztalati pontot kap, valamint visszanyeri <scaleMana>a maximális manája <number of=\"TooltipManaRestore\" unit=\"%\">12%</number>-át</scaleMana>.<br><br>Bard @f5@ másodpercenként egy <font color='#FF9900'>énkét</font> vonz magához (legfeljebb: @f4@). Bard támadásai felemésztik az <font color='#FF9900'>énkéket</font>, további <magicDamage><number of=\"MeepDamageNoChime\">30 (+40% varázserő)</number> plusz <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>csengettyűnként</font> <number of=\"DamagePerCheckpoint\">6</number> varázssebzést</magicDamage> okozva, illetve további hatásokat alkalmaznak az összegyűjtött <font color='#cccc00'>csengettyűk</font> számától függően.",
+            "values": {
+                "BaseMeepDamage": [
+                    30
+                ],
+                "BaseMeepSpawnCD": [
+                    8
+                ],
+                "ChimesPerUpgrade": [
+                    5
+                ],
+                "DamagePerCheckpoint": [
+                    6
+                ],
+                "MaxSpeedStacks": [
+                    10
+                ],
+                "MeepAPRatio": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SpeedStackDuration": [
+                    20
+                ],
+                "TooltipChimeDamageCheckpoint": [
+                    5
+                ],
+                "TooltipMSMax": [
+                    150
+                ],
+                "TooltipMSPerStack": [
+                    24
+                ],
+                "TooltipManaRestore": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ChimesForSlowUpgrade": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashAreaUpgrade": {
+                    "text": "35",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashDamageUpgrade": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "MeepDamageNoChime": {
+                    "text": "30 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% varázserő",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard magához vonzza a térképen véletlenszerűen megjelenő csengettyűket. Amikor Bard egy csengettyű közelébe kerül, felveszi azt, és a következő 20 másodpercben 24% mozgási sebességre tesz szert harcon kívül (10 alkalommal halmozódhat), @f1@ tapasztalati pontot kap, valamint visszanyeri a maximális manája 12%-át.\nBard @f5@ másodpercenként egy énkét vonz magához (legfeljebb: @f4@). Bard támadásai felemésztik az énkéket, további 30 (+50% varázserő) plusz 3 csengettyűnként 6 varázssebzést okozva, illetve további hatásokat alkalmaznak az összegyűjtött csengettyűk számától függően.",
+                    "markup": "Bard magához vonzza a térképen véletlenszerűen megjelenő <font color='#cccc00'>csengettyűket</font>. Amikor Bard egy <font color='#cccc00'>csengettyű</font> közelébe kerül, felveszi azt, és a következő <number of=\"SpeedStackDuration\">20</number> másodpercben <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> mozgási sebességre</speed> tesz szert harcon kívül (<number of=\"MaxSpeedStacks\">10</number> alkalommal halmozódhat), @f1@ tapasztalati pontot kap, valamint visszanyeri <scaleMana>a maximális manája <number of=\"TooltipManaRestore\" unit=\"%\">12%</number>-át</scaleMana>.<br><br>Bard @f5@ másodpercenként egy <font color='#FF9900'>énkét</font> vonz magához (legfeljebb: @f4@). Bard támadásai felemésztik az <font color='#FF9900'>énkéket</font>, további <magicDamage><number of=\"MeepDamageNoChime\">30 (+50% varázserő)</number> plusz <number of=\"TooltipChimeDamageCheckpoint\">3</number> <font color='#cccc00'>csengettyűnként</font> <number of=\"DamagePerCheckpoint\">6</number> varázssebzést</magicDamage> okozva, illetve további hatásokat alkalmaznak az összegyűjtött <font color='#cccc00'>csengettyűk</font> számától függően."
+                },
+                "BRAWL": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% varázserő",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard magához vonzza a térképen véletlenszerűen megjelenő csengettyűket. Amikor Bard egy csengettyű közelébe kerül, felveszi azt, és a következő 20 másodpercben 24% mozgási sebességre tesz szert harcon kívül (10 alkalommal halmozódhat), @f1@ tapasztalati pontot kap, valamint visszanyeri a maximális manája 12%-át.\nBard @f5@ másodpercenként egy énkét vonz magához (legfeljebb: @f4@). Bard támadásai felemésztik az énkéket, további 30 (+50% varázserő) plusz 5 csengettyűnként 6 varázssebzést okozva, illetve további hatásokat alkalmaznak az összegyűjtött csengettyűk számától függően.",
+                    "markup": "Bard magához vonzza a térképen véletlenszerűen megjelenő <font color='#cccc00'>csengettyűket</font>. Amikor Bard egy <font color='#cccc00'>csengettyű</font> közelébe kerül, felveszi azt, és a következő <number of=\"SpeedStackDuration\">20</number> másodpercben <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> mozgási sebességre</speed> tesz szert harcon kívül (<number of=\"MaxSpeedStacks\">10</number> alkalommal halmozódhat), @f1@ tapasztalati pontot kap, valamint visszanyeri <scaleMana>a maximális manája <number of=\"TooltipManaRestore\" unit=\"%\">12%</number>-át</scaleMana>.<br><br>Bard @f5@ másodpercenként egy <font color='#FF9900'>énkét</font> vonz magához (legfeljebb: @f4@). Bard támadásai felemésztik az <font color='#FF9900'>énkéket</font>, további <magicDamage><number of=\"MeepDamageNoChime\">30 (+50% varázserő)</number> plusz <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>csengettyűnként</font> <number of=\"DamagePerCheckpoint\">6</number> varázssebzést</magicDamage> okozva, illetve további hatásokat alkalmaznak az összegyűjtött <font color='#cccc00'>csengettyűk</font> számától függően."
+                },
+                "CHERRY": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% varázserő",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard magához vonzza a térképen véletlenszerűen megjelenő csengettyűket. Amikor Bard egy csengettyű közelébe kerül, felveszi azt, és a következő 20 másodpercben 24% mozgási sebességre tesz szert harcon kívül (10 alkalommal halmozódhat), @f1@ tapasztalati pontot kap, valamint visszanyeri a maximális manája 12%-át.\nBard @f5@ másodpercenként egy énkét vonz magához (legfeljebb: @f4@). Bard támadásai felemésztik az énkéket, további 30 (+50% varázserő) plusz 5 csengettyűnként 6 varázssebzést okozva, illetve további hatásokat alkalmaznak az összegyűjtött csengettyűk számától függően.",
+                    "markup": "Bard magához vonzza a térképen véletlenszerűen megjelenő <font color='#cccc00'>csengettyűket</font>. Amikor Bard egy <font color='#cccc00'>csengettyű</font> közelébe kerül, felveszi azt, és a következő <number of=\"SpeedStackDuration\">20</number> másodpercben <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> mozgási sebességre</speed> tesz szert harcon kívül (<number of=\"MaxSpeedStacks\">10</number> alkalommal halmozódhat), @f1@ tapasztalati pontot kap, valamint visszanyeri <scaleMana>a maximális manája <number of=\"TooltipManaRestore\" unit=\"%\">12%</number>-át</scaleMana>.<br><br>Bard @f5@ másodpercenként egy <font color='#FF9900'>énkét</font> vonz magához (legfeljebb: @f4@). Bard támadásai felemésztik az <font color='#FF9900'>énkéket</font>, további <magicDamage><number of=\"MeepDamageNoChime\">30 (+50% varázserő)</number> plusz <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>csengettyűnként</font> <number of=\"DamagePerCheckpoint\">6</number> varázssebzést</magicDamage> okozva, illetve további hatásokat alkalmaznak az összegyűjtött <font color='#cccc00'>csengettyűk</font> számától függően."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseMeepSpawnCD": [
+                            5
+                        ],
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "DamagePerCheckpoint": [
+                            10
+                        ],
+                        "MeepAPRatio": [
+                            0.67
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+67% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "67% varázserő",
+                                    "values": [
+                                        0.67
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard magához vonzza a térképen véletlenszerűen megjelenő csengettyűket. Amikor Bard egy csengettyű közelébe kerül, felveszi azt, és a következő 20 másodpercben 24% mozgási sebességre tesz szert harcon kívül (10 alkalommal halmozódhat), @f1@ tapasztalati pontot kap, valamint visszanyeri a maximális manája 12%-át.\nBard @f5@ másodpercenként egy énkét vonz magához (legfeljebb: @f4@). Bard támadásai felemésztik az énkéket, további 30 (+67% varázserő) plusz 3 csengettyűnként 10 varázssebzést okozva, illetve további hatásokat alkalmaznak az összegyűjtött csengettyűk számától függően.",
+                    "markup": "Bard magához vonzza a térképen véletlenszerűen megjelenő <font color='#cccc00'>csengettyűket</font>. Amikor Bard egy <font color='#cccc00'>csengettyű</font> közelébe kerül, felveszi azt, és a következő <number of=\"SpeedStackDuration\">20</number> másodpercben <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> mozgási sebességre</speed> tesz szert harcon kívül (<number of=\"MaxSpeedStacks\">10</number> alkalommal halmozódhat), @f1@ tapasztalati pontot kap, valamint visszanyeri <scaleMana>a maximális manája <number of=\"TooltipManaRestore\" unit=\"%\">12%</number>-át</scaleMana>.<br><br>Bard @f5@ másodpercenként egy <font color='#FF9900'>énkét</font> vonz magához (legfeljebb: @f4@). Bard támadásai felemésztik az <font color='#FF9900'>énkéket</font>, további <magicDamage><number of=\"MeepDamageNoChime\">30 (+67% varázserő)</number> plusz <number of=\"TooltipChimeDamageCheckpoint\">3</number> <font color='#cccc00'>csengettyűnként</font> <number of=\"DamagePerCheckpoint\">10</number> varázssebzést</magicDamage> okozva, illetve további hatásokat alkalmaznak az összegyűjtött <font color='#cccc00'>csengettyűk</font> számától függően."
+                },
+                "URF": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard magához vonzza a térképen véletlenszerűen megjelenő csengettyűket. Amikor Bard egy csengettyű közelébe kerül, felveszi azt, és a következő 20 másodpercben 24% mozgási sebességre tesz szert harcon kívül (10 alkalommal halmozódhat), @f1@ tapasztalati pontot kap, valamint visszanyeri a maximális manája 12%-át.\nBard @f5@ másodpercenként egy énkét vonz magához (legfeljebb: @f4@). Bard támadásai felemésztik az énkéket, további 30 (+40% varázserő) plusz 2 csengettyűnként 6 varázssebzést okozva, illetve további hatásokat alkalmaznak az összegyűjtött csengettyűk számától függően.",
+                    "markup": "Bard magához vonzza a térképen véletlenszerűen megjelenő <font color='#cccc00'>csengettyűket</font>. Amikor Bard egy <font color='#cccc00'>csengettyű</font> közelébe kerül, felveszi azt, és a következő <number of=\"SpeedStackDuration\">20</number> másodpercben <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> mozgási sebességre</speed> tesz szert harcon kívül (<number of=\"MaxSpeedStacks\">10</number> alkalommal halmozódhat), @f1@ tapasztalati pontot kap, valamint visszanyeri <scaleMana>a maximális manája <number of=\"TooltipManaRestore\" unit=\"%\">12%</number>-át</scaleMana>.<br><br>Bard @f5@ másodpercenként egy <font color='#FF9900'>énkét</font> vonz magához (legfeljebb: @f4@). Bard támadásai felemésztik az <font color='#FF9900'>énkéket</font>, további <magicDamage><number of=\"MeepDamageNoChime\">30 (+40% varázserő)</number> plusz <number of=\"TooltipChimeDamageCheckpoint\">2</number> <font color='#cccc00'>csengettyűnként</font> <number of=\"DamagePerCheckpoint\">6</number> varázssebzést</magicDamage> okozva, illetve további hatásokat alkalmaznak az összegyűjtött <font color='#cccc00'>csengettyűk</font> számától függően."
+                }
+            },
+            "live": [
+                "f1",
+                "f5",
+                "f4",
+                "f2"
+            ],
+            "missiles": [
+                {
+                    "spell": "BardPChimePickupLinesMissile",
+                    "movement": "time",
+                    "travelTime": 0.25,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "BardPSpiritMissile",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "BardQ",
+            "name": "Kozmikus kötelék",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Bard egy lövedéket lő ki, amely lelassítja az első eltalált ellenfelet, majd továbbhalad. Ha ezután eltalál egy falat, elkábítja az első célpontot, ha pedig egy újabb ellenfelet ér, akkor mindkét célpont elkábul.",
+            "description": "Bard energialövedéket bocsát ki, amely 80/125/170/215/260 (+100% varázserő) varázssebzést okoz az első két eltalált ellenfélnek. Az első eltalált célpontot 1/1.2/1.4/1.6/1.8 másodpercre 60%-kal lelassítja.\nHa a lövedék egy második ellenfélnek vagy falnak ütközik, az összes eltalált ellenfelet elkábítja 1/1.2/1.4/1.6/1.8 másodpercre.",
+            "markup": "Bard energialövedéket bocsát ki, amely <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% varázserő)</number> varázssebzést</magicDamage> okoz az első két eltalált ellenfélnek. Az első eltalált célpontot <number of=\"SlowDuration\">1/1.2/1.4/1.6/1.8</number> másodpercre <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number>-kal <status>lelassítja</status>.<br><br>Ha a lövedék egy második ellenfélnek vagy falnak ütközik, az összes eltalált ellenfelet <status>elkábítja</status> <number of=\"StunDuration\">1/1.2/1.4/1.6/1.8</number> másodpercre.<br>",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Lassítás időtartama",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "Kábítás időtartama",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ],
+                "StunDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "Bard energialövedéket bocsát ki, amely 80/125/170/215/260 (+100% varázserő) varázssebzést okoz az első két eltalált ellenfélnek. Az első eltalált célpontot 1.6/1.7/1.8/1.9/2 másodpercre 60%-kal lelassítja.\nHa a lövedék egy második ellenfélnek vagy falnak ütközik, az összes eltalált ellenfelet elkábítja 1.6/1.7/1.8/1.9/2 másodpercre.",
+                    "markup": "Bard energialövedéket bocsát ki, amely <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% varázserő)</number> varázssebzést</magicDamage> okoz az első két eltalált ellenfélnek. Az első eltalált célpontot <number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number> másodpercre <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number>-kal <status>lelassítja</status>.<br><br>Ha a lövedék egy második ellenfélnek vagy falnak ütközik, az összes eltalált ellenfelet <status>elkábítja</status> <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number> másodpercre.<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "Bard energialövedéket bocsát ki, amely 80/125/170/215/260 (+100% varázserő) varázssebzést okoz az első két eltalált ellenfélnek. Az első eltalált célpontot 1.6/1.7/1.8/1.9/2 másodpercre 60%-kal lelassítja.\nHa a lövedék egy második ellenfélnek vagy falnak ütközik, az összes eltalált ellenfelet elkábítja 1.6/1.7/1.8/1.9/2 másodpercre.",
+                    "markup": "Bard energialövedéket bocsát ki, amely <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% varázserő)</number> varázssebzést</magicDamage> okoz az első két eltalált ellenfélnek. Az első eltalált célpontot <number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number> másodpercre <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number>-kal <status>lelassítja</status>.<br><br>Ha a lövedék egy második ellenfélnek vagy falnak ütközik, az összes eltalált ellenfelet <status>elkábítja</status> <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number> másodpercre.<br>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BardQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "BardQMissile2",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BardW",
+            "name": "Az Őrző szentélye",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_w.png",
+            "ranks": 5,
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18
+            ],
+            "range": [
+                800
+            ],
+            "summary": "Megidéz egy életerőt visszatöltő szentélyt, amely gyorsan feltöltődik, majd azonnal eltűnik, amint meggyógyította és felgyorsította az első szövetségest, aki megérintette.",
+            "description": "Bard egy életerőt visszatöltő szentélyt hoz létre, amely 20/22.5/25/27.5/30% (+6% / 100 varázserő) mozgási sebességet biztosít (1.5 másodperc alatt fokozatosan megszűnik), és legalább 25/50/75/100/125 (+40% varázserő) életerőt tölt vissza az első szövetségesnek, aki a területére lép. A szentély 5 másodperccel a kihelyezése után teljesen feltöltődik, ekkor 50/87.5/125/162.5/200 (+70% varázserő) életerőt tölt vissza.\nBardnak egyszerre 3 szentélye lehet aktív. Ha ellenséges hős lép be, a szentély azonnal elpusztul.\nA képességnek 2 töltete van.\nJelenleg aktív szentélyek: @f1@ / @f2@",
+            "markup": "Bard egy életerőt visszatöltő szentélyt hoz létre, amely <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 varázserő)</number> mozgási sebességet</speed> biztosít (<number of=\"MoveSpeed_Duration\">1.5</number> másodperc alatt fokozatosan megszűnik), és legalább <healing><number of=\"InitialHeal\">25/50/75/100/125 (+40% varázserő)</number> életerőt</healing> tölt vissza az első szövetségesnek, aki a területére lép. A szentély <number of=\"ChargeupTime\">5</number> másodperccel a kihelyezése után teljesen feltöltődik, ekkor <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+70% varázserő)</number> életerőt</healing> tölt vissza.<br><br>Bardnak egyszerre <number of=\"MaxPacks\">3</number> szentélye lehet aktív. Ha ellenséges hős lép be, a szentély azonnal elpusztul.<br><br>A képességnek <number of=\"Ammo_Limit\">2</number> töltete van.<br><br>Jelenleg aktív szentélyek: @f1@ / @f2@",
+            "levelUp": [
+                {
+                    "name": "Alapgyógyítás",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Maximális gyógyítás",
+                    "text": "50/87.5/125/162.5/200"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio_Max": [
+                    0.7
+                ],
+                "APRatio_Min": [
+                    0.4
+                ],
+                "Ammo_Cooldown": [
+                    18
+                ],
+                "Ammo_Limit": [
+                    2
+                ],
+                "ChargeupTime": [
+                    5
+                ],
+                "HealingMult": [
+                    1
+                ],
+                "MaxPacks": [
+                    3
+                ],
+                "MaximumHeal": [
+                    50,
+                    87.5,
+                    125,
+                    162.5,
+                    200
+                ],
+                "MinimumHeal": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "MoveSpeed_Base": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "MoveSpeed_Duration": [
+                    1.5
+                ],
+                "MoveSpeed_Ratio": [
+                    0.0006
+                ]
+            },
+            "formulas": {
+                "Calc_MoveSpeed": {
+                    "text": "20/22.5/25/27.5/30% (+6% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.225,
+                                0.25,
+                                0.275,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 varázserő",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                },
+                "InitialHeal": {
+                    "text": "25/50/75/100/125 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxHeal": {
+                    "text": "50/87.5/125/162.5/200 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                87.5,
+                                125,
+                                162.5,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% varázserő",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% varázserő",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard egy életerőt visszatöltő szentélyt hoz létre, amely 20/22.5/25/27.5/30% (+6% / 100 varázserő) mozgási sebességet biztosít (1.5 másodperc alatt fokozatosan megszűnik), és legalább 25/50/75/100/125 (+60% varázserő) életerőt tölt vissza az első szövetségesnek, aki a területére lép. A szentély 5 másodperccel a kihelyezése után teljesen feltöltődik, ekkor 50/87.5/125/162.5/200 (+90% varázserő) életerőt tölt vissza.\nBardnak egyszerre 3 szentélye lehet aktív. Ha ellenséges hős lép be, a szentély azonnal elpusztul.\nA képességnek 2 töltete van.\nJelenleg aktív szentélyek: @f1@ / @f2@",
+                    "markup": "Bard egy életerőt visszatöltő szentélyt hoz létre, amely <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 varázserő)</number> mozgási sebességet</speed> biztosít (<number of=\"MoveSpeed_Duration\">1.5</number> másodperc alatt fokozatosan megszűnik), és legalább <healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% varázserő)</number> életerőt</healing> tölt vissza az első szövetségesnek, aki a területére lép. A szentély <number of=\"ChargeupTime\">5</number> másodperccel a kihelyezése után teljesen feltöltődik, ekkor <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% varázserő)</number> életerőt</healing> tölt vissza.<br><br>Bardnak egyszerre <number of=\"MaxPacks\">3</number> szentélye lehet aktív. Ha ellenséges hős lép be, a szentély azonnal elpusztul.<br><br>A képességnek <number of=\"Ammo_Limit\">2</number> töltete van.<br><br>Jelenleg aktív szentélyek: @f1@ / @f2@"
+                },
+                "CHERRY": {
+                    "values": {
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "ChargeupTime": [
+                            2.5
+                        ],
+                        "HealingMult": [
+                            2
+                        ],
+                        "MaxPacks": [
+                            33
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.0008
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "20/22.5/25/27.5/30% (+8% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.225,
+                                        0.25,
+                                        0.275,
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 varázserő",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "50/100/150/200/250 (+80% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% varázserő",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "100/175/250/325/400 (+140% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        175,
+                                        250,
+                                        325,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% varázserő",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard egy életerőt visszatöltő szentélyt hoz létre, amely 20/22.5/25/27.5/30% (+8% / 100 varázserő) mozgási sebességet biztosít (1.5 másodperc alatt fokozatosan megszűnik), és legalább 50/100/150/200/250 (+80% varázserő) életerőt tölt vissza az első szövetségesnek, aki a területére lép. A szentély 2.5 másodperccel a kihelyezése után teljesen feltöltődik, ekkor 100/175/250/325/400 (+140% varázserő) életerőt tölt vissza.\nBardnak egyszerre 33 szentélye lehet aktív. Ha ellenséges hős lép be, a szentély azonnal elpusztul.\nA képességnek 2 töltete van.\nJelenleg aktív szentélyek: @f1@ / @f2@",
+                    "markup": "Bard egy életerőt visszatöltő szentélyt hoz létre, amely <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+8% / 100 varázserő)</number> mozgási sebességet</speed> biztosít (<number of=\"MoveSpeed_Duration\">1.5</number> másodperc alatt fokozatosan megszűnik), és legalább <healing><number of=\"InitialHeal\">50/100/150/200/250 (+80% varázserő)</number> életerőt</healing> tölt vissza az első szövetségesnek, aki a területére lép. A szentély <number of=\"ChargeupTime\">2.5</number> másodperccel a kihelyezése után teljesen feltöltődik, ekkor <healing><number of=\"MaxHeal\">100/175/250/325/400 (+140% varázserő)</number> életerőt</healing> tölt vissza.<br><br>Bardnak egyszerre <number of=\"MaxPacks\">33</number> szentélye lehet aktív. Ha ellenséges hős lép be, a szentély azonnal elpusztul.<br><br>A képességnek <number of=\"Ammo_Limit\">2</number> töltete van.<br><br>Jelenleg aktív szentélyek: @f1@ / @f2@"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "MoveSpeed_Base": [
+                            0.25,
+                            0.275,
+                            0.3,
+                            0.325,
+                            0.35
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.00075
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "25/27.5/30/32.5/35% (+7.5% / 100 varázserő)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7.5% / 100 varázserő",
+                                    "values": [
+                                        0.00075
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% varázserő",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% varázserő",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard egy életerőt visszatöltő szentélyt hoz létre, amely 25/27.5/30/32.5/35% (+7.5% / 100 varázserő) mozgási sebességet biztosít (1.5 másodperc alatt fokozatosan megszűnik), és legalább 25/50/75/100/125 (+60% varázserő) életerőt tölt vissza az első szövetségesnek, aki a területére lép. A szentély 5 másodperccel a kihelyezése után teljesen feltöltődik, ekkor 50/87.5/125/162.5/200 (+90% varázserő) életerőt tölt vissza.\nBardnak egyszerre 3 szentélye lehet aktív. Ha ellenséges hős lép be, a szentély azonnal elpusztul.\nA képességnek 2 töltete van.\nJelenleg aktív szentélyek: @f1@ / @f2@",
+                    "markup": "Bard egy életerőt visszatöltő szentélyt hoz létre, amely <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+7.5% / 100 varázserő)</number> mozgási sebességet</speed> biztosít (<number of=\"MoveSpeed_Duration\">1.5</number> másodperc alatt fokozatosan megszűnik), és legalább <healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% varázserő)</number> életerőt</healing> tölt vissza az első szövetségesnek, aki a területére lép. A szentély <number of=\"ChargeupTime\">5</number> másodperccel a kihelyezése után teljesen feltöltődik, ekkor <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% varázserő)</number> életerőt</healing> tölt vissza.<br><br>Bardnak egyszerre <number of=\"MaxPacks\">3</number> szentélye lehet aktív. Ha ellenséges hős lép be, a szentély azonnal elpusztul.<br><br>A képességnek <number of=\"Ammo_Limit\">2</number> töltete van.<br><br>Jelenleg aktív szentélyek: @f1@ / @f2@"
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BardE",
+            "name": "Varázsút",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20.5,
+                19,
+                17.5,
+                16
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Bard térkaput nyit egy közeli tereptárgyon. Ezen belépve mind szövetségesei, mind ellenfelei egyirányú utat tehetnek meg a kapu másik oldalára.",
+            "description": "Bard 10 másodpercre egyirányú átjárót hoz létre egy tereptárgyon keresztül. A bejárat közelébe kerülve bármelyik hős átkelhet az átjárón.",
+            "details": "A szövetségesek az ellenfeleknél 33%-kal gyorsabban haladnak.",
+            "markup": "Bard <number of=\"DoorDuration\">10</number> másodpercre egyirányú átjárót hoz létre egy tereptárgyon keresztül. A bejárat közelébe kerülve bármelyik hős átkelhet az átjárón.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "22/20.5/19/17.5/16"
+                }
+            ],
+            "values": {
+                "BaseTravelSpeed": [
+                    900
+                ],
+                "DoorDuration": [
+                    10
+                ],
+                "FriendlyMovementBonusPercentage": [
+                    33
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "FriendlyMovementBonusPercentage": [
+                            50
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "terrainLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BardR",
+            "name": "A Sors keze",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3400
+            ],
+            "summary": "Bard spirituális energiát zúdít a kijelölt területre, ahol minden eltalált hős, minion, szörny és torony sztázisállapotba kerül egy rövid időre.",
+            "description": "Bard védelmező mágiával tölti meg a kijelölt területet, 2.5 másodpercre Sztázisba helyezve minden egységet és építményt.",
+            "details": "A sztázisban lévő hősök nem mozdulhatnak vagy cselekedhetnek, és nem lehet őket megcélozni, sem megsebezni.",
+            "markup": "Bard védelmező mágiával tölti meg a kijelölt területet, <number of=\"RStasisDuration\">2.5</number> másodpercre Sztázisba helyezve minden egységet és építményt.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "RStasisDuration": [
+                    2.5
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BardRMissileFixedTravelTime",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange1",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange2",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange3",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange4",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange5",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3400
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Tömegirányítás",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02089
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BardBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BardCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,905 @@
+{
+    "id": 254,
+    "alias": "Vi",
+    "name": "Βάι",
+    "title": "η Τιμωρός του Πιλτόβερ",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/254.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 30,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 105,
+        "healthRegen": 2,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 295,
+        "manaPerLevel": 65,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViPassive",
+            "name": "Ασπίδα Κρούσης",
+            "icon": "game/assets/characters/vi/hud/icons2d/vipassive.png",
+            "ranks": 1,
+            "summary": "Η Βάι φορτίζει σταδιακά μια ασπίδα. Η ασπίδα μπορεί να ενεργοποιηθεί χτυπώντας έναν εχθρό με μια ικανότητα.",
+            "description": "Η Βάι αποκτά 10% μέγιστης Ζωής Ασπίδα για 3 δευτ. αφού χτυπήσει έναν εχθρό ή ένα κτίριο με μια ενεργοποιημένη ικανότητα.",
+            "details": "Ο Χρόνος Επαναφόρτισης αυτής της ικανότητας είναι 16–7.5 (Επίπεδο 1–18) δευτ. και μειώνεται κατά 4 δευτ., όταν η Βάι ενεργοποιεί τα Διατρητικά Χτυπήματα.",
+            "markup": "Η Βάι αποκτά <shield><number of=\"TotalShield\">10% μέγιστης Ζωής</number> Ασπίδα</shield> για <number of=\"ShieldDuration\">3</number> δευτ. αφού χτυπήσει έναν εχθρό ή ένα κτίριο με μια ενεργοποιημένη ικανότητα.",
+            "values": {
+                "CDReductionOn3Hit": [
+                    4
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "16–7.5 (Επίπεδο 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                15.5,
+                                15,
+                                14.5,
+                                14,
+                                13.5,
+                                13,
+                                12.5,
+                                12,
+                                11.5,
+                                11,
+                                10.5,
+                                10,
+                                9.5,
+                                9,
+                                8.5,
+                                8,
+                                7.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "10% μέγιστης Ζωής",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% μέγιστης Ζωής",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViQ",
+            "name": "Σούπερ Γροθιά",
+            "icon": "game/assets/characters/vi/hud/icons2d/viq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Μάνα",
+            "range": [
+                250
+            ],
+            "summary": "Η Βάι φορτίζει τα γάντια της και εξαπολύει μια καταστρεπτική γροθιά που την ωθεί προς τα εμπρός. Οι εχθροί που χτυπά ωθούνται προς τα πίσω και συσσωρεύουν μια στοίβα Διατρητικών Χτυπημάτων.",
+            "description": "Έναρξη φόρτισης: Η Βάι αρχίζει να φορτίζει μια πανίσχυρη γροθιά, Επιβραδύνοντας τον εαυτό της κατά 15%.\nΕκτόξευση: Η Βάι ορμάει προς τα εμπρός προκαλώντας από 40/60/80/100/120 (+60% μπόνους Ζημιάς Επίθεσης) έως 100/150/200/250/300 (+150% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά, με βάση τον χρόνο φόρτισης, και εφαρμόζοντας Διατρητικά Χτυπήματα σε όλους τους εχθρούς που χτυπάει. Η Βάι σταματά όταν συγκρουστεί με έναν αντίπαλο Ήρωα και τον Απωθεί .",
+            "details": "Οι υπόλοιπες μονάδες εκτός Ηρώων που δέχονται χτύπημα έλκονται προς τη Βάι.\nΕάν η φόρτιση διακοπεί, η ικανότητα αυτή μπαίνει σε Χρόνο Επαναφόρτισης 3 δευτ.",
+            "markup": "<charge>Έναρξη φόρτισης:</charge> Η Βάι αρχίζει να φορτίζει μια πανίσχυρη γροθιά, <status>Επιβραδύνοντας</status> τον εαυτό της κατά <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Εκτόξευση:</release> Η Βάι ορμάει προς τα εμπρός προκαλώντας από <physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+60% μπόνους Ζημιάς Επίθεσης)</number> έως <number of=\"MaxDamageTooltip\">100/150/200/250/300 (+150% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage>, με βάση τον χρόνο φόρτισης, και εφαρμόζοντας <spellName>Διατρητικά Χτυπήματα</spellName> σε όλους τους εχθρούς που χτυπάει. Η Βάι σταματά όταν συγκρουστεί με έναν αντίπαλο Ήρωα και <status>τον</status> Απωθεί <status></status>.",
+            "levelUp": [
+                {
+                    "name": "Ελάχιστη ζημιά",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Μέγιστη ζημιά",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "CanceledRefundTime": [
+                    3
+                ],
+                "ChargeDuration": [
+                    6
+                ],
+                "DashWallCheating": [
+                    50
+                ],
+                "ExtraDashRangeAtMaxCharge": [
+                    475
+                ],
+                "KnockbackDuration": [
+                    0.75
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MaxDamageMult": [
+                    2.5
+                ],
+                "MinDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "MinDashRange": [
+                    250
+                ],
+                "MinionDamageMult": [
+                    1
+                ],
+                "SelfSlow": [
+                    15
+                ],
+                "VFXChargeDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "100/150/200/250/300 (+150% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/60/80/100/120 (+60% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageTooltip": {
+                            "text": "100/150/200/250/300 (+175% μπόνους Ζημιάς Επίθεσης)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "175% μπόνους Ζημιάς Επίθεσης",
+                                    "values": [
+                                        1.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "40/60/80/100/120 (+70% μπόνους Ζημιάς Επίθεσης)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% μπόνους Ζημιάς Επίθεσης",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Έναρξη φόρτισης: Η Βάι αρχίζει να φορτίζει μια πανίσχυρη γροθιά, Επιβραδύνοντας τον εαυτό της κατά 15%.\nΕκτόξευση: Η Βάι ορμάει προς τα εμπρός προκαλώντας από 40/60/80/100/120 (+70% μπόνους Ζημιάς Επίθεσης) έως 100/150/200/250/300 (+175% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά, με βάση τον χρόνο φόρτισης, και εφαρμόζοντας Διατρητικά Χτυπήματα σε όλους τους εχθρούς που χτυπάει. Η Βάι σταματά όταν συγκρουστεί με έναν αντίπαλο Ήρωα και τον Απωθεί .",
+                    "markup": "<charge>Έναρξη φόρτισης:</charge> Η Βάι αρχίζει να φορτίζει μια πανίσχυρη γροθιά, <status>Επιβραδύνοντας</status> τον εαυτό της κατά <number of=\"SelfSlow\" unit=\"%\">15%</number>.<br><br><release>Εκτόξευση:</release> Η Βάι ορμάει προς τα εμπρός προκαλώντας από <physicalDamage><number of=\"TotalDamage\">40/60/80/100/120 (+70% μπόνους Ζημιάς Επίθεσης)</number> έως <number of=\"MaxDamageTooltip\">100/150/200/250/300 (+175% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage>, με βάση τον χρόνο φόρτισης, και εφαρμόζοντας <spellName>Διατρητικά Χτυπήματα</spellName> σε όλους τους εχθρούς που χτυπάει. Η Βάι σταματά όταν συγκρουστεί με έναν αντίπαλο Ήρωα και <status>τον</status> Απωθεί <status></status>."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViW",
+            "name": "Διατρητικά Χτυπήματα",
+            "icon": "game/assets/characters/vi/hud/icons2d/viw.png",
+            "ranks": 5,
+            "costText": "Παθητική",
+            "range": [
+                750
+            ],
+            "summary": "Οι γροθιές της Βάι σπάνε τη Θωράκιση του αντιπάλου, προκαλώντας μπόνους ζημιά και δίνοντάς της επιπλέον Ταχύτητα Επίθεσης.",
+            "description": "Παθητική: Κάθε τρίτη επίθεση στον ίδιο στόχο προκαλεί επιπλέον Σωματική Ζημιά ίση με4/5/6/7/8% (+3.5% / 100 μπόνους Ζημιάς Επίθεσης) της μέγιστης Ζωής του στόχου, αφαιρεί 20% Θωράκιση και δίνει στη Βάι 30/35/40/45/50% Ταχύτητα Επίθεσης για 4 δευτ. Μειώνει επίσης τον υπόλοιπο Χρόνο Επαναφόρτισης της Ασπίδας Κρούσης κατά 4 δευτ.",
+            "details": "Προκαλεί έως 300 ζημιά ενάντια σε τέρατα της Ζούγκλας.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Κάθε τρίτη επίθεση στον ίδιο στόχο προκαλεί επιπλέον <physicalDamage>Σωματική Ζημιά ίση με<number of=\"TotalDamageTooltip\" times=\"100\" unit=\"%\">4/5/6/7/8% (+3.5% / 100 μπόνους Ζημιάς Επίθεσης)</number> της μέγιστης Ζωής του στόχου</physicalDamage>, αφαιρεί <scaleArmor><number of=\"ShredAmount\" unit=\"%\">20%</number> Θωράκιση</scaleArmor> και δίνει στη Βάι <attackSpeed><number of=\"AttackSpeed\" unit=\"%\">30/35/40/45/50%</number> Ταχύτητα Επίθεσης</attackSpeed> για <number of=\"SharedBuffsDuration\">4</number> δευτ. Μειώνει επίσης τον υπόλοιπο Χρόνο Επαναφόρτισης της <spellName>Ασπίδας Κρούσης</spellName> κατά <number of=\"ViPassive:CDReductionOn3Hit\">4</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά βάσει μέγιστης Ζωής",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "Ταχύτητα Επίθεσης",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADCoefficient": [
+                    0.035
+                ],
+                "AttackSpeed": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MarkerBuffDuration": [
+                    4
+                ],
+                "MaxHealthDamage": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "SharedBuffsDuration": [
+                    4
+                ],
+                "ShredAmount": [
+                    20
+                ],
+                "StacksBeforeEffect": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "4/5/6/7/8% (+3.5% / 100 μπόνους Ζημιάς Επίθεσης)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "ViPassive:CDReductionOn3Hit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViE",
+            "name": "Ανελέητη Δύναμη",
+            "icon": "game/assets/characters/vi/hud/icons2d/vie.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                26,
+                32,
+                38,
+                44,
+                50
+            ],
+            "costText": "26/32/38/44/50 Μάνα",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "summary": "Η επόμενη επίθεση της Βάι διαπερνά τον στόχο της και προκαλεί ζημιά στους εχθρούς πίσω από αυτόν.",
+            "description": "Η επόμενη επίθεση της Βάι προκαλεί 10/35/60/85/110 (+110% Ζημιάς Επίθεσης) (+100% Ισχύος Ικανότητας) Σωματική Ζημιά στον στόχο και στους εχθρούς πίσω του.\nΗ ικανότητα αυτή έχει 2 φορτίσεις (ανανεώνονται κάθε 12/11/10/9/8 δευτ.)",
+            "markup": "Η επόμενη επίθεση της Βάι προκαλεί <physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+110% Ζημιάς Επίθεσης) (+100% Ισχύος Ικανότητας)</number> Σωματική Ζημιά</physicalDamage> στον στόχο και στους εχθρούς πίσω του.<br><br>Η ικανότητα αυτή έχει 2 φορτίσεις (ανανεώνονται κάθε 12/11/10/9/8 δευτ.)",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "10/35/60/85/110"
+                },
+                {
+                    "name": "Χρόνος Φόρτισης",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "26/32/38/44/50"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.1
+                ],
+                "AttackBuffDuration": [
+                    6
+                ],
+                "BaseDamage": [
+                    10,
+                    35,
+                    60,
+                    85,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "StaticCooldown": [
+                    1
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "10/35/60/85/110 (+110% Ζημιάς Επίθεσης) (+100% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                35,
+                                60,
+                                85,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% Ζημιάς Επίθεσης",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% Ισχύος Ικανότητας",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "1",
+                    "parts": [
+                        {
+                            "values": [
+                                -1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "10/35/60/85/110 (+100% Ζημιάς Επίθεσης) (+100% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        35,
+                                        60,
+                                        85,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% Ζημιάς Επίθεσης",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% Ισχύος Ικανότητας",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Η επόμενη επίθεση της Βάι προκαλεί 10/35/60/85/110 (+100% Ζημιάς Επίθεσης) (+100% Ισχύος Ικανότητας) Σωματική Ζημιά στον στόχο και στους εχθρούς πίσω του.\nΗ ικανότητα αυτή έχει 2 φορτίσεις (ανανεώνονται κάθε 12/11/10/9/8 δευτ.)",
+                    "markup": "Η επόμενη επίθεση της Βάι προκαλεί <physicalDamage><number of=\"TotalDamageTooltip\">10/35/60/85/110 (+100% Ζημιάς Επίθεσης) (+100% Ισχύος Ικανότητας)</number> Σωματική Ζημιά</physicalDamage> στον στόχο και στους εχθρούς πίσω του.<br><br>Η ικανότητα αυτή έχει 2 φορτίσεις (ανανεώνονται κάθε 12/11/10/9/8 δευτ.)"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViR",
+            "name": "Σταμάτα και Παραδώσου",
+            "icon": "game/assets/characters/vi/hud/icons2d/vir.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                800
+            ],
+            "summary": "Η Βάι εφορμά σε έναν εχθρό, απωθώντας όλους όσους βρίσκονται στον δρόμο της. Όταν φτάσει τον στόχο της, τον εκτοξεύει στον αέρα, κάνει ένα άλμα προς αυτόν και τον γκρεμίζει στο έδαφος.",
+            "description": "Η Βάι ξεχωρίζει έναν αντίπαλο Ήρωα, τον αποκαλύπτει και εφορμά ασταμάτητα προς το μέρος του. Όταν τον φτάσει, η Βάι τον Εκτοξεύει στον αέρα για 1.3 δευτ. και προκαλεί 150/250/350 (+90% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά.\nΤυχόν άλλοι αντίπαλοι που συγκρούονται με τη Βάι πετάγονται στο πλάι και Ακινητοποιούνται για 0.75 δευτ.",
+            "markup": "Η Βάι ξεχωρίζει έναν αντίπαλο Ήρωα, τον αποκαλύπτει και εφορμά ασταμάτητα προς το μέρος του. Όταν τον φτάσει, η Βάι τον <status> Εκτοξεύει στον αέρα</status> για <number of=\"RStunDuration\">1.3</number> δευτ. και προκαλεί <physicalDamage><number of=\"Damage\">150/250/350 (+90% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage>.<br><br>Τυχόν άλλοι αντίπαλοι που συγκρούονται με τη Βάι πετάγονται στο πλάι και <status>Ακινητοποιούνται</status> για <number of=\"SecondaryTargetStunDuration\">0.75</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Βασική ζημιά",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "RBaseSpeed": [
+                    800
+                ],
+                "RBonusADRatio": [
+                    0.9
+                ],
+                "RStunDuration": [
+                    1.3
+                ],
+                "SecondaryTargetDamageMultiplier": [
+                    1
+                ],
+                "SecondaryTargetKnockbackDistance": [
+                    350
+                ],
+                "SecondaryTargetKnockbackDuration": [
+                    0.25
+                ],
+                "SecondaryTargetStunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+90% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "150/250/350 (+90% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            150,
+                            200,
+                            250
+                        ],
+                        "RBonusADRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "150/200/250 (+60% μπόνους Ζημιάς Επίθεσης)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% μπόνους Ζημιάς Επίθεσης",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondaryTargetDamage": {
+                            "text": "150/200/250 (+60% μπόνους Ζημιάς Επίθεσης)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% μπόνους Ζημιάς Επίθεσης",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Η Βάι ξεχωρίζει έναν αντίπαλο Ήρωα, τον αποκαλύπτει και εφορμά ασταμάτητα προς το μέρος του. Όταν τον φτάσει, η Βάι τον Εκτοξεύει στον αέρα για 1.3 δευτ. και προκαλεί 150/200/250 (+60% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά.\nΤυχόν άλλοι αντίπαλοι που συγκρούονται με τη Βάι πετάγονται στο πλάι και Ακινητοποιούνται για 0.75 δευτ.",
+                    "markup": "Η Βάι ξεχωρίζει έναν αντίπαλο Ήρωα, τον αποκαλύπτει και εφορμά ασταμάτητα προς το μέρος του. Όταν τον φτάσει, η Βάι τον <status> Εκτοξεύει στον αέρα</status> για <number of=\"RStunDuration\">1.3</number> δευτ. και προκαλεί <physicalDamage><number of=\"Damage\">150/200/250 (+60% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage>.<br><br>Τυχόν άλλοι αντίπαλοι που συγκρούονται με τη Βάι πετάγονται στο πλάι και <status>Ακινητοποιούνται</status> για <number of=\"SecondaryTargetStunDuration\">0.75</number> δευτ."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Κατάδυση",
+        "Αυτόματες Επιθέσεις"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02637
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.36,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical"
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

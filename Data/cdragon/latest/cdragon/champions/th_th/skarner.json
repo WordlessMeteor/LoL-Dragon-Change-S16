@@ -1,0 +1,979 @@
+{
+    "id": 72,
+    "alias": "Skarner",
+    "name": "Skarner",
+    "title": "ราชันแห่งบรรพกาล",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/72.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SkarnerPassive",
+            "name": "Threads of Vibration",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_passive.png",
+            "ranks": 1,
+            "summary": "การโจมตีปกติของ Skarner รวมถึงสกิล Shattered Earth, Upheaval และ Impale จะทำให้ติดสแตค Quaking เมื่อสะสมสแตค Quaking จนเต็ม ศัตรูจะได้รับความเสียหายเวทจากพลังชีวิตสูงสุดตลอดระยะเวลาสกิล",
+            "description": "การโจมตีปกติของ Skarner รวมถึงสกิล Shattered Earth, Upheaval และ Impale จะทำให้ติดสแตค Quaking เป็นเวลา 4 วินาที เมื่อสะสมสแตค Quaking ครบ 3 สแตค ศัตรูจะได้รับความเสียหายเวทจากพลังชีวิตสูงสุด 5–9% (เลเวล 1–18) ตลอดระยะเวลาสกิล",
+            "details": "ความเสียหายทั้งหมดกับมอนสเตอร์จะจำกัดที่ 100–300 (เลเวล 1–18) หน่วย",
+            "markup": "การโจมตีปกติของ Skarner รวมถึงสกิล <spellName>Shattered Earth</spellName>, <spellName>Upheaval</spellName> และ <spellName>Impale</spellName> จะทำให้ติดสแตค <keywordMajor>Quaking</keywordMajor> เป็นเวลา <number of=\"Duration\">4</number> วินาที เมื่อสะสมสแตค <keywordMajor>Quaking</keywordMajor> ครบ <number of=\"StacksToTriggerPassive\">3</number> สแตค ศัตรูจะได้รับ<magicDamage>ความเสียหายเวทจากพลังชีวิตสูงสุด <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">5–9% (เลเวล 1–18)</number> </magicDamage>ตลอดระยะเวลาสกิล",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "StacksToTriggerPassive": [
+                    3
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageMonsterCap": {
+                    "text": "100–300 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "5–9% (เลเวล 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.0523529,
+                                0.0547059,
+                                0.0570588,
+                                0.0594118,
+                                0.0617647,
+                                0.0641176,
+                                0.0664706,
+                                0.0688235,
+                                0.0711765,
+                                0.0735294,
+                                0.0758824,
+                                0.0782353,
+                                0.0805882,
+                                0.0829412,
+                                0.0852941,
+                                0.0876471,
+                                0.09
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SkarnerQ",
+            "name": "Shattered Earth / Upheaval",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                6.75,
+                5.5,
+                4.25,
+                3
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 มานา",
+            "summary": "Skarner กระชากหินก้อนใหญ่จากพื้นโลกเพื่อเสริมพลังการโจมตี และสามารถขว้างหินที่ทรงพลังนี้ออกไปข้างหน้าได้",
+            "description": "Skarner กระชากหินก้อนใหญ่จากพื้นโลกเพื่อเสริมพลังการโจมตี 3 ครั้งถัดไปของเขา ด้วยความเร็วโจมตี 20/25/30/35/40% และสร้างความเสียหายกายภาพ 10/20/30/40/50 (+90% โบนัสพลังโจมตี) (+3% โบนัสพลังชีวิต) หน่วยแก่ศัตรูรอบข้าง การโจมตีครั้งสุดท้ายของเขาจะสร้างความเสียหายกายภาพเพิ่มเติมจากพลังชีวิตสูงสุด 11% และสโลว์ศัตรู 40% เป็นเวลา 1 วินาที\nกดใช้ซ้ำ: Skarner สิ้นสุดความสามารถนี้และขว้างหินของเขาออกไป สร้างความเสียหายกายภาพจากพลังชีวิตสูงสุด 10/20/30/40/50 (+90% โบนัสพลังโจมตี) (+3% โบนัสพลังชีวิต) หน่วย + 11% และนอกจากนี้ จะสโลว์ศัตรูตัวแรกที่โดนรวมถึงศัตรูทุกตัวในบริเวณ 40% เป็นเวลา 1 วินาที",
+            "details": "ความเสียหายตามพลังชีวิตเป็นเปอร์เซ็นต์กับมอนสเตอร์จะจำกัดที่ 150/200/250/300/350 หน่วย\nสกิลนี้สร้างความเสียหาย 100% ให้กับสิ่งปลูกสร้าง",
+            "markup": "Skarner กระชากหินก้อนใหญ่จากพื้นโลกเพื่อเสริมพลังการโจมตี 3 ครั้งถัดไปของเขา ด้วย<attackSpeed>ความเร็วโจมตี <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></attackSpeed> และสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"AbilityDamage\">10/20/30/40/50 (+90% โบนัสพลังโจมตี) (+3% โบนัสพลังชีวิต)</number> หน่วย</physicalDamage>แก่ศัตรูรอบข้าง การโจมตีครั้งสุดท้ายของเขาจะสร้าง<physicalDamage>ความเสียหายกายภาพเพิ่มเติมจากพลังชีวิตสูงสุด <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">11%</number></physicalDamage> และ<status>สโลว์</status>ศัตรู <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> เป็นเวลา <number of=\"SlowDuration\">1</number> วินาที<br><br><recast>กดใช้ซ้ำ:</recast> Skarner สิ้นสุดความสามารถนี้และขว้างหินของเขาออกไป สร้าง<physicalDamage>ความเสียหายกายภาพจากพลังชีวิตสูงสุด <number of=\"AbilityDamage\">10/20/30/40/50 (+90% โบนัสพลังโจมตี) (+3% โบนัสพลังชีวิต)</number> หน่วย + <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">11%</number></physicalDamage> และนอกจากนี้ จะ<status>สโลว์</status>ศัตรูตัวแรกที่โดนรวมถึงศัตรูทุกตัวในบริเวณ <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> เป็นเวลา <number of=\"SlowDuration\">1</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "ความเร็วโจมตี",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "ความเสียหายสูงสุดกับมอนสเตอร์",
+                    "text": "150/200/250/300/350"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "8/6.75/5.5/4.25/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "AttackRadius": [
+                    300
+                ],
+                "AttackRange": [
+                    25
+                ],
+                "AttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusHealthRatio": [
+                    0.03
+                ],
+                "MaxHPPercent": [
+                    0.11
+                ],
+                "MonsterDamageCap": [
+                    150,
+                    200,
+                    250,
+                    300,
+                    350
+                ],
+                "RockHoldDuration": [
+                    5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    0.4
+                ],
+                "TurretDamageMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "AbilityDamage": {
+                    "text": "10/20/30/40/50 (+90% โบนัสพลังโจมตี) (+3% โบนัสพลังชีวิต)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% โบนัสพลังโจมตี",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3% โบนัสพลังชีวิต",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1.5
+                        ],
+                        "BaseDamage": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ],
+                        "MaxHPPercent": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "AbilityDamage": {
+                            "text": "20/40/60/80/100 (+150% โบนัสพลังโจมตี) (+3% โบนัสพลังชีวิต)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% โบนัสพลังโจมตี",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "3% โบนัสพลังชีวิต",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner กระชากหินก้อนใหญ่จากพื้นโลกเพื่อเสริมพลังการโจมตี 3 ครั้งถัดไปของเขา ด้วยความเร็วโจมตี 20/25/30/35/40% และสร้างความเสียหายกายภาพ 20/40/60/80/100 (+150% โบนัสพลังโจมตี) (+3% โบนัสพลังชีวิต) หน่วยแก่ศัตรูรอบข้าง การโจมตีครั้งสุดท้ายของเขาจะสร้างความเสียหายกายภาพเพิ่มเติมจากพลังชีวิตสูงสุด 12% และสโลว์ศัตรู 40% เป็นเวลา 1 วินาที\nกดใช้ซ้ำ: Skarner สิ้นสุดความสามารถนี้และขว้างหินของเขาออกไป สร้างความเสียหายกายภาพจากพลังชีวิตสูงสุด 20/40/60/80/100 (+150% โบนัสพลังโจมตี) (+3% โบนัสพลังชีวิต) หน่วย + 12% และนอกจากนี้ จะสโลว์ศัตรูตัวแรกที่โดนรวมถึงศัตรูทุกตัวในบริเวณ 40% เป็นเวลา 1 วินาที",
+                    "markup": "Skarner กระชากหินก้อนใหญ่จากพื้นโลกเพื่อเสริมพลังการโจมตี 3 ครั้งถัดไปของเขา ด้วย<attackSpeed>ความเร็วโจมตี <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></attackSpeed> และสร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"AbilityDamage\">20/40/60/80/100 (+150% โบนัสพลังโจมตี) (+3% โบนัสพลังชีวิต)</number> หน่วย</physicalDamage>แก่ศัตรูรอบข้าง การโจมตีครั้งสุดท้ายของเขาจะสร้าง<physicalDamage>ความเสียหายกายภาพเพิ่มเติมจากพลังชีวิตสูงสุด <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">12%</number></physicalDamage> และ<status>สโลว์</status>ศัตรู <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> เป็นเวลา <number of=\"SlowDuration\">1</number> วินาที<br><br><recast>กดใช้ซ้ำ:</recast> Skarner สิ้นสุดความสามารถนี้และขว้างหินของเขาออกไป สร้าง<physicalDamage>ความเสียหายกายภาพจากพลังชีวิตสูงสุด <number of=\"AbilityDamage\">20/40/60/80/100 (+150% โบนัสพลังโจมตี) (+3% โบนัสพลังชีวิต)</number> หน่วย + <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">12%</number></physicalDamage> และนอกจากนี้ จะ<status>สโลว์</status>ศัตรูตัวแรกที่โดนรวมถึงศัตรูทุกตัวในบริเวณ <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> เป็นเวลา <number of=\"SlowDuration\">1</number> วินาที"
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SkarnerQClawAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        50
+                    ]
+                },
+                {
+                    "spell": "SkarnerQRockThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SkarnerW",
+            "name": "Seismic Bastion",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 มานา",
+            "range": [
+                700
+            ],
+            "summary": "Skarner ได้รับโล่ป้องกัน และสร้างแผ่นดินไหวที่ทำให้เกิดความเสียหายด้วยคลื่นกระแทก และสโลว์ศัตรู",
+            "description": "Skarner ได้รับโล่ป้องกัน 8% พลังชีวิตสูงสุด หน่วย เป็นเวลา 2.5 วินาที และทำให้แผ่นดินไหวที่จะสร้างความเสียหายเวท 50/70/90/110/130 (+80% พลังเวท) หน่วย และสโลว์ศัตรูที่อยู่ใกล้เคียง 20% เป็นเวลา 1 วินาที",
+            "markup": "Skarner ได้รับ<shield>โล่ป้องกัน <number of=\"InitialShield\">8% พลังชีวิตสูงสุด</number> หน่วย</shield> เป็นเวลา <number of=\"ShieldDuration\">2.5</number> วินาที และทำให้แผ่นดินไหวที่จะสร้าง<magicDamage>ความเสียหายเวท <number of=\"Damage\">50/70/90/110/130 (+80% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status>ศัตรูที่อยู่ใกล้เคียง <number of=\"SlowEffect\" times=\"-100\" unit=\"%\">20%</number> เป็นเวลา <number of=\"SlowDuration\">1</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "DamageAPRatio": [
+                    0.8
+                ],
+                "InitialShieldRatio": [
+                    0.08
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowEffect": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/70/90/110/130 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialShield": {
+                    "text": "8% พลังชีวิตสูงสุด",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/70/90/110/130 (+120% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% พลังเวท",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner ได้รับโล่ป้องกัน 8% พลังชีวิตสูงสุด หน่วย เป็นเวลา 2.5 วินาที และทำให้แผ่นดินไหวที่จะสร้างความเสียหายเวท 50/70/90/110/130 (+120% พลังเวท) หน่วย และสโลว์ศัตรูที่อยู่ใกล้เคียง 20% เป็นเวลา 1 วินาที",
+                    "markup": "Skarner ได้รับ<shield>โล่ป้องกัน <number of=\"InitialShield\">8% พลังชีวิตสูงสุด</number> หน่วย</shield> เป็นเวลา <number of=\"ShieldDuration\">2.5</number> วินาที และทำให้แผ่นดินไหวที่จะสร้าง<magicDamage>ความเสียหายเวท <number of=\"Damage\">50/70/90/110/130 (+120% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status>ศัตรูที่อยู่ใกล้เคียง <number of=\"SlowEffect\" times=\"-100\" unit=\"%\">20%</number> เป็นเวลา <number of=\"SlowDuration\">1</number> วินาที"
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "SkarnerW",
+                    "speed": 1650,
+                    "width": 200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SkarnerE",
+            "name": "Ixtal's Impact",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 มานา",
+            "range": [
+                1700
+            ],
+            "summary": "Skarner วิ่งชาร์จไปด้านหน้าและสามารถพุ่งทะลุผ่านกำแพงได้ หากเขาชนเข้ากับแชมเปี้ยนหรือมอนสเตอร์ขนาดใหญ่ เขาจะทุ่มพวกเขากับกำแพงเพื่อสร้างความเสียหายและสตันพวกเขา",
+            "description": "Skarner วิ่งชาร์จไปด้านหน้า สามารถควบคุมได้ตามทิศทางที่เลือกและพุ่งทะลุกำแพงได้ หากเขาชนเข้ากับแชมเปี้ยนหรือมอนสเตอร์ขนาดใหญ่ Skarner จะลากพวกเขาไปด้วย จนสิ้นสุดระยะการชาร์จของเขา\nการพุ่งชนเข้ากับกำแพงพร้อมศัตรูจะเป็นการทุ่มศัตรูลงพื้น สร้างความเสียหายกายภาพ 30/60/90/120/150 (+120% โบนัสพลังโจมตี) (+6% พลังชีวิตสูงสุด) หน่วย และสตันพวกเขาเป็นเวลา 1.1 วินาที\nSkarner สามารถกดใช้ซ้ำสกิลนี้เพื่อหยุดการชาร์จก่อนเวลาได้",
+            "details": "หากสามารถพาศัตรูพุ่งชนกำแพงได้สำเร็จจะลดคูลดาวน์ของสกิลนี้ลง 65%",
+            "markup": "Skarner วิ่งชาร์จไปด้านหน้า สามารถควบคุมได้ตามทิศทางที่เลือกและพุ่งทะลุกำแพงได้ หากเขาชนเข้ากับแชมเปี้ยนหรือมอนสเตอร์ขนาดใหญ่ Skarner จะลากพวกเขาไปด้วย จนสิ้นสุดระยะการชาร์จของเขา<br><br>การพุ่งชนเข้ากับกำแพงพร้อมศัตรูจะเป็นการทุ่มศัตรูลงพื้น สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"PinDamage\">30/60/90/120/150 (+120% โบนัสพลังโจมตี) (+6% พลังชีวิตสูงสุด)</number> หน่วย</physicalDamage> และ<status>สตัน</status>พวกเขาเป็นเวลา <number of=\"StunDuration\">1.1</number> วินาที<br><br>Skarner สามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้เพื่อหยุดการชาร์จก่อนเวลาได้",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "Acceleration": [
+                    100
+                ],
+                "ChargeDuration": [
+                    2.75
+                ],
+                "DistancePostGrab": [
+                    675
+                ],
+                "FinalHitboxDelay": [
+                    0.4
+                ],
+                "GrabHitboxOffset": [
+                    90
+                ],
+                "GrabHitboxRadius": [
+                    160
+                ],
+                "GrabbedMoveSpeedBonus": [
+                    200
+                ],
+                "InitialHitboxOffset": [
+                    90
+                ],
+                "InitialHitboxRadius": [
+                    160
+                ],
+                "InitialSpeed": [
+                    150
+                ],
+                "MaximumSpeed": [
+                    950
+                ],
+                "MinGrabbedSpeed": [
+                    650
+                ],
+                "MinimumQRenew": [
+                    1.5
+                ],
+                "PinBaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "PinDamageRatio": [
+                    0.06
+                ],
+                "RefundPercent": [
+                    0.65
+                ],
+                "SecondHitboxDelay": [
+                    0.3
+                ],
+                "SecondHitboxOffset": [
+                    150
+                ],
+                "SecondHitboxRadius": [
+                    100
+                ],
+                "StunDuration": [
+                    1.1
+                ],
+                "VictimOffsetIncrease": [
+                    200
+                ],
+                "WallRevealRadius": [
+                    650
+                ],
+                "WallWarningRadius": [
+                    1750
+                ]
+            },
+            "formulas": {
+                "PinDamage": {
+                    "text": "30/60/90/120/150 (+120% โบนัสพลังโจมตี) (+6% พลังชีวิตสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% โบนัสพลังโจมตี",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DistancePostGrab": [
+                            1000
+                        ],
+                        "PinBaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "PinDamage": {
+                            "text": "50/80/110/140/170 (+120% โบนัสพลังโจมตี) (+6% พลังชีวิตสูงสุด)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% โบนัสพลังโจมตี",
+                                    "values": [
+                                        1.2
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "6% พลังชีวิตสูงสุด",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner วิ่งชาร์จไปด้านหน้า สามารถควบคุมได้ตามทิศทางที่เลือกและพุ่งทะลุกำแพงได้ หากเขาชนเข้ากับแชมเปี้ยนหรือมอนสเตอร์ขนาดใหญ่ Skarner จะลากพวกเขาไปด้วย จนสิ้นสุดระยะการชาร์จของเขา\nการพุ่งชนเข้ากับกำแพงพร้อมศัตรูจะเป็นการทุ่มศัตรูลงพื้น สร้างความเสียหายกายภาพ 50/80/110/140/170 (+120% โบนัสพลังโจมตี) (+6% พลังชีวิตสูงสุด) หน่วย และสตันพวกเขาเป็นเวลา 1.1 วินาที\nSkarner สามารถกดใช้ซ้ำสกิลนี้เพื่อหยุดการชาร์จก่อนเวลาได้",
+                    "markup": "Skarner วิ่งชาร์จไปด้านหน้า สามารถควบคุมได้ตามทิศทางที่เลือกและพุ่งทะลุกำแพงได้ หากเขาชนเข้ากับแชมเปี้ยนหรือมอนสเตอร์ขนาดใหญ่ Skarner จะลากพวกเขาไปด้วย จนสิ้นสุดระยะการชาร์จของเขา<br><br>การพุ่งชนเข้ากับกำแพงพร้อมศัตรูจะเป็นการทุ่มศัตรูลงพื้น สร้าง<physicalDamage>ความเสียหายกายภาพ <number of=\"PinDamage\">50/80/110/140/170 (+120% โบนัสพลังโจมตี) (+6% พลังชีวิตสูงสุด)</number> หน่วย</physicalDamage> และ<status>สตัน</status>พวกเขาเป็นเวลา <number of=\"StunDuration\">1.1</number> วินาที<br><br>Skarner สามารถ<recast>กดใช้ซ้ำ</recast>สกิลนี้เพื่อหยุดการชาร์จก่อนเวลาได้"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SkarnerECancel",
+                    "name": "Ixtal's Impact",
+                    "icon": "game/assets/characters/skarner/hud/icons2d/skarner_charge_cancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "description": "Skarner จะหยุดชาร์จและปล่อยศัตรูทุกตัวที่ถูกเขาตรึง",
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                1700
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "SkarnerR",
+            "name": "Impale",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                625
+            ],
+            "summary": "Skarner จะฟาดหางของเขาไปด้านหน้าเพื่อหยุดยั้งแชมเปี้ยนศัตรู เมื่อหยุดยั้งสำเร็จ เหยื่อทั้งหมดจะถูกลากไปตามการเคลื่อนที่ของ Skarner",
+            "description": "Skarner จะฟาดหางของเขาไปด้านหน้า สร้างความเสียหายเวท 150/250/350 (+100% พลังเวท) หน่วย และหยุดยั้ง แชมเปี้ยน 3 ตัวแรกที่โดนสกิลนี้เป็นเวลา 1.5 วินาที แชมเปี้ยนที่โดนสกิลจะถูกลากไปตาม การเคลื่อนที่ของ Skarner จนสิ้นสุดระยะเวลาของสกิลนี้\nหาก Skarner ใช้สกิลนี้โดนแชมเปี้ยนอย่างน้อยหนึ่งตัว เขาจะได้รับความเร็วเคลื่อนที่ 40% เป็นเวลา 1.5 วินาที\nหาก Shattered Earth ยังใช้งานอยู่ Skarner จะร่าย Upheaval ออกไปก่อน",
+            "markup": "Skarner จะฟาดหางของเขาไปด้านหน้า สร้าง<magicDamage>ความเสียหายเวท <number of=\"Damage\">150/250/350 (+100% พลังเวท)</number> หน่วย</magicDamage> และ<status>หยุดยั้ง</status> แชมเปี้ยน 3 ตัวแรกที่โดนสกิลนี้เป็นเวลา <number of=\"Duration\">1.5</number> วินาที แชมเปี้ยนที่โดนสกิลจะถูกลากไปตาม การเคลื่อนที่ของ Skarner จนสิ้นสุดระยะเวลาของสกิลนี้<br><br>หาก Skarner ใช้สกิลนี้โดนแชมเปี้ยนอย่างน้อยหนึ่งตัว เขาจะได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">40%</number></speed> เป็นเวลา <number of=\"SpeedBoostDuration\">1.5</number> วินาที<br><br>หาก <spellName>Shattered Earth</spellName> ยังใช้งานอยู่ Skarner จะร่าย <spellName>Upheaval</spellName> ออกไปก่อน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BackwardOffset": [
+                    50
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DropDistance": [
+                    200
+                ],
+                "Duration": [
+                    1.5
+                ],
+                "HitboxEndHalfWidth": [
+                    100
+                ],
+                "HitboxStartHalfWidth": [
+                    175
+                ],
+                "HoldDistance": [
+                    300
+                ],
+                "SpeedBoostAmount": [
+                    0.4
+                ],
+                "SpeedBoostDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            350,
+                            450,
+                            550
+                        ],
+                        "SpeedBoostAmount": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "350/450/550 (+100% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        450,
+                                        550
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% พลังเวท",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner จะฟาดหางของเขาไปด้านหน้า สร้างความเสียหายเวท 350/450/550 (+100% พลังเวท) หน่วย และหยุดยั้ง แชมเปี้ยน 3 ตัวแรกที่โดนสกิลนี้เป็นเวลา 1.5 วินาที แชมเปี้ยนที่โดนสกิลจะถูกลากไปตาม การเคลื่อนที่ของ Skarner จนสิ้นสุดระยะเวลาของสกิลนี้\nหาก Skarner ใช้สกิลนี้โดนแชมเปี้ยนอย่างน้อยหนึ่งตัว เขาจะได้รับความเร็วเคลื่อนที่ 60% เป็นเวลา 1.5 วินาที\nหาก Shattered Earth ยังใช้งานอยู่ Skarner จะร่าย Upheaval ออกไปก่อน",
+                    "markup": "Skarner จะฟาดหางของเขาไปด้านหน้า สร้าง<magicDamage>ความเสียหายเวท <number of=\"Damage\">350/450/550 (+100% พลังเวท)</number> หน่วย</magicDamage> และ<status>หยุดยั้ง</status> แชมเปี้ยน 3 ตัวแรกที่โดนสกิลนี้เป็นเวลา <number of=\"Duration\">1.5</number> วินาที แชมเปี้ยนที่โดนสกิลจะถูกลากไปตาม การเคลื่อนที่ของ Skarner จนสิ้นสุดระยะเวลาของสกิลนี้<br><br>หาก Skarner ใช้สกิลนี้โดนแชมเปี้ยนอย่างน้อยหนึ่งตัว เขาจะได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">60%</number></speed> เป็นเวลา <number of=\"SpeedBoostDuration\">1.5</number> วินาที<br><br>หาก <spellName>Shattered Earth</spellName> ยังใช้งานอยู่ Skarner จะร่าย <spellName>Upheaval</spellName> ออกไปก่อน"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                625
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "ควบคุมการเคลื่อนไหว",
+        "ตัวเปิด"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00636
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SkarnerBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

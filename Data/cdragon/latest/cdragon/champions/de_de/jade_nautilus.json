@@ -1,0 +1,770 @@
+{
+    "id": 60111,
+    "alias": "Jade_Nautilus",
+    "name": "Nautilus",
+    "title": "Der Titan der Tiefen",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60111.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 55.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.613,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.613,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 86,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 50,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NautilusPassive",
+            "name": "Wuchtiger Hieb",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "Nautilus' normale Angriffe verursachen zusätzlichen normalen Schaden und machen seine Ziele bewegungsunfähig. Dieser Effekt kann gegen dasselbe Ziel nur einmal alle paar Sekunden eintreten.",
+            "description": "Nautilus' erster Angriff gegen ein Ziel verursacht 8–110 (Stufe 1–18) zusätzlichen normalen Schaden und das Ziel wird 0.5/0.75/1 (Stufe 1/7/13) Sekunden lang festgehalten.\nDieser Effekt hat eine Abklingzeit von 9.75 Sekunden.",
+            "markup": "Nautilus' erster Angriff gegen ein Ziel verursacht <physicalDamage><number of=\"BonusDamage\">8–110 (Stufe 1–18)</number> zusätzlichen normalen Schaden</physicalDamage> und das Ziel wird <number of=\"RootDuration\">0.5/0.75/1 (Stufe 1/7/13)</number> Sekunden lang <status>festgehalten</status>.<br><br>Dieser Effekt hat eine Abklingzeit von <number of=\"PerTargetCD\">9.75</number> Sekunden.",
+            "formulas": {
+                "BonusDamage": {
+                    "text": "8–110 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110
+                            ]
+                        }
+                    ]
+                },
+                "PerTargetCD": {
+                    "text": "9.75",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.5/0.75/1 (Stufe 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NautilusQ",
+            "name": "Schlepphaken",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Nautilus wirft seinen Anker nach vorne. Trifft er einen Champion, zieht er sich und den Gegner zusammen. Trifft er auf Terrain, zieht sich Nautilus stattdessen zum Anker und die Abklingzeit von „Schlepphaken“ wird verringert.",
+            "description": "Nautilus wirft seinen Anker nach vorne. Trifft er einen Gegner, zieht Nautilus sich selbst und das Ziel zusammen, wodurch es 60/105/150/195/240 (+75% AP) magischen Schaden erleidet und kurzzeitig betäubt wird.\nTrifft er stattdessen Terrain, zieht sich Nautilus nach vorn und die Abklingzeit dieser Fähigkeit wird um 50% verringert.",
+            "markup": "Nautilus wirft seinen Anker nach vorne. Trifft er einen Gegner, zieht Nautilus sich selbst und das Ziel zusammen, wodurch es <magicDamage><number of=\"QDamageCalc\">60/105/150/195/240 (+75% AP)</number> magischen Schaden</magicDamage> erleidet und kurzzeitig <status>betäubt</status> wird.<br><br>Trifft er stattdessen Terrain, <status>zieht</status> sich Nautilus nach vorn und die Abklingzeit dieser Fähigkeit wird um <number of=\"TerrainCDR\" times=\"100\" unit=\"%\">50%</number> verringert.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "60/105/150/195/240 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusQ_Missile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NautilusW",
+            "name": "Zorn des Titanen",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Nautilus erhält vorübergehend einen Schild. Während er abgeschirmt wird, fügen seine Angriffe dem Ziel und umstehenden Gegnern Schaden über Zeit zu.",
+            "description": "Nautilus umgibt sich mit dunklen Energien, die ihm 10 Sekunden lang einen Schild in Höhe von 100/150/200/250/300 (+15% zusätzliches Leben) gewähren.\nSolange der Schild aktiv ist, fügen die Angriffe von Nautilus dem Ziel und Gegnern in der Nähe 2 Sekunden lang 40/65/90/115/140 (+40% AP) magischen Schaden zu.",
+            "markup": "Nautilus umgibt sich mit dunklen Energien, die ihm <number of=\"ShieldDuration\">10</number> Sekunden lang einen <shield>Schild in Höhe von <number of=\"ShieldCalc\">100/150/200/250/300 (+15% zusätzliches Leben)</number></shield> gewähren.<br><br>Solange der <shield>Schild</shield> aktiv ist, fügen die Angriffe von Nautilus dem Ziel und Gegnern in der Nähe <number of=\"DotDuration\">2</number> Sekunden lang <magicDamage><number of=\"DotDamageCalc\">40/65/90/115/140 (+40% AP)</number> magischen Schaden</magicDamage> zu.",
+            "levelUp": [
+                {
+                    "name": "Schildstärke",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Magischer Schaden",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "ShieldBase": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "ShieldDuration": [
+                    10
+                ],
+                "ShieldHealthRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "40/65/90/115/140 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "100/150/200/250/300 (+15% zusätzliches Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% zusätzliches Leben",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NautilusE",
+            "name": "Reißende Flut",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Nautilus schlägt auf den Boden und sorgt dafür, dass die Erde um ihn herum in drei Explosionen aufbricht. Jede Explosion fügt Gegnern Schaden zu und verlangsamt sie.",
+            "description": "Nautilus schlägt auf den Boden und erzeugt drei Explosionen, die jeweils 60/100/140/180/220 (+50% AP) magischen Schaden verursachen und Gegner um 30/35/40/45/50% verlangsamen. Die Verlangsamung fällt im Verlauf von 2 Sekunden ab. Eine Einheit kann durch mehrere Explosionen getroffen werden, erleidet durch zusätzliche Explosionen aber 30/50/70/90/110 (+25% AP) Schaden.",
+            "markup": "Nautilus schlägt auf den Boden und erzeugt drei Explosionen, die jeweils <magicDamage><number of=\"DamageCalc\">60/100/140/180/220 (+50% AP)</number> magischen Schaden</magicDamage> verursachen und Gegner um <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> <status>verlangsamen</status>. Die Verlangsamung fällt im Verlauf von <number of=\"SlowDuration\">2</number> Sekunden ab. Eine Einheit kann durch mehrere Explosionen getroffen werden, erleidet durch zusätzliche Explosionen aber <magicDamage><number of=\"{df5a5e5b}\">30/50/70/90/110 (+25% AP)</number> Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/100/140/180/220 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "50% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{df5a5e5b}": {
+                    "text": "30/50/70/90/110 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusE_Splash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NautilusR",
+            "name": "Tiefenladung",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Nautilus entsendet eine Schockwelle in die Erde, die einen Gegner verfolgt. Diese reißt die darüber liegende Erde auf und stößt Gegner in die Luft. Erreicht sie ihr Ziel, bricht sie hervor, schleudert sein Ziel in die Luft und betäubt es.",
+            "description": "Nautilus entsendet eine Schockwelle, die einen gegnerischen Champion verfolgt, ihm 200/325/450 (+80% AP) magischen Schaden zufügt, ihn hochschleudert und 1/1.5/2 Sekunde(n) lang betäubt. Andere von der Schockwelle getroffene Gegner werden ebenfalls hochgeschleudert, betäubt und erleiden 125/175/225 (+40% AP) magischen Schaden.",
+            "markup": "Nautilus entsendet eine Schockwelle, die einen gegnerischen Champion verfolgt, ihm <magicDamage><number of=\"PrimaryTargetDamage\">200/325/450 (+80% AP)</number> magischen Schaden</magicDamage> zufügt, ihn <status>hochschleudert</status> und <number of=\"StunDuration\">1/1.5/2</number> Sekunde(n) lang <status>betäubt</status>. Andere von der Schockwelle getroffene Gegner werden ebenfalls <status>hochgeschleudert</status>, <status>betäubt</status> und erleiden <magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% AP)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Explosionsschaden",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Betäubungsdauer",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "Kontaktschaden",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "200/325/450 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Initiator",
+        "Massenkontrolle"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

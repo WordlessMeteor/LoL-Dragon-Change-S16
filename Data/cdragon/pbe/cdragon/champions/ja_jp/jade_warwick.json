@@ -1,0 +1,651 @@
+{
+    "id": 60019,
+    "alias": "Jade_Warwick",
+    "name": "ワーウィック",
+    "title": "血の狩人",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60019.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 60.135,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.88,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 526,
+        "healthPerLevel": 98,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 220,
+        "manaPerLevel": 30,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 345,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_WarwickPassive",
+            "name": "終わりなき渇望",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_innerhunger.png",
+            "ranks": 1,
+            "summary": "通常攻撃で自身の体力を回復する。同じ対象に連続で通常攻撃を行うたびに、より多くの体力を奪う。",
+            "description": "通常攻撃が3–16 (レベル 1–18)の追加魔法ダメージを与え、同量の体力を回復する。この効果は連続で命中するたびにスタックしていき、最大3回までスタックする。",
+            "markup": "通常攻撃が<magicDamage><number of=\"OnHitDamage\">3–16 (レベル 1–18)</number>の追加魔法ダメージ</magicDamage>を与え、同量の体力を<healing>回復</healing>する。この効果は連続で命中するたびにスタックしていき、最大3回までスタックする。",
+            "values": {
+                "Jade_WarwickPassiveStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "3–16 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.5,
+                                4,
+                                4.5,
+                                5,
+                                5.5,
+                                6,
+                                6.5,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_WarwickQ",
+            "name": "餓狼",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_severarmor.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 マナ",
+            "summary": "敵ユニットに噛みついて、自身の体力を回復する。",
+            "description": "敵に75/125/175/225/275 (+100% 魔力)か、対象の最大体力の8/10/12/14/16% + 100% 魔力のいずれか大きい方の値の魔法ダメージを与え(モンスターに対しては常に固定ダメージ)、与えたダメージの80%にあたる体力を回復する。",
+            "markup": "敵に<magicDamage><number of=\"TotalFlatDamage\">75/125/175/225/275 (+100% 魔力)</number></magicDamage>か、対象の最大体力の<magicDamage><number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">8/10/12/14/16%</number> + <number of=\"APDamage\">100% 魔力</number></magicDamage>のいずれか大きい方の値の<magicDamage>魔法ダメージ</magicDamage>を与え(モンスターに対しては常に固定ダメージ)、与えたダメージの<number of=\"HealingRatio\" times=\"100\" unit=\"%\">80%</number>にあたる<healing>体力</healing>を回復する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "最大体力 %",
+                    "text": "8/10/12/14/16%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "HealingRatio": [
+                    0.8
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16
+                ]
+            },
+            "formulas": {
+                "APDamage": {
+                    "text": "100% 魔力",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalFlatDamage": {
+                    "text": "75/125/175/225/275 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_WarwickW",
+            "name": "狩人の呼び声",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_frenziedstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                27,
+                24,
+                21,
+                18
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 マナ",
+            "recharge": [
+                3
+            ],
+            "range": [
+                1250
+            ],
+            "summary": "遠吠えを上げ、少しの間、すべての味方チャンピオンの攻撃速度を増加させる。",
+            "description": "遠吠えを上げてすべての味方チャンピオンを鼓舞し、10秒間、自身の攻撃速度を40/50/60/70/80%増加させ、すべての味方チャンピオンの攻撃速度を20/25/30/35/40%増加させる。",
+            "markup": "遠吠えを上げてすべての味方チャンピオンを鼓舞し、<number of=\"AttackSpeedDuration\">10</number>秒間、自身の<attackSpeed>攻撃速度を<number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">40/50/60/70/80%</number>増加</attackSpeed>させ、すべての味方チャンピオンの<attackSpeed>攻撃速度を<number of=\"AllyAttackSpeedMod\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>増加</attackSpeed>させる。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "30/27/24/21/18"
+                },
+                {
+                    "name": "攻撃速度",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "AllyAttackSpeedMod": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    10
+                ],
+                "AttackSpeedMod": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "Range": [
+                    1200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "aroundSelf"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_WarwickE",
+            "name": "血の香",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_bloodscent.png",
+            "ranks": 5,
+            "costText": "固有スキル",
+            "range": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "summary": "自動効果で周囲の弱った敵チャンピオンを感知する。血の匂いに駆り立てられ、驚異的なスピードで移動できるようになる。",
+            "description": "自動効果: 1500/2300/3100/3900/4700以内の体力が50%未満に低下した敵チャンピオンを感知する。体力が低下している敵を感知している間は、移動速度が20/25/30/35/40%増加する。",
+            "markup": "<spellPassive>自動効果: </spellPassive><number of=\"Range\">1500/2300/3100/3900/4700</number>以内の体力が50%未満に低下した敵チャンピオンを感知する。体力が低下している敵を感知している間は、<speed>移動速度が<number of=\"MSBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></speed>増加する。",
+            "levelUp": [
+                {
+                    "name": "探知範囲",
+                    "text": "1500/2300/3100/3900/4700"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "MSBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "Range": [
+                    1500,
+                    2300,
+                    3100,
+                    3900,
+                    4700
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1500,
+                        2300,
+                        3100,
+                        3900,
+                        4700
+                    ]
+                }
+            ],
+            "castRange": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "displayRange": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_WarwickR",
+            "name": "絶狼牙連撃",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_infiniteduress.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                80,
+                70
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 マナ",
+            "range": [
+                625
+            ],
+            "summary": "敵チャンピオンに飛びかかって対象に数秒間サプレッション効果を付与し、魔法ダメージを与える。",
+            "description": "敵チャンピオンの正面に向かってダッシュし、1.8秒間、サプレッション効果を与える。この効果時間中、対象を5回攻撃し、合計180/300/420 (+200% 増加攻撃力)の魔法ダメージを与える(通常攻撃時効果が5回発動する)。\n効果時間中、ライフスティールが30%増加する。",
+            "markup": "敵チャンピオンの正面に向かってダッシュし、<number of=\"RDuration\">1.8</number>秒間、<status>サプレッション効果</status>を与える。この効果時間中、対象を<number of=\"NumberOfHits\">5</number>回攻撃し、合計<magicDamage><number of=\"TotalDamage\">180/300/420 (+200% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を与える(通常攻撃時効果が<number of=\"NumberOfHits\">5</number>回発動する)。<br><br>効果時間中、ライフスティールが<number of=\"BonusLifesteal\" times=\"100\" unit=\"%\">30%</number>増加する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "180/300/420"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "90/80/70"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "ADScaling": [
+                    2
+                ],
+                "BonusLifesteal": [
+                    0.3
+                ],
+                "NumberOfHits": [
+                    5
+                ],
+                "RBaseDamage": [
+                    180,
+                    300,
+                    420
+                ],
+                "RDuration": [
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "180/300/420 (+200% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                300,
+                                420
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% 増加攻撃力",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "自身を回復",
+        "デュエリスト"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

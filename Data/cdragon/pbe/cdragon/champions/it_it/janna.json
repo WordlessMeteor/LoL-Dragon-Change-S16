@@ -1,0 +1,996 @@
+{
+    "id": 40,
+    "alias": "Janna",
+    "name": "Janna",
+    "title": "la furia della tempesta",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/40.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 28,
+        "armorPerLevel": 4.5,
+        "attackDamage": 47,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 360,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TailwindSelf",
+            "name": "Vento in poppa",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannap.png",
+            "ranks": 1,
+            "range": [
+                1200
+            ],
+            "summary": "Gli alleati di Janna ottengono velocità di movimento spostandosi verso di lei.\nJanna infligge una parte della velocità di movimento bonus come danni magici bonus sul colpo e con Zefiro.",
+            "description": "I campioni alleati ottengono 6% velocità di movimento spostandosi verso Janna.\nJanna infligge 30% velocità di movimento bonus danni magici bonus Sul colpo e con Zefiro.",
+            "markup": "I campioni alleati ottengono <speed><number of=\"MSPercentAlly\" times=\"100\" unit=\"%\">6%</number> velocità di movimento</speed> spostandosi verso Janna.<br><br>Janna infligge <magicDamage><number of=\"BonusDamage\">30% velocità di movimento bonus</number> danni magici bonus</magicDamage>  <OnHit>Sul colpo</OnHit> e con <keywordMajor>Zefiro</keywordMajor>.",
+            "values": {
+                "MSBonusMagicDamage": [
+                    0.3
+                ],
+                "MSPercentAlly": [
+                    0.06
+                ],
+                "MSPercentSelf": [
+                    0
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30% velocità di movimento bonus",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "30% velocità di movimento bonus",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MSToOnHitConversionRate": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSBonusMagicDamage": [
+                            0.4
+                        ],
+                        "MSPercentAlly": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "40% velocità di movimento bonus",
+                            "parts": [
+                                {
+                                    "by": "bonus move speed",
+                                    "text": "40% velocità di movimento bonus",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MSToOnHitConversionRate": {
+                            "text": "40%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "I campioni alleati ottengono 8% velocità di movimento spostandosi verso Janna.\nJanna infligge 40% velocità di movimento bonus danni magici bonus Sul colpo e con Zefiro.",
+                    "markup": "I campioni alleati ottengono <speed><number of=\"MSPercentAlly\" times=\"100\" unit=\"%\">8%</number> velocità di movimento</speed> spostandosi verso Janna.<br><br>Janna infligge <magicDamage><number of=\"BonusDamage\">40% velocità di movimento bonus</number> danni magici bonus</magicDamage>  <OnHit>Sul colpo</OnHit> e con <keywordMajor>Zefiro</keywordMajor>."
+                }
+            },
+            "castRange": [
+                1200
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "HowlingGale",
+            "name": "Tempesta ululante",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Creando un cambiamento nella pressione e nella temperatura, Janna è in grado di creare un piccolo tornado che cresce col tempo. Può attivare di nuovo l'abilità per rilasciare il tornado. Al rilascio, il tornado vola verso la direzione in cui è stato lanciato, infliggendo danni e lanciando in aria i nemici sulla sua traiettoria.",
+            "description": "Janna evoca un tornado che aumenta di forza nell'arco di 3 secondi per poi iniziare ad avanzare in linea retta. Infligge 55/90/125/160/195 (+50% potere magico) - 85/135/185/235/285 (+80% potere magico) danni magici e lancia in aria le unità colpite per 0.5 - 1.25 secondi. Distanza, danni e durata del lancio in aria aumentano in base a quanta forza ha accumulato il tornado. Janna può rilanciare quest'abilità per far muovere il tornado in anticipo.",
+            "details": "Infligge 10/15/20/25/30 (+10% potere magico) danni magici aggiuntivi, lancia in aria i nemici per altri 0.25 secondi e va più lontano del 20% per ogni secondo/i in cui ha accumulato forza. Il tornado raggiunge sempre la sua destinazione in 1.25 secondi.",
+            "markup": "Janna evoca un tornado che aumenta di forza nell'arco di <number of=\"MaxDuration\">3</number> secondi per poi iniziare ad avanzare in linea retta. Infligge <magicDamage><number of=\"MinimumDamage\">55/90/125/160/195 (+50% potere magico)</number> - <number of=\"MaxDamage\">85/135/185/235/285 (+80% potere magico)</number> danni magici</magicDamage> e <status>lancia in aria</status> le unità colpite per <number of=\"BaseKnockup\">0.5</number> - <number of=\"MaxKnockup\">1.25</number> secondi. Distanza, danni e durata del <status>lancio in aria</status> aumentano in base a quanta forza ha accumulato il tornado. Janna può <recast>rilanciare</recast> quest'abilità per far muovere il tornado in anticipo.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "55/90/125/160/195"
+                },
+                {
+                    "name": "Danni al secondo caricati",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "BaseKnockup": [
+                    0.5
+                ],
+                "BaseRange": [
+                    1100
+                ],
+                "BonusDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusRatio": [
+                    0.1
+                ],
+                "ChargeDistancePercent": [
+                    20
+                ],
+                "ChargeKnockup": [
+                    0.25
+                ],
+                "MaxDuration": [
+                    3
+                ],
+                "MinDamage": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "MinimumRatio": [
+                    0.5
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "MissileTravelTime": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "ExtraDamagePerSecondCharged": {
+                    "text": "10/15/20/25/30 (+10% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% potere magico",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "85/135/185/235/285 (+80% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                135,
+                                185,
+                                235,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% potere magico",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "MaxKnockup": {
+                    "text": "1.25",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "MinimumDamage": {
+                    "text": "55/90/125/160/195 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamage": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "BonusRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "ExtraDamagePerSecondCharged": {
+                            "text": "20/25/30/35/40 (+20% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% potere magico",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "115/165/215/265/315 (+110% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        115,
+                                        165,
+                                        215,
+                                        265,
+                                        315
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% potere magico",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Janna evoca un tornado che aumenta di forza nell'arco di 3 secondi per poi iniziare ad avanzare in linea retta. Infligge 55/90/125/160/195 (+50% potere magico) - 115/165/215/265/315 (+110% potere magico) danni magici e lancia in aria le unità colpite per 0.5 - 1.25 secondi. Distanza, danni e durata del lancio in aria aumentano in base a quanta forza ha accumulato il tornado. Janna può rilanciare quest'abilità per far muovere il tornado in anticipo.",
+                    "markup": "Janna evoca un tornado che aumenta di forza nell'arco di <number of=\"MaxDuration\">3</number> secondi per poi iniziare ad avanzare in linea retta. Infligge <magicDamage><number of=\"MinimumDamage\">55/90/125/160/195 (+50% potere magico)</number> - <number of=\"MaxDamage\">115/165/215/265/315 (+110% potere magico)</number> danni magici</magicDamage> e <status>lancia in aria</status> le unità colpite per <number of=\"BaseKnockup\">0.5</number> - <number of=\"MaxKnockup\">1.25</number> secondi. Distanza, danni e durata del <status>lancio in aria</status> aumentano in base a quanta forza ha accumulato il tornado. Janna può <recast>rilanciare</recast> quest'abilità per far muovere il tornado in anticipo."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "HowlingGaleSpell",
+                    "speed": 667.667,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "isChannel": true
+        },
+        {
+            "slot": "W",
+            "spell": "SowTheWind",
+            "name": "Zefiro",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                -1
+            ],
+            "summary": "Janna evoca un elementale dell'aria che aumenta passivamente la sua velocità di movimento e le permette di passare attraverso le unità. Può anche attivare l'abilità per infliggere danni e rallentare la velocità di movimento del nemico.",
+            "description": "Passiva: Janna ottiene 6/7/8/9/10% (+2% / 100 potere magico) velocità di movimento e Spettralità.\nAttiva: l'elementale di Janna colpisce un nemico, rallentandolo del 20/24/28/32/36% (+6% / 100 potere magico) per 2 secondi e infliggendo 55/85/115/145/175 (+50% potere magico) + 30% velocità di movimento bonus danni magici.",
+            "details": "Le unità con Spettralità ignorano le collisioni con altre unità.",
+            "markup": "<spellPassive>Passiva:</spellPassive> Janna ottiene <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">6/7/8/9/10% (+2% / 100 potere magico)</number> velocità di movimento</speed> e Spettralità.<br><br><spellActive>Attiva:</spellActive> l'elementale di Janna colpisce un nemico, <status>rallentandolo</status> del <number of=\"TotalSlow\" times=\"100\" unit=\"%\">20/24/28/32/36% (+6% / 100 potere magico)</number> per <number of=\"SlowDuration\">2</number> secondi e infliggendo <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% potere magico)</number> + <number of=\"TailwindSelf:BonusDamage\">30% velocità di movimento bonus</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "Velocità di movimento passiva",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "MSAPRatio": [
+                    0.0002
+                ],
+                "MSPercent": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ]
+            },
+            "formulas": {
+                "TailwindSelf:BonusDamage": {
+                    "text": "30% velocità di movimento bonus",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "30% velocità di movimento bonus",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "6/7/8/9/10% (+2% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 potere magico",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "20/24/28/32/36% (+6% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 potere magico",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "TailwindSelf:BonusDamage": {
+                            "text": "40% velocità di movimento bonus",
+                            "parts": [
+                                {
+                                    "by": "bonus move speed",
+                                    "text": "40% velocità di movimento bonus",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: Janna ottiene 6/7/8/9/10% (+2% / 100 potere magico) velocità di movimento e Spettralità.\nAttiva: l'elementale di Janna colpisce un nemico, rallentandolo del 20/24/28/32/36% (+6% / 100 potere magico) per 2 secondi e infliggendo 55/85/115/145/175 (+50% potere magico) + 40% velocità di movimento bonus danni magici.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> Janna ottiene <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">6/7/8/9/10% (+2% / 100 potere magico)</number> velocità di movimento</speed> e Spettralità.<br><br><spellActive>Attiva:</spellActive> l'elementale di Janna colpisce un nemico, <status>rallentandolo</status> del <number of=\"TotalSlow\" times=\"100\" unit=\"%\">20/24/28/32/36% (+6% / 100 potere magico)</number> per <number of=\"SlowDuration\">2</number> secondi e infliggendo <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% potere magico)</number> + <number of=\"TailwindSelf:BonusDamage\">40% velocità di movimento bonus</number> danni magici</magicDamage>."
+                }
+            },
+            "castTime": 0.245,
+            "missiles": [
+                {
+                    "spell": "SowTheWind",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                -1
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EyeOfTheStorm",
+            "name": "Occhio del ciclone",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannae.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Janna evoca una tempesta difensiva che protegge un campione o una torre alleata dai danni, aumentando il suo attacco fisico.",
+            "description": "Janna conferisce a un campione o a una torre alleata uno scudo da 80/120/160/200/240 (+55% potere magico) per 4 secondi. Quando lo scudo è attivo, ottiene 10/15/20/25/30 (+10% potere magico) attacco fisico.\nJanna rimborsa un 20% della ricarica ogni volta che ostacola i movimenti di un campione nemico con un'abilità.",
+            "markup": "Janna conferisce a un campione o a una torre alleata uno <shield>scudo da <number of=\"TotalShield\">80/120/160/200/240 (+55% potere magico)</number></shield> per <number of=\"ShieldDuration\">4</number> secondi. Quando lo scudo è attivo, ottiene <scaleAD><number of=\"TotalAD\">10/15/20/25/30 (+10% potere magico)</number> attacco fisico</scaleAD>.<br><br>Janna rimborsa un <number of=\"ECDRefundforCC\" times=\"100\" unit=\"%\">20%</number> della ricarica ogni volta che ostacola i movimenti di un campione nemico con un'abilità.",
+            "levelUp": [
+                {
+                    "name": "Salute scudo",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Attacco fisico",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADAPRatio": [
+                    0.1
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DecayGracePeriod": [
+                    4
+                ],
+                "ECDRefundforCC": [
+                    0.2
+                ],
+                "EmpowerDuration": [
+                    5
+                ],
+                "EmpowerPercent": [
+                    0
+                ],
+                "ShieldAPRatio": [
+                    0.55
+                ],
+                "ShieldDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalAD": {
+                    "text": "10/15/20/25/30 (+10% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% potere magico",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/120/160/200/240 (+55% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% potere magico",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ReapTheWhirlwind",
+            "name": "Monsone",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannar.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Janna si circonda di una tempesta magica che respinge i nemici. Dopo che la tempesta si è calmata, un vento rassicurante cura gli alleati nelle vicinanze finché l'abilità è attiva.",
+            "description": "Janna evoca un monsone magico, che respinge i nemici e guarisce gli alleati vicini di 300/450/600 (+150% potere magico) salute nell'arco di 3 secondi. Muoversi o usare un'abilità annulla il monsone in anticipo.",
+            "details": "Il respingimento non può spingere i nemici oltre i muri.",
+            "markup": "Janna evoca un monsone magico, che <status>respinge</status> i nemici e guarisce gli alleati vicini di <healing><number of=\"TotalHeal\">300/450/600 (+150% potere magico)</number> salute</healing> nell'arco di <number of=\"Duration\">3</number> secondi. Muoversi o usare un'abilità annulla il monsone in anticipo.",
+            "levelUp": [
+                {
+                    "name": "Guarigione al secondo",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "HealBasePerSecond": [
+                    100,
+                    150,
+                    200
+                ],
+                "KnockbackBaseRange": [
+                    875
+                ],
+                "KnockbackDuration": [
+                    0.5
+                ],
+                "KnockbackGravity": [
+                    10
+                ],
+                "KnockbackSpeed": [
+                    1200
+                ],
+                "MaxKnockback": [
+                    875
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "HealPerSecond": {
+                    "text": "100/150/200 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "300/450/600 (+150% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% potere magico",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.001,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Effetti di controllo",
+        "Protezione alleato"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01969
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JannaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "JannaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "JannaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

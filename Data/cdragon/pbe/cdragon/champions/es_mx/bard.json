@@ -1,0 +1,1365 @@
+{
+    "id": 432,
+    "alias": "Bard",
+    "name": "Bardo",
+    "title": "el Guardián Trotamundos",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/432.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 103,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BardPTooltip_D_nS",
+            "name": "Llamado del Viajero",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_passive.png",
+            "ranks": 1,
+            "summary": "Meeps: Bardo atrae espíritus menores que lo ayudarán en sus ataques básicos para infligir daño mágico adicional. Cuando Bardo haya recolectado suficientes Campanillas, sus meeps también infligirán daño en un área y ralentizarán a los enemigos que impacten.\nCampanillas: Aparecen campanillas ancestrales de forma aleatoria para que Bardo las recolecte. Otorgan experiencia, restauran maná y otorgan velocidad de movimiento fuera del combate.",
+            "description": "Bardo atrae campanillas de forma aleatoria alrededor del mapa. Cuando Bardo se mueve cerca de una campanilla, la recoge, con lo que obtiene un 24% de Velocidad de Movimiento (que se acumula hasta 10 veces) mientras está fuera de combate durante 20 seg, @f1@ de Experiencia y restaura un 12% de su Maná Máximo.\nBardo atrae un Meep cada @f5@ seg (máximo: @f4@). Los ataques de Bardo consumen un Meep para infligir 30 (+40% PH) más 6 por cada 5 campanilla de daño mágico adicional, y efectos adicionales según el número de campanillas recogidas.",
+            "details": "El tiempo de aparición y la cantidad máxima de Meeps mejoran con la cantidad de campanillas.\nAl tener 5 campanillas, los Meeps también ralentizan un @f2@% durante 1 seg.\nAl tener 15 campanillas, los Meeps también impactan en un área alrededor y detrás del enemigo.\nAl tener 35 campanillas, el área es mayor.\nLa Velocidad de Movimiento se puede acumular hasta un 150%.\nLa experiencia aumenta en 1 por cada minuto tras 5 minutos.",
+            "markup": "Bardo atrae <font color='#cccc00'>campanillas</font> de forma aleatoria alrededor del mapa. Cuando Bardo se mueve cerca de una <font color='#cccc00'>campanilla</font>, la recoge, con lo que obtiene un <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> de Velocidad de Movimiento</speed> (que se acumula hasta <number of=\"MaxSpeedStacks\">10</number> veces) mientras está fuera de combate durante <number of=\"SpeedStackDuration\">20</number> seg, @f1@ de Experiencia y restaura un <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> de su Maná Máximo</scaleMana>.<br><br>Bardo atrae un <font color='#FF9900'>Meep</font> cada @f5@ seg (máximo: @f4@). Los ataques de Bardo consumen un <font color='#FF9900'>Meep</font> para infligir <magicDamage><number of=\"MeepDamageNoChime\">30 (+40% PH)</number> más <number of=\"DamagePerCheckpoint\">6</number> por cada <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>campanilla</font> de daño mágico adicional</magicDamage>, y efectos adicionales según el número de <font color='#cccc00'>campanillas</font> recogidas.",
+            "values": {
+                "BaseMeepDamage": [
+                    30
+                ],
+                "BaseMeepSpawnCD": [
+                    8
+                ],
+                "ChimesPerUpgrade": [
+                    5
+                ],
+                "DamagePerCheckpoint": [
+                    6
+                ],
+                "MaxSpeedStacks": [
+                    10
+                ],
+                "MeepAPRatio": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SpeedStackDuration": [
+                    20
+                ],
+                "TooltipChimeDamageCheckpoint": [
+                    5
+                ],
+                "TooltipMSMax": [
+                    150
+                ],
+                "TooltipMSPerStack": [
+                    24
+                ],
+                "TooltipManaRestore": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ChimesForSlowUpgrade": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashAreaUpgrade": {
+                    "text": "35",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashDamageUpgrade": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "MeepDamageNoChime": {
+                    "text": "30 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bardo atrae campanillas de forma aleatoria alrededor del mapa. Cuando Bardo se mueve cerca de una campanilla, la recoge, con lo que obtiene un 24% de Velocidad de Movimiento (que se acumula hasta 10 veces) mientras está fuera de combate durante 20 seg, @f1@ de Experiencia y restaura un 12% de su Maná Máximo.\nBardo atrae un Meep cada @f5@ seg (máximo: @f4@). Los ataques de Bardo consumen un Meep para infligir 30 (+50% PH) más 6 por cada 3 campanilla de daño mágico adicional, y efectos adicionales según el número de campanillas recogidas.",
+                    "markup": "Bardo atrae <font color='#cccc00'>campanillas</font> de forma aleatoria alrededor del mapa. Cuando Bardo se mueve cerca de una <font color='#cccc00'>campanilla</font>, la recoge, con lo que obtiene un <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> de Velocidad de Movimiento</speed> (que se acumula hasta <number of=\"MaxSpeedStacks\">10</number> veces) mientras está fuera de combate durante <number of=\"SpeedStackDuration\">20</number> seg, @f1@ de Experiencia y restaura un <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> de su Maná Máximo</scaleMana>.<br><br>Bardo atrae un <font color='#FF9900'>Meep</font> cada @f5@ seg (máximo: @f4@). Los ataques de Bardo consumen un <font color='#FF9900'>Meep</font> para infligir <magicDamage><number of=\"MeepDamageNoChime\">30 (+50% PH)</number> más <number of=\"DamagePerCheckpoint\">6</number> por cada <number of=\"TooltipChimeDamageCheckpoint\">3</number> <font color='#cccc00'>campanilla</font> de daño mágico adicional</magicDamage>, y efectos adicionales según el número de <font color='#cccc00'>campanillas</font> recogidas."
+                },
+                "BRAWL": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bardo atrae campanillas de forma aleatoria alrededor del mapa. Cuando Bardo se mueve cerca de una campanilla, la recoge, con lo que obtiene un 24% de Velocidad de Movimiento (que se acumula hasta 10 veces) mientras está fuera de combate durante 20 seg, @f1@ de Experiencia y restaura un 12% de su Maná Máximo.\nBardo atrae un Meep cada @f5@ seg (máximo: @f4@). Los ataques de Bardo consumen un Meep para infligir 30 (+50% PH) más 6 por cada 5 campanilla de daño mágico adicional, y efectos adicionales según el número de campanillas recogidas.",
+                    "markup": "Bardo atrae <font color='#cccc00'>campanillas</font> de forma aleatoria alrededor del mapa. Cuando Bardo se mueve cerca de una <font color='#cccc00'>campanilla</font>, la recoge, con lo que obtiene un <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> de Velocidad de Movimiento</speed> (que se acumula hasta <number of=\"MaxSpeedStacks\">10</number> veces) mientras está fuera de combate durante <number of=\"SpeedStackDuration\">20</number> seg, @f1@ de Experiencia y restaura un <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> de su Maná Máximo</scaleMana>.<br><br>Bardo atrae un <font color='#FF9900'>Meep</font> cada @f5@ seg (máximo: @f4@). Los ataques de Bardo consumen un <font color='#FF9900'>Meep</font> para infligir <magicDamage><number of=\"MeepDamageNoChime\">30 (+50% PH)</number> más <number of=\"DamagePerCheckpoint\">6</number> por cada <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>campanilla</font> de daño mágico adicional</magicDamage>, y efectos adicionales según el número de <font color='#cccc00'>campanillas</font> recogidas."
+                },
+                "CHERRY": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bardo atrae campanillas de forma aleatoria alrededor del mapa. Cuando Bardo se mueve cerca de una campanilla, la recoge, con lo que obtiene un 24% de Velocidad de Movimiento (que se acumula hasta 10 veces) mientras está fuera de combate durante 20 seg, @f1@ de Experiencia y restaura un 12% de su Maná Máximo.\nBardo atrae un Meep cada @f5@ seg (máximo: @f4@). Los ataques de Bardo consumen un Meep para infligir 30 (+50% PH) más 6 por cada 5 campanilla de daño mágico adicional, y efectos adicionales según el número de campanillas recogidas.",
+                    "markup": "Bardo atrae <font color='#cccc00'>campanillas</font> de forma aleatoria alrededor del mapa. Cuando Bardo se mueve cerca de una <font color='#cccc00'>campanilla</font>, la recoge, con lo que obtiene un <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> de Velocidad de Movimiento</speed> (que se acumula hasta <number of=\"MaxSpeedStacks\">10</number> veces) mientras está fuera de combate durante <number of=\"SpeedStackDuration\">20</number> seg, @f1@ de Experiencia y restaura un <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> de su Maná Máximo</scaleMana>.<br><br>Bardo atrae un <font color='#FF9900'>Meep</font> cada @f5@ seg (máximo: @f4@). Los ataques de Bardo consumen un <font color='#FF9900'>Meep</font> para infligir <magicDamage><number of=\"MeepDamageNoChime\">30 (+50% PH)</number> más <number of=\"DamagePerCheckpoint\">6</number> por cada <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>campanilla</font> de daño mágico adicional</magicDamage>, y efectos adicionales según el número de <font color='#cccc00'>campanillas</font> recogidas."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseMeepSpawnCD": [
+                            5
+                        ],
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "DamagePerCheckpoint": [
+                            10
+                        ],
+                        "MeepAPRatio": [
+                            0.67
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+67% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "67% PH",
+                                    "values": [
+                                        0.67
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bardo atrae campanillas de forma aleatoria alrededor del mapa. Cuando Bardo se mueve cerca de una campanilla, la recoge, con lo que obtiene un 24% de Velocidad de Movimiento (que se acumula hasta 10 veces) mientras está fuera de combate durante 20 seg, @f1@ de Experiencia y restaura un 12% de su Maná Máximo.\nBardo atrae un Meep cada @f5@ seg (máximo: @f4@). Los ataques de Bardo consumen un Meep para infligir 30 (+67% PH) más 10 por cada 3 campanilla de daño mágico adicional, y efectos adicionales según el número de campanillas recogidas.",
+                    "markup": "Bardo atrae <font color='#cccc00'>campanillas</font> de forma aleatoria alrededor del mapa. Cuando Bardo se mueve cerca de una <font color='#cccc00'>campanilla</font>, la recoge, con lo que obtiene un <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> de Velocidad de Movimiento</speed> (que se acumula hasta <number of=\"MaxSpeedStacks\">10</number> veces) mientras está fuera de combate durante <number of=\"SpeedStackDuration\">20</number> seg, @f1@ de Experiencia y restaura un <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> de su Maná Máximo</scaleMana>.<br><br>Bardo atrae un <font color='#FF9900'>Meep</font> cada @f5@ seg (máximo: @f4@). Los ataques de Bardo consumen un <font color='#FF9900'>Meep</font> para infligir <magicDamage><number of=\"MeepDamageNoChime\">30 (+67% PH)</number> más <number of=\"DamagePerCheckpoint\">10</number> por cada <number of=\"TooltipChimeDamageCheckpoint\">3</number> <font color='#cccc00'>campanilla</font> de daño mágico adicional</magicDamage>, y efectos adicionales según el número de <font color='#cccc00'>campanillas</font> recogidas."
+                },
+                "URF": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bardo atrae campanillas de forma aleatoria alrededor del mapa. Cuando Bardo se mueve cerca de una campanilla, la recoge, con lo que obtiene un 24% de Velocidad de Movimiento (que se acumula hasta 10 veces) mientras está fuera de combate durante 20 seg, @f1@ de Experiencia y restaura un 12% de su Maná Máximo.\nBardo atrae un Meep cada @f5@ seg (máximo: @f4@). Los ataques de Bardo consumen un Meep para infligir 30 (+40% PH) más 6 por cada 2 campanilla de daño mágico adicional, y efectos adicionales según el número de campanillas recogidas.",
+                    "markup": "Bardo atrae <font color='#cccc00'>campanillas</font> de forma aleatoria alrededor del mapa. Cuando Bardo se mueve cerca de una <font color='#cccc00'>campanilla</font>, la recoge, con lo que obtiene un <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> de Velocidad de Movimiento</speed> (que se acumula hasta <number of=\"MaxSpeedStacks\">10</number> veces) mientras está fuera de combate durante <number of=\"SpeedStackDuration\">20</number> seg, @f1@ de Experiencia y restaura un <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> de su Maná Máximo</scaleMana>.<br><br>Bardo atrae un <font color='#FF9900'>Meep</font> cada @f5@ seg (máximo: @f4@). Los ataques de Bardo consumen un <font color='#FF9900'>Meep</font> para infligir <magicDamage><number of=\"MeepDamageNoChime\">30 (+40% PH)</number> más <number of=\"DamagePerCheckpoint\">6</number> por cada <number of=\"TooltipChimeDamageCheckpoint\">2</number> <font color='#cccc00'>campanilla</font> de daño mágico adicional</magicDamage>, y efectos adicionales según el número de <font color='#cccc00'>campanillas</font> recogidas."
+                }
+            },
+            "live": [
+                "f1",
+                "f5",
+                "f4",
+                "f2"
+            ],
+            "missiles": [
+                {
+                    "spell": "BardPChimePickupLinesMissile",
+                    "movement": "time",
+                    "travelTime": 0.25,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "BardPSpiritMissile",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "BardQ",
+            "name": "Amarre Cósmico",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Maná",
+            "range": [
+                25000
+            ],
+            "summary": "El Bardo dispara un proyectil que ralentiza al primer enemigo alcanzado, luego sigue su trayectoria. A partir de ahí, si golpea un muro, el objetivo inicial queda aturdido. Si golpea a otro enemigo, los dos sufren el efecto.",
+            "description": "Bardo lanza un rayo de energía que inflige 80/125/170/215/260 (+100% PH) de daño mágico a los primeros dos enemigos alcanzados. El primer objetivo alcanzado es ralentizado en un 60% durante 1/1.2/1.4/1.6/1.8 seg.\nSi el rayo impacta un segundo enemigo o una pared, cualquier enemigo alcanzado es aturdido durante 1/1.2/1.4/1.6/1.8 seg.",
+            "markup": "Bardo lanza un rayo de energía que inflige <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% PH)</number> de daño mágico</magicDamage> a los primeros dos enemigos alcanzados. El primer objetivo alcanzado es <status>ralentizado</status> en un <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> durante <number of=\"SlowDuration\">1/1.2/1.4/1.6/1.8</number> seg.<br><br>Si el rayo impacta un segundo enemigo o una pared, cualquier enemigo alcanzado es <status>aturdido</status> durante <number of=\"StunDuration\">1/1.2/1.4/1.6/1.8</number> seg.<br>",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Duración de la ralentización",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "Duración de aturdimiento",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ],
+                "StunDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "Bardo lanza un rayo de energía que inflige 80/125/170/215/260 (+100% PH) de daño mágico a los primeros dos enemigos alcanzados. El primer objetivo alcanzado es ralentizado en un 60% durante 1.6/1.7/1.8/1.9/2 seg.\nSi el rayo impacta un segundo enemigo o una pared, cualquier enemigo alcanzado es aturdido durante 1.6/1.7/1.8/1.9/2 seg.",
+                    "markup": "Bardo lanza un rayo de energía que inflige <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% PH)</number> de daño mágico</magicDamage> a los primeros dos enemigos alcanzados. El primer objetivo alcanzado es <status>ralentizado</status> en un <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> durante <number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number> seg.<br><br>Si el rayo impacta un segundo enemigo o una pared, cualquier enemigo alcanzado es <status>aturdido</status> durante <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number> seg.<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "Bardo lanza un rayo de energía que inflige 80/125/170/215/260 (+100% PH) de daño mágico a los primeros dos enemigos alcanzados. El primer objetivo alcanzado es ralentizado en un 60% durante 1.6/1.7/1.8/1.9/2 seg.\nSi el rayo impacta un segundo enemigo o una pared, cualquier enemigo alcanzado es aturdido durante 1.6/1.7/1.8/1.9/2 seg.",
+                    "markup": "Bardo lanza un rayo de energía que inflige <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% PH)</number> de daño mágico</magicDamage> a los primeros dos enemigos alcanzados. El primer objetivo alcanzado es <status>ralentizado</status> en un <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> durante <number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number> seg.<br><br>Si el rayo impacta un segundo enemigo o una pared, cualquier enemigo alcanzado es <status>aturdido</status> durante <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number> seg.<br>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BardQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "BardQMissile2",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BardW",
+            "name": "Altar del Guardián",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_w.png",
+            "ranks": 5,
+            "cost": [
+                70
+            ],
+            "costText": "70 Maná",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18
+            ],
+            "range": [
+                800
+            ],
+            "summary": "Revela un altar de vida que se enciende durante un corto tiempo, y desaparece tras curar y otorgar aceleración al primer aliado que lo toca.",
+            "description": "Bardo crea un altar de vida que otorga 20/22.5/25/27.5/30% (+6% / 100 PH) de Velocidad de Movimiento que decae a lo largo de 1.5 seg y restaura al menos 25/50/75/100/125 (+40% PH) de Vida al primer aliado que entre en él. El altar crece para restaurar 50/87.5/125/162.5/200 (+70% PH) de Vida tras existir durante 5 seg.\nBardo puede tener hasta 3 altares a la vez. Si un campeón enemigo entra a un altar, lo destruye.\nEsta habilidad tiene 2 cargas.\nAltares activos actualmente: @f1@ / @f2@",
+            "markup": "Bardo crea un altar de vida que otorga <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 PH)</number> de Velocidad de Movimiento</speed> que decae a lo largo de <number of=\"MoveSpeed_Duration\">1.5</number> seg y restaura al menos <healing><number of=\"InitialHeal\">25/50/75/100/125 (+40% PH)</number> de Vida</healing> al primer aliado que entre en él. El altar crece para restaurar <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+70% PH)</number> de Vida</healing> tras existir durante <number of=\"ChargeupTime\">5</number> seg.<br><br>Bardo puede tener hasta <number of=\"MaxPacks\">3</number> altares a la vez. Si un campeón enemigo entra a un altar, lo destruye.<br><br>Esta habilidad tiene <number of=\"Ammo_Limit\">2</number> cargas.<br><br>Altares activos actualmente: @f1@ / @f2@",
+            "levelUp": [
+                {
+                    "name": "Curación básica",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Curación máxima",
+                    "text": "50/87.5/125/162.5/200"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio_Max": [
+                    0.7
+                ],
+                "APRatio_Min": [
+                    0.4
+                ],
+                "Ammo_Cooldown": [
+                    18
+                ],
+                "Ammo_Limit": [
+                    2
+                ],
+                "ChargeupTime": [
+                    5
+                ],
+                "HealingMult": [
+                    1
+                ],
+                "MaxPacks": [
+                    3
+                ],
+                "MaximumHeal": [
+                    50,
+                    87.5,
+                    125,
+                    162.5,
+                    200
+                ],
+                "MinimumHeal": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "MoveSpeed_Base": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "MoveSpeed_Duration": [
+                    1.5
+                ],
+                "MoveSpeed_Ratio": [
+                    0.0006
+                ]
+            },
+            "formulas": {
+                "Calc_MoveSpeed": {
+                    "text": "20/22.5/25/27.5/30% (+6% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.225,
+                                0.25,
+                                0.275,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 PH",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                },
+                "InitialHeal": {
+                    "text": "25/50/75/100/125 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxHeal": {
+                    "text": "50/87.5/125/162.5/200 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                87.5,
+                                125,
+                                162.5,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% PH",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bardo crea un altar de vida que otorga 20/22.5/25/27.5/30% (+6% / 100 PH) de Velocidad de Movimiento que decae a lo largo de 1.5 seg y restaura al menos 25/50/75/100/125 (+60% PH) de Vida al primer aliado que entre en él. El altar crece para restaurar 50/87.5/125/162.5/200 (+90% PH) de Vida tras existir durante 5 seg.\nBardo puede tener hasta 3 altares a la vez. Si un campeón enemigo entra a un altar, lo destruye.\nEsta habilidad tiene 2 cargas.\nAltares activos actualmente: @f1@ / @f2@",
+                    "markup": "Bardo crea un altar de vida que otorga <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 PH)</number> de Velocidad de Movimiento</speed> que decae a lo largo de <number of=\"MoveSpeed_Duration\">1.5</number> seg y restaura al menos <healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% PH)</number> de Vida</healing> al primer aliado que entre en él. El altar crece para restaurar <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% PH)</number> de Vida</healing> tras existir durante <number of=\"ChargeupTime\">5</number> seg.<br><br>Bardo puede tener hasta <number of=\"MaxPacks\">3</number> altares a la vez. Si un campeón enemigo entra a un altar, lo destruye.<br><br>Esta habilidad tiene <number of=\"Ammo_Limit\">2</number> cargas.<br><br>Altares activos actualmente: @f1@ / @f2@"
+                },
+                "CHERRY": {
+                    "values": {
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "ChargeupTime": [
+                            2.5
+                        ],
+                        "HealingMult": [
+                            2
+                        ],
+                        "MaxPacks": [
+                            33
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.0008
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "20/22.5/25/27.5/30% (+8% / 100 PH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.225,
+                                        0.25,
+                                        0.275,
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 PH",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "50/100/150/200/250 (+80% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% PH",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "100/175/250/325/400 (+140% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        175,
+                                        250,
+                                        325,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% PH",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bardo crea un altar de vida que otorga 20/22.5/25/27.5/30% (+8% / 100 PH) de Velocidad de Movimiento que decae a lo largo de 1.5 seg y restaura al menos 50/100/150/200/250 (+80% PH) de Vida al primer aliado que entre en él. El altar crece para restaurar 100/175/250/325/400 (+140% PH) de Vida tras existir durante 2.5 seg.\nBardo puede tener hasta 33 altares a la vez. Si un campeón enemigo entra a un altar, lo destruye.\nEsta habilidad tiene 2 cargas.\nAltares activos actualmente: @f1@ / @f2@",
+                    "markup": "Bardo crea un altar de vida que otorga <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+8% / 100 PH)</number> de Velocidad de Movimiento</speed> que decae a lo largo de <number of=\"MoveSpeed_Duration\">1.5</number> seg y restaura al menos <healing><number of=\"InitialHeal\">50/100/150/200/250 (+80% PH)</number> de Vida</healing> al primer aliado que entre en él. El altar crece para restaurar <healing><number of=\"MaxHeal\">100/175/250/325/400 (+140% PH)</number> de Vida</healing> tras existir durante <number of=\"ChargeupTime\">2.5</number> seg.<br><br>Bardo puede tener hasta <number of=\"MaxPacks\">33</number> altares a la vez. Si un campeón enemigo entra a un altar, lo destruye.<br><br>Esta habilidad tiene <number of=\"Ammo_Limit\">2</number> cargas.<br><br>Altares activos actualmente: @f1@ / @f2@"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "MoveSpeed_Base": [
+                            0.25,
+                            0.275,
+                            0.3,
+                            0.325,
+                            0.35
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.00075
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "25/27.5/30/32.5/35% (+7.5% / 100 PH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7.5% / 100 PH",
+                                    "values": [
+                                        0.00075
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% PH",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bardo crea un altar de vida que otorga 25/27.5/30/32.5/35% (+7.5% / 100 PH) de Velocidad de Movimiento que decae a lo largo de 1.5 seg y restaura al menos 25/50/75/100/125 (+60% PH) de Vida al primer aliado que entre en él. El altar crece para restaurar 50/87.5/125/162.5/200 (+90% PH) de Vida tras existir durante 5 seg.\nBardo puede tener hasta 3 altares a la vez. Si un campeón enemigo entra a un altar, lo destruye.\nEsta habilidad tiene 2 cargas.\nAltares activos actualmente: @f1@ / @f2@",
+                    "markup": "Bardo crea un altar de vida que otorga <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+7.5% / 100 PH)</number> de Velocidad de Movimiento</speed> que decae a lo largo de <number of=\"MoveSpeed_Duration\">1.5</number> seg y restaura al menos <healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% PH)</number> de Vida</healing> al primer aliado que entre en él. El altar crece para restaurar <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% PH)</number> de Vida</healing> tras existir durante <number of=\"ChargeupTime\">5</number> seg.<br><br>Bardo puede tener hasta <number of=\"MaxPacks\">3</number> altares a la vez. Si un campeón enemigo entra a un altar, lo destruye.<br><br>Esta habilidad tiene <number of=\"Ammo_Limit\">2</number> cargas.<br><br>Altares activos actualmente: @f1@ / @f2@"
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BardE",
+            "name": "Viaje Místico",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20.5,
+                19,
+                17.5,
+                16
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Maná",
+            "range": [
+                900
+            ],
+            "summary": "El Bardo abre un portal en un terreno cercano. Tanto sus aliados como sus enemigos pueden atravesarlo para cruzar al otro lado, pero solo funciona en un sentido.",
+            "description": "Bardo abre un portal unidireccional que atraviesa el terreno durante 10 seg. Cualquier campeón puede usarlo al moverse hacia él mientras está cerca de la entrada.",
+            "details": "Los aliados viajan un 33% más rápido que los enemigos.",
+            "markup": "Bardo abre un portal unidireccional que atraviesa el terreno durante <number of=\"DoorDuration\">10</number> seg. Cualquier campeón puede usarlo al moverse hacia él mientras está cerca de la entrada.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "22/20.5/19/17.5/16"
+                }
+            ],
+            "values": {
+                "BaseTravelSpeed": [
+                    900
+                ],
+                "DoorDuration": [
+                    10
+                ],
+                "FriendlyMovementBonusPercentage": [
+                    33
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "FriendlyMovementBonusPercentage": [
+                            50
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "terrainLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BardR",
+            "name": "Destino Apacible",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                3400
+            ],
+            "summary": "El Bardo lanza arcos de energía espiritual que inmovilizan a todos los campeones, súbditos, monstruos y torretas de la zona momentáneamente.",
+            "description": "Bardo lanza energía protectora mágica hacia un área, con lo que todas las unidades y estructuras alcanzadas entran en Estasis durante 2.5 seg.",
+            "details": "Las unidades en Estasis no pueden moverse ni actuar, y son invulnerables e inalcanzables.",
+            "markup": "Bardo lanza energía protectora mágica hacia un área, con lo que todas las unidades y estructuras alcanzadas entran en Estasis durante <number of=\"RStasisDuration\">2.5</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "RStasisDuration": [
+                    2.5
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BardRMissileFixedTravelTime",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange1",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange2",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange3",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange4",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange5",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3400
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Control de masas",
+        "Móvil"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02089
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BardBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BardCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

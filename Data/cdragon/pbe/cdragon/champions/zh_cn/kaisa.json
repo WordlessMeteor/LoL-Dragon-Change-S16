@@ -1,0 +1,1509 @@
+{
+    "id": 145,
+    "alias": "Kaisa",
+    "name": "卡莎",
+    "title": "虚空之女",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/145.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4.2,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 2.6,
+        "attackRange": 525,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.8,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 102,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 345,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaisaPassive",
+            "name": "体表活肤",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_passive.png",
+            "ranks": 1,
+            "summary": "卡莎的普通攻击会叠加电浆，造成不断提升的额外魔法伤害。友军的定身效果也可以帮忙叠加电浆。此外，卡莎可通过购买装备来升级她的基础技能，让它们拥有更多强大的属性。",
+            "description": "卡莎的攻击会叠加持续4秒的电浆，并额外造成4–30 (等级 1–18) (+12% 法术强度)+1–8 (等级 1–18) (+3% 法术强度)x层数的魔法伤害。攻击带有4层电浆的敌人将消耗该电浆，造成15% (+6% / 100 法术强度)已损失生命值的魔法伤害。 附近的友军定身敌方英雄时，会对其施加1层电浆。\n卡莎的战斗服会基于她的属性而进化她的基础技能。\n艾卡西亚暴雨：@f1.1@/100额外攻击力\n虚空索敌：@f2.1@/100法术强度\n极限超载：@f3.1@%/100%额外攻击速度",
+            "details": "消耗电浆效果至多对野怪造成400魔法伤害。\n从等级提升获得的攻击力和攻击速度也会相应提供艾卡西亚暴雨和极限超载的进化进度。",
+            "markup": "卡莎的攻击会叠加持续<number of=\"PDuration\">4</number>秒的<keywordMajor>电浆</keywordMajor>，并额外造成<magicDamage><number of=\"PBaseDamage\">4–30 (等级 1–18) (+12% 法术强度)</number>+<number of=\"PCurrentPerStackDamage\">1–8 (等级 1–18) (+3% 法术强度)</number>x层数的魔法伤害</magicDamage>。攻击带有<number of=\"PMaxStacks\">4</number>层电浆的敌人将消耗该<keywordMajor>电浆</keywordMajor>，造成<magicDamage><number of=\"PExecutePercentage\" times=\"100\" unit=\"%\">15% (+6% / 100 法术强度)</number>已损失生命值的魔法伤害</magicDamage>。 附近的友军<status>定身</status>敌方英雄时，会对其施加<number of=\"PAllyStacks\">1</number>层电浆。<br><br>卡莎的战斗服会基于她的属性而进化她的基础技能。<br><spellName>艾卡西亚暴雨</spellName>：<physicalDamage>@f1.1@/<number of=\"KaisaQ:ADThreshold\">100</number>额外攻击力</physicalDamage><br><spellName>虚空索敌</spellName>：<scaleAP>@f2.1@/<number of=\"KaisaW:APThreshold\">100</number>法术强度</scaleAP><br><spellName>极限超载</spellName>：<attackSpeed>@f3.1@%/<number of=\"KaisaE:EvolutionAttackSpeedThreshold\" unit=\"%\">100%</number>额外攻击速度</attackSpeed>",
+            "values": {
+                "PAPRatioBase": [
+                    0.12
+                ],
+                "PAPRatioPerStack": [
+                    0.03
+                ],
+                "PAllyStacks": [
+                    1
+                ],
+                "PCoefficient": [
+                    0.25
+                ],
+                "PDamageCap": [
+                    400
+                ],
+                "PDuration": [
+                    4
+                ],
+                "PExecuteAPRatio": [
+                    0.0006
+                ],
+                "PExecuteRatio": [
+                    0.15
+                ],
+                "PMaxStacks": [
+                    4
+                ],
+                "PTotalDamageMultiplier_ForModesBalance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "KaisaE:EvolutionAttackSpeedThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "KaisaQ:ADThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "KaisaW:APThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "PBaseDamage": {
+                    "text": "4–30 (等级 1–18) (+12% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% 法术强度",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "PCurrentPerStackDamage": {
+                    "text": "1–8 (等级 1–18) (+3% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.41176,
+                                1.82353,
+                                2.23529,
+                                2.64706,
+                                3.05882,
+                                3.47059,
+                                3.88235,
+                                4.29412,
+                                4.70588,
+                                5.11765,
+                                5.52941,
+                                5.94118,
+                                6.35294,
+                                6.76471,
+                                7.17647,
+                                7.58824,
+                                8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% 法术强度",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "PExecutePercentage": {
+                    "text": "15% (+6% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 法术强度",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1.1",
+                "f2.1",
+                "f3.1"
+            ],
+            "missiles": [
+                {
+                    "spell": "KaisaPAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "KaisaQ",
+            "name": "艾卡西亚暴雨",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 法力",
+            "range": [
+                600
+            ],
+            "summary": "卡莎发射一大堆弹体来搜寻附近的目标。\n活体武器：这个技能得到升级，可发射更多弹体。",
+            "description": "卡莎发射6发弹体并在附近的敌人中间四散，每发造成35/50/65/80/95 (+15% 法术强度) (+55% 额外攻击力)物理伤害，该伤害最高可达78.75/112.5/146.25/180/213.75 (+33.75% 法术强度) (+123.75% 额外攻击力)。命中英雄或野怪的额外弹体造成25%伤害。\n进化：卡莎改为发射12枚弹体。\n当前：@f11.1@/100额外攻击力",
+            "details": "低于35%生命值的小兵受到200%伤害。",
+            "markup": "卡莎发射<number of=\"QTotalMissiles2\">6</number>发弹体并在附近的敌人中间四散，每发造成<physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% 法术强度) (+55% 额外攻击力)</number>物理伤害</physicalDamage>，该伤害最高可达<number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% 法术强度) (+123.75% 额外攻击力)</number>。命中英雄或野怪的额外弹体造成<number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number>伤害。<br><br><keywordMajor>进化</keywordMajor>：卡莎改为发射<number of=\"QTotalMissiles7\">12</number>枚弹体。<br>当前：<physicalDamage>@f11.1@/<number of=\"ADThreshold\">100</number>额外攻击力</physicalDamage>",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "每发弹体的伤害",
+                    "text": "35/50/65/80/95"
+                }
+            ],
+            "values": {
+                "ADThreshold": [
+                    100
+                ],
+                "APRatio": [
+                    0.15
+                ],
+                "BaseDamage": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "BaseDamage1": [
+                    35,
+                    40,
+                    65,
+                    80,
+                    95
+                ],
+                "BonusADRatio": [
+                    0.55
+                ],
+                "ExtraHitReduction": [
+                    0.25
+                ],
+                "MaxDamage": [
+                    78.75,
+                    112.5,
+                    146.25,
+                    180,
+                    213.75
+                ],
+                "MaxDamageEvolved": [
+                    131.25,
+                    187.5,
+                    243.75,
+                    300,
+                    356.25
+                ],
+                "MaxDamageEvolvedNL": [
+                    187.5,
+                    243.75,
+                    300,
+                    356.25,
+                    412.5
+                ],
+                "MaxDamageNL": [
+                    112.5,
+                    146.25,
+                    180,
+                    213.75,
+                    247.5
+                ],
+                "MinionDamageMultiplier": [
+                    2
+                ],
+                "MinionHPThreshold": [
+                    0.35
+                ],
+                "QTotalMissiles2": [
+                    6
+                ],
+                "QTotalMissiles7": [
+                    12
+                ]
+            },
+            "formulas": {
+                "MaxDamageDisplay": {
+                    "text": "78.75/112.5/146.25/180/213.75 (+33.75% 法术强度) (+123.75% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                78.75,
+                                112.5,
+                                146.25,
+                                180,
+                                213.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33.75% 法术强度",
+                            "values": [
+                                0.3375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "123.75% 额外攻击力",
+                            "values": [
+                                1.2375
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTotal": {
+                    "text": "78.75/112.5/146.25/180/213.75 (+33.75% 法术强度) (+123.75% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                78.75,
+                                112.5,
+                                146.25,
+                                180,
+                                213.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33.75% 法术强度",
+                            "values": [
+                                0.3375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "123.75% 额外攻击力",
+                            "values": [
+                                1.2375
+                            ]
+                        }
+                    ]
+                },
+                "TotalIndividualMissileDamage": {
+                    "text": "35/50/65/80/95 (+15% 法术强度) (+55% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 法术强度",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% 额外攻击力",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{b2bd0d2f}": {
+                    "text": "131.25/187.5/243.75/300/356.25 (+56.25% 法术强度) (+206.25% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                131.25,
+                                187.5,
+                                243.75,
+                                300,
+                                356.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "56.25% 法术强度",
+                            "values": [
+                                0.5625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "206.25% 额外攻击力",
+                            "values": [
+                                2.0625
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageDisplay": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% 法术强度) (+146.25% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% 法术强度",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% 额外攻击力",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTotal": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% 法术强度) (+146.25% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% 法术强度",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% 额外攻击力",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalIndividualMissileDamage": {
+                            "text": "35/50/65/80/95 (+15% 法术强度) (+65% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% 法术强度",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% 额外攻击力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b2bd0d2f}": {
+                            "text": "131.25/187.5/243.75/300/356.25 (+56.25% 法术强度) (+243.75% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        131.25,
+                                        187.5,
+                                        243.75,
+                                        300,
+                                        356.25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "56.25% 法术强度",
+                                    "values": [
+                                        0.5625
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "243.75% 额外攻击力",
+                                    "values": [
+                                        2.4375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡莎发射6发弹体并在附近的敌人中间四散，每发造成35/50/65/80/95 (+15% 法术强度) (+65% 额外攻击力)物理伤害，该伤害最高可达78.75/112.5/146.25/180/213.75 (+33.75% 法术强度) (+146.25% 额外攻击力)。命中英雄或野怪的额外弹体造成25%伤害。\n进化：卡莎改为发射12枚弹体。\n当前：@f11.1@/100额外攻击力",
+                    "markup": "卡莎发射<number of=\"QTotalMissiles2\">6</number>发弹体并在附近的敌人中间四散，每发造成<physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% 法术强度) (+65% 额外攻击力)</number>物理伤害</physicalDamage>，该伤害最高可达<number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% 法术强度) (+146.25% 额外攻击力)</number>。命中英雄或野怪的额外弹体造成<number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number>伤害。<br><br><keywordMajor>进化</keywordMajor>：卡莎改为发射<number of=\"QTotalMissiles7\">12</number>枚弹体。<br>当前：<physicalDamage>@f11.1@/<number of=\"ADThreshold\">100</number>额外攻击力</physicalDamage>"
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamageDisplay": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% 法术强度) (+146.25% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% 法术强度",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% 额外攻击力",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTotal": {
+                            "text": "78.75/112.5/146.25/180/213.75 (+33.75% 法术强度) (+146.25% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        78.75,
+                                        112.5,
+                                        146.25,
+                                        180,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "33.75% 法术强度",
+                                    "values": [
+                                        0.3375
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "146.25% 额外攻击力",
+                                    "values": [
+                                        1.4625
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalIndividualMissileDamage": {
+                            "text": "35/50/65/80/95 (+15% 法术强度) (+65% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% 法术强度",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% 额外攻击力",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b2bd0d2f}": {
+                            "text": "131.25/187.5/243.75/300/356.25 (+56.25% 法术强度) (+243.75% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        131.25,
+                                        187.5,
+                                        243.75,
+                                        300,
+                                        356.25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "56.25% 法术强度",
+                                    "values": [
+                                        0.5625
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "243.75% 额外攻击力",
+                                    "values": [
+                                        2.4375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡莎发射6发弹体并在附近的敌人中间四散，每发造成35/50/65/80/95 (+15% 法术强度) (+65% 额外攻击力)物理伤害，该伤害最高可达78.75/112.5/146.25/180/213.75 (+33.75% 法术强度) (+146.25% 额外攻击力)。命中英雄或野怪的额外弹体造成25%伤害。\n进化：卡莎改为发射12枚弹体。\n当前：@f11.1@/100额外攻击力",
+                    "markup": "卡莎发射<number of=\"QTotalMissiles2\">6</number>发弹体并在附近的敌人中间四散，每发造成<physicalDamage><number of=\"TotalIndividualMissileDamage\">35/50/65/80/95 (+15% 法术强度) (+65% 额外攻击力)</number>物理伤害</physicalDamage>，该伤害最高可达<number of=\"MaxDamageDisplay\">78.75/112.5/146.25/180/213.75 (+33.75% 法术强度) (+146.25% 额外攻击力)</number>。命中英雄或野怪的额外弹体造成<number of=\"ExtraHitReduction\" times=\"100\" unit=\"%\">25%</number>伤害。<br><br><keywordMajor>进化</keywordMajor>：卡莎改为发射<number of=\"QTotalMissiles7\">12</number>枚弹体。<br>当前：<physicalDamage>@f11.1@/<number of=\"ADThreshold\">100</number>额外攻击力</physicalDamage>"
+                }
+            },
+            "live": [
+                "f11.1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "KaisaQLeftMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile5",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQLeftMissile6",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile1",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile2",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile3",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile4",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile5",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "KaisaQRightMissile6",
+                    "movement": "time",
+                    "travelTime": 0.4,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KaisaW",
+            "name": "虚空索敌",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18.5,
+                17,
+                15.5,
+                14
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 法力",
+            "range": [
+                3000
+            ],
+            "summary": "卡莎发射一束长程弹体，并用她的被动来标记敌人。\n活体武器：这个技能得到升级，可施加更多被动标记并在命中英雄时减少冷却时间。",
+            "description": "卡莎发射一道虚空震波，对命中的第一个敌人造成30/55/80/105/130 (+130% 攻击力) (+45% 法术强度)魔法伤害、施加2层电浆，并提供其真实视野，持续4秒。\n进化：卡莎改为施加3层电浆，且在命中英雄时使此技能的冷却时间缩减75%。\n当前：@f2.1@/100法术强度",
+            "details": "通过这个技能施加的电浆效果会造成来自体表活肤的伤害。",
+            "markup": "卡莎发射一道虚空震波，对命中的第一个敌人造成<magicDamage><number of=\"TotalDamage\">30/55/80/105/130 (+130% 攻击力) (+45% 法术强度)</number>魔法伤害</magicDamage>、施加<number of=\"PassiveStacksToApply4\">2</number>层<keywordMajor>电浆</keywordMajor>，并提供其<keywordStealth>真实视野</keywordStealth>，持续<number of=\"KaisaPassive:PDuration\">4</number>秒。<br><br><keywordMajor>进化</keywordMajor>：卡莎改为施加<number of=\"PassiveStacksToApply5\">3</number>层<keywordMajor>电浆</keywordMajor>，且在命中英雄时使此技能的冷却时间缩减<number of=\"CDRefund\" unit=\"%\">75%</number>。<br>当前：<scaleAP>@f2.1@/<number of=\"APThreshold\">100</number>法术强度</scaleAP>",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "20/18.5/17/15.5/14"
+                },
+                {
+                    "name": "伤害",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APThreshold": [
+                    100
+                ],
+                "BaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "CDRefund": [
+                    75
+                ],
+                "PassiveStacksToApply4": [
+                    2
+                ],
+                "PassiveStacksToApply5": [
+                    3
+                ]
+            },
+            "formulas": {
+                "KaisaPassive:PDuration": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+130% 攻击力) (+45% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% 攻击力",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1"
+            ],
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "KaisaW",
+                    "speed": 1750,
+                    "width": 100,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KaisaE",
+            "name": "极限超载",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 法力",
+            "range": [
+                1
+            ],
+            "summary": "卡莎暂时提升移动速度，随后提升攻击速度。\n活体武器：这个技能得到升级，可短暂提供隐形效果。",
+            "description": "卡莎极限超载其虚空能量，从而获得55/60/65/70/75% (+55/60/65/70/75% × 额外攻击速度)移动速度并且在超载时进入幽灵状态，随后获得持续4秒的40/50/60/70/80%攻击速度。\n攻击会使该技能的冷却时间缩减0.5秒。\n进化：卡莎还会隐形0.5秒。\n当前：@f10.1@%/100%额外攻击速度",
+            "details": "【幽灵】状态的单位能够无视其它单位的碰撞体积。\n隐形单位只会被【防御塔】或真实视野显形。\n极限超载时间随攻击速度的提升而降低 (当前：1.2 (-0.4 × 攻击速度))",
+            "markup": "卡莎极限超载其虚空能量，从而获得<speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">55/60/65/70/75% (+55/60/65/70/75% × 额外攻击速度)</number>移动速度</speed>并且在超载时进入幽灵状态，随后获得持续<number of=\"ASDuration\">4</number>秒的<attackSpeed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">40/50/60/70/80%</number>攻击速度</attackSpeed>。<br><br>攻击会使该技能的冷却时间缩减<number of=\"CDRefundPerAuto\">0.5</number>秒。<br><br><keywordMajor>进化</keywordMajor>：卡莎还会<keywordStealth>隐形</keywordStealth><number of=\"StealthDuration\">0.5</number>秒。<br>当前：<attackSpeed>@f10.1@%/<number of=\"EvolutionAttackSpeedThreshold\" unit=\"%\">100%</number>额外攻击速度</attackSpeed>",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "55/60/65/70/75%"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "ASDuration": [
+                    4
+                ],
+                "AttackSpeedBonus": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "CDRefundPerAuto": [
+                    0.5
+                ],
+                "ChargeDurationSeconds": [
+                    1.2
+                ],
+                "ChargeMSDebuff": [
+                    0.55,
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75
+                ],
+                "EvolutionAttackSpeedThreshold": [
+                    100
+                ],
+                "MinimumChargeDuration": [
+                    0.6
+                ],
+                "StealthDuration": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalCastTime": {
+                    "text": "1.2 (-0.4 × 攻击速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "attack speed",
+                            "text": "-0.4 × 攻击速度",
+                            "values": [
+                                -0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalMovespeed": {
+                    "text": "55/60/65/70/75% (+55/60/65/70/75% × 额外攻击速度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.55,
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "55/60/65/70/75% × 额外攻击速度",
+                            "values": [
+                                0.55,
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f10.1"
+            ],
+            "castTime": 1.5,
+            "missiles": [
+                {
+                    "spell": "KaisaEAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack2",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack3",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack4",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEAttack5",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack2",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack3",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack4",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaECritAttack5",
+                    "speed": 3000,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "KaisaEPAttack",
+                    "speed": 2500,
+                    "castRange": [
+                        552.1
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KaisaR",
+            "name": "猎手本能",
+            "icon": "game/assets/characters/kaisa/hud/icons2d/kaisa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                100,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "卡莎突进到一个敌方英雄身边。",
+            "description": "卡莎跃迁到一个位置上，该位置处于一名身上带有电浆效果的敌方英雄的附近，并获得持续2秒的100/150/200 (+90/135/180% 攻击力) (+120% 法术强度)护盾值。",
+            "markup": "卡莎跃迁到一个位置上，该位置处于一名身上带有<keywordMajor>电浆</keywordMajor>效果的敌方英雄的附近，并获得持续<number of=\"RShieldDuration\">2</number>秒的<shield><number of=\"RCalculatedShieldValue\">100/150/200 (+90/135/180% 攻击力) (+120% 法术强度)</number>护盾值</shield>。",
+            "levelUp": [
+                {
+                    "name": "距离",
+                    "text": "2000/2500/3000"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "130/100/70"
+                },
+                {
+                    "name": "护盾值",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "攻击力收益",
+                    "text": "90/135/180%"
+                }
+            ],
+            "values": {
+                "RAPRatio": [
+                    1.2
+                ],
+                "RBaseValue": [
+                    100,
+                    150,
+                    200
+                ],
+                "RRange": [
+                    2000,
+                    2500,
+                    3000
+                ],
+                "RShieldDuration": [
+                    2
+                ],
+                "RTotalADRatio": [
+                    0.9,
+                    1.35,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "RCalculatedShieldValue": {
+                    "text": "100/150/200 (+90/135/180% 攻击力) (+120% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90/135/180% 攻击力",
+                            "values": [
+                                0.9,
+                                1.35,
+                                1.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% 法术强度",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "陷阵",
+        "普攻"
+    ],
+    "since": "8.5",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0878
+        }
+    ],
+    "attack": {
+        "castTime": 0.25012806,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KaisaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.552,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack2",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack3",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack4",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaECritAttack5",
+            "castTime": 0.1,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "KaisaCritAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack2",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack3",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack4",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEAttack5",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaPAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "KaisaEPAttack",
+            "castTime": 0.1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

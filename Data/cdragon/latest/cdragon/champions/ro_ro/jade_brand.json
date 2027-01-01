@@ -1,0 +1,626 @@
+{
+    "id": 60063,
+    "alias": "Jade_Brand",
+    "name": "Brand",
+    "title": "flacăra răzbunării",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60063.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 456,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 45,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_BrandPassive",
+            "name": "Flacără",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandblaze.png",
+            "ranks": 1,
+            "summary": "Vrăjile lui Brand incendiază țintele, provocând daune magice egale cu o parte din viața maximă a țintei.",
+            "description": "Vrăjile lui Brand incendiază țintele, provocând daune magice egale cu 8% din viața maximă a țintei de-a lungul a 4 secunde.",
+            "details": "(maximum: 80 daune pe secundă împotriva monștrilor)",
+            "markup": "Vrăjile lui Brand <keywordMajor>incendiază</keywordMajor> țintele, provocând <magicDamage>daune magice egale cu <number of=\"PercentHealthDamage\" times=\"4\" unit=\"%\">8%</number> din viața maximă a țintei</magicDamage> de-a lungul a <number of=\"Duration\">4</number> secunde.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "MaxDamageVsMonsters": [
+                    80
+                ],
+                "PercentHealthDamage": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_BrandQ",
+            "name": "Incendiu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandsear.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mană",
+            "range": [
+                1050
+            ],
+            "summary": "Brand lansează o minge de foc care provoacă daune magice. Dacă ținta este ''în flăcări'', ''Incendiul'' o va ameți.",
+            "description": "Brand lansează o minge de foc care provoacă 80/120/160/200/240 (+65% AP) daune magice.\nFlacără: dacă ținta este ''în flăcări'', ''Incendiul'' o va ameți timp de 2 secunde.",
+            "markup": "Brand lansează o minge de foc care provoacă <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+65% AP)</number> daune magice</magicDamage>.<br><br><spellPassive>Flacără:</spellPassive> dacă ținta este <keywordMajor>''în flăcări''</keywordMajor>, <spellName>''Incendiul''</spellName> o va <status>ameți</status> timp de <number of=\"StunDuration\">2</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "StunDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandQMissile",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_BrandW",
+            "name": "Coloană de foc",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpillarofflame.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mană",
+            "range": [
+                900
+            ],
+            "summary": "După o scurtă perioadă de pregătire, Brand creează o coloană de foc într-o zonă-țintă și le provoacă daune magice unităților inamice din zonă. Unitățile care sunt ''în flăcări'' suferă daune suplimentare",
+            "description": "După o scurtă perioadă de pregătire, Brand creează o coloană de foc într-o zonă-țintă și le provoacă 75/120/165/210/255 (+60% AP) daune magice unităților inamice din zonă.\nFlacără: ''Coloana de foc'' provoacă 93.75/150/206.25/262.5/318.75 (+75% AP) daune magice împotriva unităților ''în flăcări''.",
+            "markup": "După o scurtă perioadă de pregătire, Brand creează o coloană de foc într-o zonă-țintă și le provoacă <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+60% AP)</number> daune magice</magicDamage> unităților inamice din zonă.<br><br><spellPassive>Flacără:</spellPassive> <spellName>''Coloana de foc''</spellName> provoacă <magicDamage><number of=\"EmpoweredDamage\">93.75/150/206.25/262.5/318.75 (+75% AP)</number> daune magice</magicDamage> împotriva unităților <keywordMajor>''în flăcări''</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "EmpoweredScaling": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "93.75/150/206.25/262.5/318.75 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                93.75,
+                                150,
+                                206.25,
+                                262.5,
+                                318.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_BrandE",
+            "name": "Conflagrație",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandconflagration.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mană",
+            "range": [
+                625
+            ],
+            "summary": "Brand invocă o explozie puternică în zona țintei, provocându-i daune magice. Dacă ținta este ''în flăcări'', ''Conflagrația'' se răspândește la inamicii din apropiere.",
+            "description": "Brand invocă o explozie puternică în zona țintei, provocându-i 70/105/140/175/210 (+55% AP) daune magice.\nFlacără: dacă ținta este ''în flăcări'', ''Conflagrația'' se răspândește la inamicii din apropiere.",
+            "markup": "<mainText>Brand invocă o explozie puternică în zona țintei, provocându-i <magicDamage><number of=\"TotalDamage\">70/105/140/175/210 (+55% AP)</number> daune magice</magicDamage>. <br><br><spellPassive>Flacără:</spellPassive> dacă ținta este <keywordMajor>''în flăcări''</keywordMajor>, <spellName>''Conflagrația''</spellName> se răspândește la inamicii din apropiere.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.55
+                ],
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+55% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% AP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandEMissile",
+                    "speed": 900,
+                    "castRange": [
+                        675
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_BrandR",
+            "name": "Piroclasm",
+            "icon": "game/assets/ux/jade/s3icons/samesized/brandpyroclasm.png",
+            "ranks": 3,
+            "cooldown": [
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                750
+            ],
+            "summary": "Brand dezlănțuie un torent devastator de flăcări care provoacă daune magice de fiecare dată când ricoșează. Dacă ținta este ''în flăcări'', ''Piroclasmul'' va ținti cu prioritate campionii la următorul ricoșeu.",
+            "description": "Brand dezlănțuie un torent devastator de flăcări care provoacă 150/250/350 (+50% AP) daune magice de fiecare dată când ricoșează (poate ricoșa de maximum 5 ori).\nFlacără: dacă o țintă este ''în flăcări'', ''Piroclasmul'' va ținti cu prioritate campionii la următorul ricoșeu.",
+            "markup": "<mainText>Brand dezlănțuie un torent devastator de flăcări care provoacă <magicDamage><number of=\"TotalDamage\">150/250/350 (+50% AP)</number> daune magice</magicDamage> de fiecare dată când ricoșează (poate ricoșa de maximum <number of=\"Bounces\">5</number> ori).<br><br><spellPassive>Flacără:</spellPassive> dacă o țintă este <keywordMajor>''în flăcări''</keywordMajor>, <spellName>''Piroclasmul''</spellName> va ținti cu prioritate campionii la următorul ricoșeu.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daune per ricoșeu",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "105/90/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Bounces": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_BrandR",
+                    "movement": "accelerating",
+                    "speed": 1000,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 1000,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_BrandRMissile",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "minSpeed": 250,
+                    "maxSpeed": 3000,
+                    "acceleration": 500,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daune în timp",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_BrandBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_BrandCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_BrandBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

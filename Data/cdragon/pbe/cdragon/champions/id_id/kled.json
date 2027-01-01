@@ -1,0 +1,1175 @@
+{
+    "id": 240,
+    "alias": "Kled",
+    "name": "Kled",
+    "title": "the Cantankerous Cavalier",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/240.png",
+    "resource": "Courage",
+    "stats": {
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 410,
+        "healthPerLevel": 84,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KledPassive",
+            "name": "Skaarl, the Cowardly Lizard",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_p.png",
+            "ranks": 1,
+            "description": "Kondisi Menunggang: Skaarl yang ditunggangi Kled menerima damage menggantikan Kled. Saat Health-nya habis, Kled turun.\nKondisi Tidak Menunggang: Kled menggantikan Bear Trap on a Rope, mendapatkan 70–155 (Level 1–18) Move Speed ke arah champion musuh, dan dia mendapatkan 4 (+1% health bonus) bonus Armor dan Magic Resist, meningkat sebesar 30% untuk setiap Champion musuh di sekitar, hingga 10 (+2.5% health bonus). Saat tidak menunggang, serangan Kled menghasilkan 15/10/5/0% (Level 1/6/11/16) pengurangan damage ke Champion.\nKled mendapatkan 15 Courage dengan menyerang champion, 5 Courage dengan menyerang monster epik dan bangunan, dan 5 Courage dengan membunuh minion. Pada Courage maksimum, Kled naik kembali dengan 40/50/60/70% (Level 1/6/11/16) dari Health Skaarl, sekali setiap 30 detik.",
+            "details": "Skaarl memiliki 400–1400 (Level 1–18) Health ditambah 100% bonus Health dari Kled..\nKetika Kled turun dari tunggangannya, dia menghapus semua crowd control dan untuk sementara tidak dapat ditargetkan.",
+            "markup": "<keywordMajor>Kondisi Menunggang:</keywordMajor> Skaarl yang ditunggangi Kled menerima damage menggantikan Kled. Saat Health-nya habis, Kled turun.<br><br><keywordMajor>Kondisi Tidak Menunggang:</keywordMajor> Kled menggantikan <spellName>Bear Trap on a Rope</spellName>, mendapatkan <speed><number of=\"DismountedMS\">70–155 (Level 1–18)</number> Move Speed</speed> ke arah champion musuh, dan dia mendapatkan <number of=\"DismountedResistBonus\">4 (+1% health bonus)</number> bonus <scaleArmor>Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR>, meningkat sebesar <number of=\"ResistBonusPerEnemy\" times=\"100\" unit=\"%\">30%</number> untuk setiap Champion musuh di sekitar, hingga <number of=\"DismountedResistBonusMax\">10 (+2.5% health bonus)</number>. Saat tidak menunggang, serangan Kled menghasilkan <number of=\"DismountedAttackPenalty\" times=\"100\" unit=\"%\">15/10/5/0% (Level 1/6/11/16)</number> pengurangan damage ke Champion. <br><br>Kled mendapatkan <keywordMajor><number of=\"CourageVsChamps\">15</number> Courage</keywordMajor> dengan menyerang champion, <keywordMajor><number of=\"CourageVsOther\">5</number> Courage</keywordMajor> dengan menyerang monster epik dan bangunan, dan <keywordMajor><number of=\"CourageLastHit\">5</number> Courage</keywordMajor> dengan membunuh minion. Pada <keywordMajor>Courage</keywordMajor> maksimum, Kled naik kembali dengan <number of=\"SkaarlRemountHealth\" times=\"100\" unit=\"%\">40/50/60/70% (Level 1/6/11/16)</number> dari Health Skaarl, sekali setiap <number of=\"MountCooldown\">30</number> detik.",
+            "values": {
+                "CourageChampionTakedown": [
+                    0
+                ],
+                "CourageLastHit": [
+                    5
+                ],
+                "CourageVsChamps": [
+                    15
+                ],
+                "CourageVsOther": [
+                    5
+                ],
+                "DismountDistanceBase": [
+                    200
+                ],
+                "DismountDistancePerEnemyChamp": [
+                    0
+                ],
+                "DismountInvulnWindow": [
+                    0.5
+                ],
+                "DismountSpeedRadius": [
+                    1200
+                ],
+                "DismountedMSPenalty": [
+                    40
+                ],
+                "DismountedResistRatio": [
+                    0.01
+                ],
+                "MountCD": [
+                    30
+                ],
+                "MountReturnTime": [
+                    0.25
+                ],
+                "RemountDashDuration": [
+                    0.25
+                ],
+                "ResistBonusPerEnemy": [
+                    0.3
+                ],
+                "ResistBonusRange": [
+                    1400
+                ]
+            },
+            "formulas": {
+                "DismountedAttackPenalty": {
+                    "text": "15/10/5/0% (Level 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                -1.38778e-17,
+                                -1.38778e-17,
+                                -1.38778e-17
+                            ]
+                        }
+                    ]
+                },
+                "DismountedMS": {
+                    "text": "70–155 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155
+                            ]
+                        }
+                    ]
+                },
+                "DismountedResistBonus": {
+                    "text": "4 (+1% health bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% health bonus",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "DismountedResistBonusMax": {
+                    "text": "10 (+2.5% health bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% health bonus",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "MountCooldown": {
+                    "text": "30",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "SkaarlHealth": {
+                    "text": "400–1400 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                442.353,
+                                486.765,
+                                533.235,
+                                581.765,
+                                632.353,
+                                685,
+                                739.706,
+                                796.471,
+                                855.294,
+                                916.176,
+                                979.118,
+                                1044.12,
+                                1111.18,
+                                1180.29,
+                                1251.47,
+                                1324.71,
+                                1400
+                            ]
+                        }
+                    ]
+                },
+                "SkaarlRemountHealth": {
+                    "text": "40/50/60/70% (Level 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MountCD": [
+                            5
+                        ],
+                        "ResistBonusPerEnemy": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "MountCooldown": {
+                            "text": "5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kondisi Menunggang: Skaarl yang ditunggangi Kled menerima damage menggantikan Kled. Saat Health-nya habis, Kled turun.\nKondisi Tidak Menunggang: Kled menggantikan Bear Trap on a Rope, mendapatkan 70–155 (Level 1–18) Move Speed ke arah champion musuh, dan dia mendapatkan 4 (+1% health bonus) bonus Armor dan Magic Resist, meningkat sebesar 40% untuk setiap Champion musuh di sekitar, hingga 10 (+2.5% health bonus). Saat tidak menunggang, serangan Kled menghasilkan 15/10/5/0% (Level 1/6/11/16) pengurangan damage ke Champion.\nKled mendapatkan 15 Courage dengan menyerang champion, 5 Courage dengan menyerang monster epik dan bangunan, dan 5 Courage dengan membunuh minion. Pada Courage maksimum, Kled naik kembali dengan 40/50/60/70% (Level 1/6/11/16) dari Health Skaarl, sekali setiap 5 detik.",
+                    "markup": "<keywordMajor>Kondisi Menunggang:</keywordMajor> Skaarl yang ditunggangi Kled menerima damage menggantikan Kled. Saat Health-nya habis, Kled turun.<br><br><keywordMajor>Kondisi Tidak Menunggang:</keywordMajor> Kled menggantikan <spellName>Bear Trap on a Rope</spellName>, mendapatkan <speed><number of=\"DismountedMS\">70–155 (Level 1–18)</number> Move Speed</speed> ke arah champion musuh, dan dia mendapatkan <number of=\"DismountedResistBonus\">4 (+1% health bonus)</number> bonus <scaleArmor>Armor</scaleArmor> dan <scaleMR>Magic Resist</scaleMR>, meningkat sebesar <number of=\"ResistBonusPerEnemy\" times=\"100\" unit=\"%\">40%</number> untuk setiap Champion musuh di sekitar, hingga <number of=\"DismountedResistBonusMax\">10 (+2.5% health bonus)</number>. Saat tidak menunggang, serangan Kled menghasilkan <number of=\"DismountedAttackPenalty\" times=\"100\" unit=\"%\">15/10/5/0% (Level 1/6/11/16)</number> pengurangan damage ke Champion. <br><br>Kled mendapatkan <keywordMajor><number of=\"CourageVsChamps\">15</number> Courage</keywordMajor> dengan menyerang champion, <keywordMajor><number of=\"CourageVsOther\">5</number> Courage</keywordMajor> dengan menyerang monster epik dan bangunan, dan <keywordMajor><number of=\"CourageLastHit\">5</number> Courage</keywordMajor> dengan membunuh minion. Pada <keywordMajor>Courage</keywordMajor> maksimum, Kled naik kembali dengan <number of=\"SkaarlRemountHealth\" times=\"100\" unit=\"%\">40/50/60/70% (Level 1/6/11/16)</number> dari Health Skaarl, sekali setiap <number of=\"MountCooldown\">5</number> detik."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "KledQ",
+            "name": "Bear Trap on a Rope",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                800
+            ],
+            "summary": "Kled melempar perangkap beruang yang memberikan damage dan mengait satu champion musuh. Jika terikat dalam durasi singkat, target akan menerima tambahan physical damage dan ditarik ke arah Kled.\nKetika turun, ability ini diganti dengan Pocket Pistol, tembakan jarak jauh yang mendorong Kled mundur dan memulihkan courage.",
+            "description": "Kondisi Menunggang: Kled melempar bear trap yang menghasilkan 30/55/80/105/130 (+60% AD bonus) physical damage dan mengait ke champion musuh atau monster jungle besar pertama yang terkena.\nJika Kled tetap di dekat musuh yang terkait selama 1.75 detik, dia menarik perangkapnya, menghasilkan 60/110/160/210/260 (+120% AD bonus) physical damage, Menarik musuh, dan menerapkan Slow sebesar 30/35/40/45/50% selama 2.5 detik.",
+            "details": "Saat terkait, Kled memiliki True Sight terhadap musuh.\nMenghasilkan 150% damage ke minion.",
+            "markup": "<keywordMajor>Kondisi Menunggang:</keywordMajor> Kled melempar bear trap yang menghasilkan <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+60% AD bonus)</number> physical damage</physicalDamage> dan mengait ke champion musuh atau monster jungle besar pertama yang terkena.<br><br>Jika Kled tetap di dekat musuh yang terkait selama <number of=\"TetherPopTime\">1.75</number> detik, dia menarik perangkapnya, menghasilkan <physicalDamage><number of=\"TotalYankDamage\">60/110/160/210/260 (+120% AD bonus)</number> physical damage</physicalDamage>, <status>Menarik</status> musuh, dan menerapkan <status>Slow</status> sebesar <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> selama <number of=\"SlowDuration\">2.5</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage Throw",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Damage Rip",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Slow",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "CouragePerPellet": [
+                    5
+                ],
+                "DismountedBaseDamage": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "FirstHitBaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    5
+                ],
+                "MinionDamageMultiplier": [
+                    1.5
+                ],
+                "MissileSpawnCheckRadius": [
+                    60
+                ],
+                "SlowAmount": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "TetherPopDamageMultiplier": [
+                    2
+                ],
+                "TetherPopTime": [
+                    1.75
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ],
+                "UnnamedEffectAmount3": [
+                    0
+                ]
+            },
+            "formulas": {
+                "DismountedQDamage": {
+                    "text": "35/50/65/80/95 (+65% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% AD bonus",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalYankDamage": {
+                    "text": "60/110/160/210/260 (+120% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% AD bonus",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "KledRiderQ",
+                    "name": "Pocket Pistol",
+                    "icon": "game/assets/characters/kled/hud/icons2d/kled_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        3
+                    ],
+                    "costText": "1 amunisi",
+                    "charges": [
+                        2
+                    ],
+                    "recharge": [
+                        20
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Kled menembakkan pistol, melontarkan dirinya ke belakang. Mengenai champion musuh akan memulihkan courage.",
+                    "description": "Kondisi Tidak Menunggang: Kled menembakkan shotgun, menghasilkan 35/50/65/80/95 (+65% AD bonus) physical damage dan melontarkan Kled ke belakang. Peluru setelah tembakan pertama menghasilkan damage yang berkurang.\nSetiap peluru yang mengenai champion musuh atau monster epik memulihkan Courage.",
+                    "details": "Memulihkan 5 Courage setiap mengenai champion, dan 2.5 saat mengenai monster epik.\nMenghasilkan 20% damage per hit setelah hit pertama.",
+                    "markup": "<keywordMajor>Kondisi Tidak Menunggang:</keywordMajor> Kled menembakkan shotgun, menghasilkan <physicalDamage><number of=\"TotalDamage\">35/50/65/80/95 (+65% AD bonus)</number> physical damage</physicalDamage> dan melontarkan Kled ke belakang. Peluru setelah tembakan pertama menghasilkan damage yang berkurang.<br><br>Setiap peluru yang mengenai champion musuh atau monster epik memulihkan <keywordMajor>Courage</keywordMajor>.",
+                    "levelUp": [
+                        {
+                            "name": "Damage",
+                            "text": "35/50/65/80/95"
+                        },
+                        {
+                            "name": "Ammo Recharge",
+                            "text": "18/16/14/12/10"
+                        }
+                    ],
+                    "values": {
+                        "CouragePerPellet": [
+                            5
+                        ],
+                        "DismountedBaseDamage": [
+                            35,
+                            50,
+                            65,
+                            80,
+                            95
+                        ],
+                        "FalloffPerMissile": [
+                            0.2
+                        ],
+                        "KnockbackDistance": [
+                            300
+                        ],
+                        "MissileSpawnCheckRadius": [
+                            55
+                        ],
+                        "MountedBaseDamage": [
+                            30,
+                            55,
+                            80,
+                            105,
+                            130
+                        ],
+                        "RechargeTime": [
+                            18,
+                            16,
+                            14,
+                            12,
+                            10
+                        ],
+                        "UnnamedEffectAmount0": [
+                            0
+                        ]
+                    },
+                    "formulas": {
+                        "MountedQCalc": {
+                            "text": "30/55/80/105/130 (+60% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        55,
+                                        80,
+                                        105,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% AD bonus",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TOOLTIPAmmoRecharge": {
+                            "text": "18/16/14/12/10",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18,
+                                        16,
+                                        14,
+                                        12,
+                                        10
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "35/50/65/80/95 (+65% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% AD bonus",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "KledRiderQMissile",
+                            "speed": 3000,
+                            "width": 40,
+                            "castRange": [
+                                700
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "location",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KledQMissile",
+                    "speed": 1600,
+                    "width": 45,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KledW",
+            "name": "Violent Aesthetics",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Tanpa Biaya",
+            "summary": "Kled memperoleh attack speed yang sangat besar untuk empat serangan. Serangan keempat menghasilkan damage lebih besar.",
+            "description": "Pasif: Serangan Kled berikutnya memberikan 150% Attack Speed selama empat Serangan atau selama 4 detik.\nHit keempat menghasilkan tambahan 20/30/40/50/60 plus 4.5/5/5.5/6/6.5% (+2% / 100 AD bonus) (+0.4% / 100 health bonus) physical damage sesuai Health maksimum..",
+            "details": "Damage Health Maksimum dibatasi hingga 200 physical damage terhadap monster.\nSaat sedang Cooldown, Serangan mengurangi Cooldown Ability ini sebanyak 0.5 detik. Saat melawan Champion, Cooldown Reduction ini meningkat hingga 1.5 detik.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Serangan Kled berikutnya memberikan <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">150%</number> Attack Speed</attackSpeed> selama empat Serangan atau selama <number of=\"ActiveDuration\">4</number> detik.<br><br>Hit keempat menghasilkan tambahan <physicalDamage><number of=\"BaseFlatDamage\">20/30/40/50/60</number> plus <number of=\"PercentDamage\" times=\"100\" unit=\"%\">4.5/5/5.5/6/6.5% (+2% / 100 AD bonus) (+0.4% / 100 health bonus)</number> physical damage sesuai Health maksimum.</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage Tetap",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Persentase Damage",
+                    "text": "4.5/5/5.5/6/6.5%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "4HitMaxHealthDamage": [
+                    4.5,
+                    5,
+                    5.5,
+                    6,
+                    6.5
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "AttackSpeed": [
+                    1.5
+                ],
+                "BaseFlatDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ChampCooldownRefund": [
+                    1.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "NonChampCooldownRefund": [
+                    0.5
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ],
+                "WCooldown": [
+                    13,
+                    12,
+                    11,
+                    10,
+                    9
+                ]
+            },
+            "formulas": {
+                "PercentDamage": {
+                    "text": "4.5/5/5.5/6/6.5% (+2% / 100 AD bonus) (+0.4% / 100 health bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 AD bonus",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% / 100 health bonus",
+                            "values": [
+                                4e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "KledE",
+            "name": "Jousting",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                550
+            ],
+            "summary": "Kled melakukan dash, menghasilkan physical damage dan memperoleh peningkatan kecepatan singkat. Kled dapat melakukan ability ini lagi untuk kembali melewati target awalnya, menghasilkan damage yang sama.",
+            "description": "Kled melakukan dash, menghasilkan 35/60/85/110/135 (+55% AD bonus) physical damage pada musuh yang dia tembus, menarik minion dan monster kecil ke arahnya.\nJika Ability ini mengenai champion musuh atau monster jungle besar, Kled mendapatkan 50% Move Speed selama 1 detik dan bisa Recast dalam 3 detik untuk dash kembali menembus target yang sama.",
+            "details": "Kled memperoleh True Sight terhadap musuh yang dilewatinya.",
+            "markup": "Kled melakukan dash, menghasilkan <physicalDamage><number of=\"TotalDamage\">35/60/85/110/135 (+55% AD bonus)</number> physical damage</physicalDamage> pada musuh yang dia tembus, menarik minion dan monster kecil ke arahnya.<br><br>Jika Ability ini mengenai champion musuh atau monster jungle besar, Kled mendapatkan <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">50%</number> Move Speed</speed> selama <number of=\"MoveSpeedDuration\">1</number> detik dan bisa <recast>Recast</recast> dalam <number of=\"RecastWindow\">3</number> detik untuk dash kembali menembus target yang sama.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "DashSpeed": [
+                    600
+                ],
+                "MoveSpeed": [
+                    0.5
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "PassthroughDistance": [
+                    350
+                ],
+                "RecastWindow": [
+                    3
+                ],
+                "TetherRange": [
+                    700
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+55% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% AD bonus",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KledR",
+            "name": "Chaaaaaaaarge!!!",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                125,
+                110
+            ],
+            "costText": "Tanpa Biaya",
+            "range": [
+                3500,
+                4000,
+                4500
+            ],
+            "summary": "Kled dan Skaarl melakukan charge ke satu lokasi, meninggalkan jejak yang meningkatkan kecepatan dan memperoleh shield. Skaarl mengunci dan menabrak champion musuh pertama yang ditemui.",
+            "description": "Kled melakukan charge ke satu area, meninggalkan jejak yang memberikan peningkatan Move Speed ke sekutu. Saat charge dan 2 detik setelahnya, Kled mendapatkan hingga 200/300/400 (+300% AD bonus) Shield. Skaarl menabrak champion musuh pertama yang ditemui, menghasilkan 4/6/8% (+3% / 100 AD bonus) hingga 12/18/24% (+9% / 100 AD bonus) magic damage dari Health maksimum (berdasarkan jarak yang ditempuh) dan menghasilkan Knock Back singkat.",
+            "details": "Damage, Move Speed, dan Shield mencapai nilai maksimum setelah 3 detik charge.",
+            "markup": "Kled melakukan charge ke satu area, meninggalkan jejak yang memberikan peningkatan <speed>Move Speed</speed> ke sekutu. Saat charge dan 2 detik setelahnya, Kled mendapatkan hingga <shield><number of=\"MaximumShield\">200/300/400 (+300% AD bonus)</number> Shield</shield>. Skaarl menabrak champion musuh pertama yang ditemui, menghasilkan <magicDamage><number of=\"MinimumDamageTooltip\" times=\"100\" unit=\"%\">4/6/8% (+3% / 100 AD bonus)</number></magicDamage> hingga <magicDamage><number of=\"MaximumChargeDamage\" times=\"100\" unit=\"%\">12/18/24% (+9% / 100 AD bonus)</number> magic damage dari Health maksimum</magicDamage> (berdasarkan jarak yang ditempuh) dan menghasilkan <status>Knock Back</status> singkat.",
+            "levelUp": [
+                {
+                    "name": "Damage Maksimum",
+                    "text": "12/18/24%"
+                },
+                {
+                    "name": "Health Shield Maksimum",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Range",
+                    "text": "3500/4000/4500"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "140/125/110"
+                }
+            ],
+            "values": {
+                "AreaTriggerRadius": [
+                    500
+                ],
+                "BackwardsCheckRange": [
+                    150
+                ],
+                "DashAreaRange": [
+                    700
+                ],
+                "PercentHPBase": [
+                    4,
+                    6,
+                    8
+                ],
+                "SecondsToMaxPower": [
+                    3
+                ],
+                "ShieldCapBase": [
+                    200,
+                    300,
+                    400
+                ],
+                "TOOLTIPRange": [
+                    3500,
+                    4000,
+                    4500
+                ]
+            },
+            "formulas": {
+                "MaximumChargeDamage": {
+                    "text": "12/18/24% (+9% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.18,
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "9% / 100 AD bonus",
+                            "values": [
+                                0.0009
+                            ]
+                        }
+                    ]
+                },
+                "MaximumShield": {
+                    "text": "200/300/400 (+300% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "300% AD bonus",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MinimumDamageTooltip": {
+                    "text": "4/6/8% (+3% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 AD bonus",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "{31b91b32}": {
+                    "text": "300% AD bonus",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "300% AD bonus",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{598e3ed3}": {
+                    "text": "4/6/8 (+3% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                6,
+                                8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% AD bonus",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondsToMaxPower": [
+                            1.5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                3500,
+                4000,
+                4500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Dive",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00836
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KledBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "KledCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "KledRiderCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "KledBasicAttack2",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledBasicAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledRiderBasicAttack",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledRiderBasicAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

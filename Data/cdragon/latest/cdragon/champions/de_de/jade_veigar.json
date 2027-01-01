@@ -1,0 +1,583 @@
+{
+    "id": 60045,
+    "alias": "Jade_Veigar",
+    "name": "Veigar",
+    "title": "Der kleine Meister des Bösen",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60045.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 19.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.65,
+        "attackDamagePerLevel": 2.65,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 437,
+        "healthPerLevel": 82,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VeigarPassive",
+            "name": "Gleichgewicht",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigar_entropy.png",
+            "ranks": 1,
+            "summary": "Veigars Manaregeneration erhöht sich abhängig von seinem fehlenden Mana.",
+            "description": "Veigar erhält abhängig von seinem fehlenden Mana bis zu 100% zusätzliche Manaregeneration.",
+            "markup": "Veigar erhält abhängig von seinem fehlenden Mana bis zu <scaleMana><number of=\"MaximumRegenPercent\" unit=\"%\">100%</number> zusätzliche Manaregeneration</scaleMana>.",
+            "values": {
+                "MaximumRegenPercent": [
+                    100
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VeigarBalefulStrike",
+            "name": "Unheilvoller Schlag",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarbalefulstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Schleudert dunkle Energie auf einen anvisierten Gegner und fügt ihm magischen Schaden zu. Wird eine Einheit getötet, erhält Veigar permanent etwas Fähigkeitsstärke.",
+            "description": "Aktiv: Veigar schleudert dunkle Energie auf einen anvisierten Gegner und verursacht 80/125/170/215/260 (+65% AP) magischen Schaden. Wird das Ziel getötet, erhält Veigar 1 Fähigkeitsstärke. Dieser Bonus wird bei Champions, großen Vasallen oder großen Monstern verdoppelt.\nPassiv: Veigar erhält 1/2/3/4/5 Fähigkeitsstärke, wenn er einen Champion mit einer beliebigen Schadensquelle tötet.\nZusätzliche Fähigkeitsstärke: +@f1@",
+            "markup": "<spellActive>Aktiv:</spellActive> Veigar schleudert dunkle Energie auf einen anvisierten Gegner und verursacht <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+65% AP)</number> magischen Schaden</magicDamage>. Wird das Ziel getötet, erhält Veigar <magicDamage><number of=\"APPerStack\">1</number> Fähigkeitsstärke</magicDamage>. Dieser Bonus wird bei Champions, großen Vasallen oder großen Monstern verdoppelt.<br><br><spellPassive>Passiv:</spellPassive> Veigar erhält <magicDamage><number of=\"APPerKill\">1/2/3/4/5</number> Fähigkeitsstärke</magicDamage>, wenn er einen Champion mit einer beliebigen Schadensquelle tötet.<br><br>Zusätzliche <magicDamage>Fähigkeitsstärke: +@f1@</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Fähigkeitsstärke pro Kill",
+                    "text": "1/2/3/4/5"
+                }
+            ],
+            "values": {
+                "APPerKill": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "APPerStack": [
+                    1
+                ],
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarBalefulStrike",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_VeigarBalefulStrikeDisplay",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VeigarDarkMatter",
+            "name": "Dunkle Materie",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigardarkmatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Veigar ruft eine große dunkle Materie herbei, die vom Himmel auf den Zielort trifft und magischen Schaden verursacht.",
+            "description": "Nach 1.2 Sekunden fällt am Zielort dunkle Materie vom Himmel, die 120/170/220/270/320 (+100% AP) magischen Schaden verursacht.",
+            "markup": "Nach <number of=\"ImpactDelay\">1.2</number> Sekunden fällt am Zielort dunkle Materie vom Himmel, die <magicDamage><number of=\"TotalDamage\">120/170/220/270/320 (+100% AP)</number> magischen Schaden</magicDamage> verursacht.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "120/170/220/270/320"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    120,
+                    170,
+                    220,
+                    270,
+                    320
+                ],
+                "ImpactDelay": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220/270/320 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220,
+                                270,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VeigarEventHorizon",
+            "name": "Ereignishorizont",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigareventhorizon.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Veigar verbiegt 3 Sekunden lang die Grenzen des Raums um den Zielort und betäubt so kurzzeitig Gegner, die durch dieses Gebiet laufen.",
+            "description": "Veigar verbiegt die Grenzen der Zeit um den Zielort 3 Sekunden lang und betäubt dadurch Gegner für 1.5/1.75/2/2.25/2.5 Sekunden, die durch dieses Gebiet laufen.",
+            "details": "Gegner können pro Einsatz von „Ereignishorizont“ nur einmal betäubt werden.",
+            "markup": "Veigar verbiegt die Grenzen der Zeit um den Zielort <number of=\"CageDuration\">3</number> Sekunden lang und <status>betäubt</status> dadurch Gegner für <number of=\"StunDuration\">1.5/1.75/2/2.25/2.5</number> Sekunden, die durch dieses Gebiet laufen.",
+            "levelUp": [
+                {
+                    "name": "Betäubungsdauer",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "CageDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VeigarR",
+            "name": "Urknall",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarprimordialburst.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                125,
+                175,
+                225
+            ],
+            "costText": "125/175/225 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Trifft einen gegnerischen Champion und verursacht einen hohen Basiswert sowie 80 % der Fähigkeitsstärke seines Zieles als magischen Schaden.",
+            "description": "Veigar trifft einen gegnerischen Champion und verursacht 250/375/500 (+120% AP) sowie 80% der Fähigkeitsstärke seines Zieles als magischen Schaden.",
+            "markup": "Veigar trifft einen gegnerischen Champion und verursacht <magicDamage><number of=\"MinDamage\">250/375/500 (+120% AP)</number> sowie <number of=\"EnemyAPRatio\" times=\"100\" unit=\"%\">80%</number> der Fähigkeitsstärke seines Zieles als magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "250/375/500"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "130/110/90"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "125/175/225"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    250,
+                    375,
+                    500
+                ],
+                "EnemyAPRatio": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinDamage": {
+                    "text": "250/375/500 (+120% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                375,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% AP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarR",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3055,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VeigarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VeigarCritAttack",
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VeigarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

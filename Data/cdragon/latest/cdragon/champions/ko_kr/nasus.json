@@ -1,0 +1,693 @@
+{
+    "id": 75,
+    "alias": "Nasus",
+    "name": "나서스",
+    "title": "사막의 관리자",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/75.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 34,
+        "armorPerLevel": 4.7,
+        "attackDamage": 67,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.48,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 104,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 326,
+        "manaPerLevel": 62,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NasusPassive",
+            "name": "영혼의 포식자",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_passive.png",
+            "ranks": 1,
+            "summary": "나서스는 적의 영혼을 흡수하여 추가 생명력 흡수 효과를 얻습니다.",
+            "description": "나서스가 10/15/20% (레벨 1/7/13)의 추가 생명력 흡수 효과를 얻습니다.",
+            "markup": "나서스가 <number of=\"LifestealTooltip\" unit=\"%\">10/15/20% (레벨 1/7/13)</number>의 추가 생명력 흡수 효과를 얻습니다.",
+            "formulas": {
+                "LifestealTooltip": {
+                    "text": "10/15/20 (레벨 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NasusQ",
+            "name": "흡수의 일격",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7.5,
+                6.5,
+                5.5,
+                4.5,
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 마나",
+            "range": [
+                255
+            ],
+            "summary": "나서스가 적을 공격하여 피해를 입힙니다. 흡수의 일격으로 대상을 처치할 경우 흡수의 일격 스킬이 강화됩니다.",
+            "description": "나서스의 다음 기본 공격이 30/50/70/90/110 (+100% 공격력) (+1/중첩)의 물리 피해를 입힙니다. 이 스킬로 적을 처치하면 영구적으로 피해량이 4만큼 증가하고 챔피언, 대형 미니언, 대형 정글 몬스터를 대상으로는 10만큼 증가합니다.",
+            "details": "이 스킬은 피해를 입힐 때 효과가 발동합니다.\n이 스킬에는 치명타가 적용될 수 있으며, 이 경우 60/100/140/180/220 (+200% 공격력) (+1/중첩)의 물리 피해를 입힙니다.",
+            "markup": "나서스의 다음 기본 공격이 <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% 공격력) (+1/중첩)</number>의 물리 피해</physicalDamage>를 입힙니다. 이 스킬로 적을 처치하면 영구적으로 피해량이 <number of=\"BasicStacks\">4</number>만큼 증가하고 챔피언, 대형 미니언, 대형 정글 몬스터를 대상으로는 <number of=\"BigStacks\">10</number>만큼 증가합니다.",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "7.5/6.5/5.5/4.5/3.5"
+                }
+            ],
+            "values": {
+                "BasicStacks": [
+                    4
+                ],
+                "BigStacks": [
+                    10
+                ],
+                "BonusDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "BuffDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "60/100/140/180/220 (+200% 공격력) (+1/중첩)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% 공격력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "60/100/140/180/220",
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1/중첩",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70/90/110 (+100% 공격력) (+1/중첩)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 공격력",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1/중첩",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "나서스의 다음 기본 공격이 30/50/70/90/110 (+100% 공격력) (+1/중첩)의 물리 피해를 입힙니다. 이 스킬로 적을 처치하면 영구적으로 피해량이 6만큼 증가하고 챔피언, 대형 미니언, 대형 정글 몬스터를 대상으로는 24만큼 증가합니다.",
+                    "markup": "나서스의 다음 기본 공격이 <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% 공격력) (+1/중첩)</number>의 물리 피해</physicalDamage>를 입힙니다. 이 스킬로 적을 처치하면 영구적으로 피해량이 <number of=\"BasicStacks\">6</number>만큼 증가하고 챔피언, 대형 미니언, 대형 정글 몬스터를 대상으로는 <number of=\"BigStacks\">24</number>만큼 증가합니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "나서스의 다음 기본 공격이 30/50/70/90/110 (+100% 공격력) (+1/중첩)의 물리 피해를 입힙니다. 이 스킬로 적을 처치하면 영구적으로 피해량이 6만큼 증가하고 챔피언, 대형 미니언, 대형 정글 몬스터를 대상으로는 24만큼 증가합니다.",
+                    "markup": "나서스의 다음 기본 공격이 <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% 공격력) (+1/중첩)</number>의 물리 피해</physicalDamage>를 입힙니다. 이 스킬로 적을 처치하면 영구적으로 피해량이 <number of=\"BasicStacks\">6</number>만큼 증가하고 챔피언, 대형 미니언, 대형 정글 몬스터를 대상으로는 <number of=\"BigStacks\">24</number>만큼 증가합니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                255
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NasusW",
+            "name": "쇠약",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 마나",
+            "range": [
+                700
+            ],
+            "summary": "나서스가 적 챔피언의 노화를 촉진시켜 이동 속도와 공격 속도를 점진적으로 늦춥니다.",
+            "description": "나서스가 챔피언의 노화를 촉진시켜 35% 둔화시킵니다. 둔화 효과는 5초 동안 최대 47/59/71/83/95%까지 증가합니다. 대상의 공격 속도는 둔화 효과의 75%만큼 감소합니다.",
+            "markup": "나서스가 챔피언의 노화를 촉진시켜 <number of=\"SlowBase\" unit=\"%\">35%</number> <status>둔화</status>시킵니다. 둔화 효과는 <number of=\"Duration\">5</number>초 동안 최대 <number of=\"MaxSlowTooltipOnly\" unit=\"%\">47/59/71/83/95%</number>까지 증가합니다. 대상의 공격 속도는 <status>둔화</status> 효과의 <number of=\"AttackSpeedSlowMult\" times=\"100\" unit=\"%\">75%</number>만큼 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "최대 둔화",
+                    "text": "47/59/71/83/95%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "AttackSpeedSlowMult": [
+                    0.75
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxSlowTooltipOnly": [
+                    47,
+                    59,
+                    71,
+                    83,
+                    95
+                ],
+                "SlowBase": [
+                    35
+                ],
+                "SlowPerTick": [
+                    3,
+                    6,
+                    9,
+                    12,
+                    15
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NasusE",
+            "name": "영혼의 불길",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 마나",
+            "range": [
+                650
+            ],
+            "summary": "나서스가 영혼의 불꽃을 일으켜 해당 지역에 서 있는 적에게 피해를 입히고 방어력을 낮춥니다.",
+            "description": "나서스가 영혼의 불길로 50/80/110/140/170 (+60% 주문력)의 마법 피해를 입힙니다. 해당 지역 내 적은 방어력이 30/35/40/45/50%만큼 감소하고 5초 동안 50/80/110/140/170 (+60% 주문력)의 마법 피해를 입습니다.",
+            "markup": "나서스가 영혼의 불길로 <magicDamage><number of=\"InitialDamage\">50/80/110/140/170 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 해당 지역 내 적은 <scaleArmor>방어력이 <number of=\"ArmorShredPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number></scaleArmor>만큼 감소하고 <number of=\"Duration\">5</number>초 동안 <magicDamage><number of=\"TotalDotDamage\">50/80/110/140/170 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입습니다.",
+            "levelUp": [
+                {
+                    "name": "최초 피해량",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "초당 피해량",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "방어 감소 %",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "ArmorShredPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "DamagePerTick": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "Duration": [
+                    5
+                ],
+                "InitialHitDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "50/80/110/140/170 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NasusR",
+            "name": "사막의 분노",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "summary": "나서스가 강력한 모래 폭풍을 소환하여 주변의 적을 강타합니다. 나서스는 폭풍이 부는 동안 체력과 공격 범위가 증가하며, 주변의 적에게 피해를 입히고, 흡수의 일격 재사용 대기시간이 감소하며, 추가 방어력과 마법 저항력을 얻습니다.",
+            "description": "나서스가 15초 동안 모래 폭풍 속에서 힘을 얻어 최대 체력이 300/450/600 증가하고 방어력과 마법 저항력이 40/55/70 상승합니다.\n폭풍이 부는 동안 나서스는 매초 주변 적이 보유한 최대 체력의 3/4/5% (+1% / 100 주문력)에 해당하는 마법 피해를 입히며 흡수의 일격 재사용 대기시간이 50% 감소합니다.",
+            "details": "모래 폭풍은 초당 최대 240의 피해를 입힙니다.",
+            "markup": "나서스가 15초 동안 모래 폭풍 속에서 힘을 얻어 <healing>최대 체력이 <number of=\"BonusHealth\">300/450/600</number></healing> 증가하고 <scaleArmor>방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>이 <number of=\"InitialResistGain\">40/55/70</number> 상승합니다.<br><br>폭풍이 부는 동안 나서스는 매초 <magicDamage>주변 적이 보유한 최대 체력의 <number of=\"DamageCalc\" times=\"100\" unit=\"%\">3/4/5% (+1% / 100 주문력)</number>에 해당하는 마법 피해</magicDamage>를 입히며 <spellName>흡수의 일격</spellName> 재사용 대기시간이 <number of=\"QCDR\" times=\"100\" unit=\"%\">50%</number> 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "추가 체력",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "최대 체력 %",
+                    "text": "3/4/5%"
+                },
+                {
+                    "name": "추가 방어력 및 마법 저항력",
+                    "text": "40/55/70"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AOEDamagePercent": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseAoERadius": [
+                    376
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "Duration": [
+                    15
+                ],
+                "InitialResistGain": [
+                    40,
+                    55,
+                    70
+                ],
+                "MaxDamageCap": [
+                    240
+                ],
+                "MinAoERadius": [
+                    400
+                ],
+                "QCDR": [
+                    0.5
+                ],
+                "SizeIncreasePercent": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "3/4/5% (+1% / 100 주문력)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 주문력",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "내구성",
+        "하이퍼캐리"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01634
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NasusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "NasusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NasusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

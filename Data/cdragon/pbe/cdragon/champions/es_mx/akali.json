@@ -1,0 +1,1762 @@
+{
+    "id": 84,
+    "alias": "Akali",
+    "name": "Akali",
+    "title": "la Asesina Furtiva",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/84.png",
+    "resource": "Energía",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 119,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 37,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 345,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AkaliP",
+            "name": "Marca de la Asesina",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_p.png",
+            "ranks": 1,
+            "summary": "Al infligir daño de hechizos a un campeón, se crea un anillo de energía a su alrededor. Al salir de ese anillo, potencia el siguiente ataque de Akali con alcance y daño adicionales.",
+            "description": "Cuando Akali alcanza a un campeón enemigo con una habilidad, revela un anillo a su alrededor durante 4 seg y obtiene un 30/40/50/60% (Nivel 1/6/11/16) de Velocidad de Movimiento al dirigirse hacia el anillo. Cruzar el anillo ocasiona que el próximo ataque de Akali tenga el doble de alcance e inflija 35–182 (Nivel 1–18) (+55% PH) (+60% DA adicional) de daño mágico adicional.",
+            "details": "Una vez que Akali cruza el anillo, obtiene la Velocidad de Movimiento hacia enemigos.",
+            "markup": "Cuando Akali alcanza a un campeón enemigo con una habilidad, revela un anillo a su alrededor durante 4 seg y obtiene un <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (Nivel 1/6/11/16)</number> de Velocidad de Movimiento</speed> al dirigirse hacia el anillo. Cruzar el anillo ocasiona que el próximo ataque de Akali tenga el doble de alcance e inflija <magicDamage><number of=\"Damage\">35–182 (Nivel 1–18) (+55% PH) (+60% DA adicional)</number> de daño mágico</magicDamage> adicional.",
+            "values": {
+                "Level1MS": [
+                    0.3
+                ],
+                "MSAdditionalBonusAtThreshold": [
+                    0.1
+                ],
+                "MSBonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "PassiveAPRatio": [
+                    0.55
+                ],
+                "PassiveBADRatio": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "35–182 (Nivel 1–18) (+55% PH) (+60% DA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38,
+                                41,
+                                44,
+                                47,
+                                50,
+                                53,
+                                62,
+                                71,
+                                80,
+                                89,
+                                98,
+                                107,
+                                122,
+                                137,
+                                152,
+                                167,
+                                182
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PH",
+                            "values": [
+                                0.55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% DA adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "EnergyRestore": {
+                    "text": "0",
+                    "parts": []
+                },
+                "PassiveSpeedBonus": {
+                    "text": "30/40/50/60% (Nivel 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (Nivel 1–18) (+65% PH) (+60% DA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% PH",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% DA adicional",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cuando Akali alcanza a un campeón enemigo con una habilidad, revela un anillo a su alrededor durante 4 seg y obtiene un 30/40/50/60% (Nivel 1/6/11/16) de Velocidad de Movimiento al dirigirse hacia el anillo. Cruzar el anillo ocasiona que el próximo ataque de Akali tenga el doble de alcance e inflija 35–182 (Nivel 1–18) (+65% PH) (+60% DA adicional) de daño mágico adicional.",
+                    "markup": "Cuando Akali alcanza a un campeón enemigo con una habilidad, revela un anillo a su alrededor durante 4 seg y obtiene un <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (Nivel 1/6/11/16)</number> de Velocidad de Movimiento</speed> al dirigirse hacia el anillo. Cruzar el anillo ocasiona que el próximo ataque de Akali tenga el doble de alcance e inflija <magicDamage><number of=\"Damage\">35–182 (Nivel 1–18) (+65% PH) (+60% DA adicional)</number> de daño mágico</magicDamage> adicional."
+                },
+                "CHERRY": {
+                    "values": {
+                        "Level1MS": [
+                            0.4
+                        ],
+                        "MSAdditionalBonusAtThreshold": [
+                            0.15
+                        ],
+                        "PassiveAPRatio": [
+                            0.65
+                        ],
+                        "PassiveBADRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (Nivel 1–18) (+65% PH) (+70% DA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% PH",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% DA adicional",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveSpeedBonus": {
+                            "text": "40/55/70/85% (Nivel 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.55,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.7,
+                                        0.85,
+                                        0.85,
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cuando Akali alcanza a un campeón enemigo con una habilidad, revela un anillo a su alrededor durante 4 seg y obtiene un 40/55/70/85% (Nivel 1/6/11/16) de Velocidad de Movimiento al dirigirse hacia el anillo. Cruzar el anillo ocasiona que el próximo ataque de Akali tenga el doble de alcance e inflija 35–182 (Nivel 1–18) (+65% PH) (+70% DA adicional) de daño mágico adicional.",
+                    "markup": "Cuando Akali alcanza a un campeón enemigo con una habilidad, revela un anillo a su alrededor durante 4 seg y obtiene un <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">40/55/70/85% (Nivel 1/6/11/16)</number> de Velocidad de Movimiento</speed> al dirigirse hacia el anillo. Cruzar el anillo ocasiona que el próximo ataque de Akali tenga el doble de alcance e inflija <magicDamage><number of=\"Damage\">35–182 (Nivel 1–18) (+65% PH) (+70% DA adicional)</number> de daño mágico</magicDamage> adicional."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "35–182 (Nivel 1–18) (+65% PH) (+60% DA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        38,
+                                        41,
+                                        44,
+                                        47,
+                                        50,
+                                        53,
+                                        62,
+                                        71,
+                                        80,
+                                        89,
+                                        98,
+                                        107,
+                                        122,
+                                        137,
+                                        152,
+                                        167,
+                                        182
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% PH",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% DA adicional",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Cuando Akali alcanza a un campeón enemigo con una habilidad, revela un anillo a su alrededor durante 4 seg y obtiene un 30/40/50/60% (Nivel 1/6/11/16) de Velocidad de Movimiento al dirigirse hacia el anillo. Cruzar el anillo ocasiona que el próximo ataque de Akali tenga el doble de alcance e inflija 35–182 (Nivel 1–18) (+65% PH) (+60% DA adicional) de daño mágico adicional.",
+                    "markup": "Cuando Akali alcanza a un campeón enemigo con una habilidad, revela un anillo a su alrededor durante 4 seg y obtiene un <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">30/40/50/60% (Nivel 1/6/11/16)</number> de Velocidad de Movimiento</speed> al dirigirse hacia el anillo. Cruzar el anillo ocasiona que el próximo ataque de Akali tenga el doble de alcance e inflija <magicDamage><number of=\"Damage\">35–182 (Nivel 1–18) (+65% PH) (+60% DA adicional)</number> de daño mágico</magicDamage> adicional."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "AkaliQ",
+            "name": "Ráfaga de los Cinco Filos",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_q.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                110,
+                100,
+                90,
+                80,
+                70
+            ],
+            "costText": "110/100/90/80/70 Energía",
+            "range": [
+                550
+            ],
+            "summary": "Akali arroja cinco kunai que ralentizan e infligen daño según su daño de ataque y su poder de habilidad adicionales.",
+            "description": "Akali lanza varios kunai en un arco, lo que inflige 45/70/95/120/145 (+65% DA) (+60% PH) de daño mágico y ralentiza a los enemigos en la punta un 50% durante 0.5 seg.",
+            "markup": "Akali lanza varios kunai en un arco, lo que inflige <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% DA) (+60% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> a los enemigos en la punta un <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number> durante <number of=\"SlowDuration\">0.5</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Costo de Energía",
+                    "text": "110/100/90/80/70"
+                },
+                {
+                    "name": "Daño",
+                    "text": "45/70/95/120/145"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamageNamed": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BonusDamageToMinions": [
+                    1
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercentage": [
+                    0.5
+                ],
+                "tADRatio": [
+                    0.65
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+65% DA) (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% DA",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "45/70/95/120/145 (+65% DA) (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% DA",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "45/70/95/120/145 (+65% DA) (+70% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% DA",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "45/70/95/120/145 (+65% DA) (+70% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% DA",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali lanza varios kunai en un arco, lo que inflige 45/70/95/120/145 (+65% DA) (+70% PH) de daño mágico y ralentiza a los enemigos en la punta un 50% durante 0.5 seg.",
+                    "markup": "Akali lanza varios kunai en un arco, lo que inflige <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% DA) (+70% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> a los enemigos en la punta un <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number> durante <number of=\"SlowDuration\">0.5</number> seg."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamageNamed": [
+                            70,
+                            100,
+                            130,
+                            160,
+                            190
+                        ],
+                        "tAD Ratio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "70/100/130/160/190 (+65% DA) (+75% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% DA",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% PH",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "70/100/130/160/190 (+65% DA) (+75% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% DA",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% PH",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali lanza varios kunai en un arco, lo que inflige 70/100/130/160/190 (+65% DA) (+75% PH) de daño mágico y ralentiza a los enemigos en la punta un 50% durante 0.5 seg.",
+                    "markup": "Akali lanza varios kunai en un arco, lo que inflige <magicDamage><number of=\"Damage\">70/100/130/160/190 (+65% DA) (+75% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> a los enemigos en la punta un <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number> durante <number of=\"SlowDuration\">0.5</number> seg."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "45/70/95/120/145 (+65% DA) (+70% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% DA",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionDamage": {
+                            "text": "45/70/95/120/145 (+65% DA) (+70% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        70,
+                                        95,
+                                        120,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "65% DA",
+                                    "values": [
+                                        0.65
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali lanza varios kunai en un arco, lo que inflige 45/70/95/120/145 (+65% DA) (+70% PH) de daño mágico y ralentiza a los enemigos en la punta un 50% durante 0.5 seg.",
+                    "markup": "Akali lanza varios kunai en un arco, lo que inflige <magicDamage><number of=\"Damage\">45/70/95/120/145 (+65% DA) (+70% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> a los enemigos en la punta un <number of=\"SlowPercentage\" times=\"100\" unit=\"%\">50%</number> durante <number of=\"SlowDuration\">0.5</number> seg."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "AkaliQSpellPassive",
+                    "name": "Marca de la Asesina",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "summary": "Al infligir daño de hechizos a un campeón, se crea un anillo de energía a su alrededor. Al salir de ese anillo, potencia el siguiente ataque de Akali con alcance y daño adicionales.",
+                    "description": "Cuando Akali alcanza a un campeón enemigo con una habilidad, revela un anillo a su alrededor durante 4 seg y obtiene un 40/50/60/70% (Nivel 1/6/11/16) de Velocidad de Movimiento al dirigirse hacia el anillo. Cruzar el anillo ocasiona que el próximo ataque de Akali tenga el doble de alcance e inflija 39–180 (Nivel 1–18) (+50% PH) (+60% DA adicional) de daño mágico adicional.",
+                    "details": "Una vez que Akali cruza el anillo, obtiene la Velocidad de Movimiento hacia enemigos.",
+                    "markup": "Cuando Akali alcanza a un campeón enemigo con una habilidad, revela un anillo a su alrededor durante 4 seg y obtiene un <speed><number of=\"PassiveSpeedBonus\" times=\"100\" unit=\"%\">40/50/60/70% (Nivel 1/6/11/16)</number> de Velocidad de Movimiento</speed> al dirigirse hacia el anillo. Cruzar el anillo ocasiona que el próximo ataque de Akali tenga el doble de alcance e inflija <magicDamage><number of=\"Damage\">39–180 (Nivel 1–18) (+50% PH) (+60% DA adicional)</number> de daño mágico</magicDamage> adicional.",
+                    "formulas": {
+                        "Damage": {
+                            "text": "39–180 (Nivel 1–18) (+50% PH) (+60% DA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        39,
+                                        42,
+                                        45,
+                                        48,
+                                        51,
+                                        54,
+                                        57,
+                                        60,
+                                        69,
+                                        78,
+                                        87,
+                                        96,
+                                        105,
+                                        120,
+                                        135,
+                                        150,
+                                        165,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% DA adicional",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "EnergyRestore": {
+                            "text": "10/15/20 (Nivel 1/8/13)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        10,
+                                        15,
+                                        15,
+                                        15,
+                                        15,
+                                        15,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveSpeedBonus": {
+                            "text": "40/50/60/70% (Nivel 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.5,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.6,
+                                        0.7,
+                                        0.7,
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "missiles": [
+                        {
+                            "spell": "AkaliQMis",
+                            "speed": 99999,
+                            "width": 10,
+                            "castRange": [
+                                25000
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis0",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis1",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis2",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis3",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis4",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "AkaliQMis5",
+                            "speed": 3200,
+                            "width": 60,
+                            "castRange": [
+                                1200
+                            ]
+                        }
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliQMis",
+                    "speed": 99999,
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis0",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis1",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis2",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis3",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis4",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliQMis5",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AkaliW",
+            "name": "Manto Crepuscular",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "costText": "Restaura 100 de Energía",
+            "range": [
+                350
+            ],
+            "summary": "Akali desata una cortina de humo y obtiene velocidad de movimiento por un momento. Al estar dentro del manto, Akali se vuelve invisible y no puede ser alcanzada por hechizos y ataques enemigos. Quedará revelada por un instante si ataca o usa habilidades.",
+            "description": "Akali lanza una bomba de humo, la cual libera una nube de humo que dura 5/5.5/6/6.5/7 seg y le otorga un 30/35/40/45/50% de Velocidad de Movimiento que decae a lo largo de 2 seg.\nLa Energía máx. de Akali aumenta en 100 mientras el manto esté activo.\nMientras está dentro del humo, Akali es invisible.",
+            "details": "Las unidades invisibles solo pueden ser reveladas por torretas o visión verdadera.",
+            "markup": "Akali lanza una bomba de humo, la cual libera una nube de humo que dura <number of=\"BaseDuration\">5/5.5/6/6.5/7</number> seg y le otorga un <speed><number of=\"MovementSpeed\" unit=\"%\">30/35/40/45/50%</number> de Velocidad de Movimiento</speed> que decae a lo largo de <number of=\"MovementSpeedDuration\">2</number> seg.<br><br>La Energía máx. de Akali aumenta en <number of=\"EnergyRestore\">100</number> mientras el manto esté activo. <br><br>Mientras está dentro del humo, Akali es <keywordStealth>invisible</keywordStealth>.",
+            "levelUp": [
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Duración",
+                    "text": "5/5.5/6/6.5/7"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "BaseDuration": [
+                    5,
+                    5.5,
+                    6,
+                    6.5,
+                    7
+                ],
+                "CherryBonusHaste": [
+                    30
+                ],
+                "CloudRadius": [
+                    140
+                ],
+                "EnergyRestore": [
+                    100
+                ],
+                "MaxDuration": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "MovementSpeed": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "{955fbaa3}": {
+                    "text": "1/0.9/0.825/0.725/0.625 (Nivel 1/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.825,
+                                0.825,
+                                0.825,
+                                0.725,
+                                0.725,
+                                0.725,
+                                0.625,
+                                0.625,
+                                0.625
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EnergyRestore": [
+                            200
+                        ],
+                        "MovementSpeed": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "Akali lanza una bomba de humo, la cual libera una nube de humo que dura 5/5.5/6/6.5/7 seg y le otorga un 40/45/50/55/60% de Velocidad de Movimiento que decae a lo largo de 2 seg.\nLa Energía máx. de Akali aumenta en 200 mientras el manto esté activo.\nMientras está dentro del humo, Akali es invisible.",
+                    "markup": "Akali lanza una bomba de humo, la cual libera una nube de humo que dura <number of=\"BaseDuration\">5/5.5/6/6.5/7</number> seg y le otorga un <speed><number of=\"MovementSpeed\" unit=\"%\">40/45/50/55/60%</number> de Velocidad de Movimiento</speed> que decae a lo largo de <number of=\"MovementSpeedDuration\">2</number> seg.<br><br>La Energía máx. de Akali aumenta en <number of=\"EnergyRestore\">200</number> mientras el manto esté activo. <br><br>Mientras está dentro del humo, Akali es <keywordStealth>invisible</keywordStealth>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliWSmokeMissile",
+                    "movement": "physics",
+                    "speed": 150,
+                    "width": 205,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeMissileRiver",
+                    "movement": "physics",
+                    "speed": 150,
+                    "width": 205,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeParent",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkaliWSmokeParentRiver",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 10,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AkaliE",
+            "name": "Maniobra de Shuriken",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Energía",
+            "range": [
+                825
+            ],
+            "summary": "Realiza una voltereta hacia atrás y arroja un shuriken hacia adelante que inflige daño mágico. El primer enemigo o nube de humo impactados quedan marcados. Vuelve a lanzarlo para desplazarte hacia el objetivo marcado e infligir daño adicional.",
+            "description": "Akali realiza una voltereta hacia atrás mientras lanza un shuriken, lo que inflige 21/42/63/84/105 (+30% DA) (+33% PH) de daño mágico y marca al primer enemigo o nube de humo alcanzados. Akali puede volver a lanzar esta habilidad una vez para desplazarse al objetivo marcado, lo que inflige 49/98/147/196/245 (+70% DA) (+77% PH) de daño mágico.",
+            "markup": "Akali realiza una voltereta hacia atrás mientras lanza un shuriken, lo que inflige <magicDamage><number of=\"E1Damage\">21/42/63/84/105 (+30% DA) (+33% PH)</number> de daño mágico</magicDamage> y marca al primer enemigo o nube de humo alcanzados. Akali puede <recast>volver a lanzar</recast> esta habilidad una vez para desplazarse al objetivo marcado, lo que inflige <magicDamage><number of=\"E2DamageCalc\">49/98/147/196/245 (+70% DA) (+77% PH)</number> de daño mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "16/14.5/13/11.5/10"
+                },
+                {
+                    "name": "Daño básico",
+                    "text": "70/140/210/280/350"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    140,
+                    210,
+                    280,
+                    350
+                ],
+                "E1PercentageOfTotal": [
+                    0.3
+                ],
+                "E2PercentageOfTotal": [
+                    0.7
+                ],
+                "SelfKnockbackRange": [
+                    400
+                ],
+                "TotalADRatio": [
+                    1
+                ],
+                "TotalAPRatio": [
+                    1.1
+                ]
+            },
+            "formulas": {
+                "E1Damage": {
+                    "text": "21/42/63/84/105 (+30% DA) (+33% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                21,
+                                42,
+                                63,
+                                84,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% DA",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "33% PH",
+                            "values": [
+                                0.33
+                            ]
+                        }
+                    ]
+                },
+                "E2DamageCalc": {
+                    "text": "49/98/147/196/245 (+70% DA) (+77% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                49,
+                                98,
+                                147,
+                                196,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% DA",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "77% PH",
+                            "values": [
+                                0.77
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkaliEMis",
+                    "speed": 1900,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AkaliR",
+            "name": "Ejecución Perfecta",
+            "icon": "game/assets/characters/akali/hud/icons2d/akali_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "Sin costo",
+            "range": [
+                675
+            ],
+            "summary": "Akali salta hacia una dirección para infligir daño a los enemigos alcanzados. Relanzamiento: Akali se desplaza en una dirección y ejecuta a todos los enemigos alcanzados.",
+            "description": "Akali salta sobre un campeón enemigo, lo que inflige 110/220/330 (+30% PH) (+50% DA adicional) de daño mágico a todos los enemigos en su camino.\nAkali puede relanzar después de 2.5 seg para ejecutar una arremetida lacerante, desplazarse e infligir de 70/140/210 (+30% PH) a 210/420/630 (+90% PH) de daño mágico según su vida faltante.",
+            "details": "Inflige el daño máximo a los objetivos por debajo del 30% de Vida.",
+            "markup": "Akali salta sobre un campeón enemigo, lo que inflige <magicDamage><number of=\"Cast1Damage\">110/220/330 (+30% PH) (+50% DA adicional)</number> de daño mágico</magicDamage> a todos los enemigos en su camino. <br><br>Akali puede <recast>relanzar</recast> después de <number of=\"CooldownBetweenCasts\">2.5</number> seg para ejecutar una arremetida lacerante, desplazarse e infligir de <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+30% PH)</number></magicDamage> a <magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+90% PH)</number> de daño mágico</magicDamage> según su vida faltante.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "Daño inicial",
+                    "text": "110/220/330"
+                },
+                {
+                    "name": "Daño mínimo",
+                    "text": "70/140/210"
+                },
+                {
+                    "name": "Daño máximo",
+                    "text": "210/420/630"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    110,
+                    220,
+                    330
+                ],
+                "CooldownBetweenCasts": [
+                    2.5
+                ],
+                "DashDistance": [
+                    715
+                ],
+                "MaxExecuteThreshold": [
+                    0.3
+                ],
+                "R1ADRatio": [
+                    0.5
+                ],
+                "R1APRatio": [
+                    0.3
+                ],
+                "R2APRatio": [
+                    0.3
+                ],
+                "R2BaseDamage": [
+                    70,
+                    140,
+                    210
+                ]
+            },
+            "formulas": {
+                "Cast1Damage": {
+                    "text": "110/220/330 (+30% PH) (+50% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                220,
+                                330
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% DA adicional",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Cast2DamageMax": {
+                    "text": "210/420/630 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                210,
+                                420,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Cast2DamageMin": {
+                    "text": "70/140/210 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                140,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% PH) (+50% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% DA adicional",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% PH",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali salta sobre un campeón enemigo, lo que inflige 110/220/330 (+40% PH) (+50% DA adicional) de daño mágico a todos los enemigos en su camino.\nAkali puede relanzar después de 2.5 seg para ejecutar una arremetida lacerante, desplazarse e infligir de 70/140/210 (+40% PH) a 210/420/630 (+120% PH) de daño mágico según su vida faltante.",
+                    "markup": "Akali salta sobre un campeón enemigo, lo que inflige <magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% PH) (+50% DA adicional)</number> de daño mágico</magicDamage> a todos los enemigos en su camino. <br><br>Akali puede <recast>relanzar</recast> después de <number of=\"CooldownBetweenCasts\">2.5</number> seg para ejecutar una arremetida lacerante, desplazarse e infligir de <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% PH)</number></magicDamage> a <magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% PH)</number> de daño mágico</magicDamage> según su vida faltante."
+                },
+                "CHERRY": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% PH) (+50% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% DA adicional",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% PH",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali salta sobre un campeón enemigo, lo que inflige 110/220/330 (+40% PH) (+50% DA adicional) de daño mágico a todos los enemigos en su camino.\nAkali puede relanzar después de 2.5 seg para ejecutar una arremetida lacerante, desplazarse e infligir de 70/140/210 (+40% PH) a 210/420/630 (+120% PH) de daño mágico según su vida faltante.",
+                    "markup": "Akali salta sobre un campeón enemigo, lo que inflige <magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% PH) (+50% DA adicional)</number> de daño mágico</magicDamage> a todos los enemigos en su camino. <br><br>Akali puede <recast>relanzar</recast> después de <number of=\"CooldownBetweenCasts\">2.5</number> seg para ejecutar una arremetida lacerante, desplazarse e infligir de <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% PH)</number></magicDamage> a <magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% PH)</number> de daño mágico</magicDamage> según su vida faltante."
+                },
+                "KIWI": {
+                    "values": {
+                        "R1APRatio": [
+                            0.4
+                        ],
+                        "R2APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "Cast1Damage": {
+                            "text": "110/220/330 (+40% PH) (+50% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        220,
+                                        330
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% DA adicional",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMax": {
+                            "text": "210/420/630 (+120% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        210,
+                                        420,
+                                        630
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% PH",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "Cast2DamageMin": {
+                            "text": "70/140/210 (+40% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        140,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Akali salta sobre un campeón enemigo, lo que inflige 110/220/330 (+40% PH) (+50% DA adicional) de daño mágico a todos los enemigos en su camino.\nAkali puede relanzar después de 2.5 seg para ejecutar una arremetida lacerante, desplazarse e infligir de 70/140/210 (+40% PH) a 210/420/630 (+120% PH) de daño mágico según su vida faltante.",
+                    "markup": "Akali salta sobre un campeón enemigo, lo que inflige <magicDamage><number of=\"Cast1Damage\">110/220/330 (+40% PH) (+50% DA adicional)</number> de daño mágico</magicDamage> a todos los enemigos en su camino. <br><br>Akali puede <recast>relanzar</recast> después de <number of=\"CooldownBetweenCasts\">2.5</number> seg para ejecutar una arremetida lacerante, desplazarse e infligir de <magicDamage><number of=\"Cast2DamageMin\">70/140/210 (+40% PH)</number></magicDamage> a <magicDamage><number of=\"Cast2DamageMax\">210/420/630 (+120% PH)</number> de daño mágico</magicDamage> según su vida faltante."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                675
+            ],
+            "displayRange": [
+                675
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Móvil",
+        "Ráfaga"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03563
+        },
+        {
+            "position": "TOP",
+            "share": 0.01621
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AkaliBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "AkaliCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AkaliBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

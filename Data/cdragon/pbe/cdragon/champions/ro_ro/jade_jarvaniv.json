@@ -1,0 +1,647 @@
+{
+    "id": 60059,
+    "alias": "Jade_JarvanIV",
+    "name": "Jarvan IV",
+    "title": "prințul Demaciei",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60059.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 21.6,
+        "armorPerLevel": 3,
+        "attackDamage": 53.4,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 510,
+        "healthPerLevel": 90,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 40,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 340,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_JarvanIVMartialCadence",
+            "name": "Cadență marțială",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_martialcadence.png",
+            "ranks": 1,
+            "summary": "Primul atac de bază al lui Jarvan împotriva unui inamic provoacă daune fizice bonus în funcție de viața curentă a țintei. Acest efect nu se poate produce din nou împotriva aceleiași ținte în decurs de câteva secunde.",
+            "description": "Primul atac de bază împotriva unui inamic îi provoacă daune fizice bonus de 6/8/10% (Nivel 1/7/13) din viața sa curentă (maximum 400 daune). Acest efect nu se poate produce din nou împotriva aceleiași ținte în decurs de 6 secunde.",
+            "markup": "Primul atac de bază împotriva unui inamic îi provoacă <physicalDamage>daune fizice</physicalDamage> bonus de <number of=\"{35fa703b}\" unit=\"%\">6/8/10% (Nivel 1/7/13)</number> din viața sa curentă (maximum <number of=\"MaximumCadenceDamage\">400</number> daune). Acest efect nu se poate produce din nou împotriva aceleiași ținte în decurs de <number of=\"Cooldown\">6</number> secunde.",
+            "values": {
+                "Cooldown": [
+                    6
+                ],
+                "MaximumCadenceDamage": [
+                    400
+                ],
+                "MinimumCadenceDamage": [
+                    20
+                ]
+            },
+            "formulas": {
+                "CurrentHealthDamage": {
+                    "text": "0.06/0.08/0.1 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.06,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.08,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{35fa703b}": {
+                    "text": "6/8/10 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_JarvanIVDragonStrike",
+            "name": "Lovitura dragonului",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_dragonstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mană",
+            "range": [
+                770
+            ],
+            "summary": "Jarvan IV își aruncă lancea, provocând daune fizice și reducând armura tuturor inamicilor aflați pe traiectoria armei. În plus, lancea îl aduce pe Jarvan lângă stindardul său demacian, aruncând în sus inamicii din calea lui.",
+            "description": "Jarvan IV își aruncă lancea, provocând 70/115/160/205/250 (+120% AD bonus) daune fizice și reducând armura tuturor inamicilor loviți cu 10/14/18/22/26% timp de 3 secunde.\nDacă lancea atinge ''Stindardul demacian'', îl va trage pe Jarvan IV la locația respectivă, aruncând în sus inamicii din calea lui.",
+            "markup": "Jarvan IV își aruncă lancea, provocând <physicalDamage><number of=\"TotalDamage\">70/115/160/205/250 (+120% AD bonus)</number> daune fizice</physicalDamage> și reducând armura tuturor inamicilor loviți cu <number of=\"ArmorShredPercent\" unit=\"%\">10/14/18/22/26%</number> timp de <number of=\"ArmorShredDuration\">3</number> secunde.<br><br>Dacă lancea atinge <spellName>''Stindardul demacian''</spellName>, îl va trage pe Jarvan IV la locația respectivă, <status>aruncând în sus</status> inamicii din calea lui.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Reducere armură",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ArmorShredDuration": [
+                    3
+                ],
+                "ArmorShredPercent": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+120% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% AD bonus",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                770
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_JarvanIVGoldenAegis",
+            "name": "Scutul de aur",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_goldenaegis.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mană",
+            "range": [
+                500
+            ],
+            "summary": "Jarvan IV îi invocă pe regii străbuni ai Demaciei ca să-l apere de rău și astfel încetinește inamicii din jur.",
+            "description": "Câștigă temporar un scut care absoarbe daune de până la 50/90/130/170/210 (+20/25/30/35/40 daune pentru fiecare campion inamic din apropiere) timp de 5 secunde și încetinește inamicii din jur cu 15/20/25/30/35% timp de 2 secunde.",
+            "markup": "Câștigă temporar un <shield>scut</shield> care absoarbe daune de până la <number of=\"ShieldAmount\">50/90/130/170/210</number> (+<number of=\"ShieldBonus\">20/25/30/35/40</number> daune pentru fiecare campion inamic din apropiere) timp de <number of=\"ShieldDuration\">5</number> secunde și <status>încetinește</status> inamicii din jur cu <number of=\"SlowAmount\" unit=\"%\">15/20/25/30/35%</number> timp de <number of=\"SlowDuration\">2</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Valoarea scutului",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Scut bonus",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ShieldAmount": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "ShieldBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "ShieldDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_JarvanIVDemacianStandard",
+            "name": "Stindard demacian",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_demacianstandard.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Mană",
+            "range": [
+                860
+            ],
+            "summary": "Jarvan IV poartă mândria Demaciei, care îi oferă în mod pasiv bonusuri de viteză de atac și de armură. Activarea ''Stindardului demacian'' îi permite lui Jarvan IV să înfigă un drapel demacian care provoacă daune magice la impact și oferă viteză de atac campionilor aliați din apropiere.",
+            "description": "Pasivă: primește 10/13/16/19/22% viteză de atac și 10/13/16/19/22 armură.\nActivă: aruncă un ''Stindard demacian'' într-o zonă învecinată, provocându-le inamicilor 60/105/150/195/240 (+80% AP) daune magice. ''Stindardul'' rămâne în zonă timp de 8 secunde și le oferă campionilor aliați din jur 10/13/16/19/22% viteză de atac.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> primește <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/13/16/19/22%</number> viteză de atac</attackSpeed> și <scaleArmor><number of=\"PassiveArmor\">10/13/16/19/22</number> armură</scaleArmor>.<br><br><spellActive>Activă:</spellActive> aruncă un <spellName>''Stindard demacian''</spellName> într-o zonă învecinată, provocându-le inamicilor <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% AP)</number> daune magice</magicDamage>. <spellName>''Stindardul''</spellName> rămâne în zonă timp de 8 secunde și le oferă campionilor aliați din jur <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">10/13/16/19/22%</number> viteză de atac</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Viteză de atac",
+                    "text": "10/13/16/19/22%"
+                },
+                {
+                    "name": "Armură",
+                    "text": "10/13/16/19/22"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "PassiveArmor": [
+                    10,
+                    13,
+                    16,
+                    19,
+                    22
+                ],
+                "PassiveAttackSpeed": [
+                    0.1,
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                860
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_JarvanIVCataclysm",
+            "name": "Cataclism",
+            "icon": "game/assets/ux/jade/s3icons/samesized/jarvaniv_cataclysm.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Mană",
+            "range": [
+                650
+            ],
+            "summary": "Jarvan IV se aruncă eroic în luptă și năvălește spre țintă cu atâta forță, încât remodelează peisajul, creând o arenă în jurul lui și al inamicului.",
+            "description": "Sare eroic spre un campion inamic, provocându-i 200/325/450 (+150% AD bonus) daune fizice și creând o arenă de teren de netrecut în jurul lor timp de 3.5 secunde.\nLa refolosirea abilității, arena dispare instantaneu.",
+            "markup": "Sare eroic spre un campion inamic, provocându-i <physicalDamage><number of=\"DamageCalc\">200/325/450 (+150% AD bonus)</number> daune fizice</physicalDamage> și creând o arenă de teren de netrecut în jurul lor timp de <number of=\"WallDuration\">3.5</number> secunde.<br><br>La <recast>refolosirea</recast> abilității, arena dispare instantaneu.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "120/105/90"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "WallDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "200/325/450 (+150% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% AD bonus",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Înaintare",
+        "Controlul maselor"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_JarvanIVBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_JarvanIVCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JarvanIVBasicAttack2",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_JarvanIVBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

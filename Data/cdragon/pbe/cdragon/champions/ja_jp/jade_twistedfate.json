@@ -1,0 +1,635 @@
+{
+    "id": 60004,
+    "alias": "Jade_TwistedFate",
+    "name": "ツイステッド・フェイト",
+    "title": "不敗のイカサマ師",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60004.png",
+    "resource": "マナ",
+    "stats": {
+        "armor": 18.4,
+        "armorPerLevel": 3.15,
+        "attackDamage": 49.71,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 466,
+        "healthPerLevel": 82,
+        "healthRegen": 1.02,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 38,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TwistedFateSecondSight",
+            "name": "イカサマダイス",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_sealfate.png",
+            "ranks": 1,
+            "summary": "自身と味方がキルごとに追加ゴールドを獲得する。",
+            "description": "自身と味方がキルごとに2ゴールドを追加で獲得する。",
+            "markup": "自身と味方がキルごとに<gold><number of=\"GoldToGain\">2</number>ゴールド</gold>を追加で獲得する。",
+            "values": {
+                "GoldToGain": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TwistedFateWildCards",
+            "name": "ワイルドカード",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 マナ",
+            "range": [
+                10000
+            ],
+            "summary": "敵を貫通する3枚のカードが投げられ、命中した敵ユニットにそれぞれダメージを与える。",
+            "description": "指定方向に敵を貫通するカードを3枚投げて、命中した敵ユニットにそれぞれ60/110/160/210/260 (+65% 魔力)の魔法ダメージを与える。",
+            "markup": "<mainText>指定方向に敵を貫通するカードを3枚投げて、命中した敵ユニットにそれぞれ<magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+65% 魔力)</number>の魔法ダメージ</magicDamage>を与える。</mainText>",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+65% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 魔力",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TwistedFatePickACard",
+            "name": "ドロー",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                40,
+                55,
+                70,
+                85,
+                100
+            ],
+            "costText": "40/55/70/85/100 マナ",
+            "range": [
+                200
+            ],
+            "summary": "デッキから魔法のカードを1枚選び、次の通常攻撃に使用する。この通常攻撃には追加効果がつく。",
+            "description": "カードのシャッフルを開始し、再発動で3枚のカードから1枚ピックする。選んだカードによって、次の通常攻撃に異なる効果が付与される。\nブルーカードは40/60/80/100/120 (+100% 攻撃力) (+40% 魔力)の魔法ダメージを与え、マナを50/75/100/125/150回復する。\nレッドカードは、対象の周囲の敵ユニットに30/45/60/75/90 (+100% 攻撃力) (+40% 魔力)の魔法ダメージを与え2.5秒間、30/35/40/45/50%のスロウ効果を付与する。\nゴールドカードは15/22.5/30/37.5/45 (+100% 攻撃力) (+40% 魔力)の魔法ダメージを与え、1/1.25/1.5/1.75/2秒間スタンさせる。",
+            "markup": "カードのシャッフルを開始し、<recast>再発動</recast>で3枚のカードから1枚ピックする。選んだカードによって、次の通常攻撃に異なる効果が付与される。<br><br><font color='#0000FF'>ブルーカード</font>は<magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% 攻撃力) (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<scaleMana>マナを<number of=\"ManaRestore\">50/75/100/125/150</number></scaleMana>回復する。<br><br><font color='#FF0000'>レッドカード</font>は、対象の周囲の敵ユニットに<magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% 攻撃力) (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与え<number of=\"SlowDuration\">2.5</number>秒間、<number of=\"Slow\" unit=\"%\">30/35/40/45/50%</number>の<status>スロウ効果</status>を付与する。<br><br><font color='#FFD700'>ゴールドカード</font>は<magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% 攻撃力) (+40% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"Stun\">1/1.25/1.5/1.75/2</number>秒間<status>スタン</status>させる。",
+            "levelUp": [
+                {
+                    "name": "ブルーカード: 基本ダメージ",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "ブルーカード: マナ回復量",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "レッドカード: 基本ダメージ",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "レッドカード: スロウ効果 %",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "ゴールドカード: 基本ダメージ",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "ゴールドカード: スタン効果時間",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "40/55/70/85/100"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "ManaRestore": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "Slow": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "Stun": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% 攻撃力) (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% 攻撃力) (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% 攻撃力) (+40% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TwistedFateE",
+            "name": "ゲート",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_premonition.png",
+            "ranks": 5,
+            "cooldown": [
+                135,
+                120,
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 マナ",
+            "range": [
+                20000
+            ],
+            "summary": "詠唱後、指定位置にワープする。",
+            "description": "3秒間詠唱した後、指定位置にワープする。",
+            "markup": "<number of=\"ChannelDuration\">3</number>秒間詠唱した後、指定位置にワープする。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "135/120/105/90/75"
+                }
+            ],
+            "values": {
+                "ChannelDuration": [
+                    3
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_TwistedFateEMarker",
+                    "name": "ゲート",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_premonition.png",
+                    "ranks": 5,
+                    "range": [
+                        20000
+                    ],
+                    "description": "1.5秒の詠唱の後、指定地点へワープする。",
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TwistedFateDestiny",
+            "name": "デスティニー",
+            "icon": "game/assets/ux/jade/s3icons/samesized/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                150,
+                125,
+                100
+            ],
+            "costText": "150/125/100 マナ",
+            "range": [
+                20000
+            ],
+            "summary": "敵の運命を予知し、敵チャンピオン全員を可視化して、スロウ効果を与える。この効果時間中は、「ゲート」の詠唱時間も短縮される。",
+            "description": "4/5/6秒間、すべての敵チャンピオンを可視化し、30%のスロウ効果を与える。発動中は、ゲートの詠唱時間が1.5秒に短縮される。",
+            "markup": "<number of=\"DebuffDuration\">4/5/6</number>秒間、すべての敵チャンピオンを<keywordStealth>可視化</keywordStealth>し、<number of=\"SlowAmount\" times=\"100\" unit=\"%\">30%</number>の<status>スロウ効果</status>を与える。発動中は、<spellName>ゲート</spellName>の詠唱時間が<number of=\"ReducedChannelTime\">1.5</number>秒に短縮される。",
+            "levelUp": [
+                {
+                    "name": "効果時間",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "180/150/120"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "150/125/100"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    4,
+                    5,
+                    6
+                ],
+                "ReducedChannelTime": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "バースト",
+        "通常攻撃"
+    ],
+    "attack": {
+        "castTime": 0.30721965,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack3",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack4",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

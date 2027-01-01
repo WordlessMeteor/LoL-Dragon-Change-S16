@@ -1,0 +1,907 @@
+{
+    "id": 29,
+    "alias": "Twitch",
+    "name": "Twitch",
+    "title": "Szczur Zarazy",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/29.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 27,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 98,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 120,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TwitchDeadlyVenomMarker",
+            "name": "Śmiertelny Jad",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_passive.png",
+            "ranks": 1,
+            "summary": "Ataki podstawowe Twitcha zatruwają jego cel przy trafieniu, zadając co sekundę nieuchronne obrażenia.",
+            "description": "Ataki Twitcha zatruwają jego cel przy trafieniu, zadając 1/2/3/4/5 (Poziom 1/5/9/13/17) (+3% mocy umiejętności) pkt. obrażeń nieuchronnych na sekundę przez 6 sek. Efekt ten kumuluje się do 6 razy.\nMaks. obrażenia na sekundę: 6/12/18/24/30 (Poziom 1/5/9/13/17) (+18% mocy umiejętności) pkt.",
+            "markup": "Ataki Twitcha zatruwają jego cel  <OnHit>przy trafieniu</OnHit>, zadając <trueDamage><number of=\"DamagePerSecond\">1/2/3/4/5 (Poziom 1/5/9/13/17) (+3% mocy umiejętności)</number> pkt. obrażeń nieuchronnych</trueDamage> na sekundę przez <number of=\"Duration\">6</number> sek. Efekt ten kumuluje się do <number of=\"MaxStacks\">6</number> razy. <br><br>Maks. obrażenia na sekundę: <number of=\"DamagePerSecondMax\">6/12/18/24/30 (Poziom 1/5/9/13/17) (+18% mocy umiejętności)</number> pkt.",
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "Duration": [
+                    6
+                ],
+                "MaxStacks": [
+                    6
+                ]
+            },
+            "formulas": {
+                "DamageMaxTotal": {
+                    "text": "36/72/108/144/180 (Poziom 1/5/9/13/17) (+108% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                36,
+                                36,
+                                36,
+                                36,
+                                72,
+                                72,
+                                72,
+                                72,
+                                108,
+                                108,
+                                108,
+                                108,
+                                144,
+                                144,
+                                144,
+                                144,
+                                180,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "108% mocy umiejętności",
+                            "values": [
+                                1.08
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "1/2/3/4/5 (Poziom 1/5/9/13/17) (+3% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                3,
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% mocy umiejętności",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecondMax": {
+                    "text": "6/12/18/24/30 (Poziom 1/5/9/13/17) (+18% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                6,
+                                6,
+                                6,
+                                12,
+                                12,
+                                12,
+                                12,
+                                18,
+                                18,
+                                18,
+                                18,
+                                24,
+                                24,
+                                24,
+                                24,
+                                30,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "18% mocy umiejętności",
+                            "values": [
+                                0.18
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.04
+                        ]
+                    },
+                    "formulas": {
+                        "DamageMaxTotal": {
+                            "text": "36/72/108/144/180 (Poziom 1/5/9/13/17) (+144% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        36,
+                                        36,
+                                        36,
+                                        36,
+                                        72,
+                                        72,
+                                        72,
+                                        72,
+                                        108,
+                                        108,
+                                        108,
+                                        108,
+                                        144,
+                                        144,
+                                        144,
+                                        144,
+                                        180,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "144% mocy umiejętności",
+                                    "values": [
+                                        1.44
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "1/2/3/4/5 (Poziom 1/5/9/13/17) (+4% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        1,
+                                        1,
+                                        1,
+                                        1,
+                                        2,
+                                        2,
+                                        2,
+                                        2,
+                                        3,
+                                        3,
+                                        3,
+                                        3,
+                                        4,
+                                        4,
+                                        4,
+                                        4,
+                                        5,
+                                        5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% mocy umiejętności",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecondMax": {
+                            "text": "6/12/18/24/30 (Poziom 1/5/9/13/17) (+24% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        6,
+                                        6,
+                                        6,
+                                        6,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        18,
+                                        18,
+                                        18,
+                                        18,
+                                        24,
+                                        24,
+                                        24,
+                                        24,
+                                        30,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "24% mocy umiejętności",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ataki Twitcha zatruwają jego cel przy trafieniu, zadając 1/2/3/4/5 (Poziom 1/5/9/13/17) (+4% mocy umiejętności) pkt. obrażeń nieuchronnych na sekundę przez 6 sek. Efekt ten kumuluje się do 6 razy.\nMaks. obrażenia na sekundę: 6/12/18/24/30 (Poziom 1/5/9/13/17) (+24% mocy umiejętności) pkt.",
+                    "markup": "Ataki Twitcha zatruwają jego cel  <OnHit>przy trafieniu</OnHit>, zadając <trueDamage><number of=\"DamagePerSecond\">1/2/3/4/5 (Poziom 1/5/9/13/17) (+4% mocy umiejętności)</number> pkt. obrażeń nieuchronnych</trueDamage> na sekundę przez <number of=\"Duration\">6</number> sek. Efekt ten kumuluje się do <number of=\"MaxStacks\">6</number> razy. <br><br>Maks. obrażenia na sekundę: <number of=\"DamagePerSecondMax\">6/12/18/24/30 (Poziom 1/5/9/13/17) (+24% mocy umiejętności)</number> pkt."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TwitchHideInShadows",
+            "name": "Zasadzka",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_q.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Twitch na krótki czas zyskuje kamuflaż i premię do prędkości ruchu. Gdy z powrotem staje się widoczny, na krótki czas zyskuje premię do prędkości ataku.\nKiedy zginie wrogi bohater będący pod wpływem Śmiertelnego Jadu, czas odnowienia Zasadzki zostanie zresetowany.",
+            "description": "Twitch zyskuje kamuflaż oraz 10% prędkości ruchu na 10/11/12/13/14 sek. Prędkość ruchu zwiększa się do 30%, gdy Twitch znajduje się w pobliżu wrogiego bohatera, który go nie widzi. Po wyjściu z kamuflażu Twitch zyskuje 40/45/50/55/60% prędkości ataku na 6 sek.\nGdy wrogi bohater dotknięty Jadem ginie, czas odnowienia tej umiejętności się odświeża.",
+            "details": "Zakamuflowane jednostki są niewidoczne, dopóki wrogi bohater nie znajdzie się w ich promieniu wykrycia.",
+            "markup": "Twitch zyskuje <keywordStealth>kamuflaż</keywordStealth> oraz <speed><number of=\"MoveSpeedMod\" unit=\"%\">10%</number> prędkości ruchu</speed> na <number of=\"StealthDuration\">10/11/12/13/14</number> sek. Prędkość ruchu zwiększa się do <number of=\"HiddenSpeed\" unit=\"%\">30%</number>, gdy Twitch znajduje się w pobliżu wrogiego bohatera, który go nie widzi. Po wyjściu z <keywordStealth>kamuflażu</keywordStealth> Twitch zyskuje <attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> prędkości ataku</attackSpeed> na <number of=\"AttackSpeedDuration\">6</number> sek.<br><br>Gdy wrogi bohater dotknięty <keywordMajor>Jadem</keywordMajor> ginie, czas odnowienia tej umiejętności się odświeża.",
+            "levelUp": [
+                {
+                    "name": "Czas trwania Kamuflażu",
+                    "text": "10/11/12/13/14"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "AttackSpeedDuration": [
+                    6
+                ],
+                "AttackSpeedMod": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "HiddenSpeed": [
+                    30
+                ],
+                "MaxFadeTime": [
+                    1
+                ],
+                "MoveBonusRange": [
+                    1000
+                ],
+                "MoveSpeedMod": [
+                    10
+                ],
+                "StealthDetectionRange": [
+                    500
+                ],
+                "StealthDuration": [
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TwitchVenomCask",
+            "name": "Beczka Jadu",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Twitch rzuca wybuchającą Beczkę Jadu, która spowalnia znajdujące się w jej zasięgu cele i nakłada na nie Śmiertelny Jad.",
+            "description": "Twitch ciska beczką, która nakłada ładunek Śmiertelnego Jadu na wszystkich trafionych wrogów i na 3 sek. pozostawia toksyczną chmurę.\nWrogowie znajdujący się w chmurze są spowolnieni o 30/35/40/45/50% (+6% / 100 mocy umiejętności), a ponadto co sekundę otrzymują dodatkowy ładunek Śmiertelnego Jadu.",
+            "markup": "Twitch ciska beczką, która nakłada ładunek <spellName>Śmiertelnego Jadu</spellName> na wszystkich trafionych wrogów i na <number of=\"Duration\">3</number> sek. pozostawia toksyczną chmurę.<br><br>Wrogowie znajdujący się w chmurze są <status>spowolnieni</status> o <number of=\"TotalSlowAmount\" unit=\"%\">30/35/40/45/50% (+6% / 100 mocy umiejętności)</number>, a ponadto co sekundę otrzymują dodatkowy ładunek <spellName>Śmiertelnego Jadu</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Spowolnienie prędkości ruchu",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    300
+                ],
+                "BaseSlowAmount": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "Duration": [
+                    3
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ]
+            },
+            "formulas": {
+                "TotalSlowAmount": {
+                    "text": "30/35/40/45/50 (+6% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                35,
+                                40,
+                                45,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% mocy umiejętności",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwitchVenomCaskMissile",
+                    "speed": 1400,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TwitchExpunge",
+            "name": "Skażenie",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Twitch zadaje potężne obrażenia zatrutym wrogom, zarażając ich swoimi chorobami.",
+            "description": "Zadaje 20/30/40/50/60 pkt. obrażeń fizycznych wszystkim pobliskim wrogom dotkniętym Śmiertelnym Jadem oraz dodatkowo 15/20/25/30/35 (+35% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i 35% mocy umiejętności pkt. obrażeń magicznych za każdy Śmiertelnego Jadu.\nMaks. obrażenia: 110/150/190/230/270 (+210% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i 210% mocy umiejętności pkt. obrażeń magicznych.",
+            "markup": "Zadaje <physicalDamage><number of=\"BaseDamage\">20/30/40/50/60</number> pkt. obrażeń fizycznych</physicalDamage> wszystkim pobliskim wrogom dotkniętym <spellName>Śmiertelnym Jadem</spellName> oraz dodatkowo <physicalDamage><number of=\"PhysicalDamagePerStack\">15/20/25/30/35 (+35% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <magicDamage><number of=\"MagicDamagePerStack\">35% mocy umiejętności</number> pkt. obrażeń magicznych</magicDamage> za każdy <spellName>Śmiertelnego Jadu</spellName>.<br><br>Maks. obrażenia: <physicalDamage><number of=\"MaxPhysicalDamage\">110/150/190/230/270 (+210% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <magicDamage><number of=\"MaxMagicDamage\">210% mocy umiejętności</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Obrażenia za ładunek",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "APRatioPerStack": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "BasePhysicalDamagePerStack": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "bADRatioPerStack": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "MagicDamagePerStack": {
+                    "text": "35% mocy umiejętności",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "35% mocy umiejętności",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "MaxMagicDamage": {
+                    "text": "210% mocy umiejętności",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "210% mocy umiejętności",
+                            "values": [
+                                2.1
+                            ]
+                        }
+                    ]
+                },
+                "MaxPhysicalDamage": {
+                    "text": "110/150/190/230/270 (+210% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                150,
+                                190,
+                                230,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "210% dodatkowych obrażeń od ataku",
+                            "values": [
+                                2.1
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamagePerStack": {
+                    "text": "15/20/25/30/35 (+35% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerStack": [
+                            0.35
+                        ],
+                        "bADRatioPerStack": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "MaxPhysicalDamage": {
+                            "text": "110/150/190/230/270 (+240% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        150,
+                                        190,
+                                        230,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "240% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        2.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "PhysicalDamagePerStack": {
+                            "text": "15/20/25/30/35 (+40% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Zadaje 20/30/40/50/60 pkt. obrażeń fizycznych wszystkim pobliskim wrogom dotkniętym Śmiertelnym Jadem oraz dodatkowo 15/20/25/30/35 (+40% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i 35% mocy umiejętności pkt. obrażeń magicznych za każdy Śmiertelnego Jadu.\nMaks. obrażenia: 110/150/190/230/270 (+240% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i 210% mocy umiejętności pkt. obrażeń magicznych.",
+                    "markup": "Zadaje <physicalDamage><number of=\"BaseDamage\">20/30/40/50/60</number> pkt. obrażeń fizycznych</physicalDamage> wszystkim pobliskim wrogom dotkniętym <spellName>Śmiertelnym Jadem</spellName> oraz dodatkowo <physicalDamage><number of=\"PhysicalDamagePerStack\">15/20/25/30/35 (+40% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <magicDamage><number of=\"MagicDamagePerStack\">35% mocy umiejętności</number> pkt. obrażeń magicznych</magicDamage> za każdy <spellName>Śmiertelnego Jadu</spellName>.<br><br>Maks. obrażenia: <physicalDamage><number of=\"MaxPhysicalDamage\">110/150/190/230/270 (+240% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <magicDamage><number of=\"MaxMagicDamage\">210% mocy umiejętności</number> pkt. obrażeń magicznych</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TwitchEParticle",
+                    "speed": 3000,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TwitchFullAutomatic",
+            "name": "Walę na Oślep",
+            "icon": "game/assets/characters/twitch/hud/icons2d/twitch_r.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Twitch przestawia swoją kuszę na pełną moc, wystrzeliwując bełty, które przebijają wszystkich wrogów na dużą odległość.",
+            "description": "Twitch przestawia swoją kuszę na pełną moc, zyskując 300 jedn. zasięgu ataku i 30/45/60 pkt. obrażeń od ataku oraz sprawiając, że jego ataki na 6 sek. stają się przeszywającymi pociskami. Pociski trafiają wszystkich wrogów, przez których przenikną, ale zadają o 10% mniej obrażeń każdemu kolejnemu celowi (min. 60% obrażeń).",
+            "details": "Użycie tej umiejętności nie przerywa ukrycia, ale atakowanie tak.",
+            "markup": "Twitch przestawia swoją kuszę na pełną moc, zyskując <number of=\"BonusRange\">300</number> jedn. zasięgu ataku i <scaleAD><number of=\"BonusAD\">30/45/60</number> pkt. obrażeń od ataku</scaleAD> oraz sprawiając, że jego ataki na <number of=\"Duration\">6</number> sek. stają się przeszywającymi pociskami. Pociski trafiają wszystkich wrogów, przez których przenikną, ale zadają o <number of=\"FallOffDamage\" times=\"100\" unit=\"%\">10%</number> mniej obrażeń każdemu kolejnemu celowi (min. <number of=\"MinimumFallOffDamage\" times=\"100\" unit=\"%\">60%</number> obrażeń).<br>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia od ataku",
+                    "text": "30/45/60"
+                }
+            ],
+            "values": {
+                "BonusAD": [
+                    30,
+                    45,
+                    60
+                ],
+                "BonusRange": [
+                    300
+                ],
+                "Duration": [
+                    6
+                ],
+                "FallOffDamage": [
+                    0.1
+                ],
+                "MinimumFallOffDamage": [
+                    0.6
+                ],
+                "OvershootMin": [
+                    250
+                ],
+                "OvershootMult": [
+                    0.3
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "TwitchSprayAndPrayAttack",
+                    "speed": 5000,
+                    "width": 60,
+                    "castRange": [
+                        5000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hiperprowadzący",
+        "Ukrywanie się"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02456
+        }
+    ],
+    "attack": {
+        "castTime": 0.29737258,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwitchBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwitchCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwitchBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwitchBasicAttack3",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

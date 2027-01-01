@@ -1,0 +1,1021 @@
+{
+    "id": 28,
+    "alias": "Evelynn",
+    "name": "伊芙琳",
+    "title": "臨終擁抱",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/28.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 642,
+        "healthPerLevel": 98,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 42,
+        "manaRegen": 1.622,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EvelynnPassive",
+            "name": "魔魅之影",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_passive.png",
+            "ranks": 1,
+            "summary": "脫離戰鬥後，伊芙琳會被魔魅之影籠罩。若伊芙琳的生命低於一定值，魔魅之影將會使她迅速回復生命。等級 6 之後，魔魅之影還會賦予伊芙琳偽裝能力。",
+            "description": "在 4 秒內沒有普攻、施放技能的話，伊芙琳會用魔魅之影籠罩自己。在低於250–590 (等級 1–18) (+250% 魔法攻擊) 生命時，魔魅之影 會為伊芙琳每秒回復 15–150 (等級 1–18) 生命。等級達 6 級時，魔魅之影將賦予伊芙琳 偽裝。\n承受來自英雄與防禦塔的傷害會移除魔魅之影 的效果 1.5 秒。",
+            "details": "偽裝單位無法被看見，除非進入鄰近敵方英雄的視野範圍內。",
+            "markup": "在 <number of=\"DemonShadeTimer\">4</number> 秒內沒有普攻、施放技能的話，伊芙琳會用<keywordMajor>魔魅之影</keywordMajor>籠罩自己。在低於<healing><number of=\"HealingThresholdTOOLTIP\">250–590 (等級 1–18) (+250% 魔法攻擊)</number> 生命</healing>時，<keywordMajor>魔魅之影</keywordMajor> 會為伊芙琳每秒回復 <healing><number of=\"HealPerSecondTOOLTIP\">15–150 (等級 1–18)</number> 生命</healing>。等級達 6 級時，魔魅之影將賦予伊芙琳 <keywordStealth>偽裝</keywordStealth>。<br><br>承受來自英雄與防禦塔的傷害會移除<keywordMajor>魔魅之影</keywordMajor> 的效果 <number of=\"StealthDropTimer\">1.5</number> 秒。",
+            "values": {
+                "DemonShadeTimer": [
+                    4
+                ],
+                "StealthDropTimer": [
+                    1.5
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HealPerSecondTOOLTIP": {
+                    "text": "15–150 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                22.9412,
+                                30.8824,
+                                38.8235,
+                                46.7647,
+                                54.7059,
+                                62.6471,
+                                70.5882,
+                                78.5294,
+                                86.4706,
+                                94.4118,
+                                102.353,
+                                110.294,
+                                118.235,
+                                126.176,
+                                134.118,
+                                142.059,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "HealingThresholdTOOLTIP": {
+                    "text": "250–590 (等級 1–18) (+250% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                270,
+                                290,
+                                310,
+                                330,
+                                350,
+                                370,
+                                390,
+                                410,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                550,
+                                570,
+                                590
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% 魔法攻擊",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EvelynnQ",
+            "name": "憎恨尖刺",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 魔力",
+            "range": [
+                800
+            ],
+            "summary": "伊芙琳甩出身上的背刺，對首位命中的單位造成傷害。接著，她可重施技能數次，施放一連串的尖刺傷害周圍的敵人。",
+            "description": "伊芙琳用她的鞭子進行打擊，對命中的第一位敵人造成25/30/35/40/45 (+25% 魔法攻擊)魔法傷害，並使伊芙琳對該敵人發起的接下來3次普攻或技能造成額外15/25/35/45/55 (+25% 魔法攻擊)魔法傷害。伊芙琳最多能重施此技能3次。\n重施技能：伊芙琳射出尖刺穿過最靠近的敵人，並對命中的所有敵人造成25/30/35/40/45 (+25% 魔法攻擊)魔法傷害。",
+            "details": "尖刺會優先鎖定伊芙琳正在攻擊的目標。",
+            "markup": "伊芙琳用她的鞭子進行打擊，對命中的第一位敵人造成<magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% 魔法攻擊)</number>魔法傷害</magicDamage>，並使伊芙琳對該敵人發起的接下來3次普攻或技能造成額外<magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% 魔法攻擊)</number>魔法傷害</magicDamage>。伊芙琳最多能<recast>重施</recast>此技能<number of=\"QStackCount\">3</number>次。<br><br><recast>重施技能：</recast>伊芙琳射出尖刺穿過最靠近的敵人，並對命中的所有敵人造成<magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "背刺及尖刺傷害",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "額外傷害",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BonusDamageAPRatio": [
+                    0.25
+                ],
+                "BonusDamageBase": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "CooldownRefund": [
+                    0.5
+                ],
+                "FakeCD": [
+                    4
+                ],
+                "HateSpikeAPRatio": [
+                    0.25
+                ],
+                "HateSpikeBaseDamage": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MissileBaseDamage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MonsterPercentRefund": [
+                    0
+                ],
+                "QStackCount": [
+                    3
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "25/30/35/40/45 (+25% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔法攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "15/25/35/45/55 (+25% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔法攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamageAPRatio": [
+                            0.4
+                        ],
+                        "BonusDamageBase": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "HateSpikeAPRatio": [
+                            0.35
+                        ],
+                        "HateSpikeBaseDamage": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "35/45/55/65/75 (+35% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% 魔法攻擊",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalBonusDamage": {
+                            "text": "20/30/40/50/60 (+40% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 魔法攻擊",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "伊芙琳用她的鞭子進行打擊，對命中的第一位敵人造成35/45/55/65/75 (+35% 魔法攻擊)魔法傷害，並使伊芙琳對該敵人發起的接下來3次普攻或技能造成額外20/30/40/50/60 (+40% 魔法攻擊)魔法傷害。伊芙琳最多能重施此技能3次。\n重施技能：伊芙琳射出尖刺穿過最靠近的敵人，並對命中的所有敵人造成35/45/55/65/75 (+35% 魔法攻擊)魔法傷害。",
+                    "markup": "伊芙琳用她的鞭子進行打擊，對命中的第一位敵人造成<magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% 魔法攻擊)</number>魔法傷害</magicDamage>，並使伊芙琳對該敵人發起的接下來3次普攻或技能造成額外<magicDamage><number of=\"TotalBonusDamage\">20/30/40/50/60 (+40% 魔法攻擊)</number>魔法傷害</magicDamage>。伊芙琳最多能<recast>重施</recast>此技能<number of=\"QStackCount\">3</number>次。<br><br><recast>重施技能：</recast>伊芙琳射出尖刺穿過最靠近的敵人，並對命中的所有敵人造成<magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% 魔法攻擊)</number>魔法傷害</magicDamage>。"
+                },
+                "URF": {
+                    "values": {
+                        "QStackCount": [
+                            10
+                        ]
+                    },
+                    "description": "伊芙琳用她的鞭子進行打擊，對命中的第一位敵人造成25/30/35/40/45 (+25% 魔法攻擊)魔法傷害，並使伊芙琳對該敵人發起的接下來3次普攻或技能造成額外15/25/35/45/55 (+25% 魔法攻擊)魔法傷害。伊芙琳最多能重施此技能10次。\n重施技能：伊芙琳射出尖刺穿過最靠近的敵人，並對命中的所有敵人造成25/30/35/40/45 (+25% 魔法攻擊)魔法傷害。",
+                    "markup": "伊芙琳用她的鞭子進行打擊，對命中的第一位敵人造成<magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% 魔法攻擊)</number>魔法傷害</magicDamage>，並使伊芙琳對該敵人發起的接下來3次普攻或技能造成額外<magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% 魔法攻擊)</number>魔法傷害</magicDamage>。伊芙琳最多能<recast>重施</recast>此技能<number of=\"QStackCount\">10</number>次。<br><br><recast>重施技能：</recast>伊芙琳射出尖刺穿過最靠近的敵人，並對命中的所有敵人造成<magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% 魔法攻擊)</number>魔法傷害</magicDamage>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "EvelynnQDebuffCircleMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "EvelynnQLineMissile",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 3000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EvelynnW",
+            "name": "咒慾迷塵",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "summary": "伊芙琳詛咒一名目標，短暫延遲之後她的普攻或技能將使目標受到魅惑，同時降低其魔法防禦。",
+            "description": "伊芙琳標記一名英雄或野怪 5 秒。如果伊芙琳用一次攻擊或技能命中了該目標，那麼她將清除該印記，返還此技能的消耗，並使目標緩速 45%，持續 0.75 秒。\n如果標記持續存在 2.5 秒以上，那麼清除它還會有額外效果：\n• 目標為敵方英雄時：使其魅惑 1.25/1.5/1.75/2/2.25 秒並削減 35/37.5/40/42.5/45% 魔法防禦，持續 4 秒。\n• 目標為野怪時：使其魅惑 3/3.25/3.5/3.75/4 秒並造成 250/300/350/400/450 (+60% 魔法攻擊) 魔法傷害。",
+            "details": "使用這個技能不會使伊芙琳脫離魔魅之影狀態。",
+            "markup": "伊芙琳標記一名英雄或野怪 5 秒。如果伊芙琳用一次攻擊或技能命中了該目標，那麼她將清除該印記，返還此技能的消耗，並使目標<status>緩速 </status><number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number>，持續 <number of=\"SlowDuration\">0.75</number> 秒。<br><br>如果標記持續存在 2.5 秒以上，那麼清除它還會有額外效果：<li>目標為敵方英雄時：使其<status>魅惑</status> <number of=\"CharmDuration\">1.25/1.5/1.75/2/2.25</number> 秒並削減 <scaleMR><number of=\"MRShred\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number> 魔法防禦</scaleMR>，持續 <number of=\"ShredDuration\">4</number> 秒。<li>目標為野怪時：使其<status>魅惑</status> <number of=\"MonsterCharm\">3/3.25/3.5/3.75/4</number> 秒並造成 <magicDamage><number of=\"MonsterDamageTotalTOOLTIP\">250/300/350/400/450 (+60% 魔法攻擊)</number> 魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "魅惑持續時間",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "野怪魅惑持續時間",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "魔法防禦減免量",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "對野怪傷害",
+                    "text": "250/300/350/400/450"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "距離",
+                    "text": "1200/1300/1400/1500/1600"
+                }
+            ],
+            "values": {
+                "ActualCD": [
+                    15,
+                    14,
+                    13,
+                    12,
+                    11
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CharmDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "MRShred": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MonsterCharm": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ],
+                "MonsterDamage": [
+                    250,
+                    300,
+                    350,
+                    400,
+                    450
+                ],
+                "MonsterExtraCharm": [
+                    2
+                ],
+                "NonCharmSlowDuration": [
+                    1.5
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowAmount": [
+                    0.45
+                ],
+                "SlowDuration": [
+                    0.75
+                ],
+                "SlowDuringCharm": [
+                    -0.45
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MonsterDamageTotalTOOLTIP": {
+                    "text": "250/300/350/400/450 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                300,
+                                350,
+                                400,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "EvelynnWMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EvelynnE",
+            "name": "奪魂鞭索",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 魔力",
+            "range": [
+                210
+            ],
+            "summary": "伊芙琳使用背刺穿刺目標並造成傷害。接著她將獲得額外跑速，持續一小段時間。",
+            "description": "伊芙琳鞭打一名敵人，造成 60/90/120/150/180 外加 3% (+1.5% / 100 魔法攻擊) 最大生命的魔法傷害。伊芙琳獲得30/35/40/45/50% 跑速，持續 2 秒。\n進 魔魅之影 會刷新這個技能的冷卻時間並使其獲得強化。當這個技能獲得強化後，伊芙琳會衝向目標並對她的目標和經過的所有敵人造成 80/120/160/200/240 外加 4% (+2.5% / 100 魔法攻擊) 最大生命的魔法傷害。",
+            "details": "這個技能會對目標敵人附加命中效果。",
+            "markup": "伊芙琳鞭打一名敵人，造成 <magicDamage><number of=\"BaseDamage\">60/90/120/150/180</number> 外加 <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">3% (+1.5% / 100 魔法攻擊)</number> 最大生命的魔法傷害</magicDamage>。伊芙琳獲得<speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> 跑速</speed>，持續 <number of=\"SpeedDuration\">2</number> 秒。<br><br>進 <keywordMajor>魔魅之影</keywordMajor> 會刷新這個技能的冷卻時間並使其獲得強化。當這個技能獲得強化後，伊芙琳會衝向目標並對她的目標和經過的所有敵人造成 <magicDamage><number of=\"EmpoweredDamage\">80/120/160/200/240</number> 外加 <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">4% (+2.5% / 100 魔法攻擊)</number> 最大生命的魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "強化傷害",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "跑速",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BasePercentHealth": [
+                    3
+                ],
+                "EmpoweredDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "EmpoweredPercentHealth": [
+                    4
+                ],
+                "MSDuration": [
+                    2
+                ],
+                "MonsterCap": [
+                    450
+                ],
+                "MonsterDamageCamp": [
+                    450
+                ],
+                "MoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedDuration": [
+                    2
+                ],
+                "TOOLTIP_ONLY": [
+                    0
+                ]
+            },
+            "formulas": {
+                "PercentHealthBaseTOOLTIP": {
+                    "text": "3% (+1.5% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 魔法攻擊",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthEmpoweredTOOLTIP": {
+                    "text": "4% (+2.5% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% / 100 魔法攻擊",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentHealth": [
+                            4
+                        ],
+                        "EmpoweredPercentHealth": [
+                            6
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHealthBaseTOOLTIP": {
+                            "text": "4% (+1.5% / 100 魔法攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 魔法攻擊",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthEmpoweredTOOLTIP": {
+                            "text": "6% (+2.5% / 100 魔法攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2.5% / 100 魔法攻擊",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "伊芙琳鞭打一名敵人，造成 60/90/120/150/180 外加 4% (+1.5% / 100 魔法攻擊) 最大生命的魔法傷害。伊芙琳獲得30/35/40/45/50% 跑速，持續 2 秒。\n進 魔魅之影 會刷新這個技能的冷卻時間並使其獲得強化。當這個技能獲得強化後，伊芙琳會衝向目標並對她的目標和經過的所有敵人造成 80/120/160/200/240 外加 6% (+2.5% / 100 魔法攻擊) 最大生命的魔法傷害。",
+                    "markup": "伊芙琳鞭打一名敵人，造成 <magicDamage><number of=\"BaseDamage\">60/90/120/150/180</number> 外加 <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">4% (+1.5% / 100 魔法攻擊)</number> 最大生命的魔法傷害</magicDamage>。伊芙琳獲得<speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> 跑速</speed>，持續 <number of=\"SpeedDuration\">2</number> 秒。<br><br>進 <keywordMajor>魔魅之影</keywordMajor> 會刷新這個技能的冷卻時間並使其獲得強化。當這個技能獲得強化後，伊芙琳會衝向目標並對她的目標和經過的所有敵人造成 <magicDamage><number of=\"EmpoweredDamage\">80/120/160/200/240</number> 外加 <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">6% (+2.5% / 100 魔法攻擊)</number> 最大生命的魔法傷害</magicDamage>。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                210
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EvelynnR",
+            "name": "殘戮收割",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "伊芙琳短暫進入無法被指定的狀態，在瞬移至原先位置後方之前用背刺橫掃前方所有敵人。",
+            "description": "伊芙琳釋放體內的惡魔之力，造成巨幅傷害，進入無法指定狀態並向後方傳送。她造成 125/250/375 (+75% 魔法攻擊) 魔法傷害，對低於 30% 生命的敵人則提升至 300/600/900 (+180% 魔法攻擊) 傷害。施放後，使魔魅之影進入一個為期 1.25 秒的冷卻時間。",
+            "details": "無法被指定的單位不會受到敵人攻擊或技能的影響，除非在進入此狀態前已被其影響。",
+            "markup": "伊芙琳釋放體內的惡魔之力，造成巨幅傷害，進入無法指定狀態並向後方傳送。她造成 <magicDamage><number of=\"Damage\">125/250/375 (+75% 魔法攻擊)</number> 魔法傷害</magicDamage>，對低於 <healing>30% 生命</healing>的敵人則提升至 <magicDamage><number of=\"CritDamage\">300/600/900 (+180% 魔法攻擊)</number></magicDamage> 傷害。施放後，使魔魅之影進入一個為期 1.25 秒的冷卻時間。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "強化傷害",
+                    "text": "300/600/900"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "CritBonus": [
+                    1.4
+                ],
+                "CritMultiplier": [
+                    2.4
+                ],
+                "CritTreshold": [
+                    0.3
+                ],
+                "PassiveReset": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "300/600/900 (+180% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                600,
+                                900
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "180% 魔法攻擊",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "125/250/375 (+75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔法攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "EvelynnRTrail",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "潛行",
+        "爆發"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01516
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

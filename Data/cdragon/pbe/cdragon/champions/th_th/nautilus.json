@@ -1,0 +1,899 @@
+{
+    "id": 111,
+    "alias": "Nautilus",
+    "name": "Nautilus",
+    "title": "ไททันแห่งห้วงลึก",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/111.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 39,
+        "armorPerLevel": 4.95,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.706,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.612,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 646,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.73,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NautilusPassive",
+            "name": "Staggering Blow",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "การโจมตีครั้งแรกของ Nautilus กับเป้าหมายหนึ่งจะสร้างความเสียหายกายภาพเพิ่มเติมและตรึงพวกเขาไว้ระยะหนึ่ง",
+            "description": "การโจมตีครั้งแรกของ Nautilus ใส่เป้าหมายจะสร้าง ความเสียหายกายภาพ 14–116 (เลเวล 1–18) (+100% พลังโจมตี) หน่วย และตรึงศัตรูเป็นเวลา 0.75/1/1.25/1.5 (เลเวล 1/6/11/16) วินาที",
+            "details": "เอฟเฟกต์นี้จะไม่สามารถเกิดขึ้นกับเป้าหมายเดิมอีกครั้งภายในเวลา 6 วินาที",
+            "markup": "การโจมตีครั้งแรกของ Nautilus ใส่เป้าหมายจะสร้าง <physicalDamage>ความเสียหายกายภาพ <number of=\"TotalDamageTooltip\">14–116 (เลเวล 1–18) (+100% พลังโจมตี)</number> หน่วย</physicalDamage> และ<status>ตรึง</status>ศัตรูเป็นเวลา <number of=\"RootDuration\">0.75/1/1.25/1.5 (เลเวล 1/6/11/16)</number> วินาที",
+            "values": {
+                "PerTargetCD": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "14–116 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110,
+                                116
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.75/1/1.25/1.5 (เลเวล 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "14–116 (เลเวล 1–18) (+100% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110,
+                                116
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% พลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerTargetCD": [
+                            5
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NautilusAnchorDrag",
+            "name": "Dredge Line",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 มานา",
+            "range": [
+                1150
+            ],
+            "summary": "Nautilus ขว้างสมอไปข้างหน้า กระแทกศัตรูและดึงพวกเขาและ Nautilus เข้ามาพร้อมกัน สร้างความเสียหายเวท ถ้าโดนสิ่งก่อสร้าง มันจะดึง Nautilus เข้าไปแทน",
+            "description": "Nautilus ขว้างสมอไปข้างหน้า หากโดนศัตรู Nautilus จะดึงตนเองและเป้าหมายเข้าหากัน สร้างความเสียหายเวท 85/125/165/205/245 (+90% พลังเวท) หน่วย และสตันเล็กน้อย ถ้าหากขว้างสมอโดนกำแพง Nautilus จะดึงตนเองเข้าไปหาสมอ",
+            "details": "ถ้าหากขว้างสมอโดนกำแพง คูลดาวน์สกิลนี้จะลดลง 50% และได้รับมานาคืน 50% ของค่าร่ายสกิล",
+            "markup": "Nautilus ขว้างสมอไปข้างหน้า หากโดนศัตรู Nautilus จะดึงตนเองและเป้าหมายเข้าหากัน สร้าง<magicDamage>ความเสียหายเวท <number of=\"QDamageCalc\">85/125/165/205/245 (+90% พลังเวท)</number> หน่วย</magicDamage> และ<status>สตัน</status>เล็กน้อย ถ้าหากขว้างสมอโดนกำแพง Nautilus จะดึงตนเองเข้าไปหาสมอ",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "85/125/165/205/245"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ],
+                "TerrainManaRefund": [
+                    0.5
+                ],
+                "TerrainReduction": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "85/125/165/205/245 (+90% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% พลังเวท",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NautilusAnchorDragMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NautilusPiercingGaze",
+            "name": "Titan's Wrath",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 มานา",
+            "range": [
+                350
+            ],
+            "summary": "Nautilus ได้รับโล่ป้องกันชั่วขณะ ในขณะที่มีโล่อยู่ การโจมตีจะสร้างความเสียหายต่อเนื่องให้กับเป้า⁠หมายของเขาและศัตรูที่อยู่รอบข้าง",
+            "description": "Nautilus ได้รับโล่ป้องกัน 50/60/70/80/90 (+8/9/10/11/12% พลังชีวิตสูงสุด) หน่วย เป็นเวลา 6 วินาที ขณะที่โล่ป้องกันยังคงอยู่ การโจมตีของ Nautilus สร้างความเสียหายเวทเพิ่มเติม 30/40/50/60/70 (+40% พลังเวท) หน่วยในช่วงเวลา 2 วินาที ให้แก่เป้าหมายและศัตรูรอบ ๆ",
+            "markup": "Nautilus ได้รับ<shield>โล่ป้องกัน <number of=\"ShieldCalc\">50/60/70/80/90 (+8/9/10/11/12% พลังชีวิตสูงสุด)</number> หน่วย</shield> เป็นเวลา <number of=\"ShieldDuration\">6</number> วินาที ขณะที่<shield>โล่ป้องกัน</shield>ยังคงอยู่ การโจมตีของ Nautilus สร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"DotDamageCalc\">30/40/50/60/70 (+40% พลังเวท)</number> หน่วย</magicDamage>ในช่วงเวลา 2 วินาที ให้แก่เป้าหมายและศัตรูรอบ ๆ",
+            "levelUp": [
+                {
+                    "name": "พลังของโล่",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "ความเสียหายเวท",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "% พลังชีวิตสูงสุด",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "ShieldBase": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "ShieldHealthRatio": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "30/40/50/60/70 (+40% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "50/60/70/80/90 (+8/9/10/11/12% พลังชีวิตสูงสุด)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8/9/10/11/12% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.08,
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DotDamageAPRatio": [
+                            0.55
+                        ],
+                        "DotDamageBase": [
+                            40,
+                            55,
+                            70,
+                            85,
+                            100
+                        ],
+                        "ShieldBase": [
+                            80,
+                            100,
+                            120,
+                            140,
+                            160
+                        ],
+                        "ShieldHealthRatio": [
+                            0.09,
+                            0.1,
+                            0.11,
+                            0.12,
+                            0.13
+                        ]
+                    },
+                    "formulas": {
+                        "DotDamageCalc": {
+                            "text": "40/55/70/85/100 (+55% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        55,
+                                        70,
+                                        85,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55% พลังเวท",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "ShieldCalc": {
+                            "text": "80/100/120/140/160 (+9/10/11/12/13% พลังชีวิตสูงสุด)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        100,
+                                        120,
+                                        140,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "9/10/11/12/13% พลังชีวิตสูงสุด",
+                                    "values": [
+                                        0.09,
+                                        0.1,
+                                        0.11,
+                                        0.12,
+                                        0.13
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nautilus ได้รับโล่ป้องกัน 80/100/120/140/160 (+9/10/11/12/13% พลังชีวิตสูงสุด) หน่วย เป็นเวลา 6 วินาที ขณะที่โล่ป้องกันยังคงอยู่ การโจมตีของ Nautilus สร้างความเสียหายเวทเพิ่มเติม 40/55/70/85/100 (+55% พลังเวท) หน่วยในช่วงเวลา 2 วินาที ให้แก่เป้าหมายและศัตรูรอบ ๆ",
+                    "markup": "Nautilus ได้รับ<shield>โล่ป้องกัน <number of=\"ShieldCalc\">80/100/120/140/160 (+9/10/11/12/13% พลังชีวิตสูงสุด)</number> หน่วย</shield> เป็นเวลา <number of=\"ShieldDuration\">6</number> วินาที ขณะที่<shield>โล่ป้องกัน</shield>ยังคงอยู่ การโจมตีของ Nautilus สร้าง<magicDamage>ความเสียหายเวทเพิ่มเติม <number of=\"DotDamageCalc\">40/55/70/85/100 (+55% พลังเวท)</number> หน่วย</magicDamage>ในช่วงเวลา 2 วินาที ให้แก่เป้าหมายและศัตรูรอบ ๆ"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700,
+                800,
+                900,
+                1000,
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NautilusSplashZone",
+            "name": "Riptide",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Nautilus สร้างคลื่นเวฟที่ระเบิด 3 ครั้งรอบตัวเขา แต่ละการระเบิดจะสร้างความเสียหายและสโลว์ศัตรู",
+            "description": "Nautilus สร้างคลื่นระเบิดรอบตัวเขาสามระลอก ซึ่งจะสร้างความเสียหายเวท 55/90/125/160/195 (+50% พลังเวท) หน่วย ให้กับศัตรูที่อยู่ในพื้นที่ และสโลว์พวกเขา 30/35/40/45/50% โดยเอฟเฟกต์จะค่อย ๆ หายไปภายใน 1.25 วินาที",
+            "details": "คลื่นระเบิดสร้างความเสียหายน้อยลง 50% หลังจากคลื่นลูกแรก\nสกิลนี้สร้างโบนัสความเสียหาย 125/165/205/245/285 (+50% พลังเวท) หน่วยแก่มอนสเตอร์ในครั้งแรกที่โดน",
+            "markup": "Nautilus สร้างคลื่นระเบิดรอบตัวเขาสามระลอก ซึ่งจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"DamageCalc\">55/90/125/160/195 (+50% พลังเวท)</number> หน่วย</magicDamage> ให้กับศัตรูที่อยู่ในพื้นที่ และ<status>สโลว์</status>พวกเขา <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> โดยเอฟเฟกต์จะค่อย ๆ หายไปภายใน <number of=\"SlowDuration\">1.25</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "55/90/125/160/195"
+                },
+                {
+                    "name": "ความเสียหายกับสัตว์ป่า",
+                    "text": "125/165/205/245/285"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MonsterBonusDamage": [
+                    125,
+                    165,
+                    205,
+                    245,
+                    285
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1.25
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "55/90/125/160/195 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "125/165/205/245/285 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                165,
+                                205,
+                                245,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NautilusSplashZoneSplash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NautilusGrandLine",
+            "name": "Depth Charge",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                825
+            ],
+            "summary": "Nautilus ยิงคลื่นพลังติดตามเป้าหมาย คลื่นพลังนี้จะปะทุขึ้นที่พื้นตามเส้นทางเดินของศัตรู ส่งศัตรูที่ขวางทางให้ลอยขึ้นไปในอากาศ เมื่อมันไปถึงเป้าหมายคลื่นพลังจะระเบิด กระแทกเป้าหมายให้ลอยขึ้นไปในอากาศและสตัน",
+            "description": "Nautilus ปล่อยคลื่นใต้น้ำออกไปหาแชมเปี้ยนศัตรูและจะระเบิดออกเมื่อถึงเป้าหมาย สร้างความเสียหายเวท 150/275/400 (+80% พลังเวท) หน่วย กระแทกพวกเขาให้ลอยขึ้น และสตันพวกเขาเป็นเวลา 1/1.5/2 วินาที ศัตรูตัวอื่นที่โดนคลื่นกระแทกนี้จะถูกกระแทกให้ลอยขึ้นและถูกสตัน และยังได้รับความเสียหายเวท 125/175/225 (+40% พลังเวท) หน่วยอีกด้วย",
+            "markup": "Nautilus ปล่อยคลื่นใต้น้ำออกไปหาแชมเปี้ยนศัตรูและจะระเบิดออกเมื่อถึงเป้าหมาย สร้าง<magicDamage>ความเสียหายเวท <number of=\"PrimaryTargetDamage\">150/275/400 (+80% พลังเวท)</number> หน่วย</magicDamage> <status>กระแทก</status>พวกเขาให้<status>ลอยขึ้น</status> และ<status>สตัน</status>พวกเขาเป็นเวลา <number of=\"StunDuration\">1/1.5/2</number> วินาที ศัตรูตัวอื่นที่โดนคลื่นกระแทกนี้จะถูก<status>กระแทกให้ลอยขึ้น</status>และถูก<status>สตัน</status> และยังได้รับ<magicDamage>ความเสียหายเวท <number of=\"SecondaryTargetDamage\">125/175/225 (+40% พลังเวท)</number> หน่วย</magicDamage>อีกด้วย",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "ความเสียหายตอนทะลุผ่าน",
+                    "text": "150/275/400"
+                },
+                {
+                    "name": "ระยะเวลาสตัน",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "ความเสียหายของการระเบิด",
+                    "text": "125/175/225"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "150/275/400 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ตัวเปิด",
+        "ควบคุมการเคลื่อนไหว"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.05035
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

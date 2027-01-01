@@ -1,0 +1,642 @@
+{
+    "id": 60080,
+    "alias": "Jade_Pantheon",
+    "name": "Pantheon",
+    "title": "L'artigiano della guerra",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60080.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.9,
+        "attackDamage": 53.600002,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 150,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.95,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 87,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 244,
+        "manaPerLevel": 34,
+        "manaRegen": 1.4100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 175,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PantheonPassive",
+            "name": "Protezione delle Insegne",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_aoz.png",
+            "ranks": 1,
+            "summary": "Dopo 4 attacchi o lanci di abilità, Pantheon ottiene la protezione dal prossimo attacco.",
+            "description": "Pantheon ottiene protezione dal primo attacco base o attacco della torre dopo alcuni attacchi o lanci di abilità.",
+            "details": "Dopo 4 attacchi o lanci di abilità, Pantheon ottiene la protezione dal prossimo attacco.\nPantheon bloccherà solo i danni in eccesso di 40–100 (Livello 1–18) (pre-resistenze).\nPantheon può bloccare gli attacchi di campioni, torri, minion o mostri.",
+            "values": {
+                "AttacksRequired": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{3499c457}": {
+                    "text": "40–100 (Livello 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                43.5294,
+                                47.0588,
+                                50.5882,
+                                54.1176,
+                                57.6471,
+                                61.1765,
+                                64.7059,
+                                68.2353,
+                                71.7647,
+                                75.2941,
+                                78.8235,
+                                82.3529,
+                                85.8824,
+                                89.4118,
+                                92.9412,
+                                96.4706,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PantheonQ",
+            "name": "Colpo della lancia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_spearshot.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Pantheon scaglia la sua lancia all'avversario, infliggendo danni.",
+            "description": "Pantheon scaglia la sua lancia all'avversario, infliggendo 65/105/145/185/225 (+140% attacco fisico bonus) danni fisici.",
+            "details": "Eleganza, semplicità, perfezione...",
+            "markup": "Pantheon scaglia la sua lancia all'avversario, infliggendo<physicalDamage> <number of=\"TotalDamage\">65/105/145/185/225 (+140% attacco fisico bonus)</number> danni fisici</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "65/105/145/185/225"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    105,
+                    145,
+                    185,
+                    225
+                ],
+                "BonusADRatio": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/105/145/185/225 (+140% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                105,
+                                145,
+                                185,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% attacco fisico bonus",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_PantheonQ",
+                    "speed": 1500,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PantheonW",
+            "name": "Insegne di Zeonia",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_leapbash.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Pantheon balza su un nemico e lo colpisce con il suo scudo, stordendolo. Dopo aver terminato l'attacco, Pantheon si prepara a bloccare il prossimo attacco.",
+            "description": "Pantheon balza sul nemico bersaglio, gli infligge 50/75/100/125/150 (+100% potere magico) danni magici e lo stordisce per 1 secondo/i. Pantheon ricarica istantaneamente anche la sua Protezione delle Insegne.",
+            "markup": "Pantheon balza sul nemico bersaglio, gli infligge <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+100% potere magico)</number> danni magici</magicDamage> e lo <status>stordisce</status> per <number of=\"StunDuration\">1</number> secondo/i. Pantheon ricarica istantaneamente anche la sua <spellName>Protezione delle Insegne</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+100% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% potere magico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PantheonE",
+            "name": "Fendenti assassini",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_hss.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Pantheon si concentra e sferra rapidi colpi nell'area di fronte a sé, infliggendo danni aumentati ai campioni. Pantheon diventa anche più consapevole dei punti vitali dei suoi nemici, permettendogli di infliggere colpi critici ai nemici feriti.",
+            "description": "Passiva: Colpo della lancia, Fendenti assassini e gli attacchi base di Pantheon infliggono colpi critici contro i bersagli con meno di un 15% di salute.\nAttiva: Pantheon canalizza e sferra 3 rapidi colpi nell'area davanti a sé, infliggendo 26/46/66/86/106 (+120% attacco fisico bonus) danni fisici per ogni colpo (per un totale di 78/138/198/258/318 (+360% attacco fisico bonus)).",
+            "details": "Danni ai minion ridotti di un 50%.",
+            "markup": "<spellPassive>Passiva:</spellPassive> <spellName>Colpo della lancia</spellName>, <spellName>Fendenti assassini</spellName> e gli attacchi base di Pantheon infliggono colpi critici contro i bersagli con meno di un <number of=\"PassiveCritThreshold\" times=\"100\" unit=\"%\">15%</number> di salute.<br><br><spellActive>Attiva:</spellActive> Pantheon canalizza e sferra <number of=\"NumberOfStrikes\">3</number> rapidi colpi nell'area davanti a sé, infliggendo <physicalDamage><number of=\"TotalDamage\">26/46/66/86/106 (+120% attacco fisico bonus)</number> danni fisici</physicalDamage> per ogni colpo (per un totale di <physicalDamage><number of=\"{442d07f7}\">78/138/198/258/318 (+360% attacco fisico bonus)</number></physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "26/46/66/86/106"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    26,
+                    46,
+                    66,
+                    86,
+                    106
+                ],
+                "MinionDamageReduction": [
+                    0.5
+                ],
+                "NumberOfStrikes": [
+                    3
+                ],
+                "PassiveCritThreshold": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "26/46/66/86/106 (+120% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                26,
+                                46,
+                                66,
+                                86,
+                                106
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% attacco fisico bonus",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "78/138/198/258/318 (+360% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                78,
+                                138,
+                                198,
+                                258,
+                                318
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "360% attacco fisico bonus",
+                            "values": [
+                                3.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                1.5
+            ],
+            "displayRange": [
+                400
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PantheonR",
+            "name": "Grande meteora",
+            "icon": "game/assets/ux/jade/s3icons/samesized/pantheon_grandskyfall.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                5500
+            ],
+            "summary": "Pantheon si prepara per poi lanciarsi in aria verso un bersaglio, colpendo tutte le unità nemiche nell'area. I nemici più vicini al punto d'impatto subiscono più danni.",
+            "description": "Pantheon raccoglie le proprie forze e balza in cielo, atterrando nell'area bersaglio qualche secondo dopo. Infligge fino a 400/700/1000 (+100% potere magico) danni magici alle unità al centro (fino a 200/350/500 (+50% potere magico) danni magici ai bordi) e le rallenta di un 35% per 1 secondo/i.",
+            "markup": "Pantheon raccoglie le proprie forze e balza in cielo, atterrando nell'area bersaglio qualche secondo dopo. Infligge fino a <magicDamage><number of=\"MaxDamage\">400/700/1000 (+100% potere magico)</number> danni magici</magicDamage> alle unità al centro (fino a <magicDamage><number of=\"MinDamage\">200/350/500 (+50% potere magico)</number> danni magici</magicDamage> ai bordi) e le <status>rallenta</status> di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number> per <number of=\"SlowDuration\">1</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "400/700/1000"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    400,
+                    700,
+                    1000
+                ],
+                "CenterRadius": [
+                    250
+                ],
+                "EdgeDamageReduction": [
+                    0.5
+                ],
+                "ManaRefund": [
+                    0.65
+                ],
+                "SlowAmount": [
+                    0.35
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "UltimateRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "400/700/1000 (+100% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                400,
+                                700,
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% potere magico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "200/350/500 (+50% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% potere magico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "channel": [
+                5
+            ],
+            "castRange": [
+                5500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Attacco sotto torre",
+        "Duellante"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PantheonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PantheonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_PantheonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

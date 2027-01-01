@@ -1,0 +1,642 @@
+{
+    "id": 60067,
+    "alias": "Jade_Vayne",
+    "name": "Vayne",
+    "title": "Thợ Săn Bóng Đêm",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60067.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 16.7,
+        "armorPerLevel": 3.4,
+        "attackDamage": 53.25,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 442,
+        "healthPerLevel": 83,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VaynePassive",
+            "name": "Thợ Săn Bóng Đêm",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_nighthunter.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "Vayne tàn nhẫn săn lùng những kẻ làm điều ác. Cô được tăng Tốc Độ Di Chuyển cộng thêm khi di chuyển về phía tướng địch ở gần.",
+            "description": "Vayne tàn nhẫn săn lùng những kẻ làm điều ác. Cô được tăng 30 Tốc Độ Di Chuyển khi di chuyển về phía tướng địch ở gần.",
+            "markup": "Vayne tàn nhẫn săn lùng những kẻ làm điều ác. Cô được tăng <speed><number of=\"MovementSpeed\">30</number> Tốc Độ Di Chuyển</speed> khi di chuyển về phía tướng địch ở gần.",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VayneQ",
+            "name": "Nhào Lộn",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_tumble.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Năng Lượng",
+            "range": [
+                300
+            ],
+            "summary": "Vayne nhào lộn một quãng ngắn, chuẩn bị ngắm bắn phát tiếp theo. Đòn đánh kế tiếp của cô gây thêm sát thương.",
+            "description": "Lăn một quãng ngắn. Đòn đánh thường tiếp theo trong vòng 7 giây sẽ gây 30/35/40/45/50% SMCK sát thương vật lý cộng thêm.",
+            "markup": "Lăn một quãng ngắn. Đòn đánh thường tiếp theo trong vòng <number of=\"BuffDuration\">7</number> giây sẽ gây <physicalDamage><number of=\"{7f17b837}\">30/35/40/45/50% SMCK</number> sát thương vật lý cộng thêm</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "Tỉ lệ Sức mạnh Công kích",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "Cooldown": [
+                    6,
+                    5,
+                    4,
+                    3,
+                    2
+                ],
+                "ScalingDamage": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "scalingDamageUlt": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "500 (+100% Tốc Độ Di Chuyển)",
+                    "parts": [
+                        {
+                            "values": [
+                                500
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Tốc Độ Di Chuyển",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{7f17b837}": {
+                    "text": "30/35/40/45/50% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30/35/40/45/50% SMCK",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_Attack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VayneW",
+            "name": "Mũi Tên Bạc",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_silveredbolts.png",
+            "ranks": 5,
+            "costText": "Nội tại",
+            "range": [
+                750
+            ],
+            "summary": "Đầu mũi tên của Vayne được bọc trong một thứ kim loại hiếm, có thể khắc chế những thứ xấu xa. 3 đòn đánh hoặc kỹ năng liên tiếp lên cùng một mục tiêu gây thêm sát thương chuẩn theo phần trăm Máu tối đa của mục tiêu.",
+            "description": "3 đòn đánh hoặc kỹ năng liên tiếp lên cùng một kẻ địch gây thêm sát thương chuẩn bằng 20/30/40/50/60 + 4/5/6/7/8% Máu tối đa của kẻ đó. (Tối đa: 200 sát thương lên quái)",
+            "markup": "3 đòn đánh hoặc kỹ năng liên tiếp lên cùng một kẻ địch gây thêm <trueDamage>sát thương chuẩn</trueDamage> bằng <number of=\"BaseDamage\">20/30/40/50/60</number> + <number of=\"MaxHealthRatio\" times=\"100\" unit=\"%\">4/5/6/7/8%</number> Máu tối đa của kẻ đó. (Tối đa: <number of=\"MonsterDamageCap\">200</number> sát thương lên quái)",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Sát thương máu tối đa",
+                    "text": "4/5/6/7/8%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MonsterDamageCap": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/30/40/50/60 (+4/5/6/7/8% Máu tối đa của mục tiêu)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "4/5/6/7/8% Máu tối đa của mục tiêu",
+                            "values": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VayneE",
+            "name": "Kết Án",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_condemn.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Năng Lượng",
+            "range": [
+                550
+            ],
+            "summary": "Vayne rút ra chiếc nỏ to bản từ sau lưng, bắn một mũi tên cực đại vào mục tiêu, gây sát thương và đẩy lùi nạn nhân. Nếu mục tiêu va phải địa hình, nạn nhân sẽ bị choáng và chịu thêm sát thương.",
+            "description": "Bắn ra một mũi tên, gây 45/80/115/150/185 (+50% SMCK cộng thêm) sát thương vật lý và đẩy lùi kẻ địch. Kẻ địch va phải địa hình sẽ chịu thêm 45/80/115/150/185 (+50% SMCK cộng thêm) sát thương vật lý và Bị Choáng trong 1.5 giây.",
+            "markup": "Bắn ra một mũi tên, gây <physicalDamage><number of=\"TotalDamage\">45/80/115/150/185 (+50% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và đẩy lùi kẻ địch. Kẻ địch va phải địa hình sẽ chịu thêm <physicalDamage><number of=\"{d1c3872a}\">45/80/115/150/185 (+50% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và <status>Bị Choáng</status> trong <number of=\"StunDuration\">1.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "45/80/115/150/185"
+                }
+            ],
+            "values": {
+                "FirstHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "SecondHitDamage": [
+                    45,
+                    80,
+                    115,
+                    150,
+                    185
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "45/80/115/150/185 (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{d1c3872a}": {
+                    "text": "45/80/115/150/185 (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                80,
+                                115,
+                                150,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneE_Missile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VayneR",
+            "name": "Giờ Khắc Cuối Cùng",
+            "icon": "game/assets/ux/jade/s3icons/samesized/vayne_inquisition.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Năng Lượng",
+            "range": [
+                1
+            ],
+            "summary": "Chuẩn bị sẵn sàng cho cuộc đối đầu ác liệt, Vayne được tăng Sức Mạnh Công Kích, có thể vô hình khi Nhào Lộn và tăng mạnh Tốc Độ Di Chuyển cộng thêm từ Thợ Săn Bóng Đêm.",
+            "description": "Chuẩn bị sẵn sàng cho cuộc đối đầu ác liệt, Vayne nhận được 25/40/55 Sức Mạnh Công Kích Cộng Thêm trong 8/10/12 giây. Khi đang kích hoạt, Nhào Lộn trao hiệu ứng Tàng Hình trong 1 giây, và Thợ Săn Bóng Đêm tăng 90 Tốc Độ Di Chuyển cộng thêm.",
+            "details": "Đơn vị Vô Hình sẽ không thể bị lộ diện bởi trụ hay Tầm Nhìn Chuẩn.",
+            "markup": "Chuẩn bị sẵn sàng cho cuộc đối đầu ác liệt, Vayne nhận được <physicalDamage><number of=\"ADMod\">25/40/55</number> Sức Mạnh Công Kích Cộng Thêm</physicalDamage> trong <number of=\"Duration\">8/10/12</number> giây. Khi đang kích hoạt, Nhào Lộn trao hiệu ứng <keywordStealth>Tàng Hình</keywordStealth> trong <number of=\"InvisibilityDuration\">1</number> giây, và <spellName>Thợ Săn Bóng Đêm</spellName> tăng <number of=\"UltimateMovementSpeed\">90</number> <speed>Tốc Độ Di Chuyển</speed> cộng thêm.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "Sức mạnh Công kích",
+                    "text": "25/40/55"
+                }
+            ],
+            "values": {
+                "ADMod": [
+                    25,
+                    40,
+                    55
+                ],
+                "Duration": [
+                    8,
+                    10,
+                    12
+                ],
+                "InvisibilityDuration": [
+                    1
+                ],
+                "UltimateMovementSpeed": [
+                    90
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_VayneQ_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_VayneR_UltAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Chủ Lực Gánh Đội",
+        "Tàng Hình"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

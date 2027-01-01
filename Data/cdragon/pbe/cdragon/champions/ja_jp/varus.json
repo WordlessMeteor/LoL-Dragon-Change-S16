@@ -1,0 +1,1162 @@
+{
+    "id": 110,
+    "alias": "Varus",
+    "name": "ヴァルス",
+    "title": "報復の一矢",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 575,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 105,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VarusPassive",
+            "name": "復讐の化身",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuspassive.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "キルまたはアシストを獲得すると、一時的に攻撃力と魔力が増加する。相手が敵チャンピオンの場合、このボーナスはさらに大きくなる。",
+            "description": "敵をキルすると、5/7/9/11 (レベル 1/6/11/16)秒間、攻撃速度が10/15/20% (レベル 1/7/13)、攻撃力が14 × 増加攻撃速度、魔力が14 × 増加攻撃速度増加する。\nチャンピオンからキルまたはアシストを奪うと、代わりに攻撃速度が攻撃速度上限を無視して30%、攻撃力が42 × 増加攻撃速度、魔力が42 × 増加攻撃速度増加する。",
+            "markup": "敵をキルすると、<number of=\"ASDuration\">5/7/9/11 (レベル 1/6/11/16)</number>秒間、<attackSpeed>攻撃速度が<number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (レベル 1/7/13)</number></attackSpeed>、<scaleAD>攻撃力が<number of=\"MinionAD\">14 × 増加攻撃速度</number></scaleAD>、<scaleAP>魔力が<number of=\"MinionAP\">14 × 増加攻撃速度</number></scaleAP>増加する。<br><br>チャンピオンからキルまたはアシストを奪うと、代わりに<attackSpeed>攻撃速度が攻撃速度上限を無視して<number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number></attackSpeed>、<scaleAD>攻撃力が<number of=\"ChampionAD\">42 × 増加攻撃速度</number></scaleAD>、<scaleAP>魔力が<number of=\"ChampionAP\">42 × 増加攻撃速度</number></scaleAP>増加する。",
+            "values": {
+                "AStoADChampion": [
+                    42
+                ],
+                "AStoADMinion": [
+                    14
+                ],
+                "AStoAPChampion": [
+                    42
+                ],
+                "AStoAPMinion": [
+                    14
+                ],
+                "NewASCap": [
+                    3.33
+                ],
+                "PassiveAS": [
+                    0.3
+                ],
+                "PassiveASMinion": [
+                    0.1
+                ],
+                "PassiveASRatio": [
+                    0.4
+                ],
+                "PassiveASRatioMinion": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ASDuration": {
+                    "text": "5/7/9/11 (レベル 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                9,
+                                9,
+                                9,
+                                9,
+                                9,
+                                11,
+                                11,
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAD": {
+                    "text": "42 × 増加攻撃速度",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × 増加攻撃速度",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAP": {
+                    "text": "42 × 増加攻撃速度",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × 増加攻撃速度",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAS": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionAD": {
+                    "text": "14 × 増加攻撃速度",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × 増加攻撃速度",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAP": {
+                    "text": "14 × 増加攻撃速度",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × 増加攻撃速度",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAS": {
+                    "text": "10/15/20% (レベル 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AStoADChampion": [
+                            30
+                        ],
+                        "AStoADMinion": [
+                            15
+                        ],
+                        "AStoAPChampion": [
+                            30
+                        ],
+                        "AStoAPMinion": [
+                            15
+                        ],
+                        "NewASCap": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionAD": {
+                            "text": "30 × 増加攻撃速度",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × 増加攻撃速度",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChampionAP": {
+                            "text": "30 × 増加攻撃速度",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × 増加攻撃速度",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAD": {
+                            "text": "15 × 増加攻撃速度",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × 増加攻撃速度",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAP": {
+                            "text": "15 × 増加攻撃速度",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × 増加攻撃速度",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "敵をキルすると、5/7/9/11 (レベル 1/6/11/16)秒間、攻撃速度が10/15/20% (レベル 1/7/13)、攻撃力が15 × 増加攻撃速度、魔力が15 × 増加攻撃速度増加する。\nチャンピオンからキルまたはアシストを奪うと、代わりに攻撃速度が攻撃速度上限を無視して30%、攻撃力が30 × 増加攻撃速度、魔力が30 × 増加攻撃速度増加する。",
+                    "markup": "敵をキルすると、<number of=\"ASDuration\">5/7/9/11 (レベル 1/6/11/16)</number>秒間、<attackSpeed>攻撃速度が<number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (レベル 1/7/13)</number></attackSpeed>、<scaleAD>攻撃力が<number of=\"MinionAD\">15 × 増加攻撃速度</number></scaleAD>、<scaleAP>魔力が<number of=\"MinionAP\">15 × 増加攻撃速度</number></scaleAP>増加する。<br><br>チャンピオンからキルまたはアシストを奪うと、代わりに<attackSpeed>攻撃速度が攻撃速度上限を無視して<number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number></attackSpeed>、<scaleAD>攻撃力が<number of=\"ChampionAD\">30 × 増加攻撃速度</number></scaleAD>、<scaleAP>魔力が<number of=\"ChampionAP\">30 × 増加攻撃速度</number></scaleAP>増加する。"
+                },
+                "KIWI": {
+                    "values": {
+                        "NewASCap": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castRange": [
+                650
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "VarusQ",
+            "name": "乾坤一擲",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusq.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 マナ",
+            "range": [
+                925
+            ],
+            "summary": "弓を引き絞り、強力な一矢を放つ。構えてから発動するまでの時間が長ければ長いほど、射程距離とダメージ量が増加する。",
+            "description": "チャージ開始: 弓を引き絞って次の射撃を準備し、自身が20%のスロウ効果を受ける。4秒以内に発射しなかった場合は、スキルをキャンセルしてマナコストの50%を回復する。\n解放: 矢を放ち、50/100/150/200/250 (+80% 増加攻撃力)の物理ダメージを与える。敵に命中するたびにダメージが15%低下する(最小33%)。ダメージと枯死の呪いの爆発効果は、チャージ時間に応じて最大70%まで増加する(最大85/170/255/340/425 (+136% 増加攻撃力)の物理ダメージ)。",
+            "markup": "<attention>チャージ開始:</attention> 弓を引き絞って次の射撃を準備し、自身が<number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>の<status>スロウ効果</status>を受ける。<number of=\"MaxChannelDuration\">4</number>秒以内に発射しなかった場合は、スキルをキャンセルしてマナコストの<number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>を回復する。<br><br><attention>解放:</attention> 矢を放ち、<physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+80% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。敵に命中するたびにダメージが<number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number>低下する(最小<number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>)。ダメージと<keywordMajor>枯死の呪い</keywordMajor>の爆発効果は、チャージ時間に応じて最大<number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>まで増加する(最大<physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+136% 増加攻撃力)</number>の物理ダメージ</physicalDamage>)。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamageMin": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "CDRefund": [
+                    3
+                ],
+                "FalloffPercent": [
+                    0.15
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "MaxChannelAmp": [
+                    0.7
+                ],
+                "MaxChannelDuration": [
+                    4
+                ],
+                "MinDamagePercent": [
+                    0.33
+                ],
+                "MoveSpeedMod": [
+                    -0.2
+                ],
+                "tADRatioMin": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamageMax": {
+                    "text": "85/170/255/340/425 (+136% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                170,
+                                255,
+                                340,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "136% 増加攻撃力",
+                            "values": [
+                                1.36
+                            ]
+                        }
+                    ]
+                },
+                "{b3ef3984}": {
+                    "text": "50/100/150/200/250 (+80% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 増加攻撃力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% 増加攻撃力",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 増加攻撃力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "チャージ開始: 弓を引き絞って次の射撃を準備し、自身が20%のスロウ効果を受ける。4秒以内に発射しなかった場合は、スキルをキャンセルしてマナコストの50%を回復する。\n解放: 矢を放ち、50/100/150/200/250 (+90% 増加攻撃力)の物理ダメージを与える。敵に命中するたびにダメージが15%低下する(最小33%)。ダメージと枯死の呪いの爆発効果は、チャージ時間に応じて最大70%まで増加する(最大85/170/255/340/425 (+153% 増加攻撃力)の物理ダメージ)。",
+                    "markup": "<attention>チャージ開始:</attention> 弓を引き絞って次の射撃を準備し、自身が<number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>の<status>スロウ効果</status>を受ける。<number of=\"MaxChannelDuration\">4</number>秒以内に発射しなかった場合は、スキルをキャンセルしてマナコストの<number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>を回復する。<br><br><attention>解放:</attention> 矢を放ち、<physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。敵に命中するたびにダメージが<number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number>低下する(最小<number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>)。ダメージと<keywordMajor>枯死の呪い</keywordMajor>の爆発効果は、チャージ時間に応じて最大<number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>まで増加する(最大<physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% 増加攻撃力)</number>の物理ダメージ</physicalDamage>)。"
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% 増加攻撃力",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 増加攻撃力",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "チャージ開始: 弓を引き絞って次の射撃を準備し、自身が20%のスロウ効果を受ける。4秒以内に発射しなかった場合は、スキルをキャンセルしてマナコストの50%を回復する。\n解放: 矢を放ち、50/100/150/200/250 (+90% 増加攻撃力)の物理ダメージを与える。敵に命中するたびにダメージが15%低下する(最小33%)。ダメージと枯死の呪いの爆発効果は、チャージ時間に応じて最大70%まで増加する(最大85/170/255/340/425 (+153% 増加攻撃力)の物理ダメージ)。",
+                    "markup": "<attention>チャージ開始:</attention> 弓を引き絞って次の射撃を準備し、自身が<number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>の<status>スロウ効果</status>を受ける。<number of=\"MaxChannelDuration\">4</number>秒以内に発射しなかった場合は、スキルをキャンセルしてマナコストの<number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number>を回復する。<br><br><attention>解放:</attention> 矢を放ち、<physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。敵に命中するたびにダメージが<number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number>低下する(最小<number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>)。ダメージと<keywordMajor>枯死の呪い</keywordMajor>の爆発効果は、チャージ時間に応じて最大<number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>まで増加する(最大<physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% 増加攻撃力)</number>の物理ダメージ</physicalDamage>)。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VarusW",
+            "name": "枯死の矢筒",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusw.png",
+            "ranks": 5,
+            "cooldown": [
+                40
+            ],
+            "costText": "コスト無し",
+            "range": [
+                750
+            ],
+            "summary": "自動効果: 通常攻撃に追加魔法ダメージがつき、命中時に「枯死の呪い」を付与する。「枯死の呪い」がかかった敵に自身の他のスキルが命中すると、対象の最大体力に応じた魔法ダメージを与える。\n発動効果: 次の「乾坤一擲」が強化される。",
+            "description": "自動効果: 通常攻撃が4/10/16/22/28 (+30% 魔力) (+20% 増加攻撃力)の魔法ダメージを追加で与え、6秒間「枯死の呪い」のスタックを付与する(最大3スタック)。\n自身の他のスキルが命中すると「枯死の呪い」のスタックが爆発し、1スタックにつき最大体力の2.5/3/3.5/4/4.5% (+1.4% / 100 魔力)にあたる魔法ダメージを与える(最大体力の7.5/9/10.5/12/13.5% (+4.2% / 100 魔力)のダメージが上限)。敵チャンピオンまたはエピックモンスターの「枯死の呪い」を発動させた場合、1スタックごとに通常スキルのクールダウンが11%解消される。\n発動効果: 次に使用する「乾坤一擲」が追加で減少体力の6/7/8/9/10%の魔法ダメージを与える。このダメージはチャージ時間に応じて最大で減少体力の10.2/11.9/13.6/15.3/17%まで増加する。",
+            "details": "「枯死の呪い」の爆発による自動効果のダメージは、ジャングルモンスターに対してはスタックごとに120ダメージが上限。",
+            "markup": "<spellPassive>自動効果: </spellPassive>通常攻撃が<magicDamage><number of=\"OnHitDamage\">4/10/16/22/28 (+30% 魔力) (+20% 増加攻撃力)</number>の魔法ダメージ</magicDamage>を追加で与え、<number of=\"DebuffDuration\">6</number>秒間<keywordMajor>「枯死の呪い」</keywordMajor>のスタックを付与する(最大<number of=\"MaxStacks\">3</number>スタック)。<br><br>自身の他のスキルが命中すると<keywordMajor>「枯死の呪い」</keywordMajor>のスタックが爆発し、1スタックにつき<magicDamage>最大体力の<number of=\"PercentHPPerStack\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.4% / 100 魔力)</number>にあたる魔法ダメージ</magicDamage>を与える(<magicDamage>最大体力の<number of=\"MaxPercentHPPerStack\" times=\"100\" unit=\"%\">7.5/9/10.5/12/13.5% (+4.2% / 100 魔力)</number>のダメージ</magicDamage>が上限)。敵チャンピオンまたはエピックモンスターの<keywordMajor>「枯死の呪い」</keywordMajor>を発動させた場合、1スタックごとに通常スキルのクールダウンが<number of=\"CDRPerBlightStack\" times=\"100\" unit=\"%\">11%</number>解消される。<br><br><spellActive>発動効果:</spellActive> 次に使用する<spellName>「乾坤一擲」</spellName>が追加で<magicDamage>減少体力の<number of=\"QEmpowerPercentHP\" times=\"100\" unit=\"%\">6/7/8/9/10%</number>の魔法ダメージ</magicDamage>を与える。このダメージはチャージ時間に応じて最大で<magicDamage>減少体力の<number of=\"MaxQEmpowerPercentHP\" times=\"100\" unit=\"%\">10.2/11.9/13.6/15.3/17%</number></magicDamage>まで増加する。",
+            "levelUp": [
+                {
+                    "name": "通常攻撃の追加ダメージ",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "最大体力ダメージ",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "減少体力ダメージ",
+                    "text": "6/7/8/9/10%"
+                }
+            ],
+            "values": {
+                "BasePercentHPPerStack": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "CDRPerBlightStack": [
+                    0.11
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "MaxMonsterDamage": [
+                    120
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "OnHitADRatio": [
+                    0.2
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "QEmpowerMonsterCap": [
+                    360
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxChargeHPDamage": [
+                    1.7
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ],
+                "VarusWOnHitDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "WQHealthDamage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "MaxPercentHPPerStack": {
+                    "text": "7.5/9/10.5/12/13.5% (+4.2% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075,
+                                0.09,
+                                0.105,
+                                0.12,
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.2% / 100 魔力",
+                            "values": [
+                                0.00042
+                            ]
+                        }
+                    ]
+                },
+                "MaxQEmpowerPercentHP": {
+                    "text": "10.2/11.9/13.6/15.3/17%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.102,
+                                0.119,
+                                0.136,
+                                0.153,
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "4/10/16/22/28 (+30% 魔力) (+20% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 増加攻撃力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPPerStack": {
+                    "text": "2.5/3/3.5/4/4.5% (+1.4% / 100 魔力)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.4% / 100 魔力",
+                            "values": [
+                                0.00014
+                            ]
+                        }
+                    ]
+                },
+                "QEmpowerPercentHP": {
+                    "text": "6/7/8/9/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VarusE",
+            "name": "滅びの矢雨",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuse.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 マナ",
+            "range": [
+                925
+            ],
+            "summary": "複数の矢を射かけて物理ダメージを与え、範囲内の土壌に穢れをもたらす。穢された範囲内に入った敵は、スロウ状態になり、自己回復スキルの効果と、体力自動回復が低下する。",
+            "description": "複数の矢を射かけて60/90/120/150/180 (+90% 増加攻撃力)の物理ダメージを与え、土壌を4秒間穢す。穢れた土壌は敵に30/35/40/45/50%のスロウ効果を与え、40%の「重傷」を付与する。",
+            "details": "「重傷」は体力回復および自動回復の効果を減少させる。",
+            "markup": "複数の矢を射かけて<physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+90% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、土壌を<number of=\"GroundDuration\">4</number>秒間穢す。穢れた土壌は敵に<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>の<status>スロウ効果</status>を与え、<number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>の「重傷」を付与する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BonusADRatio": [
+                    0.9
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    0.5
+                ],
+                "GroundDuration": [
+                    4
+                ],
+                "SlowPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+90% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% 増加攻撃力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/90/120/150/180 (+110% 増加攻撃力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% 増加攻撃力",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "複数の矢を射かけて60/90/120/150/180 (+110% 増加攻撃力)の物理ダメージを与え、土壌を4秒間穢す。穢れた土壌は敵に30/35/40/45/50%のスロウ効果を与え、40%の「重傷」を付与する。",
+                    "markup": "複数の矢を射かけて<physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+110% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与え、土壌を<number of=\"GroundDuration\">4</number>秒間穢す。穢れた土壌は敵に<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>の<status>スロウ効果</status>を与え、<number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>の「重傷」を付与する。"
+                }
+            },
+            "castTime": 0.2419,
+            "missiles": [
+                {
+                    "spell": "VarusEMissileDummy",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "VarusEMissileDummyMedium",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VarusR",
+            "name": "穢れの連鎖",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                1300
+            ],
+            "summary": "穢れの蔓を放ち、最初に命中した敵にダメージを与え、スネア効果を付与する。蔓は近接する別のチャンピオンの位置に向かって拡散し、命中するとそのチャンピオンにも同様にダメージを与えてスネア効果を付与する。",
+            "description": "穢れの蔓を放ち、最初に命中したチャンピオンに2秒間スネア効果を与え、150/250/350 (+100% 魔力)の魔法ダメージを与える。スネア効果を与えた敵には、効果時間中に「枯死の呪い」を3スタック付与する。\nこの穢れは、その対象から他のまだ穢れを受けていない敵チャンピオンへと広がる。穢れが到達すると、その対象は同量のダメージとスネア効果を受ける。",
+            "markup": "穢れの蔓を放ち、最初に命中したチャンピオンに<number of=\"RootDuration\">2</number>秒間<status>スネア効果</status>を与え、<magicDamage><number of=\"TotalDamage\">150/250/350 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与える。<status>スネア効果</status>を与えた敵には、効果時間中に<keywordMajor>「枯死の呪い」</keywordMajor>を<number of=\"PassiveStacks\">3</number>スタック付与する。<br><br>この穢れは、その対象から他のまだ穢れを受けていない敵チャンピオンへと広がる。穢れが到達すると、その対象は同量のダメージと<status>スネア</status>効果を受ける。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "PassiveStacks": [
+                    3
+                ],
+                "PassiveStacksAdded": [
+                    3
+                ],
+                "RootDuration": [
+                    2
+                ],
+                "TimeBetweenStackAddition": [
+                    0.5
+                ],
+                "VarusRLeashTimer": [
+                    1.75
+                ],
+                "VarusRTargetAcquisitionRange": [
+                    650
+                ],
+                "VarusRTargetLeashRange": [
+                    600
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "長射程",
+        "通常攻撃"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01852
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VarusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VarusCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

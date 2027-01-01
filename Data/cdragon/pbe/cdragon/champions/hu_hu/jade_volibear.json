@@ -1,0 +1,784 @@
+{
+    "id": 60106,
+    "alias": "Jade_Volibear",
+    "name": "Volibear",
+    "title": "A mennydörgés hangja",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60106.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.65789473,
+        "attackSpeedPerLevel": 2.67,
+        "attackSpeedRatio": 0.65789473,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 526,
+        "healthPerLevel": 86,
+        "healthRegen": 1.53,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 30,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VolibearP",
+            "name": "A vihar választottja",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearpassive.png",
+            "ranks": 1,
+            "summary": "Alacsony életerőnél elszenvedett sebzés után életerőt tölt vissza.",
+            "description": "Amikor Volibear életereje 30% alá csökken, 6 másodperc alatt 30% maximális életerő életerőt nyer vissza. A hatásnak 120 másodperces töltési ideje van.",
+            "markup": "Amikor Volibear <healing>életereje <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">30%</number></healing> alá csökken, <number of=\"Duration\">6</number> másodperc alatt <healing><number of=\"TotalHeal\">30% maximális életerő</number> életerőt</healing> nyer vissza. A hatásnak <number of=\"Cooldown\">120</number> másodperces töltési ideje van.",
+            "values": {
+                "Cooldown": [
+                    120
+                ],
+                "Duration": [
+                    6
+                ],
+                "HatredDamageMultiplier": [
+                    1.01
+                ],
+                "HatredKillGold": [
+                    11
+                ],
+                "HealthThreshold": [
+                    0.3
+                ],
+                "MaxHealthHealRatio": [
+                    0.3
+                ],
+                "RivalScanRange": [
+                    25000
+                ],
+                "ZileanKillGold": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "30% maximális életerő",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "30% maximális életerő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{ee20c691}": {
+                    "text": "5% maximális életerő",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% maximális életerő",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VolibearQ",
+            "name": "Rohanó mennydörgés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearq.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Mozgási sebességre teszel szert, és a következő támadásoddal levegőbe repítesz egy ellenfelet.",
+            "description": "Volibear négy lábra ereszkedik, hogy ellenfelei után eredjen, amivel 4 másodpercre 15% mozgási sebességre tesz szert. Ez a bónusz 30/35/40/45/50% mozgási sebességre nő, ha egy ellenséges hős felé tart.\nA képesség hatóideje alatt Volibear következő támadása 30/60/90/120/150 (+100% sebzés) fizikai sebzést okoz, és maga mögé hajítja vele a célpontot.",
+            "markup": "Volibear négy lábra ereszkedik, hogy ellenfelei után eredjen, amivel <number of=\"Duration\">4</number> másodpercre <speed><number of=\"BaseMoveSpeed\" times=\"100\" unit=\"%\">15%</number> mozgási sebességre</speed> tesz szert. Ez a bónusz <speed><number of=\"ChaseMoveSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> mozgási sebességre</speed> nő, ha egy ellenséges hős felé tart.<br><br>A képesség hatóideje alatt Volibear következő támadása <physicalDamage><number of=\"TotalAttackDamage\">30/60/90/120/150 (+100% sebzés)</number> fizikai sebzést</physicalDamage> okoz, és maga mögé hajítja vele a célpontot.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Üldözés mozgási sebessége",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "AssistDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseMoveSpeed": [
+                    0.15
+                ],
+                "ChaseMemoryDuration": [
+                    1.5
+                ],
+                "ChaseMoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "ChaseRange": [
+                    2000
+                ],
+                "CooldownAfterBuff": [
+                    12,
+                    11,
+                    10,
+                    9,
+                    8
+                ],
+                "Duration": [
+                    4
+                ],
+                "FlipArcDistance": [
+                    70
+                ],
+                "FlipDistance": [
+                    400
+                ],
+                "FlipDuration": [
+                    0.5
+                ],
+                "FlipGravity": [
+                    60
+                ],
+                "FlipSpeed": [
+                    150
+                ],
+                "PreAttackLockDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritMultiplier": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalAttackDamage": {
+                    "text": "30/60/90/120/150 (+100% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/60/90/120/150",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{a53a3886}": {
+                    "text": "12/11/10/9/8",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                11,
+                                10,
+                                9,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VolibearW",
+            "name": "Őrjöngés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearw.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "range": [
+                350
+            ],
+            "summary": "A támadások támadási sebességet biztosítanak. Maximális számú jelző elérésekor megharapsz egy ellenfelet, amivel annál nagyobb sebzés okozol, minél alacsonyabb az életereje.",
+            "description": "Passzív: Volibear minden támadással 8/11/14/17/20% támadási sebességre tesz szert, ami legfeljebb 3 alkalommal halmozódhat (ez 24/33/42/51/60% támadási sebességet jelent).\nAktív: 3 Őrjöngés jelző felhalmozása után Volibear megharaphat egy ellenfelet, amivel 80/125/170/215/260 (+15% bónusz életerő) fizikai sebzést okoz. A sebzés a célpont hiányzó életerejével arányosan növekszik, legfeljebb 160/250/340/430/520 (+30% bónusz életerő) fizikai sebzésig.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Volibear minden támadással <attackSpeed><number of=\"AttackSpeedPerStack\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> támadási sebességre</attackSpeed> tesz szert, ami legfeljebb <number of=\"MaxStacks\">3</number> alkalommal halmozódhat (ez <attackSpeed><number of=\"{ce39a9a4}\" times=\"100\" unit=\"%\">24/33/42/51/60%</number> támadási sebességet</attackSpeed> jelent).<br><br><spellActive>Aktív:</spellActive> <number of=\"MaxStacks\">3</number> <spellName>Őrjöngés</spellName> jelző felhalmozása után Volibear megharaphat egy ellenfelet, amivel <physicalDamage><number of=\"{f9940c9e}\">80/125/170/215/260 (+15% bónusz életerő)</number> fizikai sebzést</physicalDamage> okoz. A sebzés a célpont hiányzó életerejével arányosan növekszik, legfeljebb <physicalDamage><number of=\"MaximumDamage\">160/250/340/430/520 (+30% bónusz életerő)</number> fizikai sebzésig</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Támadási sebesség jelzőnként",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "80/125/170/215/260"
+                }
+            ],
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BonusHealthRatio": [
+                    0.15
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "StackDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "MaximumDamage": {
+                    "text": "160/250/340/430/520 (+30% bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                160,
+                                250,
+                                340,
+                                430,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "30% bónusz életerő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+15% bónusz életerő) (+80/125/170/215/260 × célpont hiányzó életereje (%)) (+15% bónusz életerő × célpont hiányzó életereje (%))",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% bónusz életerő",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus health*target's missing health share",
+                            "text": "15% bónusz életerő × célpont hiányzó életereje (%)",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "target's missing health share",
+                            "text": "80/125/170/215/260 × célpont hiányzó életereje (%)",
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        }
+                    ]
+                },
+                "{ce39a9a4}": {
+                    "text": "24/33/42/51/60%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.33,
+                                0.42,
+                                0.51,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f9940c9e}": {
+                    "text": "80/125/170/215/260 (+15% bónusz életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% bónusz életerő",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VolibearE",
+            "name": "Magasztos üvöltés",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibeare.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                425
+            ],
+            "summary": "Megsebzed és lelassítod a közeli ellenfeleket, a minionokat és a szörnyeket pedig megrémíted.",
+            "description": "Volibear felüvölt, amivel 60/105/150/195/240 (+60% varázserő) varázssebzést okoz a közeli ellenfeleknek, és 3 másodpercre 30/35/40/45/50%-kal lelassítja őket. A minionok és a szörnyek emellett rettegni kezdenek.",
+            "markup": "Volibear felüvölt, amivel <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+60% varázserő)</number> varázssebzést</magicDamage> okoz a közeli ellenfeleknek, és <number of=\"SlowDuration\">3</number> másodpercre <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>-kal <status>lelassítja</status> őket. A minionok és a szörnyek emellett <status>rettegni</status> kezdenek.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "FearDuration": [
+                    3
+                ],
+                "NonChampionExtraSlow": [
+                    0.49
+                ],
+                "Radius": [
+                    425
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                425
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VolibearR",
+            "name": "Viharkarmok",
+            "icon": "game/assets/ux/jade/s3icons/samesized/volibearr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Az alaptámadások láncvillámsebzést okoznak.",
+            "description": "Volibear 12 másodpercre megzabolázza a viharok erejét, így az alaptámadásai további 75/115/155 (+30% varázserő) varázssebzést okoznak, valamint 4 közeli ellenfélre is továbbpattannak.",
+            "markup": "Volibear <number of=\"Duration\">12</number> másodpercre megzabolázza a viharok erejét, így az alaptámadásai további <magicDamage><number of=\"TotalDamage\">75/115/155 (+30% varázserő)</number> varázssebzést</magicDamage> okoznak, valamint <number of=\"ChainTargets\">4</number> közeli ellenfélre is továbbpattannak.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "75/115/155"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155
+                ],
+                "BounceRevealRadius": [
+                    10
+                ],
+                "CasterRevealRadius": [
+                    250
+                ],
+                "ChainMarkerDuration": [
+                    0.25
+                ],
+                "ChainRange": [
+                    500
+                ],
+                "ChainTargets": [
+                    4
+                ],
+                "Duration": [
+                    12
+                ],
+                "RevealDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Párbajhős",
+        "Szívós"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VolibearBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VolibearCritAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VolibearBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

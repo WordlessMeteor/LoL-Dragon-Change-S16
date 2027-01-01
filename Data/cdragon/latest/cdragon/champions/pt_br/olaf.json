@@ -1,0 +1,808 @@
+{
+    "id": 2,
+    "alias": "Olaf",
+    "name": "Olaf",
+    "title": "o Berserker",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.7,
+        "attackRange": 125,
+        "attackSpeed": 0.72,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 119,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 316,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OlafBerzerkerRage",
+            "name": "Fúria Berserker",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafp.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "Olaf recebe Velocidade de Ataque e Roubo de Vida com base na sua Vida perdida.",
+            "description": "Olaf recebe até 50–100% (Nível 1–18) de Velocidade de Ataque e 8–25% (Nível 1–18) de Roubo de Vida com base na sua Vida perdida.",
+            "details": "Alcança o máximo com 30% de Vida",
+            "markup": "Olaf recebe até <attackSpeed><number of=\"MaxAttackSpeed\" times=\"100\" unit=\"%\">50–100% (Nível 1–18)</number> de Velocidade de Ataque</attackSpeed> e <number of=\"MaxLifeSteal\" times=\"100\" unit=\"%\">8–25% (Nível 1–18)</number> de Roubo de Vida com base na sua Vida perdida.",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.009
+                ],
+                "MaxStatsThreshold": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxAttackSpeed": {
+                    "text": "50–100% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.521176,
+                                0.543382,
+                                0.566618,
+                                0.590882,
+                                0.616176,
+                                0.6425,
+                                0.669853,
+                                0.698235,
+                                0.727647,
+                                0.758088,
+                                0.789559,
+                                0.822059,
+                                0.855588,
+                                0.890147,
+                                0.925735,
+                                0.962353,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaxLifeSteal": {
+                    "text": "8–25% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0872,
+                                0.09475,
+                                0.10265,
+                                0.1109,
+                                0.1195,
+                                0.12845,
+                                0.13775,
+                                0.1474,
+                                0.1574,
+                                0.16775,
+                                0.17845,
+                                0.1895,
+                                0.2009,
+                                0.21265,
+                                0.22475,
+                                0.2372,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "OlafAxeThrowCast",
+            "name": "Ressaca",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafq.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Olaf arremessa um machado no local-alvo, causando dano e reduzindo a Armadura e a Velocidade de Movimento dos inimigos que atravessar. Se Olaf apanhar o machado, o Tempo de Recarga da habilidade é redefinido.",
+            "description": "Olaf arremessa um machado, causando 70/120/170/220/270 (+100% DdA adicional) de Dano Físico e aplicando 30/35/40/45/50% de Lentidão por até 3s (com base na distância percorrida). Campeões atingidos perdem 20% de Armadura por 4s.\nSe Olaf apanhar o machado, o Tempo de Recarga desta habilidade é reduzido para 2.5s, ou completamente restituído se 2.5s tiverem decorrido.",
+            "details": "Causa 20/45/70/95/120 de dano adicional a monstros.",
+            "markup": "Olaf arremessa um machado, causando <physicalDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% DdA adicional)</number> de Dano Físico</physicalDamage> e aplicando <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> de <status>Lentidão</status> por até <number of=\"MaxSlowDuration\">3</number>s (com base na distância percorrida). Campeões atingidos perdem <scaleArmor><number of=\"ShredAmount\" times=\"100\" unit=\"%\">20%</number> de Armadura</scaleArmor> por <number of=\"DebuffDuration\">4</number>s.<br><br>Se Olaf apanhar o machado, o Tempo de Recarga desta habilidade é reduzido para <number of=\"TooltipCDRefund\">2.5</number>s, ou completamente restituído se <number of=\"TooltipCDRefund\">2.5</number>s tiverem decorrido.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Dano em Monstro",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxSlowDistance": [
+                    800
+                ],
+                "MaxSlowDuration": [
+                    3
+                ],
+                "MinSlowDistance": [
+                    400
+                ],
+                "MinSlowDuration": [
+                    1
+                ],
+                "MinimumCooldown": [
+                    2.5
+                ],
+                "MinimumRange": [
+                    425
+                ],
+                "MonsterDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "ShredAmount": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TooltipCDRefund": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+100% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "OlafAxeThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "OlafAxeThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OlafFrenziedStrikes",
+            "name": "Duro na Queda",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafw.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Olaf recebe aumento de Velocidade de Ataque e um Escudo.",
+            "description": "Olaf recebe 40/50/60/70/80% de Velocidade de Ataque por 5s, e 10/40/70/100/130 mais 17.5% de Escudo com base na Vida perdida (até um máximo de 10/40/70/100/130 (+12.25% Vida máxima) de Escudo com menos de 30% de Vida) por 2.5s.",
+            "markup": "Olaf recebe <attackSpeed><number of=\"Attackspeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> de Velocidade de Ataque</attackSpeed> por <number of=\"Duration\">5</number>s, e <shield><number of=\"BaseShield\">10/40/70/100/130</number> mais <number of=\"ShieldPercMissingHP\" times=\"100\" unit=\"%\">17.5%</number> de Escudo com base na Vida perdida (até um máximo de <number of=\"MaxShieldCalc\">10/40/70/100/130 (+12.25% Vida máxima)</number> de Escudo com menos de <number of=\"ThresholdForMax\" times=\"100\" unit=\"%\">30%</number> de Vida)</shield> por <number of=\"ShieldDuration\">2.5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Velocidade de Ataque",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Escudo base",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "Attackspeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "BaseShield": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "Duration": [
+                    5
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldPercMissingHP": [
+                    0.175
+                ],
+                "ThresholdForMax": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxShieldCalc": {
+                    "text": "10/40/70/100/130 (+12.25% Vida máxima)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.25% Vida máxima",
+                            "values": [
+                                0.1225
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "10/40/70/100/130 (+17.5% Vida perdida)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "missing health",
+                            "text": "17.5% Vida perdida",
+                            "values": [
+                                0.175
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OlafRecklessStrike",
+            "name": "Balanço Temerário",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafe.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Custa 28/46/64/82/100 (+20% DdA) de Vida",
+            "range": [
+                325
+            ],
+            "summary": "Olaf ataca com tal força que causa Dano Verdadeiro a seu alvo e a si mesmo, recuperando o custo de Vida caso destrua o alvo.",
+            "description": "Olaf brande ferozmente seus machados, causando 70/115/160/205/250 (+50% DdA) de Dano Verdadeiro. Se o inimigo morrer, o custo será restituído.\nAtaques reduzem o Tempo de Recarga em 1s, aumentado para 2s ao atacar monstros.",
+            "details": "O tempo de conjuração escala com base na Velocidade de Ataque adicional.",
+            "markup": "Olaf brande ferozmente seus machados, causando <trueDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% DdA)</number> de Dano Verdadeiro</trueDamage>. Se o inimigo morrer, o custo será restituído.<br><br>Ataques reduzem o Tempo de Recarga em 1s, aumentado para 2s ao atacar monstros.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseHealthCost": [
+                    28,
+                    46,
+                    64,
+                    82,
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    125
+                ],
+                "Cast_Time_Base": [
+                    0.25
+                ],
+                "Cast_Time_Min": [
+                    0.175
+                ],
+                "ChampionRefresh": [
+                    1
+                ],
+                "HealthCostADRatio": [
+                    0.2
+                ],
+                "HealthCostPercent": [
+                    0.4
+                ],
+                "MonsterRefresh": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthCostCalc": {
+                    "text": "28/46/64/82/100 (+20% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% DdA",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% DdA",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{fcf1daee}": {
+                    "text": "28/46/64/82/100 (+20% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% DdA",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OlafRagnarok",
+            "name": "Ragnarok",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Olaf recebe Armadura e Resistência Mágica adicionais passivamente. Ele pode ativar essa habilidade para se tornar imune a desarmes enquanto continuar atacando.",
+            "description": "Passivo: Olaf recebe 10/15/20 de Armadura e 10/15/20 de Resistência Mágica.\nAtivo: Olaf purifica todos os efeitos Imobilizadores e Debilitantes que o estiverem afetando, tornando-se imune a eles durante 3s. Enquanto a habilidade estiver ativa, Olaf recebe 10/20/30 (+25% DdA) de Dano de Ataque. Atingir um Campeão com um Ataque ou Balanço Temerário aumenta a duração em 2.5s.\nAlém disso, Olaf recebe 20/45/70% de Velocidade de Movimento ao mover-se em direção a Campeões inimigos por 1s.",
+            "markup": "<spellPassive>Passivo: </spellPassive>Olaf recebe <scaleArmor><number of=\"Resists\">10/15/20</number> de Armadura</scaleArmor> e <scaleMR><number of=\"Resists\">10/15/20</number> de Resistência Mágica</scaleMR>.<br><br><spellActive>Ativo: </spellActive>Olaf purifica todos os efeitos <status>Imobilizadores</status> e <status>Debilitantes</status> que o estiverem afetando, tornando-se imune a eles durante <number of=\"Duration\">3</number>s. Enquanto a habilidade estiver ativa, Olaf recebe <scaleAD><number of=\"AD\">10/20/30 (+25% DdA)</number> de Dano de Ataque</scaleAD>. Atingir um Campeão com um Ataque ou <spellName>Balanço Temerário</spellName> aumenta a duração em <number of=\"DurationExtension\">2.5</number>s.<br><br>Além disso, Olaf recebe <speed><number of=\"Haste\" times=\"100\" unit=\"%\">20/45/70%</number> de Velocidade de Movimento</speed> ao mover-se em direção a Campeões inimigos por <number of=\"HasteDuration\">1</number>s.",
+            "levelUp": [
+                {
+                    "name": "Armadura e Resistência Mágica",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "Dano de Ataque",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "Velocidade de Movimento",
+                    "text": "20/45/70"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "DurationExtension": [
+                    2.5
+                ],
+                "FlatAD": [
+                    10,
+                    20,
+                    30
+                ],
+                "Haste": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "PercentTotalADAmp": [
+                    0.25
+                ],
+                "Resists": [
+                    10,
+                    15,
+                    20
+                ]
+            },
+            "formulas": {
+                "AD": {
+                    "text": "10/20/30 (+25% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% DdA",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OlafRagnarokPassiveBuff",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Duelista",
+        "Autocura"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01583
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

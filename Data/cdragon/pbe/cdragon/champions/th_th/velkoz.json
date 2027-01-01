@@ -1,0 +1,755 @@
+{
+    "id": 161,
+    "alias": "Velkoz",
+    "name": "Vel'Koz",
+    "title": "เนตรแห่งวอยด์",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/161.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.1415927,
+        "attackRange": 525,
+        "attackSpeed": 0.643,
+        "attackSpeedPerLevel": 1.59,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 102,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 469,
+        "manaPerLevel": 21,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VelkozPassive",
+            "name": "Organic Deconstruction",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_passive.png",
+            "ranks": 1,
+            "summary": "สกิลของ Vel'Koz จะติดสแตค Organic Deconstruction กับศัตรูที่โดน หากมีสแตคนี้ติดต่อ 3 ครั้ง ศัตรูจะได้รับความเสียหายจริงอย่างรุนแรง",
+            "description": "สกิลของ Vel'Koz จะติดสแตค Deconstruction เป็นเวลา 7 วินาที ศัตรูที่มีครบ 3 สแตค จะเปิดใช้งานสแตค และได้รับความเสียหายจริง 35–205 (เลเวล 1–18) (+65% พลังเวท) หน่วย\nการโจมตีของ Vel'Koz' จะช่วยรีเฟรชระยะเวลาของสแตค Deconstruction แต่จะไม่เพิ่มสแตคใหม่",
+            "markup": "สกิลของ Vel'Koz จะติดสแตค <keywordMajor>Deconstruction</keywordMajor> เป็นเวลา <number of=\"Duration\">7</number> วินาที ศัตรูที่มีครบ 3 สแตค จะเปิดใช้งานสแตค และได้รับ<trueDamage>ความเสียหายจริง <number of=\"TotalDamage\">35–205 (เลเวล 1–18) (+65% พลังเวท)</number> หน่วย</trueDamage> <br><br>การโจมตีของ Vel'Koz' จะช่วยรีเฟรชระยะเวลาของสแตค <keywordMajor>Deconstruction</keywordMajor> แต่จะไม่เพิ่มสแตคใหม่",
+            "values": {
+                "Duration": [
+                    7
+                ],
+                "MaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35–205 (เลเวล 1–18) (+65% พลังเวท)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                165,
+                                175,
+                                185,
+                                195,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% พลังเวท",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VelkozQ",
+            "name": "Plasma Fission",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 มานา",
+            "range": [
+                1050
+            ],
+            "summary": "Vel'Koz ยิงกระสุนพลาสม่าออกไป โดยมันจะสามารถแบ่งออกเป็น 2 ลูกได้เมื่อกดใช้งานอีกครั้งหรือเมื่อกระทบกับศัตรู กระสุนจะสโลว์และสร้างความเสียหายให้กับยูนิตที่โดน",
+            "description": "Vel'Koz ยิงกระสุนพลาสม่าออกไป สร้างความเสียหายเวท 80/120/160/200/240 (+90% พลังเวท) หน่วย และสโลว์ศัตรู 70% ซึ่งจะค่อย ๆ ลดลงในช่วง 1/1.4/1.8/2.2/2.6 วินาที เมื่อสิ้นสุดระยะ เมื่อโดนเป้าหมาย หรือกดใช้ซ้ำ กระสุนจะแยกออกเป็น 2 ลูกซึ่งจะทำมุม 90 องศา\nการสังหารยูนิตจะฟื้นฟูมานา 20/22.5/25/27.5/30 หน่วย",
+            "markup": "Vel'Koz ยิงกระสุนพลาสม่าออกไป สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/120/160/200/240 (+90% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status>ศัตรู <number of=\"SlowAmount\" times=\"100\" unit=\"%\">70%</number> ซึ่งจะค่อย ๆ ลดลงในช่วง <number of=\"SlowDuration\">1/1.4/1.8/2.2/2.6</number> วินาที เมื่อสิ้นสุดระยะ เมื่อโดนเป้าหมาย หรือ<recast>กดใช้ซ้ำ</recast> กระสุนจะแยกออกเป็น 2 ลูกซึ่งจะทำมุม 90 องศา<br><br>การสังหารยูนิตจะฟื้นฟู<scaleMana>มานา <number of=\"TooltipManaRefund\">20/22.5/25/27.5/30</number> หน่วย</scaleMana>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายรวม",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "ระยะเวลาสโลว์",
+                    "text": "1/1.4/1.8/2.2/2.6"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1,
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6
+                ],
+                "SplitTelegraphTime": [
+                    0.25
+                ],
+                "TooltipManaRefund": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+90% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% พลังเวท",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "VelkozQSplitActivate",
+                    "name": "Plasma Fission",
+                    "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_q2.png",
+                    "ranks": 5,
+                    "range": [
+                        300
+                    ],
+                    "summary": "กดใช้อีกครั้งเพื่อแบ่งพลาสม่าที่ยิงออกไปให้แตกออกที่ 90 องศา",
+                    "description": "กดใช้อีกครั้งเพื่อแบ่งพลาสม่าที่ยิงออกไปให้แตกออกที่ 90 องศา",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "VelkozQMissile",
+                            "speed": 1300,
+                            "width": 50,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "VelkozQMissileSplit",
+                            "speed": 2100,
+                            "width": 45,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.251,
+            "missiles": [
+                {
+                    "spell": "VelkozQMissile",
+                    "speed": 1300,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "VelkozQMissileSplit",
+                    "speed": 2100,
+                    "width": 45,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VelkozW",
+            "name": "Void Rift",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 มานา",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                1050
+            ],
+            "summary": "Vel'Koz เปิดรอยร้าวมิติออกจาก The Void ซึ่งมันจะสร้างความเสียหายให้แก่ศัตรูทุกตัวที่โดน และอีกครู่หนึ่งก็จะระเบิดความเสียหายอีกครั้งหนึ่ง",
+            "description": "Vel'Koz เปิดประตู Void ออก สร้างความเสียหายเวท 30/50/70/90/110 (+20% พลังเวท) หน่วย จากนั้นลำแสงจะปะทุขึ้นมา สร้างความเสียหายเวท 45/75/105/135/165 (+25% พลังเวท) หน่วย\nสกิลนี้สามารถเก็บไว้ได้ 2 ชาร์จ (รีเฟรชทุก 18/17/16/15/14 วินาที)",
+            "markup": "Vel'Koz เปิดประตู Void ออก สร้าง<magicDamage>ความเสียหายเวท <number of=\"InitialDamage\">30/50/70/90/110 (+20% พลังเวท)</number> หน่วย</magicDamage> จากนั้นลำแสงจะปะทุขึ้นมา สร้าง<magicDamage>ความเสียหายเวท <number of=\"SecondaryDamage\">45/75/105/135/165 (+25% พลังเวท)</number> หน่วย</magicDamage><br><br>สกิลนี้สามารถเก็บไว้ได้ 2 ชาร์จ (รีเฟรชทุก 18/17/16/15/14 วินาที)",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายเริ่มต้น",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "ความเสียหายครั้งที่สอง",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "ระยะเวลารีชาร์จ",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseInitialDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BaseSecondaryDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "30/50/70/90/110 (+20% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% พลังเวท",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "45/75/105/135/165 (+25% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% พลังเวท",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "VelkozWMissile",
+                    "speed": 1700,
+                    "width": 87.5,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VelkozE",
+            "name": "Tectonic Disruption",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 มานา",
+            "range": [
+                810
+            ],
+            "summary": "Vel'Koz ทำให้เกิดการระเบิดออกของมิติ ทำให้ศัตรูลอยขึ้น และศัตรูที่อยู่ใกล้ตัวเขาจะกระเด็นออกห่างไปเล็กน้อย",
+            "description": "Vel'Koz สั่นสะเทือนพื้นดินใกล้เคียง ทำให้มันระเบิดออก กระแทกศัตรูให้ลอยขึ้นเป็นเวลา 0.75 วินาที และสร้างความเสียหายเวท 70/100/130/160/190 (+30% พลังเวท) หน่วย ศัตรูที่อยู่ใกล้กับ Vel'Koz จะถูกกระแทกออกแทนที่จะลอยขึ้น",
+            "markup": "Vel'Koz สั่นสะเทือนพื้นดินใกล้เคียง ทำให้มันระเบิดออก <status>กระแทกศัตรูให้ลอยขึ้น</status>เป็นเวลา <number of=\"StunDuration\">0.75</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">70/100/130/160/190 (+30% พลังเวท)</number> หน่วย</magicDamage> ศัตรูที่อยู่ใกล้กับ Vel'Koz จะถูก<status>กระแทกออก</status>แทนที่จะ<status>ลอยขึ้น</status>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxDetonationTime": [
+                    0.55
+                ],
+                "MinDetonationTime": [
+                    0.25
+                ],
+                "MoveDistance": [
+                    225
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VelkozEMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                810
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VelkozR",
+            "name": "Life Form Disintegration Ray",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                1575
+            ],
+            "summary": "Vel'Koz ปล่อยลำแสงออกมาอย่างต่อเนื่องเป็นเวลา 2.5 วินาที ลำแสงนี้จะหมุนตามเมาส์ โดยมันจะสร้างความเสียหายเวท และเมื่อผลของ Organic Deconstruction วิจัยร่างแชมเปี้ยนแล้ว จะสร้างความเสียหายจริงแทน",
+            "description": "Vel'Koz ร่ายลำแสงพลังงานที่หันตามเมาส์ สร้างความเสียหายเวททั้งหมด 450/700/950 (+125% พลังเวท) หน่วย ในช่วงเวลา 2.5 วินาที และสโลว์ศัตรู 20% สร้างความเสียหายจริงแทนกับศัตรูที่พึ่งได้รับความเสียหายจาก Organic Deconstruction\nศัตรูจะได้รับสแตค Deconstruction เป็นช่วง ๆ ในขณะที่โดนลำแสง",
+            "markup": "Vel'Koz ร่ายลำแสงพลังงานที่หันตามเมาส์ สร้าง<magicDamage>ความเสียหายเวททั้งหมด <number of=\"TotalDamage\">450/700/950 (+125% พลังเวท)</number> หน่วย</magicDamage> ในช่วงเวลา 2.5 วินาที และ<status>สโลว์</status>ศัตรู 20% สร้าง<trueDamage>ความเสียหายจริง</trueDamage>แทนกับศัตรูที่พึ่งได้รับความเสียหายจาก <spellName>Organic Deconstruction</spellName><br><br>ศัตรูจะได้รับสแตค <keywordMajor>Deconstruction</keywordMajor> เป็นช่วง ๆ ในขณะที่โดนลำแสง",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายรวม",
+                    "text": "450/700/950"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "PassiveStacksToAddPerTick": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "450/700/950 (+125% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                450,
+                                700,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% พลังเวท",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2.6
+            ],
+            "castRange": [
+                1550
+            ],
+            "displayRange": [
+                1575
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ระยะไกล",
+        "โจมตีวงกว้าง"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01739
+        }
+    ],
+    "attack": {
+        "castTime": 0.31104198
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VelkozBasicAttack",
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "VelkozCritAttack",
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "extra",
+            "spell": "VelkozBasicAttack2",
+            "spellSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VelkozBasicAttack3",
+            "spellSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

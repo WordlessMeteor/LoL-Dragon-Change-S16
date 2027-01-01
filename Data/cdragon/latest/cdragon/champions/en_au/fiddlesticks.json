@@ -1,0 +1,815 @@
+{
+    "id": 9,
+    "alias": "FiddleSticks",
+    "name": "Fiddlesticks",
+    "title": "the Ancient Fear",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/9.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 520,
+        "armor": 34,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.65,
+        "attackRange": 480,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 106,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 500,
+        "manaPerLevel": 28,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "FiddleSticksPassive",
+            "name": "A Harmless Scarecrow",
+            "icon": "game/assets/characters/fiddlesticks/hud/icons2d/fiddlesticksp.png",
+            "ranks": 1,
+            "summary": "Fiddlesticks' trinket is replaced by scarecrow effigies.",
+            "description": "Fiddlesticks' trinket is replaced by Scarecrow Effigies. When discovered by enemies, Effigies briefly impersonate Fiddlesticks. If Fiddlesticks does not move for 2 seconds, he will impersonate an Effigy. At level six Effigies reveal nearby wards for 6 seconds.",
+            "markup": "Fiddlesticks' trinket is replaced by <keywordMajor>Scarecrow Effigies</keywordMajor>. When discovered by enemies, <keywordMajor>Effigies</keywordMajor> briefly impersonate Fiddlesticks. If Fiddlesticks does not move for 2 seconds, he will impersonate an <keywordMajor>Effigy</keywordMajor>. At level six <keywordMajor>Effigies</keywordMajor> reveal nearby wards for 6 seconds."
+        },
+        {
+            "slot": "Q",
+            "spell": "FiddleSticksQ",
+            "name": "Terrify",
+            "icon": "game/assets/characters/fiddlesticks/hud/icons2d/fiddlesticksq.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14.5,
+                14,
+                13.5,
+                13
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                575
+            ],
+            "summary": "Fiddlesticks damaging enemies with spells while unseen or targeting an enemy with Terrify's activation strikes a target unit with fear, causing it to flee in terror for a duration.",
+            "description": "Passive: While unseen and out of combat or impersonating an Effigy, damaging an enemy with an ability Fears them for 1.2/1.4/1.6/1.8/2 second(s).\nActive: Fear an enemy for 1.2/1.4/1.6/1.8/2 second(s) and deal 4/4.5/5/5.5/6% (+3% / 100 AP) current Health magic damage. If the target has recently been Feared by Fiddlesticks, instead deal 8/9/10/11/12% (+6% / 100 AP) current Health magic damage.",
+            "details": "Deals a minimum of 40/60/80/100/120 magic damage, or 80/120/160/200/240 magic damage if the target has been recently Feared by Fiddlesticks.\nDeals a maximum of 400 magic damage to minions and jungle monsters.",
+            "markup": "<spellPassive>Passive:</spellPassive> While unseen and out of combat or impersonating an <keywordMajor>Effigy</keywordMajor>, damaging an enemy with an ability <status>Fears</status> them for <number of=\"FearDuration\">1.2/1.4/1.6/1.8/2</number> second(s).<br><br><spellActive>Active:</spellActive> <status>Fear</status> an enemy for <number of=\"FearDuration\">1.2/1.4/1.6/1.8/2</number> second(s) and deal <magicDamage><number of=\"TotalPercentHealthDamage\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+3% / 100 AP)</number> current Health magic damage</magicDamage>. If the target has recently been <status>Feared</status> by Fiddlesticks, instead deal <magicDamage><number of=\"TotalPercentHealthDamageFeared\" times=\"100\" unit=\"%\">8/9/10/11/12% (+6% / 100 AP)</number> current Health magic damage</magicDamage>.<br>",
+            "levelUp": [
+                {
+                    "name": "Duration",
+                    "text": "1.2/1.4/1.6/1.8/2"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "15/14.5/14/13.5/13"
+                },
+                {
+                    "name": "Current Health %",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "FearDuration": [
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8,
+                    2
+                ],
+                "MaxHealthDamage": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "MinimumDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ]
+            },
+            "formulas": {
+                "TotalPercentHealthDamage": {
+                    "text": "4/4.5/5/5.5/6% (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealthDamageFeared": {
+                    "text": "8/9/10/11/12% (+6% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 AP",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "FiddleSticksQMissileFear",
+                    "movement": "time",
+                    "travelTime": 0.35,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "FiddleSticksQMissileNoFear",
+                    "movement": "time",
+                    "width": 150,
+                    "travelTime": 0.35,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                575
+            ],
+            "queueThreshold": 0,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "FiddleSticksW",
+            "name": "Bountiful Harvest",
+            "icon": "game/assets/characters/fiddlesticks/hud/icons2d/fiddlesticksw.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Fiddlesticks drains health from nearby enemies, dealing bonus execute damage at the end of the duration.",
+            "description": "Fiddlesticks channels and drains the souls of nearby enemies, dealing 60/90/120/150/180 (+45% AP) magic damage per second for 2 seconds, plus 12/14.5/17/19.5/22% missing Health magic damage at the end. Fiddlesticks restores 25/32.5/40/47.5/55% of damage as Health.\nIf Fiddlesticks ends the channel without interruption, the remaining Cooldown is reduced by 60%.",
+            "details": "Healing based on pre-mitigation damage.\nAgainst monsters, this Ability deals 135% damage and heals 45% of damage done.\nAgainst minions, this Ability deals 50% damage and heals 15% of damage done.",
+            "markup": "Fiddlesticks channels and drains the souls of nearby enemies, dealing <magicDamage><number of=\"DrainDamageCalc\">60/90/120/150/180 (+45% AP)</number> magic damage</magicDamage> per second for 2 seconds, plus <magicDamage><number of=\"PercentForTooltip\" unit=\"%\">12/14.5/17/19.5/22%</number> missing Health magic damage</magicDamage> at the end. Fiddlesticks restores <healing><number of=\"VampPercentage\" unit=\"%\">25/32.5/40/47.5/55%</number> of damage as Health</healing>.<br><br>If Fiddlesticks ends the channel without interruption, the remaining Cooldown is reduced by 60%.<br>",
+            "levelUp": [
+                {
+                    "name": "Damage Per Second",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Missing Health Damage",
+                    "text": "12/14.5/17/19.5/22%"
+                },
+                {
+                    "name": "Percent Healed",
+                    "text": "25/32.5/40/47.5/55%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "DamagePerSecond": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DrainDuration": [
+                    2
+                ],
+                "DrainLeashRange": [
+                    725
+                ],
+                "MinionDamageMod": [
+                    0.5
+                ],
+                "MinionHealingMod": [
+                    15
+                ],
+                "MonsterDamageMod": [
+                    1.35
+                ],
+                "MonsterHealingMod": [
+                    0.45
+                ],
+                "MonsterMaxDamage": [
+                    400
+                ],
+                "PercentForTooltip": [
+                    12,
+                    14.5,
+                    17,
+                    19.5,
+                    22
+                ],
+                "PercentMultiplier": [
+                    0.12,
+                    0.145,
+                    0.17,
+                    0.195,
+                    0.22
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "VampPercentage": [
+                    25,
+                    32.5,
+                    40,
+                    47.5,
+                    55
+                ]
+            },
+            "formulas": {
+                "DrainDamageCalc": {
+                    "text": "60/90/120/150/180 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "VampPercentage": [
+                            35,
+                            42.5,
+                            50,
+                            57.5,
+                            65
+                        ]
+                    },
+                    "description": "Fiddlesticks channels and drains the souls of nearby enemies, dealing 60/90/120/150/180 (+45% AP) magic damage per second for 2 seconds, plus 12/14.5/17/19.5/22% missing Health magic damage at the end. Fiddlesticks restores 35/42.5/50/57.5/65% of damage as Health.\nIf Fiddlesticks ends the channel without interruption, the remaining Cooldown is reduced by 60%.",
+                    "markup": "Fiddlesticks channels and drains the souls of nearby enemies, dealing <magicDamage><number of=\"DrainDamageCalc\">60/90/120/150/180 (+45% AP)</number> magic damage</magicDamage> per second for 2 seconds, plus <magicDamage><number of=\"PercentForTooltip\" unit=\"%\">12/14.5/17/19.5/22%</number> missing Health magic damage</magicDamage> at the end. Fiddlesticks restores <healing><number of=\"VampPercentage\" unit=\"%\">35/42.5/50/57.5/65%</number> of damage as Health</healing>.<br><br>If Fiddlesticks ends the channel without interruption, the remaining Cooldown is reduced by 60%.<br>"
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2
+            ],
+            "missiles": [
+                {
+                    "spell": "FiddleSticksWCosmeticMissileBig",
+                    "movement": "time",
+                    "width": 150,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        1050
+                    ]
+                },
+                {
+                    "spell": "FiddleSticksWCosmeticMissileSmall",
+                    "movement": "time",
+                    "width": 150,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "FiddleSticksE",
+            "name": "Reap",
+            "icon": "game/assets/characters/fiddlesticks/hud/icons2d/fiddlestickse.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "charges": [
+                -1,
+                -1,
+                -1,
+                -13,
+                -1
+            ],
+            "range": [
+                850
+            ],
+            "summary": "Fiddlesticks slashes an area with its scythe, slowing all enemies hit and silencing enemies hit in the center of the slash.",
+            "description": "Fiddlesticks unleashes dark magic, dealing 70/105/140/175/210 (+50% AP) magic damage and Slowing by 30/35/40/45/50% for 1.25 seconds. Enemies in the center are also Silenced for the duration.",
+            "markup": "Fiddlesticks unleashes dark magic, dealing <magicDamage><number of=\"Damage\">70/105/140/175/210 (+50% AP)</number> magic damage</magicDamage> and <status>Slowing</status> by <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> for <number of=\"SilenceDuration\">1.25</number> seconds. Enemies in the center are also <status>Silenced</status> for the duration.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Slow",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "CastRange": [
+                    850
+                ],
+                "EmpoweredSlowAmount": [
+                    -0.5,
+                    -0.55,
+                    -0.6,
+                    -0.65,
+                    -0.7
+                ],
+                "SilenceDuration": [
+                    1.25
+                ],
+                "SlowAmount": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "70/105/140/175/210 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "SlowAmount": [
+                            -0.4,
+                            -0.45,
+                            -0.5,
+                            -0.55,
+                            -0.6
+                        ]
+                    },
+                    "description": "Fiddlesticks unleashes dark magic, dealing 70/105/140/175/210 (+50% AP) magic damage and Slowing by 40/45/50/55/60% for 1.25 seconds. Enemies in the center are also Silenced for the duration.",
+                    "markup": "Fiddlesticks unleashes dark magic, dealing <magicDamage><number of=\"Damage\">70/105/140/175/210 (+50% AP)</number> magic damage</magicDamage> and <status>Slowing</status> by <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">40/45/50/55/60%</number> for <number of=\"SilenceDuration\">1.25</number> seconds. Enemies in the center are also <status>Silenced</status> for the duration."
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "FiddleSticksE",
+                    "speed": 1800,
+                    "width": 70,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "queueThreshold": 0,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "FiddleSticksR",
+            "name": "Crowstorm",
+            "icon": "game/assets/characters/fiddlesticks/hud/icons2d/fiddlesticksr.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                800
+            ],
+            "summary": "A murder of crows flock wildly around Fiddlesticks, dealing damage per second to all enemy units in the area.",
+            "description": "Fiddlesticks channels for 1.5 seconds, then teleports and unleashes a murder of crows, dealing 750/1250/1750 (+250% AP) magic damage over 5 seconds.",
+            "markup": "Fiddlesticks channels for <number of=\"ChannelTime\">1.5</number> seconds, then teleports and unleashes a murder of crows, dealing <magicDamage><number of=\"TotalDamage\">750/1250/1750 (+250% AP)</number> magic damage</magicDamage> over <number of=\"Duration\">5</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Damage Per Second",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "ChannelTime": [
+                    1.5
+                ],
+                "DamagePerSecond": [
+                    150,
+                    250,
+                    350
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "APRatioFullDuration": {
+                    "text": "250% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "250% AP",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "APRatioTick": {
+                    "text": "50% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "DamageDone": {
+                    "text": "37.5/62.5/87.5 (+12.5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                37.5,
+                                62.5,
+                                87.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12.5% AP",
+                            "values": [
+                                0.125
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "750/1250/1750 (+250% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                750,
+                                1250,
+                                1750
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% AP",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{d0d3db7f}": {
+                    "text": "150/250/350 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Self Healing",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00901
+        }
+    ],
+    "attack": {
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "FiddleSticksBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "FiddleSticksCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "FiddleSticksBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

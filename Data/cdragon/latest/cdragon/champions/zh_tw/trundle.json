@@ -1,0 +1,678 @@
+{
+    "id": 48,
+    "alias": "Trundle",
+    "name": "特朗德",
+    "title": "巨魔王",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/48.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 2.9,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 110,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 130,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TrundleDiseaseOverseer",
+            "name": "帝王獻祭",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_passive.png",
+            "ranks": 1,
+            "range": [
+                1400
+            ],
+            "summary": "每當特朗德附近有一個敵方單位死亡時，特朗德都會獲得他們最大生命比例的血量。",
+            "description": "當一名敵人在特朗德附近死亡，他回復 1.8–5.5% (等級 1–18) 目標最大生命。",
+            "markup": "當一名敵人在特朗德附近死亡，他回復 <healing><number of=\"RegenPercent\" times=\"100\" unit=\"%\">1.8–5.5% (等級 1–18)</number> 目標最大生命</healing>。",
+            "formulas": {
+                "RegenPercent": {
+                    "text": "1.8–5.5% (等級 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.018,
+                                0.0201765,
+                                0.0223529,
+                                0.0245294,
+                                0.0267059,
+                                0.0288824,
+                                0.0310588,
+                                0.0332353,
+                                0.0354118,
+                                0.0375882,
+                                0.0397647,
+                                0.0419412,
+                                0.0441176,
+                                0.0462941,
+                                0.0484706,
+                                0.0506471,
+                                0.0528235,
+                                0.055
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1400
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "TrundleTrollSmash",
+            "name": "狂野撕咬",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_q.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 魔力",
+            "range": [
+                300
+            ],
+            "summary": "特朗德咬向他的敵人，對目標造成傷害、短暫的緩速效果和偷取對方少量的物理攻擊。",
+            "description": "特朗德的下一次普攻造成10/30/50/70/90 (+115/125/135/145/155% 物理攻擊)物理傷害並短暫緩速目標75%，特朗德接著獲得20/25/30/35/40物理攻擊，持續5秒；敵人則失去10/12.5/15/17.5/20物理攻擊，持續時間相同。",
+            "details": "此技能會在造成傷害時觸發技能效果。\n特朗德此次普攻增加25攻擊距離。",
+            "markup": "特朗德的下一次普攻造成<physicalDamage><number of=\"TotalDamage\">10/30/50/70/90 (+115/125/135/145/155% 物理攻擊)</number>物理傷害</physicalDamage>並短暫<status>緩速</status>目標<number of=\"SlowAmount\" times=\"100\" unit=\"%\">75%</number>，特朗德接著獲得<physicalDamage><number of=\"BonusAD\">20/25/30/35/40</number>物理攻擊</physicalDamage>，持續<number of=\"SapDebuffDuration\">5</number>秒；敵人則失去<physicalDamage><number of=\"SappedAD\" times=\"-1\">10/12.5/15/17.5/20</number>物理攻擊</physicalDamage>，持續時間相同。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "10/30/50/70/90"
+                },
+                {
+                    "name": "物理攻擊係數",
+                    "text": "115/125/135/145/155%"
+                },
+                {
+                    "name": "物理攻擊",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "已移除物攻",
+                    "text": "10/12.5/15/17.5/20"
+                }
+            ],
+            "values": {
+                "ADScaling": [
+                    1.15,
+                    1.25,
+                    1.35,
+                    1.45,
+                    1.55
+                ],
+                "BonusAD": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "BonusDamage": [
+                    10,
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "BonusRange": [
+                    25
+                ],
+                "PrepDuration": [
+                    7
+                ],
+                "SapDebuffDuration": [
+                    5
+                ],
+                "SappedAD": [
+                    -10,
+                    -12.5,
+                    -15,
+                    -17.5,
+                    -20
+                ],
+                "SlowAmount": [
+                    0.75
+                ],
+                "SlowDuration": [
+                    0.1
+                ],
+                "TooltipQADRatio": [
+                    0.15,
+                    0.25,
+                    0.35,
+                    0.45,
+                    0.55
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "10/30/50/70/90 (+115/125/135/145/155% 物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                30,
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "115/125/135/145/155% 物理攻擊",
+                            "values": [
+                                1.15,
+                                1.25,
+                                1.35,
+                                1.45,
+                                1.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "trundledesecrate",
+            "name": "極凍領地",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                750
+            ],
+            "summary": "特朗德讓目標區域覆蓋上一層冰雪，自己於該範圍內時會提高攻速、跑速和各種來源的治療效果。",
+            "description": "特朗德凍結一片區域，持續8秒。特朗德身處區域中會增加20/28/36/44/52%跑速、30/50/70/90/110%攻速，且治療效果提升25%。",
+            "markup": "特朗德凍結一片區域，持續<number of=\"Duration\">8</number>秒。特朗德身處區域中會增加<speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">20/28/36/44/52%</number>跑速</speed>、<attackSpeed><number of=\"ASBonus\" times=\"100\" unit=\"%\">30/50/70/90/110%</number>攻速</attackSpeed>，且治療效果提升<number of=\"HealingBonus\" times=\"100\" unit=\"%\">25%</number>。",
+            "levelUp": [
+                {
+                    "name": "跑速",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "攻擊速度",
+                    "text": "30/50/70/90/110%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.3,
+                    0.5,
+                    0.7,
+                    0.9,
+                    1.1
+                ],
+                "DomainArea": [
+                    775
+                ],
+                "Duration": [
+                    8
+                ],
+                "HealingBonus": [
+                    0.25
+                ],
+                "MSBonus": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TrundleCircle",
+            "name": "狡詰冰柱",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_e.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                19.5,
+                18,
+                16.5,
+                15
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "特朗德於指定的地點召喚狡詰冰柱，令敵人無法直接穿越，同時降低周圍全部敵人的跑速。",
+            "description": "特朗德創造一根冰柱，持續6秒，短暫擊退位於冰柱上的敵軍，並緩速鄰近敵軍34/38/42/46/50%。",
+            "markup": "特朗德創造一根冰柱，持續<number of=\"PillarDuration\">6</number>秒，短暫<status>擊退</status>位於冰柱上的敵軍，並<status>緩速</status>鄰近敵軍<number of=\"SlowAmount\" unit=\"%\">34/38/42/46/50%</number>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "21/19.5/18/16.5/15"
+                },
+                {
+                    "name": "緩速",
+                    "text": "34/38/42/46/50%"
+                }
+            ],
+            "values": {
+                "AllyDisplacementRange": [
+                    150
+                ],
+                "EnemyDisplacementGravity": [
+                    60
+                ],
+                "EnemyDisplacementRange": [
+                    225
+                ],
+                "EnemyDisplacementSpeed": [
+                    400
+                ],
+                "KnockbackRadius": [
+                    225
+                ],
+                "PillarDuration": [
+                    6
+                ],
+                "SlowAmount": [
+                    34,
+                    38,
+                    42,
+                    46,
+                    50
+                ],
+                "SlowRadius": [
+                    360
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TrundlePain",
+            "name": "盛怒霸體",
+            "icon": "game/assets/characters/trundle/hud/icons2d/trundle_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                650
+            ],
+            "summary": "特朗德立即偷取目標特定比例的生命、物理防禦和魔法防禦。接下來 4 秒內，目標會再被偷取一次相同總量的能力。",
+            "description": "特朗德吸取一名敵方英雄的生命力，造成 20/25/30% (+2% / 100 魔法攻擊) 最大生命的魔法傷害，並在 5 秒內偷取目標 40% 物理防禦及魔法防禦。",
+            "details": "傷害及防禦削減效果的一半會立刻發生，另一半則在技能持續時間中發生。\n削減效果在吸取結束後持續 4 秒。",
+            "markup": "特朗德吸取一名敵方英雄的生命力，造成 <magicDamage><number of=\"TotalPercentHPDamage\" times=\"100\" unit=\"%\">20/25/30% (+2% / 100 魔法攻擊)</number> 最大生命的魔法傷害</magicDamage>，並在 <number of=\"ActualDurationOfDrainBuff\">5</number> 秒內偷取目標 <scaleArmor><number of=\"ArmorMRShred\" times=\"100\" unit=\"%\">40%</number> 物理防禦</scaleArmor>及<scaleMR>魔法防禦</scaleMR>。",
+            "levelUp": [
+                {
+                    "name": "生命偷取",
+                    "text": "20/25/30%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ActualDurationOfDrainBuff": [
+                    5
+                ],
+                "ArmorMRShred": [
+                    0.4
+                ],
+                "DurationOfDrainForTooltip": [
+                    4
+                ],
+                "NumberOfTicks": [
+                    4
+                ],
+                "PercentHPDamage": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "PercentHPDamageAPRatio": [
+                    0.0002
+                ],
+                "PercentOfDamageAndShredUpfront": [
+                    0.5
+                ],
+                "ScaleModelAmount": [
+                    0.02
+                ],
+                "ShredDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalPercentHPDamage": {
+                    "text": "20/25/30% (+2% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 魔法攻擊",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHPDamage": [
+                            0.1,
+                            0.15,
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalPercentHPDamage": {
+                            "text": "10/15/20% (+2% / 100 魔法攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.1,
+                                        0.15,
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% / 100 魔法攻擊",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "特朗德吸取一名敵方英雄的生命力，造成 10/15/20% (+2% / 100 魔法攻擊) 最大生命的魔法傷害，並在 5 秒內偷取目標 40% 物理防禦及魔法防禦。",
+                    "markup": "特朗德吸取一名敵方英雄的生命力，造成 <magicDamage><number of=\"TotalPercentHPDamage\" times=\"100\" unit=\"%\">10/15/20% (+2% / 100 魔法攻擊)</number> 最大生命的魔法傷害</magicDamage>，並在 <number of=\"ActualDurationOfDrainBuff\">5</number> 秒內偷取目標 <scaleArmor><number of=\"ArmorMRShred\" times=\"100\" unit=\"%\">40%</number> 物理防禦</scaleArmor>及<scaleMR>魔法防禦</scaleMR>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TrundlePainHeal",
+                    "speed": 1000,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "TrundlePainHealBig",
+                    "speed": 1000,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "決鬥者",
+        "自我治療"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00954
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TrundleBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TrundleCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TrundleBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TrundleBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

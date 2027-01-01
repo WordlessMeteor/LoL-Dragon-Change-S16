@@ -1,0 +1,923 @@
+{
+    "id": 163,
+    "alias": "Taliyah",
+    "name": "Taliyah",
+    "title": "ผู้ควบคุมคลื่นศิลา",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/163.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 18,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 470,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TaliyahPassive",
+            "name": "Rock Surfing",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_passive.png",
+            "ranks": 1,
+            "summary": "เมื่อ Taliyah อยู่ใกล้กับกำแพง เธอจะมีความเร็วเคลื่อนที่เพิ่มขึ้น",
+            "description": "Taliyah ได้รับความเร็วเคลื่อนที่ 10/15/25/40% (เลเวล 1/9/12/15) ขณะไม่ได้ต่อสู้หากอยู่ใกล้กำแพงภายในระยะเวลาก่อนหน้านั้น 3 วินาที",
+            "markup": "Taliyah ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"TotalMS\" times=\"100\" unit=\"%\">10/15/25/40% (เลเวล 1/9/12/15)</number></speed> ขณะไม่ได้ต่อสู้หากอยู่ใกล้กำแพงภายในระยะเวลาก่อนหน้านั้น <number of=\"FallOffTime\">3</number> วินาที",
+            "values": {
+                "FallOffTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalMS": {
+                    "text": "10/15/25/40% (เลเวล 1/9/12/15)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TaliyahQ",
+            "name": "Threaded Volley",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "Taliyah ระดมยิงกระสุนหินไปในทิศทางที่เลือก โดยเธอยังสามารถเคลื่อนที่ได้อย่างอิสระขณะร่าย สิ่งนี้จะสร้างพื้นดินทรุดใต้เท้าเธอ หาก Taliyah ใช้สกิล Threaded Volley บนพื้นดินทรุด มันจะเป็นการใช้พื้นดินทรุดนี้เพื่อโยนก้อนหินที่รุนแรงกว่าออกไปซึ่งจะสโลว์ศัตรู",
+            "description": "Taliyah เหวี่ยงก้อนหิน 5 ก้อนออกไป สร้างความเสียหายเวท 55/72.5/90/107.5/125 (+50% พลังเวท) หน่วยต่อก้อน ให้กับพื้นที่รอบ ๆ ศัตรูตัวแรกที่โดน และสร้างพื้นดินทรุดในบริเวณนั้น โดยหินก้อนถัด ๆ ไปที่โดนเป้าหมายเดิมจะสร้างความเสียหายลดลง 60%\nการใช้สกิลบนพื้นดินทรุดจะใช้มานา 10 หน่วยและลดคูลดาวน์ลง 50% อีกทั้งเป็นการใช้งานพื้นดินทรุด เพื่อเหวี่ยงหินก้อนใหญ่ที่จะสโลว์ศัตรูที่โดน 20/25/30/35/40% เป็นเวลา 1.5 วินาที และสร้างความเสียหายเวท 99/130.5/162/193.5/225 (+90% พลังเวท) หน่วยให้กับเป้าหมายหลัก มอนสเตอร์ที่โดนหินก้อนใหญ่เหวี่ยงใส่จะถูกสตันเป็นเวลา 3 วินาที",
+            "details": "Taliyah สามารถเคลื่อนที่และใช้สกิลอื่น ๆ ได้ระหว่างที่เหวี่ยงก้อนหิน\nการกดใช้สกิลนี้บนพื้นดินทรุดไม่สามารถลดคูลดาวน์ได้ต่ำกว่า 0.75 วินาที\nความเสียหายสูงสุดต่อเป้าหมายเดี่ยว: 143/188.5/234/279.5/325 (+130% พลังเวท) หน่วย\nก้อนหินแต่ละก้อนจะสร้างความเสียหายเพิ่มเติม 20/25/30/35/40 หน่วยให้กับสัตว์ป่า",
+            "markup": "Taliyah เหวี่ยงก้อนหิน 5 ก้อนออกไป สร้าง<magicDamage>ความเสียหายเวท <number of=\"RockDamage\">55/72.5/90/107.5/125 (+50% พลังเวท)</number> หน่วย</magicDamage>ต่อก้อน ให้กับพื้นที่รอบ ๆ ศัตรูตัวแรกที่โดน และสร้างพื้นดินทรุดในบริเวณนั้น โดยหินก้อนถัด ๆ ไปที่โดนเป้าหมายเดิมจะสร้างความเสียหายลดลง <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number><br><br>การใช้สกิลบนพื้นดินทรุดจะใช้มานา <number of=\"BigRockManaCost\">10</number> หน่วยและลดคูลดาวน์ลง <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number> อีกทั้งเป็นการใช้งานพื้นดินทรุด เพื่อเหวี่ยงหินก้อนใหญ่ที่จะ<status>สโลว์</status>ศัตรูที่โดน <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> เป็นเวลา <number of=\"SlowDuration\">1.5</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"BigRockDamage\">99/130.5/162/193.5/225 (+90% พลังเวท)</number> หน่วย</magicDamage>ให้กับเป้าหมายหลัก มอนสเตอร์ที่โดนหินก้อนใหญ่เหวี่ยงใส่จะถูก<status>สตัน</status>เป็นเวลา <number of=\"MonsterStunDuration\">3</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "55/72.5/90/107.5/125"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "ความเสียหายกับสัตว์ป่า",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AoERadius": [
+                    175
+                ],
+                "AoERadiusBig": [
+                    225
+                ],
+                "BaseDamage": [
+                    55,
+                    72.5,
+                    90,
+                    107.5,
+                    125
+                ],
+                "BigRockDamageMult": [
+                    1.8
+                ],
+                "BigRockManaCost": [
+                    10
+                ],
+                "ExtraMissileReducedDamagePercent": [
+                    60
+                ],
+                "GroundExhaustDuration": [
+                    30
+                ],
+                "GroundExhaustRadius": [
+                    400
+                ],
+                "MinimumWorkedGroundCD": [
+                    0.75
+                ],
+                "MinionExecuteThreshold": [
+                    0
+                ],
+                "MonsterBonusFlatDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "MonsterStunDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercent": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "WorkedGroundCDR": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BigRockDamage": {
+                    "text": "99/130.5/162/193.5/225 (+90% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                99,
+                                130.5,
+                                162,
+                                193.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% พลังเวท",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTooltip": {
+                    "text": "143/188.5/234/279.5/325 (+130% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                143,
+                                188.5,
+                                234,
+                                279.5,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "130% พลังเวท",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "RockDamage": {
+                    "text": "55/72.5/90/107.5/125 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                72.5,
+                                90,
+                                107.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusFlatMonsterDamage": {
+                    "text": "20/25/30/35/40",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "{c363b92e}": {
+                    "text": "36/45/54/63/72",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                45,
+                                54,
+                                63,
+                                72
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "BigRockDamage": {
+                            "text": "126/162/198/234/270 (+108% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        126,
+                                        162,
+                                        198,
+                                        234,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "108% พลังเวท",
+                                    "values": [
+                                        1.08
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamageTooltip": {
+                            "text": "182/234/286/338/390 (+156% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        182,
+                                        234,
+                                        286,
+                                        338,
+                                        390
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "156% พลังเวท",
+                                    "values": [
+                                        1.56
+                                    ]
+                                }
+                            ]
+                        },
+                        "RockDamage": {
+                            "text": "70/90/110/130/150 (+60% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% พลังเวท",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Taliyah เหวี่ยงก้อนหิน 5 ก้อนออกไป สร้างความเสียหายเวท 70/90/110/130/150 (+60% พลังเวท) หน่วยต่อก้อน ให้กับพื้นที่รอบ ๆ ศัตรูตัวแรกที่โดน และสร้างพื้นดินทรุดในบริเวณนั้น โดยหินก้อนถัด ๆ ไปที่โดนเป้าหมายเดิมจะสร้างความเสียหายลดลง 60%\nการใช้สกิลบนพื้นดินทรุดจะใช้มานา 10 หน่วยและลดคูลดาวน์ลง 50% อีกทั้งเป็นการใช้งานพื้นดินทรุด เพื่อเหวี่ยงหินก้อนใหญ่ที่จะสโลว์ศัตรูที่โดน 20/25/30/35/40% เป็นเวลา 1.5 วินาที และสร้างความเสียหายเวท 126/162/198/234/270 (+108% พลังเวท) หน่วยให้กับเป้าหมายหลัก มอนสเตอร์ที่โดนหินก้อนใหญ่เหวี่ยงใส่จะถูกสตันเป็นเวลา 3 วินาที",
+                    "markup": "Taliyah เหวี่ยงก้อนหิน 5 ก้อนออกไป สร้าง<magicDamage>ความเสียหายเวท <number of=\"RockDamage\">70/90/110/130/150 (+60% พลังเวท)</number> หน่วย</magicDamage>ต่อก้อน ให้กับพื้นที่รอบ ๆ ศัตรูตัวแรกที่โดน และสร้างพื้นดินทรุดในบริเวณนั้น โดยหินก้อนถัด ๆ ไปที่โดนเป้าหมายเดิมจะสร้างความเสียหายลดลง <number of=\"ExtraMissileReducedDamagePercent\" unit=\"%\">60%</number><br><br>การใช้สกิลบนพื้นดินทรุดจะใช้มานา <number of=\"BigRockManaCost\">10</number> หน่วยและลดคูลดาวน์ลง <number of=\"WorkedGroundCDR\" times=\"100\" unit=\"%\">50%</number> อีกทั้งเป็นการใช้งานพื้นดินทรุด เพื่อเหวี่ยงหินก้อนใหญ่ที่จะ<status>สโลว์</status>ศัตรูที่โดน <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> เป็นเวลา <number of=\"SlowDuration\">1.5</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"BigRockDamage\">126/162/198/234/270 (+108% พลังเวท)</number> หน่วย</magicDamage>ให้กับเป้าหมายหลัก มอนสเตอร์ที่โดนหินก้อนใหญ่เหวี่ยงใส่จะถูก<status>สตัน</status>เป็นเวลา <number of=\"MonsterStunDuration\">3</number> วินาที"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahQMis",
+                    "movement": "accelerating",
+                    "speed": 3600,
+                    "width": 100,
+                    "minSpeed": 1500,
+                    "maxSpeed": 3600,
+                    "acceleration": -5000,
+                    "castRange": [
+                        4000
+                    ]
+                },
+                {
+                    "spell": "TaliyahQMisBig",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TaliyahWVC",
+            "name": "Seismic Shove",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12.5,
+                11,
+                9.5,
+                8
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 มานา",
+            "range": [
+                900
+            ],
+            "summary": "Taliyah ทำให้พื้นดินระเบิดขึ้นมา แล้วโยนศัตรูภายในพื้นที่ไปในทิศทางที่เธอเลือก",
+            "description": "Taliyah ทำให้แผ่นดินสั่นสะเทือน กระแทกศัตรูในพื้นที่ไปในทิศทางที่เลือก",
+            "markup": "Taliyah ทำให้แผ่นดินสั่นสะเทือน <status>กระแทก</status>ศัตรูในพื้นที่ไปในทิศทางที่เลือก",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "14/12.5/11/9.5/8"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "40/30/20/10/0"
+                }
+            ],
+            "values": {
+                "KnockupDelay": [
+                    0.5
+                ],
+                "ThrowDistance": [
+                    400
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TaliyahE",
+            "name": "Unraveled Earth",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 มานา",
+            "range": [
+                950
+            ],
+            "summary": "Taliyah สร้างพื้นที่กับดักสโลว์ หากศัตรูพยายามพุ่งตัวผ่าน หรือถูกผลักผ่านมัน กับดักจะระเบิดและสตันพวกเขา",
+            "description": "Taliyah สร้างพื้นที่ก้อนหินกับดักไว้ สโลว์ศัตรูที่โดน 20% และสร้างความเสียหายเวท 70/115/160/205/250 (+70% พลังเวท) หน่วย ก้อนหินจะแตกออกเมื่อศัตรูพุ่งผ่านหรือถูกกระแทกผ่านก้อนหิน และสตันพวกเขาเป็นเวลา 0.75 วินาที + ระยะเวลาการเคลื่อนที่ที่เหลือ พร้อมทั้งสร้างความเสียหายเวท 30/45/60/75/90 (+30% พลังเวท) หน่วย",
+            "details": "ระยะเวลาสตันจะไม่เกิน 2 วินาที ศัตรูแต่ละตัวสามารถถูกสตันได้เพียงครั้งเดียวต่อการร่าย 1 ครั้ง สัตว์ป่าจะถูกสตันเต็มเวลาเสมอ\nก้อนหินหลังจากก้อนแรกจะสร้างความเสียหายน้อยลง 25%\nความเสียหายจากการระเบิดสูงสุด: 75/112.5/150/187.5/225 (+75% พลังเวท) หน่วย\nสกิลนี้สร้างความเสียหายให้สัตว์ป่า 225%",
+            "markup": "Taliyah สร้างพื้นที่ก้อนหินกับดักไว้ <status>สโลว์</status>ศัตรูที่โดน <number of=\"SlowPercent\" times=\"100\" unit=\"%\">20%</number> และสร้าง<magicDamage>ความเสียหายเวท <number of=\"ScatterDamage\">70/115/160/205/250 (+70% พลังเวท)</number> หน่วย</magicDamage> ก้อนหินจะแตกออกเมื่อศัตรูพุ่งผ่านหรือถูก<status>กระแทก</status>ผ่านก้อนหิน และ<status>สตัน</status>พวกเขาเป็นเวลา <number of=\"StunDuration\">0.75</number> วินาที + ระยะเวลาการเคลื่อนที่ที่เหลือ พร้อมทั้งสร้าง<magicDamage>ความเสียหายเวท <number of=\"DetonationDamage\">30/45/60/75/90 (+30% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "ความเสียหายจากการระเบิด",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseDetonationDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "DelayBetweenRows": [
+                    0.17
+                ],
+                "MaxStunDuration": [
+                    2
+                ],
+                "MineDamageFalloff": [
+                    0.25
+                ],
+                "MineLifetime": [
+                    4
+                ],
+                "MineRadius": [
+                    85
+                ],
+                "MonsterModPercent": [
+                    2.25
+                ],
+                "SlowPercent": [
+                    0.2
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "DetonationDamage": {
+                    "text": "30/45/60/75/90 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDetonationDamageTooltip": {
+                    "text": "75/112.5/150/187.5/225 (+75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% พลังเวท",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ScatterDamage": {
+                    "text": "70/115/160/205/250 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TaliyahESoundBlowupMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "TaliyahESoundMis",
+                    "speed": 1700,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TaliyahR",
+            "name": "Weaver's Wall",
+            "icon": "game/assets/characters/taliyah/hud/icons2d/taliyah_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                2500,
+                4500,
+                6500
+            ],
+            "summary": "Taliyah จะสร้างกำแพงที่ยาวมาก ๆ ขึ้นมา และเคลื่อนที่ไปตามมันได้",
+            "description": "Taliyah สร้างกำแพงหินยักษ์ขึ้นมาเป็นเวลา 4 วินาที หากกดใช้ซ้ำทันที เธอจะขี่กำแพงที่กำลังสร้างไปด้วย การเคลื่อนที่หรือถูกหยุดการเคลื่อนที่จะทำให้การขี่กำแพงสิ้นสุดลง\nไม่สามารถร่ายสกิลนี้ได้หาก Taliyah ได้รับความเสียหายจากแชมเปี้ยนหรือสิ่งปลูกสร้างภายใน 3 วินาทีก่อนหน้า",
+            "details": "เมื่อกำแพงได้ถูกสร้างเสร็จแล้ว Taliyah สามารถกดใช้ซ้ำเพื่อทำลายมันลงก่อนกำหนด",
+            "markup": "Taliyah สร้างกำแพงหินยักษ์ขึ้นมาเป็นเวลา <number of=\"WallDuration\">4</number> วินาที หาก<recast>กดใช้ซ้ำ</recast>ทันที เธอจะขี่กำแพงที่กำลังสร้างไปด้วย การเคลื่อนที่หรือถูกหยุดการเคลื่อนที่จะทำให้การขี่กำแพงสิ้นสุดลง<br><br>ไม่สามารถร่ายสกิลนี้ได้หาก Taliyah ได้รับความเสียหายจากแชมเปี้ยนหรือสิ่งปลูกสร้างภายใน <number of=\"DamageLockoutTime\">3</number> วินาทีก่อนหน้า",
+            "levelUp": [
+                {
+                    "name": "ความยาวของกำแพง",
+                    "text": "2500/4500/6500"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "180/150/120"
+                }
+            ],
+            "values": {
+                "DCapPassive": [
+                    0.1
+                ],
+                "DamageLockoutTime": [
+                    3
+                ],
+                "ManaCost": [
+                    100
+                ],
+                "MaxJumpRange": [
+                    700
+                ],
+                "MaxJumpRangeOverWalls": [
+                    1000
+                ],
+                "MinJumpRange": [
+                    150
+                ],
+                "MissileSpeed": [
+                    2000
+                ],
+                "WallDuration": [
+                    4
+                ],
+                "WallLength": [
+                    2500,
+                    4500,
+                    6500
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageLockoutTime": [
+                            1
+                        ]
+                    },
+                    "description": "Taliyah สร้างกำแพงหินยักษ์ขึ้นมาเป็นเวลา 4 วินาที หากกดใช้ซ้ำทันที เธอจะขี่กำแพงที่กำลังสร้างไปด้วย การเคลื่อนที่หรือถูกหยุดการเคลื่อนที่จะทำให้การขี่กำแพงสิ้นสุดลง\nไม่สามารถร่ายสกิลนี้ได้หาก Taliyah ได้รับความเสียหายจากแชมเปี้ยนหรือสิ่งปลูกสร้างภายใน 1 วินาทีก่อนหน้า",
+                    "markup": "Taliyah สร้างกำแพงหินยักษ์ขึ้นมาเป็นเวลา <number of=\"WallDuration\">4</number> วินาที หาก<recast>กดใช้ซ้ำ</recast>ทันที เธอจะขี่กำแพงที่กำลังสร้างไปด้วย การเคลื่อนที่หรือถูกหยุดการเคลื่อนที่จะทำให้การขี่กำแพงสิ้นสุดลง<br><br>ไม่สามารถร่ายสกิลนี้ได้หาก Taliyah ได้รับความเสียหายจากแชมเปี้ยนหรือสิ่งปลูกสร้างภายใน <number of=\"DamageLockoutTime\">1</number> วินาทีก่อนหน้า"
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "TaliyahRBlowUpSoundMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRMis",
+                    "speed": 1700,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRNoClick",
+                    "speed": 2000,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "TaliyahRPreMis",
+                    "speed": 1400,
+                    "width": 115,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                2500,
+                4500,
+                6500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "ควบคุมการเคลื่อนไหว",
+        "โจมตีวงกว้าง"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.012
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01072
+        }
+    ],
+    "attack": {
+        "castTime": 0.2453774,
+        "missileSpeed": 2100
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TaliyahBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2100,
+            "missileSpeed": 2100
+        },
+        {
+            "kind": "critical",
+            "spell": "TaliyahCritAttack",
+            "spellSpeed": 2200,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,755 @@
+{
+    "id": 19,
+    "alias": "Warwick",
+    "name": "Warwick",
+    "title": "Zhauns entfesselter Zorn",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/19.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.4,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 99,
+        "healthRegen": 0.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 35,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "WarwickP",
+            "name": "Unstillbarer Hunger",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickp.png",
+            "ranks": 1,
+            "summary": "Warwicks normale Angriffe verursachen zusätzlichen magischen Schaden. Wenn Warwicks Leben unter 50 % fällt, heilt er sich um den gleichen Betrag. Die Heilung verdreifacht sich, wenn Warwicks Leben unter 25 % fällt.",
+            "description": "Warwicks Angriffe verursachen bei einem Treffer zusätzlich 6–55 (Stufe 1–18) (+10% AP) (+15% zusätzlicher Angriffsschaden) magischen Schaden.\nWenn Warwicks Leben unter 50% fällt, heilt er sich außerdem um 100% des verursachten Schadens von Unstillbarer Hunger. Wenn Warwicks Leben unter 25% fällt, erhöht sich die Heilung auf 250% des verursachten Schadens.",
+            "markup": "Warwicks Angriffe verursachen bei einem Treffer zusätzlich <magicDamage><number of=\"OnHitDamage\">6–55 (Stufe 1–18) (+10% AP) (+15% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage>.<br><br>Wenn Warwicks Leben unter <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> fällt, heilt er sich außerdem um <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> des verursachten Schadens</healing> von <keywordMajor>Unstillbarer Hunger</keywordMajor>. Wenn Warwicks Leben unter <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> fällt, erhöht sich die Heilung auf <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">250%</number> des verursachten Schadens</healing>.",
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "APRatio": [
+                    0.1
+                ],
+                "EmpoweredHealingRatio": [
+                    2.5
+                ],
+                "EmpoweredHealingThreshold": [
+                    0.25
+                ],
+                "HealingRatio": [
+                    1
+                ],
+                "HealingThreshold": [
+                    0.5
+                ],
+                "HealthRestoreSlushTime": [
+                    1.55
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "6–55 (Stufe 1–18) (+10% AP) (+15% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8.88235,
+                                11.7647,
+                                14.6471,
+                                17.5294,
+                                20.4118,
+                                23.2941,
+                                26.1765,
+                                29.0588,
+                                31.9412,
+                                34.8235,
+                                37.7059,
+                                40.5882,
+                                43.4706,
+                                46.3529,
+                                49.2353,
+                                52.1176,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "15% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EmpoweredHealingRatio": [
+                            3
+                        ]
+                    },
+                    "description": "Warwicks Angriffe verursachen bei einem Treffer zusätzlich 6–55 (Stufe 1–18) (+10% AP) (+15% zusätzlicher Angriffsschaden) magischen Schaden.\nWenn Warwicks Leben unter 50% fällt, heilt er sich außerdem um 100% des verursachten Schadens von Unstillbarer Hunger. Wenn Warwicks Leben unter 25% fällt, erhöht sich die Heilung auf 300% des verursachten Schadens.",
+                    "markup": "Warwicks Angriffe verursachen bei einem Treffer zusätzlich <magicDamage><number of=\"OnHitDamage\">6–55 (Stufe 1–18) (+10% AP) (+15% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage>.<br><br>Wenn Warwicks Leben unter <number of=\"HealingThreshold\" times=\"100\" unit=\"%\">50%</number> fällt, heilt er sich außerdem um <healing><number of=\"HealingRatio\" times=\"100\" unit=\"%\">100%</number> des verursachten Schadens</healing> von <keywordMajor>Unstillbarer Hunger</keywordMajor>. Wenn Warwicks Leben unter <number of=\"EmpoweredHealingThreshold\" times=\"100\" unit=\"%\">25%</number> fällt, erhöht sich die Heilung auf <healing><number of=\"EmpoweredHealingRatio\" times=\"100\" unit=\"%\">300%</number> des verursachten Schadens</healing>."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "WarwickQ",
+            "name": "Reißzahn",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                365
+            ],
+            "summary": "Warwick springt vor und beißt sein Ziel, wobei er Schaden basierend auf dessen maximalem Leben anrichtet und sich selbst um diesen Schaden heilt.",
+            "description": "Kurz drücken: Warwick springt nach vorne und beißt zu, wodurch er magischen Schaden in Höhe von 120% AD (+100% AP) plus 6/7/8/9/10% des maximalen Lebens verursacht und Leben in Höhe von 25/37.5/50/62.5/75% des verursachten Schadens wiederherstellt.\nGedrückt halten: Warwick springt hinter das Ziel und schnappt zu. Während er sich festbeißt, folgt Warwick allen Bewegungen seines Opfers. Nachdem er es freilässt, verursacht er denselben Schaden und heilt sich um denselben Betrag.",
+            "details": "Diese Fähigkeit löst Treffer- und Angriffseffekte aus, kann aber nicht kritisch treffen.\nWährend er sich festbeißt, ist Warwick immun gegen Verdrängung.",
+            "markup": "<tap>Kurz drücken:</tap> Warwick springt nach vorne und beißt zu, wodurch er <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"BaseBiteDamage\">120% AD (+100% AP)</number> plus <number of=\"TargetPercentHPDamage\" unit=\"%\">6/7/8/9/10%</number> des maximalen Lebens verursacht und <healing>Leben in Höhe von <number of=\"LifestealPercent\" unit=\"%\">25/37.5/50/62.5/75%</number></healing> des verursachten Schadens wiederherstellt.<br><br><hold>Gedrückt halten:</hold> Warwick springt hinter das Ziel und schnappt zu. Während er sich festbeißt, folgt Warwick allen Bewegungen seines Opfers. Nachdem er es freilässt, verursacht er denselben Schaden und heilt sich um denselben Betrag.",
+            "levelUp": [
+                {
+                    "name": "Heilung",
+                    "text": "25/37.5/50/62.5/75%"
+                },
+                {
+                    "name": "Schaden in Höhe eines Prozentsatzes des Lebens",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BiteZoneLength": [
+                    450
+                ],
+                "CheatLength": [
+                    200
+                ],
+                "CheatLengthMoveBlock": [
+                    300
+                ],
+                "HPDamageCap": [
+                    150,
+                    165,
+                    180,
+                    195,
+                    210
+                ],
+                "LifestealPercent": [
+                    25,
+                    37.5,
+                    50,
+                    62.5,
+                    75
+                ],
+                "QCastRangeOverride": [
+                    425
+                ],
+                "TargetPercentHPDamage": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BaseBiteDamage": {
+                    "text": "120% AD (+100% AP)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.5
+            ],
+            "castRange": [
+                365
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "WarwickW",
+            "name": "Blutjagd",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickw.png",
+            "ranks": 5,
+            "cooldown": [
+                80,
+                70,
+                60,
+                50,
+                40
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                3
+            ],
+            "range": [
+                4000
+            ],
+            "summary": "Warwick spürt Gegner mit weniger als 50 % ihres Lebens auf und erhält erhöhtes Lauftempo, wenn er sich auf sie zubewegt, sowie Angriffstempo, wenn er sie angreift. Bei Gegnern unter 25 % verfällt er in Raserei und die Boni verdreifachen sich.",
+            "description": "Passiv: Warwick spürt Champions mit weniger als 50 % ihres Lebens auf und erhält 35/42.5/50/57.5/65% Lauftempo, wenn er sich auf sie zubewegt. Fähigkeiten und Angriffe gegen Gegner mit weniger als 50 % ihres Lebens gewähren 70/80/90/100/110% Angriffstempo. Diese Effekte werden um 200 % erhöht, wenn die Gegner über weniger als 25 % ihres Lebens verfügen.\nAktiv: Warwick spürt kurzzeitig alle Gegner auf und erhält 8 Sekunden lang den passiven Effekt dieser Fähigkeit gegen den nächstbefindlichen Champion, unabhängig von dessen Leben. Findet Warwick keine Champions, wird die Abklingzeit dieser Fähigkeit um 30 % verkürzt.",
+            "details": "Warwick kann Gegner nur passiv aufspüren, wenn deren Leben durch seine Verbündeten unter 50 % gebracht wurde.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Warwick spürt Champions mit weniger als 50 % ihres Lebens auf und erhält <speed><number of=\"PassiveMSBonus\" unit=\"%\">35/42.5/50/57.5/65%</number> Lauftempo</speed>, wenn er sich auf sie zubewegt. Fähigkeiten und Angriffe gegen Gegner mit weniger als 50 % ihres Lebens gewähren <speed><number of=\"PassiveASBonus\" unit=\"%\">70/80/90/100/110%</number> Angriffstempo</speed>. Diese Effekte werden um 200 % erhöht, wenn die Gegner über weniger als 25 % ihres Lebens verfügen. <br><br><spellActive>Aktiv:</spellActive> Warwick spürt kurzzeitig alle Gegner auf und erhält 8 Sekunden lang den passiven Effekt dieser Fähigkeit gegen den nächstbefindlichen Champion, unabhängig von dessen Leben. Findet Warwick keine Champions, wird die Abklingzeit dieser Fähigkeit um 30 % verkürzt.",
+            "levelUp": [
+                {
+                    "name": "Lauftempo",
+                    "text": "35/42.5/50/57.5/65%"
+                },
+                {
+                    "name": "Angriffstempo",
+                    "text": "70/80/90/100/110%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "80/70/60/50/40"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "Duration": [
+                    8
+                ],
+                "FirstHPThreshold": [
+                    0.5
+                ],
+                "MSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "MoveSpeedBonus": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "NoTargetCDReduction": [
+                    0.7
+                ],
+                "PassiveASBonus": [
+                    70,
+                    80,
+                    90,
+                    100,
+                    110
+                ],
+                "PassiveASDuration": [
+                    1.25
+                ],
+                "PassiveMSBonus": [
+                    35,
+                    42.5,
+                    50,
+                    57.5,
+                    65
+                ],
+                "SecondHPThreshold": [
+                    0.25
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                4000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WarwickE",
+            "name": "Urschrei",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwicke.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                375
+            ],
+            "summary": "Warwick erhält 2,5 Sekunden lang reduzierten Schaden. Wenn die Fähigkeit endet oder ein 2. Mal aktiviert wird, heult er auf und lässt nahe Gegner 1 Sekunde lang fliehen.",
+            "description": "Warwick erhält 2.75 Sekunden lang 35/40/45/50/55% Schadensverringerung. Nach dem Ende heult Warwick auf und versetzt Gegner in der Nähe 1 Sekunde(n) lang in Furcht. Warwick kann die Fähigkeit reaktivieren, um sie vorzeitig zu beenden.",
+            "markup": "Warwick erhält <number of=\"DRDuration\">2.75</number> Sekunden lang <number of=\"DRAmount\" unit=\"%\">35/40/45/50/55%</number> Schadensverringerung. Nach dem Ende heult Warwick auf und versetzt Gegner in der Nähe <number of=\"FearDuration\">1</number> Sekunde(n) lang in <status>Furcht</status>. Warwick kann die Fähigkeit <recast>reaktivieren</recast>, um sie vorzeitig zu beenden.",
+            "levelUp": [
+                {
+                    "name": "Schadensverringerung",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "DRAmount": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "DRDuration": [
+                    2.75
+                ],
+                "DRDurationTooltipOnly": [
+                    2.5
+                ],
+                "FearDuration": [
+                    1
+                ],
+                "RecastDelay": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DRAmount": [
+                            40,
+                            45,
+                            50,
+                            55,
+                            60
+                        ]
+                    },
+                    "description": "Warwick erhält 2.75 Sekunden lang 40/45/50/55/60% Schadensverringerung. Nach dem Ende heult Warwick auf und versetzt Gegner in der Nähe 1 Sekunde(n) lang in Furcht. Warwick kann die Fähigkeit reaktivieren, um sie vorzeitig zu beenden.",
+                    "markup": "Warwick erhält <number of=\"DRDuration\">2.75</number> Sekunden lang <number of=\"DRAmount\" unit=\"%\">40/45/50/55/60%</number> Schadensverringerung. Nach dem Ende heult Warwick auf und versetzt Gegner in der Nähe <number of=\"FearDuration\">1</number> Sekunde(n) lang in <status>Furcht</status>. Warwick kann die Fähigkeit <recast>reaktivieren</recast>, um sie vorzeitig zu beenden."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "WarwickR",
+            "name": "Rasende Wut",
+            "icon": "game/assets/characters/warwick/hud/icons2d/warwickr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                90,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Warwick springt in eine Richtung (skaliert mit seinem zusätzlichen Lauftempo) und unterdrückt 1,5 Sekunden lang den ersten Champion, mit dem er zusammenstößt.",
+            "description": "Warwick springt über eine weite Entfernung, die mit seinem Lauftempo skaliert, und unterdrückt den ersten Champion, auf den er trifft, während er 1.5 Sekunden lang kanalisiert. Er greift diesen Champion während der Dauer dreimal an und verursacht 175/350/525 (+167% zusätzlicher Angriffsschaden) magischen Schaden. Warwick stellt während der Kanalisierung Leben in Höhe von 100 % des gesamten verursachten Schadens wieder her.",
+            "details": "Diese Fähigkeit löst über die Dauer hinweg drei verschiedene Male Treffer- und Angriffseffekte aus und kann nicht kritisch treffen.\nDiese Fähigkeit stößt Gegner um.",
+            "markup": "Warwick springt über eine weite Entfernung, die mit seinem <speed>Lauftempo</speed> skaliert, und <status>unterdrückt</status> den ersten Champion, auf den er trifft, während er <number of=\"RDuration\">1.5</number> Sekunden lang kanalisiert. Er greift diesen Champion während der Dauer dreimal an und verursacht <magicDamage><number of=\"DamageCumulative\">175/350/525 (+167% zusätzlicher Angriffsschaden)</number> magischen Schaden</magicDamage>. Warwick stellt während der Kanalisierung <healing>Leben</healing> in Höhe von 100 % des gesamten verursachten Schadens wieder her.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "110/90/70"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    175,
+                    350,
+                    525
+                ],
+                "RDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DamageCumulative": {
+                    "text": "175/350/525 (+167% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "167% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.67
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Selbstheilung",
+        "Duellant"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01529
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

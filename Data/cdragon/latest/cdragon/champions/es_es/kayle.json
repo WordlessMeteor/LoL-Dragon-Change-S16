@@ -1,0 +1,1086 @@
+{
+    "id": 10,
+    "alias": "Kayle",
+    "name": "Kayle",
+    "title": "la Justa",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/10.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 670,
+        "healthPerLevel": 92,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 22,
+        "magicResistPerLevel": 1.3,
+        "mana": 330,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 240,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaylePassive",
+            "name": "Ascenso divino",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_p.png",
+            "ranks": 1,
+            "summary": "Al subir de nivel y gastar puntos de habilidad, Kayle recibe apoyo divino en sus ataques. Sus alas prenden en llamas mientras, de forma progresiva, obtiene velocidad de ataque, velocidad de movimiento, alcance de ataque y ondas de fuego con sus ataques.",
+            "description": "Los ataques de Kayle mejoran cuando sube de nivel y gasta puntos de habilidad.\n• Nivel 1 - Ferviente: Los ataques otorgan un 6% de velocidad de ataque durante 5 s (5 acumulaciones como máx.). Con el máximo de acumulaciones, Kayle experimenta Exaltación, lo que le otorga un 10% de velocidad de movimiento.\n• Nivel 6 - Alzada: El alcance de ataque aumenta a 525.\n• Nivel 11 - Ardiente: Los ataques con Exaltación desprenden ondas de fuego que infligen 20–41 (Nivel 1–18) (+25% PH) (+10% DA adicional) de daño mágico.\n• Nivel 16 - Transcendente: Kayle permanece siempre con Exaltación. El alcance de ataque aumenta a 625.",
+            "details": "Las ondas de fuego aplican efectos de hechizo y pueden asestar golpes críticos.",
+            "markup": "Los ataques de Kayle mejoran cuando sube de nivel y gasta puntos de habilidad.<br><br><ul><li><scaleLevel>Nivel <number of=\"LevelForPassiveRank0\">1</number> - Ferviente</scaleLevel>: Los ataques otorgan un <attackSpeed><number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number> de velocidad de ataque</attackSpeed> durante <number of=\"EnrageDuration\">5</number> s (5 acumulaciones como máx.). Con el máximo de acumulaciones, Kayle experimenta Exaltación, lo que le otorga un <speed><number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number> de velocidad de movimiento</speed>.<br></li><li><scaleLevel>Nivel <number of=\"LevelForPassiveRank1\">6</number> - Alzada: </scaleLevel>El alcance de ataque aumenta a <number of=\"UpgradedAttackRange\">525</number>.<br></li><li><scaleLevel>Nivel <number of=\"LevelForPassiveRank2\">11</number> - Ardiente:</scaleLevel> Los ataques con Exaltación desprenden ondas de fuego que infligen <magicDamage><number of=\"PassiveWaveDamage\">20–41 (Nivel 1–18) (+25% PH) (+10% DA adicional)</number> de daño mágico</magicDamage>.<br></li><li><scaleLevel>Nivel <number of=\"LevelForPassiveRank3\">16</number> - Transcendente:</scaleLevel> Kayle permanece siempre con Exaltación. El alcance de ataque aumenta a <number of=\"FinalAttackRange\">625</number>.</li></ul>",
+            "values": {
+                "EnrageASPerStack": [
+                    6
+                ],
+                "EnrageDuration": [
+                    5
+                ],
+                "EnrageMaxStacks": [
+                    5
+                ],
+                "FinalAttackRange": [
+                    625
+                ],
+                "LevelForPassiveRank0": [
+                    1
+                ],
+                "LevelForPassiveRank1": [
+                    6
+                ],
+                "LevelForPassiveRank2": [
+                    11
+                ],
+                "LevelForPassiveRank3": [
+                    16
+                ],
+                "MSTowardsEnemy": [
+                    0.1
+                ],
+                "MSTowardsEnemyRadius": [
+                    2000
+                ],
+                "PassiveWaveAPRatio": [
+                    0.25
+                ],
+                "PassiveWaveBonusADRatio": [
+                    0.1
+                ],
+                "UpgradedAttackRange": [
+                    525
+                ]
+            },
+            "formulas": {
+                "EnrageTotalASPerStack": {
+                    "text": "6",
+                    "parts": [
+                        {
+                            "values": [
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PassiveWaveDamage": {
+                    "text": "20–41 (Nivel 1–18) (+25% PH) (+10% DA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                41
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% DA adicional",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PassiveWaveAPRatio": [
+                            0.17
+                        ],
+                        "PassiveWaveBonusADRatio": [
+                            0.07
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveWaveDamage": {
+                            "text": "20–41 (Nivel 1–18) (+17% PH) (+7% DA adicional)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        23,
+                                        26,
+                                        29,
+                                        32,
+                                        35,
+                                        38,
+                                        41
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "17% PH",
+                                    "values": [
+                                        0.17
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% DA adicional",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Los ataques de Kayle mejoran cuando sube de nivel y gasta puntos de habilidad.\n• Nivel 1 - Ferviente: Los ataques otorgan un 6% de velocidad de ataque durante 5 s (5 acumulaciones como máx.). Con el máximo de acumulaciones, Kayle experimenta Exaltación, lo que le otorga un 10% de velocidad de movimiento.\n• Nivel 6 - Alzada: El alcance de ataque aumenta a 525.\n• Nivel 11 - Ardiente: Los ataques con Exaltación desprenden ondas de fuego que infligen 20–41 (Nivel 1–18) (+17% PH) (+7% DA adicional) de daño mágico.\n• Nivel 16 - Transcendente: Kayle permanece siempre con Exaltación. El alcance de ataque aumenta a 625.",
+                    "markup": "Los ataques de Kayle mejoran cuando sube de nivel y gasta puntos de habilidad.<br><br><ul><li><scaleLevel>Nivel <number of=\"LevelForPassiveRank0\">1</number> - Ferviente</scaleLevel>: Los ataques otorgan un <attackSpeed><number of=\"EnrageTotalASPerStack\" unit=\"%\">6%</number> de velocidad de ataque</attackSpeed> durante <number of=\"EnrageDuration\">5</number> s (5 acumulaciones como máx.). Con el máximo de acumulaciones, Kayle experimenta Exaltación, lo que le otorga un <speed><number of=\"MSTowardsEnemy\" times=\"100\" unit=\"%\">10%</number> de velocidad de movimiento</speed>.<br></li><li><scaleLevel>Nivel <number of=\"LevelForPassiveRank1\">6</number> - Alzada: </scaleLevel>El alcance de ataque aumenta a <number of=\"UpgradedAttackRange\">525</number>.<br></li><li><scaleLevel>Nivel <number of=\"LevelForPassiveRank2\">11</number> - Ardiente:</scaleLevel> Los ataques con Exaltación desprenden ondas de fuego que infligen <magicDamage><number of=\"PassiveWaveDamage\">20–41 (Nivel 1–18) (+17% PH) (+7% DA adicional)</number> de daño mágico</magicDamage>.<br></li><li><scaleLevel>Nivel <number of=\"LevelForPassiveRank3\">16</number> - Transcendente:</scaleLevel> Kayle permanece siempre con Exaltación. El alcance de ataque aumenta a <number of=\"FinalAttackRange\">625</number>.</li></ul>"
+                }
+            },
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "Q",
+            "spell": "KayleQ",
+            "name": "Ráfaga radiante",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "range": [
+                900
+            ],
+            "summary": "Kayle invoca un portal que lanza una espada celestial que atraviesa a los enemigos, lo que reduce las resistencias de todos los enemigos golpeados, quedan ralentizados y reciben daño.",
+            "description": "Kayle lanza una espada celestial que se detiene en el primer enemigo golpeado, lo que inflige 60/90/120/150/180 (+50% PH) (+60% DA adicional) de daño mágico, ralentiza un 25/30/35/40/45% durante 2 s y elimina un 15% de la armadura y la resistencia mágica del objetivo y los enemigos detrás de él durante 4 s.",
+            "markup": "Kayle lanza una espada celestial que se detiene en el primer enemigo golpeado, lo que inflige <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+50% PH) (+60% DA adicional)</number> de daño mágico</magicDamage>, <status>ralentiza</status> un <number of=\"SlowPercent\" unit=\"%\">25/30/35/40/45%</number> durante <number of=\"SlowDuration\">2</number> s y elimina un <scaleArmor><number of=\"ShredPercent\" unit=\"%\">15%</number> de la armadura</scaleArmor> y la <scaleMR>resistencia mágica</scaleMR> del objetivo y los enemigos detrás de él durante <number of=\"ShredDuration\">4</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "CastDelay": [
+                    0.25
+                ],
+                "Damage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "ExplosionBackwardDist": [
+                    100
+                ],
+                "ExplosionCenterAoERadius": [
+                    100
+                ],
+                "ExplosionForwardBackWidth": [
+                    90
+                ],
+                "ExplosionForwardDist": [
+                    400
+                ],
+                "ExplosionForwardOffset": [
+                    100
+                ],
+                "ExplosionLeftRightDist": [
+                    150
+                ],
+                "ExplosionLeftRightWidth": [
+                    125
+                ],
+                "ManaRefundPercent": [
+                    0.5
+                ],
+                "MissileSpawnOffset": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "ShredPercent": [
+                    15
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+50% PH) (+60% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% DA adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Damage": [
+                            60,
+                            95,
+                            130,
+                            165,
+                            200
+                        ],
+                        "SlowPercent": [
+                            25,
+                            29,
+                            33,
+                            37,
+                            41
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/95/130/165/200 (+50% PH) (+60% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% PH",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% DA adicional",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle lanza una espada celestial que se detiene en el primer enemigo golpeado, lo que inflige 60/95/130/165/200 (+50% PH) (+60% DA adicional) de daño mágico, ralentiza un 25/29/33/37/41% durante 2 s y elimina un 15% de la armadura y la resistencia mágica del objetivo y los enemigos detrás de él durante 4 s.",
+                    "markup": "Kayle lanza una espada celestial que se detiene en el primer enemigo golpeado, lo que inflige <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+50% PH) (+60% DA adicional)</number> de daño mágico</magicDamage>, <status>ralentiza</status> un <number of=\"SlowPercent\" unit=\"%\">25/29/33/37/41%</number> durante <number of=\"SlowDuration\">2</number> s y elimina un <scaleArmor><number of=\"ShredPercent\" unit=\"%\">15%</number> de la armadura</scaleArmor> y la <scaleMR>resistencia mágica</scaleMR> del objetivo y los enemigos detrás de él durante <number of=\"ShredDuration\">4</number> s."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "KayleQMis",
+                    "speed": 1600,
+                    "width": 75,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KayleW",
+            "name": "Gracia celestial",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Maná",
+            "range": [
+                900
+            ],
+            "summary": "Bendecida por lo divino, Kayle se cura a sí misma y al aliado más cercano, y ambos obtienen velocidad de movimiento.",
+            "description": "Kayle se baña a sí misma y a un campeón aliado con luz, restaura 55/80/105/130/155 (+25% PH) de vida y otorga un 24/28/32/36/40% (+8% / 100 PH) de velocidad de movimiento durante 2 s.",
+            "details": "Si se lanza sin un objetivo, esta habilidad curará al aliado con menos vida dentro del alcance.",
+            "markup": "Kayle se baña a sí misma y a un campeón aliado con luz, restaura <healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% PH)</number> de vida</healing> y otorga un <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/28/32/36/40% (+8% / 100 PH)</number> de velocidad de movimiento</speed> durante <number of=\"HasteDuration\">2</number> s.",
+            "levelUp": [
+                {
+                    "name": "Curación",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Velocidad de movimiento",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Haste": [
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36,
+                    0.4
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "Heal": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "TotalHaste": {
+                    "text": "24/28/32/36/40% (+8% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% / 100 PH",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "55/80/105/130/155 (+25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "Haste": [
+                            0.24,
+                            0.26,
+                            0.28,
+                            0.3,
+                            0.32
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHaste": {
+                            "text": "24/26/28/30/32% (+8% / 100 PH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.24,
+                                        0.26,
+                                        0.28,
+                                        0.3,
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 PH",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle se baña a sí misma y a un campeón aliado con luz, restaura 55/80/105/130/155 (+25% PH) de vida y otorga un 24/26/28/30/32% (+8% / 100 PH) de velocidad de movimiento durante 2 s.",
+                    "markup": "Kayle se baña a sí misma y a un campeón aliado con luz, restaura <healing><number of=\"TotalHeal\">55/80/105/130/155 (+25% PH)</number> de vida</healing> y otorga un <speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">24/26/28/30/32% (+8% / 100 PH)</number> de velocidad de movimiento</speed> durante <number of=\"HasteDuration\">2</number> s."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "targetOrLocation",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KayleE",
+            "name": "Filo purificador",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_e.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "costText": "Sin coste",
+            "range": [
+                550
+            ],
+            "summary": "Pasiva: Virtud, la espada celestial de Kayle, inflige daño mágico adicional a los enemigos que ataca.\nActiva: el próximo ataque de Kayle aplasta a su objetivo con fuego celestial e inflige daño mágico adicional en proporción a la vida que le falte.",
+            "description": "Pasiva: Los ataques infligen 15/20/25/30/35 (+20% PH) (+10% DA adicional) de daño mágico adicional.\nActiva: El siguiente ataque de Kayle es a distancia e inflige un 8/8.5/9/9.5/10% (+1.5% / 100 PH) de daño mágico adicional según la vida que le falte al enemigo. Este ataque mejora cuando Kayle alcanza el nivel 11, lo que provoca que explote cuando alcanza su objetivo e inflija daño a los enemigos cercanos.",
+            "details": "Esta habilidad aplica efectos de impacto y de hechizo. Daño adicional máximo contra monstruos de la jungla: 400.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Los ataques infligen <magicDamage><number of=\"EPassiveTotalDamage\">15/20/25/30/35 (+20% PH) (+10% DA adicional)</number> de daño mágico</magicDamage> adicional.<br><br><spellActive>Activa:</spellActive> El siguiente ataque de Kayle es a distancia e inflige un <magicDamage><number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">8/8.5/9/9.5/10% (+1.5% / 100 PH)</number> de daño mágico adicional según la vida que le falte al enemigo</magicDamage>. Este ataque mejora cuando Kayle alcanza el <scaleLevel>nivel <number of=\"KaylePassive:LevelForPassiveRank2\">11</number></scaleLevel>, lo que provoca que explote cuando alcanza su objetivo e inflija daño a los enemigos cercanos.",
+            "levelUp": [
+                {
+                    "name": "Daño de la pasiva",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Daño por vida que falta",
+                    "text": "8/8.5/9/9.5/10%"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "8/7.5/7/6.5/6"
+                }
+            ],
+            "values": {
+                "ActiveExecutePercent": [
+                    8,
+                    8.5,
+                    9,
+                    9.5,
+                    10
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "ExplosionRadius": [
+                    350
+                ],
+                "MaxExecuteVsMonsters": [
+                    400
+                ],
+                "PassiveAPRatio": [
+                    0.2
+                ],
+                "PassiveBonusADRatio": [
+                    0.1
+                ],
+                "PassiveDamage": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "formulas": {
+                "ActiveTotalExecuteDamage": {
+                    "text": "8/8.5/9/9.5/10% (+1.5% / 100 PH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.095,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 PH",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "EPassiveTotalDamage": {
+                    "text": "15/20/25/30/35 (+20% PH) (+10% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                20,
+                                25,
+                                30,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PH",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% DA adicional",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "KaylePassive:LevelForPassiveRank2": {
+                    "text": "11",
+                    "parts": [
+                        {
+                            "values": [
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "{266027bf}": {
+                    "text": "100% DA",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveExecutePercent": [
+                            6.5,
+                            7,
+                            7.5,
+                            8,
+                            8.5
+                        ],
+                        "PassiveAPRatio": [
+                            0.14
+                        ],
+                        "PassiveBonusADRatio": [
+                            0.07
+                        ],
+                        "PassiveDamage": [
+                            5,
+                            10,
+                            15,
+                            20,
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveTotalExecuteDamage": {
+                            "text": "6.5/7/7.5/8/8.5% (+1.5% / 100 PH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.065,
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 PH",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "EPassiveTotalDamage": {
+                            "text": "5/10/15/20/25 (+14% PH) (+7% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        10,
+                                        15,
+                                        20,
+                                        25
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "14% PH",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7% DA adicional",
+                                    "values": [
+                                        0.07
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Los ataques infligen 5/10/15/20/25 (+14% PH) (+7% DA adicional) de daño mágico adicional.\nActiva: El siguiente ataque de Kayle es a distancia e inflige un 6.5/7/7.5/8/8.5% (+1.5% / 100 PH) de daño mágico adicional según la vida que le falte al enemigo. Este ataque mejora cuando Kayle alcanza el nivel 11, lo que provoca que explote cuando alcanza su objetivo e inflija daño a los enemigos cercanos.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Los ataques infligen <magicDamage><number of=\"EPassiveTotalDamage\">5/10/15/20/25 (+14% PH) (+7% DA adicional)</number> de daño mágico</magicDamage> adicional.<br><br><spellActive>Activa:</spellActive> El siguiente ataque de Kayle es a distancia e inflige un <magicDamage><number of=\"ActiveTotalExecuteDamage\" times=\"100\" unit=\"%\">6.5/7/7.5/8/8.5% (+1.5% / 100 PH)</number> de daño mágico adicional según la vida que le falte al enemigo</magicDamage>. Este ataque mejora cuando Kayle alcanza el <scaleLevel>nivel <number of=\"KaylePassive:LevelForPassiveRank2\">11</number></scaleLevel>, lo que provoca que explote cuando alcanza su objetivo e inflija daño a los enemigos cercanos."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KayleR",
+            "name": "Veredicto divino",
+            "icon": "game/assets/characters/kayle/hud/icons2d/kayle_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100,
+                50,
+                0
+            ],
+            "costText": "100/50/0 Maná",
+            "range": [
+                900
+            ],
+            "summary": "Kayle vuelve invulnerable a un aliado e invoca al antiguo Aspecto de la Justicia para que purifique con una lluvia de espadas sagradas la zona que rodea al objetivo.",
+            "description": "Kayle vuelve invulnerable a un campeón aliado durante 2.5 s. Después, purifica la zona a su alrededor e inflige 200/300/400 (+70% PH) (+100% DA adicional) de daño mágico a los enemigos cercanos.",
+            "markup": "Kayle vuelve invulnerable a un campeón aliado durante <number of=\"InvulnDuration\">2.5</number> s. Después, purifica la zona a su alrededor e inflige <magicDamage><number of=\"TotalDamage\">200/300/400 (+70% PH) (+100% DA adicional)</number> de daño mágico</magicDamage> a los enemigos cercanos.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Tamaño de la zona",
+                    "text": "675/675/775"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "140/110/80"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "100/50/0"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    675,
+                    675,
+                    775
+                ],
+                "Damage": [
+                    200,
+                    300,
+                    400
+                ],
+                "InvulnDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+70% PH) (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage": [
+                            150,
+                            225,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/225/300 (+70% PH) (+100% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% DA adicional",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayle vuelve invulnerable a un campeón aliado durante 2.5 s. Después, purifica la zona a su alrededor e inflige 150/225/300 (+70% PH) (+100% DA adicional) de daño mágico a los enemigos cercanos.",
+                    "markup": "Kayle vuelve invulnerable a un campeón aliado durante <number of=\"InvulnDuration\">2.5</number> s. Después, purifica la zona a su alrededor e inflige <magicDamage><number of=\"TotalDamage\">150/225/300 (+70% PH) (+100% DA adicional)</number> de daño mágico</magicDamage> a los enemigos cercanos."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                900
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Hipercarry",
+        "Autoataque"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01384
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KayleBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KayleCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

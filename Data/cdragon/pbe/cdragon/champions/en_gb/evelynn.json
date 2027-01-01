@@ -1,0 +1,1021 @@
+{
+    "id": 28,
+    "alias": "Evelynn",
+    "name": "Evelynn",
+    "title": "Agony's Embrace",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/28.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 37,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 642,
+        "healthPerLevel": 98,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 42,
+        "manaRegen": 1.622,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 110,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EvelynnPassive",
+            "name": "Demon Shade",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_passive.png",
+            "ranks": 1,
+            "summary": "When out of combat, Evelynn enters Demon Shade. Demon Shade heals Evelynn when she is low on health and grants Camouflage after level 6.",
+            "description": "Evelynn enshrouds herself in her Demon Shade after 4 seconds of not Attacking or using Abilities. Demon Shade restores 15–150 (level 1–18) Health per second while below 250–590 (level 1–18) (+250% AP) Health. From level 6 onward, it also grants Camouflage.\nTaking damage from champions or towers removes Demon Shade for 1.5 seconds.",
+            "details": "Evelynn enshrouds herself in her Demon Shade after 4 seconds of not attacking or using abilities. Demon Shade restores 15–150 (level 1–18) Health per second while below 250–590 (level 1–18) (+250% AP) Health. From level 6 onward, it also grants Camouflage.\nTaking damage from champions or turrets removes Demon Shade for 1.5 seconds.\nCamouflaged units cannot be seen unless an enemy champion is inside their detection radius.",
+            "markup": "Evelynn enshrouds herself in her <keywordMajor>Demon Shade</keywordMajor> after <number of=\"DemonShadeTimer\">4</number> seconds of not Attacking or using Abilities. <keywordMajor>Demon Shade</keywordMajor> restores <healing><number of=\"HealPerSecondTOOLTIP\">15–150 (level 1–18)</number> Health per second</healing> while below <healing><number of=\"HealingThresholdTOOLTIP\">250–590 (level 1–18) (+250% AP)</number> Health</healing>. From level 6 onward, it also grants <keywordStealth>Camouflage</keywordStealth>.<br><br>Taking damage from champions or towers removes <keywordMajor>Demon Shade</keywordMajor> for <number of=\"StealthDropTimer\">1.5</number> seconds.",
+            "values": {
+                "DemonShadeTimer": [
+                    4
+                ],
+                "StealthDropTimer": [
+                    1.5
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HealPerSecondTOOLTIP": {
+                    "text": "15–150 (level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                22.9412,
+                                30.8824,
+                                38.8235,
+                                46.7647,
+                                54.7059,
+                                62.6471,
+                                70.5882,
+                                78.5294,
+                                86.4706,
+                                94.4118,
+                                102.353,
+                                110.294,
+                                118.235,
+                                126.176,
+                                134.118,
+                                142.059,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "HealingThresholdTOOLTIP": {
+                    "text": "250–590 (level 1–18) (+250% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                250,
+                                270,
+                                290,
+                                310,
+                                330,
+                                350,
+                                370,
+                                390,
+                                410,
+                                430,
+                                450,
+                                470,
+                                490,
+                                510,
+                                530,
+                                550,
+                                570,
+                                590
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% AP",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EvelynnQ",
+            "name": "Hate Spike",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Evelynn strikes out with her Lasher, dealing damage to the first unit hit. Then, Evelynn can shoot a line of spikes at nearby foes a few times.",
+            "description": "Evelynn strikes with her Lasher, dealing 25/30/35/40/45 (+25% AP) magic damage to the first enemy hit and causing Evelynn's next 3 Attacks or Abilities on that unit to deal an additional 15/25/35/45/55 (+25% AP) magic damage. Evelynn can Recast this Ability up to 3 times.\nRecast: Evelynn fires spikes through the nearest enemy, dealing 25/30/35/40/45 (+25% AP) magic damage to all enemies hit.",
+            "details": "The spikes prioritizes the target Evelynn is attacking.",
+            "markup": "Evelynn strikes with her Lasher, dealing <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% AP)</number> magic damage</magicDamage> to the first enemy hit and causing Evelynn's next 3 Attacks or Abilities on that unit to deal an additional <magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% AP)</number> magic damage</magicDamage>. Evelynn can <recast>Recast</recast> this Ability up to <number of=\"QStackCount\">3</number> times.<br><br><recast>Recast:</recast> Evelynn fires spikes through the nearest enemy, dealing <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% AP)</number> magic damage</magicDamage> to all enemies hit.",
+            "levelUp": [
+                {
+                    "name": "Lasher and Spike Damage",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Bonus Damage",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BonusDamageAPRatio": [
+                    0.25
+                ],
+                "BonusDamageBase": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "CooldownRefund": [
+                    0.5
+                ],
+                "FakeCD": [
+                    4
+                ],
+                "HateSpikeAPRatio": [
+                    0.25
+                ],
+                "HateSpikeBaseDamage": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "MissileBaseDamage": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MonsterPercentRefund": [
+                    0
+                ],
+                "QStackCount": [
+                    3
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "25/30/35/40/45 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "15/25/35/45/55 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamageAPRatio": [
+                            0.4
+                        ],
+                        "BonusDamageBase": [
+                            20,
+                            30,
+                            40,
+                            50,
+                            60
+                        ],
+                        "HateSpikeAPRatio": [
+                            0.35
+                        ],
+                        "HateSpikeBaseDamage": [
+                            35,
+                            45,
+                            55,
+                            65,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "35/45/55/65/75 (+35% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% AP",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalBonusDamage": {
+                            "text": "20/30/40/50/60 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Evelynn strikes with her Lasher, dealing 35/45/55/65/75 (+35% AP) magic damage to the first enemy hit and causing Evelynn's next 3 Attacks or Abilities on that unit to deal an additional 20/30/40/50/60 (+40% AP) magic damage. Evelynn can Recast this Ability up to 3 times.\nRecast: Evelynn fires spikes through the nearest enemy, dealing 35/45/55/65/75 (+35% AP) magic damage to all enemies hit.",
+                    "markup": "Evelynn strikes with her Lasher, dealing <magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% AP)</number> magic damage</magicDamage> to the first enemy hit and causing Evelynn's next 3 Attacks or Abilities on that unit to deal an additional <magicDamage><number of=\"TotalBonusDamage\">20/30/40/50/60 (+40% AP)</number> magic damage</magicDamage>. Evelynn can <recast>Recast</recast> this Ability up to <number of=\"QStackCount\">3</number> times.<br><br><recast>Recast:</recast> Evelynn fires spikes through the nearest enemy, dealing <magicDamage><number of=\"MissileDamage\">35/45/55/65/75 (+35% AP)</number> magic damage</magicDamage> to all enemies hit."
+                },
+                "URF": {
+                    "values": {
+                        "QStackCount": [
+                            10
+                        ]
+                    },
+                    "description": "Evelynn strikes with her Lasher, dealing 25/30/35/40/45 (+25% AP) magic damage to the first enemy hit and causing Evelynn's next 3 Attacks or Abilities on that unit to deal an additional 15/25/35/45/55 (+25% AP) magic damage. Evelynn can Recast this Ability up to 10 times.\nRecast: Evelynn fires spikes through the nearest enemy, dealing 25/30/35/40/45 (+25% AP) magic damage to all enemies hit.",
+                    "markup": "Evelynn strikes with her Lasher, dealing <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% AP)</number> magic damage</magicDamage> to the first enemy hit and causing Evelynn's next 3 Attacks or Abilities on that unit to deal an additional <magicDamage><number of=\"TotalBonusDamage\">15/25/35/45/55 (+25% AP)</number> magic damage</magicDamage>. Evelynn can <recast>Recast</recast> this Ability up to <number of=\"QStackCount\">10</number> times.<br><br><recast>Recast:</recast> Evelynn fires spikes through the nearest enemy, dealing <magicDamage><number of=\"MissileDamage\">25/30/35/40/45 (+25% AP)</number> magic damage</magicDamage> to all enemies hit."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EvelynnQ",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        800
+                    ]
+                },
+                {
+                    "spell": "EvelynnQDebuffCircleMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "EvelynnQLineMissile",
+                    "movement": "accelerating",
+                    "speed": 3000,
+                    "width": 90,
+                    "minSpeed": 800,
+                    "maxSpeed": 3000,
+                    "acceleration": -4200,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EvelynnW",
+            "name": "Allure",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "summary": "Evelynn curses her target, causing her next attack or spell after a delay to charm her target and reduce their magic resist.",
+            "description": "Evelynn marks a champion or monster for 5 seconds. If Evelynn hits the target with an Attack or Ability, she will expunge the mark, refund its cost, and Slow the target by 45% for 0.75 seconds.\nIf the mark lasts at least 2.5 seconds, expunging it has extra effects:\n• Against champions: Charms them for 1.25/1.5/1.75/2/2.25 second(s) and removes 35/37.5/40/42.5/45% Magic Resist for 4 seconds.\n• Against monsters: Charms them for 3/3.25/3.5/3.75/4 seconds and deals 250/300/350/400/450 (+60% AP) magic damage.",
+            "details": "Using this Ability does not remove Evelynn from Demon Shade.",
+            "markup": "Evelynn marks a champion or monster for 5 seconds. If Evelynn hits the target with an Attack or Ability, she will expunge the mark, refund its cost, and <status>Slow</status> the target by <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number> for <number of=\"SlowDuration\">0.75</number> seconds.<br><br>If the mark lasts at least 2.5 seconds, expunging it has extra effects:<li>Against champions: <status>Charms</status> them for <number of=\"CharmDuration\">1.25/1.5/1.75/2/2.25</number> second(s) and removes <scaleMR><number of=\"MRShred\" times=\"100\" unit=\"%\">35/37.5/40/42.5/45%</number> Magic Resist</scaleMR> for <number of=\"ShredDuration\">4</number> seconds.<li>Against monsters: <status>Charms</status> them for <number of=\"MonsterCharm\">3/3.25/3.5/3.75/4</number> seconds and deals <magicDamage><number of=\"MonsterDamageTotalTOOLTIP\">250/300/350/400/450 (+60% AP)</number> magic damage</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Charm Duration",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Monster Charm Duration",
+                    "text": "3/3.25/3.5/3.75/4"
+                },
+                {
+                    "name": "Magic Resist Shred",
+                    "text": "35/37.5/40/42.5/45%"
+                },
+                {
+                    "name": "Monster Damage",
+                    "text": "250/300/350/400/450"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Range",
+                    "text": "1200/1300/1400/1500/1600"
+                }
+            ],
+            "values": {
+                "ActualCD": [
+                    15,
+                    14,
+                    13,
+                    12,
+                    11
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CharmDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "MRShred": [
+                    0.35,
+                    0.375,
+                    0.4,
+                    0.425,
+                    0.45
+                ],
+                "MonsterCharm": [
+                    3,
+                    3.25,
+                    3.5,
+                    3.75,
+                    4
+                ],
+                "MonsterDamage": [
+                    250,
+                    300,
+                    350,
+                    400,
+                    450
+                ],
+                "MonsterExtraCharm": [
+                    2
+                ],
+                "NonCharmSlowDuration": [
+                    1.5
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowAmount": [
+                    0.45
+                ],
+                "SlowDuration": [
+                    0.75
+                ],
+                "SlowDuringCharm": [
+                    -0.45
+                ],
+                "TOOLTIP_ONLY_VARS": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MonsterDamageTotalTOOLTIP": {
+                    "text": "250/300/350/400/450 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                300,
+                                350,
+                                400,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "EvelynnWMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1200,
+                1300,
+                1400,
+                1500,
+                1600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EvelynnE",
+            "name": "Whiplash",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                210
+            ],
+            "summary": "Evelynn whips her target with her Lasher, dealing damage. She then gains Move Speed for a short duration.",
+            "description": "Evelynn whips an enemy, dealing 60/90/120/150/180 plus 3% (+1.5% / 100 AP) max Health magic damage. Evelynn gains 30/35/40/45/50% Move Speed for 2 seconds.\nEntering Demon Shade refreshes this Ability's cooldown and empowers it. When this Ability is empowered, Evelynn dashes to the target and deals 80/120/160/200/240 plus 4% (+2.5% / 100 AP) max Health magic damage to her target and everyone she passes through instead.",
+            "details": "This Ability applies On-Hit Effects to the targeted enemy.",
+            "markup": "Evelynn whips an enemy, dealing <magicDamage><number of=\"BaseDamage\">60/90/120/150/180</number> plus <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">3% (+1.5% / 100 AP)</number> max Health magic damage</magicDamage>. Evelynn gains <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> Move Speed</speed> for <number of=\"SpeedDuration\">2</number> seconds.<br><br>Entering <keywordMajor>Demon Shade</keywordMajor> refreshes this Ability's cooldown and empowers it. When this Ability is empowered, Evelynn dashes to the target and deals <magicDamage><number of=\"EmpoweredDamage\">80/120/160/200/240</number> plus <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">4% (+2.5% / 100 AP)</number> max Health magic damage</magicDamage> to her target and everyone she passes through instead.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Empowered Damage",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BasePercentHealth": [
+                    3
+                ],
+                "EmpoweredDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "EmpoweredPercentHealth": [
+                    4
+                ],
+                "MSDuration": [
+                    2
+                ],
+                "MonsterCap": [
+                    450
+                ],
+                "MonsterDamageCamp": [
+                    450
+                ],
+                "MoveSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SpeedDuration": [
+                    2
+                ],
+                "TOOLTIP_ONLY": [
+                    0
+                ]
+            },
+            "formulas": {
+                "PercentHealthBaseTOOLTIP": {
+                    "text": "3% (+1.5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 AP",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthEmpoweredTOOLTIP": {
+                    "text": "4% (+2.5% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% / 100 AP",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePercentHealth": [
+                            4
+                        ],
+                        "EmpoweredPercentHealth": [
+                            6
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHealthBaseTOOLTIP": {
+                            "text": "4% (+1.5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.5% / 100 AP",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHealthEmpoweredTOOLTIP": {
+                            "text": "6% (+2.5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2.5% / 100 AP",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Evelynn whips an enemy, dealing 60/90/120/150/180 plus 4% (+1.5% / 100 AP) max Health magic damage. Evelynn gains 30/35/40/45/50% Move Speed for 2 seconds.\nEntering Demon Shade refreshes this Ability's cooldown and empowers it. When this Ability is empowered, Evelynn dashes to the target and deals 80/120/160/200/240 plus 6% (+2.5% / 100 AP) max Health magic damage to her target and everyone she passes through instead.",
+                    "markup": "Evelynn whips an enemy, dealing <magicDamage><number of=\"BaseDamage\">60/90/120/150/180</number> plus <number of=\"PercentHealthBaseTOOLTIP\" times=\"100\" unit=\"%\">4% (+1.5% / 100 AP)</number> max Health magic damage</magicDamage>. Evelynn gains <speed><number of=\"SpeedAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> Move Speed</speed> for <number of=\"SpeedDuration\">2</number> seconds.<br><br>Entering <keywordMajor>Demon Shade</keywordMajor> refreshes this Ability's cooldown and empowers it. When this Ability is empowered, Evelynn dashes to the target and deals <magicDamage><number of=\"EmpoweredDamage\">80/120/160/200/240</number> plus <number of=\"PercentHealthEmpoweredTOOLTIP\" times=\"100\" unit=\"%\">6% (+2.5% / 100 AP)</number> max Health magic damage</magicDamage> to her target and everyone she passes through instead."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                210
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EvelynnR",
+            "name": "Last Caress",
+            "icon": "game/assets/characters/evelynn/hud/icons2d/evelynn_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Evelynn briefly goes untargetable and decimates the area in front of her before warping backwards a long distance.",
+            "description": "Evelynn unleashes her demonic energy, dealing heavy damage, becoming Untargetable and teleporting backwards. She deals 125/250/375 (+75% AP) magic damage, increased to 300/600/900 (+180% AP) against enemies below 30% Health. Upon cast, set Demon Shade to a 1.25 second cooldown.",
+            "details": "Untargetable units won't be affected by enemy Attacks or Abilities unless they've already been hit by them.",
+            "markup": "Evelynn unleashes her demonic energy, dealing heavy damage, becoming Untargetable and teleporting backwards. She deals <magicDamage><number of=\"Damage\">125/250/375 (+75% AP)</number> magic damage</magicDamage>, increased to <magicDamage><number of=\"CritDamage\">300/600/900 (+180% AP)</number></magicDamage> against enemies below <healing>30% Health</healing>. Upon cast, set Demon Shade to a 1.25 second cooldown.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "Empowered Damage",
+                    "text": "300/600/900"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "CritBonus": [
+                    1.4
+                ],
+                "CritMultiplier": [
+                    2.4
+                ],
+                "CritTreshold": [
+                    0.3
+                ],
+                "PassiveReset": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "300/600/900 (+180% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                600,
+                                900
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "180% AP",
+                            "values": [
+                                1.8
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "125/250/375 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "EvelynnRTrail",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Stealth",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01516
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EvelynnBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "EvelynnCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack2",
+            "probability": 0.1,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "EvelynnBasicAttack3",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

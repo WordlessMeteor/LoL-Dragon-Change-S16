@@ -1,0 +1,1001 @@
+{
+    "id": 234,
+    "alias": "Viego",
+    "name": "Viego",
+    "title": "Il Re in rovina",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/234.png",
+    "stats": {
+        "acquisitionRange": 775,
+        "armor": 34,
+        "armorPerLevel": 4.6,
+        "attackDamage": 57,
+        "attackDamagePerLevel": 4,
+        "attackRange": 200,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 109,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 100,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ViegoPassive",
+            "name": "Dominio spirituale",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_passive.png",
+            "ranks": 1,
+            "summary": "I nemici che muoiono davanti a Viego diventano spettri. Attaccando uno spettro Viego può prendere temporaneamente il controllo del cadavere del nemico, curandosi per una percentuale della salute massima del bersaglio e ottenendo accesso ai suoi oggetti e alle sue abilità di base. La suprema del bersaglio viene sostituita con un lancio gratuito della suprema di Viego.",
+            "description": "Le anime dei campioni nemici che muoiono entro 3 secondi dopo essere stati colpiti da Viego diventano spettri. Viego può attaccare gli spettri per possederli, ripristinando 2% (+2% / 100 potere magico) (+2.5% / 100 attacco fisico bonus) (+5% × velocità d'attacco bonus) (+0.4% / 100 salute bonus) della salute massima del nemico e accedendo alle sue abilità di base, ai suoi attacchi base e ai suoi oggetti per 10 secondi. Durante questo periodo di tempo, Viego sostituisce la suprema del nemico posseduto con un lancio gratuito della propria e guadagna 10% velocità di movimento verso i campioni nemici.",
+            "details": "Durante la possessione Viego conserva i suoi incantesimi dell'evocatore, le sue rune e i suoi trinket, e non può usare oggetti attivi o consumabili. I tempi di ricarica degli oggetti passivi sono condivisi fra tutte le possessioni.",
+            "markup": "Le anime dei campioni nemici che muoiono entro <number of=\"TakedownWindow\">3</number> secondi dopo essere stati colpiti da Viego diventano spettri. Viego può attaccare gli spettri per <keywordMajor>possederli</keywordMajor>, ripristinando <healing><number of=\"PercentHealthHeal\" unit=\"%\">2% (+2% / 100 potere magico) (+2.5% / 100 attacco fisico bonus) (+5% × velocità d'attacco bonus) (+0.4% / 100 salute bonus)</number> della salute massima del nemico</healing> e accedendo alle sue abilità di base, ai suoi attacchi base e ai suoi oggetti per <number of=\"TransformDuration\">10</number> secondi. Durante questo periodo di tempo, Viego sostituisce la suprema del nemico posseduto con un lancio gratuito della propria e guadagna <speed><number of=\"MoveSpeedPercent\" times=\"100\" unit=\"%\">10%</number> velocità di movimento</speed> verso i campioni nemici.",
+            "values": {
+                "BaseHealPercent": [
+                    2
+                ],
+                "InvulnTimeWhileAttackingSoul": [
+                    1
+                ],
+                "MoveSpeedPercent": [
+                    0.1
+                ],
+                "SoulDuration": [
+                    8
+                ],
+                "TakedownWindow": [
+                    3
+                ],
+                "TransformDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PercentHealthHeal": {
+                    "text": "2 (+2% potere magico) (+2.5% attacco fisico bonus) (+5 × velocità d'attacco bonus) (+0.4% salute bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% potere magico",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% attacco fisico bonus",
+                            "values": [
+                                0.025
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "5 × velocità d'attacco bonus",
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% salute bonus",
+                            "values": [
+                                0.004
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ViegoQ",
+            "name": "Lama del re in rovina",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5,
+                4.5,
+                4,
+                3.5,
+                3
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                600
+            ],
+            "summary": "La lama spettrale di Viego infligge passivamente sul colpo danni bonus pari a una percentuale della salute attuale e colpisce due volte i nemici che Viego ha colpito di recente con un'abilità, sottraendo salute.\nAttivando questa abilità Viego esegue un affondo con lo spadone, impalando i nemici di fronte a sé.",
+            "description": "Passiva: gli attacchi di Viego infliggono un 2/3/4/5/6% della salute attuale in danni fisici aggiuntivi. Il suo primo attacco base contro un nemico che ha da poco danneggiato con un'abilità colpisce una seconda volta, infliggendo 20% attacco fisico (+15% potere magico) danni fisici e ripristinando un 150% dei danni inflitti come salute. Questi bonus permangono durante la possessione.\nAttiva: Viego affonda l'arma, infliggendo 25/40/55/70/85 (+70% attacco fisico) (+15/24/33/42/51 × probabilità di colpo critico) (+42% attacco fisico × probabilità di colpo critico) danni fisici.",
+            "details": "Il secondo colpo può essere critico, applica effetti sul colpo mentre non possiede un nemico. La sua guarigione si riduce a un 125% contro i mostri della giungla e a un 100% contro i minion.\nI danni sul colpo bonus possono infliggere copi critici per 3.4/5.1/6.8/8.5/10.2% salute attuale e infliggono un minimo di 10/15/20/25/30 danni. Infligge al massimo 80 danni fisici ai mostri della giungla.\nIl tempo di lancio di questa abilità si riduce con la velocità d'attacco. I danni crescono con la probabilità di colpo critico e i danni hanno un 60% dell'efficacia.",
+            "markup": "<spellPassive>Passiva:</spellPassive> gli attacchi di Viego infliggono un <physicalDamage><number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> della salute attuale in danni fisici</physicalDamage> aggiuntivi. Il suo primo attacco base contro un nemico che ha da poco danneggiato con un'abilità colpisce una seconda volta, infliggendo <physicalDamage><number of=\"SecondAttackDamage\">20% attacco fisico (+15% potere magico)</number> danni fisici</physicalDamage> e ripristinando un <healing><number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> dei danni inflitti come salute.</healing> Questi bonus permangono durante la <keywordMajor>possessione</keywordMajor>.<br><br><spellActive>Attiva:</spellActive> Viego affonda l'arma, infliggendo <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% attacco fisico) (+15/24/33/42/51 × probabilità di colpo critico) (+42% attacco fisico × probabilità di colpo critico)</number> danni fisici</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "% salute attuale",
+                    "text": "2/3/4/5/6%"
+                },
+                {
+                    "name": "Danni salute minimi attuali",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "5/4.5/4/3.5/3"
+                }
+            ],
+            "values": {
+                "ActiveADRatio": [
+                    0.7
+                ],
+                "ActiveCritMod": [
+                    0.6
+                ],
+                "BonusDamageVsMonsters": [
+                    0
+                ],
+                "Damage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "HealModVsChamps": [
+                    1.5
+                ],
+                "HealModVsMinions": [
+                    1
+                ],
+                "HealModVsMonsters": [
+                    1.25
+                ],
+                "HealthCritMod": [
+                    0.7
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MinDamageOnHit": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "MonsterCapOnHit": [
+                    80
+                ],
+                "PercentHealthOnHit": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "RectangleRange": [
+                    600
+                ],
+                "RectangleWidth": [
+                    125
+                ],
+                "SecondAttackAPRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "HealthCritDamage": {
+                    "text": "3.4/5.1/6.8/8.5/10.2%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.006,
+                                0.009,
+                                0.012,
+                                0.015,
+                                0.018
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "2.8/4.2/5.6/7/8.4%",
+                            "values": [
+                                0.014,
+                                0.021,
+                                0.028,
+                                0.035,
+                                0.042
+                            ]
+                        }
+                    ]
+                },
+                "SecondAttackDamage": {
+                    "text": "20% attacco fisico (+15% potere magico)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% attacco fisico",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% potere magico",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "25/40/55/70/85 (+70% attacco fisico) (+15/24/33/42/51 × probabilità di colpo critico) (+42% attacco fisico × probabilità di colpo critico)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "70% attacco fisico",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-42% attacco fisico × probabilità di colpo critico",
+                            "values": [
+                                -0.42
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "84% attacco fisico × probabilità di colpo critico",
+                            "values": [
+                                0.42
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-15/-24/-33/-42/-51 × probabilità di colpo critico",
+                            "values": [
+                                -15,
+                                -24,
+                                -33,
+                                -42,
+                                -51
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "30/48/66/84/102 × probabilità di colpo critico",
+                            "values": [
+                                15,
+                                24,
+                                33,
+                                42,
+                                51
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealthOnHit": {
+                    "text": "2/3/4/5/6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondAttackAPRatio": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "SecondAttackDamage": {
+                            "text": "20% attacco fisico (+30% potere magico)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "20% attacco fisico",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% potere magico",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiva: gli attacchi di Viego infliggono un 2/3/4/5/6% della salute attuale in danni fisici aggiuntivi. Il suo primo attacco base contro un nemico che ha da poco danneggiato con un'abilità colpisce una seconda volta, infliggendo 20% attacco fisico (+30% potere magico) danni fisici e ripristinando un 150% dei danni inflitti come salute. Questi bonus permangono durante la possessione.\nAttiva: Viego affonda l'arma, infliggendo 25/40/55/70/85 (+70% attacco fisico) (+15/24/33/42/51 × probabilità di colpo critico) (+42% attacco fisico × probabilità di colpo critico) danni fisici.",
+                    "markup": "<spellPassive>Passiva:</spellPassive> gli attacchi di Viego infliggono un <physicalDamage><number of=\"TotalPercentHealthOnHit\" times=\"100\" unit=\"%\">2/3/4/5/6%</number> della salute attuale in danni fisici</physicalDamage> aggiuntivi. Il suo primo attacco base contro un nemico che ha da poco danneggiato con un'abilità colpisce una seconda volta, infliggendo <physicalDamage><number of=\"SecondAttackDamage\">20% attacco fisico (+30% potere magico)</number> danni fisici</physicalDamage> e ripristinando un <healing><number of=\"HealModVsChamps\" times=\"100\" unit=\"%\">150%</number> dei danni inflitti come salute.</healing> Questi bonus permangono durante la <keywordMajor>possessione</keywordMajor>.<br><br><spellActive>Attiva:</spellActive> Viego affonda l'arma, infliggendo <physicalDamage><number of=\"TotalDamage\">25/40/55/70/85 (+70% attacco fisico) (+15/24/33/42/51 × probabilità di colpo critico) (+42% attacco fisico × probabilità di colpo critico)</number> danni fisici</physicalDamage>."
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ViegoW",
+            "name": "Fauci spettrali",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "costText": "Nessun costo",
+            "summary": "Viego si carica e scatta in avanti, sprigionando una sfera di Nebbia Oscura concentrata che stordisce il primo nemico colpito.",
+            "description": "Inizio caricamento: Viego inizia a concentrare la nebbia, rallentandosi del 10%.\nRilascio: Viego scatta in avanti e scaglia la nebbia concentrata, che infligge 80/135/190/245/300 (+100% potere magico) danni magici al primo nemico colpito e lo stordisce da 0.25 a 1.25 secondi in base al tempo di carica.",
+            "details": "Il tempo di ricarica di questa abilità è fissato a 3 secondi quando viene interrotta.",
+            "markup": "<charge>Inizio caricamento:</charge> Viego inizia a concentrare la nebbia, <status>rallentandosi</status> del <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>Rilascio:</release> Viego scatta in avanti e scaglia la nebbia concentrata, che infligge <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+100% potere magico)</number> danni magici</magicDamage> al primo nemico colpito e lo <status>stordisce</status> da <number of=\"StunDuration\">0.25</number> a <number of=\"MaxStunTT\">1.25</number> secondi in base al tempo di carica.<br>",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "80/135/190/245/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "CDWheninterrupted": [
+                    3
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "DashDistance": [
+                    300
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "MaxBonusMissileRange": [
+                    400
+                ],
+                "MaxChargeTime": [
+                    3
+                ],
+                "MaxStunTT": [
+                    1.25
+                ],
+                "MinMissileRange": [
+                    500
+                ],
+                "SelfSlowPercent": [
+                    0.1
+                ],
+                "StunDuration": [
+                    0.25
+                ],
+                "StunMultPercent": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+100% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% potere magico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/135/190/245/300 (+150% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        135,
+                                        190,
+                                        245,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% potere magico",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Inizio caricamento: Viego inizia a concentrare la nebbia, rallentandosi del 10%.\nRilascio: Viego scatta in avanti e scaglia la nebbia concentrata, che infligge 80/135/190/245/300 (+150% potere magico) danni magici al primo nemico colpito e lo stordisce da 0.25 a 1.25 secondi in base al tempo di carica.",
+                    "markup": "<charge>Inizio caricamento:</charge> Viego inizia a concentrare la nebbia, <status>rallentandosi</status> del <number of=\"SelfSlowPercent\" times=\"100\" unit=\"%\">10%</number>.<br><br><release>Rilascio:</release> Viego scatta in avanti e scaglia la nebbia concentrata, che infligge <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+150% potere magico)</number> danni magici</magicDamage> al primo nemico colpito e lo <status>stordisce</status> da <number of=\"StunDuration\">0.25</number> a <number of=\"MaxStunTT\">1.25</number> secondi in base al tempo di carica.<br>"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "ViegoWMis",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ViegoE",
+            "name": "Sentiero della mietitura",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_e.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                750
+            ],
+            "summary": "Viego ordina alla Nebbia Oscura di infestare e circondare un'area di terreno. Viego può nascondersi nella nebbia come uno spettro, guadagnando mimesi, velocità di movimento e velocità d'attacco.",
+            "description": "Viego manda uno spettro a infestare la prima area di terreno colpita, ricoprendola di nebbia per 8 secondi. Mentre è al suo interno, Viego ottiene mimesi, 25/27.5/30/32.5/35% (+4% / 100 potere magico) velocità di movimento e 30/35/40/45/50% velocità d'attacco.",
+            "details": "Le unità mimetizzate non possono essere viste a meno che un campione nemico non sia all'interno del loro raggio di individuazione.\nViego si rivela per 0.6 secondi ogni volta che attacca o usa un'abilità.",
+            "markup": "Viego manda uno spettro a infestare la prima area di terreno colpita, ricoprendola di nebbia per <number of=\"MistDuration\">8</number> secondi. Mentre è al suo interno, Viego ottiene <keywordStealth>mimesi</keywordStealth>, <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+4% / 100 potere magico)</number> velocità di movimento</speed> e <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> velocità d'attacco</attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Velocità di movimento",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Velocità d'attacco",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "CamoRadius": [
+                    450
+                ],
+                "MSAPRatio": [
+                    0.0004
+                ],
+                "MistDuration": [
+                    8
+                ],
+                "MoveSpeed": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "RestealthTime": [
+                    0.6
+                ],
+                "RestealthTimeAfterHittingLargeMonster": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalMovespeed": {
+                    "text": "25/27.5/30/32.5/35% (+4% / 100 potere magico)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.275,
+                                0.3,
+                                0.325,
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 potere magico",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSAPRatio": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "TotalMovespeed": {
+                            "text": "25/27.5/30/32.5/35% (+5% / 100 potere magico)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 potere magico",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Viego manda uno spettro a infestare la prima area di terreno colpita, ricoprendola di nebbia per 8 secondi. Mentre è al suo interno, Viego ottiene mimesi, 25/27.5/30/32.5/35% (+5% / 100 potere magico) velocità di movimento e 30/35/40/45/50% velocità d'attacco.",
+                    "markup": "Viego manda uno spettro a infestare la prima area di terreno colpita, ricoprendola di nebbia per <number of=\"MistDuration\">8</number> secondi. Mentre è al suo interno, Viego ottiene <keywordStealth>mimesi</keywordStealth>, <speed><number of=\"TotalMovespeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+5% / 100 potere magico)</number> velocità di movimento</speed> e <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> velocità d'attacco</attackSpeed>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ViegoEMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        775
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMis",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwise",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisCounterClockwiseHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                },
+                {
+                    "spell": "ViegoEWallFollowMisHead",
+                    "movement": "wall",
+                    "speed": 1200,
+                    "width": 130,
+                    "castRange": [
+                        1550
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ViegoR",
+            "name": "Vendetta lacerante",
+            "icon": "game/assets/characters/viego/hud/icons2d/viego_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                500
+            ],
+            "summary": "Viego si teletrasporta in un punto vicino e giustizia un campione al suo arrivo, trapassandogli il cuore e generando un'onda d'urto che spinge via i suoi alleati.",
+            "description": "Viego libera qualsiasi anima stia possedendo e si teletrasporta. Al suo arrivo attacca il campione con la percentuale di salute minore, rallentandolo brevemente del 99% e infliggendogli 120% attacco fisico (+84% attacco fisico × probabilità di colpo critico) (+12/16/20% (+5% / 100 attacco fisico bonus) salute mancante) danni fisici. Gli altri nemici vicini vengono respinti e subiscono 120% attacco fisico (+84% attacco fisico × probabilità di colpo critico) danni fisici.",
+            "details": "Questa abilità applica gli effetti sul colpo al bersaglio principale e gli effetti delle abilità a tutti gli altri.\nI danni crescono con la probabilità di colpo critico e i danni hanno un 70% dell'efficacia.",
+            "markup": "Viego libera qualsiasi anima stia <keywordMajor>possedendo</keywordMajor> e si teletrasporta. Al suo arrivo attacca il campione con la percentuale di salute minore, <status>rallentandolo</status> brevemente del <number of=\"SlowPercent\" times=\"100\" unit=\"%\">99%</number> e infliggendogli <physicalDamage><number of=\"TotalDamage\">120% attacco fisico (+84% attacco fisico × probabilità di colpo critico)</number> (+<number of=\"TotalPercentHealth\" unit=\"%\">12/16/20% (+5% / 100 attacco fisico bonus)</number> salute mancante) danni fisici</physicalDamage>. Gli altri nemici vicini vengono <status>respinti</status> e subiscono <physicalDamage><number of=\"TotalDamage\">120% attacco fisico (+84% attacco fisico × probabilità di colpo critico)</number> danni fisici</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni salute mancante",
+                    "text": "12/16/20%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "CritMod": [
+                    0.7
+                ],
+                "KnockbackBonusRange": [
+                    100
+                ],
+                "KnockbackGravity": [
+                    15
+                ],
+                "KnockbackSpeed": [
+                    1000
+                ],
+                "LockoutTime": [
+                    1.5
+                ],
+                "MaxHealthDamage": [
+                    12,
+                    16,
+                    20
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    0.99
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120% attacco fisico (+84% attacco fisico × probabilità di colpo critico)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% attacco fisico",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-84% attacco fisico × probabilità di colpo critico",
+                            "values": [
+                                -0.84
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "168% attacco fisico × probabilità di colpo critico",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "12/16/20 (+5% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                16,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% attacco fisico bonus",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.6666667,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mutaforma",
+        "Duellante"
+    ],
+    "since": "11.2",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.04051
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ViegoBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "ViegoCritAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ViegoBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

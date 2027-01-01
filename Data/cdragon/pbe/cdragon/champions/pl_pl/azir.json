@@ -1,0 +1,1063 @@
+{
+    "id": 268,
+    "alias": "Azir",
+    "name": "Azir",
+    "title": "Imperator Pustyni",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/268.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 700,
+        "armor": 25,
+        "armorPerLevel": 5,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 5,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 108,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 320,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AzirPassive",
+            "name": "Dziedzictwo Shurimy",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_passive.png",
+            "ranks": 1,
+            "cooldown": [
+                90
+            ],
+            "range": [
+                700
+            ],
+            "summary": "Azir może stworzyć Słoneczny Dysk na ruinach sojuszniczej lub wrogiej wieży.",
+            "description": "Azir może wznieść Słoneczny Dysk na ruinach wieży w alei. Słoneczny Dysk zadaje 230–410 (Poziom 1–18) (+40% mocy umiejętności) pkt. obrażeń magicznych i posiada 30–90 (Poziom 1–18) pkt. pancerza i odporności na magię, lecz znika po upływie 45 sek.",
+            "details": "Tą umiejętnością nie można namierzyć wrogich wież Nexusa ani inhibitorów.\nSłoneczny Dysk traci 100 pkt. pancerza i odporności na magię, jeśli nie żyjesz lub jesteś zbyt daleko.",
+            "markup": "Azir może wznieść <keywordMajor>Słoneczny Dysk</keywordMajor> na ruinach wieży w alei. <keywordMajor>Słoneczny Dysk</keywordMajor> zadaje <magicDamage><number of=\"TowerDamage\">230–410 (Poziom 1–18) (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i posiada <number of=\"BonusResists\">30–90 (Poziom 1–18)</number> pkt. <scaleArmor>pancerza</scaleArmor> i <scaleMR>odporności na magię</scaleMR>, lecz znika po upływie <number of=\"TowerDisintegrationTime\">45</number> sek.",
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "SoldierDeactivationRange": [
+                    660
+                ],
+                "SoldierStabRange": [
+                    350
+                ],
+                "TowerDisintegrationTime": [
+                    45
+                ]
+            },
+            "formulas": {
+                "BonusResists": {
+                    "text": "30–90 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamage": {
+                    "text": "230–410 (Poziom 1–18) (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                230,
+                                230,
+                                230,
+                                230,
+                                230,
+                                230,
+                                245,
+                                260,
+                                275,
+                                290,
+                                305,
+                                320,
+                                335,
+                                350,
+                                365,
+                                380,
+                                395,
+                                410
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                700
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AzirQWrapper",
+            "name": "Piaskowy Szturm",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                740
+            ],
+            "summary": "Azir wysyła wszystkich Piaskowych Żołnierzy w wybrane miejsce. Piaskowi żołnierze zadają obrażenia magiczne trafionym wrogom i spowalniają ich na 1 sekundę.",
+            "description": "Azir wysyła wszystkich Piaskowych Żołnierzy na wskazany obszar. Zadają oni 75/95/115/135/155 (+35/40/45/50/55% mocy umiejętności) pkt. obrażeń magicznych wrogom, przez których przenikają, i spowalniają ich o 25% na 1 sek.",
+            "details": "Wrogowie trafieni przez wielu Piaskowych Żołnierzy nie otrzymają dodatkowych obrażeń.",
+            "markup": "Azir wysyła wszystkich <keywordMajor>Piaskowych Żołnierzy</keywordMajor> na wskazany obszar. Zadają oni <magicDamage><number of=\"TotalDamage\">75/95/115/135/155 (+35/40/45/50/55% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wrogom, przez których przenikają, i <status>spowalniają</status> ich o <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">25%</number> na 1 sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Całkowite skalowanie z mocą umiejętności",
+                    "text": "35/40/45/50/55%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "SlowAmount": [
+                    -0.25
+                ],
+                "SoldierDashSpeed": [
+                    1600
+                ],
+                "SoldierFormationClumpDistance": [
+                    200
+                ],
+                "SpearLength": [
+                    325
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/95/115/135/155 (+35/40/45/50/55% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/40/45/50/55% mocy umiejętności",
+                            "values": [
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                720
+            ],
+            "displayRange": [
+                740
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AzirW",
+            "name": "Powstańcie!",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                40,
+                35,
+                30,
+                25,
+                20
+            ],
+            "costText": "40/35/30/25/20 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "range": [
+                525
+            ],
+            "summary": "Azir przywołuje Piaskowego Żołnierza, który atakuje za niego pobliskie cele, co zastępuje jego podstawowy atak na znajdujące się w zasięgu żołnierza cele. Wojskowi zadają obrażenia magiczne wrogom w linii.",
+            "description": "Azir przywołuje Piaskowego Żołnierza na 10 sek. Gdy Azir ma zaatakować wroga znajdującego się w pobliżu Piaskowego Żołnierza, zamiast tego wydaje rozkaz, by żołnierz ten kłuł włócznią w kierunku celu, zadając 50–122/65–137/80–152/95–167/110–182 (Poziom 1–18) (+35/42.5/50/57.5/65% mocy umiejętności) pkt. obrażeń magicznych.\nMaks. liczba ładunków: 2.",
+            "details": "Piaskowi Żołnierze nakładają efekty przy trafieniu, zadając 67% obrażeń raz na każdy atak wyprowadzony przeciwko głównemu celowi Azira.\nPiaskowi Żołnierze, którzy atakują te same cele, zadają 25% obrażeń po pierwszym ataku.\nPiaskowi Żołnierze zadają 20–100% (Poziom 1–18) obrażeń wrogom, którzy nie są celem ataku Azira.\nPiaskowi Żołnierze znikają dwukrotnie szybciej, gdy znajdują się w pobliżu wrogiej wieży.",
+            "markup": "Azir przywołuje <keywordMajor>Piaskowego Żołnierza</keywordMajor> na <number of=\"SoldierDuration\">10</number> sek. Gdy Azir ma zaatakować wroga znajdującego się w pobliżu <keywordMajor>Piaskowego Żołnierza</keywordMajor>, zamiast tego wydaje rozkaz, by żołnierz ten kłuł włócznią w kierunku celu, zadając <magicDamage><number of=\"TotalDamage\">50–122/65–137/80–152/95–167/110–182 (Poziom 1–18) (+35/42.5/50/57.5/65% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Maks. liczba ładunków: 2.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia od ataku żołnierza",
+                    "text": "50/65/80/95/110"
+                },
+                {
+                    "name": "Całkowite skalowanie z mocą umiejętności",
+                    "text": "0.35/0.425/0.5/0.575/0.65"
+                },
+                {
+                    "name": "Czas ładowania",
+                    "text": "12/10.5/9/7.5/6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "40/35/30/25/20"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35,
+                    0.425,
+                    0.5,
+                    0.575,
+                    0.65
+                ],
+                "BaseDamage": [
+                    50,
+                    65,
+                    80,
+                    95,
+                    110
+                ],
+                "InputBufferProtection": [
+                    0.5
+                ],
+                "OnHitMultiplier": [
+                    0.67
+                ],
+                "SoldierDuration": [
+                    10
+                ],
+                "SubsequentDamageMod": [
+                    25
+                ],
+                "URFManaCost": [
+                    0
+                ]
+            },
+            "formulas": {
+                "SecondaryTargetDamageMod": {
+                    "text": "20–100% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.28,
+                                0.36,
+                                0.44,
+                                0.52,
+                                0.6,
+                                0.68,
+                                0.76,
+                                0.84,
+                                0.92,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–122/65–137/80–152/95–167/110–182 (Poziom 1–18) (+35/42.5/50/57.5/65% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    50,
+                                    58,
+                                    66,
+                                    74,
+                                    82,
+                                    90,
+                                    98,
+                                    106,
+                                    114,
+                                    122
+                                ],
+                                [
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    65,
+                                    73,
+                                    81,
+                                    89,
+                                    97,
+                                    105,
+                                    113,
+                                    121,
+                                    129,
+                                    137
+                                ],
+                                [
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    80,
+                                    88,
+                                    96,
+                                    104,
+                                    112,
+                                    120,
+                                    128,
+                                    136,
+                                    144,
+                                    152
+                                ],
+                                [
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    95,
+                                    103,
+                                    111,
+                                    119,
+                                    127,
+                                    135,
+                                    143,
+                                    151,
+                                    159,
+                                    167
+                                ],
+                                [
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    110,
+                                    118,
+                                    126,
+                                    134,
+                                    142,
+                                    150,
+                                    158,
+                                    166,
+                                    174,
+                                    182
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35/42.5/50/57.5/65% mocy umiejętności",
+                            "values": [
+                                0.35,
+                                0.425,
+                                0.5,
+                                0.575,
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            55,
+                            72,
+                            89,
+                            106,
+                            123
+                        ],
+                        "OnHitMultiplier": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55–127/72–144/89–161/106–178/123–195 (Poziom 1–18) (+60% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            55,
+                                            63,
+                                            71,
+                                            79,
+                                            87,
+                                            95,
+                                            103,
+                                            111,
+                                            119,
+                                            127
+                                        ],
+                                        [
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            72,
+                                            80,
+                                            88,
+                                            96,
+                                            104,
+                                            112,
+                                            120,
+                                            128,
+                                            136,
+                                            144
+                                        ],
+                                        [
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            89,
+                                            97,
+                                            105,
+                                            113,
+                                            121,
+                                            129,
+                                            137,
+                                            145,
+                                            153,
+                                            161
+                                        ],
+                                        [
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            106,
+                                            114,
+                                            122,
+                                            130,
+                                            138,
+                                            146,
+                                            154,
+                                            162,
+                                            170,
+                                            178
+                                        ],
+                                        [
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            123,
+                                            131,
+                                            139,
+                                            147,
+                                            155,
+                                            163,
+                                            171,
+                                            179,
+                                            187,
+                                            195
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% mocy umiejętności",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Azir przywołuje Piaskowego Żołnierza na 10 sek. Gdy Azir ma zaatakować wroga znajdującego się w pobliżu Piaskowego Żołnierza, zamiast tego wydaje rozkaz, by żołnierz ten kłuł włócznią w kierunku celu, zadając 55–127/72–144/89–161/106–178/123–195 (Poziom 1–18) (+60% mocy umiejętności) pkt. obrażeń magicznych.\nMaks. liczba ładunków: 2.",
+                    "markup": "Azir przywołuje <keywordMajor>Piaskowego Żołnierza</keywordMajor> na <number of=\"SoldierDuration\">10</number> sek. Gdy Azir ma zaatakować wroga znajdującego się w pobliżu <keywordMajor>Piaskowego Żołnierza</keywordMajor>, zamiast tego wydaje rozkaz, by żołnierz ten kłuł włócznią w kierunku celu, zadając <magicDamage><number of=\"TotalDamage\">55–127/72–144/89–161/106–178/123–195 (Poziom 1–18) (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Maks. liczba ładunków: 2."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AzirWSelfMissile",
+                    "movement": "time",
+                    "travelTime": 0.38,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                525
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AzirEWrapper",
+            "name": "Ruchome Piaski",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20.5,
+                19,
+                17.5,
+                16
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Azir na chwilę osłania się tarczą i doskakuje w kierunku jednego ze swoich piaskowych żołnierzy, zadając obrażenia trafionym wrogom. Jeśli trafi wrogiego bohatera, od razu przygotowuje nowego piaskowego żołnierza do rozstawienia i zatrzymuje swój doskok.",
+            "description": "Azir osłania się tarczą o wartości 70/110/150/190/230 (+60% mocy umiejętności) pkt na 1.5 sek. i doskakuje do jednego ze swoich Piaskowych Żołnierzy, zadając 70/110/150/190/230 (+60% mocy umiejętności) pkt. obrażeń magicznych wrogom, przez których przenika.\nJeśli Azir trafi wrogiego bohatera, zatrzyma się i zyska ładunek Piaskowego Żołnierza.",
+            "markup": "Azir osłania się <shield>tarczą o wartości <number of=\"TotalShield\">70/110/150/190/230 (+60% mocy umiejętności)</number> pkt</shield> na <number of=\"ShieldDuration\">1.5</number> sek. i doskakuje do jednego ze swoich <keywordMajor>Piaskowych Żołnierzy</keywordMajor>, zadając <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wrogom, przez których przenika.<br><br>Jeśli Azir trafi wrogiego bohatera, zatrzyma się i zyska ładunek <keywordMajor>Piaskowego Żołnierza</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Wytrzymałość tarczy",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "22/20.5/19/17.5/16"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BaseShield": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "CastRange": [
+                    1100
+                ],
+                "DamageRatio": [
+                    0.6
+                ],
+                "DashSpeed": [
+                    1700
+                ],
+                "ShieldAPRatio": [
+                    0.6
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "70/110/150/190/230 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "TotalShield": {
+                            "text": "70/110/150/190/230 (+75% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        110,
+                                        150,
+                                        190,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% mocy umiejętności",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Azir osłania się tarczą o wartości 70/110/150/190/230 (+75% mocy umiejętności) pkt na 1.5 sek. i doskakuje do jednego ze swoich Piaskowych Żołnierzy, zadając 70/110/150/190/230 (+60% mocy umiejętności) pkt. obrażeń magicznych wrogom, przez których przenika.\nJeśli Azir trafi wrogiego bohatera, zatrzyma się i zyska ładunek Piaskowego Żołnierza.",
+                    "markup": "Azir osłania się <shield>tarczą o wartości <number of=\"TotalShield\">70/110/150/190/230 (+75% mocy umiejętności)</number> pkt</shield> na <number of=\"ShieldDuration\">1.5</number> sek. i doskakuje do jednego ze swoich <keywordMajor>Piaskowych Żołnierzy</keywordMajor>, zadając <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wrogom, przez których przenika.<br><br>Jeśli Azir trafi wrogiego bohatera, zatrzyma się i zyska ładunek <keywordMajor>Piaskowego Żołnierza</keywordMajor>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AzirR",
+            "name": "Zdobycz Imperatora",
+            "icon": "game/assets/characters/azir/hud/icons2d/azir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Azir przywołuje mur żołnierzy, którzy prą naprzód, odrzucając wrogów i zadając im obrażenia.",
+            "description": "Azir przywołuje mur uzbrojonych żołnierzy, którzy prą naprzód, odrzucając wrogów i zadając im 200/400/600 (+75% mocy umiejętności) pkt. obrażeń magicznych. Żołnierze pozostają w miejscu przez 5 sek., blokując drogę wrogom.",
+            "markup": "Azir przywołuje mur uzbrojonych żołnierzy, którzy prą naprzód, <status>odrzucając</status> wrogów i zadając im <magicDamage><number of=\"TotalDamage\">200/400/600 (+75% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. Żołnierze pozostają w miejscu przez <number of=\"WallDuration\">5</number> sek., blokując drogę wrogom.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Liczba żołnierzy",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "NumberOfSoldiers": [
+                    6,
+                    7,
+                    8
+                ],
+                "WallDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/400/600 (+75% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% mocy umiejętności",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hiperprowadzący",
+        "Atak podstawowy"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0125
+        }
+    ],
+    "attack": {
+        "castTime": 0.25
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AzirBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "AzirCritAttack",
+            "spellSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "AzirBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "AzirBasicAttackSoldier"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

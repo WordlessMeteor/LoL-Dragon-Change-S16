@@ -1,0 +1,708 @@
+{
+    "id": 60044,
+    "alias": "Jade_Taric",
+    "name": "Taric",
+    "title": "Der Edelsteinritter",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60044.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 23.7,
+        "armorPerLevel": 3.2,
+        "attackDamage": 55.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.02,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 558,
+        "healthPerLevel": 90,
+        "healthRegen": 1.52,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 311,
+        "manaPerLevel": 56,
+        "manaRegen": 0.9,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TaricPassive",
+            "name": "Edelsteinkunst",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_gemcraft.png",
+            "ranks": 1,
+            "summary": "Taric liebt es, magische Edelsteine in all seine Waffen einzusetzen, wodurch seine normalen Angriffe zusätzlichen magischen Schaden verursachen, der auf seinem maximalen Mana basiert.",
+            "description": "Tarics normale Angriffe verursachen 2% maximales Mana zusätzlichen magischen Schaden. Verursacht stattdessen 4% maximales Mana magischen Schaden an Champions.",
+            "markup": "<mainText>Tarics normale Angriffe verursachen <magicDamage><number of=\"{0f379d64}\">2% maximales Mana</number> zusätzlichen magischen Schaden</magicDamage>. Verursacht stattdessen <magicDamage><number of=\"{321779cc}\">4% maximales Mana</number> magischen Schaden</magicDamage> an Champions.</mainText>",
+            "values": {
+                "ChampionRatioTT": [
+                    0.04
+                ],
+                "RatioTT": [
+                    0.02
+                ]
+            },
+            "formulas": {
+                "{0f379d64}": {
+                    "text": "2% maximales Mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% maximales Mana",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "{321779cc}": {
+                    "text": "4% maximales Mana",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "4% maximales Mana",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TaricQ",
+            "name": "Verzaubern",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_imbue.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                95,
+                110,
+                125,
+                140
+            ],
+            "costText": "80/95/110/125/140 Mana",
+            "recharge": [
+                15
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Taric erzeugt irdene Energie und heilt damit sich selbst und einen Verbündeten. Die Heilung ist stärker, wenn Taric nur sich selbst heilt. Tarics normale Angriffe verringern außerdem die Abklingzeit von „Verzaubern“.",
+            "description": "Taric erzeugt irdene Energie und heilt damit sich selbst und einen Verbündeten um 60/100/140/180/220 (+60% AP) Leben. Wenn er sich selbst als Ziel wählt, wird die Heilung erhöht und stellt 84/140/196/252/308 (+84% AP) Leben wieder her.\nTarics normale Angriffe verringern die Abklingzeit von Verzaubern um 1 Sekunde (3 Sekunden bei Angriffen gegen gegnerische Champions).",
+            "markup": "Taric erzeugt irdene Energie und heilt damit sich selbst und einen Verbündeten um <healing><number of=\"HealAmount\">60/100/140/180/220 (+60% AP)</number> Leben</healing>. Wenn er sich selbst als Ziel wählt, wird die Heilung erhöht und stellt <healing><number of=\"{41769c81}\">84/140/196/252/308 (+84% AP)</number> Leben</healing> wieder her.<br><br>Tarics normale Angriffe verringern die Abklingzeit von <spellName>Verzaubern</spellName> um <number of=\"BasicAttackCooldownReduction\">1</number> Sekunde (<number of=\"ChampionBasicAttackCooldownReduction\">3</number> Sekunden bei Angriffen gegen gegnerische Champions).",
+            "levelUp": [
+                {
+                    "name": "Heilung",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "20/19/18/17/16"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseHeal": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BasicAttackCooldownReduction": [
+                    1
+                ],
+                "ChampionBasicAttackCooldownReduction": [
+                    3
+                ],
+                "SelfCastHealMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "60/100/140/180/220 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{41769c81}": {
+                    "text": "84/140/196/252/308 (+84% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                84,
+                                140,
+                                196,
+                                252,
+                                308
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% AP",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TaricW",
+            "name": "Aufteilen",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_shatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "summary": "Eine steinharte Aura erhöht die Rüstung von Taric und verbündeten Champions in der Nähe. Taric kann auf Kosten von etwas Rüstung die ihn umgebenden verzauberten Steine explodieren lassen, um nahen Gegnern Schaden zuzufügen und ihre Rüstung für kurze Zeit zu verringern.",
+            "description": "Passiv: Tarics Edelsteine erhöhen seine Rüstung um 10/15/20/25/30. Verbündete Champions in der Nähe erhalten zusätzlich 10% Rüstung Rüstung (10% von Tarics Rüstung).\nAktiv: Taric zerschmettert seine Rüstung, fügt Gegnern in der Nähe 50/90/130/170/210 (+60% AP) (+20% Rüstung) magischen Schaden zu und verringert 4 Sekunden lang ihre Rüstung um 10/15/20/25/30. Taric verliert 10/15/20/25/30 Rüstung, solange Aufteilen abklingt.",
+            "markup": "<spellPassive>Passiv: </spellPassive>Tarics Edelsteine erhöhen seine <scaleArmor>Rüstung um <number of=\"ArmorBonus\">10/15/20/25/30</number></scaleArmor>. Verbündete Champions in der Nähe erhalten zusätzlich <scaleArmor><number of=\"{6d035af7}\">10% Rüstung</number> Rüstung</scaleArmor> (<number of=\"ArmorBonusCoefficient\" times=\"100\" unit=\"%\">10%</number> von Tarics Rüstung).<br><br><spellActive>Aktiv: </spellActive>Taric zerschmettert seine Rüstung, fügt Gegnern in der Nähe <magicDamage><number of=\"TotalDamage\">50/90/130/170/210 (+60% AP) (+20% Rüstung)</number> magischen Schaden</magicDamage> zu und verringert <number of=\"ArmorShredDuration\">4</number> Sekunden lang ihre <scaleArmor>Rüstung um <number of=\"ArmorShred\" times=\"-1\">10/15/20/25/30</number></scaleArmor>. Taric verliert <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number> Rüstung</scaleArmor>, solange <spellName>Aufteilen</spellName> abklingt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Zusätzliche Rüstung",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Rüstungsverringerung",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ArmorBonusCoefficient": [
+                    0.1
+                ],
+                "ArmorRatio": [
+                    0.2
+                ],
+                "ArmorShred": [
+                    -10,
+                    -15,
+                    -20,
+                    -25,
+                    -30
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/90/130/170/210 (+60% AP) (+20% Rüstung)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "20% Rüstung",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{6d035af7}": {
+                    "text": "10% Rüstung",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "10% Rüstung",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TaricE",
+            "name": "Blenden",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_dazzle.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Taric sendet eine gleißende Kugel aus Licht in allen Spektralfarben von seinem Edelsteinschild aus, die seine Gegner betäubt und abhängig von deren Distanz Schaden an ihnen verursacht.",
+            "description": "Taric schießt eine prismatische Kugel auf ein gegnerisches Ziel, die 35/65/95/125/155 (+40% AP) bis 70/130/190/250/310 (+80% AP) magischen Schaden verursacht und das Ziel 1 bis 2 Sekunden lang betäubt.\nDer Schaden von „Blenden“ erhöht sich, je näher Taric am Ziel ist, und die Dauer der Betäubung erhöht sich, je weiter er vom Ziel entfernt ist.",
+            "markup": "Taric schießt eine prismatische Kugel auf ein gegnerisches Ziel, die <magicDamage><number of=\"TotalDamage\">35/65/95/125/155 (+40% AP)</number></magicDamage> bis <magicDamage><number of=\"{14982b14}\">70/130/190/250/310 (+80% AP)</number> magischen Schaden</magicDamage> verursacht und das Ziel <number of=\"MinStunLength\">1</number> bis <number of=\"MaxStunLength\">2</number> Sekunden lang <status>betäubt</status>.<br><br>Der Schaden von „Blenden“ erhöht sich, je näher Taric am Ziel ist, und die Dauer der Betäubung erhöht sich, je weiter er vom Ziel entfernt ist.",
+            "levelUp": [
+                {
+                    "name": "Mindestschaden",
+                    "text": "35/65/95/125/155"
+                },
+                {
+                    "name": "Maximaler Schaden",
+                    "text": "70/130/190/250/310"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "MaxAPRatio": [
+                    0.8
+                ],
+                "MaxDmageTT": [
+                    70,
+                    130,
+                    190,
+                    250,
+                    310
+                ],
+                "MaxStunLength": [
+                    2
+                ],
+                "MinAPRatio": [
+                    0.4
+                ],
+                "MinDamage": [
+                    35,
+                    65,
+                    95,
+                    125,
+                    155
+                ],
+                "MinStunLength": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/65/95/125/155 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                65,
+                                95,
+                                125,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{14982b14}": {
+                    "text": "70/130/190/250/310 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                130,
+                                190,
+                                250,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TaricE",
+                    "speed": 1050,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TaricR",
+            "name": "Erstrahlen",
+            "icon": "game/assets/ux/jade/s3icons/samesized/taric_radiance.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Taric rammt seinen Hammer in den Boden und verursacht Schaden an Gegnern in der Nähe. Danach strahlen Tarics Edelsteine Energie aus, die Taric und seinen Verbündeten zusätzlichen Angriffsschaden und Fähigkeitsstärke gewähren.",
+            "description": "Taric rammt seinen Hammer in den Boden und verursacht 150/250/350 (+70% AP) magischen Schaden an nahen Gegnern.\nFür die nächsten 10 Sekunden strahlen Tarics Edelsteine Energie aus und gewähren ihm 20/40/60 Angriffsschaden und Fähigkeitsstärke. Verbündete in seiner Nähe erhalten 10/20/30 Angriffsschaden und Fähigkeitsstärke.",
+            "markup": "Taric rammt seinen Hammer in den Boden und verursacht <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% AP)</number> magischen Schaden</magicDamage> an nahen Gegnern.<br><br>Für die nächsten <number of=\"RadianceDuration\">10</number> Sekunden strahlen Tarics Edelsteine Energie aus und gewähren ihm <physicalDamage><number of=\"DamageIncrease\">20/40/60</number> Angriffsschaden</physicalDamage> und <magicDamage>Fähigkeitsstärke</magicDamage>. Verbündete in seiner Nähe erhalten <physicalDamage><number of=\"AllyBonus\">10/20/30</number> Angriffsschaden</physicalDamage> und <magicDamage>Fähigkeitsstärke</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Angriffsschaden",
+                    "text": "20/40/60"
+                },
+                {
+                    "name": "Fähigkeitsstärke",
+                    "text": "20/40/60"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AllyBonus": [
+                    10,
+                    20,
+                    30
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DamageIncrease": [
+                    20,
+                    40,
+                    60
+                ],
+                "RadianceDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Zäh",
+        "Schutz von Verbündeten"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TaricBasicAttack",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TaricCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricBasicAttack2",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricBasicAttack3",
+            "probability": 0.333,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricPassiveAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TaricPassiveAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

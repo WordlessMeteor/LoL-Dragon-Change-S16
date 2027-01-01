@@ -1,0 +1,1039 @@
+{
+    "id": 4,
+    "alias": "TwistedFate",
+    "name": "Twisted Fate",
+    "title": "Thần Bài",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/4.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "armor": 24,
+        "armorPerLevel": 4.35,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 604,
+        "healthPerLevel": 108,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 333,
+        "manaPerLevel": 39,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SecondSight",
+            "name": "Gian Lận",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_sealfate.png",
+            "ranks": 1,
+            "summary": "Sau khi tiêu diệt một đơn vị, Twisted Fate lắc xúc xắc 'may mắn' của mình để nhận thêm từ 1 đến 6 vàng.",
+            "description": "Sau khi tiêu diệt một đơn vị, Twisted Fate lắc xúc xắc 'may mắn' của mình để nhận thêm từ 1 đến 6 vàng.",
+            "details": "Tổng Vàng Đã Nhận: @f1@\nTổng Vàng Đã Nhận Khi Chí Mạng: @f2@\nKỹ năng này có thể chí mạng.",
+            "values": {
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldRatioMaxCherry": [
+                    0.08
+                ],
+                "GoldRatioMinCherry": [
+                    0.02
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Twisted Fate nhận thêm vàng khi gây sát thương lên tướng địch, lượng vàng nhận được bằng một số ngẫu nhiên từ 2% đến 8% lượng sát thương đã gây ra.",
+                    "markup": "Twisted Fate nhận thêm vàng khi gây sát thương lên tướng địch, lượng vàng nhận được bằng một số ngẫu nhiên từ <number of=\"GoldRatioMinCherry\" times=\"100\" unit=\"%\">2%</number> đến <number of=\"GoldRatioMaxCherry\" times=\"100\" unit=\"%\">8%</number> lượng sát thương đã gây ra."
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "WildCards",
+            "name": "Phi Bài",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.75,
+                5.5,
+                5.25,
+                5
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Năng Lượng",
+            "range": [
+                10000
+            ],
+            "summary": "Phóng ba lá bài theo hình nón, gây sát thương cho mỗi đơn vị nó đi qua.",
+            "description": "Twisted Fate phóng ra ba lá bài, mỗi lá gây 60/105/150/195/240 (+85% SMPT) (+50% SMCK cộng thêm) sát thương phép.",
+            "details": "Kẻ địch chỉ phải chịu sát thương từ một trong các lá bài.",
+            "markup": "Twisted Fate phóng ra ba lá bài, mỗi lá gây <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+85% SMPT) (+50% SMCK cộng thêm)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "6/5.75/5.5/5.25/5"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "BonusADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+85% SMPT) (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% SMPT",
+                            "values": [
+                                0.85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "BaseDamage": [
+                            70,
+                            120,
+                            170,
+                            220,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/120/170/220/270 (+100% SMPT) (+50% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        120,
+                                        170,
+                                        220,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% SMPT",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% SMCK cộng thêm",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Twisted Fate phóng ra ba lá bài, mỗi lá gây 70/120/170/220/270 (+100% SMPT) (+50% SMCK cộng thêm) sát thương phép.",
+                    "markup": "Twisted Fate phóng ra ba lá bài, mỗi lá gây <magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% SMPT) (+50% SMCK cộng thêm)</number> sát thương phép</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "PickACard",
+            "name": "Chọn Bài",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Năng Lượng",
+            "range": [
+                200
+            ],
+            "summary": "Twisted Fate chọn một lá bài ma thuật trong bộ bài của mình, sử dụng nó trong đòn đánh kế tiếp, gây thêm hiệu ứng.",
+            "description": "Twisted Fate bắt đầu xào bộ bài của mình, cho phép Tái kích hoạt để khóa vào một trong ba lá bài, giúp cường hóa Đòn đánh kế tiếp.\n• Bài Xanh gây 40/60/80/100/120 (+100% SMCK) (+100% SMPT) (+23/34.5/46/57.5/69 × Tỉ Lệ Chí Mạng) (+57.5% SMCK × Tỉ Lệ Chí Mạng) (+57.5% SMPT × Tỉ Lệ Chí Mạng) sát thương phép và hồi lại 70/90/110/130/150 Năng Lượng.\n• Bài Đỏ gây 30/45/60/75/90 (+100% SMCK) (+70% SMPT) (+10.5/15.75/21/26.25/31.5 × Tỉ Lệ Chí Mạng) (+35% SMCK × Tỉ Lệ Chí Mạng) (+24.5% SMPT × Tỉ Lệ Chí Mạng) lên những kẻ địch ở gần và Làm Chậm chúng đi 30/35/40/45/50% trong 2.5 giây.\n• Bài Vàng gây 15/22.5/30/37.5/45 (+100% SMCK) (+50% SMPT) (+3.75/5.63/7.5/9.38/11.25 × Tỉ Lệ Chí Mạng) (+25% SMCK × Tỉ Lệ Chí Mạng) (+12.5% SMPT × Tỉ Lệ Chí Mạng) và Làm Choáng chúng trong 1/1.25/1.5/1.75/2 giây.",
+            "details": "Twisted Fate bắt đầu xào bộ bài của mình, cho phép Tái Kích Hoạt để khóa vào một trong ba lá bài, giúp cường hóa Đòn Đánh kế tiếp.\n• Bài Xanh gây 40/60/80/100/120 (+100% SMCK) (+100% SMPT) (+23/34.5/46/57.5/69 × Tỉ Lệ Chí Mạng) (+57.5% SMCK × Tỉ Lệ Chí Mạng) (+57.5% SMPT × Tỉ Lệ Chí Mạng) = (40/60/80/100/120 +100% +100%) tăng thêm tối đa 57.5% sát thương phép và hồi lại 70/90/110/130/150 Năng Lượng.\n• Bài Đỏ gây 30/45/60/75/90 (+100% SMCK) (+70% SMPT) (+10.5/15.75/21/26.25/31.5 × Tỉ Lệ Chí Mạng) (+35% SMCK × Tỉ Lệ Chí Mạng) (+24.5% SMPT × Tỉ Lệ Chí Mạng) = (30/45/60/75/90 +100% +70%) tăng thêm tối đa 35% sát thương phép lên những kẻ địch ở gần và Làm Chậm 30/35/40/45/50% trong vòng 2,5 giây.\n• Bài Vàng gây 15/22.5/30/37.5/45 (+100% SMCK) (+50% SMPT) (+3.75/5.63/7.5/9.38/11.25 × Tỉ Lệ Chí Mạng) (+25% SMCK × Tỉ Lệ Chí Mạng) (+12.5% SMPT × Tỉ Lệ Chí Mạng) = (15/22.5/30/37.5/45 +100% +50%) tăng thêm tối đa 25% sát thương phép và Làm Choáng trong 1/1.25/1.5/1.75/2 giây.",
+            "markup": "Twisted Fate bắt đầu xào bộ bài của mình, cho phép <recast>Tái kích hoạt</recast> để khóa vào một trong ba lá bài, giúp cường hóa Đòn đánh kế tiếp.<br><li>Bài Xanh gây <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% SMCK) (+100% SMPT) (+23/34.5/46/57.5/69 × Tỉ Lệ Chí Mạng) (+57.5% SMCK × Tỉ Lệ Chí Mạng) (+57.5% SMPT × Tỉ Lệ Chí Mạng)</number> sát thương phép</magicDamage> và hồi lại <scaleMana>70/90/110/130/150 Năng Lượng</scaleMana>.<li>Bài Đỏ gây <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% SMCK) (+70% SMPT) (+10.5/15.75/21/26.25/31.5 × Tỉ Lệ Chí Mạng) (+35% SMCK × Tỉ Lệ Chí Mạng) (+24.5% SMPT × Tỉ Lệ Chí Mạng)</number></magicDamage> lên những kẻ địch ở gần và <status>Làm Chậm</status> chúng đi 30/35/40/45/50% trong 2.5 giây.<li>Bài Vàng gây <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% SMCK) (+50% SMPT) (+3.75/5.63/7.5/9.38/11.25 × Tỉ Lệ Chí Mạng) (+25% SMCK × Tỉ Lệ Chí Mạng) (+12.5% SMPT × Tỉ Lệ Chí Mạng)</number></magicDamage> và <status>Làm Choáng</status> chúng trong 1/1.25/1.5/1.75/2 giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương Bài Xanh",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Hồi năng lượng Bài Xanh",
+                    "text": "70/90/110/130/150"
+                },
+                {
+                    "name": "Sát thương Bài Đỏ",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "% làm chậm Bài Đỏ",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Sát thương Bài Vàng",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Thời gian choáng Bài Vàng",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BlueCritMultiplier": [
+                    0.575
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "GoldCritMultiplier": [
+                    0.25
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "RedCritMultiplier": [
+                    0.35
+                ],
+                "ttAD": [
+                    1
+                ],
+                "ttBlueAP": [
+                    1
+                ],
+                "ttGoldAP": [
+                    0.5
+                ],
+                "ttRedAP": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% SMCK) (+100% SMPT) (+23/34.5/46/57.5/69 × Tỉ Lệ Chí Mạng) (+57.5% SMCK × Tỉ Lệ Chí Mạng) (+57.5% SMPT × Tỉ Lệ Chí Mạng)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% SMCK × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% SMPT × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% SMCK) (+50% SMPT) (+3.75/5.63/7.5/9.38/11.25 × Tỉ Lệ Chí Mạng) (+25% SMCK × Tỉ Lệ Chí Mạng) (+12.5% SMPT × Tỉ Lệ Chí Mạng)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% SMCK × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% SMPT × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% SMCK) (+70% SMPT) (+10.5/15.75/21/26.25/31.5 × Tỉ Lệ Chí Mạng) (+35% SMCK × Tỉ Lệ Chí Mạng) (+24.5% SMPT × Tỉ Lệ Chí Mạng)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% SMCK × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% SMPT × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                },
+                "ttBlueDamage": {
+                    "text": "40/60/80/100/120 (+100% SMCK) (+100% SMPT) (+23/34.5/46/57.5/69 × Tỉ Lệ Chí Mạng) (+57.5% SMCK × Tỉ Lệ Chí Mạng) (+57.5% SMPT × Tỉ Lệ Chí Mạng)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "57.5% SMCK × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SMPT",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "57.5% SMPT × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.575
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "23/34.5/46/57.5/69 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                23,
+                                34.5,
+                                46,
+                                57.5,
+                                69
+                            ]
+                        }
+                    ]
+                },
+                "ttGoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% SMCK) (+50% SMPT) (+3.75/5.63/7.5/9.38/11.25 × Tỉ Lệ Chí Mạng) (+25% SMCK × Tỉ Lệ Chí Mạng) (+12.5% SMPT × Tỉ Lệ Chí Mạng)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "25% SMCK × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "12.5% SMPT × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "3.75/5.63/7.5/9.38/11.25 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                3.75,
+                                5.625,
+                                7.5,
+                                9.375,
+                                11.25
+                            ]
+                        }
+                    ]
+                },
+                "ttRedDamage": {
+                    "text": "30/45/60/75/90 (+100% SMCK) (+70% SMPT) (+10.5/15.75/21/26.25/31.5 × Tỉ Lệ Chí Mạng) (+35% SMCK × Tỉ Lệ Chí Mạng) (+24.5% SMPT × Tỉ Lệ Chí Mạng)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "35% SMCK × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "24.5% SMPT × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.245
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10.5/15.75/21/26.25/31.5 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                10.5,
+                                15.75,
+                                21,
+                                26.25,
+                                31.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CardmasterStack",
+            "name": "Tráo Bài",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/cardmaster_rapidtoss.png",
+            "ranks": 5,
+            "costText": "Nội tại",
+            "summary": "Mỗi 4 cú đánh, Twisted Fate gây thêm sát thương. Ngoài ra, Tốc độ Đánh của hắn được gia tăng.",
+            "description": "Nội Tại: Twisted Fate nhận 15/25/35/45/55% Tốc Độ Đánh và mỗi Đòn Đánh thứ 4 gây thêm 65/90/115/140/165 (+40% SMPT) (+20% SMCK cộng thêm) sát thương phép.",
+            "details": "50% hiệu lực lên công trình.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Twisted Fate nhận <attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> Tốc Độ Đánh</attackSpeed> và mỗi Đòn Đánh thứ 4 gây thêm <magicDamage><number of=\"BonusDamage\">65/90/115/140/165 (+40% SMPT) (+20% SMCK cộng thêm)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cộng Thêm",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "15/25/35/45/55%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AttackSpeedBonus": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BonusADRatio": [
+                    0.2
+                ],
+                "Damage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "TowerEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "65/90/115/140/165 (+40% SMPT) (+20% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SMPT",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% SMCK cộng thêm",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ],
+                        "Damage": [
+                            65,
+                            115,
+                            165,
+                            215,
+                            265
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "65/115/165/215/265 (+40% SMPT) (+20% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        115,
+                                        165,
+                                        215,
+                                        265
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% SMPT",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% SMCK cộng thêm",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội Tại: Twisted Fate nhận 15/25/35/45/55% Tốc Độ Đánh và mỗi Đòn Đánh thứ 4 gây thêm 65/115/165/215/265 (+40% SMPT) (+20% SMCK cộng thêm) sát thương phép.",
+                    "markup": "<spellPassive>Nội Tại:</spellPassive> Twisted Fate nhận <attackSpeed><number of=\"AttackSpeedBonus\" unit=\"%\">15/25/35/45/55%</number> Tốc Độ Đánh</attackSpeed> và mỗi Đòn Đánh thứ 4 gây thêm <magicDamage><number of=\"BonusDamage\">65/115/165/215/265 (+40% SMPT) (+20% SMCK cộng thêm)</number> sát thương phép</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Destiny",
+            "name": "Định Mệnh",
+            "icon": "game/assets/characters/twistedfate/hud/icons2d/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                140,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                5500
+            ],
+            "summary": "Twisted Fate đoán trước được số phận của kẻ địch, phát hiện tất cả tướng địch, và có khả năng sử dụng Dịch Chuyển, khiến cho Twisted Fate có thể biến đến bất kì vị trí nào trong 1.5 giây.",
+            "description": "Twisted Fate tập trung ý chí vào lá bài, cho Tầm Nhìn Chuẩn của tất cả tướng địch trên bản đồ trong 6/8/10 giây và cho phép hắn Tái kích hoạt.\nTái kích hoạt: Twisted Fate dịch chuyển đến vị trí chỉ định, phạm vi lên tới 5500 đơn vị.",
+            "details": "Hiệu ứng Vô hiệu hóa sẽ gián đoạn khả năng dịch chuyển.",
+            "markup": "Twisted Fate tập trung ý chí vào lá bài, cho <keywordStealth>Tầm Nhìn Chuẩn</keywordStealth> của tất cả tướng địch trên bản đồ trong 6/8/10 giây và cho phép hắn <recast>Tái kích hoạt</recast>.<br><br><recast>Tái kích hoạt</recast>: Twisted Fate dịch chuyển đến vị trí chỉ định, phạm vi lên tới 5500 đơn vị.",
+            "levelUp": [
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "6/8/10"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "170/140/110"
+                }
+            ],
+            "values": {
+                "RecastDuration": [
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RecastDuration": [
+                            3,
+                            4,
+                            5
+                        ]
+                    }
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Gate",
+                    "name": "Cổng",
+                    "icon": "game/assets/spells/icons2d/cardmaster_premonition.png",
+                    "ranks": 3,
+                    "range": [
+                        5500
+                    ],
+                    "description": "Dịch chuyển Twisted Fate đến vị trí chỉ định trong 5 giây",
+                    "castTime": 0,
+                    "castRange": [
+                        5500
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                5500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Dồn Sát Thương",
+        "Dùng Đòn Đánh Thường"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.0318
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        },
+        {
+            "kind": "extra",
+            "probability": 0.25
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

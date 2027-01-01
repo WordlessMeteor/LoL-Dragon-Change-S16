@@ -1,0 +1,1125 @@
+{
+    "id": 134,
+    "alias": "Syndra",
+    "name": "Syndra",
+    "title": "Gücün Karanlık Yüzü",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/134.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 25,
+        "armorPerLevel": 4,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.9,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 583,
+        "healthPerLevel": 100,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 480,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SyndraPassive",
+            "name": "Sınır Tanımaz",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_p1.png",
+            "ranks": 1,
+            "summary": "Syndra, seviye atlayarak ve rakiplere hasar vererek topladığı Gazap Partikülleriyle yeteneklerini geliştirebilir.\nKaranlık Küre: Syndra bir yüke daha sahip olabilir.\nİrade Gücü: İlave gerçek hasar verir.\nZayıflara Acıma: Etki alanı genişler ve tüm hedefleri yavaşlatır.\nGüç Patlaması: Düşük canlı hedefleri infaz eder.",
+            "description": "Syndra en fazla 120 Gazap Partikülü toplayabilir. Bu partiküller Syndra'nın yeteneklerini geliştirir ve Syndra bir rakipten kazandığı her partikül başına 20–199 (Seviye 1–18) Mana yeniler.\nSyndra şunları yaparak Gazap Partikülleri toplayabilir:\n• Rakip şampiyonlara 4 saniye içinde iki yetenekle hasar verdiğinde 1/2/3 (Seviye 1/11/18) Partikül (8 sn. bekleme süresi)\n• Yetenek puanı harcadığında 5 Partikül\n• Büyük minyon biçtiğinde 1 Partikül\nSyndra, 120 Gazap Partikülü'ne ulaştığında %15 Yetenek Gücü kazanır.",
+            "markup": "Syndra en fazla <number of=\"MaxStackAmount\">120</number> <evolve>Gazap Partikülü</evolve> toplayabilir. Bu partiküller Syndra'nın yeteneklerini geliştirir ve Syndra bir rakipten kazandığı her partikül başına <scaleMana><number of=\"ManaPerProc\">20–199 (Seviye 1–18)</number> Mana</scaleMana> yeniler. <br><br>Syndra şunları yaparak <evolve>Gazap Partikülleri</evolve> toplayabilir:<li>Rakip şampiyonlara <number of=\"MarkDuration\">4</number> saniye içinde iki yetenekle hasar verdiğinde <evolve><number of=\"StacksPerProc\">1/2/3 (Seviye 1/11/18)</number> Partikül</evolve> (<number of=\"PassiveMarkCooldown\">8</number> sn. bekleme süresi)<li>Yetenek puanı harcadığında <evolve><number of=\"PassiveStacksPerLevel\">5</number> Partikül</evolve><li>Büyük minyon biçtiğinde <evolve><number of=\"StackPerSiege\">1</number> Partikül</evolve><br><br>Syndra, <number of=\"MaxStackAmount\">120</number> <evolve>Gazap Partikülü</evolve>'ne ulaştığında <scaleAP>%<number of=\"CapstoneAPPerc\" times=\"100\">15</number> Yetenek Gücü</scaleAP> kazanır.<br>",
+            "values": {
+                "CapstoneAPPerc": [
+                    0.15
+                ],
+                "EUpgradeThreshold": [
+                    80
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MaxStackAmount": [
+                    120
+                ],
+                "PassiveMarkCooldown": [
+                    8
+                ],
+                "PassiveStacksPerLevel": [
+                    5
+                ],
+                "Q1UpgradeThreshold": [
+                    40
+                ],
+                "RUpgradeThreshold": [
+                    100
+                ],
+                "StackPerSiege": [
+                    1
+                ],
+                "WUpgradeThreshold": [
+                    60
+                ]
+            },
+            "formulas": {
+                "ManaPerProc": {
+                    "text": "20–199 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                46,
+                                52,
+                                58,
+                                64,
+                                79,
+                                94,
+                                109,
+                                124,
+                                139,
+                                159,
+                                179,
+                                199
+                            ]
+                        }
+                    ]
+                },
+                "StacksPerProc": {
+                    "text": "1/2/3 (Seviye 1/11/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SyndraPassiveMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SyndraQ",
+            "name": "Karanlık Küre",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Syndra'nın ortaya çıkardığı Karanlık Küre büyü hasarı verir. Küre, başka güçler aracılığıyla yönlendirilebilir.",
+            "description": "Syndra'nın ortaya çıkardığı Karanlık Küre 90/125/160/195/230 (+70% YG) Büyü Hasarı verir. Karanlık Küre, 6 saniye boyunca varlığını korur ve Syndra'nın diğer yetenekleriyle yönlendirilebilir.\n40 Gazap Partikülü: Syndra 2 Karanlık Küre yükü biriktirebilir.",
+            "details": "Bu yetenek, hareket ederken kullanılabilir.",
+            "markup": "Syndra'nın ortaya çıkardığı <keywordMajor>Karanlık Küre</keywordMajor> <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% YG)</number> Büyü Hasarı</magicDamage> verir. <keywordMajor>Karanlık Küre</keywordMajor>, <number of=\"SphereDuration\">6</number> saniye boyunca varlığını korur ve Syndra'nın diğer yetenekleriyle yönlendirilebilir.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> Gazap Partikülü</evolve>: Syndra <number of=\"Upgrade1MaxAmmo\">2</number> <keywordMajor>Karanlık Küre</keywordMajor> yükü biriktirebilir.",
+            "levelUp": [
+                {
+                    "name": "Mana Bedeli",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "90/125/160/195/230"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    90,
+                    125,
+                    160,
+                    195,
+                    230
+                ],
+                "SphereDuration": [
+                    6
+                ],
+                "Upgrade1MaxAmmo": [
+                    2
+                ],
+                "Upgrade2MaxAmmo": [
+                    3
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:Q1UpgradeThreshold": {
+                    "text": "40",
+                    "parts": [
+                        {
+                            "values": [
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/125/160/195/230 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                125,
+                                160,
+                                195,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% YG",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Syndra'nın ortaya çıkardığı Karanlık Küre 100/145/190/235/280 (+70% YG) Büyü Hasarı verir. Karanlık Küre, 6 saniye boyunca varlığını korur ve Syndra'nın diğer yetenekleriyle yönlendirilebilir.\n40 Gazap Partikülü: Syndra 2 Karanlık Küre yükü biriktirebilir.",
+                    "markup": "Syndra'nın ortaya çıkardığı <keywordMajor>Karanlık Küre</keywordMajor> <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% YG)</number> Büyü Hasarı</magicDamage> verir. <keywordMajor>Karanlık Küre</keywordMajor>, <number of=\"SphereDuration\">6</number> saniye boyunca varlığını korur ve Syndra'nın diğer yetenekleriyle yönlendirilebilir.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> Gazap Partikülü</evolve>: Syndra <number of=\"Upgrade1MaxAmmo\">2</number> <keywordMajor>Karanlık Küre</keywordMajor> yükü biriktirebilir."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            145,
+                            190,
+                            235,
+                            280
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/145/190/235/280 (+70% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        145,
+                                        190,
+                                        235,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% YG",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Syndra'nın ortaya çıkardığı Karanlık Küre 100/145/190/235/280 (+70% YG) Büyü Hasarı verir. Karanlık Küre, 6 saniye boyunca varlığını korur ve Syndra'nın diğer yetenekleriyle yönlendirilebilir.\n40 Gazap Partikülü: Syndra 2 Karanlık Küre yükü biriktirebilir.",
+                    "markup": "Syndra'nın ortaya çıkardığı <keywordMajor>Karanlık Küre</keywordMajor> <magicDamage><number of=\"TotalDamage\">100/145/190/235/280 (+70% YG)</number> Büyü Hasarı</magicDamage> verir. <keywordMajor>Karanlık Küre</keywordMajor>, <number of=\"SphereDuration\">6</number> saniye boyunca varlığını korur ve Syndra'nın diğer yetenekleriyle yönlendirilebilir.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> Gazap Partikülü</evolve>: Syndra <number of=\"Upgrade1MaxAmmo\">2</number> <keywordMajor>Karanlık Küre</keywordMajor> yükü biriktirebilir."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "SyndraQUpgrade",
+                    "name": "Karanlık Küre",
+                    "icon": "game/assets/characters/syndra/hud/icons2d/syndra_q1.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        1.25
+                    ],
+                    "cost": [
+                        40,
+                        45,
+                        50,
+                        55,
+                        60
+                    ],
+                    "costText": "40/45/50/55/60 Mana",
+                    "charges": [
+                        2
+                    ],
+                    "recharge": [
+                        7
+                    ],
+                    "range": [
+                        800
+                    ],
+                    "summary": "Syndra'nın ortaya çıkardığı Karanlık Küre büyü hasarı verir. Küre, başka güçler aracılığıyla yönlendirilebilir.",
+                    "description": "Syndra'nın ortaya çıkardığı Karanlık Küre 90/125/160/195/230 (+70% YG) Büyü Hasarı verir. Küre 6 saniye boyunca varlığını korur ve Syndra'nın diğer yetenekleriyle yönlendirilebilir.\n40 Gazap Partikülü: Syndra 2 Karanlık Küre yükü biriktirebilir.\nSyndra her 7 saniyede bir Karanlık Küre yükü biriktirir. Bu süre yetenek hızıyla azalır.",
+                    "details": "Bu yetenek, hareket ederken kullanılabilir.",
+                    "markup": "Syndra'nın ortaya çıkardığı <keywordMajor>Karanlık Küre</keywordMajor> <magicDamage><number of=\"TotalDamage\">90/125/160/195/230 (+70% YG)</number> Büyü Hasarı</magicDamage> verir. <keywordMajor>Küre</keywordMajor> <number of=\"SyndraQ:SphereDuration\">6</number> saniye boyunca varlığını korur ve Syndra'nın diğer yetenekleriyle yönlendirilebilir.<br><br><evolve><number of=\"SyndraPassive:Q1UpgradeThreshold\">40</number> Gazap Partikülü</evolve>: Syndra <number of=\"Upgrade1MaxAmmo\">2</number> <keywordMajor>Karanlık Küre</keywordMajor> yükü biriktirebilir.<br><br><rules>Syndra her 7 saniyede bir <keywordMajor>Karanlık Küre</keywordMajor> yükü biriktirir. Bu süre yetenek hızıyla azalır.</rules>",
+                    "levelUp": [
+                        {
+                            "name": "Mana Bedeli",
+                            "text": "40/45/50/55/60"
+                        },
+                        {
+                            "name": "Hasar",
+                            "text": "90/125/160/195/230"
+                        }
+                    ],
+                    "values": {
+                        "BaseDamage": [
+                            90,
+                            125,
+                            160,
+                            195,
+                            230
+                        ],
+                        "Upgrade1MaxAmmo": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "SyndraPassive:Q1UpgradeThreshold": {
+                            "text": "40",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40
+                                    ]
+                                }
+                            ]
+                        },
+                        "SyndraQ:SphereDuration": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "90/125/160/195/230 (+70% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160,
+                                        195,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% YG",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SyndraQSpell",
+                            "movement": "time",
+                            "width": 10,
+                            "travelTime": 0.6,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        800
+                    ],
+                    "displayRange": [
+                        800
+                    ],
+                    "targeting": "clampedArea",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraQSpell",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 0.6,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SyndraW",
+            "name": "İrade Gücü",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Syndra'nın tutup fırlattığı bir Karanlık Küre veya minyon, rakiplere büyü hasarı verir ve onların Hareket Hızını azaltır.",
+            "description": "Syndra bir Karanlık Küre'yi, rakip minyonu veya destansı olmayan canavarı tutar. Onu gittiği yere sürükler ve yeteneği en fazla 5 saniyeye kadar yeniden kullanabilir.\nYeniden Kullanım: Syndra tuttuğu cismi fırlatarak 70/100/130/160/190 (+65% YG) Büyü Hasarı verir ve @f2@ saniyeliğine %25 yavaşlatır.\n60 Gazap Partikülü: Bu yetenek fazladan 12% (+2% / 100 YG) Gerçek Hasar verir.",
+            "details": "Eğer herhangi bir hedef seçilmemişse, en yakınındaki Karanlık Küre'yi tutar.\nBu yetenek, hareket ederken kullanılabilir.",
+            "markup": "Syndra bir <keywordMajor>Karanlık Küre</keywordMajor>'yi, rakip minyonu veya destansı olmayan canavarı tutar. Onu gittiği yere sürükler ve yeteneği en fazla 5 saniyeye kadar <recast>yeniden kullanabilir</recast>.<br><br><recast>Yeniden Kullanım:</recast> Syndra tuttuğu cismi fırlatarak <magicDamage><number of=\"ThrowDamage\">70/100/130/160/190 (+65% YG)</number> Büyü Hasarı</magicDamage> verir ve @f2@ saniyeliğine %<number of=\"TotalSlowAmount\">25</number> <status>yavaşlatır</status>.<br><br><evolve><number of=\"SyndraPassive:WUpgradeThreshold\">60</number> Gazap Partikülü</evolve>: Bu yetenek fazladan <trueDamage><number of=\"TOOLTIPONLYPassiveBonusPercent\" times=\"100\" unit=\"%\">12% (+2% / 100 YG)</number> Gerçek Hasar</trueDamage> verir.<br>",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "70/100/130/160/190"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "BaseSlow": [
+                    25
+                ],
+                "ExtraSpherePickupRadius": [
+                    450
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveBonusDamage": {
+                    "text": "8.4/12/15.6/19.2/22.8 (+9.2/9.8/10.4/11/11.6% YG) (+0.013% YG × YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                8.4,
+                                12,
+                                15.6,
+                                19.2,
+                                22.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9.2/9.8/10.4/11/11.6% YG",
+                            "values": [
+                                0.092,
+                                0.098,
+                                0.104,
+                                0.11,
+                                0.116
+                            ]
+                        },
+                        {
+                            "by": "ap*ap",
+                            "text": "0.013% YG × YG",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:WUpgradeThreshold": {
+                    "text": "60",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TOOLTIPONLYPassiveBonusPercent": {
+                    "text": "12% (+2% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 YG",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "ThrowDamage": {
+                    "text": "70/100/130/160/190 (+65% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% YG",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraWCDTimer",
+                    "speed": 100,
+                    "width": 120,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "SyndraWCast",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "SyndraWDebuff",
+                    "speed": 20,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SyndraE",
+            "name": "Zayıflara Acıma",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Syndra rakipleri ve Karanlık Küreleri geri savurarak büyü hasarı verir. Karanlık Kürelerin isabet ettiği rakipler sersemler.",
+            "description": "Syndra rakipleri ve Karanlık Küreleri geri savurarak 60/95/130/165/200 (+60% YG) Büyü Hasarı verir.\nİtilen Karanlık Küreler rakipleri 1.25 saniyeliğine sersemletir ve onlara 60/95/130/165/200 (+60% YG) Büyü Hasarı verir.\n80 Gazap Partikülü: Bu yetenek daha geniş bir alana yayılır ve rakipleri 1.25 saniyeliğine %70 yavaşlatır.",
+            "details": "Rakipler bu yeteneğin her kullanımı başına yalnızca bir kez hasar alabilir ve geri savrulabilir.",
+            "markup": "Syndra rakipleri ve <keywordMajor>Karanlık Küreleri</keywordMajor> <status>geri savurarak</status> <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>İtilen <keywordMajor>Karanlık Küreler</keywordMajor> rakipleri <number of=\"StunDuration\">1.25</number> saniyeliğine <status>sersemletir</status> ve onlara <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+60% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br><evolve><number of=\"SyndraPassive:EUpgradeThreshold\">80</number> Gazap Partikülü</evolve>: Bu yetenek daha geniş bir alana yayılır ve rakipleri <number of=\"UpgradedSlowDuration\">1.25</number> saniyeliğine <status>%<number of=\"UpgradedSlowAmount\" times=\"100\">70</number></status> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "ConeAngle": [
+                    56
+                ],
+                "StunDuration": [
+                    1.25
+                ],
+                "UpgradedConeAngle": [
+                    84
+                ],
+                "UpgradedSlowAmount": [
+                    0.7
+                ],
+                "UpgradedSlowDuration": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "SyndraPassive:EUpgradeThreshold": {
+                    "text": "80",
+                    "parts": [
+                        {
+                            "values": [
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SyndraE5Sound",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEDebuff",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile2",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraEMissile3",
+                    "speed": 1100,
+                    "width": 60,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "SyndraESound",
+                    "speed": 1500,
+                    "width": 300,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "SyndraESphereMissile",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SyndraR",
+            "name": "Güç Patlaması",
+            "icon": "game/assets/characters/syndra/hud/icons2d/syndra_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                675
+            ],
+            "summary": "Syndra, bir rakip şampiyonun üzerine Karanlık Küreler yağdırır.",
+            "description": "Pasif: Karanlık Küre, her Güç Patlaması seviyesi başına fazladan 10 Yetenek Hızı kazanır.\nSyndra muazzam gücünden aldığı enerjiyle etrafında dönen 3 Karanlık Küre'nin yanı sıra, yakınındaki en fazla 4 küreyi bir rakip şampiyona gönderir. Her bir Karanlık Küre 80/120/160 (+20% YG) Büyü Hasarı verir (en fazla 560/840/1120 (+140% YG) Büyü Hasarı).\n100 Gazap Partikülü Bu yetenek canı %15 değerinin altında olan rakipleri infaz eder.",
+            "markup": "<spellPassive>Pasif</spellPassive>: <spellName>Karanlık Küre</spellName>, her <spellName>Güç Patlaması</spellName> seviyesi başına fazladan <number of=\"QHastePerRank\">10</number> Yetenek Hızı kazanır.<br><br>Syndra muazzam gücünden aldığı enerjiyle etrafında dönen 3 <keywordMajor>Karanlık Küre</keywordMajor>'nin yanı sıra, yakınındaki en fazla 4 küreyi bir rakip şampiyona gönderir. Her bir <keywordMajor>Karanlık Küre</keywordMajor> <magicDamage><number of=\"DamageCalc\">80/120/160 (+20% YG)</number> Büyü Hasarı</magicDamage> verir (en fazla <magicDamage><number of=\"MaxDamageCalc\">560/840/1120 (+140% YG)</number> Büyü Hasarı</magicDamage>).<br><br><evolve><number of=\"SyndraPassive:RUpgradeThreshold\">100</number> Gazap Partikülü</evolve> Bu yetenek canı %<number of=\"UpgradeExecuteThreshold\" times=\"100\">15</number> değerinin altında olan rakipleri <danger>infaz eder</danger>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Karanlık Küre Yetenek Hızı",
+                    "text": "10/20/30"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.2
+                ],
+                "DamagePerSphere": [
+                    80,
+                    120,
+                    160
+                ],
+                "MaxSpheresToUse": [
+                    7
+                ],
+                "MinSpheresToUse": [
+                    3
+                ],
+                "QHastePerRank": [
+                    10
+                ],
+                "TOOLTIPONLYTotalQHaste": [
+                    10,
+                    20,
+                    30
+                ],
+                "UpgradeExecuteThreshold": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160 (+20% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% YG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "560/840/1120 (+140% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                560,
+                                840,
+                                1120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "140% YG",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "240/360/480 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                360,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SyndraPassive:RUpgradeThreshold": {
+                    "text": "100",
+                    "parts": [
+                        {
+                            "values": [
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SyndraRSpell",
+                    "movement": "accelerating",
+                    "speed": 1,
+                    "minSpeed": 1,
+                    "maxSpeed": 10000,
+                    "acceleration": 7500,
+                    "castRange": [
+                        4000
+                    ]
+                }
+            ],
+            "castRange": [
+                675
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Anlık Hasar",
+        "Uzun Menzilli"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03478
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SyndraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SyndraCritAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "extra",
+            "spell": "SyndraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

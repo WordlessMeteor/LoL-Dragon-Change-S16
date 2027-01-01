@@ -1,0 +1,630 @@
+{
+    "id": 60003,
+    "alias": "Jade_Galio",
+    "name": "Galio",
+    "title": "Kolos",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60003.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 1.2,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.64,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 30,
+        "mana": 285,
+        "manaPerLevel": 50,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GalioPassive",
+            "name": "Runiczna Skóra",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_runicskin.png",
+            "ranks": 1,
+            "summary": "Galio zamienia odporność na magię w moc umiejętności.",
+            "description": "Galio zamienia odporność na magię w 50% odporności na magię pkt. mocy umiejętności.",
+            "markup": "Galio zamienia <scaleMR>odporność na magię</scaleMR> w <magicDamage><number of=\"{80ed5c28}\">50% odporności na magię</number> pkt. mocy umiejętności</magicDamage>.",
+            "values": {
+                "ConversionRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "{80ed5c28}": {
+                    "text": "50% odporności na magię",
+                    "parts": [
+                        {
+                            "by": "magic resist",
+                            "text": "50% odporności na magię",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GalioQ",
+            "name": "Dotkliwe Porażenie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_resolutesmite.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Galio strzela z oczu, spowalniając i zadając obrażenia wrogom w okolicach punktu trafienia.",
+            "description": "Galio strzela z oczu, zadając 80/135/190/245/300 (+60% mocy umiejętności) pkt. obrażeń magicznych wrogom w pobliżu miejsca trafienia i spowalniając ich o 24/28/32/36/40% na 2.5 sek.",
+            "markup": "Galio strzela z oczu, zadając <magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wrogom w pobliżu miejsca trafienia i <status>spowalniając</status> ich o <number of=\"SlowPercent\" unit=\"%\">24/28/32/36/40%</number> na <number of=\"SlowDuration\">2.5</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "24/28/32/36/40%"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "Coefficient": [
+                    0.6
+                ],
+                "Damage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "SlowPercent": [
+                    24,
+                    28,
+                    32,
+                    36,
+                    40
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioQ",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GalioW",
+            "name": "Bastion",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_bulwark.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Galio osłania tarczą sojuszniczego bohatera, zwiększając jego pancerz i odporność na magię, oraz leczy siebie za każdym razem, gdy ten bohater otrzyma obrażenia.",
+            "description": "Galio wzmacnia sojuszniczego bohatera lub siebie, zapewniając 30/45/60/75/90 pkt. pancerza i 30/45/60/75/90 pkt. odporności na magię na 4 sek. Galio leczy się o 25/40/55/70/85 (+30% mocy umiejętności) pkt. za każdym razem, gdy odnosi obrażenia.",
+            "details": "Leczenie jest zmniejszone o 20% za każde kolejne trafienie.",
+            "markup": "Galio wzmacnia sojuszniczego bohatera lub siebie, zapewniając <scaleArmor><number of=\"BonusDefense\">30/45/60/75/90</number> pkt. pancerza</scaleArmor> i <scaleMR><number of=\"BonusDefense\">30/45/60/75/90</number> pkt. odporności na magię</scaleMR> na <number of=\"BuffDuration\">4</number> sek. Galio leczy się o <healing><number of=\"TotalHeal\">25/40/55/70/85 (+30% mocy umiejętności)</number></healing> pkt. za każdym razem, gdy odnosi obrażenia.",
+            "levelUp": [
+                {
+                    "name": "Pancerz i odporność na magię",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "Podstawowe leczenie",
+                    "text": "25/40/55/70/85"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "BonusDefense": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "ConsecutiveHealReduction": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "25/40/55/70/85 (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GalioE",
+            "name": "Wzburzony Podmuch",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_righteousgust.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                1125
+            ],
+            "summary": "Galio macha skrzydłami, powodując podmuch potężnego wiatru, który zadaje wrogom obrażenia i zostawia po sobie prąd powietrzny. Prąd ten zwiększa prędkość ruchu sojuszników.",
+            "description": "Galio tworzy podmuch potężnego wiatru, który zadaje 60/105/150/195/240 (+50% mocy umiejętności) pkt. obrażeń magicznych wszystkim wrogom na swojej drodze. Kierunkowy podmuch utrzymuje się przez 5 sek., a sojusznicy poruszający się wzdłuż niego zyskują 20/28/36/44/52% prędkości ruchu.",
+            "markup": "Galio tworzy podmuch potężnego wiatru, który zadaje <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+50% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wszystkim wrogom na swojej drodze. Kierunkowy podmuch utrzymuje się przez <number of=\"DraftDuration\">5</number> sek., a sojusznicy poruszający się wzdłuż niego zyskują <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> prędkości ruchu</speed>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Maks. prędkość ruchu",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DraftDuration": [
+                    5
+                ],
+                "MoveSpeedMod": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GalioE_Missile",
+                    "speed": 1300,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1175
+            ],
+            "displayRange": [
+                1125
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GalioR",
+            "name": "Pomnik Duranda",
+            "icon": "game/assets/ux/jade/s3icons/samesized/galio_idolofdurand.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                135,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Galio przybiera postać posągu, prowokuje pobliskich wrogów i gromadzi energię z ich ciosów. Następnie rozsadza swoją kamienną skorupę i uwalnia zgromadzoną energię, która zadaje obrażenia pobliskim przeciwnikom.",
+            "description": "Galio przygotowuje się przez 2 sek., prowokując pobliskich wrogów i otrzymując o 50% zmniejszone obrażenia.\nNastępnie zadaje 220/330/440 (+60% mocy umiejętności) pkt. obrażeń magicznych pobliskim wrogom oraz dodatkowe 5% obrażeń za każdy atak, który otrzymał podczas przygotowywania.",
+            "details": "Maksymalne obrażenia: 308/462/616 (+84% mocy umiejętności) pkt.",
+            "markup": "Galio przygotowuje się przez <number of=\"ChannelDuration\">2</number> sek., prowokując pobliskich wrogów i otrzymując o <number of=\"ReducedDamage\" times=\"100\" unit=\"%\">50%</number> zmniejszone obrażenia.<br><br>Następnie zadaje <magicDamage><number of=\"TotalDamage\">220/330/440 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> pobliskim wrogom oraz dodatkowe <number of=\"PercentPerHitIncrease\" times=\"100\" unit=\"%\">5%</number> obrażeń za każdy atak, który otrzymał podczas przygotowywania.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "220/330/440"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "150/135/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    220,
+                    330,
+                    440
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "MaxNumberOfHits": [
+                    8
+                ],
+                "PercentPerHitIncrease": [
+                    0.05
+                ],
+                "ReducedDamage": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "220/330/440 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                220,
+                                330,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{442d07f7}": {
+                    "text": "308/462/616 (+84% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                308,
+                                462,
+                                616
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "84% mocy umiejętności",
+                            "values": [
+                                0.84
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2
+            ],
+            "castRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mag bitewny",
+        "Kontrola tłumu"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,673 @@
+{
+    "id": 60022,
+    "alias": "Jade_Ashe",
+    "name": "Ashe",
+    "title": "Ayaz Okçu",
+    "roles": [
+        "marksman",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60022.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18.9,
+        "armorPerLevel": 3.4,
+        "attackDamage": 49.15,
+        "attackDamagePerLevel": 2.85,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 474,
+        "healthPerLevel": 79,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 208,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AsheFocus",
+            "name": "Odak",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_bullseye.png",
+            "ranks": 1,
+            "summary": "Ashe çatışma dışındayken Odak yükü kazanır. Ashe 100 Odak yüküne sahip olduğunda bir sonraki normal saldırısı kritik vuruş yapar.",
+            "description": "Ashe çatışma dışındayken Odak yükü kazanır. Ashe 100 Odak yüküne sahip olduğunda bir sonraki normal saldırısı kritik vuruş yapar.",
+            "markup": "Ashe çatışma dışındayken <spellName>Odak</spellName> yükü kazanır. Ashe 100 <spellName>Odak</spellName> yüküne sahip olduğunda bir sonraki normal saldırısı kritik vuruş yapar.",
+            "values": {
+                "CritChance": [
+                    1
+                ]
+            },
+            "formulas": {
+                "DamageBonus": {
+                    "text": "100% (+100% × Kritik Vuruş İhtimali) (+100% × ilave Kritik Vuruş Hasarı × Kritik Vuruş İhtimali)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage*crit chance",
+                            "text": "100% × ilave Kritik Vuruş Hasarı × Kritik Vuruş İhtimali",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "100% × Kritik Vuruş İhtimali",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{5d2404d2}": {
+                    "text": "4/5/6/7/8 (Seviye 1/5/9/13/17)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5,
+                                5,
+                                5,
+                                6,
+                                6,
+                                6,
+                                6,
+                                7,
+                                7,
+                                7,
+                                7,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "{da9201cc}": {
+                    "text": "10000% / 100 SG (+10000% / 100 SG × Kritik Vuruş İhtimali) (+10000% / 100 SG × ilave Kritik Vuruş Hasarı × Kritik Vuruş İhtimali)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10000% / 100 SG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus crit damage*crit chance",
+                            "text": "10000% / 100 SG × ilave Kritik Vuruş Hasarı × Kritik Vuruş İhtimali",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "10000% / 100 SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AsheQ",
+            "name": "Buz Atışı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_icearrow.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 Mana",
+            "summary": "Yetenek etkinken Ashe'in tüm normal saldırıları hedeflerini yavaşlatır. Bu, her saldırıda mana harcar.",
+            "description": "Aç/Kapat: Normal saldırılar rakipleri 2 saniyeliğine %15/20/25/30/35 yavaşlatır.",
+            "markup": "<mainText><toggle>Aç/Kapat:</toggle> Normal saldırılar rakipleri <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"SlowPercent\" times=\"-100\">15/20/25/30/35</number> <status>yavaşlatır</status>.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Yavaşlatma",
+                    "text": "15/20/25/30/35%"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.15,
+                    -0.2,
+                    -0.25,
+                    -0.3,
+                    -0.35
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AsheVolley",
+            "name": "Yaylım Ateşi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_volley.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                13,
+                10,
+                7,
+                4
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Ashe, ilerledikçe yayılan ve fazladan hasar veren 7 ok fırlatır. Yaylım Ateşi ayrıca Ashe'in Buz Atışı'nın mevcut seviyesinin etkisini uygular.",
+            "description": "Koni şeklindeki bir alana attığı ok 40/55/70/85/100 (+100% SG) Fiziksel Hasar verir. Yaylım Ateşi, Buz Atışı'nın yavaşlatma etkisini uygular.",
+            "details": "Birden fazla oktan isabet alan rakipler yalnızca ilkinden hasar alır.",
+            "markup": "<mainText>Koni şeklindeki bir alana attığı ok <physicalDamage><number of=\"TotalDamage\">40/55/70/85/100 (+100% SG)</number> Fiziksel Hasar</physicalDamage> verir. <spellName>Yaylım Ateşi</spellName>, <spellName>Buz Atışı</spellName>'nın <status>yavaşlatma</status> etkisini uygular.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "16/13/10/7/4"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/55/70/85/100 (+100% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                55,
+                                70,
+                                85,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheVolleyAttack",
+                    "speed": 1500,
+                    "width": 20,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "Jade_AsheVolleyAttackWithSound",
+                    "speed": 1500,
+                    "width": 1,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AsheSpiritOfTheHawk",
+            "name": "Şahin Atışı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_hawkshot.png",
+            "ranks": 5,
+            "cooldown": [
+                60
+            ],
+            "charges": [
+                1
+            ],
+            "recharge": [
+                60
+            ],
+            "range": [
+                2500,
+                3250,
+                4000,
+                4750,
+                5500
+            ],
+            "summary": "Ashe bir birim katlettiğinde bir miktar ilave altın kazanır. Ashe bu yeteneği etkinleştirerek Şahin Ruhu'nu keşif görevine gönderebilir.",
+            "description": "Pasif: Ashe bir rakibi katlettiğinde 1/2/3/4/5 İlave Altın kazanır.\nAktif: Ashe belli bir alanda 5 saniyeliğine görüş sağlayan bir şahin gönderir. Şahin üstünden uçtuğu alanı da açığa çıkarır.",
+            "details": "Kazanılan Toplam: @f1@ Altın.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Ashe bir rakibi katlettiğinde <gold><number of=\"AdditionalGold\">1/2/3/4/5</number> İlave Altın</gold> kazanır.<br><br><spellActive>Aktif:</spellActive> Ashe belli bir alanda <number of=\"RevealDuration\">5</number> saniyeliğine görüş sağlayan bir şahin gönderir. Şahin üstünden uçtuğu alanı da açığa çıkarır.",
+            "levelUp": [
+                {
+                    "name": "İlave Altın",
+                    "text": "1/2/3/4/5"
+                },
+                {
+                    "name": "Menzil",
+                    "text": "2500/3250/4000/4750/5500"
+                }
+            ],
+            "values": {
+                "AdditionalGold": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "BaseCooldown": [
+                    90,
+                    80,
+                    70,
+                    60,
+                    50
+                ],
+                "RevealDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "ChargeCooldown": {
+                    "text": "90/80/70/60/50",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                80,
+                                70,
+                                60,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheSpiritOfTheHawk",
+                    "speed": 1400,
+                    "castRange": [
+                        2500,
+                        3250,
+                        4000,
+                        4750,
+                        5500
+                    ]
+                }
+            ],
+            "castRange": [
+                2500,
+                3250,
+                4000,
+                4750,
+                5500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AsheEnchantedCrystalArrow",
+            "name": "Büyülü Kristal Ok",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_enchantedarrow.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Ashe düz bir hat üstünde buzdan bir ok atar. Ok bir rakip şampiyona isabet ederse hasar verir ve okun kat ettiği mesafeye bağlı olarak şampiyonu en fazla 3,5 saniyeliğine sersemletir. Ayrıca hedefin çevresindeki birimler de hasar alarak yavaşlar.",
+            "description": "Ashe'in düz bir hat üstünde attığı kristal buz oku, isabet ettiği bir rakip şampiyonun sersemleyerek 250/425/600 (+100% YG) Büyü Hasarı almasına neden olur. Sersemletme süresi okun kat ettiği mesafeye bağlı olarak artar. En fazla 3.5 saniye olabilir. Çevredeki rakipler 3 saniyeliğine %50 yavaşlar ve 125/212.5/300 (+50% YG) Büyü Hasarı alır.",
+            "details": "Asgari sersemletme süresi 1 saniyedir.",
+            "markup": "Ashe'in düz bir hat üstünde attığı kristal buz oku, isabet ettiği bir rakip şampiyonun <status>sersemleyerek</status> <magicDamage><number of=\"RMainDamage\">250/425/600 (+100% YG)</number> Büyü Hasarı</magicDamage> almasına neden olur. <status>Sersemletme</status> süresi okun kat ettiği mesafeye bağlı olarak artar. En fazla <number of=\"MaxStunDuration\">3.5</number> saniye olabilir. Çevredeki rakipler <number of=\"SlowDuration\">3</number> saniyeliğine %<number of=\"MovementSpeedMod\" times=\"-100\">50</number> <status>yavaşlar</status> ve <magicDamage><number of=\"{6b932875}\">125/212.5/300 (+50% YG)</number> Büyü Hasarı</magicDamage> alır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "250/425/600"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "AreaDamageMod": [
+                    0.5
+                ],
+                "MaxStunDuration": [
+                    3.5
+                ],
+                "MinStunDuration": [
+                    1
+                ],
+                "MovementSpeedMod": [
+                    -0.5
+                ],
+                "RBaseDamage": [
+                    250,
+                    425,
+                    600
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SlowRadius": [
+                    400
+                ],
+                "StunDurationPerDistance": [
+                    0.00125
+                ]
+            },
+            "formulas": {
+                "RMainDamage": {
+                    "text": "250/425/600 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                425,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{6b932875}": {
+                    "text": "125/212.5/300 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                212.5,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AsheEnchantedCrystalArrow",
+                    "movement": "accelerating",
+                    "speed": 1500,
+                    "width": 130,
+                    "minSpeed": 1500,
+                    "maxSpeed": 2100,
+                    "acceleration": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Normal Saldırı",
+        "Kitle Kontrolü"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.33328003,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AsheBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AsheCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AsheBasicAttack2",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

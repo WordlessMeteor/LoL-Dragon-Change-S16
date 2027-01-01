@@ -1,0 +1,1036 @@
+{
+    "id": 11,
+    "alias": "MasterYi",
+    "name": "Мастер Йи",
+    "title": "Мечник вуджу",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/11.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 251,
+        "manaPerLevel": 42,
+        "manaRegen": 1.45,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MasterYiPassive",
+            "name": "Двойной удар",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_passive1.png",
+            "ranks": 1,
+            "summary": "Мастер Йи бьет дважды через каждые несколько автоатак.",
+            "description": "При каждой 4-й автоатаке Мастер Йи ударяет дважды. Второй удар наносит 50% силы атаки физического урона.",
+            "details": "Второй удар считается обычной автоатакой; он может быть критическим и накладывает эффекты при попадании.",
+            "markup": "При каждой <number of=\"AttackCount\">4</number>-й автоатаке Мастер Йи ударяет дважды. Второй удар наносит <physicalDamage><number of=\"TotalDamage\">50% силы атаки</number> физического урона</physicalDamage>.",
+            "values": {
+                "AttackCount": [
+                    4
+                ],
+                "StackDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50% силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AlphaStrike",
+            "name": "Первый удар",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_q.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19.5,
+                19,
+                18.5,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                600
+            ],
+            "summary": "Мастер Йи становится недосягаемым и беспорядочно телепортируется по полю боя, нанося физический урон многочисленным врагам, стоящим на его пути. Первый удар может нанести критический урон и наносит дополнительный физический урон монстрам. Автоатаки сокращают время перезарядки умения.",
+            "description": "Мастер Йи становится недосягаемым и телепортируется по полю боя, быстро поражая врагов около цели. После 4 ударов он наносит всем задетым противникам 20/40/60/80/100 (+60% силы атаки) физического урона.\nЭто умение может поражать одного и того же врага несколько раз, если рядом нет других целей. При этом каждое попадание после первого наносит 25% урона (5/10/15/20/25 (+15% силы атаки)). Максимальный общий урон одной цели: 35/70/105/140/175 (+105% силы атаки).",
+            "details": "Накладывает эффекты при попадании, которые наносят 75% урона. Для всех ударов после первого этот урон уменьшается до 25%.\nПрименение этого умения может быть критическим - в таком случае оно дополнительно наносит 20/40/60/80/100 (+60% силы атаки) физического урона. Для всех ударов после первого этот урон уменьшается до 25%. Максимальный общий урон одной цели: 70/140/210/280/350 (+210% силы атаки).\nЛесные монстры дополнительно получают 60/85/110/135/160 урона за попадание.\nАвтоатаки сокращают перезарядку этого умения на 1 сек.\nПервый удар не сокращает собственную перезарядку, а его эффекты при попадании не дают заряды умения Двойной удар.\nПо окончании действия Мастер Йи появляется у первой цели.",
+            "markup": "Мастер Йи становится недосягаемым и телепортируется по полю боя, быстро поражая врагов около цели. После <number of=\"AlphaStrikeBounces\">4</number> ударов он наносит всем задетым противникам <physicalDamage><number of=\"TotalDamage\">20/40/60/80/100 (+60% силы атаки)</number> физического урона</physicalDamage>. <br><br>Это умение может поражать одного и того же врага несколько раз, если рядом нет других целей. При этом каждое попадание после первого наносит <number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number> урона (<physicalDamage><number of=\"SubesquentDamage\">5/10/15/20/25 (+15% силы атаки)</number></physicalDamage>). Максимальный общий урон одной цели: <physicalDamage><number of=\"SingleTotalDamage\">35/70/105/140/175 (+105% силы атаки)</number></physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "Дополнительный урон монстрам",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "20/19.5/19/18.5/18"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "AlphaStrikeBounces": [
+                    4
+                ],
+                "AttackDamageRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "BaseOnHitMultiplier": [
+                    0.75
+                ],
+                "BasicAttackCDR": [
+                    1
+                ],
+                "BonusCritDamageRatio": [
+                    1
+                ],
+                "BonusMonsterDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "SubsequentHitMultiplier": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritBonus": {
+                    "text": "20/40/60/80/100 (+60% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                -20,
+                                -40,
+                                -60,
+                                -80,
+                                -100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-60% силы атаки",
+                            "values": [
+                                -0.6
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "120% силы атаки",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "40/80/120/160/200",
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        }
+                    ]
+                },
+                "SingleCritTotalDamage": {
+                    "text": "70/140/210/280/350 (+210% силы атаки)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% силы атаки",
+                            "values": [
+                                1.05
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "70/140/210/280/350",
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "SingleTotalDamage": {
+                    "text": "35/70/105/140/175 (+105% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% силы атаки",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "SubesquentDamage": {
+                    "text": "5/10/15/20/25 (+15% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% силы атаки",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/40/60/80/100 (+60% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% силы атаки",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{b0f66055}": {
+                    "text": "5/10/15/20/25 (+15% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                -5,
+                                -10,
+                                -15,
+                                -20,
+                                -25
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "-15% силы атаки",
+                            "values": [
+                                -0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "30% силы атаки",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10/20/30/40/50",
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AttackDamageRatio": [
+                            0.4
+                        ],
+                        "BaseDamage": [
+                            20,
+                            45,
+                            70,
+                            95,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "CritBonus": {
+                            "text": "20/45/70/95/120 (+40% силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -20,
+                                        -45,
+                                        -70,
+                                        -95,
+                                        -120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-40% силы атаки",
+                                    "values": [
+                                        -0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "80% силы атаки",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "40/90/140/190/240",
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleCritTotalDamage": {
+                            "text": "70/157.5/245/332.5/420 (+140% силы атаки)",
+                            "parts": [
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "140% силы атаки",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "70/157.5/245/332.5/420",
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                }
+                            ]
+                        },
+                        "SingleTotalDamage": {
+                            "text": "35/78.75/122.5/166.25/210 (+70% силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        78.75,
+                                        122.5,
+                                        166.25,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70% силы атаки",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "SubesquentDamage": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10% силы атаки",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "20/45/70/95/120 (+40% силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% силы атаки",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b0f66055}": {
+                            "text": "5/11.25/17.5/23.75/30 (+10% силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        -5,
+                                        -11.25,
+                                        -17.5,
+                                        -23.75,
+                                        -30
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "-10% силы атаки",
+                                    "values": [
+                                        -0.1
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "20% силы атаки",
+                                    "values": [
+                                        0.1
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "10/22.5/35/47.5/60",
+                                    "values": [
+                                        5,
+                                        11.25,
+                                        17.5,
+                                        23.75,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Мастер Йи становится недосягаемым и телепортируется по полю боя, быстро поражая врагов около цели. После 4 ударов он наносит всем задетым противникам 20/45/70/95/120 (+40% силы атаки) физического урона.\nЭто умение может поражать одного и того же врага несколько раз, если рядом нет других целей. При этом каждое попадание после первого наносит 25% урона (5/11.25/17.5/23.75/30 (+10% силы атаки)). Максимальный общий урон одной цели: 35/78.75/122.5/166.25/210 (+70% силы атаки).",
+                    "markup": "Мастер Йи становится недосягаемым и телепортируется по полю боя, быстро поражая врагов около цели. После <number of=\"AlphaStrikeBounces\">4</number> ударов он наносит всем задетым противникам <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+40% силы атаки)</number> физического урона</physicalDamage>. <br><br>Это умение может поражать одного и того же врага несколько раз, если рядом нет других целей. При этом каждое попадание после первого наносит <number of=\"SubsequentHitMultiplier\" times=\"100\" unit=\"%\">25%</number> урона (<physicalDamage><number of=\"SubesquentDamage\">5/11.25/17.5/23.75/30 (+10% силы атаки)</number></physicalDamage>). Максимальный общий урон одной цели: <physicalDamage><number of=\"SingleTotalDamage\">35/78.75/122.5/166.25/210 (+70% силы атаки)</number></physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AlphaStrikeBounce",
+                    "movement": "time",
+                    "travelTime": 0.18,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissile",
+                    "movement": "time",
+                    "travelTime": 0.2,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "AlphaStrikeMissileReturn",
+                    "movement": "time",
+                    "travelTime": 0.15,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "MasterYi_Q_Reposition",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Meditate",
+            "name": "Медитация",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 маны (+6% от максимального запаса маны в секунду)",
+            "range": [
+                20
+            ],
+            "summary": "Мастер Йи обновляет свое тело силой разума, восстанавливая здоровье и получая уменьшенный входящий урон в течение короткого времени. Кроме того, Мастер Йи получает заряды Двойного удара и приостанавливает действие Стиля вуджу и Горца на каждую секунду действия умения.",
+            "description": "Мастер Йи начинает медитировать, восстанавливая 120/200/280/360/440 (+100% силы умений) здоровья в течение 4 сек. Эффективность лечения может увеличиваться на величину вплоть до 100% в зависимости от недостающего здоровья Мастера Йи.\nВо время медитации и в течение 0.5 сек. после нее Мастер Йи получает на 70% меньше урона. Это значение уменьшается до 45/47.5/50/52.5/55% после первых 0.5 сек.",
+            "details": "Во время медитации Мастер Йи получает заряды Двойного удара.\nУменьшение урона, наносимого башнями, сокращено вдвое.",
+            "markup": "Мастер Йи начинает медитировать, восстанавливая <healing><number of=\"TotalHeal\">120/200/280/360/440 (+100% силы умений)</number> здоровья</healing> в течение <number of=\"HealDuration\">4</number> сек. Эффективность лечения может увеличиваться на величину вплоть до <number of=\"MaxMissingHealthPercent\" times=\"100\" unit=\"%\">100%</number> в зависимости от недостающего здоровья Мастера Йи.<br><br>Во время медитации и в течение <number of=\"DRLinger\">0.5</number> сек. после нее Мастер Йи получает на <number of=\"InitialDR\" times=\"100\" unit=\"%\">70%</number> меньше урона. Это значение уменьшается до <number of=\"DamageReduction\" times=\"100\" unit=\"%\">45/47.5/50/52.5/55%</number> после первых <number of=\"InitialExtraDRDuration\">0.5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Восстановление здоровья",
+                    "text": "120/200/280/360/440"
+                },
+                {
+                    "name": "Уменьшение урона",
+                    "text": "45/47.5/50/52.5/55%"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    120,
+                    200,
+                    280,
+                    360,
+                    440
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DRLinger": [
+                    0.5
+                ],
+                "DamageReduction": [
+                    0.45,
+                    0.475,
+                    0.5,
+                    0.525,
+                    0.55
+                ],
+                "DamageReductionTowerMod": [
+                    0.5
+                ],
+                "HealDuration": [
+                    4
+                ],
+                "InitialExtraDR": [
+                    0.25,
+                    0.225,
+                    0.2,
+                    0.175,
+                    0.15
+                ],
+                "InitialExtraDRDuration": [
+                    0.5
+                ],
+                "MaxMissingHealthPercent": [
+                    1
+                ],
+                "PercentManaCostPerSecond": [
+                    0.06
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "InitialDR": {
+                    "text": "70%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "120/200/280/360/440 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280,
+                                360,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "WujuStyle",
+            "name": "Стиль вуджу",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                20
+            ],
+            "summary": "Автоатаки дополнительно наносят чистый урон.",
+            "description": "Автоатаки Мастера Йи дополнительно наносят 20/25/30/35/40 (+35% доп. силы атаки) чистого урона в течение 5 сек.",
+            "details": "Действие умения Стиль вуджу приостанавливается на время применения умений Первый удар и Медитация.",
+            "markup": "Автоатаки Мастера Йи дополнительно наносят <trueDamage><number of=\"TotalDamage\">20/25/30/35/40 (+35% доп. силы атаки)</number> чистого урона</trueDamage> в течение <number of=\"Duration\">5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "Duration": [
+                    5
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/25/30/35/40 (+35% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% доп. силы атаки",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ],
+                        "BaseDamage": [
+                            15,
+                            20,
+                            25,
+                            30,
+                            35
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "15/20/25/30/35 (+20% доп. силы атаки)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% доп. силы атаки",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Автоатаки Мастера Йи дополнительно наносят 15/20/25/30/35 (+20% доп. силы атаки) чистого урона в течение 5 сек.",
+                    "markup": "Автоатаки Мастера Йи дополнительно наносят <trueDamage><number of=\"TotalDamage\">15/20/25/30/35 (+20% доп. силы атаки)</number> чистого урона</trueDamage> в течение <number of=\"Duration\">5</number> сек."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Highlander",
+            "name": "Горец",
+            "icon": "game/assets/characters/masteryi/hud/icons2d/masteryi_r.png",
+            "ranks": 3,
+            "cooldown": [
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                1
+            ],
+            "summary": "Любое убийство вражеского чемпиона или содействие сокращает перезарядку остальных умений Мастера Йи. При активации умения Мастер Йи приобретает невероятную быстроту движений, временно увеличивая свою скорость передвижения и скорость атаки. При этом он становится невосприимчивым к любым замедляющим эффектам. Убийство вражеского чемпиона или содействие продлевает действие умения.",
+            "description": "Пассивно: когда Мастер Йи участвует в убийстве чемпиона, оставшаяся перезарядка его базовых умений сокращается на 70%.\nАктивно: Мастер Йи впадает в транс, увеличивая скорость передвижения на 40/50/60% и скорость атаки на 25/45/65%, а также получая иммунитет к замедлению на 7 сек. Пока активно, убийства или содействия увеличивают продолжительность действия этого умения на 7 сек.",
+            "details": "Действие умения Горец приостанавливается на время применения умений Первый удар и Медитация.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> когда Мастер Йи участвует в убийстве чемпиона, оставшаяся перезарядка его базовых умений сокращается на <number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">70%</number>.<br><br><spellActive>Активно:</spellActive> Мастер Йи впадает в транс, увеличивая <speed>скорость передвижения на <number of=\"RMSBonus\" unit=\"%\">40/50/60%</number></speed> и <attackSpeed>скорость атаки на <number of=\"RASBonus\" unit=\"%\">25/45/65%</number></attackSpeed>, а также получая иммунитет к <status>замедлению</status> на <number of=\"RDuration\">7</number> сек. Пока активно, убийства или содействия увеличивают продолжительность действия этого умения на <number of=\"RKillAssistExtension\">7</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Скорость атаки",
+                    "text": "25/45/65%"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    25,
+                    45,
+                    65
+                ],
+                "RCooldownRefund": [
+                    0.7
+                ],
+                "RDuration": [
+                    7
+                ],
+                "RKillAssistExtension": [
+                    7
+                ],
+                "RMSBonus": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RCooldownRefund": [
+                            0.5
+                        ],
+                        "RDuration": [
+                            5
+                        ],
+                        "RKillAssistExtension": [
+                            5
+                        ]
+                    },
+                    "description": "Пассивно: когда Мастер Йи участвует в убийстве чемпиона, оставшаяся перезарядка его базовых умений сокращается на 50%.\nАктивно: Мастер Йи впадает в транс, увеличивая скорость передвижения на 40/50/60% и скорость атаки на 25/45/65%, а также получая иммунитет к замедлению на 5 сек. Пока активно, убийства или содействия увеличивают продолжительность действия этого умения на 5 сек.",
+                    "markup": "<spellPassive>Пассивно:</spellPassive> когда Мастер Йи участвует в убийстве чемпиона, оставшаяся перезарядка его базовых умений сокращается на <number of=\"RCooldownRefund\" times=\"100\" unit=\"%\">50%</number>.<br><br><spellActive>Активно:</spellActive> Мастер Йи впадает в транс, увеличивая <speed>скорость передвижения на <number of=\"RMSBonus\" unit=\"%\">40/50/60%</number></speed> и <attackSpeed>скорость атаки на <number of=\"RASBonus\" unit=\"%\">25/45/65%</number></attackSpeed>, а также получая иммунитет к <status>замедлению</status> на <number of=\"RDuration\">5</number> сек. Пока активно, убийства или содействия увеличивают продолжительность действия этого умения на <number of=\"RKillAssistExtension\">5</number> сек."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Автоатаки",
+        "Гиперкэрри"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

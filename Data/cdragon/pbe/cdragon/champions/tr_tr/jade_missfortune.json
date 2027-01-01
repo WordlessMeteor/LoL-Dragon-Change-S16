@@ -1,0 +1,717 @@
+{
+    "id": 60021,
+    "alias": "Jade_MissFortune",
+    "name": "Miss Fortune",
+    "title": "Ödül Avcısı",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60021.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 22,
+        "armorPerLevel": 3,
+        "attackDamage": 49.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3.01,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 250,
+        "manaPerLevel": 38,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MissFortunePassive",
+            "name": "Caka",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_strut.png",
+            "ranks": 1,
+            "summary": "Miss Fortune çatışmada isabet alana dek hareket hızı kazanır.",
+            "description": "Miss Fortune 5 saniye boyunca saldırıya uğramadığında fazladan 25 Hareket Hızı kazanır. Bu ilave, en fazla 70 olacak şekilde her saniye artar.",
+            "markup": "Miss Fortune <number of=\"DurationMin\">5</number> saniye boyunca saldırıya uğramadığında fazladan <speed><number of=\"MinimumSpeed\">25</number> Hareket Hızı</speed> kazanır. Bu ilave, en fazla <number of=\"MaximumSpeed\">70</number> olacak şekilde her saniye artar.",
+            "values": {
+                "DurationMin": [
+                    5
+                ],
+                "MaximumSpeed": [
+                    70
+                ],
+                "MinimumSpeed": [
+                    25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MissFortuneRicochetShot",
+            "name": "Muhteşem İkili",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_doubleup.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Miss Fortune'un rakibine yaptığı atış hem rakibe hem de rakibin arkasındaki bir hedefe hasar verir.",
+            "description": "Miss Fortune bir rakip hedefe ateş ederek 35/70/105/140/175 (+75% SG) Fiziksel Hasar ve ilk hedefin arkasındaki başka bir rakip hedefe 42/84/126/168/210 (+90% SG) Fiziksel Hasar verir. İsabet etkilerini uygular.",
+            "markup": "Miss Fortune bir rakip hedefe ateş ederek <physicalDamage><number of=\"TotalDamage\">35/70/105/140/175 (+75% SG)</number> Fiziksel Hasar</physicalDamage> ve ilk hedefin arkasındaki başka bir rakip hedefe <physicalDamage><number of=\"{ce5e078d}\">42/84/126/168/210 (+90% SG)</number> Fiziksel Hasar</physicalDamage> verir. İsabet etkilerini uygular.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "35/70/105/140/175"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.75
+                ],
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    35,
+                    70,
+                    105,
+                    140,
+                    175
+                ],
+                "BounceRange": [
+                    500
+                ],
+                "RicochetBonus": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/70/105/140/175 (+75% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% SG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{ce5e078d}": {
+                    "text": "42/84/126/168/210 (+90% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                84,
+                                126,
+                                168,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% SG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_MissFortuneRShotExtra",
+                    "speed": 1400,
+                    "castRange": [
+                        575
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneRicochetShot",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneRicochetShotDud",
+                    "speed": 400,
+                    "width": 60,
+                    "castRange": [
+                        176
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MissFortuneViciousStrikes",
+            "name": "Kirli Mermiler",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_impureshots.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Miss Fortune her vuruşta hedefe verdiği hasarı pasif olarak artırır. Bu yetenek, Miss Fortune'un saldırı hızını artırmak ve saldırılarının hedefin aldığı iyileştirmeyi azaltmasını sağlamak için etkinleştirilebilir.",
+            "description": "Pasif: Miss Fortune her saldırısında hedefine 6/8/10/12/14 (+5% YG) Büyü Hasarı verir ve bu hasar aynı hedef üzerinde 4 defaya kadar birikir.\nAzami ilave hasar: 24/32/40/48/56 (+20% YG)\nAktif: Miss Fortune'un saldırı hızı 6 saniyeliğine %30/35/40/45/50 artar ve saldırıları 3 saniyeliğine %50 etkili Ağır Yara uygular.",
+            "details": "Ağır Yara: İyileştirme ve yenilenme etkilerini zayıflatır.",
+            "markup": "<font color='#FF9900'>Pasif:</font> Miss Fortune her saldırısında hedefine <magicDamage><number of=\"{7a5be266}\">6/8/10/12/14 (+5% YG)</number> Büyü Hasarı</magicDamage> verir ve bu hasar aynı hedef üzerinde <number of=\"MaxStacks\">4</number> defaya kadar birikir.<br><magicDamage>Azami ilave hasar: <number of=\"{9926de8a}\">24/32/40/48/56 (+20% YG)</number></magicDamage><br><br><font color='#FF9900'>Aktif:</font> Miss Fortune'un <attackSpeed>saldırı hızı</attackSpeed> <number of=\"ActiveDuration\">6</number> saniyeliğine <attackSpeed>%<number of=\"ASMod\">30/35/40/45/50</number></attackSpeed> artar ve saldırıları 3 saniyeliğine <keyword>%50 etkili Ağır Yara</keyword> uygular.",
+            "levelUp": [
+                {
+                    "name": "Yük başına Hasar",
+                    "text": "6/8/10/12/14"
+                },
+                {
+                    "name": "Azami İlave Hasar",
+                    "text": "24/32/40/48/56"
+                },
+                {
+                    "name": "Saldırı Hızı Yüzdesi",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ASMod": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "ActiveDuration": [
+                    6
+                ],
+                "DamageOnHItPerStack": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ],
+                "DamageOnHitPerStackAPRatio": [
+                    0.05
+                ],
+                "GrievousAmount": [
+                    0.5
+                ],
+                "GrievousDuration": [
+                    3
+                ],
+                "MaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{7a5be266}": {
+                    "text": "6/8/10/12/14 (+5% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                8,
+                                10,
+                                12,
+                                14
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% YG",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "{9926de8a}": {
+                    "text": "24/32/40/48/56 (+20% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                32,
+                                40,
+                                48,
+                                56
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% YG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MissFortuneScattershot",
+            "name": "Kurşun Yağmuru",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_makeitrain.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Miss Fortune bir bölgenin üzerine kurşun yağdırır, rakiplerine dalga dalga hasar verir ve onları yavaşlatır.",
+            "description": "Miss Fortune havaya yüzlerce mermi ateşler. Bu mermiler 2 saniye boyunca 95/155/215/275/335 (+80% YG) Büyü Hasarı verir ve rakipleri %20/28/36/44/52 yavaşlatır.",
+            "markup": "Miss Fortune havaya yüzlerce mermi ateşler. Bu mermiler <number of=\"Duration\">2</number> saniye boyunca <magicDamage><number of=\"TotalDamage\">95/155/215/275/335 (+80% YG)</number> Büyü Hasarı</magicDamage> verir ve rakipleri %<number of=\"MoveSpeedMod\" times=\"-100\">20/28/36/44/52</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Saniye Başına Hasar",
+                    "text": "95/155/215/275/335"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    95,
+                    155,
+                    215,
+                    275,
+                    335
+                ],
+                "Duration": [
+                    2
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.28,
+                    -0.36,
+                    -0.44,
+                    -0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "95/155/215/275/335 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                155,
+                                215,
+                                275,
+                                335
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MissFortuneBulletTime",
+            "name": "Mermi Manyağı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_bullettime.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Miss Fortune, koni şeklinde bir yaylım ateşine başlar ve rakiplerine yüksek miktarda hasar verir.",
+            "description": "Miss Fortune 2 saniye boyunca önündeki koni şeklindeki alana yaylım ateşi açarak mermi başına 65/95/125 (+30% YG) (+45% ilave SG) Fiziksel Hasar verir (Toplam Hasar: 520/760/1000 (+240% YG) (+360% ilave SG)).",
+            "markup": "Miss Fortune <number of=\"ChannelDuration\">2</number> saniye boyunca önündeki koni şeklindeki alana yaylım ateşi açarak mermi başına <physicalDamage><number of=\"PhysicalDamagePerWave\">65/95/125 (+30% YG) (+45% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir (<physicalDamage>Toplam Hasar: <number of=\"TotalDamage\">520/760/1000 (+240% YG) (+360% ilave SG)</number></physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "65/95/125"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.45
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamagePerWave": [
+                    65,
+                    95,
+                    125
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "TotalWaves": [
+                    8
+                ]
+            },
+            "formulas": {
+                "PhysicalDamagePerWave": {
+                    "text": "65/95/125 (+30% YG) (+45% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% ilave SG",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "520/760/1000 (+240% YG) (+360% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                520,
+                                760,
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "240% YG",
+                            "values": [
+                                2.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "360% ilave SG",
+                            "values": [
+                                3.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.001,
+            "missiles": [
+                {
+                    "spell": "Jade_MissFortuneBulletEMPTY",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneBullets",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Alan Etkili",
+        "Anlık Hasar"
+    ],
+    "attack": {
+        "castTime": 0.22561988,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MissFortuneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MissFortuneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MissFortuneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

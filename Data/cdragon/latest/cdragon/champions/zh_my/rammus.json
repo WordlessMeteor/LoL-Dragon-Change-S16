@@ -1,0 +1,1043 @@
+{
+    "id": 33,
+    "alias": "Rammus",
+    "name": "拉姆斯",
+    "title": "披甲龙龟",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/33.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.7,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 100,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 310,
+        "manaPerLevel": 33,
+        "manaRegen": 1.57,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RammusP",
+            "name": "锥刺甲壳",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_scavengearmor.png",
+            "ranks": 1,
+            "summary": "拉姆斯的物理防御和魔法防御越高，获得的额外物理攻击就越多。",
+            "description": "拉姆斯获得15% 护甲 (+15% 魔法抗性)物理攻击。",
+            "markup": "拉姆斯获得<scaleAD><number of=\"TotalDamage\">15% 护甲 (+15% 魔法抗性)</number>物理攻击</scaleAD>。",
+            "values": {
+                "ArmorRatio": [
+                    0.15
+                ],
+                "BaseDamage": [
+                    10
+                ],
+                "MagicResistRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15% 护甲 (+15% 魔法抗性)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "15% 护甲",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "15% 魔法抗性",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "PowerBall",
+            "name": "动力冲刺",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                300
+            ],
+            "summary": "拉姆斯缩成球状冲击目标，造成伤害并减速目标。",
+            "description": "拉姆斯蜷缩成球状，获得25–39.1% (等级 1–18)移动速度，并在6秒内持续加速至150–234.6% (等级 1–18)移动速度。拉姆斯会在与一名敌人碰撞后停下，对附近敌人造成80/120/160/200/240 (+100% 法术强度)魔法伤害和击退效果，并使这些敌人减速40/50/60/70/80%，持续1秒。\n重施技能：拉姆斯提前结束此技能。",
+            "markup": "拉姆斯蜷缩成球状，获得<speed><number of=\"MinimumMoveSpeed\" times=\"100\" unit=\"%\">25–39.1% (等级 1–18)</number>移动速度</speed>，并在<number of=\"RollDuration\">6</number>秒内持续加速至<speed><number of=\"MaximumMoveSpeed\" times=\"100\" unit=\"%\">150–234.6% (等级 1–18)</number>移动速度</speed>。拉姆斯会在与一名敌人碰撞后停下，对附近敌人造成<magicDamage><number of=\"PowerBallDamage\">80/120/160/200/240 (+100% 法术强度)</number>魔法伤害</magicDamage>和<status>击退</status>效果，并使这些敌人<status>减速</status><number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number>，持续<number of=\"SlowDuration\">1</number>秒。<br><br><recast>重施技能</recast>：拉姆斯提前结束此技能。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "缓速",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/10.5/9/7.5/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "HeightVariable": [
+                    25
+                ],
+                "KnockbackDistance": [
+                    125
+                ],
+                "MSMultiplier": [
+                    1
+                ],
+                "QBaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RollDuration": [
+                    6
+                ],
+                "SelfStunTiming": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "StunDuration": [
+                    0.35
+                ],
+                "UnnamedEffectAmount4": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MaximumMoveSpeed": {
+                    "text": "150–234.6% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.54976,
+                                1.59953,
+                                1.64929,
+                                1.69906,
+                                1.74882,
+                                1.79859,
+                                1.84835,
+                                1.89812,
+                                1.94788,
+                                1.99765,
+                                2.04741,
+                                2.09718,
+                                2.14694,
+                                2.19671,
+                                2.24647,
+                                2.29624,
+                                2.346
+                            ]
+                        }
+                    ]
+                },
+                "MinimumMoveSpeed": {
+                    "text": "25–39.1% (等级 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.25,
+                                0.258294,
+                                0.266588,
+                                0.274882,
+                                0.283176,
+                                0.291471,
+                                0.299765,
+                                0.308059,
+                                0.316353,
+                                0.324647,
+                                0.332941,
+                                0.341235,
+                                0.349529,
+                                0.357824,
+                                0.366118,
+                                0.374412,
+                                0.382706,
+                                0.391
+                            ]
+                        }
+                    ]
+                },
+                "PowerBallDamage": {
+                    "text": "80/120/160/200/240 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ],
+                        "MSMultiplier": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumMoveSpeed": {
+                            "text": "300–469.2% (等级 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        3,
+                                        3.09953,
+                                        3.19906,
+                                        3.29859,
+                                        3.39812,
+                                        3.49765,
+                                        3.59718,
+                                        3.69671,
+                                        3.79624,
+                                        3.89576,
+                                        3.99529,
+                                        4.09482,
+                                        4.19435,
+                                        4.29388,
+                                        4.39341,
+                                        4.49294,
+                                        4.59247,
+                                        4.692
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinimumMoveSpeed": {
+                            "text": "50–78.2% (等级 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.5,
+                                        0.516588,
+                                        0.533176,
+                                        0.549765,
+                                        0.566353,
+                                        0.582941,
+                                        0.599529,
+                                        0.616118,
+                                        0.632706,
+                                        0.649294,
+                                        0.665882,
+                                        0.682471,
+                                        0.699059,
+                                        0.715647,
+                                        0.732235,
+                                        0.748824,
+                                        0.765412,
+                                        0.782
+                                    ]
+                                }
+                            ]
+                        },
+                        "PowerBallDamage": {
+                            "text": "80/120/160/200/240 (+150% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% 法术强度",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "拉姆斯蜷缩成球状，获得50–78.2% (等级 1–18)移动速度，并在6秒内持续加速至300–469.2% (等级 1–18)移动速度。拉姆斯会在与一名敌人碰撞后停下，对附近敌人造成80/120/160/200/240 (+150% 法术强度)魔法伤害和击退效果，并使这些敌人减速40/50/60/70/80%，持续1秒。\n重施技能：拉姆斯提前结束此技能。",
+                    "markup": "拉姆斯蜷缩成球状，获得<speed><number of=\"MinimumMoveSpeed\" times=\"100\" unit=\"%\">50–78.2% (等级 1–18)</number>移动速度</speed>，并在<number of=\"RollDuration\">6</number>秒内持续加速至<speed><number of=\"MaximumMoveSpeed\" times=\"100\" unit=\"%\">300–469.2% (等级 1–18)</number>移动速度</speed>。拉姆斯会在与一名敌人碰撞后停下，对附近敌人造成<magicDamage><number of=\"PowerBallDamage\">80/120/160/200/240 (+150% 法术强度)</number>魔法伤害</magicDamage>和<status>击退</status>效果，并使这些敌人<status>减速</status><number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number>，持续<number of=\"SlowDuration\">1</number>秒。<br><br><recast>重施技能</recast>：拉姆斯提前结束此技能。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                6
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DefensiveBallCurl",
+            "name": "尖刺防御",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                300
+            ],
+            "summary": "拉姆斯进入防御状态，大幅提升物理防御和魔法防御，并反弹来自敌人的普攻伤害。",
+            "description": "拉姆斯进入持续7秒的防御架式，获得32.5/40.5/49/58/67.5 (+30/35/40/45/50% 护甲)物理防御和26/33.75/42/50.75/60 (+30/35/40/45/50% 魔法抗性)魔法防御，并对攻击他的敌人造成15 (+10% 护甲) (+10% 魔法抗性)魔法伤害。\n重施技能：拉姆斯提前结束此技能。",
+            "markup": "拉姆斯进入持续<number of=\"BuffDuration\">7</number>秒的防御架式，获得<scaleArmor><number of=\"BonusArmorTooltip\">32.5/40.5/49/58/67.5 (+30/35/40/45/50% 护甲)</number>物理防御</scaleArmor>和<scaleMR><number of=\"BonusMRTooltip\">26/33.75/42/50.75/60 (+30/35/40/45/50% 魔法抗性)</number>魔法防御</scaleMR>，并对攻击他的敌人造成<magicDamage><number of=\"ReturnDamageCalc\">15 (+10% 护甲) (+10% 魔法抗性)</number>魔法伤害</magicDamage>。<br><br><recast>重施技能</recast>：拉姆斯提前结束此技能。",
+            "levelUp": [
+                {
+                    "name": "额外物理防御",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "额外魔法防御",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "物理防御加成百分比",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "魔法防御加成百分比",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "BonusArmorPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "BonusMRPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "DamageArmorRatio": [
+                    0.1
+                ],
+                "DamageMRRatio": [
+                    0.1
+                ],
+                "FlatBonusArmor": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "FlatBonusMR": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "FlatDamageReturn": [
+                    15
+                ]
+            },
+            "formulas": {
+                "BonusArmorTooltip": {
+                    "text": "32.5/40.5/49/58/67.5 (+30/35/40/45/50% 护甲)",
+                    "parts": [
+                        {
+                            "values": [
+                                32.5,
+                                40.5,
+                                49,
+                                58,
+                                67.5
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30/35/40/45/50% 护甲",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BonusMRTooltip": {
+                    "text": "26/33.75/42/50.75/60 (+30/35/40/45/50% 魔法抗性)",
+                    "parts": [
+                        {
+                            "values": [
+                                26,
+                                33.75,
+                                42,
+                                50.75,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "30/35/40/45/50% 魔法抗性",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamageTooltip": {
+                    "text": "15 (+10% 护甲) (+10% 魔法抗性)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% 护甲",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "10% 魔法抗性",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ReturnDamageCalc": {
+                    "text": "15 (+10% 护甲) (+10% 魔法抗性)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% 护甲",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "10% 魔法抗性",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PuncturingTaunt",
+            "name": "披甲怒嘲",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                325
+            ],
+            "summary": "拉姆斯嘲讽一名敌方英雄或野怪，使其强制攻击自己。",
+            "description": "拉姆斯嘲讽一名敌方英雄或野怪1.2/1.4/1.6/1.8/2秒。野怪会造成80/100/120/140/160 (+70% 法术强度)魔法伤害。",
+            "markup": "拉姆斯<status>嘲讽</status>一名敌方英雄或野怪<number of=\"Duration\">1.2/1.4/1.6/1.8/2</number>秒。野怪会造成<magicDamage><number of=\"MonsterDamageCalc\">80/100/120/140/160 (+70% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "持续时间",
+                    "text": "1.2/1.4/1.6/1.8/2"
+                },
+                {
+                    "name": "对野怪伤害",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "Duration": [
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8,
+                    2
+                ],
+                "MonsterDamage": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "80/100/120/140/160 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Duration": [
+                            1.6,
+                            1.8,
+                            2,
+                            2.2,
+                            2.4
+                        ]
+                    },
+                    "description": "拉姆斯嘲讽一名敌方英雄或野怪1.6/1.8/2/2.2/2.4秒。野怪会造成80/100/120/140/160 (+70% 法术强度)魔法伤害。",
+                    "markup": "拉姆斯<status>嘲讽</status>一名敌方英雄或野怪<number of=\"Duration\">1.6/1.8/2/2.2/2.4</number>秒。野怪会造成<magicDamage><number of=\"MonsterDamageCalc\">80/100/120/140/160 (+70% 法术强度)</number>魔法伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Tremors2",
+            "name": "飞天动地",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "拉姆斯跳向空中并猛烈撞向目标地点，造成魔法伤害并缓速敌人。如果拉姆斯在动力冲刺启动期间施放此技能，则拉姆斯也会击飞靠近中心点的敌人。",
+            "description": "拉姆斯跳到空中然后猛撞进一个区域，造成150/250/350 (+60% 法术强度)魔法伤害和30/40/50%减速效果，持续1.5秒。如果在动力冲刺状态下施放，那么还会对区域中心的敌人造成额外80/120/160/200/240 (+100% 法术强度)魔法伤害和0.75秒的击飞效果。\n拉姆斯随后在区域内引发3道余震，持续3.5秒，并重复造成减速效果。\n此技能的射程随拉姆斯的移动速度提升。",
+            "details": "此技能会对防御塔造成200%伤害。",
+            "markup": "拉姆斯跳到空中然后猛撞进一个区域，造成<magicDamage><number of=\"InitialDamageCalc\">150/250/350 (+60% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/40/50%</number><status>减速</status>效果，持续<number of=\"SlowDuration\">1.5</number>秒。如果在<spellName>动力冲刺</spellName>状态下施放，那么还会对区域中心的敌人造成额外<magicDamage><number of=\"PowerBall:PowerBallDamage\">80/120/160/200/240 (+100% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"KnockupDuration\">0.75</number>秒的<status>击飞</status>效果。<br><br>拉姆斯随后在区域内引发<number of=\"NumberOfPulses\">3</number>道余震，持续<number of=\"BuffDuration\">3.5</number>秒，并重复造成<status>减速</status>效果。<br><br>此技能的射程随拉姆斯的<speed>移动速度</speed>提升。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "缓速",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseCastRange": [
+                    800
+                ],
+                "BonusDamageMultiplier": [
+                    0
+                ],
+                "BuffDuration": [
+                    3.5
+                ],
+                "DashRangeGrowth": [
+                    1.5
+                ],
+                "DashSpeedGrowth": [
+                    1.1
+                ],
+                "InitialDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "MaxDashSpeed": [
+                    2000
+                ],
+                "MaxRangeForDmgGrowth": [
+                    1700
+                ],
+                "MinDashSpeed": [
+                    900
+                ],
+                "NumberOfPulses": [
+                    3
+                ],
+                "PulseBaseDamage": [
+                    0
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "TremorsAoERange": [
+                    400
+                ],
+                "TremorsKnockupRange": [
+                    200
+                ],
+                "TurretDamageModifier": [
+                    2
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "150/250/350 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSlow": {
+                    "text": "90/120/150",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                120,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "PowerBall:PowerBallDamage": {
+                    "text": "80/120/160/200/240 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PulseDamageCalc": {
+                    "text": "10% 法术强度",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TooltipMaxDamageCalc": {
+                    "text": "150/250/350 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamageCalc": {
+                            "text": "150/250/350 (+100% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% 法术强度",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PowerBall:PowerBallDamage": {
+                            "text": "80/120/160/200/240 (+150% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% 法术强度",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "拉姆斯跳到空中然后猛撞进一个区域，造成150/250/350 (+100% 法术强度)魔法伤害和30/40/50%减速效果，持续1.5秒。如果在动力冲刺状态下施放，那么还会对区域中心的敌人造成额外80/120/160/200/240 (+150% 法术强度)魔法伤害和0.75秒的击飞效果。\n拉姆斯随后在区域内引发3道余震，持续3.5秒，并重复造成减速效果。\n此技能的射程随拉姆斯的移动速度提升。",
+                    "markup": "拉姆斯跳到空中然后猛撞进一个区域，造成<magicDamage><number of=\"InitialDamageCalc\">150/250/350 (+100% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/40/50%</number><status>减速</status>效果，持续<number of=\"SlowDuration\">1.5</number>秒。如果在<spellName>动力冲刺</spellName>状态下施放，那么还会对区域中心的敌人造成额外<magicDamage><number of=\"PowerBall:PowerBallDamage\">80/120/160/200/240 (+150% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"KnockupDuration\">0.75</number>秒的<status>击飞</status>效果。<br><br>拉姆斯随后在区域内引发<number of=\"NumberOfPulses\">3</number>道余震，持续<number of=\"BuffDuration\">3.5</number>秒，并重复造成<status>减速</status>效果。<br><br>此技能的射程随拉姆斯的<speed>移动速度</speed>提升。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "机动型",
+        "控制型"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00716
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

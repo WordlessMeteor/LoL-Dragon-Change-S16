@@ -1,0 +1,725 @@
+{
+    "id": 60133,
+    "alias": "Jade_Quinn",
+    "name": "퀸",
+    "title": "데마시아의 날개",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60133.png",
+    "resource": "마나",
+    "stats": {
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 85,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 245,
+        "manaPerLevel": 35,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 335,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_QuinnPassive",
+            "name": "매사냥",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_passive.png",
+            "ranks": 1,
+            "summary": "발러가 주기적으로 대상에게 표식을 남겨 취약 상태로 만듭니다. 취약해진 적은 퀸의 기본 공격으로부터 추가 피해를 받습니다.",
+            "description": "발러가 주기적으로 주변의 적에게 표식을 남겨, 4.5초 동안 취약 상태로 만듭니다. 취약해진 적은 퀸의 기본 공격으로부터 25–215 (레벨 1–18) (+50% 추가 공격력)의 추가 물리 피해를 받습니다.",
+            "details": "10초의 재사용 대기시간이 적용되며, 퀸이 표식을 소모했다면 재사용 대기시간이 7.5–4.5 (레벨 1–18)초로 감소합니다.",
+            "markup": "발러가 주기적으로 주변의 적에게 표식을 남겨, <number of=\"MarkDuration\">4.5</number>초 동안 <keywordMajor>취약</keywordMajor> 상태로 만듭니다. <keywordMajor>취약</keywordMajor>해진 적은 퀸의 기본 공격으로부터 <physicalDamage><number of=\"BonusDamage\">25–215 (레벨 1–18) (+50% 추가 공격력)</number>의 추가 물리 피해</physicalDamage>를 받습니다.",
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "MarkCooldownPassive": [
+                    10
+                ],
+                "MarkCooldownRandomAdd": [
+                    2
+                ],
+                "MarkDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "25–215 (레벨 1–18) (+50% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 추가 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{66b382eb}": {
+                    "text": "7.5–4.5 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7.5,
+                                7.32353,
+                                7.14706,
+                                6.97059,
+                                6.79412,
+                                6.61765,
+                                6.44118,
+                                6.26471,
+                                6.08824,
+                                5.91176,
+                                5.73529,
+                                5.55882,
+                                5.38235,
+                                5.20588,
+                                5.02941,
+                                4.85294,
+                                4.67647,
+                                4.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_QuinnQ",
+            "name": "실명 공격",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 마나",
+            "range": [
+                1025
+            ],
+            "summary": "발러가 날아가 처음 마주치는 적을 공격한 뒤, 주변의 모든 적에게 피해를 입히고 실명시킵니다.",
+            "description": "퀸: 발러가 날아가 처음 마주치는 적을 공격합니다. 이후 주변의 모든 적을 공격해, 70/110/150/190/230 (+50% 주문력) (+65% 추가 공격력)의 물리 피해를 입히고 1.5초 동안 실명시킵니다.\n발러: 주변의 모든 적을 공격해, 70/110/150/190/230 (+50% 주문력) (+65% 추가 공격력)의 물리 피해를 입히고 1.5초 동안 실명시킵니다.",
+            "markup": "<keywordMajor>퀸</keywordMajor>: 발러가 날아가 처음 마주치는 적을 공격합니다. 이후 주변의 모든 적을 공격해, <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% 주문력) (+65% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"BlindDuration\">1.5</number>초 동안 <status>실명</status>시킵니다.<br><br><keywordMajor>발러</keywordMajor>: 주변의 모든 적을 공격해, <physicalDamage><number of=\"TotalDamage\">70/110/150/190/230 (+50% 주문력) (+65% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 <number of=\"BlindDuration\">1.5</number>초 동안 <status>실명</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.65
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BlindDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+50% 주문력) (+65% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% 추가 공격력",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnQ",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        1050
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnQMelee",
+                    "speed": 1550,
+                    "width": 80,
+                    "castRange": [
+                        275
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1025
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_QuinnW",
+            "name": "예리한 감각",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_w.png",
+            "ranks": 5,
+            "cooldown": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "소모값 없음",
+            "range": [
+                2100
+            ],
+            "summary": "퀸 기본 지속 효과: 매사냥 표식 발동 시 몇 초 동안 공격 속도 및 이동 속도를 얻습니다.\n발러 기본 지속 효과: 공격 속도를 얻습니다.\n사용 시: 퀸과 발러 주변의 시야를 드러냅니다.",
+            "description": "퀸 기본 지속 효과: 취약 상태인 대상에게 기본 공격을 가하면 3초 동안 20/25/30/35/40%의 공격 속도와 20/30/40/50/60의 이동 속도를 얻습니다.\n발러 기본 지속 효과: 40/50/60/70/80%의 공격 속도를 얻습니다.\n사용 시: 발러가 2초 동안 주변의 넓은 지역을 드러냅니다.",
+            "markup": "<keywordMajor>퀸 기본 지속 효과</keywordMajor>: <keywordMajor>취약</keywordMajor> 상태인 대상에게 기본 공격을 가하면 <number of=\"BuffDuration\">3</number>초 동안 <speed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number>의 공격 속도</speed>와 <speed><number of=\"MovespeedAmount\">20/30/40/50/60</number>의 이동 속도</speed>를 얻습니다.<br><br><keywordMajor>발러 기본 지속 효과</keywordMajor>: <speed><number of=\"ValorAttackSpeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number>의 공격 속도</speed>를 얻습니다.<br><br><keywordMajor>사용 시</keywordMajor>: 발러가 <number of=\"VisionDuration\">2</number>초 동안 주변의 넓은 지역을 드러냅니다.",
+            "levelUp": [
+                {
+                    "name": "공격 속도",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "공격 속도",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "AttackSpeedBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "MovespeedAmount": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ValorAttackSpeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "VisionDuration": [
+                    2
+                ],
+                "VisionRadius": [
+                    1950
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_QuinnWEnhanced",
+                    "speed": 2000,
+                    "castRange": [
+                        525
+                    ]
+                },
+                {
+                    "spell": "Jade_QuinnWTimingMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        150
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "displayRange": [
+                2100
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_QuinnE",
+            "name": "공중제비",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                700
+            ],
+            "summary": "퀸 또는 발러가 적에게 돌진해 피해를 입히고, 뒤로 밀어내며, 둔화시킵니다. 퀸으로 사용하면 돌진 직후 뒤로 도약하며 거리를 벌리고 발러가 대상에게 매사냥 표식을 남깁니다.",
+            "description": "퀸 또는 발러: 적에게 돌진해 40/70/100/130/160 (+20% 추가 공격력)의 물리 피해를 입히고, 뒤로 밀어내며, 2초에 걸쳐 점차 감소하는 50%의 둔화를 적용합니다.\n퀸: 퀸이 돌진한 뒤 도약하여 물러나고, 발러가 대상에게 표식을 남겨 취약 상태로 만듭니다.",
+            "details": "퀸이 대상과 가까이 있었다면 더욱 먼 거리를 물러납니다.",
+            "markup": "<keywordMajor>퀸 또는 발러</keywordMajor>: 적에게 돌진해 <physicalDamage><number of=\"TotalDamage\">40/70/100/130/160 (+20% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고, <status>뒤로 밀어내며</status>, <number of=\"SlowDecayTime\">2</number>초에 걸쳐 점차 감소하는 <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>의 <status>둔화</status>를 적용합니다.<br><br><keywordMajor>퀸</keywordMajor>: 퀸이 돌진한 뒤 도약하여 물러나고, 발러가 대상에게 표식을 남겨 <keywordMajor>취약</keywordMajor> 상태로 만듭니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDecayTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "40/70/100/130/160 (+20% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 추가 공격력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                725
+            ],
+            "displayRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_QuinnR",
+            "name": "배턴터치",
+            "icon": "game/assets/characters/quinn/hud/icons2d/quinn_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                700
+            ],
+            "summary": "발러가 퀸을 대신하며 근접 챔피언이 되고, 이동 속도를 얻으며 스킬이 변경됩니다. 재사용하면 공습을 가해 주변의 모든 적에게 피해를 입힙니다.",
+            "description": "퀸: 발러가 20초 동안 퀸을 대신하여 근접 챔피언이 되고, 그동안 유체화 상태가 되어 80/90/100%의 이동 속도를 얻습니다. 이 추가 이동 속도는 전투에 돌입하면 점차 감소하여 20/30/40%까지 줄어듭니다. 이후 공습을 사용할 수 있습니다.\n발러 - 공습: 퀸과 교대하며 넓은 범위 내의 모든 적에게 잃은 체력에 비례하는 100/150/200 (+50% 추가 공격력)~200/300/400 (+100% 추가 공격력)의 물리 피해를 입힙니다.",
+            "details": "바톤터치가 종료될 때까지 공습을 사용하지 않았다면 자동으로 사용됩니다.\n공습은 현재 체력이 25%인 적에게 최대 피해를 입힙니다.",
+            "markup": "<keywordMajor>퀸</keywordMajor>: 발러가 <number of=\"TransformDuration\">20</number>초 동안 퀸을 대신하여 근접 챔피언이 되고, 그동안 <status>유체화</status> 상태가 되어 <speed><number of=\"OoCMoveSpeed\" times=\"100\" unit=\"%\">80/90/100%</number>의 이동 속도</speed>를 얻습니다. 이 추가 이동 속도는 전투에 돌입하면 점차 감소하여 <number of=\"CombatMoveSpeed\" times=\"100\" unit=\"%\">20/30/40%</number>까지 줄어듭니다. 이후 <keywordMajor>공습</keywordMajor>을 사용할 수 있습니다.<br><br><keywordMajor>발러 - 공습</keywordMajor>: 퀸과 교대하며 넓은 범위 내의 모든 적에게 잃은 체력에 비례하는 <physicalDamage><number of=\"TotalDamage\">100/150/200 (+50% 추가 공격력)</number>~<number of=\"{ea331176}\">200/300/400 (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "이동 속도",
+                    "text": "80/90/100%"
+                },
+                {
+                    "name": "최소 이동 속도",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "최소 피해량",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "BonusAttackRange": [
+                    -400
+                ],
+                "CombatMoveSpeed": [
+                    0.2,
+                    0.3,
+                    0.4
+                ],
+                "MSLossPerSecond": [
+                    0.5
+                ],
+                "MaximumDamageMod": [
+                    2
+                ],
+                "OoCMoveSpeed": [
+                    0.8,
+                    0.9,
+                    1
+                ],
+                "OoCTimer": [
+                    4
+                ],
+                "TargetHPforMaxDamage": [
+                    0.25
+                ],
+                "TransformDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+50% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 추가 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{ea331176}": {
+                    "text": "200/300/400 (+100% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 추가 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "기동력",
+        "결투가"
+    ],
+    "attack": {
+        "castTime": 0.26263264,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_QuinnBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_QuinnCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

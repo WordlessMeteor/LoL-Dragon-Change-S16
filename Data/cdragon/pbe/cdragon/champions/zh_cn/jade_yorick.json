@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "约里克",
+    "title": "掘墓者",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "邪恶契约",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "每有一个召唤物处于激活状态，约里克就会获得伤害减免并且他的普攻造成更多伤害。与此同时，约里克的食尸鬼受益于约里克的攻击力和生命值。",
+            "description": "约里克的基础技能会召唤食尸鬼，它们拥有35% 攻击力攻击力、35% 最大生命值生命值、以及0/40/90/150 (等级 1/6/9/12)额外生命值。\n每有一个食尸鬼处于激活状态，约里克就会获得5%伤害减免并且他的普攻造成5%额外伤害。",
+            "details": "食尸鬼每秒失去20%最大生命值。\n食尸鬼所受的来自群体技能的伤害为50%。\n食尸鬼免疫减速。",
+            "markup": "约里克的基础技能会召唤<keywordMajor>食尸鬼</keywordMajor>，它们拥有<physicalDamage><number of=\"{6a50b248}\">35% 攻击力</number>攻击力</physicalDamage>、<scaleHealth><number of=\"{1b1dbaeb}\">35% 最大生命值</number>生命值</scaleHealth>、以及<speed><number of=\"{72c6b852}\">0/40/90/150 (等级 1/6/9/12)</number>额外生命值</speed>。<br><br>每有一个<keywordMajor>食尸鬼</keywordMajor>处于激活状态，约里克就会获得<number of=\"PassiveDamageReductionPerGhoul\" times=\"100\" unit=\"%\">5%</number>伤害减免并且他的普攻造成<number of=\"PassiveDamageAmpPerGhoul\" times=\"100\" unit=\"%\">5%</number>额外伤害。",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% 最大生命值",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% 最大生命值",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% 攻击力",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (等级 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "战争预兆",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 法力",
+            "summary": "约里克的下次攻击将造成额外伤害并召唤一个幽影食尸鬼，它造成额外伤害并且比约里克的其它食尸鬼移动得更快。在该幽影食尸鬼还存活时，约里克会移动得更快。",
+            "description": "约里克的下次攻击将造成30/60/90/120/150 (+120% 攻击力)物理伤害并召唤一个持续5秒的幽影食尸鬼。\n幽影食尸鬼拥有8/16/24/32/40额外攻击力和15/20/25/30/35%额外移动速度.在该食尸鬼处于激活状态时，约里克还会获得15/20/25/30/35%移动速度。",
+            "details": "暴击时造成30/60/90/120/150 (+240% 攻击力)物理伤害",
+            "markup": "约里克的下次攻击将造成<scaleAD><number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% 攻击力)</number>物理伤害</scaleAD>并召唤一个持续<number of=\"GhoulTime\">5</number>秒的<keywordMajor>幽影食尸鬼</keywordMajor>。<br><br><keywordMajor>幽影食尸鬼</keywordMajor>拥有<scaleAD><number of=\"BaseSpectralAD\">8/16/24/32/40</number>额外攻击力</scaleAD>和<speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>额外移动速度</speed>.在该食尸鬼处于激活状态时，约里克还会获得<speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "幽影 攻击力",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% 攻击力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% 攻击力",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% 攻击力",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% 攻击力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% 攻击力",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "瘟疫预兆",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 法力",
+            "range": [
+                550
+            ],
+            "summary": "约里克召唤一个衰朽食尸鬼，它会在现身时引发一次剧烈爆炸，从而对附近的敌人们造成伤害和减速。该衰朽食尸鬼会减速附近的敌人们。",
+            "description": "约里克引发一次剧烈爆炸，从而对区域内的敌人们造成60/95/130/165/200 (+100% 法术强度)魔法伤害和持续1.5秒的20/25/30/35/40%减速，并召唤一个持续5秒的衰朽食尸鬼。\n衰朽食尸鬼会对附近的敌人们造成10/12.5/15/17.5/20%减速。",
+            "markup": "约里克引发一次剧烈爆炸，从而对区域内的敌人们造成<magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+100% 法术强度)</number>魔法伤害</magicDamage>和持续<number of=\"ActiveSlowDuration\">1.5</number>秒的<number of=\"ActiveSlow\" times=\"100\" unit=\"%\">20/25/30/35/40%</number><status>减速</status>，并召唤一个持续<number of=\"GhoulTime\">5</number>秒的<keywordMajor>衰朽食尸鬼</keywordMajor>。<br><br><keywordMajor>衰朽食尸鬼</keywordMajor>会对附近的敌人们造成<number of=\"PersistentSlow\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number><status>减速</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "初始减速",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "常驻减速",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "饥荒预兆",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 法力",
+            "range": [
+                550
+            ],
+            "summary": "约里克从他的目标处窃取生命力，并且召唤一个贪欲食尸鬼，它在造成伤害时会治疗约里克。",
+            "description": "约里克造成55/85/115/145/175 (+100% 额外攻击力)魔法伤害并治疗自身，数额相当于至多40%的造成伤害。一个贪欲食尸鬼会被召唤到他的目标身后，持续至多5秒。\n贪欲食尸鬼会治疗约里克，数额相当于其造成的40%伤害。对抗小兵时的治疗仅有50%效能。",
+            "markup": "约里克造成<magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+100% 额外攻击力)</number>魔法伤害</magicDamage>并<healing>治疗</healing>自身，数额相当于至多<number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number>的造成伤害。一个<keywordMajor>贪欲食尸鬼</keywordMajor>会被召唤到他的目标身后，持续至多<number of=\"GhoulTime\">5</number>秒。<br><br><keywordMajor>贪欲食尸鬼</keywordMajor>会治疗约里克，数额相当于其造成的<number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number>伤害。对抗小兵时的治疗仅有<number of=\"MinionHealEffectiveness\" times=\"100\" unit=\"%\">50%</number>效能。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 额外攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "死亡预兆",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                850
+            ],
+            "summary": "约里克召唤出一个复生亡魂，外表就跟他的其中一个友军一样。如果他的友军在其复生亡魂存活期间阵亡，那么该复生亡魂就会牺牲它自身来使该友军回光返照，并给该友军一些时间用于报仇。",
+            "description": "约里克召唤出一个复生亡魂，外表就跟他的其中一个友军一样，它的攻击造成相当于目标友军45/60/75%攻击力的伤害并且持续10秒。如果他的友军在其复生亡魂存活期间阵亡，那么该复生亡魂就会牺牲它自身来使该友军回光返照10秒。\n你可以通过按住ALT键不放然后点击鼠标右键的方式，或者重新激活此技能的方式来控制该复生亡魂。",
+            "markup": "约里克召唤出一个复生亡魂，外表就跟他的其中一个友军一样，它的攻击造成<scaleAD>相当于目标友军<number of=\"DamagePercent\" times=\"100\" unit=\"%\">45/60/75%</number>攻击力的伤害</scaleAD>并且持续<number of=\"CloneDuration\">10</number>秒。如果他的友军在其复生亡魂存活期间阵亡，那么该复生亡魂就会牺牲它自身来使该友军回光返照<number of=\"ReviveDuration\">10</number>秒。<br><br>你可以通过按住ALT键不放然后点击鼠标右键的方式，或者重新激活此技能的方式来控制该复生亡魂。",
+            "levelUp": [
+                {
+                    "name": "伤害百分比",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "召唤",
+        "单挑"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1143 @@
+{
+    "id": 39,
+    "alias": "Irelia",
+    "name": "Irelia",
+    "title": "the Blade Dancer",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/39.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 200,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 115,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 30,
+        "magicResistPerLevel": 2.15,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "IreliaPassive",
+            "name": "Ionian Fervor",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_passive.png",
+            "ranks": 1,
+            "summary": "Ketika Irelia menyerang musuh dengan spell, dia mendapatkan stack Attack Speed bonus. Pada stack maksimum, dia juga mendapatkan damage bonus on-hit.",
+            "description": "Irelia mendapatkan stack selama 6 detik setiap kali dia mengenai musuh dengan Ability (maksimum 4). Dia mendapat 10–25% (Level 1–18) Attack Speed per stack, dan pada stack maksimum, serangannya memberikan tambahan 10–61 (Level 1–18) (+20% AD bonus) magic damage.\nMenyerang champion, bangunan, atau monster besar akan me-refresh durasi stack. Irelia mendapatkan stack untuk setiap champion yang terkena, atau jika mengenai setidaknya satu musuh non-champion.",
+            "details": "Irelia mendapatkan stack selama 6 detik setiap kali dia mengenai musuh dengan Ability (maksimum 4). Dia mendapat 10–25% (Level 1–18) Attack Speed per stack, dan pada stack maksimum, serangannya memberikan tambahan 10–61 (Level 1–18) (+20% AD bonus) magic damage.\nMenyerang champion, bangunan, atau monster besar akan me-refresh durasi stack. Irelia mendapatkan stack untuk setiap champion yang terkena atau jika mengenai setidaknya satu musuh non-champion.\nMemberikan 50% damage ke bangunan.",
+            "markup": "Irelia mendapatkan stack selama <number of=\"BuffDuration\">6</number> detik setiap kali dia mengenai musuh dengan Ability (maksimum <number of=\"MaxStacks\">4</number>). Dia mendapat <attackSpeed><number of=\"SingleStackAS\" unit=\"%\">10–25% (Level 1–18)</number> Attack Speed</attackSpeed> per stack, dan pada stack maksimum, serangannya memberikan tambahan <magicDamage><number of=\"OnHitBonus\">10–61 (Level 1–18) (+20% AD bonus)</number> magic damage</magicDamage>.<br><br>Menyerang champion, bangunan, atau monster besar akan me-refresh durasi stack. Irelia mendapatkan stack untuk setiap champion yang terkena, atau jika mengenai setidaknya satu musuh non-champion.",
+            "values": {
+                "BuffDuration": [
+                    6
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "OnHitBaseDamage": [
+                    10
+                ],
+                "OnHitPerLevel": [
+                    3
+                ],
+                "OnHitStructureMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "OnHitBonus": {
+                    "text": "10–61 (Level 1–18) (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                13,
+                                16,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                43,
+                                46,
+                                49,
+                                52,
+                                55,
+                                58,
+                                61
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SingleStackAS": {
+                    "text": "10–25 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.8824,
+                                11.7647,
+                                12.6471,
+                                13.5294,
+                                14.4118,
+                                15.2941,
+                                16.1765,
+                                17.0588,
+                                17.9412,
+                                18.8235,
+                                19.7059,
+                                20.5882,
+                                21.4706,
+                                22.3529,
+                                23.2353,
+                                24.1176,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OnHitBaseDamage": [
+                            15
+                        ],
+                        "OnHitPerLevel": [
+                            5
+                        ]
+                    },
+                    "formulas": {
+                        "OnHitBonus": {
+                            "text": "15–100 (Level 1–18) (+20% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        15,
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40,
+                                        45,
+                                        50,
+                                        55,
+                                        60,
+                                        65,
+                                        70,
+                                        75,
+                                        80,
+                                        85,
+                                        90,
+                                        95,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% AD bonus",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Irelia mendapatkan stack selama 6 detik setiap kali dia mengenai musuh dengan Ability (maksimum 4). Dia mendapat 10–25% (Level 1–18) Attack Speed per stack, dan pada stack maksimum, serangannya memberikan tambahan 15–100 (Level 1–18) (+20% AD bonus) magic damage.\nMenyerang champion, bangunan, atau monster besar akan me-refresh durasi stack. Irelia mendapatkan stack untuk setiap champion yang terkena, atau jika mengenai setidaknya satu musuh non-champion.",
+                    "markup": "Irelia mendapatkan stack selama <number of=\"BuffDuration\">6</number> detik setiap kali dia mengenai musuh dengan Ability (maksimum <number of=\"MaxStacks\">4</number>). Dia mendapat <attackSpeed><number of=\"SingleStackAS\" unit=\"%\">10–25% (Level 1–18)</number> Attack Speed</attackSpeed> per stack, dan pada stack maksimum, serangannya memberikan tambahan <magicDamage><number of=\"OnHitBonus\">15–100 (Level 1–18) (+20% AD bonus)</number> magic damage</magicDamage>.<br><br>Menyerang champion, bangunan, atau monster besar akan me-refresh durasi stack. Irelia mendapatkan stack untuk setiap champion yang terkena, atau jika mengenai setidaknya satu musuh non-champion."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "IreliaQ",
+            "name": "Bladesurge",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                15
+            ],
+            "costText": "15 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Irelia dash ke depan untuk menyerang targetnya, sambil Heal dirinya sendiri. Jika target Ditandai atau mati karena Bladesurge, cooldown-nya akan diperbarui.",
+            "description": "Irelia dash ke arah musuh, menghasilkan 5/25/45/65/85 (+80% AD) physical damage dan memulihkan 9/10/11/12/13% AD Health untuk dirinya sendiri. Jika musuh mati atau jadi Unsteady, Cooldown-nya akan diperbarui.\nMenghasilkan 55–242/75–262/95–282/115–302/135–322 (Level 1–18) (+80% AD) damage pada minion.",
+            "details": "Ability ini menerapkan Efek On-Hit.",
+            "markup": "Irelia dash ke arah musuh, menghasilkan <physicalDamage><number of=\"ChampionDamage\">5/25/45/65/85 (+80% AD)</number> physical damage</physicalDamage> dan memulihkan <healing><number of=\"HealAmount\">9/10/11/12/13% AD</number> Health</healing> untuk dirinya sendiri. Jika musuh mati atau jadi <keywordMajor>Unsteady</keywordMajor>, Cooldown-nya akan diperbarui.<br><br>Menghasilkan <number of=\"MinionDamage\">55–242/75–262/95–282/115–302/135–322 (Level 1–18) (+80% AD)</number> damage pada minion.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Rasio Heal",
+                    "text": "9/10/11/12/13%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "DashSpeedBonus": [
+                    1400
+                ],
+                "HealTADCoefficient": [
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12,
+                    0.13
+                ]
+            },
+            "formulas": {
+                "ChampionDamage": {
+                    "text": "5/25/45/65/85 (+80% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80% AD",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "9/10/11/12/13% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "9/10/11/12/13% AD",
+                            "values": [
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12,
+                                0.13
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "55–242/75–262/95–282/115–302/135–322 (Level 1–18) (+80% AD)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    55,
+                                    66,
+                                    77,
+                                    88,
+                                    99,
+                                    110,
+                                    121,
+                                    132,
+                                    143,
+                                    154,
+                                    165,
+                                    176,
+                                    187,
+                                    198,
+                                    209,
+                                    220,
+                                    231,
+                                    242
+                                ],
+                                [
+                                    75,
+                                    86,
+                                    97,
+                                    108,
+                                    119,
+                                    130,
+                                    141,
+                                    152,
+                                    163,
+                                    174,
+                                    185,
+                                    196,
+                                    207,
+                                    218,
+                                    229,
+                                    240,
+                                    251,
+                                    262
+                                ],
+                                [
+                                    95,
+                                    106,
+                                    117,
+                                    128,
+                                    139,
+                                    150,
+                                    161,
+                                    172,
+                                    183,
+                                    194,
+                                    205,
+                                    216,
+                                    227,
+                                    238,
+                                    249,
+                                    260,
+                                    271,
+                                    282
+                                ],
+                                [
+                                    115,
+                                    126,
+                                    137,
+                                    148,
+                                    159,
+                                    170,
+                                    181,
+                                    192,
+                                    203,
+                                    214,
+                                    225,
+                                    236,
+                                    247,
+                                    258,
+                                    269,
+                                    280,
+                                    291,
+                                    302
+                                ],
+                                [
+                                    135,
+                                    146,
+                                    157,
+                                    168,
+                                    179,
+                                    190,
+                                    201,
+                                    212,
+                                    223,
+                                    234,
+                                    245,
+                                    256,
+                                    267,
+                                    278,
+                                    289,
+                                    300,
+                                    311,
+                                    322
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "80% AD",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "IreliaW",
+            "name": "Defiant Dance",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Irelia charge serangan yang menghasilkan damage lebih besar makin lama dia melakukan charge. Dia menerima physical damage yang lebih sedikit selama melakukan charge.",
+            "description": "Mulai Charge: Irelia memasuki mode bertahan sampai 1.5 detik, menjadi tidak bisa bergerak tetapi mengurangi physical damage yang diterima sebesar 40–70% (Level 1–18) (+8% / 100 AP) dan magic damage yang diterima sebesar 20–35% (Level 1–18) (+4% / 100 AP).\nRelease: Irelia menyerang dengan blade-nya, menghasilkan 10/20/30/40/50 (+40% AD) (+50% AP) physical damage yang bertambah hingga 30/60/90/120/150 (+120% AD) (+150% AP) berdasarkan waktu charge.",
+            "details": "Release akan terjadi secara otomatis di akhir Charge dan tidak bisa disela. Mencapai peningkatan damage maksimum setelah 0.75 detik.",
+            "markup": "<charge>Mulai Charge:</charge> Irelia memasuki mode bertahan sampai <number of=\"MaxDuration\">1.5</number> detik, menjadi tidak bisa bergerak tetapi mengurangi physical damage yang diterima sebesar <number of=\"FinalPhysicalDR\" unit=\"%\">40–70% (Level 1–18) (+8% / 100 AP)</number> dan magic damage yang diterima sebesar <number of=\"FinalMagicDR\" unit=\"%\">20–35% (Level 1–18) (+4% / 100 AP)</number>.<br><br><release>Release:</release> Irelia menyerang dengan blade-nya, menghasilkan <physicalDamage><number of=\"MinDamageCalc\">10/20/30/40/50 (+40% AD) (+50% AP)</number> physical damage</physicalDamage> yang bertambah hingga <physicalDamage><number of=\"MaxDamageCalc\">30/60/90/120/150 (+120% AD) (+150% AP)</number></physicalDamage> berdasarkan waktu charge.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Biaya Mana",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BasePhysicalDR": [
+                    50
+                ],
+                "ChargeTimeForMax": [
+                    0.75
+                ],
+                "MRReductionAmount": [
+                    0.5
+                ],
+                "MaxBonusRatio": [
+                    2
+                ],
+                "MaxDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "MaxDuration": [
+                    1.5
+                ],
+                "MinDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "FinalMagicDR": {
+                    "text": "20–35 (Level 1–18) (+4% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                20.8824,
+                                21.7647,
+                                22.6471,
+                                23.5294,
+                                24.4118,
+                                25.2941,
+                                26.1765,
+                                27.0588,
+                                27.9412,
+                                28.8235,
+                                29.7059,
+                                30.5882,
+                                31.4706,
+                                32.3529,
+                                33.2353,
+                                34.1176,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% AP",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "FinalPhysicalDR": {
+                    "text": "40–70 (Level 1–18) (+8% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                41.7647,
+                                43.5294,
+                                45.2941,
+                                47.0588,
+                                48.8235,
+                                50.5882,
+                                52.3529,
+                                54.1176,
+                                55.8824,
+                                57.6471,
+                                59.4118,
+                                61.1765,
+                                62.9412,
+                                64.7059,
+                                66.4706,
+                                68.2353,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% AP",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageCalc": {
+                    "text": "30/60/90/120/150 (+120% AD) (+150% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% AD",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageCalc": {
+                    "text": "10/20/30/40/50 (+40% AD) (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% AD",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MRReductionAmount": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "FinalMagicDR": {
+                            "text": "30–52.5 (Level 1–18) (+6% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        30,
+                                        31.3235,
+                                        32.6471,
+                                        33.9706,
+                                        35.2941,
+                                        36.6176,
+                                        37.9412,
+                                        39.2647,
+                                        40.5882,
+                                        41.9118,
+                                        43.2353,
+                                        44.5588,
+                                        45.8824,
+                                        47.2059,
+                                        48.5294,
+                                        49.8529,
+                                        51.1765,
+                                        52.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "6% AP",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Mulai Charge: Irelia memasuki mode bertahan sampai 1.5 detik, menjadi tidak bisa bergerak tetapi mengurangi physical damage yang diterima sebesar 40–70% (Level 1–18) (+8% / 100 AP) dan magic damage yang diterima sebesar 30–52.5% (Level 1–18) (+6% / 100 AP).\nRelease: Irelia menyerang dengan blade-nya, menghasilkan 10/20/30/40/50 (+40% AD) (+50% AP) physical damage yang bertambah hingga 30/60/90/120/150 (+120% AD) (+150% AP) berdasarkan waktu charge.",
+                    "markup": "<charge>Mulai Charge:</charge> Irelia memasuki mode bertahan sampai <number of=\"MaxDuration\">1.5</number> detik, menjadi tidak bisa bergerak tetapi mengurangi physical damage yang diterima sebesar <number of=\"FinalPhysicalDR\" unit=\"%\">40–70% (Level 1–18) (+8% / 100 AP)</number> dan magic damage yang diterima sebesar <number of=\"FinalMagicDR\" unit=\"%\">30–52.5% (Level 1–18) (+6% / 100 AP)</number>.<br><br><release>Release:</release> Irelia menyerang dengan blade-nya, menghasilkan <physicalDamage><number of=\"MinDamageCalc\">10/20/30/40/50 (+40% AD) (+50% AP)</number> physical damage</physicalDamage> yang bertambah hingga <physicalDamage><number of=\"MaxDamageCalc\">30/60/90/120/150 (+120% AD) (+150% AP)</number></physicalDamage> berdasarkan waktu charge."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.5
+            ],
+            "missiles": [
+                {
+                    "spell": "IreliaW2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.05,
+                    "castRange": [
+                        775
+                    ]
+                }
+            ],
+            "castRange": [
+                775
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "IreliaE",
+            "name": "Flawless Duet",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Irelia mengirim dua blade yang akan saling bertemu. Musuh yang berada di tengah-tengahnya akan menerima damage, terkena stun, dan Ditandai.",
+            "description": "Irelia melempar blade ke tanah dan bisa Recast sampai 3.5 detik.\nRecast: Irelia melempar blade kedua, yang melesat dan saling mendekat, menerapkan Stun selama 0.75 detik dan menghasilkan 70/110/150/190/230 (+100% AP) magic damage. Champion dan monster jungle besar menjadi Unsteady selama 5 detik.",
+            "details": "Irelia akan otomatis Recast di lokasinya setelah 3.5 detik.",
+            "markup": "Irelia melempar blade ke tanah dan bisa <recast>Recast</recast> sampai <number of=\"BuffDuration\">3.5</number> detik. <br><br><recast>Recast:</recast> Irelia melempar blade kedua, yang melesat dan saling mendekat, menerapkan <status>Stun</status> selama <number of=\"StunDuration\">0.75</number> detik dan menghasilkan <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+100% AP)</number> magic damage</magicDamage>. Champion dan monster jungle besar menjadi <keywordMajor>Unsteady</keywordMajor> selama <number of=\"MarkDuration\">5</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ],
+                "BuffDuration": [
+                    3.5
+                ],
+                "CDBetweenCast": [
+                    0.25
+                ],
+                "MarkDuration": [
+                    5
+                ],
+                "MaxRange": [
+                    775
+                ],
+                "MinRange": [
+                    50
+                ],
+                "RevTime": [
+                    0.35
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "IreliaEMissile",
+                    "movement": "time",
+                    "width": 90,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "IreliaEParticleMissile",
+                    "movement": "time",
+                    "travelTime": 0.6,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "IreliaESecondary",
+                    "movement": "time",
+                    "width": 70,
+                    "travelTime": 0.1,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "IreliaR",
+            "name": "Vanguard's Edge",
+            "icon": "game/assets/characters/irelia/hud/icons2d/irelia_r.png",
+            "ranks": 3,
+            "cooldown": [
+                125,
+                105,
+                85
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                950
+            ],
+            "summary": "Irelia melontarkan banyak sekali blade yang menyebar ke luar saat mengenai champion musuh. Musuh yang terhantam blade ini menerima damage dan Ditandai. Setelah itu, blade ini membentuk dinding yang akan menghasilkan damage dan menerapkan slow pada musuh yang melewatinya.",
+            "description": "Irelia melemparkan rentetan bilah pedang, memberikan 125/200/275 (+100% AP) magic damage dan membuat champion serta monster jungle besar menjadi Unsteady selama 5 detik. Rentetan ini meledak menjadi pagar mengelilingi champion pertama yang terkena selama 2.5 detik. Pagar ini memberikan 125/200/275 (+100% AP) magic damage dan Slow sebesar 90% selama 1.5 detik.",
+            "details": "Saat rentetan ini meledak, musuh di sekitarnya juga akan terkena.",
+            "markup": "Irelia melemparkan rentetan bilah pedang, memberikan <magicDamage><number of=\"MissileDamage\">125/200/275 (+100% AP)</number> magic damage</magicDamage> dan membuat champion serta monster jungle besar menjadi <keywordMajor>Unsteady</keywordMajor> selama <number of=\"MarkDuration\">5</number> detik. Rentetan ini meledak menjadi pagar mengelilingi champion pertama yang terkena selama <number of=\"ZoneDuration\">2.5</number> detik. Pagar ini memberikan <magicDamage><number of=\"ZoneDamage\">125/200/275 (+100% AP)</number> magic damage</magicDamage> dan <status>Slow</status> sebesar <number of=\"SlowAmount\" unit=\"%\">90%</number> selama <number of=\"CCDuration\">1.5</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Damage Wall",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "125/105/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseMissileDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseZoneDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "CooldownAmount": [
+                    0.5,
+                    1,
+                    1.5
+                ],
+                "MarkDuration": [
+                    5
+                ],
+                "SlowAmount": [
+                    90
+                ],
+                "ZoneDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "MissileDamage": {
+                    "text": "125/200/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ZoneDamage": {
+                    "text": "125/200/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ],
+                        "CooldownAmount": [
+                            1.5,
+                            2.5,
+                            3.5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "IreliaR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "IreliaR2",
+                    "movement": "time",
+                    "width": 150,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                950
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Mobile",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02138
+        },
+        {
+            "position": "MIDDLE",
+            "share": 0.01396
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "IreliaBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "IreliaCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

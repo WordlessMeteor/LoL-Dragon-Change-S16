@@ -1,0 +1,1127 @@
+{
+    "id": 50,
+    "alias": "Swain",
+    "name": "Swain",
+    "title": "el Gran General de Noxus",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/50.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 595,
+        "healthPerLevel": 99,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 34,
+        "magicResistPerLevel": 1.55,
+        "mana": 400,
+        "manaPerLevel": 29,
+        "manaRegen": 2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 148.8889,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SwainPassive",
+            "name": "Bandada de cuervos",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_p.png",
+            "ranks": 1,
+            "range": [
+                1150
+            ],
+            "description": "Swain consigue fragmentos de alma con Visión del imperio, Paralizar y las muertes de campeones enemigos. Los fragmentos de alma restauran un 6% de vida máxima y le otorgan a Swain 15 de vida máxima de forma permanente.\nFragmentos de alma conseguidos: @f1@\nVida total obtenida: 15 por acumulación",
+            "markup": "Swain consigue <font color='#FF3F3F' size='18'>fragmentos de alma</font> con <spellName>Visión del imperio</spellName>, <spellName>Paralizar</spellName> y las muertes de campeones enemigos. Los <font color='#FF3F3F' size='18'>fragmentos de alma</font> restauran un <healing><number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number> de vida máxima</healing> y le otorgan a Swain <healing><number of=\"HealthIncrement\">15</number> de vida máxima</healing> de forma permanente.<br><br>Fragmentos de alma conseguidos: @f1@<br>Vida total obtenida: <scaleHealth><number of=\"MaxHealthGained\">15 por acumulación</number></scaleHealth>",
+            "values": {
+                "HealthIncrement": [
+                    15
+                ],
+                "SoulCollectionRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "MaxHealthGained": {
+                    "text": "15 por acumulación",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "15 por acumulación",
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealCalculated": {
+                    "text": "600% / 100 vida máxima",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "600% / 100 vida máxima",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealPercent": {
+                    "text": "6%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealthIncrement": [
+                            12
+                        ]
+                    },
+                    "formulas": {
+                        "MaxHealthGained": {
+                            "text": "12 por acumulación",
+                            "parts": [
+                                {
+                                    "by": "stacks",
+                                    "text": "12 por acumulación",
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Swain consigue fragmentos de alma con Visión del imperio, Paralizar y las muertes de campeones enemigos. Los fragmentos de alma restauran un 6% de vida máxima y le otorgan a Swain 12 de vida máxima de forma permanente.\nFragmentos de alma conseguidos: @f1@\nVida total obtenida: 12 por acumulación",
+                    "markup": "Swain consigue <font color='#FF3F3F' size='18'>fragmentos de alma</font> con <spellName>Visión del imperio</spellName>, <spellName>Paralizar</spellName> y las muertes de campeones enemigos. Los <font color='#FF3F3F' size='18'>fragmentos de alma</font> restauran un <healing><number of=\"PassiveHealPercent\" times=\"100\" unit=\"%\">6%</number> de vida máxima</healing> y le otorgan a Swain <healing><number of=\"HealthIncrement\">12</number> de vida máxima</healing> de forma permanente.<br><br>Fragmentos de alma conseguidos: @f1@<br>Vida total obtenida: <scaleHealth><number of=\"MaxHealthGained\">12 por acumulación</number></scaleHealth>"
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castRange": [
+                1150
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SwainQ",
+            "name": "La mano de la muerte",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Maná",
+            "range": [
+                750
+            ],
+            "summary": "Swain libera varios rayos de poder sobrenatural que atraviesan a los enemigos. Los enemigos alcanzados reciben más daño por cada rayo que los alcanza.",
+            "description": "Swain lanza 5 rayos sobrenaturales, lo que inflige 60/90/120/150/180 (+45% PH) de daño mágico más 15/22.5/30/37.5/45 (+11.25% PH) de daño mágico por rayo a partir del primero (máximo de 120/180/240/300/360 (+90% PH) de daño mágico).",
+            "markup": "Swain lanza 5 rayos sobrenaturales, lo que inflige <magicDamage><number of=\"InitialDamage\">60/90/120/150/180 (+45% PH)</number> de daño mágico</magicDamage> más <magicDamage><number of=\"ExtraBoltDamage\">15/22.5/30/37.5/45 (+11.25% PH)</number> de daño mágico</magicDamage> por rayo a partir del primero (máximo de <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+90% PH)</number> de daño mágico</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Daño del rayo",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BoundaryCheckRange": [
+                    725
+                ],
+                "ExtraBoltRatio": [
+                    0.25
+                ],
+                "FirstBoltAPRatio": [
+                    0.45
+                ],
+                "MaxDamageMultiTOOLTIP": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ExtraBoltDamage": {
+                    "text": "15/22.5/30/37.5/45 (+11.25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "11.25% PH",
+                            "values": [
+                                0.1125
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/90/120/150/180 (+45% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SwainW",
+            "name": "Visión del imperio",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Maná",
+            "range": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "summary": "Swain abre el ojo del demonio, que inflige daño y ralentiza a los enemigos. Los campeones golpeados quedan revelados y otorgan un fragmento de alma a Swain.",
+            "description": "Swain abre un ojo demoníaco, revela una ubicación durante 1,5 s y, a continuación, inflige 70/115/160/205/250 (+60% PH) de daño mágico y ralentiza un 50% durante 1.5 s.\nLos campeones golpeados otorgan a Swain un fragmento de alma y quedan revelados durante 6 s.",
+            "details": "Inflige 35/57.5/80/102.5/125 (+30% PH) de daño a los súbditos.",
+            "markup": "Swain abre un ojo demoníaco, revela una ubicación durante 1,5 s y, a continuación, inflige <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> un <number of=\"Slow\" times=\"-100\" unit=\"%\">50%</number> durante <number of=\"SlowDuration\">1.5</number> s.<br><br>Los campeones golpeados otorgan a Swain un <font color='#FF3F3F' size='18'>fragmento de alma</font> y quedan revelados durante <number of=\"RevealDuration\">6</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Alcance",
+                    "text": "5500/6000/6500/7000/7500"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "EffectRadius": [
+                    325
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RevealDuration": [
+                    6
+                ],
+                "Slow": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    420
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "35/57.5/80/102.5/125 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                57.5,
+                                80,
+                                102.5,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "displayRange": [
+                5500,
+                6000,
+                6500,
+                7000,
+                7500
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SwainE",
+            "name": "Paralizar",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Maná",
+            "range": [
+                850
+            ],
+            "summary": "Swain libera una onda de poder demoníaco hacia delante. La onda vuelve hacia él y enraíza a los enemigos que alcanza. Swain puede atraer a todos los campeones enraizados. Esta habilidad tiene un enfriamiento más corto durante Ascensión demoníaca.",
+            "description": "Swain libera una onda de poder demoníaco que regresa a él, la cual explota al alcanzar al primer enemigo para infligirle 90/130/170/210/250 (+70% PH) de daño mágico y enraíza a los enemigos en el área durante 1.5 s.\nAl enraizar a campeones, Swain puede volver a activar la habilidad para atraer a todos los enemigos enraizados por Paralizar. Obtiene un fragmento de alma por cada uno.",
+            "details": "Paralizar otorga visión temporalmente de los objetivos enraizados.",
+            "markup": "Swain libera una onda de poder demoníaco que regresa a él, la cual explota al alcanzar al primer enemigo para infligirle <magicDamage><number of=\"SecondaryDamage\">90/130/170/210/250 (+70% PH)</number> de daño mágico</magicDamage> y <status>enraíza</status> a los enemigos en el área durante <number of=\"RootDuration\">1.5</number> s.<br><br>Al <status>enraizar</status> a campeones, Swain puede volver a activar la habilidad para atraer a todos los enemigos <status>enraizados</status> por <spellName>Paralizar</spellName>. Obtiene un <font color='#FF3F3F' size='18'>fragmento de alma</font> por cada uno.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Coste de Maná",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "CooldownRefund": [
+                    0.2
+                ],
+                "E2Damage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "E2Ratio": [
+                    0.7
+                ],
+                "ExplosionRadius": [
+                    205
+                ],
+                "PullDistance": [
+                    290
+                ],
+                "RootDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "SecondaryDamage": {
+                    "text": "90/130/170/210/250 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SwainE2",
+                    "name": "Paralizar",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_e2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12,
+                        11.5,
+                        11,
+                        10.5,
+                        10
+                    ],
+                    "range": [
+                        1150
+                    ],
+                    "description": "Atrae hacia él a todos los campeones enraizados por Paralizar y consigue un fragmento de alma de cada uno de ellos.",
+                    "markup": "Atrae hacia él a todos los campeones <status>enraizados</status> por <spellName>Paralizar</spellName> y consigue un <font color='#FF3F3F' size='18'>fragmento de alma</font> de cada uno de ellos.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "SwainE",
+                            "movement": "accelerating",
+                            "speed": 1125,
+                            "width": 85,
+                            "minSpeed": 1125,
+                            "maxSpeed": 1800,
+                            "acceleration": 1125,
+                            "castRange": [
+                                850
+                            ]
+                        },
+                        {
+                            "spell": "SwainEReturnMissile",
+                            "movement": "accelerating",
+                            "speed": 2000,
+                            "width": 90,
+                            "minSpeed": 2000,
+                            "maxSpeed": 2800,
+                            "acceleration": 2000,
+                            "castRange": [
+                                1600
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1150
+                    ],
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SwainE",
+                    "movement": "accelerating",
+                    "speed": 1125,
+                    "width": 85,
+                    "minSpeed": 1125,
+                    "maxSpeed": 1800,
+                    "acceleration": 1125,
+                    "castRange": [
+                        850
+                    ]
+                },
+                {
+                    "spell": "SwainEReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 2000,
+                    "width": 90,
+                    "minSpeed": 2000,
+                    "maxSpeed": 2800,
+                    "acceleration": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SwainR",
+            "name": "Ascensión demoníaca",
+            "icon": "game/assets/characters/swain/hud/icons2d/swain_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                650
+            ],
+            "summary": "Swain se transforma en demonio y drena vida de los campeones enemigos, súbditos y monstruos neutrales cercanos. Swain puede lanzar Alma ígnea para diezmar y ralentizar a sus enemigos con una nova de fuego de alma. Esta forma tiene una duración indefinida siempre y cuando Swain drene a campeones enemigos.",
+            "description": "Swain libera al demonio, que inflige 15/25/35 (+4% PH) de daño mágico y drena 15/30/45 (+5% PH) (+1.5% vida adicional) de vida por segundo a los enemigos cercanos. Su energía demoníaca disminuye a lo largo del tiempo, aunque puede recargarla de forma ilimitada drenando a los campeones enemigos y la recupera por completo con asesinatos o asistencias.\nDespués de 2 s y cada 8 s tras esto, Swain puede lanzar Alma ígnea mientras está transformado, que inflige 150/250/350 (+40% PH) de daño mágico y ralentiza a los enemigos un 50% que disminuye a lo largo de 1.5 s.",
+            "details": "La curación se reduce a un 10% contra unidades que no sean campeones.\nConsume 10 de energía demoníaca por segundo. Tras 5 s, esto aumenta a 15.\nRegenera 20 de energía demoníaca por segundo mientras drena a campeones enemigos.",
+            "markup": "Swain libera al demonio, que inflige <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% PH)</number> de daño mágico</magicDamage> y drena <healing><number of=\"HealingCalc\">15/30/45 (+5% PH) (+1.5% vida adicional)</number> de vida</healing> por segundo a los enemigos cercanos. Su energía demoníaca disminuye a lo largo del tiempo, aunque puede recargarla de forma ilimitada drenando a los campeones enemigos y la recupera por completo con asesinatos o asistencias.<br><br>Después de <number of=\"DemonflareCastDelay\">2</number> s y cada <number of=\"DemonflareCooldownTooltip\">8</number> s tras esto, Swain puede lanzar <spellName>Alma ígnea</spellName> mientras está transformado, que inflige <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> a los enemigos un <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number> que disminuye a lo largo de <number of=\"DemonflareSlowDuration\">1.5</number> s.",
+            "levelUp": [
+                {
+                    "name": "Daño del drenaje",
+                    "text": "15/25/35"
+                },
+                {
+                    "name": "Curación del drenaje",
+                    "text": "15/30/45"
+                },
+                {
+                    "name": "Daño de Alma ígnea",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "AmpTime": [
+                    5
+                ],
+                "BasePercentHealthSteal": [
+                    0
+                ],
+                "DamageAPRatio": [
+                    0.04
+                ],
+                "DamagePerSecond": [
+                    15,
+                    25,
+                    35
+                ],
+                "DegenAmpAmount": [
+                    15
+                ],
+                "DemonPowerDegen": [
+                    10
+                ],
+                "DemonPowerMax": [
+                    50
+                ],
+                "DemonPowerRegen": [
+                    20
+                ],
+                "DemonflareCastDelay": [
+                    2
+                ],
+                "DemonflareCooldownTooltip": [
+                    8
+                ],
+                "DemonflareDamageBase": [
+                    150,
+                    250,
+                    350
+                ],
+                "DemonflareDamageRatio": [
+                    0.4
+                ],
+                "DemonflareSlowAmount": [
+                    0.5
+                ],
+                "DemonflareSlowDuration": [
+                    1.5
+                ],
+                "DotDuration": [
+                    0
+                ],
+                "HealAPRatio": [
+                    0.05
+                ],
+                "HealHPRatio": [
+                    0.015
+                ],
+                "HealPerSecond": [
+                    15,
+                    30,
+                    45
+                ],
+                "MaxDemonflareCast": [
+                    100
+                ],
+                "MinDamage": [
+                    0
+                ],
+                "MinionMonsterHealReduction": [
+                    0.1
+                ],
+                "TicksPerSecond": [
+                    0
+                ],
+                "TimeBetweenTicks": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "15/25/35 (+4% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% PH",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "DemonflareDamageTotal": {
+                    "text": "150/250/350 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "HealingCalc": {
+                    "text": "15/30/45 (+5% PH) (+1.5% vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% PH",
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.5% vida adicional",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "MinionMonsterHeal": {
+                    "text": "1.5/3/4.5 (+0.5% PH) (+0.15% vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5,
+                                3,
+                                4.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.5% PH",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.15% vida adicional",
+                            "values": [
+                                0.0015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DegenAmpAmount": [
+                            20
+                        ],
+                        "DemonPowerDegen": [
+                            15
+                        ],
+                        "DemonPowerRegen": [
+                            25
+                        ],
+                        "HealHPRatio": [
+                            0.01
+                        ],
+                        "HealPerSecond": [
+                            10,
+                            15,
+                            20
+                        ]
+                    },
+                    "formulas": {
+                        "HealingCalc": {
+                            "text": "10/15/20 (+5% PH) (+1% vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        15,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% PH",
+                                    "values": [
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "1% vida adicional",
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionMonsterHeal": {
+                            "text": "1/1.5/2 (+0.5% PH) (+0.1% vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.5% PH",
+                                    "values": [
+                                        0.005
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.1% vida adicional",
+                                    "values": [
+                                        0.001
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Swain libera al demonio, que inflige 15/25/35 (+4% PH) de daño mágico y drena 10/15/20 (+5% PH) (+1% vida adicional) de vida por segundo a los enemigos cercanos. Su energía demoníaca disminuye a lo largo del tiempo, aunque puede recargarla de forma ilimitada drenando a los campeones enemigos y la recupera por completo con asesinatos o asistencias.\nDespués de 2 s y cada 8 s tras esto, Swain puede lanzar Alma ígnea mientras está transformado, que inflige 150/250/350 (+40% PH) de daño mágico y ralentiza a los enemigos un 50% que disminuye a lo largo de 1.5 s.",
+                    "markup": "Swain libera al demonio, que inflige <magicDamage><number of=\"DamageCalc\">15/25/35 (+4% PH)</number> de daño mágico</magicDamage> y drena <healing><number of=\"HealingCalc\">10/15/20 (+5% PH) (+1% vida adicional)</number> de vida</healing> por segundo a los enemigos cercanos. Su energía demoníaca disminuye a lo largo del tiempo, aunque puede recargarla de forma ilimitada drenando a los campeones enemigos y la recupera por completo con asesinatos o asistencias.<br><br>Después de <number of=\"DemonflareCastDelay\">2</number> s y cada <number of=\"DemonflareCooldownTooltip\">8</number> s tras esto, Swain puede lanzar <spellName>Alma ígnea</spellName> mientras está transformado, que inflige <magicDamage><number of=\"DemonflareDamageTotal\">150/250/350 (+40% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> a los enemigos un <number of=\"DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number> que disminuye a lo largo de <number of=\"DemonflareSlowDuration\">1.5</number> s."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "SwainRSoulFlare",
+                    "name": "Alma ígnea",
+                    "icon": "game/assets/characters/swain/hud/icons2d/swain_r2.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        8
+                    ],
+                    "costText": "Sin coste",
+                    "range": [
+                        700
+                    ],
+                    "description": "Swain hace estallar una nova de fuego de alma que inflige 150/250/350 (+40% PH) de daño mágico y ralentiza a los enemigos un 50%, que disminuye a lo largo de los siguientes 1.5 s.",
+                    "markup": "Swain hace estallar una nova de fuego de alma que inflige <magicDamage><number of=\"SwainR:DemonflareDamageTotal\">150/250/350 (+40% PH)</number> de daño mágico</magicDamage> y <status>ralentiza</status> a los enemigos un <number of=\"SwainR:DemonflareSlowAmount\" times=\"100\" unit=\"%\">50%</number>, que disminuye a lo largo de los siguientes <number of=\"SwainR:DemonflareSlowDuration\">1.5</number> s.",
+                    "formulas": {
+                        "SwainR:DemonflareDamageTotal": {
+                            "text": "150/250/350 (+40% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowAmount": {
+                            "text": "0.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "SwainR:DemonflareSlowDuration": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        1100
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Máquina de guerra",
+        "Curación propia"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01623
+        }
+    ],
+    "attack": {
+        "castTime": 0.224,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SwainBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        },
+        {
+            "kind": "critical",
+            "spell": "SwainBasicAttack",
+            "spellSpeed": 1800,
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

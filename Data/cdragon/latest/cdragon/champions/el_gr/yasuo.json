@@ -1,0 +1,730 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "Υασούο",
+    "title": "ο Ασυγχώρητος",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "Ροή",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.6,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "Ο Δρόμος του Περιπλανώμενου",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "Η Πιθανότητα Καίριου Χτυπήματος του Υασούο αυξάνεται. Επιπλέον, ο Υασούο αποκτά πόρους για να δημιουργήσει μια ασπίδα όποτε κινείται. Η ασπίδα ενεργοποιείται όταν δέχεται ζημιά από κάποιον Ήρωα ή τέρας.",
+            "description": "Αποφασιστικότητα: Η κίνηση δίνει Ροή, η οποία εμφανίζεται στη γραμμή πόρων του Υασούο. Όσο πιο γρήγορα κινείται τόσο περισσότερη Ροή αποκτά. Όταν η γραμμή Ροής του είναι πλήρης, όταν δέχεται ζημιά από Ήρωα ή τέρας αποκτά 125–600 (Επίπεδο 1–18) Ασπίδα.\nΠρόθεση: Η Πιθανότητα Καίριου Χτυπήματος του Υασούο αυξάνεται κατά 100%, αλλά η Ζημιά Καίριου Χτυπήματος μειώνεται σε 200%. Αποκτάτε 0.5 μπόνους Ζημιά Επίθεσης για κάθε 1% Πιθανότητας Καίριου Χτυπήματος πάνω από 100%.",
+            "details": "Η Πρόθεση υπολογίζεται μετά τις επιδράσεις τροποποίησης της Πιθανότητας Καίριου Χτυπήματος.\nΤρέχον μπόνους: @f2@% Πιθανότητα Καίριου Χτυπήματος, @f3@ μπόνους Ζημιά Επίθεσης.",
+            "markup": "<spellPassive>Αποφασιστικότητα:</spellPassive> Η κίνηση δίνει <keywordMajor>Ροή</keywordMajor>, η οποία εμφανίζεται στη γραμμή πόρων του Υασούο. Όσο πιο γρήγορα κινείται τόσο περισσότερη <keywordMajor>Ροή</keywordMajor> αποκτά. Όταν η γραμμή <keywordMajor>Ροής</keywordMajor> του είναι πλήρης, όταν δέχεται ζημιά από Ήρωα ή τέρας αποκτά <shield><number of=\"ShieldValue\">125–600 (Επίπεδο 1–18)</number> Ασπίδα</shield>.<br><br><spellPassive>Πρόθεση:</spellPassive> Η Πιθανότητα Καίριου Χτυπήματος του Υασούο αυξάνεται κατά <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>, αλλά η Ζημιά Καίριου Χτυπήματος μειώνεται σε <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. Αποκτάτε <physicalDamage><number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number> μπόνους Ζημιά Επίθεσης</physicalDamage> για κάθε 1% Πιθανότητας Καίριου Χτυπήματος πάνω από 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (Επίπεδο 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (Επίπεδο 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "Ατσάλινη Καταιγίδα",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                475
+            ],
+            "summary": "Χτυπά με το ξίφος του προς τα εμπρός και κάνει ζημιά σε όλους τους εχθρούς που βρίσκονται στην ίδια γραμμή.\nΜε κάθε χτύπημα, δίνει μια στοίβα Επερχόμενης Θύελλας για λίγα δευτερόλεπτα. Στις 2 στοίβες, η Ατσάλινη Καταιγίδα εξαπολύει έναν ανεμοστρόβιλο που εκτοξεύει τους εχθρούς Στον Αέρα.\nΗ Ατσάλινη Καταιγίδα υπολογίζεται ως βασική επίθεση και ενισχύεται με τους ίδιους συντελεστές.",
+            "description": "Ο Υασούο κάνει κοντινό χτύπημα, προκαλώντας 20/45/70/95/120 (+100% Ζημιάς Επίθεσης) Σωματική Ζημιά. Αν χτυπήσει έναν στόχο, αποκτά μια στοίβα για 6 δευτ. Όταν έχει 2 στοίβες, η επόμενη χρήση αυτής της ικανότητας ρίχνει έναν ανεμοστρόβιλο από μακριά, προκαλώντας την ίδια ζημιά και Εκτοξεύοντας στον Αέρα τους εχθρούς για 1 δευτ.\nΑν αυτή η ικανότητα χρησιμοποιηθεί ενώ γίνεται εφόρμηση, χτυπά σε κύκλο και όχι σαν σπαθί.",
+            "details": "Αυτή η ικανότητα ενεργεί σαν επίθεση: Μπορεί να προκαλέσει Καίριο Χτύπημα για 20/45/70/95/120 (+200% Ζημιάς Επίθεσης) Σωματική Ζημιά, εφαρμόζει επιδράσεις κατά το χτύπημα και Αρπαγή Ζωής στον πρώτο εχθρό που χτυπάει, ενώ ο Χρόνος Επαναφόρτισης και ο χρόνος χρήσης μειώνονται ανάλογα με την Ταχύτητα Επίθεσης.",
+            "markup": "Ο Υασούο κάνει κοντινό χτύπημα, προκαλώντας <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+100% Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage>. Αν χτυπήσει έναν στόχο, αποκτά μια στοίβα για <number of=\"GatheringStormDuration\">6</number> δευτ. Όταν έχει 2 στοίβες, η επόμενη χρήση αυτής της ικανότητας ρίχνει έναν ανεμοστρόβιλο από μακριά, προκαλώντας την ίδια ζημιά και <status>Εκτοξεύοντας στον Αέρα</status> τους εχθρούς για <number of=\"KnockUpDurationTOOLTIPONLY\">1</number> δευτ.<br><br>Αν αυτή η ικανότητα χρησιμοποιηθεί ενώ γίνεται εφόρμηση, χτυπά σε κύκλο και όχι σαν σπαθί.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "Τείχος Ανέμου",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                400
+            ],
+            "summary": "Δημιουργεί ένα κινούμενο τείχος που μπλοκάρει όλα τα βλήματα των εχθρών για 4 δευτερόλεπτα.",
+            "description": "Ο Υασούο δημιουργεί ένα κινούμενο τείχος από ανέμους, που μπλοκάρει όλα τα βλήματα των εχθρών για 4 δευτ.",
+            "details": "Οι βολές και οι ακτίνες από Πύργους δεν μπλοκάρονται.",
+            "levelUp": [
+                {
+                    "name": "Πλάτος",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "Σαρωτική Λεπίδα",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                475
+            ],
+            "summary": "Εφορμά μέσα από έναν στοχευμένο εχθρό και προκαλεί Μαγική Ζημιά. Κάθε χρήση αυξάνει τη ζημιά της επόμενης εφόρμησης μέχρι το ανώτατο όριο.\nΔεν μπορεί να χρησιμοποιηθεί ξανά στον ίδιο εχθρό για λίγα δευτερόλεπτα.\nΑν χρησιμοποιηθεί κατά την εφόρμηση, η Ατσάλινη Καταιγίδα θα χτυπήσει σε σχήμα κύκλου.",
+            "description": "Ο Υασούο εφορμά μέσα από έναν στόχο, προκαλώντας 70/85/100/115/130 (+60% Ισχύος Ικανότητας) (+20% μπόνους Ζημιάς Επίθεσης) Μαγική Ζημιά. Κάθε χρήση αυτής της ικανότητας δίνει 17.5/21.25/25/28.75/32.5 (+15% Ισχύος Ικανότητας) (+5% μπόνους Ζημιάς Επίθεσης) μπόνους ζημιά στις επόμενες χρήσεις για 5 δευτ. και συσσωρεύεται έως και 4 φορές.\nΑυτή η ικανότητα έχει Χρόνο Επαναφόρτισης 10/9/8/7/6 δευτ. ανά στόχο.",
+            "markup": "Ο Υασούο εφορμά μέσα από έναν στόχο, προκαλώντας <magicDamage><number of=\"TotalDamage\">70/85/100/115/130 (+60% Ισχύος Ικανότητας) (+20% μπόνους Ζημιάς Επίθεσης)</number> Μαγική Ζημιά</magicDamage>. Κάθε χρήση αυτής της ικανότητας δίνει <magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% Ισχύος Ικανότητας) (+5% μπόνους Ζημιάς Επίθεσης)</number></magicDamage> μπόνους ζημιά στις επόμενες χρήσεις για <number of=\"StackDuration\">5</number> δευτ. και συσσωρεύεται έως και <number of=\"MaxStacks\">4</number> φορές.<br><br>Αυτή η ικανότητα έχει Χρόνο Επαναφόρτισης <number of=\"PerTargetCooldown\">10/9/8/7/6</number> δευτ. ανά στόχο.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης ανά Μονάδα",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% Ισχύος Ικανότητας) (+5% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% Ισχύος Ικανότητας",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% Ισχύος Ικανότητας) (+20% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% Ισχύος Ικανότητας",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "Τελευταία Πνοή",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                1400
+            ],
+            "summary": "Τηλεμεταφέρεται σε έναν αντίπαλο Ήρωα που έχει εκτοξευτεί Στον Αέρα, προκαλώντας Σωματική Ζημιά και κρατώντας ψηλά όλους τους εχθρούς που βρίσκονται ήδη Στον αέρα. Δίνει μέγιστη Ροή, αλλά μηδενίζει όλες τις στοίβες Επερχόμενης Θύελλας.\nΓια κάποιο χρονικό διάστημα στη συνέχεια, τα Καίρια Χτυπήματα του Υασούο αποκτούν σημαντική Διείσδυση Θωράκισης.",
+            "description": "Ο Υασούο τηλεμεταφέρεται σε έναν αντίπαλο Ήρωα που έχει εκτοξευτεί Στον Αέρα προκαλώντας 200/350/500 (+150% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά. Όλοι οι εχθροί που βρίσκονται Στον Αέρα παραμένουν εκεί για επιπλέον 1 δευτ. Επίσης, ο Υασούο κερδίζει τη μέγιστη Ροή, αλλά χάνει όλες τις στοίβες Ατσάλινη Καταιγίδα.\nΣτη συνέχεια, τα Κρίσιμα Χτυπήματα του Υασούο παραβλέπουν 60% μπόνους Θωράκιση για 15 δευτ.",
+            "markup": "Ο Υασούο τηλεμεταφέρεται σε έναν αντίπαλο Ήρωα που έχει εκτοξευτεί <status>Στον Αέρα</status> προκαλώντας <physicalDamage><number of=\"Damage\">200/350/500 (+150% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage>. Όλοι οι εχθροί που βρίσκονται <status>Στον Αέρα</status> παραμένουν εκεί για επιπλέον <number of=\"RKnockupDuration\">1</number> δευτ. Επίσης, ο Υασούο κερδίζει τη μέγιστη <keywordMajor>Ροή</keywordMajor>, αλλά χάνει όλες τις στοίβες <spellName>Ατσάλινη Καταιγίδα</spellName>.<br><br>Στη συνέχεια, τα Κρίσιμα Χτυπήματα του Υασούο παραβλέπουν <scaleArmor><number of=\"RPercentArmorPen\" unit=\"%\">60%</number> μπόνους Θωράκιση</scaleArmor> για <number of=\"RBuffDuration\">15</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Μονομαχία",
+        "Κινητικότητα"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04021
+        },
+        {
+            "position": "TOP",
+            "share": 0.016
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01316
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

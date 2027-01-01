@@ -1,0 +1,797 @@
+{
+    "id": 79,
+    "alias": "Gragas",
+    "name": "Gragas",
+    "title": "o Badernista",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/79.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.675,
+        "attackSpeedPerLevel": 2.05,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 115,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 185,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GragasPassive",
+            "name": "Happy Hour",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragaspassiveheal.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "Gragas cura a si mesmo periodicamente após utilizar uma habilidade.",
+            "description": "Quando usa uma Habilidade, Gragas toma uma bebida que restaura 5.5% Vida máxima de Vida.",
+            "markup": "Quando usa uma Habilidade, Gragas toma uma bebida que restaura <healing><number of=\"HealAmount\">5.5% Vida máxima</number> de Vida</healing>.",
+            "values": {
+                "AdditionalBonusAtThisLevel": [
+                    -2
+                ],
+                "BonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "HealRatio": [
+                    0.055
+                ],
+                "Level1Value": [
+                    12
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "5.5% Vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5.5% Vida máxima",
+                            "values": [
+                                0.055
+                            ]
+                        }
+                    ]
+                },
+                "HealCooldown": {
+                    "text": "12/10/8/6 (Nível 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonusAtThisLevel": [
+                            -1.5
+                        ],
+                        "Level1Value": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "HealCooldown": {
+                            "text": "8/6.5/5/3.5 (Nível 1/6/11/16)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        3.5,
+                                        3.5,
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GragasQ",
+            "name": "Jogar o Barril",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbarrelroll.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Gragas rola seu barril até um local, podendo ativá-lo novamente para explodir. Caso isso não aconteça, o barril explodirá sozinho após 4s. A potência da explosão aumenta ao longo do tempo. Os inimigos atingidos pela explosão sofrem Lentidão.",
+            "description": "Gragas arremessa um barril que explode após 4s, causando 80/120/160/200/240 (+80% PdH) - 120/180/240/300/360 (+120% PdH) de Dano Mágico, além de 40/45/50/55/60 - 60/67.5/75/82.5/90% de Lentidão por 2s. O dano e a Lentidão aumentam de acordo com o tempo que o barril levou para explodir.\nGragas pode Reconjurar para detonar o barril antecipadamente.",
+            "details": "Causa 70% de dano a tropas.",
+            "markup": "Gragas arremessa um barril que explode após <number of=\"BarrelMaxDuration\">4</number>s, causando <magicDamage><number of=\"MinDamage\">80/120/160/200/240 (+80% PdH)</number></magicDamage> - <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+120% PdH)</number> de Dano Mágico</magicDamage>, além de <number of=\"SlowPercent\">40/45/50/55/60</number> - <number of=\"SlowPercent\" times=\"1.5\" unit=\"%\">60/67.5/75/82.5/90%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">2</number>s. O dano e a <status>Lentidão</status> aumentam de acordo com o tempo que o barril levou para explodir. <br><br>Gragas pode <recast>Reconjurar</recast> para detonar o barril antecipadamente.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BarrelCookMaxAmp": [
+                    150
+                ],
+                "BarrelCookMaxTime": [
+                    2
+                ],
+                "BarrelMaxDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "MinionDamageMod": [
+                    70
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+120% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% PdH",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "80/120/160/200/240 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasQMissile",
+                    "speed": 1000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GragasW",
+            "name": "Fúria da Bebedeira",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasdrunkenrage.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Gragas prova sua mais nova bebida por 1 segundo. Ao terminar, ele fica agitado e briguento, causando Dano Mágico a todos os inimigos próximos em seu próximo ataque básico e reduzindo o dano recebido.",
+            "description": "Gragas prova sua bebida, sofrendo menos 10/14/18/22/26% (+4% / 100 PdH) de dano por 2.5s e causando 20/50/80/110/140 (+70% PdH) mais 7% da Vida máxima como Dano Mágico adicional ao alvo e a inimigos ao redor no próximo Ataque.",
+            "details": "O dano de Vida máxima contra monstros da selva é limitado a 300.\nCausa 50% de dano a estruturas.",
+            "markup": "Gragas prova sua bebida, sofrendo menos <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 PdH)</number> de dano por <number of=\"DefenseDuration\">2.5</number>s e causando <magicDamage><number of=\"TotalDamage\">20/50/80/110/140 (+70% PdH)</number></magicDamage> mais <magicDamage><number of=\"MaxHPPercentDamage\" unit=\"%\">7%</number> da Vida máxima como Dano Mágico</magicDamage> adicional ao alvo e a inimigos ao redor no próximo Ataque.",
+            "levelUp": [
+                {
+                    "name": "Redução de dano",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Dano",
+                    "text": "20/50/80/110/140"
+                }
+            ],
+            "values": {
+                "AttackDuration": [
+                    5
+                ],
+                "AttackRangeBuff": [
+                    50
+                ],
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "BaseDamageAP": [
+                    0.7
+                ],
+                "BaseDamageReduction": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "DamageReductionAP": [
+                    0.04
+                ],
+                "DefenseDuration": [
+                    2.5
+                ],
+                "MaxHPPercentDamage": [
+                    7
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "TurretDamageMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "10/14/18/22/26% (+4% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.14,
+                                0.18,
+                                0.22,
+                                0.26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 PdH",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+70% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PdH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPPercentDamage": [
+                            9
+                        ]
+                    },
+                    "description": "Gragas prova sua bebida, sofrendo menos 10/14/18/22/26% (+4% / 100 PdH) de dano por 2.5s e causando 20/50/80/110/140 (+70% PdH) mais 9% da Vida máxima como Dano Mágico adicional ao alvo e a inimigos ao redor no próximo Ataque.",
+                    "markup": "Gragas prova sua bebida, sofrendo menos <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 PdH)</number> de dano por <number of=\"DefenseDuration\">2.5</number>s e causando <magicDamage><number of=\"TotalDamage\">20/50/80/110/140 (+70% PdH)</number></magicDamage> mais <magicDamage><number of=\"MaxHPPercentDamage\" unit=\"%\">9%</number> da Vida máxima como Dano Mágico</magicDamage> adicional ao alvo e a inimigos ao redor no próximo Ataque."
+                }
+            },
+            "castTime": 0.001,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "GragasE",
+            "name": "Barrigada",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbodyslam.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Gragas avança em direção a um local e colide com a primeira unidade inimiga que encontrar, causando dano a todas as unidades inimigas próximas e atordoando-as.",
+            "description": "Gragas avança, colidindo com o primeiro inimigo, Arremessando ao ar os inimigos próximos por 1s e causando 80/125/170/215/260 (+60% PdH) de Dano Mágico a eles.\nO Tempo de Recarga da Habilidade é reduzido em 40% se Gragas colidir com um inimigo.",
+            "markup": "Gragas avança, colidindo com o primeiro inimigo, <status>Arremessando ao ar</status> os inimigos próximos por <number of=\"StunDuration\">1</number>s e causando <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% PdH)</number> de Dano Mágico</magicDamage> a eles.<br><br>O Tempo de Recarga da Habilidade é reduzido em <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">40%</number> se Gragas colidir com um inimigo.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "ForwardHitbox": [
+                    40
+                ],
+                "HitboxArea": [
+                    180
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas avança, colidindo com o primeiro inimigo, Arremessando ao ar os inimigos próximos por 1s e causando 80/125/170/215/260 (+60% PdH) de Dano Mágico a eles.\nO Tempo de Recarga da Habilidade é reduzido em 25% se Gragas colidir com um inimigo.",
+                    "markup": "Gragas avança, colidindo com o primeiro inimigo, <status>Arremessando ao ar</status> os inimigos próximos por <number of=\"StunDuration\">1</number>s e causando <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% PdH)</number> de Dano Mágico</magicDamage> a eles.<br><br>O Tempo de Recarga da Habilidade é reduzido em <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number> se Gragas colidir com um inimigo."
+                },
+                "URF": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas avança, colidindo com o primeiro inimigo, Arremessando ao ar os inimigos próximos por 1s e causando 80/125/170/215/260 (+60% PdH) de Dano Mágico a eles.\nO Tempo de Recarga da Habilidade é reduzido em 25% se Gragas colidir com um inimigo.",
+                    "markup": "Gragas avança, colidindo com o primeiro inimigo, <status>Arremessando ao ar</status> os inimigos próximos por <number of=\"StunDuration\">1</number>s e causando <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% PdH)</number> de Dano Mágico</magicDamage> a eles.<br><br>O Tempo de Recarga da Habilidade é reduzido em <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">25%</number> se Gragas colidir com um inimigo."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GragasR",
+            "name": "Barril Explosivo",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasexplosivecask.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Gragas arremessa seu barril em um local, causando dano e afastando os inimigos pegos no raio da explosão.",
+            "description": "Gragas arremessa um barril, causando 200/300/400 (+80% PdH) de Dano Mágico e Empurrando inimigos da zona de impacto.",
+            "details": "Inimigos não podem ser Empurrados através de paredes com essa Habilidade.",
+            "markup": "Gragas arremessa um barril, causando <magicDamage><number of=\"DamageDone\">200/300/400 (+80% PdH)</number> de Dano Mágico</magicDamage> e <status>Empurrando</status> inimigos da zona de impacto.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockbackDistance": [
+                    900
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "200/300/400 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasRBoom",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Dano explosivo",
+        "Controle de Grupo"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01291
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GragasBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GragasCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "GragasBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

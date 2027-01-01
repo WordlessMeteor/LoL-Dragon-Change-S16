@@ -1,0 +1,635 @@
+{
+    "id": 60081,
+    "alias": "Jade_Ezreal",
+    "name": "Ezreal",
+    "title": "Dahi Kâşif",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60081.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 49.6,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 430,
+        "healthPerLevel": 80,
+        "healthRegen": 1.21,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 280,
+        "manaPerLevel": 45,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 330,
+        "selectionHeight": 170,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_EzrealPassive",
+            "name": "Büyü Gücü Yükselişi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ezreal_risingspellforce.png",
+            "ranks": 1,
+            "summary": "Ezreal her yetenek isabet ettirdiğinde saldırı hızı artışı kazanır.",
+            "description": "Ezreal bir hedefe yetenek isabet ettirdiğinde saldırı hızı 6 saniyeliğine %10 artar. Bu etki en fazla 5 kez birikebilir.",
+            "markup": "Ezreal bir hedefe yetenek isabet ettirdiğinde <attackSpeed>saldırı hızı</attackSpeed> <number of=\"StackDuration\">6</number> saniyeliğine %<number of=\"AttackSpeedPerStack\" times=\"100\">10</number> artar. Bu etki en fazla <number of=\"MaxStacks\">5</number> kez birikebilir.",
+            "values": {
+                "AttackSpeedPerStack": [
+                    0.1
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "StackDuration": [
+                    6
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EzrealQ",
+            "name": "Gizemli Atış",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ezreal_mysticshot.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Ezreal bir rakip birime isabet etmesi halinde bütün bekleme sürelerini düşük miktarda azaltan bir enerji oku atar.",
+            "description": "Ezreal bir enerji oku fırlatarak 40/65/90/115/140 (+110% SG) Fiziksel Hasar verir. Bu atış isabet etkilerini uygular.\nGizemli Atış bir hedefe isabet ederse Ezreal'ın bekleme süreleri 1 saniye azalır.",
+            "markup": "Ezreal bir enerji oku fırlatarak <physicalDamage><number of=\"Damage\">40/65/90/115/140 (+110% SG)</number> Fiziksel Hasar</physicalDamage> verir. Bu atış isabet etkilerini uygular. <br><br><spellName>Gizemli Atış</spellName> bir hedefe isabet ederse Ezreal'ın bekleme süreleri 1 saniye azalır.<br>",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "6/5.5/5/4.5/4"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "BaseDamageADRatio": [
+                    1.1
+                ],
+                "CDRefund": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "40/65/90/115/140 (+110% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% SG",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EzrealQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1050
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EzrealW",
+            "name": "Özüt Akışı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ezreal_essenceflux.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Ezreal, değişken bir enerji dalgası yollayarak rakip şampiyonlara büyü hasarı verip onların saldırı hızını azaltır ve takım arkadaşlarının ise canını yenileyip saldırı hızını arttırır.",
+            "description": "Ezreal, temas ettiği tüm rakip şampiyonlara 80/130/180/230/280 (+80% YG) Büyü Hasarı veren ve onların saldırı hızını 5 saniyeliğine %5/10/15/20/25 azaltan bir enerji dalgası yollar.\nDalga isabet ettiği takım arkadaşlarının canını 56/91/126/161/196 (+56% YG) yeniler ve saldırı hızını 5 saniyeliğine %5/10/15/20/25 arttırır.",
+            "details": "Özüt Akışı, takım arkadaşlarının yanı sıra Ezreal'a da isabet edebilir.",
+            "markup": "Ezreal, temas ettiği tüm rakip şampiyonlara <magicDamage><number of=\"Damage\">80/130/180/230/280 (+80% YG)</number> Büyü Hasarı</magicDamage> veren ve onların <attackSpeed>saldırı hızını</attackSpeed> <number of=\"Duration\">5</number> saniyeliğine %<number of=\"AttackSpeed\">5/10/15/20/25</number> azaltan bir enerji dalgası yollar.<br><br>Dalga isabet ettiği takım arkadaşlarının <healing>canını <number of=\"TotalHeal\">56/91/126/161/196 (+56% YG)</number></healing> yeniler ve <attackSpeed>saldırı hızını</attackSpeed> <number of=\"Duration\">5</number> saniyeliğine %<number of=\"AttackSpeed\">5/10/15/20/25</number> arttırır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Saldırı Hızı",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AttackSpeed": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "80/130/180/230/280 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "56/91/126/161/196 (+56% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                56,
+                                91,
+                                126,
+                                161,
+                                196
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "56% YG",
+                            "values": [
+                                0.56
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EzrealW",
+                    "speed": 1600,
+                    "width": 100,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EzrealE",
+            "name": "Sihir Geçişi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ezreal_arcaneshift.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                15,
+                13,
+                11,
+                9
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                475
+            ],
+            "summary": "Ezreal yakındaki bir hedef konuma ışınlanır ve ateşlediği güdümlü ışınla en yakındaki rakip birime saldırır.",
+            "description": "Ezreal yakındaki bir hedef konuma ışınlanır ve ateşlediği güdümlü ışınla en yakındaki rakip birime 75/125/175/225/275 (+80% YG) Büyü Hasarı vererek saldırır.",
+            "markup": "Ezreal yakındaki bir hedef konuma ışınlanır ve ateşlediği güdümlü ışınla en yakındaki rakip birime <magicDamage><number of=\"Damage\">75/125/175/225/275 (+80% YG)</number> Büyü Hasarı</magicDamage> vererek saldırır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "17/15/13/11/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "CherryBonusHaste": [
+                    15
+                ],
+                "EAPRatio": [
+                    0.8
+                ],
+                "MissileRange": [
+                    750
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "75/125/175/225/275 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EzrealEMissile",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        1400
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EzrealR",
+            "name": "İsabet Dalgası",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ezreal_trueshotbarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                150
+            ],
+            "costText": "150 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Ezreal, isabet ettiği her birime büyük miktarda hasar veren güçlü bir enerji dalgası yollar.",
+            "description": "Ezreal temas ettiği her birime 350/500/650 (+100% YG) Büyü Hasarı veren bir enerji dalgası yollar. Ancak isabet ettiği her birim için %8 daha az hasar verir. Verdiği hasar en az %30 olabilir.",
+            "markup": "Ezreal temas ettiği her birime <magicDamage><number of=\"Damage\">350/500/650 (+100% YG)</number> Büyü Hasarı</magicDamage> veren bir enerji dalgası yollar. Ancak isabet ettiği her birim için %<number of=\"DamageReductionPerHit\" times=\"100\">8</number> daha az hasar verir. Verdiği hasar en az %<number of=\"MinimumDamagePercent\" times=\"100\">30</number> olabilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "350/500/650"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    350,
+                    500,
+                    650
+                ],
+                "DamageReductionPerHit": [
+                    0.08
+                ],
+                "MinimumDamagePercent": [
+                    0.3
+                ],
+                "RAPRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "350/500/650 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                350,
+                                500,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "Jade_EzrealR",
+                    "speed": 2000,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Uzun Menzilli",
+        "Hareketli"
+    ],
+    "attack": {
+        "castTime": 0.2857143,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EzrealBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EzrealCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EzrealBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

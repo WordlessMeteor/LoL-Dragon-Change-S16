@@ -1,0 +1,1046 @@
+{
+    "id": 904,
+    "alias": "Zaahen",
+    "name": "زاهان",
+    "title": "الصنديد",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/904.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 4,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 640,
+        "healthPerLevel": 114,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 55,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 345,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ZaahenPassive",
+            "name": "تنمية الحرب",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenp.png",
+            "ranks": 1,
+            "cooldown": [
+                100
+            ],
+            "summary": "تمنح هجمات وقدرات زاهان ضد الأبطال المعادين تكدسات من العزيمة، فيكسب ضرر هجوم إضافيًا لكل تكدس. عندما يمتلئ بالعزيمة، يكسب زاهان زيادةً في ضرر الهجوم ويصبح قادرًا على إنعاش نفسه.",
+            "description": "يكسب زاهان تكدسًا من العزيمة عند إصابة بطل معادٍ بهجوم أو قدرة (الحد الأقصى 12). يكسب 1.5–2.8% (المستوى 1–18) زيادة في ضرر الهجوم لكل تكدس.\nعندما يمتلئ بالعزيمة، يُضاعف زاهان ضرر الهجوم الممنوح، وإن كان على وشك الموت، يدخل بدل ذلك في حالة سبات لمدة 4ث، ثم يتم إنعاشه مع 30/45/60/75% (المستوى 1/6/11/16) من صحته القصوى.\nيمتلك إنعاش زاهان فترة تبريد مدتها 300/240/180/120 (المستوى 1/6/11/16)ث.",
+            "details": "لا يمكن لوحدات السبات الحركة أو التصرف، وهي منيعة وغير قابلة للاستهداف.",
+            "markup": "يكسب زاهان تكدسًا من <keyword>العزيمة</keyword> عند إصابة بطل معادٍ بهجوم أو قدرة (الحد الأقصى <number of=\"MaxStacks\">12</number>). يكسب <physicalDamage><number of=\"PercentBonusADCalc\" times=\"100\" unit=\"%\">1.5–2.8% (المستوى 1–18)</number> زيادة في ضرر الهجوم</physicalDamage> لكل تكدس.<br><br>عندما يمتلئ <keyword>بالعزيمة</keyword>، يُضاعف زاهان <physicalDamage>ضرر الهجوم</physicalDamage> الممنوح، وإن كان على وشك الموت، يدخل بدل ذلك في حالة سبات لمدة <number of=\"ReviveDuration\">4</number>ث، ثم يتم إنعاشه مع <healing><number of=\"RevivePercentCalc\" times=\"100\" unit=\"%\">30/45/60/75% (المستوى 1/6/11/16)</number> من صحته القصوى</healing>.<br><br>يمتلك إنعاش زاهان فترة تبريد مدتها <number of=\"ReviveCooldownCalc\">300/240/180/120 (المستوى 1/6/11/16)</number>ث.<br>",
+            "values": {
+                "FallOffDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    12
+                ],
+                "MaxStacksMultiplier": [
+                    2
+                ],
+                "NumberOfTicks": [
+                    32
+                ],
+                "PBonusADMax": [
+                    0.028
+                ],
+                "PBonusADMin": [
+                    0.015
+                ],
+                "PercentBonusAD": [
+                    0.025
+                ],
+                "ReviveAdditionalBonusAtThisLevel": [
+                    0.15
+                ],
+                "ReviveBonusPerLevel": [
+                    0
+                ],
+                "ReviveBonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "ReviveDuration": [
+                    4
+                ],
+                "ReviveLevel1Value": [
+                    0.3
+                ],
+                "RevivePercent": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "PercentBonusADCalc": {
+                    "text": "1.5–2.8% (المستوى 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.0157647,
+                                0.0165294,
+                                0.0172941,
+                                0.0180588,
+                                0.0188235,
+                                0.0195882,
+                                0.0203529,
+                                0.0211176,
+                                0.0218824,
+                                0.0226471,
+                                0.0234118,
+                                0.0241765,
+                                0.0249412,
+                                0.0257059,
+                                0.0264706,
+                                0.0272353,
+                                0.028
+                            ]
+                        }
+                    ]
+                },
+                "ReviveCooldownCalc": {
+                    "text": "300/240/180/120 (المستوى 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                300,
+                                300,
+                                300,
+                                300,
+                                300,
+                                240,
+                                240,
+                                240,
+                                240,
+                                240,
+                                180,
+                                180,
+                                180,
+                                180,
+                                180,
+                                120,
+                                120,
+                                120
+                            ]
+                        }
+                    ]
+                },
+                "RevivePercentCalc": {
+                    "text": "30/45/60/75% (المستوى 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.75,
+                                0.75,
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PBonusADMax": [
+                            0.01
+                        ],
+                        "PBonusADMin": [
+                            0.01
+                        ],
+                        "ReviveAdditionalBonusAtThisLevel": [
+                            0.05
+                        ],
+                        "ReviveLevel1Value": [
+                            0.3
+                        ]
+                    },
+                    "formulas": {
+                        "PercentBonusADCalc": {
+                            "text": "1%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01
+                                    ]
+                                }
+                            ]
+                        },
+                        "RevivePercentCalc": {
+                            "text": "30/35/40/45% (المستوى 1/6/11/16)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.3,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.35,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.4,
+                                        0.45,
+                                        0.45,
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يكسب زاهان تكدسًا من العزيمة عند إصابة بطل معادٍ بهجوم أو قدرة (الحد الأقصى 12). يكسب 1% زيادة في ضرر الهجوم لكل تكدس.\nعندما يمتلئ بالعزيمة، يُضاعف زاهان ضرر الهجوم الممنوح، وإن كان على وشك الموت، يدخل بدل ذلك في حالة سبات لمدة 4ث، ثم يتم إنعاشه مع 30/35/40/45% (المستوى 1/6/11/16) من صحته القصوى.\nيمتلك إنعاش زاهان فترة تبريد مدتها 300/240/180/120 (المستوى 1/6/11/16)ث.",
+                    "markup": "يكسب زاهان تكدسًا من <keyword>العزيمة</keyword> عند إصابة بطل معادٍ بهجوم أو قدرة (الحد الأقصى <number of=\"MaxStacks\">12</number>). يكسب <physicalDamage><number of=\"PercentBonusADCalc\" times=\"100\" unit=\"%\">1%</number> زيادة في ضرر الهجوم</physicalDamage> لكل تكدس.<br><br>عندما يمتلئ <keyword>بالعزيمة</keyword>، يُضاعف زاهان <physicalDamage>ضرر الهجوم</physicalDamage> الممنوح، وإن كان على وشك الموت، يدخل بدل ذلك في حالة سبات لمدة <number of=\"ReviveDuration\">4</number>ث، ثم يتم إنعاشه مع <healing><number of=\"RevivePercentCalc\" times=\"100\" unit=\"%\">30/35/40/45% (المستوى 1/6/11/16)</number> من صحته القصوى</healing>.<br><br>يمتلك إنعاش زاهان فترة تبريد مدتها <number of=\"ReviveCooldownCalc\">300/240/180/120 (المستوى 1/6/11/16)</number>ث.<br>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ZaahenQ",
+            "name": "رمح الداركن",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenq.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 المانا",
+            "range": [
+                25000
+            ],
+            "summary": "يوجه زاهان ضربتي تمزيق في هجومه التالي، فيلحق ضررًا إضافيًا ويعالج نفسه. يستطيع زاهان إعادة إلقاء هذه القدرة ليلحق هجومه التالي ضررًا إضافيًا ويطيح بهدفه في الهواء.",
+            "description": "يوجه زاهان ضربتي تمزيق في هجومه التالي، فيلحق 15/30/45/60/75 (+20/25/30/35/40% ضرر الهجوم الإضافي) ضرر مادي إضافيًا ويستعيد 5/6/7/8/9% من صحته القصوى.\nإعادة الإلقاء: يلحق هجوم زاهان التالي 30/60/90/120/150 (+20/25/30/35/40% ضرر الهجوم الإضافي) ضرر مادي إضافيًا ويطيح بالهدف في الهواء لمدة 0.75ث.",
+            "details": "يتم تقليص العلاج إلى 50% ضد غير الأبطال.\nيلحق 100% ضرر إضافي بالوحوش.",
+            "markup": "يوجه زاهان ضربتي تمزيق في هجومه التالي، فيلحق <physicalDamage><number of=\"InitialDamage\">15/30/45/60/75 (+20/25/30/35/40% ضرر الهجوم الإضافي)</number> ضرر مادي إضافيًا</physicalDamage> ويستعيد <healing><number of=\"HealPercent\" times=\"100\" unit=\"%\">5/6/7/8/9%</number> من صحته القصوى</healing>.<br><br><recast>إعادة الإلقاء</recast>: يلحق هجوم زاهان التالي <physicalDamage><number of=\"SecondHitDamage\">30/60/90/120/150 (+20/25/30/35/40% ضرر الهجوم الإضافي)</number> ضرر مادي إضافيًا</physicalDamage> و<status>يطيح</status> بالهدف في الهواء لمدة <number of=\"KnockUpDuration\">0.75</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "ضرر إعادة الإلقاء",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "النسبة المئوية المعالَجة",
+                    "text": "5/6/7/8/9%"
+                },
+                {
+                    "name": "معدل ضرر الهجوم الإضافي",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "HealPercent": [
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "MinionHealPercent": [
+                    0.5
+                ],
+                "MonsterDamagePercent": [
+                    1
+                ],
+                "Q1BaseDamage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "Q2BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "QBonusRange": [
+                    25
+                ],
+                "QCoeff": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "RecastWindow": [
+                    4
+                ],
+                "TimeBetweenAttacks": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "15/30/45/60/75 (+20/25/30/35/40% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45,
+                                60,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20/25/30/35/40% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamage": {
+                    "text": "30/60/90/120/150 (+20/25/30/35/40% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20/25/30/35/40% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealPercent": [
+                            0.03,
+                            0.04,
+                            0.05,
+                            0.06,
+                            0.07
+                        ],
+                        "QCoeff": [
+                            0.1,
+                            0.175,
+                            0.25,
+                            0.325,
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "15/30/45/60/75 (+10/17.5/25/32.5/40% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        30,
+                                        45,
+                                        60,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10/17.5/25/32.5/40% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.1,
+                                        0.175,
+                                        0.25,
+                                        0.325,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "SecondHitDamage": {
+                            "text": "30/60/90/120/150 (+10/17.5/25/32.5/40% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        60,
+                                        90,
+                                        120,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "10/17.5/25/32.5/40% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.1,
+                                        0.175,
+                                        0.25,
+                                        0.325,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يوجه زاهان ضربتي تمزيق في هجومه التالي، فيلحق 15/30/45/60/75 (+10/17.5/25/32.5/40% ضرر الهجوم الإضافي) ضرر مادي إضافيًا ويستعيد 3/4/5/6/7% من صحته القصوى.\nإعادة الإلقاء: يلحق هجوم زاهان التالي 30/60/90/120/150 (+10/17.5/25/32.5/40% ضرر الهجوم الإضافي) ضرر مادي إضافيًا ويطيح بالهدف في الهواء لمدة 0.75ث.",
+                    "markup": "يوجه زاهان ضربتي تمزيق في هجومه التالي، فيلحق <physicalDamage><number of=\"InitialDamage\">15/30/45/60/75 (+10/17.5/25/32.5/40% ضرر الهجوم الإضافي)</number> ضرر مادي إضافيًا</physicalDamage> ويستعيد <healing><number of=\"HealPercent\" times=\"100\" unit=\"%\">3/4/5/6/7%</number> من صحته القصوى</healing>.<br><br><recast>إعادة الإلقاء</recast>: يلحق هجوم زاهان التالي <physicalDamage><number of=\"SecondHitDamage\">30/60/90/120/150 (+10/17.5/25/32.5/40% ضرر الهجوم الإضافي)</number> ضرر مادي إضافيًا</physicalDamage> و<status>يطيح</status> بالهدف في الهواء لمدة <number of=\"KnockUpDuration\">0.75</number>ث."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ZaahenW",
+            "name": "العودة المخيفة",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenw.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                850
+            ],
+            "summary": "يطعن زاهان في اتجاه معين، فيلحق الضرر بالأعداء المصابين ثم يجذبهم نحوه.",
+            "description": "يطعن زاهان في اتجاه معين، فيلحق 40/60/80/100/120 (+50% ضرر الهجوم الإضافي) ضرر مادي بالأعداء المصابين، ثم يجذبهم نحوه ملحقًا 30/50/70/90/110 (+30% ضرر الهجوم الإضافي) ضرر مادي.",
+            "markup": "يطعن زاهان في اتجاه معين، فيلحق <physicalDamage><number of=\"InitialDamage\">40/60/80/100/120 (+50% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بالأعداء المصابين، ثم <status>يجذبهم</status> نحوه ملحقًا <physicalDamage><number of=\"SecondaryDamage\">30/50/70/90/110 (+30% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "InitialBaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "MaximumPullDistance": [
+                    225
+                ],
+                "PullSpeed": [
+                    900
+                ],
+                "SecondaryBaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "40/60/80/100/120 (+50% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "30/50/70/90/110 (+30% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "ZaahenW",
+                    "speed": 2900,
+                    "width": 70,
+                    "castRange": [
+                        850
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ZaahenE",
+            "name": "الاندفاع الذهبي",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahene.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                25000
+            ],
+            "summary": "يندفع زاهان إلى موقع معين ويوجّه ضربات قاطعةً من حوله.",
+            "description": "يندفع زاهان ويوجّه ضربات قاطعةً من حوله، فيلحق 40/60/80/100/120 (+50% ضرر الهجوم الإضافي) ضرر مادي بالأعداء في الجوار.\nيتلقّى الأعداء الموجودون على حافة الضربة القاطعة 60/90/120/150/180 (+75% ضرر الهجوم الإضافي) ضرر مادي +4/4.5/5/5.5/6% من صحتهم القصوى على شكل ضرر سحر بدلًا من ذلك.",
+            "details": "يلحق 50 ضرر مادي إضافيًا بالوحوش.\nيتم تحديد ضرر الصحة القصوى الإضافي بحد أقصى قدره 400 ضد الوحوش.",
+            "markup": "يندفع زاهان ويوجّه ضربات قاطعةً من حوله، فيلحق <physicalDamage><number of=\"BaseDamageCalc\">40/60/80/100/120 (+50% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> بالأعداء في الجوار.<br><br>يتلقّى الأعداء الموجودون على حافة الضربة القاطعة <physicalDamage><number of=\"BonusDamageCalc\">60/90/120/150/180 (+75% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> <magicDamage>+<number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6%</number> من صحتهم القصوى على شكل ضرر سحر</magicDamage> بدلًا من ذلك.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "ضرر حافة القدرة",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "% ضرر صحة",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "DamageBonusBase": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "Damage_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "DashDistance": [
+                    350
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MaximumRadius": [
+                    375
+                ],
+                "MinimumRadius": [
+                    200
+                ],
+                "MonsterDamageBonus": [
+                    50
+                ],
+                "MonsterDamageCap": [
+                    400
+                ],
+                "PercentHPDamage": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "SweetSpotDamageMod": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "BaseDamageCalc": {
+                    "text": "40/60/80/100/120 (+50% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamageCalc": {
+                    "text": "60/90/120/150/180 (+75% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "ZaahenR",
+            "name": "الخلاص الشرس",
+            "icon": "game/assets/characters/zaahen/hud/icons2d/zaahenr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                600
+            ],
+            "summary": "يرتفع زاهان ثم يطعن نحو الأسفل، فيلحق الضرر بالأعداء ويعالج بمقدار من الضرر الملحق.",
+            "description": "تأثير كامن: يكسب زاهان 10/20/30% اختراق دروع.\nتأثير نشط: يرتفع زاهان، فيكسب 50% تقليص ضرر أثناء الإلقاء.\nثم يطعن زاهان نحو الأسفل، فيلحق 250/400/550 (+200% ضرر الهجوم الإضافي) ضرر مادي ويستعيد 33% من الضرر الملحق بأبطال العدو على شكل صحة.",
+            "markup": "<spellPassive>تأثير كامن</spellPassive>: يكسب زاهان <armorPen><number of=\"ArmorPen\" times=\"100\" unit=\"%\">10/20/30%</number>  اختراق دروع</armorPen>.<br><br><spellActive>تأثير نشط</spellActive>: يرتفع زاهان، فيكسب <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number> تقليص ضرر أثناء الإلقاء.<br><br>ثم يطعن زاهان نحو الأسفل، فيلحق <physicalDamage><number of=\"DamageEndCalc\">250/400/550 (+200% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> ويستعيد <healing><number of=\"HealPercent\" times=\"100\" unit=\"%\">33%</number> من الضرر الملحق بأبطال العدو على شكل صحة</healing>.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "110/95/80"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "250/400/550"
+                },
+                {
+                    "name": "اختراق الدروع",
+                    "text": "10/20/30%"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    550
+                ],
+                "ArmorPen": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "BonusADDamageRatio": [
+                    2
+                ],
+                "DamageReduction": [
+                    0.5
+                ],
+                "DashMaxDistance": [
+                    600
+                ],
+                "DashMinDistance": [
+                    10
+                ],
+                "DashSpeed": [
+                    2800
+                ],
+                "EndDamage": [
+                    250,
+                    400,
+                    550
+                ],
+                "HealPercent": [
+                    0.33
+                ]
+            },
+            "formulas": {
+                "DamageEndCalc": {
+                    "text": "250/400/550 (+200% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                400,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% ضرر الهجوم الإضافي",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ArmorPen": [
+                            0.05,
+                            0.15,
+                            0.25
+                        ],
+                        "BonusADDamageRatio": [
+                            1.5
+                        ],
+                        "EndDamage": [
+                            200,
+                            350,
+                            500
+                        ]
+                    },
+                    "formulas": {
+                        "DamageEndCalc": {
+                            "text": "200/350/500 (+150% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        350,
+                                        500
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تأثير كامن: يكسب زاهان 5/15/25% اختراق دروع.\nتأثير نشط: يرتفع زاهان، فيكسب 50% تقليص ضرر أثناء الإلقاء.\nثم يطعن زاهان نحو الأسفل، فيلحق 200/350/500 (+150% ضرر الهجوم الإضافي) ضرر مادي ويستعيد 33% من الضرر الملحق بأبطال العدو على شكل صحة.",
+                    "markup": "<spellPassive>تأثير كامن</spellPassive>: يكسب زاهان <armorPen><number of=\"ArmorPen\" times=\"100\" unit=\"%\">5/15/25%</number>  اختراق دروع</armorPen>.<br><br><spellActive>تأثير نشط</spellActive>: يرتفع زاهان، فيكسب <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number> تقليص ضرر أثناء الإلقاء.<br><br>ثم يطعن زاهان نحو الأسفل، فيلحق <physicalDamage><number of=\"DamageEndCalc\">200/350/500 (+150% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> ويستعيد <healing><number of=\"HealPercent\" times=\"100\" unit=\"%\">33%</number> من الضرر الملحق بأبطال العدو على شكل صحة</healing>."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "since": "15.23",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01932
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ZaahenBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "ZaahenCritAttack",
+            "castTime": 0.32,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "ZaahenBasicAttack2",
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "extra",
+            "spell": "ZaahenBasicAttack3",
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 20
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

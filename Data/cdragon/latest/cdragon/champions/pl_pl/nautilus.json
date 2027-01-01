@@ -1,0 +1,899 @@
+{
+    "id": 111,
+    "alias": "Nautilus",
+    "name": "Nautilus",
+    "title": "Tytan Głębin",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/111.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 39,
+        "armorPerLevel": 4.95,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.706,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.612,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 646,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.73,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NautilusPassive",
+            "name": "Powalający Cios",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "Pierwszy wymierzony w dany cel atak Nautilusa zadaje zwiększone obrażenia fizyczne i na chwilę unieruchamia trafionego wroga.",
+            "description": "Pierwszy wymierzony w dany cel atak Nautilusa zadaje 14–116 (Poziom 1–18) (+100% obrażeń od ataku) pkt. obrażeń fizycznych i unieruchamia trafionego wroga na 0.75/1/1.25/1.5 (Poziom 1/6/11/16) sek.",
+            "details": "Efekt ten nie może dotknąć tego samego celu częściej niż raz na 6 sek.",
+            "markup": "Pierwszy wymierzony w dany cel atak Nautilusa zadaje <physicalDamage><number of=\"TotalDamageTooltip\">14–116 (Poziom 1–18) (+100% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i <status>unieruchamia</status> trafionego wroga na <number of=\"RootDuration\">0.75/1/1.25/1.5 (Poziom 1/6/11/16)</number> sek.",
+            "values": {
+                "PerTargetCD": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "14–116 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110,
+                                116
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.75/1/1.25/1.5 (Poziom 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "14–116 (Poziom 1–18) (+100% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110,
+                                116
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerTargetCD": [
+                            5
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NautilusAnchorDrag",
+            "name": "Zakotwiczenie",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Nautilus ciska przed siebie kotwicą. Trafienie wroga przyciąga go i Nautilusa do siebie nawzajem, zadając obrażenia magiczne. Trafienie w teren przyciąga Nautilusa w jego kierunku.",
+            "description": "Nautilus ciska przed siebie kotwicą. Jeśli trafi wroga, Nautilus przyciąga się do niego i go do siebie oraz zadaje mu 85/125/165/205/245 (+90% mocy umiejętności) pkt. obrażeń magicznych, ogłuszając go na chwilę. Jeśli kotwica trafi w teren, Nautilus przyciągnie się do niego.",
+            "details": "Jeśli kotwica trafi w teren, czas odnowienia tej umiejętności zostaje skrócony o 50%, a Nautilus odzyskuje 50% kosztu many.",
+            "markup": "Nautilus ciska przed siebie kotwicą. Jeśli trafi wroga, Nautilus przyciąga się do niego i go do siebie oraz zadaje mu <magicDamage><number of=\"QDamageCalc\">85/125/165/205/245 (+90% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>, <status>ogłuszając</status> go na chwilę. Jeśli kotwica trafi w teren, Nautilus przyciągnie się do niego.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "85/125/165/205/245"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ],
+                "TerrainManaRefund": [
+                    0.5
+                ],
+                "TerrainReduction": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "85/125/165/205/245 (+90% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% mocy umiejętności",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NautilusAnchorDragMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NautilusPiercingGaze",
+            "name": "Gniew Tytana",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Nautilus osłania się tymczasową tarczą. Gdy jest ona aktywna, jego ataki zadają rozłożone w czasie obrażenia celowi i pobliskim wrogom.",
+            "description": "Nautilus osłania się tarczą o wytrzymałości 50/60/70/80/90 (+8/9/10/11/12% maksymalnego zdrowia) pkt. na 6 sek. Dopóki tarcza jest aktywna, ataki Nautilusa przez 2 sek. zadają dodatkowo 30/40/50/60/70 (+40% mocy umiejętności) pkt. obrażeń magicznych celowi i wszystkim pobliskim wrogom.",
+            "markup": "Nautilus osłania się <shield>tarczą o wytrzymałości <number of=\"ShieldCalc\">50/60/70/80/90 (+8/9/10/11/12% maksymalnego zdrowia)</number> pkt.</shield> na <number of=\"ShieldDuration\">6</number> sek. Dopóki <shield>tarcza</shield> jest aktywna, ataki Nautilusa przez 2 sek. zadają dodatkowo <magicDamage><number of=\"DotDamageCalc\">30/40/50/60/70 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> celowi i wszystkim pobliskim wrogom.",
+            "levelUp": [
+                {
+                    "name": "Wytrzymałość tarczy",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Obrażenia magiczne",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "% maksymalnego zdrowia",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "ShieldBase": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "ShieldHealthRatio": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "30/40/50/60/70 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "50/60/70/80/90 (+8/9/10/11/12% maksymalnego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8/9/10/11/12% maksymalnego zdrowia",
+                            "values": [
+                                0.08,
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DotDamageAPRatio": [
+                            0.55
+                        ],
+                        "DotDamageBase": [
+                            40,
+                            55,
+                            70,
+                            85,
+                            100
+                        ],
+                        "ShieldBase": [
+                            80,
+                            100,
+                            120,
+                            140,
+                            160
+                        ],
+                        "ShieldHealthRatio": [
+                            0.09,
+                            0.1,
+                            0.11,
+                            0.12,
+                            0.13
+                        ]
+                    },
+                    "formulas": {
+                        "DotDamageCalc": {
+                            "text": "40/55/70/85/100 (+55% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        55,
+                                        70,
+                                        85,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55% mocy umiejętności",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "ShieldCalc": {
+                            "text": "80/100/120/140/160 (+9/10/11/12/13% maksymalnego zdrowia)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        100,
+                                        120,
+                                        140,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "9/10/11/12/13% maksymalnego zdrowia",
+                                    "values": [
+                                        0.09,
+                                        0.1,
+                                        0.11,
+                                        0.12,
+                                        0.13
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nautilus osłania się tarczą o wytrzymałości 80/100/120/140/160 (+9/10/11/12/13% maksymalnego zdrowia) pkt. na 6 sek. Dopóki tarcza jest aktywna, ataki Nautilusa przez 2 sek. zadają dodatkowo 40/55/70/85/100 (+55% mocy umiejętności) pkt. obrażeń magicznych celowi i wszystkim pobliskim wrogom.",
+                    "markup": "Nautilus osłania się <shield>tarczą o wytrzymałości <number of=\"ShieldCalc\">80/100/120/140/160 (+9/10/11/12/13% maksymalnego zdrowia)</number> pkt.</shield> na <number of=\"ShieldDuration\">6</number> sek. Dopóki <shield>tarcza</shield> jest aktywna, ataki Nautilusa przez 2 sek. zadają dodatkowo <magicDamage><number of=\"DotDamageCalc\">40/55/70/85/100 (+55% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> celowi i wszystkim pobliskim wrogom."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700,
+                800,
+                900,
+                1000,
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NautilusSplashZone",
+            "name": "Prąd Morski",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Nautilus tworzy 3 eksplodujące fale wokół siebie. Każda eksplozja zadaje obrażenia i spowalnia wrogów.",
+            "description": "Nautilus tworzy wokół siebie 3 eksplodujące fale. Każda z nich zadaje 55/90/125/160/195 (+50% mocy umiejętności) pkt. obrażeń magicznych wrogom, którzy znajdują się na obszarze wybuchu, i spowalnia ich o 30/35/40/45/50%. Efekt spowolnienia zanika w ciągu 1.25 sek.",
+            "details": "Każda kolejna fala po pierwszej zadaje o 50% mniej obrażeń.\nTa umiejętność zadaje 125/165/205/245/285 (+50% mocy umiejętności) pkt. dodatkowych obrażeń potworom z dżungli przy pierwszym trafieniu.",
+            "markup": "Nautilus tworzy wokół siebie 3 eksplodujące fale. Każda z nich zadaje <magicDamage><number of=\"DamageCalc\">55/90/125/160/195 (+50% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wrogom, którzy znajdują się na obszarze wybuchu, i <status>spowalnia</status> ich o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>. Efekt spowolnienia zanika w ciągu <number of=\"SlowDuration\">1.25</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "55/90/125/160/195"
+                },
+                {
+                    "name": "Obrażenia zadawane potworom",
+                    "text": "125/165/205/245/285"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MonsterBonusDamage": [
+                    125,
+                    165,
+                    205,
+                    245,
+                    285
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1.25
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "55/90/125/160/195 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "125/165/205/245/285 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                165,
+                                205,
+                                245,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NautilusSplashZoneSplash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NautilusGrandLine",
+            "name": "Bomba Głębinowa",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Nautilus trafia w ziemię falą uderzeniową, która goni przeciwnika. Rozrywa ona powierzchnię, podrzucając wrogów w powietrze. Kiedy uderzy w cel, wybucha, wyrzucając go w powietrze i ogłuszając.",
+            "description": "Nautilus wysyła falę uderzeniową, która goni wrogiego bohatera, a następnie zadaje mu 150/275/400 (+80% mocy umiejętności) pkt. obrażeń magicznych, a także podrzuca i ogłusza go na 1/1.5/2 sek. Pozostali wrogowie trafieni przez falę również zostają podrzuceni i ogłuszeni oraz otrzymują 125/175/225 (+40% mocy umiejętności) pkt. obrażeń magicznych.",
+            "markup": "Nautilus wysyła falę uderzeniową, która goni wrogiego bohatera, a następnie zadaje mu <magicDamage><number of=\"PrimaryTargetDamage\">150/275/400 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>, a także <status>podrzuca</status> i <status>ogłusza</status> go na <number of=\"StunDuration\">1/1.5/2</number> sek. Pozostali wrogowie trafieni przez falę również zostają <status>podrzuceni</status> i <status>ogłuszeni</status> oraz otrzymują <magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Obrażenia przy przenikaniu",
+                    "text": "150/275/400"
+                },
+                {
+                    "name": "Czas działania ogłuszenia",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "Obrażenia od wybuchu",
+                    "text": "125/175/225"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "150/275/400 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Inicjator",
+        "Kontrola tłumu"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.05165
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

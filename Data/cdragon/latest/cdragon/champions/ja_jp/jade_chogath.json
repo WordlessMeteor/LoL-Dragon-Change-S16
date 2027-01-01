@@ -1,0 +1,668 @@
+{
+    "id": 60031,
+    "alias": "Jade_Chogath",
+    "name": "チョ＝ガス",
+    "title": "未知なる恐怖",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60031.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 58.3,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.44,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 520,
+        "healthPerLevel": 80,
+        "healthRegen": 1.67,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ChogathPassive",
+            "name": "暴食",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_tailspike.png",
+            "ranks": 1,
+            "summary": "敵ユニットを倒すたびに体力とマナが回復する。この回復量はチョ＝ガスのレベルに応じて増加する。",
+            "description": "敵を倒すと、体力が20–71 (レベル 1–18)、マナが3.5–7.75 (レベル 1–18)回復する。",
+            "markup": "敵を倒すと、<healing>体力が<number of=\"{c25901d3}\">20–71 (レベル 1–18)</number></healing>、<scaleMana>マナが<number of=\"{938b1fc2}\">3.5–7.75 (レベル 1–18)</number></scaleMana>回復する。",
+            "formulas": {
+                "{938b1fc2}": {
+                    "text": "3.5–7.75 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.5,
+                                3.75,
+                                4,
+                                4.25,
+                                4.5,
+                                4.75,
+                                5,
+                                5.25,
+                                5.5,
+                                5.75,
+                                6,
+                                6.25,
+                                6.5,
+                                6.75,
+                                7,
+                                7.25,
+                                7.5,
+                                7.75
+                            ]
+                        }
+                    ]
+                },
+                "{c25901d3}": {
+                    "text": "20–71 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                41,
+                                44,
+                                47,
+                                50,
+                                53,
+                                56,
+                                59,
+                                62,
+                                65,
+                                68,
+                                71
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ChogathQ",
+            "name": "ラプチャー",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_spikeslam.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 マナ",
+            "range": [
+                950
+            ],
+            "summary": "指定地点に下から突き出るようにトゲを発生させる。効果範囲内の敵ユニットをノックアップさせてダメージを与え、スロウ効果を付与する。",
+            "description": "地面から突き出るようにトゲを発生させて、敵を1秒間ノックアップさせ、80/135/190/245/305 (+100% 魔力)の魔法ダメージを与え、3秒間60%のスロウ効果を付与する。",
+            "markup": "地面から突き出るようにトゲを発生させて、敵を<number of=\"KnockUpDuration\">1</number>秒間<status>ノックアップ</status>させ、<magicDamage><number of=\"TotalDamage\">80/135/190/245/305 (+100% 魔力)</number>の魔法ダメージ</magicDamage>を与え、<number of=\"SlowDuration\">3</number>秒間<number of=\"SlowAmountPercentage\" unit=\"%\">60%</number>の<status>スロウ効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "80/135/190/245/305"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    305
+                ],
+                "KnockUpDuration": [
+                    1
+                ],
+                "KnockupDelay": [
+                    0.625
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/305 (+100% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                305
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.672,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ChogathW",
+            "name": "スクリーム",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_feralscream.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 マナ",
+            "range": [
+                300
+            ],
+            "summary": "扇形の範囲内にいる敵ユニットに恐ろしい叫声を浴びせ、魔法ダメージと数秒間のサイレンス効果を与える。",
+            "description": "咆哮を浴びせ、敵に1.5/1.75/2/2.25/2.5秒間のサイレンス効果と、75/125/175/225/275 (+70% 魔力)の魔法ダメージを与える。",
+            "markup": "咆哮を浴びせ、敵に<number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number>秒間の<status>サイレンス効果</status>と、<magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+70% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "サイレンス効果時間",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.64166665,
+            "castRange": [
+                300
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ChogathE",
+            "name": "ヴォーパルスパイク",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_chitinousexoplates.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "コスト無し",
+            "recharge": [
+                6
+            ],
+            "range": [
+                40
+            ],
+            "summary": "通常攻撃時に鋭いトゲを自動で発射し、自身の前方にいる敵ユニットにダメージを与える。",
+            "description": "発動: 通常攻撃がトゲを発射する。トゲは20/35/50/65/80 (+30% 魔力)の魔法ダメージを与える。",
+            "details": "「ヴォーパルスパイク」の幅はチョ＝ガスのサイズに応じて増加する。",
+            "markup": "<toggle>発動: </toggle>通常攻撃がトゲを発射する。トゲは<magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+30% 魔力)</number>の魔法ダメージ</magicDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "20/35/50/65/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+30% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_ChogathEMissile",
+                    "speed": 1475,
+                    "width": 170,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile2",
+                    "speed": 1475,
+                    "width": 185,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile3",
+                    "speed": 1475,
+                    "width": 190,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile4",
+                    "speed": 1475,
+                    "width": 205,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile5",
+                    "speed": 1475,
+                    "width": 220,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile6",
+                    "speed": 1475,
+                    "width": 235,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                40
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ChogathR",
+            "name": "捕食",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_feast.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                175
+            ],
+            "summary": "敵ユニットを「捕食」して高い確定ダメージを与える。このスキルで敵ユニットを倒すと自身は巨大化して、最大体力が増加する(最大6スタック)。倒されるとスタックを半分失う。",
+            "description": "敵を貪り食い、チャンピオンには300/475/650 (+70% 魔力)の確定ダメージを、ミニオンとジャングルモンスターには1000 (+70% 魔力)の確定ダメージを与える。このスキルで対象をキルした場合はスタックを獲得し、サイズが大きくなり、90/120/150最大体力が増加する(最大6スタック)。倒されるとスタックを半分失う。",
+            "markup": "敵を貪り食い、チャンピオンには<trueDamage><number of=\"RDamage\">300/475/650 (+70% 魔力)</number>の確定ダメージ</trueDamage>を、ミニオンとジャングルモンスターには<trueDamage><number of=\"RMonsterDamage\">1000 (+70% 魔力)</number>の確定ダメージ</trueDamage>を与える。このスキルで対象をキルした場合はスタックを獲得し、サイズが大きくなり、<healing><number of=\"RHealthPerStack\">90/120/150</number>最大体力が</healing>増加する(最大6スタック)。倒されるとスタックを半分失う。",
+            "levelUp": [
+                {
+                    "name": "チャンピオンダメージ",
+                    "text": "300/475/650"
+                },
+                {
+                    "name": "スタックごとの体力増加量",
+                    "text": "90/120/150"
+                }
+            ],
+            "values": {
+                "MaxBonusAttackRange": [
+                    75
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "RAPRatio": [
+                    0.7
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ],
+                "RBaseMonsterDamage": [
+                    1000
+                ],
+                "RHealthPerStack": [
+                    90,
+                    120,
+                    150
+                ],
+                "RMonsterAPRatio": [
+                    0.7
+                ],
+                "SizePerStack": [
+                    0.07,
+                    0.11,
+                    0.15
+                ]
+            },
+            "formulas": {
+                "RDamage": {
+                    "text": "300/475/650 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "RMonsterDamage": {
+                    "text": "1000 (+70% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔力",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                175
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "耐久性",
+        "行動妨害"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ChogathBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ChogathCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ChogathBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

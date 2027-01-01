@@ -1,0 +1,712 @@
+{
+    "id": 60043,
+    "alias": "Jade_Karma",
+    "name": "Karma",
+    "title": "The Enlightened One",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60043.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 53.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 425,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 496,
+        "healthPerLevel": 86,
+        "healthRegen": 1.05,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KarmaPassive",
+            "name": "Inner Flame",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmainnerflame_jade34.png",
+            "ranks": 1,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Karma gains Ability Power based on her missing Health.",
+            "description": "Karma gains up to 30/50/70/90/110/130 (level 1/3/6/9/12/15) Ability Power based on her missing Health.",
+            "markup": "Karma gains up to <scaleAP><number of=\"APMultiplier\">30/50/70/90/110/130 (level 1/3/6/9/12/15)</number> Ability Power</scaleAP> based on her missing Health.",
+            "formulas": {
+                "APMultiplier": {
+                    "text": "30/50/70/90/110/130 (level 1/3/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                50,
+                                50,
+                                50,
+                                70,
+                                70,
+                                70,
+                                90,
+                                90,
+                                90,
+                                110,
+                                110,
+                                110,
+                                130,
+                                130,
+                                130,
+                                130
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KarmaQ",
+            "name": "Heavenly Wave",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmaheavenlywave_jade34.png",
+            "ranks": 6,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90,
+                95
+            ],
+            "costText": "70/75/80/85/90/95 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Karma sends forth hidden blades from her fans, damaging enemies in a cone.\nMantra: Heavenly Wave also heals allies in the cone based on their missing Health.",
+            "description": "Karma sends forth hidden blades from her fans, dealing 85/125/165/205/245/285 (+60% AP) magic damage to enemies in a cone.\nMantra: Heavenly Wave also Heals allies in the cone for 50/70/90/110/130/150 plus 5% (+2% / 100 AP) of their missing Health.",
+            "markup": "Karma sends forth hidden blades from her fans, dealing <magicDamage><number of=\"TotalDamage\">85/125/165/205/245/285 (+60% AP)</number> magic damage</magicDamage> to enemies in a cone.<br><br><keywordMajor>Mantra:</keywordMajor> <spellName>Heavenly Wave</spellName> also <healing>Heals</healing> allies in the cone for <healing><number of=\"BaseHealth\">50/70/90/110/130/150</number> plus <number of=\"{79bb037f}\" times=\"100\" unit=\"%\">5% (+2% / 100 AP)</number></healing> of their <scaleHealth>missing Health</scaleHealth>.",
+            "levelUp": [
+                {
+                    "name": "Base Damage",
+                    "text": "85/125/165/205/245/285"
+                },
+                {
+                    "name": "Heal",
+                    "text": "50/70/90/110/130/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245,
+                    285
+                ],
+                "BaseHealingPercent": [
+                    5
+                ],
+                "BaseHealth": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130,
+                    150
+                ],
+                "DamageAPRatio": [
+                    0.6
+                ],
+                "HealingAPRatio": [
+                    0.02
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/125/165/205/245/285 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{79bb037f}": {
+                    "text": "5% (+2% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 AP",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KarmaQMissileTemp",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_KarmaQSoundMissile",
+                    "speed": 2500,
+                    "width": 60,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KarmaW",
+            "name": "Spirit Bond",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmaspiritbond_jade34.png",
+            "ranks": 6,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                65,
+                75,
+                85,
+                95,
+                105,
+                115
+            ],
+            "costText": "65/75/85/95/105/115 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Karma creates a beam between her and another unit. Allied anchors move faster and enemy anchors are slowed. The beam damages enemies and applies the same movement speed adjustment to any champion it passes through.\nMantra: Karma strengthens the bond to increase the movement speed effect.",
+            "description": "Karma creates a beam between her and another unit for up to 5 seconds. Allied anchors, including herself, gain 15/16/17/18/19/20% move speed. Enemy anchors are Slowed by 15/16/17/18/19/20%.\nThe beam deals 100/140/180/220/260/300 (+70% AP) magic damage to all enemies it touches. Allied and enemy Champions receive the same movement speed adjustment as the anchors.\nMantra: Karma strengthens the bond, increasing the movement speed modifiers to 30/32/34/36/38/40%.",
+            "details": "The beam breaks if the bonded target is Stealthed.",
+            "markup": "Karma creates a beam between her and another unit for up to <number of=\"Duration\">5</number> seconds. Allied anchors, including herself, gain <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">15/16/17/18/19/20%</number> move speed</speed>. Enemy anchors are <status>Slowed</status> by <number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">15/16/17/18/19/20%</number>.<br><br>The beam deals <magicDamage><number of=\"TotalDamage\">100/140/180/220/260/300 (+70% AP)</number> magic damage</magicDamage> to all enemies it touches. Allied and enemy Champions receive the same movement speed adjustment as the anchors.<br><br><keywordMajor>Mantra:</keywordMajor> Karma strengthens the bond, increasing the movement speed modifiers to <number of=\"{6c9d3064}\" times=\"100\" unit=\"%\">30/32/34/36/38/40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Base Damage",
+                    "text": "100/140/180/220/260/300"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "15/16/17/18/19/20%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "15/14/13/12/11/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "65/75/85/95/105/115"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    100,
+                    140,
+                    180,
+                    220,
+                    260,
+                    300
+                ],
+                "CooldownToRestore": [
+                    7.5,
+                    7,
+                    6.5,
+                    6,
+                    5.5,
+                    5
+                ],
+                "Duration": [
+                    5
+                ],
+                "LineDuration": [
+                    3
+                ],
+                "ManaToRestore": [
+                    35,
+                    37.5,
+                    40,
+                    42.5,
+                    45,
+                    47.5
+                ],
+                "MantraMultiplier": [
+                    2
+                ],
+                "MoveSpeedMod": [
+                    0.15,
+                    0.16,
+                    0.17,
+                    0.18,
+                    0.19,
+                    0.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/140/180/220/260/300 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180,
+                                220,
+                                260,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{6c9d3064}": {
+                    "text": "30/32/34/36/38/40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.32,
+                                0.34,
+                                0.36,
+                                0.38,
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KarmaE",
+            "name": "Soul Shield",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmasoulshield_jade34.png",
+            "ranks": 6,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "70/80/90/100/110/120 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Karma summons a protective shield on an ally that absorbs incoming damage.\nMantra: In addition to casting the shield, energy radiates out from the shield, damaging enemies around her target.",
+            "description": "Karma summons a protective Shield that absorbs 80/120/160/200/240/280 (+80% AP) damage for 5 seconds.\nMantra: Energy radiates out from the shield, dealing 80/120/160/200/240/280 (+80% AP) magic damage to enemy units around her target.",
+            "markup": "Karma summons a protective <shield>Shield</shield> that absorbs <shield><number of=\"TotalShield\">80/120/160/200/240/280 (+80% AP)</number> damage</shield> for <number of=\"Duration\">5</number> seconds.<br><br><keywordMajor>Mantra:</keywordMajor> Energy radiates out from the shield, dealing <magicDamage><number of=\"TotalShield\">80/120/160/200/240/280 (+80% AP)</number> magic damage</magicDamage> to enemy units around her target.",
+            "levelUp": [
+                {
+                    "name": "Shield Amount",
+                    "text": "80/120/160/200/240/280"
+                },
+                {
+                    "name": "Base Damage",
+                    "text": "80/120/160/200/240/280"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "70/80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    500
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240,
+                    280
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "80/120/160/200/240/280 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KarmaR",
+            "name": "Mantra",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karmamantra_jade34.png",
+            "ranks": 3,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "No Cost",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                30,
+                25,
+                20
+            ],
+            "range": [
+                1100
+            ],
+            "summary": "Karma empowers her next ability to do an additional effect. Mantra is available at level 1 and does not require a skill point.",
+            "description": "Karma empowers her next ability with an additional effect. Karma gains a charge every 30/25/20 (level 1/7/13) seconds up to 2 charges.\nThe refresh rate is reduced by Cooldown Reduction.",
+            "markup": "Karma empowers her next ability with an additional effect. Karma gains a charge every <attention><number of=\"{3a1c6d59}\">30/25/20 (level 1/7/13)</number></attention> seconds up to 2 charges.<br><br>The refresh rate is reduced by Cooldown Reduction.",
+            "levelUp": [
+                {
+                    "name": "Recharge Time",
+                    "text": "30/25/20"
+                }
+            ],
+            "formulas": {
+                "{3a1c6d59}": {
+                    "text": "30/25/20 (level 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_KarmaR",
+                    "speed": 1300,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Ally Protection",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.25833333,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KarmaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KarmaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KarmaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

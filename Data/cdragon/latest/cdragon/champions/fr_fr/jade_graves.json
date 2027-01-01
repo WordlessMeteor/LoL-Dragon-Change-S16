@@ -1,0 +1,694 @@
+{
+    "id": 60104,
+    "alias": "Jade_Graves",
+    "name": "Graves",
+    "title": "Hors-la-loi",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60104.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 22.2,
+        "armorPerLevel": 3.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 494,
+        "healthPerLevel": 84,
+        "healthRegen": 1.24,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GravesPassive",
+            "name": "Nerfs d'acier",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravestruegrit.png",
+            "ranks": 1,
+            "summary": "Plus il reste longtemps en combat, plus Graves voit son armure et sa résistance magique se renforcer.",
+            "description": "Graves gagne 1/2/3 (Niveau 1/7/13) d'armure et de résistance magique à chaque seconde passée au combat (cumulable 10 fois).\nGraves est considéré comme étant au combat s'il a infligé ou subi des dégâts il y a moins de 3 sec.",
+            "markup": "Graves gagne <number of=\"{90aa99bc}\">1/2/3 (Niveau 1/7/13)</number> d'<scaleArmor>armure</scaleArmor> et de <scaleMR>résistance magique</scaleMR> à chaque seconde passée au combat (cumulable <number of=\"PassiveMaxStacks\">10</number> fois).<br><br>Graves est considéré comme étant au combat s'il a infligé ou subi des dégâts il y a moins de <number of=\"BuffDuration\">3</number> sec.",
+            "values": {
+                "BuffDuration": [
+                    3
+                ],
+                "PassiveMaxStacks": [
+                    10
+                ]
+            },
+            "formulas": {
+                "{90aa99bc}": {
+                    "text": "1/2/3 (Niveau 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GravesQ",
+            "name": "Chevrotine",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravesbuckshot.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Graves tire trois balles en arc de cercle, qui blessent tous les ennemis sur leur trajet.",
+            "description": "Graves tire trois balles en arc de cercle, chacune infligeant 60/95/130/165/200 (+80% dégâts d'attaque supplémentaires) pts de dégâts physiques à tous les ennemis sur leur trajectoire. Les ennemis touchés par plusieurs balles subissent 21/33.25/45.5/57.75/70 (+28% dégâts d'attaque supplémentaires) de dégâts pour chaque balle supplémentaire.",
+            "details": "« Pan ! Pan ! Pan ! BOUM ! »",
+            "markup": "Graves tire trois balles en arc de cercle, chacune infligeant <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+80% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> à tous les ennemis sur leur trajectoire. Les ennemis touchés par plusieurs balles subissent <physicalDamage><number of=\"ReducedDamage\">21/33.25/45.5/57.75/70 (+28% dégâts d'attaque supplémentaires)</number> de dégâts</physicalDamage> pour chaque balle supplémentaire.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "FirstADRatio": [
+                    0.8
+                ],
+                "MultiHitPenalty": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "21/33.25/45.5/57.75/70 (+28% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                21,
+                                33.25,
+                                45.5,
+                                57.75,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "28% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.28
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+80% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesQ_Attack",
+                    "speed": 2000,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesQ_SoundMissile",
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GravesW",
+            "name": "Écran de fumée",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravessmokegrenade.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Graves envoie dans la zone visée une grenade fumigène qui produit un nuage de fumée. Les ennemis pris dans le nuage de fumée sont ralentis et ne voient plus aussi loin.",
+            "description": "Il inflige 60/110/160/210/260 (+60% AP) pts de dégâts magiques à l'impact et produit un nuage de fumée durant 4 sec. Les ennemis dans la zone d'effet sont ralentis de 15/20/25/30/35% et voient moins loin.",
+            "markup": "Il inflige <magicDamage><number of=\"ImpactDamage\">60/110/160/210/260 (+60% AP)</number> pts de dégâts magiques</magicDamage> à l'impact et produit un nuage de fumée durant <number of=\"SmokeDuration\">4</number> sec. Les ennemis dans la zone d'effet sont <status>ralentis</status> de <number of=\"MovementSpeedMod\" times=\"-1\" unit=\"%\">15/20/25/30/35%</number> et voient moins loin.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Valeur de ralentissement",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "MovementSpeedMod": [
+                    -15,
+                    -20,
+                    -25,
+                    -30,
+                    -35
+                ],
+                "SmokeBombSlowTime": [
+                    0.5
+                ],
+                "SmokeDuration": [
+                    4
+                ],
+                "SmokeRadius": [
+                    300
+                ]
+            },
+            "formulas": {
+                "ImpactDamage": {
+                    "text": "60/110/160/210/260 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesW_Boom",
+                    "speed": 1500,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GravesE",
+            "name": "Ruée vers l'or",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravesquickdraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                425
+            ],
+            "summary": "Graves se rue vers l'avant et bénéficie d'un bonus de vitesse d'attaque pendant plusieurs secondes. Lorsqu'il touche des ennemis avec ses attaques de base, le délai de récupération de cette compétence est réduit.",
+            "description": "Grave se rue vers l'avant, obtenant un bonus de 30/40/50/60/70% de vitesse d'attaque pendant 4 sec. Les attaques de base réduisent le délai de récupération de Ruée vers l'or de 1 sec.",
+            "markup": "Grave se rue vers l'avant, obtenant un bonus de <attackSpeed><number of=\"ASIncrease\" times=\"100\" unit=\"%\">30/40/50/60/70%</number> de vitesse d'attaque</attackSpeed> pendant <number of=\"BuffDuration\">4</number> sec. Les attaques de base réduisent le délai de récupération de <spellName>Ruée vers l'or</spellName> de <number of=\"CooldownPerHit\">1</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Vitesse d'attaque",
+                    "text": "30/40/50/60/70%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "ASIncrease": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CooldownPerHit": [
+                    1
+                ],
+                "DashMovespeed": [
+                    850
+                ],
+                "MaxDistance": [
+                    425
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GravesR",
+            "name": "Dégâts collatéraux",
+            "icon": "game/assets/ux/jade/s3icons/samesized/graveshighnoon.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Graves tire un obus explosif qui inflige de lourds dégâts aux unités qu'il touche ou traverse. Lorsque l'obus touche un champion ou arrive au bout de sa course, il explose et inflige des dégâts dans une zone en forme de cône.",
+            "description": "Grave tire un obus explosif qui inflige 250/350/450 (+140% dégâts d'attaque supplémentaires) pts de dégâts physiques aux ennemis qu'il touche ou traverse. En touchant un champion ennemi ou en arrivant au bout de sa course, le projectile explose et inflige 140/230/320 (+100% dégâts d'attaque supplémentaires) pts de dégâts physiques dans une zone conique.",
+            "markup": "Grave tire un obus explosif qui inflige <physicalDamage><number of=\"Damage\">250/350/450 (+140% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> aux ennemis qu'il touche ou traverse. En touchant un champion ennemi ou en arrivant au bout de sa course, le projectile explose et inflige <physicalDamage><number of=\"FalloffDamage\">140/230/320 (+100% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> dans une zone conique.",
+            "levelUp": [
+                {
+                    "name": "Dégâts initiaux",
+                    "text": "250/350/450"
+                },
+                {
+                    "name": "Dégâts de zone",
+                    "text": "140/230/320"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "BulletADRatio": [
+                    1.4
+                ],
+                "ConeADRatio": [
+                    1
+                ],
+                "RBaseDamage": [
+                    250,
+                    350,
+                    450
+                ],
+                "RFalloffDamage": [
+                    140,
+                    230,
+                    320
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "250/350/450 (+140% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                350,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "FalloffDamage": {
+                    "text": "140/230/320 (+100% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                230,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesR_FxMissile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesR_FxMissile2",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesR_Shot",
+                    "speed": 2100,
+                    "width": 100,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Burst",
+        "Attaque auto"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2,
+        "missileSpeed": 3000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GravesBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GravesCritAttack",
+            "spellSpeed": 3400,
+            "missileSpeed": 3400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GravesBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

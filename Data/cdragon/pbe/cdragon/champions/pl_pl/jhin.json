@@ -1,0 +1,1071 @@
+{
+    "id": 202,
+    "alias": "Jhin",
+    "name": "Jhin",
+    "title": "Wirtuoz",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/202.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 4.4,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedRatio": 0,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JhinPassive",
+            "name": "Szept",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_p.png",
+            "ranks": 1,
+            "description": "Broń Jhina ma stałą prędkość ataku i strzela 4 razy, po czym trzeba ją przeładować. 4. strzał zawsze trafia krytycznie i zadaje celowi dodatkowe obrażenia fizyczne równe 15/20/25% (Poziom 1/6/11) jego brakującego zdrowia.\nDodatkowo:\n• Jhin zyskuje 4–44% (Poziom 1–18) (+30% × dodatkowa prędkość ataku) (+35% × szansa na trafienie krytyczne) dodatkowych obrażeń fizycznych\n• Trafienia krytyczne Jhina zadają o 25% mniej obrażeń, ale zwiększają jego prędkość ruchu o 14% (+44% × dodatkowa prędkość ataku) przez 2 sek.",
+            "details": "Obrażenia od ataku skalują się z szansą na trafienie krytyczne i dodatkową prędkością ataku.\nPrędkość ruchu skaluje się z dodatkową prędkością ataku.\nObrażenia od brakującego zdrowia zadawane potworom mogą wynosić maksymalnie 800 pkt.",
+            "markup": "Broń Jhina ma stałą prędkość ataku i strzela <number of=\"MaxAmmo\">4</number> razy, po czym trzeba ją przeładować. <number of=\"MaxAmmo\">4</number>. strzał zawsze trafia krytycznie i zadaje celowi dodatkowe obrażenia fizyczne równe <physicalDamage><number of=\"FourthShotExecutePercent\" times=\"100\" unit=\"%\">15/20/25% (Poziom 1/6/11)</number> jego brakującego zdrowia</physicalDamage>.<br><br>Dodatkowo:<li>Jhin zyskuje <physicalDamage><number of=\"TotalADPercent\" times=\"100\" unit=\"%\">4–44% (Poziom 1–18) (+30% × dodatkowa prędkość ataku) (+35% × szansa na trafienie krytyczne)</number> dodatkowych obrażeń fizycznych</physicalDamage><li>Trafienia krytyczne Jhina zadają o <number of=\"CritReductionPercent\" times=\"100\" unit=\"%\">25%</number> mniej obrażeń, ale zwiększają jego <speed>prędkość ruchu</speed> o <speed><number of=\"CritMoveSpeedPercent\" times=\"100\" unit=\"%\">14% (+44% × dodatkowa prędkość ataku)</number></speed> przez <number of=\"HasteDuration\">2</number> sek.<br><br>",
+            "values": {
+                "BaseAttackSpeed": [
+                    0.625
+                ],
+                "CritMoveSpeedPercentASRatio": [
+                    0.44
+                ],
+                "CritReductionPercent": [
+                    0.25
+                ],
+                "FourthShotDamageMult": [
+                    1.5
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "MaxAmmo": [
+                    4
+                ],
+                "OutOfCombatTimeBeforeReload": [
+                    8
+                ],
+                "PercentAttackSpeedPerLevel": [
+                    0.03
+                ],
+                "ReloadTime": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CritMoveSpeedPercent": {
+                    "text": "14% (+44% × dodatkowa prędkość ataku)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "44% × dodatkowa prędkość ataku",
+                            "values": [
+                                0.44
+                            ]
+                        }
+                    ]
+                },
+                "FourthShotExecutePercent": {
+                    "text": "15/20/25% (Poziom 1/6/11)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalADPercent": {
+                    "text": "4–44% (Poziom 1–18) (+30% × dodatkowa prędkość ataku) (+35% × szansa na trafienie krytyczne)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12,
+                                0.14,
+                                0.16,
+                                0.2,
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "30% × dodatkowa prędkość ataku",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "35% × szansa na trafienie krytyczne",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CritMoveSpeedPercentASRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "CritMoveSpeedPercent": {
+                            "text": "14% (+60% × dodatkowa prędkość ataku)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "60% × dodatkowa prędkość ataku",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Broń Jhina ma stałą prędkość ataku i strzela 4 razy, po czym trzeba ją przeładować. 4. strzał zawsze trafia krytycznie i zadaje celowi dodatkowe obrażenia fizyczne równe 15/20/25% (Poziom 1/6/11) jego brakującego zdrowia.\nDodatkowo:\n• Jhin zyskuje 4–44% (Poziom 1–18) (+30% × dodatkowa prędkość ataku) (+35% × szansa na trafienie krytyczne) dodatkowych obrażeń fizycznych\n• Trafienia krytyczne Jhina zadają o 25% mniej obrażeń, ale zwiększają jego prędkość ruchu o 14% (+60% × dodatkowa prędkość ataku) przez 2 sek.",
+                    "markup": "Broń Jhina ma stałą prędkość ataku i strzela <number of=\"MaxAmmo\">4</number> razy, po czym trzeba ją przeładować. <number of=\"MaxAmmo\">4</number>. strzał zawsze trafia krytycznie i zadaje celowi dodatkowe obrażenia fizyczne równe <physicalDamage><number of=\"FourthShotExecutePercent\" times=\"100\" unit=\"%\">15/20/25% (Poziom 1/6/11)</number> jego brakującego zdrowia</physicalDamage>.<br><br>Dodatkowo:<li>Jhin zyskuje <physicalDamage><number of=\"TotalADPercent\" times=\"100\" unit=\"%\">4–44% (Poziom 1–18) (+30% × dodatkowa prędkość ataku) (+35% × szansa na trafienie krytyczne)</number> dodatkowych obrażeń fizycznych</physicalDamage><li>Trafienia krytyczne Jhina zadają o <number of=\"CritReductionPercent\" times=\"100\" unit=\"%\">25%</number> mniej obrażeń, ale zwiększają jego <speed>prędkość ruchu</speed> o <speed><number of=\"CritMoveSpeedPercent\" times=\"100\" unit=\"%\">14% (+60% × dodatkowa prędkość ataku)</number></speed> przez <number of=\"HasteDuration\">2</number> sek.<br><br>"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "JhinPassiveAttack",
+                    "speed": 3000,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JhinQ",
+            "name": "Tańczący Granat",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Jhin ciska we wroga magicznym granatem, który może trafić w maksymalnie cztery cele i zyskuje obrażenia, gdy zabije cel.",
+            "description": "Jhin ciska granatem, który zadaje 44/69/94/119/144 (+44/51.5/59/66.5/74% obrażeń od ataku) (+60% mocy umiejętności) pkt. obrażeń fizycznych, a następnie przeskakuje na pobliskiego wroga, który nie został jeszcze trafiony.\nGranat może trafić do 4 razy. Cele, które zginą niedługo po trafieniu przez granat, zwiększają obrażenia zadawane przez kolejne trafienia o 35%.",
+            "markup": "Jhin ciska granatem, który zadaje <physicalDamage><number of=\"TotalDamage\">44/69/94/119/144 (+44/51.5/59/66.5/74% obrażeń od ataku) (+60% mocy umiejętności)</number> pkt. obrażeń fizycznych</physicalDamage>, a następnie przeskakuje na pobliskiego wroga, który nie został jeszcze trafiony.<br><br>Granat może trafić do <number of=\"TooltipMaxTargetsHit\">4</number> razy. Cele, które zginą niedługo po trafieniu przez granat, zwiększają obrażenia zadawane przez kolejne trafienia o <number of=\"PercentAmpOnKill\" times=\"100\" unit=\"%\">35%</number>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "44/69/94/119/144"
+                },
+                {
+                    "name": "Całkowity współczynnik obrażeń od ataku",
+                    "text": "44/51.5/59/66.5/74%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.44,
+                    0.515,
+                    0.59,
+                    0.665,
+                    0.74
+                ],
+                "BaseDamage": [
+                    44,
+                    69,
+                    94,
+                    119,
+                    144
+                ],
+                "BounceRange": [
+                    450
+                ],
+                "NumberOfBounces": [
+                    3
+                ],
+                "PercentAmpOnKill": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "TooltipMaxTargetsHit": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "44/69/94/119/144 (+44/51.5/59/66.5/74% obrażeń od ataku) (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                44,
+                                69,
+                                94,
+                                119,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "44/51.5/59/66.5/74% obrażeń od ataku",
+                            "values": [
+                                0.44,
+                                0.515,
+                                0.59,
+                                0.665,
+                                0.74
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7,
+                            0.8,
+                            0.9,
+                            1,
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            65,
+                            110,
+                            155,
+                            200,
+                            245
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+70/80/90/100/110% obrażeń od ataku) (+60% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "70/80/90/100/110% obrażeń od ataku",
+                                    "values": [
+                                        0.7,
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% mocy umiejętności",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin ciska granatem, który zadaje 65/110/155/200/245 (+70/80/90/100/110% obrażeń od ataku) (+60% mocy umiejętności) pkt. obrażeń fizycznych, a następnie przeskakuje na pobliskiego wroga, który nie został jeszcze trafiony.\nGranat może trafić do 4 razy. Cele, które zginą niedługo po trafieniu przez granat, zwiększają obrażenia zadawane przez kolejne trafienia o 35%.",
+                    "markup": "Jhin ciska granatem, który zadaje <physicalDamage><number of=\"TotalDamage\">65/110/155/200/245 (+70/80/90/100/110% obrażeń od ataku) (+60% mocy umiejętności)</number> pkt. obrażeń fizycznych</physicalDamage>, a następnie przeskakuje na pobliskiego wroga, który nie został jeszcze trafiony.<br><br>Granat może trafić do <number of=\"TooltipMaxTargetsHit\">4</number> razy. Cele, które zginą niedługo po trafieniu przez granat, zwiększają obrażenia zadawane przez kolejne trafienia o <number of=\"PercentAmpOnKill\" times=\"100\" unit=\"%\">35%</number>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "JhinQ",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "JhinQMisBounce",
+                    "movement": "accelerating",
+                    "speed": 600,
+                    "minSpeed": 600,
+                    "maxSpeed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JhinW",
+            "name": "Zabójczy Rozkwit",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Jhin chwyta swą laskę, wystrzeliwując pojedynczy pocisk o niewiarygodnym zasięgu. Pocisk przebija stwory i potwory, ale zatrzymuje się na pierwszym trafionym bohaterze. Jeśli cel został niedawno trafiony pułapką Jhina, został zaatakowany przez jego sojuszników lub otrzymał od niego obrażenia, zostanie unieruchomiony.",
+            "description": "Jhin wystrzeliwuje dalekosiężny pocisk, zadając 70/105/140/175/210 (+50% obrażeń od ataku) pkt. obrażeń fizycznych pierwszemu trafionemu bohaterowi i pozostałym wrogom znajdującym się na linii strzału.\nJeżeli ta umiejętność trafi bohatera, który w ciągu ostatnich 4 sekund został zaatakowany przez sojuszniczego bohatera, to cel zostanie unieruchomiony na 1.25/1.5/1.75/2/2.25 sek., a Jhin otrzyma premię do prędkości ruchu z Szeptu.",
+            "details": "Umiejętność zadaje 75% obrażeń stworom.\nBohaterowie, którzy nadepną na pułapki z umiejętności Ująć Widownię, również mogą zostać unieruchomieni.",
+            "markup": "Jhin wystrzeliwuje dalekosiężny pocisk, zadając <physicalDamage><number of=\"TotalDamage\">70/105/140/175/210 (+50% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu bohaterowi i pozostałym wrogom znajdującym się na linii strzału.<br><br>Jeżeli ta umiejętność trafi bohatera, który w ciągu ostatnich <number of=\"SpottingDuration\">4</number> sekund został zaatakowany przez sojuszniczego bohatera, to cel zostanie <status>unieruchomiony</status> na <number of=\"RootDuration\">1.25/1.5/1.75/2/2.25</number> sek., a Jhin otrzyma premię do prędkości ruchu z <spellName>Szeptu</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Czas działania unieruchomienia",
+                    "text": "1.25/1.5/1.75/2/2.25"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MinionMod": [
+                    0.75
+                ],
+                "RootDuration": [
+                    1.25,
+                    1.5,
+                    1.75,
+                    2,
+                    2.25
+                ],
+                "SpottingDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+50% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% obrażeń od ataku",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            70,
+                            115,
+                            160,
+                            205,
+                            250
+                        ],
+                        "RootDuration": [
+                            1.75,
+                            2.125,
+                            2.5,
+                            2.875,
+                            3.25
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/115/160/205/250 (+50% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        115,
+                                        160,
+                                        205,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% obrażeń od ataku",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin wystrzeliwuje dalekosiężny pocisk, zadając 70/115/160/205/250 (+50% obrażeń od ataku) pkt. obrażeń fizycznych pierwszemu trafionemu bohaterowi i pozostałym wrogom znajdującym się na linii strzału.\nJeżeli ta umiejętność trafi bohatera, który w ciągu ostatnich 4 sekund został zaatakowany przez sojuszniczego bohatera, to cel zostanie unieruchomiony na 1.75/2.13/2.5/2.88/3.25 sek., a Jhin otrzyma premię do prędkości ruchu z Szeptu.",
+                    "markup": "Jhin wystrzeliwuje dalekosiężny pocisk, zadając <physicalDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu bohaterowi i pozostałym wrogom znajdującym się na linii strzału.<br><br>Jeżeli ta umiejętność trafi bohatera, który w ciągu ostatnich <number of=\"SpottingDuration\">4</number> sekund został zaatakowany przez sojuszniczego bohatera, to cel zostanie <status>unieruchomiony</status> na <number of=\"RootDuration\">1.75/2.13/2.5/2.88/3.25</number> sek., a Jhin otrzyma premię do prędkości ruchu z <spellName>Szeptu</spellName>."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JhinE",
+            "name": "Ująć Widownię",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                24,
+                21.5,
+                19,
+                16.5,
+                14
+            ],
+            "range": [
+                750
+            ],
+            "summary": "Jhin umieszcza niewidzialną pułapkę w postaci lotosu, który rozkwita, gdy ktoś na niego nadepnie. Pułapka spowalnia pobliskich wrogów, by po chwili eksplodować ząbkowanymi płatkami, zadając obrażenia.\nPiękno Śmierci - kiedy Jhin zabije wrogiego bohatera, pułapka w postaci lotosu zakwitnie obok jego ciała.",
+            "description": "Biernie: Kiedy Jhin zabije wrogiego bohatera, w miejscu jego śmierci pojawi się i eksploduje Lotosowa Pułapka.\nUżycie: Jhin umieszcza niewidzialną Lotosową Pułapkę na 3 min. Po nadepnięciu przez wrogich bohaterów pułapka tworzy obszar, który spowalnia ich o 35%. Po 2 sek. pułapka eksploduje, zadając 20/80/140/200/260 (+120% obrażeń od ataku) (+100% mocy umiejętności) pkt. obrażeń magicznych.\nTa umiejętność ma 2 ładunki (24/21.5/19/16.5/14 sek. odnowienia).",
+            "details": "Lotosowa Pułapka zadaje 65% obrażeń stworom i wrogom niedawno trafionym przez inną Lotosową Pułapkę.",
+            "markup": "<passive>Biernie:</passive> Kiedy Jhin zabije wrogiego bohatera, w miejscu jego śmierci pojawi się i eksploduje Lotosowa Pułapka.<br><br><active>Użycie:</active> Jhin umieszcza niewidzialną Lotosową Pułapkę na <number of=\"TrapDuration\">3</number> min. Po nadepnięciu przez wrogich bohaterów pułapka tworzy obszar, który <status>spowalnia</status> ich o <number of=\"TrapSlowAmount\" times=\"100\" unit=\"%\">35%</number>. Po <number of=\"TrapDetonationTime\">2</number> sek. pułapka eksploduje, zadając <magicDamage><number of=\"TotalDamage\">20/80/140/200/260 (+120% obrażeń od ataku) (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Ta umiejętność ma 2 ładunki (<number of=\"AmmoRechargeRateTooltip\">24/21.5/19/16.5/14</number> sek. odnowienia).",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "20/80/140/200/260"
+                },
+                {
+                    "name": "Czas ładowania",
+                    "text": "24/21.5/19/16.5/14"
+                }
+            ],
+            "values": {
+                "AmmoRechargeRateBaseTooltip": [
+                    24,
+                    21.5,
+                    19,
+                    16.5,
+                    14
+                ],
+                "BaseDamage": [
+                    20,
+                    80,
+                    140,
+                    200,
+                    260
+                ],
+                "ReducedDamagePercent": [
+                    0.65
+                ],
+                "TrapAoERadius": [
+                    260
+                ],
+                "TrapArmTime": [
+                    0.75
+                ],
+                "TrapDetonationTime": [
+                    2
+                ],
+                "TrapDuration": [
+                    3
+                ],
+                "TrapRevealDuration": [
+                    4
+                ],
+                "TrapSlowAmount": [
+                    0.35
+                ],
+                "TrapTriggerRadius": [
+                    160
+                ]
+            },
+            "formulas": {
+                "AmmoRechargeRateTooltip": {
+                    "text": "24/21.5/19/16.5/14",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                21.5,
+                                19,
+                                16.5,
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/80/140/200/260 (+120% obrażeń od ataku) (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                80,
+                                140,
+                                200,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% obrażeń od ataku",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TrapSlowAmount": [
+                            0.5
+                        ]
+                    },
+                    "description": "Biernie: Kiedy Jhin zabije wrogiego bohatera, w miejscu jego śmierci pojawi się i eksploduje Lotosowa Pułapka.\nUżycie: Jhin umieszcza niewidzialną Lotosową Pułapkę na 3 min. Po nadepnięciu przez wrogich bohaterów pułapka tworzy obszar, który spowalnia ich o 50%. Po 2 sek. pułapka eksploduje, zadając 20/80/140/200/260 (+120% obrażeń od ataku) (+100% mocy umiejętności) pkt. obrażeń magicznych.\nTa umiejętność ma 2 ładunki (24/21.5/19/16.5/14 sek. odnowienia).",
+                    "markup": "<passive>Biernie:</passive> Kiedy Jhin zabije wrogiego bohatera, w miejscu jego śmierci pojawi się i eksploduje Lotosowa Pułapka.<br><br><active>Użycie:</active> Jhin umieszcza niewidzialną Lotosową Pułapkę na <number of=\"TrapDuration\">3</number> min. Po nadepnięciu przez wrogich bohaterów pułapka tworzy obszar, który <status>spowalnia</status> ich o <number of=\"TrapSlowAmount\" times=\"100\" unit=\"%\">50%</number>. Po <number of=\"TrapDetonationTime\">2</number> sek. pułapka eksploduje, zadając <magicDamage><number of=\"TotalDamage\">20/80/140/200/260 (+120% obrażeń od ataku) (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.<br><br>Ta umiejętność ma 2 ładunki (<number of=\"AmmoRechargeRateTooltip\">24/21.5/19/16.5/14</number> sek. odnowienia)."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "JhinETrap",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JhinR",
+            "name": "Kurtyna!",
+            "icon": "game/assets/characters/jhin/hud/icons2d/jhin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Jhin stopniowo przekształca Szept w trzymane na ramieniu superdziało. Może oddać 4 potężne strzały o ogromnym zasięgu. Przebijają one stwory i potwory, ale zatrzymują się na pierwszym trafionym bohaterze. Szept okalecza trafionych wrogów, spowalniając ich i zadając obrażenia. 4. strzał jest perfekcyjny i zawsze trafia krytycznie.",
+            "description": "Jhin skupia się, co pozwala mu na wystrzelenie 4 potężnych pocisków, spośród których każdy zadaje od 64/128/192 (+25% obrażeń od ataku) do 256/512/768 (+100% obrażeń od ataku) pkt. obrażeń fizycznych pierwszemu trafionemu bohaterowi zależnie od procentu jego brakującego zdrowia, spowalniając go o 80% na 0.5 sek. 4. strzał trafia krytycznie, zadając 200% obrażeń.",
+            "markup": "Jhin skupia się, co pozwala mu na wystrzelenie 4 potężnych pocisków, spośród których każdy zadaje od <physicalDamage><number of=\"DamageCalc\">64/128/192 (+25% obrażeń od ataku)</number></physicalDamage> do <physicalDamage><number of=\"MaxIncreaseCalc\">256/512/768 (+100% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu bohaterowi zależnie od procentu jego brakującego zdrowia, <status>spowalniając</status> go o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> na <number of=\"SlowDuration\">0.5</number> sek. 4. strzał trafia krytycznie, zadając <number of=\"FourthShotMultiplier\" times=\"100\" unit=\"%\">200%</number> obrażeń.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "64/128/192"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "Damage": [
+                    64,
+                    128,
+                    192
+                ],
+                "FourthShotMultiplier": [
+                    2
+                ],
+                "MInimumDelayBetweenShots": [
+                    1
+                ],
+                "PercentMissingAmp": [
+                    3
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "64/128/192 (+25% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                64,
+                                128,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% obrażeń od ataku",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "MaxIncreaseCalc": {
+                    "text": "256/512/768 (+100% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                256,
+                                512,
+                                768
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% obrażeń od ataku",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.44
+                        ],
+                        "Damage": [
+                            144,
+                            294,
+                            444
+                        ]
+                    },
+                    "formulas": {
+                        "DamageCalc": {
+                            "text": "144/294/444 (+44% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        144,
+                                        294,
+                                        444
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "44% obrażeń od ataku",
+                                    "values": [
+                                        0.44
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxIncreaseCalc": {
+                            "text": "576/1176/1776 (+176% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        576,
+                                        1176,
+                                        1776
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "176% obrażeń od ataku",
+                                    "values": [
+                                        1.76
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jhin skupia się, co pozwala mu na wystrzelenie 4 potężnych pocisków, spośród których każdy zadaje od 144/294/444 (+44% obrażeń od ataku) do 576/1176/1776 (+176% obrażeń od ataku) pkt. obrażeń fizycznych pierwszemu trafionemu bohaterowi zależnie od procentu jego brakującego zdrowia, spowalniając go o 80% na 0.5 sek. 4. strzał trafia krytycznie, zadając 200% obrażeń.",
+                    "markup": "Jhin skupia się, co pozwala mu na wystrzelenie 4 potężnych pocisków, spośród których każdy zadaje od <physicalDamage><number of=\"DamageCalc\">144/294/444 (+44% obrażeń od ataku)</number></physicalDamage> do <physicalDamage><number of=\"MaxIncreaseCalc\">576/1176/1776 (+176% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> pierwszemu trafionemu bohaterowi zależnie od procentu jego brakującego zdrowia, <status>spowalniając</status> go o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">80%</number> na <number of=\"SlowDuration\">0.5</number> sek. 4. strzał trafia krytycznie, zadając <number of=\"FourthShotMultiplier\" times=\"100\" unit=\"%\">200%</number> obrażeń."
+                }
+            },
+            "castTime": 1,
+            "missiles": [
+                {
+                    "spell": "JhinRShotMis",
+                    "speed": 5000,
+                    "width": 80,
+                    "castRange": [
+                        3500
+                    ]
+                },
+                {
+                    "spell": "JhinRShotMis4",
+                    "speed": 5000,
+                    "width": 80,
+                    "castRange": [
+                        3500
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daleki zasięg",
+        "Obrażenia eksplozywne"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.08938
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 2600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JhinBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "critical",
+            "spell": "JhinCritAttack",
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "extra",
+            "spell": "JhinBasicAttack2",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        },
+        {
+            "kind": "extra",
+            "spell": "JhinBasicAttack3",
+            "spellSpeed": 2600,
+            "missileSpeed": 2600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

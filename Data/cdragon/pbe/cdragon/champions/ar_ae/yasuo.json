@@ -1,0 +1,730 @@
+{
+    "id": 157,
+    "alias": "Yasuo",
+    "name": "ياسو",
+    "title": "فاقد الغفران",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/157.png",
+    "resource": "التدفق",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 32,
+        "armorPerLevel": 4.9,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 175,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YasuoPassive",
+            "name": "طريق الهائم",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_passive.png",
+            "ranks": 1,
+            "summary": "تزيد فرصة الضربة الحرجة لدى ياسو. وبالإضافة إلى ذلك، يشحن ياسو للحصول على درع في أي وقت يتحرك فيه. يتم تفعيل الدرع عندما يتلقى الضرر من بطل أو وحش.",
+            "description": "العزم: تمنح الحركة التدفق، الذي يمكن تتبعه على شريط موارد ياسو. تمنح الحركة بسرعة أكبر المزيد من التدفق. عند بلوغ الحد الأقصى من التدفق، يؤدي تلقي الضرر من بطل أو وحش إلى منح درعٍ بقيمة 125–600 (المستوى 1–18).\nالنية: تزداد فرصة الضربة الحرجة لدى ياسو بنسبة 100%، لكن ينخفض ضرر ضرباته الحرجة إلى 200%. تكسب 0.5 ضرر هجوم إضافي مقابل كل 1% فرصة ضربة حرجة تتجاوز 100%.",
+            "details": "تُحتسب النية بعد تأثيرات تعديل فرصة الضربة الحرجة الأخرى.\nالمكافأة الحالية: @f2@% فرصة ضربة حرجة، @f3@ ضرر هجوم إضافي.",
+            "markup": "<spellPassive>العزم:</spellPassive> تمنح الحركة <keywordMajor>التدفق</keywordMajor>، الذي يمكن تتبعه على شريط موارد ياسو. تمنح الحركة بسرعة أكبر المزيد من <keywordMajor>التدفق</keywordMajor>. عند بلوغ الحد الأقصى من <keywordMajor>التدفق</keywordMajor>، يؤدي تلقي الضرر من بطل أو وحش إلى منح <shield>درعٍ</shield> بقيمة <number of=\"ShieldValue\">125–600 (المستوى 1–18)</number>.<br><br><spellPassive>النية:</spellPassive> تزداد فرصة الضربة الحرجة لدى ياسو بنسبة <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>، لكن ينخفض ضرر ضرباته الحرجة إلى <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. تكسب <physicalDamage><number of=\"YasuoCritToAD\" times=\"0.01\">0.5</number> ضرر هجوم إضافي</physicalDamage> مقابل كل 1% فرصة ضربة حرجة تتجاوز 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "YasuoCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "125–600 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                125,
+                                145.118,
+                                166.213,
+                                188.287,
+                                211.338,
+                                235.368,
+                                260.375,
+                                286.36,
+                                313.324,
+                                341.265,
+                                370.184,
+                                400.081,
+                                430.956,
+                                462.809,
+                                495.64,
+                                529.449,
+                                564.235,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "{74ce5438}": {
+                    "text": "55/50/45 (المستوى 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "YasuoQ1Wrapper",
+            "name": "عاصفة الفولاذ",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                475
+            ],
+            "summary": "يندفع إلى الأمام؛ مما يلحق ضررًا بكل الأعداء ضمن خط مستقيم.\nعند الإصابة، يمنح تكدسًا من بوادر العاصفة لبضع ثوان. عند تكدُّسَين، تطلق عاصفة الفولاذ بعد ذلك زوبعة تطيح بالأعداء في الهواء.\nتتم معاملة عاصفة الفولاذ كهجوم أساسي وتتزايد مع كل مثيلاتها من الهجمات.",
+            "description": "يندفع ياسو ملحقًا 20/45/70/95/120 (+100% ضرر الهجوم) ضرر مادي. إذا ما ضرب فإنه يحصل على تكدس لمدة 6ث. حين يكون لديه تكدسان، فإن استخدامه التالي من هذه القدرة سيطلق زوبعة من النطاق، ملحقةً الضرر نفسه و يطيح للأعلى لمدة 1ث.\nوإن استُخدمت خلال الاندفاع، تضرب هذه القدرة بشكل دائري لا عبر الطعنات.",
+            "details": "تعتبر هذه القدرة بمثابة هجوم: يمكنها تحقيق ضربة حرجة و 20/45/70/95/120 (+200% ضرر الهجوم) ضرر مادي، وتطبق تأثيرات لدى الإصابة وسرقة الصحة على أول عدو يقع الهجوم عليه، ويمكن إيقافها بخاصية إعاقة التحكم، وتتقلص فترة التبريد ومدة الإلقاء بتقلص سرعة الهجوم.",
+            "markup": "يندفع ياسو ملحقًا <physicalDamage><number of=\"TotalDamage\">20/45/70/95/120 (+100% ضرر الهجوم)</number> ضرر مادي</physicalDamage>. إذا ما ضرب فإنه يحصل على تكدس لمدة <number of=\"GatheringStormDuration\">6</number>ث. حين يكون لديه تكدسان، فإن استخدامه التالي من هذه القدرة سيطلق زوبعة من النطاق، ملحقةً الضرر نفسه و <status>يطيح للأعلى</status> لمدة <number of=\"KnockUpDurationTOOLTIPONLY\">1</number>ث.<br><br>وإن استُخدمت خلال الاندفاع، تضرب هذه القدرة بشكل دائري لا عبر الطعنات.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "Cooldown": [
+                    4
+                ],
+                "GatheringStormDuration": [
+                    6
+                ],
+                "KnockUpDurationTOOLTIPONLY": [
+                    1
+                ],
+                "SpinWidth": [
+                    260
+                ],
+                "StabRange": [
+                    450
+                ],
+                "StabWidth": [
+                    80
+                ],
+                "TornadoRange": [
+                    1100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/45/70/95/120 (+100% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "20/45/70/95/120 (+200% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "YasuoQ3Mis",
+                    "speed": 1200,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                475
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "YasuoW",
+            "name": "جدار الرياح",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                400
+            ],
+            "summary": "تنصب جدارًا متحركًا يصد كل مقذوفات العدو لمدة 4 ثوان.",
+            "description": "ينصب ياسو جدارًا منجرفًا يصد كل مقذوفات العدو لمدة 4 ثوانٍ.",
+            "details": "لا تُصد طلقات الأبراج والأشعة.",
+            "levelUp": [
+                {
+                    "name": "العرض",
+                    "text": "320/390/460/530/600"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "BubbleRadius": [
+                    300
+                ],
+                "Thickness": [
+                    100
+                ],
+                "TravelRange": [
+                    450
+                ],
+                "WallLife": [
+                    4
+                ],
+                "Width": [
+                    320,
+                    390,
+                    460,
+                    530,
+                    600
+                ]
+            },
+            "castTime": 0.013,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YasuoE",
+            "name": "النصل الكاسح",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5,
+                0.4,
+                0.3,
+                0.2,
+                0.1
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                475
+            ],
+            "summary": "يندفع عبر الهدف المعادي، فيلحق ضرر السحر. ويزيد كل إلقاء الضرر للإلقاء التالي، حتى حد أقصى.\nلا يمكن إعادة إلقائه على ذات العدو خلال بضع ثوان.\nإن تم إلقاء عاصفة الفولاذ أثناء الاندفاع، تضرب على شكل دائرة.",
+            "description": "يندفع ياسو عبر هدف، فيلحق 70/85/100/115/130 (+60% قوة القدرة) (+20% ضرر الهجوم الإضافي) ضرر سحر. يمنح كل استخدام لهذه القدرة 17.5/21.25/25/28.75/32.5 (+15% قوة القدرة) (+5% ضرر الهجوم الإضافي) ضرر إضافي للاستخدامات التالية لمدة 5ث، ويتكدس التأثير ليصل إلى 4 من المرات.\nتبلغ فترة تبريد هذه القدرة 10/9/8/7/6ث لكل هدف.",
+            "markup": "يندفع ياسو عبر هدف، فيلحق <magicDamage><number of=\"TotalDamage\">70/85/100/115/130 (+60% قوة القدرة) (+20% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage>. يمنح كل استخدام لهذه القدرة <magicDamage><number of=\"BonusDamagePerStack\">17.5/21.25/25/28.75/32.5 (+15% قوة القدرة) (+5% ضرر الهجوم الإضافي)</number></magicDamage> ضرر إضافي للاستخدامات التالية لمدة <number of=\"StackDuration\">5</number>ث، ويتكدس التأثير ليصل إلى <number of=\"MaxStacks\">4</number> من المرات.<br><br>تبلغ فترة تبريد هذه القدرة <number of=\"PerTargetCooldown\">10/9/8/7/6</number>ث لكل هدف.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "70/85/100/115/130"
+                },
+                {
+                    "name": "فترة التبريد لكل وحدة",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "0.5/0.4/0.3/0.2/0.1"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.2
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    70,
+                    85,
+                    100,
+                    115,
+                    130
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerTargetCooldown": [
+                    10,
+                    9,
+                    8,
+                    7,
+                    6
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "BonusDamagePerStack": {
+                    "text": "17.5/21.25/25/28.75/32.5 (+15% قوة القدرة) (+5% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                21.25,
+                                25,
+                                28.75,
+                                32.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% قوة القدرة",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/85/100/115/130 (+60% قوة القدرة) (+20% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                85,
+                                100,
+                                115,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YasuoR",
+            "name": "النفس الأخير",
+            "icon": "game/assets/characters/yasuo/hud/icons2d/yasuo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                50,
+                30
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                1400
+            ],
+            "summary": "ينتقل بلمح البصر إلى بطل معاد في الهواء، مما يلحق ضررًا ماديًا ويُبقي كل الأعداء في الهواء في المنطقة في نفس الوضع. تمنح القدرة الحد الأقصى من التدفق، ولكنها تعيد ضبط كل تكدسات بوادر العاصفة.\nولمدة متوسطةٍ بعدها، تكسب ضربات ياسو الحرجة اختراق دروع إضافي كبير.",
+            "description": "ينتقل ياسو بسرعة إلى بطل معادٍ في الهواء فيلحق به 200/350/500 (+150% ضرر الهجوم الإضافي) ضرر مادي ويبقي على كل الأعداء الموجودين في الهواء في المنطقة على وضعهم لمدة 1ث. يكسب ياسو كذلك حدًا أقصى من التدفق، لكنه يخسر كل تكدسات عاصفة الفولاذ.\nوبعدها، تتجاوز هجمات ياسو الحرجة 60% من الدروع الإضافية لمدة 15ث.",
+            "markup": "ينتقل ياسو بسرعة إلى بطل معادٍ <status>في الهواء</status> فيلحق به <physicalDamage><number of=\"Damage\">200/350/500 (+150% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> ويبقي على كل الأعداء الموجودين <status>في الهواء</status> في المنطقة على وضعهم لمدة <number of=\"RKnockupDuration\">1</number>ث. يكسب ياسو كذلك حدًا أقصى من <keywordMajor>التدفق</keywordMajor>، لكنه يخسر كل تكدسات <spellName>عاصفة الفولاذ</spellName>.<br><br>وبعدها، تتجاوز هجمات ياسو الحرجة <scaleArmor><number of=\"RPercentArmorPen\" unit=\"%\">60%</number> من الدروع الإضافية</scaleArmor> لمدة <number of=\"RBuffDuration\">15</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "70/50/30"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    200,
+                    350,
+                    500
+                ],
+                "RBuffDuration": [
+                    15
+                ],
+                "RCastSearchRadius": [
+                    1100
+                ],
+                "RKnockupDuration": [
+                    1
+                ],
+                "RPercentArmorPen": [
+                    60
+                ],
+                "RRadius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/350/500 (+150% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% ضرر الهجوم الإضافي",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1400
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "فئة مبارز",
+        "حركة رشيقة"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.04124
+        },
+        {
+            "position": "TOP",
+            "share": 0.01565
+        },
+        {
+            "position": "BOTTOM",
+            "share": 0.01434
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YasuoBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YasuoCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YasuoBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

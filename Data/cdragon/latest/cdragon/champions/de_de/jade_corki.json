@@ -1,0 +1,680 @@
+{
+    "id": 60042,
+    "alias": "Jade_Corki",
+    "name": "Corki",
+    "title": "Der kühne Bombenschütze",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60042.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 21,
+        "armorPerLevel": 3.5,
+        "attackDamage": 51.2,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 457,
+        "healthPerLevel": 82,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 280,
+        "manaPerLevel": 37,
+        "manaRegen": 1.41,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 325,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_CorkiPassive",
+            "name": "Hextech-Splittergranaten",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_rapidreload.png",
+            "ranks": 1,
+            "summary": "Corkis normale Angriffe fügen Vasallen, Monstern und Champions zusätzlichen absoluten Schaden zu.",
+            "description": "Corkis normale Angriffe verursachen zusätzlich 10% AD absoluten Schaden (wirkt nicht auf Gebäude).",
+            "markup": "Corkis normale Angriffe verursachen zusätzlich <trueDamage><number of=\"Damage\">10% AD</number> absoluten Schaden</trueDamage> (wirkt nicht auf Gebäude).",
+            "values": {
+                "AttackConversion": [
+                    0.2
+                ],
+                "BonusMS": [
+                    0.4
+                ],
+                "InitialCD": [
+                    10
+                ],
+                "PackageDuration": [
+                    45
+                ],
+                "SubsequentCD": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "10% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10% AD",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_CorkiQ",
+            "name": "Phosphorbombe",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_phosphorusbomb.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Corki feuert eine Bombe ab, die Gegnern im Explosionsbereich Schaden zufügt und sie aufdeckt.",
+            "description": "Corki feuert eine Bombe ab, die 80/130/180/230/280 (+50% AP) magischen Schaden verursacht. Der Bereich und die getroffenen Champions werden 6 Sekunden lang aufgedeckt.",
+            "details": "Die Enthüllung entfernt keine Unsichtbarkeit.",
+            "markup": "Corki feuert eine Bombe ab, die <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+50% AP)</number> magischen Schaden</magicDamage> verursacht. Der Bereich und die getroffenen Champions werden <number of=\"RevealDuration\">6</number> Sekunden lang aufgedeckt.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "RevealDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_CorkiW",
+            "name": "Walküre",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_valkyrie.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23,
+                20,
+                17,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Corki eilt zum Zielort und wirft Bomben ab, die eine Spur der Zerstörung für Gegner hinterlassen, die im Feuer stehen bleiben.",
+            "description": "Corki lässt eine brennende Spur hinter sich, während er zum Zielort eilt, und fügt den im Feuer gefangenen Gegnern jede Sekunde 60/90/120/150/180 (+20% AP) magischen Schaden zu.",
+            "markup": "<mainText>Corki lässt eine brennende Spur hinter sich, während er zum Zielort eilt, und fügt den im Feuer gefangenen Gegnern jede Sekunde <magicDamage><number of=\"TotalDamage\">60/90/120/150/180 (+20% AP)</number> magischen Schaden</magicDamage> zu.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Schaden über Zeit",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "26/23/20/17/14"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MaxRange": [
+                    800
+                ],
+                "MaximumTicks": [
+                    5
+                ],
+                "MinRange": [
+                    300
+                ],
+                "TickAmount": [
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_CorkiE",
+            "name": "Repetiergeschütz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_gatlinggun.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Corkis Repetiergeschütz feuert schnell in einen Kegel vor ihm, verursacht Schaden und verringert die Rüstung von getroffenen Gegnern.",
+            "description": "Corkis Repetiergeschütz feuert4 Sekunden lang in einen kegelförmigen Bereich vor ihm, verursacht 20/32/44/56/68 (+40% zusätzlicher Angriffsschaden) normalen Schaden und verringert jede Sekunde 2/4/6/8/10 Rüstung. Die Rüstungsverringerung ist steigerbar und hält 2 Sekunden lang an. (Maximaler Schaden: 80/128/176/224/272 (+160% zusätzlicher Angriffsschaden))",
+            "markup": "Corkis Repetiergeschütz feuert<number of=\"ActiveDuration\">4</number> Sekunden lang in einen kegelförmigen Bereich vor ihm, verursacht <physicalDamage><number of=\"{5f73bdfe}\">20/32/44/56/68 (+40% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> und <status>verringert jede Sekunde <number of=\"ArmorMod\" times=\"-1\">2/4/6/8/10</number> Rüstung</status>. Die Rüstungsverringerung ist steigerbar und hält <number of=\"ShredDuration\">2</number> Sekunden lang an. (Maximaler Schaden: <physicalDamage><number of=\"{442d07f7}\">80/128/176/224/272 (+160% zusätzlicher Angriffsschaden)</number></physicalDamage>)",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "20/32/44/56/68"
+                },
+                {
+                    "name": "Rüstungsverringerung",
+                    "text": "2/4/6/8/10"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADperSecond": [
+                    0.4
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "ArmorMod": [
+                    -2,
+                    -4,
+                    -6,
+                    -8,
+                    -10
+                ],
+                "BaseDPS": [
+                    20,
+                    32,
+                    44,
+                    56,
+                    68
+                ],
+                "ShredDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "{442d07f7}": {
+                    "text": "80/128/176/224/272 (+160% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                128,
+                                176,
+                                224,
+                                272
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "{5f73bdfe}": {
+                    "text": "20/32/44/56/68 (+40% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                32,
+                                44,
+                                56,
+                                68
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_CorkiR",
+            "name": "Raketenwerfer",
+            "icon": "game/assets/ux/jade/s3icons/samesized/corki_missilebarrage.png",
+            "ranks": 3,
+            "cooldown": [
+                1.2
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "charges": [
+                7
+            ],
+            "recharge": [
+                12,
+                10,
+                8
+            ],
+            "range": [
+                1225
+            ],
+            "summary": "Corki feuert eine Rakete in Richtung des Zielorts ab, die beim Aufprall explodiert und Schaden an Gegnern im Bereich verursacht. Einige Raketen sind besonders groß und verursachen zusätzlichen Schaden.",
+            "description": "Corki feuert eine Rakete auf das anvisierte Ziel ab, die mit dem ersten getroffenen Gegner kollidiert. Jede Rakete verursacht 120/190/260 (+20% AD) (+30% AP) magischen Schaden in einem Bereich.\nDiese Fähigkeit hat 7 Aufladungen (12/10/8 Sekunden Aufladungszeit).\nJede 3. Rakete ist „Die Große“, die stattdessen 180/285/390 (+30% AD) (+45% AP) magischen Schaden verursacht.",
+            "markup": "Corki feuert eine Rakete auf das anvisierte Ziel ab, die mit dem ersten getroffenen Gegner kollidiert. Jede Rakete verursacht <magicDamage><number of=\"TotalDamage\">120/190/260 (+20% AD) (+30% AP)</number> magischen Schaden</magicDamage> in einem Bereich.<br><br>Diese Fähigkeit hat <number of=\"MaxAmmoTooltip\">7</number> Aufladungen (12/10/8 Sekunden Aufladungszeit).<br><br>Jede 3. Rakete ist „Die Große“, die stattdessen <magicDamage><number of=\"{ee130656}\">180/285/390 (+30% AD) (+45% AP)</number> magischen Schaden</magicDamage> verursacht.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "120/190/260"
+                },
+                {
+                    "name": "Wiederaufladungsrate",
+                    "text": "12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    120,
+                    190,
+                    260
+                ],
+                "MaxAmmoTooltip": [
+                    7
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/190/260 (+20% AD) (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                190,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% AD",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{ee130656}": {
+                    "text": "180/285/390 (+30% AD) (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                285,
+                                390
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% AD",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_CorkiR_Missile",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1225
+                    ]
+                },
+                {
+                    "spell": "Jade_CorkiR_Missile2",
+                    "speed": 2000,
+                    "width": 40,
+                    "castRange": [
+                        1225
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1225
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Normaler Angriff",
+        "Flächenschaden"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.17614695,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_CorkiBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.18,
+            "totalTime": 1.553,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_CorkiCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_CorkiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

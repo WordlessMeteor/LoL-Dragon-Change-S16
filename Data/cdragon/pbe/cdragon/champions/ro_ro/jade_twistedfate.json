@@ -1,0 +1,635 @@
+{
+    "id": 60004,
+    "alias": "Jade_TwistedFate",
+    "name": "Twisted Fate",
+    "title": "maestrul cărților",
+    "roles": [
+        "mage",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60004.png",
+    "resource": "Mană",
+    "stats": {
+        "armor": 18.4,
+        "armorPerLevel": 3.15,
+        "attackDamage": 49.71,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 525,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 466,
+        "healthPerLevel": 82,
+        "healthRegen": 1.02,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 38,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TwistedFateSecondSight",
+            "name": "Zaruri măsluite",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_sealfate.png",
+            "ranks": 1,
+            "summary": "Twisted Fate și aliații săi primesc aur suplimentar per ucidere.",
+            "description": "Twisted Fate și aliații săi primesc încă 2 aur per ucidere.",
+            "markup": "Twisted Fate și aliații săi primesc încă <gold><number of=\"GoldToGain\">2</number> aur</gold> per ucidere.",
+            "values": {
+                "GoldToGain": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TwistedFateWildCards",
+            "name": "Jokeri",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_powercard.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mană",
+            "range": [
+                10000
+            ],
+            "summary": "Twisted Fate aruncă trei cărți, care provoacă daune fiecărei unități inamice prin care trec.",
+            "description": "Aruncă trei cărți care îi provoacă 60/110/160/210/260 (+65% AP) daune magice fiecărei unități inamice prin care trec.",
+            "markup": "<mainText>Aruncă trei cărți care îi provoacă <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+65% AP)</number> daune magice</magicDamage> fiecărei unități inamice prin care trec.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TwistedFatePickACard",
+            "name": "Alege o carte",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_fatesgambit.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                40,
+                55,
+                70,
+                85,
+                100
+            ],
+            "costText": "40/55/70/85/100 Mană",
+            "range": [
+                200
+            ],
+            "summary": "Twisted Fate alege o carte magică din pachetul lui și o folosește în următorul atac, declanșând efecte bonus.",
+            "description": "Twisted Fate începe să-și amestece pachetul, putând să reactiveze abilitatea pentru a alege una dintre cele trei cărți și a-și îmbunătăți următorul atac.\nCartea albastră provoacă 40/60/80/100/120 (+100% AD) (+40% AP) daune magice și reface 50/75/100/125/150 mană.\nCartea roșie le provoacă 30/45/60/75/90 (+100% AD) (+40% AP) daune magice unităților din jurul țintei și le încetinește cu 30/35/40/45/50% timp de 2.5 secunde.\nCartea aurie provoacă 15/22.5/30/37.5/45 (+100% AD) (+40% AP) daune magice și amețește ținta timp de 1/1.25/1.5/1.75/2 secunde.",
+            "markup": "Twisted Fate începe să-și amestece pachetul, putând să <recast>reactiveze</recast> abilitatea pentru a alege una dintre cele trei cărți și a-și îmbunătăți următorul atac.<br><br><font color='#0000FF'>Cartea albastră</font> provoacă <magicDamage><number of=\"BlueDamage\">40/60/80/100/120 (+100% AD) (+40% AP)</number> daune magice</magicDamage> și reface <scaleMana><number of=\"ManaRestore\">50/75/100/125/150</number> mană</scaleMana>.<br><br><font color='#FF0000'>Cartea roșie</font> le provoacă <magicDamage><number of=\"RedDamage\">30/45/60/75/90 (+100% AD) (+40% AP)</number> daune magice</magicDamage> unităților din jurul țintei și le <status>încetinește</status> cu <number of=\"Slow\" unit=\"%\">30/35/40/45/50%</number> timp de <number of=\"SlowDuration\">2.5</number> secunde.<br><br><font color='#FFD700'>Cartea aurie</font> provoacă <magicDamage><number of=\"GoldDamage\">15/22.5/30/37.5/45 (+100% AD) (+40% AP)</number> daune magice</magicDamage> și <status>amețește</status> ținta timp de <number of=\"Stun\">1/1.25/1.5/1.75/2</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune carte albastră",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Refacere mană carte albastră",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Daune carte roșie",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "% încetinire carte roșie",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Daune carte aurie",
+                    "text": "15/22.5/30/37.5/45"
+                },
+                {
+                    "name": "Durată amețire carte aurie",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "40/55/70/85/100"
+                }
+            ],
+            "values": {
+                "BlueBase": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "GoldBase": [
+                    15,
+                    22.5,
+                    30,
+                    37.5,
+                    45
+                ],
+                "ManaRestore": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "RedBase": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "Slow": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "Stun": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BlueDamage": {
+                    "text": "40/60/80/100/120 (+100% AD) (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "GoldDamage": {
+                    "text": "15/22.5/30/37.5/45 (+100% AD) (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                22.5,
+                                30,
+                                37.5,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "RedDamage": {
+                    "text": "30/45/60/75/90 (+100% AD) (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TwistedFateE",
+            "name": "Poartă",
+            "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_premonition.png",
+            "ranks": 5,
+            "cooldown": [
+                135,
+                120,
+                105,
+                90,
+                75
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mană",
+            "range": [
+                20000
+            ],
+            "summary": "După pregătire, Twisted Fate se teleportează în orice locație țintă.",
+            "description": "După o perioadă de pregătire de 3 secunde, Twisted Fate se teleportează în orice locație țintă.",
+            "markup": "După o perioadă de pregătire de <number of=\"ChannelDuration\">3</number> secunde, Twisted Fate se teleportează în orice locație țintă.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "135/120/105/90/75"
+                }
+            ],
+            "values": {
+                "ChannelDuration": [
+                    3
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_TwistedFateEMarker",
+                    "name": "Poartă",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/twistedfate_premonition.png",
+                    "ranks": 5,
+                    "range": [
+                        20000
+                    ],
+                    "description": "Îl teleportează pe Twisted Fate în locația-țintă în 1,5 secunde.",
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                20000
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TwistedFateDestiny",
+            "name": "Destin",
+            "icon": "game/assets/ux/jade/s3icons/samesized/destiny_temp.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                150,
+                120
+            ],
+            "cost": [
+                150,
+                125,
+                100
+            ],
+            "costText": "150/125/100 Mană",
+            "range": [
+                20000
+            ],
+            "summary": "Twisted Fate prezice soarta adversarilor săi, dezvăluind și încetinind toți campionii inamici. În plus, timpul de pregătire al ''Porții'' este redus în această perioadă.",
+            "description": "Twisted Fate dezvăluie toți campionii inamici și îi încetinește cu 30% timp de 4/5/6 secunde. Cât timp este activă, timpul de pregătire pentru ''Poartă'' este redus la 1.5 secunde.",
+            "markup": "Twisted Fate <keywordStealth>dezvăluie</keywordStealth> toți campionii inamici și îi <status>încetinește</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30%</number> timp de <number of=\"DebuffDuration\">4/5/6</number> secunde. Cât timp este activă, timpul de pregătire pentru <spellName>''Poartă''</spellName> este redus la <number of=\"ReducedChannelTime\">1.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Durată",
+                    "text": "4/5/6"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "180/150/120"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "150/125/100"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    4,
+                    5,
+                    6
+                ],
+                "ReducedChannelTime": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20000
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Daune pe termen scurt",
+        "Atacuri automate"
+    ],
+    "attack": {
+        "castTime": 0.30721965,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TwistedFateBasicAttack",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TwistedFateCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack3",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_TwistedFateBasicAttack4",
+            "probability": 0.25,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

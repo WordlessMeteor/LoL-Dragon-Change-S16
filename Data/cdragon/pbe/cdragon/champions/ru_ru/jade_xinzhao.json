@@ -1,0 +1,787 @@
+{
+    "id": 60005,
+    "alias": "Jade_XinZhao",
+    "name": "Ксин Жао",
+    "title": "Сенешаль Демасии",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60005.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.672,
+        "attackSpeedPerLevel": 2.6,
+        "attackSpeedRatio": 0.672,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 532,
+        "healthPerLevel": 87,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 35,
+        "manaRegen": 1.3,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_XinZhaoPassive",
+            "name": "Вызов",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xinzhao_tirelesswarrior.png",
+            "ranks": 1,
+            "summary": "Ксин Жао бросает вызов цели своими автоатаками и Смелым рывком, снижая ее броню.",
+            "description": "Совершая автоатаки и Смелый рывок, Ксин Жао бросает вызов цели, снижая ее броню на 15% на 3 сек.",
+            "details": "Одновременно можно бросить вызов лишь 1 цели.",
+            "markup": "Совершая автоатаки и <spellName>Смелый рывок</spellName>, Ксин Жао <keywordMajor>бросает вызов</keywordMajor> цели, снижая ее <scaleArmor>броню на <number of=\"ArmorReductionPercent\" times=\"-100\" unit=\"%\">15%</number></scaleArmor> на <number of=\"Duration\">3</number> сек.",
+            "values": {
+                "ArmorReductionPercent": [
+                    -0.15
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "HealAPRatio": {
+                    "text": "0.5/0.65/0.9 (Уровень 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "HealHPRatio": {
+                    "text": "0.03/0.04/0.05 (Уровень 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.04,
+                                0.04,
+                                0.04,
+                                0.04,
+                                0.04,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "15/30/45/60% (Уровень 1/6/11/16) силы атаки",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "15/30/45/60% (Уровень 1/6/11/16) силы атаки",
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "50/65/90% (Уровень 1/6/11) силы умений (+3/4/5% (Уровень 1/6/11) макс. здоровья)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "50/65/90% (Уровень 1/6/11) силы умений",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9,
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "3/4/5% (Уровень 1/6/11) макс. здоровья",
+                            "levels": [
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.03,
+                                0.04,
+                                0.04,
+                                0.04,
+                                0.04,
+                                0.04,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_XinZhaoQ",
+            "name": "Удар трех когтей",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xinzhao_threetalon.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Мана",
+            "range": [
+                375
+            ],
+            "summary": "Следующие 3 автоатаки Ксина Жао наносят доп. урон и сокращают перезарядку других его умений. 3-я автоатака подбрасывает цель.",
+            "description": "Следующие 3 автоатаки Ксина Жао дополнительно наносят 15/30/45/60/75 (+20% силы атаки) ед. физ. урона и сокращают перезарядку прочих его умений на 1 сек. Последняя автоатака подбрасывает цель на 0.8 сек.",
+            "markup": "<mainText>Следующие 3 автоатаки Ксина Жао дополнительно наносят <physicalDamage><number of=\"{9e8f4b61}\">15/30/45/60/75 (+20% силы атаки)</number> ед. физ. урона</physicalDamage> и сокращают перезарядку прочих его умений на 1 сек. Последняя автоатака <status>подбрасывает</status> цель на <number of=\"KnockUpDuration\">0.8</number> сек.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Доп. урон",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "CooldownReduction": [
+                    1
+                ],
+                "KnockUpDuration": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "{9e8f4b61}": {
+                    "text": "15/30/45/60/75 (+20% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                30,
+                                45,
+                                60,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% силы атаки",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                375
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_XinZhaoW",
+            "name": "Боевой крик",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xinzhao_battlecry.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Каждую 3-ю автоатаку Ксин Жао пассивно восстанавливает здоровье. Активируя умение, он атакует быстрее.",
+            "description": "Пассивно: Ксин Жао восстанавливает 26/32/38/44/50 (+70% силы умений) здоровья каждую 3-ю автоатаку.\nАктивно: Ксин Жао издает боевой крик, получая 40/50/60/70/80% скорости атаки на 5 сек.",
+            "markup": "<mainText><spellPassive>Пассивно:</spellPassive> Ксин Жао восстанавливает <healing><number of=\"TotalHealAmount\">26/32/38/44/50 (+70% силы умений)</number></healing> здоровья каждую 3-ю автоатаку.<br><br><spellActive>Активно:</spellActive> Ксин Жао издает боевой крик, получая <attackSpeed><number of=\"AttackSpeedBonus\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> скорости атаки</attackSpeed> на <number of=\"Duration\">5</number> сек.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Исцеление от пассивного эффекта",
+                    "text": "26/32/38/44/50"
+                },
+                {
+                    "name": "Увеличение скорости атаки (активно)",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "AttackSpeedBonus": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "Duration": [
+                    5
+                ],
+                "HealAPMod": [
+                    0.7
+                ],
+                "HealAmount": [
+                    26,
+                    32,
+                    38,
+                    44,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalHealAmount": {
+                    "text": "26/32/38/44/50 (+70% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                26,
+                                32,
+                                38,
+                                44,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% силы умений",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_XinZhaoE",
+            "name": "Смелый рывок",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xinzhao_charge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Мана",
+            "range": [
+                600
+            ],
+            "summary": "Ксин Жао совершает рывок к цели, нанося урон и замедляя врагов в области.",
+            "description": "Ксин Жао совершает рывок к цели и бросает вызов врагу. Рывок наносит 70/105/140/175/210 (+60% силы умений) ед. маг. урона всем врагам поблизости, замедляя их на 25/30/35/40/45% на 2 сек.",
+            "markup": "<mainText>Ксин Жао совершает рывок к цели и <keywordMajor>бросает вызов</keywordMajor> врагу. Рывок наносит <magicDamage><number of=\"TotalMagicDamage\">70/105/140/175/210 (+60% силы умений)</number> ед. маг. урона</magicDamage> всем врагам поблизости, <status>замедляя</status> их на <number of=\"SlowAmount\" unit=\"%\">25/30/35/40/45%</number> на <number of=\"SlowDuration\">2</number> сек.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "AoERadius": [
+                    250
+                ],
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "DashSpeed": [
+                    3000
+                ],
+                "SlowAmount": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalMagicDamage": {
+                    "text": "70/105/140/175/210 (+60% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% силы умений",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_XinZhaoR",
+            "name": "Круговой удар",
+            "icon": "game/assets/ux/jade/s3icons/samesized/xinzhao_crescentsweep.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                465
+            ],
+            "summary": "Ксин Жао наносит врагам поблизости урон, зависящий от их текущего здоровья, отбрасывает цели, которым не бросил вызов, и получает броню и сопр. магии за каждого пораженного чемпиона.",
+            "description": "Ксин Жао наносит врагам поблизости 75/175/275 (+100% доп. силы атаки) ед. физ. урона плюс 15% от тек. здоровья и отбрасывает врагов, которым он не бросил вызов. За каждого пораженного чемпиона Ксин Жао получает 15/20/25 брони и сопр. магии на 6 сек.",
+            "markup": "Ксин Жао наносит врагам поблизости <physicalDamage><number of=\"TotalDamage\">75/175/275 (+100% доп. силы атаки)</number> ед. физ. урона плюс <number of=\"PercentCurrentHealthDamage\" times=\"100\" unit=\"%\">15%</number> от тек. здоровья</physicalDamage> и <status>отбрасывает</status> врагов, которым он <keywordMajor>не бросил вызов</keywordMajor>. За каждого пораженного чемпиона Ксин Жао получает <number of=\"ScalingResist\">15/20/25</number> <scaleArmor>брони</scaleArmor> и <scaleMR>сопр. магии</scaleMR> на <number of=\"ResistDuration\">6</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "75/175/275"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    175,
+                    275
+                ],
+                "MarkDuration": [
+                    3
+                ],
+                "MissileDefenseBaseDuration": [
+                    4
+                ],
+                "MissileDefenseRadius": [
+                    450
+                ],
+                "PercentCurrentHealthDamage": [
+                    0.15
+                ],
+                "ResistDuration": [
+                    6
+                ],
+                "ScalingResist": [
+                    15,
+                    20,
+                    25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/175/275 (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                175,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.325,
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                465
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_XinZhaoBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XinZhaoCritAttack",
+            "castTime": 0.32,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XinZhaoQ_Thrust",
+            "castTime": 0.2,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XinZhaoQ_Thrust2",
+            "castTime": 0.2,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XinZhaoQ_Thrust3",
+            "castTime": 0.2,
+            "totalTime": 1.55,
+            "spellSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_XinZhaoPassiveCritAttack",
+            "castTime": 0.29,
+            "totalTime": 1.55
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XinZhaoBasicAttack2",
+            "probability": 0.5,
+            "castTime": 0.29,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XinZhaoQ_Thrust",
+            "castTime": 0.2,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XinZhaoQ_Thrust2",
+            "castTime": 0.2,
+            "totalTime": 1.55,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XinZhaoQ_Thrust3",
+            "castTime": 0.2,
+            "totalTime": 1.55,
+            "spellSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XinZhaoPassiveCritAttack",
+            "castTime": 0.29,
+            "totalTime": 1.55
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_XinZhaoEBasicAttack",
+            "castTime": 0.29,
+            "totalTime": 1.55
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

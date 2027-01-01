@@ -1,0 +1,639 @@
+{
+    "id": 60017,
+    "alias": "Jade_Teemo",
+    "name": "Teemo",
+    "title": "El Explorador Veloz",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60017.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 21.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 47.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.38,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 82,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_TeemoPassive",
+            "name": "Camuflaje",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_camouflage.png",
+            "ranks": 1,
+            "summary": "Si Teemo se queda inmóvil y no realiza acciones durante un lapso breve, se vuelve invisible por tiempo indefinido. Tras perder su invisibilidad, Teemo obtiene Factor Sorpresa, lo que aumenta su velocidad de ataque por unos segundos.",
+            "description": "Si Teemo se queda quieto y no recibe daño durante 2 seg, se vuelve invisible hasta que se mueva otra vez.\nAl dejar de ser invisible, Teemo obtiene 40% de Velocidad de Ataque durante 3 seg.",
+            "details": "Si Teemo se queda quieto y no recibe daño durante 2 seg, se vuelve invisible hasta que se mueva de nuevo.\nAl perder la invisibilidad, Teemo obtiene 40% de Velocidad de Ataque durante 3 seg.\nLas unidades invisibles solo pueden ser reveladas por torretas o visión verdadera.",
+            "markup": "Si Teemo se queda quieto y no recibe daño durante <number of=\"StealthCooldownDuration\">2</number> seg, se vuelve <keywordStealth>invisible</keywordStealth> hasta que se mueva otra vez.<br><br>Al dejar de ser <keywordStealth>invisible</keywordStealth>, Teemo obtiene <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">40%</number> de Velocidad de Ataque</attackSpeed> durante <number of=\"AttackSpeedDuration\">3</number> seg.",
+            "values": {
+                "AttackSpeedBonus": [
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    3
+                ],
+                "StealthCooldownDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_TeemoQ",
+            "name": "Dardo Cegador",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_tranquilizingshot.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Maná",
+            "range": [
+                680
+            ],
+            "summary": "Nubla la visión de un enemigo con un potente veneno, lo que le inflige daño y lo ciega mientras dure el efecto.",
+            "description": "Inflige 80/125/170/215/260 (+70% PH) de daño mágico y ciega al objetivo durante 1.5/1.75/2/2.25/2.5 seg.",
+            "markup": "<mainText>Inflige <magicDamage><number of=\"CalculatedDamage\">80/125/170/215/260 (+70% PH)</number> de daño mágico</magicDamage> y <status>ciega</status> al objetivo durante <number of=\"BlindDuration\">1.5/1.75/2/2.25/2.5</number> seg. </mainText>",
+            "levelUp": [
+                {
+                    "name": "Daño básico",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Duración",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "BlindDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "80/125/170/215/260 (+70% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoQ",
+                    "speed": 2500,
+                    "castRange": [
+                        680
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_TeemoW",
+            "name": "Movimiento Rápido",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_movequick.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Maná",
+            "summary": "Teemo se escabulle, lo que aumenta de manera pasiva su velocidad de movimiento hasta que reciba el ataque de un campeón o torreta enemigos. Teemo puede correr para obtener velocidad de movimiento adicional que no terminará al recibir un golpe por un breve periodo.",
+            "description": "Pasiva: La Velocidad de Movimiento de Teemo aumenta en un 10/14/18/22/26% a menos que haya recibido daño de un campeón enemigo o torreta en los últimos 5 seg.\nActiva: Teemo corre y obtiene un 20/28/36/44/52% de Velocidad de Movimiento durante 3 seg. La bonificación no se pierde al recibir un golpe.",
+            "markup": "<mainText><spellPassive>Pasiva: </spellPassive>La <speed>Velocidad de Movimiento</speed> de Teemo aumenta en un <number of=\"PassiveMoveSpeedBonus\" times=\"100\" unit=\"%\">10/14/18/22/26%</number> a menos que haya recibido daño de un campeón enemigo o torreta en los últimos <number of=\"PassiveCooldownOnDamageTaken\">5</number> seg.<br><br><spellActive>Activa: </spellActive>Teemo corre y obtiene un <speed><number of=\"ActiveMoveSpeedBonus\" times=\"100\" unit=\"%\">20/28/36/44/52%</number> de Velocidad de Movimiento</speed> durante <number of=\"ActiveMoveSpeedBuffDuration\">3</number> seg. La bonificación no se pierde al recibir un golpe.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Velocidad de movimiento pasiva",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Velocidad de movimiento activa",
+                    "text": "20/28/36/44/52%"
+                }
+            ],
+            "values": {
+                "ActiveMoveSpeedBonus": [
+                    0.2,
+                    0.28,
+                    0.36,
+                    0.44,
+                    0.52
+                ],
+                "ActiveMoveSpeedBuffDuration": [
+                    3
+                ],
+                "PassiveCooldownOnDamageTaken": [
+                    5
+                ],
+                "PassiveMoveSpeedBonus": [
+                    0.1,
+                    0.14,
+                    0.18,
+                    0.22,
+                    0.26
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_TeemoE",
+            "name": "Tiro Tóxico",
+            "icon": "game/assets/ux/jade/s3icons/samesized/teemo_poisoneddart.png",
+            "ranks": 5,
+            "range": [
+                680
+            ],
+            "summary": "Cada uno de los ataques de Teemo envenena al objetivo, lo que inflige daño al impacto y daño prolongado.",
+            "description": "Los ataques básicos de Teemo envenenan a su objetivo, lo que les inflige 10/20/30/40/50 (+30% PH) de daño mágico al impacto y 6/12/18/24/30 (+10% PH) de daño mágico por seg durante 4 seg.",
+            "markup": "Los ataques básicos de Teemo envenenan a su objetivo, lo que les inflige <magicDamage><number of=\"ImpactCalculatedDamage\">10/20/30/40/50 (+30% PH)</number> de daño mágico</magicDamage> al impacto y <magicDamage><number of=\"TickCalculatedDamage\">6/12/18/24/30 (+10% PH)</number> de daño mágico</magicDamage> por seg durante <number of=\"PoisonDuration\">4</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño de impacto",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Daño por segundo",
+                    "text": "6/12/18/24/30"
+                }
+            ],
+            "values": {
+                "ImpactAPRatio": [
+                    0.3
+                ],
+                "ImpactBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "MonsterMod": [
+                    1.45
+                ],
+                "PoisonDuration": [
+                    4
+                ],
+                "TickAPRatio": [
+                    0.1
+                ],
+                "TickBaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30
+                ],
+                "TickFrequency": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ImpactCalculatedDamage": {
+                    "text": "10/20/30/40/50 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TickCalculatedDamage": {
+                    "text": "6/12/18/24/30 (+10% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "24/48/72/96/120 (+40% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                48,
+                                72,
+                                96,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.33333334,
+            "missiles": [
+                {
+                    "spell": "Jade_TeemoE",
+                    "speed": 1500,
+                    "castRange": [
+                        680
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Attack",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_TeemoE_Crit",
+                    "speed": 1300,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                680
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_TeemoR",
+            "name": "Trampa Nociva",
+            "icon": "game/assets/ux/jade/s3icons/samesized/ashe_archersmark.png",
+            "ranks": 3,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                75,
+                100,
+                125
+            ],
+            "costText": "75/100/125 Maná",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                35,
+                31,
+                27
+            ],
+            "range": [
+                230
+            ],
+            "summary": "Teemo ubica una trampa venenosa explosiva utilizando uno de los hongos que lleva en su mochila. Si un enemigo pisa una trampa, esta liberará una nube venenosa que ralentiza a los enemigos y les inflige daño prolongado.",
+            "description": "Teemo planta una trampa de hongo que explota cuando la pisan. Las trampas ralentizan un 30/40/50% e infligen 200/325/450 (+50% PH) de daño mágico a lo largo de 4 seg. Los enemigos quedan revelados durante el efecto.\nLas trampas duran 10 min y están ocultas. Esta habilidad tiene 3 cargas (se recarga cada 35/31/27 seg).",
+            "markup": "Teemo planta una trampa de hongo que explota cuando la pisan. Las trampas <status>ralentizan</status> un <number of=\"SlowAmount\" unit=\"%\">30/40/50%</number> e infligen <magicDamage><number of=\"TotalDamage\">200/325/450 (+50% PH)</number> de daño mágico</magicDamage> a lo largo de <number of=\"DebuffDuration\">4</number> seg. Los enemigos quedan revelados durante el efecto.<br><br>Las trampas duran <number of=\"MushroomDuration\">10</number> min y están ocultas. Esta habilidad tiene 3 cargas (se recarga cada 35/31/27 seg).",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Costo de maná",
+                    "text": "75/100/125"
+                },
+                {
+                    "name": "Recarga de munición",
+                    "text": "35/31/27"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxAmmo": [
+                    3
+                ],
+                "MushroomDuration": [
+                    10
+                ],
+                "SlowAmount": [
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+50% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                230
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Daño prolongado",
+        "Sigilo"
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1300
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_TeemoBasicAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1300
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_TeemoCritAttack",
+            "spellSpeed": 1300,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

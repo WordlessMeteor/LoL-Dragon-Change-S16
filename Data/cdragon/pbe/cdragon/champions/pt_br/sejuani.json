@@ -1,0 +1,859 @@
+{
+    "id": 113,
+    "alias": "Sejuani",
+    "name": "Sejuani",
+    "title": "a Fúria do Norte",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/113.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 34,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SejuaniPassive",
+            "name": "Fúria do Norte",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_passive.png",
+            "ranks": 1,
+            "summary": "Após ficar fora de combate, Sejuani recebe Armadura Congelada, que concede Armadura, Resistência Mágica e imunidade a reduções de velocidade. Armadura Congelada persiste por um curto período após Sejuani sofrer dano e Sejuani pode causar dano a um inimigo atordoado para estilhaçá-la, causando muito Dano Mágico.",
+            "description": "Sejuani torna-se imune a Lentidão e recebe 10 (+75% Armadura adicional) de Armadura e 10 (+75% Resistência Mágica adicional) de Resistência Mágica após não sofrer dano de Campeões ou monstros grandes da selva por 12–6 (Nível 1–18)s.\nO primeiro Ataque contra um inimigo Atordoado por ela causa 10% da Vida máxima como Dano Mágico adicional.",
+            "details": "O dano de porcentagem de Vida contra monstros épicos da selva é limitado a 250.\nO efeito defensivo persiste por 3s após sofrer dano de Campeões ou monstros grandes da selva.",
+            "markup": "Sejuani torna-se imune a <status>Lentidão</status> e recebe <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% Armadura adicional)</number> de Armadura</scaleArmor> e <scaleMR><number of=\"TotalMRTooltip\">10 (+75% Resistência Mágica adicional)</number> de Resistência Mágica</scaleMR> após não sofrer dano de Campeões ou monstros grandes da selva por <number of=\"FrostArmorOOC\">12–6 (Nível 1–18)</number>s.<br><br>O primeiro Ataque contra um inimigo <status>Atordoado</status> por ela causa <magicDamage><number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">10%</number> da Vida máxima como Dano Mágico</magicDamage> adicional.",
+            "values": {
+                "BonusArmorBase": [
+                    10
+                ],
+                "BonusArmorRatio": [
+                    0.75
+                ],
+                "BonusMRBase": [
+                    10
+                ],
+                "BonusMRRatio": [
+                    0.75
+                ],
+                "EpicMonsterCap": [
+                    250
+                ],
+                "FrostArmorDuration": [
+                    3
+                ],
+                "PercentHPDamageBase": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "FrostArmorOOC": {
+                    "text": "12–6 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                11.6471,
+                                11.2941,
+                                10.9412,
+                                10.5882,
+                                10.2353,
+                                9.88235,
+                                9.52941,
+                                9.17647,
+                                8.82353,
+                                8.47059,
+                                8.11765,
+                                7.76471,
+                                7.41176,
+                                7.05882,
+                                6.70588,
+                                6.35294,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalArmorTooltip": {
+                    "text": "10 (+75% Armadura adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "75% Armadura adicional",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalMRTooltip": {
+                    "text": "10 (+75% Resistência Mágica adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "75% Resistência Mágica adicional",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHPDamageBase": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHPDamage": {
+                            "text": "12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sejuani torna-se imune a Lentidão e recebe 10 (+75% Armadura adicional) de Armadura e 10 (+75% Resistência Mágica adicional) de Resistência Mágica após não sofrer dano de Campeões ou monstros grandes da selva por 12–6 (Nível 1–18)s.\nO primeiro Ataque contra um inimigo Atordoado por ela causa 12% da Vida máxima como Dano Mágico adicional.",
+                    "markup": "Sejuani torna-se imune a <status>Lentidão</status> e recebe <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% Armadura adicional)</number> de Armadura</scaleArmor> e <scaleMR><number of=\"TotalMRTooltip\">10 (+75% Resistência Mágica adicional)</number> de Resistência Mágica</scaleMR> após não sofrer dano de Campeões ou monstros grandes da selva por <number of=\"FrostArmorOOC\">12–6 (Nível 1–18)</number>s.<br><br>O primeiro Ataque contra um inimigo <status>Atordoado</status> por ela causa <magicDamage><number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">12%</number> da Vida máxima como Dano Mágico</magicDamage> adicional."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SejuaniQ",
+            "name": "Ataque do Ártico",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_q.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Sejuani avança em investida, lançando os inimigos pelos ares. A investida cessa após acertar um Campeão inimigo.",
+            "description": "Sejuani realiza uma investida, causando 90/140/190/240/290 (+75% PdH) de Dano Mágico aos inimigos e Arremessando-os ao ar por 0.5s. A investida se encerra após atingir um Campeão inimigo.",
+            "markup": "Sejuani realiza uma investida, causando <magicDamage><number of=\"TotalDamageTooltip\">90/140/190/240/290 (+75% PdH)</number> de Dano Mágico</magicDamage> aos inimigos e <status>Arremessando-os ao ar</status> por <number of=\"KnockupDurationTOOLTIPONLY\">0.5</number>s. A investida se encerra após atingir um Campeão inimigo.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "90/140/190/240/290"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    140,
+                    190,
+                    240,
+                    290
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "KnockupDurationTOOLTIPONLY": [
+                    0.5
+                ],
+                "MaxTravelDistance": [
+                    625
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "90/140/190/240/290 (+75% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                140,
+                                190,
+                                240,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PdH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            110,
+                            170,
+                            230,
+                            290,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "110/170/230/290/350 (+110% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        170,
+                                        230,
+                                        290,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% PdH",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sejuani realiza uma investida, causando 110/170/230/290/350 (+110% PdH) de Dano Mágico aos inimigos e Arremessando-os ao ar por 0.5s. A investida se encerra após atingir um Campeão inimigo.",
+                    "markup": "Sejuani realiza uma investida, causando <magicDamage><number of=\"TotalDamageTooltip\">110/170/230/290/350 (+110% PdH)</number> de Dano Mágico</magicDamage> aos inimigos e <status>Arremessando-os ao ar</status> por <number of=\"KnockupDurationTOOLTIPONLY\">0.5</number>s. A investida se encerra após atingir um Campeão inimigo."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SejuaniW",
+            "name": "Ira do Inverno",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Sejuani usa a maça duas vezes, causando dano e aplicando acúmulos de Congelar.",
+            "description": "Sejuani brande seu mangual, causando 5/15/25/35/45 (+30% PdH) (+4% Vida máxima) de Dano Físico e Empurrando para trás tropas e monstros da selva. Ela então o brande novamente, causando 5/25/45/65/85 (+60% PdH) (+8% Vida máxima) de Dano Físico e uma breve Lentidão aos alvos.\nAmbos os movimentos aplicam acúmulos de Congelação Permanente.",
+            "details": "Sejuani brande seu mangual, causando 5/15/25/35/45 (+30% PdH) (+4% Vida máxima) de Dano Físico e Empurrando para trás tropas e monstros da selva. Ela então o brande novamente, causando 5/25/45/65/85 (+60% PdH) (+8% Vida máxima) de Dano Físico e 75% de Lentidão aos alvos por 0.25s.\nAmbos os movimentos aplicam acúmulos de Congelação Permanente.",
+            "markup": "Sejuani brande seu mangual, causando <physicalDamage><number of=\"FirstHitDamageTooltip\">5/15/25/35/45 (+30% PdH) (+4% Vida máxima)</number> de Dano Físico</physicalDamage> e <status>Empurrando para trás</status> tropas e monstros da selva. Ela então o brande novamente, causando <physicalDamage><number of=\"SecondHitDamageTooltip\">5/25/45/65/85 (+60% PdH) (+8% Vida máxima)</number> de Dano Físico</physicalDamage> e uma breve <status>Lentidão</status> aos alvos.<br><br>Ambos os movimentos aplicam acúmulos de <spellName>Congelação Permanente</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Dano do primeiro acerto",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Dano do segundo acerto",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatioOne": [
+                    0.3
+                ],
+                "APRatioTwo": [
+                    0.6
+                ],
+                "BaseDamageOne": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BaseDamageTwo": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "HPRatioOne": [
+                    0.04
+                ],
+                "HPRatioTwo": [
+                    0.08
+                ],
+                "SlowAmount": [
+                    0.75
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "FirstHitDamageTooltip": {
+                    "text": "5/15/25/35/45 (+30% PdH) (+4% Vida máxima)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PdH",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% Vida máxima",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamageTooltip": {
+                    "text": "5/25/45/65/85 (+60% PdH) (+8% Vida máxima)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8% Vida máxima",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SejuaniE",
+            "name": "Congelamento Permanente",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_e.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                560
+            ],
+            "summary": "Sejuani congela e atordoa um Campeão inimigo que tiver o máximo de acúmulos de Congelar.",
+            "description": "Passivo: os Ataques de Campeões corpo a corpo aliados que estiverem por perto aplicam um acúmulo a Campeões e monstros da selva.\nAtivo: Sejuani causa 55/105/155/205/255 (+70% PdH) de Dano Mágico ao inimigo-alvo com 4 acúmulos e o Atordoa por 1s.",
+            "details": "Campeões Atordoados por Sejuani não podem receber acúmulos por 8s.\nInimigos Atordoados por esta Habilidade são levemente Empurrados.\nCongelamento Permanente alvejará o inimigo válido mais próximo do seu cursor (priorizando Campeões).\nEsta Habilidade Derruba os inimigos.",
+            "markup": "<spellPassive>Passivo:</spellPassive> os Ataques de Campeões corpo a corpo aliados que estiverem por perto aplicam um acúmulo a Campeões e monstros da selva.<br><br><spellPassive>Ativo:</spellPassive> Sejuani causa <magicDamage><number of=\"TotalDamage\">55/105/155/205/255 (+70% PdH)</number> de Dano Mágico</magicDamage> ao inimigo-alvo com 4 acúmulos e o <status>Atordoa</status> por <number of=\"CCDuration\">1</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "55/105/155/205/255"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AuraRange": [
+                    1100
+                ],
+                "BaseDamage": [
+                    55,
+                    105,
+                    155,
+                    205,
+                    255
+                ],
+                "CCDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerChampionCD": [
+                    8
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/105/155/205/255 (+70% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                105,
+                                155,
+                                205,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PdH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerChampionCD": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SejuaniE2",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SejuaniEPassiveMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                560
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SejuaniR",
+            "name": "Prisão Glacial",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Sejuani arremessa sua boleadeira, congelando e atordoando o primeiro Campeão que acertar, criando uma tempestade de gelo que causa lentidão aos demais inimigos.",
+            "description": "Sejuani arremessa sua boleadeira de Gelo Verdadeiro, Atordoando e revelando o primeiro Campeão inimigo que atingir por 1s e causando 125/150/175 (+40% PdH) de Dano Mágico.\nSe a boleadeira percorrer pelo menos 25% do alcance, ela Atordoa e revela por 1.5s. Ela também cria uma tempestade de gelo que causa 80% de Lentidão aos inimigos próximos por 2s. Todos os inimigos atingidos sofrem 200/300/400 (+80% PdH) de Dano Mágico.",
+            "details": "Os inimigos Atordoados sofrem dano imediatamente, e inimigos dentro da tempestade sofrem dano ao fim do efeito. Inimigos dentro da tempestade também sofrem Lentidão por mais 1s.",
+            "markup": "Sejuani arremessa sua boleadeira de Gelo Verdadeiro, <status>Atordoando</status> e revelando o primeiro Campeão inimigo que atingir por <number of=\"BaseStunDuration\">1</number>s e causando <magicDamage><number of=\"MinorDamageTooltip\">125/150/175 (+40% PdH)</number> de Dano Mágico</magicDamage>.<br><br>Se a boleadeira percorrer pelo menos 25% do alcance, ela <status>Atordoa</status> e revela por <number of=\"EmpoweredStunDuration\">1.5</number>s. Ela também cria uma tempestade de gelo que causa <number of=\"ExplosionSlowAmount\" unit=\"%\">80%</number> de <status>Lentidão</status> aos inimigos próximos por <number of=\"ZoneDuration\">2</number>s. Todos os inimigos atingidos sofrem <magicDamage><number of=\"TotalDamageTooltip\">200/300/400 (+80% PdH)</number> de Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano mínimo",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "Dano máximo",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    150,
+                    175
+                ],
+                "BaseStunDuration": [
+                    1
+                ],
+                "EmpoweredBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "EmpoweredStunDuration": [
+                    1.5
+                ],
+                "ExplosionSlowAmount": [
+                    80
+                ],
+                "ExplosionSlowDuration": [
+                    1
+                ],
+                "ZoneDuration": [
+                    2
+                ],
+                "ZoneSlowAmount": [
+                    30
+                ]
+            },
+            "formulas": {
+                "MinorDamageTooltip": {
+                    "text": "125/150/175 (+40% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                150,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PdH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "200/300/400 (+80% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PdH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SejuaniRMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Controle de Grupo",
+        "Iniciadora"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01108
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SejuaniBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "SejuaniCritAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

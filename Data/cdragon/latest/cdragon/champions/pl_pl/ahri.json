@@ -1,0 +1,788 @@
+{
+    "id": 103,
+    "alias": "Ahri",
+    "name": "Ahri",
+    "title": "Lisica o Dziewięciu Ogonach",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 21,
+        "armorPerLevel": 4.2,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AhriPassive",
+            "name": "Kradzież Esencji",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_passive.png",
+            "ranks": 1,
+            "summary": "Po zabiciu 9 stworów lub potworów Ahri się leczy.\nPo wzięciu udziału w zabójstwie wrogiego bohatera Ahri przywraca sobie większą ilość zdrowia.",
+            "description": "Zabijanie stworów lub potworów zapewnia Ahri Fragment Esencji. Po zdobyciu 9 Fragmentów Ahri zużywa je, aby odzyskać 35–95 (Poziom 1–18) (+20% mocy umiejętności) pkt. zdrowia.\nJeżeli Ahri weźmie udział w zabójstwie wrogiego bohatera w ciągu 3 sek. od zadania mu obrażeń, pożre jego Esencję, odzyskując 75–165 (Poziom 1–18) (+30% mocy umiejętności) pkt. zdrowia.",
+            "markup": "Zabijanie stworów lub potworów zapewnia Ahri Fragment Esencji. Po zdobyciu <number of=\"MaxStacks\">9</number> Fragmentów Ahri zużywa je, aby <healing>odzyskać <number of=\"MinionHeal\">35–95 (Poziom 1–18) (+20% mocy umiejętności)</number> pkt. zdrowia</healing>.<br><br>Jeżeli Ahri weźmie udział w zabójstwie wrogiego bohatera w ciągu <number of=\"TakedownWindow\">3</number> sek. od zadania mu obrażeń, pożre jego Esencję, <healing>odzyskując <number of=\"ChampionHeal\">75–165 (Poziom 1–18) (+30% mocy umiejętności)</number> pkt. zdrowia</healing>.",
+            "values": {
+                "MaxStacks": [
+                    9
+                ],
+                "TakedownWindow": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "75–165 (Poziom 1–18) (+30% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80.2941,
+                                85.5882,
+                                90.8824,
+                                96.1765,
+                                101.471,
+                                106.765,
+                                112.059,
+                                117.353,
+                                122.647,
+                                127.941,
+                                133.235,
+                                138.529,
+                                143.824,
+                                149.118,
+                                154.412,
+                                159.706,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionHeal": {
+                    "text": "35–95 (Poziom 1–18) (+20% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.5294,
+                                42.0588,
+                                45.5882,
+                                49.1176,
+                                52.6471,
+                                56.1765,
+                                59.7059,
+                                63.2353,
+                                66.7647,
+                                70.2941,
+                                73.8235,
+                                77.3529,
+                                80.8824,
+                                84.4118,
+                                87.9412,
+                                91.4706,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% mocy umiejętności",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AhriPassiveMissile",
+                    "movement": "accelerating",
+                    "speed": 1800,
+                    "minSpeed": 1200,
+                    "maxSpeed": 8000,
+                    "acceleration": 800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AhriQ",
+            "name": "Zwodnicza Kula",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                55,
+                65,
+                75,
+                85,
+                95
+            ],
+            "costText": "55/65/75/85/95 Mana",
+            "range": [
+                970
+            ],
+            "summary": "Ahri wypuszcza kulę, która następnie wraca do niej. Kula zadaje obrażenia magiczne w drodze do celu i obrażenia nieuchronne w drodze powrotnej.",
+            "description": "Ahri wypuszcza kulę, którą następnie przyciąga z powrotem do siebie, zadając 35/60/85/110/135 (+50% mocy umiejętności) pkt. obrażeń magicznych w drodze do celu i 35/60/85/110/135 (+50% mocy umiejętności) pkt. obrażeń nieuchronnych w drodze powrotnej.",
+            "markup": "Ahri wypuszcza kulę, którą następnie przyciąga z powrotem do siebie, zadając <magicDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> w drodze do celu i <trueDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% mocy umiejętności)</number> pkt. obrażeń nieuchronnych</trueDamage> w drodze powrotnej.",
+            "levelUp": [
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "55/65/75/85/95"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "35/60/85/110/135"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+50% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% mocy umiejętności",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriQMissile",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 100,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "AhriQReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 60,
+                    "width": 100,
+                    "minSpeed": 60,
+                    "maxSpeed": 2600,
+                    "acceleration": 1900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AhriW",
+            "name": "Ogniki",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Ahri zyskuje krótkotrwałą premię do prędkości ruchu i wypuszcza trzy Ogniki, które namierzają i atakują pobliskich wrogów.",
+            "description": "Ahri wypuszcza 3 Ogniki, które szukają pobliskich wrogów i zadają 40/60/80/100/120 (+40% mocy umiejętności) pkt. obrażeń magicznych, zmniejszonych do 16/24/32/40/48 (+16% mocy umiejętności) pkt. obrażeń poza pierwszym trafieniem. Ahri zyskuje również 40% prędkości ruchu zanikającej w ciągu 2 sek.",
+            "details": "Ogniki priorytetowo traktują bohaterów trafionych przez Urok, następnie wrogów zaatakowanych przez Ahri, a ostatecznie kierują się ku innym bohaterom. Stwory, które mają mniej niż 20% zdrowia, otrzymują 200% obrażeń.",
+            "markup": "Ahri wypuszcza 3 Ogniki, które szukają pobliskich wrogów i zadają <magicDamage><number of=\"SingleFireDamage\">40/60/80/100/120 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>, zmniejszonych do <magicDamage><number of=\"MultiFireDamage\">16/24/32/40/48 (+16% mocy umiejętności)</number> pkt. obrażeń</magicDamage> poza pierwszym trafieniem. Ahri zyskuje również <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">40%</number> prędkości ruchu</speed> zanikającej w ciągu <number of=\"MovementSpeedDuration\">2</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AcquisitionRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusAcquisitionRange": [
+                    725
+                ],
+                "FlameDuration": [
+                    2.5
+                ],
+                "InitialDelay": [
+                    0.25
+                ],
+                "MinionBonusDamageMultiplier": [
+                    2
+                ],
+                "MinionBonusDamageThreshold": [
+                    0.2
+                ],
+                "MovementSpeed": [
+                    0.4
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "OrbitRadius": [
+                    150
+                ],
+                "RepeatDamageMod": [
+                    0.4
+                ],
+                "SecondaryDelay": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "MultiFireDamage": {
+                    "text": "16/24/32/40/48 (+16% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                24,
+                                32,
+                                40,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% mocy umiejętności",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "SingleFireDamage": {
+                    "text": "40/60/80/100/120 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriWDamageMissile",
+                    "movement": "variable",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AhriWMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AhriE",
+            "name": "Urok",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                975
+            ],
+            "summary": "Ahri posyła całusa, który zadaje obrażenia i urzeka pierwszego trafionego wroga. Ten natychmiast przerywa używanie wszystkich umiejętności ruchowych, a następnie idzie bezbronny w stronę Ahri.",
+            "description": "Ahri posyła całusa, który urzeka pierwszego trafionego wroga na 1.2/1.35/1.5/1.65/1.8 sek. i zadaje 80/120/160/200/240 (+85% mocy umiejętności) pkt. obrażeń magicznych.",
+            "details": "Ta umiejętność powala wrogów.",
+            "markup": "Ahri posyła całusa, który <status>urzeka</status> pierwszego trafionego wroga na <number of=\"CharmDuration\">1.2/1.35/1.5/1.65/1.8</number> sek. i zadaje <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+85% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Czas działania",
+                    "text": "1.2/1.35/1.5/1.65/1.8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CharmDuration": [
+                    1.2,
+                    1.35,
+                    1.5,
+                    1.65,
+                    1.8
+                ],
+                "SlowPercent": [
+                    -0.65
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+85% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% mocy umiejętności",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriEMissile",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AhriR",
+            "name": "Widmowa Szarża",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Ahri doskakuje do przodu i wystrzeliwuje pociski esencji, zadając obrażenia pobliskim wrogom. Widmowej Szarży można użyć do trzech razy, zanim zacznie się odnawiać. Przy wzięciu udziału w zabójstwie wrogiego bohatera umiejętność zyskuje dodatkową liczbę ponownych użyć.",
+            "description": "Ahri zwinnie doskakuje, wystrzeliwując następującą liczbę pocisków esencji: 3 w stronę pobliskich wrogów (priorytetowo traktując bohaterów). Każdy pocisk zadaje 75/125/175 (+35% mocy umiejętności) pkt. obrażeń magicznych. Widmowej Szarży można użyć ponownie maksymalnie 2 razy w ciągu 15 sek.\nPochłonięcie w tym czasie Esencji bohatera za pomocą Kradzieży Esencji wydłuża czas na ponowne użycie umiejętności o maks. 10 sek. i zapewnia Ahri dodatkowy ładunek Widmowej Szarży (maks. liczba przechowywanych ładunków: 3).",
+            "markup": "Ahri zwinnie doskakuje, wystrzeliwując następującą liczbę pocisków esencji: <number of=\"RMaxTargetsPerCast\">3</number> w stronę pobliskich wrogów (priorytetowo traktując bohaterów). Każdy pocisk zadaje <magicDamage><number of=\"RCalculatedDamage\">75/125/175 (+35% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. <spellName>Widmowej Szarży</spellName> można <recast>użyć ponownie</recast> maksymalnie 2 razy w ciągu <number of=\"RRecastWindow\">15</number> sek.<br><br>Pochłonięcie w tym czasie Esencji bohatera za pomocą <spellName>Kradzieży Esencji</spellName> wydłuża czas na ponowne użycie umiejętności o maks. <number of=\"PDurationExtension\">10</number> sek. i zapewnia Ahri dodatkowy ładunek <spellName>Widmowej Szarży</spellName> (maks. liczba przechowywanych ładunków: <number of=\"RMaxCasts\">3</number>).",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "PDurationExtension": [
+                    10
+                ],
+                "RAPCoefficient": [
+                    0.35
+                ],
+                "RAcquisitionRange": [
+                    600
+                ],
+                "RBaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "RBaseDashSpeed": [
+                    1200
+                ],
+                "RDashCooldown": [
+                    1
+                ],
+                "RDashDistance": [
+                    500
+                ],
+                "RMaxCasts": [
+                    3
+                ],
+                "RMaxTargetsPerCast": [
+                    3
+                ],
+                "RRecastWindow": [
+                    15
+                ],
+                "RResetCasts": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "75/125/175 (+35% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% mocy umiejętności",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RResetCasts": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriRMissile",
+                    "speed": 1400,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilny",
+        "Obrażenia eksplozywne"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.05421
+        }
+    ],
+    "attack": {
+        "castTime": 0.2994012,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AhriBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AhriCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AhriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

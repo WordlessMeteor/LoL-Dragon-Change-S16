@@ -1,0 +1,1084 @@
+{
+    "id": 3,
+    "alias": "Galio",
+    "name": "Galio",
+    "title": "Colosse",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/3.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 126,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 40,
+        "manaRegen": 1.9,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GalioPassive",
+            "name": "Frappe colossale",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_passive.png",
+            "ranks": 1,
+            "summary": "Toutes les quelques secondes, la prochaine attaque de base de Galio inflige des dégâts magiques supplémentaires dans une zone.",
+            "description": "Les attaques de Galio ont une vitesse d'attaque accrue et infligent 15–115 (Niveau 1–18) (+100% AD) (+40% AP) (+60% résistance magique supplémentaire) pts de dégâts magiques aux ennemis proches.\nLe délai de récupération de cet effet est réduit de 3 sec quand les compétences de Galio touchent un champion ennemi ou un monstre épique (une fois par incantation).",
+            "markup": "Les attaques de Galio ont une vitesse d'attaque accrue et infligent <magicDamage><number of=\"TotalDamage\">15–115 (Niveau 1–18) (+100% AD) (+40% AP) (+60% résistance magique supplémentaire)</number> pts de dégâts magiques</magicDamage> aux ennemis proches. <br><br>Le délai de récupération de cet effet est réduit de <number of=\"ChargeRatePerHit\">3</number> sec quand les compétences de Galio touchent un champion ennemi ou un monstre épique (une fois par incantation).",
+            "values": {
+                "ChargeRatePerHit": [
+                    3
+                ],
+                "PassiveCooldown": [
+                    5
+                ]
+            },
+            "formulas": {
+                "PassiveCooldownModified": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "15–115 (Niveau 1–18) (+100% AD) (+40% AP) (+60% résistance magique supplémentaire)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                20.8824,
+                                26.7647,
+                                32.6471,
+                                38.5294,
+                                44.4118,
+                                50.2941,
+                                56.1765,
+                                62.0588,
+                                67.9412,
+                                73.8235,
+                                79.7059,
+                                85.5882,
+                                91.4706,
+                                97.3529,
+                                103.235,
+                                109.118,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "60% résistance magique supplémentaire",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GalioQ",
+            "name": "Vents de guerre",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Galio tire deux rafales de vent qui convergent pour créer une grande tornade infligeant des dégâts sur la durée.",
+            "description": "Galio tire deux rafales qui infligent 70/105/140/175/210 (+70% AP) pts de dégâts magiques chacune. Quand les rafales se croisent, elles créent une tornade géante qui inflige 8% (+4% / 100 AP) des PV max en dégâts magiques en 2 sec.",
+            "details": "Les dégâts selon les PV max sont limités à 200 contre les monstres de la jungle.",
+            "markup": "Galio tire deux rafales qui infligent <magicDamage><number of=\"QMissileDamage\">70/105/140/175/210 (+70% AP)</number> pts de dégâts magiques</magicDamage> chacune. Quand les rafales se croisent, elles créent une tornade géante qui inflige <magicDamage><number of=\"PercentSuperQDamageTT\" unit=\"%\">8% (+4% / 100 AP)</number> des PV max en dégâts magiques</magicDamage> en <number of=\"SuperQDuration\">2</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Dégâts de la rafale",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "SuperQBasePercentage": [
+                    2
+                ],
+                "SuperQDuration": [
+                    2
+                ],
+                "SuperQMonsterMaxDamage": [
+                    50
+                ],
+                "TornadoTicks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "PercentSuperQDamageTT": {
+                    "text": "8 (+4% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% AP",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "QMissileDamage": {
+                    "text": "70/105/140/175/210 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "SuperQMonsterMaxDamageTotal": {
+                    "text": "200",
+                    "parts": [
+                        {
+                            "values": [
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "{85f4c0e9}": {
+                    "text": "2 (+1% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% AP",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GalioQMissile",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQMissileR",
+                    "movement": "curve",
+                    "speed": 1400,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "GalioQSuper",
+                    "movement": "time",
+                    "width": 10,
+                    "travelTime": 2.1,
+                    "castRange": [
+                        120
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GalioW",
+            "name": "Bouclier de Durand",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                275
+            ],
+            "summary": "Galio canalise une posture défensive, ce qui ralentit ses déplacements. Au relâchement de la canalisation, Galio provoque et blesse les ennemis proches.",
+            "description": "Passive : Galio obtient un bouclier magique de 8/11/14/17/20% PV max PV après ne pas avoir subi de dégâts pendant 12/11/8 (Niveau 1/6/11) sec.\nDébut de la charge : Galio réduit les dégâts magiques subis de 25/30/35/40/45% (+4% / 100 AP) (+1% / 100 PV supplémentaires) (+8% / 100 résistance magique supplémentaire) et les dégâts physiques subis de 12.5/15/17.5/20/22.5% (+2% / 100 AP) (+0.5% / 100 PV supplémentaires) (+4% / 100 résistance magique supplémentaire) et se ralentit de 15%.\nActivation : Galio provoque les champions ennemis pendant 0.5 à 1.5 sec, inflige entre 20/30/40/50/60 (+30% AP) et 60/90/120/150/180 (+90% AP) pts de dégâts magiques, et renouvelle la réduction des dégâts pendant 2 sec. La durée, les dégâts et le rayon de la provocation augmentent avec la durée de la charge.",
+            "markup": "<spellPassive>Passive :</spellPassive> Galio obtient un <shield>bouclier magique de <number of=\"TotalPassiveShield\">8/11/14/17/20% PV max</number> PV</shield> après ne pas avoir subi de dégâts pendant <number of=\"PassiveShieldOOCTimer\">12/11/8 (Niveau 1/6/11)</number> sec.<br><br><charge>Début de la charge :</charge> Galio réduit les dégâts magiques subis de <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 AP) (+1% / 100 PV supplémentaires) (+8% / 100 résistance magique supplémentaire)</number> et les dégâts physiques subis de <number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 AP) (+0.5% / 100 PV supplémentaires) (+4% / 100 résistance magique supplémentaire)</number> et se <status>ralentit</status> de <number of=\"SelfSlowPercent\" unit=\"%\">15%</number>.<br><br><release>Activation :</release> Galio <status>provoque</status> les champions ennemis pendant <number of=\"CCDurationMin\">0.5</number> à <number of=\"CCDurationMax\">1.5</number> sec, inflige entre <magicDamage><number of=\"MinTotalDamage\">20/30/40/50/60 (+30% AP)</number></magicDamage> et <magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% AP)</number> pts de dégâts magiques</magicDamage>, et renouvelle la réduction des dégâts pendant <number of=\"DRLingerDuration\">2</number> sec. La durée, les dégâts et le rayon de la provocation augmentent avec la durée de la charge.",
+            "levelUp": [
+                {
+                    "name": "Ratio de PV du bouclier",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Réduction des dégâts magiques",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Réduction des dégâts physiques",
+                    "text": "12.5/15/17.5/20/22.5%"
+                },
+                {
+                    "name": "Dégâts maximum",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "ApRatio": [
+                    0.0004
+                ],
+                "CCDurationMax": [
+                    1.5
+                ],
+                "CCDurationMin": [
+                    0.5
+                ],
+                "DRLingerDuration": [
+                    2
+                ],
+                "DamageReductionBase": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "HpRatio": [
+                    0.0001
+                ],
+                "MRRatio": [
+                    0.0008
+                ],
+                "MaxChargeDuration": [
+                    2
+                ],
+                "MaximumWBaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MinimumWBaseDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "PassiveShieldHealthRatio": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "PhysicalDRPercent": [
+                    0.5
+                ],
+                "SelfSlowPercent": [
+                    15
+                ]
+            },
+            "formulas": {
+                "MagicDamageReduction": {
+                    "text": "25/30/35/40/45% (+4% / 100 AP) (+1% / 100 PV supplémentaires) (+8% / 100 résistance magique supplémentaire)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 AP",
+                            "values": [
+                                0.0004
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% / 100 PV supplémentaires",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "8% / 100 résistance magique supplémentaire",
+                            "values": [
+                                0.0008
+                            ]
+                        }
+                    ]
+                },
+                "MaxTotalDamage": {
+                    "text": "60/90/120/150/180 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "MinTotalDamage": {
+                    "text": "20/30/40/50/60 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "PassiveShieldOOCTimer": {
+                    "text": "12/11/8 (Niveau 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamageReduction": {
+                    "text": "12.5/15/17.5/20/22.5% (+2% / 100 AP) (+0.5% / 100 PV supplémentaires) (+4% / 100 résistance magique supplémentaire)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.125,
+                                0.15,
+                                0.175,
+                                0.2,
+                                0.225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 AP",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 PV supplémentaires",
+                            "values": [
+                                5e-05
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "4% / 100 résistance magique supplémentaire",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassiveShield": {
+                    "text": "8/11/14/17/20% PV max",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8/11/14/17/20% PV max",
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{7a7521c1}": {
+                    "text": "2500/3000/3500/4000/4500% (+400% / 100 AP) (+100% / 100 PV supplémentaires) (+800% / 100 résistance magique supplémentaire)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "400% / 100 AP",
+                            "values": [
+                                0.04
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "100% / 100 PV supplémentaires",
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "800% / 100 résistance magique supplémentaire",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{c9a870dd}": {
+                    "text": "1250/1500/1750/2000/2250% (+200% / 100 AP) (+50% / 100 PV supplémentaires) (+400% / 100 résistance magique supplémentaire)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                12.5,
+                                15,
+                                17.5,
+                                20,
+                                22.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% / 100 AP",
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "50% / 100 PV supplémentaires",
+                            "values": [
+                                0.005
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "400% / 100 résistance magique supplémentaire",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDurationMax": [
+                            1
+                        ],
+                        "PassiveShieldHealthRatio": [
+                            0.06,
+                            0.07,
+                            0.08,
+                            0.09,
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalPassiveShield": {
+                            "text": "6/7/8/9/10% PV max",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "6/7/8/9/10% PV max",
+                                    "values": [
+                                        0.06,
+                                        0.07,
+                                        0.08,
+                                        0.09,
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive : Galio obtient un bouclier magique de 6/7/8/9/10% PV max PV après ne pas avoir subi de dégâts pendant 12/11/8 (Niveau 1/6/11) sec.\nDébut de la charge : Galio réduit les dégâts magiques subis de 25/30/35/40/45% (+4% / 100 AP) (+1% / 100 PV supplémentaires) (+8% / 100 résistance magique supplémentaire) et les dégâts physiques subis de 12.5/15/17.5/20/22.5% (+2% / 100 AP) (+0.5% / 100 PV supplémentaires) (+4% / 100 résistance magique supplémentaire) et se ralentit de 15%.\nActivation : Galio provoque les champions ennemis pendant 0.5 à 1 sec, inflige entre 20/30/40/50/60 (+30% AP) et 60/90/120/150/180 (+90% AP) pts de dégâts magiques, et renouvelle la réduction des dégâts pendant 2 sec. La durée, les dégâts et le rayon de la provocation augmentent avec la durée de la charge.",
+                    "markup": "<spellPassive>Passive :</spellPassive> Galio obtient un <shield>bouclier magique de <number of=\"TotalPassiveShield\">6/7/8/9/10% PV max</number> PV</shield> après ne pas avoir subi de dégâts pendant <number of=\"PassiveShieldOOCTimer\">12/11/8 (Niveau 1/6/11)</number> sec.<br><br><charge>Début de la charge :</charge> Galio réduit les dégâts magiques subis de <number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25/30/35/40/45% (+4% / 100 AP) (+1% / 100 PV supplémentaires) (+8% / 100 résistance magique supplémentaire)</number> et les dégâts physiques subis de <number of=\"PhysicalDamageReduction\" times=\"100\" unit=\"%\">12.5/15/17.5/20/22.5% (+2% / 100 AP) (+0.5% / 100 PV supplémentaires) (+4% / 100 résistance magique supplémentaire)</number> et se <status>ralentit</status> de <number of=\"SelfSlowPercent\" unit=\"%\">15%</number>.<br><br><release>Activation :</release> Galio <status>provoque</status> les champions ennemis pendant <number of=\"CCDurationMin\">0.5</number> à <number of=\"CCDurationMax\">1</number> sec, inflige entre <magicDamage><number of=\"MinTotalDamage\">20/30/40/50/60 (+30% AP)</number></magicDamage> et <magicDamage><number of=\"MaxTotalDamage\">60/90/120/150/180 (+90% AP)</number> pts de dégâts magiques</magicDamage>, et renouvelle la réduction des dégâts pendant <number of=\"DRLingerDuration\">2</number> sec. La durée, les dégâts et le rayon de la provocation augmentent avec la durée de la charge."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                275
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GalioE",
+            "name": "Horion de la justice",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Galio fait un pas en arrière et charge, projetant en l'air le premier champion ennemi qu'il touche.",
+            "description": "Galio se jette en avant pour donner un puissant coup de poing, projetant dans les airs pendant 0.75 sec et infligeant 100/135/170/205/240 (+100% AP) pts de dégâts magiques au premier champion touché. Les autres ennemis sur son chemin subissent 80/108/136/164/192 (+80% AP) pts de dégâts magiques.\nLa ruée de Galio s'arrête au contact d'un élément du terrain.",
+            "markup": "Galio se jette en avant pour donner un puissant coup de poing, <status>projetant dans les airs</status> pendant <number of=\"KnockupDuration\">0.75</number> sec et infligeant <magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+100% AP)</number> pts de dégâts magiques</magicDamage> au premier champion touché. Les autres ennemis sur son chemin subissent <magicDamage><number of=\"PVEDamage\">80/108/136/164/192 (+80% AP)</number> pts de dégâts magiques</magicDamage>.<br><br>La ruée de Galio s'arrête au contact d'un élément du terrain.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "MinRange": [
+                    250
+                ]
+            },
+            "formulas": {
+                "PVEDamage": {
+                    "text": "80/108/136/164/192 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                108,
+                                136,
+                                164,
+                                192
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GalioR",
+            "name": "Entrée héroïque",
+            "icon": "game/assets/characters/galio/hud/icons2d/galio_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                4000,
+                4750,
+                5500
+            ],
+            "summary": "Galio désigne la position d'un allié comme zone d'atterrissage, octroyant un bouclier anti-dégâts magiques à tous les alliés dans la zone. Après un délai, Galio s'abat sur cet emplacement, projetant en l'air les ennemis proches.",
+            "description": "Galio désigne la position d'un champion allié comme zone d'atterrissage. Tous les champions alliés dans la zone reçoivent le bouclier passif de Bouclier de Durand pendant 5 sec. Galio vole ensuite vers sa zone d'atterrissage.\nQuand Galio atterrit, il projette dans les airs pendant 0.75 sec et inflige 150/250/350 (+70% AP) (+100% résistance magique supplémentaire) pts de dégâts magiques.",
+            "markup": "Galio désigne la position d'un champion allié comme zone d'atterrissage. Tous les champions alliés dans la zone reçoivent le <shield>bouclier</shield> passif de <spellName>Bouclier de Durand</spellName> pendant <number of=\"TemporaryWShieldDuration\">5</number> sec. Galio vole ensuite vers sa zone d'atterrissage.<br><br>Quand Galio atterrit, il <status>projette dans les airs</status> pendant <number of=\"StunDurationOuter\">0.75</number> sec et inflige <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% AP) (+100% résistance magique supplémentaire)</number> pts de dégâts magiques</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Portée",
+                    "text": "4000/4750/5500"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "180/160/140"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDurationOuter": [
+                    0.75
+                ],
+                "TemporaryWShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% AP) (+100% résistance magique supplémentaire)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "100% résistance magique supplémentaire",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            150,
+                            300,
+                            450
+                        ],
+                        "StunDurationOuter": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "150/300/450 (+70% AP) (+100% résistance magique supplémentaire)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        300,
+                                        450
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus magic resist",
+                                    "text": "100% résistance magique supplémentaire",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Galio désigne la position d'un champion allié comme zone d'atterrissage. Tous les champions alliés dans la zone reçoivent le bouclier passif de Bouclier de Durand pendant 5 sec. Galio vole ensuite vers sa zone d'atterrissage.\nQuand Galio atterrit, il projette dans les airs pendant 1 sec et inflige 150/300/450 (+70% AP) (+100% résistance magique supplémentaire) pts de dégâts magiques.",
+                    "markup": "Galio désigne la position d'un champion allié comme zone d'atterrissage. Tous les champions alliés dans la zone reçoivent le <shield>bouclier</shield> passif de <spellName>Bouclier de Durand</spellName> pendant <number of=\"TemporaryWShieldDuration\">5</number> sec. Galio vole ensuite vers sa zone d'atterrissage.<br><br>Quand Galio atterrit, il <status>projette dans les airs</status> pendant <number of=\"StunDurationOuter\">1</number> sec et inflige <magicDamage><number of=\"TotalDamage\">150/300/450 (+70% AP) (+100% résistance magique supplémentaire)</number> pts de dégâts magiques</magicDamage>."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.75
+            ],
+            "castRange": [
+                4000,
+                4750,
+                5500
+            ],
+            "targeting": "targetOrLocation",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mage de combat",
+        "Contrôle de foule"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02274
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GalioBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GalioCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

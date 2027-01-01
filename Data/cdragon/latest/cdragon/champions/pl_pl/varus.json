@@ -1,0 +1,1162 @@
+{
+    "id": 110,
+    "alias": "Varus",
+    "name": "Varus",
+    "title": "Strzała Odkupienia",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 575,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 105,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VarusPassive",
+            "name": "Uosobienie Zemsty",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuspassive.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "Przy zabójstwach i asystach Varus zyskuje tymczasowo premię do obrażeń od ataku i mocy umiejętności. Jest ona większa, jeśli ofiarą jest bohater.",
+            "description": "Gdy Varus zabija wroga, zyskuje 10/15/20% (Poziom 1/7/13) jedn. prędkości ataku, 14 × dodatkowa prędkość ataku pkt. obrażeń od ataku i 14 × dodatkowa prędkość ataku pkt. mocy umiejętności na 5/7/9/11 (Poziom 1/6/11/16) sek.\nUdziały w zabójstwach bohaterów zapewniają 30% jedn. prędkości ataku mogącej przekroczyć maksymalny limit prędkości ataku, 42 × dodatkowa prędkość ataku pkt. obrażeń od ataku i 42 × dodatkowa prędkość ataku pkt. mocy umiejętności.",
+            "markup": "Gdy Varus zabija wroga, zyskuje <attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (Poziom 1/7/13)</number> jedn. prędkości ataku</attackSpeed>, <scaleAD><number of=\"MinionAD\">14 × dodatkowa prędkość ataku</number> pkt. obrażeń od ataku</scaleAD> i <scaleAP><number of=\"MinionAP\">14 × dodatkowa prędkość ataku</number> pkt. mocy umiejętności</scaleAP> na <number of=\"ASDuration\">5/7/9/11 (Poziom 1/6/11/16)</number> sek.<br><br>Udziały w zabójstwach bohaterów zapewniają <attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> jedn. prędkości ataku</attackSpeed> mogącej przekroczyć maksymalny limit prędkości ataku, <scaleAD><number of=\"ChampionAD\">42 × dodatkowa prędkość ataku</number> pkt. obrażeń od ataku</scaleAD> i <scaleAP><number of=\"ChampionAP\">42 × dodatkowa prędkość ataku</number> pkt. mocy umiejętności</scaleAP>.",
+            "values": {
+                "AStoADChampion": [
+                    42
+                ],
+                "AStoADMinion": [
+                    14
+                ],
+                "AStoAPChampion": [
+                    42
+                ],
+                "AStoAPMinion": [
+                    14
+                ],
+                "NewASCap": [
+                    3.33
+                ],
+                "PassiveAS": [
+                    0.3
+                ],
+                "PassiveASMinion": [
+                    0.1
+                ],
+                "PassiveASRatio": [
+                    0.4
+                ],
+                "PassiveASRatioMinion": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ASDuration": {
+                    "text": "5/7/9/11 (Poziom 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                9,
+                                9,
+                                9,
+                                9,
+                                9,
+                                11,
+                                11,
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAD": {
+                    "text": "42 × dodatkowa prędkość ataku",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × dodatkowa prędkość ataku",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAP": {
+                    "text": "42 × dodatkowa prędkość ataku",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × dodatkowa prędkość ataku",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAS": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionAD": {
+                    "text": "14 × dodatkowa prędkość ataku",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × dodatkowa prędkość ataku",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAP": {
+                    "text": "14 × dodatkowa prędkość ataku",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × dodatkowa prędkość ataku",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAS": {
+                    "text": "10/15/20% (Poziom 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AStoADChampion": [
+                            30
+                        ],
+                        "AStoADMinion": [
+                            15
+                        ],
+                        "AStoAPChampion": [
+                            30
+                        ],
+                        "AStoAPMinion": [
+                            15
+                        ],
+                        "NewASCap": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionAD": {
+                            "text": "30 × dodatkowa prędkość ataku",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × dodatkowa prędkość ataku",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChampionAP": {
+                            "text": "30 × dodatkowa prędkość ataku",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × dodatkowa prędkość ataku",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAD": {
+                            "text": "15 × dodatkowa prędkość ataku",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × dodatkowa prędkość ataku",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAP": {
+                            "text": "15 × dodatkowa prędkość ataku",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × dodatkowa prędkość ataku",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Gdy Varus zabija wroga, zyskuje 10/15/20% (Poziom 1/7/13) jedn. prędkości ataku, 15 × dodatkowa prędkość ataku pkt. obrażeń od ataku i 15 × dodatkowa prędkość ataku pkt. mocy umiejętności na 5/7/9/11 (Poziom 1/6/11/16) sek.\nUdziały w zabójstwach bohaterów zapewniają 30% jedn. prędkości ataku mogącej przekroczyć maksymalny limit prędkości ataku, 30 × dodatkowa prędkość ataku pkt. obrażeń od ataku i 30 × dodatkowa prędkość ataku pkt. mocy umiejętności.",
+                    "markup": "Gdy Varus zabija wroga, zyskuje <attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (Poziom 1/7/13)</number> jedn. prędkości ataku</attackSpeed>, <scaleAD><number of=\"MinionAD\">15 × dodatkowa prędkość ataku</number> pkt. obrażeń od ataku</scaleAD> i <scaleAP><number of=\"MinionAP\">15 × dodatkowa prędkość ataku</number> pkt. mocy umiejętności</scaleAP> na <number of=\"ASDuration\">5/7/9/11 (Poziom 1/6/11/16)</number> sek.<br><br>Udziały w zabójstwach bohaterów zapewniają <attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> jedn. prędkości ataku</attackSpeed> mogącej przekroczyć maksymalny limit prędkości ataku, <scaleAD><number of=\"ChampionAD\">30 × dodatkowa prędkość ataku</number> pkt. obrażeń od ataku</scaleAD> i <scaleAP><number of=\"ChampionAP\">30 × dodatkowa prędkość ataku</number> pkt. mocy umiejętności</scaleAP>."
+                },
+                "KIWI": {
+                    "values": {
+                        "NewASCap": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castRange": [
+                650
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "VarusQ",
+            "name": "Przebijająca Strzała",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusq.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Varus przygotowuje się i wykonuje potężny strzał, zyskując tym większą premię do zasięgu i obrażeń, im dłużej przygotowywał się do strzału.",
+            "description": "Ładowanie: Varus naciąga cięciwę przed oddaniem kolejnego strzału, spowalniając się o 20%. Jeśli Varus nie wystrzeli przez 4 sek., anuluje umiejętność i odzyska 50% jej kosztu many.\nWypuszczenie: Varus wypuszcza strzałę, zadając 50/100/150/200/250 (+80% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych, zmniejszonych o 15% za każdego trafionego wroga (min. 33%). Efekty obrażeń i detonacji Rozkładu są zwiększone do maks. 70%, zależnie od czasu ładowania (do 85/170/255/340/425 (+136% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych).",
+            "markup": "<attention>Ładowanie:</attention> Varus naciąga cięciwę przed oddaniem kolejnego strzału, <status>spowalniając</status> się o <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. Jeśli Varus nie wystrzeli przez <number of=\"MaxChannelDuration\">4</number> sek., anuluje umiejętność i odzyska <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> jej kosztu many.<br><br><attention>Wypuszczenie:</attention> Varus wypuszcza strzałę, zadając <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+80% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>, zmniejszonych o <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> za każdego trafionego wroga (min. <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Efekty obrażeń i detonacji <keywordMajor>Rozkładu</keywordMajor> są zwiększone do maks. <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>, zależnie od czasu ładowania (do <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+136% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamageMin": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "CDRefund": [
+                    3
+                ],
+                "FalloffPercent": [
+                    0.15
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "MaxChannelAmp": [
+                    0.7
+                ],
+                "MaxChannelDuration": [
+                    4
+                ],
+                "MinDamagePercent": [
+                    0.33
+                ],
+                "MoveSpeedMod": [
+                    -0.2
+                ],
+                "tADRatioMin": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamageMax": {
+                    "text": "85/170/255/340/425 (+136% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                170,
+                                255,
+                                340,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "136% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1.36
+                            ]
+                        }
+                    ]
+                },
+                "{b3ef3984}": {
+                    "text": "50/100/150/200/250 (+80% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ładowanie: Varus naciąga cięciwę przed oddaniem kolejnego strzału, spowalniając się o 20%. Jeśli Varus nie wystrzeli przez 4 sek., anuluje umiejętność i odzyska 50% jej kosztu many.\nWypuszczenie: Varus wypuszcza strzałę, zadając 50/100/150/200/250 (+90% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych, zmniejszonych o 15% za każdego trafionego wroga (min. 33%). Efekty obrażeń i detonacji Rozkładu są zwiększone do maks. 70%, zależnie od czasu ładowania (do 85/170/255/340/425 (+153% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych).",
+                    "markup": "<attention>Ładowanie:</attention> Varus naciąga cięciwę przed oddaniem kolejnego strzału, <status>spowalniając</status> się o <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. Jeśli Varus nie wystrzeli przez <number of=\"MaxChannelDuration\">4</number> sek., anuluje umiejętność i odzyska <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> jej kosztu many.<br><br><attention>Wypuszczenie:</attention> Varus wypuszcza strzałę, zadając <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>, zmniejszonych o <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> za każdego trafionego wroga (min. <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Efekty obrażeń i detonacji <keywordMajor>Rozkładu</keywordMajor> są zwiększone do maks. <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>, zależnie od czasu ładowania (do <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>)."
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ładowanie: Varus naciąga cięciwę przed oddaniem kolejnego strzału, spowalniając się o 20%. Jeśli Varus nie wystrzeli przez 4 sek., anuluje umiejętność i odzyska 50% jej kosztu many.\nWypuszczenie: Varus wypuszcza strzałę, zadając 50/100/150/200/250 (+90% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych, zmniejszonych o 15% za każdego trafionego wroga (min. 33%). Efekty obrażeń i detonacji Rozkładu są zwiększone do maks. 70%, zależnie od czasu ładowania (do 85/170/255/340/425 (+153% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych).",
+                    "markup": "<attention>Ładowanie:</attention> Varus naciąga cięciwę przed oddaniem kolejnego strzału, <status>spowalniając</status> się o <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. Jeśli Varus nie wystrzeli przez <number of=\"MaxChannelDuration\">4</number> sek., anuluje umiejętność i odzyska <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> jej kosztu many.<br><br><attention>Wypuszczenie:</attention> Varus wypuszcza strzałę, zadając <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>, zmniejszonych o <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> za każdego trafionego wroga (min. <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Efekty obrażeń i detonacji <keywordMajor>Rozkładu</keywordMajor> są zwiększone do maks. <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number>, zależnie od czasu ładowania (do <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>)."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VarusW",
+            "name": "Kołczan Rozkładu",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusw.png",
+            "ranks": 5,
+            "cooldown": [
+                40
+            ],
+            "costText": "Darmowa",
+            "range": [
+                750
+            ],
+            "summary": "Biernie: Podstawowe ataki Varusa zadają dodatkowe obrażenia magiczne i nakładają Rozkład. Inne umiejętności Varusa detonują Rozkład, zadając obrażenia magiczne zależne od maksymalnego zdrowia celu. Użycie: Varus wzmacnia swoją następną Przebijającą Strzałę.",
+            "description": "Biernie: Ataki Varusa zadają dodatkowo 4/10/16/22/28 (+30% mocy umiejętności) (+20% dodatkowych obrażeń od ataku) pkt. obrażeń magicznych i nakładają ładunek Rozkładu na 6 sek. (maksymalna liczba ładunków: 3).\nInne umiejętności Varusa detonują Rozkład, za każdy ładunek zadając obrażenia magiczne równe 2.5/3/3.5/4/4.5% (+1.4% / 100 mocy umiejętności) maksymalnego zdrowia celu (nie więcej niż 7.5/9/10.5/12/13.5% (+4.2% / 100 mocy umiejętności) maksymalnego zdrowia celu). Detonacja Rozkładu na bohaterach lub potężnych potworach skraca czasy odnowienia podstawowych umiejętności Varusa o 11% ich maksymalnego czasu odnowienia za każdy ładunek.\nUżycie: Następna Przebijająca Strzała Varusa zadaje dodatkowo obrażenia magiczne równe 6/7/8/9/10% brakującego zdrowia celu, zwiększone do obrażeń magicznych równych maks. 10.2/11.9/13.6/15.3/17% brakującego zdrowia zależnie od czasu ładowania.",
+            "details": "Bierne obrażenia detonacji Rozkładu zadają maks. 120 pkt. obrażeń przeciwko potworom z dżungli za każdy ładunek.",
+            "markup": "<spellPassive>Biernie:</spellPassive> Ataki Varusa zadają dodatkowo <magicDamage><number of=\"OnHitDamage\">4/10/16/22/28 (+30% mocy umiejętności) (+20% dodatkowych obrażeń od ataku)</number> pkt. obrażeń magicznych</magicDamage> i nakładają ładunek <keywordMajor>Rozkładu</keywordMajor> na <number of=\"DebuffDuration\">6</number> sek. (maksymalna liczba ładunków: <number of=\"MaxStacks\">3</number>).<br><br>Inne umiejętności Varusa detonują <keywordMajor>Rozkład</keywordMajor>, za każdy ładunek zadając <magicDamage>obrażenia magiczne równe <number of=\"PercentHPPerStack\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.4% / 100 mocy umiejętności)</number> maksymalnego zdrowia celu</magicDamage> (nie więcej niż <magicDamage><number of=\"MaxPercentHPPerStack\" times=\"100\" unit=\"%\">7.5/9/10.5/12/13.5% (+4.2% / 100 mocy umiejętności)</number> maksymalnego zdrowia celu</magicDamage>). Detonacja <keywordMajor>Rozkładu</keywordMajor> na bohaterach lub potężnych potworach skraca czasy odnowienia podstawowych umiejętności Varusa o <number of=\"CDRPerBlightStack\" times=\"100\" unit=\"%\">11%</number> ich maksymalnego czasu odnowienia za każdy ładunek.<br><br><spellActive>Użycie:</spellActive> Następna <spellName>Przebijająca Strzała</spellName> Varusa zadaje dodatkowo <magicDamage>obrażenia magiczne równe <number of=\"QEmpowerPercentHP\" times=\"100\" unit=\"%\">6/7/8/9/10%</number> brakującego zdrowia celu</magicDamage>, zwiększone do <magicDamage>obrażeń magicznych równych maks. <number of=\"MaxQEmpowerPercentHP\" times=\"100\" unit=\"%\">10.2/11.9/13.6/15.3/17%</number> brakującego zdrowia</magicDamage> zależnie od czasu ładowania.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia przy trafieniu",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "Obrażenia od maksymalnego zdrowia",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "Obrażenia od brakującego zdrowia",
+                    "text": "6/7/8/9/10%"
+                }
+            ],
+            "values": {
+                "BasePercentHPPerStack": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "CDRPerBlightStack": [
+                    0.11
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "MaxMonsterDamage": [
+                    120
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "OnHitADRatio": [
+                    0.2
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "QEmpowerMonsterCap": [
+                    360
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxChargeHPDamage": [
+                    1.7
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ],
+                "VarusWOnHitDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "WQHealthDamage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "MaxPercentHPPerStack": {
+                    "text": "7.5/9/10.5/12/13.5% (+4.2% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075,
+                                0.09,
+                                0.105,
+                                0.12,
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.2% / 100 mocy umiejętności",
+                            "values": [
+                                0.00042
+                            ]
+                        }
+                    ]
+                },
+                "MaxQEmpowerPercentHP": {
+                    "text": "10.2/11.9/13.6/15.3/17%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.102,
+                                0.119,
+                                0.136,
+                                0.153,
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "4/10/16/22/28 (+30% mocy umiejętności) (+20% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% mocy umiejętności",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPPerStack": {
+                    "text": "2.5/3/3.5/4/4.5% (+1.4% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.4% / 100 mocy umiejętności",
+                            "values": [
+                                0.00014
+                            ]
+                        }
+                    ]
+                },
+                "QEmpowerPercentHP": {
+                    "text": "6/7/8/9/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VarusE",
+            "name": "Grad Strzał",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuse.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Varus wystrzeliwuje grad strzał, które zadają obrażenia fizyczne i plugawią dany obszar. Splugawiona ziemia spowalnia wrogów oraz osłabia ich efekty samoleczenia i regenerację.",
+            "description": "Varus wystrzeliwuje grad strzał, które zadają 60/90/120/150/180 (+90% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i plugawią dany obszar na 4 sek., spowalniając wrogów o 30/35/40/45/50% i nakładając na nich Głębokie Rany o wartości 40%.",
+            "details": "Głębokie Rany osłabiają efektywność leczenia i regeneracji.",
+            "markup": "Varus wystrzeliwuje grad strzał, które zadają <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+90% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i plugawią dany obszar na <number of=\"GroundDuration\">4</number> sek., <status>spowalniając</status> wrogów o <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> i nakładając na nich Głębokie Rany o wartości <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Spowolnienie",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BonusADRatio": [
+                    0.9
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    0.5
+                ],
+                "GroundDuration": [
+                    4
+                ],
+                "SlowPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+90% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/90/120/150/180 (+110% dodatkowych obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Varus wystrzeliwuje grad strzał, które zadają 60/90/120/150/180 (+110% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych i plugawią dany obszar na 4 sek., spowalniając wrogów o 30/35/40/45/50% i nakładając na nich Głębokie Rany o wartości 40%.",
+                    "markup": "Varus wystrzeliwuje grad strzał, które zadają <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+110% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i plugawią dany obszar na <number of=\"GroundDuration\">4</number> sek., <status>spowalniając</status> wrogów o <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> i nakładając na nich Głębokie Rany o wartości <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>."
+                }
+            },
+            "castTime": 0.2419,
+            "missiles": [
+                {
+                    "spell": "VarusEMissileDummy",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "VarusEMissileDummyMedium",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VarusR",
+            "name": "Łańcuch Zepsucia",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Varus wysyła mackę zepsucia, która unieruchamia pierwszego trafionego wrogiego bohatera i rozprzestrzenia się na pobliskich, niezainfekowanych bohaterów, unieruchamiając ich.",
+            "description": "Varus wysyła mackę spaczenia, unieruchamiając pierwszego trafionego bohatera na 2 sek. i zadając 150/250/350 (+100% mocy umiejętności) pkt. obrażeń magicznych. Unieruchomieni wrogowie otrzymują w czasie działania umiejętności następującą liczbę ładunków Rozkładu: 3.\nSpaczenie rozprzestrzenia się z celu na niezainfekowanych wrogich bohaterów. Jeśli ich dosięgnie, otrzymają tyle samo obrażeń i zostaną unieruchomieni.",
+            "markup": "Varus wysyła mackę spaczenia, <status>unieruchamiając</status> pierwszego trafionego bohatera na <number of=\"RootDuration\">2</number> sek. i zadając <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage>. <status>Unieruchomieni</status> wrogowie otrzymują w czasie działania umiejętności następującą liczbę ładunków <keywordMajor>Rozkładu</keywordMajor>: <number of=\"PassiveStacks\">3</number>.<br><br>Spaczenie rozprzestrzenia się z celu na niezainfekowanych wrogich bohaterów. Jeśli ich dosięgnie, otrzymają tyle samo obrażeń i zostaną <status>unieruchomieni</status>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "PassiveStacks": [
+                    3
+                ],
+                "PassiveStacksAdded": [
+                    3
+                ],
+                "RootDuration": [
+                    2
+                ],
+                "TimeBetweenStackAddition": [
+                    0.5
+                ],
+                "VarusRLeashTimer": [
+                    1.75
+                ],
+                "VarusRTargetAcquisitionRange": [
+                    650
+                ],
+                "VarusRTargetLeashRange": [
+                    600
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daleki zasięg",
+        "Atak podstawowy"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01706
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VarusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VarusCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

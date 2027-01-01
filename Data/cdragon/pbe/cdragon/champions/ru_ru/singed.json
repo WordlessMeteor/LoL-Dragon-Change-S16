@@ -1,0 +1,733 @@
+{
+    "id": 27,
+    "alias": "Singed",
+    "name": "Синджед",
+    "title": "Безумный химик",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/27.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 300,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.7,
+        "attackSpeedPerLevel": 1.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 96,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SingedP",
+            "name": "Ядовитый слипстрим",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_passive.png",
+            "ranks": 1,
+            "range": [
+                225
+            ],
+            "summary": "Синджед ускоряется при прохождении рядом с чемпионами, ненадолго увеличивая свою скорость передвижения.",
+            "description": "Синджед ускоряется при прохождении рядом с союзными или вражескими чемпионами, увеличивая свою скорость передвижения на 25% на 2 сек. Перезарядка эффекта для каждого чемпиона - 8 сек.",
+            "markup": "Синджед ускоряется при прохождении рядом с союзными или вражескими чемпионами, увеличивая свою <speed>скорость передвижения на <number of=\"MSPercent\" times=\"100\" unit=\"%\">25%</number></speed> на <number of=\"MSDuration\">2</number> сек. Перезарядка эффекта для каждого чемпиона - <number of=\"PerTargetCD\">8</number> сек.",
+            "values": {
+                "MSDuration": [
+                    2
+                ],
+                "MSPercent": [
+                    0.25
+                ],
+                "PerTargetCD": [
+                    8
+                ],
+                "TriggerArea": [
+                    225
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "Синджед ускоряется при прохождении рядом с союзными или вражескими чемпионами, увеличивая свою скорость передвижения на 20% на 2 сек. Перезарядка эффекта для каждого чемпиона - 10 сек.",
+                    "markup": "Синджед ускоряется при прохождении рядом с союзными или вражескими чемпионами, увеличивая свою <speed>скорость передвижения на <number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number></speed> на <number of=\"MSDuration\">2</number> сек. Перезарядка эффекта для каждого чемпиона - <number of=\"PerTargetCD\">10</number> сек."
+                },
+                "KIWI": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "Синджед ускоряется при прохождении рядом с союзными или вражескими чемпионами, увеличивая свою скорость передвижения на 20% на 2 сек. Перезарядка эффекта для каждого чемпиона - 10 сек.",
+                    "markup": "Синджед ускоряется при прохождении рядом с союзными или вражескими чемпионами, увеличивая свою <speed>скорость передвижения на <number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number></speed> на <number of=\"MSDuration\">2</number> сек. Перезарядка эффекта для каждого чемпиона - <number of=\"PerTargetCD\">10</number> сек."
+                }
+            },
+            "castRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PoisonTrail",
+            "name": "Ядовитый след",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_q.png",
+            "ranks": 5,
+            "cost": [
+                13
+            ],
+            "costText": "13 маны в секунду",
+            "range": [
+                20
+            ],
+            "summary": "Синджед оставляет позади себя ядовитый след, который наносит урон всем попавшим в него врагам.",
+            "description": "Переключение: Синджед оставляет позади себя ядовитый след, который наносит 20/30/40/50/60 (+42.5% силы умений) магического урона в секунду.",
+            "details": "Продолжительность существования облака: 3.25 сек.\nПродолжительность действия яда: 2 сек.\nПримерный общий урон: 95/142.5/190/237.5/285 (+201.88% силы умений) ед. магического урона.\nЕсли миньона, на которого действует ''Ядовитый след'', убивает другой миньон, убийство засчитывается Синджеду.",
+            "markup": "<toggle>Переключение:</toggle> Синджед оставляет позади себя ядовитый след, который наносит <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+42.5% силы умений)</number> магического урона</magicDamage> в секунду.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.425
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "CloudDuration": [
+                    3.25
+                ],
+                "DamagePerTick": [
+                    0
+                ],
+                "MaxLingerTicks": [
+                    8
+                ],
+                "PoisonDuration": [
+                    2
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "ToggleCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ApproximateTotalDamageTooltip": {
+                    "text": "95/142.5/190/237.5/285 (+201.88% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                142.5,
+                                190,
+                                237.5,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "201.88% силы умений",
+                            "values": [
+                                2.01875
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "20/30/40/50/60 (+42.5% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42.5% силы умений",
+                            "values": [
+                                0.425
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.325
+                        ],
+                        "BaseDamagePerSecond": [
+                            15,
+                            22.5,
+                            30,
+                            37.5,
+                            45
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "71.25/106.88/142.5/178.13/213.75 (+154.38% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.25,
+                                        106.875,
+                                        142.5,
+                                        178.125,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "154.38% силы умений",
+                                    "values": [
+                                        1.54375
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "15/22.5/30/37.5/45 (+32.5% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "32.5% силы умений",
+                                    "values": [
+                                        0.325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Переключение: Синджед оставляет позади себя ядовитый след, который наносит 15/22.5/30/37.5/45 (+32.5% силы умений) магического урона в секунду.",
+                    "markup": "<toggle>Переключение:</toggle> Синджед оставляет позади себя ядовитый след, который наносит <magicDamage><number of=\"DamagePerSecond\">15/22.5/30/37.5/45 (+32.5% силы умений)</number> магического урона</magicDamage> в секунду."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.375
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "95/142.5/190/237.5/285 (+178.13% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        95,
+                                        142.5,
+                                        190,
+                                        237.5,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "178.13% силы умений",
+                                    "values": [
+                                        1.78125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "20/30/40/50/60 (+37.5% силы умений)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "37.5% силы умений",
+                                    "values": [
+                                        0.375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Переключение: Синджед оставляет позади себя ядовитый след, который наносит 20/30/40/50/60 (+37.5% силы умений) магического урона в секунду.",
+                    "markup": "<toggle>Переключение:</toggle> Синджед оставляет позади себя ядовитый след, который наносит <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+37.5% силы умений)</number> магического урона</magicDamage> в секунду."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MegaAdhesive",
+            "name": "Мегаклей",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Мана",
+            "range": [
+                1000
+            ],
+            "summary": "Синджед разбивает о землю флакон мегаклея. Враги, проходящие по клею, замедляются и теряют способность использовать умения перемещения.",
+            "description": "Синджед бросает склянку с клейкой субстанцией, парализуя и замедляя врагов в области действия на 50/55/60/65/70% на 3 сек.",
+            "markup": "Синджед бросает склянку с клейкой субстанцией, <status>парализуя</status> и <status>замедляя</status> врагов в области действия на <number of=\"SlowPercent\" unit=\"%\">50/55/60/65/70%</number> на <number of=\"WDuration\">3</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Замедление",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DelayExecute": [
+                    0.375
+                ],
+                "Radius": [
+                    0
+                ],
+                "SlowPercent": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "WDuration": [
+                    3
+                ],
+                "WRadius": [
+                    265
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Fling",
+            "name": "Бросок",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Мана",
+            "range": [
+                125
+            ],
+            "summary": "Синджед перебрасывает выбранного противника за спину, нанося ему урон. Если враг приземляется в липкой зоне, созданной Мегаклеем, он обездвиживается.",
+            "description": "Синджед перебрасывает врага через плечо, нанося магический урон в размере 50/60/70/80/90 (+55% силы умений) ед. плюс 6/6.5/7/7.5/8% от макс. запаса здоровья.\nЕсли Синджед бросает цель в Мегаклей, она обездвиживается на 1/1.25/1.5/1.75/2 сек.",
+            "details": "Максимальный урон от здоровья против миньонов и лесных монстров - 300.",
+            "markup": "Синджед перебрасывает врага через плечо, нанося <magicDamage>магический урон в размере <number of=\"BaseDamage\">50/60/70/80/90 (+55% силы умений)</number> ед. плюс <number of=\"MaxHPDamage\" unit=\"%\">6/6.5/7/7.5/8%</number> от макс. запаса здоровья</magicDamage>.<br><br>Если Синджед бросает цель в <spellName>Мегаклей</spellName>, она <status>обездвиживается</status> на <number of=\"RootDuration\">1/1.25/1.5/1.75/2</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Коэффициент урона от макс. запаса здоровья",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "Продолжительность обездвиживания",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "FlingDistance": [
+                    420
+                ],
+                "MaxHPDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "NonChampionDamageCap": [
+                    300
+                ],
+                "RootDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "50/60/70/80/90 (+55% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% силы умений",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                125
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "InsanityPotion",
+            "name": "Зелье безумия",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                20
+            ],
+            "summary": "Синджед выпивает мощное зелье, и его боевые показатели увеличиваются, а Ядовитый след начинает накладывать Страшные раны.",
+            "description": "Синджед выпивает мощное химическое зелье, которое увеличивает его силу умений, прочность брони, сопротивление магии, скорость передвижения, восстановление здоровья и восстановление маны на 25/55/85. Эффект действует 25 сек. Когда он активен, Ядовитый след Синджеда накладывает Страшные раны (40%) на 1 сек.",
+            "markup": "Синджед выпивает мощное химическое зелье, которое увеличивает его <scaleAP>силу умений</scaleAP>, прочность <scaleArmor>брони</scaleArmor>, <scaleMR>сопротивление магии</scaleMR>, <speed>скорость передвижения</speed>, <healing>восстановление здоровья</healing> и <scaleMana>восстановление маны</scaleMana> на <number of=\"StatAmount\">25/55/85</number>. Эффект действует <number of=\"Duration\">25</number> сек. Когда он активен, <spellName>Ядовитый след</spellName> Синджеда накладывает Страшные раны (<number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>) на <number of=\"GrievousDuration\">1</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Улучшение показателей",
+                    "text": "25/55/85"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    25
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    1
+                ],
+                "StatAmount": [
+                    25,
+                    55,
+                    85
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StatAmount": [
+                            30,
+                            55,
+                            80
+                        ]
+                    },
+                    "description": "Синджед выпивает мощное химическое зелье, которое увеличивает его силу умений, прочность брони, сопротивление магии, скорость передвижения, восстановление здоровья и восстановление маны на 30/55/80. Эффект действует 25 сек. Когда он активен, Ядовитый след Синджеда накладывает Страшные раны (40%) на 1 сек.",
+                    "markup": "Синджед выпивает мощное химическое зелье, которое увеличивает его <scaleAP>силу умений</scaleAP>, прочность <scaleArmor>брони</scaleArmor>, <scaleMR>сопротивление магии</scaleMR>, <speed>скорость передвижения</speed>, <healing>восстановление здоровья</healing> и <scaleMana>восстановление маны</scaleMana> на <number of=\"StatAmount\">30/55/80</number>. Эффект действует <number of=\"Duration\">25</number> сек. Когда он активен, <spellName>Ядовитый след</spellName> Синджеда накладывает Страшные раны (<number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number>) на <number of=\"GrievousDuration\">1</number> сек."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Боевой маг",
+        "Период. урон"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01047
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SingedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 700
+        },
+        {
+            "kind": "critical",
+            "spell": "SingedCritAttack",
+            "spellSpeed": 700
+        },
+        {
+            "kind": "extra",
+            "spell": "SingedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

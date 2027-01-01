@@ -1,0 +1,859 @@
+{
+    "id": 113,
+    "alias": "Sejuani",
+    "name": "瑟庄妮",
+    "title": "北地之怒",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/113.png",
+    "resource": "法力",
+    "stats": {
+        "armor": 34,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SejuaniPassive",
+            "name": "北地之怒",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_passive.png",
+            "ranks": 1,
+            "summary": "在脱离战斗后，瑟庄妮会获得冰霜护甲，冰川护甲可提供护甲、魔法抗性和免疫减速。当瑟庄妮受到伤害后，冰霜护甲会存留一小段时间。瑟庄妮可以伤害一名被晕眩的敌人来击碎它，从而造成巨量魔法伤害。",
+            "description": "在不承受来自英雄或大型野怪的伤害12–6 (等级 1–18)秒后，瑟庄妮会免疫减速效果并获得10 (+75% 额外护甲)护甲和10 (+75% 额外魔法抗性)魔法抗性。\n瑟庄妮对被她晕眩的敌人进行的第一次攻击会造成额外的10%最大生命值的魔法伤害。",
+            "details": "对史诗级野怪的百分比生命值伤害封顶值为250。\n在受到来自英雄或大型野怪的伤害后，防御效果会存留3秒。",
+            "markup": "在不承受来自英雄或大型野怪的伤害<number of=\"FrostArmorOOC\">12–6 (等级 1–18)</number>秒后，瑟庄妮会免疫<status>减速</status>效果并获得<scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% 额外护甲)</number>护甲</scaleArmor>和<scaleMR><number of=\"TotalMRTooltip\">10 (+75% 额外魔法抗性)</number>魔法抗性</scaleMR>。<br><br>瑟庄妮对被她<status>晕眩</status>的敌人进行的第一次攻击会造成额外的<magicDamage><number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">10%</number>最大生命值的魔法伤害</magicDamage>。",
+            "values": {
+                "BonusArmorBase": [
+                    10
+                ],
+                "BonusArmorRatio": [
+                    0.75
+                ],
+                "BonusMRBase": [
+                    10
+                ],
+                "BonusMRRatio": [
+                    0.75
+                ],
+                "EpicMonsterCap": [
+                    250
+                ],
+                "FrostArmorDuration": [
+                    3
+                ],
+                "PercentHPDamageBase": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "FrostArmorOOC": {
+                    "text": "12–6 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                11.6471,
+                                11.2941,
+                                10.9412,
+                                10.5882,
+                                10.2353,
+                                9.88235,
+                                9.52941,
+                                9.17647,
+                                8.82353,
+                                8.47059,
+                                8.11765,
+                                7.76471,
+                                7.41176,
+                                7.05882,
+                                6.70588,
+                                6.35294,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalArmorTooltip": {
+                    "text": "10 (+75% 额外护甲)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "75% 额外护甲",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalMRTooltip": {
+                    "text": "10 (+75% 额外魔法抗性)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "75% 额外魔法抗性",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHPDamageBase": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHPDamage": {
+                            "text": "12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "在不承受来自英雄或大型野怪的伤害12–6 (等级 1–18)秒后，瑟庄妮会免疫减速效果并获得10 (+75% 额外护甲)护甲和10 (+75% 额外魔法抗性)魔法抗性。\n瑟庄妮对被她晕眩的敌人进行的第一次攻击会造成额外的12%最大生命值的魔法伤害。",
+                    "markup": "在不承受来自英雄或大型野怪的伤害<number of=\"FrostArmorOOC\">12–6 (等级 1–18)</number>秒后，瑟庄妮会免疫<status>减速</status>效果并获得<scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% 额外护甲)</number>护甲</scaleArmor>和<scaleMR><number of=\"TotalMRTooltip\">10 (+75% 额外魔法抗性)</number>魔法抗性</scaleMR>。<br><br>瑟庄妮对被她<status>晕眩</status>的敌人进行的第一次攻击会造成额外的<magicDamage><number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">12%</number>最大生命值的魔法伤害</magicDamage>。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SejuaniQ",
+            "name": "极寒突袭",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_q.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 法力",
+            "range": [
+                650
+            ],
+            "summary": "瑟庄妮向前冲锋，将敌人击飞至空中。冲锋会在命中一名敌方英雄后停止。",
+            "description": "瑟庄妮冲锋，对敌人造成90/140/190/240/290 (+75% 法术强度)魔法伤害并击飞敌人0.5秒。该冲锋会在命中一名敌方英雄后停止。",
+            "markup": "瑟庄妮冲锋，对敌人造成<magicDamage><number of=\"TotalDamageTooltip\">90/140/190/240/290 (+75% 法术强度)</number>魔法伤害</magicDamage>并<status>击飞</status>敌人<number of=\"KnockupDurationTOOLTIPONLY\">0.5</number>秒。该冲锋会在命中一名敌方英雄后停止。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "90/140/190/240/290"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    140,
+                    190,
+                    240,
+                    290
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "KnockupDurationTOOLTIPONLY": [
+                    0.5
+                ],
+                "MaxTravelDistance": [
+                    625
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "90/140/190/240/290 (+75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                140,
+                                190,
+                                240,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            110,
+                            170,
+                            230,
+                            290,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "110/170/230/290/350 (+110% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        170,
+                                        230,
+                                        290,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% 法术强度",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "瑟庄妮冲锋，对敌人造成110/170/230/290/350 (+110% 法术强度)魔法伤害并击飞敌人0.5秒。该冲锋会在命中一名敌方英雄后停止。",
+                    "markup": "瑟庄妮冲锋，对敌人造成<magicDamage><number of=\"TotalDamageTooltip\">110/170/230/290/350 (+110% 法术强度)</number>魔法伤害</magicDamage>并<status>击飞</status>敌人<number of=\"KnockupDurationTOOLTIPONLY\">0.5</number>秒。该冲锋会在命中一名敌方英雄后停止。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SejuaniW",
+            "name": "凛冬之怒",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 法力",
+            "range": [
+                600
+            ],
+            "summary": "瑟庄妮两次挥舞她的链枷，造成伤害、减速敌人并施加霜冻层数。",
+            "description": "瑟庄妮挥击她的链枷，造成5/15/25/35/45 (+30% 法术强度) (+4% 最大生命值)物理伤害并击退小兵和野怪。然后她会再次挥击，造成5/25/45/65/85 (+60% 法术强度) (+8% 最大生命值)物理伤害并暂时减速目标。\n两段挥击都会施加永冻效果。",
+            "details": "瑟庄妮挥击她的链枷，造成5/15/25/35/45 (+30% 法术强度) (+4% 最大生命值)物理伤害并击退小兵和野怪。然后她会再次挥击，造成5/25/45/65/85 (+60% 法术强度) (+8% 最大生命值)物理伤害并暂时减速目标75%，持续0.25秒。\n两段挥击都会施加永冻效果。",
+            "markup": "瑟庄妮挥击她的链枷，造成<physicalDamage><number of=\"FirstHitDamageTooltip\">5/15/25/35/45 (+30% 法术强度) (+4% 最大生命值)</number>物理伤害</physicalDamage>并<status>击退</status>小兵和野怪。然后她会再次挥击，造成<physicalDamage><number of=\"SecondHitDamageTooltip\">5/25/45/65/85 (+60% 法术强度) (+8% 最大生命值)</number>物理伤害</physicalDamage>并暂时<status>减速</status>目标。<br><br>两段挥击都会施加<spellName>永冻</spellName>效果。",
+            "levelUp": [
+                {
+                    "name": "第一次命中伤害",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "第二次命中伤害",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatioOne": [
+                    0.3
+                ],
+                "APRatioTwo": [
+                    0.6
+                ],
+                "BaseDamageOne": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BaseDamageTwo": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "HPRatioOne": [
+                    0.04
+                ],
+                "HPRatioTwo": [
+                    0.08
+                ],
+                "SlowAmount": [
+                    0.75
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "FirstHitDamageTooltip": {
+                    "text": "5/15/25/35/45 (+30% 法术强度) (+4% 最大生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% 最大生命值",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamageTooltip": {
+                    "text": "5/25/45/65/85 (+60% 法术强度) (+8% 最大生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8% 最大生命值",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SejuaniE",
+            "name": "永冻领域",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_e.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 法力",
+            "range": [
+                560
+            ],
+            "summary": "瑟庄妮冻结并晕眩一名叠满了霜冻层数的敌方英雄。",
+            "description": "被动：附近近战友方英雄的攻击会对英雄和野怪施加一层效果。\n主动：瑟庄妮对带有4层此效果的目标敌人造成55/105/155/205/255 (+70% 法术强度)魔法伤害并使其晕眩1秒。",
+            "details": "被瑟庄妮晕眩的英雄在8秒内不会获得此效果。\n被这个技能晕眩的敌人会被略微击退。\n【永冻领域】将以距你鼠标指针最近的有效敌人选为目标(优先选择英雄)。\n这个技能会使敌人中断位移。",
+            "markup": "<spellPassive>被动：</spellPassive>附近近战友方英雄的攻击会对英雄和野怪施加一层效果。<br><br><spellPassive>主动：</spellPassive>瑟庄妮对带有4层此效果的目标敌人造成<magicDamage><number of=\"TotalDamage\">55/105/155/205/255 (+70% 法术强度)</number>魔法伤害</magicDamage>并使其<status>晕眩</status><number of=\"CCDuration\">1</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "55/105/155/205/255"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AuraRange": [
+                    1100
+                ],
+                "BaseDamage": [
+                    55,
+                    105,
+                    155,
+                    205,
+                    255
+                ],
+                "CCDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerChampionCD": [
+                    8
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/105/155/205/255 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                105,
+                                155,
+                                205,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerChampionCD": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SejuaniE2",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SejuaniEPassiveMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                560
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SejuaniR",
+            "name": "极冰寒狱",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                1300
+            ],
+            "summary": "瑟庄妮投出她的套索来冻结并击晕命中的第一名敌方英雄，并创造一次冰风暴来减速其它敌人。",
+            "description": "瑟庄妮扔出她的极冰套索，晕眩并显形命中的第一个敌方英雄1秒并造成125/150/175 (+40% 法术强度)魔法伤害。\n如果套索飞行了至少25%的最大距离，那么它会转而造成持续1.5秒晕眩和显形。它还会生成一团冰风暴来使目标附近的敌人减速80%，持续2秒。所有受影响的敌人都会受到200/300/400 (+80% 法术强度)魔法伤害。",
+            "details": "被晕眩的敌人会立刻受到伤害，而风暴内的敌人会在风暴结束后受到伤害。风暴内的敌人还会被减速额外的1秒。",
+            "markup": "瑟庄妮扔出她的极冰套索，<status>晕眩</status>并显形命中的第一个敌方英雄<number of=\"BaseStunDuration\">1</number>秒并造成<magicDamage><number of=\"MinorDamageTooltip\">125/150/175 (+40% 法术强度)</number>魔法伤害</magicDamage>。<br><br>如果套索飞行了至少25%的最大距离，那么它会转而造成持续<number of=\"EmpoweredStunDuration\">1.5</number>秒<status>晕眩</status>和显形。它还会生成一团冰风暴来使目标附近的敌人<status>减速</status><number of=\"ExplosionSlowAmount\" unit=\"%\">80%</number>，持续<number of=\"ZoneDuration\">2</number>秒。所有受影响的敌人都会受到<magicDamage><number of=\"TotalDamageTooltip\">200/300/400 (+80% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "最小伤害",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "最大伤害",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    150,
+                    175
+                ],
+                "BaseStunDuration": [
+                    1
+                ],
+                "EmpoweredBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "EmpoweredStunDuration": [
+                    1.5
+                ],
+                "ExplosionSlowAmount": [
+                    80
+                ],
+                "ExplosionSlowDuration": [
+                    1
+                ],
+                "ZoneDuration": [
+                    2
+                ],
+                "ZoneSlowAmount": [
+                    30
+                ]
+            },
+            "formulas": {
+                "MinorDamageTooltip": {
+                    "text": "125/150/175 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                150,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "200/300/400 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SejuaniRMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "控制",
+        "先手发起者"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01108
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SejuaniBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "SejuaniCritAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

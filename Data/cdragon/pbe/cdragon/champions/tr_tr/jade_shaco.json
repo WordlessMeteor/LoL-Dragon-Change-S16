@@ -1,0 +1,736 @@
+{
+    "id": 60035,
+    "alias": "Jade_Shaco",
+    "name": "Shaco",
+    "title": "İblis Soytarı",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60035.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 84,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 40,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 350,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShacoPassive",
+            "name": "Arkadan Vuruş",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "Shaco'nun saldırıları ve yetenekleri arkadan ilave hasar verir.",
+            "description": "Shaco'nun saldırıları ve yetenekleri arkadan %20 İlave Hasar verir.",
+            "markup": "Shaco'nun saldırıları ve yetenekleri arkadan %<number of=\"BonusDamagePercent\" times=\"100\">20</number> İlave Hasar verir.",
+            "values": {
+                "BonusDamagePercent": [
+                    0.2
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShacoDeceive",
+            "name": "Kandırmaca",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "costText": "90/80/70/60/50 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Shaco görünmez olur ve hedef konuma ışınlanır. Bir sonraki saldırısı kesin kritik vuruş yapar.",
+            "description": "Shaco yakına ışınlanır ve 3.5 saniyeliğine görünmez olur.\nSonraki 6 saniye içindeki ilk normal saldırısı, 140/160/180/200/220% Hasar verecek şekilde kritik vuruş yapar.",
+            "details": "Görünmez birimler, yalnızca kuleler ve Gerçek Görüş tarafından açığa çıkarılabilir.",
+            "markup": "Shaco yakına ışınlanır ve <number of=\"StealthDuration\">3.5</number> saniyeliğine <keywordStealth>görünmez</keywordStealth> olur.<br><br>Sonraki <number of=\"EnhancedAttackDuration\">6</number> saniye içindeki ilk normal saldırısı, <number of=\"{80835cbf}\" times=\"100\" unit=\"%\">140/160/180/200/220%</number> Hasar verecek şekilde kritik vuruş yapar.<br>",
+            "levelUp": [
+                {
+                    "name": "Kritik Vuruş Hasarı",
+                    "text": "140/160/180/200/220%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "90/80/70/60/50"
+                }
+            ],
+            "values": {
+                "CritDamageBonus": [
+                    -0.6,
+                    -0.4,
+                    -0.2,
+                    0,
+                    0.2
+                ],
+                "CritDamageBonusLevelUpTooltip": [
+                    140,
+                    160,
+                    180,
+                    200,
+                    220
+                ],
+                "EnhancedAttackDuration": [
+                    6
+                ],
+                "StealthDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "{80835cbf}": {
+                    "text": "140/160/180/200/220%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.6,
+                                -0.4,
+                                -0.2,
+                                0,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShacoJackInTheBox",
+            "name": "Soytarı Kutusu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                425
+            ],
+            "summary": "Shaco hedef konumda canlı bir Soytarı Kutusu ortaya çıkarır. Bu kutu yakındaki birimleri korkutmak ve onlara saldırmak üzere görünmez halde bekler.",
+            "description": "Shaco 2 saniye sonra görünmez olan ve 60 saniye boyunca varlığını koruyan bir tuzak ortaya çıkarır. Tuzak, bir rakip yaklaştığında etkinleşir ve yakındaki rakipleri 0.5/0.75/1/1.25/1.5 saniyeliğine korkutur.\nEtkinleştirildiğinde tuzak 5 saniye boyunca yakındaki rakiplere saldırır ve 35/50/65/80/95 (+20% YG) Büyü Hasarı verir.",
+            "markup": "Shaco <number of=\"StealthTImer\">2</number> saniye sonra <keywordStealth>görünmez</keywordStealth> olan ve <number of=\"TrapDuration\">60</number> saniye boyunca varlığını koruyan bir tuzak ortaya çıkarır. Tuzak, bir rakip yaklaştığında etkinleşir ve yakındaki rakipleri <number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number> saniyeliğine <status>korkutur</status>.<br><br>Etkinleştirildiğinde tuzak <number of=\"TrapTriggeredLifetime\">5</number> saniye boyunca yakındaki rakiplere saldırır ve <magicDamage><number of=\"{77ed806c}\">35/50/65/80/95 (+20% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "35/50/65/80/95"
+                },
+                {
+                    "name": "Korkutma Süresi",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BoxAPScaling_Jade": [
+                    0.2
+                ],
+                "BoxBaseDamage_Jade": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "BoxBonusHP": [
+                    0,
+                    100,
+                    200,
+                    300,
+                    400
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "StealthTImer": [
+                    2
+                ],
+                "TrapDuration": [
+                    60
+                ],
+                "TrapTriggeredLifetime": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{77ed806c}": {
+                    "text": "35/50/65/80/95 (+20% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% YG",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShacoBoxSpell",
+                    "speed": 1500,
+                    "castRange": [
+                        450
+                    ]
+                }
+            ],
+            "castRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShacoTwoShivPoison",
+            "name": "Çift Zehirli Bıçak",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Shaco'nun bıçakları isabet halinde hedefleri pasif olarak zehirler, onları yavaşlatır ve minyonlara ıskalama ihtimali uygular. Shaco bıçaklarını fırlatarak hedefine hasar verebilir ve onu zehirleyebilir.",
+            "description": "Pasif: Bu yetenek kullanıma hazırken Shaco'nun saldırıları hedefi 2 saniyeliğine %10/15/20/25/30 yavaşlatır. Ayrıca minyonların isabet ihtimalini 2 saniyeliğine %20/22.5/25/27.5/30 azaltır.\nAktif: Shaco bir bıçak fırlatarak hedef rakibe 50/90/130/170/210 (+100% YG) (+100% ilave SG) Büyü Hasarı verir ve onu 3 saniyeliğine %10/15/20/25/30 yavaşlatır.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Bu yetenek kullanıma hazırken Shaco'nun saldırıları hedefi <number of=\"SlowDurationPassive\">2</number> saniyeliğine %<number of=\"SlowAmount\" times=\"-100\">10/15/20/25/30</number> <status>yavaşlatır</status>. Ayrıca minyonların isabet ihtimalini <number of=\"SlowDurationPassive\">2</number> saniyeliğine %<number of=\"MissChance\" times=\"100\">20/22.5/25/27.5/30</number> azaltır.<br><br><spellActive>Aktif:</spellActive> Shaco bir bıçak fırlatarak hedef rakibe <magicDamage><number of=\"TotalDamage\">50/90/130/170/210 (+100% YG) (+100% ilave SG)</number> Büyü Hasarı</magicDamage> verir ve onu <number of=\"SlowDurationActive\">3</number> saniyeliğine %<number of=\"SlowAmount\" times=\"-100\">10/15/20/25/30</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Bıçak Hasarı",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Iskalama İhtimali",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "MissChance": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.1,
+                    -0.15,
+                    -0.2,
+                    -0.25,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/90/130/170/210 (+100% YG) (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShacoTwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShacoHallucinateFull",
+            "name": "Halüsinasyon",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Shaco hemen yanında kendi görüntüsünü içeren bir yanılsama oluşturur. Bu yanılsama yakındaki rakiplere saldırabilir. Yanılsama katledildiğinde patlar ve yakındaki rakiplere hasar verir.",
+            "description": "Shaco kısa süreliğine kaybolur ve en fazla 18 saniye boyunca varlığını koruyan bir kopyasıyla birlikte yeniden belirir. Kopyası, Shaco'nun %75 kadarı hasar verir ve %50% daha fazla hasar alır.\nKatledilme halinde kopya patlayarak yakındaki rakiplere 300/450/600 (+100% YG) Büyü Hasarı verir.",
+            "details": "Kopya, Alt tuşuna basıp sağ tıklayarak veya bu yeteneği yeniden kullanarak kontrol edilebilir.",
+            "markup": "Shaco kısa süreliğine kaybolur ve en fazla <number of=\"CloneLifetime\">18</number> saniye boyunca varlığını koruyan bir kopyasıyla birlikte yeniden belirir. Kopyası, Shaco'nun %<number of=\"CloneAADamagePercent\" times=\"100\">75</number> kadarı hasar verir ve %<number of=\"{76c2c8d6}\" times=\"100\" unit=\"%\">50%</number> daha fazla hasar alır.<br><br>Katledilme halinde kopya patlayarak yakındaki rakiplere <magicDamage><number of=\"ExplosionTotalDamage\">300/450/600 (+100% YG)</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Katledilme Anındaki Hasar",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "CloneAADamagePercent": [
+                    0.75
+                ],
+                "CloneIncomingDamagePercent": [
+                    1.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    300,
+                    450,
+                    600
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "ExplosionTotalDamage": {
+                    "text": "300/450/600 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{76c2c8d6}": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_ShacoHallucinateGuide",
+                    "name": "Halüsinasyon Rehberi",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/shaco_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "Bedelsiz",
+                    "range": [
+                        20000
+                    ],
+                    "description": "Shaco kopyasına hedef konuma gitmesini ya da hedef rakibe saldırmasını emreder.\nBu kopya en fazla 18 saniye boyunca varlığını korur ve yok olduğunda veya katledildiğinde yakındaki rakiplere 300/450/600 (+100% YG) Büyü Hasarı verir.\nKopyası, Shaco'nun %75 kadarı hasar verir ve %150 daha fazla hasar alır.\nKopya, Alt tuşunu basılı tutarken sağ fare düğmesiyle kontrol edilebilir.",
+                    "markup": "Shaco kopyasına hedef konuma gitmesini ya da hedef rakibe saldırmasını emreder.<br><br>Bu kopya en fazla <number of=\"Jade_ShacoHallucinateFull:CloneLifetime\">18</number> saniye boyunca varlığını korur ve yok olduğunda veya katledildiğinde yakındaki rakiplere <magicDamage><number of=\"Jade_ShacoHallucinateFull:ExplosionTotalDamage\">300/450/600 (+100% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>Kopyası, Shaco'nun %<number of=\"Jade_ShacoHallucinateFull:CloneAADamagePercent\" times=\"100\">75</number> kadarı hasar verir ve %<number of=\"Jade_ShacoHallucinateFull:CloneIncomingDamagePercent\" times=\"100\">150</number> daha fazla hasar alır.<br><br>Kopya, Alt tuşunu basılı tutarken sağ fare düğmesiyle kontrol edilebilir.",
+                    "formulas": {
+                        "Jade_ShacoHallucinateFull:CloneAADamagePercent": {
+                            "text": "0.75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:ExplosionTotalDamage": {
+                            "text": "300/450/600 (+100% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        450,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% YG",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Görünmezlik",
+        "Yoldaş Çağırma"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

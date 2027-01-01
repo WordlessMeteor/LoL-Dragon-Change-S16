@@ -1,0 +1,1173 @@
+{
+    "id": 901,
+    "alias": "Smolder",
+    "name": "Смолдер",
+    "title": "Жгучий дракончик",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/901.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.3,
+        "attackRange": 550,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SmolderP",
+            "name": "Драконья тренировка",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_passive.png",
+            "ranks": 1,
+            "summary": "Когда Смолдер поражает чемпионов умениями или убивает врагов Супержарким дыханием, он получает заряд Драконьей тренировки. Заряды увеличивают урон базовых умений Смолдера.",
+            "description": "Когда Смолдер поражает чемпионов умениями или убивает врагов Супержарким дыханием, он получает заряд Драконьей тренировки. Заряды улучшают его базовые умения.\n• Супержаркое дыхание: дополнительно наносит 0.25 за заряд (+0.35 × шанс критического удара за заряд) магического урона и получает новые эффекты, когда накапливается 25, 125 и 225 зарядов.\n• Апчхи!: взрывы дополнительно наносят 0.55 за заряд магического урона.\n• Хлоп-хлоп-хлоп: каждое попадание дополнительно наносит 0.08 за заряд (+0.06 × шанс критического удара за заряд) магического урона. За каждые 100 заряда(-ов) количество сгустков увеличивается на 1.\nЗаряды Драконьей тренировки: @f1.0@.",
+            "details": "Когда Смолдер поражает чемпионов умениями или убивает врагов Супержарким дыханием, он получает заряд Драконьей тренировки. Заряды увеличивают урон базовых умений Смолдера.\n• Супержаркое дыхание: дополнительно наносит 0.25 за заряд (+0.35 × шанс критического удара за заряд) = (25% за заряд * (1 + 140% за заряд)) магического урона; когда Смолдер накапливает @Tier3_Breakpoint@ зарядов Драконьей тренировки, горящие враги начинают дополнительно получать чистый урон в размере @Q_tier3_bonus_burn@ от максимального запаса здоровья.\n• Апчхи!: взрывы дополнительно наносят 0.55 за заряд магического урона.\n• Хлоп-хлоп-хлоп: каждое попадание дополнительно наносит 0.08 за заряд (+0.06 × шанс критического удара за заряд) магического урона.\nЗаряды Драконьей тренировки: @f1.0@.",
+            "markup": "Когда Смолдер поражает чемпионов умениями или убивает врагов <spellName>Супержарким дыханием</spellName>, он получает заряд <spellName>Драконьей тренировки</spellName>. Заряды улучшают его базовые умения.<br><li><spellName>Супержаркое дыхание</spellName>: дополнительно наносит <magicDamage><number of=\"Passive_QDamageIncrease\">0.25 за заряд (+0.35 × шанс критического удара за заряд)</number> магического урона</magicDamage> и получает новые эффекты, когда накапливается <number of=\"SmolderQ:StackTier1\">25</number>, <number of=\"SmolderQ:StackTier2\">125</number> и <number of=\"SmolderQ:StackTier3\">225</number> зарядов.<li><spellName>Апчхи!</spellName>: взрывы дополнительно наносят <magicDamage><number of=\"Passive_WDamageIncrease\">0.55 за заряд</number> магического урона</magicDamage>.<li><spellName>Хлоп-хлоп-хлоп</spellName>: каждое попадание дополнительно наносит <magicDamage><number of=\"EBonusDamage\">0.08 за заряд (+0.06 × шанс критического удара за заряд)</number> магического урона</magicDamage>. За каждые <number of=\"EStacksPerAttackTooltip\">100</number> заряда(-ов) количество сгустков увеличивается на 1.<br><br><rules>Заряды <font color='#c93c3c'>Драконьей тренировки</font>: <font color='#c93c3c'>@f1.0@</font>.</rules>",
+            "values": {
+                "EDamagePerStack": [
+                    0.08
+                ],
+                "EStacksPerAttackTooltip": [
+                    100
+                ],
+                "QCritRatio": [
+                    1.4
+                ],
+                "QDamagePerStack": [
+                    0.25
+                ],
+                "WDamagePerStack": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "EBonusDamage": {
+                    "text": "0.08 за заряд (+0.06 × шанс критического удара за заряд)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × шанс критического удара за заряд",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × шанс критического удара за заряд",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08 за заряд",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Passive_QDamageIncrease": {
+                    "text": "0.25 за заряд (+0.35 × шанс критического удара за заряд)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × шанс критического удара за заряд",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × шанс критического удара за заряд",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25 за заряд",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Passive_WDamageIncrease": {
+                    "text": "0.55 за заряд",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55 за заряд",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier1": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier2": {
+                    "text": "125",
+                    "parts": [
+                        {
+                            "values": [
+                                125
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier3": {
+                    "text": "225",
+                    "parts": [
+                        {
+                            "values": [
+                                225
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QCritMultiplier": {
+                    "text": "140% за заряд",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "140% за заряд",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QStacks": {
+                    "text": "25% за заряд",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "25% за заряд",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1.0",
+                "Tier3_Breakpoint",
+                "Q_tier3_bonus_burn"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SmolderQ",
+            "name": "Супержаркое дыхание",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                5.5,
+                5,
+                4.5,
+                4,
+                3.5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Мана",
+            "range": [
+                550
+            ],
+            "summary": "Смолдер дышит пламенем на врага. Чем больше зарядов он накапливает, тем сильнее становится умение.",
+            "description": "Смолдер дышит пламенем на врага, нанося 60/70/80/90/100 (+130% доп. силы атаки) (+45/52.5/60/67.5/75 × шанс критического удара) (+97.5% доп. силы атаки × шанс критического удара) физического урона и 0.25 за заряд (+0.35 × шанс критического удара за заряд) магического урона. Если цель погибает, Смолдер восстанавливает 15 маны (не более одного раза за применение умения).\nЭто умение усиливается в зависимости от количества зарядов Драконьей тренировки:\n• 25: Смолдер наносит урон всем врагам вокруг цели.\n• 125: за целью происходят взрывы (2 (+0.008 за заряд)), которые наносят 50% урона этого умения.\n• 225: Смолдер поджигает цель, нанося ей чистый урон в размере 2.5% / 100 доп. силы атаки (+0.005% за заряд) от максимального запаса здоровья в течение 3 сек. Если у подожженного вражеского чемпиона остается менее 6.5% здоровья, он мгновенно погибает.",
+            "details": "Супержаркое дыхание считается автоатакой и накладывает эффекты при попадании. Кроме того, на него действует вампиризм с эффективностью 50%.\nУрон повышается в зависимости от шанса критического удара и критического урона (эффективность – 75%).\nЗа одно применение это умение может нанести урон той или иной цели не более одного раза.",
+            "markup": "Смолдер дышит пламенем на врага, нанося <physicalDamage><number of=\"TotalDamage\">60/70/80/90/100 (+130% доп. силы атаки) (+45/52.5/60/67.5/75 × шанс критического удара) (+97.5% доп. силы атаки × шанс критического удара)</number> физического урона</physicalDamage> и <magicDamage><number of=\"SmolderP:Passive_QDamageIncrease\">0.25 за заряд (+0.35 × шанс критического удара за заряд)</number> магического урона</magicDamage>. Если цель погибает, Смолдер восстанавливает <scaleMana><number of=\"ManaRestore\">15</number> маны</scaleMana> (не более одного раза за применение умения).<br><br>Это умение усиливается в зависимости от количества зарядов <spellName>Драконьей тренировки</spellName>:<li><keywordMajor><number of=\"StackTier1\">25</number></keywordMajor>: Смолдер наносит урон всем врагам вокруг цели.<li><keywordMajor><number of=\"StackTier2\">125</number></keywordMajor>: за целью происходят взрывы (<spellName><number of=\"Tier2_NumberOfBlowback\">2 (+0.008 за заряд)</number></spellName>), которые наносят <number of=\"Tier2_BlowbackPercentageDamage\" unit=\"%\">50%</number> урона этого умения.<li><keywordMajor><number of=\"StackTier3\">225</number></keywordMajor>: Смолдер поджигает цель, нанося ей <trueDamage>чистый урон в размере <number of=\"Tier3_Burn\" times=\"100\" unit=\"%\">2.5% / 100 доп. силы атаки (+0.005% за заряд)</number> от максимального запаса здоровья</trueDamage> в течение <number of=\"Tier3_DotLength\">3</number> сек. Если у подожженного вражеского чемпиона остается менее <trueDamage><number of=\"Tier3_ExecuteThreshold\" times=\"100\" unit=\"%\">6.5%</number></trueDamage> здоровья, он мгновенно погибает.",
+            "levelUp": [
+                {
+                    "name": "Базовый урон",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "5.5/5/4.5/4/3.5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "CritRatio": [
+                    0.75
+                ],
+                "LifestealMod": [
+                    0.5
+                ],
+                "ManaRestore": [
+                    15
+                ],
+                "StackTier1": [
+                    25
+                ],
+                "StackTier2": [
+                    125
+                ],
+                "StackTier3": [
+                    225
+                ],
+                "Tier1_ExplosionRadius": [
+                    285
+                ],
+                "Tier2_BlowbackAmountBase": [
+                    2
+                ],
+                "Tier2_BlowbackDistance": [
+                    500
+                ],
+                "Tier2_BlowbackExplosionRadius": [
+                    150
+                ],
+                "Tier2_BlowbackPercentageDamage": [
+                    50
+                ],
+                "Tier2_BlowbackSpreadAngle": [
+                    15
+                ],
+                "Tier3_Burn_Stack_Mult": [
+                    5e-05
+                ],
+                "Tier3_DotLength": [
+                    3
+                ],
+                "Tier3_ExecuteThresholdStart": [
+                    6.5
+                ],
+                "Tier3_MonsterCap": [
+                    300
+                ],
+                "Tier3_TrueDamagePercent": [
+                    0.01
+                ],
+                "minionmod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "SmolderP:Passive_QDamageIncrease": {
+                    "text": "0.25 за заряд (+0.35 × шанс критического удара за заряд)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × шанс критического удара за заряд",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × шанс критического удара за заряд",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25 за заряд",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Tier2_NumberOfBlowback": {
+                    "text": "2 (+0.008 за заряд)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.008 за заряд",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_Burn": {
+                    "text": "2.5% / 100 доп. силы атаки (+0.005% за заряд)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 доп. силы атаки",
+                            "values": [
+                                0.00025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.005% за заряд",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_ExecuteThreshold": {
+                    "text": "6.5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/70/80/90/100 (+130% доп. силы атаки) (+45/52.5/60/67.5/75 × шанс критического удара) (+97.5% доп. силы атаки × шанс критического удара)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "130% доп. силы атаки",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-97.5% доп. силы атаки × шанс критического удара",
+                            "values": [
+                                -0.975
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "195% доп. силы атаки × шанс критического удара",
+                            "values": [
+                                0.975
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-45/-52.5/-60/-67.5/-75 × шанс критического удара",
+                            "values": [
+                                -45,
+                                -52.5,
+                                -60,
+                                -67.5,
+                                -75
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "90/105/120/135/150 × шанс критического удара",
+                            "values": [
+                                45,
+                                52.5,
+                                60,
+                                67.5,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SmolderQ",
+                    "speed": 1800,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileA",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileB",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.36,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileC",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.21,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SmolderW",
+            "name": "Апчхи!",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Мана",
+            "range": [
+                1500
+            ],
+            "summary": "Смолдер мило чихает пламенем, которое взрывается при поражении вражеских чемпионов.",
+            "description": "Смолдер мило чихает пламенем, нанося пораженным врагам 60/70/80/90/100 (+60% доп. силы атаки) физического урона и замедляя их на 35% на 1.5 сек.\nПри попадании во вражеского чемпиона вокруг него происходит взрыв, который наносит врагам 25/50/75/100/125 (+80% силы умений) (+50% доп. силы атаки) физического урона и 0.55 за заряд магического урона.",
+            "details": "Каждый последующий взрыв наносит 75% урона.\nЗа каждого пораженного чемпиона Смолдер получает не более одного заряда Драконьей тренировки.",
+            "markup": "Смолдер мило чихает пламенем, нанося пораженным врагам <physicalDamage><number of=\"InitialDamage\">60/70/80/90/100 (+60% доп. силы атаки)</number> физического урона</physicalDamage> и <status>замедляя</status> их на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">35%</number> на <number of=\"SlowDuration\">1.5</number> сек.<br><br>При попадании во вражеского чемпиона вокруг него происходит взрыв, который наносит врагам <physicalDamage><number of=\"ExplosionDamage\">25/50/75/100/125 (+80% силы умений) (+50% доп. силы атаки)</number> физического урона</physicalDamage> и <magicDamage><number of=\"SmolderP:Passive_WDamageIncrease\">0.55 за заряд</number> магического урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Урон от взрыва",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "ExplosionBaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "ExplosionDamageMult": [
+                    1
+                ],
+                "ExplosionDamageMultihitPenalty": [
+                    0.75
+                ],
+                "ExplosionRadius": [
+                    385
+                ],
+                "HitADRatio": [
+                    0.6
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "25/50/75/100/125 (+80% силы умений) (+50% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% доп. силы атаки",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/70/80/90/100 (+60% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% доп. силы атаки",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:Passive_WDamageIncrease": {
+                    "text": "0.55 за заряд",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55 за заряд",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SmolderW",
+                    "movement": "slowing",
+                    "speed": 2000,
+                    "width": 115,
+                    "minSpeed": 400,
+                    "maxSpeed": 2000,
+                    "acceleration": -1600,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1500
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SmolderE",
+            "name": "Хлоп-хлоп-хлоп",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Мана",
+            "range": [
+                700
+            ],
+            "summary": "Смолдер взмывает в воздух, перелетая через элементы ландшафта. Во время полета он атакует врага с самым низким уровнем здоровья.",
+            "description": "Смолдер взлетает, увеличивая свою скорость передвижения на 75% и игнорируя элементы ландшафта в течение 1.25 сек.\nВо время полета Смолдер обстреливает врага с самым низким уровнем здоровья сгустками огня. Количество сгустков: 5 (+0.01 за заряд) (округляется в меньшую сторону). Каждое попадание наносит 10/15/20/25/30 (+30% силы атаки) физического урона и 0.08 за заряд (+0.06 × шанс критического удара за заряд) магического урона.",
+            "details": "Смолдер отдает приоритет чемпионам.\nВо время полета у него увеличен радиус обзора.",
+            "markup": "Смолдер взлетает, увеличивая свою <speed>скорость передвижения на <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">75%</number></speed> и игнорируя элементы ландшафта в течение <number of=\"Duration\">1.25</number> сек.<br><br>Во время полета Смолдер обстреливает врага с самым низким уровнем здоровья сгустками огня. Количество сгустков: <spellName><number of=\"TotalNumberOfAttacks\">5 (+0.01 за заряд)</number></spellName> (округляется в меньшую сторону). Каждое попадание наносит <physicalDamage><number of=\"DamagePerHit\">10/15/20/25/30 (+30% силы атаки)</number> физического урона</physicalDamage> и <magicDamage><number of=\"SmolderP:EBonusDamage\">0.08 за заряд (+0.06 × шанс критического удара за заряд)</number> магического урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "24/22/20/18/16"
+                },
+                {
+                    "name": "Базовый урон",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    1.25
+                ],
+                "MoveSpeed": [
+                    0.75
+                ],
+                "NumAttackStackRatio": [
+                    0.01
+                ],
+                "NumOfAttacksBase": [
+                    5
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "DamagePerHit": {
+                    "text": "10/15/20/25/30 (+30% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% силы атаки",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:EBonusDamage": {
+                    "text": "0.08 за заряд (+0.06 × шанс критического удара за заряд)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × шанс критического удара за заряд",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × шанс критического удара за заряд",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08 за заряд",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumberOfAttacks": {
+                    "text": "5 (+0.01 за заряд)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.01 за заряд",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SmolderEAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SmolderR",
+            "name": "МА-А-АМ!",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                4200
+            ],
+            "summary": "Смолдер зовет свою маму, и она дышит огнем с небес. Враги в центре области поражения получают дополнительный урон и замедляются.",
+            "description": "Мама Смолдера дышит огнем с небес, нанося врагам 150/250/350 (+100% силы умений) (+100% доп. силы атаки) физического урона. Враги в центре области поражения вместо этого получают 225/375/525 (+150% силы умений) (+150% доп. силы атаки) физического урона и замедляются на 40% на 2 сек.\nЗадев Смолдера, огонь восстанавливает ему 100/175/250 (+75% силы умений) (+75% доп. силы атаки) здоровья.",
+            "details": "Наносит 50% урона миньонам и монстрам.",
+            "markup": "Мама Смолдера дышит огнем с небес, нанося врагам <physicalDamage><number of=\"TotalDamage\">150/250/350 (+100% силы умений) (+100% доп. силы атаки)</number> физического урона</physicalDamage>. Враги в центре области поражения вместо этого получают <physicalDamage><number of=\"TooltipOnly_TotalSweetspotDamage\">225/375/525 (+150% силы умений) (+150% доп. силы атаки)</number> физического урона</physicalDamage> и <status>замедляются</status> на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> на <number of=\"SlowDuration\">2</number> сек.<br><br>Задев Смолдера, огонь восстанавливает ему <healing><number of=\"MomHealCalc\">100/175/250 (+75% силы умений) (+75% доп. силы атаки)</number> здоровья</healing>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Лечение",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "LingeringSimmerSoundAmount": [
+                    3
+                ],
+                "LingeringSimmerSoundDebug": [
+                    0
+                ],
+                "LingeringSimmerSoundDelay": [
+                    1
+                ],
+                "LingeringSimmerSoundOffset": [
+                    1500
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "MissileLandingSound": [
+                    500
+                ],
+                "MomDistBehindOffset": [
+                    600
+                ],
+                "MomHeal": [
+                    100,
+                    175,
+                    250
+                ],
+                "MomSpawnDelay": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SoundDistanceBehindSmolder": [
+                    100
+                ],
+                "SoundDistanceBehindSmolderSelfOnly": [
+                    1000
+                ],
+                "SweetspotPercentageIncrease": [
+                    1.5
+                ],
+                "VFXNorthAngleReplacement": [
+                    90
+                ]
+            },
+            "formulas": {
+                "MomHealCalc": {
+                    "text": "100/175/250 (+75% силы умений) (+75% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% силы умений",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% доп. силы атаки",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_TotalSweetspotDamage": {
+                    "text": "225/375/525 (+150% силы умений) (+150% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% силы умений",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% доп. силы атаки",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% силы умений) (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "SmolderRMomMissile",
+                    "speed": 1700,
+                    "width": 300,
+                    "castRange": [
+                        4250
+                    ]
+                },
+                {
+                    "spell": "SmolderRMomMissileSweetspot",
+                    "speed": 1700,
+                    "width": 125,
+                    "castRange": [
+                        4250
+                    ]
+                }
+            ],
+            "castRange": [
+                4200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Гиперкэрри",
+        "УпП"
+    ],
+    "since": "14.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.03337
+        }
+    ],
+    "attack": {
+        "castTime": 0.2500635,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SmolderBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "SmolderCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "SmolderBasicAttack2",
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1050 @@
+{
+    "id": 711,
+    "alias": "Vex",
+    "name": "薇古丝",
+    "title": "愁云使者",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/711.png",
+    "resource": "法力",
+    "stats": {
+        "armor": 23,
+        "armorPerLevel": 4.45,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 490,
+        "manaPerLevel": 32,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VexP",
+            "name": "终焉暮气",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_passive.png",
+            "ranks": 1,
+            "range": [
+                1600
+            ],
+            "summary": "薇古丝周期性地获得强化，使她的下一个基础技能可以恐惧敌人并打断冲刺。当一名附近的敌人冲刺时，薇古丝会施加一个标记，该标记可被消耗来造成额外伤害，并缩短她强化状态的冷却时间。",
+            "description": "每过25/22/19/16 (等级 1/6/11/16)秒，薇古丝就会被【终焉】所困扰，使她的下一个基础技能可以中断位移并恐惧敌人0.75/1/1.25/1.5 (等级 1/6/9/13)秒。\n每当一个附近的敌人冲刺或闪烁时，薇古丝就会为其标记暮气效果，持续6秒。薇古丝对一名带有暮气效果的敌人打出的下一次攻击会造成额外的40–150 (等级 1–18) (+25% 法术强度)魔法伤害并使这个技能的冷却时间缩短25%。",
+            "details": "非英雄目标受到40/45/50/55/60% (等级 1/6/9/13/16)伤害并返还此技能10%冷却时间。\n被此技能恐惧的敌人越远离薇古丝就移动得越慢。",
+            "markup": "每过<number of=\"DoomCD\">25/22/19/16 (等级 1/6/11/16)</number>秒，薇古丝就会被【终焉】所困扰，使她的下一个基础技能可以<status>中断位移</status>并<status>恐惧</status>敌人<number of=\"FearDuration\">0.75/1/1.25/1.5 (等级 1/6/9/13)</number>秒。<br><br>每当一个附近的敌人冲刺或闪烁时，薇古丝就会为其标记<keywordMajor>暮气</keywordMajor>效果，持续<number of=\"GloomDuration\">6</number>秒。薇古丝对一名带有<keywordMajor>暮气</keywordMajor>效果的敌人打出的下一次攻击会造成额外的<magicDamage><number of=\"GloomProcCalc\">40–150 (等级 1–18) (+25% 法术强度)</number>魔法伤害</magicDamage>并使这个技能的冷却时间缩短<number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number>。",
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "DashListenerRange": [
+                    1600
+                ],
+                "DashLockoutTime": [
+                    0.5
+                ],
+                "EFearedMinionSpeed": [
+                    5
+                ],
+                "FearSlowPercentMax": [
+                    0.99
+                ],
+                "FearSlowPercentMin": [
+                    0.6
+                ],
+                "FearedMinionSpeed": [
+                    25
+                ],
+                "GloomCDChamp": [
+                    0.25
+                ],
+                "GloomCDNonChamp": [
+                    0.1
+                ],
+                "GloomDuration": [
+                    6
+                ],
+                "MaxDoomCD": [
+                    15
+                ],
+                "RangeOfMaxFearSlow": [
+                    800
+                ],
+                "RangeOfMinFearSlow": [
+                    250
+                ]
+            },
+            "formulas": {
+                "DoomCD": {
+                    "text": "25/22/19/16 (等级 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                22,
+                                22,
+                                22,
+                                22,
+                                22,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                16,
+                                16,
+                                16
+                            ]
+                        }
+                    ]
+                },
+                "FearDuration": {
+                    "text": "0.75/1/1.25/1.5 (等级 1/6/9/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "GloomMinionMod": {
+                    "text": "40/45/50/55/60% (等级 1/6/9/13/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "GloomProcCalc": {
+                    "text": "40–150 (等级 1–18) (+25% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                46.4706,
+                                52.9412,
+                                59.4118,
+                                65.8824,
+                                72.3529,
+                                78.8235,
+                                85.2941,
+                                91.7647,
+                                98.2353,
+                                104.706,
+                                111.176,
+                                117.647,
+                                124.118,
+                                130.588,
+                                137.059,
+                                143.529,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 法术强度",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{c21c264c}": {
+                    "text": "25000",
+                    "parts": [
+                        {
+                            "values": [
+                                25000
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "GloomProcCalc": {
+                            "text": "40–150 (等级 1–18) (+40% 法术强度)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        46.4706,
+                                        52.9412,
+                                        59.4118,
+                                        65.8824,
+                                        72.3529,
+                                        78.8235,
+                                        85.2941,
+                                        91.7647,
+                                        98.2353,
+                                        104.706,
+                                        111.176,
+                                        117.647,
+                                        124.118,
+                                        130.588,
+                                        137.059,
+                                        143.529,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "每过25/22/19/16 (等级 1/6/11/16)秒，薇古丝就会被【终焉】所困扰，使她的下一个基础技能可以中断位移并恐惧敌人0.75/1/1.25/1.5 (等级 1/6/9/13)秒。\n每当一个附近的敌人冲刺或闪烁时，薇古丝就会为其标记暮气效果，持续6秒。薇古丝对一名带有暮气效果的敌人打出的下一次攻击会造成额外的40–150 (等级 1–18) (+40% 法术强度)魔法伤害并使这个技能的冷却时间缩短25%。",
+                    "markup": "每过<number of=\"DoomCD\">25/22/19/16 (等级 1/6/11/16)</number>秒，薇古丝就会被【终焉】所困扰，使她的下一个基础技能可以<status>中断位移</status>并<status>恐惧</status>敌人<number of=\"FearDuration\">0.75/1/1.25/1.5 (等级 1/6/9/13)</number>秒。<br><br>每当一个附近的敌人冲刺或闪烁时，薇古丝就会为其标记<keywordMajor>暮气</keywordMajor>效果，持续<number of=\"GloomDuration\">6</number>秒。薇古丝对一名带有<keywordMajor>暮气</keywordMajor>效果的敌人打出的下一次攻击会造成额外的<magicDamage><number of=\"GloomProcCalc\">40–150 (等级 1–18) (+40% 法术强度)</number>魔法伤害</magicDamage>并使这个技能的冷却时间缩短<number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number>。"
+                }
+            },
+            "castRange": [
+                1600
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "VexQ",
+            "name": "寒心波云",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_q01.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 法力",
+            "range": [
+                1200
+            ],
+            "summary": "发射一个可在飞行途中提速的伤害型飞弹。",
+            "description": "薇古丝发射一道迷雾波，造成70/115/160/205/250 (+70% 法术强度)魔法伤害。在短暂的延迟后，迷雾波会变得更小更快。\n在命中敌人时会消耗其身上的暮气效果。",
+            "markup": "薇古丝发射一道迷雾波，造成<magicDamage><number of=\"QDamageCalc\">70/115/160/205/250 (+70% 法术强度)</number>魔法伤害</magicDamage>。在短暂的延迟后，迷雾波会变得更小更快。<br><br>在命中敌人时会消耗其身上的<keywordMajor>暮气</keywordMajor>效果。",
+            "levelUp": [
+                {
+                    "name": "法力消耗",
+                    "text": "45/50/55/60/65"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "伤害",
+                    "text": "70/115/160/205/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/115/160/205/250 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{7b4a4737}": {
+                    "text": "77/126.5/176/225.5/275 (+55% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                77,
+                                126.5,
+                                176,
+                                225.5,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 法术强度",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseDamage": [
+                            90,
+                            135,
+                            180,
+                            225,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "QDamageCalc": {
+                            "text": "90/135/180/225/270 (+70% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        135,
+                                        180,
+                                        225,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 法术强度",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "{7b4a4737}": {
+                            "text": "99/148.5/198/247.5/297 (+55% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        99,
+                                        148.5,
+                                        198,
+                                        247.5,
+                                        297
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55% 法术强度",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "薇古丝发射一道迷雾波，造成90/135/180/225/270 (+70% 法术强度)魔法伤害。在短暂的延迟后，迷雾波会变得更小更快。\n在命中敌人时会消耗其身上的暮气效果。",
+                    "markup": "薇古丝发射一道迷雾波，造成<magicDamage><number of=\"QDamageCalc\">90/135/180/225/270 (+70% 法术强度)</number>魔法伤害</magicDamage>。在短暂的延迟后，迷雾波会变得更小更快。<br><br>在命中敌人时会消耗其身上的<keywordMajor>暮气</keywordMajor>效果。"
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "VexQ",
+                    "speed": 600,
+                    "width": 180,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VexW",
+            "name": "生人勿近",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_w01.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 法力",
+            "range": [
+                475
+            ],
+            "summary": "获得一个护盾并伤害附近的敌人们。",
+            "description": "薇古丝获得持续2.5秒的50/75/100/125/150 (+75% 法术强度)护盾值并且放射一道冲击波来造成80/120/160/200/240 (+30% 法术强度)魔法伤害。\n在命中敌人时会消耗其身上的暮气效果。",
+            "markup": "薇古丝获得持续<number of=\"ShieldDuration\">2.5</number>秒的<shield><number of=\"ShieldCalc\">50/75/100/125/150 (+75% 法术强度)</number>护盾值</shield>并且放射一道冲击波来造成<magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+30% 法术强度)</number>魔法伤害</magicDamage>。<br><br>在命中敌人时会消耗其身上的<keywordMajor>暮气</keywordMajor>效果。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "护盾值",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "AOERadius": [
+                    475
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAOERadiusVsDashes": [
+                    75
+                ],
+                "DamageAPRatio": [
+                    0.3
+                ],
+                "ShieldAmount": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/75/100/125/150 (+75% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "WDamageCalc": {
+                    "text": "80/120/160/200/240 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "WDamageCalc": {
+                            "text": "80/120/160/200/240 (+50% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "薇古丝获得持续2.5秒的50/75/100/125/150 (+75% 法术强度)护盾值并且放射一道冲击波来造成80/120/160/200/240 (+50% 法术强度)魔法伤害。\n在命中敌人时会消耗其身上的暮气效果。",
+                    "markup": "薇古丝获得持续<number of=\"ShieldDuration\">2.5</number>秒的<shield><number of=\"ShieldCalc\">50/75/100/125/150 (+75% 法术强度)</number>护盾值</shield>并且放射一道冲击波来造成<magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+50% 法术强度)</number>魔法伤害</magicDamage>。<br><br>在命中敌人时会消耗其身上的<keywordMajor>暮气</keywordMajor>效果。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VexE",
+            "name": "溟濛渐染",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_e01.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 法力",
+            "range": [
+                800
+            ],
+            "summary": "召唤一个伤害性的减速地带，来对敌人们施加【暮气】效果。",
+            "description": "薇古丝命令【黑影】飞向一个区域，在其飞行时提升其体型。在抵达后，它会造成50/70/90/110/130 (+40/45/50/55/60% 法术强度)魔法伤害和持续2秒的30/35/40/45/50%减速。\n用这个技能击杀一个敌人，会使终焉暮气的冷却时间缩短10%。\n对命中的敌人们施加暮气效果。",
+            "details": "击杀一个英雄时转而返还25%的终焉暮气冷却时间。\n被这个技能恐惧的敌人会逃离这个技能的中心而非逃离薇古丝。",
+            "markup": "薇古丝命令【黑影】飞向一个区域，在其飞行时提升其体型。在抵达后，它会造成<magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% 法术强度)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDuration\">2</number>秒的<number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number><status>减速</status>。<br><br>用这个技能击杀一个敌人，会使<keywordMajor>终焉暮气</keywordMajor>的冷却时间缩短<number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number>。<br><br>对命中的敌人们施加<keywordMajor>暮气</keywordMajor>效果。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "减速",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "总法强收益",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "GloomCDChampTooltip": [
+                    0.25
+                ],
+                "GloomCDNonChampTooltip": [
+                    0.1
+                ],
+                "MaxRadius": [
+                    300
+                ],
+                "RadiusGrowthRate": [
+                    13
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StartingRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "50/70/90/110/130 (+40/45/50/55/60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40/45/50/55/60% 法术强度",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ]
+                    },
+                    "description": "薇古丝命令【黑影】飞向一个区域，在其飞行时提升其体型。在抵达后，它会造成50/70/90/110/130 (+40/45/50/55/60% 法术强度)魔法伤害和持续2秒的40/45/50/55/60%减速。\n用这个技能击杀一个敌人，会使终焉暮气的冷却时间缩短10%。\n对命中的敌人们施加暮气效果。",
+                    "markup": "薇古丝命令【黑影】飞向一个区域，在其飞行时提升其体型。在抵达后，它会造成<magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% 法术强度)</number>魔法伤害</magicDamage>和持续<number of=\"SlowDuration\">2</number>秒的<number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number><status>减速</status>。<br><br>用这个技能击杀一个敌人，会使<keywordMajor>终焉暮气</keywordMajor>的冷却时间缩短<number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number>。<br><br>对命中的敌人们施加<keywordMajor>暮气</keywordMajor>效果。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexE",
+                    "speed": 1300,
+                    "width": 80,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VexR",
+            "name": "愁煞",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_r01.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "射出一个飞弹来标记一名敌方英雄。再次施放可冲刺至该英雄处并造成伤害。",
+            "description": "黑影激动地向前涌动，造成75/125/175 (+20% 法术强度)魔法伤害并将命中的第一位敌方英雄标记4秒。\n再次施放：冲刺至被标记的英雄，在抵达时造成150/250/350 (+50% 法术强度)魔法伤害。\n如果被标记的英雄在受到此技能伤害后的8秒内阵亡，那么这个技能的冷却时间会暂时重置。",
+            "markup": "黑影激动地向前涌动，造成<magicDamage><number of=\"RDamageCalc\">75/125/175 (+20% 法术强度)</number>魔法伤害</magicDamage>并将命中的第一位敌方英雄标记4秒。<br><br><recast>再次施放</recast>：冲刺至被标记的英雄，在抵达时造成<magicDamage><number of=\"RecastDamageCalc\">150/250/350 (+50% 法术强度)</number>魔法伤害</magicDamage>。<br><br>如果被标记的英雄在受到此技能伤害后的<number of=\"TakedownWindow\">8</number>秒内阵亡，那么这个技能的冷却时间会暂时重置。",
+            "levelUp": [
+                {
+                    "name": "冷却时间",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "伤害",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "再次施放 伤害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "距离",
+                    "text": "2000/2500/3000"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "R2Duration": [
+                    4
+                ],
+                "RecastDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "ResetWindow": [
+                    12
+                ],
+                "TakedownWindow": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RDamageCalc": {
+                    "text": "75/125/175 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamageCalc": {
+                    "text": "150/250/350 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexR",
+                    "speed": 1600,
+                    "width": 130,
+                    "castRange": [
+                        2000,
+                        2500,
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "爆发",
+        "控制"
+    ],
+    "since": "11.19",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01347
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VexBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VexCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VexBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

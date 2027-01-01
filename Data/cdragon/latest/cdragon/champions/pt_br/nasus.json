@@ -1,0 +1,693 @@
+{
+    "id": 75,
+    "alias": "Nasus",
+    "name": "Nasus",
+    "title": "o Curador das Areias",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/75.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 350,
+        "armor": 34,
+        "armorPerLevel": 4.7,
+        "attackDamage": 67,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.48,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 104,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 326,
+        "manaPerLevel": 62,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NasusPassive",
+            "name": "Devorador de Almas",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_passive.png",
+            "ranks": 1,
+            "summary": "Nasus drena a energia espiritual de seu inimigo, acumulando Roubo de Vida adicional.",
+            "description": "Nasus tem 10/15/20% (Nível 1/7/13) de Roubo de Vida adicional.",
+            "markup": "Nasus tem <number of=\"LifestealTooltip\" unit=\"%\">10/15/20% (Nível 1/7/13)</number> de Roubo de Vida adicional.",
+            "formulas": {
+                "LifestealTooltip": {
+                    "text": "10/15/20 (Nível 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NasusQ",
+            "name": "Ataque Sifão",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7.5,
+                6.5,
+                5.5,
+                4.5,
+                3.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                255
+            ],
+            "summary": "Nasus ataca seu inimigo, causando dano e aumentando o poder do próximo Ataque Sifão se o alvo for abatido.",
+            "description": "O próximo Ataque de Nasus causa 30/50/70/90/110 (+100% DdA) (+1 por acúmulo) de Dano Físico. Abater um inimigo com esse Ataque aumenta permanentemente seu dano em 4, aumentado para 10 contra Campeões, tropas grandes e monstros grandes da selva.",
+            "details": "Esta Habilidade ativa efeitos ao causar dano.\nEsta Habilidade pode ser um Acerto Crítico, causando 60/100/140/180/220 (+200% DdA) (+1 por acúmulo) de Dano Físico.",
+            "markup": "O próximo Ataque de Nasus causa <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% DdA) (+1 por acúmulo)</number> de Dano Físico</physicalDamage>. Abater um inimigo com esse Ataque aumenta permanentemente seu dano em <number of=\"BasicStacks\">4</number>, aumentado para <number of=\"BigStacks\">10</number> contra Campeões, tropas grandes e monstros grandes da selva.",
+            "levelUp": [
+                {
+                    "name": "Dano base",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "7.5/6.5/5.5/4.5/3.5"
+                }
+            ],
+            "values": {
+                "BasicStacks": [
+                    4
+                ],
+                "BigStacks": [
+                    10
+                ],
+                "BonusDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusRange": [
+                    50
+                ],
+                "BuffDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "CritDamage": {
+                    "text": "60/100/140/180/220 (+200% DdA) (+1 por acúmulo)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% DdA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "60/100/140/180/220",
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 por acúmulo",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70/90/110 (+100% DdA) (+1 por acúmulo)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DdA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1 por acúmulo",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "O próximo Ataque de Nasus causa 30/50/70/90/110 (+100% DdA) (+1 por acúmulo) de Dano Físico. Abater um inimigo com esse Ataque aumenta permanentemente seu dano em 6, aumentado para 24 contra Campeões, tropas grandes e monstros grandes da selva.",
+                    "markup": "O próximo Ataque de Nasus causa <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% DdA) (+1 por acúmulo)</number> de Dano Físico</physicalDamage>. Abater um inimigo com esse Ataque aumenta permanentemente seu dano em <number of=\"BasicStacks\">6</number>, aumentado para <number of=\"BigStacks\">24</number> contra Campeões, tropas grandes e monstros grandes da selva."
+                },
+                "KIWI": {
+                    "values": {
+                        "BasicStacks": [
+                            6
+                        ],
+                        "BigStacks": [
+                            24
+                        ]
+                    },
+                    "description": "O próximo Ataque de Nasus causa 30/50/70/90/110 (+100% DdA) (+1 por acúmulo) de Dano Físico. Abater um inimigo com esse Ataque aumenta permanentemente seu dano em 6, aumentado para 24 contra Campeões, tropas grandes e monstros grandes da selva.",
+                    "markup": "O próximo Ataque de Nasus causa <physicalDamage><number of=\"TotalDamage\">30/50/70/90/110 (+100% DdA) (+1 por acúmulo)</number> de Dano Físico</physicalDamage>. Abater um inimigo com esse Ataque aumenta permanentemente seu dano em <number of=\"BasicStacks\">6</number>, aumentado para <number of=\"BigStacks\">24</number> contra Campeões, tropas grandes e monstros grandes da selva."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                255
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NasusW",
+            "name": "Murchar",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Nasus envelhece um Campeão inimigo, reduzindo a Velocidade de Movimento e de Ataque do alvo ao longo do tempo.",
+            "description": "Nasus envelhece um Campeão inimigo, causando 35% de Lentidão, que aumenta para 47/59/71/83/95% ao longo de 5s. A Velocidade de Ataque do alvo também é reduzida em 75% da Lentidão.",
+            "markup": "Nasus envelhece um Campeão inimigo, causando <number of=\"SlowBase\" unit=\"%\">35%</number> de <status>Lentidão</status>, que aumenta para <number of=\"MaxSlowTooltipOnly\" unit=\"%\">47/59/71/83/95%</number> ao longo de <number of=\"Duration\">5</number>s. A <attackSpeed>Velocidade de Ataque</attackSpeed> do alvo também é reduzida em <number of=\"AttackSpeedSlowMult\" times=\"100\" unit=\"%\">75%</number> da <status>Lentidão</status>.",
+            "levelUp": [
+                {
+                    "name": "Redução máxima de velocidade",
+                    "text": "47/59/71/83/95%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "AttackSpeedSlowMult": [
+                    0.75
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxSlowTooltipOnly": [
+                    47,
+                    59,
+                    71,
+                    83,
+                    95
+                ],
+                "SlowBase": [
+                    35
+                ],
+                "SlowPerTick": [
+                    3,
+                    6,
+                    9,
+                    12,
+                    15
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NasusE",
+            "name": "Fogo Espiritual",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Nasus libera uma chama espiritual em um local, causando dano e reduzindo a Armadura dos inimigos que pisarem nela.",
+            "description": "Nasus acende uma chama espiritual, causando 50/80/110/140/170 (+60% PdH) de Dano Mágico. Inimigos na área perdem 30/35/40/45/50% de Armadura e sofrem 50/80/110/140/170 (+60% PdH) de Dano Mágico ao longo de 5s.",
+            "markup": "Nasus acende uma chama espiritual, causando <magicDamage><number of=\"InitialDamage\">50/80/110/140/170 (+60% PdH)</number> de Dano Mágico</magicDamage>. Inimigos na área perdem <scaleArmor><number of=\"ArmorShredPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> de Armadura</scaleArmor> e sofrem <magicDamage><number of=\"TotalDotDamage\">50/80/110/140/170 (+60% PdH)</number> de Dano Mágico</magicDamage> ao longo de <number of=\"Duration\">5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano inicial",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Dano por segundo",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "Percentual de redução de Armadura",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "ArmorShredPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "DamagePerTick": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "Duration": [
+                    5
+                ],
+                "InitialHitDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDotDamage": {
+                    "text": "50/80/110/140/170 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NasusR",
+            "name": "Fúria das Areias",
+            "icon": "game/assets/characters/nasus/hud/icons2d/nasus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Nasus libera uma poderosa tempestade de areia que atinge inimigos próximos. Enquanto a tempestade estiver ativa, ele recebe Vida e Alcance de Ataque adicionais, causa dano a inimigos próximos, reduz o Tempo de Recarga de Ataque Sifão e recebe Armadura e Resistência Mágica adicionais.",
+            "description": "Nasus se fortalece dentro de uma tempestade de areia por 15s, aumentando sua Vida máxima em 300/450/600, além de receber 40/55/70 de Armadura e Resistência Mágica.\nEnquanto a tempestade estiver ativa, os inimigos próximos sofrerão 3/4/5% (+1% / 100 PdH) da Vida máxima deles como Dano Mágico por segundo e o Tempo de Recarga de Ataque Sifão será reduzido em 50%.",
+            "details": "A tempestade de areia causa um máximo de 240 de dano por segundo.",
+            "markup": "Nasus se fortalece dentro de uma tempestade de areia por 15s, aumentando sua <healing>Vida máxima em <number of=\"BonusHealth\">300/450/600</number></healing>, além de receber <number of=\"InitialResistGain\">40/55/70</number> de <scaleArmor>Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR>.<br><br>Enquanto a tempestade estiver ativa, os inimigos próximos sofrerão <magicDamage><number of=\"DamageCalc\" times=\"100\" unit=\"%\">3/4/5% (+1% / 100 PdH)</number> da Vida máxima deles como Dano Mágico</magicDamage> por segundo e o Tempo de Recarga de <spellName>Ataque Sifão</spellName> será reduzido em <number of=\"QCDR\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Vida adicional",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Percentual de Vida máxima",
+                    "text": "3/4/5%"
+                },
+                {
+                    "name": "Armadura e Resistência Mágica adicionais",
+                    "text": "40/55/70"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AOEDamagePercent": [
+                    0.03,
+                    0.04,
+                    0.05
+                ],
+                "AttackRangeIncrease": [
+                    50
+                ],
+                "BaseAoERadius": [
+                    376
+                ],
+                "BonusHealth": [
+                    300,
+                    450,
+                    600
+                ],
+                "Duration": [
+                    15
+                ],
+                "InitialResistGain": [
+                    40,
+                    55,
+                    70
+                ],
+                "MaxDamageCap": [
+                    240
+                ],
+                "MinAoERadius": [
+                    400
+                ],
+                "QCDR": [
+                    0.5
+                ],
+                "SizeIncreasePercent": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "3/4/5% (+1% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 PdH",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Durável",
+        "Hypercarry"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01634
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NasusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "NasusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NasusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

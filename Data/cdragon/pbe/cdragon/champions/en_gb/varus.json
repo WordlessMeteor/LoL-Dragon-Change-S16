@@ -1,0 +1,1162 @@
+{
+    "id": 110,
+    "alias": "Varus",
+    "name": "Varus",
+    "title": "the Arrow of Retribution",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/110.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 575,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 105,
+        "healthRegen": 0.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VarusPassive",
+            "name": "Living Vengeance",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuspassive.png",
+            "ranks": 1,
+            "range": [
+                650
+            ],
+            "summary": "On kill or assist, Varus temporarily gains Attack Damage and Ability Power. This bonus is larger if the enemy is a champion.",
+            "description": "When Varus kills an enemy, he gains 10/15/20% (level 1/7/13) Attack Speed, 14 × bonus attack speed Attack Damage, and 14 × bonus attack speed Ability Power for 5/7/9/11 (level 1/6/11/16) seconds.\nChampion takedowns grant 30% Attack Speed that can bypass the Attack Speed cap, 42 × bonus attack speed Attack Damage, and 42 × bonus attack speed Ability Power instead.",
+            "markup": "When Varus kills an enemy, he gains <attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (level 1/7/13)</number> Attack Speed</attackSpeed>, <scaleAD><number of=\"MinionAD\">14 × bonus attack speed</number> Attack Damage</scaleAD>, and <scaleAP><number of=\"MinionAP\">14 × bonus attack speed</number> Ability Power</scaleAP> for <number of=\"ASDuration\">5/7/9/11 (level 1/6/11/16)</number> seconds.<br><br>Champion takedowns grant <attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> Attack Speed</attackSpeed> that can bypass the Attack Speed cap, <scaleAD><number of=\"ChampionAD\">42 × bonus attack speed</number> Attack Damage</scaleAD>, and <scaleAP><number of=\"ChampionAP\">42 × bonus attack speed</number> Ability Power</scaleAP> instead.",
+            "values": {
+                "AStoADChampion": [
+                    42
+                ],
+                "AStoADMinion": [
+                    14
+                ],
+                "AStoAPChampion": [
+                    42
+                ],
+                "AStoAPMinion": [
+                    14
+                ],
+                "NewASCap": [
+                    3.33
+                ],
+                "PassiveAS": [
+                    0.3
+                ],
+                "PassiveASMinion": [
+                    0.1
+                ],
+                "PassiveASRatio": [
+                    0.4
+                ],
+                "PassiveASRatioMinion": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ASDuration": {
+                    "text": "5/7/9/11 (level 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                9,
+                                9,
+                                9,
+                                9,
+                                9,
+                                11,
+                                11,
+                                11
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAD": {
+                    "text": "42 × bonus attack speed",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × bonus attack speed",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAP": {
+                    "text": "42 × bonus attack speed",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "42 × bonus attack speed",
+                            "values": [
+                                42
+                            ]
+                        }
+                    ]
+                },
+                "ChampionAS": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionAD": {
+                    "text": "14 × bonus attack speed",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × bonus attack speed",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAP": {
+                    "text": "14 × bonus attack speed",
+                    "parts": [
+                        {
+                            "by": "bonus attack speed",
+                            "text": "14 × bonus attack speed",
+                            "values": [
+                                14
+                            ]
+                        }
+                    ]
+                },
+                "MinionAS": {
+                    "text": "10/15/20% (level 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AStoADChampion": [
+                            30
+                        ],
+                        "AStoADMinion": [
+                            15
+                        ],
+                        "AStoAPChampion": [
+                            30
+                        ],
+                        "AStoAPMinion": [
+                            15
+                        ],
+                        "NewASCap": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "ChampionAD": {
+                            "text": "30 × bonus attack speed",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × bonus attack speed",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChampionAP": {
+                            "text": "30 × bonus attack speed",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "30 × bonus attack speed",
+                                    "values": [
+                                        30
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAD": {
+                            "text": "15 × bonus attack speed",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × bonus attack speed",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinionAP": {
+                            "text": "15 × bonus attack speed",
+                            "parts": [
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "15 × bonus attack speed",
+                                    "values": [
+                                        15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "When Varus kills an enemy, he gains 10/15/20% (level 1/7/13) Attack Speed, 15 × bonus attack speed Attack Damage, and 15 × bonus attack speed Ability Power for 5/7/9/11 (level 1/6/11/16) seconds.\nChampion takedowns grant 30% Attack Speed that can bypass the Attack Speed cap, 30 × bonus attack speed Attack Damage, and 30 × bonus attack speed Ability Power instead.",
+                    "markup": "When Varus kills an enemy, he gains <attackSpeed><number of=\"MinionAS\" times=\"100\" unit=\"%\">10/15/20% (level 1/7/13)</number> Attack Speed</attackSpeed>, <scaleAD><number of=\"MinionAD\">15 × bonus attack speed</number> Attack Damage</scaleAD>, and <scaleAP><number of=\"MinionAP\">15 × bonus attack speed</number> Ability Power</scaleAP> for <number of=\"ASDuration\">5/7/9/11 (level 1/6/11/16)</number> seconds.<br><br>Champion takedowns grant <attackSpeed><number of=\"ChampionAS\" times=\"100\" unit=\"%\">30%</number> Attack Speed</attackSpeed> that can bypass the Attack Speed cap, <scaleAD><number of=\"ChampionAD\">30 × bonus attack speed</number> Attack Damage</scaleAD>, and <scaleAP><number of=\"ChampionAP\">30 × bonus attack speed</number> Ability Power</scaleAP> instead."
+                },
+                "KIWI": {
+                    "values": {
+                        "NewASCap": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castRange": [
+                650
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "VarusQ",
+            "name": "Piercing Arrow",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusq.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Varus readies and then fires a powerful shot that gains extra range and damage the longer he spends preparing to fire.",
+            "description": "Begin Charging: Varus draws back his next shot, Slowing himself by 20%. After 4 seconds, if not fired, Varus will cancel the Ability and refund 50% of its Mana cost.\nRelease: Varus releases the arrow, dealing 50/100/150/200/250 (+80% bonus AD) physical damage, reduced by 15% per enemy hit (minimum 33%). Damage and Blight detonation effects are increased by up to 70% based on charge time (up to to 85/170/255/340/425 (+136% bonus AD) physical damage.",
+            "markup": "<attention>Begin Charging:</attention> Varus draws back his next shot, <status>Slowing</status> himself by <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. After <number of=\"MaxChannelDuration\">4</number> seconds, if not fired, Varus will cancel the Ability and refund <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> of its Mana cost.<br><br><attention>Release:</attention> Varus releases the arrow, dealing <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+80% bonus AD)</number> physical damage</physicalDamage>, reduced by <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> per enemy hit (minimum <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Damage and <keywordMajor>Blight</keywordMajor> detonation effects are increased by up to <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> based on charge time (up to to <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+136% bonus AD)</number> physical damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "50/100/150/200/250"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "BaseDamageMin": [
+                    50,
+                    100,
+                    150,
+                    200,
+                    250
+                ],
+                "CDRefund": [
+                    3
+                ],
+                "FalloffPercent": [
+                    0.15
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "MaxChannelAmp": [
+                    0.7
+                ],
+                "MaxChannelDuration": [
+                    4
+                ],
+                "MinDamagePercent": [
+                    0.33
+                ],
+                "MoveSpeedMod": [
+                    -0.2
+                ],
+                "tADRatioMin": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamageMax": {
+                    "text": "85/170/255/340/425 (+136% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                170,
+                                255,
+                                340,
+                                425
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "136% bonus AD",
+                            "values": [
+                                1.36
+                            ]
+                        }
+                    ]
+                },
+                "{b3ef3984}": {
+                    "text": "50/100/150/200/250 (+80% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                100,
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% bonus AD",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% bonus AD",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% bonus AD",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Begin Charging: Varus draws back his next shot, Slowing himself by 20%. After 4 seconds, if not fired, Varus will cancel the Ability and refund 50% of its Mana cost.\nRelease: Varus releases the arrow, dealing 50/100/150/200/250 (+90% bonus AD) physical damage, reduced by 15% per enemy hit (minimum 33%). Damage and Blight detonation effects are increased by up to 70% based on charge time (up to to 85/170/255/340/425 (+153% bonus AD) physical damage.",
+                    "markup": "<attention>Begin Charging:</attention> Varus draws back his next shot, <status>Slowing</status> himself by <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. After <number of=\"MaxChannelDuration\">4</number> seconds, if not fired, Varus will cancel the Ability and refund <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> of its Mana cost.<br><br><attention>Release:</attention> Varus releases the arrow, dealing <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% bonus AD)</number> physical damage</physicalDamage>, reduced by <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> per enemy hit (minimum <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Damage and <keywordMajor>Blight</keywordMajor> detonation effects are increased by up to <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> based on charge time (up to to <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% bonus AD)</number> physical damage</physicalDamage>."
+                },
+                "KIWI": {
+                    "values": {
+                        "tADRatioMin": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageMax": {
+                            "text": "85/170/255/340/425 (+153% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        85,
+                                        170,
+                                        255,
+                                        340,
+                                        425
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "153% bonus AD",
+                                    "values": [
+                                        1.53
+                                    ]
+                                }
+                            ]
+                        },
+                        "{b3ef3984}": {
+                            "text": "50/100/150/200/250 (+90% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% bonus AD",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Begin Charging: Varus draws back his next shot, Slowing himself by 20%. After 4 seconds, if not fired, Varus will cancel the Ability and refund 50% of its Mana cost.\nRelease: Varus releases the arrow, dealing 50/100/150/200/250 (+90% bonus AD) physical damage, reduced by 15% per enemy hit (minimum 33%). Damage and Blight detonation effects are increased by up to 70% based on charge time (up to to 85/170/255/340/425 (+153% bonus AD) physical damage.",
+                    "markup": "<attention>Begin Charging:</attention> Varus draws back his next shot, <status>Slowing</status> himself by <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20%</number>. After <number of=\"MaxChannelDuration\">4</number> seconds, if not fired, Varus will cancel the Ability and refund <number of=\"ManaRefund\" times=\"100\" unit=\"%\">50%</number> of its Mana cost.<br><br><attention>Release:</attention> Varus releases the arrow, dealing <physicalDamage><number of=\"{b3ef3984}\">50/100/150/200/250 (+90% bonus AD)</number> physical damage</physicalDamage>, reduced by <number of=\"FalloffPercent\" times=\"100\" unit=\"%\">15%</number> per enemy hit (minimum <number of=\"MinDamagePercent\" times=\"100\" unit=\"%\">33%</number>). Damage and <keywordMajor>Blight</keywordMajor> detonation effects are increased by up to <number of=\"MaxChannelAmp\" times=\"100\" unit=\"%\">70%</number> based on charge time (up to to <physicalDamage><number of=\"TotalDamageMax\">85/170/255/340/425 (+153% bonus AD)</number> physical damage</physicalDamage>."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.25
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VarusW",
+            "name": "Blighted Quiver",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusw.png",
+            "ranks": 5,
+            "cooldown": [
+                40
+            ],
+            "costText": "No Cost",
+            "range": [
+                750
+            ],
+            "summary": "Passive: Varus' basic attacks deal bonus magic damage and apply Blight. Varus' other abilities detonate Blight, dealing magic damage based on the target's maximum Health. Active: Varus empowers his next Piercing Arrow.",
+            "description": "Passive: Varus' Attacks deal an additional 4/10/16/22/28 (+30% AP) (+20% bonus AD) magic damage and apply a Blight stack for 6 seconds (max 3 stacks).\nVarus' other Abilities detonate Blight stacks dealing 2.5/3/3.5/4/4.5% (+1.4% / 100 AP) max Health magic damage per stack (max 7.5/9/10.5/12/13.5% (+4.2% / 100 AP) max Health damage). Detonating Blight on champions and epic monsters also reduces his basic Abilities' Cooldowns by 11% of their Maximum per stack.\nActive: Varus' next Piercing Arrow deals an additional 6/7/8/9/10% missing Health magic damage, increased up to 10.2/11.9/13.6/15.3/17% missing Health damage based on charge time.",
+            "details": "Passive damage from Blight detonations is capped at 120 damage per stack against jungle monsters.",
+            "markup": "<spellPassive>Passive: </spellPassive>Varus' Attacks deal an additional <magicDamage><number of=\"OnHitDamage\">4/10/16/22/28 (+30% AP) (+20% bonus AD)</number> magic damage</magicDamage> and apply a <keywordMajor>Blight</keywordMajor> stack for <number of=\"DebuffDuration\">6</number> seconds (max <number of=\"MaxStacks\">3</number> stacks).<br><br>Varus' other Abilities detonate <keywordMajor>Blight</keywordMajor> stacks dealing <magicDamage><number of=\"PercentHPPerStack\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5% (+1.4% / 100 AP)</number> max Health magic damage</magicDamage> per stack (max <magicDamage><number of=\"MaxPercentHPPerStack\" times=\"100\" unit=\"%\">7.5/9/10.5/12/13.5% (+4.2% / 100 AP)</number> max Health damage</magicDamage>). Detonating <keywordMajor>Blight</keywordMajor> on champions and epic monsters also reduces his basic Abilities' Cooldowns by <number of=\"CDRPerBlightStack\" times=\"100\" unit=\"%\">11%</number> of their Maximum per stack.<br><br><spellActive>Active:</spellActive> Varus' next <spellName>Piercing Arrow</spellName> deals an additional <magicDamage><number of=\"QEmpowerPercentHP\" times=\"100\" unit=\"%\">6/7/8/9/10%</number> missing Health magic damage</magicDamage>, increased up to <magicDamage><number of=\"MaxQEmpowerPercentHP\" times=\"100\" unit=\"%\">10.2/11.9/13.6/15.3/17%</number> missing Health damage</magicDamage> based on charge time.",
+            "levelUp": [
+                {
+                    "name": "Damage on Attack",
+                    "text": "4/10/16/22/28"
+                },
+                {
+                    "name": "Maximum Health Damage",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "Missing Health Damage",
+                    "text": "6/7/8/9/10%"
+                }
+            ],
+            "values": {
+                "BasePercentHPPerStack": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "CDRPerBlightStack": [
+                    0.11
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "MaxMonsterDamage": [
+                    120
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "OnHitADRatio": [
+                    0.2
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "QEmpowerMonsterCap": [
+                    360
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxChargeHPDamage": [
+                    1.7
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ],
+                "VarusWOnHitDamage": [
+                    4,
+                    10,
+                    16,
+                    22,
+                    28
+                ],
+                "WQHealthDamage": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "MaxPercentHPPerStack": {
+                    "text": "7.5/9/10.5/12/13.5% (+4.2% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.075,
+                                0.09,
+                                0.105,
+                                0.12,
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4.2% / 100 AP",
+                            "values": [
+                                0.00042
+                            ]
+                        }
+                    ]
+                },
+                "MaxQEmpowerPercentHP": {
+                    "text": "10.2/11.9/13.6/15.3/17%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.102,
+                                0.119,
+                                0.136,
+                                0.153,
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "4/10/16/22/28 (+30% AP) (+20% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                10,
+                                16,
+                                22,
+                                28
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bonus AD",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPPerStack": {
+                    "text": "2.5/3/3.5/4/4.5% (+1.4% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.4% / 100 AP",
+                            "values": [
+                                0.00014
+                            ]
+                        }
+                    ]
+                },
+                "QEmpowerPercentHP": {
+                    "text": "6/7/8/9/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VarusE",
+            "name": "Hail of Arrows",
+            "icon": "game/assets/characters/varus/hud/icons2d/varuse.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                925
+            ],
+            "summary": "Varus fires a hail of arrows that deal physical damage and desecrate the ground. Desecrated ground slows enemies' Move Speed and reduces their self healing and regeneration.",
+            "description": "Varus fires a hail of arrows that deals 60/90/120/150/180 (+90% bonus AD) physical damage and desecrates the ground for 4 seconds, Slowing enemies by 30/35/40/45/50% and applying 40% Grievous Wounds.",
+            "details": "Grievous Wounds reduces the effectiveness of healing and regeneration effects.",
+            "markup": "Varus fires a hail of arrows that deals <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+90% bonus AD)</number> physical damage</physicalDamage> and desecrates the ground for <number of=\"GroundDuration\">4</number> seconds, <status>Slowing</status> enemies by <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> and applying <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number> Grievous Wounds.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Slow",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "AoERange": [
+                    300
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BonusADRatio": [
+                    0.9
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    0.5
+                ],
+                "GroundDuration": [
+                    4
+                ],
+                "SlowPercent": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+90% bonus AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bonus AD",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/90/120/150/180 (+110% bonus AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        90,
+                                        120,
+                                        150,
+                                        180
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110% bonus AD",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Varus fires a hail of arrows that deals 60/90/120/150/180 (+110% bonus AD) physical damage and desecrates the ground for 4 seconds, Slowing enemies by 30/35/40/45/50% and applying 40% Grievous Wounds.",
+                    "markup": "Varus fires a hail of arrows that deals <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+110% bonus AD)</number> physical damage</physicalDamage> and desecrates the ground for <number of=\"GroundDuration\">4</number> seconds, <status>Slowing</status> enemies by <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> and applying <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number> Grievous Wounds."
+                }
+            },
+            "castTime": 0.2419,
+            "missiles": [
+                {
+                    "spell": "VarusEMissileDummy",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "VarusEMissileDummyMedium",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.65,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VarusR",
+            "name": "Chain of Corruption",
+            "icon": "game/assets/characters/varus/hud/icons2d/varusr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                80,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Varus flings out a damaging tendril of corruption that immobilizes the first enemy champion hit and then spreads towards nearby uninfected champions, immobilizing them too on contact.",
+            "description": "Varus flings out a tendril of corruption, Rooting the first champion hit for 2 seconds and dealing 150/250/350 (+100% AP) magic damage. Rooted enemies gain 3 Blight stacks over the duration.\nThe corruption spreads from its target to uninfected enemy champions. If it reaches them, they take the same damage and Root.",
+            "markup": "Varus flings out a tendril of corruption, <status>Rooting</status> the first champion hit for <number of=\"RootDuration\">2</number> seconds and dealing <magicDamage><number of=\"TotalDamage\">150/250/350 (+100% AP)</number> magic damage</magicDamage>. <status>Rooted</status> enemies gain <number of=\"PassiveStacks\">3</number> <keywordMajor>Blight</keywordMajor> stacks over the duration.<br><br>The corruption spreads from its target to uninfected enemy champions. If it reaches them, they take the same damage and <status>Root</status>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "100/80/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "PassiveStacks": [
+                    3
+                ],
+                "PassiveStacksAdded": [
+                    3
+                ],
+                "RootDuration": [
+                    2
+                ],
+                "TimeBetweenStackAddition": [
+                    0.5
+                ],
+                "VarusRLeashTimer": [
+                    1.75
+                ],
+                "VarusRTargetAcquisitionRange": [
+                    650
+                ],
+                "VarusRTargetLeashRange": [
+                    600
+                ],
+                "VarusWDebuffDuration": [
+                    6
+                ],
+                "VarusWMaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Long Range",
+        "Auto-attack"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.01852
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VarusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VarusCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VarusWBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

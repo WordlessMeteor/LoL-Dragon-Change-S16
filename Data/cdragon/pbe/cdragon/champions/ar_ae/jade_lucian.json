@@ -1,0 +1,876 @@
+{
+    "id": 60236,
+    "alias": "Jade_Lucian",
+    "name": "لوشيان",
+    "title": "المُطهر",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60236.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 18,
+        "armorPerLevel": 3,
+        "attackDamage": 49,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 40.68,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 271,
+        "manaPerLevel": 41,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LucianPassive",
+            "name": "مقلاع الضوء",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_passive.png",
+            "ranks": 1,
+            "summary": "كلما استخدم لوشيان إحدى قدراته، يصبح هجومه التالي طلقة مزدوجة.",
+            "description": "بعد إكمال إلقاء كل قدرة، يصبح هجوم لوشيان الأساسي التالي خلال 6ث طلقة مزدوجة.\nتلحق الطلقة الثانية 50% ضرر الهجوم ضرر مادي بأبطال العدو والأبنية وتطبق تأثيرات الإصابة. يتلقى الأتباع والوحوش 100% ضرر الهجوم من الطلقة الثانية.",
+            "markup": "بعد إكمال إلقاء كل قدرة، يصبح هجوم لوشيان الأساسي التالي خلال <number of=\"OnhitPassiveDuration\">6</number>ث طلقة مزدوجة.<br><br>تلحق الطلقة الثانية <physicalDamage><number of=\"TotalDamage\">50% ضرر الهجوم</number> ضرر مادي</physicalDamage> بأبطال العدو والأبنية وتطبق تأثيرات الإصابة. يتلقى الأتباع والوحوش <physicalDamage><number of=\"MinionDamage\">100% ضرر الهجوم</number></physicalDamage> من الطلقة الثانية.",
+            "values": {
+                "NumAuto": [
+                    2
+                ],
+                "OnhitPassiveDuration": [
+                    6
+                ],
+                "PassiveADRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MinionDamage": {
+                    "text": "100% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50% ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% ضرر الهجوم",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_LucianPAttributionMissile",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPAttributionMissile2",
+                    "movement": "time",
+                    "travelTime": 0.425,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveAttack",
+                    "speed": 2800,
+                    "castRange": [
+                        552.1
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveShot",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianPassiveShotDummy",
+                    "speed": 2800,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LucianQ",
+            "name": "الضوء النافذ",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                550
+            ],
+            "summary": "يطلق لوشيان صاعقة من الضوء النافذ تخترق الأهداف.",
+            "description": "يطلق لوشيان صاعقة من الضوء النافذ عبر وحدة معادية، فتلحق الضرر بالأعداء في خط مستقيم بمقدار 80/110/140/170/200 (+60/75/90/105/120% ضرر الهجوم الإضافي) ضرر مادي. تلحق 60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% ضرر الهجوم الإضافي) ضرر بالأتباع.",
+            "markup": "يطلق لوشيان صاعقة من الضوء النافذ عبر وحدة معادية، فتلحق الضرر بالأعداء في خط مستقيم بمقدار <physicalDamage><number of=\"TotalDamage\">80/110/140/170/200 (+60/75/90/105/120% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage>. تلحق <physicalDamage><number of=\"{341aec2a}\">60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% ضرر الهجوم الإضافي)</number> ضرر</physicalDamage> بالأتباع.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "ضرر هجوم إضافي",
+                    "text": "60/75/90/105/120%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "BonusADRatio": [
+                    0.6,
+                    0.75,
+                    0.9,
+                    1.05,
+                    1.2
+                ],
+                "MinionPenalty": [
+                    0.75
+                ],
+                "Range": [
+                    1150
+                ],
+                "Width": [
+                    100
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/110/140/170/200 (+60/75/90/105/120% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/75/90/105/120% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.6,
+                                0.75,
+                                0.9,
+                                1.05,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "60/82.5/105/127.5/150 (+45/56.25/67.5/78.75/90% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                82.5,
+                                105,
+                                127.5,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45/56.25/67.5/78.75/90% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.45,
+                                0.5625,
+                                0.675,
+                                0.7875,
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LucianW",
+            "name": "اللهيب المتأجج",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "يطلق لوشيان قذيفة تنفجر على شكل نجمة، مما يؤدي إلى وسم الأعداء. يكسب لوشيان سرعة حركة لدى هجومه على الأعداء الموسومين.",
+            "description": "يطلق لوشيان طلقة تنفجر عند ملامسة عدو أو عند بلوغ نهاية طريقها. يلحق الانفجار 60/100/140/180/220 (+90% قوة القدرة) (+60% ضرر الهجوم الإضافي) ضرر سحر ويقوم بوسم الأعداء لمدة 6ث.\nيمنح إلحاق الضرر بالأهداف الموسومة لوشيان 40 سرعة حركة لمدة 2ث.",
+            "markup": "يطلق لوشيان طلقة تنفجر عند ملامسة عدو أو عند بلوغ نهاية طريقها. يلحق الانفجار <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+90% قوة القدرة) (+60% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage> ويقوم بوسم الأعداء لمدة <number of=\"DebuffDuration\">6</number>ث.<br><br>يمنح إلحاق الضرر بالأهداف الموسومة لوشيان <speed><number of=\"MoveSpeedAmount\">40</number> سرعة حركة</speed> لمدة <number of=\"BuffDuration\">2</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6
+                ],
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "CrossWidth": [
+                    110
+                ],
+                "DebuffDuration": [
+                    6
+                ],
+                "ImpactRangeCheck": [
+                    700
+                ],
+                "MinimumRange": [
+                    350
+                ],
+                "MoveSpeedAmount": [
+                    40
+                ],
+                "VisionBubbleDuration": [
+                    1
+                ],
+                "VisionBubbleSize": [
+                    200
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/100/140/180/220 (+90% قوة القدرة) (+60% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% قوة القدرة",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "Jade_LucianWMissile",
+                    "speed": 1600,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LucianE",
+            "name": "مطاردة بلا هوادة",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                45,
+                30,
+                15,
+                0
+            ],
+            "costText": "60/45/30/15/0 المانا",
+            "range": [
+                445
+            ],
+            "summary": "يندفع لوشيان لمسافة قصيرة، فيزيل جميع تأثيرات الإبطاء.",
+            "description": "يندفع لوشيان لمسافة قصيرة، فيزيل جميع تأثيرات الإبطاء. إذا قتل لوشيان عدوًا أثناء تفعيل قدرة الغربلة، تتم إعادة ضبط فترة تبريد مطاردة بلا هوادة.",
+            "markup": "يندفع لوشيان لمسافة قصيرة، فيزيل جميع تأثيرات <status>الإبطاء</status>. إذا قتل لوشيان عدوًا أثناء تفعيل قدرة <spellName>الغربلة</spellName>، تتم إعادة ضبط فترة تبريد <spellName>مطاردة بلا هوادة</spellName>.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/45/30/15/0"
+                }
+            ],
+            "values": {
+                "CDRefundBase": [
+                    1
+                ],
+                "CDRefundChampion": [
+                    2
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxDistance": [
+                    425
+                ],
+                "MinDistance": [
+                    200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                445
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LucianR",
+            "name": "الغربلة",
+            "icon": "game/assets/characters/jade_lucian/hud/icons2d/jade_lucian_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                75,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                1400
+            ],
+            "summary": "يطلق لوشيان سيلًا من الطلقات من سلاحيه.",
+            "description": "يتحرك لوشيان بحرية أثناء إطلاق النار بسرعة في اتجاه واحد لمدة 3ث. تصيب طلقاته أول عدو في طريقها، وتلحق كل منها 40/50/60 (+10% قوة القدرة) (+25% ضرر الهجوم الإضافي) ضرر مادي. يزداد عدد الطلقات حسب سرعة هجومه.\nالإجمالي حتى 12.44/13.42/14.41 (+4.93/5.92/6.91 × سرعة الهجوم الإضافية) من الطلقات: 497.4/671.1/864.54 (+124.35/134.22/144.09% قوة القدرة) (+310.88/335.55/360.23% ضرر الهجوم الإضافي) (+197.4/296.1/414.54 × سرعة الهجوم الإضافية) (+49.35/59.22/69.09% قوة القدرة × سرعة الهجوم الإضافية) (+123.38/148/172.73% ضرر الهجوم الإضافي × سرعة الهجوم الإضافية) ضرر مادي.\nتلحق قدرة الغربلة 400% من الضرر بالأتباع.",
+            "details": "يستطيع لوشيان استخدام مطاردة بلا هوادة أثناء الغربلة.\nأعد تفعيل الغربلة لإلغائها مبكرًا.",
+            "markup": "يتحرك لوشيان بحرية أثناء إطلاق النار بسرعة في اتجاه واحد لمدة <number of=\"Duration\">3</number>ث. تصيب طلقاته أول عدو في طريقها، وتلحق كل منها <physicalDamage><number of=\"DamagePerBullet\">40/50/60 (+10% قوة القدرة) (+25% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage>. يزداد عدد الطلقات حسب <attackSpeed>سرعة هجومه</attackSpeed>. <br><br>الإجمالي حتى <number of=\"TotalNumShots\">12.44/13.42/14.41 (+4.93/5.92/6.91 × سرعة الهجوم الإضافية)</number> من الطلقات: <physicalDamage><number of=\"TotalDamage\">497.4/671.1/864.54 (+124.35/134.22/144.09% قوة القدرة) (+310.88/335.55/360.23% ضرر الهجوم الإضافي) (+197.4/296.1/414.54 × سرعة الهجوم الإضافية) (+49.35/59.22/69.09% قوة القدرة × سرعة الهجوم الإضافية) (+123.38/148/172.73% ضرر الهجوم الإضافي × سرعة الهجوم الإضافية)</number> ضرر مادي</physicalDamage>. <br>تلحق قدرة <spellName>الغربلة</spellName> <attention><number of=\"PercentDamageAmpToMinions\" unit=\"%\">400%</number></attention> من الضرر بالأتباع.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "40/50/60"
+                },
+                {
+                    "name": "تزايد سرعة الهجوم",
+                    "text": "2.5/3/3.5"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "100/75/50"
+                }
+            ],
+            "values": {
+                "ASConstant": [
+                    2.5
+                ],
+                "ASScaling": [
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "BaseDamage": [
+                    40,
+                    50,
+                    60
+                ],
+                "DamageADRatio": [
+                    0.25
+                ],
+                "DamageAPRatio": [
+                    0.1
+                ],
+                "Duration": [
+                    3
+                ],
+                "LegacyUltAttackSpeed": [
+                    0.658
+                ],
+                "PercentDamageAmpToMinions": [
+                    400
+                ],
+                "RangeCheck": [
+                    1050
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "UltiAS": [
+                    3
+                ],
+                "VisionBubbleDuration": [
+                    0.25
+                ],
+                "VisionBubbleRadius": [
+                    125
+                ]
+            },
+            "formulas": {
+                "DamagePerBullet": {
+                    "text": "40/50/60 (+10% قوة القدرة) (+25% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% قوة القدرة",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "ShotsPerSecond": {
+                    "text": "4.14/4.47/4.8 (+1.65/1.97/2.3 × سرعة الهجوم الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                4.145,
+                                4.474,
+                                4.803
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.65/1.97/2.3 × سرعة الهجوم الإضافية",
+                            "values": [
+                                1.645,
+                                1.974,
+                                2.303
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "497.4/671.1/864.54 (+124.35/134.22/144.09% قوة القدرة) (+310.88/335.55/360.23% ضرر الهجوم الإضافي) (+197.4/296.1/414.54 × سرعة الهجوم الإضافية) (+49.35/59.22/69.09% قوة القدرة × سرعة الهجوم الإضافية) (+123.38/148/172.73% ضرر الهجوم الإضافي × سرعة الهجوم الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                497.4,
+                                671.1,
+                                864.54
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "124.35/134.22/144.09% قوة القدرة",
+                            "values": [
+                                1.2435,
+                                1.3422,
+                                1.4409
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus attack speed",
+                            "text": "49.35/59.22/69.09% قوة القدرة × سرعة الهجوم الإضافية",
+                            "values": [
+                                0.4935,
+                                0.5922,
+                                0.6909
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "310.88/335.55/360.23% ضرر الهجوم الإضافي",
+                            "values": [
+                                3.10875,
+                                3.3555,
+                                3.60225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus attack speed",
+                            "text": "123.38/148/172.73% ضرر الهجوم الإضافي × سرعة الهجوم الإضافية",
+                            "values": [
+                                1.23375,
+                                1.4805,
+                                1.72725
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "197.4/296.1/414.54 × سرعة الهجوم الإضافية",
+                            "values": [
+                                197.4,
+                                296.1,
+                                414.54
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumShots": {
+                    "text": "12.44/13.42/14.41 (+4.93/5.92/6.91 × سرعة الهجوم الإضافية)",
+                    "parts": [
+                        {
+                            "values": [
+                                12.435,
+                                13.422,
+                                14.409
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "4.93/5.92/6.91 × سرعة الهجوم الإضافية",
+                            "values": [
+                                4.935,
+                                5.922,
+                                6.909
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_LucianRMissile",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "Jade_LucianRMissileOffhand",
+                    "speed": 2800,
+                    "width": 110,
+                    "castRange": [
+                        1400
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1400
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "حركة رشيقة",
+        "دفقات ضرر"
+    ],
+    "attack": {
+        "castTime": 0.23510972,
+        "missileSpeed": 2800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LucianBasicAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianCritAttack",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianCritAttack2",
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LucianPassiveAttack",
+            "probability": 0,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LucianBasicAttack2",
+            "probability": 1,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LucianPassiveAttack",
+            "probability": 0,
+            "spellSpeed": 2800,
+            "missileSpeed": 2800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

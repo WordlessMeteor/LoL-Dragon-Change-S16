@@ -1,0 +1,578 @@
+{
+    "id": 60014,
+    "alias": "Jade_Sion",
+    "name": "赛恩",
+    "title": "亡灵战神",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60014.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 58.7075,
+        "attackDamagePerLevel": 3.1875,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.63,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 507,
+        "healthPerLevel": 104,
+        "healthRegen": 1.77,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.34,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SionPassive",
+            "name": "无视痛苦",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_feelnopain.png",
+            "ranks": 1,
+            "summary": "赛恩每次受到攻击时，有机率无视一部分伤害。",
+            "description": "赛恩有40%机率使即将受到的物理伤害降低30/40/50 (等级 1/7/13)。",
+            "markup": "赛恩有<number of=\"PassiveBlockChance\" unit=\"%\">40%</number>机率使即将受到的<physicalDamage>物理伤害</physicalDamage>降低<number of=\"{6c3efacf}\">30/40/50 (等级 1/7/13)</number>。",
+            "values": {
+                "PassiveBlockChance": [
+                    40
+                ]
+            },
+            "formulas": {
+                "{6c3efacf}": {
+                    "text": "30/40/50 (等级 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                50
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SionQ",
+            "name": "神秘凝视",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_crypticgaze.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                550
+            ],
+            "summary": "赛恩的凝视会使一名敌人惊恐，并造成伤害和晕眩效果。",
+            "description": "赛恩轰击一名敌人，造成70/125/180/240/300 (+90% 法术强度)魔法伤害和1.5秒晕眩效果。",
+            "markup": "赛恩轰击一名敌人，造成<magicDamage><number of=\"TotalDamage\">70/125/180/240/300 (+90% 法术强度)</number>魔法伤害</magicDamage>和<number of=\"StunDuration\">1.5</number>秒<status>晕眩</status>效果。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/125/180/240/300"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    125,
+                    180,
+                    240,
+                    300
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/125/180/240/300 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                125,
+                                180,
+                                240,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SionQ",
+                    "speed": 1600,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SionW",
+            "name": "死亡拥抱",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_deathscaress.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 魔力",
+            "range": [
+                100
+            ],
+            "summary": "赛恩为自己施加一道可吸收伤害的护盾。如果护盾未被摧毁，则会爆炸并对周围敌人造成伤害。赛恩可以再次激活该技能，提前引爆护盾。",
+            "description": "赛恩为自己施加一道可吸收100/150/200/250/300 (+90% 法术强度)伤害的护盾。如果护盾在10秒内未被摧毁，则会爆炸并对周围敌人造成100/150/200/250/300 (+90% 法术强度)魔法伤害。\n4秒后可重施技能，手动引爆护盾。",
+            "markup": "赛恩为自己施加一道可吸收<shield><number of=\"TotalShield\">100/150/200/250/300 (+90% 法术强度)</number>伤害</shield>的护盾。如果护盾在<number of=\"ShieldDuration\">10</number>秒内未被摧毁，则会爆炸并对周围敌人造成<magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% 法术强度)</number>魔法伤害</magicDamage>。<br><br><number of=\"RecastDelay\">4</number>秒后可<recast>重施技能</recast>，手动引爆护盾。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "消耗魔力",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Damage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "RecastDelay": [
+                    4
+                ],
+                "ShieldDuration": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/150/200/250/300 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SionE",
+            "name": "暴怒",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_spiritrage.png",
+            "ranks": 5,
+            "costText": "每次普攻会消耗6/8/10/12/14生命值",
+            "summary": "激活时，赛恩每次普攻会消耗生命值来换取物理攻击。此外，每当他击杀一个单位时，都会永久提升自身的最大生命值。",
+            "description": "开启：赛恩的物理攻击提升25/35/45/55/65，每击杀一名敌人都会永久获得1/1.5/2/2.5/3最大生命值。此加成对英雄、大型士兵和大型野怪时效果翻倍。\n累计获得生命值：+@f1@",
+            "markup": "<toggle>开启：</toggle>赛恩的<physicalDamage>物理攻击</physicalDamage>提升<number of=\"BonusDamage\">25/35/45/55/65</number>，每击杀一名敌人都会永久获得<scaleHealth><number of=\"HPGainReduced\">1/1.5/2/2.5/3</number>最大生命值</scaleHealth>。此加成对英雄、大型士兵和大型野怪时效果翻倍。<br><br><scaleHealth>累计获得生命值：+@f1@</scaleHealth>",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "击杀时回复生命值",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "生命消耗",
+                    "text": "6/8/10/12/14"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "HPGainBase": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "HPGainReduced": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ],
+                "HealthCost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ]
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SionR",
+            "name": "同类相食",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sion_cannibalism.png",
+            "ranks": 3,
+            "cooldown": [
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                100
+            ],
+            "summary": "赛恩的每次攻击都会夺取敌人的生命力，为自己和附近友军回复生命值。血肉的气息也会激发赛恩的狂热，并提升他的攻击速度。",
+            "description": "赛恩获得50/75/100%普攻吸血和50%攻击速度，持续20秒。此外，赛恩的普攻也会为周围的友军提供相当于造成伤害25/37.5/50%的治疗。",
+            "markup": "赛恩获得<lifeSteal><number of=\"LifestealPercent\" times=\"100\" unit=\"%\">50/75/100%</number>普攻吸血</lifeSteal>和<attackSpeed><number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">50%</number>攻击速度</attackSpeed>，持续<number of=\"BuffDuration\">20</number>秒。此外，赛恩的普攻也会为周围的友军提供相当于造成伤害<number of=\"HealPercent\" times=\"100\" unit=\"%\">25/37.5/50%</number>的<healing>治疗</healing>。",
+            "levelUp": [
+                {
+                    "name": "友军治疗",
+                    "text": "25/37.5/50%"
+                },
+                {
+                    "name": "普攻吸血",
+                    "text": "50/75/100%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    20
+                ],
+                "HealPercent": [
+                    0.25,
+                    0.375,
+                    0.5
+                ],
+                "LifestealPercent": [
+                    0.5,
+                    0.75,
+                    1
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                100
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "耐战型",
+        "控制型"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SionBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SionCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttack3",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SionBasicAttackTower2",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

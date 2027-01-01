@@ -1,0 +1,590 @@
+{
+    "id": 60030,
+    "alias": "Jade_Karthus",
+    "name": "Karthus",
+    "title": "Liche",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60030.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 450,
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 45.45,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 465,
+        "healthPerLevel": 75,
+        "healthRegen": 1.21,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 331,
+        "manaPerLevel": 61,
+        "manaRegen": 1.42,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KarthusDeathDefied",
+            "name": "Déni de mort",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_defied.png",
+            "ranks": 1,
+            "summary": "Lorsqu'il meurt, Karthus prend une forme spirituelle qui lui permet de continuer à lancer des compétences pendant un court instant après sa mort.",
+            "description": "Lorsqu'il subit des dégâts mortels, Karthus défie la mort et peut lancer des compétences à volonté pendant 7 sec.",
+            "markup": "Lorsqu'il subit des dégâts mortels, Karthus défie la mort et peut lancer des compétences à volonté pendant <number of=\"PassiveDuration\">7</number> sec.",
+            "values": {
+                "PassiveDuration": [
+                    7
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KarthusLayWaste",
+            "name": "Dévastation",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_laywaste.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20,
+                26,
+                32,
+                38,
+                44
+            ],
+            "costText": "20/26/32/38/44 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                1
+            ],
+            "range": [
+                875
+            ],
+            "summary": "Karthus crée une explosion à retardement, infligeant des dégâts aux ennemis proches.",
+            "description": "Crée une explosion à retardement qui inflige 40/60/80/100/120 (+30% AP) pts de dégâts magiques à tous les ennemis proches ; les dégâts sont doublés si une seule unité est touchée.",
+            "markup": "Crée une explosion à retardement qui inflige <magicDamage><number of=\"QDamage\">40/60/80/100/120 (+30% AP)</number> pts de dégâts magiques</magicDamage> à tous les ennemis proches ; les dégâts sont doublés si une seule unité est touchée.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "20/26/32/38/44"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "40/60/80/100/120 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "QSingleTargetDamage": {
+                    "text": "80/120/160/200/240 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                875
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KarthusWallOfPain",
+            "name": "Mur de douleur",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_wallofpain.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Karthus crée un mur d'énergie franchissable. Les ennemis franchissant le mur voient leur vitesse de déplacement et leur résistance magique temporairement réduites.",
+            "description": "Crée un mur à l'emplacement ciblé qui dure 5 sec. Les ennemis traversant le mur voient leur résistance magique être réduite de 15% et subissent un ralentissement de 40/50/60/70/80% pendant 5 sec (leur vitesse de déplacement revient lentement à la normale).",
+            "markup": "Crée un mur à l'emplacement ciblé qui dure <number of=\"Duration\">5</number> sec. Les ennemis traversant le mur voient leur résistance magique être réduite de <number of=\"MagicReduction\" times=\"-100\" unit=\"%\">15%</number> et subissent un <status>ralentissement</status> de <number of=\"Slow\" times=\"-100\" unit=\"%\">40/50/60/70/80%</number> pendant <number of=\"Duration\">5</number> sec (leur vitesse de déplacement revient lentement à la normale).",
+            "levelUp": [
+                {
+                    "name": "Largeur du mur",
+                    "text": "800/900/1000/1100/1200"
+                },
+                {
+                    "name": "Réduction de la vitesse de déplacement",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "Iterations": [
+                    17,
+                    19,
+                    21,
+                    23,
+                    25
+                ],
+                "MagicReduction": [
+                    -0.15
+                ],
+                "Slow": [
+                    -0.4,
+                    -0.5,
+                    -0.6,
+                    -0.7,
+                    -0.8
+                ],
+                "WallWidth": [
+                    800,
+                    900,
+                    1000,
+                    1100,
+                    1200
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KarthusDefile",
+            "name": "Souillure",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_defile.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                30,
+                42,
+                54,
+                66,
+                78
+            ],
+            "costText": "30/42/54/66/78 pts de mana par sec",
+            "range": [
+                550
+            ],
+            "summary": "Karthus vole passivement l'énergie de ses victimes, gagnant du mana à chaque élimination. Karthus peut aussi s'immerger dans les âmes de ses proies, infligeant des dégâts aux ennemis proches mais au prix d'une grande perte de mana.",
+            "description": "Désactivé : lorsque Karthus élimine une unité, il récupère 20/27/34/41/48 pts de mana.\nActivé : inflige 30/50/70/90/110 (+20% AP) pts de dégâts magiques aux ennemis proches chaque seconde.",
+            "markup": "<toggle>Désactivé : </toggle>lorsque Karthus élimine une unité, il récupère <scaleMana><number of=\"ManaRestoreOnKill\">20/27/34/41/48</number> pts de mana</scaleMana>.<br><br><toggle>Activé : </toggle>inflige <magicDamage><number of=\"TotalDPS\">30/50/70/90/110 (+20% AP)</number> pts de dégâts magiques</magicDamage> aux ennemis proches chaque seconde.",
+            "levelUp": [
+                {
+                    "name": "Dégâts par seconde",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "30/42/54/66/78"
+                },
+                {
+                    "name": "Restauration du mana",
+                    "text": "20/27/34/41/48"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.2
+                ],
+                "DamagePerSecond": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "ManaRestoreOnKill": [
+                    20,
+                    27,
+                    34,
+                    41,
+                    48
+                ]
+            },
+            "formulas": {
+                "TotalDPS": {
+                    "text": "30/50/70/90/110 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{57456bbc}": {
+                    "text": "7.5/12.5/17.5/22.5/27.5 (+5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                12.5,
+                                17.5,
+                                22.5,
+                                27.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% AP",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KarthusFallenOne",
+            "name": "Requiem",
+            "icon": "game/assets/ux/jade/s3icons/samesized/karthus_deathray.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "cost": [
+                150,
+                175,
+                200
+            ],
+            "costText": "150/175/200 Mana",
+            "range": [
+                10000
+            ],
+            "summary": "Après une canalisation, Karthus inflige des dégâts à tous les champions ennemis.",
+            "description": "Après une canalisation de 3 sec, Karthus inflige 250/400/550 (+60% AP) pts de dégâts magiques à tous les champions ennemis.",
+            "markup": "Après une canalisation de <number of=\"ChannelDuration\">3</number> sec, Karthus inflige <magicDamage><number of=\"TotalDamage\">250/400/550 (+60% AP)</number> pts de dégâts magiques</magicDamage> à tous les champions ennemis.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "250/400/550"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "200/180/160"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "150/175/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    250,
+                    400,
+                    550
+                ],
+                "ChannelDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "250/400/550 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                400,
+                                550
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Effet de zone",
+        "Dégâts réguliers"
+    ],
+    "attack": {
+        "missileSpeed": 1200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KarthusBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KarthusCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KarthusBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1200,
+            "missileSpeed": 1200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

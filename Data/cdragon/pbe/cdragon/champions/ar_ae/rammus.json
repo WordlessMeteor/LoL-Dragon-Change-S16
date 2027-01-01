@@ -1,0 +1,1043 @@
+{
+    "id": 33,
+    "alias": "Rammus",
+    "name": "راموس",
+    "title": "المدرع",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/33.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.7,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 100,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 310,
+        "manaPerLevel": 33,
+        "manaRegen": 1.57,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RammusP",
+            "name": "القوقعة الشائكة",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_scavengearmor.png",
+            "ranks": 1,
+            "summary": "يكسب راموس ضرر هجوم إضافي يتزايد مع مقدار الدروع ومقاومة السحر لديه.",
+            "description": "يكسب راموس 15% الدروع (+15% مقاومة السحر) ضرر هجوم.",
+            "markup": "يكسب راموس <scaleAD><number of=\"TotalDamage\">15% الدروع (+15% مقاومة السحر)</number> ضرر هجوم</scaleAD>.",
+            "values": {
+                "ArmorRatio": [
+                    0.15
+                ],
+                "BaseDamage": [
+                    10
+                ],
+                "MagicResistRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15% الدروع (+15% مقاومة السحر)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "15% الدروع",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "15% مقاومة السحر",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "PowerBall",
+            "name": "كرة القوة",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 المانا",
+            "range": [
+                300
+            ],
+            "summary": "ينطلق راموس بسرعة كبيرة في هيئة كرة باتجاه أعدائه، فيلحق الضرر بالأهداف المتأثرة بالارتطام ويبطئها.",
+            "description": "يلتف راموس على نفسه ككرة، فيكسب 25–39.1% (المستوى 1–18) سرعة حركة ويتسارع حتى يصل إلى 150–234.6% (المستوى 1–18) سرعة حركة خلال 6ث. يتوقف راموس بعد الارتطام بعدو، ويلحق 80/120/160/200/240 (+100% قوة القدرة) ضرر سحر ويطيح بالأعداء إلى الخلف ويبطئ الأعداء في الجوار بنسبة 40/50/60/70/80% لمدة 1ث.\nإعادة الإلقاء: ينهي راموس هذه القدرة مبكرًا.",
+            "markup": "يلتف راموس على نفسه ككرة، فيكسب <speed><number of=\"MinimumMoveSpeed\" times=\"100\" unit=\"%\">25–39.1% (المستوى 1–18)</number> سرعة حركة</speed> ويتسارع حتى يصل إلى <speed><number of=\"MaximumMoveSpeed\" times=\"100\" unit=\"%\">150–234.6% (المستوى 1–18)</number> سرعة حركة</speed> خلال <number of=\"RollDuration\">6</number>ث. يتوقف راموس بعد الارتطام بعدو، ويلحق <magicDamage><number of=\"PowerBallDamage\">80/120/160/200/240 (+100% قوة القدرة)</number> ضرر سحر</magicDamage> و<status>يطيح بالأعداء إلى الخلف</status> و<status>يبطئ</status> الأعداء في الجوار بنسبة <number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number> لمدة <number of=\"SlowDuration\">1</number>ث.<br><br><recast>إعادة الإلقاء</recast>: ينهي راموس هذه القدرة مبكرًا.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "12/10.5/9/7.5/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "HeightVariable": [
+                    25
+                ],
+                "KnockbackDistance": [
+                    125
+                ],
+                "MSMultiplier": [
+                    1
+                ],
+                "QBaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RollDuration": [
+                    6
+                ],
+                "SelfStunTiming": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "StunDuration": [
+                    0.35
+                ],
+                "UnnamedEffectAmount4": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MaximumMoveSpeed": {
+                    "text": "150–234.6% (المستوى 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.54976,
+                                1.59953,
+                                1.64929,
+                                1.69906,
+                                1.74882,
+                                1.79859,
+                                1.84835,
+                                1.89812,
+                                1.94788,
+                                1.99765,
+                                2.04741,
+                                2.09718,
+                                2.14694,
+                                2.19671,
+                                2.24647,
+                                2.29624,
+                                2.346
+                            ]
+                        }
+                    ]
+                },
+                "MinimumMoveSpeed": {
+                    "text": "25–39.1% (المستوى 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.25,
+                                0.258294,
+                                0.266588,
+                                0.274882,
+                                0.283176,
+                                0.291471,
+                                0.299765,
+                                0.308059,
+                                0.316353,
+                                0.324647,
+                                0.332941,
+                                0.341235,
+                                0.349529,
+                                0.357824,
+                                0.366118,
+                                0.374412,
+                                0.382706,
+                                0.391
+                            ]
+                        }
+                    ]
+                },
+                "PowerBallDamage": {
+                    "text": "80/120/160/200/240 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ],
+                        "MSMultiplier": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumMoveSpeed": {
+                            "text": "300–469.2% (المستوى 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        3,
+                                        3.09953,
+                                        3.19906,
+                                        3.29859,
+                                        3.39812,
+                                        3.49765,
+                                        3.59718,
+                                        3.69671,
+                                        3.79624,
+                                        3.89576,
+                                        3.99529,
+                                        4.09482,
+                                        4.19435,
+                                        4.29388,
+                                        4.39341,
+                                        4.49294,
+                                        4.59247,
+                                        4.692
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinimumMoveSpeed": {
+                            "text": "50–78.2% (المستوى 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.5,
+                                        0.516588,
+                                        0.533176,
+                                        0.549765,
+                                        0.566353,
+                                        0.582941,
+                                        0.599529,
+                                        0.616118,
+                                        0.632706,
+                                        0.649294,
+                                        0.665882,
+                                        0.682471,
+                                        0.699059,
+                                        0.715647,
+                                        0.732235,
+                                        0.748824,
+                                        0.765412,
+                                        0.782
+                                    ]
+                                }
+                            ]
+                        },
+                        "PowerBallDamage": {
+                            "text": "80/120/160/200/240 (+150% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% قوة القدرة",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يلتف راموس على نفسه ككرة، فيكسب 50–78.2% (المستوى 1–18) سرعة حركة ويتسارع حتى يصل إلى 300–469.2% (المستوى 1–18) سرعة حركة خلال 6ث. يتوقف راموس بعد الارتطام بعدو، ويلحق 80/120/160/200/240 (+150% قوة القدرة) ضرر سحر ويطيح بالأعداء إلى الخلف ويبطئ الأعداء في الجوار بنسبة 40/50/60/70/80% لمدة 1ث.\nإعادة الإلقاء: ينهي راموس هذه القدرة مبكرًا.",
+                    "markup": "يلتف راموس على نفسه ككرة، فيكسب <speed><number of=\"MinimumMoveSpeed\" times=\"100\" unit=\"%\">50–78.2% (المستوى 1–18)</number> سرعة حركة</speed> ويتسارع حتى يصل إلى <speed><number of=\"MaximumMoveSpeed\" times=\"100\" unit=\"%\">300–469.2% (المستوى 1–18)</number> سرعة حركة</speed> خلال <number of=\"RollDuration\">6</number>ث. يتوقف راموس بعد الارتطام بعدو، ويلحق <magicDamage><number of=\"PowerBallDamage\">80/120/160/200/240 (+150% قوة القدرة)</number> ضرر سحر</magicDamage> و<status>يطيح بالأعداء إلى الخلف</status> و<status>يبطئ</status> الأعداء في الجوار بنسبة <number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number> لمدة <number of=\"SlowDuration\">1</number>ث.<br><br><recast>إعادة الإلقاء</recast>: ينهي راموس هذه القدرة مبكرًا."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                6
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DefensiveBallCurl",
+            "name": "دحرجة الكرة الدفاعية",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 المانا",
+            "range": [
+                300
+            ],
+            "summary": "يدخل راموس في تشكيل دفاعي، مما يزيد من قوة الدروع ومقاومة السحر لديه بشكل كبير، ويرد الضرر على الأعداء الذين يهاجمونه.",
+            "description": "يدخل راموس في تشكيل دفاعي لمدة 7ث، ويكسب 32.5/40.5/49/58/67.5 (+30/35/40/45/50% الدروع) من الدروع و 26/33.75/42/50.75/60 (+30/35/40/45/50% مقاومة السحر) مقاومة سحر ويلحق 15 (+10% الدروع) (+10% مقاومة السحر) ضرر سحر بالأعداء الذين يهاجمونه.\nإعادة الإلقاء: ينهي راموس هذه القدرة مبكرًا.",
+            "markup": "يدخل راموس في تشكيل دفاعي لمدة <number of=\"BuffDuration\">7</number>ث، ويكسب <scaleArmor><number of=\"BonusArmorTooltip\">32.5/40.5/49/58/67.5 (+30/35/40/45/50% الدروع)</number> من الدروع</scaleArmor> و <scaleMR><number of=\"BonusMRTooltip\">26/33.75/42/50.75/60 (+30/35/40/45/50% مقاومة السحر)</number> مقاومة سحر</scaleMR> ويلحق <magicDamage><number of=\"ReturnDamageCalc\">15 (+10% الدروع) (+10% مقاومة السحر)</number> ضرر سحر</magicDamage> بالأعداء الذين يهاجمونه.<br><br><recast>إعادة الإلقاء</recast>: ينهي راموس هذه القدرة مبكرًا.",
+            "levelUp": [
+                {
+                    "name": "مكافأة الدروع",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "مقاومة السحر الإضافية",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "النسبة المئوية للدروع الإضافية",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "نسبة مقاومة السحر الإضافية",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "BonusArmorPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "BonusMRPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "DamageArmorRatio": [
+                    0.1
+                ],
+                "DamageMRRatio": [
+                    0.1
+                ],
+                "FlatBonusArmor": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "FlatBonusMR": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "FlatDamageReturn": [
+                    15
+                ]
+            },
+            "formulas": {
+                "BonusArmorTooltip": {
+                    "text": "32.5/40.5/49/58/67.5 (+30/35/40/45/50% الدروع)",
+                    "parts": [
+                        {
+                            "values": [
+                                32.5,
+                                40.5,
+                                49,
+                                58,
+                                67.5
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30/35/40/45/50% الدروع",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BonusMRTooltip": {
+                    "text": "26/33.75/42/50.75/60 (+30/35/40/45/50% مقاومة السحر)",
+                    "parts": [
+                        {
+                            "values": [
+                                26,
+                                33.75,
+                                42,
+                                50.75,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "30/35/40/45/50% مقاومة السحر",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamageTooltip": {
+                    "text": "15 (+10% الدروع) (+10% مقاومة السحر)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% الدروع",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "10% مقاومة السحر",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ReturnDamageCalc": {
+                    "text": "15 (+10% الدروع) (+10% مقاومة السحر)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% الدروع",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "10% مقاومة السحر",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PuncturingTaunt",
+            "name": "الاستفزاز المثير للجنون",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                325
+            ],
+            "summary": "يستفز راموس بطلًا معاديًا أو وحشًا كي يدفعه إلى هجوم متهور نحوه.",
+            "description": "يستفز راموس بطلًا معاديًا أو وحشًا لمدة 1.2/1.4/1.6/1.8/2ث. يتم إلحاق 80/100/120/140/160 (+70% قوة القدرة) ضرر سحر بالوحوش.",
+            "markup": "<status>يستفز</status> راموس بطلًا معاديًا أو وحشًا لمدة <number of=\"Duration\">1.2/1.4/1.6/1.8/2</number>ث. يتم إلحاق <magicDamage><number of=\"MonsterDamageCalc\">80/100/120/140/160 (+70% قوة القدرة)</number> ضرر سحر</magicDamage> بالوحوش.",
+            "levelUp": [
+                {
+                    "name": "المدة",
+                    "text": "1.2/1.4/1.6/1.8/2"
+                },
+                {
+                    "name": "ضرر الوحش",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "Duration": [
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8,
+                    2
+                ],
+                "MonsterDamage": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "80/100/120/140/160 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Duration": [
+                            1.6,
+                            1.8,
+                            2,
+                            2.2,
+                            2.4
+                        ]
+                    },
+                    "description": "يستفز راموس بطلًا معاديًا أو وحشًا لمدة 1.6/1.8/2/2.2/2.4ث. يتم إلحاق 80/100/120/140/160 (+70% قوة القدرة) ضرر سحر بالوحوش.",
+                    "markup": "<status>يستفز</status> راموس بطلًا معاديًا أو وحشًا لمدة <number of=\"Duration\">1.6/1.8/2/2.2/2.4</number>ث. يتم إلحاق <magicDamage><number of=\"MonsterDamageCalc\">80/100/120/140/160 (+70% قوة القدرة)</number> ضرر سحر</magicDamage> بالوحوش."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Tremors2",
+            "name": "الضربة المحلقة",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                25000
+            ],
+            "summary": "يقفز راموس في الهواء ثم يهبط بقوة على منطقة مستهدفة، فيلحق ضرر السحر ويبطئ الأعداء. إن تم الإلقاء بينما يكون راموس في كرة القوة، يطيح راموس بالأعداء القريبين من المركز أيضًا.",
+            "description": "يقفز راموس في الهواء ثم يهبط بقوة على المنطقة المستهدفة، فيلحق 150/250/350 (+60% قوة القدرة) ضرر سحر ويبطئ الأعداء بنسبة 30/40/50% لمدة 1.5ث. إذا استُخدمت الحركة خلال فترة كرة القوة، يتلقى الأعداء في المركز 80/120/160/200/240 (+100% قوة القدرة)ضرر سحر إضافي وتتم الإطاحة بهم في الهواء لمدة 0.75ث.\nيُطلق راموس بعد ذلك 3 من الصدمات الارتدادية في المنطقة خلال 3.5ث، ويكرر تأثير الإبطاء.\nيزداد مدى هذه القدرة بحسب سرعة حركة راموس.",
+            "details": "تلحق هذه القدرة ضررًا بنسبة 200% بأبراج الحماية.",
+            "markup": "يقفز راموس في الهواء ثم يهبط بقوة على المنطقة المستهدفة، فيلحق <magicDamage><number of=\"InitialDamageCalc\">150/250/350 (+60% قوة القدرة)</number> ضرر سحر</magicDamage> و<status>يبطئ</status> الأعداء بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/40/50%</number> لمدة <number of=\"SlowDuration\">1.5</number>ث. إذا استُخدمت الحركة خلال فترة <spellName>كرة القوة</spellName>، يتلقى الأعداء في المركز <magicDamage><number of=\"PowerBall:PowerBallDamage\">80/120/160/200/240 (+100% قوة القدرة)</number>ضرر سحر</magicDamage> إضافي وتتم <status>الإطاحة بهم في الهواء</status> لمدة <number of=\"KnockupDuration\">0.75</number>ث.<br><br>يُطلق راموس بعد ذلك <number of=\"NumberOfPulses\">3</number> من الصدمات الارتدادية في المنطقة خلال <number of=\"BuffDuration\">3.5</number>ث، ويكرر تأثير <status>الإبطاء</status>.<br><br>يزداد مدى هذه القدرة بحسب <speed>سرعة حركة</speed> راموس.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "إبطاء",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseCastRange": [
+                    800
+                ],
+                "BonusDamageMultiplier": [
+                    0
+                ],
+                "BuffDuration": [
+                    3.5
+                ],
+                "DashRangeGrowth": [
+                    1.5
+                ],
+                "DashSpeedGrowth": [
+                    1.1
+                ],
+                "InitialDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "MaxDashSpeed": [
+                    2000
+                ],
+                "MaxRangeForDmgGrowth": [
+                    1700
+                ],
+                "MinDashSpeed": [
+                    900
+                ],
+                "NumberOfPulses": [
+                    3
+                ],
+                "PulseBaseDamage": [
+                    0
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "TremorsAoERange": [
+                    400
+                ],
+                "TremorsKnockupRange": [
+                    200
+                ],
+                "TurretDamageModifier": [
+                    2
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "150/250/350 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSlow": {
+                    "text": "90/120/150",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                120,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "PowerBall:PowerBallDamage": {
+                    "text": "80/120/160/200/240 (+100% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% قوة القدرة",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PulseDamageCalc": {
+                    "text": "10% قوة القدرة",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% قوة القدرة",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TooltipMaxDamageCalc": {
+                    "text": "150/250/350 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamageCalc": {
+                            "text": "150/250/350 (+100% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% قوة القدرة",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PowerBall:PowerBallDamage": {
+                            "text": "80/120/160/200/240 (+150% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% قوة القدرة",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يقفز راموس في الهواء ثم يهبط بقوة على المنطقة المستهدفة، فيلحق 150/250/350 (+100% قوة القدرة) ضرر سحر ويبطئ الأعداء بنسبة 30/40/50% لمدة 1.5ث. إذا استُخدمت الحركة خلال فترة كرة القوة، يتلقى الأعداء في المركز 80/120/160/200/240 (+150% قوة القدرة)ضرر سحر إضافي وتتم الإطاحة بهم في الهواء لمدة 0.75ث.\nيُطلق راموس بعد ذلك 3 من الصدمات الارتدادية في المنطقة خلال 3.5ث، ويكرر تأثير الإبطاء.\nيزداد مدى هذه القدرة بحسب سرعة حركة راموس.",
+                    "markup": "يقفز راموس في الهواء ثم يهبط بقوة على المنطقة المستهدفة، فيلحق <magicDamage><number of=\"InitialDamageCalc\">150/250/350 (+100% قوة القدرة)</number> ضرر سحر</magicDamage> و<status>يبطئ</status> الأعداء بنسبة <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/40/50%</number> لمدة <number of=\"SlowDuration\">1.5</number>ث. إذا استُخدمت الحركة خلال فترة <spellName>كرة القوة</spellName>، يتلقى الأعداء في المركز <magicDamage><number of=\"PowerBall:PowerBallDamage\">80/120/160/200/240 (+150% قوة القدرة)</number>ضرر سحر</magicDamage> إضافي وتتم <status>الإطاحة بهم في الهواء</status> لمدة <number of=\"KnockupDuration\">0.75</number>ث.<br><br>يُطلق راموس بعد ذلك <number of=\"NumberOfPulses\">3</number> من الصدمات الارتدادية في المنطقة خلال <number of=\"BuffDuration\">3.5</number>ث، ويكرر تأثير <status>الإبطاء</status>.<br><br>يزداد مدى هذه القدرة بحسب <speed>سرعة حركة</speed> راموس."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "حركة رشيقة",
+        "إعاقة تحكم"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00722
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

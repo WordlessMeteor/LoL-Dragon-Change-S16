@@ -1,0 +1,695 @@
+{
+    "id": 60009,
+    "alias": "Jade_Fiddlesticks",
+    "name": "Fiddlesticks",
+    "title": "The Harbinger of Doom",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60009.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 520,
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 48.575,
+        "attackDamagePerLevel": 2.625,
+        "attackRange": 480,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.04,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 310,
+        "manaPerLevel": 59,
+        "manaRegen": 1.51,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 170,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FiddlesticksPassive",
+            "name": "Dread",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiddlesticks_paranoia.png",
+            "ranks": 1,
+            "range": [
+                800
+            ],
+            "summary": "Nearby enemies have reduced Magic Resist.",
+            "description": "Enemy units near Fiddlesticks have reduced 10 Magic Resist",
+            "markup": "Enemy units near Fiddlesticks have reduced <scaleMR><number of=\"PassiveMagicResistShred\" times=\"-1\">10</number> Magic Resist</scaleMR>",
+            "values": {
+                "PassiveMagicResistShred": [
+                    -10
+                ],
+                "PassiveRange": [
+                    800
+                ]
+            },
+            "castRange": [
+                800
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FiddlesticksQ",
+            "name": "Terrify",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiddlesticks_terrify.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                65,
+                75,
+                85,
+                95,
+                105
+            ],
+            "costText": "65/75/85/95/105 Mana",
+            "range": [
+                575
+            ],
+            "summary": "Strikes a target unit with fear, causing it to flee in terror for a duration.",
+            "description": "Fiddlesticks strikes a target enemy with fear, causing it to aimlessly Flee for 1/1.5/2/2.5/3 second(s).",
+            "markup": "Fiddlesticks strikes a target enemy with fear, causing it to aimlessly <status>Flee</status> for <number of=\"FearDuration\">1/1.5/2/2.5/3</number> second(s).",
+            "levelUp": [
+                {
+                    "name": "Duration",
+                    "text": "1/1.5/2/2.5/3"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "FearDuration": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                575
+            ],
+            "queueThreshold": 0,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FiddlesticksW",
+            "name": "Drain",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiddlesticks_conjurescarecrow.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Fiddlesticks saps the life force of an enemy, dealing damage to a target over time and healing himself.",
+            "description": "Fiddlesticks channels for 5 seconds and drains an enemy dealing 60/90/120/150/180 (+45% AP) magic damage each second to target unit and Fiddlesticks restores 60/65/70/75/80% of damage as Health",
+            "markup": "Fiddlesticks channels for <number of=\"DrainDuration\">5</number> seconds and drains an enemy dealing <magicDamage><number of=\"TotalDamagePerSecond\">60/90/120/150/180 (+45% AP)</number> magic damage</magicDamage> each second to target unit and Fiddlesticks restores <healing><number of=\"VampPercentage\" times=\"100\" unit=\"%\">60/65/70/75/80%</number> of damage as Health</healing>",
+            "levelUp": [
+                {
+                    "name": "Damage Per Second",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "80/90/100/110/120"
+                },
+                {
+                    "name": "Percent Healed",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "DamagePerSecond": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DrainDuration": [
+                    5
+                ],
+                "TicksPerSecond": [
+                    0.5
+                ],
+                "VampPercentage": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "TotalDamagePerSecond": {
+                    "text": "60/90/120/150/180 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{1873d7bd}": {
+                    "text": "30/45/60/75/90 (+22.5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "22.5% AP",
+                            "values": [
+                                0.225
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2
+            ],
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FiddlesticksE",
+            "name": "Dark Wind",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiddlesticks_darkwind.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                50,
+                70,
+                90,
+                110,
+                130
+            ],
+            "costText": "50/70/90/110/130 Mana",
+            "charges": [
+                -1,
+                -1,
+                -1,
+                -13,
+                -1
+            ],
+            "range": [
+                750
+            ],
+            "summary": "A wisp of wind strikes an enemy unit and then bounces to nearby enemy units, dealing damage and silencing the victims.",
+            "description": "A wisp of wind strikes an enemy target and then bounces up to 5 times to nearby enemy units. Deals 50/75/100/125/150 (+45% AP) magic damage and Silences for 1.2 seconds for each strike.",
+            "details": "Deals 150% damage to minions and neutral monsters.",
+            "markup": "A wisp of wind strikes an enemy target and then bounces up to <number of=\"MaxBouncesTooltip\">5</number> times to nearby enemy units. Deals <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+45% AP)</number> magic damage</magicDamage> and <status>Silences</status> for <number of=\"SilenceDuration\">1.2</number> seconds for each strike.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "15/14/13/12/11"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BounceRange": [
+                    600
+                ],
+                "MaxBouncesTooltip": [
+                    5
+                ],
+                "MaxNumberOfBounces": [
+                    4
+                ],
+                "MonsterDamageMod": [
+                    1.5
+                ],
+                "SilenceDuration": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "Jade_FiddlesticksE",
+                    "speed": 1100,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "Jade_FiddlesticksEMissile",
+                    "speed": 1200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FiddlesticksR",
+            "name": "Crowstorm",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fiddlesticks_crowstorm.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                140,
+                130
+            ],
+            "cost": [
+                150,
+                200,
+                250
+            ],
+            "costText": "150/200/250 Mana",
+            "range": [
+                800
+            ],
+            "summary": "A murder of crows flock wildly around Fiddlesticks, dealing damage each second to all enemy units in the area.",
+            "description": "Fiddlesticks channels for 1.5 seconds, then teleports and unleashes a murder of crows, dealing 625/1125/1625 (+225% AP) magic damage over 5 seconds.",
+            "markup": "Fiddlesticks channels for <number of=\"ChannelTime\">1.5</number> seconds, then teleports and unleashes a murder of crows, dealing <magicDamage><number of=\"TotalDamage\">625/1125/1625 (+225% AP)</number> magic damage</magicDamage> over <number of=\"Duration\">5</number> seconds.",
+            "levelUp": [
+                {
+                    "name": "Damage Per Second",
+                    "text": "125/225/325"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "150/140/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "ChannelTime": [
+                    1.5
+                ],
+                "DamagePerSecond": [
+                    125,
+                    225,
+                    325
+                ],
+                "Duration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "APRatioFullDuration": {
+                    "text": "225% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "225% AP",
+                            "values": [
+                                2.25
+                            ]
+                        }
+                    ]
+                },
+                "APRatioTick": {
+                    "text": "45% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "DamageDone": {
+                    "text": "62.5/112.5/162.5 (+22.5% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                62.5,
+                                112.5,
+                                162.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "22.5% AP",
+                            "values": [
+                                0.225
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "625/1125/1625 (+225% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                625,
+                                1125,
+                                1625
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "225% AP",
+                            "values": [
+                                2.25
+                            ]
+                        }
+                    ]
+                },
+                "{d0d3db7f}": {
+                    "text": "125/225/325 (+45% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                225,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "location",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Self Healing",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FiddlesticksBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FiddlesticksCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FiddlesticksBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

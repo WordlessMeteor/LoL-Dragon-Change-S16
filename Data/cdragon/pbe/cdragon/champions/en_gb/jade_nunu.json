@@ -1,0 +1,633 @@
+{
+    "id": 60020,
+    "alias": "Jade_Nunu",
+    "name": "Nunu & Willump",
+    "title": "The Yeti Rider",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60020.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.5,
+        "attackDamage": 54.510002,
+        "attackDamagePerLevel": 3.45,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 533,
+        "healthPerLevel": 96,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 42,
+        "manaRegen": 1.4200001,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 350,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NunuPassive",
+            "name": "Visionary",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_frostnova.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Nunu can cast a spell for free after several attacks.",
+            "description": "After 5 basic attacks, Nunu's next spell will cost no Mana.",
+            "markup": "<mainText>After <number of=\"AttacksRequired\">5</number> basic attacks, Nunu's next spell will cost no Mana.</mainText>",
+            "values": {
+                "ADRatioForAOE": [
+                    0.3
+                ],
+                "ASIncrease": [
+                    0.2
+                ],
+                "AttacksRequired": [
+                    5
+                ],
+                "BloodBoilBaseDuration": [
+                    4
+                ],
+                "LargeRadius": [
+                    1000
+                ],
+                "MSIncrease": [
+                    0.1
+                ],
+                "MonsterRadius": [
+                    700
+                ]
+            },
+            "formulas": {
+                "CleaveDamage": {
+                    "text": "30% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30% AD",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NunuQ",
+            "name": "Consume",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_consume.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                15,
+                13,
+                11,
+                9
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                125
+            ],
+            "summary": "Nunu commands the yeti to take a bite out of a target minion or monster, dealing heavy damage to it and healing himself.",
+            "description": "Commands the yeti to bite out of a minion or monster, dealing 500/625/750/875/1000 true damage to the target and healing himself for 90/130/170/210/250 (+75% AP).\nNunu gains bonuses for 120/150/180/210/240 seconds based on what he consumed.\nWolves or Reptiles: Your attacks and spells deal an additional 1% max health magic damage.\nGolems: 5% increased Size and 10% Maximum Health.\nWraiths: Killing a unit grants 15% Movement Speed for 3 seconds.",
+            "markup": "<mainText>Commands the yeti to bite out of a minion or monster, dealing <trueDamage><number of=\"BaseDamage\">500/625/750/875/1000</number> true damage</trueDamage> to the target and <healing>healing</healing> himself for <number of=\"TotalHealing\">90/130/170/210/250 (+75% AP)</number>.<br><br>Nunu gains bonuses for <number of=\"ConsumeDuration\">120/150/180/210/240</number> seconds based on what he consumed.<br><br><attention>Wolves</attention> or <attention>Reptiles: </attention>Your attacks and spells deal an additional <magicDamage><number of=\"{de93d4e5}\">1% max health</number> magic damage</magicDamage>.<br><attention>Golems:</attention> <number of=\"GolemSizeBonus\" times=\"100\" unit=\"%\">5%</number> increased Size and <scaleHealth><number of=\"GolemHealthBonus\" times=\"100\" unit=\"%\">10%</number> Maximum Health</scaleHealth>.<br><attention>Wraiths:</attention> Killing a unit grants <speed><number of=\"WraithMoveSpeed\" times=\"100\" unit=\"%\">15%</number> Movement Speed</speed> for <number of=\"WraithMoveSpeedDuration\">3</number> seconds.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "500/625/750/875/1000"
+                },
+                {
+                    "name": "Healing",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "17/15/13/11/9"
+                },
+                {
+                    "name": "Consumed Buff Duration",
+                    "text": "120/150/180/210/240"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    500,
+                    625,
+                    750,
+                    875,
+                    1000
+                ],
+                "BaseHealing": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ],
+                "ConsumeDuration": [
+                    120,
+                    150,
+                    180,
+                    210,
+                    240
+                ],
+                "GolemHealthBonus": [
+                    0.1
+                ],
+                "GolemSizeBonus": [
+                    0.05
+                ],
+                "WraithMoveSpeed": [
+                    0.15
+                ],
+                "WraithMoveSpeedDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/130/170/210/250 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{de93d4e5}": {
+                    "text": "1% max health",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "1% max health",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3,
+            "castRange": [
+                125
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NunuW",
+            "name": "Blood Boil",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_yetismash.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Nunu invigorates himself and an allied unit by heating their blood, increasing their Movement and Attack Speeds.",
+            "description": "The heat of Nunu and a target ally's blood rises, increasing Movement Speed by 8/9/10/11/12% and Attack Speed by 25/30/35/40/45% for 12 seconds. Nunu may target themself.",
+            "markup": "<mainText>The heat of Nunu and a target ally's blood rises, increasing <speed>Movement Speed by <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">8/9/10/11/12%</number></speed> and <attackSpeed>Attack Speed by <number of=\"AttackSpeed\" times=\"100\" unit=\"%\">25/30/35/40/45%</number></attackSpeed> for <number of=\"BuffDuration\">12</number> seconds. Nunu may target themself.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Attack Speed",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "AttackSpeed": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "BuffDuration": [
+                    12
+                ],
+                "MoveSpeed": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "castTime": 0,
+            "channel": [
+                10
+            ],
+            "castRange": [
+                700
+            ],
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NunuE",
+            "name": "Ice Blast",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_iceblast.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                75,
+                85,
+                95,
+                105,
+                115
+            ],
+            "costText": "75/85/95/105/115 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Nunu launches a ball of ice at an enemy unit, dealing damage and temporarily slowing their Movement and Attack Speeds.",
+            "description": "Nunu launches a ball of ice at an enemy unit, dealing 85/130/175/225/275 (+100% AP) magic damage and Slowing their Movement Speed by 20/30/40/50/60% and Attack Speed by 25% for 3 seconds.",
+            "markup": "<mainText>Nunu launches a ball of ice at an enemy unit, dealing <magicDamage><number of=\"TotalDamage\">85/130/175/225/275 (+100% AP)</number> magic damage</magicDamage> and <status>Slowing</status> their Movement Speed by <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">20/30/40/50/60%</number> and Attack Speed by <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number> for <number of=\"SlowDuration\">3</number> seconds.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "85/130/175/225/275"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "75/85/95/105/115"
+                },
+                {
+                    "name": "Movement Slow",
+                    "text": "20/30/40/50/60%"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    225,
+                    275
+                ],
+                "SlowAmount": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/225/275 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NunuE",
+                    "speed": 1000,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NunuR",
+            "name": "Absolute Zero",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yeti_shatter.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                100,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Nunu begins to sap the area of heat, slowing all nearby enemies. When the spell ends, he deals massive damage to all enemies caught in the area.",
+            "description": "Nunu saps the area of heat, channeling while enemies within the zone are Slowed by 50% and their Attack Speed is reduced by 25%.\nEnemies caught in the area when the channel ends receive up to 625/875/1125 (+250% AP) magic damage, depending on how long the spell was channeled.",
+            "markup": "<mainText>Nunu saps the area of heat, channeling while enemies within the zone are <status>Slowed</status> by <number of=\"MovementSpeedMod\" times=\"-100\" unit=\"%\">50%</number> and their <attackSpeed>Attack Speed</attackSpeed> is reduced by <number of=\"AttackSpeedMod\" times=\"-100\" unit=\"%\">25%</number>.<br><br>Enemies caught in the area when the channel ends receive up to <magicDamage><number of=\"TotalDamage\">625/875/1125 (+250% AP)</number> magic damage</magicDamage>, depending on how long the spell was channeled.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "625/875/1125"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "110/100/90"
+                }
+            ],
+            "values": {
+                "AttackSpeedMod": [
+                    -0.25
+                ],
+                "BaseDamage": [
+                    625,
+                    875,
+                    1125
+                ],
+                "MovementSpeedMod": [
+                    -0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "625/875/1125 (+250% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                625,
+                                875,
+                                1125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "250% AP",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Initiator",
+        "Battlecaster"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NunuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NunuCritAttack",
+            "probability": 1
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack1",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NunuBloodBoilAttack2",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

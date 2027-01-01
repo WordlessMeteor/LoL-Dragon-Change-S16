@@ -1,0 +1,859 @@
+{
+    "id": 113,
+    "alias": "Sejuani",
+    "name": "Sejuani",
+    "title": "Zorn des Nordens",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/113.png",
+    "resource": "Mana",
+    "stats": {
+        "armor": 34,
+        "armorPerLevel": 5.45,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4,
+        "attackRange": 150,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.2,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SejuaniPassive",
+            "name": "Zorn des Nordens",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_passive.png",
+            "ranks": 1,
+            "summary": "Wenn sie sich nicht im Kampf befindet, erhält Sejuani eine Frostrüstung, die ihr Rüstung und Magieresistenz gewährt und sie immun gegenüber Verlangsamungen macht. Die Frostrüstung bleibt noch kurzzeitig bestehen, nachdem Sejuani Schaden erlitten hat. Sejuani kann einen betäubten Gegner angreifen, um das Eis zerspringen zu lassen und dadurch massiven magischen Schaden zu verursachen.",
+            "description": "Sejuani wird immun gegen Verlangsamungen und erhält 10 (+75% zusätzliche Rüstung) Rüstung sowie 10 (+75% zusätzliche Magieresistenz) Magieresistenz, nachdem sie 12–6 (Stufe 1–18) Sekunden lang keinen Schaden durch Champions oder große Dschungelmonster erlitten hat.\nSejuanis erster Angriff gegen Gegner, die sie betäubt hat, verursacht zusätzlich magischen Schaden in Höhe von 10% ihres maximalen Lebens.",
+            "details": "Der Schaden in Höhe eines Prozentsatzes des Lebens gegen epische Dschungelmonster ist auf 250 begrenzt.\nDer Abwehreffekt bleibt 3 Sekunden lang bestehen, nachdem Schaden von Champions oder großen Dschungelmonstern erlitten wurde.",
+            "markup": "Sejuani wird immun gegen <status>Verlangsamungen</status> und erhält <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% zusätzliche Rüstung)</number> Rüstung</scaleArmor> sowie <scaleMR><number of=\"TotalMRTooltip\">10 (+75% zusätzliche Magieresistenz)</number> Magieresistenz</scaleMR>, nachdem sie <number of=\"FrostArmorOOC\">12–6 (Stufe 1–18)</number> Sekunden lang keinen Schaden durch Champions oder große Dschungelmonster erlitten hat.<br><br>Sejuanis erster Angriff gegen Gegner, die sie <status>betäubt</status> hat, verursacht zusätzlich <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">10%</number> ihres maximalen Lebens.",
+            "values": {
+                "BonusArmorBase": [
+                    10
+                ],
+                "BonusArmorRatio": [
+                    0.75
+                ],
+                "BonusMRBase": [
+                    10
+                ],
+                "BonusMRRatio": [
+                    0.75
+                ],
+                "EpicMonsterCap": [
+                    250
+                ],
+                "FrostArmorDuration": [
+                    3
+                ],
+                "PercentHPDamageBase": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "FrostArmorOOC": {
+                    "text": "12–6 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                11.6471,
+                                11.2941,
+                                10.9412,
+                                10.5882,
+                                10.2353,
+                                9.88235,
+                                9.52941,
+                                9.17647,
+                                8.82353,
+                                8.47059,
+                                8.11765,
+                                7.76471,
+                                7.41176,
+                                7.05882,
+                                6.70588,
+                                6.35294,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalArmorTooltip": {
+                    "text": "10 (+75% zusätzliche Rüstung)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus armor",
+                            "text": "75% zusätzliche Rüstung",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalMRTooltip": {
+                    "text": "10 (+75% zusätzliche Magieresistenz)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus magic resist",
+                            "text": "75% zusätzliche Magieresistenz",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentHPDamageBase": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHPDamage": {
+                            "text": "12%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sejuani wird immun gegen Verlangsamungen und erhält 10 (+75% zusätzliche Rüstung) Rüstung sowie 10 (+75% zusätzliche Magieresistenz) Magieresistenz, nachdem sie 12–6 (Stufe 1–18) Sekunden lang keinen Schaden durch Champions oder große Dschungelmonster erlitten hat.\nSejuanis erster Angriff gegen Gegner, die sie betäubt hat, verursacht zusätzlich magischen Schaden in Höhe von 12% ihres maximalen Lebens.",
+                    "markup": "Sejuani wird immun gegen <status>Verlangsamungen</status> und erhält <scaleArmor><number of=\"TotalArmorTooltip\">10 (+75% zusätzliche Rüstung)</number> Rüstung</scaleArmor> sowie <scaleMR><number of=\"TotalMRTooltip\">10 (+75% zusätzliche Magieresistenz)</number> Magieresistenz</scaleMR>, nachdem sie <number of=\"FrostArmorOOC\">12–6 (Stufe 1–18)</number> Sekunden lang keinen Schaden durch Champions oder große Dschungelmonster erlitten hat.<br><br>Sejuanis erster Angriff gegen Gegner, die sie <status>betäubt</status> hat, verursacht zusätzlich <magicDamage>magischen Schaden</magicDamage> in Höhe von <number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">12%</number> ihres maximalen Lebens."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SejuaniQ",
+            "name": "Arktischer Ansturm",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_q.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Sejuani stürmt nach vorne und schleudert getroffene Gegner dabei in die Luft. Der Ansturm endet, nachdem ein gegnerischer Champion getroffen wurde.",
+            "description": "Sejuani stürmt nach vorne, verursacht 90/140/190/240/290 (+75% AP) magischen Schaden an getroffenen Gegnern und schleudert sie 0.5 Sekunden lang in die Luft. Der Ansturm endet, nachdem ein gegnerischer Champion getroffen wurde.",
+            "markup": "Sejuani stürmt nach vorne, verursacht <magicDamage><number of=\"TotalDamageTooltip\">90/140/190/240/290 (+75% AP)</number> magischen Schaden</magicDamage> an getroffenen Gegnern und <status>schleudert</status> sie <number of=\"KnockupDurationTOOLTIPONLY\">0.5</number> Sekunden lang <status>in die Luft</status>. Der Ansturm endet, nachdem ein gegnerischer Champion getroffen wurde.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "90/140/190/240/290"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    140,
+                    190,
+                    240,
+                    290
+                ],
+                "DashSpeed": [
+                    1000
+                ],
+                "KnockupDurationTOOLTIPONLY": [
+                    0.5
+                ],
+                "MaxTravelDistance": [
+                    625
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "90/140/190/240/290 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                140,
+                                190,
+                                240,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.1
+                        ],
+                        "BaseDamage": [
+                            110,
+                            170,
+                            230,
+                            290,
+                            350
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "110/170/230/290/350 (+110% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        170,
+                                        230,
+                                        290,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% AP",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sejuani stürmt nach vorne, verursacht 110/170/230/290/350 (+110% AP) magischen Schaden an getroffenen Gegnern und schleudert sie 0.5 Sekunden lang in die Luft. Der Ansturm endet, nachdem ein gegnerischer Champion getroffen wurde.",
+                    "markup": "Sejuani stürmt nach vorne, verursacht <magicDamage><number of=\"TotalDamageTooltip\">110/170/230/290/350 (+110% AP)</number> magischen Schaden</magicDamage> an getroffenen Gegnern und <status>schleudert</status> sie <number of=\"KnockupDurationTOOLTIPONLY\">0.5</number> Sekunden lang <status>in die Luft</status>. Der Ansturm endet, nachdem ein gegnerischer Champion getroffen wurde."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SejuaniW",
+            "name": "Zorn des Winters",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Sejuani schwingt ihren Flegel zweimal. Die Schläge fügen Gegnern Schaden zu, verlangsamen sie und belegen sie mit Steigerungen von „Frost“.",
+            "description": "Sejuani schwingt ihren Flegel, der 5/15/25/35/45 (+30% AP) (+4% maximales Leben) normalen Schaden verursacht und Vasallen sowie Dschungelmonster zurückstößt. Dann schlägt sie erneut zu, verursacht 5/25/45/65/85 (+60% AP) (+8% maximales Leben) normalen Schaden und verlangsamt ihre Ziele kurzzeitig.\nBeide Schläge fügen Steigerungen von Permafrost hinzu.",
+            "details": "Sejuani schwingt ihren Flegel, der 5/15/25/35/45 (+30% AP) (+4% maximales Leben) normalen Schaden verursacht und Vasallen sowie Dschungelmonster zurückstößt. Dann schlägt sie erneut zu, verursacht 5/25/45/65/85 (+60% AP) (+8% maximales Leben) normalen Schaden und verlangsamt ihre Ziele 0.25 Sekunden lang um 75%.\nBeide Schläge fügen Steigerungen von Permafrost zu.",
+            "markup": "Sejuani schwingt ihren Flegel, der <physicalDamage><number of=\"FirstHitDamageTooltip\">5/15/25/35/45 (+30% AP) (+4% maximales Leben)</number> normalen Schaden</physicalDamage> verursacht und Vasallen sowie Dschungelmonster <status>zurückstößt</status>. Dann schlägt sie erneut zu, verursacht <physicalDamage><number of=\"SecondHitDamageTooltip\">5/25/45/65/85 (+60% AP) (+8% maximales Leben)</number> normalen Schaden</physicalDamage> und <status>verlangsamt</status> ihre Ziele kurzzeitig.<br><br>Beide Schläge fügen Steigerungen von <spellName>Permafrost</spellName> hinzu.",
+            "levelUp": [
+                {
+                    "name": "Schaden (1. Treffer)",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Schaden (2. Treffer)",
+                    "text": "5/25/45/65/85"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatioOne": [
+                    0.3
+                ],
+                "APRatioTwo": [
+                    0.6
+                ],
+                "BaseDamageOne": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BaseDamageTwo": [
+                    5,
+                    25,
+                    45,
+                    65,
+                    85
+                ],
+                "HPRatioOne": [
+                    0.04
+                ],
+                "HPRatioTwo": [
+                    0.08
+                ],
+                "SlowAmount": [
+                    0.75
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "FirstHitDamageTooltip": {
+                    "text": "5/15/25/35/45 (+30% AP) (+4% maximales Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% maximales Leben",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "SecondHitDamageTooltip": {
+                    "text": "5/25/45/65/85 (+60% AP) (+8% maximales Leben)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                25,
+                                45,
+                                65,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8% maximales Leben",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SejuaniE",
+            "name": "Permafrost",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_e.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                560
+            ],
+            "summary": "Sejuani betäubt und friert einen gegnerischen Champion ein, der die maximale Anzahl an „Frost“-Steigerungen hat.",
+            "description": "Passiv: Verbündete Nahkampf-Champions in der Nähe belegen Champions und Dschungelmonstern mit einer Steigerung.\nAktiv: Sejuani fügt dem anvisierten Gegner mit 4 Steigerungen 55/105/155/205/255 (+70% AP) magischen Schaden zu und betäubt ihn 1 Sekunde(n) lang.",
+            "details": "Champions, die von Sejuani betäubt wurden, können 8 Sekunden lang keine Steigerungen erhalten.\nGegner, die durch diese Fähigkeit betäubt sind, werden leicht zurückgestoßen.\nDas Ziel von „Permafrost“ ist der nächstbefindliche gültige Gegner zu deinem Mauszeiger (priorisiert Champions).\nDiese Fähigkeit stößt Gegner um.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Verbündete Nahkampf-Champions in der Nähe belegen Champions und Dschungelmonstern mit einer Steigerung.<br><br><spellPassive>Aktiv:</spellPassive> Sejuani fügt dem anvisierten Gegner mit 4 Steigerungen <magicDamage><number of=\"TotalDamage\">55/105/155/205/255 (+70% AP)</number> magischen Schaden</magicDamage> zu und <status>betäubt</status> ihn <number of=\"CCDuration\">1</number> Sekunde(n) lang.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "55/105/155/205/255"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "AuraRange": [
+                    1100
+                ],
+                "BaseDamage": [
+                    55,
+                    105,
+                    155,
+                    205,
+                    255
+                ],
+                "CCDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "PerChampionCD": [
+                    8
+                ],
+                "StackDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/105/155/205/255 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                105,
+                                155,
+                                205,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerChampionCD": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SejuaniE2",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SejuaniEPassiveMissile",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                560
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SejuaniR",
+            "name": "Eisgefängnis",
+            "icon": "game/assets/characters/sejuani/hud/icons2d/sejuani_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1300
+            ],
+            "summary": "Sejuani wirft ihre Bola, die den ersten getroffenen Champion betäubt und einfriert. Der Einschlag erzeugt außerdem einen Eissturm, der nahe Gegner verlangsamt.",
+            "description": "Sejuani wirft ihre Bola aus wahrem Eis, betäubt und deckt den ersten getroffenen gegnerischen Champion 1 Sekunde lang auf und verursacht 125/150/175 (+40% AP) magischen Schaden.\nWenn die Bola mindestens 25 % ihrer Reichweite erreicht, betäubt und enttarnt sie stattdessen 1.5 Sekunden lang. Dann entfesselt sie außerdem einen Eissturm, der umstehende Gegner 2 Sekunden lang um 80% verlangsamt. Alle betroffenen Gegner erleiden 200/300/400 (+80% AP) magischen Schaden.",
+            "details": "Der betäubte Gegner erleidet sofort Schaden. Gegner innerhalb des Sturms erleiden Schaden, nachdem dieser endet. Gegner im Sturm werden für eine weitere Sekunde verlangsamt.",
+            "markup": "Sejuani wirft ihre Bola aus wahrem Eis, <status>betäubt</status> und deckt den ersten getroffenen gegnerischen Champion <number of=\"BaseStunDuration\">1</number> Sekunde lang auf und verursacht <magicDamage><number of=\"MinorDamageTooltip\">125/150/175 (+40% AP)</number> magischen Schaden</magicDamage>.<br><br>Wenn die Bola mindestens 25 % ihrer Reichweite erreicht, <status>betäubt</status> und enttarnt sie stattdessen <number of=\"EmpoweredStunDuration\">1.5</number> Sekunden lang. Dann entfesselt sie außerdem einen Eissturm, der umstehende Gegner <number of=\"ZoneDuration\">2</number> Sekunden lang um <number of=\"ExplosionSlowAmount\" unit=\"%\">80%</number> <status>verlangsamt</status>. Alle betroffenen Gegner erleiden <magicDamage><number of=\"TotalDamageTooltip\">200/300/400 (+80% AP)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Mindestschaden",
+                    "text": "125/150/175"
+                },
+                {
+                    "name": "Maximaler Schaden",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    150,
+                    175
+                ],
+                "BaseStunDuration": [
+                    1
+                ],
+                "EmpoweredBaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "EmpoweredStunDuration": [
+                    1.5
+                ],
+                "ExplosionSlowAmount": [
+                    80
+                ],
+                "ExplosionSlowDuration": [
+                    1
+                ],
+                "ZoneDuration": [
+                    2
+                ],
+                "ZoneSlowAmount": [
+                    30
+                ]
+            },
+            "formulas": {
+                "MinorDamageTooltip": {
+                    "text": "125/150/175 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                150,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "200/300/400 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SejuaniRMissile",
+                    "speed": 1600,
+                    "width": 120,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Massenkontrolle",
+        "Initiator"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.01148
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SejuaniBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "SejuaniCritAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

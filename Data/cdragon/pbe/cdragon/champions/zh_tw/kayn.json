@@ -1,0 +1,1181 @@
+{
+    "id": 141,
+    "alias": "Kayn",
+    "name": "慨影",
+    "title": "闇魂收割者",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/141.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.669,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 103,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaynPassive",
+            "name": "冥血罪鐮",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_passive_primary.png",
+            "ranks": 1,
+            "summary": "慨影揮舞著古老的武器，同時不斷與寄宿於武器之中的冥血族人勒哈斯特爭奪身體的控制權。不是 冥血族人 獲勝，要不就是慨影會壓制住勒哈斯特並變為 詭影刺客。\n冥血族裔： 使用技能對英雄造成傷害時，回復相當於一部份技能傷害的生命。\n詭影刺客： 與敵方英雄戰鬥的前幾秒內會造成額外傷害。",
+            "description": "詭影刺客慨影不斷與冥血殺手勒哈斯特爭奪身體的控制權。一旦其中一方獲勝，另一方就會死亡。\n對遠程英雄造成傷害可為詭影刺客充能；對近戰英雄造成傷害可為冥血殺手充能。任一型態的能量充滿後，慨影可在溫泉永久變身。\n詭影刺客：進入戰鬥狀態後，慨影的普攻和技能會造成額外20–40% (等級 1–18)實際傷害的魔法傷害，持續3秒。這項效果只會在慨影脫離戰鬥8秒後或使用伏影滅後產生。\n冥血殺手：對英雄造成物理傷害時，慨影可回復相當於傷害量25% (+0.5% / 100 額外生命)的生命。",
+            "details": "蒐集到任一型態完整力量的4分鐘後，慨影可變身為其中一種型態，包括還沒有蒐集到完整力量的型態。每當慨影蒐集到尚未完整型態的力量，計時會減少5秒。\n慨影變身完成後獲得守護家園效果。",
+            "markup": "<keywordMajor>詭影刺客</keywordMajor>慨影不斷與<keywordMajor>冥血殺手</keywordMajor>勒哈斯特爭奪身體的控制權。一旦其中一方獲勝，另一方就會死亡。<br><br>對遠程英雄造成傷害可為<keywordMajor>詭影刺客</keywordMajor>充能；對近戰英雄造成傷害可為<keywordMajor>冥血殺手</keywordMajor>充能。任一型態的能量充滿後，慨影可在溫泉永久變身。<br><br><keywordMajor>詭影刺客：</keywordMajor>進入戰鬥狀態後，慨影的普攻和技能會造成額外<magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">20–40% (等級 1–18)</number>實際傷害的魔法傷害</magicDamage>，持續<number of=\"PAmpDurationAss\">3</number>秒。這項效果只會在慨影脫離戰鬥<number of=\"PAmpCooldownAss\">8</number>秒後或使用<spellName>伏影滅</spellName>後產生。<br><br><keywordMajor>冥血殺手：</keywordMajor>對英雄造成物理傷害時，慨影可回復相當於傷害量<number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 額外生命)</number>的生命。",
+            "values": {
+                "BonusHealRatio": [
+                    5e-05
+                ],
+                "KaynAssMaxValue": [
+                    0.4
+                ],
+                "KaynAssMinValue": [
+                    0.2
+                ],
+                "PAmpCooldownAss": [
+                    8
+                ],
+                "PAmpDurationAss": [
+                    3
+                ],
+                "PAmpPercentBaseAss": [
+                    18.823
+                ],
+                "PAmpPercentPerLvlAss": [
+                    1.1777
+                ],
+                "PassiveSecondFormDelayTooltip": [
+                    4
+                ],
+                "SlayerHealing": [
+                    0.25
+                ],
+                "TransformationVariable": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "KaynAssBonusDamage": {
+                    "text": "20–40% (等級 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.211765,
+                                0.223529,
+                                0.235294,
+                                0.247059,
+                                0.258824,
+                                0.270588,
+                                0.282353,
+                                0.294118,
+                                0.305882,
+                                0.317647,
+                                0.329412,
+                                0.341176,
+                                0.352941,
+                                0.364706,
+                                0.376471,
+                                0.388235,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "KaynSlayerHealing": {
+                    "text": "25% (+0.5% / 100 額外生命)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 額外生命",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (等級 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "詭影刺客慨影不斷與冥血殺手勒哈斯特爭奪身體的控制權。一旦其中一方獲勝，另一方就會死亡。\n對遠程英雄造成傷害可為詭影刺客充能；對近戰英雄造成傷害可為冥血殺手充能。任一型態的能量充滿後，慨影可在溫泉永久變身。\n詭影刺客：進入戰鬥狀態後，慨影的普攻和技能會造成額外35–55% (等級 1–18)實際傷害的魔法傷害，持續4秒。這項效果只會在慨影脫離戰鬥4秒後或使用伏影滅後產生。\n冥血殺手：對英雄造成物理傷害時，慨影可回復相當於傷害量25% (+0.5% / 100 額外生命)的生命。",
+                    "markup": "<keywordMajor>詭影刺客</keywordMajor>慨影不斷與<keywordMajor>冥血殺手</keywordMajor>勒哈斯特爭奪身體的控制權。一旦其中一方獲勝，另一方就會死亡。<br><br>對遠程英雄造成傷害可為<keywordMajor>詭影刺客</keywordMajor>充能；對近戰英雄造成傷害可為<keywordMajor>冥血殺手</keywordMajor>充能。任一型態的能量充滿後，慨影可在溫泉永久變身。<br><br><keywordMajor>詭影刺客：</keywordMajor>進入戰鬥狀態後，慨影的普攻和技能會造成額外<magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (等級 1–18)</number>實際傷害的魔法傷害</magicDamage>，持續<number of=\"PAmpDurationAss\">4</number>秒。這項效果只會在慨影脫離戰鬥<number of=\"PAmpCooldownAss\">4</number>秒後或使用<spellName>伏影滅</spellName>後產生。<br><br><keywordMajor>冥血殺手：</keywordMajor>對英雄造成物理傷害時，慨影可回復相當於傷害量<number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 額外生命)</number>的生命。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PAmpPercentBaseAss": [
+                            28.2353
+                        ],
+                        "SlayerHealing": [
+                            0.15
+                        ],
+                        "TransformationVariable": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (等級 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "KaynSlayerHealing": {
+                            "text": "15% (+0.5% / 100 額外生命)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.5% / 100 額外生命",
+                                    "values": [
+                                        5e-05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "詭影刺客慨影不斷與冥血殺手勒哈斯特爭奪身體的控制權。一旦其中一方獲勝，另一方就會死亡。\n對遠程英雄造成傷害可為詭影刺客充能；對近戰英雄造成傷害可為冥血殺手充能。任一型態的能量充滿後，慨影可在溫泉永久變身。\n詭影刺客：進入戰鬥狀態後，慨影的普攻和技能會造成額外35–55% (等級 1–18)實際傷害的魔法傷害，持續4秒。這項效果只會在慨影脫離戰鬥4秒後或使用伏影滅後產生。\n冥血殺手：對英雄造成物理傷害時，慨影可回復相當於傷害量15% (+0.5% / 100 額外生命)的生命。",
+                    "markup": "<keywordMajor>詭影刺客</keywordMajor>慨影不斷與<keywordMajor>冥血殺手</keywordMajor>勒哈斯特爭奪身體的控制權。一旦其中一方獲勝，另一方就會死亡。<br><br>對遠程英雄造成傷害可為<keywordMajor>詭影刺客</keywordMajor>充能；對近戰英雄造成傷害可為<keywordMajor>冥血殺手</keywordMajor>充能。任一型態的能量充滿後，慨影可在溫泉永久變身。<br><br><keywordMajor>詭影刺客：</keywordMajor>進入戰鬥狀態後，慨影的普攻和技能會造成額外<magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (等級 1–18)</number>實際傷害的魔法傷害</magicDamage>，持續<number of=\"PAmpDurationAss\">4</number>秒。這項效果只會在慨影脫離戰鬥<number of=\"PAmpCooldownAss\">4</number>秒後或使用<spellName>伏影滅</spellName>後產生。<br><br><keywordMajor>冥血殺手：</keywordMajor>對英雄造成物理傷害時，慨影可回復相當於傷害量<number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">15% (+0.5% / 100 額外生命)</number>的生命。"
+                },
+                "KIWI": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (等級 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "詭影刺客慨影不斷與冥血殺手勒哈斯特爭奪身體的控制權。一旦其中一方獲勝，另一方就會死亡。\n對遠程英雄造成傷害可為詭影刺客充能；對近戰英雄造成傷害可為冥血殺手充能。任一型態的能量充滿後，慨影可在溫泉永久變身。\n詭影刺客：進入戰鬥狀態後，慨影的普攻和技能會造成額外35–55% (等級 1–18)實際傷害的魔法傷害，持續4秒。這項效果只會在慨影脫離戰鬥4秒後或使用伏影滅後產生。\n冥血殺手：對英雄造成物理傷害時，慨影可回復相當於傷害量25% (+0.5% / 100 額外生命)的生命。",
+                    "markup": "<keywordMajor>詭影刺客</keywordMajor>慨影不斷與<keywordMajor>冥血殺手</keywordMajor>勒哈斯特爭奪身體的控制權。一旦其中一方獲勝，另一方就會死亡。<br><br>對遠程英雄造成傷害可為<keywordMajor>詭影刺客</keywordMajor>充能；對近戰英雄造成傷害可為<keywordMajor>冥血殺手</keywordMajor>充能。任一型態的能量充滿後，慨影可在溫泉永久變身。<br><br><keywordMajor>詭影刺客：</keywordMajor>進入戰鬥狀態後，慨影的普攻和技能會造成額外<magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (等級 1–18)</number>實際傷害的魔法傷害</magicDamage>，持續<number of=\"PAmpDurationAss\">4</number>秒。這項效果只會在慨影脫離戰鬥<number of=\"PAmpCooldownAss\">4</number>秒後或使用<spellName>伏影滅</spellName>後產生。<br><br><keywordMajor>冥血殺手：</keywordMajor>對英雄造成物理傷害時，慨影可回復相當於傷害量<number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 額外生命)</number>的生命。"
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "KaynQ",
+            "name": "獵魂斬",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_q_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 魔力",
+            "range": [
+                350
+            ],
+            "summary": "慨影向前衝刺，接著揮舞手中的鐮刀。衝刺的過程及最後攻擊時都會造成傷害。",
+            "description": "慨影衝刺然後旋轉他的鐮刀，對他經過的敵人造成 75/105/135/165/195 (+85% 額外物理攻擊) 物理傷害，然後對附近的敵人再次造成等值傷害。\n冥血族裔：轉而造成 65% 物理攻擊 外加 6% (+3.5% / 100 額外物理攻擊) 最大生命的物理傷害。",
+            "details": "對士兵及野怪造成額外40物理傷害(上限：200/250/300/350/400)。",
+            "markup": "慨影衝刺然後旋轉他的鐮刀，對他經過的敵人造成 <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% 額外物理攻擊)</number> 物理傷害</physicalDamage>，然後對附近的敵人再次造成等值傷害。<br><br><keywordMajor>冥血族裔：</keywordMajor>轉而造成 <physicalDamage><number of=\"DarkinFlatDamage\">65% 物理攻擊</number> 外加 <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 額外物理攻擊)</number> 最大生命的物理傷害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "基礎傷害",
+                    "text": "75/105/135/165/195"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    75,
+                    105,
+                    135,
+                    165,
+                    195
+                ],
+                "BonusADRatio": [
+                    0.85
+                ],
+                "FlatBonusDmgToMonsters": [
+                    40
+                ],
+                "MaxDmgToMonsters": [
+                    200,
+                    250,
+                    300,
+                    350,
+                    400
+                ],
+                "SlayTADRatio": [
+                    0.65
+                ],
+                "SlayerBaseMaxHPDamage": [
+                    6
+                ],
+                "SlayerMaxHPPer100BAD": [
+                    3.5
+                ],
+                "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                    0.035
+                ]
+            },
+            "formulas": {
+                "DarkinFlatDamage": {
+                    "text": "65% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "65% 物理攻擊",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "DarkinPercentDamage": {
+                    "text": "6% (+3.5% / 100 額外物理攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 額外物理攻擊",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/105/135/165/195 (+85% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% 額外物理攻擊",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% 額外物理攻擊",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "慨影衝刺然後旋轉他的鐮刀，對他經過的敵人造成 75/105/135/165/195 (+95% 額外物理攻擊) 物理傷害，然後對附近的敵人再次造成等值傷害。\n冥血族裔：轉而造成 65% 物理攻擊 外加 6% (+3.5% / 100 額外物理攻擊) 最大生命的物理傷害。",
+                    "markup": "慨影衝刺然後旋轉他的鐮刀，對他經過的敵人造成 <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% 額外物理攻擊)</number> 物理傷害</physicalDamage>，然後對附近的敵人再次造成等值傷害。<br><br><keywordMajor>冥血族裔：</keywordMajor>轉而造成 <physicalDamage><number of=\"DarkinFlatDamage\">65% 物理攻擊</number> 外加 <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 額外物理攻擊)</number> 最大生命的物理傷害</physicalDamage>。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "SlayerBaseMaxHPDamage": [
+                            3
+                        ],
+                        "SlayerMaxHPPer100BAD": [
+                            1.5
+                        ],
+                        "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "DarkinPercentDamage": {
+                            "text": "3% (+1.5% / 100 額外物理攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 額外物理攻擊",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "慨影衝刺然後旋轉他的鐮刀，對他經過的敵人造成 75/105/135/165/195 (+85% 額外物理攻擊) 物理傷害，然後對附近的敵人再次造成等值傷害。\n冥血族裔：轉而造成 65% 物理攻擊 外加 3% (+1.5% / 100 額外物理攻擊) 最大生命的物理傷害。",
+                    "markup": "慨影衝刺然後旋轉他的鐮刀，對他經過的敵人造成 <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% 額外物理攻擊)</number> 物理傷害</physicalDamage>，然後對附近的敵人再次造成等值傷害。<br><br><keywordMajor>冥血族裔：</keywordMajor>轉而造成 <physicalDamage><number of=\"DarkinFlatDamage\">65% 物理攻擊</number> 外加 <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">3% (+1.5% / 100 額外物理攻擊)</number> 最大生命的物理傷害</physicalDamage>。"
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% 額外物理攻擊",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "慨影衝刺然後旋轉他的鐮刀，對他經過的敵人造成 75/105/135/165/195 (+95% 額外物理攻擊) 物理傷害，然後對附近的敵人再次造成等值傷害。\n冥血族裔：轉而造成 65% 物理攻擊 外加 6% (+3.5% / 100 額外物理攻擊) 最大生命的物理傷害。",
+                    "markup": "慨影衝刺然後旋轉他的鐮刀，對他經過的敵人造成 <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% 額外物理攻擊)</number> 物理傷害</physicalDamage>，然後對附近的敵人再次造成等值傷害。<br><br><keywordMajor>冥血族裔：</keywordMajor>轉而造成 <physicalDamage><number of=\"DarkinFlatDamage\">65% 物理攻擊</number> 外加 <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 額外物理攻擊)</number> 最大生命的物理傷害</physicalDamage>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KaynW",
+            "name": "散華刃",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_w_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 魔力",
+            "range": [
+                700
+            ],
+            "summary": "慨影傷害並緩速前方直線上的目標。",
+            "description": "慨影向上揮出他的鐮刀，造成 85/130/175/220/265 (+110% 額外物理攻擊) 物理傷害，並緩速命中的敵人 90%，效果在 1.5 秒內衰減至失效。\n詭影刺客：慨影可在使用此技能時移動，並提升此技能的距離。\n冥血族裔：此技能還會擊飛命中的敵人 1 秒。",
+            "markup": "慨影向上揮出他的鐮刀，造成 <physicalDamage><number of=\"TotalDamage\">85/130/175/220/265 (+110% 額外物理攻擊)</number> 物理傷害</physicalDamage>，並<status>緩速</status>命中的敵人 90%，效果在 1.5 秒內衰減至失效。<br><br><keywordMajor>詭影刺客：</keywordMajor>慨影可在使用此技能時移動，並提升此技能的距離。<br><br><keywordMajor>冥血族裔：</keywordMajor>此技能還會<status>擊飛</status>命中的敵人 1 秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "85/130/175/220/265"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "AssRange": [
+                    900
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    220,
+                    265
+                ],
+                "BoxWidth": [
+                    160
+                ],
+                "KnockupDuration": [
+                    1
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowIntensity": [
+                    -0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/220/265 (+110% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                220,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% 額外物理攻擊",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.55,
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KaynE",
+            "name": "夜叉行",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_e_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                19,
+                17,
+                15,
+                13
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 魔力",
+            "summary": "慨影可以穿越地形物。",
+            "description": "慨影獲得40%跑速，進入鬼步狀態，並能在地形中移動，持續7/7.5/8/8.5/9秒。當他第一次進入地形時，他會治療自身90/100/110/120/130 (+45% 額外物理攻擊)生命。\n被硬控場或是在地形外連續停留1.5秒，就會提前結束這項技能。\n詭影刺客：獲得70%跑速，免疫緩速並使冷卻時間縮短至10秒。",
+            "details": "受鬼步效果影響的單位可以穿越其他單位。\n與敵方英雄交戰中的最大持續時間為1.5秒。",
+            "markup": "慨影獲得<speed>40%跑速</speed>，進入鬼步狀態，並能在地形中移動，持續7/7.5/8/8.5/9秒。當他第一次進入地形時，他會治療自身<healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% 額外物理攻擊)</number>生命</healing>。<br><br>被<status>硬控場</status>或是在地形外連續停留1.5秒，就會提前結束這項技能。<br><br><keywordMajor>詭影刺客：</keywordMajor>獲得<speed>70%跑速</speed>，免疫<status>緩速</status>並使冷卻時間縮短至<number of=\"AssassinCDReduction\">10</number>秒。",
+            "levelUp": [
+                {
+                    "name": "持續時間",
+                    "text": "7/7.5/8/8.5/9"
+                },
+                {
+                    "name": "治療",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "AssMS": [
+                    70
+                ],
+                "AssassinCDReduction": [
+                    10
+                ],
+                "HealAmount": [
+                    90,
+                    100,
+                    110,
+                    120,
+                    130
+                ],
+                "HealBADRatio": [
+                    0.45
+                ],
+                "LingerTime": [
+                    1.5
+                ],
+                "MS": [
+                    40
+                ],
+                "MaxInCombatTime": [
+                    1.5
+                ],
+                "WallWalkDuration": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "WarningParticleRange": [
+                    1250
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/100/110/120/130 (+45% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% 額外物理攻擊",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "慨影獲得40%跑速，進入鬼步狀態，並能在地形中移動，持續7/7.5/8/8.5/9秒。當他第一次進入地形時，他會治療自身90/100/110/120/130 (+45% 額外物理攻擊)生命。\n被硬控場或是在地形外連續停留1.5秒，就會提前結束這項技能。\n詭影刺客：獲得70%跑速，免疫緩速並使冷卻時間縮短至7秒。",
+                    "markup": "慨影獲得<speed>40%跑速</speed>，進入鬼步狀態，並能在地形中移動，持續7/7.5/8/8.5/9秒。當他第一次進入地形時，他會治療自身<healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% 額外物理攻擊)</number>生命</healing>。<br><br>被<status>硬控場</status>或是在地形外連續停留1.5秒，就會提前結束這項技能。<br><br><keywordMajor>詭影刺客：</keywordMajor>獲得<speed>70%跑速</speed>，免疫<status>緩速</status>並使冷卻時間縮短至<number of=\"AssassinCDReduction\">7</number>秒。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "AssMS": [
+                            100
+                        ],
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "慨影獲得40%跑速，進入鬼步狀態，並能在地形中移動，持續7/7.5/8/8.5/9秒。當他第一次進入地形時，他會治療自身90/100/110/120/130 (+45% 額外物理攻擊)生命。\n被硬控場或是在地形外連續停留1.5秒，就會提前結束這項技能。\n詭影刺客：獲得70%跑速，免疫緩速並使冷卻時間縮短至7秒。",
+                    "markup": "慨影獲得<speed>40%跑速</speed>，進入鬼步狀態，並能在地形中移動，持續7/7.5/8/8.5/9秒。當他第一次進入地形時，他會治療自身<healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% 額外物理攻擊)</number>生命</healing>。<br><br>被<status>硬控場</status>或是在地形外連續停留1.5秒，就會提前結束這項技能。<br><br><keywordMajor>詭影刺客：</keywordMajor>獲得<speed>70%跑速</speed>，免疫<status>緩速</status>並使冷卻時間縮短至<number of=\"AssassinCDReduction\">7</number>秒。"
+                },
+                "KIWI": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "慨影獲得40%跑速，進入鬼步狀態，並能在地形中移動，持續7/7.5/8/8.5/9秒。當他第一次進入地形時，他會治療自身90/100/110/120/130 (+45% 額外物理攻擊)生命。\n被硬控場或是在地形外連續停留1.5秒，就會提前結束這項技能。\n詭影刺客：獲得70%跑速，免疫緩速並使冷卻時間縮短至7秒。",
+                    "markup": "慨影獲得<speed>40%跑速</speed>，進入鬼步狀態，並能在地形中移動，持續7/7.5/8/8.5/9秒。當他第一次進入地形時，他會治療自身<healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% 額外物理攻擊)</number>生命</healing>。<br><br>被<status>硬控場</status>或是在地形外連續停留1.5秒，就會提前結束這項技能。<br><br><keywordMajor>詭影刺客：</keywordMajor>獲得<speed>70%跑速</speed>，免疫<status>緩速</status>並使冷卻時間縮短至<number of=\"AssassinCDReduction\">7</number>秒。"
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KaynR",
+            "name": "伏影滅",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r1_primary.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "recharge": [
+                12,
+                11,
+                10
+            ],
+            "range": [
+                550
+            ],
+            "summary": "慨影潛入一名敵人的軀體，脫離時造成大量的傷害。",
+            "description": "被動： 受到慨影傷害的英雄被標記 3.15 秒。\n慨影侵入一名被標記的敵人，成為無法指定狀態。2.5 秒後或 重新施放 後，慨影衝出，對敵人造成 150/250/350 (+150% 額外物理攻擊) 物理傷害。\n詭影刺客： 提升此技能的施放距離、慨影衝出目標軀體的距離，並在衝出目標軀體時刷新 冥血罪鐮 的冷卻時間。\n冥血族裔： 改為造成 15% (+10% / 100 額外物理攻擊) 最大生命物理傷害 並回復 11.25% (+7.5% / 100 額外物理攻擊) 生命（75% 造成傷害）。",
+            "details": "無法被指定的單位不會受到敵人攻擊或技能的影響，除非在進入此狀態前已被其影響。",
+            "markup": "<spellPassive>被動：</spellPassive> 受到慨影傷害的英雄被標記 3.15 秒。<br><br>慨影侵入一名被標記的敵人，成為無法指定狀態。<number of=\"InfestDuration\">2.5</number> 秒後或 <recast>重新施放</recast> 後，慨影衝出，對敵人造成 <physicalDamage><number of=\"Damage\">150/250/350 (+150% 額外物理攻擊)</number> 物理傷害</physicalDamage>。<br><br><keywordMajor>詭影刺客：</keywordMajor> 提升此技能的施放距離、慨影衝出目標軀體的距離，並在衝出目標軀體時刷新 <spellName>冥血罪鐮</spellName> 的冷卻時間。<br><br><keywordMajor>冥血族裔：</keywordMajor> 改為造成 <physicalDamage><number of=\"SlayerDamage\" times=\"100\" unit=\"%\">15% (+10% / 100 額外物理攻擊)</number> 最大生命物理傷害</physicalDamage> 並回復 <healing><number of=\"HealValue\" times=\"100\" unit=\"%\">11.25% (+7.5% / 100 額外物理攻擊)</number> 生命</healing>（<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">75%</number> 造成傷害）。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AssCastRange": [
+                    750
+                ],
+                "AssassinCastRange": [
+                    750
+                ],
+                "AssassinJumpOutDistance": [
+                    500
+                ],
+                "BaseCastRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "InfestDuration": [
+                    2.5
+                ],
+                "JumpOutDistance": [
+                    300
+                ],
+                "MinimumInfestTime": [
+                    0.5
+                ],
+                "SlayerHealPercent": [
+                    0.75
+                ],
+                "SlayerMaxHPBaseDamage": [
+                    0.15
+                ],
+                "SlayerMaxHPDamagerPer100AD": [
+                    0.001
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+150% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 額外物理攻擊",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "HealValue": {
+                    "text": "11.25% (+7.5% / 100 額外物理攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1125
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% / 100 額外物理攻擊",
+                            "values": [
+                                0.00075
+                            ]
+                        }
+                    ]
+                },
+                "SlayerDamage": {
+                    "text": "15% (+10% / 100 額外物理攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% / 100 額外物理攻擊",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AssassinCastRange": [
+                            950
+                        ],
+                        "AssassinJumpOutDistance": [
+                            700
+                        ],
+                        "SlayerHealPercent": [
+                            0.5
+                        ],
+                        "SlayerMaxHPBaseDamage": [
+                            0.07
+                        ],
+                        "SlayerMaxHPDamagerPer100AD": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "HealValue": {
+                            "text": "3.5% (+2.5% / 100 額外物理攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2.5% / 100 額外物理攻擊",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        },
+                        "SlayerDamage": {
+                            "text": "7% (+5% / 100 額外物理攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% / 100 額外物理攻擊",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動： 受到慨影傷害的英雄被標記 3.15 秒。\n慨影侵入一名被標記的敵人，成為無法指定狀態。2.5 秒後或 重新施放 後，慨影衝出，對敵人造成 150/250/350 (+150% 額外物理攻擊) 物理傷害。\n詭影刺客： 提升此技能的施放距離、慨影衝出目標軀體的距離，並在衝出目標軀體時刷新 冥血罪鐮 的冷卻時間。\n冥血族裔： 改為造成 7% (+5% / 100 額外物理攻擊) 最大生命物理傷害 並回復 3.5% (+2.5% / 100 額外物理攻擊) 生命（50% 造成傷害）。",
+                    "markup": "<spellPassive>被動：</spellPassive> 受到慨影傷害的英雄被標記 3.15 秒。<br><br>慨影侵入一名被標記的敵人，成為無法指定狀態。<number of=\"InfestDuration\">2.5</number> 秒後或 <recast>重新施放</recast> 後，慨影衝出，對敵人造成 <physicalDamage><number of=\"Damage\">150/250/350 (+150% 額外物理攻擊)</number> 物理傷害</physicalDamage>。<br><br><keywordMajor>詭影刺客：</keywordMajor> 提升此技能的施放距離、慨影衝出目標軀體的距離，並在衝出目標軀體時刷新 <spellName>冥血罪鐮</spellName> 的冷卻時間。<br><br><keywordMajor>冥血族裔：</keywordMajor> 改為造成 <physicalDamage><number of=\"SlayerDamage\" times=\"100\" unit=\"%\">7% (+5% / 100 額外物理攻擊)</number> 最大生命物理傷害</physicalDamage> 並回復 <healing><number of=\"HealValue\" times=\"100\" unit=\"%\">3.5% (+2.5% / 100 額外物理攻擊)</number> 生命</healing>（<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">50%</number> 造成傷害）。"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KaynRJumpOut",
+                    "name": "伏影滅",
+                    "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r2_primary.png",
+                    "ranks": 3,
+                    "range": [
+                        500
+                    ],
+                    "description": "提早結束此技能。",
+                    "castTime": 0,
+                    "channel": [
+                        2
+                    ],
+                    "castRange": [
+                        450
+                    ],
+                    "displayRange": [
+                        500
+                    ],
+                    "targeting": "clampedLocation",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "高機動性",
+        "後排切入"
+    ],
+    "since": "7.14",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03239
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KaynBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.495,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "KaynCritAttack",
+            "castTime": 0.28,
+            "totalTime": 1.8,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

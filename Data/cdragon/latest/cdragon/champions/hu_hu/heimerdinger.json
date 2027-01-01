@@ -1,0 +1,1318 @@
+{
+    "id": 74,
+    "alias": "Heimerdinger",
+    "name": "Heimerdinger",
+    "title": "a megbecsült feltaláló",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/74.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19,
+        "armorPerLevel": 4.2,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30.5444,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 558,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 385,
+        "manaPerLevel": 20,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "HeimerdingerPassive",
+            "name": "Hextech-affinitás",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_passive.png",
+            "ranks": 1,
+            "description": "Heimerdinger 20% mozgási sebességre tesz szert a saját tornyai és a szövetséges tornyok közelében.",
+            "markup": "Heimerdinger <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">20%</number> mozgási sebességre</speed> tesz szert a saját <keywordMajor>tornyai</keywordMajor> és a szövetséges tornyok közelében.",
+            "values": {
+                "MovementSpeed": [
+                    0.2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "HeimerdingerQ",
+            "name": "H-28 G fejlesztésű torony",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "1 toronykészlet és 20 mana",
+            "charges": [
+                3
+            ],
+            "recharge": [
+                20
+            ],
+            "range": [
+                350
+            ],
+            "summary": "Heimerdinger elhelyez egy gyorstüzelő ágyútornyot, amelynek másodlagos lézertámadása keresztülhalad a célpontokon (a löveg sebzése megfeleződik a tornyokkal szemben).",
+            "description": "Heimerdinger kihelyez egy tornyot, amely megtámadja a közeli ellenfeleket. Heimerdingernek egyszerre 3 tornya lehet aktív. A tornyok lassan feltöltődnek. Maximálisan feltöltődve erősebb támadásra tesznek szert.\nHa Heimerdinger túl messze kerül tőlük, a tornyai 8 másodperc után leállnak.\nA képességnek 3 töltete van.",
+            "details": "A tornyok elsősorban azokat az ellenfeleket célozzák meg, akiket Heimerdinger nemrég megtámadott, vagy akik Heimerdingert támadják.\nTornyok értékei:\n130–640 (Szint 1–18) (+5–45% (Szint 1–18) varázserő) életerő\n7/11/15/19/23 (+35% varázserő) varázssebzés sima lövésenként\n40/60/80/100/120 (+55% varázserő) varázssebzés feltöltött lövésenként",
+            "markup": "Heimerdinger kihelyez egy <keywordMajor>tornyot</keywordMajor>, amely megtámadja a közeli ellenfeleket. Heimerdingernek egyszerre <number of=\"MaxTurrets\">3</number> tornya lehet aktív. A <keywordMajor>tornyok</keywordMajor> lassan feltöltődnek. Maximálisan feltöltődve erősebb támadásra tesznek szert.<br><br>Ha Heimerdinger túl messze kerül tőlük, a <keywordMajor>tornyai</keywordMajor> 8 másodperc után leállnak.<br><br>A képességnek <number of=\"MaxKits\">3</number> töltete van.",
+            "levelUp": [
+                {
+                    "name": "Ágyú sebzése",
+                    "text": "7/11/15/19/23"
+                },
+                {
+                    "name": "Sugár sebzése",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    7,
+                    11,
+                    15,
+                    19,
+                    23
+                ],
+                "BaseDamageBeam": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BeamAPRatio": [
+                    0.55
+                ],
+                "DistanceToHeimer": [
+                    900
+                ],
+                "KitCost": [
+                    1
+                ],
+                "MaxKits": [
+                    3
+                ],
+                "MaxTurrets": [
+                    3
+                ],
+                "TurretAPRatio": [
+                    0.35
+                ],
+                "TurretHealthMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BeamCooldown": {
+                    "text": "90",
+                    "parts": [
+                        {
+                            "values": [
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "7/11/15/19/23 (+35% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                7,
+                                11,
+                                15,
+                                19,
+                                23
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% varázserő",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "DamageBeam": {
+                    "text": "40/60/80/100/120 (+55% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% varázserő",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "KitCooldown": {
+                    "text": "20",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "TurretHealth": {
+                    "text": "130–640 (Szint 1–18) (+5–45% (Szint 1–18) varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                130,
+                                160,
+                                190,
+                                220,
+                                250,
+                                280,
+                                310,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520,
+                                550,
+                                580,
+                                610,
+                                640
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5–45% (Szint 1–18) varázserő",
+                            "levels": [
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09,
+                                0.13,
+                                0.17,
+                                0.21,
+                                0.25,
+                                0.29,
+                                0.33,
+                                0.37,
+                                0.41,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{8109ae7b}": {
+                    "text": "0–41 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0.5,
+                                0.5,
+                                1,
+                                1,
+                                6,
+                                11,
+                                16,
+                                21,
+                                26,
+                                31,
+                                41
+                            ]
+                        }
+                    ]
+                },
+                "{f0517331}": {
+                    "text": "0–80 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                5,
+                                5,
+                                10,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TurretAPRatio": [
+                            0.25
+                        ],
+                        "TurretHealthMod": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "7/11/15/19/23 (+25% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7,
+                                        11,
+                                        15,
+                                        19,
+                                        23
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% varázserő",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "TurretHealth": {
+                            "text": "91–448 (Szint 1–18) (+3.5–31.5% (Szint 1–18) varázserő)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        91,
+                                        112,
+                                        133,
+                                        154,
+                                        175,
+                                        196,
+                                        217,
+                                        238,
+                                        259,
+                                        280,
+                                        301,
+                                        322,
+                                        343,
+                                        364,
+                                        385,
+                                        406,
+                                        427,
+                                        448
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3.5–31.5% (Szint 1–18) varázserő",
+                                    "levels": [
+                                        0.035,
+                                        0.0385,
+                                        0.042,
+                                        0.0455,
+                                        0.049,
+                                        0.0525,
+                                        0.056,
+                                        0.0595,
+                                        0.063,
+                                        0.091,
+                                        0.119,
+                                        0.147,
+                                        0.175,
+                                        0.203,
+                                        0.231,
+                                        0.259,
+                                        0.287,
+                                        0.315
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerQSpell1",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell2",
+                    "speed": 1600
+                },
+                {
+                    "spell": "HeimerdingerQSpell3",
+                    "speed": 1600
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "HeimerdingerW",
+            "name": "Hextech mikrorakéták",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1325
+            ],
+            "summary": "Heimerdinger nagy hatótávolságú rakétákat lő ki, amelyek a kurzor felé veszik az irányt.",
+            "description": "Heimerdinger 5 rakétát lő ki, amelyek 50/75/100/125/150 (+55% varázserő) varázssebzést okoznak az első eltalált ellenfélnek. Az egymást követő rakéták kevesebb sebzést okoznak.\nMaximális sebzés: 90/135/180/225/270 (+103% varázserő) varázssebzés.\nA közeli tornyok 20% töltést kapnak minden rakéta után, amely egy hőst talál el.",
+            "details": "Az ellenfelek 10/15/20/25/30 (+12% varázserő) varázssebzést szenvednek el az elsőt követő rakétáktól. A minionok ehelyett 30/45/60/75/90 (+36% varázserő) varázssebzést szenvednek el az elsőt követő rakétáktól",
+            "markup": "Heimerdinger <number of=\"Rockets\">5</number> rakétát lő ki, amelyek <magicDamage><number of=\"Damage\">50/75/100/125/150 (+55% varázserő)</number> varázssebzést</magicDamage> okoznak az első eltalált ellenfélnek. Az egymást követő rakéták kevesebb sebzést okoznak.<br><br>Maximális sebzés: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% varázserő)</number> varázssebzés</magicDamage>.<br><br>A közeli <keywordMajor>tornyok</keywordMajor> 20% töltést kapnak minden rakéta után, amely egy hőst talál el.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ExtraHitBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "InitialDamageAPRatio": [
+                    0.55
+                ],
+                "Rockets": [
+                    5
+                ],
+                "TotalBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/75/100/125/150 (+55% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% varázserő",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamage": {
+                    "text": "10/15/20/25/30 (+12% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% varázserő",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "ExtraHitDamageMinions": {
+                    "text": "30/45/60/75/90 (+36% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "36% varázserő",
+                            "values": [
+                                0.36
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "90/135/180/225/270 (+103% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "103% varázserő",
+                            "values": [
+                                1.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamageAPRatio": [
+                            0.65
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/75/100/125/150 (+65% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% varázserő",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger 5 rakétát lő ki, amelyek 50/75/100/125/150 (+65% varázserő) varázssebzést okoznak az első eltalált ellenfélnek. Az egymást követő rakéták kevesebb sebzést okoznak.\nMaximális sebzés: 90/135/180/225/270 (+103% varázserő) varázssebzés.\nA közeli tornyok 20% töltést kapnak minden rakéta után, amely egy hőst talál el.",
+                    "markup": "Heimerdinger <number of=\"Rockets\">5</number> rakétát lő ki, amelyek <magicDamage><number of=\"Damage\">50/75/100/125/150 (+65% varázserő)</number> varázssebzést</magicDamage> okoznak az első eltalált ellenfélnek. Az egymást követő rakéták kevesebb sebzést okoznak.<br><br>Maximális sebzés: <magicDamage><number of=\"TotalDamage\">90/135/180/225/270 (+103% varázserő)</number> varázssebzés</magicDamage>.<br><br>A közeli <keywordMajor>tornyok</keywordMajor> 20% töltést kapnak minden rakéta után, amely egy hőst talál el."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerWAttack2",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 40,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerWAttack2_Ult",
+                    "movement": "accelerating",
+                    "speed": 750,
+                    "width": 60,
+                    "minSpeed": 750,
+                    "maxSpeed": 3000,
+                    "acceleration": 4000,
+                    "castRange": [
+                        1350
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1325
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "HeimerdingerE",
+            "name": "CH-2 elektrovihar-gránát",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                85
+            ],
+            "costText": "85 Mana",
+            "range": [
+                970
+            ],
+            "summary": "Heimerdinger egy gránátot hajít a kijelölt helyre, amely megsebzi az ellenséges egységeket, elkábítja a közvetlenül eltalált célpontokat, a körülöttük állók pedig lelassulnak.",
+            "description": "Heimerdinger elhajít egy gránátot, amely 60/100/140/180/220 (+60% varázserő) varázssebzést okoz egy területen, valamint 2 másodpercre 35%-kal lelassítja az eltalált ellenfeleket. A hatóterület közepén lévők ezenkívül 1.5 másodpercre elkábulnak.\nHa eltalál egy hőst, a közeli tornyok azonnal feltöltődnek.",
+            "markup": "Heimerdinger elhajít egy gránátot, amely <magicDamage><number of=\"Damage\">60/100/140/180/220 (+60% varázserő)</number> varázssebzést</magicDamage> okoz egy területen, valamint <number of=\"SlowDuration\">2</number> másodpercre <number of=\"SlowPercent\" times=\"100\" unit=\"%\">35%</number>-kal <status>lelassítja</status> az eltalált ellenfeleket. A hatóterület közepén lévők ezenkívül <number of=\"StunDuration\">1.5</number> másodpercre <status>elkábulnak</status>.<br><br>Ha eltalál egy hőst, a közeli <keywordMajor>tornyok</keywordMajor> azonnal feltöltődnek.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "60/100/140/180/220"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.35
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/100/140/180/220 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "HeimerdingerESpell",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1400
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult",
+                    "speed": 1200,
+                    "width": 120,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "HeimerdingerESpell_ult3",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.4,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "HeimerdingerR",
+            "name": "FEJLESZTÉS!!!",
+            "icon": "game/assets/characters/heimerdinger/hud/icons2d/heimerdinger_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Heimerdinger feltalál egy fejlesztést, ezért a következő varázslatának erősebb lesz a hatása.",
+            "description": "Heimerdinger erősebbé teszi a következő nem végső képességét.\nH-28Q óriástorony: 8 másodpercre kihelyez egy fejlesztett tornyot, amely nem számít bele Heimerdinger maximálisan kihelyezhető tornyaiba. A lövései 80/100/120 (+35% varázserő) varázssebzést, a feltöltött lövései pedig 100/140/180 (+70% varázserő) varázssebzést okoznak. Területi sebzést okoz a támadásaival, 2 másodpercre 25%-kal lelassítja az eltalált ellenfeleket, és immunis a tömegirányító hatásokra.\nHextech rakétaraj: 4 rakétasorozatot lő ki, amelyek egyenként 135/180/225 (+45% varázserő) varázssebzést okoznak. A további rakétatalálatok a hősöknek és a szörnyeknek csökkentett sebzést okoznak, a minionoknak viszont megnövelt sebzést. Maximális sebzés: 503/697.5/892 (+183% varázserő) varázssebzés.\nCH-3X villámgránát: eldob egy pattogó gránátot, amely háromszor sül el, 100/200/300 (+60% varázserő) varázssebzést okozva. A kábítás és a lassítás hatóterülete nagyobb.\nÚjraaktiválás: megszakítja a képességet.",
+            "details": "A fejlesztett képességnek nincs költsége.\nA fejlesztett rakéták 2000%-os sebzést okoznak a minionoknak.\nAz óriástorony értékei:\n725–1525 (Szint 1–18) (+50% varázserő) életerő\n30–90 (Szint 1–18) páncél\n30–90 (Szint 1–18) varázsellenállás\n80/100/120 (+35% varázserő) varázssebzés sima lövésenként\n100/140/180 (+70% varázserő) varázssebzés feltöltött lövésenként",
+            "markup": "Heimerdinger erősebbé teszi a következő nem végső képességét.<br><br><spellName>H-28Q óriástorony:</spellName> 8 másodpercre kihelyez egy fejlesztett <keywordMajor>tornyot</keywordMajor>, amely nem számít bele Heimerdinger maximálisan kihelyezhető tornyaiba. A lövései <magicDamage><number of=\"QUltDamage\">80/100/120 (+35% varázserő)</number> varázssebzést</magicDamage>, a feltöltött lövései pedig <magicDamage><number of=\"QUltDamageBeam\">100/140/180 (+70% varázserő)</number> varázssebzést</magicDamage> okoznak. Területi sebzést okoz a támadásaival, 2 másodpercre 25%-kal <status>lelassítja</status> az eltalált ellenfeleket, és immunis a tömegirányító hatásokra.<br><br><spellName>Hextech rakétaraj:</spellName> 4 rakétasorozatot lő ki, amelyek egyenként <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% varázserő)</number> varázssebzést</magicDamage> okoznak. A további rakétatalálatok a hősöknek és a szörnyeknek csökkentett sebzést okoznak, a minionoknak viszont megnövelt sebzést. Maximális sebzés: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% varázserő)</number> varázssebzés</magicDamage>. <br><br><spellName>CH-3X villámgránát:</spellName> eldob egy pattogó gránátot, amely háromszor sül el, <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% varázserő)</number> varázssebzést</magicDamage> okozva. A <status>kábítás</status> és a <status>lassítás</status> hatóterülete nagyobb.<br><br><recast>Újraaktiválás:</recast> megszakítja a képességet.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "Óriástorony – ágyú sebzése",
+                    "text": "80/100/120"
+                },
+                {
+                    "name": "Torony – sugár sebzése",
+                    "text": "100/140/180"
+                },
+                {
+                    "name": "Rakétaraj sebzése",
+                    "text": "135/180/225"
+                },
+                {
+                    "name": "Rakétaraj maximális sebzése",
+                    "text": "503/697.5/892"
+                },
+                {
+                    "name": "Villámgránát sebzése",
+                    "text": "100/200/300"
+                }
+            ],
+            "values": {
+                "EUltBaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "QUltBaseDamage": [
+                    80,
+                    100,
+                    120
+                ],
+                "QUltBaseDamageBeam": [
+                    100,
+                    140,
+                    180
+                ],
+                "WUltBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltExtraHitBaseDamage": [
+                    32,
+                    45,
+                    58
+                ],
+                "WUltPrimaryAPRatio": [
+                    0.45
+                ],
+                "WUltPrimaryBaseDamage": [
+                    135,
+                    180,
+                    225
+                ],
+                "WUltSecondaryAPRatio": [
+                    0.12
+                ],
+                "WUltSecondaryBaseDamage": [
+                    28,
+                    39,
+                    49
+                ],
+                "WUltTotalBaseDamage": [
+                    503,
+                    697.5,
+                    892
+                ]
+            },
+            "formulas": {
+                "EUltDamage": {
+                    "text": "100/200/300 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamage": {
+                    "text": "80/100/120 (+35% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% varázserő",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QUltDamageBeam": {
+                    "text": "100/140/180 (+70% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% varázserő",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "QUltTurretHealth": {
+                    "text": "725–1525 (Szint 1–18) (+50% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                725,
+                                750,
+                                775,
+                                800,
+                                825,
+                                875,
+                                925,
+                                975,
+                                1025,
+                                1075,
+                                1225,
+                                1375,
+                                1525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RQTurretResists": {
+                    "text": "30–90 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "WUltDamage": {
+                    "text": "135/180/225 (+45% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                180,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% varázserő",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "WUltTotalDamage": {
+                    "text": "503/697.5/892 (+183% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                503,
+                                697.5,
+                                892
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "183% varázserő",
+                            "values": [
+                                1.83
+                            ]
+                        }
+                    ]
+                },
+                "{0df0e2e2}": {
+                    "text": "10060/13950/17840 (+3660% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10060,
+                                13950,
+                                17840
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3660% varázserő",
+                            "values": [
+                                36.6
+                            ]
+                        }
+                    ]
+                },
+                "{a8af07ef}": {
+                    "text": "32/45/58 (+12% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                32,
+                                45,
+                                58
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12% varázserő",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "{f058914b}": {
+                    "text": "16/22.5/29 (+6% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                22.5,
+                                29
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% varázserő",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "QUltBaseDamage": [
+                            50,
+                            65,
+                            80
+                        ],
+                        "QUltBaseDamageBeam": [
+                            90,
+                            125,
+                            160
+                        ]
+                    },
+                    "formulas": {
+                        "QUltDamage": {
+                            "text": "50/65/80 (+35% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        65,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% varázserő",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "QUltDamageBeam": {
+                            "text": "90/125/160 (+70% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% varázserő",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Heimerdinger erősebbé teszi a következő nem végső képességét.\nH-28Q óriástorony: 8 másodpercre kihelyez egy fejlesztett tornyot, amely nem számít bele Heimerdinger maximálisan kihelyezhető tornyaiba. A lövései 50/65/80 (+35% varázserő) varázssebzést, a feltöltött lövései pedig 90/125/160 (+70% varázserő) varázssebzést okoznak. Területi sebzést okoz a támadásaival, 2 másodpercre 25%-kal lelassítja az eltalált ellenfeleket, és immunis a tömegirányító hatásokra.\nHextech rakétaraj: 4 rakétasorozatot lő ki, amelyek egyenként 135/180/225 (+45% varázserő) varázssebzést okoznak. A további rakétatalálatok a hősöknek és a szörnyeknek csökkentett sebzést okoznak, a minionoknak viszont megnövelt sebzést. Maximális sebzés: 503/697.5/892 (+183% varázserő) varázssebzés.\nCH-3X villámgránát: eldob egy pattogó gránátot, amely háromszor sül el, 100/200/300 (+60% varázserő) varázssebzést okozva. A kábítás és a lassítás hatóterülete nagyobb.\nÚjraaktiválás: megszakítja a képességet.",
+                    "markup": "Heimerdinger erősebbé teszi a következő nem végső képességét.<br><br><spellName>H-28Q óriástorony:</spellName> 8 másodpercre kihelyez egy fejlesztett <keywordMajor>tornyot</keywordMajor>, amely nem számít bele Heimerdinger maximálisan kihelyezhető tornyaiba. A lövései <magicDamage><number of=\"QUltDamage\">50/65/80 (+35% varázserő)</number> varázssebzést</magicDamage>, a feltöltött lövései pedig <magicDamage><number of=\"QUltDamageBeam\">90/125/160 (+70% varázserő)</number> varázssebzést</magicDamage> okoznak. Területi sebzést okoz a támadásaival, 2 másodpercre 25%-kal <status>lelassítja</status> az eltalált ellenfeleket, és immunis a tömegirányító hatásokra.<br><br><spellName>Hextech rakétaraj:</spellName> 4 rakétasorozatot lő ki, amelyek egyenként <magicDamage><number of=\"WUltDamage\">135/180/225 (+45% varázserő)</number> varázssebzést</magicDamage> okoznak. A további rakétatalálatok a hősöknek és a szörnyeknek csökkentett sebzést okoznak, a minionoknak viszont megnövelt sebzést. Maximális sebzés: <magicDamage><number of=\"WUltTotalDamage\">503/697.5/892 (+183% varázserő)</number> varázssebzés</magicDamage>. <br><br><spellName>CH-3X villámgránát:</spellName> eldob egy pattogó gránátot, amely háromszor sül el, <magicDamage><number of=\"EUltDamage\">100/200/300 (+60% varázserő)</number> varázssebzést</magicDamage> okozva. A <status>kábítás</status> és a <status>lassítás</status> hatóterülete nagyobb.<br><br><recast>Újraaktiválás:</recast> megszakítja a képességet."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                280
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Idézés",
+        "Folyamatos sebzés"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00646
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "HeimerdingerBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "HeimerdingerCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "HeimerdingerBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

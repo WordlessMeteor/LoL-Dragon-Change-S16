@@ -1,0 +1,1007 @@
+{
+    "id": 245,
+    "alias": "Ekko",
+    "name": "Ekko",
+    "title": "der Zeitbrecher",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/245.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.2,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.688,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 99,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "EkkoPassive",
+            "name": "Z-Antrieb-Resonanz",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_p.png",
+            "ranks": 1,
+            "summary": "Jeder dritte Angriff oder jede dritte schadensverursachende Fähigkeit auf dasselbe Ziel verursacht zusätzlichen magischen Schaden und gewährt Ekko einen Temposchub, wenn das Ziel ein Champion ist.",
+            "description": "Jeder dritte Angriff oder jede dritte schadensverursachende Fähigkeit auf dasselbe Ziel verursacht zusätzlich 30–140 (Stufe 1–18) (+80% AP) magischen Schaden. Ist das Ziel ein Champion, erhält Ekko 2/2.5/3 (Stufe 1/6/11) Sekunden lang 50/60/70/80% (Stufe 1/6/11/16) Lauftempo. Dieser Effekt kann nicht mehr als einmal alle 4 Sekunden gegen denselben Gegner ausgelöst werden.",
+            "details": "Monster erleiden durch diesen Effekt 270% Schaden.",
+            "markup": "Jeder dritte Angriff oder jede dritte schadensverursachende Fähigkeit auf dasselbe Ziel verursacht zusätzlich <magicDamage><number of=\"ThreeHitDamage\">30–140 (Stufe 1–18) (+80% AP)</number> magischen Schaden</magicDamage>. Ist das Ziel ein Champion, erhält Ekko <number of=\"SpeedDuration\">2/2.5/3 (Stufe 1/6/11)</number> Sekunden lang <speed><number of=\"BonusMS\" times=\"100\" unit=\"%\">50/60/70/80% (Stufe 1/6/11/16)</number> Lauftempo</speed>. Dieser Effekt kann nicht mehr als einmal alle <number of=\"LockoutTime\">4</number> Sekunden gegen denselben Gegner ausgelöst werden.",
+            "values": {
+                "LockoutTime": [
+                    4
+                ],
+                "ModesMultiplier": [
+                    1
+                ],
+                "MonsterMod": [
+                    2.7
+                ]
+            },
+            "formulas": {
+                "BonusMS": {
+                    "text": "50/60/70/80% (Stufe 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SpeedDuration": {
+                    "text": "2/2.5/3 (Stufe 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                2.5,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "ThreeHitDamage": {
+                    "text": "30–140 (Stufe 1–18) (+80% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ModesMultiplier": [
+                            1.1
+                        ]
+                    },
+                    "formulas": {
+                        "ThreeHitDamage": {
+                            "text": "33–154 (Stufe 1–18) (+88% AP)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        33,
+                                        44,
+                                        55,
+                                        66,
+                                        77,
+                                        88,
+                                        93.5,
+                                        99,
+                                        104.5,
+                                        110,
+                                        115.5,
+                                        121,
+                                        126.5,
+                                        132,
+                                        137.5,
+                                        143,
+                                        148.5,
+                                        154
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "88% AP",
+                                    "values": [
+                                        0.88
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Jeder dritte Angriff oder jede dritte schadensverursachende Fähigkeit auf dasselbe Ziel verursacht zusätzlich 33–154 (Stufe 1–18) (+88% AP) magischen Schaden. Ist das Ziel ein Champion, erhält Ekko 2/2.5/3 (Stufe 1/6/11) Sekunden lang 50/60/70/80% (Stufe 1/6/11/16) Lauftempo. Dieser Effekt kann nicht mehr als einmal alle 4 Sekunden gegen denselben Gegner ausgelöst werden.",
+                    "markup": "Jeder dritte Angriff oder jede dritte schadensverursachende Fähigkeit auf dasselbe Ziel verursacht zusätzlich <magicDamage><number of=\"ThreeHitDamage\">33–154 (Stufe 1–18) (+88% AP)</number> magischen Schaden</magicDamage>. Ist das Ziel ein Champion, erhält Ekko <number of=\"SpeedDuration\">2/2.5/3 (Stufe 1/6/11)</number> Sekunden lang <speed><number of=\"BonusMS\" times=\"100\" unit=\"%\">50/60/70/80% (Stufe 1/6/11/16)</number> Lauftempo</speed>. Dieser Effekt kann nicht mehr als einmal alle <number of=\"LockoutTime\">4</number> Sekunden gegen denselben Gegner ausgelöst werden."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "EkkoQ",
+            "name": "Zeitspuler",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Ekko wirft eine Zeitgranate, die sich zu einem Zeitverzerrungsfeld ausweitet, wenn sie auf einen gegnerischen Champion trifft, verlangsamt und jeden, der im Feld gefangen ist, Schaden zufügt. Nach einer Verzögerung kehrt die Granate zu Ekko zurück, wobei sie auf dem Rückweg erneut Schaden verursacht.",
+            "description": "Ekko wirft ein Gerät, das 80/95/110/125/140 (+30% AP) magischen Schaden verursacht. Wenn es einen Champion trifft oder das Ende seiner Reichweite erreicht, explodiert es in ein Feld, das Gegner in seinem Inneren um 40/45/50/55/60% verlangsamt. Nachdem es sich ausgebreitet hat, ruft Ekko es zurück und verursacht 40/65/90/115/140 (+70% AP) magischen Schaden.",
+            "markup": "Ekko wirft ein Gerät, das <magicDamage><number of=\"InitialDamage\">80/95/110/125/140 (+30% AP)</number> magischen Schaden</magicDamage> verursacht. Wenn es einen Champion trifft oder das Ende seiner Reichweite erreicht, explodiert es in ein Feld, das Gegner in seinem Inneren um <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">40/45/50/55/60%</number> <status>verlangsamt</status>. Nachdem es sich ausgebreitet hat, ruft Ekko es zurück und verursacht <magicDamage><number of=\"RecallDamage\">40/65/90/115/140 (+70% AP)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "Schaden (Hinweg)",
+                    "text": "80/95/110/125/140"
+                },
+                {
+                    "name": "Verlangsamung",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Schaden (Rückweg)",
+                    "text": "40/65/90/115/140"
+                }
+            ],
+            "values": {
+                "ExpandDuration": [
+                    1.75
+                ],
+                "OutgoingDamage": [
+                    80,
+                    95,
+                    110,
+                    125,
+                    140
+                ],
+                "ReturnDamage": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "SlowAPRatio": [
+                    0
+                ],
+                "SlowPercent": [
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowZoneRadius": [
+                    165
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "80/95/110/125/140 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110,
+                                125,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RecallDamage": {
+                    "text": "40/65/90/115/140 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OutgoingDamage": [
+                            90,
+                            105,
+                            120,
+                            135,
+                            150
+                        ],
+                        "ReturnDamage": [
+                            50,
+                            75,
+                            100,
+                            125,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamage": {
+                            "text": "90/105/120/135/150 (+30% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        105,
+                                        120,
+                                        135,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% AP",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecallDamage": {
+                            "text": "50/75/100/125/150 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ekko wirft ein Gerät, das 90/105/120/135/150 (+30% AP) magischen Schaden verursacht. Wenn es einen Champion trifft oder das Ende seiner Reichweite erreicht, explodiert es in ein Feld, das Gegner in seinem Inneren um 40/45/50/55/60% verlangsamt. Nachdem es sich ausgebreitet hat, ruft Ekko es zurück und verursacht 50/75/100/125/150 (+70% AP) magischen Schaden.",
+                    "markup": "Ekko wirft ein Gerät, das <magicDamage><number of=\"InitialDamage\">90/105/120/135/150 (+30% AP)</number> magischen Schaden</magicDamage> verursacht. Wenn es einen Champion trifft oder das Ende seiner Reichweite erreicht, explodiert es in ein Feld, das Gegner in seinem Inneren um <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">40/45/50/55/60%</number> <status>verlangsamt</status>. Nachdem es sich ausgebreitet hat, ruft Ekko es zurück und verursacht <magicDamage><number of=\"RecallDamage\">50/75/100/125/150 (+70% AP)</number> magischen Schaden</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "EkkoQMis",
+                    "speed": 1650,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "EkkoQReturn",
+                    "speed": 2300,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "EkkoQReturnDead",
+                    "speed": 2300,
+                    "width": 100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "EkkoW",
+            "name": "Parallelkonvergenz",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 Mana",
+            "range": [
+                1600
+            ],
+            "summary": "Ekkos normale Angriffe fügen Gegnern mit wenig Leben zusätzlichen magischen Schaden zu. Ekko kann „Parallelkonvergenz“ aktivieren, um die Zeitlinie aufzubrechen und nach ein paar Sekunden eine Anomalie zu erschaffen, die Gegner, die in ihr gefangen sind, verlangsamt. Betritt Ekko die Anomalie, erhält er einen Schild und betäubt Gegner, indem er sie in der Zeit feststecken lässt.",
+            "description": "Passiv: Ekkos Angriffe gegen Gegner mit weniger als 30% Leben verursachen magischen Schaden in Höhe von 3% (+3% / 100 AP) des fehlenden Lebens.\nAktiv: Ekko feuert nach einer Verzögerung eine Chronosphäre ab, die 1.5 Sekunden lang anhält und Gegner in ihrem Inneren um 40% verlangsamt. Wenn Ekko die Sphäre betritt, explodiert sie, betäubt Gegner 2.25 Sekunden lang und gewährt ihm einen Schild in Höhe von 100/120/140/160/180 (+150% AP).",
+            "details": "Zusätzlicher Angriffsschaden verursacht bei Vasallen und Monstern mindestens 15 und maximal 150 Schaden.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Ekkos Angriffe gegen Gegner mit weniger als <number of=\"BelowHealthThreshold\" times=\"100\" unit=\"%\">30%</number> Leben verursachen <magicDamage>magischen Schaden in Höhe von <number of=\"MissingHealthPercent\" times=\"100\" unit=\"%\">3% (+3% / 100 AP)</number> des fehlenden Lebens</magicDamage>.<br><br><spellActive>Aktiv:</spellActive> Ekko feuert nach einer Verzögerung eine Chronosphäre ab, die <number of=\"SlowZoneDuration\">1.5</number> Sekunden lang anhält und Gegner in ihrem Inneren um <number of=\"SlowPercent\" unit=\"%\">40%</number> <status>verlangsamt</status>. Wenn Ekko die Sphäre betritt, explodiert sie, <status>betäubt</status> Gegner <number of=\"StunDuration\">2.25</number> Sekunden lang und gewährt ihm einen <shield>Schild in Höhe von <number of=\"TotalShield\">100/120/140/160/180 (+150% AP)</number></shield>.",
+            "levelUp": [
+                {
+                    "name": "Schildstärke",
+                    "text": "100/120/140/160/180"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "30/35/40/45/50"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    375
+                ],
+                "BaseOnHitDamage": [
+                    3
+                ],
+                "BelowHealthThreshold": [
+                    0.3
+                ],
+                "DelayBeforeDetonation": [
+                    3
+                ],
+                "DelayBeforeEnemyCanSee": [
+                    2
+                ],
+                "OnHitMaxMinionDamage": [
+                    150
+                ],
+                "OnHitMinMinionDamage": [
+                    15
+                ],
+                "ShieldBase": [
+                    100,
+                    120,
+                    140,
+                    160,
+                    180
+                ],
+                "SlowPercent": [
+                    40
+                ],
+                "SlowZoneDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    2.25
+                ]
+            },
+            "formulas": {
+                "MissingHealthPercent": {
+                    "text": "3% (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "100/120/140/160/180 (+150% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                120,
+                                140,
+                                160,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% AP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "{79b6144b}": {
+                    "text": "300% / 100 fehlendes Leben des Ziels (+3% / 100 AP × fehlendes Leben des Ziels)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "ap*target's missing health",
+                            "text": "3% / 100 AP × fehlendes Leben des Ziels",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's missing health",
+                            "text": "300% / 100 fehlendes Leben des Ziels",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseOnHitDamage": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHealthPercent": {
+                            "text": "4% (+3% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.04
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 AP",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "{79b6144b}": {
+                            "text": "400% / 100 fehlendes Leben des Ziels (+3% / 100 AP × fehlendes Leben des Ziels)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "3% / 100 AP × fehlendes Leben des Ziels",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "400% / 100 fehlendes Leben des Ziels",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Ekkos Angriffe gegen Gegner mit weniger als 30% Leben verursachen magischen Schaden in Höhe von 4% (+3% / 100 AP) des fehlenden Lebens.\nAktiv: Ekko feuert nach einer Verzögerung eine Chronosphäre ab, die 1.5 Sekunden lang anhält und Gegner in ihrem Inneren um 40% verlangsamt. Wenn Ekko die Sphäre betritt, explodiert sie, betäubt Gegner 2.25 Sekunden lang und gewährt ihm einen Schild in Höhe von 100/120/140/160/180 (+150% AP).",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Ekkos Angriffe gegen Gegner mit weniger als <number of=\"BelowHealthThreshold\" times=\"100\" unit=\"%\">30%</number> Leben verursachen <magicDamage>magischen Schaden in Höhe von <number of=\"MissingHealthPercent\" times=\"100\" unit=\"%\">4% (+3% / 100 AP)</number> des fehlenden Lebens</magicDamage>.<br><br><spellActive>Aktiv:</spellActive> Ekko feuert nach einer Verzögerung eine Chronosphäre ab, die <number of=\"SlowZoneDuration\">1.5</number> Sekunden lang anhält und Gegner in ihrem Inneren um <number of=\"SlowPercent\" unit=\"%\">40%</number> <status>verlangsamt</status>. Wenn Ekko die Sphäre betritt, explodiert sie, <status>betäubt</status> Gegner <number of=\"StunDuration\">2.25</number> Sekunden lang und gewährt ihm einen <shield>Schild in Höhe von <number of=\"TotalShield\">100/120/140/160/180 (+150% AP)</number></shield>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EkkoE",
+            "name": "Phasensprung",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Ekko führt eine Ausweichrolle aus, während er seinen Z-Antrieb auflädt. Sein nächster Angriff verursacht zusätzlichen Schaden und verzerrt die Realität, wodurch er zu seinem Ziel teleportiert wird.",
+            "description": "Ekko springt und verstärkt seinen nächsten Angriff. Dieser hat zusätzliche Reichweite, teleportiert ihn zu seinem Ziel und verursacht zusätzlich 50/75/100/125/150 (+40% AP) magischen Schaden.",
+            "details": "Ekko kann während des Sprungs seine anderen Fähigkeiten einsetzen.",
+            "markup": "Ekko springt und verstärkt seinen nächsten Angriff. Dieser hat zusätzliche Reichweite, teleportiert ihn zu seinem Ziel und verursacht zusätzlich <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+40% AP)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "9/8.5/8/7.5/7"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "AttackRangeIncrease": [
+                    300
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "DashDistance": [
+                    350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "EkkoR",
+            "name": "Zeitsprung",
+            "icon": "game/assets/characters/ekko/hud/icons2d/ekko_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                80,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Ekko zerbricht seine Zeitlinie, wodurch er nicht ins Ziel genommen werden kann und sich an einen günstigeren Augenblick in der Zeit zurückversetzt. Er kehrt an die Stelle zurück, wo er vor einigen Sekunden gewesen ist, und heilt sich in Höhe eines Prozentsatzes des während dieser Dauer erlittenen Schadens. Gegner, die sich in der Nähe seines Ankunftsortes befinden, erleiden massiven Schaden.",
+            "description": "Ekko dreht die Zeit zurück, betritt Stase, teleportiert sich dahin, wo er vor 4 Sekunden war und verursacht an nahen Gegnern 200/350/500 (+175% AP) magischen Schaden. Darüber hinaus stellt Ekko 100/150/200 (+60% AP) Leben wieder her. Pro 1 % Leben, das er in den letzten 4 Sekunden verloren hat, wird der Wert um 3% erhöht.",
+            "details": "Lässt die Chronosphäre von Parallelkonvergenz [W] explodieren, wenn Ekko sie passiert.\nEinheiten in Stase können sich nicht bewegen oder handeln. Sie sind unverwundbar und können nicht anvisiert werden.",
+            "markup": "Ekko dreht die Zeit zurück, betritt Stase, teleportiert sich dahin, wo er vor 4 Sekunden war und verursacht an nahen Gegnern <magicDamage><number of=\"TotalDamage\">200/350/500 (+175% AP)</number> magischen Schaden</magicDamage>. Darüber hinaus stellt Ekko <healing><number of=\"TotalBaseHeal\">100/150/200 (+60% AP)</number> Leben</healing> wieder her. Pro 1 % Leben, das er in den letzten 4 Sekunden verloren hat, wird der Wert um <number of=\"PercentHealAmpPerPercentMissingHealth\" unit=\"%\">3%</number> erhöht.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "Heilung",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "110/80/50"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    375
+                ],
+                "Damage": [
+                    200,
+                    350,
+                    500
+                ],
+                "FlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentHealAmpPerPercentMissingHealth": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalBaseHeal": {
+                    "text": "100/150/200 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "200/350/500 (+175% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "175% AP",
+                            "values": [
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Burst",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02484
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.01998
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "EkkoBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.26,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "EkkoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "EkkoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

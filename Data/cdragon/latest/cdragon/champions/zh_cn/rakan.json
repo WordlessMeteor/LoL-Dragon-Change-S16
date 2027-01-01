@@ -1,0 +1,826 @@
+{
+    "id": 497,
+    "alias": "Rakan",
+    "name": "洛",
+    "title": "幻翎",
+    "roles": [
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/497.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 30,
+        "armorPerLevel": 4.9,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 300,
+        "attackSpeed": 0.635,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.635,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 99,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 315,
+        "manaPerLevel": 50,
+        "manaRegen": 1.75,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RakanPassive",
+            "name": "异色羽裳",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_p.png",
+            "ranks": 1,
+            "summary": "洛会周期性地获得一层护盾。",
+            "description": "每40–14.5 (等级 1–18)秒，洛会获得30–225 (等级 1–18) (+95% 法术强度)护盾值。洛对敌方英雄的攻击和技能会缩减这个技能1秒冷却时间。\n情人跃 - 洛和霞可以一起回城。",
+            "markup": "每<number of=\"ShieldCooldown\">40–14.5 (等级 1–18)</number>秒，洛会获得<shield><number of=\"TotalShield\">30–225 (等级 1–18) (+95% 法术强度)</number>护盾值</shield>。洛对敌方英雄的攻击和技能会缩减这个技能<number of=\"HitCooldown\">1</number>秒冷却时间。<br><br><keywordMajor>情人跃</keywordMajor> - 洛和霞可以一起回城。",
+            "values": {
+                "HitCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "40–14.5 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                38.5,
+                                37,
+                                35.5,
+                                34,
+                                32.5,
+                                31,
+                                29.5,
+                                28,
+                                26.5,
+                                25,
+                                23.5,
+                                22,
+                                20.5,
+                                19,
+                                17.5,
+                                16,
+                                14.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "30–225 (等级 1–18) (+95% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                41.4706,
+                                52.9412,
+                                64.4118,
+                                75.8824,
+                                87.3529,
+                                98.8235,
+                                110.294,
+                                121.765,
+                                133.235,
+                                144.706,
+                                156.176,
+                                167.647,
+                                179.118,
+                                190.588,
+                                202.059,
+                                213.529,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "95% 法术强度",
+                            "values": [
+                                0.95
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HitCooldown": [
+                            2
+                        ]
+                    },
+                    "description": "每40–14.5 (等级 1–18)秒，洛会获得30–225 (等级 1–18) (+95% 法术强度)护盾值。洛对敌方英雄的攻击和技能会缩减这个技能2秒冷却时间。\n情人跃 - 洛和霞可以一起回城。",
+                    "markup": "每<number of=\"ShieldCooldown\">40–14.5 (等级 1–18)</number>秒，洛会获得<shield><number of=\"TotalShield\">30–225 (等级 1–18) (+95% 法术强度)</number>护盾值</shield>。洛对敌方英雄的攻击和技能会缩减这个技能<number of=\"HitCooldown\">2</number>秒冷却时间。<br><br><keywordMajor>情人跃</keywordMajor> - 洛和霞可以一起回城。"
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "RakanQ",
+            "name": "微光飞翎",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 法力",
+            "range": [
+                850
+            ],
+            "summary": "掷出一片神奇羽毛以造成魔法伤害。用在一名敌方英雄或史诗级野怪上时，会使洛有能力治疗他的友军。",
+            "description": "洛掷出一支魔羽，对命中的第一个敌人造成70/115/160/205/250 (+70% 法术强度)魔法伤害。\n如果魔羽命中了一个英雄或史诗级野怪，洛会在3秒后或触碰到一名友方英雄后，为自己和附近的友方回复40–210 (等级 1–18) (+55% 法术强度)生命值。",
+            "markup": "洛掷出一支魔羽，对命中的第一个敌人造成<magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+70% 法术强度)</number>魔法伤害</magicDamage>。<br><br>如果魔羽命中了一个英雄或史诗级野怪，洛会在<number of=\"HealDelay\">3</number>秒后或触碰到一名友方英雄后，为自己和附近的友方回复<healing><number of=\"TotalHeal\">40–210 (等级 1–18) (+55% 法术强度)</number>生命值</healing>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseCDActual": [
+                    11,
+                    10,
+                    9,
+                    8,
+                    7
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "DamageAPRatio": [
+                    0.7
+                ],
+                "HealAPRatio": [
+                    0.55
+                ],
+                "HealDelay": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "40–210 (等级 1–18) (+55% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 法术强度",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "{b88e1204}": {
+                    "text": "11/10/9/8/7",
+                    "parts": [
+                        {
+                            "values": [
+                                11,
+                                10,
+                                9,
+                                8,
+                                7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            95,
+                            140,
+                            185,
+                            230,
+                            275
+                        ],
+                        "DamageAPRatio": [
+                            0.8
+                        ],
+                        "HealAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "95/140/185/230/275 (+80% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        95,
+                                        140,
+                                        185,
+                                        230,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 法术强度",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHeal": {
+                            "text": "40–210 (等级 1–18) (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "洛掷出一支魔羽，对命中的第一个敌人造成95/140/185/230/275 (+80% 法术强度)魔法伤害。\n如果魔羽命中了一个英雄或史诗级野怪，洛会在3秒后或触碰到一名友方英雄后，为自己和附近的友方回复40–210 (等级 1–18) (+60% 法术强度)生命值。",
+                    "markup": "洛掷出一支魔羽，对命中的第一个敌人造成<magicDamage><number of=\"TotalDamage\">95/140/185/230/275 (+80% 法术强度)</number>魔法伤害</magicDamage>。<br><br>如果魔羽命中了一个英雄或史诗级野怪，洛会在<number of=\"HealDelay\">3</number>秒后或触碰到一名友方英雄后，为自己和附近的友方回复<healing><number of=\"TotalHeal\">40–210 (等级 1–18) (+60% 法术强度)</number>生命值</healing>。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RakanQMis",
+                    "speed": 1850,
+                    "width": 65,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "RakanQReturnMis",
+                    "speed": 1850,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RakanW",
+            "name": "盛大登场",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 法力",
+            "range": [
+                600
+            ],
+            "summary": "冲到一个位置，在到达时击飞附近的敌人。",
+            "description": "洛进行冲刺，然后旋至空中，击飞1秒并造成70/120/170/220/270 (+80% 法术强度)魔法伤害。",
+            "markup": "洛进行冲刺，然后旋至空中，<status>击飞</status><number of=\"KnockupDuration\">1</number>秒并造成<magicDamage><number of=\"TotalDamage\">70/120/170/220/270 (+80% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "BaseDashSpeed": [
+                    1700
+                ],
+                "BasicBootsSpeedBonus": [
+                    0
+                ],
+                "CompletedBootsSpeedBonus": [
+                    0
+                ],
+                "KnockupDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+80% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 法术强度",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "E",
+            "spell": "RakanE",
+            "name": "轻舞成双",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_e.png",
+            "ranks": 5,
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 法力",
+            "recharge": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "range": [
+                650
+            ],
+            "summary": "飞向一名友方英雄，并提供给该英雄一层护盾。能在短时间内再次免费施放。",
+            "description": "洛冲向一名友方英雄，为其提供持续3秒的50/75/100/125/150 (+70% 法术强度)护盾值。\n洛可以在5秒内再次施放一次这个技能。",
+            "details": "施放距离会在对霞施放时提升。",
+            "markup": "洛冲向一名友方英雄，为其提供持续<number of=\"Duration\">3</number>秒的<shield><number of=\"TotalShield\">50/75/100/125/150 (+70% 法术强度)</number>护盾值</shield>。<br><br>洛可以在<number of=\"RecastWindow\">5</number>秒内<recast>再次施放</recast>一次这个技能。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "0"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseShield": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BonusDashSpeed": [
+                    1150
+                ],
+                "Cooldown": [
+                    20,
+                    18,
+                    16,
+                    14,
+                    12
+                ],
+                "Duration": [
+                    3
+                ],
+                "RecastWindow": [
+                    5
+                ],
+                "XayahBonusDashSpeed": [
+                    1250
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "50/75/100/125/150 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RakanR",
+            "name": "惊鸿过隙",
+            "icon": "game/assets/characters/rakan/hud/icons2d/rakan_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                150
+            ],
+            "summary": "获得移动速度，对触碰到的敌人造成魅惑和魔法伤害。",
+            "description": "洛获得持续4秒的75%移动速度。洛触碰到敌人时会造成100/200/300 (+50% 法术强度)魔法伤害，并对被首次命中的敌人造成持续1/1.25/1.5秒的魅惑效果。被触碰的首个敌方英雄，会为洛提供持续衰减的150%移动速度。",
+            "markup": "洛获得持续<number of=\"Duration\">4</number>秒的<speed><number of=\"InitialCastSpeed\" unit=\"%\">75%</number>移动速度</speed>。洛触碰到敌人时会造成<magicDamage><number of=\"TotalDamageTooltip\">100/200/300 (+50% 法术强度)</number>魔法伤害</magicDamage>，并对被首次命中的敌人造成持续<number of=\"CharmDuration\">1/1.25/1.5</number>秒的<status>魅惑</status>效果。被触碰的首个敌方英雄，会为洛提供<speed>持续衰减的<number of=\"TouchSpeed\" unit=\"%\">150%</number>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "魅惑时长",
+                    "text": "1/1.25/1.5"
+                },
+                {
+                    "name": "伤害",
+                    "text": "100/200/300"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "130/110/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    200,
+                    300
+                ],
+                "BuffExtensionDuration": [
+                    0.25
+                ],
+                "CharmDuration": [
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "Duration": [
+                    4
+                ],
+                "InitialCastSpeed": [
+                    75
+                ],
+                "TouchRadius": [
+                    150
+                ],
+                "TouchSpeed": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "100/200/300 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                150
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 3
+    },
+    "tags": [
+        "机动",
+        "控制"
+    ],
+    "since": "7.8",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02343
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RakanBasicAttack",
+            "probability": 1,
+            "castTime": 0.27,
+            "totalTime": 1.575,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "RakanCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "RakanBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,996 @@
+{
+    "id": 40,
+    "alias": "Janna",
+    "name": "Janna",
+    "title": "Fırtınanın Hiddeti",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/40.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 28,
+        "armorPerLevel": 4.5,
+        "attackDamage": 47,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 360,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 200,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TailwindSelf",
+            "name": "Pupa Yeli",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannap.png",
+            "ranks": 1,
+            "range": [
+                1200
+            ],
+            "summary": "Janna'nın takım arkadaşları ona doğru ilerlerken hareket hızı kazanır.\nJanna isabet halinde ve Meltem yeteneğini kullandığında ilave hareket hızının bir kısmına eşdeğer miktarda ilave büyü hasarı verir.",
+            "description": "Tüm takım arkadaşları Janna'ya doğru ilerlerken %6 Hareket Hızı kazanır.\nJanna isabet halinde ve Meltem yeteneğini kullandığında 30% ilave Hareket Hızı İlave Büyü Hasarı verir.",
+            "markup": "Tüm takım arkadaşları Janna'ya doğru ilerlerken <speed>%<number of=\"MSPercentAlly\" times=\"100\">6</number> Hareket Hızı</speed> kazanır.<br><br>Janna  <OnHit>isabet halinde</OnHit> ve <keywordMajor>Meltem</keywordMajor> yeteneğini kullandığında <magicDamage><number of=\"BonusDamage\">30% ilave Hareket Hızı</number> İlave Büyü Hasarı</magicDamage> verir.",
+            "values": {
+                "MSBonusMagicDamage": [
+                    0.3
+                ],
+                "MSPercentAlly": [
+                    0.06
+                ],
+                "MSPercentSelf": [
+                    0
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30% ilave Hareket Hızı",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "30% ilave Hareket Hızı",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MSToOnHitConversionRate": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MSBonusMagicDamage": [
+                            0.4
+                        ],
+                        "MSPercentAlly": [
+                            0.08
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "40% ilave Hareket Hızı",
+                            "parts": [
+                                {
+                                    "by": "bonus move speed",
+                                    "text": "40% ilave Hareket Hızı",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MSToOnHitConversionRate": {
+                            "text": "40%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Tüm takım arkadaşları Janna'ya doğru ilerlerken %8 Hareket Hızı kazanır.\nJanna isabet halinde ve Meltem yeteneğini kullandığında 40% ilave Hareket Hızı İlave Büyü Hasarı verir.",
+                    "markup": "Tüm takım arkadaşları Janna'ya doğru ilerlerken <speed>%<number of=\"MSPercentAlly\" times=\"100\">8</number> Hareket Hızı</speed> kazanır.<br><br>Janna  <OnHit>isabet halinde</OnHit> ve <keywordMajor>Meltem</keywordMajor> yeteneğini kullandığında <magicDamage><number of=\"BonusDamage\">40% ilave Hareket Hızı</number> İlave Büyü Hasarı</magicDamage> verir."
+                }
+            },
+            "castRange": [
+                1200
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "HowlingGale",
+            "name": "Uğultulu Kasırga",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannaq.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                90,
+                95,
+                100,
+                105,
+                110
+            ],
+            "costText": "90/95/100/105/110 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Janna basınç ve sıcaklığı bölgesel olarak değiştirerek zamanla büyüyen, küçük bir hortum oluşturabilir. Yeteneği tekrar kullanarak hortumu serbest bırakabilir. Hortum serbest kaldığında, oluşturulduğu yönde ilerler ve yoluna çıkan rakiplere hasar vererek onları havaya savurur.",
+            "description": "Janna 3 saniye boyunca güçlenen ve daha sonra ilerleyen bir hortum çağırır. Hortum rakiplere 55/90/125/160/195 (+50% YG) ila 85/135/185/235/285 (+80% YG) Büyü Hasarı verir ve onları 0.5 ila 1.25 saniyeliğine havaya savurur. Hortumun kat ettiği mesafe, verdiği hasar ve havaya savurma süresi ne kadar büyüdüğüne bağlı olarak artar. Janna yeteneği yeniden kullanarak hortumu erken gönderebilir.",
+            "details": "Hortum güç topladığı her saniye başına fazladan 10/15/20/25/30 (+10% YG) Büyü Hasarı verir, 0.25 saniye daha havaya savurur ve %20 daha fazla mesafe kat eder. Hedef konuma ulaşması her zaman 1.25 saniye sürer.",
+            "markup": "Janna <number of=\"MaxDuration\">3</number> saniye boyunca güçlenen ve daha sonra ilerleyen bir hortum çağırır. Hortum rakiplere <magicDamage><number of=\"MinimumDamage\">55/90/125/160/195 (+50% YG)</number> ila <number of=\"MaxDamage\">85/135/185/235/285 (+80% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"BaseKnockup\">0.5</number> ila <number of=\"MaxKnockup\">1.25</number> saniyeliğine <status>havaya savurur</status>. Hortumun kat ettiği mesafe, verdiği hasar ve <status>havaya savurma</status> süresi ne kadar büyüdüğüne bağlı olarak artar. Janna yeteneği <recast>yeniden kullanarak</recast> hortumu erken gönderebilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "55/90/125/160/195"
+                },
+                {
+                    "name": "Saniye Başına Kazanılan Hasar",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "90/95/100/105/110"
+                }
+            ],
+            "values": {
+                "BaseKnockup": [
+                    0.5
+                ],
+                "BaseRange": [
+                    1100
+                ],
+                "BonusDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "BonusRatio": [
+                    0.1
+                ],
+                "ChargeDistancePercent": [
+                    20
+                ],
+                "ChargeKnockup": [
+                    0.25
+                ],
+                "MaxDuration": [
+                    3
+                ],
+                "MinDamage": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "MinimumRatio": [
+                    0.5
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "MissileTravelTime": [
+                    1.25
+                ]
+            },
+            "formulas": {
+                "ExtraDamagePerSecondCharged": {
+                    "text": "10/15/20/25/30 (+10% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% YG",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "85/135/185/235/285 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                135,
+                                185,
+                                235,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "MaxKnockup": {
+                    "text": "1.25",
+                    "parts": [
+                        {
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "MinimumDamage": {
+                    "text": "55/90/125/160/195 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusDamage": [
+                            20,
+                            25,
+                            30,
+                            35,
+                            40
+                        ],
+                        "BonusRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "ExtraDamagePerSecondCharged": {
+                            "text": "20/25/30/35/40 (+20% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% YG",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "115/165/215/265/315 (+110% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        115,
+                                        165,
+                                        215,
+                                        265,
+                                        315
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "110% YG",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Janna 3 saniye boyunca güçlenen ve daha sonra ilerleyen bir hortum çağırır. Hortum rakiplere 55/90/125/160/195 (+50% YG) ila 115/165/215/265/315 (+110% YG) Büyü Hasarı verir ve onları 0.5 ila 1.25 saniyeliğine havaya savurur. Hortumun kat ettiği mesafe, verdiği hasar ve havaya savurma süresi ne kadar büyüdüğüne bağlı olarak artar. Janna yeteneği yeniden kullanarak hortumu erken gönderebilir.",
+                    "markup": "Janna <number of=\"MaxDuration\">3</number> saniye boyunca güçlenen ve daha sonra ilerleyen bir hortum çağırır. Hortum rakiplere <magicDamage><number of=\"MinimumDamage\">55/90/125/160/195 (+50% YG)</number> ila <number of=\"MaxDamage\">115/165/215/265/315 (+110% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"BaseKnockup\">0.5</number> ila <number of=\"MaxKnockup\">1.25</number> saniyeliğine <status>havaya savurur</status>. Hortumun kat ettiği mesafe, verdiği hasar ve <status>havaya savurma</status> süresi ne kadar büyüdüğüne bağlı olarak artar. Janna yeteneği <recast>yeniden kullanarak</recast> hortumu erken gönderebilir."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "HowlingGaleSpell",
+                    "speed": 667.667,
+                    "width": 120,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "isChannel": true
+        },
+        {
+            "slot": "W",
+            "spell": "SowTheWind",
+            "name": "Meltem",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannaw.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                -1
+            ],
+            "summary": "Janna pasif olarak hareket hızını arttıran ve diğer birimlerin üstünden geçmesini sağlayan bir hava elementali çağırır. Bu yeteneği etkinleştirerek bir rakibine hasar verip onun hareket hızını da azaltabilir.",
+            "description": "Pasif: Janna 6/7/8/9/10% (+2% / 100 YG) Hareket Hızı ve hayalet etkisi kazanır.\nAktif: Janna'nın elementali rakibe saldırarak onu 2 saniyeliğine 20/24/28/32/36% (+6% / 100 YG) yavaşlatır ve ona 55/85/115/145/175 (+50% YG) + 30% ilave Hareket Hızı Büyü Hasarı verir.",
+            "details": "Hayalet etkisine sahip birimler, diğer birimlerin içinden geçebilir.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Janna <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">6/7/8/9/10% (+2% / 100 YG)</number> Hareket Hızı</speed> ve hayalet etkisi kazanır.<br><br><spellActive>Aktif:</spellActive> Janna'nın elementali rakibe saldırarak onu <number of=\"SlowDuration\">2</number> saniyeliğine <number of=\"TotalSlow\" times=\"100\" unit=\"%\">20/24/28/32/36% (+6% / 100 YG)</number> <status>yavaşlatır</status> ve ona <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% YG)</number> + <number of=\"TailwindSelf:BonusDamage\">30% ilave Hareket Hızı</number> Büyü Hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "Pasif Hareket Hızı",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "MSAPRatio": [
+                    0.0002
+                ],
+                "MSPercent": [
+                    0.06,
+                    0.07,
+                    0.08,
+                    0.09,
+                    0.1
+                ],
+                "SlowAPRatio": [
+                    0.06
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ]
+            },
+            "formulas": {
+                "TailwindSelf:BonusDamage": {
+                    "text": "30% ilave Hareket Hızı",
+                    "parts": [
+                        {
+                            "by": "bonus move speed",
+                            "text": "30% ilave Hareket Hızı",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "6/7/8/9/10% (+2% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.07,
+                                0.08,
+                                0.09,
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 YG",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlow": {
+                    "text": "20/24/28/32/36% (+6% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.24,
+                                0.28,
+                                0.32,
+                                0.36
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 YG",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "TailwindSelf:BonusDamage": {
+                            "text": "40% ilave Hareket Hızı",
+                            "parts": [
+                                {
+                                    "by": "bonus move speed",
+                                    "text": "40% ilave Hareket Hızı",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Janna 6/7/8/9/10% (+2% / 100 YG) Hareket Hızı ve hayalet etkisi kazanır.\nAktif: Janna'nın elementali rakibe saldırarak onu 2 saniyeliğine 20/24/28/32/36% (+6% / 100 YG) yavaşlatır ve ona 55/85/115/145/175 (+50% YG) + 40% ilave Hareket Hızı Büyü Hasarı verir.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Janna <speed><number of=\"TotalMS\" times=\"100\" unit=\"%\">6/7/8/9/10% (+2% / 100 YG)</number> Hareket Hızı</speed> ve hayalet etkisi kazanır.<br><br><spellActive>Aktif:</spellActive> Janna'nın elementali rakibe saldırarak onu <number of=\"SlowDuration\">2</number> saniyeliğine <number of=\"TotalSlow\" times=\"100\" unit=\"%\">20/24/28/32/36% (+6% / 100 YG)</number> <status>yavaşlatır</status> ve ona <magicDamage><number of=\"TotalDamage\">55/85/115/145/175 (+50% YG)</number> + <number of=\"TailwindSelf:BonusDamage\">40% ilave Hareket Hızı</number> Büyü Hasarı</magicDamage> verir."
+                }
+            },
+            "castTime": 0.245,
+            "missiles": [
+                {
+                    "spell": "SowTheWind",
+                    "speed": 1600,
+                    "width": 60,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                -1
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "EyeOfTheStorm",
+            "name": "Fırtınanın Gözü",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannae.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Janna bir takım arkadaşına veya kuleye rüzgâr kalkanı vererek hedefini gelen hasara karşı korur ve onun saldırı gücünü arttırır.",
+            "description": "Janna bir takım arkadaşına veya kuleye 4 saniyeliğine 80/120/160/200/240 (+55% YG) Kalkan sağlar. Kalkan verilen birim 10/15/20/25/30 (+10% YG) Saldırı Gücü kazanır.\nJanna bir yetenekle herhangi bir rakip şampiyonun hareketini her kısıtladığında bu yeteneğin bekleme süresinin %20 kadarı iade edilir.",
+            "markup": "Janna bir takım arkadaşına veya kuleye <number of=\"ShieldDuration\">4</number> saniyeliğine <shield><number of=\"TotalShield\">80/120/160/200/240 (+55% YG)</number> Kalkan</shield> sağlar. Kalkan verilen birim <scaleAD><number of=\"TotalAD\">10/15/20/25/30 (+10% YG)</number> Saldırı Gücü</scaleAD> kazanır.<br><br>Janna bir yetenekle herhangi bir rakip şampiyonun hareketini her kısıtladığında bu yeteneğin bekleme süresinin %<number of=\"ECDRefundforCC\" times=\"100\">20</number> kadarı iade edilir.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Canı",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Saldırı Gücü",
+                    "text": "10/15/20/25/30"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADAPRatio": [
+                    0.1
+                ],
+                "BaseShield": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DecayGracePeriod": [
+                    4
+                ],
+                "ECDRefundforCC": [
+                    0.2
+                ],
+                "EmpowerDuration": [
+                    5
+                ],
+                "EmpowerPercent": [
+                    0
+                ],
+                "ShieldAPRatio": [
+                    0.55
+                ],
+                "ShieldDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalAD": {
+                    "text": "10/15/20/25/30 (+10% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% YG",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/120/160/200/240 (+55% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% YG",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ReapTheWhirlwind",
+            "name": "Muson",
+            "icon": "game/assets/characters/janna/hud/icons2d/jannar.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Janna etrafını rakipleri geri savuran büyülü bir fırtınayla kuşatır. Fırtına dindiğinde geriye kalan ferahlatıcı esintiler, yetenek etkin olduğu sürece yakındaki takım arkadaşlarını iyileştirir.",
+            "description": "Janna'nın çağırdığı sihirli muson, yakınındaki rakipleri geri savurur ve daha sonra takım arkadaşlarını 3 saniye boyunca 300/450/600 (+150% YG) Can iyileştirir. Hareket etmek veya başka bir yetenek kullanmak, musonu erken sonlandırır.",
+            "details": "Geri savurma etkisi rakipleri duvarların üstünden itemez.",
+            "markup": "Janna'nın çağırdığı sihirli muson, yakınındaki rakipleri <status>geri savurur</status> ve daha sonra takım arkadaşlarını <number of=\"Duration\">3</number> saniye boyunca <healing><number of=\"TotalHeal\">300/450/600 (+150% YG)</number> Can</healing> iyileştirir. Hareket etmek veya başka bir yetenek kullanmak, musonu erken sonlandırır.",
+            "levelUp": [
+                {
+                    "name": "Saniye Başına İyileşme",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "130/115/100"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "HealBasePerSecond": [
+                    100,
+                    150,
+                    200
+                ],
+                "KnockbackBaseRange": [
+                    875
+                ],
+                "KnockbackDuration": [
+                    0.5
+                ],
+                "KnockbackGravity": [
+                    10
+                ],
+                "KnockbackSpeed": [
+                    1200
+                ],
+                "MaxKnockback": [
+                    875
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "HealPerSecond": {
+                    "text": "100/150/200 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "300/450/600 (+150% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% YG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.001,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Kitle Kontrolü",
+        "Takım Arkadaşı Koruma"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01818
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JannaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "JannaCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "JannaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

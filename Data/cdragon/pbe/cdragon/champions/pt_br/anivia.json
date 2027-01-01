@@ -1,0 +1,759 @@
+{
+    "id": 34,
+    "alias": "Anivia",
+    "name": "Anivia",
+    "title": "a Criofênix",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/34.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 19,
+        "armorPerLevel": 4.1,
+        "attackDamage": 51,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 600,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.68,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 550,
+        "healthPerLevel": 92,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 495,
+        "manaPerLevel": 45,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RebirthMarker",
+            "name": "Renascimento",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_p.png",
+            "ranks": 1,
+            "summary": "Ao receber dano letal, Anivia volta à forma de ovo e renasce com a Vida completa.",
+            "description": "Ao sofrer dano fatal, Anivia retorna à forma de ovo, curando até ficar com a Vida cheia e recebendo -40/-25/-10/5/20 (Nível 1/5/8/12/15) de Armadura e Resistência Mágica. Se sobreviver por 6s, ela volta à vida.",
+            "markup": "Ao sofrer dano fatal, Anivia retorna à forma de ovo, curando até ficar com a Vida cheia e recebendo <Level><number of=\"BonusResists\">-40/-25/-10/5/20 (Nível 1/5/8/12/15)</number></Level> de <scaleArmor>Armadura</scaleArmor> e <scaleMR>Resistência Mágica</scaleMR>. Se sobreviver por 6s, ela volta à vida.",
+            "values": {
+                "Cooldown": [
+                    240
+                ]
+            },
+            "formulas": {
+                "BonusResists": {
+                    "text": "-40/-25/-10/5/20 (Nível 1/5/8/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                -40,
+                                -40,
+                                -40,
+                                -40,
+                                -25,
+                                -25,
+                                -25,
+                                -10,
+                                -10,
+                                -10,
+                                -10,
+                                5,
+                                5,
+                                5,
+                                20,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "BonusResistsTooltip": {
+                    "text": "40/25/10/-5/-20 (Nível 1/5/8/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                25,
+                                25,
+                                25,
+                                10,
+                                10,
+                                10,
+                                10,
+                                -5,
+                                -5,
+                                -5,
+                                -20,
+                                -20,
+                                -20,
+                                -20
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "Cooldown": [
+                            60
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "FlashFrost",
+            "name": "Lampejo Gelado",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Anivia junta suas asas e invoca uma esfera de gelo que voa em direção ao oponente, congelando e causando dano a qualquer um em seu caminho. Ao explodir, ela causa dano moderado em um raio, atordoando qualquer um dentro da área.",
+            "description": "Anivia dispara um bloco de gelo maciço, causando 50/70/90/110/130 (+25% PdH) de Dano Mágico, Congelando e causando 20/30/40 de Lentidão aos inimigos atingidos por 3s. Quando chega ao alcance máximo, o gelo explode, Atordoando os inimigos por 1.1/1.2/1.3/1.4/1.5s e causando a eles 60/95/130/165/200 (+45% PdH) de Dano Mágico.\nEla pode Reconjurar a Habilidade durante o trajeto do gelo para detoná-lo antecipadamente.",
+            "markup": "Anivia dispara um bloco de gelo maciço, causando <magicDamage><number of=\"TotalPassthroughDamage\">50/70/90/110/130 (+25% PdH)</number> de Dano Mágico</magicDamage>, <keywordMajor>Congelando</keywordMajor> e causando <number of=\"GlacialStorm:SlowAmount\">20/30/40</number> de <status>Lentidão</status> aos inimigos atingidos por <number of=\"SlowDuration\">3</number>s. Quando chega ao alcance máximo, o gelo explode, <status>Atordoando</status> os inimigos por <number of=\"StunDuration\">1.1/1.2/1.3/1.4/1.5</number>s e causando a eles <magicDamage><number of=\"TotalExplosionDamage\">60/95/130/165/200 (+45% PdH)</number> de Dano Mágico</magicDamage>.<br><br>Ela pode <recast>Reconjurar</recast> a Habilidade durante o trajeto do gelo para detoná-lo antecipadamente.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Dano de detonação",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Duração do Atordoamento",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "ExplosionBaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "PassthroughBaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ]
+            },
+            "formulas": {
+                "GlacialStorm:SlowAmount": {
+                    "text": "20/30/40",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "TotalExplosionDamage": {
+                    "text": "60/95/130/165/200 (+45% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% PdH",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalPassthroughDamage": {
+                    "text": "50/70/90/110/130 (+25% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PdH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "FlashFrostSpell",
+                    "speed": 950,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Crystallize",
+            "name": "Cristalizar",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Anivia condensa a umidade do ar, transformando-a num muro impenetrável de gelo que bloqueia todo o movimento. O muro dura um curto período antes de derreter.",
+            "description": "Anivia invoca um muro de gelo com 400/500/600/700/800 unidades de largura. O muro dura 5s antes de derreter.",
+            "markup": "Anivia invoca um muro de gelo com <number of=\"WallWidth\">400/500/600/700/800</number> unidades de largura. O muro dura <number of=\"WallDuration\">5</number>s antes de derreter.",
+            "levelUp": [
+                {
+                    "name": "Largura",
+                    "text": "400/500/600/700/800"
+                }
+            ],
+            "values": {
+                "ChampPushDistance": [
+                    120
+                ],
+                "NonChampPushDistance": [
+                    250
+                ],
+                "WallChunks": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "WallDuration": [
+                    5
+                ],
+                "WallWidth": [
+                    400,
+                    500,
+                    600,
+                    700,
+                    800
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Frostbite",
+            "name": "Congelamento",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_e.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Com um bater de asas, Anivia dispara uma rajada congelante de vento no alvo, causando dano. Se o alvo tiver sido atingido recentemente por Lampejo Gelado ou sofrido dano de uma Tempestade Glacial totalmente formada, o dano sofrido é dobrado.",
+            "description": "Anivia atinge um inimigo com um vento congelante, causando 55/80/105/130/155 (+55% PdH) de Dano Mágico. Contra inimigos Congelados, ela causa 110/160/210/260/310 (+110% PdH) de Dano Mágico.",
+            "markup": "Anivia atinge um inimigo com um vento congelante, causando <magicDamage><number of=\"TotalDamage\">55/80/105/130/155 (+55% PdH)</number> de Dano Mágico</magicDamage>. Contra inimigos <keywordMajor>Congelados</keywordMajor>, ela causa <magicDamage><number of=\"EmpoweredDamage\">110/160/210/260/310 (+110% PdH)</number> de Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "55/80/105/130/155"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "110/160/210/260/310 (+110% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "110% PdH",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+55% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% PdH",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Frostbite",
+                    "speed": 1600,
+                    "castRange": [
+                        600
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GlacialStorm",
+            "name": "Tempestade Glacial",
+            "icon": "game/assets/characters/anivia/hud/icons2d/anivia_r.png",
+            "ranks": 3,
+            "cooldown": [
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 + 35/45/55 de Mana por segundo",
+            "range": [
+                750
+            ],
+            "summary": "Anivia invoca uma chuva torrencial de gelo e granizo para causar dano aos inimigos e atrasar seu avanço.",
+            "description": "Alternar: Anivia invoca uma chuva de gelo e granizo que causa 20/30/40% de Lentidão aos inimigos e 30/45/60 (+12.5% PdH) de Dano Mágico por segundo. A tempestade aumenta de tamanho ao longo de 1.5s.\nNo tamanho máximo, ela Congela os inimigos, causando 30/45/60% de Lentidão e 90/135/180 (+37.5% PdH) de Dano Mágico por segundo.",
+            "details": "A tempestade chegará ao fim caso Anivia se afaste demais.",
+            "markup": "<toggle>Alternar:</toggle> Anivia invoca uma chuva de gelo e granizo que causa <number of=\"SlowAmount\" unit=\"%\">20/30/40%</number> de <status>Lentidão</status> aos inimigos e <magicDamage><number of=\"TotalDamagePerSecond\">30/45/60 (+12.5% PdH)</number> de Dano Mágico por segundo</magicDamage>. A tempestade aumenta de tamanho ao longo de <number of=\"GrowthTime\">1.5</number>s.<br><br>No tamanho máximo, ela <keywordMajor>Congela</keywordMajor> os inimigos, causando <number of=\"SlowPercentEmpoweredTT\" unit=\"%\">30/45/60%</number> de <status>Lentidão</status> e <magicDamage><number of=\"EmpoweredDamagePerSecondTooltipOnly\">90/135/180 (+37.5% PdH)</number> de Dano Mágico</magicDamage> por segundo.",
+            "levelUp": [
+                {
+                    "name": "Dano por segundo",
+                    "text": "30/45/60"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Quantidade de redução de velocidade congelada",
+                    "text": "30/45/60%"
+                },
+                {
+                    "name": "Custo de Mana por segundo",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "4/3/2"
+                }
+            ],
+            "values": {
+                "AdditionalSlowPercentAtMax": [
+                    0.5
+                ],
+                "BonusMultiplier": [
+                    300
+                ],
+                "ChillDuration": [
+                    1
+                ],
+                "DamagePerSecond": [
+                    30,
+                    45,
+                    60
+                ],
+                "GrowthTime": [
+                    1.5
+                ],
+                "LeashBreak": [
+                    1000
+                ],
+                "LeashWarning": [
+                    1000
+                ],
+                "ManaCostPerSecond": [
+                    35,
+                    45,
+                    55
+                ],
+                "MinCooldown": [
+                    1
+                ],
+                "SlowAmount": [
+                    20,
+                    30,
+                    40
+                ],
+                "SlowDurationAtMaxMultiplier": [
+                    1.5
+                ],
+                "SlowPercentEmpoweredTT": [
+                    30,
+                    45,
+                    60
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamagePerSecondTooltipOnly": {
+                    "text": "90/135/180 (+37.5% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "37.5% PdH",
+                            "values": [
+                                0.375
+                            ]
+                        }
+                    ]
+                },
+                "EnhancedSlow": {
+                    "text": "30/45/60",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePerSecond": {
+                    "text": "30/45/60 (+12.5% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12.5% PdH",
+                            "values": [
+                                0.125
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                750
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Área de ação",
+        "Controle de Grupo"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00978
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AniviaBasicAttack",
+            "probability": 0.6,
+            "spellSpeed": 1500,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "AniviaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "AniviaBasicAttack2",
+            "probability": 0.4,
+            "spellSpeed": 1500,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

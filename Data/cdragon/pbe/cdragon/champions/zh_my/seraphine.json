@@ -1,0 +1,948 @@
+{
+    "id": 147,
+    "alias": "Seraphine",
+    "name": "瑟菈纷",
+    "title": "灿眸歌姬",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/147.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 26,
+        "armorPerLevel": 4.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 525,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 95,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 360,
+        "manaPerLevel": 40,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SeraphinePassive",
+            "name": "耀眼星光",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_passive.png",
+            "ranks": 1,
+            "range": [
+                800
+            ],
+            "summary": "瑟菈纷每第三次基础技能将施放两次。此外，在队友附近施放技能将赋予她额外魔法攻击，下一次普攻也将提升距离。",
+            "description": "瑟菈纷每第三次基础技能将会回响并自动施放两次。\n此外，瑟菈纷会从队友身上汲取灵感，每当她施放技能时，附近的每个友方英雄都会为她创造一个音符。每个音符都会使瑟菈纷提升 25 攻击距离并造成额外4–25 (等级 1–18) (+4% 法术强度) 魔法伤害，并消耗音符。",
+            "details": "瑟菈纷每第三次基础技能将会回响并自动施放两次。\n此外，瑟菈纷会从队友身上汲取音乐灵感，每当她施放技能时，在附近的每个友方英雄身上创造一个音符。（音符会持续6秒，每个友军最多叠加4）。每创造一个音符，瑟菈纷的普攻获得25攻击距离并造成额外4–25 (等级 1–18) (+4% 法术强度)魔法伤害并消耗音符。\n友军的音符造成25%伤害。",
+            "markup": "瑟菈纷每第三次基础技能将会回响并自动施放两次。<br><br>此外，瑟菈纷会从队友身上汲取灵感，每当她施放技能时，附近的每个友方英雄都会为她创造一个<keywordMajor>音符</keywordMajor>。每个<keywordMajor>音符</keywordMajor>都会使瑟菈纷提升 <number of=\"BonusAARange\">25</number> 攻击距离并造成额外<magicDamage><number of=\"AutoDamage\">4–25 (等级 1–18) (+4% 法术强度)</number> 魔法伤害</magicDamage>，并消耗<keywordMajor>音符</keywordMajor>。",
+            "values": {
+                "AllyNoteDamagePercent": [
+                    0.25
+                ],
+                "AutoAPRatio": [
+                    0.075
+                ],
+                "BonusAARange": [
+                    25
+                ],
+                "DelayBetweenNoteCasts": [
+                    0.075
+                ],
+                "DelayBetweenNoteCastsDecayRate": [
+                    0.95
+                ],
+                "EchoCastDelay": [
+                    0.01
+                ],
+                "MaxNotes": [
+                    4
+                ],
+                "MinionDamageMultiplier": [
+                    1
+                ],
+                "NoteAPRatio": [
+                    0.04
+                ],
+                "NoteDuration": [
+                    6
+                ],
+                "NoteRadius": [
+                    100
+                ]
+            },
+            "formulas": {
+                "AutoDamage": {
+                    "text": "4–25 (等级 1–18) (+4% 法术强度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.23529,
+                                6.47059,
+                                7.70588,
+                                8.94118,
+                                10.1765,
+                                11.4118,
+                                12.6471,
+                                13.8824,
+                                15.1176,
+                                16.3529,
+                                17.5882,
+                                18.8235,
+                                20.0588,
+                                21.2941,
+                                22.5294,
+                                23.7647,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% 法术强度",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                800
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SeraphineQ",
+            "name": "乐音高亢",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7.5,
+                7,
+                6.5,
+                6
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                900
+            ],
+            "summary": "瑟菈纷对一个区域造成伤害。",
+            "description": "瑟菈纷投射出一枚纯净清澈的音符，造成60/85/110/135/160 (+40% 法术强度)魔法伤害，对英雄和野怪的伤害会基于目标的已损失生命值而提升，最多可对25%以下生命的目标造成105/148.75/192.5/236.25/280 (+70% 法术强度)伤害。",
+            "markup": "瑟菈纷投射出一枚纯净清澈的音符，造成<magicDamage><number of=\"ExplosionDamage\">60/85/110/135/160 (+40% 法术强度)</number>魔法伤害</magicDamage>，对英雄和野怪的伤害会基于目标的已损失生命值而提升，最多可对<number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">25%</number>以下生命的目标造成<magicDamage><number of=\"TotalEmpoweredDamage\">105/148.75/192.5/236.25/280 (+70% 法术强度)</number>伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "起始伤害",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "8/7.5/7/6.5/6"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DamageAmp": [
+                    75
+                ],
+                "ExecuteThreshold": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "60/85/110/135/160 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "105/148.75/192.5/236.25/280 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                105,
+                                148.75,
+                                192.5,
+                                236.25,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ExplosionDamage": {
+                            "text": "60/85/110/135/160 (+50% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 法术强度",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "105/148.75/192.5/236.25/280 (+87.5% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        148.75,
+                                        192.5,
+                                        236.25,
+                                        280
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "87.5% 法术强度",
+                                    "values": [
+                                        0.875
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "瑟菈纷投射出一枚纯净清澈的音符，造成60/85/110/135/160 (+50% 法术强度)魔法伤害，对英雄和野怪的伤害会基于目标的已损失生命值而提升，最多可对25%以下生命的目标造成105/148.75/192.5/236.25/280 (+87.5% 法术强度)伤害。",
+                    "markup": "瑟菈纷投射出一枚纯净清澈的音符，造成<magicDamage><number of=\"ExplosionDamage\">60/85/110/135/160 (+50% 法术强度)</number>魔法伤害</magicDamage>，对英雄和野怪的伤害会基于目标的已损失生命值而提升，最多可对<number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">25%</number>以下生命的目标造成<magicDamage><number of=\"TotalEmpoweredDamage\">105/148.75/192.5/236.25/280 (+87.5% 法术强度)</number>伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SeraphineQInitialMissile",
+                    "speed": 1300,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "SeraphineQSecondaryMissile",
+                    "speed": 600,
+                    "width": 50,
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SeraphineW",
+            "name": "绕梁歌声",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_w1.png",
+            "ranks": 5,
+            "cooldown": [
+                22
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 魔力",
+            "range": [
+                800
+            ],
+            "summary": "瑟菈纷为附近的队友提供护盾和提速。如果她身上已有护盾，将还会治愈附近的队友。",
+            "description": "瑟菈纷以歌曲激励她附近的友方英雄，为他们提供8% (+0.8% / 100 法术强度)移动速度，自身则获得20% (+2% / 100 法术强度)逐渐递减的移动速度，且双方都获得60/80/100/120/140 (+20% 法术强度)护盾，持续2.5秒。\n如果瑟菈纷身上已经存在护盾，她便会号召友军加入她，在2.5秒延迟后，就会为他们回复8/10/12/14/16%失去的生命值。",
+            "details": "这个技能只会治愈一次，即使施放两次。",
+            "markup": "瑟菈纷以歌曲激励她附近的友方英雄，为他们提供<speed><number of=\"HasteValueAllies\" times=\"100\" unit=\"%\">8% (+0.8% / 100 法术强度)</number>移动速度</speed>，自身则获得<speed><number of=\"WMSBonusTotal\" times=\"100\" unit=\"%\">20% (+2% / 100 法术强度)</number>逐渐递减的移动速度</speed>，且双方都获得<shield><number of=\"ShieldValueSeraphine\">60/80/100/120/140 (+20% 法术强度)</number>护盾</shield>，持续<number of=\"ShieldDuration\">2.5</number>秒。<br><br>如果瑟菈纷身上已经存在<shield>护盾</shield>，她便会号召友军加入她，在<number of=\"WHealSplitDelay\">2.5</number>秒延迟后，就会为他们回复<healing><number of=\"WMissingHPHeal\" unit=\"%\">8/10/12/14/16%</number>失去的生命值</healing>。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "60/80/100/120/140"
+                },
+                {
+                    "name": "已治愈百分比",
+                    "text": "8/10/12/14/16"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "HasteValueForAllies": [
+                    0.4
+                ],
+                "ShieldAPRatio": [
+                    0.2
+                ],
+                "ShieldAmpForSeraphine": [
+                    1
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldStrength": [
+                    60,
+                    80,
+                    100,
+                    120,
+                    140
+                ],
+                "WHealSplitDelay": [
+                    2.5
+                ],
+                "WMSBonus": [
+                    0.2
+                ],
+                "WMSBonusAPRatio": [
+                    0.0002
+                ],
+                "WMissingHPBase": [
+                    8,
+                    10,
+                    12,
+                    14,
+                    16
+                ],
+                "WMissingHPPer100AP": [
+                    0
+                ]
+            },
+            "formulas": {
+                "HasteValueAllies": {
+                    "text": "8% (+0.8% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.8% / 100 法术强度",
+                            "values": [
+                                8e-05
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValueSeraphine": {
+                    "text": "60/80/100/120/140 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldStrength": {
+                    "text": "60/80/100/120/140 (+20% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 法术强度",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "WMSBonusTotal": {
+                    "text": "20% (+2% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% / 100 法术强度",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "WMissingHPHeal": {
+                    "text": "8/10/12/14/16",
+                    "parts": [
+                        {
+                            "values": [
+                                8,
+                                10,
+                                12,
+                                14,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "ShieldAPRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValueSeraphine": {
+                            "text": "60/80/100/120/140 (+15% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% 法术强度",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalShieldStrength": {
+                            "text": "60/80/100/120/140 (+15% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% 法术强度",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "瑟菈纷以歌曲激励她附近的友方英雄，为他们提供8% (+0.8% / 100 法术强度)移动速度，自身则获得20% (+2% / 100 法术强度)逐渐递减的移动速度，且双方都获得60/80/100/120/140 (+15% 法术强度)护盾，持续2.5秒。\n如果瑟菈纷身上已经存在护盾，她便会号召友军加入她，在2.5秒延迟后，就会为他们回复8/10/12/14/16%失去的生命值。",
+                    "markup": "瑟菈纷以歌曲激励她附近的友方英雄，为他们提供<speed><number of=\"HasteValueAllies\" times=\"100\" unit=\"%\">8% (+0.8% / 100 法术强度)</number>移动速度</speed>，自身则获得<speed><number of=\"WMSBonusTotal\" times=\"100\" unit=\"%\">20% (+2% / 100 法术强度)</number>逐渐递减的移动速度</speed>，且双方都获得<shield><number of=\"ShieldValueSeraphine\">60/80/100/120/140 (+15% 法术强度)</number>护盾</shield>，持续<number of=\"ShieldDuration\">2.5</number>秒。<br><br>如果瑟菈纷身上已经存在<shield>护盾</shield>，她便会号召友军加入她，在<number of=\"WHealSplitDelay\">2.5</number>秒延迟后，就会为他们回复<healing><number of=\"WMissingHPHeal\" unit=\"%\">8/10/12/14/16%</number>失去的生命值</healing>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SeraphineE",
+            "name": "迷人节奏",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                1300
+            ],
+            "summary": "瑟菈纷对一直在线的敌人造成伤害与移动限制效果。",
+            "description": "瑟菈纷释放出一股沉重的音波，对一直在线的敌人造成70/100/130/160/190 (+50% 法术强度)魔法伤害与持续1.1/1.2/1.3/1.4/1.5秒的99%缓速效果。\n已经被缓速的敌人将转而被定身，而已经行动受限的敌人将转而被晕眩。",
+            "details": "对小兵造成 70% 伤害。",
+            "markup": "瑟菈纷释放出一股沉重的音波，对一直在线的敌人造成<magicDamage><number of=\"FinalDamage\">70/100/130/160/190 (+50% 法术强度)</number>魔法伤害</magicDamage>与持续<number of=\"SlowDuration\">1.1/1.2/1.3/1.4/1.5</number>秒的<number of=\"SlowValue\" unit=\"%\">99%</number><status>缓速</status>效果。<br><br>已经被<status>缓速</status>的敌人将转而被<status>定身</status>，而已经<status>行动受限</status>的敌人将转而被<status>晕眩</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "缓速持续时间",
+                    "text": "1.1/1.2/1.3/1.4/1.5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MinionDamageMod": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4,
+                    1.5
+                ],
+                "SlowValue": [
+                    99
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "70/100/130/160/190 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ],
+                        "BaseDamage": [
+                            70,
+                            105,
+                            140,
+                            175,
+                            210
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "70/105/140/175/210 (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        105,
+                                        140,
+                                        175,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "瑟菈纷释放出一股沉重的音波，对一直在线的敌人造成70/105/140/175/210 (+60% 法术强度)魔法伤害与持续1.1/1.2/1.3/1.4/1.5秒的99%缓速效果。\n已经被缓速的敌人将转而被定身，而已经行动受限的敌人将转而被晕眩。",
+                    "markup": "瑟菈纷释放出一股沉重的音波，对一直在线的敌人造成<magicDamage><number of=\"FinalDamage\">70/105/140/175/210 (+60% 法术强度)</number>魔法伤害</magicDamage>与持续<number of=\"SlowDuration\">1.1/1.2/1.3/1.4/1.5</number>秒的<number of=\"SlowValue\" unit=\"%\">99%</number><status>缓速</status>效果。<br><br>已经被<status>缓速</status>的敌人将转而被<status>定身</status>，而已经<status>行动受限</status>的敌人将转而被<status>晕眩</status>。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SeraphineEMissile",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SeraphineR",
+            "name": "要不要来首安可曲",
+            "icon": "game/assets/characters/seraphine/hud/icons2d/seraphine_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                25000
+            ],
+            "summary": "瑟菈纷对命中的敌人造成伤害与魅惑效果，会在每次命中友方英雄或敌方英雄时刷新距离。",
+            "description": "瑟菈纷登上舞台，投射出一股扣人心弦的力量，并造成 1.25/1.5/1.75 秒的魅惑效果与150/200/250 (+40% 法术强度) 魔法伤害。\n任何被命中的英雄（包含友方英雄）都会成为表演的一部分，扩大这个技能的范围。友方英雄会获得满层的音符。",
+            "markup": "瑟菈纷登上舞台，投射出一股扣人心弦的力量，并造成 <number of=\"RChannelDuration\">1.25/1.5/1.75</number> 秒的<status>魅惑</status>效果与<magicDamage><number of=\"R1TotalDamage\">150/200/250 (+40% 法术强度)</number> 魔法伤害</magicDamage>。<br><br>任何被命中的英雄（包含友方英雄）都会成为表演的一部分，扩大这个技能的范围。友方英雄会获得满层的<keywordMajor>音符</keywordMajor>。",
+            "levelUp": [
+                {
+                    "name": "起始伤害",
+                    "text": "150/200/250"
+                },
+                {
+                    "name": "魅惑持续时间",
+                    "text": "1.25/1.5/1.75"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "R1APRatio": [
+                    0.4
+                ],
+                "R1BaseDamage": [
+                    150,
+                    200,
+                    250
+                ],
+                "RChannelDuration": [
+                    1.25,
+                    1.5,
+                    1.75
+                ],
+                "RMaxSlow": [
+                    -0.99
+                ],
+                "RMinSlow": [
+                    -0.4
+                ],
+                "RRange": [
+                    1200
+                ]
+            },
+            "formulas": {
+                "R1TotalDamage": {
+                    "text": "150/200/250 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                200,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "SeraphineR",
+                    "speed": 1600,
+                    "width": 160,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "范围伤害",
+        "友方英雄守护"
+    ],
+    "since": "10.22",
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.03299
+        }
+    ],
+    "attack": {
+        "castTime": 0.27952167,
+        "missileSpeed": 1800
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SeraphineBasicAttack",
+            "missileSpeed": 1800
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

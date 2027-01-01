@@ -1,0 +1,714 @@
+{
+    "id": 60085,
+    "alias": "Jade_Kennen",
+    "name": "Kennen",
+    "title": "แก่นพายุโหม",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60085.png",
+    "resource": "Energy",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 17.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 482,
+        "healthPerLevel": 79,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KennenPassive",
+            "name": "Mark of the Storm",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_markofstorm.png",
+            "ranks": 1,
+            "summary": "Kennen ทำเครื่องหมายใส่ศัตรูเมื่อใช้สกิลใส่พวกเขา เมื่อติดครบสามครั้ง เป้าหมายจะถูกสตัน",
+            "description": "สกิลของ Kennen จะติดสแตค Mark of the Storm บนตัวศัตรูเป็นเวลา 6.25 วินาที จากนั้นเมื่อศัตรูได้รับ Mark of the Storm ครบ 3 สแตค พวกเขาจะถูกสตันเป็นเวลา 1.25 วินาที และ Kennen ได้รับ Energy 25 หน่วย\nหากเป้าหมายเดิมถูก Mark of the Storm สตันอีกครั้งภายใน 6 วินาที พวกเขาจะถูกสตันเป็นเวลา 0.5 วินาทีแทน",
+            "markup": "สกิลของ Kennen จะติดสแตค <spellName>Mark of the Storm</spellName> บนตัวศัตรูเป็นเวลา <number of=\"MarkDuration\">6.25</number> วินาที จากนั้นเมื่อศัตรูได้รับ <spellName>Mark of the Storm</spellName> ครบ 3 สแตค พวกเขาจะถูก<status>สตัน</status>เป็นเวลา <number of=\"StunDuration\">1.25</number> วินาที และ Kennen ได้รับ <keywordMajor>Energy <number of=\"EnergyRestore\">25</number> หน่วย</keywordMajor><br><br>หากเป้าหมายเดิมถูก <spellName>Mark of the Storm</spellName> <status>สตัน</status>อีกครั้งภายใน <number of=\"DiminishingReturnDuration\">6</number> วินาที พวกเขาจะถูก<status>สตัน</status>เป็นเวลา <number of=\"ReducedStunDuration\">0.5</number> วินาทีแทน",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6.25
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KennenQ",
+            "name": "Thundering Shuriken",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_thunderingshuriken.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                65,
+                60,
+                55,
+                50,
+                45
+            ],
+            "costText": "65/60/55/50/45 Energy",
+            "range": [
+                1000
+            ],
+            "summary": "Kennen ปาดาวกระจายออกไปด้านหน้าอย่างรวดเร็ว สร้างความ‍เสีย‍หายและติดสแตค Mark of the Storm แก่ศัตรูที่โดน",
+            "description": "Kennen ปาดาวกระจาย สร้างความเสียหายเวท 75/115/155/195/235 (+75% พลังเวท) หน่วยแก่ศัตรูตัวแรกที่โดน",
+            "markup": "Kennen ปาดาวกระจาย สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">75/115/155/195/235 (+75% พลังเวท)</number> หน่วย</magicDamage>แก่ศัตรูตัวแรกที่โดน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "ใช้ Energy",
+                    "text": "65/60/55/50/45"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% พลังเวท",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenQ",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KennenW",
+            "name": "Electrical Surge",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_electricalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Energy",
+            "range": [
+                725
+            ],
+            "summary": "Kennen สร้างความเสียหายเพิ่มเติมเป็นระยะ ๆ และติดสแตค Mark of the Storm แก่เป้าหมายเมื่อโจมตีครบจำนวนที่กำหนด อีกทั้งสามารถกดใช้สกิลนี้เพื่อสร้างความเสียหาย และติด Mark of the Storm เพิ่มแก่เป้าหมายที่มีเครื่องหมายติดอยู่แล้ว",
+            "description": "ติดตัว: การโจมตีทุก ๆ 5 ครั้งของ Kennen จะสร้างความเสียหายเวท 25/40/55/70/85 (+100% โบนัสพลังโจมตี) หน่วย และติดสแตค Mark of the Storm แก่เป้าหมาย\nกดใช้: ปล่อยกระแสไฟฟ้าใส่เป้าหมายใกล้เคียงทั้งหมดที่ติด Mark of the Storm สร้างความเสียหายเวท 65/95/125/155/185 (+55% พลังเวท) หน่วย",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> การโจมตีทุก ๆ <number of=\"PassiveHitsRequired\">5</number> ครั้งของ Kennen จะสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamagePassive\">25/40/55/70/85 (+100% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> และติดสแตค <spellName>Mark of the Storm</spellName> แก่เป้าหมาย<br><br><spellActive>กดใช้:</spellActive> ปล่อยกระแสไฟฟ้าใส่เป้าหมายใกล้เคียงทั้งหมดที่ติด <spellName>Mark of the Storm</spellName> สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamageActive\">65/95/125/155/185 (+55% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายจากเอฟเฟกต์ติดตัว",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.55
+                ],
+                "BaseDamageActive": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamagePassive": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "PassiveHitsRequired": [
+                    5
+                ],
+                "PassiveOnHitADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "65/95/125/155/185 (+55% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% พลังเวท",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "25/40/55/70/85 (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenWPassiveProc",
+                    "speed": 1700,
+                    "castRange": [
+                        200
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KennenE",
+            "name": "Lightning Rush",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lightningrush.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                100,
+                95,
+                90,
+                85,
+                80
+            ],
+            "costText": "100/95/90/85/80 Energy",
+            "range": [
+                170
+            ],
+            "summary": "Kennen กลายร่างเป็นสายฟ้า และสามารถเคลื่อนที่ทะลุผ่านยูนิตได้ โดยยูนิตศัตรูที่เขาวิ่งผ่านจะได้รับความเสียหายและติดสแตค Mark of the Storm",
+            "description": "Kennen แปรสภาพเป็นลูกบอลสายฟ้า ได้รับความเร็วเคลื่อนที่ 100% สร้างความเสียหายเวท 85/125/165/205/245 (+60% พลังเวท) หน่วยแก่ศัตรูทุกตัวที่วิ่งผ่าน และเคลื่อนที่ทะลุยูนิตได้เป็นเวลา 2.2 วินาที อีกทั้งได้รับเกราะ 10/20/30/40/50 หน่วยและต้านทานเวท 10/20/30/40/50 หน่วยเป็นเวลา 4 วินาที\nKennen จะได้รับ Energy 40 หน่วยกลับคืนหากเขาเคลื่อนที่ผ่านศัตรู แต่เอฟเฟกต์นี้ส่งผลแค่ครั้งเดียวเท่านั้น สกิลนี้สร้างความเสียหายครึ่งหนึ่งแก่มินเนี่ยน (42.5/62.5/82.5/102.5/122.5 (+30% พลังเวท) หน่วย)",
+            "details": "ยูนิตที่มีสถานะ Ghost สามารถวิ่งทะลุผ่านยูนิตอื่นได้",
+            "markup": "Kennen แปรสภาพเป็นลูกบอลสายฟ้า ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number></speed> สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">85/125/165/205/245 (+60% พลังเวท)</number> หน่วย</magicDamage>แก่ศัตรูทุกตัวที่วิ่งผ่าน และเคลื่อนที่ทะลุยูนิตได้เป็นเวลา <number of=\"DurationAsBall\">2.2</number> วินาที อีกทั้งได้รับ<scaleArmor>เกราะ <number of=\"Resists\">10/20/30/40/50</number> หน่วย</scaleArmor>และ<scaleMR>ต้านทานเวท <number of=\"Resists\">10/20/30/40/50</number> หน่วย</scaleMR>เป็นเวลา <number of=\"ResistancesDuration\">4</number> วินาที<br><br>Kennen จะได้รับ <keywordMajor>Energy <number of=\"EnergyRefund\">40</number> หน่วย</keywordMajor>กลับคืนหากเขาเคลื่อนที่ผ่านศัตรู แต่เอฟเฟกต์นี้ส่งผลแค่ครั้งเดียวเท่านั้น สกิลนี้สร้างความเสียหายครึ่งหนึ่งแก่มินเนี่ยน (<magicDamage><number of=\"{341aec2a}\">42.5/62.5/82.5/102.5/122.5 (+30% พลังเวท)</number> หน่วย</magicDamage>)",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "85/125/165/205/245"
+                },
+                {
+                    "name": "โบนัสค่าต้านทาน",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "ใช้ Energy",
+                    "text": "100/95/90/85/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.5
+                ],
+                "DurationAsBall": [
+                    2.2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "ResistancesDuration": [
+                    4
+                ],
+                "Resists": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/125/165/205/245 (+60% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "42.5/62.5/82.5/102.5/122.5 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                42.5,
+                                62.5,
+                                82.5,
+                                102.5,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_KennenECancel",
+                    "name": "ยกเลิก Lightning Rush",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lrcancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "ยกเลิก Lightning Rush",
+                    "markup": "ยกเลิก <spellName>Lightning Rush</spellName>",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KennenR",
+            "name": "Slicing Maelstrom",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_slicingmaelstrom.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Kennen อัญเชิญพายุออกมาจู่โจมแชมเปี้ยนศัตรูใกล้เคียงแบบสุ่ม สร้างความเสียหายเวทแก่พวกเขา",
+            "description": "อัญเชิญพายุเวทมนตร์เป็นเวลา 3 วินาที สร้างความเสียหายเวท 80/145/210 (+40% พลังเวท) หน่วยในทุก ๆ 0.5/0.4/0.3 วินาทีแก่แชมเปี้ยนศัตรูแบบสุ่มที่อยู่ใกล้ Kennen พายุนี้ไม่สามารถโจมตีเป้าหมายเดิมซ้ำได้เกิน 3 ครั้ง",
+            "markup": "อัญเชิญพายุเวทมนตร์เป็นเวลา <number of=\"Jade_KennenRDuration\">3</number> วินาที สร้าง<magicDamage>ความเสียหายเวท <number of=\"PerTickDamageCalculated\">80/145/210 (+40% พลังเวท)</number> หน่วย</magicDamage>ในทุก ๆ <number of=\"Jade_KennenRTickRate\">0.5/0.4/0.3</number> วินาทีแก่แชมเปี้ยนศัตรูแบบสุ่มที่อยู่ใกล้ Kennen พายุนี้ไม่สามารถโจมตีเป้าหมายเดิมซ้ำได้เกิน <number of=\"MaximumHitsPerCast\">3</number> ครั้ง",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/145/210"
+                },
+                {
+                    "name": "เวลาระหว่างเอฟเฟกต์แต่ละครั้ง",
+                    "text": "0.5/0.4/0.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    80,
+                    145,
+                    210
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "Jade_KennenRDefenses": [
+                    20,
+                    40,
+                    60
+                ],
+                "Jade_KennenRDuration": [
+                    3
+                ],
+                "Jade_KennenRTickRate": [
+                    0.5,
+                    0.4,
+                    0.3
+                ],
+                "MaximumHitsPerCast": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "80/145/210 (+40% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                145,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% พลังเวท",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ความเสียหายฉับพลัน",
+        "โจมตีวงกว้าง"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

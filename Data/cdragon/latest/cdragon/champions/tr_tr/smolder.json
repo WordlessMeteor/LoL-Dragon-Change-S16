@@ -1,0 +1,1173 @@
+{
+    "id": 901,
+    "alias": "Smolder",
+    "name": "Smolder",
+    "title": "Yavru Alev",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/901.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 900,
+        "armor": 24,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2.3,
+        "attackRange": 550,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "health": 575,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.7,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SmolderP",
+            "name": "Ejder Talimi",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_passive.png",
+            "ranks": 1,
+            "summary": "Şampiyonlara yetenek isabet ettirmek veya rakipleri Süper Kavurucu Nefes yeteneğiyle katletmek bir Ejder Talimi yükü kazandırır. Bu yükler Smolder'ın temel yeteneklerinin hasarını arttırır.",
+            "description": "Şampiyonlara yetenek isabet ettirmek veya rakipleri Süper Kavurucu Nefes yeteneğiyle katletmek Smolder'ın temel yeteneklerini güçlendiren bir Ejder Talimi yükü kazandırır.\n• Süper Kavurucu Nefes: Fazladan 0.25/yük (+0.35 × Kritik Vuruş İhtimali/yük) Büyü Hasarı verir ve 25, 125 ve 225 yük eşiklerinde yeni etkiler kazanır.\n• Hapşuu!: Patlamalar fazladan 0.55/yük Büyü Hasarı verir.\n• Uç Uç Ejderim: Her isabet fazladan 0.08/yük (+0.06 × Kritik Vuruş İhtimali/yük) Büyü Hasarı verir ve her 100 yük başına fazladan bir atış kazanır.\nSmolder @f1.0@ Ejder Talimi yükü biriktirdi.",
+            "details": "Şampiyonlara yetenek isabet ettirmek veya rakipleri Süper Kavurucu Nefes yeteneğiyle katletmek Smolder'a bir Ejder Talimi yükü kazandırır. Bu yükler Smolder'ın temel yeteneklerinin hasarını arttırır.\n• Süper Kavurucu Nefes: Fazladan 0.25/yük (+0.35 × Kritik Vuruş İhtimali/yük) = (25%/yük x (1 + 140%/yük)) Büyü Hasarı verir. @Tier3_Breakpoint@ Ejder Talimi yüküne ulaştığında yakma hasarına azami canının @Q_tier3_bonus_burn@ kadarına eşdeğer miktarda gerçek hasar eklenir.\n• Hapşuu!: Patlamalar fazladan 0.55/yük Büyü Hasarı verir.\n• Uç Uç Ejderim: Her bir isabet fazladan 0.08/yük (+0.06 × Kritik Vuruş İhtimali/yük) Büyü Hasarı verir.\nSmolder @f1.0@ Ejder Talimi yükü biriktirdi.",
+            "markup": "Şampiyonlara yetenek isabet ettirmek veya rakipleri <spellName>Süper Kavurucu Nefes</spellName> yeteneğiyle katletmek Smolder'ın temel yeteneklerini güçlendiren bir <spellName>Ejder Talimi</spellName> yükü kazandırır.<br><li><spellName>Süper Kavurucu Nefes</spellName>: Fazladan <magicDamage><number of=\"Passive_QDamageIncrease\">0.25/yük (+0.35 × Kritik Vuruş İhtimali/yük)</number> Büyü Hasarı</magicDamage> verir ve <number of=\"SmolderQ:StackTier1\">25</number>, <number of=\"SmolderQ:StackTier2\">125</number> ve <number of=\"SmolderQ:StackTier3\">225</number> yük eşiklerinde yeni etkiler kazanır.<li><spellName>Hapşuu!</spellName>: Patlamalar fazladan <magicDamage><number of=\"Passive_WDamageIncrease\">0.55/yük</number> Büyü Hasarı</magicDamage> verir.<li><spellName>Uç Uç Ejderim</spellName>: Her isabet fazladan <magicDamage><number of=\"EBonusDamage\">0.08/yük (+0.06 × Kritik Vuruş İhtimali/yük)</number> Büyü Hasarı</magicDamage> verir ve her <number of=\"EStacksPerAttackTooltip\">100</number> yük başına fazladan bir atış kazanır.<br><br><rules>Smolder <font color='#c93c3c'>@f1.0@</font> <font color='#c93c3c'>Ejder Talimi</font> yükü biriktirdi.</rules>",
+            "values": {
+                "EDamagePerStack": [
+                    0.08
+                ],
+                "EStacksPerAttackTooltip": [
+                    100
+                ],
+                "QCritRatio": [
+                    1.4
+                ],
+                "QDamagePerStack": [
+                    0.25
+                ],
+                "WDamagePerStack": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "EBonusDamage": {
+                    "text": "0.08/yük (+0.06 × Kritik Vuruş İhtimali/yük)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × Kritik Vuruş İhtimali/yük",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × Kritik Vuruş İhtimali/yük",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08/yük",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Passive_QDamageIncrease": {
+                    "text": "0.25/yük (+0.35 × Kritik Vuruş İhtimali/yük)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × Kritik Vuruş İhtimali/yük",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × Kritik Vuruş İhtimali/yük",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25/yük",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Passive_WDamageIncrease": {
+                    "text": "0.55/yük",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55/yük",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier1": {
+                    "text": "25",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier2": {
+                    "text": "125",
+                    "parts": [
+                        {
+                            "values": [
+                                125
+                            ]
+                        }
+                    ]
+                },
+                "SmolderQ:StackTier3": {
+                    "text": "225",
+                    "parts": [
+                        {
+                            "values": [
+                                225
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QCritMultiplier": {
+                    "text": "140%/yük",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "140%/yük",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_QStacks": {
+                    "text": "25%/yük",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "25%/yük",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1.0",
+                "Tier3_Breakpoint",
+                "Q_tier3_bonus_burn"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "SmolderQ",
+            "name": "Süper Kavurucu Nefes",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                5.5,
+                5,
+                4.5,
+                4,
+                3.5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Smolder bir rakibe doğru alev püskürtür. Yük biriktirdikçe bu yetenek daha da güçlenir.",
+            "description": "Smolder alev püskürterek 60/70/80/90/100 (+130% ilave SG) (+45/52.5/60/67.5/75 × Kritik Vuruş İhtimali) (+97.5% ilave SG × Kritik Vuruş İhtimali) Fiziksel Hasar + 0.25/yük (+0.35 × Kritik Vuruş İhtimali/yük) Büyü Hasarı verir. Hedef katledilirse Smolder'a kullanım başına 15 Mana iade edilir.\nBu yetenek Ejder Talimi yükü miktarına bağlı olarak gelişir ve şu etkileri kazanır:\n• 25 yük: Hedefin etrafındaki tüm rakiplere hasar verir.\n• 125 yük: Hedefin arkasında bu yeteneğin hasarının %50 kadarına eşdeğer miktarda hasar veren 2 (+0.008/yük) patlama oluşturur.\n• 225 yük: Hedefi yakarak 3 saniye boyunca azami canının 2.5% / 100 ilave SG (+0.005%/yük) kadarına eşdeğer miktarda gerçek hasar verir. Yanarken 6.5% Canın altına düşen rakip şampiyonlar anında katledilir.",
+            "details": "Süper Kavurucu Nefes normal saldırı sayılır, isabet etkilerini uygular ve %50 etkililikle can çalma uygular.\nVerdiği hasar kritik vuruş ihtimali ve kritik vuruş hasarına bağlı olarak %75 verimlilikle artar.\nBu yetenek her hedefe kullanım başına bir kere hasar verebilir.",
+            "markup": "Smolder alev püskürterek <physicalDamage><number of=\"TotalDamage\">60/70/80/90/100 (+130% ilave SG) (+45/52.5/60/67.5/75 × Kritik Vuruş İhtimali) (+97.5% ilave SG × Kritik Vuruş İhtimali)</number> Fiziksel Hasar</physicalDamage> + <magicDamage><number of=\"SmolderP:Passive_QDamageIncrease\">0.25/yük (+0.35 × Kritik Vuruş İhtimali/yük)</number> Büyü Hasarı</magicDamage> verir. Hedef katledilirse Smolder'a kullanım başına <scaleMana><number of=\"ManaRestore\">15</number> Mana</scaleMana> iade edilir.<br><br>Bu yetenek <spellName>Ejder Talimi</spellName> yükü miktarına bağlı olarak gelişir ve şu etkileri kazanır:<li><keywordMajor><number of=\"StackTier1\">25</number> yük</keywordMajor>: Hedefin etrafındaki tüm rakiplere hasar verir.<li><keywordMajor><number of=\"StackTier2\">125</number> yük</keywordMajor>: Hedefin arkasında bu yeteneğin hasarının %<number of=\"Tier2_BlowbackPercentageDamage\">50</number> kadarına eşdeğer miktarda hasar veren <spellName><number of=\"Tier2_NumberOfBlowback\">2 (+0.008/yük)</number></spellName> patlama oluşturur.<li><keywordMajor><number of=\"StackTier3\">225</number> yük</keywordMajor>: Hedefi yakarak <number of=\"Tier3_DotLength\">3</number> saniye boyunca <trueDamage>azami canının <number of=\"Tier3_Burn\" times=\"100\" unit=\"%\">2.5% / 100 ilave SG (+0.005%/yük)</number> kadarına eşdeğer miktarda gerçek hasar</trueDamage> verir. Yanarken <trueDamage><number of=\"Tier3_ExecuteThreshold\" times=\"100\" unit=\"%\">6.5%</number></trueDamage> Canın altına düşen rakip şampiyonlar anında katledilir.",
+            "levelUp": [
+                {
+                    "name": "Taban Hasar",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "5.5/5/4.5/4/3.5"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "CritRatio": [
+                    0.75
+                ],
+                "LifestealMod": [
+                    0.5
+                ],
+                "ManaRestore": [
+                    15
+                ],
+                "StackTier1": [
+                    25
+                ],
+                "StackTier2": [
+                    125
+                ],
+                "StackTier3": [
+                    225
+                ],
+                "Tier1_ExplosionRadius": [
+                    285
+                ],
+                "Tier2_BlowbackAmountBase": [
+                    2
+                ],
+                "Tier2_BlowbackDistance": [
+                    500
+                ],
+                "Tier2_BlowbackExplosionRadius": [
+                    150
+                ],
+                "Tier2_BlowbackPercentageDamage": [
+                    50
+                ],
+                "Tier2_BlowbackSpreadAngle": [
+                    15
+                ],
+                "Tier3_Burn_Stack_Mult": [
+                    5e-05
+                ],
+                "Tier3_DotLength": [
+                    3
+                ],
+                "Tier3_ExecuteThresholdStart": [
+                    6.5
+                ],
+                "Tier3_MonsterCap": [
+                    300
+                ],
+                "Tier3_TrueDamagePercent": [
+                    0.01
+                ],
+                "minionmod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "SmolderP:Passive_QDamageIncrease": {
+                    "text": "0.25/yük (+0.35 × Kritik Vuruş İhtimali/yük)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.7 × Kritik Vuruş İhtimali/yük",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.35 × Kritik Vuruş İhtimali/yük",
+                            "values": [
+                                -0.35
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.25/yük",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "Tier2_NumberOfBlowback": {
+                    "text": "2 (+0.008/yük)",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.008/yük",
+                            "values": [
+                                0.008
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_Burn": {
+                    "text": "2.5% / 100 ilave SG (+0.005%/yük)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 ilave SG",
+                            "values": [
+                                0.00025
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.005%/yük",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                },
+                "Tier3_ExecuteThreshold": {
+                    "text": "6.5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.065
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/70/80/90/100 (+130% ilave SG) (+45/52.5/60/67.5/75 × Kritik Vuruş İhtimali) (+97.5% ilave SG × Kritik Vuruş İhtimali)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "130% ilave SG",
+                            "values": [
+                                1.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-97.5% ilave SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                -0.975
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "195% ilave SG × Kritik Vuruş İhtimali",
+                            "values": [
+                                0.975
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-45/-52.5/-60/-67.5/-75 × Kritik Vuruş İhtimali",
+                            "values": [
+                                -45,
+                                -52.5,
+                                -60,
+                                -67.5,
+                                -75
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "90/105/120/135/150 × Kritik Vuruş İhtimali",
+                            "values": [
+                                45,
+                                52.5,
+                                60,
+                                67.5,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "SmolderQ",
+                    "speed": 1800,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileA",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.25,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileB",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.36,
+                    "castRange": [
+                        2500
+                    ]
+                },
+                {
+                    "spell": "SmolderQ2BlowbackMissileC",
+                    "movement": "time",
+                    "width": 25,
+                    "travelTime": 0.21,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SmolderW",
+            "name": "Hapşuu!",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1500
+            ],
+            "summary": "Smolder tüm sevimliliğiyle hapşırarak rakip şampiyonlara isabet ettiğinde patlayan bir alev topu gönderir.",
+            "description": "Smolder tüm sevimliliğiyle hapşırarak rakiplere 60/70/80/90/100 (+60% ilave SG) Fiziksel Hasar verir ve onları 1.5 saniyeliğine %35 yavaşlatır.\nBu yetenek şampiyonlara isabet ederse 25/50/75/100/125 (+80% YG) (+50% ilave SG) Fiziksel Hasar + 0.55/yük Büyü Hasarı veren bir patlama oluşturur.",
+            "details": "Her ardışık patlama %75 Hasar verir.\nSmolder isabet alan şampiyon başına sadece bir Ejder Talimi yükü kazanabilir.",
+            "markup": "Smolder tüm sevimliliğiyle hapşırarak rakiplere <physicalDamage><number of=\"InitialDamage\">60/70/80/90/100 (+60% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir ve onları <number of=\"SlowDuration\">1.5</number> saniyeliğine %<number of=\"SlowAmount\" times=\"100\">35</number> <status>yavaşlatır</status>.<br><br>Bu yetenek şampiyonlara isabet ederse <physicalDamage><number of=\"ExplosionDamage\">25/50/75/100/125 (+80% YG) (+50% ilave SG)</number> Fiziksel Hasar</physicalDamage> + <magicDamage><number of=\"SmolderP:Passive_WDamageIncrease\">0.55/yük</number> Büyü Hasarı</magicDamage> veren bir patlama oluşturur.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Patlama Hasarı",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "ExplosionBaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "ExplosionDamageMult": [
+                    1
+                ],
+                "ExplosionDamageMultihitPenalty": [
+                    0.75
+                ],
+                "ExplosionRadius": [
+                    385
+                ],
+                "HitADRatio": [
+                    0.6
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.35
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "ExplosionDamage": {
+                    "text": "25/50/75/100/125 (+80% YG) (+50% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% ilave SG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "60/70/80/90/100 (+60% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% ilave SG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:Passive_WDamageIncrease": {
+                    "text": "0.55/yük",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.55/yük",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SmolderW",
+                    "movement": "slowing",
+                    "speed": 2000,
+                    "width": 115,
+                    "minSpeed": 400,
+                    "maxSpeed": 2000,
+                    "acceleration": -1600,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1500
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SmolderE",
+            "name": "Uç Uç Ejderim",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22,
+                20,
+                18,
+                16
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Smolder havalanarak yüzey şekillerinin üstünden uçar ve en düşük cana sahip rakibi bombardımana tutar.",
+            "description": "Smolder havalanarak 1.25 saniyeliğine %75 Hareket Hızı kazanır ve yüzey şekillerinin üstünden uçabilir.\nSmolder uçarken en düşük cana sahip rakibi bombardımana tutarak isabet başına 10/15/20/25/30 (+30% SG) Fiziksel Hasar + 0.08/yük (+0.06 × Kritik Vuruş İhtimali/yük) Büyü Hasarı verecek şekilde 5 (+0.01/yük) defa (en yakın düşük sayıya yuvarlanır) saldırır.",
+            "details": "Bu yetenek şampiyonlara öncelik verir.\nUçarken Smolder'ın görüş alanı büyür.",
+            "markup": "Smolder havalanarak <number of=\"Duration\">1.25</number> saniyeliğine <speed>%<number of=\"MoveSpeed\" times=\"100\">75</number> Hareket Hızı</speed> kazanır ve yüzey şekillerinin üstünden uçabilir.<br><br>Smolder uçarken en düşük cana sahip rakibi bombardımana tutarak isabet başına <physicalDamage><number of=\"DamagePerHit\">10/15/20/25/30 (+30% SG)</number> Fiziksel Hasar</physicalDamage> + <magicDamage><number of=\"SmolderP:EBonusDamage\">0.08/yük (+0.06 × Kritik Vuruş İhtimali/yük)</number> Büyü Hasarı</magicDamage> verecek şekilde <spellName><number of=\"TotalNumberOfAttacks\">5 (+0.01/yük)</number></spellName> defa (en yakın düşük sayıya yuvarlanır) saldırır.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "24/22/20/18/16"
+                },
+                {
+                    "name": "Taban Hasar",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "Duration": [
+                    1.25
+                ],
+                "MoveSpeed": [
+                    0.75
+                ],
+                "NumAttackStackRatio": [
+                    0.01
+                ],
+                "NumOfAttacksBase": [
+                    5
+                ],
+                "Range": [
+                    700
+                ]
+            },
+            "formulas": {
+                "DamagePerHit": {
+                    "text": "10/15/20/25/30 (+30% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% SG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SmolderP:EBonusDamage": {
+                    "text": "0.08/yük (+0.06 × Kritik Vuruş İhtimali/yük)",
+                    "parts": [
+                        {
+                            "by": "crit chance*crit damage*stacks",
+                            "text": "0.12 × Kritik Vuruş İhtimali/yük",
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "crit chance*stacks",
+                            "text": "-0.06 × Kritik Vuruş İhtimali/yük",
+                            "values": [
+                                -0.06
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.08/yük",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalNumberOfAttacks": {
+                    "text": "5 (+0.01/yük)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.01/yük",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "SmolderEAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        1600
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SmolderR",
+            "name": "ANNNEEEE!",
+            "icon": "game/assets/characters/smolder/hud/icons2d/icons_smolder_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                4200
+            ],
+            "summary": "Smolder yukarıdan alev püskürtmesi için annesini çağırır. Alevin merkezinde kalan rakipler fazladan hasar alır ve yavaşlar.",
+            "description": "Smolder'ın annesi yukarıdan alev püskürterek 150/250/350 (+100% YG) (+100% ilave SG) Fiziksel Hasar verir. Merkezde kalan rakipler 225/375/525 (+150% YG) (+150% ilave SG) Fiziksel Hasar alır ve 2 saniyeliğine %40 yavaşlar.\nAyrıca bu yetenek Smolder'a isabet ederse onu 100/175/250 (+75% YG) (+75% ilave SG) Can iyileştirir.",
+            "details": "Minyonlara ve canavarlara %50 Hasar verir.",
+            "markup": "Smolder'ın annesi yukarıdan alev püskürterek <physicalDamage><number of=\"TotalDamage\">150/250/350 (+100% YG) (+100% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir. Merkezde kalan rakipler <physicalDamage><number of=\"TooltipOnly_TotalSweetspotDamage\">225/375/525 (+150% YG) (+150% ilave SG)</number> Fiziksel Hasar</physicalDamage> alır ve <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"SlowAmount\" times=\"100\">40</number> <status>yavaşlar</status>.<br><br>Ayrıca bu yetenek Smolder'a isabet ederse onu <healing><number of=\"MomHealCalc\">100/175/250 (+75% YG) (+75% ilave SG)</number> Can</healing> iyileştirir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "İyileştirme",
+                    "text": "100/175/250"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "LingeringSimmerSoundAmount": [
+                    3
+                ],
+                "LingeringSimmerSoundDebug": [
+                    0
+                ],
+                "LingeringSimmerSoundDelay": [
+                    1
+                ],
+                "LingeringSimmerSoundOffset": [
+                    1500
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "MissileLandingSound": [
+                    500
+                ],
+                "MomDistBehindOffset": [
+                    600
+                ],
+                "MomHeal": [
+                    100,
+                    175,
+                    250
+                ],
+                "MomSpawnDelay": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SoundDistanceBehindSmolder": [
+                    100
+                ],
+                "SoundDistanceBehindSmolderSelfOnly": [
+                    1000
+                ],
+                "SweetspotPercentageIncrease": [
+                    1.5
+                ],
+                "VFXNorthAngleReplacement": [
+                    90
+                ]
+            },
+            "formulas": {
+                "MomHealCalc": {
+                    "text": "100/175/250 (+75% YG) (+75% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                175,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% YG",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% ilave SG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TooltipOnly_TotalSweetspotDamage": {
+                    "text": "225/375/525 (+150% YG) (+150% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                225,
+                                375,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% YG",
+                            "values": [
+                                1.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% ilave SG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "150/250/350 (+100% YG) (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.75,
+            "missiles": [
+                {
+                    "spell": "SmolderRMomMissile",
+                    "speed": 1700,
+                    "width": 300,
+                    "castRange": [
+                        4250
+                    ]
+                },
+                {
+                    "spell": "SmolderRMomMissileSweetspot",
+                    "speed": 1700,
+                    "width": 125,
+                    "castRange": [
+                        4250
+                    ]
+                }
+            ],
+            "castRange": [
+                4200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hiper Taşıyıcı",
+        "Alan Etkili"
+    ],
+    "since": "14.2",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02904
+        }
+    ],
+    "attack": {
+        "castTime": 0.2500635,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SmolderBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "SmolderCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.567,
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "SmolderBasicAttack2",
+            "spellSpeed": 1800,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

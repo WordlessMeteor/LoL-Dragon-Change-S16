@@ -1,0 +1,583 @@
+{
+    "id": 60045,
+    "alias": "Jade_Veigar",
+    "name": "Veigar",
+    "title": "Seigneur des maléfices",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60045.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 19.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.65,
+        "attackDamagePerLevel": 2.65,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 437,
+        "healthPerLevel": 82,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "mana": 305,
+        "manaPerLevel": 55,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 140,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_VeigarPassive",
+            "name": "Equilibrium",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigar_entropy.png",
+            "ranks": 1,
+            "summary": "La régénération du mana de Veigar augmente en fonction de son mana manquant.",
+            "description": "Veigar obtient jusqu'à 100% de régénération de mana bonus en fonction de son mana manquant.",
+            "markup": "Veigar obtient jusqu'à <scaleMana><number of=\"MaximumRegenPercent\" unit=\"%\">100%</number> de régénération de mana bonus</scaleMana> en fonction de son mana manquant.",
+            "values": {
+                "MaximumRegenPercent": [
+                    100
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_VeigarBalefulStrike",
+            "name": "Coup malin",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarbalefulstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Veigar libère de l'énergie maléfique sur l'ennemi ciblé, infligeant des dégâts magiques. Si une unité est tuée, Veigar gagne de la puissance de façon permanente.",
+            "description": "Actif : Veigar libère de l'énergie maléfique sur l'ennemi ciblé, infligeant 80/125/170/215/260 (+65% AP) pts de dégâts magiques. Si la cible est tuée, Veigar gagne 1 puissance. Ce bonus est doublé contre les champions, les grands sbires et les grands monstres.\nPassif : Veigar gagne 1/2/3/4/5 puissance lorsqu'il réalise une élimination de champion, quelle que soit la source des dégâts.\nPuissance bonus : @f1@",
+            "markup": "<spellActive>Actif : </spellActive>Veigar libère de l'énergie maléfique sur l'ennemi ciblé, infligeant <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+65% AP)</number> pts de dégâts magiques</magicDamage>. Si la cible est tuée, Veigar gagne <magicDamage><number of=\"APPerStack\">1</number> puissance</magicDamage>. Ce bonus est doublé contre les champions, les grands sbires et les grands monstres.<br><br><spellPassive>Passif : </spellPassive>Veigar gagne <magicDamage><number of=\"APPerKill\">1/2/3/4/5</number> puissance</magicDamage> lorsqu'il réalise une élimination de champion, quelle que soit la source des dégâts.<br><br><magicDamage>Puissance bonus : @f1@</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Puissance par élimination",
+                    "text": "1/2/3/4/5"
+                }
+            ],
+            "values": {
+                "APPerKill": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "APPerStack": [
+                    1
+                ],
+                "APRatio": [
+                    0.65
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+65% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarBalefulStrike",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_VeigarBalefulStrikeDisplay",
+                    "speed": 1500,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_VeigarDarkMatter",
+            "name": "Matière noire",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigardarkmatter.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Veigar fait tomber de la matière noire pour infliger des dégâts magiques à ses adversaires.",
+            "description": "Après 1.2 sec, les ennemis dans la zone subissent 120/170/220/270/320 (+100% AP) pts de dégâts magiques.",
+            "markup": "Après <number of=\"ImpactDelay\">1.2</number> sec, les ennemis dans la zone subissent <magicDamage><number of=\"TotalDamage\">120/170/220/270/320 (+100% AP)</number> pts de dégâts magiques</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "120/170/220/270/320"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    120,
+                    170,
+                    220,
+                    270,
+                    320
+                ],
+                "ImpactDelay": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120/170/220/270/320 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                170,
+                                220,
+                                270,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_VeigarEventHorizon",
+            "name": "Horizon des événements",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigareventhorizon.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Mana",
+            "range": [
+                725
+            ],
+            "summary": "Veigar distord les confins de l'espace autour de la cible pendant 3 sec, étourdissant les ennemis qui traversent le périmètre pendant une courte durée.",
+            "description": "Veigar distord les confins de l'espace autour de la cible pendant 3 sec, étourdissant les ennemis qui traversent le périmètre pendant 1.5/1.75/2/2.25/2.5 sec.",
+            "details": "Les ennemis ne peuvent subir qu'un seul étourdissement par activation de Profanation.",
+            "markup": "Veigar distord les confins de l'espace autour de la cible pendant <number of=\"CageDuration\">3</number> sec, <status>étourdissant</status> les ennemis qui traversent le périmètre pendant <number of=\"StunDuration\">1.5/1.75/2/2.25/2.5</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Durée de l'étourdissement ",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "CageDuration": [
+                    3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_VeigarR",
+            "name": "Explosion primordiale",
+            "icon": "game/assets/characters/jade_veigar/hud/icons2d/jade_veigarprimordialburst.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                125,
+                175,
+                225
+            ],
+            "costText": "125/175/225 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Veigar lance de l'énergie explosive sur le champion ennemi ciblé, infligeant d'importants dégâts magiques de base, plus 80% de la puissance de sa cible.",
+            "description": "Veigar lance de l'énergie explosive sur un champion ennemi, infligeant 250/375/500 (+120% AP) pts de dégâts magiques plus 80% de la puissance de la cible.",
+            "markup": "Veigar lance de l'énergie explosive sur un champion ennemi, infligeant <magicDamage><number of=\"MinDamage\">250/375/500 (+120% AP)</number> pts de dégâts magiques</magicDamage> plus <number of=\"EnemyAPRatio\" times=\"100\" unit=\"%\">80%</number> de la puissance de la cible.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "250/375/500"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "130/110/90"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "125/175/225"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.2
+                ],
+                "BaseDamage": [
+                    250,
+                    375,
+                    500
+                ],
+                "EnemyAPRatio": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinDamage": {
+                    "text": "250/375/500 (+120% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                375,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% AP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_VeigarR",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3055,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_VeigarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_VeigarCritAttack",
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_VeigarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1100,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

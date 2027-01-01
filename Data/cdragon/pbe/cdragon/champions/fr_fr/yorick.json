@@ -1,0 +1,1114 @@
+{
+    "id": 83,
+    "alias": "Yorick",
+    "name": "Yorick",
+    "title": "Berger des âmes",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/83.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 5.1,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 119,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YorickPassive",
+            "name": "Berger des âmes",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_p.png",
+            "ranks": 1,
+            "summary": "Horde maudite : Yorick peut invoquer des Goules de Brume pour attaquer les ennemis proches.",
+            "description": "Yorick crée une tombe tous les 8–2 (Niveau 1–18) ennemis qui meurent près de lui. Les champions et les grands monstres laissent toujours une tombe.\nCes tombes peuvent être utilisées pour éveiller des Goules de Brume avec 100–300 (Niveau 1–18) (+15% PV supplémentaires) PV et 15–100 (Niveau 1–18) (+20% dégâts d'attaque supplémentaires) dégâts d'attaque, jusqu'à un maximum de 4 dans une zone.",
+            "details": "Goules de Brume\nInfligent 50% de dégâts aux structures.\nInfligent 60% de dégâts aux monstres.\nSubissent 200% de dégâts des attaques des champions de mêlée.\nSubissent 66–32% (Niveau 1–18) de dégâts des effets de zone.\nSubissent 60% de dégâts des sbires.\nSubissent 100% de dégâts des monstres.",
+            "markup": "Yorick crée une tombe tous les <number of=\"YorickPassiveSpawnThreshold\">8–2 (Niveau 1–18)</number> ennemis qui meurent près de lui. Les champions et les grands monstres laissent toujours une tombe.<br><br>Ces tombes peuvent être utilisées pour <spellName>éveiller</spellName> des <keywordMajor>Goules de Brume</keywordMajor> avec <healing><number of=\"YorickPassiveGhoulHealth\">100–300 (Niveau 1–18) (+15% PV supplémentaires)</number> PV</healing> et <physicalDamage><number of=\"YorickPassiveGhoulDamage\">15–100 (Niveau 1–18) (+20% dégâts d'attaque supplémentaires)</number> dégâts d'attaque</physicalDamage>, jusqu'à un maximum de <number of=\"YorickPassiveGhoulMax\">4</number> dans une zone.",
+            "values": {
+                "ARAMPassiveSpawnThreshold": [
+                    5
+                ],
+                "CherryGhoulHPMod": [
+                    0.8
+                ],
+                "GhoulADRatio": [
+                    0.2
+                ],
+                "GhoulHealthRatio": [
+                    0.15
+                ],
+                "GhoulMonsterDamageMod": [
+                    0.6
+                ],
+                "GraveDuration": [
+                    300
+                ],
+                "MeleeAttackDamageModifier": [
+                    2
+                ],
+                "MinionDamageTakenMod": [
+                    0.6
+                ],
+                "MinionMoveBonus": [
+                    40
+                ],
+                "MonsterDamageTakenMod": [
+                    1
+                ],
+                "ProcDamageModifier": [
+                    0.5
+                ],
+                "YorickGhoulDamageReductionVsTowers": [
+                    0.5
+                ],
+                "YorickGhoulLeashRange": [
+                    1600
+                ],
+                "YorickGhoulSpawnDelay": [
+                    1
+                ],
+                "YorickPassiveGhoulMax": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AOEDamageModifier": {
+                    "text": "66–32% (Niveau 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.66,
+                                0.64,
+                                0.62,
+                                0.6,
+                                0.58,
+                                0.56,
+                                0.54,
+                                0.52,
+                                0.5,
+                                0.48,
+                                0.46,
+                                0.44,
+                                0.42,
+                                0.4,
+                                0.38,
+                                0.36,
+                                0.34,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeed": {
+                    "text": "0.08–0.8 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.110494,
+                                0.142471,
+                                0.175929,
+                                0.210871,
+                                0.247294,
+                                0.2852,
+                                0.324588,
+                                0.365459,
+                                0.407812,
+                                0.451647,
+                                0.496965,
+                                0.543765,
+                                0.592047,
+                                0.641812,
+                                0.693059,
+                                0.745788,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulDamage": {
+                    "text": "15–100 (Niveau 1–18) (+20% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                18.6,
+                                22.375,
+                                26.325,
+                                30.45,
+                                34.75,
+                                39.225,
+                                43.875,
+                                48.7,
+                                53.7,
+                                58.875,
+                                64.225,
+                                69.75,
+                                75.45,
+                                81.325,
+                                87.375,
+                                93.6,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulHealth": {
+                    "text": "100–300 (Niveau 1–18) (+15% PV supplémentaires)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                108.471,
+                                117.353,
+                                126.647,
+                                136.353,
+                                146.471,
+                                157,
+                                167.941,
+                                179.294,
+                                191.059,
+                                203.235,
+                                215.824,
+                                228.824,
+                                242.235,
+                                256.059,
+                                270.294,
+                                284.941,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% PV supplémentaires",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveSpawnThreshold": {
+                    "text": "8–2 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                7,
+                                7,
+                                6,
+                                6,
+                                5,
+                                5,
+                                4,
+                                4,
+                                3,
+                                3,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "YorickGhoulDamageReductionVsTowers": [
+                            0.3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YorickQ",
+            "name": "Derniers sacrements",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "summary": "La prochaine attaque de Yorick infligera des dégâts supplémentaires et le soignera. Si la cible est un champion, un grand monstre ou si elle meurt, cela crée une tombe.",
+            "description": "La prochaine attaque de Yorick inflige 30/50/70/90/110 (+50% AD) pts de dégâts physiques bonus et lui rend des PV équivalents à 10–68 (Niveau 1–18) plus 6/7/8/9/10% de ses PV manquants, réduits de 50% contre les non-champions. Si cette attaque touche un champion ou un grand monstre ou qu'elle élimine une cible, cela crée une tombe.\nS'il y a au moins 3 tombes à proximité et si cette compétence a déjà été utilisée, Yorick peut la réactiver pour faire sortir des Goules de Brume de toutes les tombes proches.",
+            "details": "Cette compétence déclenche les effets de sort quand elle inflige des dégâts.",
+            "markup": "La prochaine attaque de Yorick inflige <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+50% AD)</number> pts de dégâts physiques</physicalDamage> bonus et lui rend des <healing>PV équivalents à <number of=\"QHeal\">10–68 (Niveau 1–18)</number> plus <number of=\"MissingHealthRatio\" unit=\"%\">6/7/8/9/10%</number> de ses PV manquants</healing>, réduits de <number of=\"HealReduction\" unit=\"%\">50%</number> contre les non-champions. Si cette attaque touche un champion ou un grand monstre ou qu'elle élimine une cible, cela crée une tombe.<br><br>S'il y a au moins 3 tombes à proximité et si cette compétence a déjà été utilisée, Yorick peut la <recast>réactiver</recast> pour faire sortir des <keywordMajor>Goules de Brume</keywordMajor> de toutes les tombes proches.",
+            "levelUp": [
+                {
+                    "name": "Dégâts bonus",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Soins",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusDamageAD": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CherryGhoulPassiveSpawnRate": [
+                    8
+                ],
+                "HealReduction": [
+                    50
+                ],
+                "MissingHealthRatio": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/50/70/90/110 (+50% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% AD",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "QHeal": {
+                    "text": "10–68 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                43,
+                                48,
+                                53,
+                                58,
+                                63,
+                                68
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% AD",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "La prochaine attaque de Yorick inflige 30/50/70/90/110 (+30% AD) pts de dégâts physiques bonus et lui rend des PV équivalents à 10–68 (Niveau 1–18) plus 4/5/6/7/8% de ses PV manquants, réduits de 50% contre les non-champions. Si cette attaque touche un champion ou un grand monstre ou qu'elle élimine une cible, cela crée une tombe.\nS'il y a au moins 3 tombes à proximité et si cette compétence a déjà été utilisée, Yorick peut la réactiver pour faire sortir des Goules de Brume de toutes les tombes proches.",
+                    "markup": "La prochaine attaque de Yorick inflige <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% AD)</number> pts de dégâts physiques</physicalDamage> bonus et lui rend des <healing>PV équivalents à <number of=\"QHeal\">10–68 (Niveau 1–18)</number> plus <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> de ses PV manquants</healing>, réduits de <number of=\"HealReduction\" unit=\"%\">50%</number> contre les non-champions. Si cette attaque touche un champion ou un grand monstre ou qu'elle élimine une cible, cela crée une tombe.<br><br>S'il y a au moins 3 tombes à proximité et si cette compétence a déjà été utilisée, Yorick peut la <recast>réactiver</recast> pour faire sortir des <keywordMajor>Goules de Brume</keywordMajor> de toutes les tombes proches."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% AD",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "La prochaine attaque de Yorick inflige 30/50/70/90/110 (+30% AD) pts de dégâts physiques bonus et lui rend des PV équivalents à 10–68 (Niveau 1–18) plus 4/5/6/7/8% de ses PV manquants, réduits de 50% contre les non-champions. Si cette attaque touche un champion ou un grand monstre ou qu'elle élimine une cible, cela crée une tombe.\nS'il y a au moins 3 tombes à proximité et si cette compétence a déjà été utilisée, Yorick peut la réactiver pour faire sortir des Goules de Brume de toutes les tombes proches.",
+                    "markup": "La prochaine attaque de Yorick inflige <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% AD)</number> pts de dégâts physiques</physicalDamage> bonus et lui rend des <healing>PV équivalents à <number of=\"QHeal\">10–68 (Niveau 1–18)</number> plus <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number> de ses PV manquants</healing>, réduits de <number of=\"HealReduction\" unit=\"%\">50%</number> contre les non-champions. Si cette attaque touche un champion ou un grand monstre ou qu'elle élimine une cible, cela crée une tombe.<br><br>S'il y a au moins 3 tombes à proximité et si cette compétence a déjà été utilisée, Yorick peut la <recast>réactiver</recast> pour faire sortir des <keywordMajor>Goules de Brume</keywordMajor> de toutes les tombes proches."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YorickQ2",
+                    "name": "Exhumation",
+                    "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "costText": "Pas de coût",
+                    "range": [
+                        1000
+                    ],
+                    "description": "Yorick transforme les tombes proches en Goules de Brume.",
+                    "markup": "Yorick transforme les tombes proches en <keywordMajor>Goules de Brume</keywordMajor>.",
+                    "castTime": 0,
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YorickW",
+            "name": "Sombre cortège",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Yorick invoque à l'endroit ciblé un mur destructible qui bloque les déplacements des ennemis.",
+            "description": "Yorick invoque un mur d'esprits qui bloque les ennemis, mais pas les alliés. Le mur a 2/2/3/3/4 PV et disparaît après 4 sec.",
+            "markup": "Yorick invoque un mur d'esprits qui bloque les ennemis, mais pas les alliés. Le mur a <healing><number of=\"WallHealthTooltip\">2/2/3/3/4</number> PV</healing> et disparaît après <number of=\"CircleDuration\">4</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Délai de récupération",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "PV",
+                    "text": "2/2/3/3/4"
+                }
+            ],
+            "values": {
+                "CircleDuration": [
+                    4
+                ],
+                "Delay": [
+                    0.75
+                ],
+                "GhoulNumber": [
+                    18
+                ],
+                "HPBonus": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    2
+                ],
+                "WallHealthTooltip": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YorickE",
+            "name": "Brume endeuillée",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Yorick lance un globe de Brume noire qui réduit l'armure, blesse, ralentit et marque les ennemis. Les unités invoquées gagnent de la vitesse de déplacement lorsqu'elles avancent vers les cibles marquées.",
+            "description": "Yorick lance un globe de Brume noire qui inflige des dégâts magiques équivalents à 6/6.5/7/7.5/8% (+3% / 100 AP) des PV max, ralentit les ennemis de 30% pendant 1.5 sec et marque les champions et les monstres pendant 4 sec. Les ennemis marqués exhument continuellement les tombes proches (sans excéder le maximum de 4) et subissent 13/16/19/22/25% de réduction d'armure.\nYorick et ses unités invoquées gagnent +18/21/24/27/30% de vitesse de déplacement en direction de la marque. Les Goules de Brume bondiront une fois sur les ennemis marqués qui s'éloignent d'eux.",
+            "details": "Inflige un minimum de 70/105/140/175/210 (+100% AP) pts de dégâts magiques aux sbires\nInflige un maximum de 50/75/100/125/150 (+100% AP) pts de dégâts magiques aux monstres.",
+            "markup": "Yorick lance un globe de Brume noire qui inflige <magicDamage>des dégâts magiques équivalents à <number of=\"Calc_HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+3% / 100 AP)</number> des PV max</magicDamage>, <status>ralentit</status> les ennemis de <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number> pendant <number of=\"SlowDuration\">1.5</number> sec et marque les champions et les monstres pendant <number of=\"MarkDuration\">4</number> sec. Les ennemis marqués <spellName>exhument</spellName> continuellement les tombes proches (sans excéder le maximum de <number of=\"YorickPassive:YorickPassiveGhoulMax\">4</number>) et subissent <scaleArmor><number of=\"ArmorShred\" times=\"100\" unit=\"%\">13/16/19/22/25%</number> de réduction d'armure</scaleArmor>.<br><br>Yorick et ses unités invoquées gagnent <speed>+<number of=\"HasteAmount\" times=\"100\" unit=\"%\">18/21/24/27/30%</number> de vitesse de déplacement</speed> en direction de la marque. Les <keywordMajor>Goules de Brume</keywordMajor> bondiront une fois sur les ennemis marqués qui s'éloignent d'eux.",
+            "levelUp": [
+                {
+                    "name": "% réduction d'armure",
+                    "text": "13/16/19/22/25%"
+                },
+                {
+                    "name": "Vitesse de déplacement",
+                    "text": "18/21/24/27/30%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Pourcentage des PV max en dégâts",
+                    "text": "6/6.5/7/7.5/8%"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22,
+                    0.25
+                ],
+                "HasteAmount": [
+                    0.18,
+                    0.21,
+                    0.24,
+                    0.27,
+                    0.3
+                ],
+                "HealthAPRatio": [
+                    0.03
+                ],
+                "HealthDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MarkRange": [
+                    1500
+                ],
+                "MinimumMinionDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MonsterMaxDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_HealthDamage": {
+                    "text": "6/6.5/7/7.5/8% (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MinimumDamage": {
+                    "text": "70/105/140/175/210 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MonsterCapDamage": {
+                    "text": "50/75/100/125/150 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassive:YorickPassiveGhoulMax": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "GhoulBonusDamage": [
+                            0.15
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "YorickEMissile",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YorickR",
+            "name": "Élégie des Îles",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Yorick invoque la Vierge de la Brume. Les attaques de Yorick contre la cible de la Vierge infligent des dégâts supplémentaires. La Vierge transforme automatiquement les ennemis morts en Goules de Brume.",
+            "description": "Yorick invoque la Vierge de la Brume avec 1050–3200 (Niveau 1–18) (+60% PV supplémentaires) PV et 50/75/100 (+30% dégâts d'attaque supplémentaires) dégâts d'attaque magiques, ainsi que 2/3/4 Goules de Brume. La Vierge transforme automatiquement en Goules de Brume les ennemis qui meurent à proximité et marque les champions ennemis avec ses attaques. Quand Yorick blesse la cible de la Vierge, il inflige 2/2.5/3% des PV max en dégâts magiques.\nAu bout de 10 sec, Yorick peut réactiver cette compétence pour libérer la Vierge et l'envoyer sur la voie la plus proche.",
+            "details": "Vierge de la Brume\n30–90 (Niveau 1–18) armure\n30–90 (Niveau 1–18) résistance magique\nLes sbires lui infligent 30% de dégâts",
+            "markup": "Yorick invoque la <keywordMajor>Vierge de la Brume</keywordMajor> avec <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Niveau 1–18) (+60% PV supplémentaires)</number> PV</healing> et <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% dégâts d'attaque supplémentaires)</number> dégâts d'attaque magiques</magicDamage>, ainsi que <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>Goules de Brume</keywordMajor>. La <keywordMajor>Vierge</keywordMajor> transforme automatiquement en <keywordMajor>Goules de Brume</keywordMajor> les ennemis qui meurent à proximité et marque les champions ennemis avec ses attaques. Quand Yorick blesse la cible de la <keywordMajor>Vierge</keywordMajor>, il inflige <magicDamage><number of=\"RMarkDamagePercent\" unit=\"%\">2/2.5/3%</number> des PV max en dégâts magiques</magicDamage>.<br><br>Au bout de 10 sec, Yorick peut <recast>réactiver</recast> cette compétence pour libérer la <keywordMajor>Vierge</keywordMajor> et l'envoyer sur la voie la plus proche.",
+            "levelUp": [
+                {
+                    "name": "Dégâts d'attaque",
+                    "text": "50/75/100"
+                },
+                {
+                    "name": "Dégâts de la marque",
+                    "text": "2/2.5/3%"
+                },
+                {
+                    "name": "Goules de Brume",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "MaidenADRatio": [
+                    0.3
+                ],
+                "MaidenHealthRatio": [
+                    0.6
+                ],
+                "MinionDamageTakenModifier": [
+                    0.3
+                ],
+                "RBigGhoulBonusAD": [
+                    50,
+                    75,
+                    100
+                ],
+                "RControlTime": [
+                    25000
+                ],
+                "RGhoulNumbers": [
+                    2,
+                    3,
+                    4
+                ],
+                "RMarkDamagePercent": [
+                    2,
+                    2.5,
+                    3
+                ],
+                "RMarkMaxDamage": [
+                    30
+                ],
+                "RRadius": [
+                    700
+                ],
+                "RSummonDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "YorickBigGhoulDamage": {
+                    "text": "50/75/100 (+30% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickBigGhoulHealth": {
+                    "text": "1050–3200 (Niveau 1–18) (+60% PV supplémentaires)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1150,
+                                1250,
+                                1350,
+                                1450,
+                                1650,
+                                1850,
+                                2050,
+                                2250,
+                                2450,
+                                2700,
+                                2950,
+                                3200
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "60% PV supplémentaires",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "YorickMaidenResists": {
+                    "text": "30–90 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "RMarkDamagePercent": [
+                            1.5,
+                            1.75,
+                            2
+                        ]
+                    },
+                    "description": "Yorick invoque la Vierge de la Brume avec 1050–3200 (Niveau 1–18) (+60% PV supplémentaires) PV et 50/75/100 (+30% dégâts d'attaque supplémentaires) dégâts d'attaque magiques, ainsi que 2/3/4 Goules de Brume. La Vierge transforme automatiquement en Goules de Brume les ennemis qui meurent à proximité et marque les champions ennemis avec ses attaques. Quand Yorick blesse la cible de la Vierge, il inflige 1.5/1.75/2% des PV max en dégâts magiques.\nAu bout de 10 sec, Yorick peut réactiver cette compétence pour libérer la Vierge et l'envoyer sur la voie la plus proche.",
+                    "markup": "Yorick invoque la <keywordMajor>Vierge de la Brume</keywordMajor> avec <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Niveau 1–18) (+60% PV supplémentaires)</number> PV</healing> et <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% dégâts d'attaque supplémentaires)</number> dégâts d'attaque magiques</magicDamage>, ainsi que <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>Goules de Brume</keywordMajor>. La <keywordMajor>Vierge</keywordMajor> transforme automatiquement en <keywordMajor>Goules de Brume</keywordMajor> les ennemis qui meurent à proximité et marque les champions ennemis avec ses attaques. Quand Yorick blesse la cible de la <keywordMajor>Vierge</keywordMajor>, il inflige <magicDamage><number of=\"RMarkDamagePercent\" unit=\"%\">1.5/1.75/2%</number> des PV max en dégâts magiques</magicDamage>.<br><br>Au bout de 10 sec, Yorick peut <recast>réactiver</recast> cette compétence pour libérer la <keywordMajor>Vierge</keywordMajor> et l'envoyer sur la voie la plus proche."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocation",
+        "Duelliste"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01544
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

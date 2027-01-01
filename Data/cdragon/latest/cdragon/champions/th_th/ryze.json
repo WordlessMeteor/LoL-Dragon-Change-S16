@@ -1,0 +1,819 @@
+{
+    "id": 13,
+    "alias": "Ryze",
+    "name": "Ryze",
+    "title": "นักเวทรูน",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/13.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 124,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 300,
+        "manaPerLevel": 70,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RyzePassive",
+            "name": "Arcane Mastery",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_p.png",
+            "ranks": 1,
+            "range": [
+                625
+            ],
+            "description": "Ryze ได้รับมานาสูงสุด 10% / 100 พลังเวท สกิลของเขาจะสร้างความเสียหายเพิ่มขึ้นตามค่าโบนัสมานา",
+            "markup": "Ryze ได้รับ<scaleMana>มานาสูงสุด <number of=\"PassiveManaCalcTooltip\" unit=\"%\">10% / 100 พลังเวท</number></scaleMana> สกิลของเขาจะสร้างความเสียหายเพิ่มขึ้นตามค่า<scaleMana>โบนัสมานา</scaleMana>",
+            "values": {
+                "APAmount": [
+                    100
+                ],
+                "PercentManaIncrease": [
+                    10
+                ]
+            },
+            "formulas": {
+                "PassiveManaCalcTooltip": {
+                    "text": "10% พลังเวท",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% พลังเวท",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{92bc0080}": {
+                    "text": "5% พลังเวท",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "5% พลังเวท",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PercentManaIncrease": [
+                            6.5
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveManaCalcTooltip": {
+                            "text": "6.5% พลังเวท",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "6.5% พลังเวท",
+                                    "values": [
+                                        0.065
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Ryze ได้รับมานาสูงสุด 6.5% / 100 พลังเวท สกิลของเขาจะสร้างความเสียหายเพิ่มขึ้นตามค่าโบนัสมานา",
+                    "markup": "Ryze ได้รับ<scaleMana>มานาสูงสุด <number of=\"PassiveManaCalcTooltip\" unit=\"%\">6.5% / 100 พลังเวท</number></scaleMana> สกิลของเขาจะสร้างความเสียหายเพิ่มขึ้นตามค่า<scaleMana>โบนัสมานา</scaleMana>"
+                }
+            },
+            "castRange": [
+                625
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "RyzeQWrapper",
+            "name": "Overload",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_q.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40,
+                38,
+                36,
+                34,
+                32
+            ],
+            "costText": "40/38/36/34/32 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "สกิลพื้นฐานอื่นของ Ryze จะรีเซ็ตคูลดาวน์ของ Overload และชาร์จ 1 รูนขึ้นมา เมื่อ Ryze ร่าย Overload ขณะที่ชาร์จ 2 รูนเอาไว้ เขาจะได้รับความเร็วเคลื่อนที่อย่างมากในเวลาอันสั้น\nเมื่อกดใช้ Ryze จะปาคลื่นพลังแท้ไปเป็นเส้นตรง ที่จะสร้างความเสียหายกับศัตรูตัวแรกที่โดน หากเป้าหมายมี Flux อยู่บนตัว จะทำให้ Overload สร้างความเสียหายเพิ่มและชิ่งไปยังศัตรูรอบข้างที่มี Flux ติดอยู่",
+            "description": "ติดตัว: Rune Prison และ Spell Flux จะรีเฟรชคูลดาวน์ของสกิลนี้และชาร์จ 1 รูนเป็นเวลา 4 วินาที (สูงสุด 2 รูน)\nกดใช้: Ryze ปล่อยพลังออกไป สร้างความเสียหายเวท 75/95/115/135/155 (+60% พลังเวท) (+2% โบนัสมานา) หน่วยให้กับศัตรูตัวแรกที่โดน หากเป้าหมายมี Flux อยู่ สกิลนี้จะใช้งานมัน ซึ่งทำให้สกิลนี้สร้างความเสียหายเพิ่มขึ้น 40/70/100% และเด้งไปหาศัตรูที่ติด Flux อยู่ด้วย\nRyze ยังปล่อยพลังออกมาจากรูนทั้งหมดด้วย ทำให้ได้รับความเร็วเคลื่อนที่ 30/35/40/45/50% เป็นเวลา 2 วินาที หากมีรูนที่ชาร์จเอาไว้ 2 รูน",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> <spellName>Rune Prison</spellName> และ <spellName>Spell Flux</spellName> จะรีเฟรชคูลดาวน์ของสกิลนี้และชาร์จ 1 รูนเป็นเวลา <number of=\"RuneDuration\">4</number> วินาที (สูงสุด <number of=\"MaximumRunes\">2</number> รูน)<br><br><spellActive>กดใช้:</spellActive> Ryze ปล่อยพลังออกไป สร้าง<magicDamage>ความเสียหายเวท <number of=\"QDamageCalc\">75/95/115/135/155 (+60% พลังเวท) (+2% โบนัสมานา)</number> หน่วย</magicDamage>ให้กับศัตรูตัวแรกที่โดน หากเป้าหมายมี <keywordMajor>Flux</keywordMajor> อยู่ สกิลนี้จะใช้งานมัน ซึ่งทำให้สกิลนี้สร้างความเสียหายเพิ่มขึ้น <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">40/70/100%</number> และเด้งไปหาศัตรูที่ติด <keywordMajor>Flux</keywordMajor> อยู่ด้วย<br><br>Ryze ยังปล่อยพลังออกมาจากรูนทั้งหมดด้วย ทำให้ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MovementSpeedAmount\" unit=\"%\">30/35/40/45/50%</number></speed> เป็นเวลา <number of=\"MovementSpeedDuration\">2</number> วินาที หากมีรูนที่ชาร์จเอาไว้ <number of=\"MaximumRunes\">2</number> รูน<br>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "40/38/36/34/32"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "DamageAmp": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "MaximumRunes": [
+                    2
+                ],
+                "MovementSpeedAmount": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "RuneDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "75/95/115/135/155 (+60% พลังเวท) (+2% โบนัสมานา)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                95,
+                                115,
+                                135,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% โบนัสมานา",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "RyzeR:OverloadDamageBonus": {
+                    "text": "40/70/100",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MovementSpeedAmount": [
+                            24,
+                            28,
+                            32,
+                            36,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "RyzeR:OverloadDamageBonus": {
+                            "text": "30/50/70",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: Rune Prison และ Spell Flux จะรีเฟรชคูลดาวน์ของสกิลนี้และชาร์จ 1 รูนเป็นเวลา 4 วินาที (สูงสุด 2 รูน)\nกดใช้: Ryze ปล่อยพลังออกไป สร้างความเสียหายเวท 75/95/115/135/155 (+60% พลังเวท) (+2% โบนัสมานา) หน่วยให้กับศัตรูตัวแรกที่โดน หากเป้าหมายมี Flux อยู่ สกิลนี้จะใช้งานมัน ซึ่งทำให้สกิลนี้สร้างความเสียหายเพิ่มขึ้น 30/50/70% และเด้งไปหาศัตรูที่ติด Flux อยู่ด้วย\nRyze ยังปล่อยพลังออกมาจากรูนทั้งหมดด้วย ทำให้ได้รับความเร็วเคลื่อนที่ 24/28/32/36/40% เป็นเวลา 2 วินาที หากมีรูนที่ชาร์จเอาไว้ 2 รูน",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> <spellName>Rune Prison</spellName> และ <spellName>Spell Flux</spellName> จะรีเฟรชคูลดาวน์ของสกิลนี้และชาร์จ 1 รูนเป็นเวลา <number of=\"RuneDuration\">4</number> วินาที (สูงสุด <number of=\"MaximumRunes\">2</number> รูน)<br><br><spellActive>กดใช้:</spellActive> Ryze ปล่อยพลังออกไป สร้าง<magicDamage>ความเสียหายเวท <number of=\"QDamageCalc\">75/95/115/135/155 (+60% พลังเวท) (+2% โบนัสมานา)</number> หน่วย</magicDamage>ให้กับศัตรูตัวแรกที่โดน หากเป้าหมายมี <keywordMajor>Flux</keywordMajor> อยู่ สกิลนี้จะใช้งานมัน ซึ่งทำให้สกิลนี้สร้างความเสียหายเพิ่มขึ้น <number of=\"RyzeR:OverloadDamageBonus\" unit=\"%\">30/50/70%</number> และเด้งไปหาศัตรูที่ติด <keywordMajor>Flux</keywordMajor> อยู่ด้วย<br><br>Ryze ยังปล่อยพลังออกมาจากรูนทั้งหมดด้วย ทำให้ได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MovementSpeedAmount\" unit=\"%\">24/28/32/36/40%</number></speed> เป็นเวลา <number of=\"MovementSpeedDuration\">2</number> วินาที หากมีรูนที่ชาร์จเอาไว้ <number of=\"MaximumRunes\">2</number> รูน<br>"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeQ",
+                    "speed": 1700,
+                    "width": 55,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "RyzeQMissile",
+                    "speed": 1500,
+                    "width": 55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RyzeW",
+            "name": "Rune Prison",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_w.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 มานา",
+            "range": [
+                615
+            ],
+            "summary": "Ryze กักขังเป้าหมายไว้ในกรงรูน สร้างความเสียหายและสโลว์พวกเขา หากเป้าหมายมี Flux อยู่บนตัว จะถูกตรึงไว้แทน",
+            "description": "Ryze สร้างความเสียหายเวท 60/90/120/150/180 (+70% พลังเวท) (+3% โบนัสมานา) หน่วย และสโลว์ศัตรู 50% เป็นเวลา 1.5 วินาที หากเป้าหมายมี Flux อยู่ มันจะใช้งาน Flux และสกิลนี้จะตรึงศัตรูแทนสโลว์",
+            "markup": "Ryze สร้าง<magicDamage>ความเสียหายเวท <number of=\"WDamageCalc\">60/90/120/150/180 (+70% พลังเวท) (+3% โบนัสมานา)</number> หน่วย</magicDamage> และ<status>สโลว์</status>ศัตรู <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> เป็นเวลา <number of=\"CCDuration\">1.5</number> วินาที หากเป้าหมายมี <keywordMajor>Flux</keywordMajor> อยู่ มันจะใช้งาน Flux และสกิลนี้จะ<status>ตรึง</status>ศัตรูแทน<status>สโลว์</status>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "CCDuration": [
+                    1.5
+                ],
+                "SlowAmount": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "WDamageCalc": {
+                    "text": "60/90/120/150/180 (+70% พลังเวท) (+3% โบนัสมานา)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "3% โบนัสมานา",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CCDuration": [
+                            1.25
+                        ],
+                        "SlowAmount": [
+                            0.4
+                        ]
+                    },
+                    "description": "Ryze สร้างความเสียหายเวท 60/90/120/150/180 (+70% พลังเวท) (+3% โบนัสมานา) หน่วย และสโลว์ศัตรู 40% เป็นเวลา 1.25 วินาที หากเป้าหมายมี Flux อยู่ มันจะใช้งาน Flux และสกิลนี้จะตรึงศัตรูแทนสโลว์",
+                    "markup": "Ryze สร้าง<magicDamage>ความเสียหายเวท <number of=\"WDamageCalc\">60/90/120/150/180 (+70% พลังเวท) (+3% โบนัสมานา)</number> หน่วย</magicDamage> และ<status>สโลว์</status>ศัตรู <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> เป็นเวลา <number of=\"CCDuration\">1.25</number> วินาที หากเป้าหมายมี <keywordMajor>Flux</keywordMajor> อยู่ มันจะใช้งาน Flux และสกิลนี้จะ<status>ตรึง</status>ศัตรูแทน<status>สโลว์</status>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.35,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RyzeE",
+            "name": "Spell Flux",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_e.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5,
+                3.25,
+                3,
+                2.75,
+                2.5
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 มานา",
+            "range": [
+                615
+            ],
+            "summary": "Ryze ปล่อยลูกแก้วพลังเวทมนตร์บริสุทธิ์ที่จะสร้างความเสียหายกับศัตรูและทำให้ศัตรูรอบข้างติดดีบัฟ สกิลของ Ryze จะมีเอฟเฟกต์พิเศษเมื่อใช้กับศัตรูที่โดนดีบัฟอยู่",
+            "description": "Ryze ยิงลูกแก้วออกไป สร้างความเสียหายเวท 60/90/120/150/180 (+60% พลังเวท) (+2% โบนัสมานา) หน่วย และติด Flux เป็นเวลา 4 วินาที บนเป้าหมายและศัตรูที่อยู่รอบข้าง หากศัตรูติดเอฟเฟกต์ Flux อยู่แล้ว จะทำให้มันกระจายออกไปกว้างขึ้น",
+            "markup": "Ryze ยิงลูกแก้วออกไป สร้าง<magicDamage>ความเสียหายเวท <number of=\"EDamageCalc\">60/90/120/150/180 (+60% พลังเวท) (+2% โบนัสมานา)</number> หน่วย</magicDamage> และติด <keywordMajor>Flux</keywordMajor> เป็นเวลา <number of=\"DebuffDuration\">4</number> วินาที บนเป้าหมายและศัตรูที่อยู่รอบข้าง หากศัตรูติดเอฟเฟกต์ <keywordMajor>Flux</keywordMajor> อยู่แล้ว จะทำให้มันกระจายออกไปกว้างขึ้น",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "3.5/3.25/3/2.75/2.5"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BounceRadius": [
+                    350
+                ],
+                "BounceRadiusLargeUnit": [
+                    400
+                ],
+                "BounceRadiusQLargeUnit": [
+                    500
+                ],
+                "BounceRadiusQSmallUnit": [
+                    350
+                ],
+                "DamageAmp": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/90/120/150/180 (+60% พลังเวท) (+2% โบนัสมานา)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus mana",
+                            "text": "2% โบนัสมานา",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RyzeE",
+                    "speed": 4000,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "RyzeEMissile",
+                    "speed": 1500,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                615
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RyzeR",
+            "name": "Realm Warp",
+            "icon": "game/assets/characters/ryze/hud/icons2d/ryze_r.png",
+            "ranks": 3,
+            "cooldown": [
+                180,
+                160,
+                140
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                3000
+            ],
+            "summary": "Overload จะสร้างความเสียหายมากขึ้นอีกกับเป้าหมายที่มี Flux\nเมื่อกดใช้ Ryze จะสร้างประตูมิติไปยังจุดหมายใกล้เคียง หลังจากผ่านไปไม่กี่วินาที เพื่อนร่วมทีมที่ยืนอยู่ใกล้ประตูมิติ จะถูก วาร์ปไปยังจุดหมายนั้น",
+            "description": "ติดตัว: โบนัสความเสียหาย Overload ต่อเป้าหมายที่มี Flux อยู่จะเพิ่มขึ้นเป็น 40/70/100%\nกดใช้: Ryze เปิดประตูมิติไปสู่ที่หมายใหม่ หลังจากผ่านไป 2 วินาที เพื่อนร่วมทีมทั้งหมดที่อยู่ใกล้ประตูจะถูกวาร์ปไปยังจุดหมายนั้น",
+            "details": "หาก Ryze อยู่ในสถานะที่ไม่สามารถร่ายสกิลหรือไม่สามารถเคลื่อนไหวได้ Realm Warp จะถูกยกเลิก",
+            "markup": "<spellPassive>ติดตัว:</spellPassive> โบนัสความเสียหาย <spellName>Overload</spellName> ต่อเป้าหมายที่มี <keywordMajor>Flux</keywordMajor> อยู่จะเพิ่มขึ้นเป็น <number of=\"OverloadDamageBonus\" unit=\"%\">40/70/100%</number><br><br><spellActive>กดใช้:</spellActive> Ryze เปิดประตูมิติไปสู่ที่หมายใหม่ หลังจากผ่านไป <number of=\"ChargeTimeTooltip\">2</number> วินาที เพื่อนร่วมทีมทั้งหมดที่อยู่ใกล้ประตูจะถูกวาร์ปไปยังจุดหมายนั้น",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "180/160/140"
+                },
+                {
+                    "name": "ความเสียหาย Overload เพิ่มขึ้น",
+                    "text": "40/70/100%"
+                }
+            ],
+            "values": {
+                "AllyIndicatorBuffDuration": [
+                    0.75
+                ],
+                "ChargeTime": [
+                    2.1
+                ],
+                "ChargeTimeTooltip": [
+                    2
+                ],
+                "HealPercentMinionMod": [
+                    0.33
+                ],
+                "MinimumCastRange": [
+                    1000
+                ],
+                "OverloadDamageBonus": [
+                    40,
+                    70,
+                    100
+                ],
+                "OverloadHealPercent": [
+                    20,
+                    25,
+                    30
+                ],
+                "TeleportTime": [
+                    0.65
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "OverloadDamageBonus": [
+                            30,
+                            50,
+                            70
+                        ]
+                    },
+                    "description": "ติดตัว: โบนัสความเสียหาย Overload ต่อเป้าหมายที่มี Flux อยู่จะเพิ่มขึ้นเป็น 30/50/70%\nกดใช้: Ryze เปิดประตูมิติไปสู่ที่หมายใหม่ หลังจากผ่านไป 2 วินาที เพื่อนร่วมทีมทั้งหมดที่อยู่ใกล้ประตูจะถูกวาร์ปไปยังจุดหมายนั้น",
+                    "markup": "<spellPassive>ติดตัว:</spellPassive> โบนัสความเสียหาย <spellName>Overload</spellName> ต่อเป้าหมายที่มี <keywordMajor>Flux</keywordMajor> อยู่จะเพิ่มขึ้นเป็น <number of=\"OverloadDamageBonus\" unit=\"%\">30/50/70%</number><br><br><spellActive>กดใช้:</spellActive> Ryze เปิดประตูมิติไปสู่ที่หมายใหม่ หลังจากผ่านไป <number of=\"ChargeTimeTooltip\">2</number> วินาที เพื่อนร่วมทีมทั้งหมดที่อยู่ใกล้ประตูจะถูกวาร์ปไปยังจุดหมายนั้น"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RyzeR2",
+                    "speed": 4000,
+                    "width": 55,
+                    "castRange": [
+                        2500
+                    ]
+                }
+            ],
+            "castRange": [
+                3000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "นักเวทแนวหน้า",
+        "ความเสียหายตลอดไฟต์"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00879
+        }
+    ],
+    "attack": {
+        "castTime": 0.30395138,
+        "missileSpeed": 2400
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RyzeBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "critical",
+            "spell": "RyzeCritAttack",
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        },
+        {
+            "kind": "extra",
+            "spell": "RyzeBasicAttack4",
+            "probability": 0,
+            "spellSpeed": 2400,
+            "missileSpeed": 2400
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

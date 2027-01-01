@@ -1,0 +1,865 @@
+{
+    "id": 223,
+    "alias": "TahmKench",
+    "name": "Tahm Kench",
+    "title": "o Rei do Rio",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/223.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 4.7,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 325,
+        "manaPerLevel": 50,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TahmKenchPassive",
+            "name": "Um Gosto Adquirido",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchp.png",
+            "ranks": 1,
+            "summary": "Tahm Kench usa o próprio corpo para impulsionar os Ataques, causando dano adicional com base na Vida total dele. Causar dano a Campeões inimigos aumenta os acúmulos de Um Gosto Adquirido. Com três acúmulos, ele pode usar Devorar em um Campeão inimigo.",
+            "description": "Seus Ataques causam 5–95 (Nível 1–18) (+4% Vida adicional) (+0.0125% PdH × Vida adicional) de Dano Mágico adicional. Contra Campeões, eles aplicam um acúmulo de Um Gosto Adquirido ao longo de 5s por até 3 vezes.\nCom 3 acúmulos, Língua-chicote e Devorar são fortalecidas contra aquele Campeão.",
+            "details": "Multiplicador de equivalente a 1.25% a cada 100 do valor adicional",
+            "markup": "Seus Ataques causam <magicDamage><number of=\"TotalDamage\">5–95 (Nível 1–18) (+4% Vida adicional) (+0.0125% PdH × Vida adicional)</number> de Dano Mágico adicional</magicDamage>. Contra Campeões, eles aplicam um acúmulo de <spellName>Um Gosto Adquirido</spellName> ao longo de <number of=\"Duration\">5</number>s por até <number of=\"MaxStacks\">3</number> vezes.<br><br>Com <number of=\"MaxStacks\">3</number> acúmulos, <spellName>Língua-chicote</spellName> e <font color='#0bf7de'>Devorar</font> são fortalecidas contra aquele Campeão.",
+            "values": {
+                "APRatioPer100BonusHP": [
+                    0.0125
+                ],
+                "Duration": [
+                    5
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "PerStackDecayTimer": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "5–95 (Nível 1–18) (+4% Vida adicional) (+0.0125% PdH × Vida adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% PdH × Vida adicional",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% Vida adicional",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TahmKenchQ",
+            "name": "Língua-chicote",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchq.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                46,
+                42,
+                38,
+                34
+            ],
+            "costText": "50/46/42/38/34 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Tahm Kench ataca com a língua, causando dano e Lentidão à primeira unidade atingida, além de se curar se a unidade for um Campeão inimigo.\nAplica um acúmulo de Um Gosto Adquirido a Campeões inimigos. Se o Campeão já tiver 3 acúmulos de Um Gosto Adquirido, ele será Atordoado e os acúmulos serão consumidos.",
+            "description": "Causa 75/120/165/210/255 (+100% PdH) de Dano Mágico e 50% de Lentidão ao primeiro inimigo atingido por 2s.\nAo acertar um Campeão, cura Tahm Kench em 10/20/30/40/50 + 5/5.5/6/6.5/7% da própria Vida perdida e aplica um acúmulo de Um Gosto Adquirido, causando 5–95 (Nível 1–18) (+4% Vida adicional) (+0.0125% PdH × Vida adicional) de Dano Mágico adicional. Se o Campeão já tiver 3 acúmulos de Um Gosto Adquirido, ele será Atordoado por 1.5s e os acúmulos serão consumidos.\nAtive Devorar enquanto a língua estiver no meio do trajeto para devorar Campeões inimigos que já tiverem 3 acúmulos de Um Gosto Adquirido ao atingi-los.",
+            "details": "O alcance de Língua-chicote aumenta de acordo com o tamanho de Tahm Kench",
+            "markup": "Causa <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+100% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number> de <status>Lentidão</status> ao primeiro inimigo atingido por <number of=\"SlowDuration\">2</number>s. <br><br>Ao acertar um Campeão, cura Tahm Kench em <healing><number of=\"BaseHeal\">10/20/30/40/50</number> + <number of=\"PercentHealthHealing\" times=\"100\" unit=\"%\">5/5.5/6/6.5/7%</number> da própria Vida perdida</healing> e aplica um acúmulo de <spellName>Um Gosto Adquirido</spellName>, causando <magicDamage><number of=\"TahmKenchPassive:TotalDamage\">5–95 (Nível 1–18) (+4% Vida adicional) (+0.0125% PdH × Vida adicional)</number> de Dano Mágico adicional</magicDamage>. Se o Campeão já tiver 3 acúmulos de <spellName>Um Gosto Adquirido</spellName>, ele será <status>Atordoado</status> por <number of=\"StunDuration\">1.5</number>s e os acúmulos serão consumidos.<br><br>Ative <font color='#0bf7de'>Devorar</font> enquanto a língua estiver no meio do trajeto para devorar Campeões inimigos que já tiverem 3 acúmulos de <spellName>Um Gosto Adquirido</spellName> ao atingi-los.",
+            "levelUp": [
+                {
+                    "name": "Dano base",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Cura",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Cura com base na porcentagem de Vida perdida",
+                    "text": "5/5.5/6/6.5/7%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "50/46/42/38/34"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "BaseHeal": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "PercentHealthHealing": [
+                    0.05,
+                    0.055,
+                    0.06,
+                    0.065,
+                    0.07
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TahmKenchPassive:TotalDamage": {
+                    "text": "5–95 (Nível 1–18) (+4% Vida adicional) (+0.0125% PdH × Vida adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus health",
+                            "text": "0.0125% PdH × Vida adicional",
+                            "values": [
+                                0.000125
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4% Vida adicional",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+100% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "TahmKenchQ",
+                    "speed": 2800,
+                    "width": 70,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TahmKenchW",
+            "name": "Mergulho Abissal",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchw.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 Mana",
+            "range": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "summary": "Mergulha e reaparece no local-alvo, causando dano e Arremessando ao ar todos os inimigos em uma área.",
+            "description": "Mergulha e reaparece no local-alvo, causando 100/135/170/205/240 (+150% PdH) de Dano Mágico e Arremessando ao ar todos os inimigos em uma área por 1s. Atingir ao menos um Campeão inimigo restaura 40/42.5/45/47.5/50% do Tempo de Recarga e do Custo de Mana.\nAliados Devorados podem ser carregados na viagem (mas podem sair antecipadamente).",
+            "details": "Inimigos não podem ver o seu trajeto até que complete 0.75s de canalização.\n''Rapaz, o mundo é um rio e eu sou seu rei. Não há lugar a que eu não possa ir e nem de onde eu não possa voltar.''",
+            "markup": "Mergulha e reaparece no local-alvo, causando <magicDamage><number of=\"TotalDamage\">100/135/170/205/240 (+150% PdH)</number> de Dano Mágico</magicDamage> e <status>Arremessando ao ar</status> todos os inimigos em uma área por <number of=\"KnockUpDuration\">1</number>s. Atingir ao menos um Campeão inimigo restaura <number of=\"ChampRefund\" times=\"100\" unit=\"%\">40/42.5/45/47.5/50%</number> do Tempo de Recarga e do Custo de <scaleMana>Mana</scaleMana>. <br><br>Aliados <font color='#0bf7de'>Devorados</font> podem ser carregados na viagem (mas podem sair antecipadamente).",
+            "levelUp": [
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Dano",
+                    "text": "100/135/170/205/240"
+                },
+                {
+                    "name": "Alcance",
+                    "text": "1000/1050/1100/1150/1200"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/75/90/105/120"
+                },
+                {
+                    "name": "Restituição do Tempo de Recarga",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "AoEDelayFromChannelStart": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    100,
+                    135,
+                    170,
+                    205,
+                    240
+                ],
+                "ChampRefund": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "ChannelTime": [
+                    1.35
+                ],
+                "EnemyWarningDelayFromChannelStart": [
+                    0.75
+                ],
+                "KnockUpDuration": [
+                    1
+                ],
+                "TotalTime": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/135/170/205/240 (+150% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                135,
+                                170,
+                                205,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "150% PdH",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                1.35
+            ],
+            "castRange": [
+                1000,
+                1050,
+                1100,
+                1150,
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TahmKenchE",
+            "name": "Pele Grossa",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenche.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                2400
+            ],
+            "summary": "Passivo: Tahm Kench armazena uma porcentagem do dano sofrido e se cura com base nela quando fora de combate.\nAtivo: converte todo o dano armazenado em um Escudo temporário.",
+            "description": "Passivo: 15/23/31/39/47% do dano sofrido por Tahm Kench é armazenado por Pele Grossa, aumentado para 42/44/46/48/50% se houver pelo menos 2 Campeões inimigos próximos. Se ele não tiver sofrido dano por 4s, Pele Grossa será consumida rapidamente para curá-lo em 60–100% (Nível 1–18) do valor dela.\nAtivo: converte todo o dano armazenado por Pele Grossa em um Escudo que dura 2.5s.",
+            "details": "A Vida cinza é limitada a 300% Vida máxima.",
+            "markup": "<passive>Passivo:</passive> <number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">15/23/31/39/47%</number> do dano sofrido por Tahm Kench é armazenado por <spellName>Pele Grossa</spellName>, aumentado para <number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number> se houver pelo menos <number of=\"EnhancedThreshold\">2</number> Campeões inimigos próximos. Se ele não tiver sofrido dano por <number of=\"OOCTimer\">4</number>s, <spellName>Pele Grossa</spellName> será consumida rapidamente para curá-lo em <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (Nível 1–18)</number> do valor dela.<br><br><active>Ativo:</active> converte todo o dano armazenado por <spellName>Pele Grossa</spellName> em um <shield>Escudo</shield> que dura <number of=\"ShieldDuration\">2.5</number>s.",
+            "levelUp": [
+                {
+                    "name": "% de dano para Pele Grossa",
+                    "text": "15/23/31/39/47%"
+                },
+                {
+                    "name": "% de dano para Pele Grossa aprimorada",
+                    "text": "42/44/46/48/50%"
+                }
+            ],
+            "values": {
+                "EnhancedThreshold": [
+                    2
+                ],
+                "GreyHealthRatio": [
+                    0.15,
+                    0.23,
+                    0.31,
+                    0.39,
+                    0.47
+                ],
+                "GreyHealthRatioEnhanced": [
+                    0.42,
+                    0.44,
+                    0.46,
+                    0.48,
+                    0.5
+                ],
+                "MaxHPHealRatio": [
+                    0.1
+                ],
+                "OOCTimer": [
+                    4
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ThresholdRadius": [
+                    2400
+                ]
+            },
+            "formulas": {
+                "GreyHealthHealingRatio": {
+                    "text": "60–100% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.6,
+                                0.623529,
+                                0.647059,
+                                0.670588,
+                                0.694118,
+                                0.717647,
+                                0.741176,
+                                0.764706,
+                                0.788235,
+                                0.811765,
+                                0.835294,
+                                0.858824,
+                                0.882353,
+                                0.905882,
+                                0.929412,
+                                0.952941,
+                                0.976471,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "GreyHealthMaximum": {
+                    "text": "300% Vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "300% Vida máxima",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GreyHealthRatio": [
+                            0.23,
+                            0.29,
+                            0.35,
+                            0.41,
+                            0.47
+                        ],
+                        "OOCTimer": [
+                            2
+                        ]
+                    },
+                    "description": "Passivo: 23/29/35/41/47% do dano sofrido por Tahm Kench é armazenado por Pele Grossa, aumentado para 42/44/46/48/50% se houver pelo menos 2 Campeões inimigos próximos. Se ele não tiver sofrido dano por 2s, Pele Grossa será consumida rapidamente para curá-lo em 60–100% (Nível 1–18) do valor dela.\nAtivo: converte todo o dano armazenado por Pele Grossa em um Escudo que dura 2.5s.",
+                    "markup": "<passive>Passivo:</passive> <number of=\"GreyHealthRatio\" times=\"100\" unit=\"%\">23/29/35/41/47%</number> do dano sofrido por Tahm Kench é armazenado por <spellName>Pele Grossa</spellName>, aumentado para <number of=\"GreyHealthRatioEnhanced\" times=\"100\" unit=\"%\">42/44/46/48/50%</number> se houver pelo menos <number of=\"EnhancedThreshold\">2</number> Campeões inimigos próximos. Se ele não tiver sofrido dano por <number of=\"OOCTimer\">2</number>s, <spellName>Pele Grossa</spellName> será consumida rapidamente para curá-lo em <number of=\"GreyHealthHealingRatio\" times=\"100\" unit=\"%\">60–100% (Nível 1–18)</number> do valor dela.<br><br><active>Ativo:</active> converte todo o dano armazenado por <spellName>Pele Grossa</spellName> em um <shield>Escudo</shield> que dura <number of=\"ShieldDuration\">2.5</number>s."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                2400
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "TahmKenchRWrapper",
+            "name": "Devorar",
+            "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchrwrapper.png",
+            "ranks": 3,
+            "cost": [
+                100
+            ],
+            "costText": "100 de Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Tahm Kench devora um Campeão por alguns segundos, causando Dano Mágico se for um inimigo ou concedendo Escudo se for um aliado.",
+            "description": "Tahm Kench devora um Campeão por alguns segundos. Ele pode Reconjurar para cuspi-lo.\nCampeões inimigos: requerem 3 acúmulos de Um Gosto Adquirido. São devorados por até 3s e sofrem 100/250/400 +15% (+7% / 100 PdH) da Vida máxima como Dano Mágico. Tahm Kench sofre 40% de Lentidão e permanece Preso ao chão durante o efeito.\nCampeões aliados: são devorados por até 3s e recebem 650/800/950 (+100% PdH) de Escudo, que decai gradualmente após serem cuspidos. Os aliados podem se libertar antecipadamente. Tahm Kench fica Preso ao chão durante este efeito, mas pode conjurar Mergulho Abissal e receber 60% de Velocidade de Movimento por 3s.",
+            "details": "Os aliados podem ver quando esta Habilidade está disponível próximo à barra de Vida (os inimigos não).\nO Escudo decai em 200 por segundo.",
+            "markup": "Tahm Kench devora um Campeão por alguns segundos. Ele pode <recast>Reconjurar</recast> para cuspi-lo.<br><br><specialRules>Campeões inimigos:</specialRules> requerem 3 acúmulos de <spellName>Um Gosto Adquirido</spellName>. São devorados por até <number of=\"EnemyDuration\">3</number>s e sofrem <magicDamage><number of=\"BaseDamage\">100/250/400</number> +<number of=\"PercentHPDamage\" times=\"100\" unit=\"%\">15% (+7% / 100 PdH)</number> da Vida máxima como Dano Mágico</magicDamage>. Tahm Kench sofre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> de <status>Lentidão</status> e permanece <keywordName>Preso ao chão</keywordName> durante o efeito.<br><br><specialRules>Campeões aliados:</specialRules> são devorados por até <number of=\"AllyDuration\">3</number>s e recebem <shield><number of=\"TotalShield\">650/800/950 (+100% PdH)</number> de Escudo</shield>, que decai gradualmente após serem cuspidos. Os aliados podem se libertar antecipadamente. Tahm Kench fica <status>Preso ao chão</status> durante este efeito, mas pode conjurar <keywordName>Mergulho Abissal</keywordName> e receber <speed><number of=\"AllySpeedAmount\" times=\"100\" unit=\"%\">60%</number> de Velocidade de Movimento</speed> por <number of=\"AllyDuration\">3</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "100/250/400"
+                },
+                {
+                    "name": "Quantidade do escudo",
+                    "text": "650/800/950"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AllyDuration": [
+                    3
+                ],
+                "AllySpeedAmount": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    100,
+                    250,
+                    400
+                ],
+                "BasePercentHPDamage": [
+                    0.15
+                ],
+                "BaseShield": [
+                    650,
+                    800,
+                    950
+                ],
+                "CastTime": [
+                    0.25
+                ],
+                "DataCooldown": [
+                    120,
+                    100,
+                    80
+                ],
+                "DataManaCost": [
+                    100
+                ],
+                "EnemyDuration": [
+                    3
+                ],
+                "MinimumAllyDuration": [
+                    1
+                ],
+                "ShieldDecayPerSecond": [
+                    200
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SpitOutRangeAlly": [
+                    300
+                ],
+                "SpitOutRangeEnemy": [
+                    300
+                ]
+            },
+            "formulas": {
+                "CDCalc": {
+                    "text": "120/100/80",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                100,
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamage": {
+                    "text": "15% (+7% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% / 100 PdH",
+                            "values": [
+                                0.0007
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "650/800/950 (+100% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                650,
+                                800,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "TahmKenchR2",
+                    "name": "Regurgitar",
+                    "icon": "game/assets/characters/tahmkench/hud/icons2d/tahmkenchr2.png",
+                    "ranks": 3,
+                    "range": [
+                        300
+                    ],
+                    "summary": "Tahm Kench cospe o alvo Devorado.",
+                    "description": "Tahm Kench cospe o alvo Devorado.",
+                    "castTime": 0,
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "clampedLocation",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "Controle de Grupo",
+        "Proteção de aliado"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01248
+        },
+        {
+            "position": "TOP",
+            "share": 0.01023
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TahmKenchBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.38,
+            "totalTime": 1.519
+        },
+        {
+            "kind": "critical",
+            "spell": "TahmKenchCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack2",
+            "probability": 0.5
+        },
+        {
+            "kind": "extra",
+            "spell": "TahmKenchBasicAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

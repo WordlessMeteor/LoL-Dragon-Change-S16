@@ -1,0 +1,943 @@
+{
+    "id": 68,
+    "alias": "Rumble",
+    "name": "Rumble",
+    "title": "Mekanize Bela",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/68.png",
+    "resource": "Isı",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 36,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 1.85,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 105,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.55,
+        "mana": 150,
+        "moveSpeed": 345,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RumbleHeatSystem",
+            "name": "Hurdalık Devi",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_junkyardtitan1.png",
+            "ranks": 1,
+            "summary": "Rumble'ın kullandığı her yetenek ona ısı verir. %50 Isıya ulaştığında Tehlike Bölgesi'ne girer ve tüm temel yetenekleri ilave etkiler kazanır. %100 Isıya ulaştığında motoru hararet yapar. Bu, ilave saldırı hızı kazandırır ve normal saldırılarının ilave hasar vermesini sağlar ama Rumble'ın yetenek kullanmasını birkaç saniyeliğine engeller.",
+            "description": "Rumble'ın yetenekleri ısı üretir. Rumble en az 50 Isıya sahipken Tehlike Bölgesi'ne girer ve temel yetenekleri ilave etkiler kazanır. 150 Isıya ulaştığında motoru 4 saniyeliğine hararet yapar.\nMotoru hararet yaparken Rumble kendini susturur ama 30–100% (Seviye 1–18) Saldırı Hızı kazanır ve normal saldırılarının 5–40 (Seviye 1–18) (+25% YG) artı hedefin azami canının %4 kadarına eşdeğer miktarda fazladan büyü hasarı vermesini sağlar.\nYüzdelik hasar canavarlara karşı en fazla 90–175 (Seviye 1–18) olabilir.",
+            "markup": "Rumble'ın yetenekleri <keywordMajor>ısı</keywordMajor> üretir. Rumble en az <keywordMajor><number of=\"DangerZoneHeat\">50</number> Isıya</keywordMajor> sahipken <keywordMajor>Tehlike Bölgesi</keywordMajor>'ne girer ve temel yetenekleri ilave etkiler kazanır. <keywordMajor><number of=\"OverheatingHeat\">150</number> Isıya</keywordMajor> ulaştığında motoru <number of=\"OverheatDuration\">4</number> saniyeliğine hararet yapar. <br><br>Motoru hararet yaparken Rumble kendini <status>susturur</status> ama <attackSpeed><number of=\"OverheatAS\" times=\"100\" unit=\"%\">30–100% (Seviye 1–18)</number> Saldırı Hızı</attackSpeed> kazanır ve normal saldırılarının <magicDamage><number of=\"TotalBaseDamage\">5–40 (Seviye 1–18) (+25% YG)</number> artı hedefin azami canının %<number of=\"OverheatPercBonusDamage\" times=\"100\">4</number> kadarına eşdeğer miktarda fazladan büyü hasarı</magicDamage> vermesini sağlar.<br><br><rules>Yüzdelik hasar canavarlara karşı en fazla <number of=\"MonsterCapScaling\">90–175 (Seviye 1–18)</number> olabilir.</rules>",
+            "values": {
+                "DangerZoneHeat": [
+                    50
+                ],
+                "HeatDecayPerS": [
+                    -10
+                ],
+                "MonsterCap": [
+                    80
+                ],
+                "OverheatDuration": [
+                    4
+                ],
+                "OverheatPercBonusDamage": [
+                    0.04
+                ],
+                "OverheatingHeat": [
+                    150
+                ]
+            },
+            "formulas": {
+                "MonsterCapScaling": {
+                    "text": "90–175 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                93.6,
+                                97.375,
+                                101.325,
+                                105.45,
+                                109.75,
+                                114.225,
+                                118.875,
+                                123.7,
+                                128.7,
+                                133.875,
+                                139.225,
+                                144.75,
+                                150.45,
+                                156.325,
+                                162.375,
+                                168.6,
+                                175
+                            ]
+                        }
+                    ]
+                },
+                "OverheatAS": {
+                    "text": "30–100% (Seviye 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.329647,
+                                0.360735,
+                                0.393265,
+                                0.427235,
+                                0.462647,
+                                0.4995,
+                                0.537794,
+                                0.577529,
+                                0.618706,
+                                0.661324,
+                                0.705382,
+                                0.750882,
+                                0.797824,
+                                0.846206,
+                                0.896029,
+                                0.947294,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalBaseDamage": {
+                    "text": "5–40 (Seviye 1–18) (+25% YG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.05882,
+                                9.11765,
+                                11.1765,
+                                13.2353,
+                                15.2941,
+                                17.3529,
+                                19.4118,
+                                21.4706,
+                                23.5294,
+                                25.5882,
+                                27.6471,
+                                29.7059,
+                                31.7647,
+                                33.8235,
+                                35.8824,
+                                37.9412,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% YG",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RumbleFlameThrower",
+            "name": "Alev Makinesi",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_flamespitter.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Isı",
+            "range": [
+                600
+            ],
+            "summary": "Rumble önünde koni şeklinde bir alandaki rakiplerini ateşe verir ve 3 saniyeliğine büyü hasarı almalarına yol açar. Tehlike Bölgesi'ndeyken bu hasar artar.",
+            "description": "Rumble alev silahıyla 3 saniye boyunca 50/75/100/125/150 (+105% YG) artı hedefin azami canının %6/6.5/7/7.5/8 kadarına eşdeğer miktarda büyü hasarı verir. Bu hasar minyonlara karşı azalarak %70 olur.\nTehlike Bölgesi: Hasar artarak 75/112.5/150/187.5/225 (+157.5% YG) artı hedefin azami canının 9/9.75/10.5/11.25/12% kadarına eşdeğer miktarda büyü hasarı olur.\nCanavarlara yönelik yüzdelik hasar en fazla 65–300 (Seviye 1–18) olabilir.",
+            "markup": "Rumble alev silahıyla <number of=\"FlamespitterDuration\">3</number> saniye boyunca <magicDamage><number of=\"FlatDamage\">50/75/100/125/150 (+105% YG)</number> artı hedefin azami canının %<number of=\"HealthDamage\" times=\"100\">6/6.5/7/7.5/8</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir. Bu hasar minyonlara karşı azalarak <attention>%<number of=\"MinionMod\" times=\"100\">70</number></attention> olur.<br><br><keywordMajor>Tehlike Bölgesi:</keywordMajor> Hasar artarak <magicDamage><number of=\"EmpoweredDamage\">75/112.5/150/187.5/225 (+157.5% YG)</number> artı hedefin azami canının <number of=\"EmpoweredHealth\" times=\"100\" unit=\"%\">9/9.75/10.5/11.25/12%</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> olur.<br><br><rules>Canavarlara yönelik yüzdelik hasar en fazla <number of=\"MonsterCap\">65–300 (Seviye 1–18)</number> olabilir.</rules>",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Yüzdelik Azami Can",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BurnDuration": [
+                    0.6
+                ],
+                "DebuffTicks": [
+                    3
+                ],
+                "FlamespitterDuration": [
+                    3
+                ],
+                "HealthDamage": [
+                    0.06,
+                    0.065,
+                    0.07,
+                    0.075,
+                    0.08
+                ],
+                "InitialHeatCost": [
+                    20
+                ],
+                "MinionMod": [
+                    0.7
+                ],
+                "OverheatMulti": [
+                    1.5
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TotalTicks": [
+                    12
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "75/112.5/150/187.5/225 (+157.5% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "157.5% YG",
+                            "values": [
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredHealth": {
+                    "text": "9/9.75/10.5/11.25/12%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09,
+                                0.0975,
+                                0.105,
+                                0.1125,
+                                0.12
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamage": {
+                    "text": "50/75/100/125/150 (+105% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% YG",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "MinionDamage": {
+                    "text": "35/52.5/70/87.5/105 (+73.5% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                52.5,
+                                70,
+                                87.5,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "73.5% YG",
+                            "values": [
+                                0.735
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "65–300 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                74.9529,
+                                85.3897,
+                                96.3103,
+                                107.715,
+                                119.603,
+                                131.975,
+                                144.831,
+                                158.171,
+                                171.994,
+                                186.301,
+                                201.093,
+                                216.368,
+                                232.126,
+                                248.369,
+                                265.096,
+                                282.306,
+                                300
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RumbleShield",
+            "name": "Hurda Kalkan",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_scrapshield.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Isı",
+            "range": [
+                20
+            ],
+            "summary": "Rumble onu hasara karşı koruyan ve kısa bir hız artışı kazanmasını sağlayan bir kalkan oluşturur. Tehlike Bölgesi'ndeyken, kalkan güç kazanır ve sağladığı ek hız artar.",
+            "description": "Rumble bir bariyer oluşturarak 1.5 saniyeliğine 25/55/85/115/145 (+30% YG) (+4% azami can) Kalkan ve 1 saniyeliğine %10/15/20/25/30 Hareket Hızı kazanır.\nTehlike Bölgesi: Bariyer 37.5/82.5/127.5/172.5/217.5 (+45% YG) (+6% azami can) Kalkan ve 15/22.5/30/37.5/45% Hareket Hızı sağlar.",
+            "markup": "Rumble bir bariyer oluşturarak <number of=\"ShieldDuration\">1.5</number> saniyeliğine <shield><number of=\"TotalShield\">25/55/85/115/145 (+30% YG) (+4% azami can)</number> Kalkan</shield> ve <number of=\"MoveSpeedDuration\">1</number> saniyeliğine <speed>%<number of=\"MoveSpeed\" times=\"100\">10/15/20/25/30</number> Hareket Hızı</speed> kazanır.<br><br><keywordMajor>Tehlike Bölgesi:</keywordMajor> Bariyer <shield><number of=\"EmpoweredShield\">37.5/82.5/127.5/172.5/217.5 (+45% YG) (+6% azami can)</number> Kalkan</shield> ve <speed><number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">15/22.5/30/37.5/45%</number> Hareket Hızı</speed> sağlar.",
+            "levelUp": [
+                {
+                    "name": "Kalkan Miktarı",
+                    "text": "25/55/85/115/145"
+                },
+                {
+                    "name": "Hareket Hızı",
+                    "text": "10/15/20/25/30%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseShield": [
+                    25,
+                    55,
+                    85,
+                    115,
+                    145
+                ],
+                "HealthShield": [
+                    0.04
+                ],
+                "HeatCost": [
+                    20
+                ],
+                "MoveSpeed": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "15/22.5/30/37.5/45%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.225,
+                                0.3,
+                                0.375,
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredShield": {
+                    "text": "37.5/82.5/127.5/172.5/217.5 (+45% YG) (+6% azami can)",
+                    "parts": [
+                        {
+                            "values": [
+                                37.5,
+                                82.5,
+                                127.5,
+                                172.5,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% YG",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% azami can",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "25/55/85/115/145 (+30% YG) (+4% azami can)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                55,
+                                85,
+                                115,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% azami can",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RumbleGrenade",
+            "name": "Elektro Zıpkın",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_electroharpoon.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Isı",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                6
+            ],
+            "range": [
+                850
+            ],
+            "summary": "Rumble'ın fırlattığı zıpkın hedefinin çarpılarak büyü hasarı almasına, yavaşlamasına ve büyü direncinin azalmasına neden olur. Rumble aynı anda 2 zıpkın taşıyabilir. Tehlike Bölgesi'ndeyken söz konusu hasar ve yavaşlatma etkisi artar.",
+            "description": "Rumble'ın fırlattığı elektrikli zıpkın hedefe 55/80/105/130/155 (+50% YG) Büyü Hasarı vererek onu 2 saniyeliğine %15/20/25/30/35 yavaşlatır ve onun büyü direncini 4 saniyeliğine %10/12/14/16/18 azaltır.\nBu yeteneği zaten yavaşlatılmış bir rakibe isabet ettirmek, yavaşlatma etkisini %30/40/50/60/70 değerine çıkarır ve rakibin büyü direncini %20/24/28/32/36 azaltır.\nTehlike Bölgesi: Zıpkın 82.5/120/157.5/195/232.5 (+75% YG) Büyü Hasarı verir ve yavaşlatma ile büyü direnci azaltma etkileri %50 artar.",
+            "markup": "Rumble'ın fırlattığı elektrikli zıpkın hedefe <magicDamage><number of=\"TotalDamage\">55/80/105/130/155 (+50% YG)</number> Büyü Hasarı</magicDamage> vererek onu <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"BaseSlowAmount\">15/20/25/30/35</number> <status>yavaşlatır</status> ve onun <scaleMR>büyü direncini</scaleMR> <number of=\"ShredDuration\">4</number> saniyeliğine %<number of=\"PercMagicPen\" times=\"100\">10/12/14/16/18</number> azaltır.<br><br>Bu yeteneği zaten <status>yavaşlatılmış</status> bir rakibe isabet ettirmek, <status>yavaşlatma</status> etkisini %<number of=\"EmpoweredSlowAmount\">30/40/50/60/70</number> değerine çıkarır ve rakibin <scaleMR>büyü direncini</scaleMR> %<number of=\"EnhancedMagicPen\" times=\"100\">20/24/28/32/36</number> azaltır.<br><br><keywordMajor>Tehlike Bölgesi:</keywordMajor> Zıpkın <magicDamage><number of=\"EmpDamage\">82.5/120/157.5/195/232.5 (+75% YG)</number> Büyü Hasarı</magicDamage> verir ve <status>yavaşlatma</status> ile <scaleMR>büyü direnci</scaleMR> azaltma etkileri %50 artar.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "55/80/105/130/155"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "Büyü Direnci Eksiltme",
+                    "text": "10/12/14/16/18%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    80,
+                    105,
+                    130,
+                    155
+                ],
+                "BaseSlowAmount": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ],
+                "EmpoweredSlowAmount": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "EnhancedMagicPen": [
+                    0.2,
+                    0.24,
+                    0.28,
+                    0.32,
+                    0.36
+                ],
+                "FirstCastHeatCost": [
+                    20
+                ],
+                "PercMagicPen": [
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16,
+                    0.18
+                ],
+                "SecondCastHeatCost": [
+                    0
+                ],
+                "ShredDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "EmpDamage": {
+                    "text": "82.5/120/157.5/195/232.5 (+75% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                82.5,
+                                120,
+                                157.5,
+                                195,
+                                232.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% YG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "55/80/105/130/155 (+50% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                80,
+                                105,
+                                130,
+                                155
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% YG",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RumbleGrenadeMissile",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "RumbleGrenadeMissileDangerZone",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RumbleCarpetBomb",
+            "name": "Dengeleyici",
+            "icon": "game/assets/characters/rumble/hud/icons2d/rumble_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                105,
+                80
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                1750
+            ],
+            "summary": "Rumble hat halinde düşen bir dizi füze ateşleyerek, rakiplerin hasar görmesine ve yavaşlamasına yol açan ateşten bir yüzey yaratır.",
+            "description": "Rumble bir hat üstünde roketler fırlatarak 4.5 saniyeliğine %35 yavaşlatan ve her saniye 120/200/280 (+48% YG) Büyü Hasarı veren yakıcı bir iz bırakır.\nRumble bu yeteneği kullanırken tıklayıp sürükleyerek izin yönünü ayarlayabilir.",
+            "markup": "Rumble bir hat üstünde roketler fırlatarak <number of=\"TrailDuration\">4.5</number> saniyeliğine %<number of=\"SlowAmount\">35</number> <status>yavaşlatan</status> ve her saniye <magicDamage><number of=\"DamagePerSecond\">120/200/280 (+48% YG)</number> Büyü Hasarı</magicDamage> veren yakıcı bir iz bırakır.<br><br>Rumble bu yeteneği kullanırken tıklayıp sürükleyerek izin yönünü ayarlayabilir.",
+            "levelUp": [
+                {
+                    "name": "Saniye Başına Hasar",
+                    "text": "120/200/280"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "130/105/80"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    120,
+                    200,
+                    280
+                ],
+                "BurnLingerTime": [
+                    1
+                ],
+                "MaxBurnSeconds": [
+                    5
+                ],
+                "NumMissiles": [
+                    6
+                ],
+                "SlowAmount": [
+                    35
+                ],
+                "TickRate": [
+                    0.25
+                ],
+                "TrailDuration": [
+                    4.5
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "120/200/280 (+48% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                200,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "48% YG",
+                            "values": [
+                                0.48
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "540/900/1260 (+216% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                540,
+                                900,
+                                1260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "216% YG",
+                            "values": [
+                                2.16
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "RumbleCarpetBombMissile",
+                    "speed": 1600,
+                    "width": 200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1700
+            ],
+            "displayRange": [
+                1750
+            ],
+            "targeting": "dragDirection",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Zamanla Hasar",
+        "Savaş Büyücüsü"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RumbleBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RumbleCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RumbleBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

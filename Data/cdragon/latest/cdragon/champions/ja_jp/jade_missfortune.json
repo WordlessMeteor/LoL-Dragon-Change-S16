@@ -1,0 +1,722 @@
+{
+    "id": 60021,
+    "alias": "Jade_MissFortune",
+    "name": "ミス・フォーチュン",
+    "title": "美貌の賞金稼ぎ",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60021.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 22,
+        "armorPerLevel": 3,
+        "attackDamage": 49.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3.01,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 250,
+        "manaPerLevel": 38,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MissFortunePassive",
+            "name": "ストラット",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_strut.png",
+            "ranks": 1,
+            "summary": "移動速度が増加中。効果はダメージを受けるまで持続する。",
+            "description": "5秒間ダメージを受けずにいると移動速度が25増加する。この増加移動速度は毎秒増加し、最大70まで増加する。",
+            "markup": "<number of=\"DurationMin\">5</number>秒間ダメージを受けずにいると<speed>移動速度が<number of=\"MinimumSpeed\">25</number></speed>増加する。この増加移動速度は毎秒増加し、最大<number of=\"MaximumSpeed\">70</number>まで増加する。",
+            "values": {
+                "DurationMin": [
+                    5
+                ],
+                "MaximumSpeed": [
+                    70
+                ],
+                "MinimumSpeed": [
+                    25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MissFortuneRicochetShot",
+            "name": "ダブルアップ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_doubleup.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 マナ",
+            "range": [
+                650
+            ],
+            "summary": "指定した敵に発砲しダメージを与える。対象の背後に敵がいた場合、跳弾して後ろの敵にもダメージを与える。",
+            "description": "対象の敵に向かって弾丸を発砲し、35/70/105/140/175 (+75% 攻撃力)の物理ダメージを与え、最初の対象の背後にいる別の敵に42/84/126/168/210 (+90% 攻撃力)の物理ダメージを与える。通常攻撃時効果を付与する。",
+            "markup": "対象の敵に向かって弾丸を発砲し、<physicalDamage><number of=\"TotalDamage\">35/70/105/140/175 (+75% 攻撃力)</number>の物理ダメージ</physicalDamage>を与え、最初の対象の背後にいる別の敵に<physicalDamage><number of=\"{ce5e078d}\">42/84/126/168/210 (+90% 攻撃力)</number>の物理ダメージ</physicalDamage>を与える。通常攻撃時効果を付与する。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "35/70/105/140/175"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.75
+                ],
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    35,
+                    70,
+                    105,
+                    140,
+                    175
+                ],
+                "BounceRange": [
+                    500
+                ],
+                "RicochetBonus": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/70/105/140/175 (+75% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% 攻撃力",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{ce5e078d}": {
+                    "text": "42/84/126/168/210 (+90% 攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                84,
+                                126,
+                                168,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% 攻撃力",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_MissFortuneRShotExtra",
+                    "speed": 1400,
+                    "castRange": [
+                        575
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneRicochetShot",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneRicochetShotDud",
+                    "speed": 400,
+                    "width": 60,
+                    "castRange": [
+                        176
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MissFortuneViciousStrikes",
+            "name": "ダーティショット",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_impureshots.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 マナ",
+            "range": [
+                600
+            ],
+            "summary": "自動効果により、通常攻撃を行うたびに対象に与えるダメージが増加していく。発動すると、自身の攻撃速度が増加し、通常攻撃で対象が受ける回復効果を低下させる。",
+            "description": "自動効果: 通常攻撃を行うたびに、対象に6/8/10/12/14 (+5% 魔力)の魔法ダメージを与える。この効果は同じ対象に対して4回まで累積してスタックする。\n最大追加ダメージ: 24/32/40/48/56 (+20% 魔力)\n発動効果: 6秒間、攻撃速度が30/35/40/45/50%増加し、通常攻撃が3秒間、50%の重傷を付与するようになる。",
+            "details": "重傷: 受ける回復効果および自動回復効果を低下させる。",
+            "markup": "<font color='#FF9900'>自動効果:</font> 通常攻撃を行うたびに、対象に<magicDamage><number of=\"{7a5be266}\">6/8/10/12/14 (+5% 魔力)</number>の魔法ダメージ</magicDamage>を与える。この効果は同じ対象に対して<number of=\"MaxStacks\">4</number>回まで累積してスタックする。<br><magicDamage>最大追加ダメージ: <number of=\"{9926de8a}\">24/32/40/48/56 (+20% 魔力)</number></magicDamage><br><br><font color='#FF9900'>発動効果:</font> <number of=\"ActiveDuration\">6</number>秒間、<attackSpeed>攻撃速度</attackSpeed>が<attackSpeed><number of=\"ASMod\" unit=\"%\">30/35/40/45/50%</number></attackSpeed>増加し、通常攻撃が3秒間、<keyword>50%の重傷</keyword>を付与するようになる。",
+            "levelUp": [
+                {
+                    "name": "1スタックごとのダメージ",
+                    "text": "6/8/10/12/14"
+                },
+                {
+                    "name": "最大追加ダメージ",
+                    "text": "24/32/40/48/56"
+                },
+                {
+                    "name": "攻撃速度%",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ASMod": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "ActiveDuration": [
+                    6
+                ],
+                "DamageOnHItPerStack": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ],
+                "DamageOnHitPerStackAPRatio": [
+                    0.05
+                ],
+                "GrievousAmount": [
+                    0.5
+                ],
+                "GrievousDuration": [
+                    3
+                ],
+                "MaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{7a5be266}": {
+                    "text": "6/8/10/12/14 (+5% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                8,
+                                10,
+                                12,
+                                14
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔力",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "{9926de8a}": {
+                    "text": "24/32/40/48/56 (+20% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                32,
+                                40,
+                                48,
+                                56
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MissFortuneScattershot",
+            "name": "レイニングバレット",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_makeitrain.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 マナ",
+            "range": [
+                800
+            ],
+            "summary": "指定地点に弾丸の雨を降らせて、範囲内の敵に継続ダメージを与えてスロウ効果を付与する。",
+            "description": "無数の弾丸の雨を降らせ、2秒かけて95/155/215/275/335 (+80% 魔力)の魔法ダメージを与え、敵に20/28/36/44/52%のスロウ効果を付与する。",
+            "markup": "無数の弾丸の雨を降らせ、<number of=\"Duration\">2</number>秒かけて<magicDamage><number of=\"TotalDamage\">95/155/215/275/335 (+80% 魔力)</number>の魔法ダメージ</magicDamage>を与え、敵に<number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/28/36/44/52%</number>の<status>スロウ効果</status>を付与する。",
+            "levelUp": [
+                {
+                    "name": "毎秒ダメージ",
+                    "text": "95/155/215/275/335"
+                },
+                {
+                    "name": "スロウ効果",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    95,
+                    155,
+                    215,
+                    275,
+                    335
+                ],
+                "Duration": [
+                    2
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.28,
+                    -0.36,
+                    -0.44,
+                    -0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "95/155/215/275/335 (+80% 魔力)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                155,
+                                215,
+                                275,
+                                335
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MissFortuneBulletTime",
+            "name": "バレットタイム",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_bullettime.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "range": [
+                25000
+            ],
+            "summary": "前方の扇状範囲に大量の銃弾を放ち、範囲内にいる敵に大量のダメージを与える。",
+            "description": "2秒間、前方の扇状範囲に大量の銃弾を放ち、銃弾ごとに65/95/125 (+30% 魔力) (+45% 増加攻撃力)の物理ダメージを与える(合計ダメージ: 520/760/1000 (+240% 魔力) (+360% 増加攻撃力))。",
+            "markup": "<number of=\"ChannelDuration\">2</number>秒間、前方の扇状範囲に大量の銃弾を放ち、銃弾ごとに<physicalDamage><number of=\"PhysicalDamagePerWave\">65/95/125 (+30% 魔力) (+45% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える(<physicalDamage>合計ダメージ: <number of=\"TotalDamage\">520/760/1000 (+240% 魔力) (+360% 増加攻撃力)</number></physicalDamage>)。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "65/95/125"
+                },
+                {
+                    "name": "クールダウン",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.45
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamagePerWave": [
+                    65,
+                    95,
+                    125
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "TotalWaves": [
+                    8
+                ]
+            },
+            "formulas": {
+                "PhysicalDamagePerWave": {
+                    "text": "65/95/125 (+30% 魔力) (+45% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔力",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% 増加攻撃力",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "520/760/1000 (+240% 魔力) (+360% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                520,
+                                760,
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "240% 魔力",
+                            "values": [
+                                2.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "360% 増加攻撃力",
+                            "values": [
+                                3.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.001,
+            "missiles": [
+                {
+                    "spell": "Jade_MissFortuneBulletEMPTY",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneBullets",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "範囲効果",
+        "バースト"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.22561988,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MissFortuneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MissFortuneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MissFortuneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

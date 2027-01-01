@@ -1,0 +1,866 @@
+{
+    "id": 58,
+    "alias": "Renekton",
+    "name": "Renekton",
+    "title": "Písečný řezník",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/58.png",
+    "resource": "Hněv",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 69,
+        "attackDamagePerLevel": 4.15,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 660,
+        "healthPerLevel": 111,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RenektonPredator",
+            "name": "Nadvláda hněvu",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_passive.png",
+            "ranks": 1,
+            "summary": "Renekton si svými útoky zvyšuje hodnotu hněvu, a pokud má jen málo zdraví, je přírůstek výraznější. Získaný hněv pak může posílit jeho schopnosti o bonusové účinky.",
+            "description": "Renekton získává s každým útokem 5 jednotek hněvu. Pokud má víc než 50 jednotek hněvu, jeho příští schopnost je spotřebuje a získá posílený efekt. Hodnota hněvu se mimo boj postupně snižuje.\nKdyž má Renekton méně než 50% zdraví, získává o 50% více hněvu.",
+            "markup": "Renekton získává s každým útokem <keywordMajor><number of=\"FuryPerAttack\">5</number> jednotek hněvu</keywordMajor>. Pokud má víc než <keywordMajor><number of=\"FuryCost\">50</number> jednotek hněvu</keywordMajor>, jeho příští schopnost je spotřebuje a získá posílený efekt. Hodnota <keywordMajor>hněvu</keywordMajor> se mimo boj postupně snižuje.<br><br>Když má Renekton méně než <number of=\"LowHealthPercentThreshold\" times=\"100\" unit=\"%\">50%</number> zdraví, získává o <number of=\"FuryIncreasePercent\" times=\"100\" unit=\"%\">50%</number> více <keywordMajor>hněvu</keywordMajor>.",
+            "values": {
+                "FuryCost": [
+                    50
+                ],
+                "FuryIncreasePercent": [
+                    0.5
+                ],
+                "FuryPerAttack": [
+                    5
+                ],
+                "InCombatDuration": [
+                    12
+                ],
+                "LowHealthPercentThreshold": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RenektonCleave",
+            "name": "Odstranit slabé",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                325
+            ],
+            "summary": "Renekton máchne svou čepelí, všem cílům kolem sebe způsobí fyzické poškození a za část takto způsobeného poškození se sám vyléčí. Pokud má více než 50 jednotek hněvu, jsou poškození i léčení výraznější.",
+            "description": "Renekton máchne svou čepelí, způsobí 60/90/120/150/180 (+100% bonusového ÚP) bodů fyzického poškození a obnoví si 2/3/4/5/6 (+2% bonusového ÚP) zdraví za každou jednotku kromě šampionů a 12/20/28/36/44 (+17% bonusového ÚP) zdraví za každého zasaženého šampiona. Za každou jinou jednotku než šampiona navíc získá 2.5 jednotek hněvu a za každého šampiona 10 jednotek hněvu.\nBonus za hněv: Poškození se zvyšuje na 90/135/180/225/270 (+140% bonusového ÚP) bodů fyzického poškození a léčení na 6/9/12/15/18 (+6% bonusového ÚP) zdraví v případě jiných jednotek než šampionů a na 36/60/84/108/132 (+51% bonusového ÚP) zdraví při zasažení šampionů. V tomto případě už schopnost nezvyšuje hodnotu hněvu.",
+            "details": "Za jedno seslání může získat až 30 jednotek hněvu.\nBěžným sesláním schopnosti si může obnovit až 50/75/100/125/150 zdraví.\nPosíleným sesláním schopnosti si může obnovit až 200/300/400/500/600 zdraví.",
+            "markup": "Renekton máchne svou čepelí, způsobí <physicalDamage><number of=\"BasicDamage\">60/90/120/150/180 (+100% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a obnoví si <healing><number of=\"NonChampHealing\">2/3/4/5/6 (+2% bonusového ÚP)</number> zdraví</healing> za každou jednotku kromě šampionů a <healing><number of=\"ChampHealing\">12/20/28/36/44 (+17% bonusového ÚP)</number></healing> zdraví za každého zasaženého šampiona. Za každou jinou jednotku než šampiona navíc získá <keywordMajor><number of=\"MinionFuryGain\">2.5</number> jednotek hněvu</keywordMajor> a za každého šampiona <keywordMajor><number of=\"ChampionFuryGain\">10</number> jednotek hněvu</keywordMajor>.<br><br><keywordMajor>Bonus za hněv</keywordMajor>: Poškození se zvyšuje na <physicalDamage><number of=\"EmpDamage\">90/135/180/225/270 (+140% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a léčení na <healing><number of=\"EmpNonChampHealing\">6/9/12/15/18 (+6% bonusového ÚP)</number> zdraví</healing> v případě jiných jednotek než šampionů a na <healing><number of=\"EmpChampHealing\">36/60/84/108/132 (+51% bonusového ÚP)</number> zdraví</healing> při zasažení šampionů. V tomto případě už schopnost nezvyšuje hodnotu <keywordMajor>hněvu</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Léčení za každého šampiona",
+                    "text": "12/20/28/36/44"
+                },
+                {
+                    "name": "Léčení za jinou jednotku než šampiona",
+                    "text": "2/3/4/5/6"
+                },
+                {
+                    "name": "Maximální léčení",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "BaseMinionHeal": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                ],
+                "BasicHealCap": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampHeal": [
+                    12,
+                    20,
+                    28,
+                    36,
+                    44
+                ],
+                "ChampionFuryGain": [
+                    10
+                ],
+                "ChampionHealADRatio": [
+                    0.17
+                ],
+                "EmpoweredADRatio": [
+                    1.4
+                ],
+                "EmpoweredBaseDamage": [
+                    90,
+                    135,
+                    180,
+                    225,
+                    270
+                ],
+                "EmpoweredHealCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600
+                ],
+                "EmpoweredHealMultiplier": [
+                    3
+                ],
+                "FuryGainCap": [
+                    30
+                ],
+                "MinionFuryGain": [
+                    2.5
+                ],
+                "MinionHealADRatio": [
+                    0.02
+                ],
+                "Range": [
+                    400
+                ],
+                "UltimateRangeMod": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "60/90/120/150/180 (+100% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bonusového ÚP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "ChampHealing": {
+                    "text": "12/20/28/36/44 (+17% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                20,
+                                28,
+                                36,
+                                44
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "17% bonusového ÚP",
+                            "values": [
+                                0.17
+                            ]
+                        }
+                    ]
+                },
+                "EmpChampHealing": {
+                    "text": "36/60/84/108/132 (+51% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                36,
+                                60,
+                                84,
+                                108,
+                                132
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "51% bonusového ÚP",
+                            "values": [
+                                0.51
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "90/135/180/225/270 (+140% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                135,
+                                180,
+                                225,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% bonusového ÚP",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "EmpNonChampHealing": {
+                    "text": "6/9/12/15/18 (+6% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                9,
+                                12,
+                                15,
+                                18
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "6% bonusového ÚP",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "NonChampHealing": {
+                    "text": "2/3/4/5/6 (+2% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5,
+                                6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% bonusového ÚP",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RenektonPreExecute",
+            "name": "Nemilosrdný predátor",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_w.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                300
+            ],
+            "summary": "Renekton dvakrát sekne svůj cíl, čímž mu způsobí středně vysoké fyzické poškození a na 0,75 sek. jej omráčí. Pokud má více než 50 jednotek hněvu, sekne svůj cíl třikrát. Zničí mu tak štíty proti poškození, způsobí mu vysoké fyzické poškození a omráčí ho na 1,5 sek.",
+            "description": "Následující Renektonův útok zasáhne dvakrát, omráčí svůj cíl na dobu 0.75 sek. a způsobí celkem 10/40/70/100/130 (+150% ÚP) bodů fyzického poškození. Zásah šampiona přidá dodatečných 10 jednotek hněvu.\nBonus za hněv: Renekton zaútočí celkem 3x, zničí nepřátelům štíty a následně jim způsobí 15/60/105/150/195 (+225% ÚP) bodů fyzického poškození a na 1.5 sek. je omráčí. V tomto případě už schopnost nezvyšuje hodnotu hněvu.",
+            "details": "Všechny útoky aplikují zásahové efekty samostatně.\nPříšerám schopnost neničí štíty.",
+            "markup": "Následující Renektonův útok zasáhne dvakrát, <status>omráčí</status> svůj cíl na dobu <number of=\"StunDuration\">0.75</number> sek. a způsobí celkem <physicalDamage><number of=\"BasicTotalDamage\">10/40/70/100/130 (+150% ÚP)</number> bodů fyzického poškození</physicalDamage>. Zásah šampiona přidá dodatečných <keywordMajor><number of=\"BonusFuryVsChamps\">10</number> jednotek hněvu</keywordMajor>.<br><br><keywordMajor>Bonus za hněv</keywordMajor>: Renekton zaútočí celkem 3x, zničí nepřátelům <shield>štíty</shield> a následně jim způsobí <physicalDamage><number of=\"EmpTotalDamage\">15/60/105/150/195 (+225% ÚP)</number> bodů fyzického poškození</physicalDamage> a na <number of=\"EnragedStunDuration\">1.5</number> sek. je <status>omráčí</status>. V tomto případě už schopnost nezvyšuje hodnotu <keywordMajor>hněvu</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Posílené poškození",
+                    "text": "15/60/105/150/195"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "16/14/12/10/8"
+                }
+            ],
+            "values": {
+                "BaseDamagePerHit": [
+                    5,
+                    20,
+                    35,
+                    50,
+                    65
+                ],
+                "BonusFuryVsChamps": [
+                    10
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "EnragedStunDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    0.75
+                ],
+                "TotalADPerHit": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "BasicTotalDamage": {
+                    "text": "10/40/70/100/130 (+150% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "150% ÚP",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "EmpTotalDamage": {
+                    "text": "15/60/105/150/195 (+225% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                60,
+                                105,
+                                150,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "225% ÚP",
+                            "values": [
+                                2.25
+                            ]
+                        }
+                    ]
+                },
+                "HitDamage": {
+                    "text": "5/20/35/50/65 (+75% ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                20,
+                                35,
+                                50,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% ÚP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RenektonSliceAndDice",
+            "name": "Naporcovat",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                450
+            ],
+            "summary": "Renekton vyrazí vpřed a způsobí poškození všem jednotkám, které se mu postaví do cesty. Když je schopnost posílená, Renekton způsobuje bonusové poškození a snižuje zasaženým cílům hodnotu brnění.",
+            "description": "Renekton se vrhne zvoleným směrem a způsobí 40/70/100/130/160 (+90% bonusového ÚP) bodů fyzického poškození. Za každou zasaženou jednotku s výjimkou šampionů získá 2 jednotek hněvu a za každého šampiona 10 jednotek hněvu. Pokud zasáhne alespoň jednoho protivníka, bude moci tuto schopnost během 4 sek. seslat znovu.\nBonus za hněv: Přeběhnutí z opětovného seslání způsobí 70/115/160/205/250 (+135% bonusového ÚP) bodů fyzického poškození a na 4 sek. připraví cíl o 25/27.5/30/32.5/35% brnění. V tomto případě schopnost nevytváří žádný hněv.",
+            "details": "Za jedno seslání může získat až 30 jednotek hněvu.",
+            "markup": "Renekton se vrhne zvoleným směrem a způsobí <physicalDamage><number of=\"BasicDamage\">40/70/100/130/160 (+90% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>. Za každou zasaženou jednotku s výjimkou šampionů získá <keywordMajor><number of=\"MinionRageGeneration\">2</number> jednotek hněvu</keywordMajor> a za každého šampiona <keywordMajor><number of=\"ChampionRageGeneration\">10</number> jednotek hněvu</keywordMajor>. Pokud zasáhne alespoň jednoho protivníka, bude moci tuto schopnost během <number of=\"DiceTimer\">4</number> sek. <recast>seslat znovu</recast>. <br><br><keywordMajor>Bonus za hněv</keywordMajor>: Přeběhnutí z <recast>opětovného seslání</recast> způsobí <physicalDamage><number of=\"EmpDamage\">70/115/160/205/250 (+135% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a na <number of=\"ShredTimer\">4</number> sek. připraví cíl o <scaleArmor><number of=\"EnragedArmorShred\" unit=\"%\">25/27.5/30/32.5/35%</number> brnění</scaleArmor>. V tomto případě schopnost nevytváří žádný <keywordMajor>hněv</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "40/70/100/130/160"
+                },
+                {
+                    "name": "Posílené poškození",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Míra snížení brnění",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "BaseADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    40,
+                    70,
+                    100,
+                    130,
+                    160
+                ],
+                "BaseDashSpeed": [
+                    750
+                ],
+                "ChampionRageGeneration": [
+                    10
+                ],
+                "DiceTimer": [
+                    4
+                ],
+                "EnragedADRatio": [
+                    1.35
+                ],
+                "EnragedArmorShred": [
+                    25,
+                    27.5,
+                    30,
+                    32.5,
+                    35
+                ],
+                "EnragedBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "FuryMax": [
+                    30
+                ],
+                "MinionRageGeneration": [
+                    2
+                ],
+                "ShredTimer": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BasicDamage": {
+                    "text": "40/70/100/130/160 (+90% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100,
+                                130,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% bonusového ÚP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "DashSpeed": {
+                    "text": "750 (+100% rychlosti pohybu)",
+                    "parts": [
+                        {
+                            "values": [
+                                750
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% rychlosti pohybu",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "EmpDamage": {
+                    "text": "70/115/160/205/250 (+135% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% bonusového ÚP",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RenektonReignOfTheTyrant",
+            "name": "Dominus",
+            "icon": "game/assets/characters/renekton/hud/icons2d/renekton_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                20
+            ],
+            "summary": "Renekton se přemění do podoby tyrana. Získá tak bonus ke zdraví a způsobí poškození okolním nepřátelům. V této podobě získává Renekton hněv pravidelně.",
+            "description": "Renekton se na 15 sek. obklopí temnou energií, čímž získá 300/500/700 maximálního zdraví a 20 jednotek hněvu. Dokud je tato schopnost aktivní, způsobuje 60/150/240 (+10% SS) (+10% bonusového ÚP) bodů magického poškození a vytváří 5 jednotek hněvu za sekundu.",
+            "markup": "Renekton se na <number of=\"BuffDuration\">15</number> sek. obklopí temnou energií, čímž získá <healing><number of=\"HealthGain\">300/500/700</number> maximálního zdraví</healing> a <keywordMajor><number of=\"FuryOnCast\">20</number> jednotek hněvu</keywordMajor>. Dokud je tato schopnost aktivní, způsobuje <magicDamage><number of=\"TotalDamagePerSecond\">60/150/240 (+10% SS) (+10% bonusového ÚP)</number> bodů magického poškození</magicDamage> a vytváří <keywordMajor><number of=\"FuryPerSecond\">5</number> jednotek hněvu</keywordMajor> za sekundu.",
+            "levelUp": [
+                {
+                    "name": "Bonusové zdraví",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Poškození za sekundu",
+                    "text": "60/150/240"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AuraDamagePerSecond": [
+                    60,
+                    150,
+                    240
+                ],
+                "BuffDuration": [
+                    15
+                ],
+                "FuryOnCast": [
+                    20
+                ],
+                "FuryPerSecond": [
+                    5
+                ],
+                "HealthGain": [
+                    300,
+                    500,
+                    700
+                ],
+                "TickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamagePerSecond": {
+                    "text": "60/150/240 (+10% SS) (+10% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                150,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% SS",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% bonusového ÚP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelista",
+        "Odolnost"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02931
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RenektonBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RenektonCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RenektonBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

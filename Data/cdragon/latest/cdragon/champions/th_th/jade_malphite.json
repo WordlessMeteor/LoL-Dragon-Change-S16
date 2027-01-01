@@ -1,0 +1,574 @@
+{
+    "id": 60054,
+    "alias": "Jade_Malphite",
+    "name": "Malphite",
+    "title": "เศษเสี้ยวผืนพสุธา",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60054.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 25.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 513,
+        "healthPerLevel": 90,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MalphiteShield",
+            "name": "Granite Shield",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_graniteshield.png",
+            "ranks": 1,
+            "summary": "Malphite สร้างเกราะหินขึ้นมาเพื่อช่วยรับความเสียหาย หาก Malphite ไม่ถูกโจมตีเป็นเวลาสักพัก เขาจะสร้างเกราะหินขึ้นมาใหม่",
+            "description": "ทุกครั้งที่ Malphite ไม่ได้รับความเสียหายเป็นเวลา 10 วินาที เขาจะสร้างโล่ป้องกันหินขึ้นมาซึ่งรับความเสียหายได้ 10% พลังชีวิตสูงสุด หน่วย",
+            "markup": "ทุกครั้งที่ Malphite ไม่ได้รับความเสียหายเป็นเวลา <number of=\"PassiveCooldown\">10</number> วินาที เขาจะสร้างโล่ป้องกันหินขึ้นมาซึ่งรับความเสียหายได้ <shield><number of=\"TotalShield\">10% พลังชีวิตสูงสุด</number> หน่วย</shield>",
+            "values": {
+                "PassiveCooldown": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "10% พลังชีวิตสูงสุด",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MalphiteSeismicShard",
+            "name": "Seismic Shard",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_seismicshard.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 มานา",
+            "range": [
+                625
+            ],
+            "summary": "Malphite ส่งพลังแห่งปฐพี ผ่านผืนดินไปหาศัตรู สร้างความเสียหาย และขโมยความเร็วเคลื่อนที่ของศัตรู",
+            "description": "สร้างความเสียหายเวท 70/120/170/220/270 (+60% พลังเวท) หน่วย และขโมยความเร็วเคลื่อนที่ 14/17/20/23/26% ของเป้าหมายเป็นเวลา 4 วินาที",
+            "markup": "สร้าง<magicDamage>ความเสียหายเวท <number of=\"QDamageCalc\">70/120/170/220/270 (+60% พลังเวท)</number> หน่วย</magicDamage> และขโมย<speed>ความเร็วเคลื่อนที่ <number of=\"SpeedSteal\" unit=\"%\">14/17/20/23/26%</number></speed> ของเป้าหมายเป็นเวลา <number of=\"SlowDuration\">4</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่",
+                    "text": "14/17/20/23/26%"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "SlowDuration": [
+                    4
+                ],
+                "SpeedSteal": [
+                    14,
+                    17,
+                    20,
+                    23,
+                    26
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/120/170/220/270 (+60% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_MalphiteSeismicShard",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "minSpeed": 1200,
+                    "maxSpeed": 1200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MalphiteObduracy",
+            "name": "Brutal Strikes",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_brutalstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 มานา",
+            "summary": "Malphite โจมตีสร้างความเสียหายใส่ศัตรูทุกตัวด้านหน้า การใช้งาน Brutal Strikes จะเพิ่มเกราะและพลังโจมตีของเขาอย่างมหาศาลเป็นเวลาสั้น ๆ",
+            "description": "ติดตัว: การโจมตีปกติของ Malphite สร้างความเสียหาย 30/38/46/54/62% ของพลังโจมตี ให้กับยูนิตที่อยู่ใกล้เป้าหมาย\nกดใช้: เกราะและพลังโจมตีของ Malphite จะเพิ่มขึ้น 20/25/30/35/40% เป็นเวลา 6 วินาที",
+            "markup": "<spellPassive>ติดตัว: </spellPassive>การโจมตีปกติของ Malphite สร้างความเสียหาย <number of=\"Jade_MalphiteObduracyPercentDamage\" times=\"100\" unit=\"%\">30/38/46/54/62%</number> ของ<physicalDamage>พลังโจมตี</physicalDamage> ให้กับยูนิตที่อยู่ใกล้เป้าหมาย<br><br><spellActive>กดใช้: </spellActive> <scaleArmor>เกราะ</scaleArmor>และ<physicalDamage>พลังโจมตี</physicalDamage>ของ Malphite จะเพิ่มขึ้น <number of=\"ArmorBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> เป็นเวลา <number of=\"BuffDuration\">6</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "ปริมาณการโจมตีกระจาย",
+                    "text": "30/38/46/54/62%"
+                },
+                {
+                    "name": "สัดส่วนโบนัสพลังโจมตี",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "โบนัสเกราะ",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "ADBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ArmorBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Jade_MalphiteObduracyPercentDamage": [
+                    0.3,
+                    0.38,
+                    0.46,
+                    0.54,
+                    0.62
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MalphiteLandslide",
+            "name": "Ground Slam",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_groundslam.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 มานา",
+            "summary": "Malphite ทุบพื้นเพื่อส่งคลื่นสะเทือนที่สร้างความเสียหายเวทตามค่าเกราะของเขา และลดความเร็วโจมตีของศัตรูเป็นระยะสั้น ๆ",
+            "description": "Malphite ทุบพื้นเพื่อสร้างความเสียหายเวท 60/100/140/180/220 (+20% พลังเวท) (+30% เกราะ) หน่วย ให้กับศัตรูรอบ ๆ และลดความเร็วโจมตีของศัตรู 30/35/40/45/50% เป็นเวลา 3 วินาที\nสกิลนี้ได้รับความเสียหายเพิ่มขึ้นเท่ากับ 30% ของเกราะ Malphite",
+            "markup": "Malphite ทุบพื้นเพื่อ<magicDamage>สร้างความเสียหายเวท <number of=\"EDamageCalc\">60/100/140/180/220 (+20% พลังเวท) (+30% เกราะ)</number> หน่วย</magicDamage> ให้กับศัตรูรอบ ๆ และลดความเร็วโจมตีของศัตรู <number of=\"ASReduction\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> เป็นเวลา <number of=\"Duration\">3</number> วินาที<br><br>สกิลนี้ได้รับความเสียหายเพิ่มขึ้นเท่ากับ <number of=\"ArmorScaling_Jade\" times=\"100\" unit=\"%\">30%</number> ของเกราะ Malphite",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "ลดความเร็วโจมตี",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APScaling_Jade": [
+                    0.2
+                ],
+                "ASReduction": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "ArmorScaling_Jade": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/100/140/180/220 (+20% พลังเวท) (+30% เกราะ)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% พลังเวท",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30% เกราะ",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MalphiteUFSlash",
+            "name": "Unstoppable Force",
+            "icon": "game/assets/ux/jade/s3icons/samesized/malphite_unstoppableforce.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "Malphite พุ่งชาร์จเข้าหาพื้นที่เป้าหมาย สร้างความเสียหายและกระแทกลอยใส่ศัตรู",
+            "description": "Malphite พุ่งไปยังพื้นที่เป้าหมาย สร้างความเสียหายเวท 200/300/400 (+100% พลังเวท) หน่วย และกระแทกลอยศัตรูเป็นเวลา 1.5 วินาที",
+            "markup": "Malphite พุ่งไปยังพื้นที่เป้าหมาย สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">200/300/400 (+100% พลังเวท)</number> หน่วย</magicDamage> และ<status>กระแทก</status>ลอยศัตรูเป็นเวลา <number of=\"KnockupDuration\">1.5</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "ความเสียหาย",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ตัวเปิด",
+        "ควบคุมการเคลื่อนไหว"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MalphiteBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MalphiteCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MalphiteBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

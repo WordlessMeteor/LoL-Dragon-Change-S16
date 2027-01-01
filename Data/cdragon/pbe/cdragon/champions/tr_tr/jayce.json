@@ -1,0 +1,1034 @@
+{
+    "id": 126,
+    "alias": "Jayce",
+    "name": "Jayce",
+    "title": "Yarınların Koruyucusu",
+    "roles": [
+        "fighter",
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/126.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 200,
+        "armor": 22,
+        "armorPerLevel": 5,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 4.25,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 109,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 188.8889,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "JaycePassive",
+            "name": "Hextech Kapasitör",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycep_melee.png",
+            "ranks": 1,
+            "summary": "Jayce silah değiştirdiğinde kısa süreliğine hareket hızı kazanır.",
+            "description": "Jayce 1. seviyeden itibaren Merkür Çekici / Merkür Topu yeteneğini kullanarak yakın dövüş ve menzilli silahları arasında geçiş yapabilir. Silah değiştirmek aynı zamanda bütün yeteneklerini de değiştirir ve 0.75 saniyeliğine 30 Hareket Hızı sağlar.",
+            "markup": "Jayce 1. seviyeden itibaren <spellName>Merkür Çekici / Merkür Topu</spellName> yeteneğini kullanarak yakın dövüş ve menzilli silahları arasında geçiş yapabilir. Silah değiştirmek aynı zamanda bütün yeteneklerini de değiştirir ve <number of=\"MovementSpeedDuration\">0.75</number> saniyeliğine <speed><number of=\"FlatMovementSpeed\">30</number> Hareket Hızı</speed> sağlar.",
+            "values": {
+                "FlatMovementSpeed": [
+                    30
+                ],
+                "MovementSpeedDuration": [
+                    0.75
+                ]
+            },
+            "missiles": [
+                {
+                    "spell": "JaycePassiveRangedAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        485.6
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "JayceToTheSkies",
+            "name": "Göklere! / Şok Patlaması",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Çekiç Hali: Rakibin üzerine sıçrar ve fiziksel hasar vererek onu yavaşlatır.\nTop Hali: Rakibin üzerinde (ya da menzili bittiğinde) patlayan ve isabet alan tüm rakiplere fiziksel hasar veren bir elektrik topu ateşler.",
+            "description": "Merkür Çekici: Jayce bir rakibin üzerine atlayarak çevresindeki rakiplere 60/110/160/210/260/310 (+135% ilave SG) Fiziksel Hasar verir ve onları 2 saniyeliğine %35/40/45/50/55/60 yavaşlatır.",
+            "details": "Orman canavarlarına 10 İlave Hasar verir.",
+            "markup": "<keywordMajor>Merkür Çekici:</keywordMajor> Jayce bir rakibin üzerine atlayarak çevresindeki rakiplere <physicalDamage><number of=\"Damage\">60/110/160/210/260/310 (+135% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir ve onları <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"Slow\" times=\"-100\">35/40/45/50/55/60</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "60/110/160/210/260/310"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "16/14/12/10/8/6"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "35/40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260,
+                    310
+                ],
+                "MonsterBonusDamage": [
+                    10
+                ],
+                "Slow": [
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5,
+                    -0.55,
+                    -0.6
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "60/110/160/210/260/310 (+135% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260,
+                                310
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "135% ilave SG",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "JayceShockBlast",
+                    "name": "Şok Patlaması",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jayceq_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        8
+                    ],
+                    "cost": [
+                        55,
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "55/60/65/70/75/80 Mana",
+                    "range": [
+                        1050
+                    ],
+                    "summary": "Rakibin üzerinde (ya da menzili bittiğinde) patlayan ve patlama alanındaki tüm rakiplere fiziksel hasar veren bir elektrik topu ateşler.",
+                    "description": "Merkür Topu: Jayce isabet alan ilk rakibe ve onun çevresindeki rakiplere 80/121/162/203/244/285 (+130% ilave SG) Fiziksel Hasar veren bir elektrik küresi ateşler. Bu küre Hızlandırma Geçidi yeteneğinin içinden geçtiğinde menzil ve hız kazanmanın yanı sıra, verdiği hasarı arttırarak 112/169.4/226.8/284.2/341.6/399 (+182% ilave SG) yapar.",
+                    "details": "Orman canavarlarına 10 İlave Hasar verir.",
+                    "markup": "<keywordMajor>Merkür Topu:</keywordMajor> Jayce isabet alan ilk rakibe ve onun çevresindeki rakiplere <physicalDamage><number of=\"Damage\">80/121/162/203/244/285 (+130% ilave SG)</number> Fiziksel Hasar</physicalDamage> veren bir elektrik küresi ateşler. Bu küre <spellName>Hızlandırma Geçidi</spellName> yeteneğinin içinden geçtiğinde menzil ve hız kazanmanın yanı sıra, verdiği hasarı arttırarak <physicalDamage><number of=\"EmpoweredDamage\">112/169.4/226.8/284.2/341.6/399 (+182% ilave SG)</number></physicalDamage> yapar.",
+                    "levelUp": [
+                        {
+                            "name": "Hasar",
+                            "text": "80/121/162/203/244/285"
+                        },
+                        {
+                            "name": "Mana Bedeli",
+                            "text": "55/60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ADRatio": [
+                            1.3
+                        ],
+                        "BaseDamage": [
+                            80,
+                            121,
+                            162,
+                            203,
+                            244,
+                            285
+                        ],
+                        "EmpowerMultiplier": [
+                            1.4
+                        ],
+                        "MonsterBonusDamage": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "80/121/162/203/244/285 (+130% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        121,
+                                        162,
+                                        203,
+                                        244,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "130% ilave SG",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "EmpoweredDamage": {
+                            "text": "112/169.4/226.8/284.2/341.6/399 (+182% ilave SG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        112,
+                                        169.4,
+                                        226.8,
+                                        284.2,
+                                        341.6,
+                                        399
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "182% ilave SG",
+                                    "values": [
+                                        1.82
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.2143,
+                    "missiles": [
+                        {
+                            "spell": "JayceShockBlastMis",
+                            "speed": 1450,
+                            "width": 70,
+                            "castRange": [
+                                1300
+                            ]
+                        },
+                        {
+                            "spell": "JayceShockBlastWallMis",
+                            "speed": 2350,
+                            "width": 70,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        1050
+                    ],
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                600
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "JayceStaticField",
+            "name": "Şimşek Sahası / Hiper Yük",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                285
+            ],
+            "summary": "Çekiç Hali: Pasif: Her vuruşta Mana yeniler. Aktif: Birkaç saniyeliğine etraftaki rakiplere zarar veren bir elektrik alanı yaratır.\nTop Hali: Birkaç saldırı boyunca Saldırı Hızını azami değere yükselten bir enerji patlaması kazandırır.",
+            "description": "Merkür Çekici - Pasif: Jayce'in Merkür Çekici saldırıları 15/17/19/21/23/25 Mana sağlar.\nMerkür Çekici - Aktif: Jayce 4 saniye boyunca 140/200/260/320/380/440 (+100% YG) Büyü Hasarı veren bir elektrik haresi oluşturur.",
+            "details": "Merkür Topu: Jayce topunu aşırı yükleyerek sonraki 3 saldırısında azami saldırı hızına ulaşır. Bu saldırılar 70/78/86/94/102/110% SG Fiziksel Hasar verir.",
+            "markup": "<keywordMajor>Merkür Çekici - Pasif:</keywordMajor> Jayce'in <keywordMajor>Merkür Çekici</keywordMajor> saldırıları <scaleMana><number of=\"ManaGain\">15/17/19/21/23/25</number> Mana</scaleMana> sağlar.<br><br><keywordMajor>Merkür Çekici - Aktif:</keywordMajor> Jayce <number of=\"Duration\">4</number> saniye boyunca <magicDamage><number of=\"Damage\">140/200/260/320/380/440 (+100% YG)</number> Büyü Hasarı</magicDamage> veren bir elektrik haresi oluşturur.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "140/200/260/320/380/440"
+                },
+                {
+                    "name": "Mana Yenilenmesi",
+                    "text": "15/17/19/21/23/25"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    140,
+                    200,
+                    260,
+                    320,
+                    380,
+                    440
+                ],
+                "Duration": [
+                    4
+                ],
+                "ManaGain": [
+                    15,
+                    17,
+                    19,
+                    21,
+                    23,
+                    25
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "140/200/260/320/380/440 (+100% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                200,
+                                260,
+                                320,
+                                380,
+                                440
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% YG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "JayceHyperCharge",
+                    "name": "Hiper Yük",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycew_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        13,
+                        11.4,
+                        9.8,
+                        8.2,
+                        6.6,
+                        5
+                    ],
+                    "cost": [
+                        40
+                    ],
+                    "costText": "40 Mana",
+                    "range": [
+                        50000
+                    ],
+                    "summary": "Birkaç saldırı boyunca, Saldırı Hızını azami değere yükselten bir enerji patlaması oluşturur.",
+                    "description": "Merkür Topu: Jayce topunu aşırı yükleyerek sonraki 3 saldırısında azami saldırı hızına ulaşır. Bu saldırılar 70/78/86/94/102/110% SG Fiziksel Hasar verir.",
+                    "details": "Merkür Çekici - Pasif: Jayce'in Merkür Çekici saldırıları 15/17/19/21/23/25 Mana sağlar.\nMerkür Çekici - Aktif: Jayce 4 saniye boyunca 140/200/260/320/380/440 (+100% YG) Büyü Hasarı veren bir elektrik haresi oluşturur.",
+                    "markup": "<keywordMajor>Merkür Topu:</keywordMajor> Jayce topunu aşırı yükleyerek sonraki <number of=\"NumAttacks\">3</number> saldırısında azami <attackSpeed>saldırı hızına</attackSpeed> ulaşır. Bu saldırılar <physicalDamage><number of=\"ActualDamage\">70/78/86/94/102/110% SG</number> Fiziksel Hasar</physicalDamage> verir.",
+                    "levelUp": [
+                        {
+                            "name": "Atış Başına Hasar",
+                            "text": "70/78/86/94/102/110%"
+                        },
+                        {
+                            "name": "Bekleme Süresi",
+                            "text": "13/11.4/9.8/8.2/6.6/5"
+                        }
+                    ],
+                    "values": {
+                        "DamagePerc": [
+                            0.7,
+                            0.78,
+                            0.86,
+                            0.94,
+                            1.02,
+                            1.1
+                        ],
+                        "Duration": [
+                            3.6
+                        ],
+                        "NumAttacks": [
+                            3
+                        ],
+                        "PercentIncreasedAS": [
+                            3.6
+                        ]
+                    },
+                    "formulas": {
+                        "ActualDamage": {
+                            "text": "70/78/86/94/102/110% SG",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "70/78/86/94/102/110% SG",
+                                    "values": [
+                                        0.7,
+                                        0.78,
+                                        0.86,
+                                        0.94,
+                                        1.02,
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "URF": {
+                            "values": {
+                                "PercentIncreasedAS": [
+                                    10
+                                ]
+                            }
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "JayceHyperChargeRangedAttack",
+                            "speed": 1800,
+                            "castRange": [
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                485.6,
+                                284.6
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        50000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                285
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "JayceThunderingBlow",
+            "name": "Gürleyen Darbe / Hızlandırma Geçidi",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_melee.png",
+            "ranks": 6,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 Mana",
+            "range": [
+                240
+            ],
+            "summary": "Çekiç Hali: Bir rakibe büyü hasarı verir ve onu kısa bir mesafe geri savurur.\nTop Hali: İçinden geçen tüm takım arkadaşlarının hareket hızlarını arttıran bir Hızlandırma Geçidi ortaya çıkartır. Şok Patlaması geçidin içerisinden ateşlendiğinde atışın hızı, menzili ve hasarı artar.",
+            "description": "Çekiç Hali: Jayce çekicini savurarak hedefini geri savurur ve ona 100% ilave SG artı azami canının %8/10.8/13.6/16.4/19.2/22 kadarına eşdeğer miktarda büyü hasarı verir.",
+            "details": "Çekiç saldırıları orman canavarlarına en fazla 200/300/400/500/600/700 Büyü Hasarı verir.",
+            "markup": "<keywordMajor>Çekiç Hali:</keywordMajor> Jayce çekicini savurarak hedefini <status>geri savurur</status> ve ona <magicDamage><number of=\"FlatDamage\">100% ilave SG</number> artı azami canının %<number of=\"PercHPDamage\" times=\"100\">8/10.8/13.6/16.4/19.2/22</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Azami Can Yüzdesi",
+                    "text": "8/10.8/13.6/16.4/19.2/22%"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "20/18/16/14/12/10"
+                },
+                {
+                    "name": "Canavar Hasar Sınırı",
+                    "text": "200/300/400/500/600/700"
+                }
+            ],
+            "values": {
+                "KnockbackDistance": [
+                    600
+                ],
+                "KnockbackDuration": [
+                    0.35
+                ],
+                "MonsterCap": [
+                    200,
+                    300,
+                    400,
+                    500,
+                    600,
+                    700
+                ],
+                "PercHPDamage": [
+                    0.08,
+                    0.108,
+                    0.136,
+                    0.164,
+                    0.192,
+                    0.22
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "100% ilave SG",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "JayceAccelerationGate",
+                    "name": "Hızlandırma Geçidi",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycee_ranged.png",
+                    "ranks": 6,
+                    "cooldown": [
+                        16
+                    ],
+                    "cost": [
+                        50
+                    ],
+                    "costText": "50 Mana",
+                    "range": [
+                        685
+                    ],
+                    "summary": "Devreye soktuğu Hızlandırma Geçidi, içinden geçen dost şampiyonların hareket hızını arttırır.\nŞok Patlaması geçidin içerisinden ateşlendiğinde hızı, menzili ve hasarı artar.",
+                    "description": "Merkür Topu: Jayce 4 saniye boyunca varlığını koruyan bir hızlandırma geçidi yerleştirir. Bu geçitten geçen takım arkadaşları 3 saniye boyunca azalarak kaybolacak şekilde %35/40/45/50/55/60 Hareket Hızı kazanır.",
+                    "details": "Çekiç Hali: Jayce çekicini savurarak hedefini geri savurur ve ona 100% ilave SG artı azami canının %8/10.8/13.6/16.4/19.2/22 kadarına eşdeğer miktarda büyü hasarı verir.",
+                    "markup": "<keywordMajor>Merkür Topu:</keywordMajor> Jayce <number of=\"Duration\">4</number> saniye boyunca varlığını koruyan bir hızlandırma geçidi yerleştirir. Bu geçitten geçen takım arkadaşları <number of=\"HasteDuration\">3</number> saniye boyunca azalarak kaybolacak şekilde <speed>%<number of=\"MovementSpeed\" times=\"100\">35/40/45/50/55/60</number> Hareket Hızı</speed> kazanır.",
+                    "levelUp": [
+                        {
+                            "name": "Hareket Hızı",
+                            "text": "35/40/45/50/55/60%"
+                        }
+                    ],
+                    "values": {
+                        "Duration": [
+                            4
+                        ],
+                        "GateVisionSegments": [
+                            10
+                        ],
+                        "GateWidth": [
+                            750
+                        ],
+                        "HasteDuration": [
+                            3
+                        ],
+                        "MovementSpeed": [
+                            0.35,
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ],
+                        "ShockBlastAmp": [
+                            0.4
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        685
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                240
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "JayceStanceHtG",
+            "name": "Merkür Topu / Merkür Çekici",
+            "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_ranged.png",
+            "ranks": 3,
+            "cooldown": [
+                6
+            ],
+            "costText": "Bedelsiz",
+            "range": [
+                600
+            ],
+            "summary": "Çekiç Hali: Merkür Çekici'ni Merkür Topu'na dönüştürüp, yeni yetenekler ve menzil verir. Bu formdaki ilk saldırı, hedefin Zırhını ve Büyü Direncini düşürür.\nTop Formu: Merkür Topu'nu Merkür Çekici'ne dönüştürerek yeni yetenekler, Zırh ve Büyü Direnci verir. Bu formda yapılan ilk saldırı ilave büyü hasarı verir.",
+            "description": "Merkür Çekici: Jayce silahını Merkür Topu'na dönüştürerek saldırı menzili ve yeni yetenekler kazanır. Jayce'in bir sonraki saldırısı hedefin zırhını ve büyü direncini 5 saniyeliğine 20/25/30/35% (Seviye 1/6/11/16) eksiltir.",
+            "details": "Merkür Topu: Jayce silahını Merkür Çekici'ne dönüştürerek yakın dövüşçü haline gelir, yeni yetenekler kazanır ve 5/12/19/26 (Seviye 1/6/11/16) (+7.5% ilave SG) Zırh ve Büyü Direnci elde eder. Jayce'in bir sonraki saldırısı fazladan 25/60/95/130 (Seviye 1/6/11/16) (+30% ilave SG) Büyü Hasarı verir.",
+            "markup": "<keywordMajor>Merkür Çekici:</keywordMajor> Jayce silahını <keywordMajor>Merkür Topu</keywordMajor>'na dönüştürerek saldırı menzili ve yeni yetenekler kazanır. Jayce'in bir sonraki saldırısı hedefin <scaleArmor>zırhını</scaleArmor> ve <scaleMR>büyü direncini</scaleMR> <number of=\"ShredDuration\">5</number> saniyeliğine <number of=\"RangedFormShred\" times=\"100\" unit=\"%\">20/25/30/35% (Seviye 1/6/11/16)</number> eksiltir.",
+            "values": {
+                "ADRatio": [
+                    0.3
+                ],
+                "RangedFormRangeIncrease": [
+                    375
+                ],
+                "ShredDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "25/60/95/130 (Seviye 1/6/11/16) (+30% ilave SG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                95,
+                                95,
+                                95,
+                                95,
+                                95,
+                                130,
+                                130,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% ilave SG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "RangedFormShred": {
+                    "text": "20/25/30/35% (Seviye 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.35,
+                                0.35,
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "Resists": {
+                    "text": "5/12/19/26 (Seviye 1/6/11/16) (+7.5% ilave SG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                5,
+                                5,
+                                5,
+                                5,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                26,
+                                26,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% ilave SG",
+                            "values": [
+                                0.075
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "JayceStanceGtH",
+                    "name": "Merkür Topu / Merkür Çekici",
+                    "icon": "game/assets/characters/jayce/hud/icons2d/jaycer_melee.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        6
+                    ],
+                    "costText": "Bedelsiz",
+                    "range": [
+                        600
+                    ],
+                    "summary": "Merkür Topu'nu Merkür Çekici'ne dönüştürür ve yeni yetenekler kazandırarak Zırh ve Büyü Direnci değerlerini arttırır. Bu biçimdeki ilk saldırı, ilave büyü hasarı verir.",
+                    "description": "Merkür Topu: Jayce silahını Merkür Çekici'ne dönüştürerek yakın dövüşçü haline gelir, yeni yetenekler kazanır ve 5/12/19/26 (Seviye 1/6/11/16) (+7.5% ilave SG) Zırh ve Büyü Direnci elde eder. Jayce'in bir sonraki saldırısı fazladan 25/60/95/130 (Seviye 1/6/11/16) (+30% ilave SG) Büyü Hasarı verir.",
+                    "details": "Merkür Çekici: Jayce silahını Merkür Topu'na dönüştürerek saldırı menzili ve yeni yetenekler kazanır. Jayce'in bir sonraki saldırısı hedefin zırhını ve büyü direncini 5 saniyeliğine 20/25/30/35% (Seviye 1/6/11/16) eksiltir.",
+                    "markup": "<keywordMajor>Merkür Topu:</keywordMajor> Jayce silahını <keywordMajor>Merkür Çekici</keywordMajor>'ne dönüştürerek yakın dövüşçü haline gelir, yeni yetenekler kazanır ve <scaleArmor><number of=\"JayceStanceHtG:Resists\">5/12/19/26 (Seviye 1/6/11/16) (+7.5% ilave SG)</number> Zırh</scaleArmor> ve <scaleMR>Büyü Direnci</scaleMR> elde eder. Jayce'in bir sonraki saldırısı fazladan <magicDamage><number of=\"JayceStanceHtG:Damage\">25/60/95/130 (Seviye 1/6/11/16) (+30% ilave SG)</number> Büyü Hasarı</magicDamage> verir.",
+                    "formulas": {
+                        "JayceStanceHtG:Damage": {
+                            "text": "25/60/95/130 (Seviye 1/6/11/16) (+30% ilave SG)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        60,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        95,
+                                        130,
+                                        130,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "30% ilave SG",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "JayceStanceHtG:Resists": {
+                            "text": "5/12/19/26 (Seviye 1/6/11/16) (+7.5% ilave SG)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        12,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        19,
+                                        26,
+                                        26,
+                                        26
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7.5% ilave SG",
+                                    "values": [
+                                        0.075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        600
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Şekil Değiştirme",
+        "Uzun Menzilli"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02459
+        },
+        {
+            "position": "JUNGLE",
+            "share": 0.02148
+        }
+    ],
+    "attack": {
+        "castTime": 0.1443769
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "JayceBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "JayceCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

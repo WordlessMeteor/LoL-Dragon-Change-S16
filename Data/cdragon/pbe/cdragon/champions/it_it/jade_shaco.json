@@ -1,0 +1,736 @@
+{
+    "id": 60035,
+    "alias": "Jade_Shaco",
+    "name": "Shaco",
+    "title": "Il demone giullare",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60035.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 84,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 40,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 350,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShacoPassive",
+            "name": "Tradimento",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "Gli attacchi e le abilità di Shaco infliggono danni bonus alle spalle.",
+            "description": "Gli attacchi e le abilità di Shaco infliggono un 20% di danni bonus alle spalle.",
+            "markup": "Gli attacchi e le abilità di Shaco infliggono un <number of=\"BonusDamagePercent\" times=\"100\" unit=\"%\">20%</number> di danni bonus alle spalle.",
+            "values": {
+                "BonusDamagePercent": [
+                    0.2
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShacoDeceive",
+            "name": "Inganno",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "costText": "90/80/70/60/50 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Shaco diventa invisibile e si teletrasporta alla posizione bersaglio. Il suo prossimo attacco infligge sicuramente un colpo critico.",
+            "description": "Shaco si teletrasporta nelle vicinanze e diventa invisibile per 3.5 secondo/i.\nIl suo primo attacco base entro 6 secondo/i infliggerà un colpo critico, causando 140/160/180/200/220% danni.",
+            "details": "Le unità invisibili non possono essere rivelate, se non dalle torri o da Visione magica.",
+            "markup": "Shaco si teletrasporta nelle vicinanze e diventa <keywordStealth>invisibile</keywordStealth> per <number of=\"StealthDuration\">3.5</number> secondo/i.<br><br>Il suo primo attacco base entro <number of=\"EnhancedAttackDuration\">6</number> secondo/i infliggerà un colpo critico, causando <number of=\"{80835cbf}\" times=\"100\" unit=\"%\">140/160/180/200/220%</number> danni.<br>",
+            "levelUp": [
+                {
+                    "name": "Danni critici",
+                    "text": "140/160/180/200/220%"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "90/80/70/60/50"
+                }
+            ],
+            "values": {
+                "CritDamageBonus": [
+                    -0.6,
+                    -0.4,
+                    -0.2,
+                    0,
+                    0.2
+                ],
+                "CritDamageBonusLevelUpTooltip": [
+                    140,
+                    160,
+                    180,
+                    200,
+                    220
+                ],
+                "EnhancedAttackDuration": [
+                    6
+                ],
+                "StealthDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "{80835cbf}": {
+                    "text": "140/160/180/200/220%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.6,
+                                -0.4,
+                                -0.2,
+                                0,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShacoJackInTheBox",
+            "name": "Scatola Joker a molla",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                425
+            ],
+            "summary": "Shaco crea una Scatola a molla animata nella posizione selezionata, che rimane invisibile in attesa di infliggere paura alle unità vicine e attaccarle.",
+            "description": "Shaco crea una trappola che diventa invisibile dopo 2 secondo/i e dura per 60 secondo/i. Si attiva quando un nemico si avvicina, infliggendo paura ai nemici vicini per 0.5/0.75/1/1.25/1.5 secondo/i.\nUna volta attivata, la trappola spara ai nemici vicini per 5 secondo/i, infliggendo 35/50/65/80/95 (+20% potere magico) danni magici.",
+            "markup": "Shaco crea una trappola che diventa <keywordStealth>invisibile</keywordStealth> dopo <number of=\"StealthTImer\">2</number> secondo/i e dura per <number of=\"TrapDuration\">60</number> secondo/i. Si attiva quando un nemico si avvicina, infliggendo <status>paura</status> ai nemici vicini per <number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number> secondo/i.<br><br>Una volta attivata, la trappola spara ai nemici vicini per <number of=\"TrapTriggeredLifetime\">5</number> secondo/i, infliggendo <magicDamage><number of=\"{77ed806c}\">35/50/65/80/95 (+20% potere magico)</number> danni magici</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "35/50/65/80/95"
+                },
+                {
+                    "name": "Durata paura",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BoxAPScaling_Jade": [
+                    0.2
+                ],
+                "BoxBaseDamage_Jade": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "BoxBonusHP": [
+                    0,
+                    100,
+                    200,
+                    300,
+                    400
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "StealthTImer": [
+                    2
+                ],
+                "TrapDuration": [
+                    60
+                ],
+                "TrapTriggeredLifetime": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{77ed806c}": {
+                    "text": "35/50/65/80/95 (+20% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShacoBoxSpell",
+                    "speed": 1500,
+                    "castRange": [
+                        450
+                    ]
+                }
+            ],
+            "castRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShacoTwoShivPoison",
+            "name": "Due lame del veleno",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Le lame di Shaco avvelenano passivamente i bersagli colpiti, rallentandoli e applicando una probabilità di colpo mancato sui minion. Può lanciare le sue lame per infliggere danni e avvelenare il bersaglio.",
+            "description": "Passiva: quando questa abilità non è in ricarica, gli attacchi di Shaco applicano un rallentamento al bersaglio di un 10/15/20/25/30% per 2 secondo/i. Riduce anche la probabilità che i minion colpiscano di un 20/22.5/25/27.5/30% per 2 secondo/i.\nAttiva: Shaco lancia un pugnale, infliggendo 50/90/130/170/210 (+100% potere magico) (+100% attacco fisico bonus) danni magici al nemico bersaglio e rallentandolo di un 10/15/20/25/30% per 3 secondo/i.",
+            "markup": "<spellPassive>Passiva:</spellPassive> quando questa abilità non è in ricarica, gli attacchi di Shaco applicano un <status>rallentamento</status> al bersaglio di un <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">10/15/20/25/30%</number> per <number of=\"SlowDurationPassive\">2</number> secondo/i. Riduce anche la probabilità che i minion colpiscano di un <number of=\"MissChance\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> per <number of=\"SlowDurationPassive\">2</number> secondo/i.<br><br><spellActive>Attiva:</spellActive> Shaco lancia un pugnale, infliggendo <magicDamage><number of=\"TotalDamage\">50/90/130/170/210 (+100% potere magico) (+100% attacco fisico bonus)</number> danni magici</magicDamage> al nemico bersaglio e <status>rallentandolo</status> di un <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">10/15/20/25/30%</number> per <number of=\"SlowDurationActive\">3</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni lama",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Occasione persa",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "MissChance": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.1,
+                    -0.15,
+                    -0.2,
+                    -0.25,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/90/130/170/210 (+100% potere magico) (+100% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% potere magico",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% attacco fisico bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShacoTwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShacoHallucinateFull",
+            "name": "Allucinazione",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                200
+            ],
+            "summary": "Shaco crea nelle vicinanze un'illusione di se stesso in grado di attaccare i nemici vicini. Alla morte, esplode infliggendo danni ai nemici vicini.",
+            "description": "Shaco svanisce brevemente e riappare con un clone che dura fino a 18 secondo/i. Il clone infligge un 75% dei danni di Shaco e subisce 50% danni in più.\nAlla morte, il clone esplode infliggendo 300/450/600 (+100% potere magico) danni magici ai nemici vicini.",
+            "details": "Il clone può essere controllato usando il tasto Alt e cliccando col destro o rilanciando questa abilità.",
+            "markup": "Shaco svanisce brevemente e riappare con un clone che dura fino a <number of=\"CloneLifetime\">18</number> secondo/i. Il clone infligge un <number of=\"CloneAADamagePercent\" times=\"100\" unit=\"%\">75%</number> dei danni di Shaco e subisce <number of=\"{76c2c8d6}\" times=\"100\" unit=\"%\">50%</number> danni in più.<br><br>Alla morte, il clone esplode infliggendo <magicDamage><number of=\"ExplosionTotalDamage\">300/450/600 (+100% potere magico)</number> danni magici</magicDamage> ai nemici vicini.",
+            "levelUp": [
+                {
+                    "name": "Danno alla morte",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "CloneAADamagePercent": [
+                    0.75
+                ],
+                "CloneIncomingDamagePercent": [
+                    1.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    300,
+                    450,
+                    600
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "ExplosionTotalDamage": {
+                    "text": "300/450/600 (+100% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% potere magico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{76c2c8d6}": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_ShacoHallucinateGuide",
+                    "name": "Allucinazione guidata",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/shaco_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "Nessun costo",
+                    "range": [
+                        20000
+                    ],
+                    "description": "Shaco ordina al suo clone di spostarsi verso la posizione selezionata o attaccare il nemico bersaglio.\nIl clone dura fino a 18 secondi ed esplode quando muore, infliggendo 300/450/600 (+100% potere magico) danni magici ai nemici nelle vicinanze.\nIl clone infligge un 75% dei danni di Shaco e subisce un 150% di danni in più.\nIl clone può essere controllato anche tenendo premuto il tasto Alt e usando il pulsante destro del mouse.",
+                    "markup": "Shaco ordina al suo clone di spostarsi verso la posizione selezionata o attaccare il nemico bersaglio.<br><br>Il clone dura fino a <number of=\"Jade_ShacoHallucinateFull:CloneLifetime\">18</number> secondi ed esplode quando muore, infliggendo <magicDamage><number of=\"Jade_ShacoHallucinateFull:ExplosionTotalDamage\">300/450/600 (+100% potere magico)</number> danni magici</magicDamage> ai nemici nelle vicinanze.<br><br>Il clone infligge un <number of=\"Jade_ShacoHallucinateFull:CloneAADamagePercent\" times=\"100\" unit=\"%\">75%</number> dei danni di Shaco e subisce un <number of=\"Jade_ShacoHallucinateFull:CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">150%</number> di danni in più.<br><br>Il clone può essere controllato anche tenendo premuto il tasto Alt e usando il pulsante destro del mouse.",
+                    "formulas": {
+                        "Jade_ShacoHallucinateFull:CloneAADamagePercent": {
+                            "text": "0.75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:ExplosionTotalDamage": {
+                            "text": "300/450/600 (+100% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        450,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% potere magico",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Furtività",
+        "Evocazione"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

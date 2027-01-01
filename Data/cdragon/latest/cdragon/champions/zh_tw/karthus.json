@@ -1,0 +1,641 @@
+{
+    "id": 30,
+    "alias": "Karthus",
+    "name": "卡爾瑟斯",
+    "title": "死亡頌唱者",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/30.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 450,
+        "armor": 21,
+        "armorPerLevel": 4.7,
+        "attackDamage": 46,
+        "attackDamagePerLevel": 3.25,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.11,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 467,
+        "manaPerLevel": 31,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KarthusDeathDefied",
+            "name": "無視死亡！",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_passive.png",
+            "ranks": 1,
+            "summary": "在死亡後，卡爾瑟斯會進入靈體型態，讓他可以繼續施放技能。",
+            "description": "當卡爾瑟斯陣亡時，他能夠無消耗地使用技能，持續 7 秒。",
+            "markup": "當卡爾瑟斯陣亡時，他能夠無消耗地使用技能，持續 <number of=\"PassiveDuration\">7</number> 秒。",
+            "values": {
+                "PassiveDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveDuration": [
+                            5
+                        ]
+                    },
+                    "description": "當卡爾瑟斯陣亡時，他能夠無消耗地使用技能，持續 5 秒。",
+                    "markup": "當卡爾瑟斯陣亡時，他能夠無消耗地使用技能，持續 <number of=\"PassiveDuration\">5</number> 秒。"
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveDuration": [
+                            5
+                        ]
+                    },
+                    "description": "當卡爾瑟斯陣亡時，他能夠無消耗地使用技能，持續 5 秒。",
+                    "markup": "當卡爾瑟斯陣亡時，他能夠無消耗地使用技能，持續 <number of=\"PassiveDuration\">5</number> 秒。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KarthusLayWasteA1",
+            "name": "荒蕪",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_q.png",
+            "ranks": 5,
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 魔力",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                1
+            ],
+            "range": [
+                875
+            ],
+            "summary": "卡爾瑟斯釋放會延遲的爆破光點，對光點範圍附近的敵人造成傷害。對孤立敵人造成的傷害會提升。",
+            "description": "卡爾瑟斯生成一道魔法爆裂，造成 40/59/78/97/116 (+35% 魔法攻擊) 魔法傷害。如果爆裂只有命中一名敵人，它會轉而造成 80/118/156/194/232 (+70% 魔法攻擊) 魔法傷害。",
+            "markup": "卡爾瑟斯生成一道魔法爆裂，造成 <magicDamage><number of=\"QDamage\">40/59/78/97/116 (+35% 魔法攻擊)</number> 魔法傷害</magicDamage>。如果爆裂只有命中一名敵人，它會轉而造成 <magicDamage><number of=\"QSingleTargetDamage\">80/118/156/194/232 (+70% 魔法攻擊)</number> 魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "40/59/78/97/116"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    40,
+                    59,
+                    78,
+                    97,
+                    116
+                ],
+                "MonsterMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "40/59/78/97/116 (+35% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                59,
+                                78,
+                                97,
+                                116
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔法攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "QSingleTargetDamage": {
+                    "text": "80/118/156/194/232 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                118,
+                                156,
+                                194,
+                                232
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                875
+            ],
+            "displayRange": [
+                875
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KarthusWallOfPain",
+            "name": "痛苦之牆",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_w.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 魔力",
+            "range": [
+                1000
+            ],
+            "summary": "卡爾瑟斯以自身能量創造一道可通過的牆面，任何試圖通過那面牆的敵方單位將會在短時間內降低魔防與跑速。",
+            "description": "卡爾瑟斯製造一道持續5秒的痛苦之牆。想要通過這面牆的敵人，魔防降低25%，持續5秒，並緩速40/50/60/70/80%，在持續時間內衰減至失效。",
+            "markup": "卡爾瑟斯製造一道持續<number of=\"WallDuration\">5</number>秒的痛苦之牆。想要通過這面牆的敵人，魔防降低<scaleMR><number of=\"MagicResistShred\" unit=\"%\">25%</number></scaleMR>，持續<number of=\"DebuffDuration\">5</number>秒，並<status>緩速</status><number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number>，在持續時間內衰減至失效。",
+            "levelUp": [
+                {
+                    "name": "牆面寬度",
+                    "text": "800/900/1000/1100/1200"
+                },
+                {
+                    "name": "降低跑速",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    5
+                ],
+                "MagicResistShred": [
+                    25
+                ],
+                "SlowPercent": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "TT_WallWidth": [
+                    800,
+                    900,
+                    1000,
+                    1100,
+                    1200
+                ],
+                "WallDuration": [
+                    5
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KarthusDefile",
+            "name": "汙染",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                30,
+                42,
+                54,
+                66,
+                78
+            ],
+            "costText": "每秒消耗 30/42/54/66/78 魔力",
+            "range": [
+                550
+            ],
+            "summary": "卡爾瑟斯的被動將會偷取受害者的能量，每獲得一個擊殺將會獲得魔力。卡爾瑟斯還可以讓他所囚禁的生靈圍繞在他身旁，使身邊敵方單位每秒都受到傷害，但會迅速消耗自己的魔力。",
+            "description": "被動：卡爾瑟斯每擊殺一個單位，便會回復10/20/30/40/50魔力。\n啟動：卡爾瑟斯生成一個死靈光環，每秒對鄰近敵軍造成30/50/70/90/110 (+20% 魔法攻擊)魔法傷害。",
+            "markup": "<spellPassive>被動：</spellPassive>卡爾瑟斯每擊殺一個單位，便會回復<scaleMana><number of=\"ManaRestoreOnKill\">10/20/30/40/50</number>魔力</scaleMana>。<br><br><toggle>啟動：</toggle>卡爾瑟斯生成一個死靈光環，每秒對鄰近敵軍造成<magicDamage><number of=\"TotalDPS\">30/50/70/90/110 (+20% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "每秒造成傷害",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "魔力回復",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "30/42/54/66/78"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.2
+                ],
+                "DamagePerSecond": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "ManaRestoreOnKill": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ]
+            },
+            "formulas": {
+                "TotalDPS": {
+                    "text": "30/50/70/90/110 (+20% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔法攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{57456bbc}": {
+                    "text": "7.5/12.5/17.5/22.5/27.5 (+5% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                12.5,
+                                17.5,
+                                22.5,
+                                27.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔法攻擊",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KarthusFallenOne",
+            "name": "安魂曲",
+            "icon": "game/assets/characters/karthus/hud/icons2d/karthus_r.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                10000
+            ],
+            "summary": "在吟唱安魂曲持續 3 秒後，卡爾瑟斯將會對所有敵方英雄造成傷害。",
+            "description": "卡爾瑟斯吟唱引導 3 秒後，對所有敵方英雄造成 200/350/500 (+70% 魔法攻擊) 魔法傷害，無視距離遠近。",
+            "markup": "卡爾瑟斯吟唱引導 3 秒後，對所有敵方英雄造成 <magicDamage><number of=\"TotalDamage\">200/350/500 (+70% 魔法攻擊)</number> 魔法傷害</magicDamage>，無視距離遠近。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    200,
+                    350,
+                    500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            350,
+                            550,
+                            750
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/550/750 (+90% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        550,
+                                        750
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 魔法攻擊",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "卡爾瑟斯吟唱引導 3 秒後，對所有敵方英雄造成 350/550/750 (+90% 魔法攻擊) 魔法傷害，無視距離遠近。",
+                    "markup": "卡爾瑟斯吟唱引導 3 秒後，對所有敵方英雄造成 <magicDamage><number of=\"TotalDamage\">350/550/750 (+90% 魔法攻擊)</number> 魔法傷害</magicDamage>，無視距離遠近。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                10000
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "範圍",
+        "持續輸出"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00702
+        }
+    ],
+    "attack": {
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KarthusBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "KarthusCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "KarthusBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

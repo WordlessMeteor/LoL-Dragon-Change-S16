@@ -1,0 +1,687 @@
+{
+    "id": 60012,
+    "alias": "Jade_Alistar",
+    "name": "亞歷斯塔",
+    "title": "牛頭酋長",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60012.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 3.5,
+        "attackDamage": 58.649998,
+        "attackDamagePerLevel": 3.62,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 544,
+        "healthPerLevel": 102,
+        "healthRegen": 1.62,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AlistarPassive",
+            "name": "蠻牛之力",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_colossalstrength.png",
+            "ranks": 1,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                365
+            ],
+            "summary": "亞歷斯塔施放技能時，他會在幾秒內踐踏附近的單位和防禦塔，並對他踐踏過的單位造成傷害。",
+            "description": "施放技能後，亞歷斯塔會進入鬼步狀態，並在3秒內對鄰近敵軍與建築造成21–72 (等級 1–18) (+30% 魔法攻擊)魔法傷害。",
+            "details": "進入鬼步狀態的單位會忽視與其他單位的碰撞。\n對士兵和野怪造成200%傷害。",
+            "markup": "施放技能後，亞歷斯塔會進入<status>鬼步</status>狀態，並在<number of=\"Duration\">3</number>秒內對鄰近敵軍與建築造成<magicDamage><number of=\"{9ce452fe}\">21–72 (等級 1–18) (+30% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "values": {
+                "APRatio": [
+                    0.1
+                ],
+                "Duration": [
+                    3
+                ],
+                "MinionMonsterDamageMod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "7–24 (等級 1–18) (+10% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 魔法攻擊",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{9ce452fe}": {
+                    "text": "21–72 (等級 1–18) (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                24,
+                                27,
+                                30,
+                                33,
+                                36,
+                                39,
+                                42,
+                                45,
+                                48,
+                                51,
+                                54,
+                                57,
+                                60,
+                                63,
+                                66,
+                                69,
+                                72
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                365
+            ],
+            "displayRange": [
+                365
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AlistarQ",
+            "name": "大地粉碎",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_pulverize.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 魔力",
+            "range": [
+                365
+            ],
+            "summary": "亞歷斯塔猛擊地面，對所有鄰近敵軍造成傷害並將其擊飛。敵軍落地時會被暈眩。",
+            "description": "亞歷斯塔猛擊地面，擊飛敵軍1.5秒並造成60/105/150/195/240 (+80% 魔法攻擊)魔法傷害。",
+            "markup": "亞歷斯塔猛擊地面，<status>擊飛</status>敵軍<number of=\"KnockupDuration\">1.5</number>秒並造成<magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AoERadius": [
+                    375
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                365
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AlistarW",
+            "name": "野蠻衝撞",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_headbutt.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 魔力",
+            "range": [
+                650
+            ],
+            "summary": "亞歷斯塔用頭衝撞目標，造成傷害並擊退目標。",
+            "description": "亞歷斯塔撞向一名敵軍，擊退對方並造成55/110/165/220/275 (+100% 魔法攻擊)魔法傷害。",
+            "markup": "亞歷斯塔撞向一名敵軍，<status>擊</status><status>退</status>對方並造成<magicDamage><number of=\"TotalDamage\">55/110/165/220/275 (+100% 魔法攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "DashSpeed": [
+                    1200
+                ],
+                "KnockBackDistance": [
+                    700
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/110/165/220/275 (+100% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                110,
+                                165,
+                                220,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 魔法攻擊",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AlistarE",
+            "name": "勝利怒吼",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_triumphantroar.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 魔力",
+            "range": [
+                575
+            ],
+            "summary": "亞歷斯塔發出震撼戰吼，治療自身及鄰近友軍。鄰近敵軍死亡會縮短冷卻時間。",
+            "description": "亞歷斯塔發出怒吼，自身回復60/90/120/150/180 (+25% 魔法攻擊)生命，並為鄰近友軍回復45/67.5/90/112.5/135 (+18.75% 魔法攻擊)生命。\n鄰近敵軍死亡會使此技能冷卻時間縮短2秒。",
+            "markup": "亞歷斯塔發出怒吼，自身回復<healing><number of=\"TotalHeal\">60/90/120/150/180 (+25% 魔法攻擊)</number>生命</healing>，並為鄰近友軍回復<healing><number of=\"AllyHeal\">45/67.5/90/112.5/135 (+18.75% 魔法攻擊)</number>生命</healing>。<br><br>鄰近敵軍死亡會使此技能冷卻時間縮短<number of=\"NearbyDeathCDR\">2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "治療",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "AllyHealMod": [
+                    0.75
+                ],
+                "BaseHealAmount": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "NearbyDeathCDR": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AllyHeal": {
+                    "text": "45/67.5/90/112.5/135 (+18.75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                67.5,
+                                90,
+                                112.5,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "18.75% 魔法攻擊",
+                            "values": [
+                                0.1875
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "60/90/120/150/180 (+25% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔法攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                575
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AlistarR",
+            "name": "堅定意志",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_ferocioushowl.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                1
+            ],
+            "summary": "亞歷斯塔發出野性咆嘯，傷害力提升並移除身上所有控場效果，在效果持續期間降低受到的物理與魔法傷害。",
+            "description": "亞歷斯塔立刻淨化所有限制效果，獲得60/75/90物攻，並獲得50/60/70%傷害減免，持續7秒。",
+            "markup": "亞歷斯塔立刻淨化所有<status>限制</status>效果，獲得<physicalDamage><number of=\"BonusDamage\">60/75/90</number>物攻</physicalDamage>，並獲得<number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number>傷害減免，持續<number of=\"RDuration\">7</number>秒。",
+            "levelUp": [
+                {
+                    "name": "物理攻擊",
+                    "text": "60/75/90"
+                },
+                {
+                    "name": "傷害減免",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    60,
+                    75,
+                    90
+                ],
+                "RDamageReduction": [
+                    50,
+                    60,
+                    70
+                ],
+                "RDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RDamageReduction": [
+                            50,
+                            60,
+                            70
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "RDuration": [
+                            3.5
+                        ]
+                    },
+                    "description": "亞歷斯塔立刻淨化所有限制效果，獲得60/75/90物攻，並獲得50/60/70%傷害減免，持續3.5秒。",
+                    "markup": "亞歷斯塔立刻淨化所有<status>限制</status>效果，獲得<physicalDamage><number of=\"BonusDamage\">60/75/90</number>物攻</physicalDamage>，並獲得<number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number>傷害減免，持續<number of=\"RDuration\">3.5</number>秒。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "控場",
+        "開戰先鋒"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AlistarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AlistarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AlistarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,609 @@
+{
+    "id": 60001,
+    "alias": "Jade_Annie",
+    "name": "Annie",
+    "title": "ธิดาแห่งความมืด",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60001.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16.5,
+        "armorPerLevel": 4,
+        "attackDamage": 50.625,
+        "attackDamagePerLevel": 2.625,
+        "attackRange": 625,
+        "attackSpeed": 0.579,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.579,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 460,
+        "healthPerLevel": 76,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AnniePassive",
+            "name": "Pyromania",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_passive.png",
+            "ranks": 1,
+            "summary": "สกิลโจมตีของ Annie จะทำให้เป้าหมายติดสตันเป็นบางครั้ง",
+            "description": "หลังจากร่ายสกิลครบ 4 ครั้ง สกิลโจมตีครั้งถัดไปของ Annie จะสตันเป้าหมาย 1.75 วินาที",
+            "markup": "หลังจากร่ายสกิลครบ <number of=\"MaxStacks\">4</number> ครั้ง สกิลโจมตีครั้งถัดไปของ Annie จะ<status>สตัน</status>เป้าหมาย <number of=\"StunDuration\">1.75</number> วินาที",
+            "values": {
+                "MaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.75",
+                    "parts": [
+                        {
+                            "values": [
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AnnieQ",
+            "name": "Disintegrate",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 มานา",
+            "range": [
+                625
+            ],
+            "summary": "Annie ปาลูกบอลไฟ สร้างความเสียหาย และจะได้รับมานาคืน หากสกิลนี้สังหารเป้าหมาย",
+            "description": "Annie ปาลูกบอลไฟ สร้างความเสียหายเวท 90/130/170/210/250 (+75% พลังเวท) หน่วย หาก Disintegrate สังหารเป้าหมายได้ จะคืนมานาที่ใช้ไป",
+            "markup": "Annie ปาลูกบอลไฟ สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">90/130/170/210/250 (+75% พลังเวท)</number> หน่วย</magicDamage> หาก <spellName>Disintegrate</spellName> สังหารเป้าหมายได้ จะคืนมานาที่ใช้ไป",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "90/130/170/210/250"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    90,
+                    130,
+                    170,
+                    210,
+                    250
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/130/170/210/250 (+75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                130,
+                                170,
+                                210,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% พลังเวท",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AnnieQ",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AnnieW",
+            "name": "Incinerate",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Annie ยิงไฟออกมาเป็นรูปกรวย สร้างความเสียหายแก่ศัตรูทุกตัวในพื้นที่",
+            "description": "ยิงไฟออกมาเป็นรูปกรวย สร้างความเสียหายเวท 85/135/185/235/285 (+80% พลังเวท) หน่วยให้กับศัตรูทุกตัวในพื้นที่",
+            "markup": "ยิงไฟออกมาเป็นรูปกรวย สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">85/135/185/235/285 (+80% พลังเวท)</number> หน่วย</magicDamage>ให้กับศัตรูทุกตัวในพื้นที่",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "85/135/185/235/285"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    85,
+                    135,
+                    185,
+                    235,
+                    285
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/135/185/235/285 (+80% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                135,
+                                185,
+                                235,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% พลังเวท",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AnnieE",
+            "name": "Molten Shield",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 มานา",
+            "range": [
+                800
+            ],
+            "summary": "เพิ่มเกราะและต้านทานเวทให้แก่ Annie และสร้างความเสียหายแก่ศัตรูที่โจมตีปกติใส่ Annie",
+            "description": "Annie สร้างโล่ป้องกันแห่งเปลวไฟขึ้นมาล้อมรอบตัวเอง เพิ่มเกราะและต้านทานเวท 20/30/40/50/60 หน่วย เป็นเวลา 5 วินาที ศัตรูที่โจมตี Annie จะได้รับความเสียหายเวท 20/30/40/50/60 (+20% พลังเวท) หน่วย",
+            "markup": "Annie สร้างโล่ป้องกันแห่งเปลวไฟขึ้นมาล้อมรอบตัวเอง เพิ่ม<scaleArmor>เกราะ</scaleArmor>และ<scaleMR>ต้านทานเวท <number of=\"Resistances\">20/30/40/50/60</number> หน่วย</scaleMR> เป็นเวลา <number of=\"ShieldDuration\">5</number> วินาที ศัตรูที่โจมตี Annie จะได้รับ<magicDamage>ความเสียหายเวท <number of=\"DamageReturn\">20/30/40/50/60 (+20% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "โบนัสเกราะ",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "โบนัสต้านทานเวท",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "DamageReflection": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "Resistances": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "DamageReturn": {
+                    "text": "20/30/40/50/60 (+20% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% พลังเวท",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AnnieR",
+            "name": "Summon: Tibbers",
+            "icon": "game/assets/characters/jade_annie/hud/icons2d/jade_annie_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                600
+            ],
+            "summary": "Annie เสกให้ตุ๊กตาหมี Tibbers มีชีวิต สร้างความเสียหายให้กับยูนิตในพื้นที่ โดย Tibbers สามารถโจมตีและเผาผลาญศัตรูใกล้เคียงได้อีกด้วย",
+            "description": "Tibbers จะปรากฏตัวออกมาพร้อมกับเปลวเพลิง สร้างความเสียหายเวท 200/325/450 (+70% พลังเวท) หน่วย ให้กับศัตรูในพื้นที่เป้าหมาย\nใน 45 วินาทีถัดไป Tibbers จะไล่ล่าศัตรูและสร้างความเสียหายเวท 35 (+20% พลังเวท) หน่วยต่อวินาที ให้กับศัตรูใกล้เคียง",
+            "details": "สามารถควบคุม Tibbers ได้ด้วยการกดปุ่ม alt ค้างไว้แล้วคลิกขวา หรือกดใช้สกิลนี้อีกครั้ง",
+            "markup": "Tibbers จะปรากฏตัวออกมาพร้อมกับเปลวเพลิง สร้าง<magicDamage>ความเสียหายเวท <number of=\"InitialBurstDamage\">200/325/450 (+70% พลังเวท)</number> หน่วย</magicDamage> ให้กับศัตรูในพื้นที่เป้าหมาย<br><br>ใน <number of=\"TibbersLifetime\">45</number> วินาทีถัดไป Tibbers จะไล่ล่าศัตรูและสร้าง<magicDamage>ความเสียหายเวท <number of=\"TibbersAuraDamage\">35 (+20% พลังเวท)</number> หน่วย</magicDamage>ต่อวินาที ให้กับศัตรูใกล้เคียง",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "พลังชีวิตของ Tibbers",
+                    "text": "1200/2100/3000"
+                },
+                {
+                    "name": "เกราะและต้านทานเวทของ Tibbers",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "พลังโจมตีของ Tibbers",
+                    "text": "80/105/130"
+                }
+            ],
+            "values": {
+                "AuraDamage": [
+                    35
+                ],
+                "Health": [
+                    1200,
+                    2100,
+                    3000
+                ],
+                "InitialDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "TibbersAA": [
+                    80,
+                    105,
+                    130
+                ],
+                "TibbersAttackSpeedDecay": [
+                    -0.1
+                ],
+                "TibbersLifetime": [
+                    45
+                ],
+                "TibbersTotalResists": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "formulas": {
+                "InitialBurstDamage": {
+                    "text": "200/325/450 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TibbersAuraDamage": {
+                    "text": "35 (+20% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% พลังเวท",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "อัญเชิญยูนิต",
+        "ความเสียหายฉับพลัน"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.33816022,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AnnieBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AnnieCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AnnieBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

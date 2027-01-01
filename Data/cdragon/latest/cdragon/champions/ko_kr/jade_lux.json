@@ -1,0 +1,695 @@
+{
+    "id": 60099,
+    "alias": "Jade_Lux",
+    "name": "럭스",
+    "title": "광명의 소녀",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60099.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 16,
+        "armorPerLevel": 4,
+        "attackDamage": 53.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 424,
+        "healthPerLevel": 79,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 300,
+        "manaPerLevel": 50,
+        "manaRegen": 1.32,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LuxIlluminationPassive",
+            "name": "광채",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxilluminatingfraulein.png",
+            "ranks": 1,
+            "summary": "럭스의 공격 스킬은 대상을 빛의 에너지로 가득 채웁니다. 럭스가 다음 기본 공격을 가할 때 이 에너지를 불태워 추가 마법 피해를 입힙니다.",
+            "description": "공격 스킬에 맞은 적에게 6초 동안 빛의 에너지가 주입됩니다. 럭스의 기본 공격은 빛의 에너지를 소모하여 20–190 (레벨 1–18)의 마법 피해를 입힙니다.",
+            "markup": "공격 스킬에 맞은 적에게 <number of=\"DebuffDuration\">6</number>초 동안 <keyword>빛의 에너지</keyword>가 주입됩니다. 럭스의 기본 공격은 <keyword>빛의 에너지</keyword>를 소모하여 <magicDamage><number of=\"TotalDamage\">20–190 (레벨 1–18)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "values": {
+                "DebuffDuration": [
+                    6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20–190 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LuxLightBinding",
+            "name": "빛의 속박",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxcrashingblitz2.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 마나",
+            "range": [
+                1175
+            ],
+            "summary": "럭스가 빛의 구체를 발사하여 최대 2명의 적 유닛을 속박하고 피해를 입힙니다.",
+            "description": "럭스가 빛의 구체를 발사하여 처음 적중한 적을 2초 동안 속박하고 60/110/160/210/260 (+70% 주문력)의 마법 피해를 입힙니다. 두 번째로 적중한 적은 30/55/80/105/130 (+35% 주문력)의 피해를 받고 1초 동안 속박됩니다.",
+            "markup": "럭스가 빛의 구체를 발사하여 처음 적중한 적을 2초 동안 <status>속박</status>하고 <magicDamage><number of=\"TotalDamageTT\">60/110/160/210/260 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. 두 번째로 적중한 적은 <magicDamage><number of=\"{0cd0a5b3}\">30/55/80/105/130 (+35% 주문력)</number></magicDamage>의 피해를 받고 1초 동안 <status>속박</status>됩니다.",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamageTT": {
+                    "text": "60/110/160/210/260 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{0cd0a5b3}": {
+                    "text": "30/55/80/105/130 (+35% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 주문력",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuxLightBindingDummy",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                },
+                {
+                    "spell": "Jade_LuxLightBindingMis",
+                    "speed": 1200,
+                    "width": 70,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1175
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LuxPrismaticWave",
+            "name": "프리즘 보호막",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxprismawrap.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 마나",
+            "range": [
+                1150
+            ],
+            "summary": "럭스가 마법봉을 던져, 적중한 아군 주변의 빛을 굴절시켜 적의 공격으로부터 보호합니다.",
+            "description": "럭스가 마법봉을 지정한 위치로 던졌다가 다시 받습니다. 마법봉은 자신과 경로상에 있는 모든 아군 챔피언에게 3초 동안 80/105/130/155/180 (+35% 주문력)의 피해를 흡수하는 보호막을 씌웁니다.",
+            "markup": "럭스가 마법봉을 지정한 위치로 던졌다가 다시 받습니다. 마법봉은 자신과 경로상에 있는 모든 아군 챔피언에게 3초 동안 <shield><number of=\"TotalShieldTT\">80/105/130/155/180 (+35% 주문력)</number>의 피해를 흡수</shield>하는 <shield>보호막</shield>을 씌웁니다.",
+            "levelUp": [
+                {
+                    "name": "보호막 흡수량",
+                    "text": "80/105/130/155/180"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseShieldAmount": [
+                    80,
+                    105,
+                    130,
+                    155,
+                    180
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalShieldTT": {
+                    "text": "80/105/130/155/180 (+35% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                105,
+                                130,
+                                155,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 주문력",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuxPrismaticWaveMissile",
+                    "speed": 1400,
+                    "width": 110,
+                    "castRange": [
+                        1175
+                    ]
+                },
+                {
+                    "spell": "Jade_LuxPrismaticWaveReturn",
+                    "speed": 1400,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "Jade_LuxPrismaticWaveReturnDead",
+                    "speed": 1400,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LuxLightStrikeKugel",
+            "name": "광휘의 특이점",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxlightstrikekugel.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                70,
+                85,
+                100,
+                115,
+                130
+            ],
+            "costText": "70/85/100/115/130 마나",
+            "range": [
+                1000
+            ],
+            "summary": "지정한 지역에 뒤틀린 빛의 구체를 띄워 주변 적을 둔화시킵니다. 럭스는 이 구체를 폭발시켜 광역 피해를 입힐 수 있습니다.",
+            "description": "럭스가 빛의 구역을 생성하여, 적을 20/24/28/32/36% 둔화시키고 주변을 드러냅니다. 빛의 구역은 5초 후 폭발하여 60/105/150/195/240 (+60% 주문력)의 마법 피해를 입힙니다.\n재사용하면 더 빨리 폭발시킬 수 있습니다.",
+            "markup": "럭스가 빛의 구역을 생성하여, 적을 <number of=\"SlowPercent\" unit=\"%\">20/24/28/32/36%</number> <status>둔화</status>시키고 주변을 드러냅니다. 빛의 구역은 <number of=\"SlowZoneDuration\">5</number>초 후 폭발하여 <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br><recast>재사용</recast>하면 더 빨리 폭발시킬 수 있습니다.",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "이동 둔화",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/85/100/115/130"
+                }
+            ],
+            "values": {
+                "AOEradius": [
+                    350
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "Damage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "ECooldown": [
+                    10
+                ],
+                "SlowPercent": [
+                    20,
+                    24,
+                    28,
+                    32,
+                    36
+                ],
+                "SlowZoneDuration": [
+                    5
+                ],
+                "VisionRadius": [
+                    650
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{ee9714e4}": {
+                    "text": "-0.2/-0.24/-0.28/-0.32/-0.36",
+                    "parts": [
+                        {
+                            "values": [
+                                -0.2,
+                                -0.24,
+                                -0.28,
+                                -0.32,
+                                -0.36
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LuxLightStrikeKugel",
+                    "speed": 1300,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LuxR",
+            "name": "최후의 섬광",
+            "icon": "game/assets/ux/jade/s3icons/samesized/luxfinalefunkeln.png",
+            "ranks": 3,
+            "cooldown": [
+                80,
+                60,
+                40
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                3340
+            ],
+            "summary": "럭스가 에너지를 모은 다음 빛줄기를 발사하여 범위 내에 있는 모든 대상에게 피해를 입힙니다. 또한 기본 지속 효과를 발동하고 광채 효과의 지속시간을 초기화합니다.",
+            "description": "정신을 집중하여 눈부신 광선을 발사해 일직선상에 있는 모든 적에게 300/400/500 (+85% 주문력)의 마법 피해를 입힙니다. 최후의 섬광은 광채의 효과를 발동하고 재사용 대기시간을 초기화합니다.",
+            "markup": "정신을 집중하여 눈부신 광선을 발사해 일직선상에 있는 모든 적에게 <magicDamage><number of=\"TotalDamage\">300/400/500 (+85% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다. <spellName>최후의 섬광</spellName>은 <spellName>광채</spellName>의 효과를 발동하고 재사용 대기시간을 초기화합니다.",
+            "levelUp": [
+                {
+                    "name": "기본 피해량",
+                    "text": "300/400/500"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "80/60/40"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "Damage": [
+                    300,
+                    400,
+                    500
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "300/400/500 (+85% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                400,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% 주문력",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3340
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "폭발적 피해",
+        "장거리"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.25,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LuxBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LuxCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LuxBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,808 @@
+{
+    "id": 2,
+    "alias": "Olaf",
+    "name": "Olaf",
+    "title": "a rettenthetetlen viking",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.7,
+        "attackRange": 125,
+        "attackSpeed": 0.72,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 119,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 316,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OlafBerzerkerRage",
+            "name": "Vikingharag",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafp.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "Olaf a hiányzó életereje alapján támadási sebességre és életlopásra tesz szert.",
+            "description": "Olaf a hiányzó életereje alapján legfeljebb 50–100% (Szint 1–18) támadási sebességre és 8–25% (Szint 1–18) életlopásra tesz szert.",
+            "details": "30%-os életerőnél éri el a maximális értéket",
+            "markup": "Olaf a hiányzó életereje alapján legfeljebb <attackSpeed><number of=\"MaxAttackSpeed\" times=\"100\" unit=\"%\">50–100% (Szint 1–18)</number> támadási sebességre</attackSpeed> és <number of=\"MaxLifeSteal\" times=\"100\" unit=\"%\">8–25% (Szint 1–18)</number> életlopásra tesz szert.",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.009
+                ],
+                "MaxStatsThreshold": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxAttackSpeed": {
+                    "text": "50–100% (Szint 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.521176,
+                                0.543382,
+                                0.566618,
+                                0.590882,
+                                0.616176,
+                                0.6425,
+                                0.669853,
+                                0.698235,
+                                0.727647,
+                                0.758088,
+                                0.789559,
+                                0.822059,
+                                0.855588,
+                                0.890147,
+                                0.925735,
+                                0.962353,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaxLifeSteal": {
+                    "text": "8–25% (Szint 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0872,
+                                0.09475,
+                                0.10265,
+                                0.1109,
+                                0.1195,
+                                0.12845,
+                                0.13775,
+                                0.1474,
+                                0.1574,
+                                0.16775,
+                                0.17845,
+                                0.1895,
+                                0.2009,
+                                0.21265,
+                                0.22475,
+                                0.2372,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "OlafAxeThrowCast",
+            "name": "Hullámtörés",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafq.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Olaf a kijelölt helyre hajít egy fejszét, amely sebzi az útjába eső ellenfeleket, és csökkenti a páncéljukat és a mozgási sebességüket. Ha Olaf felveszi a fejszét, a képesség töltési ideje nullázódik.",
+            "description": "Olaf elhajít egy fejszét, amellyel 70/120/170/220/270 (+100% bónusz sebzés) fizikai sebzést okoz, és (a megtett távolságtól függően) legfeljebb 3 másodpercre 30/35/40/45/50%-kal lelassítja a célpontját. Az eltalált hősök 4 másodpercre elveszítik páncéljuk 20%-át.\nHa Olaf felveszi a fejszét, a képesség töltési ideje 2.5 másodpercre csökken, vagy nullázódik, ha 2.5 másodpercnél kevesebb van hátra.",
+            "details": "A szörnyeknek 20/45/70/95/120 bónusz sebzést okoz.",
+            "markup": "Olaf elhajít egy fejszét, amellyel <physicalDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és (a megtett távolságtól függően) legfeljebb <number of=\"MaxSlowDuration\">3</number> másodpercre <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>-kal <status>lelassítja</status> a célpontját. Az eltalált hősök <number of=\"DebuffDuration\">4</number> másodpercre elveszítik <scaleArmor>páncéljuk <number of=\"ShredAmount\" times=\"100\" unit=\"%\">20%</number>-át</scaleArmor>.<br><br>Ha Olaf felveszi a fejszét, a képesség töltési ideje <number of=\"TooltipCDRefund\">2.5</number> másodpercre csökken, vagy nullázódik, ha <number of=\"TooltipCDRefund\">2.5</number> másodpercnél kevesebb van hátra.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Szörnyek elleni sebzés",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Manaköltség",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxSlowDistance": [
+                    800
+                ],
+                "MaxSlowDuration": [
+                    3
+                ],
+                "MinSlowDistance": [
+                    400
+                ],
+                "MinSlowDuration": [
+                    1
+                ],
+                "MinimumCooldown": [
+                    2.5
+                ],
+                "MinimumRange": [
+                    425
+                ],
+                "MonsterDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "ShredAmount": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TooltipCDRefund": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "OlafAxeThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "OlafAxeThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OlafFrenziedStrikes",
+            "name": "Bekeményítés",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafw.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Olaf támadási sebessége megnő, és szerez egy pajzsot.",
+            "description": "Olaf 5 másodpercre 40/50/60/70/80% támadási sebességet és 2.5 másodpercre 10/40/70/100/130 plusz a hiányzó életerejének 17.5%-val megegyező erejű pajzsot (30% életerő alatt maximum 10/40/70/100/130 (+12.25% maximális életerő) pajzsot) kap.",
+            "markup": "Olaf <number of=\"Duration\">5</number> másodpercre <attackSpeed><number of=\"Attackspeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> támadási sebességet</attackSpeed> és <number of=\"ShieldDuration\">2.5</number> másodpercre <shield><number of=\"BaseShield\">10/40/70/100/130</number> plusz a hiányzó életerejének <number of=\"ShieldPercMissingHP\" times=\"100\" unit=\"%\">17.5%</number>-val megegyező erejű pajzsot (<number of=\"ThresholdForMax\" times=\"100\" unit=\"%\">30%</number> életerő alatt maximum <number of=\"MaxShieldCalc\">10/40/70/100/130 (+12.25% maximális életerő)</number> pajzsot)</shield> kap.",
+            "levelUp": [
+                {
+                    "name": "Támadási sebesség",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Alappajzs",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "Attackspeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "BaseShield": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "Duration": [
+                    5
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldPercMissingHP": [
+                    0.175
+                ],
+                "ThresholdForMax": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxShieldCalc": {
+                    "text": "10/40/70/100/130 (+12.25% maximális életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.25% maximális életerő",
+                            "values": [
+                                0.1225
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "10/40/70/100/130 (+17.5% hiányzó életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "missing health",
+                            "text": "17.5% hiányzó életerő",
+                            "values": [
+                                0.175
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OlafRecklessStrike",
+            "name": "Kétélű suhintás",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafe.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "A költsége 28/46/64/82/100 (+20% sebzés) életerő",
+            "range": [
+                325
+            ],
+            "summary": "Olaf olyan erővel támad, hogy saját magát és a célpontját is tényleges sebzés éri. Az elveszített életerőt azonnal visszakapja, ha a támadás végzett a célponttal.",
+            "description": "Olaf vadul meglengeti fejszéjét, 70/115/160/205/250 (+50% sebzés) tényleges sebzést okozva ezzel a célpontjának. Ha az ellenfél meghal, a költsége megtérül.\nA támadások 1 másodperccel csökkentik a képesség töltési idejét, ami 2 másodpercre növekszik, ha szörnyeket támad.",
+            "details": "A bónusz támadási sebesség mostantól csökkenti az elsütési időt.",
+            "markup": "Olaf vadul meglengeti fejszéjét, <trueDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% sebzés)</number> tényleges sebzést</trueDamage> okozva ezzel a célpontjának. Ha az ellenfél meghal, a költsége megtérül.<br><br>A támadások 1 másodperccel csökkentik a képesség töltési idejét, ami 2 másodpercre növekszik, ha szörnyeket támad.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseHealthCost": [
+                    28,
+                    46,
+                    64,
+                    82,
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    125
+                ],
+                "Cast_Time_Base": [
+                    0.25
+                ],
+                "Cast_Time_Min": [
+                    0.175
+                ],
+                "ChampionRefresh": [
+                    1
+                ],
+                "HealthCostADRatio": [
+                    0.2
+                ],
+                "HealthCostPercent": [
+                    0.4
+                ],
+                "MonsterRefresh": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthCostCalc": {
+                    "text": "28/46/64/82/100 (+20% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{fcf1daee}": {
+                    "text": "28/46/64/82/100 (+20% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OlafRagnarok",
+            "name": "Ragnarok",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Olaf páncélja és a varázsellenállása passzívan nő. A képesség aktiválásával immunissá válik a bénító hatásokra, amíg folytatja a támadást.",
+            "description": "Passzív: Olaf páncélja 10/15/20, varázsellenállása 10/15/20 ponttal nő.\nAktív: Olaf megszabadítja magát minden mozgásképtelenné tévő és bénító hatástól, és 3 másodpercre immunissá válik ezekre. Miközben ez a képesség aktív, Olaf 10/20/30 (+25% sebzés) sebzésre tesz szert. Ha támadással vagy a Kétélű suhintással eltalálsz egy hőst, a képesség időtartama 2.5 másodperccel megnő.\nEmellett Olaf 1 másodpercre 20/45/70% mozgási sebességet kap, ha ellenséges hősök felé halad.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Olaf <scaleArmor>páncélja <number of=\"Resists\">10/15/20</number></scaleArmor>, <scaleMR>varázsellenállása <number of=\"Resists\">10/15/20</number></scaleMR> ponttal nő.<br><br><spellActive>Aktív:</spellActive> Olaf megszabadítja magát minden <status>mozgásképtelenné</status> tévő és <status>bénító</status> hatástól, és <number of=\"Duration\">3</number> másodpercre immunissá válik ezekre. Miközben ez a képesség aktív, Olaf <scaleAD><number of=\"AD\">10/20/30 (+25% sebzés)</number> sebzésre</scaleAD> tesz szert. Ha támadással vagy a <spellName>Kétélű suhintással</spellName> eltalálsz egy hőst, a képesség időtartama <number of=\"DurationExtension\">2.5</number> másodperccel megnő.<br><br>Emellett Olaf <number of=\"HasteDuration\">1</number> másodpercre <speed><number of=\"Haste\" times=\"100\" unit=\"%\">20/45/70%</number> mozgási sebességet</speed> kap, ha ellenséges hősök felé halad.",
+            "levelUp": [
+                {
+                    "name": "Páncél és varázsellenállás",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "20/45/70"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "DurationExtension": [
+                    2.5
+                ],
+                "FlatAD": [
+                    10,
+                    20,
+                    30
+                ],
+                "Haste": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "PercentTotalADAmp": [
+                    0.25
+                ],
+                "Resists": [
+                    10,
+                    15,
+                    20
+                ]
+            },
+            "formulas": {
+                "AD": {
+                    "text": "10/20/30 (+25% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% sebzés",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OlafRagnarokPassiveBuff",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Párbajhős",
+        "Öngyógyítás"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01583
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

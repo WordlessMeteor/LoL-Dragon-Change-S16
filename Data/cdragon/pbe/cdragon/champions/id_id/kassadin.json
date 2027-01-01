@@ -1,0 +1,989 @@
+{
+    "id": 38,
+    "alias": "Kassadin",
+    "name": "Kassadin",
+    "title": "the Void Walker",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/38.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 150,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 113,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 87,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VoidStone",
+            "name": "Void Stone",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_passive.png",
+            "ranks": 1,
+            "summary": "Kassadin menerima lebih sedikit magic damage dan mengabaikan tabrakan unit.",
+            "description": "Kassadin menerima 10% lebih sedikit magic damage dan terkena Ghost.",
+            "details": "Unit yang terkena efek Ghost bisa melewati unit lain.",
+            "markup": "Kassadin menerima <number of=\"DamageReductionPercent\" times=\"100\" unit=\"%\">10%</number> lebih sedikit magic damage dan terkena Ghost.",
+            "values": {
+                "DamageReductionPercent": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NullLance",
+            "name": "Null Sphere",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Kassadin menembakkan orb energi void ke target, menghasilkan damage dan mengganggu channel. Energi berlebih terbentuk di sekelilingnya, memberikan shield sementara yang menyerap magic damage.",
+            "description": "Kassadin menembakkan orb energi void ke target, menghasilkan 65/95/125/155/185 (+80% AP) magic damage dan mengganggu channel. Kassadin juga mendapatkan 80/110/140/170/200 (+30% AP) Magic Shield selama 1,5 detik.",
+            "markup": "Kassadin menembakkan orb energi void ke target, menghasilkan <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+80% AP)</number> magic damage</magicDamage> dan mengganggu channel. Kassadin juga mendapatkan <shield><number of=\"TotalShield\">80/110/140/170/200 (+30% AP)</number> Magic Shield</shield> selama 1,5 detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Jumlah Shield",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "ShieldAmount": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/110/140/170/200 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/130/160/190/220 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin menembakkan orb energi void ke target, menghasilkan 100/130/160/190/220 (+80% AP) magic damage dan mengganggu channel. Kassadin juga mendapatkan 80/110/140/170/200 (+30% AP) Magic Shield selama 1,5 detik.",
+                    "markup": "Kassadin menembakkan orb energi void ke target, menghasilkan <magicDamage><number of=\"TotalDamage\">100/130/160/190/220 (+80% AP)</number> magic damage</magicDamage> dan mengganggu channel. Kassadin juga mendapatkan <shield><number of=\"TotalShield\">80/110/140/170/200 (+30% AP)</number> Magic Shield</shield> selama 1,5 detik."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NullLance",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NetherBlade",
+            "name": "Nether Blade",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                1
+            ],
+            "costText": "1 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Pasif: Basic attack Kassadin menghasilkan magic damage bonus. Aktif: Basic attack Kassadin berikutnya menghasilkan magic damage bonus yang signifikan dan memulihkan Mana.",
+            "description": "Pasif: Serangan Kassadin menghasilkan 25 (+10% AP) magic damage tambahan.\nAktif: Kassadin melakukan charge pada pedangnya, menyebabkan Serangan berikutnya menghasilkan 50/75/100/125/150 (+80% AP) magic damage dan memulihkan 4/4.5/5/5.5/6% Mana yang hilang, meningkat hingga 20/22.5/25/27.5/30% terhadap champion.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Serangan Kassadin menghasilkan <magicDamage><number of=\"OnHitDamage\">25 (+10% AP)</number> magic damage</magicDamage> tambahan.<br><br><spellActive>Aktif:</spellActive> Kassadin melakukan charge pada pedangnya, menyebabkan Serangan berikutnya menghasilkan <magicDamage><number of=\"ActiveDamage\">50/75/100/125/150 (+80% AP)</number> magic damage</magicDamage> dan memulihkan <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> Mana yang hilang</scaleMana>, meningkat hingga <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> terhadap champion.",
+            "levelUp": [
+                {
+                    "name": "Damage Aktif",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Pemulihan Mana Dasar",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "Pemulihan Mana Champion",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampionMissingManaRatio": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ],
+                "MissingManaRatio": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "PassiveBaseDamage": [
+                    25
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "25 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            75,
+                            100,
+                            125,
+                            150,
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "75/100/125/150/175 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Serangan Kassadin menghasilkan 25 (+10% AP) magic damage tambahan.\nAktif: Kassadin melakukan charge pada pedangnya, menyebabkan Serangan berikutnya menghasilkan 75/100/125/150/175 (+80% AP) magic damage dan memulihkan 4/4.5/5/5.5/6% Mana yang hilang, meningkat hingga 20/22.5/25/27.5/30% terhadap champion.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Serangan Kassadin menghasilkan <magicDamage><number of=\"OnHitDamage\">25 (+10% AP)</number> magic damage</magicDamage> tambahan.<br><br><spellActive>Aktif:</spellActive> Kassadin melakukan charge pada pedangnya, menyebabkan Serangan berikutnya menghasilkan <magicDamage><number of=\"ActiveDamage\">75/100/125/150/175 (+80% AP)</number> magic damage</magicDamage> dan memulihkan <scaleMana><number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number> Mana yang hilang</scaleMana>, meningkat hingga <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana> terhadap champion."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "ForcePulse",
+            "name": "Force Pulse",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "summary": "Kassadin menarik energi dari spell cast di sekitarnya. Saat melakukan charge, Kassadin bisa menggunakan Force Pulse untuk menghasilkan damage dan menerapkan slow pada musuh dalam kerucut di depannya.",
+            "description": "Pasif: Cooldown Force Pulse berkurang sebanyak 0.75 detik tiap kali Ability apa pun digunakan di dekat Kassadin.\nAktif: Kassadin melepaskan void pulse, menghasilkan 70/100/130/160/190 (+70% AP) magic damage dan menerapkan Slow sebesar 50/55/60/65/70% selama 1 detik.",
+            "markup": "<spellPassive>Pasif:</spellPassive> Cooldown <spellName>Force Pulse</spellName> berkurang sebanyak <number of=\"ReductionPerSpellCast\">0.75</number> detik tiap kali Ability apa pun digunakan di dekat Kassadin.<br><br><spellActive>Aktif:</spellActive> Kassadin melepaskan void pulse, menghasilkan <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+70% AP)</number> magic damage</magicDamage> dan menerapkan <status>Slow</status> sebesar <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> selama <number of=\"SlowDuration\">1</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Slow",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "ReductionPerSpellCast": [
+                    0.75
+                ],
+                "SlowAmount": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Cooldown Force Pulse berkurang sebanyak 0.75 detik tiap kali Ability apa pun digunakan di dekat Kassadin.\nAktif: Kassadin melepaskan void pulse, menghasilkan 80/115/150/185/220 (+75% AP) magic damage dan menerapkan Slow sebesar 50/55/60/65/70% selama 1 detik.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Cooldown <spellName>Force Pulse</spellName> berkurang sebanyak <number of=\"ReductionPerSpellCast\">0.75</number> detik tiap kali Ability apa pun digunakan di dekat Kassadin.<br><br><spellActive>Aktif:</spellActive> Kassadin melepaskan void pulse, menghasilkan <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% AP)</number> magic damage</magicDamage> dan menerapkan <status>Slow</status> sebesar <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> selama <number of=\"SlowDuration\">1</number> detik."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "ReductionPerSpellCast": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/100/130/160/190 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Cooldown Force Pulse berkurang sebanyak 1.5 detik tiap kali Ability apa pun digunakan di dekat Kassadin.\nAktif: Kassadin melepaskan void pulse, menghasilkan 70/100/130/160/190 (+65% AP) magic damage dan menerapkan Slow sebesar 50/55/60/65/70% selama 1 detik.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Cooldown <spellName>Force Pulse</spellName> berkurang sebanyak <number of=\"ReductionPerSpellCast\">1.5</number> detik tiap kali Ability apa pun digunakan di dekat Kassadin.<br><br><spellActive>Aktif:</spellActive> Kassadin melepaskan void pulse, menghasilkan <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% AP)</number> magic damage</magicDamage> dan menerapkan <status>Slow</status> sebesar <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> selama <number of=\"SlowDuration\">1</number> detik."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasif: Cooldown Force Pulse berkurang sebanyak 0.75 detik tiap kali Ability apa pun digunakan di dekat Kassadin.\nAktif: Kassadin melepaskan void pulse, menghasilkan 80/115/150/185/220 (+75% AP) magic damage dan menerapkan Slow sebesar 50/55/60/65/70% selama 1 detik.",
+                    "markup": "<spellPassive>Pasif:</spellPassive> Cooldown <spellName>Force Pulse</spellName> berkurang sebanyak <number of=\"ReductionPerSpellCast\">0.75</number> detik tiap kali Ability apa pun digunakan di dekat Kassadin.<br><br><spellActive>Aktif:</spellActive> Kassadin melepaskan void pulse, menghasilkan <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% AP)</number> magic damage</magicDamage> dan menerapkan <status>Slow</status> sebesar <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> selama <number of=\"SlowDuration\">1</number> detik."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RiftWalk",
+            "name": "Riftwalk",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                5,
+                3.5,
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                500
+            ],
+            "summary": "Kassadin berteleportasi ke lokasi jarak dekat, menghasilkan damage pada unit musuh di sekitar. Beberapa Riftwalk dalam waktu singkat membutuhkan Mana tambahan, tetapi juga menghasilkan damage bonus.",
+            "description": "Kassadin berteleportasi ke lokasi jarak dekat, menghasilkan 80/95/110 (+50% AP) (+2% mana maksimum) magic damage.\nTiap penggunaan berikutnya dari Ability ini dalam 15 detik berikutnya, menggandakan biaya Mana dan menghasilkan 35/45/55 (+7% AP) (+1% mana maksimum) magic damage tambahan. Kenaikan biaya dan damage bisa stack sampai 4 kali.",
+            "markup": "Kassadin berteleportasi ke lokasi jarak dekat, menghasilkan <magicDamage><number of=\"BaseDamage\">80/95/110 (+50% AP) (+2% mana maksimum)</number> magic damage</magicDamage>.<br><br>Tiap penggunaan berikutnya dari Ability ini dalam <number of=\"RStackDuration\">15</number> detik berikutnya, menggandakan biaya Mana dan menghasilkan <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% AP) (+1% mana maksimum)</number> magic damage</magicDamage> tambahan. Kenaikan biaya dan damage bisa stack sampai <number of=\"MaxStacks\">4</number> kali.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/95/110"
+                },
+                {
+                    "name": "Damage Per Stack",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "5/3.5/2"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "APStackRatio": [
+                    0.07
+                ],
+                "BaseCD": [
+                    5,
+                    3.5,
+                    2
+                ],
+                "CastRange": [
+                    500
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "RBaseCost": [
+                    40
+                ],
+                "RBaseDamage": [
+                    80,
+                    95,
+                    110
+                ],
+                "RManaRatio": [
+                    2
+                ],
+                "RStackDuration": [
+                    15
+                ],
+                "RStackManaRatio": [
+                    1
+                ],
+                "RiftWalkBaseDamage": [
+                    70,
+                    90,
+                    110
+                ],
+                "StackDamage": [
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/95/110 (+50% AP) (+2% mana maksimum)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% mana maksimum",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamage": {
+                    "text": "35/45/55 (+7% AP) (+1% mana maksimum)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% AP",
+                            "values": [
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% mana maksimum",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            100,
+                            120,
+                            140
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "100/120/140 (+50% AP) (+2% mana maksimum)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% mana maksimum",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin berteleportasi ke lokasi jarak dekat, menghasilkan 100/120/140 (+50% AP) (+2% mana maksimum) magic damage.\nTiap penggunaan berikutnya dari Ability ini dalam 15 detik berikutnya, menggandakan biaya Mana dan menghasilkan 35/45/55 (+7% AP) (+1% mana maksimum) magic damage tambahan. Kenaikan biaya dan damage bisa stack sampai 4 kali.",
+                    "markup": "Kassadin berteleportasi ke lokasi jarak dekat, menghasilkan <magicDamage><number of=\"BaseDamage\">100/120/140 (+50% AP) (+2% mana maksimum)</number> magic damage</magicDamage>.<br><br>Tiap penggunaan berikutnya dari Ability ini dalam <number of=\"RStackDuration\">15</number> detik berikutnya, menggandakan biaya Mana dan menghasilkan <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% AP) (+1% mana maksimum)</number> magic damage</magicDamage> tambahan. Kenaikan biaya dan damage bisa stack sampai <number of=\"MaxStacks\">4</number> kali."
+                },
+                "URF": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseCD": [
+                            15,
+                            10,
+                            5
+                        ],
+                        "Cooldown": [
+                            4,
+                            3,
+                            2
+                        ],
+                        "MaxStacks": [
+                            2
+                        ],
+                        "RBaseCost": [
+                            50
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/95/110 (+20% AP) (+2% mana maksimum)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% AP",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% mana maksimum",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kassadin berteleportasi ke lokasi jarak dekat, menghasilkan 80/95/110 (+20% AP) (+2% mana maksimum) magic damage.\nTiap penggunaan berikutnya dari Ability ini dalam 15 detik berikutnya, menggandakan biaya Mana dan menghasilkan 35/45/55 (+7% AP) (+1% mana maksimum) magic damage tambahan. Kenaikan biaya dan damage bisa stack sampai 2 kali.",
+                    "markup": "Kassadin berteleportasi ke lokasi jarak dekat, menghasilkan <magicDamage><number of=\"BaseDamage\">80/95/110 (+20% AP) (+2% mana maksimum)</number> magic damage</magicDamage>.<br><br>Tiap penggunaan berikutnya dari Ability ini dalam <number of=\"RStackDuration\">15</number> detik berikutnya, menggandakan biaya Mana dan menghasilkan <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% AP) (+1% mana maksimum)</number> magic damage</magicDamage> tambahan. Kenaikan biaya dan damage bisa stack sampai <number of=\"MaxStacks\">2</number> kali."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hypercarry",
+        "Mobile"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01504
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

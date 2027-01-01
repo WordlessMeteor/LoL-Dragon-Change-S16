@@ -1,0 +1,829 @@
+{
+    "id": 266,
+    "alias": "Aatrox",
+    "name": "Aatrox",
+    "title": "a Darkin penge",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/266.png",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 38,
+        "armorPerLevel": 4.8,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 114,
+        "healthRegen": 0.6,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AatroxPassive",
+            "name": "Halálhozó alak",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_passive.png",
+            "ranks": 1,
+            "summary": "Időnként Aatrox következő alaptámadása a célpont maximális életerejével arányos bónusz varázssebzést okoz, és gyógyítja Aatroxot.",
+            "description": "Aatrox támadásai további, a maximális életerő 4–10% (Szint 1–18)-ával egyenlő varázssebzést okoz, és az okozott sebzés 100%-ának megfelelő mértékben gyógyít (minionok ellen ez 25%-ra csökken). A hatásnak 22–10 (Szint 1–18) másodperces töltési ideje van.\nA hősöket és nagy dzsungelszörnyeket érő támadások és képességek 2 másodperccel csökkentik a hatás töltési idejét. A darkin penge élével bevitt találatok 4 másodperccel csökkentik a töltési időt.",
+            "details": "Szörnyek ellen legfeljebb 100–320 (Szint 1–18) sebzést okoz.\nA képességekkel elért többszörös találatok csak egyszer csökkentik a töltési időt.",
+            "markup": "Aatrox támadásai további, <magicDamage>a maximális életerő <number of=\"PDamage\" times=\"100\" unit=\"%\">4–10% (Szint 1–18)</number>-ával egyenlő varázssebzést</magicDamage> okoz, és az okozott sebzés <healing><number of=\"PHealingRatio\" times=\"100\" unit=\"%\">100%</number>-ának megfelelő mértékben gyógyít</healing> (minionok ellen ez <number of=\"PHealingMinionMod\" times=\"100\" unit=\"%\">25%</number>-ra csökken). A hatásnak <number of=\"PCooldown\">22–10 (Szint 1–18)</number> másodperces töltési ideje van.<br><br>A hősöket és nagy dzsungelszörnyeket érő támadások és képességek 2 másodperccel csökkentik a hatás töltési idejét. <spellName>A darkin penge</spellName> élével bevitt találatok 4 másodperccel csökkentik a töltési időt.",
+            "values": {
+                "PBonusAARange": [
+                    50
+                ],
+                "PChargeRate": [
+                    2
+                ],
+                "PDamageTADBonusLevel1": [
+                    0.15
+                ],
+                "PDamageTADBonusLevel18": [
+                    0.25
+                ],
+                "PDebuffDuration": [
+                    3
+                ],
+                "PHealShieldReduction": [
+                    0.4
+                ],
+                "PHealingMinionMod": [
+                    0.25
+                ],
+                "PHealingRatio": [
+                    1
+                ],
+                "PStructureCap": [
+                    100
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCap": {
+                    "text": "100–320 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                112.941,
+                                125.882,
+                                138.824,
+                                151.765,
+                                164.706,
+                                177.647,
+                                190.588,
+                                203.529,
+                                216.471,
+                                229.412,
+                                242.353,
+                                255.294,
+                                268.235,
+                                281.176,
+                                294.118,
+                                307.059,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "PCooldown": {
+                    "text": "22–10 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                22,
+                                21.2941,
+                                20.5882,
+                                19.8824,
+                                19.1765,
+                                18.4706,
+                                17.7647,
+                                17.0588,
+                                16.3529,
+                                15.6471,
+                                14.9412,
+                                14.2353,
+                                13.5294,
+                                12.8235,
+                                12.1176,
+                                11.4118,
+                                10.7059,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "PDamage": {
+                    "text": "4–10% (Szint 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.04,
+                                0.0435294,
+                                0.0470588,
+                                0.0505882,
+                                0.0541176,
+                                0.0576471,
+                                0.0611765,
+                                0.0647059,
+                                0.0682353,
+                                0.0717647,
+                                0.0752941,
+                                0.0788235,
+                                0.0823529,
+                                0.0858824,
+                                0.0894118,
+                                0.0929412,
+                                0.0964706,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AatroxQ",
+            "name": "A darkin penge",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_q.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox lesújt a kétkezes kardjával, fizikai sebzést okozva ezzel. Háromszor lendítheti meg a kardot, minden alkalommal más hatóterülettel.",
+            "description": "Aatrox lesújt a kétkezes kardjával, 10/25/40/55/70 (+60/67.5/75/82.5/90% sebzés) fizikai sebzést okozva ezzel. A hatókör peremén álló ellenfeleket rövid időre a levegőbe löki, és 17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% sebzés) sebzést okoz nekik. Ez a képesség kétszer újraaktiválható. Az újraaktiválások alkalmával változik az alakja, és 25%-kal több sebzést okoz az előzőhöz képest.",
+            "details": "55/60/65/70% (Szint 1/6/11/16) sebzést okoz a minionok ellen.\nA fellökés időtartama szörnyek ellen duplájára nő, és 25 bónusz sebzést okoz.",
+            "markup": "Aatrox lesújt a kétkezes kardjával, <physicalDamage><number of=\"QDamage\">10/25/40/55/70 (+60/67.5/75/82.5/90% sebzés)</number> fizikai sebzést</physicalDamage> okozva ezzel. A hatókör peremén álló ellenfeleket rövid időre <status>a levegőbe löki</status>, és <physicalDamage><number of=\"QEdgeDamage\">17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% sebzés)</number></physicalDamage> sebzést okoz nekik. Ez a képesség kétszer <recast>újraaktiválható</recast>. Az újraaktiválások alkalmával változik az alakja, és 25%-kal több sebzést okoz az előzőhöz képest.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Teljes sebzésarány",
+                    "text": "60/67.5/75/82.5/90%"
+                }
+            ],
+            "values": {
+                "QBaseDamage": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "QExtensionTime": [
+                    4
+                ],
+                "QKnockupDuration": [
+                    0.25
+                ],
+                "QMonsterBonus": [
+                    25
+                ],
+                "QRampBonus": [
+                    0.25
+                ],
+                "QSweetSpotBonus": [
+                    0.75
+                ],
+                "QTotalADRatio": [
+                    0.6,
+                    0.675,
+                    0.75,
+                    0.825,
+                    0.9
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/25/40/55/70 (+60/67.5/75/82.5/90% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                25,
+                                40,
+                                55,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60/67.5/75/82.5/90% sebzés",
+                            "values": [
+                                0.6,
+                                0.675,
+                                0.75,
+                                0.825,
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "QEdgeDamage": {
+                    "text": "17.5/43.75/70/96.25/122.5 (+105/118.13/131.25/144.38/157.5% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                43.75,
+                                70,
+                                96.25,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105/118.13/131.25/144.38/157.5% sebzés",
+                            "values": [
+                                1.05,
+                                1.18125,
+                                1.3125,
+                                1.44375,
+                                1.575
+                            ]
+                        }
+                    ]
+                },
+                "QMinionDamage": {
+                    "text": "55/60/65/70% (Szint 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.65,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "W",
+            "spell": "AatroxW",
+            "name": "Pokoli béklyó",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                825
+            ],
+            "summary": "Aatrox a földre sújt, amivel megsebzi az első eltalált ellenfelet. A hősöknek és nagy szörnyeknek gyorsan el kell hagynia a becsapódási területet, különben a varázslat a középpontba rántja és ismét megsebzi őket.",
+            "description": "Aatrox egy lánccal támad, 1.5 másodpercre 25/27.5/30/32.5/35%-kal lassítja az első eltalált ellenséget, és 30/40/50/60/70 (+40% sebzés) fizikai sebzést okoz. A hősöknek és nagy dzsungelszörnyeknek 1.5 másodpercen belül el kell hagyniuk a becsapódási területet, különben a varázslat a középpontba rántja és ugyanakkora mértékben ismét megsebzi őket.",
+            "details": "A minionoknak kétszeres sebzést okoz.",
+            "markup": "Aatrox egy lánccal támad, <number of=\"WSlowDuration\">1.5</number> másodpercre <number of=\"WSlowPercentage\" times=\"-100\" unit=\"%\">25/27.5/30/32.5/35%</number>-kal <status>lassítja</status> az első eltalált ellenséget, és <physicalDamage><number of=\"WDamage\">30/40/50/60/70 (+40% sebzés)</number> fizikai sebzést okoz</physicalDamage>. A hősöknek és nagy dzsungelszörnyeknek <number of=\"WSlowDuration\">1.5</number> másodpercen belül el kell hagyniuk a becsapódási területet, különben a varázslat a középpontba <status>rántja</status> és ugyanakkora mértékben ismét megsebzi őket.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "25/27.5/30/32.5/35%"
+                }
+            ],
+            "values": {
+                "WBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "WBonusADRatio": [
+                    0.4
+                ],
+                "WSlowDuration": [
+                    1.5
+                ],
+                "WSlowPercentage": [
+                    -0.25,
+                    -0.275,
+                    -0.3,
+                    -0.325,
+                    -0.35
+                ],
+                "WTotalADRatio": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "WDamage": {
+                    "text": "30/40/50/60/70 (+40% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% sebzés",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AatroxW",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        825
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AatroxE",
+            "name": "Árnyékroham",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                25000
+            ],
+            "summary": "Ellenséges hősök megsebzésekor Aatrox passzívan gyógyul. Aktiváláskor egy adott irányba rohamoz.",
+            "description": "Passzív: Aatrox a hősöknek okozott sebzés 16% (+1.3% / 100 bónusz életerő)-ával gyógyul.\nAktív: Aatrox a kijelölt irányba rohamoz. Ezt a képességet a többi képesség előkészítési ideje alatt is használhatja.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Aatrox a hősöknek okozott sebzés <lifeSteal><number of=\"TotalEVamp\" times=\"100\" unit=\"%\">16% (+1.3% / 100 bónusz életerő)</number></lifeSteal>-ával gyógyul.<br><br><spellActive>Aktív:</spellActive> Aatrox a kijelölt irányba rohamoz. Ezt a képességet a többi képesség előkészítési ideje alatt is használhatja.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "EBaseRechargeTime": [
+                    26,
+                    22,
+                    18,
+                    14,
+                    10
+                ],
+                "EBonusAD": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "EDashSpeed": [
+                    800
+                ],
+                "EDuration": [
+                    1.5
+                ],
+                "EMaxRange": [
+                    300
+                ],
+                "EMinRange": [
+                    75
+                ],
+                "EResistancePerAD": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ESpellVamp": [
+                    16
+                ],
+                "ESpellVampEmpowered": [
+                    16
+                ],
+                "EVampHPRatio": [
+                    0.013
+                ]
+            },
+            "formulas": {
+                "TotalEVamp": {
+                    "text": "16% (+1.3% / 100 bónusz életerő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.3% / 100 bónusz életerő",
+                            "values": [
+                                0.00013
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "EBaseRechargeTime": [
+                            22,
+                            19,
+                            16,
+                            13,
+                            10
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AatroxR",
+            "name": "Végítélet",
+            "icon": "game/assets/characters/aatrox/hud/icons2d/aatrox_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                25000
+            ],
+            "summary": "Aatrox felfedi démoni alakját, amivel megrettenti a közeli ellenséges minionokat, és megnő a sebzése, a gyógyulása és a mozgási sebessége. Ha kiiktat egy ellenfelet, ez a hatás meghosszabbodik.",
+            "description": "Aatrox felfedi valódi démoni alakját, 3 másodpercre megrémíti a közeli minionokat, valamint 60/80/100 mozgási sebességet kap, amely 10 másodperc alatt fokozatosan megszűnik. Emellett 20/30/40% sebzést is kap, és a képesség időtartamára 50/75/100%-kal növeli az öngyógyítást.\nA hősök kiiktatása 5 másodperccel meghosszabbítja a mozgási sebességre vonatkozó hatást.",
+            "details": "Az időtartam legfeljebb 10 másodpercre növelhető.",
+            "markup": "Aatrox felfedi valódi démoni alakját, <number of=\"RMinionFearDuration\">3</number> másodpercre <status>megrémíti</status> a közeli minionokat, valamint <speed><number of=\"RMovementSpeedBonus\" times=\"100\">60/80/100</number> mozgási sebességet</speed> kap, amely <number of=\"RDuration\">10</number> másodperc alatt fokozatosan megszűnik. Emellett <scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">20/30/40%</number> sebzést</scaleAD> is kap, és a képesség időtartamára <healing><number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number>-kal növeli az öngyógyítást</healing>.<br><br>A hősök kiiktatása <number of=\"RExtension\">5</number> másodperccel meghosszabbítja a <speed>mozgási sebességre</speed> vonatkozó hatást.",
+            "levelUp": [
+                {
+                    "name": "Teljes sebzés növekedése",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "Megnövelt gyógyítás",
+                    "text": "50/75/100%"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "60/80/100%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBonusADRange": [
+                    75
+                ],
+                "RChampionFearDuration": [
+                    1
+                ],
+                "RDuration": [
+                    10
+                ],
+                "RERechargeBonus": [
+                    0.5
+                ],
+                "RExtension": [
+                    5
+                ],
+                "RFXExtraDuration": [
+                    0.6
+                ],
+                "RFearRadius": [
+                    600
+                ],
+                "RHealingAmp": [
+                    0.5,
+                    0.75,
+                    1
+                ],
+                "RMinionFearDuration": [
+                    3
+                ],
+                "RMovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "RMovementSpeedBonus": [
+                    0.6,
+                    0.8,
+                    1
+                ],
+                "RPercentBloodWellToBoostToMax": [
+                    0.8
+                ],
+                "RSpeedMinDuration": [
+                    3
+                ],
+                "RTotalADAmp": [
+                    0.2,
+                    0.3,
+                    0.4
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RTotalADAmp": [
+                            0.3,
+                            0.425,
+                            0.55
+                        ]
+                    },
+                    "description": "Aatrox felfedi valódi démoni alakját, 3 másodpercre megrémíti a közeli minionokat, valamint 60/80/100 mozgási sebességet kap, amely 10 másodperc alatt fokozatosan megszűnik. Emellett 30/42.5/55% sebzést is kap, és a képesség időtartamára 50/75/100%-kal növeli az öngyógyítást.\nA hősök kiiktatása 5 másodperccel meghosszabbítja a mozgási sebességre vonatkozó hatást.",
+                    "markup": "Aatrox felfedi valódi démoni alakját, <number of=\"RMinionFearDuration\">3</number> másodpercre <status>megrémíti</status> a közeli minionokat, valamint <speed><number of=\"RMovementSpeedBonus\" times=\"100\">60/80/100</number> mozgási sebességet</speed> kap, amely <number of=\"RDuration\">10</number> másodperc alatt fokozatosan megszűnik. Emellett <scaleAD><number of=\"RTotalADAmp\" times=\"100\" unit=\"%\">30/42.5/55%</number> sebzést</scaleAD> is kap, és a képesség időtartamára <healing><number of=\"RHealingAmp\" times=\"100\" unit=\"%\">50/75/100%</number>-kal növeli az öngyógyítást</healing>.<br><br>A hősök kiiktatása <number of=\"RExtension\">5</number> másodperccel meghosszabbítja a <speed>mozgási sebességre</speed> vonatkozó hatást."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Folyamatos sebzés",
+        "Öngyógyítás"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03074
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AatroxBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.52,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "AatroxCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxRAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "AatroxPassiveAttack",
+            "castTime": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

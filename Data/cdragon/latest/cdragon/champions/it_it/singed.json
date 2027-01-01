@@ -1,0 +1,733 @@
+{
+    "id": 27,
+    "alias": "Singed",
+    "name": "Singed",
+    "title": "il folle chimico",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/27.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 300,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3.4,
+        "attackRange": 125,
+        "attackSpeed": 0.7,
+        "attackSpeedPerLevel": 1.9,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 96,
+        "healthRegen": 1.9,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 330,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SingedP",
+            "name": "Scia tossica",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_passive.png",
+            "ranks": 1,
+            "range": [
+                225
+            ],
+            "summary": "Singed sfreccia sfruttando i campioni vicini, ottenendo un aumento momentaneo della velocità di movimento quando li supera.",
+            "description": "Singed sfreccia sfruttando i campioni alleati o nemici vicini, ottenendo 25% velocità di movimento per 2 secondi. Questo effetto ha una ricarica di 8 secondi per campione.",
+            "markup": "Singed sfreccia sfruttando i campioni alleati o nemici vicini, ottenendo <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">25%</number> velocità di movimento</speed> per <number of=\"MSDuration\">2</number> secondi. Questo effetto ha una ricarica di <number of=\"PerTargetCD\">8</number> secondi per campione.",
+            "values": {
+                "MSDuration": [
+                    2
+                ],
+                "MSPercent": [
+                    0.25
+                ],
+                "PerTargetCD": [
+                    8
+                ],
+                "TriggerArea": [
+                    225
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "Singed sfreccia sfruttando i campioni alleati o nemici vicini, ottenendo 20% velocità di movimento per 2 secondi. Questo effetto ha una ricarica di 10 secondi per campione.",
+                    "markup": "Singed sfreccia sfruttando i campioni alleati o nemici vicini, ottenendo <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number> velocità di movimento</speed> per <number of=\"MSDuration\">2</number> secondi. Questo effetto ha una ricarica di <number of=\"PerTargetCD\">10</number> secondi per campione."
+                },
+                "KIWI": {
+                    "values": {
+                        "MSPercent": [
+                            0.2
+                        ],
+                        "PerTargetCD": [
+                            10
+                        ]
+                    },
+                    "description": "Singed sfreccia sfruttando i campioni alleati o nemici vicini, ottenendo 20% velocità di movimento per 2 secondi. Questo effetto ha una ricarica di 10 secondi per campione.",
+                    "markup": "Singed sfreccia sfruttando i campioni alleati o nemici vicini, ottenendo <speed><number of=\"MSPercent\" times=\"100\" unit=\"%\">20%</number> velocità di movimento</speed> per <number of=\"MSDuration\">2</number> secondi. Questo effetto ha una ricarica di <number of=\"PerTargetCD\">10</number> secondi per campione."
+                }
+            },
+            "castRange": [
+                225
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "PoisonTrail",
+            "name": "Scia velenosa",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_q.png",
+            "ranks": 5,
+            "cost": [
+                13
+            ],
+            "costText": "13 mana al secondo",
+            "range": [
+                20
+            ],
+            "summary": "Lascia una scia di veleno dietro a Singed, che infligge danni ai nemici sulla traiettoria.",
+            "description": "Attiva/disattiva: Singed rilascia una scia di veleno che infligge 20/30/40/50/60 (+42.5% potere magico) danni magici al secondo.",
+            "details": "Durata nube: 3.25 secondi.\nDurata veleno: 2 secondi.\nDanni totali approssimativi: 95/142.5/190/237.5/285 (+201.88% potere magico) danni magici.\nLe uccisioni dei minion sotto l'effetto di Scia velenosa da parte dei minion alleati contano come se le avesse eseguite Singed.",
+            "markup": "<toggle>Attiva/disattiva:</toggle> Singed rilascia una scia di veleno che infligge <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+42.5% potere magico)</number> danni magici</magicDamage> al secondo.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "20/30/40/50/60"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.425
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "CloudDuration": [
+                    3.25
+                ],
+                "DamagePerTick": [
+                    0
+                ],
+                "MaxLingerTicks": [
+                    8
+                ],
+                "PoisonDuration": [
+                    2
+                ],
+                "TicksPerSecond": [
+                    4
+                ],
+                "ToggleCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ApproximateTotalDamageTooltip": {
+                    "text": "95/142.5/190/237.5/285 (+201.88% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                142.5,
+                                190,
+                                237.5,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "201.88% potere magico",
+                            "values": [
+                                2.01875
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "20/30/40/50/60 (+42.5% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "42.5% potere magico",
+                            "values": [
+                                0.425
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.325
+                        ],
+                        "BaseDamagePerSecond": [
+                            15,
+                            22.5,
+                            30,
+                            37.5,
+                            45
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "71.25/106.88/142.5/178.13/213.75 (+154.38% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        71.25,
+                                        106.875,
+                                        142.5,
+                                        178.125,
+                                        213.75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "154.38% potere magico",
+                                    "values": [
+                                        1.54375
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "15/22.5/30/37.5/45 (+32.5% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        22.5,
+                                        30,
+                                        37.5,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "32.5% potere magico",
+                                    "values": [
+                                        0.325
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Attiva/disattiva: Singed rilascia una scia di veleno che infligge 15/22.5/30/37.5/45 (+32.5% potere magico) danni magici al secondo.",
+                    "markup": "<toggle>Attiva/disattiva:</toggle> Singed rilascia una scia di veleno che infligge <magicDamage><number of=\"DamagePerSecond\">15/22.5/30/37.5/45 (+32.5% potere magico)</number> danni magici</magicDamage> al secondo."
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.375
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateTotalDamageTooltip": {
+                            "text": "95/142.5/190/237.5/285 (+178.13% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        95,
+                                        142.5,
+                                        190,
+                                        237.5,
+                                        285
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "178.13% potere magico",
+                                    "values": [
+                                        1.78125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamagePerSecond": {
+                            "text": "20/30/40/50/60 (+37.5% potere magico)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "37.5% potere magico",
+                                    "values": [
+                                        0.375
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Attiva/disattiva: Singed rilascia una scia di veleno che infligge 20/30/40/50/60 (+37.5% potere magico) danni magici al secondo.",
+                    "markup": "<toggle>Attiva/disattiva:</toggle> Singed rilascia una scia di veleno che infligge <magicDamage><number of=\"DamagePerSecond\">20/30/40/50/60 (+37.5% potere magico)</number> danni magici</magicDamage> al secondo."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MegaAdhesive",
+            "name": "Mega adesivo",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Lancia una fiala di mega adesivo sul terreno, rallentando e ancorando i nemici che ci camminano sopra.",
+            "description": "Singed lancia un barile di liquido appiccicoso, ancorando e rallentando i nemici nell'area di un 50/55/60/65/70% per 3 secondi.",
+            "markup": "Singed lancia un barile di liquido appiccicoso, <status>ancorando</status> e <status>rallentando</status> i nemici nell'area di un <number of=\"SlowPercent\" unit=\"%\">50/55/60/65/70%</number> per <number of=\"WDuration\">3</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Rallentamento",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DelayExecute": [
+                    0.375
+                ],
+                "Radius": [
+                    0
+                ],
+                "SlowPercent": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "WDuration": [
+                    3
+                ],
+                "WRadius": [
+                    265
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Fling",
+            "name": "Scagliamento",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                125
+            ],
+            "summary": "Danneggia l'unità nemica bersaglio e la lancia in aria dietro a Singed. Se il bersaglio di Singed atterra nel suo Mega adesivo viene anche trattenuto.",
+            "description": "Singed scaglia il nemico alle sue spalle, infliggendo 50/60/70/80/90 (+55% potere magico) più 6/6.5/7/7.5/8% della salute massima del bersaglio in danni magici.\nSe Singed lancia un bersaglio nel suo Mega adesivo, il nemico resta trattenuto per 1/1.25/1.5/1.75/2 secondo/i.",
+            "details": "I danni alla salute massima contro minion e mostri della giungla hanno un limite di 300.",
+            "markup": "Singed scaglia il nemico alle sue spalle, infliggendo <magicDamage><number of=\"BaseDamage\">50/60/70/80/90 (+55% potere magico)</number> più <number of=\"MaxHPDamage\" unit=\"%\">6/6.5/7/7.5/8%</number> della salute massima del bersaglio in danni magici</magicDamage>.<br><br>Se Singed lancia un bersaglio nel suo <spellName>Mega adesivo</spellName>, il nemico resta <status>trattenuto</status> per <number of=\"RootDuration\">1/1.25/1.5/1.75/2</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Danni salute massima",
+                    "text": "6/6.5/7/7.5/8%"
+                },
+                {
+                    "name": "Durata trattenimento",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamageValue": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "FlingDistance": [
+                    420
+                ],
+                "MaxHPDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "NonChampionDamageCap": [
+                    300
+                ],
+                "RootDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "50/60/70/80/90 (+55% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% potere magico",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                125
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "InsanityPotion",
+            "name": "Pozione della pazzia",
+            "icon": "game/assets/characters/singed/hud/icons2d/singed_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Singed beve un potente intruglio di sostanze chimiche, che migliora notevolmente le sue statistiche di attacco e permette a Scia velenosa di applicare Ferita grave.",
+            "description": "Singed beve un potente intruglio di sostanze chimiche, che gli conferisce 25/55/85 potere magico, armatura, resistenza magica, velocità di movimento, rigenerazione salute e rigenerazione mana per 25 secondi. Durante questo effetto, Scia velenosa di Singed applica anche un 40% di Ferita grave per 1 secondo.",
+            "markup": "Singed beve un potente intruglio di sostanze chimiche, che gli conferisce <number of=\"StatAmount\">25/55/85</number> <scaleAP>potere magico</scaleAP>, <scaleArmor>armatura</scaleArmor>, <scaleMR>resistenza magica</scaleMR>, <speed>velocità di movimento</speed>, <healing>rigenerazione salute</healing> e <scaleMana>rigenerazione mana</scaleMana> per <number of=\"Duration\">25</number> secondi. Durante questo effetto, <spellName>Scia velenosa</spellName> di Singed applica anche un <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number> di Ferita grave per <number of=\"GrievousDuration\">1</number> secondo.",
+            "levelUp": [
+                {
+                    "name": "Statistiche bonus",
+                    "text": "25/55/85"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    25
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    1
+                ],
+                "StatAmount": [
+                    25,
+                    55,
+                    85
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StatAmount": [
+                            30,
+                            55,
+                            80
+                        ]
+                    },
+                    "description": "Singed beve un potente intruglio di sostanze chimiche, che gli conferisce 30/55/80 potere magico, armatura, resistenza magica, velocità di movimento, rigenerazione salute e rigenerazione mana per 25 secondi. Durante questo effetto, Scia velenosa di Singed applica anche un 40% di Ferita grave per 1 secondo.",
+                    "markup": "Singed beve un potente intruglio di sostanze chimiche, che gli conferisce <number of=\"StatAmount\">30/55/80</number> <scaleAP>potere magico</scaleAP>, <scaleArmor>armatura</scaleArmor>, <scaleMR>resistenza magica</scaleMR>, <speed>velocità di movimento</speed>, <healing>rigenerazione salute</healing> e <scaleMana>rigenerazione mana</scaleMana> per <number of=\"Duration\">25</number> secondi. Durante questo effetto, <spellName>Scia velenosa</spellName> di Singed applica anche un <number of=\"GrievousAmount\" times=\"100\" unit=\"%\">40%</number> di Ferita grave per <number of=\"GrievousDuration\">1</number> secondo."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mago da battaglia",
+        "Danni nel tempo"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01042
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SingedBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 700
+        },
+        {
+            "kind": "critical",
+            "spell": "SingedCritAttack",
+            "spellSpeed": 700
+        },
+        {
+            "kind": "extra",
+            "spell": "SingedBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1175 @@
+{
+    "id": 240,
+    "alias": "Kled",
+    "name": "Kled",
+    "title": "Hašteřivý dragoun",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/240.png",
+    "resource": "Odvaha",
+    "stats": {
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 410,
+        "healthPerLevel": 84,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 140,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KledPassive",
+            "name": "Skaarl, zbabělá ještěřice",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_p.png",
+            "ranks": 1,
+            "description": "V sedle: Poškození je místo Kledovi způsobováno jeho ještěřici Skaarl. Když její zdraví klesne na nulu, Kled z ní seskočí.\nPěšky: Kled si nahradí schopnost Past na medvědy, získá 70–155 (Úroveň 1–18) k rychlosti pohybu při přesunu k nepřátelským šampionům a získá bonus ve výši 4 (+1% bonusového zdraví) k hodnotám brnění a odolnosti vůči magii, který se za každého nedalekého nepřátelského šampiona zvyšuje o 30% až do výše 10 (+2.5% bonusového zdraví). Když je Kled opěšalý, způsobují jeho útoky šampionům poškození snížené o 15/10/5/0% (Úroveň 1/6/11/16).\nÚtočením na šampiony získává Kled +15 k odvaze, útočením na epické příšery a budovy 5+ k odvaze a zabíjením poskoků 5+ k odvaze. Jakmile se Kledovi odvaha zaplní, naskočí jednou za 30 sek. opět na Skaarl, která bude mít 40/50/60/70% (Úroveň 1/6/11/16) zdraví.",
+            "details": "Skaarl má 400–1400 (Úroveň 1–18) zdraví plus 100 % Kledova bonusového zdraví.\nPo seskočení ze sedla se Kled zbaví všech omezujících efektů a bude na chvíli nezaměřitelný.",
+            "markup": "<keywordMajor>V sedle:</keywordMajor> Poškození je místo Kledovi způsobováno jeho ještěřici Skaarl. Když její zdraví klesne na nulu, Kled z ní seskočí.<br><br><keywordMajor>Pěšky:</keywordMajor> Kled si nahradí schopnost <spellName>Past na medvědy</spellName>, získá <speed><number of=\"DismountedMS\">70–155 (Úroveň 1–18)</number> k rychlosti pohybu</speed> při přesunu k nepřátelským šampionům a získá bonus ve výši <number of=\"DismountedResistBonus\">4 (+1% bonusového zdraví)</number> k hodnotám <scaleArmor>brnění</scaleArmor> a <scaleMR>odolnosti vůči magii</scaleMR>, který se za každého nedalekého nepřátelského šampiona zvyšuje o <number of=\"ResistBonusPerEnemy\" times=\"100\" unit=\"%\">30%</number> až do výše <number of=\"DismountedResistBonusMax\">10 (+2.5% bonusového zdraví)</number>. Když je Kled opěšalý, způsobují jeho útoky šampionům poškození snížené o <number of=\"DismountedAttackPenalty\" times=\"100\" unit=\"%\">15/10/5/0% (Úroveň 1/6/11/16)</number>. <br><br>Útočením na šampiony získává Kled <keywordMajor>+<number of=\"CourageVsChamps\">15</number> k odvaze</keywordMajor>, útočením na epické příšery a budovy <keywordMajor><number of=\"CourageVsOther\">5</number>+ k odvaze</keywordMajor> a zabíjením poskoků <keywordMajor><number of=\"CourageLastHit\">5</number>+ k odvaze</keywordMajor>. Jakmile se Kledovi <keywordMajor>odvaha</keywordMajor> zaplní, naskočí jednou za <number of=\"MountCooldown\">30</number> sek. opět na Skaarl, která bude mít <number of=\"SkaarlRemountHealth\" times=\"100\" unit=\"%\">40/50/60/70% (Úroveň 1/6/11/16)</number> zdraví.",
+            "values": {
+                "CourageChampionTakedown": [
+                    0
+                ],
+                "CourageLastHit": [
+                    5
+                ],
+                "CourageVsChamps": [
+                    15
+                ],
+                "CourageVsOther": [
+                    5
+                ],
+                "DismountDistanceBase": [
+                    200
+                ],
+                "DismountDistancePerEnemyChamp": [
+                    0
+                ],
+                "DismountInvulnWindow": [
+                    0.5
+                ],
+                "DismountSpeedRadius": [
+                    1200
+                ],
+                "DismountedMSPenalty": [
+                    40
+                ],
+                "DismountedResistRatio": [
+                    0.01
+                ],
+                "MountCD": [
+                    30
+                ],
+                "MountReturnTime": [
+                    0.25
+                ],
+                "RemountDashDuration": [
+                    0.25
+                ],
+                "ResistBonusPerEnemy": [
+                    0.3
+                ],
+                "ResistBonusRange": [
+                    1400
+                ]
+            },
+            "formulas": {
+                "DismountedAttackPenalty": {
+                    "text": "15/10/5/0% (Úroveň 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                0.05,
+                                -1.38778e-17,
+                                -1.38778e-17,
+                                -1.38778e-17
+                            ]
+                        }
+                    ]
+                },
+                "DismountedMS": {
+                    "text": "70–155 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                75,
+                                80,
+                                85,
+                                90,
+                                95,
+                                100,
+                                105,
+                                110,
+                                115,
+                                120,
+                                125,
+                                130,
+                                135,
+                                140,
+                                145,
+                                150,
+                                155
+                            ]
+                        }
+                    ]
+                },
+                "DismountedResistBonus": {
+                    "text": "4 (+1% bonusového zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% bonusového zdraví",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "DismountedResistBonusMax": {
+                    "text": "10 (+2.5% bonusového zdraví)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "2.5% bonusového zdraví",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                },
+                "MountCooldown": {
+                    "text": "30",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "SkaarlHealth": {
+                    "text": "400–1400 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                442.353,
+                                486.765,
+                                533.235,
+                                581.765,
+                                632.353,
+                                685,
+                                739.706,
+                                796.471,
+                                855.294,
+                                916.176,
+                                979.118,
+                                1044.12,
+                                1111.18,
+                                1180.29,
+                                1251.47,
+                                1324.71,
+                                1400
+                            ]
+                        }
+                    ]
+                },
+                "SkaarlRemountHealth": {
+                    "text": "40/50/60/70% (Úroveň 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MountCD": [
+                            5
+                        ],
+                        "ResistBonusPerEnemy": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "MountCooldown": {
+                            "text": "5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "V sedle: Poškození je místo Kledovi způsobováno jeho ještěřici Skaarl. Když její zdraví klesne na nulu, Kled z ní seskočí.\nPěšky: Kled si nahradí schopnost Past na medvědy, získá 70–155 (Úroveň 1–18) k rychlosti pohybu při přesunu k nepřátelským šampionům a získá bonus ve výši 4 (+1% bonusového zdraví) k hodnotám brnění a odolnosti vůči magii, který se za každého nedalekého nepřátelského šampiona zvyšuje o 40% až do výše 10 (+2.5% bonusového zdraví). Když je Kled opěšalý, způsobují jeho útoky šampionům poškození snížené o 15/10/5/0% (Úroveň 1/6/11/16).\nÚtočením na šampiony získává Kled +15 k odvaze, útočením na epické příšery a budovy 5+ k odvaze a zabíjením poskoků 5+ k odvaze. Jakmile se Kledovi odvaha zaplní, naskočí jednou za 5 sek. opět na Skaarl, která bude mít 40/50/60/70% (Úroveň 1/6/11/16) zdraví.",
+                    "markup": "<keywordMajor>V sedle:</keywordMajor> Poškození je místo Kledovi způsobováno jeho ještěřici Skaarl. Když její zdraví klesne na nulu, Kled z ní seskočí.<br><br><keywordMajor>Pěšky:</keywordMajor> Kled si nahradí schopnost <spellName>Past na medvědy</spellName>, získá <speed><number of=\"DismountedMS\">70–155 (Úroveň 1–18)</number> k rychlosti pohybu</speed> při přesunu k nepřátelským šampionům a získá bonus ve výši <number of=\"DismountedResistBonus\">4 (+1% bonusového zdraví)</number> k hodnotám <scaleArmor>brnění</scaleArmor> a <scaleMR>odolnosti vůči magii</scaleMR>, který se za každého nedalekého nepřátelského šampiona zvyšuje o <number of=\"ResistBonusPerEnemy\" times=\"100\" unit=\"%\">40%</number> až do výše <number of=\"DismountedResistBonusMax\">10 (+2.5% bonusového zdraví)</number>. Když je Kled opěšalý, způsobují jeho útoky šampionům poškození snížené o <number of=\"DismountedAttackPenalty\" times=\"100\" unit=\"%\">15/10/5/0% (Úroveň 1/6/11/16)</number>. <br><br>Útočením na šampiony získává Kled <keywordMajor>+<number of=\"CourageVsChamps\">15</number> k odvaze</keywordMajor>, útočením na epické příšery a budovy <keywordMajor><number of=\"CourageVsOther\">5</number>+ k odvaze</keywordMajor> a zabíjením poskoků <keywordMajor><number of=\"CourageLastHit\">5</number>+ k odvaze</keywordMajor>. Jakmile se Kledovi <keywordMajor>odvaha</keywordMajor> zaplní, naskočí jednou za <number of=\"MountCooldown\">5</number> sek. opět na Skaarl, která bude mít <number of=\"SkaarlRemountHealth\" times=\"100\" unit=\"%\">40/50/60/70% (Úroveň 1/6/11/16)</number> zdraví."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "KledQ",
+            "name": "Past na medvědy",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                800
+            ],
+            "summary": "Kled hodí past na medvědy, která zahákne nepřátelského šampiona a způsobí mu poškození. Pokud zůstane cíl po krátkou dobu lapený, utrpí další fyzické poškození a Kled si ho škubnutím provazu přitáhne k sobě.\nKdyž sesedne, tuto schopnost nahradí Kapesní bouchačka - střelná zbraň, která Kleda odhazuje zpět a obnovuje odvahu.",
+            "description": "V sedle: Kled hodí past na medvědy, která způsobí 30/55/80/105/130 (+60% bonusového ÚP) bodů fyzického poškození a zahákne prvního zasaženého nepřátelského šampiona nebo velkou příšeru v džungli.\nPokud Kled zůstane poblíž zaháknutého nepřítele 1.75 sek., škubnutím z něj past vytrhne, čímž mu způsobí 60/110/160/210/260 (+120% bonusového ÚP) bodů fyzického poškození, přitáhne si ho a na 2.5 sek. ho zpomalí o 30/35/40/45/50%.",
+            "details": "Po dobu zaháknutí má Kled na nepřítele pravé vidění.\nPoskokům způsobuje schopnost 150% poškození.",
+            "markup": "<keywordMajor>V sedle:</keywordMajor> Kled hodí past na medvědy, která způsobí <physicalDamage><number of=\"TotalDamage\">30/55/80/105/130 (+60% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a zahákne prvního zasaženého nepřátelského šampiona nebo velkou příšeru v džungli.<br><br>Pokud Kled zůstane poblíž zaháknutého nepřítele <number of=\"TetherPopTime\">1.75</number> sek., škubnutím z něj past vytrhne, čímž mu způsobí <physicalDamage><number of=\"TotalYankDamage\">60/110/160/210/260 (+120% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage>, <status>přitáhne</status> si ho a na <number of=\"SlowDuration\">2.5</number> sek. ho <status>zpomalí</status> o <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Poškození při hození",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "Poškození při vyškubnutí",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Míra zpomalení",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "CouragePerPellet": [
+                    5
+                ],
+                "DismountedBaseDamage": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "FirstHitBaseDamage": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ],
+                "GrievousAmount": [
+                    0.4
+                ],
+                "GrievousDuration": [
+                    5
+                ],
+                "MinionDamageMultiplier": [
+                    1.5
+                ],
+                "MissileSpawnCheckRadius": [
+                    60
+                ],
+                "SlowAmount": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "SlowDuration": [
+                    2.5
+                ],
+                "TetherPopDamageMultiplier": [
+                    2
+                ],
+                "TetherPopTime": [
+                    1.75
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ],
+                "UnnamedEffectAmount3": [
+                    0
+                ]
+            },
+            "formulas": {
+                "DismountedQDamage": {
+                    "text": "35/50/65/80/95 (+65% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% bonusového ÚP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/55/80/105/130 (+60% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% bonusového ÚP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalYankDamage": {
+                    "text": "60/110/160/210/260 (+120% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% bonusového ÚP",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "KledRiderQ",
+                    "name": "Kapesní bouchačka",
+                    "icon": "game/assets/characters/kled/hud/icons2d/kled_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        3
+                    ],
+                    "costText": "1 munice",
+                    "charges": [
+                        2
+                    ],
+                    "recharge": [
+                        20
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Kled vystřelí z pistole, zpětný ráz ho odhodí dozadu. Zasáhne-li nepřátelského šampiona, obnoví si část ukazatele odvahy.",
+                    "description": "Pěšky: Kled vystřelí z brokovnice, způsobí tak 35/50/65/80/95 (+65% bonusového ÚP) bodů fyzického poškození a jeho samotného odhodí síla výstřelu vzad. Broky kromě prvního způsobují snížené poškození.\nKaždý brok, který zasáhne nepřátelského šampiona či epickou příšeru, obnoví Skaarl odvahu.",
+                    "details": "Každý zásah šampiona obnovuje 5 bodů odvahy, zásah epické příšery 2.5 bodů.\nDalší zásahy kromě prvního způsobují 20% poškození.",
+                    "markup": "<keywordMajor>Pěšky:</keywordMajor> Kled vystřelí z brokovnice, způsobí tak <physicalDamage><number of=\"TotalDamage\">35/50/65/80/95 (+65% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a jeho samotného odhodí síla výstřelu vzad. Broky kromě prvního způsobují snížené poškození.<br><br>Každý brok, který zasáhne nepřátelského šampiona či epickou příšeru, obnoví Skaarl <keywordMajor>odvahu</keywordMajor>.",
+                    "levelUp": [
+                        {
+                            "name": "Poškození",
+                            "text": "35/50/65/80/95"
+                        },
+                        {
+                            "name": "Obnovení munice",
+                            "text": "18/16/14/12/10"
+                        }
+                    ],
+                    "values": {
+                        "CouragePerPellet": [
+                            5
+                        ],
+                        "DismountedBaseDamage": [
+                            35,
+                            50,
+                            65,
+                            80,
+                            95
+                        ],
+                        "FalloffPerMissile": [
+                            0.2
+                        ],
+                        "KnockbackDistance": [
+                            300
+                        ],
+                        "MissileSpawnCheckRadius": [
+                            55
+                        ],
+                        "MountedBaseDamage": [
+                            30,
+                            55,
+                            80,
+                            105,
+                            130
+                        ],
+                        "RechargeTime": [
+                            18,
+                            16,
+                            14,
+                            12,
+                            10
+                        ],
+                        "UnnamedEffectAmount0": [
+                            0
+                        ]
+                    },
+                    "formulas": {
+                        "MountedQCalc": {
+                            "text": "30/55/80/105/130 (+60% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        55,
+                                        80,
+                                        105,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% bonusového ÚP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TOOLTIPAmmoRecharge": {
+                            "text": "18/16/14/12/10",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18,
+                                        16,
+                                        14,
+                                        12,
+                                        10
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "35/50/65/80/95 (+65% bonusového ÚP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "65% bonusového ÚP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "KledRiderQMissile",
+                            "speed": 3000,
+                            "width": 40,
+                            "castRange": [
+                                700
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        700
+                    ],
+                    "targeting": "location",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "KledQMissile",
+                    "speed": 1600,
+                    "width": 45,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KledW",
+            "name": "Výbušná povaha",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Bez ceny pro seslání",
+            "summary": "Kled získá na dobu čtyř útoků výrazný bonus k rychlosti útoků. Čtvrtý útok způsobí větší poškození.",
+            "description": "Pasivní efekt: Svým příštím útokem získá Kled 150% k rychlosti útoků, a to na dobu čtyř útoků nebo 4 sek.\nČtvrtý zásah způsobí dodatečné fyzické poškození ve výši 20/30/40/50/60 bodů plus 4.5/5/5.5/6/6.5% (+2% / 100 bonusového ÚP) (+0.4% / 100 bonusového zdraví) maximálního zdraví.",
+            "details": "Poškození odvislé od maximálního zdraví nemůže u příšer překročit hodnotu 200 bodů fyzického poškození.\nKdyž této schopnosti běží přebíjecí doba, zkracují ji útoky o 0.5 sek. Útoky proti šampionům ji zkracují o 1.5 sek.",
+            "markup": "<spellPassive>Pasivní efekt:</spellPassive> Svým příštím útokem získá Kled <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">150%</number> k rychlosti útoků</attackSpeed>, a to na dobu čtyř útoků nebo <number of=\"ActiveDuration\">4</number> sek.<br><br>Čtvrtý zásah způsobí dodatečné <physicalDamage>fyzické poškození ve výši <number of=\"BaseFlatDamage\">20/30/40/50/60</number> bodů plus <number of=\"PercentDamage\" times=\"100\" unit=\"%\">4.5/5/5.5/6/6.5% (+2% / 100 bonusového ÚP) (+0.4% / 100 bonusového zdraví)</number> maximálního zdraví</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Konstantní poškození",
+                    "text": "20/30/40/50/60"
+                },
+                {
+                    "name": "Procentní poškození",
+                    "text": "4.5/5/5.5/6/6.5%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "4HitMaxHealthDamage": [
+                    4.5,
+                    5,
+                    5.5,
+                    6,
+                    6.5
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "AttackSpeed": [
+                    1.5
+                ],
+                "BaseFlatDamage": [
+                    20,
+                    30,
+                    40,
+                    50,
+                    60
+                ],
+                "ChampCooldownRefund": [
+                    1.5
+                ],
+                "MonsterCap": [
+                    200
+                ],
+                "NonChampCooldownRefund": [
+                    0.5
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ],
+                "WCooldown": [
+                    13,
+                    12,
+                    11,
+                    10,
+                    9
+                ]
+            },
+            "formulas": {
+                "PercentDamage": {
+                    "text": "4.5/5/5.5/6/6.5% (+2% / 100 bonusového ÚP) (+0.4% / 100 bonusového zdraví)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06,
+                                0.065
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 bonusového ÚP",
+                            "values": [
+                                0.0002
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.4% / 100 bonusového zdraví",
+                            "values": [
+                                4e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "KledE",
+            "name": "Nájezd",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_e1.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                550
+            ],
+            "summary": "Kled se vrhne kupředu, způsobí fyzické poškození a získá krátkodobý bonus k rychlosti pohybu. Kled může tuto schopnost seslat znovu a proběhnout opět svým původním cílem, kterému tak způsobí stejné poškození jako prve.",
+            "description": "Kled se vrhne kupředu, všem zasaženým nepřátelům, kterými projde, způsobí 35/60/85/110/135 (+55% bonusového ÚP) bodů fyzického poškození a přitáhne si k sobě poskoky a malé příšery.\nPokud tato schopnost zasáhne nepřátelského šampiona nebo velkou příšeru v džungli, získá Kled na 1 sek. 50% k rychlosti pohybu a může tuto schopnost během 3 sek. seslat znovu, čímž se vrhne zpět a proběhne týmž cílem ještě jednou.",
+            "details": "Na nepřátele, kterými projde, získá Kled pravé vidění.",
+            "markup": "Kled se vrhne kupředu, všem zasaženým nepřátelům, kterými projde, způsobí <physicalDamage><number of=\"TotalDamage\">35/60/85/110/135 (+55% bonusového ÚP)</number> bodů fyzického poškození</physicalDamage> a přitáhne si k sobě poskoky a malé příšery.<br><br>Pokud tato schopnost zasáhne nepřátelského šampiona nebo velkou příšeru v džungli, získá Kled na <number of=\"MoveSpeedDuration\">1</number> sek. <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">50%</number> k rychlosti pohybu</speed> a může tuto schopnost během <number of=\"RecastWindow\">3</number> sek. <recast>seslat znovu</recast>, čímž se vrhne zpět a proběhne týmž cílem ještě jednou.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "13/12/11/10/9"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "DashSpeed": [
+                    600
+                ],
+                "MoveSpeed": [
+                    0.5
+                ],
+                "MoveSpeedDuration": [
+                    1
+                ],
+                "PassthroughDistance": [
+                    350
+                ],
+                "RecastWindow": [
+                    3
+                ],
+                "TetherRange": [
+                    700
+                ],
+                "UnnamedEffectAmount0": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+55% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% bonusového ÚP",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KledR",
+            "name": "Na ztéééééč!",
+            "icon": "game/assets/characters/kled/hud/icons2d/kled_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                125,
+                110
+            ],
+            "costText": "Bez ceny pro seslání",
+            "range": [
+                3500,
+                4000,
+                4500
+            ],
+            "summary": "Kled a Skaarl se rozjedou na zvolenou lokaci, zanechávají za sebou stezku poskytující bonus k rychlosti pohybu a získávají štít. Skaarl se zaměří na prvního nepřátelského šampiona, kterého potkají, a vrazí do něj.",
+            "description": "Kled vyrazí směrem do zvolené oblasti a nechává za sebou stezku, která spojencům postupně zvyšuje rychlost pohybu. Během tohoto výpadu a 2 sekundy po jeho skončení má Kled štít o síle až 200/300/400 (+300% bonusového ÚP) bodů. Skaarl vrazí do prvního nepřátelského šampiona, kterého potká, způsobí mu magické poškození ve výši 4/6/8% (+3% / 100 bonusového ÚP) až 12/18/24% (+9% / 100 bonusového ÚP) maximálního zdraví (v závislosti na uražené vzdálenosti) a krátce jej odhodí zpět.",
+            "details": "Poškození, rychlost pohybu a štít dosáhnou maximální hodnoty po 3 sek. zteče.",
+            "markup": "Kled vyrazí směrem do zvolené oblasti a nechává za sebou stezku, která spojencům postupně zvyšuje <speed>rychlost pohybu</speed>. Během tohoto výpadu a 2 sekundy po jeho skončení má Kled <shield>štít o síle až <number of=\"MaximumShield\">200/300/400 (+300% bonusového ÚP)</number> bodů</shield>. Skaarl vrazí do prvního nepřátelského šampiona, kterého potká, způsobí mu <magicDamage>magické poškození ve výši <number of=\"MinimumDamageTooltip\" times=\"100\" unit=\"%\">4/6/8% (+3% / 100 bonusového ÚP)</number></magicDamage> až <magicDamage><number of=\"MaximumChargeDamage\" times=\"100\" unit=\"%\">12/18/24% (+9% / 100 bonusového ÚP)</number> maximálního zdraví</magicDamage> (v závislosti na uražené vzdálenosti) a krátce jej <status>odhodí zpět</status>.",
+            "levelUp": [
+                {
+                    "name": "Maximální poškození",
+                    "text": "12/18/24%"
+                },
+                {
+                    "name": "Maximální síla štítu",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Dosah",
+                    "text": "3500/4000/4500"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "140/125/110"
+                }
+            ],
+            "values": {
+                "AreaTriggerRadius": [
+                    500
+                ],
+                "BackwardsCheckRange": [
+                    150
+                ],
+                "DashAreaRange": [
+                    700
+                ],
+                "PercentHPBase": [
+                    4,
+                    6,
+                    8
+                ],
+                "SecondsToMaxPower": [
+                    3
+                ],
+                "ShieldCapBase": [
+                    200,
+                    300,
+                    400
+                ],
+                "TOOLTIPRange": [
+                    3500,
+                    4000,
+                    4500
+                ]
+            },
+            "formulas": {
+                "MaximumChargeDamage": {
+                    "text": "12/18/24% (+9% / 100 bonusového ÚP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.18,
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "9% / 100 bonusového ÚP",
+                            "values": [
+                                0.0009
+                            ]
+                        }
+                    ]
+                },
+                "MaximumShield": {
+                    "text": "200/300/400 (+300% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "300% bonusového ÚP",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MinimumDamageTooltip": {
+                    "text": "4/6/8% (+3% / 100 bonusového ÚP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 bonusového ÚP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "{31b91b32}": {
+                    "text": "300% bonusového ÚP",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "300% bonusového ÚP",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "{598e3ed3}": {
+                    "text": "4/6/8 (+3% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                6,
+                                8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% bonusového ÚP",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SecondsToMaxPower": [
+                            1.5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                3500,
+                4000,
+                4500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Výpady",
+        "Duelista"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00836
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KledBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "KledCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "critical",
+            "spell": "KledRiderCritAttack",
+            "castTime": 0.33,
+            "totalTime": 1.6
+        },
+        {
+            "kind": "extra",
+            "spell": "KledBasicAttack2",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledBasicAttack3",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledRiderBasicAttack",
+            "probability": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KledRiderBasicAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

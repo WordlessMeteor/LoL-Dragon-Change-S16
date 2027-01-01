@@ -1,0 +1,1090 @@
+{
+    "id": 60076,
+    "alias": "Jade_Nidalee",
+    "name": "奈德丽",
+    "title": "狂野猎手",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60076.png",
+    "resource": "魔力",
+    "stats": {
+        "armor": 18.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 52.5,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 525,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.22,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 460,
+        "healthPerLevel": 90,
+        "healthRegen": 1.12,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 265,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 120,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NidaleeProwl",
+            "name": "穿梭",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_ontheprowl.png",
+            "ranks": 1,
+            "range": [
+                1400
+            ],
+            "summary": "穿梭穿越草丛时，奈德丽的移动速度会提升。",
+            "description": "穿越草丛时，奈德丽的移动速度提升15%，持续2秒。",
+            "markup": "穿越草丛时，奈德丽的<speed>移动速度提升<number of=\"BrushMoveSpeed\" times=\"100\" unit=\"%\">15%</number></speed>，持续<number of=\"MoveSpeedDuration\">2</number>秒。",
+            "values": {
+                "BrushMoveSpeed": [
+                    0.15
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ]
+            },
+            "castRange": [
+                1400
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NidaleeJavelinToss",
+            "name": "标枪投掷 / 击倒",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_javelinthrow.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 魔力",
+            "range": [
+                1500
+            ],
+            "summary": "人类形态：奈德丽朝目标投掷一支带刺标枪，标枪飞行距离越远，造成的伤害越高。美洲狮形态：她的下一次普攻会对目标造成致命伤害，目标生命越低，造成的伤害越高。",
+            "description": "人类形态：奈德丽投掷一支标枪，命中时会造成55/95/140/185/230 (+65% 法术强度)至137.5/237.5/350/462.5/575 (+162.5% 法术强度)魔法伤害（基于奈德丽与目标的距离）。\n美洲狮形态：奈德丽的下一次普攻会造成40/70/100 (+100% 攻击力)至120/210/300 (+300% 攻击力)物理伤害（基于目标已损失生命值）。",
+            "markup": "<keywordMajor>人类形态：</keywordMajor>奈德丽投掷一支标枪，命中时会造成<magicDamage><number of=\"{d2b61fd4}\">55/95/140/185/230 (+65% 法术强度)</number></magicDamage>至<magicDamage><number of=\"MaxDamage\">137.5/237.5/350/462.5/575 (+162.5% 法术强度)</number>魔法伤害</magicDamage>（基于奈德丽与目标的距离）。<br><br><keywordMajor>美洲狮形态：</keywordMajor>奈德丽的下一次普攻会造成<physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage\">40/70/100 (+100% 攻击力)</number></physicalDamage>至<physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:{ee8e64b1}\">120/210/300 (+300% 攻击力)</number>物理伤害</physicalDamage>（基于目标已损失生命值）。",
+            "levelUp": [
+                {
+                    "name": "标枪消耗魔力",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "伤害",
+                    "text": "55/95/140/185/230"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.65
+                ],
+                "Damage": [
+                    55,
+                    95,
+                    140,
+                    185,
+                    230
+                ],
+                "MaxDamageMultiplier": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage": {
+                    "text": "40/70/100 (+100% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Jade_NidaleeAspectOfTheCougar:{ee8e64b1}": {
+                    "text": "120/210/300 (+300% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "300% 攻击力",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "137.5/237.5/350/462.5/575 (+162.5% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                137.5,
+                                237.5,
+                                350,
+                                462.5,
+                                575
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "162.5% 法术强度",
+                            "values": [
+                                1.625
+                            ]
+                        }
+                    ]
+                },
+                "{d2b61fd4}": {
+                    "text": "55/95/140/185/230 (+65% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                95,
+                                140,
+                                185,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% 法术强度",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_NidaleeTakedown",
+                    "name": "标枪投掷 / 击倒",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_takedown.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "range": [
+                        500
+                    ],
+                    "summary": "人类形态：奈德丽朝目标投掷一支带刺标枪，标枪飞行距离越远，造成的伤害越高。美洲狮形态：她的下一次普攻会对目标造成致命伤害，目标生命越低，造成的伤害越高。",
+                    "description": "美洲狮形态：奈德丽的下一次普攻会造成40/70/100 (+100% 攻击力)至120/210/300 (+300% 攻击力)物理伤害（基于目标的已损失生命值）。\n人类形态：奈德丽投掷一支标枪，命中时会造成55/95/140/185/230 (+65% 法术强度)至137.5/237.5/350/462.5/575 (+162.5% 法术强度)魔法伤害（基于奈德丽与目标的距离）。",
+                    "markup": "<keywordMajor>美洲狮形态：</keywordMajor>奈德丽的下一次普攻会造成<physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage\">40/70/100 (+100% 攻击力)</number></physicalDamage>至<physicalDamage><number of=\"Jade_NidaleeAspectOfTheCougar:{ee8e64b1}\">120/210/300 (+300% 攻击力)</number>物理伤害</physicalDamage>（基于目标的已损失生命值）。<br><br><keywordMajor>人类形态：</keywordMajor>奈德丽投掷一支标枪，命中时会造成<magicDamage><number of=\"Jade_NidaleeJavelinToss:{d2b61fd4}\">55/95/140/185/230 (+65% 法术强度)</number></magicDamage>至<magicDamage><number of=\"Jade_NidaleeJavelinToss:MaxDamage\">137.5/237.5/350/462.5/575 (+162.5% 法术强度)</number>魔法伤害</magicDamage>（基于奈德丽与目标的距离）。",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalTakedownDamage": {
+                            "text": "40/70/100 (+100% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        70,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% 攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeAspectOfTheCougar:{ee8e64b1}": {
+                            "text": "120/210/300 (+300% 攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        120,
+                                        210,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "300% 攻击力",
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeJavelinToss:MaxDamage": {
+                            "text": "137.5/237.5/350/462.5/575 (+162.5% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        137.5,
+                                        237.5,
+                                        350,
+                                        462.5,
+                                        575
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "162.5% 法术强度",
+                                    "values": [
+                                        1.625
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeJavelinToss:{d2b61fd4}": {
+                            "text": "55/95/140/185/230 (+65% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        95,
+                                        140,
+                                        185,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 法术强度",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        500
+                    ],
+                    "targeting": "self",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NidaleeJavelinToss",
+                    "speed": 1300,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                1500
+            ],
+            "displayRange": [
+                1500
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NidaleeBushwhack",
+            "name": "丛林伏击 / 猛扑",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_bushwhack.png",
+            "ranks": 5,
+            "cooldown": [
+                18
+            ],
+            "cost": [
+                60,
+                75,
+                90,
+                105,
+                120
+            ],
+            "costText": "60/75/90/105/120 魔力",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                900
+            ],
+            "summary": "人类形态：奈德丽为粗心大意的对手布置一个伤害性陷阱，目标触发陷阱后会受到伤害并被现形，同时降低其物理防御和魔法防御。美洲狮形态：她会向前扑击，落地时造成少量伤害。",
+            "description": "人类形态：奈德丽布置一个陷阱，在2.5秒内造成80/125/170/215/260 (+40% 法术强度)魔法伤害，使目标现形，并在12秒内削减其20/25/30/35/40%物理防御和魔法防御。陷阱持续4分钟。\n美洲狮形态：奈德丽向前扑击，对周围敌人造成125/175/225 (+40% 法术强度)魔法伤害。",
+            "markup": "<keywordMajor>人类形态：</keywordMajor>奈德丽布置一个陷阱，在<number of=\"DamageDuration\">2.5</number>秒内造成<magicDamage><number of=\"DamagePerSecond\">80/125/170/215/260 (+40% 法术强度)</number>魔法伤害</magicDamage>，使目标现形，并在<number of=\"ShredDuration\">12</number>秒内<status>削减</status>其<number of=\"ResistDecreases\" times=\"100\" unit=\"%\">20/25/30/35/40%</number><scaleArmor>物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>。陷阱持续<number of=\"TrapDurationMins\">4</number>分钟。<br><br><keywordMajor>美洲狮形态：</keywordMajor>奈德丽向前扑击，对周围敌人造成<magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalPounceDamage\">125/175/225 (+40% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "陷阱伤害",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "陷阱物理防御/魔法防御减益",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DamageDuration": [
+                    2.5
+                ],
+                "DamagePerSecondData": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "ResistDecreases": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ShredDuration": [
+                    12
+                ],
+                "TrapDurationMins": [
+                    4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecond": {
+                    "text": "80/125/170/215/260 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTick": {
+                    "text": "20/31.25/42.5/53.75/65 (+10% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                31.25,
+                                42.5,
+                                53.75,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 法术强度",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "Jade_NidaleeAspectOfTheCougar:TotalPounceDamage": {
+                    "text": "125/175/225 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_NidaleePounce",
+                    "name": "丛林伏击 / 猛扑",
+                    "icon": "game/assets/characters/nidalee/hud/icons2d/nidalee_w2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        3.5
+                    ],
+                    "costText": "无消耗",
+                    "range": [
+                        400
+                    ],
+                    "summary": "人类形态：奈德丽为粗心大意的对手布置一个伤害性陷阱，目标触发陷阱后会受到伤害并被现形，同时降低其物理防御和魔法防御。美洲狮形态：她会向前扑击，落地时造成少量伤害。",
+                    "description": "美洲狮形态：奈德丽向前扑击，对周围敌人造成125/175/225 (+40% 法术强度)魔法伤害。\n人类形态：奈德丽布置一个陷阱，在2.5秒内造成80/125/170/215/260 (+40% 法术强度)魔法伤害，使目标现形，并在12秒内削减其20/25/30/35/40%物理防御和魔法防御。",
+                    "markup": "<keywordMajor>美洲狮形态：</keywordMajor>奈德丽向前扑击，对周围敌人造成<magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalPounceDamage\">125/175/225 (+40% 法术强度)</number>魔法伤害</magicDamage>。<br><br><keywordMajor>人类形态：</keywordMajor>奈德丽布置一个陷阱，在<number of=\"Jade_NidaleeBushwhack:DamageDuration\">2.5</number>秒内造成<magicDamage><number of=\"Jade_NidaleeBushwhack:DamagePerSecond\">80/125/170/215/260 (+40% 法术强度)</number>魔法伤害</magicDamage>，使目标现形，并在<number of=\"Jade_NidaleeBushwhack:ShredDuration\">12</number>秒内<status>削减</status>其<number of=\"Jade_NidaleeBushwhack:ResistDecreases\" times=\"100\" unit=\"%\">20/25/30/35/40%</number><scaleArmor>物理防御</scaleArmor>和<scaleMR>魔法防御</scaleMR>。",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalPounceDamage": {
+                            "text": "125/175/225 (+40% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        175,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:DamageDuration": {
+                            "text": "2.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:DamagePerSecond": {
+                            "text": "80/125/170/215/260 (+40% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        125,
+                                        170,
+                                        215,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% 法术强度",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:ResistDecreases": {
+                            "text": "0.2/0.25/0.3/0.35/0.4",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.25,
+                                        0.3,
+                                        0.35,
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleeBushwhack:ShredDuration": {
+                            "text": "12",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        400
+                    ],
+                    "targeting": "area",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NidaleePrimalSurge",
+            "name": "野性奔腾 / 挥击",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_primalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                80,
+                100,
+                120,
+                140
+            ],
+            "costText": "60/80/100/120/140 魔力",
+            "range": [
+                575
+            ],
+            "summary": "人类形态：奈德丽引导美洲狮之灵，为友军提供治疗并使其攻击速度短暂提升。美洲狮形态：她会迅速朝前方的敌人进行爪击。",
+            "description": "人类形态：奈德丽为一名友方英雄提供50/85/120/155/190 (+70% 法术强度)生命值的治疗，并使其获得20/30/40/50/60%攻击速度，持续7秒。\n美洲狮形态：奈德丽朝前方的敌人进行爪击，造成150/225/300 (+60% 法术强度)魔法伤害。",
+            "markup": "<keywordMajor>人类形态：</keywordMajor>奈德丽为一名友方英雄提供<healing><number of=\"TotalHealing\">50/85/120/155/190 (+70% 法术强度)</number></healing>生命值的治疗，并使其获得<attackSpeed><number of=\"BonusAS\" times=\"100\" unit=\"%\">20/30/40/50/60%</number>攻击速度</attackSpeed>，持续<number of=\"ASDuration\">7</number>秒。<br><br><keywordMajor>美洲狮形态：</keywordMajor>奈德丽朝前方的敌人进行爪击，造成<magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage\">150/225/300 (+60% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "野性奔腾治疗",
+                    "text": "50/85/120/155/190"
+                },
+                {
+                    "name": "野性奔腾攻速",
+                    "text": "20/30/40/50/60%"
+                },
+                {
+                    "name": "野性奔腾消耗魔力",
+                    "text": "60/80/100/120/140"
+                }
+            ],
+            "values": {
+                "ASDuration": [
+                    7
+                ],
+                "BaseHeal": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "BonusAS": [
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6
+                ]
+            },
+            "formulas": {
+                "Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage": {
+                    "text": "150/225/300 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "50/85/120/155/190 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_NidaleeSwipe",
+                    "name": "野性奔腾 / 挥击",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_swipe.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        350
+                    ],
+                    "summary": "人类形态：奈德丽引导美洲狮之灵，为友军提供治疗并使其攻击速度短暂提升。美洲狮形态：她会迅速朝前方的敌人进行爪击。",
+                    "description": "美洲狮形态：奈德丽朝前方的敌人进行爪击，造成150/225/300 (+60% 法术强度)魔法伤害。\n人类形态：奈德丽为一名友方英雄提供50/85/120/155/190 (+70% 法术强度)生命值的治疗，并使其获得20/30/40/50/60%攻击速度，持续7秒。",
+                    "markup": "<keywordMajor>美洲狮形态：</keywordMajor>奈德丽朝前方的敌人进行爪击，造成<magicDamage><number of=\"Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage\">150/225/300 (+60% 法术强度)</number>魔法伤害</magicDamage>。<br><br><keywordMajor>人类形态：</keywordMajor>奈德丽为一名友方英雄提供<healing><number of=\"Jade_NidaleePrimalSurge:TotalHealing\">50/85/120/155/190 (+70% 法术强度)</number></healing>生命值的治疗，并使其获得<attackSpeed><number of=\"Jade_NidaleePrimalSurge:BonusAS\" times=\"100\" unit=\"%\">20/30/40/50/60%</number>攻击速度</attackSpeed>，持续<number of=\"Jade_NidaleePrimalSurge:ASDuration\">7</number>秒。",
+                    "formulas": {
+                        "Jade_NidaleeAspectOfTheCougar:TotalSwipeDamage": {
+                            "text": "150/225/300 (+60% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        225,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 法术强度",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:ASDuration": {
+                            "text": "7",
+                            "parts": [
+                                {
+                                    "values": [
+                                        7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:BonusAS": {
+                            "text": "0.2/0.3/0.4/0.5/0.6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.3,
+                                        0.4,
+                                        0.5,
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_NidaleePrimalSurge:TotalHealing": {
+                            "text": "50/85/120/155/190 (+70% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        85,
+                                        120,
+                                        155,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% 法术强度",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        350
+                    ],
+                    "targeting": "cone",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                575
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NidaleeAspectOfTheCougar",
+            "name": "美洲狮形态",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nidalee_aspectofthecougar.png",
+            "ranks": 3,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "奈德丽变身为美洲狮，获得新的技能并提升移动速度。",
+            "description": "人类形态：奈德丽变身为美洲狮，获得20移动速度，她的基础技能变为击倒、猛扑和挥击。\n美洲狮形态：奈德丽变回人类形态。",
+            "markup": "<keywordMajor>人类形态：</keywordMajor>奈德丽变身为美洲狮，获得<speed><number of=\"CougarMoveSpeed\">20</number>移动速度</speed>，她的基础技能变为<spellName>击倒</spellName>、<spellName>猛扑</spellName>和<spellName>挥击</spellName>。<br><br><keywordMajor>美洲狮形态：</keywordMajor>奈德丽变回人类形态。",
+            "levelUp": [
+                {
+                    "name": "击倒伤害",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "猛扑伤害",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "挥击伤害",
+                    "text": "150/225/300"
+                }
+            ],
+            "values": {
+                "CougarMoveSpeed": [
+                    20
+                ],
+                "PounceAPRatio": [
+                    0.4
+                ],
+                "PounceDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "SwipeADRatio": [
+                    0.7
+                ],
+                "SwipeAPRatio": [
+                    0.6
+                ],
+                "SwipeDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "TakedownADRatio": [
+                    1
+                ],
+                "TakedownBaseDamage": [
+                    40,
+                    70,
+                    100
+                ],
+                "TakedownMaxDamageMultiplier": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalPounceDamage": {
+                    "text": "125/175/225 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalSwipeDamage": {
+                    "text": "150/225/300 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalTakedownDamage": {
+                    "text": "40/70/100 (+100% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{ee8e64b1}": {
+                    "text": "120/210/300 (+300% 攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "300% 攻击力",
+                            "values": [
+                                3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "变形",
+        "机动型"
+    ],
+    "attack": {
+        "castTime": 0.29850745,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NidaleeBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NidaleeCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NidaleeCougarCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeCougarBasicAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NidaleeCougarBasicAttack2"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

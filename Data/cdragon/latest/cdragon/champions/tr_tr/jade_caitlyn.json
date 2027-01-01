@@ -1,0 +1,724 @@
+{
+    "id": 60051,
+    "alias": "Jade_Caitlyn",
+    "name": "Caitlyn",
+    "title": "Piltover Şerifi",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60051.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 16.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 650,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 35,
+        "manaRegen": 1.41,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_CaitlynPassive",
+            "name": "Tam Kafadan",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_headshot.png",
+            "ranks": 1,
+            "summary": "Caitlyn her birkaç normal saldırıda bir hedefini Tam Kafadan vurarak fazladan hasar verir.",
+            "description": "Her 8/7/6 (Seviye 1/7/13) saldırıda bir Caitlyn Tam Kafadan vurarak şampiyonlara 150% SG Fiziksel Hasar veya diğer rakiplere 250% SG Fiziksel Hasar verir. Çalıdayken yapılan her saldırı 2 saldırı sayılır.",
+            "markup": "Her <number of=\"{369702ce}\">8/7/6 (Seviye 1/7/13)</number> saldırıda bir Caitlyn <keywordMajor>Tam Kafadan</keywordMajor> vurarak şampiyonlara <physicalDamage><number of=\"{bf146a92}\">150% SG</number> Fiziksel Hasar</physicalDamage> veya diğer rakiplere <physicalDamage><number of=\"{3598dd78}\">250% SG</number> Fiziksel Hasar</physicalDamage> verir. Çalıdayken yapılan her saldırı 2 saldırı sayılır.",
+            "values": {
+                "BrushStackBonus": [
+                    1
+                ],
+                "CritChanceMultiplier": [
+                    1.25
+                ],
+                "HeadshotChampCritTimes": [
+                    1.25
+                ],
+                "HeadshotChampNoCritTimes": [
+                    1.5
+                ],
+                "HeadshotNonChampCritTimes": [
+                    1.75
+                ],
+                "HeadshotNonChampNoCritTimes": [
+                    2.5
+                ],
+                "TowerCap": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "BrushAttackTotal": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{3598dd78}": {
+                    "text": "250% SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "250% SG",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{369702ce}": {
+                    "text": "8/7/6 (Seviye 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "{bf146a92}": {
+                    "text": "150% SG",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "150% SG",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynHeadshotMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_CaitlynQ",
+            "name": "Piltover Silahı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_piltoverpeacemaker.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Caitlyn düz bir hat üzerindeki tüm rakipleri deşip geçen ve onlara hasar veren bir atış yapar.",
+            "description": "Caitlyn, 20/60/100/140/180 (+130% SG) Fiziksel Hasar veren delici bir atış yapar. Atışın verdiği hasar, isabet ettiği her rakip için %10 azalarak en az 10/30/50/70/90 (+65% SG) olabilir.",
+            "markup": "Caitlyn, <physicalDamage><number of=\"InitialDamage\">20/60/100/140/180 (+130% SG)</number> Fiziksel Hasar</physicalDamage> veren delici bir atış yapar. Atışın verdiği hasar, isabet ettiği her rakip için %<number of=\"ExtraHitPercentReduction\" times=\"100\">10</number> azalarak en az <physicalDamage><number of=\"{c529f643}\">10/30/50/70/90 (+65% SG)</number></physicalDamage> olabilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "20/60/100/140/180"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    20,
+                    60,
+                    100,
+                    140,
+                    180
+                ],
+                "CastTime": [
+                    1
+                ],
+                "ExtraHitPercentReduction": [
+                    0.1
+                ],
+                "MinimumDamagePercent": [
+                    0.5
+                ],
+                "SecondaryMult": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "20/60/100/140/180 (+130% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                60,
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% SG",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "{c529f643}": {
+                    "text": "10/30/50/70/90 (+65% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                30,
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% SG",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.625,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynQ",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_CaitlynW",
+            "name": "Yordle Kapanı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_yordlesnaptrap.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                17,
+                14,
+                11,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Caitlyn ele avuca sığmaz yordle'ları yakalamak için bir kapan kurar. Kapan bir şampiyon tarafından tetiklendiğinde onu kısa süreliğine hareketsiz bırakır, açığa çıkarır ve ona hasar verir.",
+            "description": "Caitlyn 4 dakikalığına etkin kalan ve rakip şampiyonlar üzerine bastığında tetiklenen bir kapan kurar. Bu kapan sabitleyerek 1.5 saniye içinde onlara 80/130/180/230/280 (+60% YG) Büyü Hasarı verir ve onları 8 saniyeliğine açığa çıkarır.\nAynı anda 3 kapan etkin olabilir.",
+            "markup": "Caitlyn <number of=\"Duration\">4</number> dakikalığına etkin kalan ve rakip şampiyonlar üzerine bastığında tetiklenen bir kapan kurar. Bu kapan <status>sabitleyerek</status> <number of=\"RootDuration\">1.5</number> saniye içinde onlara <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+60% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"VisibilityDuration\">8</number> saniyeliğine açığa çıkarır.<br><br>Aynı anda <number of=\"MaxTraps\">3</number> kapan etkin olabilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "20/17/14/11/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "DOTTime": [
+                    1.5
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxTraps": [
+                    3
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "VisibilityDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_CaitlynE",
+            "name": "90 Kalibrelik Ağ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_90calibernet.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Caitlyn hedefini yavaşlatan ağır bir ağ fırlatır. Tüfeğinin tepmesiyle Caitlyn geri savrulur.",
+            "description": "Caitlyn geriye doğru savrulur ve isabet ettiği ilk rakibe 80/130/180/230/280 (+80% YG) Büyü Hasarı veren ve onu 1/1.25/1.5/1.75/2 saniyeliğine %50 yavaşlatan bir ağ ateşler.",
+            "markup": "Caitlyn geriye doğru savrulur ve isabet ettiği ilk rakibe <magicDamage><number of=\"NetDamage\">80/130/180/230/280 (+80% YG)</number> Büyü Hasarı</magicDamage> veren ve onu <number of=\"SlowDuration\">1/1.25/1.5/1.75/2</number> saniyeliğine %<number of=\"SlowAmount\" times=\"-100\">50</number> <status>yavaşlatan</status> bir ağ ateşler.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Yavaşlatma Süresi",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "NetDamage": {
+                    "text": "80/130/180/230/280 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynEMissile",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_CaitlynR",
+            "name": "Son Koz",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_aceinthehole.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Caitlyn mükemmel atış için sabırla nişan alır ve uzakta duran bir rakip şampiyona yüksek miktarda hasar verir. Diğer rakip şampiyonlar, takım arkadaşlarını korumak için merminin önüne atlayabilir.",
+            "description": "Caitlyn mükemmel atış için yapılan bir saniyelik hazırlıktan sonra 2000/2500/3000 Birim mesafedeki bir rakip şampiyona 250/475/700 (+200% ilave SG) Fiziksel Hasar verir. Rakip şampiyonlar takım arkadaşlarını korumak için merminin önüne atlayabilir.",
+            "markup": "Caitlyn mükemmel atış için yapılan bir saniyelik hazırlıktan sonra 2000/2500/3000 Birim mesafedeki bir rakip şampiyona <physicalDamage><number of=\"RTotalDamage\">250/475/700 (+200% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir. Rakip şampiyonlar takım arkadaşlarını korumak için merminin önüne atlayabilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "250/475/700"
+                },
+                {
+                    "name": "Menzil",
+                    "text": "2000/2500/3000"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "RADRatio": [
+                    2
+                ],
+                "RBaseDamage": [
+                    250,
+                    475,
+                    700
+                ]
+            },
+            "formulas": {
+                "RTotalDamage": {
+                    "text": "250/475/700 (+200% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                475,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% ilave SG",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynRMissile",
+                    "speed": 3200,
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Normal Saldırı",
+        "Anlık Hasar"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28333333,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_CaitlynBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_CaitlynCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

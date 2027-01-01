@@ -1,0 +1,1261 @@
+{
+    "id": 136,
+    "alias": "AurelionSol",
+    "name": "Aurelion Sol",
+    "title": "Yıldızların Hâkimi",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/136.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22,
+        "armorPerLevel": 4,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 600,
+        "healthPerLevel": 90,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 530,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 0,
+        "selectionRadius": 150
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AurelionSolPassive",
+            "name": "Kozmik Hâkim",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolp.png",
+            "ranks": 1,
+            "summary": "Aurelion Sol'ün hasar veren yetenekleri rakipleri Yıldız Tozu'na dönüştürür ve bu, Aurelion Sol'ün her bir yeteneğini kalıcı olarak güçlendirir.",
+            "description": "Aurelion Sol'ün hasar veren yetenekleri rakipleri Yıldız Tozu'na dönüştürür ve bu, Aurelion Sol'ün yeteneklerini kalıcı olarak güçlendirir.\n• Işığın Nefesi: Anlık hasar hedefin azami canının 0.031%/yük kadarına eşdeğer miktarda fazladan büyü hasarı verir.\n• Astral Seyahat: Kat edilen mesafe %@f2.1@ artar.\n• Çekim Kuvveti: Alanı %@f3.1@ büyür ve infaz eşiği 0.026/yük artar.\n• Yıldız Kayması ve Gök Yıkılırken: Alanı %@f4.1@ büyür.\nAurelion Sol'ün Soğurduğu Yıldız Tozu: @f1@",
+            "markup": "Aurelion Sol'ün hasar veren yetenekleri rakipleri <font color='#3458eb'>Yıldız Tozu</font>'na dönüştürür ve bu, Aurelion Sol'ün yeteneklerini kalıcı olarak güçlendirir.<li><spellName>Işığın Nefesi</spellName>: Anlık hasar hedefin <magicDamage>azami canının <number of=\"QPassiveScaling\" times=\"100\" unit=\"%\">0.031%/yük</number> kadarına eşdeğer miktarda fazladan büyü hasarı</magicDamage> verir.</li><li><spellName>Astral Seyahat</spellName>: Kat edilen mesafe %@f2.1@ artar.</li><li><spellName>Çekim Kuvveti</spellName>: Alanı %@f3.1@ büyür ve infaz eşiği <scaleHealth><number of=\"EPassiveScalingExecute\">0.026/yük</number></scaleHealth> artar.</li><li><spellName>Yıldız Kayması ve Gök Yıkılırken</spellName>: Alanı %@f4.1@ büyür.</li><br><rules>Aurelion Sol'ün Soğurduğu <font color='#3458eb'>Yıldız Tozu</font>: <font color='#3458eb'>@f1@</font></rules>",
+            "values": {
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ]
+            },
+            "formulas": {
+                "EPassiveScalingExecute": {
+                    "text": "0.026/yük",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.026/yük",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "ExecuteHealthThreshold": {
+                    "text": "5% hedefin azami canı (+0.026% hedefin azami canı/yük)",
+                    "parts": [
+                        {
+                            "by": "stacks*target's health",
+                            "text": "0.026% hedefin azami canı/yük",
+                            "values": [
+                                0.00026
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "5% hedefin azami canı",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QPassiveScaling": {
+                    "text": "0.031%/yük",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031%/yük",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2.1",
+                "f3.1",
+                "f4.1",
+                "f1"
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AurelionSolQ",
+            "name": "Işığın Nefesi",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolq.png",
+            "ranks": 5,
+            "cooldown": [
+                3
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "Saniyede 30/35/40/45/50 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol'ün birkaç saniyeliğine yoğunlaşarak püskürttüğü ejder nefesi, isabet ettiği ilk rakibe normal miktarda, onun yakınındaki rakiplereyse biraz daha az miktarda hasar verir. Ejder nefesi, doğrudan bir rakibin üstüne yönlendirildiği her saniye ilave hasar verir. Bu ilave, toplanan Yıldız Tozu miktarına bağlı olarak artar. Ayrıca hedef bir şampiyonsa bu yetenek Yıldız Tozu toplar.",
+            "description": "Aurelion Sol en fazla 3.25/3.25/3.25/3.25/9999 saniye boyunca yıldız ateşi püskürterek isabet alan ilk rakibe saniyede 45/60/75/90/105 (+55% YG) Büyü Hasarı, çevredeki rakiplereyse bu hasarın %50 kadarını verir.\nNefes aynı rakibe isabet ettiği her saniye başına anlık 60/70/80/90/100 (+30% YG) Büyü Hasarı artı azami canının 0.031%/yük kadarına eşdeğer miktarda büyü hasarı verir ve bu rakip bir şampiyonsa 2 Yıldız Tozu soğurur.",
+            "details": "Bu yeteneğin menzili 750–920 (Seviye 1–18) birimdir.\nBu yetenek, kullanıldıktan sonraki 0,25 saniye içinde iptal edilirse 1 saniyeliğine kullanılamaz.\nYeteneğin kullanım başına mana bedeli en az 30/35/40/45/50 olabilir.\nYüzdelik hasar, orman canavarlarına karşı en fazla 300 Büyü Hasarı olabilir.",
+            "markup": "Aurelion Sol en fazla <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> saniye boyunca yıldız ateşi püskürterek isabet alan ilk rakibe saniyede <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% YG)</number> Büyü Hasarı</magicDamage>, çevredeki rakiplereyse bu hasarın %<number of=\"AOEModifier\" times=\"100\">50</number> kadarını verir.<br><br>Nefes aynı rakibe isabet ettiği her saniye başına anlık <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% YG)</number> Büyü Hasarı</magicDamage> artı <magicDamage>azami canının <number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031%/yük</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir ve bu rakip bir şampiyonsa <font color='#3458eb'><number of=\"QMassStolen\">2</number> Yıldız Tozu</font> soğurur.",
+            "levelUp": [
+                {
+                    "name": "Mana Bedeli",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Saniye Başına Hasar",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Anlık Hasar",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Azami Yoğunlaşma Süresi",
+                    "text": "3.25/3.25/3.25/3.25/9999"
+                }
+            ],
+            "values": {
+                "AOEModifier": [
+                    0.5
+                ],
+                "APPerSecond": [
+                    0.55
+                ],
+                "AngularDegreesPerSec": [
+                    180
+                ],
+                "BeamSegments": [
+                    6
+                ],
+                "BeamWidth": [
+                    140
+                ],
+                "BurstAPRatio": [
+                    0.3
+                ],
+                "BurstAfter": [
+                    1
+                ],
+                "DistancePerMass": [
+                    0.375
+                ],
+                "ManaCostPerSecond": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "MaxChannelDuration": [
+                    3.25,
+                    3.25,
+                    3.25,
+                    3.25,
+                    9999
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "QMassStolen": [
+                    2
+                ],
+                "QMaxHealthTrueDamagePerStack": [
+                    0.00031
+                ],
+                "RankBurstDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "RankDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "WProcCooldown": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BurstBonusTrueDamageToChamps": {
+                    "text": "0.031%/yük",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "0.031%/yük",
+                            "values": [
+                                0.00031
+                            ]
+                        }
+                    ]
+                },
+                "BurstDamage": {
+                    "text": "60/70/80/90/100 (+30% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "45/60/75/90/105 (+55% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% YG",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "description": "Aurelion Sol en fazla 3.25/3.25/3.25/3.25/9999 saniye boyunca yıldız ateşi püskürterek isabet alan ilk rakibe saniyede 45/60/75/90/105 (+55% YG) Büyü Hasarı, çevredeki rakiplereyse bu hasarın %50 kadarını verir.\nNefes aynı rakibe isabet ettiği her saniye başına anlık 60/70/80/90/100 (+30% YG) Büyü Hasarı artı azami canının 0.031%/yük kadarına eşdeğer miktarda büyü hasarı verir ve bu rakip bir şampiyonsa 4 Yıldız Tozu soğurur.",
+                    "markup": "Aurelion Sol en fazla <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> saniye boyunca yıldız ateşi püskürterek isabet alan ilk rakibe saniyede <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+55% YG)</number> Büyü Hasarı</magicDamage>, çevredeki rakiplereyse bu hasarın %<number of=\"AOEModifier\" times=\"100\">50</number> kadarını verir.<br><br>Nefes aynı rakibe isabet ettiği her saniye başına anlık <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% YG)</number> Büyü Hasarı</magicDamage> artı <magicDamage>azami canının <number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031%/yük</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir ve bu rakip bir şampiyonsa <font color='#3458eb'><number of=\"QMassStolen\">4</number> Yıldız Tozu</font> soğurur."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APPerSecond": [
+                            0.6
+                        ],
+                        "QMassStolen": [
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecond": {
+                            "text": "45/60/75/90/105 (+60% YG)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% YG",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Aurelion Sol en fazla 3.25/3.25/3.25/3.25/9999 saniye boyunca yıldız ateşi püskürterek isabet alan ilk rakibe saniyede 45/60/75/90/105 (+60% YG) Büyü Hasarı, çevredeki rakiplereyse bu hasarın %50 kadarını verir.\nNefes aynı rakibe isabet ettiği her saniye başına anlık 60/70/80/90/100 (+30% YG) Büyü Hasarı artı azami canının 0.031%/yük kadarına eşdeğer miktarda büyü hasarı verir ve bu rakip bir şampiyonsa 4 Yıldız Tozu soğurur.",
+                    "markup": "Aurelion Sol en fazla <number of=\"MaxChannelDuration\">3.25/3.25/3.25/3.25/9999</number> saniye boyunca yıldız ateşi püskürterek isabet alan ilk rakibe saniyede <magicDamage><number of=\"DamagePerSecond\">45/60/75/90/105 (+60% YG)</number> Büyü Hasarı</magicDamage>, çevredeki rakiplereyse bu hasarın %<number of=\"AOEModifier\" times=\"100\">50</number> kadarını verir.<br><br>Nefes aynı rakibe isabet ettiği her saniye başına anlık <magicDamage><number of=\"BurstDamage\">60/70/80/90/100 (+30% YG)</number> Büyü Hasarı</magicDamage> artı <magicDamage>azami canının <number of=\"BurstBonusTrueDamageToChamps\" times=\"100\" unit=\"%\">0.031%/yük</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir ve bu rakip bir şampiyonsa <font color='#3458eb'><number of=\"QMassStolen\">4</number> Yıldız Tozu</font> soğurur."
+                }
+            },
+            "castTime": 0.01,
+            "channel": [
+                3.25
+            ],
+            "castRange": [
+                750
+            ],
+            "queueThreshold": 0.25,
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AurelionSolW",
+            "name": "Astral Seyahat",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolw1.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1500
+            ],
+            "summary": "Aurelion Sol yüzey şekillerinin üstünden geçerek hedef yöne doğru uçar. Bu haldeyken diğer yeteneklerini kullanabilir. Aurelion Sol uçarken Işığın Nefesi'nin hem bekleme süresi hem de azami yoğunlaşma süresi kaldırılır ve hasarı artar.\nAstral Seyahat'in kalan bekleme süresi, Aurelion Sol'den hasar aldıktan sonra kısa bir süre içinde katledilen rakip şampiyon başına azalır.\nYıldız Tozu, Astral Seyahat'in azami menzilini arttırır.",
+            "description": "Aurelion Sol hedef yöne doğru uçar. Uçtuğu esnada Işığın Nefesi yeteneğinin bekleme süresi ile azami yoğunlaşma süresi kaldırılır ve sabit hasarı %8/9/10/11/12 artar.\nAurelion Sol'den hasar aldıktan sonraki 3 saniye içinde alt edilen şampiyonlar bu yeteneğin bekleme süresinin %90 kadarını iade eder.\nYeniden Kullanım: Uçuşu erken sonlandırır.",
+            "details": "Uçarken Işığın Nefesi yeteneğini kullanmak uçuş hızını %50 azaltır.\nUçuş Hızı: 340 (+100% Hareket Hızı)",
+            "markup": "Aurelion Sol hedef yöne doğru uçar. Uçtuğu esnada <spellName>Işığın Nefesi</spellName> yeteneğinin bekleme süresi ile azami yoğunlaşma süresi kaldırılır ve sabit hasarı %<number of=\"TrueDamageBonus\" times=\"100\">8/9/10/11/12</number> artar.<br><br>Aurelion Sol'den hasar aldıktan sonraki <number of=\"ResetWindow\">3</number> saniye içinde alt edilen şampiyonlar bu yeteneğin bekleme süresinin %<number of=\"TooltipTakedownCooldownMultiplier\">90</number> kadarını iade eder.<br><br><recast>Yeniden Kullanım:</recast> Uçuşu erken sonlandırır.",
+            "levelUp": [
+                {
+                    "name": "Yüzdelik İlave Büyü Hasarı",
+                    "text": "8/9/10/11/12%"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "BaseCruiseMS": [
+                    340
+                ],
+                "BaseMS": [
+                    340
+                ],
+                "CD": [
+                    22,
+                    20.5,
+                    19,
+                    17.5,
+                    16
+                ],
+                "DistancePerMass": [
+                    7.5
+                ],
+                "FakeCastTime": [
+                    0.375
+                ],
+                "OverrideECastRange": [
+                    1100
+                ],
+                "ResetWindow": [
+                    3
+                ],
+                "TakedownCooldownMultiplier": [
+                    0.1
+                ],
+                "TooltipTakedownCooldownMultiplier": [
+                    90
+                ],
+                "TrueDamageBonus": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DashSpeed": {
+                    "text": "340 (+100% Hareket Hızı)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Hareket Hızı",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{70212d39}": {
+                    "text": "170 (+50% Hareket Hızı)",
+                    "parts": [
+                        {
+                            "values": [
+                                170
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "50% Hareket Hızı",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{e3ddb2ca}": {
+                    "text": "0.8–1.2 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.823529,
+                                0.847059,
+                                0.870588,
+                                0.894118,
+                                0.917647,
+                                0.941176,
+                                0.964706,
+                                0.988235,
+                                1.01176,
+                                1.03529,
+                                1.05882,
+                                1.08235,
+                                1.10588,
+                                1.12941,
+                                1.15294,
+                                1.17647,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{ffd78035}": {
+                    "text": "340 (+100% Hareket Hızı)",
+                    "parts": [
+                        {
+                            "values": [
+                                340
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Hareket Hızı",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CD": [
+                            10,
+                            9,
+                            8,
+                            7,
+                            6
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.375,
+            "castRange": [
+                1500
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AurelionSolE",
+            "name": "Çekim Kuvveti",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsole.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "range": [
+                750
+            ],
+            "summary": "Aurelion Sol, rakiplere hasar veren ve onları yavaşça merkezine doğru çeken bir kara delik oluşturur. Bu yetenek, kara delik içinde katledilen rakip ve rakip şampiyonların kara delik içinde geçirdiği saniye başına Yıldız Tozu kazandırır. Kara deliğin merkezi, azami canı belli bir yüzdenin altındaki rakipleri infaz eder. Yıldız Tozu, Çekim Kuvveti'nin etki alanını ve infaz eşiğini arttırır.",
+            "description": "Aurelion Sol 5 saniye boyunca her saniye 10/16/22/28/34 (+12/13/14/15/16% YG) Büyü Hasarı veren ve rakipleri merkezine doğru çeken bir kara delik oluşturur. Kara deliğin merkezinde bulunan ve azami canları %5 (+0.026/yük) değerinin altındaki rakipler anında katledilir.\nKara delik, içinde bir rakip katledildiğinde ve bir rakip şampiyonun bulunduğu her saniye Yıldız Tozu soğurur.",
+            "details": "Bu yeteneğin kullanım menzili 750–920 (Seviye 1–18) birimdir.\nİçinde bulunan koridor minyonu ve orman canavarlarının hareket hızı 0'a düşer.\nDestansı canavarlar infaz edilemez.\nŞampiyonlardan saniyede 1 Yıldız Tozu soğurur.\nKara deliğin içinde katledilen birimlerden şu miktarlarda Yıldız Tozu soğurur:\n• Şampiyonlar: 2 Yıldız Tozu\n• Destansı Canavarlar: 2 Yıldız Tozu\n• Büyük Canavarlar: 2 Yıldız Tozu\n• Kuşatma Minyonları: 2 Yıldız Tozu\n• Minyonlar ve Küçük Canavarlar: 1 Yıldız Tozu",
+            "markup": "Aurelion Sol <number of=\"Duration\">5</number> saniye boyunca her saniye <magicDamage><number of=\"DamagePerSecond\">10/16/22/28/34 (+12/13/14/15/16% YG)</number> Büyü Hasarı</magicDamage> veren ve rakipleri merkezine doğru <status>çeken</status> bir kara delik oluşturur. Kara deliğin merkezinde bulunan ve <scaleHealth>azami canları %<number of=\"CurrentExecutionThreshold\">5 (+0.026/yük)</number> değerinin</scaleHealth> altındaki rakipler anında katledilir.<br><br>Kara delik, içinde bir rakip katledildiğinde ve bir rakip şampiyonun bulunduğu her saniye <font color='#3458eb'>Yıldız Tozu</font> soğurur.",
+            "levelUp": [
+                {
+                    "name": "Saniye Başına Hasar",
+                    "text": "10/16/22/28/34"
+                },
+                {
+                    "name": "Toplam YG Oranı",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "BaseDamagePerSecond": [
+                    10,
+                    16,
+                    22,
+                    28,
+                    34
+                ],
+                "BaseExecutionThreshold": [
+                    5
+                ],
+                "ChampionCountBonus": [
+                    2
+                ],
+                "ChampionMassPerSecond": [
+                    1
+                ],
+                "DamageAPRatioTT": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "DamageperSecondAPRatio": [
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15,
+                    0.16
+                ],
+                "Duration": [
+                    5
+                ],
+                "EpicMonsterCountBonus": [
+                    2
+                ],
+                "ExecutionGrowthPerBreakpoint": [
+                    0.026
+                ],
+                "GravityIncPerBreakpoint": [
+                    0
+                ],
+                "GrowthBreakPoint": [
+                    1
+                ],
+                "InnerRadiusAreaPerStack": [
+                    180
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "LargeMinionCountBonus": [
+                    2
+                ],
+                "LargeMonsterCountBonus": [
+                    2
+                ],
+                "MinionMassDeath": [
+                    1
+                ],
+                "NonChampGravity": [
+                    300
+                ],
+                "OuterRadiusAreaPerStack": [
+                    900
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "StartingGravity": [
+                    150
+                ],
+                "StartingInnerRadius": [
+                    120
+                ],
+                "StartingRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "CurrentExecutionThreshold": {
+                    "text": "5 (+0.026/yük)",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "0.026/yük",
+                            "values": [
+                                0.026
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerSecond": {
+                    "text": "10/16/22/28/34 (+12/13/14/15/16% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                16,
+                                22,
+                                28,
+                                34
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "12/13/14/15/16% YG",
+                            "values": [
+                                0.12,
+                                0.13,
+                                0.14,
+                                0.15,
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "LevelBasedRangeScaling": {
+                    "text": "750–920 (Seviye 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                750,
+                                760,
+                                770,
+                                780,
+                                790,
+                                800,
+                                810,
+                                820,
+                                830,
+                                840,
+                                850,
+                                860,
+                                870,
+                                880,
+                                890,
+                                900,
+                                910,
+                                920
+                            ]
+                        }
+                    ]
+                },
+                "{57c521f0}": {
+                    "text": "150",
+                    "parts": [
+                        {
+                            "values": [
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{5dfac189}": {
+                    "text": "75625 (+286.48/yük)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48/yük",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                },
+                "{7741d788}": {
+                    "text": "120/130/140/150 (Seviye 1/6/7/8)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                120,
+                                120,
+                                120,
+                                120,
+                                130,
+                                140,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "{94f76880}": {
+                    "text": "15125 (+57.3/yük)",
+                    "parts": [
+                        {
+                            "values": [
+                                15125
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "57.3/yük",
+                            "values": [
+                                57.2958
+                            ]
+                        }
+                    ]
+                },
+                "{b0a79c98}": {
+                    "text": "275 (+1/yük)",
+                    "parts": [
+                        {
+                            "values": [
+                                275
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1/yük",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "ChampionCountBonus": [
+                            4
+                        ],
+                        "ChampionMassPerSecond": [
+                            2
+                        ],
+                        "LargeMinionCountBonus": [
+                            4
+                        ],
+                        "LargeMonsterCountBonus": [
+                            4
+                        ],
+                        "MinionMassDeath": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.2,
+            "missiles": [
+                {
+                    "spell": "AurelionSolE",
+                    "speed": 2500000,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                750
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AurelionSolR",
+            "name": "Yıldız Kayması / Gök Yıkılırken",
+            "icon": "game/assets/characters/aurelionsol/hud/icons2d/aurelionsolr1.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1250
+            ],
+            "summary": "Yıldız Kayması: Aurelion Sol, gökten bir yıldız indirir. Bu yetenek çarpışma alanındaki rakiplere büyü hasarı verir, onları sersemletir ve isabet alan rakip şampiyon başına Yıldız Tozu kazandırır. Yeterince Yıldız Tozu toplandığında Aurelion Sol'ün bir sonraki Yıldız Kayması yeteneği Gök Yıkılırken'e dönüşür.\nGök Yıkılırken: Aurelion Sol gökten devasa bir yıldız indirerek daha büyük bir alana daha fazla hasar verir ve rakipleri sersemletmek yerine havaya savurur. Çarpışma alanının kenarından yayılan şok dalgası isabet ettiği rakiplere hasar verir ve onları yavaşlatır. Yıldız Tozu hem Yıldız Kayması hem de Gök Yıkılırken yeteneklerinin çarpışma alanını genişletir.",
+            "description": "Aurelion Sol gökyüzünden çağırdığı yıldızı yeryüzüne indirerek 150/250/350 (+75% YG) Büyü Hasarı verir, rakipleri 1 saniyeliğine sersemletir ve isabet alan şampiyon başına 5 Yıldız Tozu soğurur.\n75 Yıldız Tozu topladığında bir sonraki Yıldız Kayması, Gök Yıkılırken yeteneğine dönüşür.\nGök Yıkılırken: Aurelion Sol gökyüzündeki devasa bir yıldızı tüm hiddetiyle yeryüzüne indirerek daha geniş bir alana 187.5/312.5/437.5 (+93.75% YG) Büyü Hasarı verir ve isabet alan rakipleri 1 saniyeliğine havaya savurur. Çarpışmadan yayılan muazzam boyutlardaki şok dalgası şampiyonlara ve destansı canavarlara 135/225/315 (+67.5% YG) Büyü Hasarı verir ve isabet alan tüm rakipleri 1 saniyeliğine %50 yavaşlatır.",
+            "details": "Gök Yıkılırken Dönüşümü İçin Toplanan Yıldız Tozu: @f1@/75",
+            "markup": "Aurelion Sol gökyüzünden çağırdığı yıldızı yeryüzüne indirerek <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% YG)</number> Büyü Hasarı</magicDamage> verir, rakipleri <number of=\"StunDuration\">1</number> saniyeliğine <status>sersemletir</status> ve isabet alan şampiyon başına <font color='#3458eb'><number of=\"MassStolen\">5</number> Yıldız Tozu</font> soğurur.<br><br><font color='#3458eb'><number of=\"CalamityStacks\">75</number> Yıldız Tozu</font> topladığında bir sonraki <spellName>Yıldız Kayması</spellName>, <spellName>Gök Yıkılırken</spellName> yeteneğine dönüşür.<br><br><spellName>Gök Yıkılırken</spellName>: Aurelion Sol gökyüzündeki devasa bir yıldızı tüm hiddetiyle yeryüzüne indirerek daha geniş bir alana <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% YG)</number> Büyü Hasarı</magicDamage> verir ve isabet alan rakipleri <number of=\"StunDuration\">1</number> saniyeliğine <status>havaya savurur</status>. Çarpışmadan yayılan muazzam boyutlardaki şok dalgası şampiyonlara ve destansı canavarlara <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% YG)</number> Büyü Hasarı</magicDamage> verir ve isabet alan tüm rakipleri 1 saniyeliğine %<number of=\"ShockwaveSlow\" times=\"100\">50</number> <status>yavaşlatır</status>.",
+            "levelUp": [
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "120/110/100"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Güçlendirilmiş Hasar",
+                    "text": "187.5/312.5/437.5"
+                },
+                {
+                    "name": "Şok Dalgası Hasarı",
+                    "text": "135/225/315"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "AreaPerPassiveStack": [
+                    900
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "CalamitySizeBonus": [
+                    2
+                ],
+                "CalamityStacks": [
+                    75
+                ],
+                "InversePI": [
+                    0.31831
+                ],
+                "MassStolen": [
+                    5
+                ],
+                "PI": [
+                    3.14159
+                ],
+                "R2DamageRatio": [
+                    1.25
+                ],
+                "ShockwaveDamageRatio": [
+                    0.9
+                ],
+                "ShockwaveSlow": [
+                    0.5
+                ],
+                "SkiesDescendStartingRadius": [
+                    550
+                ],
+                "StartingRadius": [
+                    275
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "MaxDamageTooltip": {
+                    "text": "150/250/350 (+75% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% YG",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "R2Damage": {
+                    "text": "187.5/312.5/437.5 (+93.75% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                187.5,
+                                312.5,
+                                437.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "93.75% YG",
+                            "values": [
+                                0.9375
+                            ]
+                        }
+                    ]
+                },
+                "ShockwaveDamage": {
+                    "text": "135/225/315 (+67.5% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                135,
+                                225,
+                                315
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "67.5% YG",
+                            "values": [
+                                0.675
+                            ]
+                        }
+                    ]
+                },
+                "{1d7ce9ef}": {
+                    "text": "75625 (+286.48/yük)",
+                    "parts": [
+                        {
+                            "values": [
+                                75625
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "286.48/yük",
+                            "values": [
+                                286.479
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "BRAWL": {
+                    "values": {
+                        "MassStolen": [
+                            10
+                        ]
+                    },
+                    "description": "Aurelion Sol gökyüzünden çağırdığı yıldızı yeryüzüne indirerek 150/250/350 (+75% YG) Büyü Hasarı verir, rakipleri 1 saniyeliğine sersemletir ve isabet alan şampiyon başına 10 Yıldız Tozu soğurur.\n75 Yıldız Tozu topladığında bir sonraki Yıldız Kayması, Gök Yıkılırken yeteneğine dönüşür.\nGök Yıkılırken: Aurelion Sol gökyüzündeki devasa bir yıldızı tüm hiddetiyle yeryüzüne indirerek daha geniş bir alana 187.5/312.5/437.5 (+93.75% YG) Büyü Hasarı verir ve isabet alan rakipleri 1 saniyeliğine havaya savurur. Çarpışmadan yayılan muazzam boyutlardaki şok dalgası şampiyonlara ve destansı canavarlara 135/225/315 (+67.5% YG) Büyü Hasarı verir ve isabet alan tüm rakipleri 1 saniyeliğine %50 yavaşlatır.",
+                    "markup": "Aurelion Sol gökyüzünden çağırdığı yıldızı yeryüzüne indirerek <magicDamage><number of=\"MaxDamageTooltip\">150/250/350 (+75% YG)</number> Büyü Hasarı</magicDamage> verir, rakipleri <number of=\"StunDuration\">1</number> saniyeliğine <status>sersemletir</status> ve isabet alan şampiyon başına <font color='#3458eb'><number of=\"MassStolen\">10</number> Yıldız Tozu</font> soğurur.<br><br><font color='#3458eb'><number of=\"CalamityStacks\">75</number> Yıldız Tozu</font> topladığında bir sonraki <spellName>Yıldız Kayması</spellName>, <spellName>Gök Yıkılırken</spellName> yeteneğine dönüşür.<br><br><spellName>Gök Yıkılırken</spellName>: Aurelion Sol gökyüzündeki devasa bir yıldızı tüm hiddetiyle yeryüzüne indirerek daha geniş bir alana <magicDamage><number of=\"R2Damage\">187.5/312.5/437.5 (+93.75% YG)</number> Büyü Hasarı</magicDamage> verir ve isabet alan rakipleri <number of=\"StunDuration\">1</number> saniyeliğine <status>havaya savurur</status>. Çarpışmadan yayılan muazzam boyutlardaki şok dalgası şampiyonlara ve destansı canavarlara <magicDamage><number of=\"ShockwaveDamage\">135/225/315 (+67.5% YG)</number> Büyü Hasarı</magicDamage> verir ve isabet alan tüm rakipleri 1 saniyeliğine %<number of=\"ShockwaveSlow\" times=\"100\">50</number> <status>yavaşlatır</status>."
+                }
+            },
+            "live": [
+                "f1"
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AurelionSolR",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2",
+                    "speed": 1200,
+                    "castRange": [
+                        1250
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2Missile",
+                    "movement": "time",
+                    "travelTime": 2,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolR2SFXMissile",
+                    "movement": "time",
+                    "travelTime": 3,
+                    "castRange": [
+                        400000
+                    ]
+                },
+                {
+                    "spell": "AurelionSolRMissile",
+                    "movement": "time",
+                    "travelTime": 1.25,
+                    "castRange": [
+                        400000
+                    ]
+                }
+            ],
+            "castRange": [
+                1250
+            ],
+            "queueThreshold": 0.35,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Hiper Taşıyıcı",
+        "Alan Etkili"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.00877
+        }
+    ],
+    "attack": {
+        "castTime": 0.24533333,
+        "missileSpeed": 4000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AurelionSolBasicAttack",
+            "probability": 1,
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        },
+        {
+            "kind": "critical",
+            "spell": "AurelionSolCritAttack",
+            "castTime": 0.23,
+            "totalTime": 1.5,
+            "spellSpeed": 4000,
+            "missileSpeed": 4000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

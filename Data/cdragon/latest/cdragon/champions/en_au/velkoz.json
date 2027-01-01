@@ -1,0 +1,755 @@
+{
+    "id": 161,
+    "alias": "Velkoz",
+    "name": "Vel'Koz",
+    "title": "the Eye of the Void",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/161.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 22,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3.1415927,
+        "attackRange": 525,
+        "attackSpeed": 0.643,
+        "attackSpeedPerLevel": 1.59,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 102,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 469,
+        "manaPerLevel": 21,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VelkozPassive",
+            "name": "Organic Deconstruction",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_passive.png",
+            "ranks": 1,
+            "summary": "Vel'Koz's abilities apply Organic Deconstruction to enemies on hit. If 3 stacks are accumulated, the enemy will take a burst of true damage.",
+            "description": "Vel'Koz's Abilities apply a stack of Deconstruction for 7 seconds. Enemies with 3 stacks consume them and take 35–205 (level 1–18) (+65% AP) true damage.\nVel'Koz's Attacks refresh the duration of Deconstruction, but won't add new stacks.",
+            "markup": "Vel'Koz's Abilities apply a stack of <keywordMajor>Deconstruction</keywordMajor> for <number of=\"Duration\">7</number> seconds. Enemies with 3 stacks consume them and take <trueDamage><number of=\"TotalDamage\">35–205 (level 1–18) (+65% AP)</number> true damage</trueDamage>.<br><br>Vel'Koz's Attacks refresh the duration of <keywordMajor>Deconstruction</keywordMajor>, but won't add new stacks.",
+            "values": {
+                "Duration": [
+                    7
+                ],
+                "MaxStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35–205 (level 1–18) (+65% AP)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75,
+                                85,
+                                95,
+                                105,
+                                115,
+                                125,
+                                135,
+                                145,
+                                155,
+                                165,
+                                175,
+                                185,
+                                195,
+                                205
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% AP",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VelkozQ",
+            "name": "Plasma Fission",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                1050
+            ],
+            "summary": "Vel'Koz shoots a bolt of plasma that splits in two on reactivation or upon hitting an enemy. The bolt slows and damages on hit.",
+            "description": "Vel'Koz shoots a plasma bolt that deals 80/120/160/200/240 (+90% AP) magic damage and Slows by 70% decaying over 1/1.4/1.8/2.2/2.6 second(s). At the end of its range, on hitting a target, or on Recasting, the bolt splits and fires two new bolts at a 90 degree angle.\nKilling a unit with this restores 20/22.5/25/27.5/30 Mana.",
+            "markup": "Vel'Koz shoots a plasma bolt that deals <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+90% AP)</number> magic damage</magicDamage> and <status>Slows</status> by <number of=\"SlowAmount\" times=\"100\" unit=\"%\">70%</number> decaying over <number of=\"SlowDuration\">1/1.4/1.8/2.2/2.6</number> second(s). At the end of its range, on hitting a target, or on <recast>Recasting</recast>, the bolt splits and fires two new bolts at a 90 degree angle.<br><br>Killing a unit with this restores <scaleMana><number of=\"TooltipManaRefund\">20/22.5/25/27.5/30</number> Mana</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Total Damage",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Slow Duration",
+                    "text": "1/1.4/1.8/2.2/2.6"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "ManaRefund": [
+                    0.5
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.7
+                ],
+                "SlowDuration": [
+                    1,
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6
+                ],
+                "SplitTelegraphTime": [
+                    0.25
+                ],
+                "TooltipManaRefund": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "VelkozQSplitActivate",
+                    "name": "Plasma Fission",
+                    "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_q2.png",
+                    "ranks": 5,
+                    "range": [
+                        300
+                    ],
+                    "summary": "Reactivate to split the missile at a 90 degree angle.",
+                    "description": "Reactivate to split the missile at a 90 degree angle.",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "VelkozQMissile",
+                            "speed": 1300,
+                            "width": 50,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "VelkozQMissileSplit",
+                            "speed": 2100,
+                            "width": 45,
+                            "castRange": [
+                                1100
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        300
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.251,
+            "missiles": [
+                {
+                    "spell": "VelkozQMissile",
+                    "speed": 1300,
+                    "width": 50,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "VelkozQMissileSplit",
+                    "speed": 2100,
+                    "width": 45,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VelkozW",
+            "name": "Void Rift",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_w.png",
+            "ranks": 5,
+            "cooldown": [
+                1.5
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "range": [
+                1050
+            ],
+            "summary": "Vel'Koz opens a rift to the void that deals an initial burst of damage, then explodes for a second burst of damage after a delay.",
+            "description": "Vel'Koz opens a rift to the void, dealing 30/50/70/90/110 (+20% AP) magic damage. The rift then erupts, dealing 45/75/105/135/165 (+25% AP) magic damage.\nThis Ability has 2 charges (18/17/16/15/14 second refresh).",
+            "markup": "Vel'Koz opens a rift to the void, dealing <magicDamage><number of=\"InitialDamage\">30/50/70/90/110 (+20% AP)</number> magic damage</magicDamage>. The rift then erupts, dealing <magicDamage><number of=\"SecondaryDamage\">45/75/105/135/165 (+25% AP)</number> magic damage</magicDamage>.<br><br>This Ability has 2 charges (18/17/16/15/14 second refresh).",
+            "levelUp": [
+                {
+                    "name": "Initial Damage",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Secondary Damage",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Recharge Time",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseInitialDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BaseSecondaryDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "30/50/70/90/110 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryDamage": {
+                    "text": "45/75/105/135/165 (+25% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% AP",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "VelkozWMissile",
+                    "speed": 1700,
+                    "width": 87.5,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VelkozE",
+            "name": "Tectonic Disruption",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                810
+            ],
+            "summary": "Vel'Koz causes an area to explode, knocking up enemies, and knocking close enemies slightly away.",
+            "description": "Vel'Koz disrupts a nearby area, causing it to explode, Knocking Up for 0.75 seconds and dealing 70/100/130/160/190 (+30% AP) magic damage. Enemies close to Vel'Koz will be Knocked Back instead of Knocked Up.",
+            "markup": "Vel'Koz disrupts a nearby area, causing it to explode, <status>Knocking Up</status> for <number of=\"StunDuration\">0.75</number> seconds and dealing <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+30% AP)</number> magic damage</magicDamage>. Enemies close to Vel'Koz will be <status>Knocked Back</status> instead of <status>Knocked Up</status>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11.5/11/10.5/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "MaxDetonationTime": [
+                    0.55
+                ],
+                "MinDetonationTime": [
+                    0.25
+                ],
+                "MoveDistance": [
+                    225
+                ],
+                "PassiveStacksToAdd": [
+                    1
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VelkozEMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.55,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "displayRange": [
+                810
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VelkozR",
+            "name": "Life Form Disintegration Ray",
+            "icon": "game/assets/characters/velkoz/hud/icons2d/velkoz_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1575
+            ],
+            "summary": "Vel'Koz unleashes a channelled beam that follows the cursor for 2.5 seconds that deals magic damage. Organic Deconstruction Researches enemy champions causing them to take true damage instead.",
+            "description": "Vel'Koz channels a ray of energy that follows the cursor, dealing a total of 450/700/950 (+125% AP) magic damage over 2.5 seconds and Slowing by 20%. Deals true damage instead to enemies recently damaged by Organic Deconstruction.\nEnemies gain stacks of Deconstruction periodically while in the beam.",
+            "markup": "Vel'Koz channels a ray of energy that follows the cursor, dealing a total of <magicDamage><number of=\"TotalDamage\">450/700/950 (+125% AP)</number> magic damage</magicDamage> over 2.5 seconds and <status>Slowing</status> by 20%. Deals <trueDamage>true damage</trueDamage> instead to enemies recently damaged by <spellName>Organic Deconstruction</spellName>.<br><br>Enemies gain stacks of <keywordMajor>Deconstruction</keywordMajor> periodically while in the beam.",
+            "levelUp": [
+                {
+                    "name": "Total Damage",
+                    "text": "450/700/950"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "PassiveStacksToAddPerTick": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "450/700/950 (+125% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                450,
+                                700,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                2.6
+            ],
+            "castRange": [
+                1550
+            ],
+            "displayRange": [
+                1575
+            ],
+            "targeting": "direction",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Long Range",
+        "AoE"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.01647
+        }
+    ],
+    "attack": {
+        "castTime": 0.31104198
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VelkozBasicAttack",
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "critical",
+            "spell": "VelkozCritAttack",
+            "spellSpeed": 8000
+        },
+        {
+            "kind": "extra",
+            "spell": "VelkozBasicAttack2",
+            "spellSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VelkozBasicAttack3",
+            "spellSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

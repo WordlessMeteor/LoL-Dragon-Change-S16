@@ -1,0 +1,682 @@
+{
+    "id": 60012,
+    "alias": "Jade_Alistar",
+    "name": "Алистар",
+    "title": "Минотавр",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60012.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 3.5,
+        "attackDamage": 58.649998,
+        "attackDamagePerLevel": 3.62,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 544,
+        "healthPerLevel": 102,
+        "healthRegen": 1.62,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 255,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 330,
+        "selectionHeight": 170,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AlistarPassive",
+            "name": "Топот",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_colossalstrength.png",
+            "ranks": 1,
+            "cooldown": [
+                3
+            ],
+            "range": [
+                365
+            ],
+            "summary": "Всякий раз, когда Алистар применяет заклинание, он несколько секунд топчет ближайших бойцов и башни, нанося урон бойцам, по которым проходит.",
+            "description": "Применив умение, Алистар получает призрачность и наносит 21–72 (Уровень 1–18) (+30% силы умений) ед. маг. урона ближайшим вражеским бойцам и строениям в течение 3 сек.",
+            "details": "Призрачность позволяет проходить сквозь других бойцов.\nНаносит на 200% больше урона миньонам и монстрам.",
+            "markup": "Применив умение, Алистар получает <status>призрачность</status> и наносит <magicDamage><number of=\"{9ce452fe}\">21–72 (Уровень 1–18) (+30% силы умений)</number> ед. маг. урона</magicDamage> ближайшим вражеским бойцам и строениям в течение <number of=\"Duration\">3</number> сек.",
+            "values": {
+                "APRatio": [
+                    0.1
+                ],
+                "Duration": [
+                    3
+                ],
+                "MinionMonsterDamageMod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "7–24 (Уровень 1–18) (+10% силы умений)",
+                    "parts": [
+                        {
+                            "levels": [
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% силы умений",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{9ce452fe}": {
+                    "text": "21–72 (Уровень 1–18) (+30% силы умений)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                24,
+                                27,
+                                30,
+                                33,
+                                36,
+                                39,
+                                42,
+                                45,
+                                48,
+                                51,
+                                54,
+                                57,
+                                60,
+                                63,
+                                66,
+                                69,
+                                72
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                365
+            ],
+            "displayRange": [
+                365
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AlistarQ",
+            "name": "Сокрушение",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_pulverize.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Мана",
+            "range": [
+                365
+            ],
+            "summary": "Алистар бьет по земле, нанося урон всем ближайшим врагам и подбрасывая их в воздух. После приземления враги оглушаются.",
+            "description": "Алистар бьет по земле, подбрасывая врагов на 1.5 сек., а также нанося им 60/105/150/195/240 (+80% силы умений) ед. маг. урона.",
+            "markup": "Алистар бьет по земле, <status>подбрасывая</status> врагов на <number of=\"KnockupDuration\">1.5</number> сек., а также нанося им <magicDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% силы умений)</number> ед. маг. урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "17/16/15/14/13"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AoERadius": [
+                    375
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "displayRange": [
+                365
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AlistarW",
+            "name": "Удар головой",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_headbutt.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Мана",
+            "range": [
+                650
+            ],
+            "summary": "Алистар таранит цель, нанося урон и отбрасывая ее назад.",
+            "description": "Алистар таранит цель, отбрасывая ее и нанося 55/110/165/220/275 (+100% силы умений) ед. магического урона.",
+            "markup": "Алистар таранит цель, <status>отбрасывая</status> <status>ее</status> и нанося <magicDamage><number of=\"TotalDamage\">55/110/165/220/275 (+100% силы умений)</number> ед. магического урона</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "DashSpeed": [
+                    1200
+                ],
+                "KnockBackDistance": [
+                    700
+                ],
+                "KnockUpDuration": [
+                    0.75
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/110/165/220/275 (+100% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                110,
+                                165,
+                                220,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% силы умений",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AlistarE",
+            "name": "Торжествующий рев",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_triumphantroar.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 Мана",
+            "range": [
+                575
+            ],
+            "summary": "Алистар издает боевой рев, восстанавливая здоровье себе и союзникам поблизости. Смерти ближайших врагов сокращают перезарядку этого умения.",
+            "description": "Алистар рычит, восстанавливая 60/90/120/150/180 (+25% силы умений) здоровья себе и 45/67.5/90/112.5/135 (+18.75% силы умений) здоровья ближайшим союзникам.\nСмерти ближайших врагов сокращают перезарядку этого умения на 2 сек.",
+            "markup": "Алистар рычит, восстанавливая <healing><number of=\"TotalHeal\">60/90/120/150/180 (+25% силы умений)</number> здоровья</healing> себе и <healing><number of=\"AllyHeal\">45/67.5/90/112.5/135 (+18.75% силы умений)</number> здоровья</healing> ближайшим союзникам. <br><br>Смерти ближайших врагов сокращают перезарядку этого умения на <number of=\"NearbyDeathCDR\">2</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Лечение",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "40/50/60/70/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "AllyHealMod": [
+                    0.75
+                ],
+                "BaseHealAmount": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "NearbyDeathCDR": [
+                    2
+                ]
+            },
+            "formulas": {
+                "AllyHeal": {
+                    "text": "45/67.5/90/112.5/135 (+18.75% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                67.5,
+                                90,
+                                112.5,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "18.75% силы умений",
+                            "values": [
+                                0.1875
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "60/90/120/150/180 (+25% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% силы умений",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                575
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AlistarR",
+            "name": "Несокрушимая воля",
+            "icon": "game/assets/ux/jade/s3icons/samesized/alistar_ferocioushowl.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                1
+            ],
+            "summary": "Алистар издает неистовый рев, освобождаясь от всех эффектов контроля, а также на некоторое время повышая свою силу атаки и снижая входящий физический и магический урон.",
+            "description": "Алистар мгновенно снимает с себя все нейтрализующие эффекты, получает 60/75/90 силы атаки и в течение 7 сек. после этого получает на 50/60/70% меньше урона.",
+            "markup": "Алистар мгновенно снимает с себя все <status>нейтрализующие</status> эффекты, получает <physicalDamage><number of=\"BonusDamage\">60/75/90</number> силы атаки</physicalDamage> и в течение <number of=\"RDuration\">7</number> сек. после этого получает на <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> меньше урона.",
+            "levelUp": [
+                {
+                    "name": "Сила атаки",
+                    "text": "60/75/90"
+                },
+                {
+                    "name": "Уменьшение урона",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "BonusDamage": [
+                    60,
+                    75,
+                    90
+                ],
+                "RDamageReduction": [
+                    50,
+                    60,
+                    70
+                ],
+                "RDuration": [
+                    7
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RDamageReduction": [
+                            50,
+                            60,
+                            70
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "RDuration": [
+                            3.5
+                        ]
+                    },
+                    "description": "Алистар мгновенно снимает с себя все нейтрализующие эффекты, получает 60/75/90 силы атаки и в течение 3.5 сек. после этого получает на 50/60/70% меньше урона.",
+                    "markup": "Алистар мгновенно снимает с себя все <status>нейтрализующие</status> эффекты, получает <physicalDamage><number of=\"BonusDamage\">60/75/90</number> силы атаки</physicalDamage> и в течение <number of=\"RDuration\">3.5</number> сек. после этого получает на <number of=\"RDamageReduction\" unit=\"%\">50/60/70%</number> меньше урона."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Контроль",
+        "Инициатор"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AlistarBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AlistarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AlistarBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

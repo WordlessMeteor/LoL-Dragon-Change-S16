@@ -1,0 +1,842 @@
+{
+    "id": 36,
+    "alias": "DrMundo",
+    "name": "Доктор Мундо",
+    "title": "Сумасшедший из Зауна",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/36.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 29,
+        "magicResistPerLevel": 2.3,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DrMundoP",
+            "name": "Ходить куда хотеть",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_p.png",
+            "ranks": 1,
+            "summary": "Доктор Мундо игнорирует первый направленный в него обездвиживающий эффект, но теряет здоровье и роняет неподалеку емкость с химикатами. Когда Доктор Мундо проходит над емкостью, он подбирает ее, восстанавливая здоровье и сокращая перезарядку этого умения.\nВосстановление здоровья Доктора Мундо значительно увеличено.",
+            "description": "Доктор Мундо игнорирует следующий направленный в него обездвиживающий эффект, но теряет 4% от текущего здоровья и роняет неподалеку емкость с химикатами на 7 сек. Когда Мундо проходит над емкостью, он подбирает ее, сокращает перезарядку этого умения на 15 сек. и восстанавливает 4% от максимального запаса здоровья. Если над емкостью проходит вражеский чемпион, она уничтожается.\nДоктор Мундо восстанавливает 0.4–2.3% (Уровень 1–18) от максимального запаса здоровья каждые 5 сек.",
+            "markup": "Доктор Мундо игнорирует следующий направленный в него <status>обездвиживающий</status> эффект, но теряет <healing><number of=\"CurrentHealthLoss\" times=\"100\" unit=\"%\">4%</number> от текущего здоровья</healing> и роняет неподалеку емкость с химикатами на <number of=\"CannisterGroundDuration\">7</number> сек. Когда Мундо проходит над емкостью, он подбирает ее, сокращает перезарядку этого умения на <number of=\"PassiveCooldownRefund\">15</number> сек. и восстанавливает <healing><number of=\"MaxHealthGain\" times=\"100\" unit=\"%\">4%</number> от максимального запаса здоровья</healing>. Если над емкостью проходит вражеский чемпион, она уничтожается.<br><br>Доктор Мундо восстанавливает <healing><number of=\"MaxHealthRegen\" times=\"100\" unit=\"%\">0.4–2.3% (Уровень 1–18)</number> от максимального запаса здоровья</healing> каждые 5 сек.",
+            "values": {
+                "CannisterDistanceAway": [
+                    525
+                ],
+                "CannisterGroundDuration": [
+                    7
+                ],
+                "CannisterMaxAngle": [
+                    70
+                ],
+                "CannisterPickupRadius": [
+                    115
+                ],
+                "CurrentHealthLoss": [
+                    0.04
+                ],
+                "MaxHealthGain": [
+                    0.04
+                ],
+                "PassiveCooldownRefund": [
+                    15
+                ],
+                "VFXLineIndicatorRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "MaxHealthRegen": {
+                    "text": "0.4–2.3% (Уровень 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.004,
+                                0.0045,
+                                0.005,
+                                0.0055,
+                                0.006,
+                                0.0065,
+                                0.0075,
+                                0.0085,
+                                0.0095,
+                                0.0105,
+                                0.0115,
+                                0.0125,
+                                0.014,
+                                0.0155,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "60/51/42/33/24/15 (Уровень 1/3/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                60,
+                                51,
+                                51,
+                                51,
+                                42,
+                                42,
+                                42,
+                                33,
+                                33,
+                                33,
+                                24,
+                                24,
+                                24,
+                                15,
+                                15,
+                                15,
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "DrMundoPObjectMissile",
+                    "speed": 400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "DrMundoQ",
+            "name": "Зараженная пила",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "50/60/70/80/90 здоровья",
+            "range": [
+                975
+            ],
+            "summary": "Доктор Мундо бросает зараженную хирургическую пилу, которая замедляет первого пораженного врага и наносит урон в зависимости от его текущего здоровья.",
+            "description": "Доктор Мундо швыряет свою хирургическую пилу, которая наносит первому пораженному врагу магический урон в размере 20/22.5/25/27.5/30% от текущего здоровья и замедляет его на 40% на 2 сек.\nЕсли пила попадает в чемпиона или монстра, Доктор Мундо восстанавливает себе 50/60/70/80/90 здоровья. Если пила попадает в другую цель, Доктор Мундо восстанавливает себе 25/30/35/40/45 здоровья.",
+            "details": "Наносит не менее 80/130/180/230/280 магического урона. Наносит не более 250/325/400/475/550 магического урона лесным монстрам.",
+            "markup": "Доктор Мундо швыряет свою хирургическую пилу, которая наносит первому пораженному врагу <magicDamage>магический урон в размере <number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> от текущего здоровья</magicDamage> и <status>замедляет</status> его на <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> на <number of=\"SlowDuration\">2</number> сек.<br><br>Если пила попадает в чемпиона или монстра, Доктор Мундо восстанавливает себе <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number> здоровья</healing>. Если пила попадает в другую цель, Доктор Мундо восстанавливает себе <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number> здоровья</healing>.",
+            "levelUp": [
+                {
+                    "name": "Коэффициент урона от текущего здоровья",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Минимальный урон",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Максимальный урон монстрам",
+                    "text": "250/325/400/475/550"
+                },
+                {
+                    "name": "Затраты здоровья",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "CurrentHealthDamage": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthRefundOnHitChampionMonsterPercent": [
+                    1
+                ],
+                "HealthRefundOnHitMinionPercent": [
+                    0.5
+                ],
+                "MaximumMonsterDamage": [
+                    250,
+                    325,
+                    400,
+                    475,
+                    550
+                ],
+                "MinimumDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthRestoreOnHitChampionMonster": {
+                    "text": "50/60/70/80/90",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "HealthRestoreOnHitMinion": {
+                    "text": "25/30/35/40/45",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "DrMundoQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DrMundoW",
+            "name": "Шоковая терапия",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "costText": "8% от текущего здоровья",
+            "range": [
+                325
+            ],
+            "summary": "Доктор Мундо пропускает через себя ток, нанося постоянный урон врагам поблизости и сохраняя часть получаемого урона. По окончании действия умения или при повторном применении Доктор Мундо наносит дополнительный урон окружающим врагам. Если при этом был задет враг, Доктор Мундо восстанавливает себе здоровье в размере части от сохраненного урона.",
+            "description": "Доктор Мундо бьет себя дефибриллятором до 3 сек., каждую секунду нанося врагам поблизости 20/35/50/65/80 магического урона. При этом он сохраняет в виде серого здоровья 80–95% (Уровень 1–18) от урона, получаемого в течение первых 0.75 сек., и 25% от последующего урона. Кроме того, он может повторно применить это умение.\nПовторное применение: дефибриллятор взрывается, нанося врагам поблизости 20/35/50/65/80 (+7% доп. здоровья) магического урона. Если взрыв поражает хотя бы одного чемпиона, Мундо лечится на 100% от серого здоровья. В противном случае он лечится на 50% от серого здоровья.",
+            "markup": "Доктор Мундо бьет себя дефибриллятором до <number of=\"Duration\">3</number> сек., каждую секунду нанося врагам поблизости <magicDamage><number of=\"DamagePerTick\" times=\"4\">20/35/50/65/80</number> магического урона</magicDamage>. При этом он сохраняет в виде серого здоровья <number of=\"GrayHealthStorageInitial\" times=\"100\" unit=\"%\">80–95% (Уровень 1–18)</number> от урона, получаемого в течение первых <number of=\"GrayHealthInitialDuration\">0.75</number> сек., и <number of=\"GrayHealthStorage\" times=\"100\" unit=\"%\">25%</number> от последующего урона. Кроме того, он может <recast>повторно применить</recast> это умение.<br><br><recast>Повторное применение:</recast> дефибриллятор взрывается, нанося врагам поблизости <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+7% доп. здоровья)</number> магического урона</magicDamage>. Если взрыв поражает хотя бы одного чемпиона, Мундо лечится на <healing><number of=\"GrayHealthBigMod\" times=\"100\" unit=\"%\">100%</number> от серого здоровья</healing>. В противном случае он лечится на <healing><number of=\"GrayHealthSmallMod\" times=\"100\" unit=\"%\">50%</number> от серого здоровья</healing>.",
+            "levelUp": [
+                {
+                    "name": "Урон за срабатывание",
+                    "text": "5/8.75/12.5/16.25/20"
+                },
+                {
+                    "name": "Урон при повторном применении",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "CurrentHealthCost": [
+                    0.08
+                ],
+                "DamagePerTick": [
+                    5,
+                    8.75,
+                    12.5,
+                    16.25,
+                    20
+                ],
+                "Duration": [
+                    3
+                ],
+                "GrayHealthBigMod": [
+                    1
+                ],
+                "GrayHealthInitialDuration": [
+                    0.75
+                ],
+                "GrayHealthSmallMod": [
+                    0.5
+                ],
+                "GrayHealthStorage": [
+                    0.25
+                ],
+                "RecastBaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "SecondCastLockout": [
+                    0.5
+                ],
+                "SecondCastRange": [
+                    325
+                ]
+            },
+            "formulas": {
+                "GrayHealthStorageInitial": {
+                    "text": "80–95% (Уровень 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.808824,
+                                0.817647,
+                                0.826471,
+                                0.835294,
+                                0.844118,
+                                0.852941,
+                                0.861765,
+                                0.870588,
+                                0.879412,
+                                0.888235,
+                                0.897059,
+                                0.905882,
+                                0.914706,
+                                0.923529,
+                                0.932353,
+                                0.941176,
+                                0.95
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+7% доп. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "7% доп. здоровья",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "DrMundoE",
+            "name": "Тупая травма",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "10/25/40/55/70 здоровья",
+            "summary": "Пассивно: Доктор Мундо получает прибавку к силе атаки, которая зависит от его максимального запаса здоровья.\nАктивно: Доктор Мундо бьет цель саквояжем, нанося дополнительный урон, который зависит от его недостающего здоровья. Если цель погибает, тело отбрасывает, и оно наносит урон всем задетым врагам.",
+            "description": "Пассивно: сила атаки Доктора Мундо увеличена на 2/2.3/2.6/2.9/3.2% макс. здоровья.\nАктивно: во время следующей автоатаки Доктор Мундо бьет врага саквояжем, дополнительно нанося 5/15/25/35/45 (+5% доп. здоровья) физического урона. Урон увеличивается на величину до 40% в зависимости от недостающего здоровья Доктора Мундо. Если цель погибает, тело отбрасывает, и оно наносит 5/15/25/35/45 (+5% доп. здоровья) физического урона всем задетым врагам.",
+            "details": "Максимальная прибавка к силе атаки от пассивного эффекта достигается при 70% недостающего здоровья.\nНаносит 140% урона миньонам. Наносит 140% урона лесным монстрам.",
+            "markup": "<spellPassive>Пассивно:</spellPassive> <physicalDamage>сила атаки</physicalDamage> Доктора Мундо увеличена на <physicalDamage><number of=\"PassiveBonusAD\">2/2.3/2.6/2.9/3.2% макс. здоровья</number></physicalDamage>.<br><br><spellActive>Активно:</spellActive> во время следующей автоатаки Доктор Мундо бьет врага саквояжем, дополнительно нанося <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% доп. здоровья)</number> физического урона</physicalDamage>. Урон увеличивается на величину до <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number> в зависимости от недостающего здоровья Доктора Мундо. Если цель погибает, тело отбрасывает, и оно наносит <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% доп. здоровья)</number> физического урона</physicalDamage> всем задетым врагам.",
+            "levelUp": [
+                {
+                    "name": "Перезарядка",
+                    "text": "9/8.25/7.5/6.75/6"
+                },
+                {
+                    "name": "Базовый урон",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Затраты здоровья",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Коэффициент силы атаки от здоровья",
+                    "text": "2/2.3/2.6/2.9/3.2%"
+                }
+            ],
+            "values": {
+                "AttackOverrideDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BonusHealthRatio": [
+                    0.05
+                ],
+                "FlatHealthCost": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "HealthToADRatio": [
+                    2,
+                    2.3,
+                    2.6,
+                    2.9,
+                    3.2
+                ],
+                "MaxDamageAmp": [
+                    1.4
+                ],
+                "MaxMissingHealthThreshold": [
+                    0.7
+                ],
+                "MinionMod": [
+                    1.4
+                ],
+                "MissileDistance": [
+                    800
+                ],
+                "MonsterMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "5/15/25/35/45 (+5% доп. здоровья)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% доп. здоровья",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageAmpTooltip": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusAD": {
+                    "text": "2/2.3/2.6/2.9/3.2% макс. здоровья",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "2/2.3/2.6/2.9/3.2% макс. здоровья",
+                            "values": [
+                                0.02,
+                                0.023,
+                                0.026,
+                                0.029,
+                                0.032
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusHealthRatio": [
+                            0.04
+                        ],
+                        "HealthToADRatio": [
+                            1.5,
+                            1.8,
+                            2.1,
+                            2.4,
+                            2.7
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalDamage": {
+                            "text": "5/15/25/35/45 (+4% доп. здоровья)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        15,
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "4% доп. здоровья",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveBonusAD": {
+                            "text": "1.5/1.8/2.1/2.4/2.7% макс. здоровья",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "1.5/1.8/2.1/2.4/2.7% макс. здоровья",
+                                    "values": [
+                                        0.015,
+                                        0.018,
+                                        0.021,
+                                        0.024,
+                                        0.027
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Пассивно: сила атаки Доктора Мундо увеличена на 1.5/1.8/2.1/2.4/2.7% макс. здоровья.\nАктивно: во время следующей автоатаки Доктор Мундо бьет врага саквояжем, дополнительно нанося 5/15/25/35/45 (+4% доп. здоровья) физического урона. Урон увеличивается на величину до 40% в зависимости от недостающего здоровья Доктора Мундо. Если цель погибает, тело отбрасывает, и оно наносит 5/15/25/35/45 (+4% доп. здоровья) физического урона всем задетым врагам.",
+                    "markup": "<spellPassive>Пассивно:</spellPassive> <physicalDamage>сила атаки</physicalDamage> Доктора Мундо увеличена на <physicalDamage><number of=\"PassiveBonusAD\">1.5/1.8/2.1/2.4/2.7% макс. здоровья</number></physicalDamage>.<br><br><spellActive>Активно:</spellActive> во время следующей автоатаки Доктор Мундо бьет врага саквояжем, дополнительно нанося <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% доп. здоровья)</number> физического урона</physicalDamage>. Урон увеличивается на величину до <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number> в зависимости от недостающего здоровья Доктора Мундо. Если цель погибает, тело отбрасывает, и оно наносит <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% доп. здоровья)</number> физического урона</physicalDamage> всем задетым врагам."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DrMundoR",
+            "name": "Максимальная доза",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "Без стоимости",
+            "range": [
+                20
+            ],
+            "summary": "Доктор Мундо накачивает себя химикатами, мгновенно восстанавливая часть от недостающего здоровья. После этого на протяжении долгого времени он восстанавливает себе часть от максимального запаса здоровья. Пока действует лечение, скорость передвижения Доктора Мундо увеличена.",
+            "description": "Доктор Мундо накачивает себя химикатами, увеличивая максимальный запас здоровья на 15/20/25% от недостающего здоровья и скорость передвижения на 15/25/35%. Кроме того, он восстанавливает 20/40/60% от максимального запаса здоровья в течение 10 сек.\nНа 3-м уровне умения оба лечащих эффекта усиливаются на 5% за каждого вражеского чемпиона поблизости.",
+            "markup": "Доктор Мундо накачивает себя химикатами, увеличивая <healing>максимальный запас здоровья на <number of=\"MissingHealthHeal\" times=\"100\" unit=\"%\">15/20/25%</number> от недостающего здоровья</healing> и <speed>скорость передвижения на <number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">15/25/35%</number></speed>. Кроме того, он восстанавливает <healing><number of=\"MaxHealthHoT\" times=\"100\" unit=\"%\">20/40/60%</number> от максимального запаса здоровья</healing> в течение <number of=\"Duration\">10</number> сек.<br><br>На 3-м уровне умения оба лечащих эффекта усиливаются на <number of=\"BonusPerNearbyChampion\" times=\"100\" unit=\"%\">5%</number> за каждого вражеского чемпиона поблизости.",
+            "levelUp": [
+                {
+                    "name": "Дополнительное здоровье",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Скорость передвижения",
+                    "text": "15/25/35%"
+                },
+                {
+                    "name": "Максимальный запас здоровья",
+                    "text": "20/40/60%"
+                }
+            ],
+            "values": {
+                "BonusPerNearbyChampion": [
+                    0.05
+                ],
+                "Duration": [
+                    10
+                ],
+                "MaxHealthHoT": [
+                    0.2,
+                    0.4,
+                    0.6
+                ],
+                "MissingHealthHeal": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "SpeedBoostAmount": [
+                    0.15,
+                    0.25,
+                    0.35
+                ],
+                "TakedownDurationExtension": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Живучесть",
+        "Самолечение"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01702
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttackTower",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

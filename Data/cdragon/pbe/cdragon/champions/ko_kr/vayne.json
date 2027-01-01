@@ -1,0 +1,702 @@
+{
+    "id": 67,
+    "alias": "Vayne",
+    "name": "베인",
+    "title": "어둠 사냥꾼",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/67.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 575,
+        "armor": 23,
+        "armorPerLevel": 4.6,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.35,
+        "attackRange": 550,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2.8,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 98,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.08,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 232,
+        "manaPerLevel": 35,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 330,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VaynePassive",
+            "name": "어둠 사냥꾼",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_p.png",
+            "ranks": 1,
+            "range": [
+                2000
+            ],
+            "summary": "베인이 악당을 무자비하게 사냥합니다. 근처 적 챔피언에게 접근할 때 이동 속도가 증가합니다.",
+            "description": "베인이 악당을 무자비하게 사냥합니다. 근처 적 챔피언에게 접근할 때 이동 속도가 30만큼 증가합니다.",
+            "markup": "베인이 악당을 무자비하게 사냥합니다. 근처 적 챔피언에게 접근할 때 이동 속도가 <number of=\"MovementSpeed\">30</number>만큼 증가합니다.",
+            "values": {
+                "MovementSpeed": [
+                    30
+                ],
+                "Range": [
+                    2000
+                ]
+            },
+            "castRange": [
+                2000
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "VayneTumble",
+            "name": "구르기",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5,
+                4,
+                3,
+                2
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 마나",
+            "range": [
+                300
+            ],
+            "summary": "베인이 구르기를 하며 다음 공격 대상을 신중하게 선택합니다. 베인의 다음 공격은 추가 피해를 입힙니다.",
+            "description": "베인이 짧은 구르기를 합니다. 이후 기본 공격을 하면 85/95/105/115/125% 공격력 (+50% 주문력)의 물리 피해를 추가로 입힙니다.\n이 스킬은 피해를 입힐 때 효과가 발동합니다.",
+            "markup": "베인이 짧은 구르기를 합니다. 이후 기본 공격을 하면 <physicalDamage><number of=\"ADRatioBonus\">85/95/105/115/125% 공격력 (+50% 주문력)</number>의 물리 피해</physicalDamage>를 추가로 입힙니다.<br><br><rules>이 스킬은 피해를 입힐 때 효과가 발동합니다.</rules>",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "6/5/4/3/2"
+                },
+                {
+                    "name": "공격력 %",
+                    "text": "85/95/105/115/125%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "CanBonusDamageCrit": [
+                    0
+                ],
+                "Duration": [
+                    3
+                ],
+                "TotalADRatio": [
+                    0.85,
+                    0.95,
+                    1.05,
+                    1.15,
+                    1.25
+                ]
+            },
+            "formulas": {
+                "ADRatioBonus": {
+                    "text": "85/95/105/115/125% 공격력 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "85/95/105/115/125% 공격력",
+                            "values": [
+                                0.85,
+                                0.95,
+                                1.05,
+                                1.15,
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "TotalADRatio": [
+                            0.5,
+                            0.6,
+                            0.7,
+                            0.8,
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioBonus": {
+                            "text": "50/60/70/80/90% 공격력 (+50% 주문력)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "50/60/70/80/90% 공격력",
+                                    "values": [
+                                        0.5,
+                                        0.6,
+                                        0.7,
+                                        0.8,
+                                        0.9
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 주문력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "베인이 짧은 구르기를 합니다. 이후 기본 공격을 하면 50/60/70/80/90% 공격력 (+50% 주문력)의 물리 피해를 추가로 입힙니다.\n이 스킬은 피해를 입힐 때 효과가 발동합니다.",
+                    "markup": "베인이 짧은 구르기를 합니다. 이후 기본 공격을 하면 <physicalDamage><number of=\"ADRatioBonus\">50/60/70/80/90% 공격력 (+50% 주문력)</number>의 물리 피해</physicalDamage>를 추가로 입힙니다.<br><br><rules>이 스킬은 피해를 입힐 때 효과가 발동합니다.</rules>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                300
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VayneSilveredBolts",
+            "name": "은화살",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_w.png",
+            "ranks": 5,
+            "costText": "기본 지속 효과",
+            "range": [
+                750
+            ],
+            "summary": "베인이 사악한 존재에게만 피해를 주는 특수 금속이 달린 볼트를 사용합니다. 같은 대상에게 세 번째 공격 또는 스킬이 명중하면 대상 최대 체력에 비례한 고정 피해를 추가로 입힙니다.",
+            "description": "기본 지속 효과: 적에게 세 번 기본 공격 또는 스킬이 적중할 때마다 대상 최대 체력의 4/5.5/7/8.5/10%에 해당하는 고정 피해를 추가로 입힙니다.",
+            "details": "최소 40/55/70/85/100의 피해를 입힙니다.\n정글 몬스터 상대로는 140/155/170/185/200의 피해를 입힙니다.",
+            "markup": "<spellPassive>기본 지속 효과</spellPassive>: 적에게 세 번 기본 공격 또는 스킬이 적중할 때마다 <trueDamage>대상 최대 체력의 <number of=\"TotalDamage\" times=\"100\" unit=\"%\">4/5.5/7/8.5/10%</number>에 해당하는 고정 피해</trueDamage>를 추가로 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "고정 피해 %",
+                    "text": "4/5.5/7/8.5/10%"
+                },
+                {
+                    "name": "최소 피해량",
+                    "text": "40/55/70/85/100"
+                },
+                {
+                    "name": "몬스터 피해량",
+                    "text": "140/155/170/185/200"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0
+                ],
+                "DamageFloor": [
+                    40,
+                    55,
+                    70,
+                    85,
+                    100
+                ],
+                "DamageVsMonsters": [
+                    140,
+                    155,
+                    170,
+                    185,
+                    200
+                ],
+                "DebuffDuration": [
+                    3.5
+                ],
+                "MaxHealthRatio": [
+                    0.04,
+                    0.055,
+                    0.07,
+                    0.085,
+                    0.1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "4/5.5/7/8.5/10%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.055,
+                                0.07,
+                                0.085,
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHealthRatio": [
+                            0.03,
+                            0.035,
+                            0.04,
+                            0.045,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "3/3.5/4/4.5/5%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.035,
+                                        0.04,
+                                        0.045,
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 적에게 세 번 기본 공격 또는 스킬이 적중할 때마다 대상 최대 체력의 3/3.5/4/4.5/5%에 해당하는 고정 피해를 추가로 입힙니다.",
+                    "markup": "<spellPassive>기본 지속 효과</spellPassive>: 적에게 세 번 기본 공격 또는 스킬이 적중할 때마다 <trueDamage>대상 최대 체력의 <number of=\"TotalDamage\" times=\"100\" unit=\"%\">3/3.5/4/4.5/5%</number>에 해당하는 고정 피해</trueDamage>를 추가로 입힙니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                750
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VayneCondemn",
+            "name": "선고",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_e.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 마나",
+            "range": [
+                550
+            ],
+            "summary": "베인이 등에서 커다란 석궁을 뽑아 거대한 볼트를 발사하여 대상을 뒤로 날려보내고 대상에게 피해를 줍니다. 지형과 부딪힌 대상은 지형에 꽂힌 채 추가 피해를 받고 기절합니다.",
+            "description": "베인이 볼트를 발사하여 대상을 뒤로 날려보내고 50/85/120/155/190 (+50% 추가 공격력)의 물리 피해를 입힙니다. 지형에 부딪힌 대상은 75/127.5/180/232.5/285 (+75% 추가 공격력)의 추가 물리 피해를 입고 1.5초 동안 기절합니다.",
+            "markup": "베인이 볼트를 발사하여 대상을 <status>뒤로 날려보내고</status> <physicalDamage><number of=\"TotalDamage\">50/85/120/155/190 (+50% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 지형에 부딪힌 대상은 <physicalDamage><number of=\"EmpoweredDamageTT\">75/127.5/180/232.5/285 (+75% 추가 공격력)</number>의 추가 물리 피해</physicalDamage>를 입고 <number of=\"StunDuration\">1.5</number>초 동안 <status>기절</status>합니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "피해",
+                    "text": "50/85/120/155/190"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "KnockbackDistance": [
+                    475
+                ],
+                "StunDamage": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamageTT": {
+                    "text": "75/127.5/180/232.5/285 (+75% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                127.5,
+                                180,
+                                232.5,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% 추가 공격력",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/85/120/155/190 (+50% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% 추가 공격력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VayneCondemnMissile",
+                    "speed": 2200,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VayneInquisition",
+            "name": "결전의 시간",
+            "icon": "game/assets/characters/vayne/hud/icons2d/vayne_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 마나",
+            "range": [
+                1
+            ],
+            "summary": "격렬한 전투에 대비한 베인이 공격력을 높이고 구르기 시 투명 상태가 되며 구르기의 재사용 대기시간이 줄어듭니다. 어둠 사냥꾼의 이동 속도 증가량이 더 늘어납니다.",
+            "description": "베인이 8/10/12초 동안 35/50/65의 공격력을 얻습니다. 적 챔피언이 베인에게 피해를 입고 3초 안에 죽으면 지속시간이 4초 늘어납니다. 또한 스킬이 지속되는 동안\n• 어둠 사냥꾼 효과가 강화되어 이동 속도가 90 증가합니다.\n• 구르기의 재사용 대기시간이 30/40/50% 감소하며, 구르기를 사용하면 1초 동안 투명 상태가 됩니다.",
+            "details": "투명 상태의 유닛은 포탑이나 절대 시야로만 모습이 드러납니다.\n이 스킬의 지속시간은 기존 최대 지속시간을 초과해 늘어날 수 없습니다.",
+            "markup": "베인이 <number of=\"BaseDuration\">8/10/12</number>초 동안 <physicalDamage><number of=\"BonusAttackDamage\">35/50/65</number>의 공격력</physicalDamage>을 얻습니다. 적 챔피언이 베인에게 피해를 입고 <number of=\"DamagedMarkerDuration\">3</number>초 안에 죽으면 지속시간이 <number of=\"DurationToAdd\">4</number>초 늘어납니다. 또한 스킬이 지속되는 동안 <li><spellName>어둠 사냥꾼</spellName> 효과가 강화되어 <speed>이동 속도가 <number of=\"MovementSpeed\">90</number></speed> 증가합니다.<li><spellName>구르기</spellName>의 재사용 대기시간이 <number of=\"TumbleCDReduction\" unit=\"%\">30/40/50%</number> 감소하며, 구르기를 사용하면 <number of=\"TumbleStealthDuration\">1</number>초 동안 <keywordStealth>투명</keywordStealth> 상태가 됩니다.",
+            "levelUp": [
+                {
+                    "name": "재사용 대기시간",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "지속시간",
+                    "text": "8/10/12"
+                },
+                {
+                    "name": "추가 공격력",
+                    "text": "35/50/65"
+                },
+                {
+                    "name": "구르기 재사용 대기시간 감소",
+                    "text": "30/40/50%"
+                }
+            ],
+            "values": {
+                "BaseDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "BonusAttackDamage": [
+                    35,
+                    50,
+                    65
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "DurationToAdd": [
+                    4
+                ],
+                "MovementSpeed": [
+                    90
+                ],
+                "TumbleCDReduction": [
+                    30,
+                    40,
+                    50
+                ],
+                "TumbleStealthDuration": [
+                    1
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusAttackDamage": [
+                            10,
+                            20,
+                            30
+                        ]
+                    },
+                    "description": "베인이 8/10/12초 동안 10/20/30의 공격력을 얻습니다. 적 챔피언이 베인에게 피해를 입고 3초 안에 죽으면 지속시간이 4초 늘어납니다. 또한 스킬이 지속되는 동안\n• 어둠 사냥꾼 효과가 강화되어 이동 속도가 90 증가합니다.\n• 구르기의 재사용 대기시간이 30/40/50% 감소하며, 구르기를 사용하면 1초 동안 투명 상태가 됩니다.",
+                    "markup": "베인이 <number of=\"BaseDuration\">8/10/12</number>초 동안 <physicalDamage><number of=\"BonusAttackDamage\">10/20/30</number>의 공격력</physicalDamage>을 얻습니다. 적 챔피언이 베인에게 피해를 입고 <number of=\"DamagedMarkerDuration\">3</number>초 안에 죽으면 지속시간이 <number of=\"DurationToAdd\">4</number>초 늘어납니다. 또한 스킬이 지속되는 동안 <li><spellName>어둠 사냥꾼</spellName> 효과가 강화되어 <speed>이동 속도가 <number of=\"MovementSpeed\">90</number></speed> 증가합니다.<li><spellName>구르기</spellName>의 재사용 대기시간이 <number of=\"TumbleCDReduction\" unit=\"%\">30/40/50%</number> 감소하며, 구르기를 사용하면 <number of=\"TumbleStealthDuration\">1</number>초 동안 <keywordStealth>투명</keywordStealth> 상태가 됩니다."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "하이퍼캐리",
+        "은신"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.02622
+        }
+    ],
+    "attack": {
+        "castTime": 0.266624,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VayneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VayneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VayneBasicAttack4",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

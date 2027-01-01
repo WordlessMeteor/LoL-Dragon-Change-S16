@@ -1,0 +1,1463 @@
+{
+    "id": 950,
+    "alias": "Naafiri",
+    "name": "나피리",
+    "title": "백 번 무는 사냥개",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/950.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 28,
+        "armorPerLevel": 4.2,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2,
+        "attackRange": 125,
+        "attackSpeed": 0.663,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 105,
+        "healthRegen": 1.25,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 55,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.2,
+        "moveSpeed": 340,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NaafiriP",
+            "name": "늘어나는 무리",
+            "icon": "game/assets/characters/naafiri/hud/icons2d/icons_naafiri_p.png",
+            "ranks": 1,
+            "summary": "나피리가 자신이 공격하거나 스킬을 사용하는 대상을 함께 공격하는 무리를 소환합니다.",
+            "description": "나피리가 자신이 지정한 적을 공격해 10–20 (레벨 1–18) (+4% 추가 공격력)의 물리 피해를 입히는 무리를 30/25/20/15/10 (레벨 1/6/9/12/15)초마다 한 마리씩 생성합니다. 나피리가 스킬을 사용한 후에는 피해량이 13–26 (레벨 1–18) (+5.2% 추가 공격력)까지 증가합니다.\n챔피언과 대형 몬스터에게 스킬이 적중하면 이 스킬의 재사용 대기시간이 4초 감소합니다. 적을 처치하면 1초 감소합니다.\n최대 무리 수: 2/3/4/5 (레벨 1/9/12/15)",
+            "details": "무리가 몬스터에게 155%의 피해를 입히고 구조물에 50%의 피해를 입힙니다.\n무리가 광역 스킬과 효과로부터 76–50.5% (레벨 1–18)의 피해를 입습니다.\n무리가 에픽 몬스터를 제외한 몬스터와 미니언으로부터 50%의 피해를 입습니다.\n무리가 근접 챔피언의 기본 공격으로부터 200%의 피해를 입습니다.",
+            "markup": "나피리가 자신이 지정한 적을 공격해 <physicalDamage><number of=\"PackmateTotalDamage\">10–20 (레벨 1–18) (+4% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히는 <keywordMajor>무리</keywordMajor>를 <number of=\"PackmateSpawnCooldown\">30/25/20/15/10 (레벨 1/6/9/12/15)</number>초마다 한 마리씩 생성합니다. 나피리가 스킬을 사용한 후에는 피해량이 <physicalDamage><number of=\"FrenzyDamageTooltipOnly\">13–26 (레벨 1–18) (+5.2% 추가 공격력)</number></physicalDamage>까지 증가합니다. <br><br>챔피언과 대형 몬스터에게 스킬이 적중하면 이 스킬의 재사용 대기시간이 <number of=\"CooldownReduceOnAbilityHit\">4</number>초 감소합니다. 적을 처치하면 <number of=\"CooldownReduceOnKill\">1</number>초 감소합니다.<br><br>최대 <keywordMajor>무리</keywordMajor> 수: <number of=\"PackmateCap\">2/3/4/5 (레벨 1/9/12/15)</number>",
+            "values": {
+                "CooldownReduceOnAbilityHit": [
+                    4
+                ],
+                "CooldownReduceOnKill": [
+                    1
+                ],
+                "HealthRegenDelay": [
+                    5
+                ],
+                "HealthRegenPercent": [
+                    0.25
+                ],
+                "LeapMax": [
+                    1200
+                ],
+                "LeapMin": [
+                    75
+                ],
+                "LeapSpeed": [
+                    1250
+                ],
+                "MeleeAttackDamageModifier": [
+                    2
+                ],
+                "NonChampDamageModifier": [
+                    0.5
+                ],
+                "PackmateBaseAS": [
+                    0.688
+                ],
+                "PackmateBaseMS": [
+                    340
+                ],
+                "PackmateBonusADRatio": [
+                    0.04
+                ],
+                "PackmateCSHelpRadiusMax": [
+                    800
+                ],
+                "PackmateCSHelpRadiusMin": [
+                    300
+                ],
+                "PackmateFrenzyDamageMult": [
+                    1.3
+                ],
+                "PackmateFrenzyDuration": [
+                    3
+                ],
+                "PackmateFrenzyMaxCounters": [
+                    3
+                ],
+                "PackmateLastHitHelpCD": [
+                    10
+                ],
+                "PackmateModifierTooltipOnly": [
+                    0.08
+                ],
+                "PackmateMonsterMod": [
+                    1.55
+                ],
+                "PackmateTauntDuration": [
+                    2
+                ],
+                "PackmateTowerModifier": [
+                    0.5
+                ],
+                "ProcDamageModifier": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AOEDamageModifier": {
+                    "text": "76–50.5% (레벨 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.76,
+                                0.745,
+                                0.73,
+                                0.715,
+                                0.7,
+                                0.685,
+                                0.67,
+                                0.655,
+                                0.64,
+                                0.625,
+                                0.61,
+                                0.595,
+                                0.58,
+                                0.565,
+                                0.55,
+                                0.535,
+                                0.52,
+                                0.505
+                            ]
+                        }
+                    ]
+                },
+                "FrenzyDamageTooltipOnly": {
+                    "text": "13–26 (레벨 1–18) (+5.2% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                13,
+                                13.7647,
+                                14.5294,
+                                15.2941,
+                                16.0588,
+                                16.8235,
+                                17.5882,
+                                18.3529,
+                                19.1176,
+                                19.8824,
+                                20.6471,
+                                21.4118,
+                                22.1765,
+                                22.9412,
+                                23.7059,
+                                24.4706,
+                                25.2353,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5.2% 추가 공격력",
+                            "values": [
+                                0.052
+                            ]
+                        }
+                    ]
+                },
+                "MinionExecuteThreshold": {
+                    "text": "25–76 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                43,
+                                46,
+                                49,
+                                52,
+                                55,
+                                58,
+                                61,
+                                64,
+                                67,
+                                70,
+                                73,
+                                76
+                            ]
+                        }
+                    ]
+                },
+                "PackmateCap": {
+                    "text": "2/3/4/5 (레벨 1/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                4,
+                                4,
+                                4,
+                                5,
+                                5,
+                                5,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "PackmateSpawnCooldown": {
+                    "text": "30/25/20/15/10 (레벨 1/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                25,
+                                25,
+                                25,
+                                20,
+                                20,
+                                20,
+                                15,
+                                15,
+                                15,
+                                10,
+                                10,
+                                10,
+                                10
+                            ]
+                        }
+                    ]
+                },
+                "PackmateTotalDamage": {
+                    "text": "10–20 (레벨 1–18) (+4% 추가 공격력)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10.5882,
+                                11.1765,
+                                11.7647,
+                                12.3529,
+                                12.9412,
+                                13.5294,
+                                14.1176,
+                                14.7059,
+                                15.2941,
+                                15.8824,
+                                16.4706,
+                                17.0588,
+                                17.6471,
+                                18.2353,
+                                18.8235,
+                                19.4118,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% 추가 공격력",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CooldownReduceOnAbilityHit": [
+                            7
+                        ],
+                        "PackmateBonusADRatio": [
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "FrenzyDamageTooltipOnly": {
+                            "text": "13–26 (레벨 1–18) (+7.8% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        13,
+                                        13.7647,
+                                        14.5294,
+                                        15.2941,
+                                        16.0588,
+                                        16.8235,
+                                        17.5882,
+                                        18.3529,
+                                        19.1176,
+                                        19.8824,
+                                        20.6471,
+                                        21.4118,
+                                        22.1765,
+                                        22.9412,
+                                        23.7059,
+                                        24.4706,
+                                        25.2353,
+                                        26
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "7.8% 추가 공격력",
+                                    "values": [
+                                        0.078
+                                    ]
+                                }
+                            ]
+                        },
+                        "PackmateTotalDamage": {
+                            "text": "10–20 (레벨 1–18) (+6% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        10,
+                                        10.5882,
+                                        11.1765,
+                                        11.7647,
+                                        12.3529,
+                                        12.9412,
+                                        13.5294,
+                                        14.1176,
+                                        14.7059,
+                                        15.2941,
+                                        15.8824,
+                                        16.4706,
+                                        17.0588,
+                                        17.6471,
+                                        18.2353,
+                                        18.8235,
+                                        19.4118,
+                                        20
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "6% 추가 공격력",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "나피리가 자신이 지정한 적을 공격해 10–20 (레벨 1–18) (+6% 추가 공격력)의 물리 피해를 입히는 무리를 30/25/20/15/10 (레벨 1/6/9/12/15)초마다 한 마리씩 생성합니다. 나피리가 스킬을 사용한 후에는 피해량이 13–26 (레벨 1–18) (+7.8% 추가 공격력)까지 증가합니다.\n챔피언과 대형 몬스터에게 스킬이 적중하면 이 스킬의 재사용 대기시간이 7초 감소합니다. 적을 처치하면 1초 감소합니다.\n최대 무리 수: 2/3/4/5 (레벨 1/9/12/15)",
+                    "markup": "나피리가 자신이 지정한 적을 공격해 <physicalDamage><number of=\"PackmateTotalDamage\">10–20 (레벨 1–18) (+6% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히는 <keywordMajor>무리</keywordMajor>를 <number of=\"PackmateSpawnCooldown\">30/25/20/15/10 (레벨 1/6/9/12/15)</number>초마다 한 마리씩 생성합니다. 나피리가 스킬을 사용한 후에는 피해량이 <physicalDamage><number of=\"FrenzyDamageTooltipOnly\">13–26 (레벨 1–18) (+7.8% 추가 공격력)</number></physicalDamage>까지 증가합니다. <br><br>챔피언과 대형 몬스터에게 스킬이 적중하면 이 스킬의 재사용 대기시간이 <number of=\"CooldownReduceOnAbilityHit\">7</number>초 감소합니다. 적을 처치하면 <number of=\"CooldownReduceOnKill\">1</number>초 감소합니다.<br><br>최대 <keywordMajor>무리</keywordMajor> 수: <number of=\"PackmateCap\">2/3/4/5 (레벨 1/9/12/15)</number>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NaafiriQ",
+            "name": "다르킨 단검",
+            "icon": "game/assets/characters/naafiri/hud/icons2d/icons_naafiri_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 마나",
+            "range": [
+                900
+            ],
+            "summary": "나피리가 최대 두 개의 단검을 던져 각 단검으로 출혈을 일으킵니다. 대상이 이미 출혈 상태라면 그 대신 추가 피해를 입힙니다.\n무리가 이 스킬에 처음 적중당한 챔피언 또는 몬스터를 향해 도약해 공격합니다.",
+            "description": "나피리가 다르킨의 저주를 받은 칼날을 던져 35/40/45/50/55 (+20% 추가 공격력)의 물리 피해를 입히고 출혈을 일으켜 5초에 걸쳐 35/60/85/110/135 (+80% 추가 공격력)의 물리 피해를 입힙니다.\n나피리는 이 스킬을 재사용할 수 있습니다. 적중한 적이 이미 이 스킬로 인한 출혈 상태라면 남은 출혈 피해+잃은 체력에 비례한 30/42.5/55/67.5/80 (+40% 추가 공격력)~60/85/110/135/160 (+140% 추가 공격력)의 물리 피해를 입힙니다. 해당 대상이 챔피언 또는 대형 몬스터면 나피리가 55/70/85/100/115 (+45% 추가 공격력)의 체력을 회복합니다.\n무리가 처음 적중한 챔피언 또는 몬스터에게 도약해 2초 동안 공격합니다.",
+            "details": "체력이 30–98 (레벨 1–18) 미만인 에픽 몬스터를 제외한 몬스터 및 공격로 미니언을 처형합니다.",
+            "markup": "나피리가 다르킨의 저주를 받은 칼날을 던져 <physicalDamage><number of=\"TotalDamageFirstCast\">35/40/45/50/55 (+20% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 출혈을 일으켜 <number of=\"BleedDuration\">5</number>초에 걸쳐 <physicalDamage><number of=\"TotalBleedDamage\">35/60/85/110/135 (+80% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>나피리는 이 스킬을 <recast>재사용</recast>할 수 있습니다. 적중한 적이 이미 이 스킬로 인한 출혈 상태라면 남은 출혈 피해+잃은 체력에 비례한 <physicalDamage><number of=\"TotalMinDamageSecondCast\">30/42.5/55/67.5/80 (+40% 추가 공격력)</number></physicalDamage>~<physicalDamage><number of=\"TotalMaxDamageSecondCast\">60/85/110/135/160 (+140% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 해당 대상이 챔피언 또는 대형 몬스터면 나피리가 <healing><number of=\"TotalHealSecondCast\">55/70/85/100/115 (+45% 추가 공격력)</number>의 체력</healing>을 회복합니다.<br><br><keywordMajor>무리</keywordMajor>가 처음 적중한 챔피언 또는 몬스터에게 도약해 <number of=\"NaafiriP:PackmateTauntDuration\">2</number>초 동안 공격합니다. <br><br>",
+            "levelUp": [
+                {
+                    "name": "최초 피해량",
+                    "text": "35/40/45/50/55"
+                },
+                {
+                    "name": "두 번째 사용 시 피해",
+                    "text": "30/42.5/55/67.5/80"
+                },
+                {
+                    "name": "출혈 피해",
+                    "text": "35/60/85/110/135"
+                },
+                {
+                    "name": "회복량",
+                    "text": "55/70/85/100/115"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamageFirstCast": [
+                    35,
+                    40,
+                    45,
+                    50,
+                    55
+                ],
+                "BaseDamageSecondCast": [
+                    30,
+                    42.5,
+                    55,
+                    67.5,
+                    80
+                ],
+                "BaseHealSecondCast": [
+                    55,
+                    70,
+                    85,
+                    100,
+                    115
+                ],
+                "BleedBaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ],
+                "BleedBonusADRatio": [
+                    0.8
+                ],
+                "BleedDuration": [
+                    5
+                ],
+                "BleedInterval": [
+                    0.5
+                ],
+                "ExecuteMultiplier": [
+                    2
+                ],
+                "FirstCastBonusADRatio": [
+                    0.2
+                ],
+                "HealBonusADRatio": [
+                    0.45
+                ],
+                "MinionMod": [
+                    1
+                ],
+                "RecastLockout": [
+                    0.75
+                ],
+                "RecastWindow": [
+                    4
+                ],
+                "SecondCastBonusADRatio": [
+                    0.4
+                ],
+                "SecondCastMaxADRatio": [
+                    0.7
+                ]
+            },
+            "formulas": {
+                "MinionExecuteThreshold": {
+                    "text": "30–98 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                34,
+                                38,
+                                42,
+                                46,
+                                50,
+                                54,
+                                58,
+                                62,
+                                66,
+                                70,
+                                74,
+                                78,
+                                82,
+                                86,
+                                90,
+                                94,
+                                98
+                            ]
+                        }
+                    ]
+                },
+                "NaafiriP:PackmateTauntDuration": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "TotalBleedDamage": {
+                    "text": "35/60/85/110/135 (+80% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 추가 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageFirstCast": {
+                    "text": "35/40/45/50/55 (+20% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                40,
+                                45,
+                                50,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 추가 공격력",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealSecondCast": {
+                    "text": "55/70/85/100/115 (+45% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                70,
+                                85,
+                                100,
+                                115
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% 추가 공격력",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamageSecondCast": {
+                    "text": "60/85/110/135/160 (+140% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% 추가 공격력",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalMinDamageSecondCast": {
+                    "text": "30/42.5/55/67.5/80 (+40% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                42.5,
+                                55,
+                                67.5,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 추가 공격력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamageFirstCast": [
+                            40,
+                            50,
+                            60,
+                            70,
+                            80
+                        ],
+                        "BaseDamageSecondCast": [
+                            40,
+                            55,
+                            70,
+                            85,
+                            100
+                        ],
+                        "BaseHealSecondCast": [
+                            80,
+                            102.5,
+                            125,
+                            147.5,
+                            170
+                        ],
+                        "BleedBaseDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ],
+                        "HealBonusADRatio": [
+                            0.6
+                        ],
+                        "SecondCastBonusADRatio": [
+                            0.45
+                        ],
+                        "SecondCastMaxADRatio": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "TotalBleedDamage": {
+                            "text": "40/80/120/160/200 (+80% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "80% 추가 공격력",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageFirstCast": {
+                            "text": "40/50/60/70/80 (+20% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        50,
+                                        60,
+                                        70,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% 추가 공격력",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHealSecondCast": {
+                            "text": "80/102.5/125/147.5/170 (+60% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        102.5,
+                                        125,
+                                        147.5,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 추가 공격력",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalMaxDamageSecondCast": {
+                            "text": "80/110/140/170/200 (+160% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        110,
+                                        140,
+                                        170,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "160% 추가 공격력",
+                                    "values": [
+                                        1.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalMinDamageSecondCast": {
+                            "text": "40/55/70/85/100 (+45% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        55,
+                                        70,
+                                        85,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "45% 추가 공격력",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "나피리가 다르킨의 저주를 받은 칼날을 던져 40/50/60/70/80 (+20% 추가 공격력)의 물리 피해를 입히고 출혈을 일으켜 5초에 걸쳐 40/80/120/160/200 (+80% 추가 공격력)의 물리 피해를 입힙니다.\n나피리는 이 스킬을 재사용할 수 있습니다. 적중한 적이 이미 이 스킬로 인한 출혈 상태라면 남은 출혈 피해+잃은 체력에 비례한 40/55/70/85/100 (+45% 추가 공격력)~80/110/140/170/200 (+160% 추가 공격력)의 물리 피해를 입힙니다. 해당 대상이 챔피언 또는 대형 몬스터면 나피리가 80/102.5/125/147.5/170 (+60% 추가 공격력)의 체력을 회복합니다.\n무리가 처음 적중한 챔피언 또는 몬스터에게 도약해 2초 동안 공격합니다.",
+                    "markup": "나피리가 다르킨의 저주를 받은 칼날을 던져 <physicalDamage><number of=\"TotalDamageFirstCast\">40/50/60/70/80 (+20% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 출혈을 일으켜 <number of=\"BleedDuration\">5</number>초에 걸쳐 <physicalDamage><number of=\"TotalBleedDamage\">40/80/120/160/200 (+80% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>나피리는 이 스킬을 <recast>재사용</recast>할 수 있습니다. 적중한 적이 이미 이 스킬로 인한 출혈 상태라면 남은 출혈 피해+잃은 체력에 비례한 <physicalDamage><number of=\"TotalMinDamageSecondCast\">40/55/70/85/100 (+45% 추가 공격력)</number></physicalDamage>~<physicalDamage><number of=\"TotalMaxDamageSecondCast\">80/110/140/170/200 (+160% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 해당 대상이 챔피언 또는 대형 몬스터면 나피리가 <healing><number of=\"TotalHealSecondCast\">80/102.5/125/147.5/170 (+60% 추가 공격력)</number>의 체력</healing>을 회복합니다.<br><br><keywordMajor>무리</keywordMajor>가 처음 적중한 챔피언 또는 몬스터에게 도약해 <number of=\"NaafiriP:PackmateTauntDuration\">2</number>초 동안 공격합니다. <br><br>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NaafiriQ",
+                    "speed": 1700,
+                    "width": 150,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "NaafiriQRecast",
+                    "speed": 1700,
+                    "width": 150,
+                    "castRange": [
+                        900
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NaafiriR",
+            "name": "무리의 부름",
+            "icon": "game/assets/characters/naafiri/hud/icons2d/icons_naafiri_r.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                24,
+                22,
+                20,
+                18
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 마나",
+            "summary": "나피리가 대상으로 지정할 수 없는 상태가 되고 무리를 강화하며 추가로 무리를 소환하고 이동 속도와 공격력이 증가합니다.",
+            "description": "나피리가 1초 동안 대상으로 지정할 수 없는 상태가 되고 사냥을 준비하며 추가 무리를 2마리 소환하고 5초 동안 공격력이 22% 공격력, 이동 속도가 20/22.5/25/27.5/30% 증가합니다.\n무리가 대상으로 지정할 수 없는 상태가 되며 나피리에게 돌아갑니다.",
+            "markup": "나피리가 <number of=\"UntargetableDuration\">1</number>초 동안 대상으로 지정할 수 없는 상태가 되고 사냥을 준비하며 <keywordMajor>추가 무리를 <number of=\"PackmatesToAdd\">2</number>마리</keywordMajor> 소환하고 <number of=\"Duration\">5</number>초 동안 <physicalDamage>공격력이 <number of=\"BonusAD\">22% 공격력</number></physicalDamage>, <speed>이동 속도가 <number of=\"MoveSpeedAmount\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number></speed> 증가합니다.<br><br><keywordMajor>무리</keywordMajor>가 대상으로 지정할 수 없는 상태가 되며 나피리에게 돌아갑니다.<br><br>",
+            "levelUp": [
+                {
+                    "name": "이동 속도",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    5
+                ],
+                "MoveSpeedAmount": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "MoveSpeedDuration": [
+                    5
+                ],
+                "NaafiriADFlatBoost": [
+                    0
+                ],
+                "NaafiriADPercentBoost": [
+                    0.22
+                ],
+                "PackmateSpawnRateIncrease": [
+                    0.5
+                ],
+                "PackmatesToAdd": [
+                    2
+                ],
+                "UntargetableDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "BonusAD": {
+                    "text": "22% 공격력",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "22% 공격력",
+                            "values": [
+                                0.22
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.75,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NaafiriE",
+            "name": "적출",
+            "icon": "game/assets/characters/naafiri/hud/icons2d/icons_naafiri_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                450
+            ],
+            "summary": "나피리가 돌진해 주변 적에게 피해를 입히고 무리를 다시 불러 체력을 최대로 회복시킵니다.",
+            "description": "나피리가 전방으로 돌진해 15/25/35/45/55 (+40% 추가 공격력)의 물리 피해를 입힌 후 칼날 폭발을 일으켜 60/85/110/135/160 (+80% 추가 공격력)의 물리 피해를 입힙니다.\n무리가 대상으로 지정할 수 없는 상태가 되며 나피리에게 돌아가 100%의 체력을 회복합니다.",
+            "markup": "나피리가 전방으로 돌진해 <physicalDamage><number of=\"TotalDamageFirstSlash\">15/25/35/45/55 (+40% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힌 후 칼날 폭발을 일으켜 <physicalDamage><number of=\"TotalDamageSecondSlash\">60/85/110/135/160 (+80% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br><keywordMajor>무리</keywordMajor>가 대상으로 지정할 수 없는 상태가 되며 나피리에게 돌아가 <healing>100%의 체력을 회복</healing>합니다.<br>",
+            "levelUp": [
+                {
+                    "name": "피해 (첫 번째 베기)",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "피해 (두 번째 베기)",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatioFirstSlash": [
+                    0.4
+                ],
+                "ADRatioSecondHit": [
+                    0.8
+                ],
+                "BaseDamageFirstSlash": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ],
+                "BaseDamageSecondHit": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DashDistance": [
+                    450
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "MaxDashCheatDistance": [
+                    650
+                ],
+                "MinDashDistance": [
+                    250
+                ],
+                "RadiusSecondSlash": [
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamageFirstSlash": {
+                    "text": "15/25/35/45/55 (+40% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 추가 공격력",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageSecondSlash": {
+                    "text": "60/85/110/135/160 (+80% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 추가 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatioFirstSlash": [
+                            0.55
+                        ],
+                        "ADRatioSecondHit": [
+                            1
+                        ],
+                        "BaseDamageFirstSlash": [
+                            30,
+                            40,
+                            50,
+                            60,
+                            70
+                        ],
+                        "BaseDamageSecondHit": [
+                            70,
+                            95,
+                            120,
+                            145,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageFirstSlash": {
+                            "text": "30/40/50/60/70 (+55% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        40,
+                                        50,
+                                        60,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "55% 추가 공격력",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageSecondSlash": {
+                            "text": "70/95/120/145/170 (+100% 추가 공격력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        95,
+                                        120,
+                                        145,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 추가 공격력",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "나피리가 전방으로 돌진해 30/40/50/60/70 (+55% 추가 공격력)의 물리 피해를 입힌 후 칼날 폭발을 일으켜 70/95/120/145/170 (+100% 추가 공격력)의 물리 피해를 입힙니다.\n무리가 대상으로 지정할 수 없는 상태가 되며 나피리에게 돌아가 100%의 체력을 회복합니다.",
+                    "markup": "나피리가 전방으로 돌진해 <physicalDamage><number of=\"TotalDamageFirstSlash\">30/40/50/60/70 (+55% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힌 후 칼날 폭발을 일으켜 <physicalDamage><number of=\"TotalDamageSecondSlash\">70/95/120/145/170 (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br><keywordMajor>무리</keywordMajor>가 대상으로 지정할 수 없는 상태가 되며 나피리에게 돌아가 <healing>100%의 체력을 회복</healing>합니다.<br>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NaafiriW",
+            "name": "사냥개의 추적",
+            "icon": "game/assets/characters/naafiri/hud/icons2d/icons_naafiri_w.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                900
+            ],
+            "summary": "나피리와 무리가 챔피언에게 돌진해 피해를 입힙니다. 나피리가 처치 관여를 달성하면 주위 적들을 드러내고 이 스킬을 한 번 재사용할 수 있습니다. 두 번째 사용 시 보호막을 얻습니다.",
+            "description": "나피리가 적 챔피언에게 돌진해 125/200/275 (+100% 추가 공격력)의 물리 피해를 입히고 잠시 둔화시킵니다. 무리가 대상으로 지정할 수 없는 상태가 되어 나피리와 함께 돌진하며 한 마리당 12.5/20/27.5 (+10% 추가 공격력)의 물리 피해를 입힙니다.\n나피리가 7초 안에 처치 관여를 달성하면 주위 적들을 드러내고 이 스킬을 한 번 재사용할 수 있습니다. 두 번째 사용 시 3초 동안 100/150/200 (+150% 추가 공격력)의 피해를 흡수하는 보호막을 얻습니다.",
+            "details": "무리의 부름이 짧은 시간 연장됩니다.",
+            "markup": "나피리가 적 챔피언에게 돌진해 <physicalDamage><number of=\"TotalDamage\">125/200/275 (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히고 잠시 <status>둔화</status>시킵니다. <keywordMajor>무리</keywordMajor>가 대상으로 지정할 수 없는 상태가 되어 나피리와 함께 돌진하며 <keywordMajor>한 마리</keywordMajor>당 <physicalDamage><number of=\"PackmateDamage\">12.5/20/27.5 (+10% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.<br><br>나피리가 <number of=\"TakedownWindow\">7</number>초 안에 처치 관여를 달성하면 주위 적들을 드러내고 이 스킬을 한 번 재사용할 수 있습니다. 두 번째 사용 시 <number of=\"ShieldDuration\">3</number>초 동안 <shield><number of=\"ShieldTotal\">100/150/200 (+150% 추가 공격력)</number>의 피해를 흡수하는 보호막</shield>을 얻습니다.<br><br><br>",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "보호막 흡수량",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "DashSpeed": [
+                    1800
+                ],
+                "FailCastCDRefund": [
+                    0.5
+                ],
+                "PackmateModifier": [
+                    0.1
+                ],
+                "RecastWindow": [
+                    12
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "ShieldSize": [
+                    100,
+                    150,
+                    200
+                ],
+                "ShredDuration": [
+                    3
+                ],
+                "SlowDuration": [
+                    0.25
+                ],
+                "SlowPercent": [
+                    -0.99
+                ],
+                "TakedownWindow": [
+                    7
+                ],
+                "VisionDuration": [
+                    4
+                ],
+                "VisionPulseDuration": [
+                    1
+                ],
+                "VisionRadius": [
+                    2100
+                ],
+                "WRefreshOnCast": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "ArmorShred": {
+                    "text": "6–40 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                8,
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "PackmateDamage": {
+                    "text": "12.5/20/27.5 (+10% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                12.5,
+                                20,
+                                27.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% 추가 공격력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ShieldTotal": {
+                    "text": "100/150/200 (+150% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% 추가 공격력",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "125/200/275 (+100% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 추가 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                900
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "소환",
+        "기동력"
+    ],
+    "since": "13.14",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02329
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NaafiriBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.45,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "NaafiriCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "NaafiriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

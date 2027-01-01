@@ -1,0 +1,852 @@
+{
+    "id": 41,
+    "alias": "Gangplank",
+    "name": "Gangplank",
+    "title": "Okyanus Şeytanı",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GangplankPassive",
+            "name": "Ateşle İmtihan",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
+            "ranks": 1,
+            "summary": "Gangplank'in yakın dövüş saldırısı birkaç saniyede bir rakibi ateşe verir.",
+            "description": "Gangplank'in yakın dövüş saldırıları hedefi ateşe vererek 2.5 saniye boyunca ona fazladan 50–250 (Seviye 1–18) (+100% ilave SG) Gerçek Hasar verir ve Gangplank'e 2 saniyeliğine 15–30% (Seviye 1–18) Hareket Hızı kazandırır.\nBarut Fıçısı patlatmak, bu bekleme süresini yeniler ve Gangplank'e aynı miktarda hareket hızı kazandırır.",
+            "details": "Kulelere %50 Hasar verir.\nÇakaralmaz bu yeteneği uygulamaz.",
+            "markup": "Gangplank'in yakın dövüş saldırıları hedefi ateşe vererek <number of=\"DoTDuration\">2.5</number> saniye boyunca ona fazladan <trueDamage><number of=\"TotalDamage\">50–250 (Seviye 1–18) (+100% ilave SG)</number> Gerçek Hasar</trueDamage> verir ve Gangplank'e <number of=\"MoveSpeedDuration\">2</number> saniyeliğine <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15–30% (Seviye 1–18)</number> Hareket Hızı</speed> kazandırır.<br><br><keywordMajor>Barut Fıçısı</keywordMajor> patlatmak, bu bekleme süresini yeniler ve Gangplank'e aynı miktarda <speed>hareket hızı</speed> kazandırır.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Cooldown": [
+                    15
+                ],
+                "DoTDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "TurretDamageMult": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "15–30% (Seviye 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.158824,
+                                0.167647,
+                                0.176471,
+                                0.185294,
+                                0.194118,
+                                0.202941,
+                                0.211765,
+                                0.220588,
+                                0.229412,
+                                0.238235,
+                                0.247059,
+                                0.255882,
+                                0.264706,
+                                0.273529,
+                                0.282353,
+                                0.291176,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–250 (Seviye 1–18) (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                61.7647,
+                                73.5294,
+                                85.2941,
+                                97.0588,
+                                108.824,
+                                120.588,
+                                132.353,
+                                144.118,
+                                155.882,
+                                167.647,
+                                179.412,
+                                191.176,
+                                202.941,
+                                214.706,
+                                226.471,
+                                238.235,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            10
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GangplankQWrapper",
+            "name": "Çakaralmaz",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4.5
+            ],
+            "cost": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "50/45/40/35/30 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Hedefe ateş eder, katledilen her rakip birim başına altın yağmalar.",
+            "description": "Gangplank 10/40/70/100/130 (+100% SG) Fiziksel Hasar veren bir mermi ateşler. Mermi hedefi katlederse Gangplank fazladan 3/4/5/6/7 Altın ve 4/5/6/7/8 Gümüş Yılan kazanır.\nGangplank, Gümüş Yılanları dükkânda harcayarak Top Salvosu yeteneğini geliştirebilir.",
+            "details": "Bu atış isabet etkilerini uygular (Ateşle İmtihan hariç) ve kritik vuruş yaparak 20/80/140/200/260 (+200% SG) Fiziksel Hasar verebilir.",
+            "markup": "Gangplank <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% SG)</number> Fiziksel Hasar</physicalDamage> veren bir mermi ateşler. Mermi hedefi katlederse Gangplank fazladan 3/4/5/6/7 Altın ve 4/5/6/7/8 Gümüş Yılan kazanır.<br><br>Gangplank, Gümüş Yılanları dükkânda harcayarak <spellName>Top Salvosu</spellName> yeteneğini geliştirebilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Yağmalanan Altın",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Yağmalanan Gümüş Yılan",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CherryRatio": [
+                    0.07
+                ],
+                "CritDamageMod": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldProc": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "ManaRefundPercent": [
+                    0
+                ],
+                "PlunderThreshold": [
+                    500
+                ],
+                "SSProc": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "SpellDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "ShotCrit": {
+                    "text": "20/80/140/200/260 (+200% SG)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% SG",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/80/140/200/260",
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "ShotDamage": {
+                    "text": "10/40/70/100/130 (+100% SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Gangplank 10/40/70/100/130 (+100% SG) Fiziksel Hasar veren bir mermi ateşler. Gangplank şampiyonlara yönelik hasarının %7 kadarına eşdeğer miktarda altın ve Gümüş Yılan kazanır. Mermi hedefi katlederse Gangplank fazladan 3/4/5/6/7 Altın ve 4/5/6/7/8 Gümüş Yılan kazanır.\nGangplank, Gümüş Yılanları dükkânda harcayarak Top Salvosu yeteneğini geliştirebilir.",
+                    "markup": "Gangplank <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% SG)</number> Fiziksel Hasar</physicalDamage> veren bir mermi ateşler. Gangplank şampiyonlara yönelik hasarının %<number of=\"CherryRatio\" times=\"100\">7</number> kadarına eşdeğer miktarda altın ve Gümüş Yılan kazanır. Mermi hedefi katlederse Gangplank fazladan 3/4/5/6/7 Altın ve 4/5/6/7/8 Gümüş Yılan kazanır.<br><br>Gangplank, Gümüş Yılanları dükkânda harcayarak <spellName>Top Salvosu</spellName> yeteneğini geliştirebilir."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "GangplankQProceed",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                },
+                {
+                    "spell": "GangplankQProceedCrit",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "GangplankW",
+            "name": "İskorbüte Çare",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "summary": "Turunç yiyerek kitle kontrol etkilerini tedavi eder ve can yeniler.",
+            "description": "Gangplank yüksek miktarda turunç yiyerek üstündeki tüm engelleyici etkileri kaldırır ve 45/70/95/120/145 (+90% YG) artı eksik canının %13 kadarını yeniler.",
+            "markup": "Gangplank yüksek miktarda turunç yiyerek üstündeki tüm <status>engelleyici</status> etkileri kaldırır ve <healing><number of=\"BaseHealth\">45/70/95/120/145 (+90% YG)</number> artı eksik canının %<number of=\"PercentHeal\">13</number> kadarını</healing> yeniler.",
+            "levelUp": [
+                {
+                    "name": "İyileştirme",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "Mana Bedeli",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BuffDuration_unused": [
+                    0.25
+                ],
+                "HasteAmount": [
+                    200
+                ],
+                "PercentHeal": [
+                    13
+                ],
+                "SteroidAmount_unused": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "formulas": {
+                "BaseHealth": {
+                    "text": "45/70/95/120/145 (+90% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% YG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GangplankE",
+            "name": "Barut Fıçısı",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_e.png",
+            "ranks": 5,
+            "costText": "Bedelsiz",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Gangplank hedef konumda bir barut fıçısı ortaya çıkarır. Saldırdığında patlayarak saldırının verdiği hasarı bölge içinde kalan rakiplere yayar ve onları yavaşlatır.",
+            "description": "Gangplank, 25 saniye boyunca kendisinin ve rakip şampiyonların saldırabileceği bir fıçı yerleştirir. Bir rakip fıçıyı yok ederse fıçı patlamaz. Gangplank fıçıyı yok ederse fıçı patlayarak rakipleri 2 saniyeliğine %40/50/60/70/80 yavaşlatır ve %40 Zırhı yok sayarak saldırının hasarını verir. Şampiyonlar fazladan 75/95/115/135/155 Fiziksel Hasar alır.\nFıçıların canı her 2/1/0.5 (Seviye 1/7/13) saniyede bir azalır. Patlayan fıçılar, patlama alanları kesişen diğer fıçıları patlatır ama aynı hedefe birden fazla kez hasar veremez. Çakaralmaz ile tetiklenen fıçı patlamaları, hedefleri katlederse ilave altın kazandırır.",
+            "details": "Fıçıların canı 7. ve 13. seviyelerde daha hızlı azalmaya başlar.",
+            "markup": "Gangplank, <number of=\"BarrelDuration\">25</number> saniye boyunca kendisinin ve rakip şampiyonların saldırabileceği bir fıçı yerleştirir. Bir rakip fıçıyı yok ederse fıçı patlamaz. Gangplank fıçıyı yok ederse fıçı patlayarak rakipleri <number of=\"DebuffDuration\">2</number> saniyeliğine %<number of=\"FinalSlowAmount\">40/50/60/70/80</number> <status>yavaşlatır</status> ve %<number of=\"BarrelArmorPenetration\">40</number> Zırhı yok sayarak <physicalDamage>saldırının hasarını</physicalDamage> verir. Şampiyonlar fazladan <physicalDamage><number of=\"BonusDamageToChampions\">75/95/115/135/155</number> Fiziksel Hasar</physicalDamage> alır.<br><br>Fıçıların canı her <number of=\"BarrelDecayTime\">2/1/0.5 (Seviye 1/7/13)</number> saniyede bir azalır. Patlayan fıçılar, patlama alanları kesişen diğer fıçıları patlatır ama aynı hedefe birden fazla kez hasar veremez. <spellName>Çakaralmaz</spellName> ile tetiklenen fıçı patlamaları, hedefleri katlederse ilave altın kazandırır.",
+            "levelUp": [
+                {
+                    "name": "Şampiyonlara Verilen İlave Hasar",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Azami Yük",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Dolma Süresi",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "BarrelArmorPenetration": [
+                    40
+                ],
+                "BarrelBaseDecay": [
+                    2
+                ],
+                "BarrelDuration": [
+                    25
+                ],
+                "BarrelEnemyGoldBounty": [
+                    10
+                ],
+                "BarrelSlow": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "BonusDamageToChampions": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "CooldownBetweenBarrels": [
+                    0.5
+                ],
+                "DebuffDuration": [
+                    2
+                ],
+                "MaxBarrels": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MinionDamagePercentage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BarrelDecayTime": {
+                    "text": "2/1/0.5 (Seviye 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FinalSlowAmount": {
+                    "text": "40/50/60/70/80",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GangplankEBarrelFuseMissile",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GangplankR",
+            "name": "Top Salvosu",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                30000
+            ],
+            "summary": "Gangplank gemisine gönderdiği işaretle bir bölgeyi bombardımana tutarak rakipleri yavaşlatır ve onlara hasar verir.",
+            "description": "Gangplank'in gemisi, aldığı işaret üzerine haritadaki herhangi bir alanı 8 saniyeliğine 12 dalga top atışına tutar. Her bir dalga rakipleri 0.5 saniyeliğine %30 yavaşlatır ve onlara 40/70/100 (+10% YG) Büyü Hasarı verir. Azami Hasar: 480/840/1200 (+120% YG)\nBu yetenek Çakaralmaz aracılığıyla dükkândan geliştirilebilir.\nAteş Serbest: Fazladan 6 top atışı dalgası ateşler.\nEcelin Kızı: 120/210/300 (+30% YG) Gerçek Hasar veren ve 1 saniyeliğine %75 yavaşlatan dev bir top güllesi ateşler.\nMoral Ver: Top Salvosu altındaki takım arkadaşları 2 saniyeliğine %40 Hareket Hızı kazanır.",
+            "markup": "Gangplank'in gemisi, aldığı işaret üzerine haritadaki herhangi bir alanı <number of=\"ZoneDuration\">8</number> saniyeliğine <number of=\"TotalWavesTooltip\">12</number> dalga top atışına tutar. Her bir dalga rakipleri <number of=\"SlowDuration\">0.5</number> saniyeliğine %<number of=\"SlowPercent\">30</number> <status>yavaşlatır</status> ve onlara <magicDamage><number of=\"OneWaveDamage\">40/70/100 (+10% YG)</number> Büyü Hasarı</magicDamage> verir. Azami Hasar: <number of=\"TotalDamageTooltip\">480/840/1200 (+120% YG)</number><br><br>Bu yetenek <spellName>Çakaralmaz</spellName> aracılığıyla dükkândan geliştirilebilir.<br><br><spellName>Ateş Serbest</spellName>: Fazladan 6 top atışı dalgası ateşler.<br><spellName>Ecelin Kızı</spellName>: <trueDamage><number of=\"DeathsDaughterDamage\">120/210/300 (+30% YG)</number> Gerçek Hasar</trueDamage> veren ve <number of=\"DeathsDaughterSlowDuration\">1</number> saniyeliğine %<number of=\"DeathsDaughterSlow\">75</number> <status>yavaşlatan</status> dev bir top güllesi ateşler.<br><spellName>Moral Ver</spellName>: Top Salvosu altındaki takım arkadaşları <number of=\"RaiseMoraleHasteDuration\">2</number> saniyeliğine <speed>%<number of=\"RaiseMoraleHaste\">40</number> Hareket Hızı</speed> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Dalga Başına Hasar",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "CannonDelay": [
+                    0.5
+                ],
+                "CannonInterval": [
+                    2
+                ],
+                "DamagePerWave": [
+                    40,
+                    70,
+                    100
+                ],
+                "DeathsDaughterBaseDamage": [
+                    120,
+                    210,
+                    300
+                ],
+                "DeathsDaughterSlow": [
+                    75
+                ],
+                "DeathsDaughterSlowDuration": [
+                    1
+                ],
+                "RaiseMoraleHaste": [
+                    40
+                ],
+                "RaiseMoraleHasteDuration": [
+                    2
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    30
+                ],
+                "TotalWavesTooltip": [
+                    12
+                ],
+                "ZoneDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DeathsDaughterDamage": {
+                    "text": "120/210/300 (+30% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% YG",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "OneWaveDamage": {
+                    "text": "40/70/100 (+10% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% YG",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "480/840/1200 (+120% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                480,
+                                840,
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% YG",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                30000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Alan Etkili",
+        "Anlık Hasar"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

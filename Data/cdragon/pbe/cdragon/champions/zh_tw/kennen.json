@@ -1,0 +1,941 @@
+{
+    "id": 85,
+    "alias": "Kennen",
+    "name": "凱能",
+    "title": "狂暴之心",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/85.png",
+    "resource": "能量",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 29,
+        "armorPerLevel": 4.95,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 580,
+        "healthPerLevel": 98,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KennenPassive",
+            "name": "風暴印記",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_passive.png",
+            "ranks": 1,
+            "summary": "凱能在用他的技能命中同一個敵人 3 次時，會使其暈眩。",
+            "description": "凱能的技能會附加一層印記，持續 6 秒。累加至 3 層時，敵人會被 暈眩 1.25 秒，而凱能會回復 25 能量。",
+            "details": "如果一個敵人在 6 秒內被 暈眩 超過一次，該敵人將轉而被 暈眩 0.5 秒。",
+            "markup": "凱能的技能會附加一層印記，持續 <number of=\"MarkDuration\">6</number> 秒。累加至 3 層時，敵人會被 <status>暈眩</status> <number of=\"StunDuration\">1.25</number> 秒，而凱能會回復 <keywordMajor><number of=\"EnergyRestore\">25</number> 能量</keywordMajor>。",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KennenShurikenHurlMissile1",
+            "name": "雷電手裡劍",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.25,
+                5.5,
+                4.75,
+                4
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 能量",
+            "range": [
+                950
+            ],
+            "summary": "凱能向目標區域投擲手裡劍，對第一個目標造成傷害並附加風暴印記。",
+            "description": "凱能投擲手裡劍，對首個命中的敵人造成 75/125/175/225/275 (+75% 魔法攻擊) 魔法傷害。",
+            "markup": "凱能投擲手裡劍，對首個命中的敵人造成 <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+75% 魔法攻擊)</number> 魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "7/6.25/5.5/4.75/4"
+                },
+                {
+                    "name": "能量消耗",
+                    "text": "60/55/50/45/40"
+                },
+                {
+                    "name": "傷害",
+                    "text": "75/125/175/225/275"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% 魔法攻擊",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "KennenShurikenHurlMissile1",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KennenBringTheLight",
+            "name": "電能釋放",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 能量",
+            "range": [
+                725
+            ],
+            "summary": "凱能連續攻擊附加額外傷害並對目標造成一層風暴印記，主動釋放會對所有帶有風暴印記的敵人造成閃電傷害，並附加額外一層風暴印記。",
+            "description": "被動：每第5次普攻 命中時會額外造成35/45/55/65/75 (+35% 魔法攻擊) (+80/90/100/110/120% 額外物理攻擊)魔法傷害。\n主動：釋放一道電能力場，對鄰近所有帶有風暴印記的敵軍造成70/95/120/145/170 (+80% 魔法攻擊)魔法傷害。",
+            "details": "被動效果也會附加風暴印記，並且可以暴擊造成49/63/77/91/105 (+49% 魔法攻擊) (+112/126/140/154/168% 額外物理攻擊) (+14/18/22/26/30 × 額外暴擊傷害) (+14% 魔法攻擊 × 額外暴擊傷害) (+32/36/40/44/48% 額外物理攻擊 × 額外暴擊傷害)傷害。\n對建築物普攻可以累加被動，但不會將其消耗。主動使用此技能會自動命中所有位於雷霆風暴內的敵軍。",
+            "markup": "<spellPassive>被動：</spellPassive>每第5次普攻 <OnHit>命中</OnHit>時會額外造成<magicDamage><number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% 魔法攻擊) (+80/90/100/110/120% 額外物理攻擊)</number>魔法傷害</magicDamage>。<br><br><spellActive>主動：</spellActive>釋放一道電能力場，對鄰近所有帶有<spellName>風暴印記</spellName>的敵軍造成<magicDamage><number of=\"TotalDamageActive\">70/95/120/145/170 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>。<br>",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "13/11.25/9.5/7.75/6"
+                },
+                {
+                    "name": "額外物攻係數",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "傷害(被動)",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "傷害（主動）",
+                    "text": "70/95/120/145/170"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.8
+                ],
+                "BaseDamageActive": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BaseOnHitDamage": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "bADRatio": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "70/95/120/145/170 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "35/45/55/65/75 (+35% 魔法攻擊) (+80/90/100/110/120% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔法攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80/90/100/110/120% 額外物理攻擊",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassiveCrit": {
+                    "text": "49/63/77/91/105 (+49% 魔法攻擊) (+112/126/140/154/168% 額外物理攻擊) (+14/18/22/26/30 × 額外暴擊傷害) (+14% 魔法攻擊 × 額外暴擊傷害) (+32/36/40/44/48% 額外物理攻擊 × 額外暴擊傷害)",
+                    "parts": [
+                        {
+                            "values": [
+                                49,
+                                63,
+                                77,
+                                91,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "49% 魔法攻擊",
+                            "values": [
+                                0.49
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus crit damage",
+                            "text": "14% 魔法攻擊 × 額外暴擊傷害",
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "112/126/140/154/168% 額外物理攻擊",
+                            "values": [
+                                1.12,
+                                1.26,
+                                1.4,
+                                1.54,
+                                1.68
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus crit damage",
+                            "text": "32/36/40/44/48% 額外物理攻擊 × 額外暴擊傷害",
+                            "values": [
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44,
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "14/18/22/26/30 × 額外暴擊傷害",
+                            "values": [
+                                14,
+                                18,
+                                22,
+                                26,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioActive": [
+                            0.6
+                        ],
+                        "BaseDamageActive": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ],
+                        "bADRatio": [
+                            1.1,
+                            1.2,
+                            1.3,
+                            1.4,
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageActive": {
+                            "text": "70/90/110/130/150 (+60% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 魔法攻擊",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassive": {
+                            "text": "35/45/55/65/75 (+35% 魔法攻擊) (+110/120/130/140/150% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% 魔法攻擊",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110/120/130/140/150% 額外物理攻擊",
+                                    "values": [
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassiveCrit": {
+                            "text": "49/63/77/91/105 (+49% 魔法攻擊) (+154/168/182/196/210% 額外物理攻擊) (+14/18/22/26/30 × 額外暴擊傷害) (+14% 魔法攻擊 × 額外暴擊傷害) (+44/48/52/56/60% 額外物理攻擊 × 額外暴擊傷害)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        49,
+                                        63,
+                                        77,
+                                        91,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "49% 魔法攻擊",
+                                    "values": [
+                                        0.49
+                                    ]
+                                },
+                                {
+                                    "by": "ap*bonus crit damage",
+                                    "text": "14% 魔法攻擊 × 額外暴擊傷害",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "154/168/182/196/210% 額外物理攻擊",
+                                    "values": [
+                                        1.54,
+                                        1.68,
+                                        1.82,
+                                        1.96,
+                                        2.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "44/48/52/56/60% 額外物理攻擊 × 額外暴擊傷害",
+                                    "values": [
+                                        0.44,
+                                        0.48,
+                                        0.52,
+                                        0.56,
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "14/18/22/26/30 × 額外暴擊傷害",
+                                    "values": [
+                                        14,
+                                        18,
+                                        22,
+                                        26,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：每第5次普攻 命中時會額外造成35/45/55/65/75 (+35% 魔法攻擊) (+110/120/130/140/150% 額外物理攻擊)魔法傷害。\n主動：釋放一道電能力場，對鄰近所有帶有風暴印記的敵軍造成70/90/110/130/150 (+60% 魔法攻擊)魔法傷害。",
+                    "markup": "<spellPassive>被動：</spellPassive>每第5次普攻 <OnHit>命中</OnHit>時會額外造成<magicDamage><number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% 魔法攻擊) (+110/120/130/140/150% 額外物理攻擊)</number>魔法傷害</magicDamage>。<br><br><spellActive>主動：</spellActive>釋放一道電能力場，對鄰近所有帶有<spellName>風暴印記</spellName>的敵軍造成<magicDamage><number of=\"TotalDamageActive\">70/90/110/130/150 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>。<br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KennenLightningRush",
+            "name": "閃電衝擊",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 能量",
+            "range": [
+                170
+            ],
+            "summary": "凱能變身為高速移動的球形閃電數秒，使他可以穿越單位並造成風暴印記。凱能進入此狀態時會提高跑速，並在解除此狀態時提高攻擊速度。",
+            "description": "凱能變身成球形閃電，增加100%跑速，進入鬼步狀態2秒，並對他穿過的敵軍造成80/120/160/200/240 (+80% 魔法攻擊)魔法傷害。如果凱能傷害至少一位敵軍，將會回復40能量\n。\n此技能結束後，凱能將獲得50/65/80/95/110%攻速，持續5秒。暴擊可延長此技能的持續時間1秒。重施技能可提前結束此技能。",
+            "details": "進入鬼步狀態的單位可以穿透其他單位。\n對士兵和野怪造成65%傷害。\n持續時間無法延長超過初始值。",
+            "markup": "凱能變身成球形閃電，增加<speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number>跑速</speed>，進入鬼步狀態<number of=\"DurationAsBall\">2</number>秒，並對他穿過的敵軍造成<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>。如果凱能傷害至少一位敵軍，將會回復<number of=\"EnergyRefund\">40</number>能量<br>。<br>此技能結束後，凱能將獲得<attackSpeed><number of=\"TotalAS\" times=\"100\" unit=\"%\">50/65/80/95/110%</number>攻速</attackSpeed>，持續<number of=\"DurationAfterBall\">5</number>秒。暴擊可延長此技能的持續時間<number of=\"CritDurationBonus\">1</number>秒。<recast>重施技能</recast>可提前結束此技能。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "傷害",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "攻擊速度",
+                    "text": "50/65/80/95/110%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CritDurationBonus": [
+                    1
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.65
+                ],
+                "DurationAfterBall": [
+                    5
+                ],
+                "DurationAsBall": [
+                    2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "TotalAS": [
+                    0.5,
+                    0.65,
+                    0.8,
+                    0.95,
+                    1.1
+                ],
+                "defenses": [
+                    0
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "KennenLRCancel",
+                    "name": "取消閃電衝擊",
+                    "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "你可以再次點擊取消球形閃電形態。",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KennenShurikenStorm",
+            "name": "雷霆風暴",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "無消耗",
+            "range": [
+                550
+            ],
+            "summary": "凱能召喚出一團風暴，隨機對周圍的敵方英雄造成魔法傷害。",
+            "description": "凱能釋放一股魔法風暴，每 0.5 秒對附近敵人造成 50/85/120 (+25% 魔法攻擊) 魔法傷害，並獲得 25/50/75 物理防禦 與 25/50/75 魔法防禦，持續 3 秒。若成功命中相同目標，每次命中將造成 10% 額外傷害。",
+            "details": "敵人只會從這個技能獲得 3 層風暴印記。",
+            "markup": "凱能釋放一股魔法風暴，每 <number of=\"KennenRTickRate\">0.5</number> 秒對附近敵人造成 <magicDamage><number of=\"PerTickDamageCalculated\">50/85/120 (+25% 魔法攻擊)</number> 魔法傷害</magicDamage>，並獲得 <scaleArmor><number of=\"KennenRDefenses\">25/50/75</number> 物理防禦</scaleArmor> 與 <scaleMR><number of=\"KennenRDefenses\">25/50/75</number> 魔法防禦</scaleMR>，持續 <number of=\"KennenRDuration\">3</number> 秒。若成功命中相同目標，每次命中將造成 <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> 額外傷害。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "50/85/120"
+                },
+                {
+                    "name": "額外物理防禦",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "額外魔法防禦",
+                    "text": "25/50/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "KennenRDefenses": [
+                    25,
+                    50,
+                    75
+                ],
+                "KennenRDuration": [
+                    3
+                ],
+                "KennenRTickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "50/85/120 (+25% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% 魔法攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.18
+                        ],
+                        "BaseDamage": [
+                            30,
+                            55,
+                            80
+                        ],
+                        "KennenRDefenses": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "PerTickDamageCalculated": {
+                            "text": "30/55/80 (+18% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        55,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "18% 魔法攻擊",
+                                    "values": [
+                                        0.18
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "凱能釋放一股魔法風暴，每 0.5 秒對附近敵人造成 30/55/80 (+18% 魔法攻擊) 魔法傷害，並獲得 20/30/40 物理防禦 與 20/30/40 魔法防禦，持續 3 秒。若成功命中相同目標，每次命中將造成 10% 額外傷害。",
+                    "markup": "凱能釋放一股魔法風暴，每 <number of=\"KennenRTickRate\">0.5</number> 秒對附近敵人造成 <magicDamage><number of=\"PerTickDamageCalculated\">30/55/80 (+18% 魔法攻擊)</number> 魔法傷害</magicDamage>，並獲得 <scaleArmor><number of=\"KennenRDefenses\">20/30/40</number> 物理防禦</scaleArmor> 與 <scaleMR><number of=\"KennenRDefenses\">20/30/40</number> 魔法防禦</scaleMR>，持續 <number of=\"KennenRDuration\">3</number> 秒。若成功命中相同目標，每次命中將造成 <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> 額外傷害。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "爆發",
+        "範圍"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01054
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

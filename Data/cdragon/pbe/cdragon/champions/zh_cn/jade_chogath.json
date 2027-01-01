@@ -1,0 +1,663 @@
+{
+    "id": 60031,
+    "alias": "Jade_Chogath",
+    "name": "科加斯",
+    "title": "虚空恐惧",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60031.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 58.3,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.44,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 520,
+        "healthPerLevel": 80,
+        "healthRegen": 1.67,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ChogathPassive",
+            "name": "肉食者",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_tailspike.png",
+            "ranks": 1,
+            "summary": "当科加斯击杀一个单位时，他会回复生命值和法力值。回复的数值会随科加斯的等级提升。",
+            "description": "每击杀一名敌人，就会回复20–71 (等级 1–18)生命值和3.5–7.75 (等级 1–18)法力值。",
+            "markup": "每击杀一名敌人，就会回复<healing><number of=\"{c25901d3}\">20–71 (等级 1–18)</number>生命值</healing>和<scaleMana><number of=\"{938b1fc2}\">3.5–7.75 (等级 1–18)</number>法力值</scaleMana>。",
+            "formulas": {
+                "{938b1fc2}": {
+                    "text": "3.5–7.75 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3.5,
+                                3.75,
+                                4,
+                                4.25,
+                                4.5,
+                                4.75,
+                                5,
+                                5.25,
+                                5.5,
+                                5.75,
+                                6,
+                                6.25,
+                                6.5,
+                                6.75,
+                                7,
+                                7.25,
+                                7.5,
+                                7.75
+                            ]
+                        }
+                    ]
+                },
+                "{c25901d3}": {
+                    "text": "20–71 (等级 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                41,
+                                44,
+                                47,
+                                50,
+                                53,
+                                56,
+                                59,
+                                62,
+                                65,
+                                68,
+                                71
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ChogathQ",
+            "name": "碎裂",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_spikeslam.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 法力",
+            "range": [
+                950
+            ],
+            "summary": "使目标地面破裂，将敌人抛向空中，造成伤害并减速。",
+            "description": "科加斯使大地破裂，击飞敌人1秒，造成80/135/190/245/305 (+100% 法术强度)魔法伤害，以及持续3秒的60%减速。",
+            "markup": "科加斯使大地破裂，<status>击飞</status>敌人<number of=\"KnockUpDuration\">1</number>秒，造成<magicDamage><number of=\"TotalDamage\">80/135/190/245/305 (+100% 法术强度)</number>魔法伤害</magicDamage>，以及持续<number of=\"SlowDuration\">3</number>秒的<number of=\"SlowAmountPercentage\" unit=\"%\">60%</number><status>减速</status>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/135/190/245/305"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    305
+                ],
+                "KnockUpDuration": [
+                    1
+                ],
+                "KnockupDelay": [
+                    0.625
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/305 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                305
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.672,
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ChogathW",
+            "name": "野性尖叫",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_feralscream.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 法力",
+            "range": [
+                300
+            ],
+            "summary": "科加斯向面前锥形区域施放恐怖声波，造成魔法伤害并沉默敌人数秒。",
+            "description": "科加斯开始咆哮，沉默敌人1.5/1.75/2/2.25/2.5秒，并造成75/125/175/225/275 (+70% 法术强度)魔法伤害。",
+            "markup": "科加斯开始咆哮，<status>沉默</status>敌人<number of=\"SilenceDuration\">1.5/1.75/2/2.25/2.5</number>秒，并造成<magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+70% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "沉默时长",
+                    "text": "1.5/1.75/2/2.25/2.5"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "SilenceDuration": [
+                    1.5,
+                    1.75,
+                    2,
+                    2.25,
+                    2.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.64166665,
+            "castRange": [
+                300
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ChogathE",
+            "name": "恐惧之刺",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_chitinousexoplates.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "costText": "无消耗",
+            "recharge": [
+                6
+            ],
+            "range": [
+                40
+            ],
+            "summary": "科加斯的攻击会释放致命的尖刺，对面前所有的敌人造成伤害。",
+            "description": "激活：科加斯的攻击会发射尖刺，造成20/35/50/65/80 (+30% 法术强度)魔法伤害。",
+            "details": "随着科加斯体型变大，恐惧之刺的宽度也会增加。",
+            "markup": "<toggle>激活：</toggle>科加斯的攻击会发射尖刺，造成<magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+30% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "20/35/50/65/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_ChogathEMissile",
+                    "speed": 1475,
+                    "width": 170,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile2",
+                    "speed": 1475,
+                    "width": 185,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile3",
+                    "speed": 1475,
+                    "width": 190,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile4",
+                    "speed": 1475,
+                    "width": 205,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile5",
+                    "speed": 1475,
+                    "width": 220,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_ChogathEMissile6",
+                    "speed": 1475,
+                    "width": 235,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                40
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ChogathR",
+            "name": "盛宴",
+            "icon": "game/assets/ux/jade/s3icons/samesized/chogath_feast.png",
+            "ranks": 3,
+            "cooldown": [
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                175
+            ],
+            "summary": "吞噬一个敌方单位，造成高额真实伤害。若目标被吞噬致死，科加斯就会变大，提高最大生命值（最多叠加6层）。科加斯死亡时会失去一半层数。",
+            "description": "科加斯贪婪地吞噬一名敌人，对英雄造成300/475/650 (+70% 法术强度)真实伤害，对野怪和小兵造成1000 (+70% 法术强度)真实伤害。如果这个技能击杀了目标，则科加斯获得一层可叠加的效果，使他的体型变大且提供90/120/150最大生命值（最多可叠加6层）。死亡时失去一半层数。",
+            "markup": "科加斯贪婪地吞噬一名敌人，对英雄造成<trueDamage><number of=\"RDamage\">300/475/650 (+70% 法术强度)</number>真实伤害</trueDamage>，对野怪和小兵造成<trueDamage><number of=\"RMonsterDamage\">1000 (+70% 法术强度)</number>真实伤害</trueDamage>。如果这个技能击杀了目标，则科加斯获得一层可叠加的效果，使他的体型变大且提供<healing><number of=\"RHealthPerStack\">90/120/150</number>最大生命值</healing>（最多可叠加6层）。死亡时失去一半层数。",
+            "levelUp": [
+                {
+                    "name": "英雄伤害",
+                    "text": "300/475/650"
+                },
+                {
+                    "name": "每层生命值",
+                    "text": "90/120/150"
+                }
+            ],
+            "values": {
+                "MaxBonusAttackRange": [
+                    75
+                ],
+                "MaxStacks": [
+                    6
+                ],
+                "RAPRatio": [
+                    0.7
+                ],
+                "RBaseDamage": [
+                    300,
+                    475,
+                    650
+                ],
+                "RBaseMonsterDamage": [
+                    1000
+                ],
+                "RHealthPerStack": [
+                    90,
+                    120,
+                    150
+                ],
+                "RMonsterAPRatio": [
+                    0.7
+                ],
+                "SizePerStack": [
+                    0.07,
+                    0.11,
+                    0.15
+                ]
+            },
+            "formulas": {
+                "RDamage": {
+                    "text": "300/475/650 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                475,
+                                650
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "RMonsterDamage": {
+                    "text": "1000 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                175
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "耐久",
+        "控制"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ChogathBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ChogathCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ChogathBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

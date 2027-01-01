@@ -1,0 +1,742 @@
+{
+    "id": 60105,
+    "alias": "Jade_Fizz",
+    "name": "Fizz",
+    "title": "Il prestigiatore delle maree",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60105.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 20.1,
+        "armorPerLevel": 3.4,
+        "attackDamage": 56,
+        "attackDamagePerLevel": 3,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.1,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 500,
+        "healthPerLevel": 86,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 40,
+        "manaRegen": 1.3100001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 138.8889,
+        "selectionRadius": 108.3333
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_FizzPassive",
+            "name": "Agile combattente",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpassive.png",
+            "ranks": 1,
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "La destrezza di Fizz gli permette di ignorare le collisioni e di subire meno danni fisici dagli attacchi base.",
+            "description": "La destrezza di Fizz gli permette di ignorare le collisioni e di subire 4/6/8/10/12/14 (Livello 1/4/7/10/13/16) danni in meno dagli attacchi base.",
+            "markup": "La destrezza di Fizz gli permette di ignorare le collisioni e di subire <number of=\"DamageReductionCalc\">4/6/8/10/12/14 (Livello 1/4/7/10/13/16)</number> danni in meno dagli attacchi base.",
+            "formulas": {
+                "DamageReductionCalc": {
+                    "text": "4/6/8/10/12/14 (Livello 1/4/7/10/13/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                10,
+                                10,
+                                10,
+                                12,
+                                12,
+                                12,
+                                14,
+                                14,
+                                14
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_FizzQ",
+            "name": "Colpo degli aculei",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzpiercingstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Fizz colpisce il bersaglio passandolo da parte a parte, infliggendo danni magici e applicando gli effetti sul colpo.",
+            "description": "Fizz scatta attraverso il bersaglio, infliggendo i normali danni da attacco più 10/40/70/100/130 (+40% potere magico) danni magici. Questa abilità può attivare gli effetti sul colpo.",
+            "markup": "Fizz scatta attraverso il bersaglio, infliggendo i normali danni da attacco più <magicDamage><number of=\"QDamage\">10/40/70/100/130 (+40% potere magico)</number> danni magici</magicDamage>. Questa abilità può attivare gli effetti sul colpo.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "DashDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "10/40/70/100/130 (+40% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% potere magico",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% attacco fisico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_FizzW",
+            "name": "Tridente della pietra di mare",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzseastonepassive.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Il tridente di Fizz infligge ferite laceranti ai nemici, causando danni magici in base alla loro salute mancante.",
+            "description": "Passiva: gli attacchi di Fizz dilaniano il bersaglio, infliggendo 30/40/50/60/70 (+35% potere magico) più un 4/5/6/7/8% della salute mancante del bersaglio in danni magici nell'arco di 3 secondo/i. (Massimo 300 contro i minion).\nAttiva: per 5 secondo/i, gli attacchi di Fizz infliggono ulteriori 10/15/20/25/30 (+20% potere magico) danni magici sul colpo e applicano Ferita grave al bersaglio, riducendo le cure ricevute di un 50%.",
+            "details": "Ferita grave: riduce l'efficacia degli effetti di cura e rigenerazione.",
+            "markup": "<spellPassive>Passiva:</spellPassive> gli attacchi di Fizz dilaniano il bersaglio, infliggendo <magicDamage><number of=\"DoTDamage\">30/40/50/60/70 (+35% potere magico)</number> più un <number of=\"MaxHealthScaling\" times=\"100\" unit=\"%\">4/5/6/7/8%</number></magicDamage> della salute mancante del bersaglio in <magicDamage>danni magici</magicDamage> nell'arco di <number of=\"PassiveDoTDuration\">3</number> secondo/i. (Massimo <number of=\"MaxMonsterDamage\">300</number> contro i minion).<br><br><spellActive>Attiva:</spellActive> per <number of=\"ActiveDuration\">5</number> secondo/i, gli attacchi di Fizz infliggono ulteriori <magicDamage><number of=\"ActiveDamage\">10/15/20/25/30 (+20% potere magico)</number> danni magici</magicDamage> sul colpo e applicano <status>Ferita grave</status> al bersaglio, riducendo le cure ricevute di un <number of=\"GrievousWounds\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Danni passivi",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Danni salute mancante",
+                    "text": "4/5/6/7/8%"
+                },
+                {
+                    "name": "Danni attivi",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "ActiveDuration": [
+                    5
+                ],
+                "ActiveRatio": [
+                    0.2
+                ],
+                "DoTBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "DoTRatio": [
+                    0.35
+                ],
+                "DotRate": [
+                    0.5
+                ],
+                "GrievousWounds": [
+                    0.5
+                ],
+                "MaxHealthScaling": [
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "MaxMonsterDamage": [
+                    300
+                ],
+                "PassiveDoTDuration": [
+                    3
+                ],
+                "WoundsDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "10/15/20/25/30 (+20% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20,
+                                25,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% potere magico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DoTDamage": {
+                    "text": "30/40/50/60/70 (+35% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% potere magico",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_FizzE",
+            "name": "Giocoso/Ingannatore",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzjump.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                90,
+                100,
+                110,
+                120,
+                130
+            ],
+            "costText": "90/100/110/120/130 Mana",
+            "range": [
+                400
+            ],
+            "summary": "Fizz salta in aria, atterrando con grazia sulla sua lancia e diventando non bersagliabile. Da questa posizione, Fizz può colpire il suolo o saltare nuovamente, per poi colpire il suolo.",
+            "description": "Fizz salta verso il tuo puntatore sul suo tridente, diventando non bersagliabile, poi colpisce il suolo infliggendo 70/120/170/220/270 (+75% potere magico) danni magici ai nemici vicini e rallentandoli di un 40/45/50/55/60% per 2 secondo/i.\nSe riattivi questa abilità mentre Fizz è sul suo tridente, Fizz salta di nuovo verso il tuo puntatore e, invece di colpire il suolo, infligge 70/120/170/220/270 (+75% potere magico) danni magici ai nemici vicini in un'area più piccola.",
+            "markup": "Fizz salta verso il tuo puntatore sul suo tridente, diventando non bersagliabile, poi colpisce il suolo infliggendo <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% potere magico)</number> danni magici</magicDamage> ai nemici vicini e <status>rallentandoli</status> di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> per <number of=\"SlowDuration\">2</number> secondo/i.<br><br>Se riattivi questa abilità mentre Fizz è sul suo tridente, Fizz salta di nuovo verso il tuo puntatore e, invece di colpire il suolo, infligge <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% potere magico)</number> danni magici</magicDamage> ai nemici vicini in un'area più piccola.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Costo in Mana",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "LargeAoESize": [
+                    375
+                ],
+                "SlowAmount": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SmallAoESize": [
+                    225
+                ]
+            },
+            "formulas": {
+                "EDamage": {
+                    "text": "70/120/170/220/270 (+75% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% potere magico",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.5,
+                            0.55,
+                            0.6,
+                            0.65,
+                            0.7
+                        ]
+                    },
+                    "description": "Fizz salta verso il tuo puntatore sul suo tridente, diventando non bersagliabile, poi colpisce il suolo infliggendo 70/120/170/220/270 (+75% potere magico) danni magici ai nemici vicini e rallentandoli di un 50/55/60/65/70% per 2 secondo/i.\nSe riattivi questa abilità mentre Fizz è sul suo tridente, Fizz salta di nuovo verso il tuo puntatore e, invece di colpire il suolo, infligge 70/120/170/220/270 (+75% potere magico) danni magici ai nemici vicini in un'area più piccola.",
+                    "markup": "Fizz salta verso il tuo puntatore sul suo tridente, diventando non bersagliabile, poi colpisce il suolo infliggendo <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% potere magico)</number> danni magici</magicDamage> ai nemici vicini e <status>rallentandoli</status> di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/55/60/65/70%</number> per <number of=\"SlowDuration\">2</number> secondo/i.<br><br>Se riattivi questa abilità mentre Fizz è sul suo tridente, Fizz salta di nuovo verso il tuo puntatore e, invece di colpire il suolo, infligge <magicDamage><number of=\"EDamage\">70/120/170/220/270 (+75% potere magico)</number> danni magici</magicDamage> ai nemici vicini in un'area più piccola."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_FizzR",
+            "name": "Evocazione acquatica",
+            "icon": "game/assets/ux/jade/s3icons/samesized/fizzmarinerdoom.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1275
+            ],
+            "summary": "Fizz libera un pesce magico che si aggancia ai nemici o rimane sospeso sul terreno, rallentando i campioni a cui si aggancia. Dopo un breve ritardo, uno squalo emerge dalla terra, infliggendo danni ai nemici intorno al pesce e respingendoli lateralmente.",
+            "description": "Fizz libera verso una posizione bersaglio un pesce magico che può agganciarsi ai campioni nemici, rallentando i loro movimenti di un 50/60/70% per 1.5 secondo/i. Se il pesce manca un campione nemico, resta sul terreno per un breve periodo, legandosi a qualsiasi campione nemico che ci passi sopra.\nDopo 1.5 secondo/i, uno squalo emerge dalla terra, infliggendo 200/325/450 (+100% potere magico) danni magici in un'ampia area, lanciando in aria il bersaglio a cui il pesce è agganciato, respingendo lateralmente gli altri nemici e rallentando tutti i nemici colpiti di un 50/60/70% per 1.5 secondo/i.",
+            "markup": "Fizz libera verso una posizione bersaglio un pesce magico che può agganciarsi ai campioni nemici, <status>rallentando</status> i loro movimenti di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> per <number of=\"SlowDuration\">1.5</number> secondo/i. Se il pesce manca un campione nemico, resta sul terreno per un breve periodo, legandosi a qualsiasi campione nemico che ci passi sopra.<br><br>Dopo <number of=\"DetonationTime\">1.5</number> secondo/i, uno squalo emerge dalla terra, infliggendo <magicDamage><number of=\"TotalDamage\">200/325/450 (+100% potere magico)</number> danni magici </magicDamage> in un'ampia area, <status>lanciando in aria</status> il bersaglio a cui il pesce è agganciato, <status>respingendo</status> lateralmente gli altri nemici e <status>rallentando</status> tutti i nemici colpiti di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50/60/70%</number> per <number of=\"SlowDuration\">1.5</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "50/60/70%"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "AOESize": [
+                    350
+                ],
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "DetonationTime": [
+                    1.5
+                ],
+                "KnockDistance": [
+                    150
+                ],
+                "KnockModifier": [
+                    150
+                ],
+                "SlowAmount": [
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SnagDistance": [
+                    150
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/325/450 (+100% potere magico)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% potere magico",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_FizzRHop",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "width": 80,
+                    "minSpeed": 1200,
+                    "maxSpeed": 10000,
+                    "acceleration": 3000,
+                    "castRange": [
+                        10000
+                    ]
+                },
+                {
+                    "spell": "Jade_FizzRMissile",
+                    "speed": 1350,
+                    "width": 120,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1275
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Raffica",
+        "Mobilità"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_FizzBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_FizzCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_FizzWBasicAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

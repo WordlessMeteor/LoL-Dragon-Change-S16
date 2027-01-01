@@ -1,0 +1,827 @@
+{
+    "id": 60062,
+    "alias": "Jade_Wukong",
+    "name": "Wukong",
+    "title": "Małpi Król",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60062.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 57.7,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 175,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 240,
+        "manaPerLevel": 38,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_WukongPassive",
+            "name": "Kamienna Skóra",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongstoneskin.png",
+            "ranks": 1,
+            "cooldown": [
+                20
+            ],
+            "range": [
+                1400
+            ],
+            "summary": "Zwiększa pancerz i odporność na magię Wukonga za każdego wrogiego bohatera w pobliżu.",
+            "description": "Wukong zyskuje 4/6/8 (Poziom 1/7/13) pkt. pancerza i 4/6/8 (Poziom 1/7/13) pkt. odporności na magię za każdego pobliskiego wrogiego bohatera.",
+            "markup": "Wukong zyskuje <scaleArmor><number of=\"{4bc56931}\">4/6/8 (Poziom 1/7/13)</number> pkt. pancerza</scaleArmor> i <scaleMR><number of=\"{4bc56931}\">4/6/8 (Poziom 1/7/13)</number> pkt. odporności na magię</scaleMR> za każdego pobliskiego wrogiego bohatera.",
+            "formulas": {
+                "{4bc56931}": {
+                    "text": "4/6/8 (Poziom 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                4,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castRange": [
+                1400
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_WukongQ",
+            "name": "Miażdżący Cios",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongcrushingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "summary": "Następny atak Wukonga zyskuje dodatkowy zasięg, zadaje dodatkowe obrażenia i zmniejsza pancerz wroga.",
+            "description": "Następny podstawowy atak Wukonga ma 125 jedn. zasięgu ataku, zadaje dodatkowo 30/60/90/120/150 (+110% obrażeń od ataku) pkt. obrażeń fizycznych i zmniejsza wrogi pancerz o 30% na 3 sek.",
+            "markup": "Następny podstawowy atak Wukonga ma <number of=\"BonusAttackRange\">125</number> jedn. zasięgu ataku, zadaje dodatkowo <physicalDamage><number of=\"TotalDamage\">30/60/90/120/150 (+110% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> i zmniejsza wrogi <scaleArmor>pancerz o <number of=\"ArmorShredPercent\" times=\"-100\" unit=\"%\">30%</number></scaleArmor> na <number of=\"ShredDuration\">3</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia dodatkowe",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ArmorShredPercent": [
+                    -0.3
+                ],
+                "BonusADPercent": [
+                    1.1
+                ],
+                "BonusAttackRange": [
+                    125
+                ],
+                "BonusDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "Duration": [
+                    6
+                ],
+                "ShredDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/60/90/120/150 (+110% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% obrażeń od ataku",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                250,
+                275,
+                300,
+                325,
+                350
+            ],
+            "queueThreshold": 0.2,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_WukongW",
+            "name": "Przynęta",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongdecoy.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                275
+            ],
+            "summary": "Wukong staje się niewidzialny i tworzy przynętę, której nie można kontrolować. Po krótkiej chwili zada ona obrażenia pobliskim wrogom.",
+            "description": "Wukong staje się niewidzialny na 1.5 sek. Pozostaje po nim przynęta, której nie można kontrolować, a która zadaje 70/115/160/205/250 (+60% mocy umiejętności) pkt. obrażeń magicznych wrogom w pobliżu po 1.5 sek.",
+            "markup": "<mainText>Wukong staje się <keywordStealth>niewidzialny</keywordStealth> na <number of=\"StealthDuration\">1.5</number> sek. Pozostaje po nim przynęta, której nie można kontrolować, a która zadaje <magicDamage><number of=\"TotalDamage\">70/115/160/205/250 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wrogom w pobliżu po <number of=\"CloneDuration\">1.5</number> sek.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "CloneAPMod": [
+                    0.6
+                ],
+                "CloneBaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "CloneDuration": [
+                    1.5
+                ],
+                "StealthDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                275
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_WukongE",
+            "name": "Cios Nimbu",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongnimbusstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Wukong rzuca się w kierunku celu oraz tworzy miraże, atakujące do 2 przeciwników w pobliżu, zadając każdemu z nich obrażenia fizyczne.",
+            "description": "Wukong rzuca się w kierunku celu oraz tworzy miraże, atakujące do 2 przeciwników w pobliżu, zadając każdemu z nich 60/105/150/195/240 (+80% dodatkowych obrażeń od ataku) pkt. obrażeń fizycznych. Po trafieniu celu Wukong zyskuje 30/35/40/45/50% prędkości ataku na 4 sek.",
+            "markup": "<mainText>Wukong rzuca się w kierunku celu oraz tworzy miraże, atakujące do 2 przeciwników w pobliżu, zadając każdemu z nich <physicalDamage><number of=\"TotalDamage\">60/105/150/195/240 (+80% dodatkowych obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage>. Po trafieniu celu Wukong zyskuje <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> prędkości ataku</attackSpeed> na <number of=\"AttackSpeedDuration\">4</number> sek.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "45/50/55/60/65"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "AttackSpeed": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "AttackSpeedDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "EndPointOffsetDistance": [
+                    75
+                ],
+                "ExtraTargetRange": [
+                    320
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/105/150/195/240 (+80% dodatkowych obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "queueThreshold": 0.2,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_WukongR",
+            "name": "Cyklon",
+            "icon": "game/assets/ux/jade/s3icons/samesized/wukongcyclone.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                315
+            ],
+            "summary": "Kostur Wukonga rośnie, a ten obraca nim, zadając obrażenia i podrzucając przeciwników w powietrze. Wukong zyskuje prędkość ruchu przez czas trwania zaklęcia.",
+            "description": "Laska Wukonga wydłuża się, a on sam zaczyna nią kręcić, zadając 20/110/200 (+120% obrażeń od ataku) pkt. obrażeń fizycznych na sekundę i podrzucając napotkanych wrogów. Wukong zyskuje prędkość ruchu na czas działania zaklęcia. Trwa 4 sek. Ponowne użycie: Anuluje superumiejętność wcześniej.",
+            "markup": "<mainText>Laska Wukonga wydłuża się, a on sam zaczyna nią kręcić, zadając <physicalDamage><number of=\"DamagePerSecondTotal\">20/110/200 (+120% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> na sekundę i <status>podrzucając</status> napotkanych wrogów. Wukong zyskuje <speed>prędkość ruchu</speed> na czas działania zaklęcia. Trwa <number of=\"SpinDuration\">4</number> sek. <recast>Ponowne użycie:</recast> Anuluje superumiejętność wcześniej.</mainText>",
+            "levelUp": [
+                {
+                    "name": "Obrażenia podstawowe",
+                    "text": "20/110/200"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "ADRatioPerSecond": [
+                    1.2
+                ],
+                "BaseDamagePerSecond": [
+                    20,
+                    110,
+                    200
+                ],
+                "BasePercentMaxHPDmgPerSec": [
+                    0.04,
+                    0.06,
+                    0.08
+                ],
+                "KnockupDuration": [
+                    0.6
+                ],
+                "LockoutTimeBetweenCasts": [
+                    1
+                ],
+                "MoveSpeedModPerTick": [
+                    0.015
+                ],
+                "RecastWindow": [
+                    8
+                ],
+                "SecondsPerTick": [
+                    0.5
+                ],
+                "SpinDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "DamagePerSecondTotal": {
+                    "text": "20/110/200 (+120% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                110,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% obrażeń od ataku",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "200/400/600 (Poziom 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                200,
+                                400,
+                                400,
+                                400,
+                                400,
+                                400,
+                                600,
+                                600,
+                                600
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCapTT": {
+                    "text": "800/1600/2400 (Poziom 1/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                800,
+                                1600,
+                                1600,
+                                1600,
+                                1600,
+                                1600,
+                                2400,
+                                2400,
+                                2400
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPDamageTT": {
+                    "text": "16/24/32%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.16,
+                                0.24,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "80/440/800 (+480% obrażeń od ataku)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                440,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "480% obrażeń od ataku",
+                            "values": [
+                                4.8
+                            ]
+                        }
+                    ]
+                },
+                "{26c20668}": {
+                    "text": "4/6/8%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.06,
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatioPerSecond": [
+                            1.1
+                        ],
+                        "BasePercentMaxHPDmgPerSec": [
+                            0.03,
+                            0.045,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerSecondTotal": {
+                            "text": "20/110/200 (+110% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        110,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110% obrażeń od ataku",
+                                    "values": [
+                                        1.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PercentHPDamageTT": {
+                            "text": "12/18/24%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.12,
+                                        0.18,
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTT": {
+                            "text": "80/440/800 (+440% obrażeń od ataku)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        440,
+                                        800
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "440% obrażeń od ataku",
+                                    "values": [
+                                        4.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{26c20668}": {
+                            "text": "3/4.5/6%",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.045,
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Laska Wukonga wydłuża się, a on sam zaczyna nią kręcić, zadając 20/110/200 (+110% obrażeń od ataku) pkt. obrażeń fizycznych na sekundę i podrzucając napotkanych wrogów. Wukong zyskuje prędkość ruchu na czas działania zaklęcia. Trwa 4 sek. Ponowne użycie: Anuluje superumiejętność wcześniej.",
+                    "markup": "<mainText>Laska Wukonga wydłuża się, a on sam zaczyna nią kręcić, zadając <physicalDamage><number of=\"DamagePerSecondTotal\">20/110/200 (+110% obrażeń od ataku)</number> pkt. obrażeń fizycznych</physicalDamage> na sekundę i <status>podrzucając</status> napotkanych wrogów. Wukong zyskuje <speed>prędkość ruchu</speed> na czas działania zaklęcia. Trwa <number of=\"SpinDuration\">4</number> sek. <recast>Ponowne użycie:</recast> Anuluje superumiejętność wcześniej.</mainText>"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                660
+            ],
+            "displayRange": [
+                315
+            ],
+            "queueThreshold": 0.3,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Szturm",
+        "Efekty obszarowe"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_WukongBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 20
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WukongCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WukongBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,1166 @@
+{
+    "id": 90,
+    "alias": "Malzahar",
+    "name": "馬爾札哈",
+    "title": "虛空先知",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/90.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18,
+        "armorPerLevel": 4.7,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 580,
+        "healthPerLevel": 101,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 375,
+        "manaPerLevel": 28,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MalzaharPassive",
+            "name": "虛空象限",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_passive.png",
+            "ranks": 1,
+            "summary": "當一段時間未遭受攻擊後，馬爾札哈進入虛空象限。在虛空象限之中，馬爾札哈受到的傷害大幅降低，且不會受到控制技能影響。馬爾札哈在受到傷害之後仍能待在虛空象限中一小段時間。",
+            "description": "馬爾札哈獲得90%傷害減免並免疫限制和硬控場效果，並且在承受或格擋了一次那些效果後，此被動還會存在0.25秒。此效果有30/24/18/12 (等級 1/6/11/16)秒的冷卻時間。",
+            "details": "受到傷害將重新計算冷卻時間。\n來自士兵的傷害不會被減免，但不會觸發或重新計算冷卻時間。",
+            "markup": "馬爾札哈獲得<number of=\"DRPercent\" unit=\"%\">90%</number>傷害減免並免疫<status>限制</status>和<status>硬控場</status>效果，並且在承受或格擋了一次那些效果後，此被動還會存在<number of=\"LingerDuration\">0.25</number>秒。此效果有<number of=\"ShieldCooldown\">30/24/18/12 (等級 1/6/11/16)</number>秒的冷卻時間。",
+            "values": {
+                "DRPercent": [
+                    90
+                ],
+                "LingerDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ShieldCooldown": {
+                    "text": "30/24/18/12 (等級 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                24,
+                                24,
+                                24,
+                                24,
+                                24,
+                                18,
+                                18,
+                                18,
+                                18,
+                                18,
+                                12,
+                                12,
+                                12
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MalzaharQ",
+            "name": "虛空召喚",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                900
+            ],
+            "summary": "馬爾札哈開啟兩扇通往虛空的傳送門，在短暫的延遲後，能量就會從虛空之中噴發，並且在兩道傳送門之間對流，對擊中的敵人造成魔法傷害和沉默效果。",
+            "description": "馬爾札哈開啟兩道通往虛空的傳送門，傳送門會噴發出虛空能量，造成70/105/140/175/210 (+55% 魔法攻擊)魔法傷害和沉默效果，持續1/1.25/1.5/1.75/2秒。",
+            "markup": "馬爾札哈開啟兩道通往虛空的傳送門，傳送門會噴發出虛空能量，造成<magicDamage><number of=\"TotalDamageTooltip\">70/105/140/175/210 (+55% 魔法攻擊)</number>魔法傷害</magicDamage>和<status>沉默</status>效果，持續<number of=\"SilenceDuration\">1/1.25/1.5/1.75/2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "沉默持續時間",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "DelayPostCast": [
+                    0.4
+                ],
+                "SilenceDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "70/105/140/175/210 (+55% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% 魔法攻擊",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MalzaharQMissile",
+                    "speed": 1600,
+                    "width": 85,
+                    "castRange": [
+                        750
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MalzaharW",
+            "name": "召喚虛靈",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 魔力",
+            "range": [
+                150
+            ],
+            "summary": "馬爾札哈召喚虛靈攻擊附近敵人。",
+            "description": "被動：馬爾札哈在施放其他技能時會賦予自身一層效果(最高2層)。\n主動：馬爾札哈召喚一個虛靈，且他身上每有一層效果，就會再額外召喚一個虛靈。虛靈們存在8/8/9/9/10秒且每次命中造成額外17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (等級 1–18) (+20% 魔法攻擊) (+40% 額外物理攻擊)魔法傷害。",
+            "details": "虛靈對受到煞星幻象影響的線上士兵造成300%傷害。\n虛靈對史詩級野怪造成50%傷害。",
+            "markup": "<spellPassive>被動：</spellPassive>馬爾札哈在施放其他技能時會賦予自身一層效果(最高<number of=\"StackCap\">2</number>層)。<br><br><spellActive>主動：</spellActive>馬爾札哈召喚一個虛靈，且他身上每有一層效果，就會再額外召喚一個虛靈。虛靈們存在<number of=\"VoidlingDuration\">8/8/9/9/10</number>秒且每次命中造成額外<magicDamage><number of=\"VoidlingBonusDamageTooltip\">17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (等級 1–18) (+20% 魔法攻擊) (+40% 額外物理攻擊)</number>魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "虛靈傷害",
+                    "text": "12/14/16/18/20"
+                },
+                {
+                    "name": "虛靈持續時間",
+                    "text": "8/8/9/9/10"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.4
+                ],
+                "APRatio": [
+                    0.2
+                ],
+                "EpicMonsterMod": [
+                    0.5
+                ],
+                "LaneMinionMod": [
+                    3
+                ],
+                "MaxStacks": [
+                    2
+                ],
+                "StackCap": [
+                    2
+                ],
+                "StackDuration": [
+                    25000
+                ],
+                "SummonDelay": [
+                    0.5
+                ],
+                "VoidlingBaseDamage": [
+                    12,
+                    14,
+                    16,
+                    18,
+                    20
+                ],
+                "VoidlingDuration": [
+                    8,
+                    8,
+                    9,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "VoidlingBonusDamageTooltip": {
+                    "text": "17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (等級 1–18) (+20% 魔法攻擊) (+40% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    17,
+                                    19.52,
+                                    22.1625,
+                                    24.9275,
+                                    27.815,
+                                    30.825,
+                                    33.9575,
+                                    37.2125,
+                                    40.59,
+                                    44.09,
+                                    47.7125,
+                                    51.4575,
+                                    55.325,
+                                    59.315,
+                                    63.4275,
+                                    67.6625,
+                                    72.02,
+                                    76.5
+                                ],
+                                [
+                                    19,
+                                    21.52,
+                                    24.1625,
+                                    26.9275,
+                                    29.815,
+                                    32.825,
+                                    35.9575,
+                                    39.2125,
+                                    42.59,
+                                    46.09,
+                                    49.7125,
+                                    53.4575,
+                                    57.325,
+                                    61.315,
+                                    65.4275,
+                                    69.6625,
+                                    74.02,
+                                    78.5
+                                ],
+                                [
+                                    21,
+                                    23.52,
+                                    26.1625,
+                                    28.9275,
+                                    31.815,
+                                    34.825,
+                                    37.9575,
+                                    41.2125,
+                                    44.59,
+                                    48.09,
+                                    51.7125,
+                                    55.4575,
+                                    59.325,
+                                    63.315,
+                                    67.4275,
+                                    71.6625,
+                                    76.02,
+                                    80.5
+                                ],
+                                [
+                                    23,
+                                    25.52,
+                                    28.1625,
+                                    30.9275,
+                                    33.815,
+                                    36.825,
+                                    39.9575,
+                                    43.2125,
+                                    46.59,
+                                    50.09,
+                                    53.7125,
+                                    57.4575,
+                                    61.325,
+                                    65.315,
+                                    69.4275,
+                                    73.6625,
+                                    78.02,
+                                    82.5
+                                ],
+                                [
+                                    25,
+                                    27.52,
+                                    30.1625,
+                                    32.9275,
+                                    35.815,
+                                    38.825,
+                                    41.9575,
+                                    45.2125,
+                                    48.59,
+                                    52.09,
+                                    55.7125,
+                                    59.4575,
+                                    63.325,
+                                    67.315,
+                                    71.4275,
+                                    75.6625,
+                                    80.02,
+                                    84.5
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% 魔法攻擊",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 額外物理攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{c2505620}": {
+                    "text": "5–64.5 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.52,
+                                10.1625,
+                                12.9275,
+                                15.815,
+                                18.825,
+                                21.9575,
+                                25.2125,
+                                28.59,
+                                32.09,
+                                35.7125,
+                                39.4575,
+                                43.325,
+                                47.315,
+                                51.4275,
+                                55.6625,
+                                60.02,
+                                64.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.6
+                        ],
+                        "MaxStacks": [
+                            6
+                        ],
+                        "StackCap": [
+                            6
+                        ]
+                    },
+                    "formulas": {
+                        "VoidlingBonusDamageTooltip": {
+                            "text": "17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (等級 1–18) (+20% 魔法攻擊) (+60% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            17,
+                                            19.52,
+                                            22.1625,
+                                            24.9275,
+                                            27.815,
+                                            30.825,
+                                            33.9575,
+                                            37.2125,
+                                            40.59,
+                                            44.09,
+                                            47.7125,
+                                            51.4575,
+                                            55.325,
+                                            59.315,
+                                            63.4275,
+                                            67.6625,
+                                            72.02,
+                                            76.5
+                                        ],
+                                        [
+                                            19,
+                                            21.52,
+                                            24.1625,
+                                            26.9275,
+                                            29.815,
+                                            32.825,
+                                            35.9575,
+                                            39.2125,
+                                            42.59,
+                                            46.09,
+                                            49.7125,
+                                            53.4575,
+                                            57.325,
+                                            61.315,
+                                            65.4275,
+                                            69.6625,
+                                            74.02,
+                                            78.5
+                                        ],
+                                        [
+                                            21,
+                                            23.52,
+                                            26.1625,
+                                            28.9275,
+                                            31.815,
+                                            34.825,
+                                            37.9575,
+                                            41.2125,
+                                            44.59,
+                                            48.09,
+                                            51.7125,
+                                            55.4575,
+                                            59.325,
+                                            63.315,
+                                            67.4275,
+                                            71.6625,
+                                            76.02,
+                                            80.5
+                                        ],
+                                        [
+                                            23,
+                                            25.52,
+                                            28.1625,
+                                            30.9275,
+                                            33.815,
+                                            36.825,
+                                            39.9575,
+                                            43.2125,
+                                            46.59,
+                                            50.09,
+                                            53.7125,
+                                            57.4575,
+                                            61.325,
+                                            65.315,
+                                            69.4275,
+                                            73.6625,
+                                            78.02,
+                                            82.5
+                                        ],
+                                        [
+                                            25,
+                                            27.52,
+                                            30.1625,
+                                            32.9275,
+                                            35.815,
+                                            38.825,
+                                            41.9575,
+                                            45.2125,
+                                            48.59,
+                                            52.09,
+                                            55.7125,
+                                            59.4575,
+                                            63.325,
+                                            67.315,
+                                            71.4275,
+                                            75.6625,
+                                            80.02,
+                                            84.5
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 魔法攻擊",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "60% 額外物理攻擊",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：馬爾札哈在施放其他技能時會賦予自身一層效果(最高6層)。\n主動：馬爾札哈召喚一個虛靈，且他身上每有一層效果，就會再額外召喚一個虛靈。虛靈們存在8/8/9/9/10秒且每次命中造成額外17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (等級 1–18) (+20% 魔法攻擊) (+60% 額外物理攻擊)魔法傷害。",
+                    "markup": "<spellPassive>被動：</spellPassive>馬爾札哈在施放其他技能時會賦予自身一層效果(最高<number of=\"StackCap\">6</number>層)。<br><br><spellActive>主動：</spellActive>馬爾札哈召喚一個虛靈，且他身上每有一層效果，就會再額外召喚一個虛靈。虛靈們存在<number of=\"VoidlingDuration\">8/8/9/9/10</number>秒且每次命中造成額外<magicDamage><number of=\"VoidlingBonusDamageTooltip\">17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (等級 1–18) (+20% 魔法攻擊) (+60% 額外物理攻擊)</number>魔法傷害</magicDamage>。"
+                },
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.15
+                        ]
+                    },
+                    "formulas": {
+                        "VoidlingBonusDamageTooltip": {
+                            "text": "17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (等級 1–18) (+15% 魔法攻擊) (+40% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            17,
+                                            19.52,
+                                            22.1625,
+                                            24.9275,
+                                            27.815,
+                                            30.825,
+                                            33.9575,
+                                            37.2125,
+                                            40.59,
+                                            44.09,
+                                            47.7125,
+                                            51.4575,
+                                            55.325,
+                                            59.315,
+                                            63.4275,
+                                            67.6625,
+                                            72.02,
+                                            76.5
+                                        ],
+                                        [
+                                            19,
+                                            21.52,
+                                            24.1625,
+                                            26.9275,
+                                            29.815,
+                                            32.825,
+                                            35.9575,
+                                            39.2125,
+                                            42.59,
+                                            46.09,
+                                            49.7125,
+                                            53.4575,
+                                            57.325,
+                                            61.315,
+                                            65.4275,
+                                            69.6625,
+                                            74.02,
+                                            78.5
+                                        ],
+                                        [
+                                            21,
+                                            23.52,
+                                            26.1625,
+                                            28.9275,
+                                            31.815,
+                                            34.825,
+                                            37.9575,
+                                            41.2125,
+                                            44.59,
+                                            48.09,
+                                            51.7125,
+                                            55.4575,
+                                            59.325,
+                                            63.315,
+                                            67.4275,
+                                            71.6625,
+                                            76.02,
+                                            80.5
+                                        ],
+                                        [
+                                            23,
+                                            25.52,
+                                            28.1625,
+                                            30.9275,
+                                            33.815,
+                                            36.825,
+                                            39.9575,
+                                            43.2125,
+                                            46.59,
+                                            50.09,
+                                            53.7125,
+                                            57.4575,
+                                            61.325,
+                                            65.315,
+                                            69.4275,
+                                            73.6625,
+                                            78.02,
+                                            82.5
+                                        ],
+                                        [
+                                            25,
+                                            27.52,
+                                            30.1625,
+                                            32.9275,
+                                            35.815,
+                                            38.825,
+                                            41.9575,
+                                            45.2125,
+                                            48.59,
+                                            52.09,
+                                            55.7125,
+                                            59.4575,
+                                            63.325,
+                                            67.315,
+                                            71.4275,
+                                            75.6625,
+                                            80.02,
+                                            84.5
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "15% 魔法攻擊",
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "40% 額外物理攻擊",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：馬爾札哈在施放其他技能時會賦予自身一層效果(最高2層)。\n主動：馬爾札哈召喚一個虛靈，且他身上每有一層效果，就會再額外召喚一個虛靈。虛靈們存在8/8/9/9/10秒且每次命中造成額外17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (等級 1–18) (+15% 魔法攻擊) (+40% 額外物理攻擊)魔法傷害。",
+                    "markup": "<spellPassive>被動：</spellPassive>馬爾札哈在施放其他技能時會賦予自身一層效果(最高<number of=\"StackCap\">2</number>層)。<br><br><spellActive>主動：</spellActive>馬爾札哈召喚一個虛靈，且他身上每有一層效果，就會再額外召喚一個虛靈。虛靈們存在<number of=\"VoidlingDuration\">8/8/9/9/10</number>秒且每次命中造成額外<magicDamage><number of=\"VoidlingBonusDamageTooltip\">17–76.5/19–78.5/21–80.5/23–82.5/25–84.5 (等級 1–18) (+15% 魔法攻擊) (+40% 額外物理攻擊)</number>魔法傷害</magicDamage>。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                150
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MalzaharE",
+            "name": "煞星幻象",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 魔力",
+            "range": [
+                650
+            ],
+            "summary": "馬爾札哈感染目標的心智使他們出現幻覺，每秒造成傷害。\n若目標在幻覺中死亡，效果將傳染給鄰近的敵方單位，且馬爾札哈獲得魔力。馬爾札哈召喚出的虛靈會受到被感染的單位吸引。",
+            "description": "馬爾札哈製造可怕的幻象並感染目標，在4秒內一共造成80/115/150/185/220 (+80% 魔法攻擊)魔法傷害。期間對目標施放「虛空召喚」或「冥府之握」會重置此效果。\n若目標死亡，馬爾札哈獲得2% 最大魔力魔力，且幻象會散播到最靠近的敵軍身上。\n「煞星幻象」會處決低於10–44 (等級 1–18)生命的士兵。",
+            "markup": "馬爾札哈製造可怕的幻象並感染目標，在<number of=\"Duration\">4</number>秒內一共造成<magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>。期間對目標施放「<spellName>虛空召喚</spellName>」或「<spellName>冥府之握</spellName>」會重置此效果。<br><br>若目標死亡，馬爾札哈獲得<scaleMana><number of=\"ManaRestore\">2% 最大魔力</number>魔力</scaleMana>，且幻象會散播到最靠近的敵軍身上。<br><br><rules>「煞星幻象」會處決低於<number of=\"MinionExecuteThreshold\">10–44 (等級 1–18)</number>生命的士兵。</rules>",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "11/10/9/8/7"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "Duration": [
+                    4
+                ],
+                "SecondsPerTick": [
+                    0.25
+                ],
+                "UnnamedEffectAmount2": [
+                    0
+                ]
+            },
+            "formulas": {
+                "ManaRestore": {
+                    "text": "2% 最大魔力",
+                    "parts": [
+                        {
+                            "by": "mana",
+                            "text": "2% 最大魔力",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MinionExecuteThreshold": {
+                    "text": "10–44 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                22,
+                                24,
+                                26,
+                                28,
+                                30,
+                                32,
+                                34,
+                                36,
+                                38,
+                                40,
+                                42,
+                                44
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "80/115/150/185/220 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                650
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MalzaharR",
+            "name": "冥府之握",
+            "icon": "game/assets/characters/malzahar/hud/icons2d/malzahar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                700
+            ],
+            "summary": "馬爾札哈釋放虛空中的能量，壓迫一名目標英雄，在其周圍創造一股負面能量。",
+            "description": "馬爾札哈壓制敵方英雄，並在2.5秒內造成125/200/275 (+80% 魔法攻擊)魔法傷害。在目標周圍創造一個負能量區域，在5秒內造成10/15/20% (+2.5% / 100 魔法攻擊)最大生命的魔法傷害。",
+            "details": "此技能會 擊倒 敵人。",
+            "markup": "馬爾札哈<status>壓制</status>敵方英雄，並在<number of=\"CCDuration\">2.5</number>秒內造成<magicDamage><number of=\"TotalDamageTooltip\">125/200/275 (+80% 魔法攻擊)</number>魔法傷害</magicDamage>。在目標周圍創造一個負能量區域，在<number of=\"PoolDuration\">5</number>秒內造成<magicDamage><number of=\"ZoneDamageTooltip\" times=\"100\" unit=\"%\">10/15/20% (+2.5% / 100 魔法攻擊)</number>最大生命的魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冥府之握傷害",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "虛空領域傷害",
+                    "text": "2/3/4%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "BeamAPRatio": [
+                    0.8
+                ],
+                "BeamDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BeamDamageTicks": [
+                    10
+                ],
+                "BeamTetherRange": [
+                    1250
+                ],
+                "CCDuration": [
+                    2.5
+                ],
+                "MaxHealthDamage": [
+                    2,
+                    3,
+                    4
+                ],
+                "MaxHealthRatio": [
+                    0.005
+                ],
+                "NeutralMonsterDamageCap": [
+                    120
+                ],
+                "PoolDuration": [
+                    5
+                ],
+                "SuppressDuration": [
+                    2.5
+                ],
+                "ZoneDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "125/200/275 (+80% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "ZoneDamageTooltip": {
+                    "text": "10/15/20% (+2.5% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.15,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% / 100 魔法攻擊",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "BeamAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageTooltip": {
+                            "text": "125/200/275 (+60% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% 魔法攻擊",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "馬爾札哈壓制敵方英雄，並在2.5秒內造成125/200/275 (+60% 魔法攻擊)魔法傷害。在目標周圍創造一個負能量區域，在5秒內造成10/15/20% (+2.5% / 100 魔法攻擊)最大生命的魔法傷害。",
+                    "markup": "馬爾札哈<status>壓制</status>敵方英雄，並在<number of=\"CCDuration\">2.5</number>秒內造成<magicDamage><number of=\"TotalDamageTooltip\">125/200/275 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>。在目標周圍創造一個負能量區域，在<number of=\"PoolDuration\">5</number>秒內造成<magicDamage><number of=\"ZoneDamageTooltip\" times=\"100\" unit=\"%\">10/15/20% (+2.5% / 100 魔法攻擊)</number>最大生命的魔法傷害</magicDamage>。"
+                }
+            },
+            "castTime": 0.005,
+            "castRange": [
+                700
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "持續傷害",
+        "召喚"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02396
+        }
+    ],
+    "attack": {
+        "castTime": 0.304,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MalzaharBasicAttack",
+            "probability": 0.75,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "MalzaharCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "MalzaharBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

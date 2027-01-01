@@ -1,0 +1,696 @@
+{
+    "id": 60083,
+    "alias": "Jade_Yorick",
+    "name": "Yorick",
+    "title": "ผู้ขุดหลุมฝังศพ",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60083.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.6,
+        "armorPerLevel": 3.6,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 506,
+        "healthPerLevel": 85,
+        "healthRegen": 1.54,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 35,
+        "manaRegen": 1.2900001,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_YorickPassive",
+            "name": "Unholy Covenant",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickunholycovenant.png",
+            "ranks": 1,
+            "summary": "Yorick จะได้รับความเสียหายลดลง และการโจมตีปกติของเขาจะสร้างความเสียหายมากขึ้นตามจำนวนซัมมอนที่มีชีวิตอยู่ ในขณะเดียวกัน เหล่า Ghoul ของ Yorick จะสเกลตามพลังโจมตีและพ⁠ลัง⁠ชี⁠วิตของ Yorick",
+            "description": "สกิลพื้นฐานของ Yorick จะอัญเชิญ Ghoul ออกมา ซึ่งมีพลังโจมตี 35% พลังโจมตี หน่วย พลังชีวิต 35% พลังชีวิตสูงสุด หน่วย และโบนัสความเร็วเคลื่อนที่ 0/40/90/150 (เลเวล 1/6/9/12) หน่วย\nโดย Yorick จะได้รับความเสียหายลดลง 5% และการโจมตีปกติสร้างความเสียหายมากขึ้น 5% ตามจำนวน Ghoul ที่ยังมีชีวิตอยู่",
+            "details": "Ghoul สูญเสียพลังชีวิตสูงสุด 20% ในทุกวินาที\nGhoul ได้รับความเสียหาย 50% จากสกิลวงกว้าง\nGhoul ไม่ได้รับผลเอฟเฟกต์สโลว์",
+            "markup": "สกิลพื้นฐานของ Yorick จะอัญเชิญ <keywordMajor>Ghoul</keywordMajor> ออกมา ซึ่งมี<physicalDamage>พลังโจมตี <number of=\"{6a50b248}\">35% พลังโจมตี</number> หน่วย</physicalDamage> <scaleHealth>พลังชีวิต <number of=\"{1b1dbaeb}\">35% พลังชีวิตสูงสุด</number> หน่วย</scaleHealth> และ<speed>โบนัสความเร็วเคลื่อนที่ <number of=\"{72c6b852}\">0/40/90/150 (เลเวล 1/6/9/12)</number> หน่วย</speed><br><br>โดย Yorick จะได้รับความเสียหายลดลง <number of=\"PassiveDamageReductionPerGhoul\" times=\"100\" unit=\"%\">5%</number> และการโจมตีปกติสร้างความเสียหายมากขึ้น <number of=\"PassiveDamageAmpPerGhoul\" times=\"100\" unit=\"%\">5%</number> ตามจำนวน <keywordMajor>Ghoul</keywordMajor> ที่ยังมีชีวิตอยู่",
+            "values": {
+                "GhoulAoEDamageTaken": [
+                    0.5
+                ],
+                "MaxHealthLossPerSec": [
+                    0.2
+                ],
+                "PassiveDamageAmpPerGhoul": [
+                    0.05
+                ],
+                "PassiveDamageReductionPerGhoul": [
+                    0.05
+                ],
+                "PassiveGhouHPScaling": [
+                    0.35
+                ],
+                "PassiveGhoulADScaling": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "{1b1dbaeb}": {
+                    "text": "35% พลังชีวิตสูงสุด",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "35% พลังชีวิตสูงสุด",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{6a50b248}": {
+                    "text": "35% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "35% พลังโจมตี",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{72c6b852}": {
+                    "text": "0/40/90/150 (เลเวล 1/6/9/12)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                40,
+                                40,
+                                40,
+                                90,
+                                90,
+                                90,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150,
+                                150
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_YorickQ",
+            "name": "Omen of War",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofwar.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "summary": "การโจมตีครั้งถัดไปของ Yorick สร้างโบนัสความเสียหายกายภาพ และอัญเชิญ Spectral Ghoul ออก⁠มาซึ่งสร้างความเสียหายเพิ่มเติม และเคลื่อนที่เร็วกว่า Ghoul ตัวอื่น ๆ ขณะที่ Spectral Ghoul ยัง⁠มีชีวิตอยู่ Yorick จะเคลื่อนที่เร็วขึ้นด้วย",
+            "description": "Yorick สร้างความเสียหายกายภาพ 30/60/90/120/150 (+120% พลังโจมตี) หน่วยในการโจมตีครั้งถัดไป และอัญเชิญ Spectral Ghoul ออกมาเป็นเวลา 5 วินาที\nSpectral Ghoul ได้รับโบนัสพลังโจมตี 8/16/24/32/40 หน่วยและโบนัสความเร็วเคลื่อนที่ 15/20/25/30/35% โดยขณะที่ Ghoul นี้ยังมีชีวิตอยู่ Yorick จะได้รับความเร็วเคลื่อนที่ 15/20/25/30/35%",
+            "details": "ความเสียหายกายภาพ 30/60/90/120/150 (+240% พลังโจมตี) หน่วยเมื่อติดคริติคอล",
+            "markup": "Yorick สร้าง<scaleAD>ความเสียหายกายภาพ <number of=\"TotalDamageTooltip\">30/60/90/120/150 (+120% พลังโจมตี)</number> หน่วย</scaleAD>ในการโจมตีครั้งถัดไป และอัญเชิญ <keywordMajor>Spectral Ghoul</keywordMajor> ออกมาเป็นเวลา <number of=\"GhoulTime\">5</number> วินาที<br><br><keywordMajor>Spectral Ghoul</keywordMajor> ได้รับ<scaleAD>โบนัสพลังโจมตี <number of=\"BaseSpectralAD\">8/16/24/32/40</number> หน่วย</scaleAD>และ<speed>โบนัสความเร็วเคลื่อนที่ <number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number></speed> โดยขณะที่ Ghoul นี้ยังมีชีวิตอยู่ Yorick จะได้รับ<speed>ความเร็วเคลื่อนที่ <number of=\"MovementSpeed\" times=\"100\" unit=\"%\">15/20/25/30/35%</number></speed>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "พลังโจมตีของ Spectral",
+                    "text": "8/16/24/32/40"
+                },
+                {
+                    "name": "ความเร็วเคลื่อนที่",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "ADCritRatio": [
+                    2.4
+                ],
+                "ADRatio": [
+                    1.2
+                ],
+                "AttackBuffDuration": [
+                    10
+                ],
+                "BaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "BaseSpectralAD": [
+                    8,
+                    16,
+                    24,
+                    32,
+                    40
+                ],
+                "GhoulArmorMRPerLevelQ": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedBuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamageTooltip": {
+                    "text": "30/60/90/120/150 (+120% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% พลังโจมตี",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{1108d49a}": {
+                    "text": "120% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "120% พลังโจมตี",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "{c5cc5337}": {
+                    "text": "30/60/90/120/150 (+240% พลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "240% พลังโจมตี",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                },
+                "{cc480f56}": {
+                    "text": "240% พลังโจมตี",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "240% พลังโจมตี",
+                            "values": [
+                                2.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_YorickW",
+            "name": "Omen of Pestilence",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofpestilence.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 มานา",
+            "range": [
+                550
+            ],
+            "summary": "Yorick อัญเชิญ Decaying Ghoul ซึ่งปรากฏตัวออกมาพร้อมกับระเบิดรุนแรง สร้างความเสียหายและส⁠โลว์ศัตรูใกล้เคียง โดย Decaying Ghoul จะส่งผลสโลว์ศัตรูที่อยู่ใกล้เคียงด้วย",
+            "description": "Yorick ทำให้เกิดระเบิดรุนแรงสร้างความเสียหายเวท 60/95/130/165/200 (+100% พลังเวท) หน่วย สโลว์ศัตรูในระยะ 20/25/30/35/40% เป็นเวลา 1.5 วินาที และอัญเชิญ Decaying Ghoul ออกมาเป็นเวลา 5 วินาที\nDecaying Ghouls จะสโลว์ศัตรูใกล้เคียง 10/12.5/15/17.5/20% ด้วย",
+            "markup": "Yorick ทำให้เกิดระเบิดรุนแรงสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">60/95/130/165/200 (+100% พลังเวท)</number> หน่วย</magicDamage> <status>สโลว์</status>ศัตรูในระยะ <number of=\"ActiveSlow\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> เป็นเวลา <number of=\"ActiveSlowDuration\">1.5</number> วินาที และอัญเชิญ <keywordMajor>Decaying Ghoul</keywordMajor> ออกมาเป็นเวลา <number of=\"GhoulTime\">5</number> วินาที<br><br><keywordMajor>Decaying Ghouls</keywordMajor> จะ<status>สโลว์</status>ศัตรูใกล้เคียง <number of=\"PersistentSlow\" times=\"100\" unit=\"%\">10/12.5/15/17.5/20%</number> ด้วย",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "สโลว์เริ่มต้น",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "สโลว์ต่อเนื่อง",
+                    "text": "10/12.5/15/17.5/20%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "ActiveSlow": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "ActiveSlowDuration": [
+                    1.5
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "DamageRadius": [
+                    250
+                ],
+                "GhoulArmorMRPerLevelW": [
+                    2
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "PersistentSlow": [
+                    0.1,
+                    0.125,
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "PersistentSlowDuration": [
+                    1
+                ],
+                "PersistentSlowRadius": [
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+100% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% พลังเวท",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_YorickE",
+            "name": "Omen of Famine",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenoffamine.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 มานา",
+            "range": [
+                550
+            ],
+            "summary": "Yorick ขโมยพลังชีวิตจากเป้าหมายของเขาและอัญเชิญ Ravenous Ghoul ที่จะฮีล Yorick ตาม⁠ความ⁠เสีย⁠หายที่มันสร้าง",
+            "description": "Yorick สร้างความเสียหายเวท 55/85/115/145/175 (+100% โบนัสพลังโจมตี) หน่วย ฮีลสูงสุด 40% ของความเสียหายที่ทำได้ และอัญเชิญ Ravenous Ghoul ออกมาด้านหลังเป้าหมายเป็นเวลาสูงสุด 5 วินาที\nRavenous Ghouls จะฮีล Yorick 40% จากความเสียหายที่พวกมันทำได้ด้วย การฮีลส่งผลเพียง 50% เมื่อใช้กับมินเนี่ยน",
+            "markup": "Yorick สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">55/85/115/145/175 (+100% โบนัสพลังโจมตี)</number> หน่วย</magicDamage> <healing>ฮีล</healing>สูงสุด <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> ของความเสียหายที่ทำได้ และอัญเชิญ <keywordMajor>Ravenous Ghoul</keywordMajor> ออกมาด้านหลังเป้าหมายเป็นเวลาสูงสุด <number of=\"GhoulTime\">5</number> วินาที<br><br><keywordMajor>Ravenous Ghouls</keywordMajor> จะฮีล Yorick <number of=\"HealingPercentage\" times=\"100\" unit=\"%\">40%</number> จากความเสียหายที่พวกมันทำได้ด้วย การฮีลส่งผลเพียง <number of=\"MinionHealEffectiveness\" times=\"100\" unit=\"%\">50%</number> เมื่อใช้กับมินเนี่ยน",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "55/85/115/145/175"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    55,
+                    85,
+                    115,
+                    145,
+                    175
+                ],
+                "GhoulTime": [
+                    5
+                ],
+                "HealingPercentage": [
+                    0.4
+                ],
+                "MinionHealEffectiveness": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/85/115/145/175 (+100% โบนัสพลังโจมตี)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                85,
+                                115,
+                                145,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% โบนัสพลังโจมตี",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_YorickR",
+            "name": "Omen of Death",
+            "icon": "game/assets/ux/jade/s3icons/samesized/yorickomenofdeath.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                850
+            ],
+            "summary": "Yorick เสก Revenant ขึ้นมาในรูปลักษณ์ของเพื่อนร่วมทีมคนหนึ่งของเขา หากเพื่อนร่วมทีมของเขาตายในขณะที่ Revenant ยังอยู่ มันจะสละชีพตนเองเพื่อชุบชีวิตเพื่อนร่วมทีมและมอบเวลาให้พวกเขาได้ชำระแค้น",
+            "description": "Yorick อัญเชิญร่างจำแลงของแชมเปี้ยนร่วมทีมขึ้นมา ซึ่งสร้างความเสียหาย 45/60/75% จากพลังโจมตีของเป้าหมายนั้น ๆ และคงอยู่เป็นเวลา 10 วินาที หากเพื่อนร่วมทีมตัวนั้นถูกสังหารในขณะที่ร่างจำแลงยังมีชีวิตอยู่ มันจะสละชีพตนเองเพื่อชุบชีวิตพวกเขาขึ้นมาเป็นเวลา 10 วินาที\nสามารถควบคุม Revenant โดยการกดปุ่ม Alt ค้างไว้แล้วคลิกขวา หรือกดใช้สกิลนี้อีกครั้ง",
+            "markup": "Yorick อัญเชิญร่างจำแลงของแชมเปี้ยนร่วมทีมขึ้นมา ซึ่งสร้างความเสียหาย <scaleAD><number of=\"DamagePercent\" times=\"100\" unit=\"%\">45/60/75%</number> จากพลังโจมตีของเป้าหมายนั้น ๆ</scaleAD> และคงอยู่เป็นเวลา <number of=\"CloneDuration\">10</number> วินาที หากเพื่อนร่วมทีมตัวนั้นถูกสังหารในขณะที่ร่างจำแลงยังมีชีวิตอยู่ มันจะสละชีพตนเองเพื่อชุบชีวิตพวกเขาขึ้นมาเป็นเวลา <number of=\"ReviveDuration\">10</number> วินาที<br><br>สามารถควบคุม Revenant โดยการกดปุ่ม Alt ค้างไว้แล้วคลิกขวา หรือกดใช้สกิลนี้อีกครั้ง",
+            "levelUp": [
+                {
+                    "name": "เปอร์เซ็นต์ความเสียหาย",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "CloneDuration": [
+                    10
+                ],
+                "DamagePercent": [
+                    0.45,
+                    0.6,
+                    0.75
+                ],
+                "ReviveDuration": [
+                    10
+                ]
+            },
+            "castTime": 0.5,
+            "castRange": [
+                850
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "อัญเชิญยูนิต",
+        "นักดวล"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

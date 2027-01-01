@@ -1,0 +1,724 @@
+{
+    "id": 60051,
+    "alias": "Jade_Caitlyn",
+    "name": "Caitlyn",
+    "title": "Cảnh Sát Trưởng Piltover",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60051.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 16.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 650,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 470,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 35,
+        "manaRegen": 1.41,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 325,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_CaitlynPassive",
+            "name": "Thiện Xạ",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_headshot.png",
+            "ranks": 1,
+            "summary": "Sau mỗi vài đòn đánh thường, Caitlyn sẽ bắn một phát thiện xạ gây thêm sát thương.",
+            "description": "Mỗi 8/7/6 (Cấp độ 1/7/13) đòn đánh (đòn đánh từ bụi cỏ được tính là 2), Caitlyn bắn một phát Thiện Xạ gây 150% SMCK sát thương vật lý lên tướng hoặc 250% SMCK sát thương vật lý lên các kẻ địch khác.",
+            "markup": "Mỗi <number of=\"{369702ce}\">8/7/6 (Cấp độ 1/7/13)</number> đòn đánh (đòn đánh từ bụi cỏ được tính là 2), Caitlyn bắn một phát <keywordMajor>Thiện Xạ</keywordMajor> gây <physicalDamage><number of=\"{bf146a92}\">150% SMCK</number> sát thương vật lý</physicalDamage> lên tướng hoặc <physicalDamage><number of=\"{3598dd78}\">250% SMCK</number> sát thương vật lý</physicalDamage> lên các kẻ địch khác.",
+            "values": {
+                "BrushStackBonus": [
+                    1
+                ],
+                "CritChanceMultiplier": [
+                    1.25
+                ],
+                "HeadshotChampCritTimes": [
+                    1.25
+                ],
+                "HeadshotChampNoCritTimes": [
+                    1.5
+                ],
+                "HeadshotNonChampCritTimes": [
+                    1.75
+                ],
+                "HeadshotNonChampNoCritTimes": [
+                    2.5
+                ],
+                "TowerCap": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "BrushAttackTotal": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "{3598dd78}": {
+                    "text": "250% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "250% SMCK",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{369702ce}": {
+                    "text": "8/7/6 (Cấp độ 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "{bf146a92}": {
+                    "text": "150% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "150% SMCK",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynHeadshotMissile",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_CaitlynQ",
+            "name": "Bắn Xuyên Táo",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_piltoverpeacemaker.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Năng Lượng",
+            "range": [
+                1250
+            ],
+            "summary": "Caitlyn bắn một phát đạn xuyên phá gây sát thương lên tất cả kẻ địch trên một đường thẳng.",
+            "description": "Caitlyn bắn ra một phát đạn xuyên phá gây 20/60/100/140/180 (+130% SMCK) sát thương vật lý, giảm 10% với mỗi kẻ địch trúng phải tiếp theo, tối thiểu còn 10/30/50/70/90 (+65% SMCK).",
+            "markup": "Caitlyn bắn ra một phát đạn xuyên phá gây <physicalDamage><number of=\"InitialDamage\">20/60/100/140/180 (+130% SMCK)</number> sát thương vật lý</physicalDamage>, giảm <number of=\"ExtraHitPercentReduction\" times=\"100\" unit=\"%\">10%</number> với mỗi kẻ địch trúng phải tiếp theo, tối thiểu còn <physicalDamage><number of=\"{c529f643}\">10/30/50/70/90 (+65% SMCK)</number></physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "20/60/100/140/180"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.3
+                ],
+                "BaseDamage": [
+                    20,
+                    60,
+                    100,
+                    140,
+                    180
+                ],
+                "CastTime": [
+                    1
+                ],
+                "ExtraHitPercentReduction": [
+                    0.1
+                ],
+                "MinimumDamagePercent": [
+                    0.5
+                ],
+                "SecondaryMult": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "20/60/100/140/180 (+130% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                60,
+                                100,
+                                140,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "130% SMCK",
+                            "values": [
+                                1.3
+                            ]
+                        }
+                    ]
+                },
+                "{c529f643}": {
+                    "text": "10/30/50/70/90 (+65% SMCK)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                30,
+                                50,
+                                70,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "65% SMCK",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.625,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynQ",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_CaitlynW",
+            "name": "Bẫy Yordle",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_yordlesnaptrap.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                17,
+                14,
+                11,
+                8
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Năng Lượng",
+            "range": [
+                800
+            ],
+            "summary": "Caitlyn đặt bẫy để tìm đám Yordle lén lút. Khi tướng sập bẫy, bẫy sẽ trói chân, làm lộ diện và gây sát thương lên tướng đó trong thời gian ngắn.",
+            "description": "Caitlyn đặt một bẫy tồn tại trong 4 phút, bẫy sập khi Tướng địch giẫm phải, Trói Chân và gây 80/130/180/230/280 (+60% SMPT) sát thương phép lên tướng đó trong 1.5 giây, đồng thời làm lộ diện tướng đó trong 8 giây.\nChỉ có thể kích hoạt cùng lúc 3 bẫy.",
+            "markup": "Caitlyn đặt một bẫy tồn tại trong <number of=\"Duration\">4</number> phút, bẫy sập khi Tướng địch giẫm phải, <status>Trói Chân</status> và gây <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+60% SMPT)</number> sát thương phép</magicDamage> lên tướng đó trong <number of=\"RootDuration\">1.5</number> giây, đồng thời làm lộ diện tướng đó trong <number of=\"VisibilityDuration\">8</number> giây.<br><br>Chỉ có thể kích hoạt cùng lúc <number of=\"MaxTraps\">3</number> bẫy.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "20/17/14/11/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "DOTTime": [
+                    1.5
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxTraps": [
+                    3
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "VisibilityDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_CaitlynE",
+            "name": "Lưới 90",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_90calibernet.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Năng Lượng",
+            "range": [
+                950
+            ],
+            "summary": "Caitlyn bắn ra một tấm lưới làm chậm mục tiêu. Còn Caitlyn sẽ bay ngược về phía sau.",
+            "description": "Caitlyn bay lùi về sau khi bắn ra một tấm lưới gây 80/130/180/230/280 (+80% SMPT) sát thương phép và Làm Chậm kẻ địch đầu tiên trúng phải đi 50% trong 1/1.25/1.5/1.75/2 giây.",
+            "markup": "Caitlyn bay lùi về sau khi bắn ra một tấm lưới gây <magicDamage><number of=\"NetDamage\">80/130/180/230/280 (+80% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch đầu tiên trúng phải đi <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">50%</number> trong <number of=\"SlowDuration\">1/1.25/1.5/1.75/2</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Thời gian làm chậm",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    -0.5
+                ],
+                "SlowDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "NetDamage": {
+                    "text": "80/130/180/230/280 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynEMissile",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_CaitlynR",
+            "name": "Bách Phát Bách Trúng",
+            "icon": "game/assets/ux/jade/s3icons/samesized/caitlyn_aceinthehole.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Caitlyn mất một chút thời gian để căn chỉnh phát bắn hoàn hảo, gây sát thương khủng khiếp lên một tướng địch ở cự ly xa. Các tướng địch khác có thể đỡ đạn thay cho đồng minh.",
+            "description": "Caitlyn mất một chút thời gian để căn chỉnh phát bắn hoàn hảo vào một Tướng địch, gây 250/475/700 (+200% SMCK cộng thêm) sát thương vật lý ở khoảng cách 2000/2500/3000. Tướng địch khác có thể đỡ đạn.",
+            "markup": "Caitlyn mất một chút thời gian để căn chỉnh phát bắn hoàn hảo vào một Tướng địch, gây <physicalDamage><number of=\"RTotalDamage\">250/475/700 (+200% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> ở khoảng cách 2000/2500/3000. Tướng địch khác có thể đỡ đạn.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "250/475/700"
+                },
+                {
+                    "name": "Tầm",
+                    "text": "2000/2500/3000"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "RADRatio": [
+                    2
+                ],
+                "RBaseDamage": [
+                    250,
+                    475,
+                    700
+                ]
+            },
+            "formulas": {
+                "RTotalDamage": {
+                    "text": "250/475/700 (+200% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                475,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% SMCK cộng thêm",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "Jade_CaitlynRMissile",
+                    "speed": 3200,
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Dùng Đòn Đánh Thường",
+        "Dồn Sát Thương"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28333333,
+        "missileSpeed": 2500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_CaitlynBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_CaitlynCritAttack",
+            "spellSpeed": 2500,
+            "missileSpeed": 2500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

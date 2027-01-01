@@ -1,0 +1,1050 @@
+{
+    "id": 711,
+    "alias": "Vex",
+    "name": "Vex",
+    "title": "Pháp Sư Khó Chịu",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/711.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "armor": 23,
+        "armorPerLevel": 4.45,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 550,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 28,
+        "magicResistPerLevel": 1.3,
+        "mana": 490,
+        "manaPerLevel": 32,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VexP",
+            "name": "Buồn Bực",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_passive.png",
+            "ranks": 1,
+            "range": [
+                1600
+            ],
+            "summary": "Cứ sau một khoảng thời gian nhất định, Vex sẽ trở nên Bực Bội, khiến cho Kỹ Năng cơ bản tiếp theo hoảng sợ kẻ địch và gián đoạn lướt của chúng. Mỗi khi có kẻ địch lướt đi ở gần, Vex đánh dấu lên chúng và có thể kích nổ nó để gây thêm sát thương, đồng thời, giảm thời gian hồi của trạng thái Bực Bội.",
+            "description": "Mỗi 25/22/19/16 (Cấp độ 1/6/11/16) giây, Vex sẽ trở nên Bực Bội, khiến cho Kỹ Năng cơ bản tiếp theo Chặn Đứng và Hoảng Sợ kẻ địch trong 0.75/1/1.25/1.5 (Cấp độ 1/6/9/13) giây.\nMỗi khi có kẻ địch lướt hoặc dịch chuyển ở gần, Vex đánh dấu Buồn Bã lên chúng trong 6 giây. Đòn Đánh tiếp theo của Vex lên kẻ địch Buồn Bã sẽ khiến chúng chịu thêm 40–150 (Cấp độ 1–18) (+25% SMPT) sát thương phép và giảm Hồi Chiêu của Kỹ Năng này đi 25%.",
+            "details": "Mục tiêu không phải tướng chịu 40/45/50/55/60% (Cấp độ 1/6/9/13/16) sát thương và hoàn trả 10% Hồi Chiêu của Kỹ Năng này.\nKẻ địch bị Hoảng Sợ bởi Kỹ Năng này sẽ di chuyển càng chậm khi càng ở xa Vex.",
+            "markup": "Mỗi <number of=\"DoomCD\">25/22/19/16 (Cấp độ 1/6/11/16)</number> giây, Vex sẽ trở nên Bực Bội, khiến cho Kỹ Năng cơ bản tiếp theo <status>Chặn Đứng</status> và <status>Hoảng Sợ</status> kẻ địch trong <number of=\"FearDuration\">0.75/1/1.25/1.5 (Cấp độ 1/6/9/13)</number> giây.<br><br>Mỗi khi có kẻ địch lướt hoặc dịch chuyển ở gần, Vex đánh dấu <keywordMajor>Buồn Bã</keywordMajor> lên chúng trong <number of=\"GloomDuration\">6</number> giây. Đòn Đánh tiếp theo của Vex lên kẻ địch <keywordMajor>Buồn Bã</keywordMajor> sẽ khiến chúng chịu thêm <magicDamage><number of=\"GloomProcCalc\">40–150 (Cấp độ 1–18) (+25% SMPT)</number> sát thương phép</magicDamage> và giảm Hồi Chiêu của Kỹ Năng này đi <number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number>.",
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "DashListenerRange": [
+                    1600
+                ],
+                "DashLockoutTime": [
+                    0.5
+                ],
+                "EFearedMinionSpeed": [
+                    5
+                ],
+                "FearSlowPercentMax": [
+                    0.99
+                ],
+                "FearSlowPercentMin": [
+                    0.6
+                ],
+                "FearedMinionSpeed": [
+                    25
+                ],
+                "GloomCDChamp": [
+                    0.25
+                ],
+                "GloomCDNonChamp": [
+                    0.1
+                ],
+                "GloomDuration": [
+                    6
+                ],
+                "MaxDoomCD": [
+                    15
+                ],
+                "RangeOfMaxFearSlow": [
+                    800
+                ],
+                "RangeOfMinFearSlow": [
+                    250
+                ]
+            },
+            "formulas": {
+                "DoomCD": {
+                    "text": "25/22/19/16 (Cấp độ 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                22,
+                                22,
+                                22,
+                                22,
+                                22,
+                                19,
+                                19,
+                                19,
+                                19,
+                                19,
+                                16,
+                                16,
+                                16
+                            ]
+                        }
+                    ]
+                },
+                "FearDuration": {
+                    "text": "0.75/1/1.25/1.5 (Cấp độ 1/6/9/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "GloomMinionMod": {
+                    "text": "40/45/50/55/60% (Cấp độ 1/6/9/13/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.45,
+                                0.45,
+                                0.45,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.55,
+                                0.55,
+                                0.55,
+                                0.6,
+                                0.6,
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "GloomProcCalc": {
+                    "text": "40–150 (Cấp độ 1–18) (+25% SMPT)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                46.4706,
+                                52.9412,
+                                59.4118,
+                                65.8824,
+                                72.3529,
+                                78.8235,
+                                85.2941,
+                                91.7647,
+                                98.2353,
+                                104.706,
+                                111.176,
+                                117.647,
+                                124.118,
+                                130.588,
+                                137.059,
+                                143.529,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SMPT",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "{c21c264c}": {
+                    "text": "25000",
+                    "parts": [
+                        {
+                            "values": [
+                                25000
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "GloomProcCalc": {
+                            "text": "40–150 (Cấp độ 1–18) (+40% SMPT)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        46.4706,
+                                        52.9412,
+                                        59.4118,
+                                        65.8824,
+                                        72.3529,
+                                        78.8235,
+                                        85.2941,
+                                        91.7647,
+                                        98.2353,
+                                        104.706,
+                                        111.176,
+                                        117.647,
+                                        124.118,
+                                        130.588,
+                                        137.059,
+                                        143.529,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% SMPT",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Mỗi 25/22/19/16 (Cấp độ 1/6/11/16) giây, Vex sẽ trở nên Bực Bội, khiến cho Kỹ Năng cơ bản tiếp theo Chặn Đứng và Hoảng Sợ kẻ địch trong 0.75/1/1.25/1.5 (Cấp độ 1/6/9/13) giây.\nMỗi khi có kẻ địch lướt hoặc dịch chuyển ở gần, Vex đánh dấu Buồn Bã lên chúng trong 6 giây. Đòn Đánh tiếp theo của Vex lên kẻ địch Buồn Bã sẽ khiến chúng chịu thêm 40–150 (Cấp độ 1–18) (+40% SMPT) sát thương phép và giảm Hồi Chiêu của Kỹ Năng này đi 25%.",
+                    "markup": "Mỗi <number of=\"DoomCD\">25/22/19/16 (Cấp độ 1/6/11/16)</number> giây, Vex sẽ trở nên Bực Bội, khiến cho Kỹ Năng cơ bản tiếp theo <status>Chặn Đứng</status> và <status>Hoảng Sợ</status> kẻ địch trong <number of=\"FearDuration\">0.75/1/1.25/1.5 (Cấp độ 1/6/9/13)</number> giây.<br><br>Mỗi khi có kẻ địch lướt hoặc dịch chuyển ở gần, Vex đánh dấu <keywordMajor>Buồn Bã</keywordMajor> lên chúng trong <number of=\"GloomDuration\">6</number> giây. Đòn Đánh tiếp theo của Vex lên kẻ địch <keywordMajor>Buồn Bã</keywordMajor> sẽ khiến chúng chịu thêm <magicDamage><number of=\"GloomProcCalc\">40–150 (Cấp độ 1–18) (+40% SMPT)</number> sát thương phép</magicDamage> và giảm Hồi Chiêu của Kỹ Năng này đi <number of=\"GloomCDChamp\" times=\"100\" unit=\"%\">25%</number>."
+                }
+            },
+            "castRange": [
+                1600
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "VexQ",
+            "name": "Sóng U Sầu",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_q01.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                45,
+                50,
+                55,
+                60,
+                65
+            ],
+            "costText": "45/50/55/60/65 Năng Lượng",
+            "range": [
+                1200
+            ],
+            "summary": "Phóng ra một đường đạn gây sát thương, tăng tốc cực mạnh trên đường bay.",
+            "description": "Vex phóng ra một đợt sóng u sầu, gây 70/115/160/205/250 (+70% SMPT) sát thương phép. Sau một khoảng trễ, đợt sóng trở nên nhỏ và lao đi nhanh hơn.\nKích nổ dấu ấn Buồn Bã trên kẻ địch trúng chiêu.",
+            "markup": "Vex phóng ra một đợt sóng u sầu, gây <magicDamage><number of=\"QDamageCalc\">70/115/160/205/250 (+70% SMPT)</number> sát thương phép</magicDamage>. Sau một khoảng trễ, đợt sóng trở nên nhỏ và lao đi nhanh hơn.<br><br>Kích nổ dấu ấn <keywordMajor>Buồn Bã</keywordMajor> trên kẻ địch trúng chiêu.",
+            "levelUp": [
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "45/50/55/60/65"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "8/7/6/5/4"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "70/115/160/205/250"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/115/160/205/250 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "{7b4a4737}": {
+                    "text": "77/126.5/176/225.5/275 (+55% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                77,
+                                126.5,
+                                176,
+                                225.5,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% SMPT",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseDamage": [
+                            90,
+                            135,
+                            180,
+                            225,
+                            270
+                        ]
+                    },
+                    "formulas": {
+                        "QDamageCalc": {
+                            "text": "90/135/180/225/270 (+70% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        135,
+                                        180,
+                                        225,
+                                        270
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SMPT",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "{7b4a4737}": {
+                            "text": "99/148.5/198/247.5/297 (+55% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        99,
+                                        148.5,
+                                        198,
+                                        247.5,
+                                        297
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55% SMPT",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vex phóng ra một đợt sóng u sầu, gây 90/135/180/225/270 (+70% SMPT) sát thương phép. Sau một khoảng trễ, đợt sóng trở nên nhỏ và lao đi nhanh hơn.\nKích nổ dấu ấn Buồn Bã trên kẻ địch trúng chiêu.",
+                    "markup": "Vex phóng ra một đợt sóng u sầu, gây <magicDamage><number of=\"QDamageCalc\">90/135/180/225/270 (+70% SMPT)</number> sát thương phép</magicDamage>. Sau một khoảng trễ, đợt sóng trở nên nhỏ và lao đi nhanh hơn.<br><br>Kích nổ dấu ấn <keywordMajor>Buồn Bã</keywordMajor> trên kẻ địch trúng chiêu."
+                }
+            },
+            "castTime": 0.15,
+            "missiles": [
+                {
+                    "spell": "VexQ",
+                    "speed": 600,
+                    "width": 180,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VexW",
+            "name": "Chỗ Này Của Ta!",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_w01.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                75
+            ],
+            "costText": "75 Năng Lượng",
+            "range": [
+                475
+            ],
+            "summary": "Nhận một lá chắn và gây sát thương lên các kẻ địch gần kề.",
+            "description": "Vex nhận 50/75/100/125/150 (+75% SMPT) Lá Chắn trong 2.5 giây và phát động một đợt sóng, gây 80/120/160/200/240 (+30% SMPT) sát thương phép.\nKích nổ dấu ấn Buồn Bã trên kẻ địch trúng chiêu.",
+            "markup": "Vex nhận <shield><number of=\"ShieldCalc\">50/75/100/125/150 (+75% SMPT)</number> Lá Chắn</shield> trong <number of=\"ShieldDuration\">2.5</number> giây và phát động một đợt sóng, gây <magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+30% SMPT)</number> sát thương phép</magicDamage>.<br><br>Kích nổ dấu ấn <keywordMajor>Buồn Bã</keywordMajor> trên kẻ địch trúng chiêu.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Lá chắn",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "AOERadius": [
+                    475
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BonusAOERadiusVsDashes": [
+                    75
+                ],
+                "DamageAPRatio": [
+                    0.3
+                ],
+                "ShieldAmount": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ShieldDuration": [
+                    2.5
+                ]
+            },
+            "formulas": {
+                "ShieldCalc": {
+                    "text": "50/75/100/125/150 (+75% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% SMPT",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "WDamageCalc": {
+                    "text": "80/120/160/200/240 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "WDamageCalc": {
+                            "text": "80/120/160/200/240 (+50% SMPT)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% SMPT",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Vex nhận 50/75/100/125/150 (+75% SMPT) Lá Chắn trong 2.5 giây và phát động một đợt sóng, gây 80/120/160/200/240 (+50% SMPT) sát thương phép.\nKích nổ dấu ấn Buồn Bã trên kẻ địch trúng chiêu.",
+                    "markup": "Vex nhận <shield><number of=\"ShieldCalc\">50/75/100/125/150 (+75% SMPT)</number> Lá Chắn</shield> trong <number of=\"ShieldDuration\">2.5</number> giây và phát động một đợt sóng, gây <magicDamage><number of=\"WDamageCalc\">80/120/160/200/240 (+50% SMPT)</number> sát thương phép</magicDamage>.<br><br>Kích nổ dấu ấn <keywordMajor>Buồn Bã</keywordMajor> trên kẻ địch trúng chiêu."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                475
+            ],
+            "queueThreshold": 0.1,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VexE",
+            "name": "Nỗi Buồn Lan Tỏa",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_e01.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Năng Lượng",
+            "range": [
+                800
+            ],
+            "summary": "Triệu hồi một vùng gây sát thương và làm chậm, đồng thời áp dụng hiệu ứng Buồn Bã lên chúng.",
+            "description": "Vex lệnh cho Bóng Đen bay tới vị trí chỉ định, tăng dần kích thước theo khoảng cách đi được. Khi đến nơi, gây 50/70/90/110/130 (+40/45/50/55/60% SMPT) sát thương phép và Làm Chậm 30/35/40/45/50% trong 2 giây.\nHạ gục 1 kẻ địch bằng kỹ năng này sẽ giảm Thời Gian Hồi Chiêu của Buồn Bực đi 10%.\nĐánh dấu Buồn Bã lên kẻ địch trúng chiêu.",
+            "details": "Thay vào đó, hạ gục 1 kẻ địch sẽ hoàn trả 25% Thời Gian Hồi Chiêu của Buồn Bực.\nKẻ địch bị Hoảng Sợ bởi Kỹ Năng này sẽ di chuyển xa khỏi tâm của nó thay vì xa khỏi Vex.",
+            "markup": "Vex lệnh cho Bóng Đen bay tới vị trí chỉ định, tăng dần kích thước theo khoảng cách đi được. Khi đến nơi, gây <magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> trong <number of=\"SlowDuration\">2</number> giây.<br><br>Hạ gục 1 kẻ địch bằng kỹ năng này sẽ giảm Thời Gian Hồi Chiêu của <keywordMajor>Buồn Bực</keywordMajor> đi <number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number>.<br><br>Đánh dấu <keywordMajor>Buồn Bã</keywordMajor> lên kẻ địch trúng chiêu.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Tổng Tỉ lệ SMPT",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "GloomCDChampTooltip": [
+                    0.25
+                ],
+                "GloomCDNonChampTooltip": [
+                    0.1
+                ],
+                "MaxRadius": [
+                    300
+                ],
+                "RadiusGrowthRate": [
+                    13
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "StartingRadius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "50/70/90/110/130 (+40/45/50/55/60% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40/45/50/55/60% SMPT",
+                            "values": [
+                                0.4,
+                                0.45,
+                                0.5,
+                                0.55,
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "SlowAmount": [
+                            0.4,
+                            0.45,
+                            0.5,
+                            0.55,
+                            0.6
+                        ]
+                    },
+                    "description": "Vex lệnh cho Bóng Đen bay tới vị trí chỉ định, tăng dần kích thước theo khoảng cách đi được. Khi đến nơi, gây 50/70/90/110/130 (+40/45/50/55/60% SMPT) sát thương phép và Làm Chậm 40/45/50/55/60% trong 2 giây.\nHạ gục 1 kẻ địch bằng kỹ năng này sẽ giảm Thời Gian Hồi Chiêu của Buồn Bực đi 10%.\nĐánh dấu Buồn Bã lên kẻ địch trúng chiêu.",
+                    "markup": "Vex lệnh cho Bóng Đen bay tới vị trí chỉ định, tăng dần kích thước theo khoảng cách đi được. Khi đến nơi, gây <magicDamage><number of=\"EDamageCalc\">50/70/90/110/130 (+40/45/50/55/60% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> trong <number of=\"SlowDuration\">2</number> giây.<br><br>Hạ gục 1 kẻ địch bằng kỹ năng này sẽ giảm Thời Gian Hồi Chiêu của <keywordMajor>Buồn Bực</keywordMajor> đi <number of=\"GloomCDNonChampTooltip\" times=\"100\" unit=\"%\">10%</number>.<br><br>Đánh dấu <keywordMajor>Buồn Bã</keywordMajor> lên kẻ địch trúng chiêu."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexE",
+                    "speed": 1300,
+                    "width": 80,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VexR",
+            "name": "Bóng Đen Đoạt Mệnh",
+            "icon": "game/assets/characters/vex/hud/icons2d/icons_vex_r01.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                2000,
+                2500,
+                3000
+            ],
+            "summary": "Bắn ra đường đạn đánh dấu tướng địch. Tái kích hoạt để lướt tới và gây sát thương.",
+            "description": "Bóng Đen hào hứng lao về phía trước, gây 75/125/175 (+20% SMPT) sát thương phép và đánh dấu tướng địch đầu tiên trúng phải trong 4 giây.\nTái kích hoạt: Lướt tới tướng bị đánh dấu, gây 150/250/350 (+50% SMPT) sát thương phép khi đến nơi.\nNếu tướng đánh dấu bị hạ gục trong vòng 8 giây sau khi nhận sát thương từ Kỹ Năng này, Hồi Chiêu của nó sẽ được tạm thời tái tạo.",
+            "markup": "Bóng Đen hào hứng lao về phía trước, gây <magicDamage><number of=\"RDamageCalc\">75/125/175 (+20% SMPT)</number> sát thương phép</magicDamage> và đánh dấu tướng địch đầu tiên trúng phải trong 4 giây.<br><br><recast>Tái kích hoạt</recast>: Lướt tới tướng bị đánh dấu, gây <magicDamage><number of=\"RecastDamageCalc\">150/250/350 (+50% SMPT)</number> sát thương phép</magicDamage> khi đến nơi.<br><br>Nếu tướng đánh dấu bị hạ gục trong vòng <number of=\"TakedownWindow\">8</number> giây sau khi nhận sát thương từ Kỹ Năng này, Hồi Chiêu của nó sẽ được tạm thời tái tạo.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Sát Thương Tái Kích Hoạt",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Tầm",
+                    "text": "2000/2500/3000"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "R2Duration": [
+                    4
+                ],
+                "RecastDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "ResetWindow": [
+                    12
+                ],
+                "TakedownWindow": [
+                    8
+                ]
+            },
+            "formulas": {
+                "RDamageCalc": {
+                    "text": "75/125/175 (+20% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% SMPT",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamageCalc": {
+                    "text": "150/250/350 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "VexR",
+                    "speed": 1600,
+                    "width": 130,
+                    "castRange": [
+                        2000,
+                        2500,
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                2000,
+                2500,
+                3000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Dồn Sát Thương",
+        "Khống Chế"
+    ],
+    "since": "11.19",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01347
+        }
+    ],
+    "attack": {
+        "castTime": 0.23355755,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VexBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "VexCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "VexBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2250,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

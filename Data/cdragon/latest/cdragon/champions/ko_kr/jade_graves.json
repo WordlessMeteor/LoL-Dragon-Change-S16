@@ -1,0 +1,694 @@
+{
+    "id": 60104,
+    "alias": "Jade_Graves",
+    "name": "그레이브즈",
+    "title": "무법자",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60104.png",
+    "resource": "마나",
+    "stats": {
+        "armor": 22.2,
+        "armorPerLevel": 3.2,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 525,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 494,
+        "healthPerLevel": 84,
+        "healthRegen": 1.24,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 30,
+        "mana": 295,
+        "manaPerLevel": 40,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 140,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_GravesPassive",
+            "name": "진정한 용기",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravestruegrit.png",
+            "ranks": 1,
+            "summary": "그레이브즈는 전투가 길어질수록 방어력 및 마법 저항력이 증가합니다.",
+            "description": "그레이브즈가 전투 중일 때 매초 1/2/3 (레벨 1/7/13)의 방어력과 마법 저항력을 얻습니다. (최대 10회 중첩)\n그레이브즈가 지난 3초 이내에 피해를 입히거나 받았다면 전투 중인 것으로 간주됩니다.",
+            "markup": "그레이브즈가 전투 중일 때 매초 <number of=\"{90aa99bc}\">1/2/3 (레벨 1/7/13)</number>의 <scaleArmor>방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>을 얻습니다. (최대 <number of=\"PassiveMaxStacks\">10</number>회 중첩)<br><br>그레이브즈가 지난 <number of=\"BuffDuration\">3</number>초 이내에 피해를 입히거나 받았다면 전투 중인 것으로 간주됩니다.",
+            "values": {
+                "BuffDuration": [
+                    3
+                ],
+                "PassiveMaxStacks": [
+                    10
+                ]
+            },
+            "formulas": {
+                "{90aa99bc}": {
+                    "text": "1/2/3 (레벨 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3,
+                                3
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_GravesQ",
+            "name": "산탄 사격",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravesbuckshot.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 마나",
+            "range": [
+                925
+            ],
+            "summary": "그레이브즈가 원뿔 범위에 3발의 탄환을 발사해 경로상의 모든 적에게 피해를 입힙니다.",
+            "description": "원뿔 범위에 3발의 탄환을 발사해, 경로상의 모든 적에게 각각 60/95/130/165/200 (+80% 추가 공격력)의 물리 피해를 입힙니다. 다수의 탄환에 맞은 적은 탄환이 추가로 적중할 때마다 21/33.25/45.5/57.75/70 (+28% 추가 공격력)의 피해를 받습니다.",
+            "details": "\"땅! 땅! 땅! 빵!\"",
+            "markup": "원뿔 범위에 3발의 탄환을 발사해, 경로상의 모든 적에게 각각 <physicalDamage><number of=\"TotalDamage\">60/95/130/165/200 (+80% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다. 다수의 탄환에 맞은 적은 탄환이 추가로 적중할 때마다 <physicalDamage><number of=\"ReducedDamage\">21/33.25/45.5/57.75/70 (+28% 추가 공격력)</number>의 피해</physicalDamage>를 받습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "FirstADRatio": [
+                    0.8
+                ],
+                "MultiHitPenalty": [
+                    0.35
+                ]
+            },
+            "formulas": {
+                "ReducedDamage": {
+                    "text": "21/33.25/45.5/57.75/70 (+28% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                21,
+                                33.25,
+                                45.5,
+                                57.75,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "28% 추가 공격력",
+                            "values": [
+                                0.28
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/95/130/165/200 (+80% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 추가 공격력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesQ_Attack",
+                    "speed": 2000,
+                    "width": 50,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesQ_SoundMissile",
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                925
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_GravesW",
+            "name": "연막탄",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravessmokegrenade.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                19,
+                18,
+                17,
+                16
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 마나",
+            "range": [
+                950
+            ],
+            "summary": "그레이브즈가 목표 지점에 연막탄을 발사하여 연막을 생성합니다. 연막 안에 있는 적은 시야 범위와 이동 속도가 감소합니다.",
+            "description": "연막탄을 발사해, 적중 시 60/110/160/210/260 (+60% 주문력)의 마법 피해를 입히고 4초 동안 지속되는 연막을 생성합니다. 연막 안에 있는 적은 시야 범위가 감소하고 15/20/25/30/35% 둔화됩니다.",
+            "markup": "연막탄을 발사해, 적중 시 <magicDamage><number of=\"ImpactDamage\">60/110/160/210/260 (+60% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SmokeDuration\">4</number>초 동안 지속되는 연막을 생성합니다. 연막 안에 있는 적은 시야 범위가 감소하고 <number of=\"MovementSpeedMod\" times=\"-1\" unit=\"%\">15/20/25/30/35%</number> <status>둔화</status>됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "둔화율",
+                    "text": "15/20/25/30/35%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "20/19/18/17/16"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "MovementSpeedMod": [
+                    -15,
+                    -20,
+                    -25,
+                    -30,
+                    -35
+                ],
+                "SmokeBombSlowTime": [
+                    0.5
+                ],
+                "SmokeDuration": [
+                    4
+                ],
+                "SmokeRadius": [
+                    300
+                ]
+            },
+            "formulas": {
+                "ImpactDamage": {
+                    "text": "60/110/160/210/260 (+60% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 주문력",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesW_Boom",
+                    "speed": 1500,
+                    "width": 120,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_GravesE",
+            "name": "빨리 뽑기",
+            "icon": "game/assets/ux/jade/s3icons/samesized/gravesquickdraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 마나",
+            "range": [
+                425
+            ],
+            "summary": "그레이브즈가 전방으로 돌진하며 몇 초 동안 공격 속도를 얻습니다. 적에게 기본 공격을 맞히면 이 스킬의 재사용 대기시간이 감소합니다.",
+            "description": "전방으로 돌진하며 4초 동안 30/40/50/60/70%의 공격 속도를 얻습니다. 기본 공격 시 빨리 뽑기의 재사용 대기시간이 1초 감소합니다.",
+            "markup": "전방으로 돌진하며 <number of=\"BuffDuration\">4</number>초 동안 <attackSpeed><number of=\"ASIncrease\" times=\"100\" unit=\"%\">30/40/50/60/70%</number>의 공격 속도</attackSpeed>를 얻습니다. 기본 공격 시 <spellName>빨리 뽑기</spellName>의 재사용 대기시간이 <number of=\"CooldownPerHit\">1</number>초 감소합니다.",
+            "levelUp": [
+                {
+                    "name": "공격 속도",
+                    "text": "30/40/50/60/70%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "22/20/18/16/14"
+                }
+            ],
+            "values": {
+                "ASIncrease": [
+                    0.3,
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CooldownPerHit": [
+                    1
+                ],
+                "DashMovespeed": [
+                    850
+                ],
+                "MaxDistance": [
+                    425
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_GravesR",
+            "name": "무고한 희생자",
+            "icon": "game/assets/ux/jade/s3icons/samesized/graveshighnoon.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                1000
+            ],
+            "summary": "그레이브즈가 적중한 유닛이나 그 경로상에 있는 유닛에게 큰 피해를 입히는 폭발성 탄환을 발사합니다. 탄환은 챔피언을 맞히거나 최대 사거리에 도달하면 폭발하여, 원뿔 범위에 피해를 입힙니다.",
+            "description": "적중한 유닛이나 그 경로상에 있는 유닛에게 250/350/450 (+140% 추가 공격력)의 물리 피해를 입히는 폭발성 탄환을 발사합니다. 탄환은 챔피언을 맞히거나 최대 사거리에 도달하면 폭발하여, 원뿔 범위에 140/230/320 (+100% 추가 공격력)의 물리 피해를 입힙니다.",
+            "markup": "적중한 유닛이나 그 경로상에 있는 유닛에게 <physicalDamage><number of=\"Damage\">250/350/450 (+140% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입히는 폭발성 탄환을 발사합니다. 탄환은 챔피언을 맞히거나 최대 사거리에 도달하면 폭발하여, 원뿔 범위에 <physicalDamage><number of=\"FalloffDamage\">140/230/320 (+100% 추가 공격력)</number>의 물리 피해</physicalDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "1차 피해",
+                    "text": "250/350/450"
+                },
+                {
+                    "name": "원뿔 범위 피해",
+                    "text": "140/230/320"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "BulletADRatio": [
+                    1.4
+                ],
+                "ConeADRatio": [
+                    1
+                ],
+                "RBaseDamage": [
+                    250,
+                    350,
+                    450
+                ],
+                "RFalloffDamage": [
+                    140,
+                    230,
+                    320
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "250/350/450 (+140% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                350,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "140% 추가 공격력",
+                            "values": [
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "FalloffDamage": {
+                    "text": "140/230/320 (+100% 추가 공격력)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                230,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 추가 공격력",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_GravesR_FxMissile",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesR_FxMissile2",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "Jade_GravesR_Shot",
+                    "speed": 2100,
+                    "width": 100,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "폭발적 피해",
+        "기본 공격"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.2,
+        "missileSpeed": 3000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_GravesBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_GravesCritAttack",
+            "spellSpeed": 3400,
+            "missileSpeed": 3400
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_GravesBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 3000,
+            "missileSpeed": 3000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,800 @@
+{
+    "id": 60037,
+    "alias": "Jade_Sona",
+    "name": "소나",
+    "title": "현의 명인",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60037.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 15.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 450,
+        "healthPerLevel": 70,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 310,
+        "manaPerLevel": 45,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SonaPassive",
+            "name": "파워 코드",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_powerchordcharged.png",
+            "ranks": 1,
+            "summary": "소나가 스킬을 몇 차례 사용할 때마다, 다음 기본 공격 시 추가 마법 피해를 입히고 대상이 입히는 피해를 몇 초 동안 감소시킵니다.",
+            "description": "스킬을 3회 사용한 뒤 다음 기본 공격 시 36–240 (레벨 1–18)의 추가 마법 피해를 입히고, 대상이 입히는 피해를 3초 동안 30% 감소시킵니다.\n또한 오라가 비활성화된 뒤에도 그 효과가 2초간 유지됩니다.",
+            "markup": "스킬을 <number of=\"PowerChordPassiveCountMax\">3</number>회 사용한 뒤 다음 기본 공격 시 <magicDamage><number of=\"PowerChordDamage\">36–240 (레벨 1–18)</number>의 추가 마법 피해</magicDamage>를 입히고, 대상이 입히는 피해를 <number of=\"DebuffDuration\">3</number>초 동안 <number of=\"DamageDebuff\" unit=\"%\">30%</number> 감소시킵니다.<br><br>또한 <keywordMajor>오라</keywordMajor>가 비활성화된 뒤에도 그 효과가 <number of=\"AuraPersistDuration\">2</number>초간 유지됩니다.",
+            "values": {
+                "AuraPersistDuration": [
+                    2
+                ],
+                "DamageDebuff": [
+                    30
+                ],
+                "DebuffDuration": [
+                    3
+                ],
+                "GlobalCooldown": [
+                    2
+                ],
+                "PowerChordPassiveCountMax": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PowerChordDamage": {
+                    "text": "36–240 (레벨 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                36,
+                                48,
+                                60,
+                                72,
+                                84,
+                                96,
+                                108,
+                                120,
+                                132,
+                                144,
+                                156,
+                                168,
+                                180,
+                                192,
+                                204,
+                                216,
+                                228,
+                                240
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_SonaPassive_Missile",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SonaQ",
+            "name": "용맹의 찬가",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_hymnofvalor.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 마나",
+            "range": [
+                825
+            ],
+            "summary": "소나가 용맹의 찬가를 연주하여, 주변 아군 챔피언에게 추가 공격력 및 주문력을 부여합니다. 또한 이 스킬을 사용하면 강렬한 선율을 발사해, 가장 가까운 적 챔피언 또는 몬스터 둘에게 마법 피해를 입힙니다.",
+            "description": "지속 오라: 주변 아군 챔피언에게 6/8/10/12/14의 공격력과 주문력을 부여합니다.\n사용 시: 가장 가까운 적 2명(챔피언 우선)에게 60/110/160/210/260 (+50% 주문력)의 마법 피해를 입힙니다.",
+            "markup": "<keywordMajor>지속 오라:</keywordMajor> 주변 아군 챔피언에게 <number of=\"APADBoost\">6/8/10/12/14</number>의 <physicalDamage>공격력</physicalDamage>과 <magicDamage>주문력</magicDamage>을 부여합니다.<br><br><spellActive>사용 시:</spellActive> 가장 가까운 적 <number of=\"EnemiesToHit\">2</number>명(챔피언 우선)에게 <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+50% 주문력)</number>의 마법 피해</magicDamage>를 입힙니다.",
+            "levelUp": [
+                {
+                    "name": "오라 피해 / 주문력",
+                    "text": "6/8/10/12/14"
+                },
+                {
+                    "name": "피해량",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APADBoost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "DamageMissile": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "EnemiesToHit": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaQ_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaQ_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaQ_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SonaW",
+            "name": "인내의 아리아",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_ariaofperseverance.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 마나",
+            "range": [
+                1000
+            ],
+            "summary": "소나가 인내의 아리아를 연주하여, 주변 아군 챔피언에게 추가 방어력 및 마법 저항력을 부여합니다. 또한 이 스킬을 사용하면 치유의 선율이 퍼져나가, 소나와 근처의 부상당한 아군이 체력을 회복합니다.",
+            "description": "지속 오라: 주변 아군 챔피언에게 8/12/16/20/24의 방어력과 마법 저항력을 부여합니다.\n사용 시: 소나와 근처의 피해를 가장 많이 받은 아군 챔피언이 30/55/80/105/130 (+50% 주문력)의 체력을 회복합니다.",
+            "markup": "<keywordMajor>지속 오라:</keywordMajor> 주변 아군 챔피언에게 <number of=\"ARMRBoost\">8/12/16/20/24</number>의 <scaleArmor>방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>을 부여합니다.<br><br><spellActive>사용 시:</spellActive> 소나와 근처의 피해를 가장 많이 받은 아군 챔피언이 <healing><number of=\"Healing\">30/55/80/105/130 (+50% 주문력)</number>의 체력</healing>을 회복합니다.",
+            "levelUp": [
+                {
+                    "name": "오라 방어력 및 마법 저항력",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "회복",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "ARMRBoost": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "Heal": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ]
+            },
+            "formulas": {
+                "Healing": {
+                    "text": "30/55/80/105/130 (+50% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_SonaW_Aura",
+                    "name": "인내의 아리아",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/sona_ariaofperseverancegold.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        7
+                    ],
+                    "cost": [
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "60/65/70/75/80 마나",
+                    "range": [
+                        1000
+                    ],
+                    "summary": "소나가 인내의 아리아를 연주하여, 주변 아군 챔피언에게 추가 방어력 및 마법 저항력을 부여합니다. 또한 이 스킬을 사용하면 치유의 선율이 퍼져나가, 소나와 근처의 부상당한 아군이 체력을 회복합니다.",
+                    "description": "지속 오라: 주변 아군 챔피언에게 3/6/9/12/15의 방어력과 마법 저항력을 부여합니다.\n사용 시: 소나와 근처의 피해를 가장 많이 받은 아군 챔피언이 40/60/80/100/120 (+25% 주문력)의 체력을 회복합니다.",
+                    "markup": "<keywordMajor>지속 오라:</keywordMajor> 주변 아군 챔피언에게 <number of=\"ARMRBoost\">3/6/9/12/15</number>의 <scaleArmor>방어력</scaleArmor>과 <scaleMR>마법 저항력</scaleMR>을 부여합니다.<br><br><spellActive>사용 시:</spellActive> 소나와 근처의 피해를 가장 많이 받은 아군 챔피언이 <healing><number of=\"Healing\">40/60/80/100/120 (+25% 주문력)</number>의 체력</healing>을 회복합니다.",
+                    "levelUp": [
+                        {
+                            "name": "오라 방어력 및 마법 저항력",
+                            "text": "3/6/9/12/15"
+                        },
+                        {
+                            "name": "방어력과 마법 저항력",
+                            "text": "3/6/9/12/15"
+                        },
+                        {
+                            "name": "회복",
+                            "text": "40/60/80/100/120"
+                        },
+                        {
+                            "name": "소모값 마나",
+                            "text": "60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ARMRBoost": [
+                            3,
+                            6,
+                            9,
+                            12,
+                            15
+                        ],
+                        "Heal": [
+                            40,
+                            60,
+                            80,
+                            100,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "Healing": {
+                            "text": "40/60/80/100/120 (+25% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% 주문력",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "Jade_SonaW_Attack",
+                            "speed": 1500,
+                            "castRange": [
+                                550
+                            ]
+                        },
+                        {
+                            "spell": "Jade_SonaW_AttackUpgrade",
+                            "speed": 1500,
+                            "castRange": [
+                                550
+                            ]
+                        },
+                        {
+                            "spell": "Jade_SonaW_Missile",
+                            "speed": 1300,
+                            "castRange": [
+                                10000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaW_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaW_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaW_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SonaE",
+            "name": "기민함의 노래",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_songofdiscord.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 마나",
+            "range": [
+                1000
+            ],
+            "summary": "소나가 기민함의 노래를 연주하여, 주변 아군에게 추가 이동 속도를 부여합니다. 또한 이 스킬을 사용하면 근처 아군의 이동 속도가 일시적으로 증가합니다.",
+            "description": "지속 오라: 주변 아군에게 8/11/14/17/20의 이동 속도를 부여합니다.\n사용 시: 주변 아군에게 1.5초 동안 6/8/10/12/14%의 이동 속도를 부여합니다.",
+            "markup": "<keywordMajor>지속 오라:</keywordMajor> 주변 아군에게 <speed><number of=\"MSBoost\">8/11/14/17/20</number>의 이동 속도</speed>를 부여합니다.<br><br><spellActive>사용 시:</spellActive> 주변 아군에게 <number of=\"ActiveSpeedDuration\">1.5</number>초 동안 <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">6/8/10/12/14%</number>의 이동 속도</speed>를 부여합니다.",
+            "levelUp": [
+                {
+                    "name": "오라 이동 속도",
+                    "text": "8/11/14/17/20"
+                },
+                {
+                    "name": "이동 속도",
+                    "text": "6/8/10/12/14%"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "ActiveSpeedDuration": [
+                    1.5
+                ],
+                "MSBoost": [
+                    8,
+                    11,
+                    14,
+                    17,
+                    20
+                ],
+                "MoveSpeedMod": [
+                    0.06,
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaE_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaE_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaE_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SonaR",
+            "name": "크레센도",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_crescendo.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                150,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 마나",
+            "range": [
+                900
+            ],
+            "summary": "소나가 궁극의 선율을 연주하여, 적 챔피언을 강제로 춤추게 하고 마법 피해를 입힙니다.",
+            "description": "저항할 수 없는 선율을 연주하여 150/250/350 (+70% 주문력)의 마법 피해를 입히고, 적 챔피언을 1.5초 동안 강제로 춤추게 합니다.",
+            "markup": "저항할 수 없는 선율을 연주하여 <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고, 적 챔피언을 <number of=\"StunDuration\">1.5</number>초 동안 강제로 <status>춤추게</status> 합니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "170/150/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaR",
+                    "speed": 2400,
+                    "width": 170,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaRDamage",
+                    "speed": 2400,
+                    "width": 170,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "아군 보호",
+        "군중 제어"
+    ],
+    "attack": {
+        "castTime": 0.26680326,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SonaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

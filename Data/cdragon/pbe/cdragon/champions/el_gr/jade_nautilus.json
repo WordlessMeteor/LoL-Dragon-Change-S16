@@ -1,0 +1,762 @@
+{
+    "id": 60111,
+    "alias": "Jade_Nautilus",
+    "name": "Νότιλους",
+    "title": "Ο Τιτάνας του Βυθού",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60111.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.25,
+        "armorPerLevel": 3.25,
+        "attackDamage": 55.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.613,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.613,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 518,
+        "healthPerLevel": 86,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 250,
+        "manaPerLevel": 50,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_NautilusPassive",
+            "name": "Συνθλιπτικό Χτύπημα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "Οι βασικές επιθέσεις του Νότιλους προκαλούν μπόνους Σωματική Ζημιά και Ακινητοποιούν τους στόχους του. Αυτή η επίδραση δεν μπορεί να ενεργοποιηθεί στον ίδιο στόχο πάνω από μία φορά κάθε λίγα δευτερόλεπτα.",
+            "description": "Η πρώτη επίθεση του Νότιλους ενάντια σε έναν στόχο προκαλεί 8–110 (Επίπεδο 1–18) μπόνους Σωματική Ζημιά και τον Ριζώνει για 0.5/0.75/1 (Επίπεδο 1/7/13) δευτ.\nΑυτή η επίδραση έχει Χρόνο Επαναφόρτισης 9.75 δευτ.",
+            "markup": "Η πρώτη επίθεση του Νότιλους ενάντια σε έναν στόχο προκαλεί <physicalDamage><number of=\"BonusDamage\">8–110 (Επίπεδο 1–18)</number> μπόνους Σωματική Ζημιά</physicalDamage> και τον <status>Ριζώνει</status> για <number of=\"RootDuration\">0.5/0.75/1 (Επίπεδο 1/7/13)</number> δευτ.<br><br>Αυτή η επίδραση έχει Χρόνο Επαναφόρτισης <number of=\"PerTargetCD\">9.75</number> δευτ.",
+            "formulas": {
+                "BonusDamage": {
+                    "text": "8–110 (Επίπεδο 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110
+                            ]
+                        }
+                    ]
+                },
+                "PerTargetCD": {
+                    "text": "9.75",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.5/0.75/1 (Επίπεδο 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_NautilusQ",
+            "name": "Παραγάδι",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Μάνα",
+            "range": [
+                1150
+            ],
+            "summary": "Ο Νότιλους εκτοξεύει την άγκυρά του προς τα εμπρός. Αν χτυπήσει έναν ήρωα, φέρνει τον Νότιλους και τον αντίπαλό του κοντά μεταξύ τους. Αν χτυπήσει το έδαφος, ο Νότιλους μεταφέρεται γρήγορα στο σημείο που βρίσκεται η άγκυρα και ο χρόνος επαναφόρτισης του Παραγαδιού μειώνεται.",
+            "description": "Ο Νότιλους εκτοξεύει την άγκυρά του προς τα εμπρός. Αν χτυπήσει εχθρό, ο Νότιλους έρχεται κοντά στον στόχο του, προκαλώντας 60/105/150/195/240 (+75% Ισχύος Ικανότητας) Μαγική Ζημιά και Ακινητοποιώντας τον για σύντομο χρονικό διάστημα.\nΑν χτυπήσει σε εμπόδιο, ο Νότιλους τραβιέται προς τα εμπρός και ο Χρόνος Επαναφόρτισης αυτής της ικανότητας μειώνεται κατά 50%.",
+            "markup": "Ο Νότιλους εκτοξεύει την άγκυρά του προς τα εμπρός. Αν χτυπήσει εχθρό, ο Νότιλους έρχεται κοντά στον στόχο του, προκαλώντας <magicDamage><number of=\"QDamageCalc\">60/105/150/195/240 (+75% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Ακινητοποιώντας</status> τον για σύντομο χρονικό διάστημα.<br><br>Αν χτυπήσει σε εμπόδιο, ο Νότιλους <status>τραβιέται</status> προς τα εμπρός και ο Χρόνος Επαναφόρτισης αυτής της ικανότητας μειώνεται κατά <number of=\"TerrainCDR\" times=\"100\" unit=\"%\">50%</number>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "18/16/14/12/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "60/105/150/195/240 (+75% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% Ισχύος Ικανότητας",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusQ_Missile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_NautilusW",
+            "name": "Η Οργή του Τιτάνα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Μάνα",
+            "range": [
+                350
+            ],
+            "summary": "Ο Νότιλους αποκτά μια προσωρινή Ασπίδα. Όσο διαρκεί η Ασπίδα, οι επιθέσεις του προκαλούν στον στόχο του και στους γύρω εχθρούς ζημιά με την πάροδο του χρόνου.",
+            "description": "Ο Νότιλους περιβάλλει τον εαυτό του με σκοτεινή ενέργεια και αποκτά 100/150/200/250/300 (+15% μπόνους Ζωής) Ασπίδα για 10 δευτ.\nΌσο διαρκεί η Ασπίδα, οι επιθέσεις του Νότιλους προκαλούν 40/65/90/115/140 (+40% Ισχύος Ικανότητας) Μαγική Ζημιά μέσα σε 2 δευτ. στον στόχο του και στους γύρω εχθρούς.",
+            "markup": "Ο Νότιλους περιβάλλει τον εαυτό του με σκοτεινή ενέργεια και αποκτά <shield><number of=\"ShieldCalc\">100/150/200/250/300 (+15% μπόνους Ζωής)</number> Ασπίδα</shield> για <number of=\"ShieldDuration\">10</number> δευτ.<br><br>Όσο διαρκεί η <shield>Ασπίδα</shield>, οι επιθέσεις του Νότιλους προκαλούν <magicDamage><number of=\"DotDamageCalc\">40/65/90/115/140 (+40% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> μέσα σε <number of=\"DotDuration\">2</number> δευτ. στον στόχο του και στους γύρω εχθρούς.",
+            "levelUp": [
+                {
+                    "name": "Αντοχή Ασπίδας",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Μαγική Ζημιά",
+                    "text": "40/65/90/115/140"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    40,
+                    65,
+                    90,
+                    115,
+                    140
+                ],
+                "DotDuration": [
+                    2
+                ],
+                "ShieldBase": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "ShieldDuration": [
+                    10
+                ],
+                "ShieldHealthRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "40/65/90/115/140 (+40% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                65,
+                                90,
+                                115,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% Ισχύος Ικανότητας",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "100/150/200/250/300 (+15% μπόνους Ζωής)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% μπόνους Ζωής",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_NautilusE",
+            "name": "Παλιρροϊκό Ρεύμα",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Μάνα",
+            "range": [
+                550
+            ],
+            "summary": "Ο Νότιλους χτυπά το έδαφος, προκαλώντας τρεις εκρήξεις στην περιοχή γύρω του. Κάθε έκρηξη προκαλεί ζημιά και Επιβραδύνει τους εχθρούς.",
+            "description": "Ο Νότιλους χτυπάει το έδαφος, δημιουργώντας τρεις εκρήξεις που η κάθε μια προκαλεί 60/100/140/180/220 (+50% Ισχύος Ικανότητας) Μαγική Ζημιά και Επιβράδυνση κατά 30/35/40/45/50% στους εχθρούς, η οποία μειώνεται σταδιακά μέσα σε 2 δευτ. Μια μονάδα μπορεί να χτυπηθεί από περισσότερες από μία εκρήξεις, αλλά δέχεται 30/50/70/90/110 (+25% Ισχύος Ικανότητας) ζημιά από τις επιπλέον εκρήξεις.",
+            "markup": "Ο Νότιλους χτυπάει το έδαφος, δημιουργώντας τρεις εκρήξεις που η κάθε μια προκαλεί <magicDamage><number of=\"DamageCalc\">60/100/140/180/220 (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> και <status>Επιβράδυνση</status> κατά <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> στους εχθρούς, η οποία μειώνεται σταδιακά μέσα σε <number of=\"SlowDuration\">2</number> δευτ. Μια μονάδα μπορεί να χτυπηθεί από περισσότερες από μία εκρήξεις, αλλά δέχεται <magicDamage><number of=\"{df5a5e5b}\">30/50/70/90/110 (+25% Ισχύος Ικανότητας)</number> ζημιά</magicDamage> από τις επιπλέον εκρήξεις.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "60/100/140/180/220 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "50% Ισχύος Ικανότητας",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{df5a5e5b}": {
+                    "text": "30/50/70/90/110 (+25% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% Ισχύος Ικανότητας",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_NautilusE_Splash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_NautilusR",
+            "name": "Βόμβα Βυθού",
+            "icon": "game/assets/ux/jade/s3icons/samesized/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                110,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                825
+            ],
+            "summary": "Ο Νότιλους εξαπολύει ένα ωστικό κύμα στο έδαφος το οποίο καταδιώκει έναν αντίπαλο. Το ωστικό κύμα προκαλεί αναταράξεις στο έδαφος, εκτοξεύοντας τους εχθρούς στον αέρα. Όταν φτάσει τον αντίπαλο, το ωστικό κύμα εκρήγνυται, Εκτοξεύοντας τον στόχο στον Αέρα και εξουδετερώνοντάς τον.",
+            "description": "Ο Νότιλους εξαπολύει ένα ωστικό κύμα που καταδιώκει έναν αντίπαλο Ήρωα, προκαλώντας του 200/325/450 (+80% Ισχύος Ικανότητας) Μαγική Ζημιά, Εκτοξεύοντάς τον στον Αέρα και Ακινητοποιώντας τον για 1/1.5/2 δευτ. Οι άλλοι εχθροί που δέχονται χτύπημα από το ωστικό κύμα επίσης Εκτοξεύονται στον Αέρα, Ακινητοποιούνται και δέχονται 125/175/225 (+40% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "markup": "Ο Νότιλους εξαπολύει ένα ωστικό κύμα που καταδιώκει έναν αντίπαλο Ήρωα, προκαλώντας του <magicDamage><number of=\"PrimaryTargetDamage\">200/325/450 (+80% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>, <status>Εκτοξεύοντάς τον στον Αέρα</status> και <status>Ακινητοποιώντας</status> τον για <number of=\"StunDuration\">1/1.5/2</number> δευτ. Οι άλλοι εχθροί που δέχονται χτύπημα από το ωστικό κύμα επίσης <status>Εκτοξεύονται στον Αέρα</status>, <status>Ακινητοποιούνται</status> και δέχονται <magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά Έκρηξης",
+                    "text": "200/325/450"
+                },
+                {
+                    "name": "Διάρκεια Ακινητοποίησης",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "Ζημιά διείσδυσης",
+                    "text": "125/175/225"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "140/110/80"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    200,
+                    325,
+                    450
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "200/325/450 (+80% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                325,
+                                450
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% Ισχύος Ικανότητας",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% Ισχύος Ικανότητας",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Πρώτος στη Μάχη",
+        "Καταστολή Πλήθους"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

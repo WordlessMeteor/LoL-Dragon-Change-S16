@@ -1,0 +1,1557 @@
+{
+    "id": 166,
+    "alias": "Akshan",
+    "name": "埃可尚",
+    "title": "俠盜哨兵",
+    "roles": [
+        "marksman",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/166.png",
+    "resource": "魔力",
+    "stats": {
+        "armor": 26,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 4,
+        "attackSpeedRatio": 0.4,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 610,
+        "healthPerLevel": 107,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 350,
+        "manaPerLevel": 40,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 330,
+        "selectionHeight": 100,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AkshanPassive",
+            "name": "無賴之道",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_p.png",
+            "ranks": 1,
+            "summary": "來自埃可尚的每三次普攻或技能命中會造成額外傷害，並且如果目標是英雄還會為他提供一個護盾。\n在埃可尚攻擊時，他會額外進行一次造成較少傷害的射擊。如果他取消掉這次額外射擊，那麼他會轉而獲得跑速。",
+            "description": "在進行一次攻擊後，埃可尚將進行一次額外的射擊，造成 50% 物理攻擊 物理傷害。埃可尚可以取消這次射擊來轉而獲得在 1 秒內衰減至失效的 20–75 (等級 1–18) (+20–75 (等級 1–18) × 額外攻擊速度) 跑速。\n來自埃可尚的每三次普攻或技能命中會造成額外 15/40/80/150 (等級 1/6/11/16) (+60% 魔法攻擊) 魔法傷害。如果目標是英雄，埃可尚還會獲得 40–280 (等級 1–18) (+35% 額外物理攻擊) 護盾值，持續 2 秒（16/12/8/4 (等級 1/6/11/16) 秒冷卻時間）。",
+            "details": "第二次普攻可以暴擊，效果為100%。\n第二次普攻會對士兵造成100%總物理傷害。\n第一次普攻的跑速會依照100%攻速等比提升。",
+            "markup": "在進行一次攻擊後，埃可尚將進行一次額外的射擊，造成 <physicalDamage><number of=\"SecondAutoDamage\">50% 物理攻擊</number> 物理傷害</physicalDamage>。埃可尚可以取消這次射擊來轉而獲得在 <number of=\"HasteDuration\">1</number> 秒內衰減至失效的 <speed><number of=\"ASModdedMS\">20–75 (等級 1–18) (+20–75 (等級 1–18) × 額外攻擊速度)</number> 跑速</speed>。<br><br>來自埃可尚的每三次普攻或技能命中會造成額外 <magicDamage><number of=\"PassiveProcDamage\">15/40/80/150 (等級 1/6/11/16) (+60% 魔法攻擊)</number> 魔法傷害</magicDamage>。如果目標是英雄，埃可尚還會獲得 <shield><number of=\"TotalShieldAmount\">40–280 (等級 1–18) (+35% 額外物理攻擊)</number> 護盾值</shield>，持續 <number of=\"ShieldDuration\">2</number> 秒（<number of=\"PassiveCooldown\">16/12/8/4 (等級 1/6/11/16)</number> 秒冷卻時間）。",
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "DebuffDuration": [
+                    4.5
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "MaxStacks": [
+                    3
+                ],
+                "SecondAutoADRatio": [
+                    0.5
+                ],
+                "SecondAutoCritRatio": [
+                    1
+                ],
+                "SecondAutoFlexedAttackRange": [
+                    200
+                ],
+                "ShieldBADRatio": [
+                    0.35
+                ],
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "ASModdedMS": {
+                    "text": "20–75 (等級 1–18) (+20–75 (等級 1–18) × 額外攻擊速度)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "20–75 (等級 1–18) × 額外攻擊速度",
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "MS": {
+                    "text": "20–75 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                20,
+                                23.2353,
+                                26.4706,
+                                29.7059,
+                                32.9412,
+                                36.1765,
+                                39.4118,
+                                42.6471,
+                                45.8824,
+                                49.1176,
+                                52.3529,
+                                55.5882,
+                                58.8235,
+                                62.0588,
+                                65.2941,
+                                68.5294,
+                                71.7647,
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "16/12/8/4 (等級 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                16,
+                                16,
+                                16,
+                                16,
+                                16,
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                4,
+                                4,
+                                4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveProcDamage": {
+                    "text": "15/40/80/150 (等級 1/6/11/16) (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                80,
+                                80,
+                                80,
+                                80,
+                                80,
+                                150,
+                                150,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "SecondAutoDamage": {
+                    "text": "50% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50% 物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalShieldAmount": {
+                    "text": "40–280 (等級 1–18) (+35% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                50.1647,
+                                60.8235,
+                                71.9765,
+                                83.6235,
+                                95.7647,
+                                108.4,
+                                121.529,
+                                135.153,
+                                149.271,
+                                163.882,
+                                178.988,
+                                194.588,
+                                210.682,
+                                227.271,
+                                244.353,
+                                261.929,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "35% 額外物理攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{82593567}": {
+                    "text": "100% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% 物理攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AkshanPassiveAttack",
+                    "speed": 5000,
+                    "width": 60,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AkshanQ",
+            "name": "復仇迴力鏢",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 魔力",
+            "range": [
+                850
+            ],
+            "summary": "埃可尚投擲出一枚迴力鏢，在飛出與返回時造成傷害，會在每次命中一名敵人時延長它的距離。",
+            "description": "埃可尚丟出回力鏢，造成45/75/105/135/165 (+70% 額外物理攻擊)物理傷害，每命中一名敵人都會延長其距離。\n命中英雄時會為埃可尚增加20% (+5% / 100 魔法攻擊)跑速，在1秒內衰減至失效。",
+            "details": "對非英雄單位造成 40/50/60/70/80% 傷害。被命中的敵人會短暫被現形。",
+            "markup": "埃可尚丟出回力鏢，造成<physicalDamage><number of=\"FinalDamage\">45/75/105/135/165 (+70% 額外物理攻擊)</number>物理傷害</physicalDamage>，每命中一名敵人都會延長其距離。<br><br>命中英雄時會為埃可尚增加<speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">20% (+5% / 100 魔法攻擊)</number>跑速</speed>，在<number of=\"HasteDuration\">1</number>秒內衰減至失效。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "對士兵造成傷害比例",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ],
+                "ExtensionDistance": [
+                    500
+                ],
+                "HasteAPRatio": [
+                    0.0005
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "HasteValue": [
+                    0.2
+                ],
+                "RevealDuration": [
+                    1
+                ],
+                "SecondaryTargetDamage": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ]
+            },
+            "formulas": {
+                "FinalDamage": {
+                    "text": "45/75/105/135/165 (+70% 額外物理攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% 額外物理攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHaste": {
+                    "text": "20% (+5% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% / 100 魔法攻擊",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.9
+                        ],
+                        "BaseDamage": [
+                            55,
+                            95,
+                            135,
+                            175,
+                            215
+                        ],
+                        "HasteValue": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalDamage": {
+                            "text": "55/95/135/175/215 (+90% 額外物理攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        95,
+                                        135,
+                                        175,
+                                        215
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "90% 額外物理攻擊",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalHaste": {
+                            "text": "40% (+5% / 100 魔法攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 魔法攻擊",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "埃可尚丟出回力鏢，造成55/95/135/175/215 (+90% 額外物理攻擊)物理傷害，每命中一名敵人都會延長其距離。\n命中英雄時會為埃可尚增加40% (+5% / 100 魔法攻擊)跑速，在1秒內衰減至失效。",
+                    "markup": "埃可尚丟出回力鏢，造成<physicalDamage><number of=\"FinalDamage\">55/95/135/175/215 (+90% 額外物理攻擊)</number>物理傷害</physicalDamage>，每命中一名敵人都會延長其距離。<br><br>命中英雄時會為埃可尚增加<speed><number of=\"TotalHaste\" times=\"100\" unit=\"%\">40% (+5% / 100 魔法攻擊)</number>跑速</speed>，在<number of=\"HasteDuration\">1</number>秒內衰減至失效。"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AkshanQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanQMissileReturn",
+                    "speed": 2400,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                750
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AkshanW",
+            "name": "離經叛道",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                14,
+                10,
+                6,
+                2
+            ],
+            "cost": [
+                40,
+                30,
+                20,
+                10,
+                0
+            ],
+            "costText": "40/30/20/10/0 魔力",
+            "range": [
+                5500
+            ],
+            "summary": "被動效果：當敵方英雄擊殺埃可尚的友方英雄時，會被標記為惡徒。如果埃可尚擊殺了一名惡徒，他會復活被該惡徒擊殺的友方英雄，獲得額外金錢，並清除所有惡徒標記。\n主動施放時，埃可尚會進入偽裝狀態並在朝著惡徒移動時獲得跑速和魔力回復。在離開草叢或地形附近後，埃可尚會失去偽裝狀態。",
+            "description": "被動：當敵方英雄擊殺埃可尚的友軍時，會被標記為惡徒，持續60秒。當埃可尚參與擊殺一名惡徒，且在其死亡前3秒內對其造成傷害，他將獲得100金錢，復活被擊殺的友方英雄，並移除所有其他惡徒標記。\n主動：埃可尚進入偽裝狀態，持續2秒，靠近牆邊或待在草叢中則可永久持續。以此方式進入偽裝朝著惡徒移動時，埃可尚還會獲得80/90/100/110/120跑速及回復12%失去的魔力。",
+            "details": "偽裝單位無法被看見，除非進入鄰近敵方英雄的視野範圍內。\n在偽裝狀態中，埃可尚還會看到通往惡徒的蹤跡。\n埃可尚只能在本人存活的狀態下，透過參與擊殺惡徒來復活友軍。\n已獲得金錢總數：@f2@",
+            "markup": "<spellPassive>被動</spellPassive>：當敵方英雄擊殺埃可尚的友軍時，會被標記為<keywordMajor>惡徒</keywordMajor>，持續<number of=\"VengeanceDuration\">60</number>秒。當埃可尚參與擊殺一名<keywordMajor>惡徒</keywordMajor>，且在其死亡前<number of=\"RecentlyDamagedWindow\">3</number>秒內對其造成傷害，他將獲得<number of=\"GoldReward\">100</number>金錢，復活被擊殺的友方英雄，並移除所有其他<keywordMajor>惡徒</keywordMajor>標記。<br><br><spellActive>主動</spellActive>：埃可尚進入<keywordStealth>偽裝</keywordStealth>狀態，持續<number of=\"WallGracePeriod\">2</number>秒，靠近牆邊或待在草叢中則可永久持續。以此方式進入<keywordStealth>偽裝</keywordStealth>朝著<keywordMajor>惡徒</keywordMajor>移動時，埃可尚還會獲得<speed><number of=\"MSValue\">80/90/100/110/120</number>跑速</speed>及回復<scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number>失去的魔力</scaleMana>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "18/14/10/6/2"
+                },
+                {
+                    "name": "魔力消耗",
+                    "text": "40/30/20/10/0"
+                },
+                {
+                    "name": "跑速",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "DeathTimer": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldReward": [
+                    100
+                ],
+                "MSValue": [
+                    80,
+                    90,
+                    100,
+                    110,
+                    120
+                ],
+                "MissingManaRegen": [
+                    0.12
+                ],
+                "PassiveSecondAutoRatio": [
+                    0.46,
+                    0.52,
+                    0.58,
+                    0.64,
+                    0.7
+                ],
+                "PassiveWallRange": [
+                    175
+                ],
+                "RecentlyDamagedWindow": [
+                    3
+                ],
+                "ReviveHealthPercent": [
+                    1
+                ],
+                "ShredValue": [
+                    15,
+                    17.5,
+                    20,
+                    22.5,
+                    25
+                ],
+                "StealthDetectionRange": [
+                    800
+                ],
+                "VFXTrailSpeed": [
+                    3
+                ],
+                "VengeanceDuration": [
+                    60
+                ],
+                "WallGracePeriod": [
+                    2
+                ]
+            },
+            "formulas": {
+                "SecondAutoDamage": {
+                    "text": "46/52/58/64/70% 物理攻擊",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "46/52/58/64/70% 物理攻擊",
+                            "values": [
+                                0.46,
+                                0.52,
+                                0.58,
+                                0.64,
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "被動：當敵方英雄擊殺埃可尚的友軍時，會被標記為惡徒，持續10秒。當埃可尚參與擊殺一名惡徒，且在其死亡前3秒內對其造成傷害，他將獲得100金錢，復活被擊殺的友方英雄，並移除所有其他惡徒標記。\n主動：埃可尚進入偽裝狀態，持續2秒，靠近牆邊或待在草叢中則可永久持續。以此方式進入偽裝朝著惡徒移動時，埃可尚還會獲得80/90/100/110/120跑速及回復12%失去的魔力。",
+                    "markup": "<spellPassive>被動</spellPassive>：當敵方英雄擊殺埃可尚的友軍時，會被標記為<keywordMajor>惡徒</keywordMajor>，持續<number of=\"VengeanceDuration\">10</number>秒。當埃可尚參與擊殺一名<keywordMajor>惡徒</keywordMajor>，且在其死亡前<number of=\"RecentlyDamagedWindow\">3</number>秒內對其造成傷害，他將獲得<number of=\"GoldReward\">100</number>金錢，復活被擊殺的友方英雄，並移除所有其他<keywordMajor>惡徒</keywordMajor>標記。<br><br><spellActive>主動</spellActive>：埃可尚進入<keywordStealth>偽裝</keywordStealth>狀態，持續<number of=\"WallGracePeriod\">2</number>秒，靠近牆邊或待在草叢中則可永久持續。以此方式進入<keywordStealth>偽裝</keywordStealth>朝著<keywordMajor>惡徒</keywordMajor>移動時，埃可尚還會獲得<speed><number of=\"MSValue\">80/90/100/110/120</number>跑速</speed>及回復<scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number>失去的魔力</scaleMana>。"
+                },
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ],
+                        "GoldReward": [
+                            200
+                        ],
+                        "ReviveHealthPercent": [
+                            0.6
+                        ],
+                        "StealthDetectionRange": [
+                            600
+                        ]
+                    },
+                    "description": "被動：當敵方英雄擊殺埃可尚的友軍時，會被標記為惡徒，持續60秒。當埃可尚參與擊殺一名惡徒，且在其死亡前3秒內對其造成過傷害，他與夥伴將獲得200金錢，並移除所有其他惡徒標記。\n主動：埃可尚進入偽裝狀態，持續2秒，靠近牆邊或待在草叢中則可永久持續。以此方式進入偽裝朝著惡徒移動時，埃可尚還會獲得80/90/100/110/120跑速及回復12%失去的魔力。",
+                    "markup": "<spellPassive>被動</spellPassive>：當敵方英雄擊殺埃可尚的友軍時，會被標記為<keywordMajor>惡徒</keywordMajor>，持續<number of=\"VengeanceDuration\">60</number>秒。當埃可尚參與擊殺一名<keywordMajor>惡徒</keywordMajor>，且在其死亡前<number of=\"RecentlyDamagedWindow\">3</number>秒內對其造成過傷害，他與夥伴將獲得<number of=\"GoldReward\">200</number>金錢，並移除所有其他<keywordMajor>惡徒</keywordMajor>標記。<br><br><spellActive>主動</spellActive>：埃可尚進入<keywordStealth>偽裝</keywordStealth>狀態，持續<number of=\"WallGracePeriod\">2</number>秒，靠近牆邊或待在草叢中則可永久持續。以此方式進入<keywordStealth>偽裝</keywordStealth>朝著<keywordMajor>惡徒</keywordMajor>移動時，埃可尚還會獲得<speed><number of=\"MSValue\">80/90/100/110/120</number>跑速</speed>及回復<scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number>失去的魔力</scaleMana>。"
+                },
+                "KIWI": {
+                    "values": {
+                        "VengeanceDuration": [
+                            10
+                        ]
+                    },
+                    "description": "被動：當敵方英雄擊殺埃可尚的友軍時，會被標記為惡徒，持續10秒。當埃可尚參與擊殺一名惡徒，且在其死亡前3秒內對其造成傷害，他將獲得100金錢，復活被擊殺的友方英雄，並移除所有其他惡徒標記。\n主動：埃可尚進入偽裝狀態，持續2秒，靠近牆邊或待在草叢中則可永久持續。以此方式進入偽裝朝著惡徒移動時，埃可尚還會獲得80/90/100/110/120跑速及回復12%失去的魔力。",
+                    "markup": "<spellPassive>被動</spellPassive>：當敵方英雄擊殺埃可尚的友軍時，會被標記為<keywordMajor>惡徒</keywordMajor>，持續<number of=\"VengeanceDuration\">10</number>秒。當埃可尚參與擊殺一名<keywordMajor>惡徒</keywordMajor>，且在其死亡前<number of=\"RecentlyDamagedWindow\">3</number>秒內對其造成傷害，他將獲得<number of=\"GoldReward\">100</number>金錢，復活被擊殺的友方英雄，並移除所有其他<keywordMajor>惡徒</keywordMajor>標記。<br><br><spellActive>主動</spellActive>：埃可尚進入<keywordStealth>偽裝</keywordStealth>狀態，持續<number of=\"WallGracePeriod\">2</number>秒，靠近牆邊或待在草叢中則可永久持續。以此方式進入<keywordStealth>偽裝</keywordStealth>朝著<keywordMajor>惡徒</keywordMajor>移動時，埃可尚還會獲得<speed><number of=\"MSValue\">80/90/100/110/120</number>跑速</speed>及回復<scaleMana><number of=\"MissingManaRegen\" times=\"100\" unit=\"%\">12%</number>失去的魔力</scaleMana>。"
+                }
+            },
+            "live": [
+                "f2"
+            ],
+            "castTime": 0.5,
+            "castRange": [
+                5000
+            ],
+            "displayRange": [
+                5500
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AkshanE",
+            "name": "英勇勾索",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16.5,
+                15,
+                13.5,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 魔力",
+            "range": [
+                800
+            ],
+            "summary": "埃可尚發射一個鉤爪來嵌入地形，然後圍繞它進行擺蕩，在擺蕩時快速朝距離最近的敵人開火。他可以提前從勾索上盪下來，或在與一名敵方英雄或地形碰撞時落下。",
+            "description": "初次施放：埃可尚射出鉤爪，勾住於擊中的第一處地形。\n第二次施放：埃可尚沿著地形擺盪，並對最靠近的敵軍連續開槍，每一槍造成12/21/30/39/48 (+25% 物理攻擊) (+3.6/6.3/9/11.7/14.4 × 額外攻擊速度) (+7.5% 物理攻擊 × 額外攻擊速度)物理傷害。\n第三次施放：埃可尚跳下繩子，並射出最後一擊。\n若撞上敵方英雄或地形物，就會提早結束擺盪\n參與擊殺敵方英雄時會重置技能冷卻時間。",
+            "details": "埃可尚會優先射擊被無賴之道標記的英雄。\n傷害提升額外攻速的30%。\n普攻附加命中及普攻命中效果，強度為30%。\n普攻可以暴擊，造成18/31.5/45/58.5/72 (+37.5% 物理攻擊) (+5.4/9.45/13.5/17.55/21.6 × 額外攻擊速度) (+11.25% 物理攻擊 × 額外攻擊速度)物理傷害。",
+            "markup": "<spellActive>初次施放：</spellActive>埃可尚射出鉤爪，勾住於擊中的第一處地形。<br><br><spellActive>第二次施放：</spellActive>埃可尚沿著地形擺盪，並對最靠近的敵軍連續開槍，每一槍造成<physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+25% 物理攻擊) (+3.6/6.3/9/11.7/14.4 × 額外攻擊速度) (+7.5% 物理攻擊 × 額外攻擊速度)</number>物理傷害</physicalDamage>。<br><br><spellActive>第三次施放：</spellActive>埃可尚跳下繩子，並射出最後一擊。<br><br>若撞上敵方英雄或地形物，就會提早結束擺盪<br><br>參與擊殺敵方英雄時會重置技能冷卻時間。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "18/16.5/15/13.5/12"
+                },
+                {
+                    "name": "傷害",
+                    "text": "12/21/30/39/48"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.25
+                ],
+                "AnchorLifetime": [
+                    3
+                ],
+                "AttackFrequency": [
+                    0.2
+                ],
+                "AttackSpeedCoefficient": [
+                    0.3
+                ],
+                "BaseDamage": [
+                    12,
+                    21,
+                    30,
+                    39,
+                    48
+                ],
+                "CritDamageMod": [
+                    0.5
+                ],
+                "DistanceShiftTowardsWall": [
+                    175
+                ],
+                "E3LockoutDuration": [
+                    0.5
+                ],
+                "EdgeToEdgeCollisionRadius": [
+                    50
+                ],
+                "MinJumpbackDistance": [
+                    250
+                ],
+                "OnHitRatio": [
+                    0.3
+                ],
+                "ResetCooldownToSet": [
+                    0.5
+                ],
+                "SpinDuration": [
+                    25000
+                ],
+                "TimeToCastE2": [
+                    2
+                ]
+            },
+            "formulas": {
+                "CriticalCalc": {
+                    "text": "18/31.5/45/58.5/72 (+37.5% 物理攻擊) (+5.4/9.45/13.5/17.55/21.6 × 額外攻擊速度) (+11.25% 物理攻擊 × 額外攻擊速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12.5% 物理攻擊",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "3.75% 物理攻擊 × 額外攻擊速度",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed*crit damage",
+                            "text": "7.5% 物理攻擊 × 額外攻擊速度",
+                            "values": [
+                                0.0375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "25% 物理攻擊",
+                            "values": [
+                                0.125
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "1.8/3.15/4.5/5.85/7.2 × 額外攻擊速度",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed*crit damage",
+                            "text": "3.6/6.3/9/11.7/14.4 × 額外攻擊速度",
+                            "values": [
+                                1.8,
+                                3.15,
+                                4.5,
+                                5.85,
+                                7.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "12/21/30/39/48",
+                            "values": [
+                                6,
+                                10.5,
+                                15,
+                                19.5,
+                                24
+                            ]
+                        }
+                    ]
+                },
+                "DamageToDeal": {
+                    "text": "12/21/30/39/48 (+25% 物理攻擊) (+3.6/6.3/9/11.7/14.4 × 額外攻擊速度) (+7.5% 物理攻擊 × 額外攻擊速度)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                21,
+                                30,
+                                39,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% 物理攻擊",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus attack speed",
+                            "text": "7.5% 物理攻擊 × 額外攻擊速度",
+                            "values": [
+                                0.075
+                            ]
+                        },
+                        {
+                            "by": "bonus attack speed",
+                            "text": "3.6/6.3/9/11.7/14.4 × 額外攻擊速度",
+                            "values": [
+                                3.6,
+                                6.3,
+                                9,
+                                11.7,
+                                14.4
+                            ]
+                        }
+                    ]
+                },
+                "{36ebd3cf}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.225
+                        ],
+                        "EdgeToEdgeCollisionRadius": [
+                            25
+                        ]
+                    },
+                    "formulas": {
+                        "CriticalCalc": {
+                            "text": "18/31.5/45/58.5/72 (+33.75% 物理攻擊) (+5.4/9.45/13.5/17.55/21.6 × 額外攻擊速度) (+10.13% 物理攻擊 × 額外攻擊速度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "11.25% 物理攻擊",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "3.38% 物理攻擊 × 額外攻擊速度",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed*crit damage",
+                                    "text": "6.75% 物理攻擊 × 額外攻擊速度",
+                                    "values": [
+                                        0.03375
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "22.5% 物理攻擊",
+                                    "values": [
+                                        0.1125
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "1.8/3.15/4.5/5.85/7.2 × 額外攻擊速度",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed*crit damage",
+                                    "text": "3.6/6.3/9/11.7/14.4 × 額外攻擊速度",
+                                    "values": [
+                                        1.8,
+                                        3.15,
+                                        4.5,
+                                        5.85,
+                                        7.2
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "12/21/30/39/48",
+                                    "values": [
+                                        6,
+                                        10.5,
+                                        15,
+                                        19.5,
+                                        24
+                                    ]
+                                }
+                            ]
+                        },
+                        "DamageToDeal": {
+                            "text": "12/21/30/39/48 (+22.5% 物理攻擊) (+3.6/6.3/9/11.7/14.4 × 額外攻擊速度) (+6.75% 物理攻擊 × 額外攻擊速度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        21,
+                                        30,
+                                        39,
+                                        48
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "22.5% 物理攻擊",
+                                    "values": [
+                                        0.225
+                                    ]
+                                },
+                                {
+                                    "by": "ad*bonus attack speed",
+                                    "text": "6.75% 物理攻擊 × 額外攻擊速度",
+                                    "values": [
+                                        0.0675
+                                    ]
+                                },
+                                {
+                                    "by": "bonus attack speed",
+                                    "text": "3.6/6.3/9/11.7/14.4 × 額外攻擊速度",
+                                    "values": [
+                                        3.6,
+                                        6.3,
+                                        9,
+                                        11.7,
+                                        14.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "初次施放：埃可尚射出鉤爪，勾住於擊中的第一處地形。\n第二次施放：埃可尚沿著地形擺盪，並對最靠近的敵軍連續開槍，每一槍造成12/21/30/39/48 (+22.5% 物理攻擊) (+3.6/6.3/9/11.7/14.4 × 額外攻擊速度) (+6.75% 物理攻擊 × 額外攻擊速度)物理傷害。\n第三次施放：埃可尚跳下繩子，並射出最後一擊。\n若撞上敵方英雄或地形物，就會提早結束擺盪\n參與擊殺敵方英雄時會重置技能冷卻時間。",
+                    "markup": "<spellActive>初次施放：</spellActive>埃可尚射出鉤爪，勾住於擊中的第一處地形。<br><br><spellActive>第二次施放：</spellActive>埃可尚沿著地形擺盪，並對最靠近的敵軍連續開槍，每一槍造成<physicalDamage><number of=\"DamageToDeal\">12/21/30/39/48 (+22.5% 物理攻擊) (+3.6/6.3/9/11.7/14.4 × 額外攻擊速度) (+6.75% 物理攻擊 × 額外攻擊速度)</number>物理傷害</physicalDamage>。<br><br><spellActive>第三次施放：</spellActive>埃可尚跳下繩子，並射出最後一擊。<br><br>若撞上敵方英雄或地形物，就會提早結束擺盪<br><br>參與擊殺敵方英雄時會重置技能冷卻時間。"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AkshanEAttack",
+                    "speed": 3000,
+                    "width": 60,
+                    "castRange": [
+                        300
+                    ]
+                },
+                {
+                    "spell": "AkshanEMissile",
+                    "speed": 2500,
+                    "width": 40,
+                    "castRange": [
+                        750
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanEOrbitalCounterClockwise",
+                    "movement": "circle",
+                    "width": 10,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "AkshanR",
+            "name": "因果蓄能彈",
+            "icon": "game/assets/characters/akshan/hud/icons2d/akshan_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                2500
+            ],
+            "summary": "埃可尚鎖定一名敵方英雄並開始儲存他的子彈。在釋放時，他會發射所有已儲存的子彈，對命中的第一個英雄、士兵或建築物根據已損失生命造成傷害。",
+            "description": "埃可尚鎖定一名英雄，開始為他的槍械充能，最長持續2.5秒，且最多可儲存5/6/7發子彈。\n重施技能：埃可尚發射儲存的子彈，每發對命中的第一個敵軍或建築物造成至少25/35/45 (+15% 物理攻擊) (+7.5/10.5/13.5 × 暴擊率) (+4.5% 物理攻擊 × 暴擊率)物理傷害，並根據目標已損失生命提升，最高可達75/105/135 (+45% 物理攻擊) (+22.5/31.5/40.5 × 暴擊率) (+13.5% 物理攻擊 × 暴擊率)物理傷害 。",
+            "details": "子彈會處決士兵，並附加的命中效果與普攻命中效果，造成30%傷害，同時普攻吸血發揮完整效果。\n子彈傷害隨暴擊率與暴擊傷害成長，強度為30%。",
+            "markup": "埃可尚鎖定一名英雄，開始為他的槍械充能，最長持續<number of=\"ChannelDuration\">2.5</number>秒，且最多可儲存<number of=\"NumberOfBullets\">5/6/7</number>發子彈。<br><br><recast>重施技能：</recast>埃可尚發射儲存的子彈，每發對命中的第一個敵軍或建築物造成至少<physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+15% 物理攻擊) (+7.5/10.5/13.5 × 暴擊率) (+4.5% 物理攻擊 × 暴擊率)</number>物理傷害</physicalDamage>，並根據目標已損失生命提升，最高可達<physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+45% 物理攻擊) (+22.5/31.5/40.5 × 暴擊率) (+13.5% 物理攻擊 × 暴擊率)</number>物理傷害</physicalDamage> 。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "100/85/70"
+                },
+                {
+                    "name": "最大子彈數量",
+                    "text": "5/6/7"
+                },
+                {
+                    "name": "傷害",
+                    "text": "25/35/45"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.15
+                ],
+                "BonusDamage": [
+                    25,
+                    35,
+                    45
+                ],
+                "CastTimePerBullet": [
+                    0.15
+                ],
+                "ChannelDuration": [
+                    2.5
+                ],
+                "CritDamageMod": [
+                    0.3
+                ],
+                "GraceCooldown": [
+                    5
+                ],
+                "MaxIncrease": [
+                    3
+                ],
+                "MinimumChannelDuration": [
+                    0.5
+                ],
+                "NumberOfBullets": [
+                    5,
+                    6,
+                    7
+                ],
+                "OnHitRatio": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "DamagePerBulletWithCrit": {
+                    "text": "25/35/45 (+15% 物理攻擊) (+7.5/10.5/13.5 × 暴擊率) (+4.5% 物理攻擊 × 暴擊率)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "15% 物理攻擊",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-4.5% 物理攻擊 × 暴擊率",
+                            "values": [
+                                -0.045
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "9% 物理攻擊 × 暴擊率",
+                            "values": [
+                                0.045
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-7.5/-10.5/-13.5 × 暴擊率",
+                            "values": [
+                                -7.5,
+                                -10.5,
+                                -13.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "15/21/27 × 暴擊率",
+                            "values": [
+                                7.5,
+                                10.5,
+                                13.5
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamagePerBullet": {
+                    "text": "75/105/135 (+45% 物理攻擊) (+22.5/31.5/40.5 × 暴擊率) (+13.5% 物理攻擊 × 暴擊率)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "45% 物理攻擊",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-13.5% 物理攻擊 × 暴擊率",
+                            "values": [
+                                -0.135
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "27% 物理攻擊 × 暴擊率",
+                            "values": [
+                                0.135
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-22.5/-31.5/-40.5 × 暴擊率",
+                            "values": [
+                                -22.5,
+                                -31.5,
+                                -40.5
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "45/63/81 × 暴擊率",
+                            "values": [
+                                22.5,
+                                31.5,
+                                40.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "DamagePerBulletWithCrit": {
+                            "text": "25/35/45 (+20% 物理攻擊) (+7.5/10.5/13.5 × 暴擊率) (+6% 物理攻擊 × 暴擊率)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "20% 物理攻擊",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-6% 物理攻擊 × 暴擊率",
+                                    "values": [
+                                        -0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "12% 物理攻擊 × 暴擊率",
+                                    "values": [
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-7.5/-10.5/-13.5 × 暴擊率",
+                                    "values": [
+                                        -7.5,
+                                        -10.5,
+                                        -13.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "15/21/27 × 暴擊率",
+                                    "values": [
+                                        7.5,
+                                        10.5,
+                                        13.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamagePerBullet": {
+                            "text": "75/105/135 (+60% 物理攻擊) (+22.5/31.5/40.5 × 暴擊率) (+18% 物理攻擊 × 暴擊率)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "60% 物理攻擊",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance",
+                                    "text": "-18% 物理攻擊 × 暴擊率",
+                                    "values": [
+                                        -0.18
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit chance*crit damage",
+                                    "text": "36% 物理攻擊 × 暴擊率",
+                                    "values": [
+                                        0.18
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-22.5/-31.5/-40.5 × 暴擊率",
+                                    "values": [
+                                        -22.5,
+                                        -31.5,
+                                        -40.5
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "45/63/81 × 暴擊率",
+                                    "values": [
+                                        22.5,
+                                        31.5,
+                                        40.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "埃可尚鎖定一名英雄，開始為他的槍械充能，最長持續2.5秒，且最多可儲存5/6/7發子彈。\n重施技能：埃可尚發射儲存的子彈，每發對命中的第一個敵軍或建築物造成至少25/35/45 (+20% 物理攻擊) (+7.5/10.5/13.5 × 暴擊率) (+6% 物理攻擊 × 暴擊率)物理傷害，並根據目標已損失生命提升，最高可達75/105/135 (+60% 物理攻擊) (+22.5/31.5/40.5 × 暴擊率) (+18% 物理攻擊 × 暴擊率)物理傷害 。",
+                    "markup": "埃可尚鎖定一名英雄，開始為他的槍械充能，最長持續<number of=\"ChannelDuration\">2.5</number>秒，且最多可儲存<number of=\"NumberOfBullets\">5/6/7</number>發子彈。<br><br><recast>重施技能：</recast>埃可尚發射儲存的子彈，每發對命中的第一個敵軍或建築物造成至少<physicalDamage><number of=\"DamagePerBulletWithCrit\">25/35/45 (+20% 物理攻擊) (+7.5/10.5/13.5 × 暴擊率) (+6% 物理攻擊 × 暴擊率)</number>物理傷害</physicalDamage>，並根據目標已損失生命提升，最高可達<physicalDamage><number of=\"MaxDamagePerBullet\">75/105/135 (+60% 物理攻擊) (+22.5/31.5/40.5 × 暴擊率) (+18% 物理攻擊 × 暴擊率)</number>物理傷害</physicalDamage> 。"
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                2.5
+            ],
+            "missiles": [
+                {
+                    "spell": "AkshanRAmmo",
+                    "movement": "circle",
+                    "width": 40,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AkshanRMissile",
+                    "speed": 3200,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                2500
+            ],
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "高機動性",
+        "潛行"
+    ],
+    "since": "11.15",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01052
+        }
+    ],
+    "attack": {
+        "castTime": 0.20898642,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AkshanBasicAttack",
+            "castTime": 0.2,
+            "totalTime": 1.5,
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "AkshanCritAttack",
+            "spellSpeed": 20,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack2",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "AkshanBasicAttack3",
+            "spellSpeed": 1600,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

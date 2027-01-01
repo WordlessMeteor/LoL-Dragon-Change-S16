@@ -1,0 +1,1237 @@
+{
+    "id": 106,
+    "alias": "Volibear",
+    "name": "Volibear",
+    "title": "the Relentless Storm",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/106.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.7,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 104,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 70,
+        "manaRegen": 1.25,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VolibearP",
+            "name": "The Relentless Storm",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_p.png",
+            "ranks": 1,
+            "summary": "Serangan dan ability Volibear memberikan Attack Speed, dan pada akhirnya menyebabkan Serangannya menghasilkan magic damage bonus pada musuh di sekitar.",
+            "description": "Volibear memperoleh 5% (+4% / 100 AP) Attack Speed selama 6 detik setiap kali menghasilkan damage dengan Ability atau Serangan, stack hingga 5 kali.\nPada 5 stack, cakar Volibear menyala dengan petir, menyebabkan Serangannya menghasilkan tambahan 11–60 (Level 1–18) (+45% AP) (+20% AD bonus) magic damage ke target dan 4 musuh terdekat.",
+            "markup": "Volibear memperoleh <attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 AP)</number> Attack Speed</attackSpeed> selama <number of=\"BuffDuration\">6</number> detik setiap kali menghasilkan damage dengan Ability atau Serangan, stack hingga 5 kali.<br><br>Pada 5 stack, cakar Volibear menyala dengan petir, menyebabkan Serangannya menghasilkan tambahan <magicDamage><number of=\"ChainLightningDamage\">11–60 (Level 1–18) (+45% AP) (+20% AD bonus)</number> magic damage</magicDamage> ke target dan 4 musuh terdekat.",
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BounceCounterMax": [
+                    5
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "PAttackSpeed": [
+                    0.05
+                ],
+                "PDamageRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "AttackSpeedCalc": {
+                    "text": "5% (+4% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 AP",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "ChainLightningDamage": {
+                    "text": "11–60 (Level 1–18) (+45% AP) (+20% AD bonus)",
+                    "parts": [
+                        {
+                            "levels": [
+                                11,
+                                12,
+                                13,
+                                15,
+                                17,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% AP",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% AD bonus",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "ChainLightningDamage": {
+                            "text": "11–60 (Level 1–18) (+35% AP) (+20% AD bonus)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        11,
+                                        12,
+                                        13,
+                                        15,
+                                        17,
+                                        19,
+                                        22,
+                                        25,
+                                        28,
+                                        31,
+                                        34,
+                                        37,
+                                        40,
+                                        44,
+                                        48,
+                                        52,
+                                        56,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% AP",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% AD bonus",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear memperoleh 5% (+4% / 100 AP) Attack Speed selama 6 detik setiap kali menghasilkan damage dengan Ability atau Serangan, stack hingga 5 kali.\nPada 5 stack, cakar Volibear menyala dengan petir, menyebabkan Serangannya menghasilkan tambahan 11–60 (Level 1–18) (+35% AP) (+20% AD bonus) magic damage ke target dan 4 musuh terdekat.",
+                    "markup": "Volibear memperoleh <attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 AP)</number> Attack Speed</attackSpeed> selama <number of=\"BuffDuration\">6</number> detik setiap kali menghasilkan damage dengan Ability atau Serangan, stack hingga 5 kali.<br><br>Pada 5 stack, cakar Volibear menyala dengan petir, menyebabkan Serangannya menghasilkan tambahan <magicDamage><number of=\"ChainLightningDamage\">11–60 (Level 1–18) (+35% AP) (+20% AD bonus)</number> magic damage</magicDamage> ke target dan 4 musuh terdekat."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VolibearQ",
+            "name": "Thundering Smash",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Volibear mendapatkan speed ke arah musuh, memberikan Stun dan damage pada musuh pertama yang dia Serang.",
+            "description": "Volibear mendapatkan 12/15.5/19/22.5/26% Move Speed, berlipat ganda hingga 24/31/38/45/52% ke arah champion musuh selama 4 detik berikutnya. Saat aktif, Serangan Volibear berikutnya menghasilkan 10/20/30/40/50 (+100% AD) (+160% AD bonus) physical damage dan Stun target selama 1 detik.\nVolibear mengamuk jika musuh Immobilize dirinya sebelum dia memberi efek Stun pada target, mengakhiri Ability lebih awal tetapi me-refresh Cooldown.",
+            "details": "Volibear mendapatkan 25 attack range untuk serangan ini.",
+            "markup": "Volibear mendapatkan <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> Move Speed</speed>, berlipat ganda hingga <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed> ke arah champion musuh selama <number of=\"Duration\">4</number> detik berikutnya. Saat aktif, Serangan Volibear berikutnya menghasilkan <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% AD) (+160% AD bonus)</number> physical damage</physicalDamage> dan <status>Stun</status> target selama <number of=\"StunDuration\">1</number> detik.<br><br>Volibear mengamuk jika musuh <status>Immobilize</status> dirinya sebelum dia memberi efek <status>Stun</status> pada target, mengakhiri Ability lebih awal tetapi me-refresh Cooldown.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Move Speed",
+                    "text": "12/15.5/19/22.5/26%"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusADRatio": [
+                    1.6
+                ],
+                "BonusRange": [
+                    25
+                ],
+                "CDReset": [
+                    0
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxSpeed": [
+                    0.24,
+                    0.31,
+                    0.38,
+                    0.45,
+                    0.52
+                ],
+                "MinSpeed": [
+                    0.12,
+                    0.155,
+                    0.19,
+                    0.225,
+                    0.26
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ADRatioTooltip": {
+                    "text": "160% AD bonus",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "160% AD bonus",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "10/20/30/40/50 (+100% AD) (+160% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% AD",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% AD bonus",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSpeedCalc": {
+                    "text": "24/31/38/45/52%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.31,
+                                0.38,
+                                0.45,
+                                0.52
+                            ]
+                        }
+                    ]
+                },
+                "MinSpeedCalc": {
+                    "text": "12/15.5/19/22.5/26%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.155,
+                                0.19,
+                                0.225,
+                                0.26
+                            ]
+                        }
+                    ]
+                },
+                "{10404951}": {
+                    "text": "10/20/30/40/50 (+160% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% AD bonus",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioTooltip": {
+                            "text": "100% AD bonus",
+                            "parts": [
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "CalculatedDamage": {
+                            "text": "10/20/30/40/50 (+100% AD) (+100% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% AD",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "{10404951}": {
+                            "text": "10/20/30/40/50 (+100% AD bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% AD bonus",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear mendapatkan 12/15.5/19/22.5/26% Move Speed, berlipat ganda hingga 24/31/38/45/52% ke arah champion musuh selama 4 detik berikutnya. Saat aktif, Serangan Volibear berikutnya menghasilkan 10/20/30/40/50 (+100% AD) (+100% AD bonus) physical damage dan Stun target selama 1 detik.\nVolibear mengamuk jika musuh Immobilize dirinya sebelum dia memberi efek Stun pada target, mengakhiri Ability lebih awal tetapi me-refresh Cooldown.",
+                    "markup": "Volibear mendapatkan <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> Move Speed</speed>, berlipat ganda hingga <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed> ke arah champion musuh selama <number of=\"Duration\">4</number> detik berikutnya. Saat aktif, Serangan Volibear berikutnya menghasilkan <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% AD) (+100% AD bonus)</number> physical damage</physicalDamage> dan <status>Stun</status> target selama <number of=\"StunDuration\">1</number> detik.<br><br>Volibear mengamuk jika musuh <status>Immobilize</status> dirinya sebelum dia memberi efek <status>Stun</status> pada target, mengakhiri Ability lebih awal tetapi me-refresh Cooldown."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VolibearW",
+            "name": "Frenzied Maul",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Volibear memberi damage pada musuh, menerapkan efek on-hit dan menandai mereka. Cast ability ini lagi ke target yang sama akan menghasilkan damage bonus dan menerapkan Heal pada Volibear.",
+            "description": "Volibear menerkam musuh, menghasilkan 5/30/55/80/105 (+110% AD) (+6% health bonus) physical damage dan menandai mereka selama 8 detik.\nJika Ability ini digunakan pada target yang ditandai, damage meningkat hingga 7.5/45/82.5/120/157.5 (+165% AD) (+1.25/7.5/13.75/20/26.25% AD bonus) (+9% health bonus) (+0.275% AD × AD bonus) (+0.015% AD bonus × health bonus) dan Volibear memulihkan 20/35/50/65/80 plus 8/11/14/17/20% Health yang hilang.",
+            "details": "Damage yang diperkuat meningkat dengan (pengganda damage: 150% + 25%)\nAbility ini menerapkan efek on-hit.\nProses Heal 50% efektif jika melawan minion.",
+            "markup": "Volibear menerkam musuh, menghasilkan <physicalDamage><number of=\"TotalDamage\">5/30/55/80/105 (+110% AD) (+6% health bonus)</number> physical damage</physicalDamage> dan menandai mereka selama <number of=\"MarkDuration\">8</number> detik.<br><br>Jika Ability ini digunakan pada target yang ditandai, damage meningkat hingga <physicalDamage><number of=\"EmpoweredDamage\">7.5/45/82.5/120/157.5 (+165% AD) (+1.25/7.5/13.75/20/26.25% AD bonus) (+9% health bonus) (+0.275% AD × AD bonus) (+0.015% AD bonus × health bonus)</number></physicalDamage> dan Volibear memulihkan <healing><number of=\"BaseHeal\">20/35/50/65/80</number> plus <number of=\"PercentMissingHealthHealingRatio\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> Health yang hilang</healing>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "5/30/55/80/105"
+                },
+                {
+                    "name": "Heal Dasar",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Persentase Health yang Hilang",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    30,
+                    55,
+                    80,
+                    105
+                ],
+                "BaseHeal": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BonusHealthRatio": [
+                    0.06
+                ],
+                "HealPercent": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinionAndMonsterMod": [
+                    0.5
+                ],
+                "W2BonusADDamageMultiplier": [
+                    0.0025
+                ],
+                "W2DamageMultiplier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "7.5/45/82.5/120/157.5 (+165% AD) (+1.25/7.5/13.75/20/26.25% AD bonus) (+9% health bonus) (+0.275% AD × AD bonus) (+0.015% AD bonus × health bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                45,
+                                82.5,
+                                120,
+                                157.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "165% AD",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus ad",
+                            "text": "0.275% AD × AD bonus",
+                            "values": [
+                                0.00275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.25/7.5/13.75/20/26.25% AD bonus",
+                            "values": [
+                                0.0125,
+                                0.075,
+                                0.1375,
+                                0.2,
+                                0.2625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus health",
+                            "text": "0.015% AD bonus × health bonus",
+                            "values": [
+                                0.00015
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "9% health bonus",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentMissingHealthHealingRatio": {
+                    "text": "8/11/14/17/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "5/30/55/80/105 (+110% AD) (+6% health bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                30,
+                                55,
+                                80,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% AD",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% health bonus",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VolibearE",
+            "name": "Sky Splitter",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Volibear memanggil petir di suatu lokasi, menghasilkan damage dan memberi efek Slow pada musuh sekaligus memberi Volibear Shield jika dia berada di dalam radius ledakan.",
+            "description": "Volibear memanggil awan petir yang menembakkan kilatan petir, menghasilkan 80/110/140/170/200 (+70% AP) plus 11/12/13/14/15% magic damage Health maksimum dan Slow sebesar 40% selama 2 detik.\nJika Volibear berada di dalam zona serangan, ia memperoleh 75% AP plus 14% Shield Health maksimum selama 3 detik.",
+            "details": "Damage melawan non-champion dibatasi hingga 150/265/380/495/610 (+70% AP).",
+            "markup": "Volibear memanggil awan petir yang menembakkan kilatan petir, menghasilkan <magicDamage><number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% AP)</number> plus <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> magic damage Health maksimum</magicDamage> dan <status>Slow</status> sebesar <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> selama <number of=\"SlowDuration\">2</number> detik.<br><br>Jika Volibear berada di dalam zona serangan, ia memperoleh <shield><number of=\"ShieldAPRatioTooltip\">75% AP</number> plus <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">14%</number> Shield Health maksimum</shield> selama <number of=\"ShieldDuration\">3</number> detik.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "Persentase Damage",
+                    "text": "11/12/13/14/15%"
+                },
+                {
+                    "name": "Batas Damage Monster",
+                    "text": "150/265/380/495/610"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCapBase": [
+                    150,
+                    265,
+                    380,
+                    495,
+                    610
+                ],
+                "PercentDamage": [
+                    0.11,
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15
+                ],
+                "ShieldAPRatio": [
+                    0.75
+                ],
+                "ShieldAmount": [
+                    0.14
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "APRatioTooltip": {
+                    "text": "70% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "80/110/140/170/200 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150/265/380/495/610 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                265,
+                                380,
+                                495,
+                                610
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAPRatioTooltip": {
+                    "text": "75% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "75% AP (+14% health maksimum)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "14% health maksimum",
+                            "values": [
+                                0.14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "80/110/140/170/200 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShieldAmount": [
+                            0.11
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValue": {
+                            "text": "75% AP (+11% health maksimum)",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "11% health maksimum",
+                                    "values": [
+                                        0.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Volibear memanggil awan petir yang menembakkan kilatan petir, menghasilkan 80/110/140/170/200 (+70% AP) plus 11/12/13/14/15% magic damage Health maksimum dan Slow sebesar 40% selama 2 detik.\nJika Volibear berada di dalam zona serangan, ia memperoleh 75% AP plus 11% Shield Health maksimum selama 3 detik.",
+                    "markup": "Volibear memanggil awan petir yang menembakkan kilatan petir, menghasilkan <magicDamage><number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% AP)</number> plus <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> magic damage Health maksimum</magicDamage> dan <status>Slow</status> sebesar <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> selama <number of=\"SlowDuration\">2</number> detik.<br><br>Jika Volibear berada di dalam zona serangan, ia memperoleh <shield><number of=\"ShieldAPRatioTooltip\">75% AP</number> plus <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">11%</number> Shield Health maksimum</shield> selama <number of=\"ShieldDuration\">3</number> detik."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VolibearR",
+            "name": "Stormbringer",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                135,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                550
+            ],
+            "summary": "Volibear melompat ke lokasi target, memberi efek Slow dan damage pada musuh di bawahnya sambil mendapatkan bonus Health. Turret musuh di dekat lokasi pendaratannya akan dilumpuhkan untuk sementara.",
+            "description": "Volibear bertransformasi dan melompat, memperoleh 175/350/525 (+100% AD bonus) Health dan 50 Attack Range untuk 12 detik berikutnya.\nSaat mendarat, Volibear menggetarkan bumi, menerapkan efek Disable ke turret di sekitar selama 2/3/4 detik dan menghasilkan 300/500/700 (+125% AP) (+250% AD bonus) physical damage kepada mereka. Musuh di sekitar terkena Slow sebesar 50%, yang berkurang dalam kurun waktu 1 detik. Musuh yang berada tepat di bawah Volibear menerima 300/500/700 (+125% AP) (+250% AD bonus) physical damage.",
+            "markup": "Volibear bertransformasi dan melompat, memperoleh <healing><number of=\"{d9a2963e}\">175/350/525 (+100% AD bonus)</number> Health</healing> dan <number of=\"BonusAttackRange\">50</number> Attack Range untuk <number of=\"TransformDuration\">12</number> detik berikutnya.<br><br>Saat mendarat, Volibear menggetarkan bumi, menerapkan efek <status>Disable</status> ke turret di sekitar selama <number of=\"TowerDisableDuration\">2/3/4</number> detik dan menghasilkan <physicalDamage><number of=\"TowerDamageTooltip\">300/500/700 (+125% AP) (+250% AD bonus)</number> physical damage kepada mereka</physicalDamage>. Musuh di sekitar terkena <status>Slow</status> sebesar <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>, yang berkurang dalam kurun waktu 1 detik. Musuh yang berada tepat di bawah Volibear menerima <physicalDamage><number of=\"SweetSpotDamageTooltip\">300/500/700 (+125% AP) (+250% AD bonus)</number> physical damage</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "Health Bonus",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "Durasi Turret Lumpuh",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "160/135/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.25
+                ],
+                "BonusAttackRange": [
+                    50
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "HealthAmount": [
+                    175,
+                    350,
+                    525
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SweetSpotDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDisableDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "TransformDuration": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ADRatio": {
+                    "text": "250% AD bonus",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "250% AD bonus",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "APRatioTooltip": {
+                    "text": "125% AP",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "SweetSpotDamageTooltip": {
+                    "text": "300/500/700 (+125% AP) (+250% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% AD bonus",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamageTooltip": {
+                    "text": "300/500/700 (+125% AP) (+250% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% AD bonus",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{4402b0fa}": {
+                    "text": "300/500/700 (+125% AP) (+250% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% AP",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% AD bonus",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{d9a2963e}": {
+                    "text": "175/350/525 (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Duelist",
+        "Tangguh"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02304
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VolibearBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "VolibearCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttackTower",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

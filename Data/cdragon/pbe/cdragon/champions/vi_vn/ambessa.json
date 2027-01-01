@@ -1,0 +1,1359 @@
+{
+    "id": 799,
+    "alias": "Ambessa",
+    "name": "Ambessa",
+    "title": "Nữ Tướng Chiến Tranh",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/799.png",
+    "resource": "Nội Năng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.9,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 0,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AmbessaPassive",
+            "name": "Bước Chân Long Khuyển",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_passive.png",
+            "ranks": 1,
+            "range": [
+                350
+            ],
+            "summary": "Nhập một lệnh tung đòn đánh hoặc di chuyển khi thi triển kỹ năng sẽ khiến Ambessa lướt đi một khoảng ngắn khi kỹ năng tung ra, ban cho đòn đánh kế tiếp của bà thêm tầm đánh, sát thương, và tốc độ đánh, đồng thời hồi lại nội năng.",
+            "description": "Khi Ambessa đang thi triển kỹ năng, nhập một thao tác Di Chuyển hoặc Tấn Công sẽ cho phép bà lướt đi sau khi Kỹ Năng kết thúc.\nMỗi lần lướt đi sẽ cho bà một tích trữ trong 4 giây (tối đa: 3). Khi Ambessa có tích trữ, bà nhận được 75 Tầm Đánh và 50% Tốc Độ Đánh. Đòn đánh sẽ tiêu hao 1 tích trữ để gây 5–25 (Cấp độ 1–18) (+20% SMCK cộng thêm) sát thương vật lý và phục hồi 40/55/70 (Cấp độ 1/7/13) Nội Năng.",
+            "details": "Các mệnh lệnh được nhập trong thời gian tung chiêu hoặc trong thời gian Kỹ Năng hoặc Đòn Đánh sẽ được lưu trữ. Sau khi Kỹ Năng hoặc Đòn Đánh hoàn tất, mệnh lệnh được lưu gần nhất sẽ được triển khai. Hoạt ảnh Đòn Đánh cường hóa không thể được hủy. Sử dụng lệnh Dừng sau khi sử dụng lệnh Tấn Công khi thi triển Kỹ Năng sẽ hủy cú lướt của Ambessa nhưng lệnh Tấn Công vẫn sẽ hoạt động nếu mục tiêu của bà ở trong tầm đánh.",
+            "markup": "Khi Ambessa đang thi triển kỹ năng, nhập một thao tác Di Chuyển hoặc Tấn Công sẽ cho phép bà lướt đi sau khi Kỹ Năng kết thúc.<br><br>Mỗi lần lướt đi sẽ cho bà một tích trữ trong <number of=\"Attack_Buff_Duration\">4</number> giây (tối đa: <number of=\"Attack_Buff_Max_Stacks\">3</number>). Khi Ambessa có tích trữ, bà nhận được <attention><number of=\"Attack_Range_Amount\">75</number>  Tầm Đánh</attention> và <attackSpeed><number of=\"Calc_Attack_Speed\" times=\"100\" unit=\"%\">50%</number>  Tốc Độ Đánh</attackSpeed>. Đòn đánh sẽ tiêu hao 1 tích trữ để gây <physicalDamage><number of=\"Calc_OnHit_Damage_Flat\">5–25 (Cấp độ 1–18) (+20% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và phục hồi <keywordMajor><number of=\"Calc_OnHit_Energy_Refund\">40/55/70 (Cấp độ 1/7/13)</number> Nội Năng</keywordMajor>.",
+            "values": {
+                "Attack_Buff_Duration": [
+                    4
+                ],
+                "Attack_Buff_Max_Stacks": [
+                    3
+                ],
+                "Attack_Range_Amount": [
+                    75
+                ],
+                "Attack_Range_Total": [
+                    200
+                ],
+                "Attack_Speed": [
+                    0.5
+                ],
+                "Buffer_Dash_Distance": [
+                    350
+                ],
+                "Buffer_Dash_Forgiveness_Window": [
+                    0.275
+                ],
+                "Buffer_Dash_Min_Distance": [
+                    175
+                ],
+                "Buffer_Dash_Time": [
+                    0.3
+                ],
+                "Buffer_Dash_W_Forgiveness_Window": [
+                    0.25
+                ],
+                "Buffer_Dash_Wall_Forgiveness": [
+                    500
+                ]
+            },
+            "formulas": {
+                "Calc_Attack_Speed": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Damage_Flat": {
+                    "text": "5–25 (Cấp độ 1–18) (+20% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% SMCK cộng thêm",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "Calc_OnHit_Energy_Refund": {
+                    "text": "40/55/70 (Cấp độ 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70,
+                                70
+                            ]
+                        }
+                    ]
+                },
+                "{01a5d393}": {
+                    "text": "10–50 (Cấp độ 1–18) (+40% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "by": "bonus ad*crit damage",
+                            "text": "40% SMCK cộng thêm",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "10–50 (Cấp độ 1–18)",
+                            "levels": [
+                                5,
+                                6.17647,
+                                7.35294,
+                                8.52941,
+                                9.70588,
+                                10.8824,
+                                12.0588,
+                                13.2353,
+                                14.4118,
+                                15.5882,
+                                16.7647,
+                                17.9412,
+                                19.1176,
+                                20.2941,
+                                21.4706,
+                                22.6471,
+                                23.8235,
+                                25
+                            ]
+                        }
+                    ]
+                },
+                "{57d26a55}": {
+                    "text": "770/830/890/950 (Cấp độ 1/6/11/16) (+100% Tốc Độ Di Chuyển)",
+                    "parts": [
+                        {
+                            "levels": [
+                                770,
+                                770,
+                                770,
+                                770,
+                                770,
+                                830,
+                                830,
+                                830,
+                                830,
+                                830,
+                                890,
+                                890,
+                                890,
+                                890,
+                                890,
+                                950,
+                                950,
+                                950
+                            ]
+                        },
+                        {
+                            "by": "move speed",
+                            "text": "100% Tốc Độ Di Chuyển",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{d87d470b}": {
+                    "text": "0",
+                    "parts": []
+                }
+            },
+            "castRange": [
+                350
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AmbessaQ",
+            "name": "Đòn Quét Xảo Quyệt / Cú Đập Phân Tách",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Nội Năng",
+            "range": [
+                650
+            ],
+            "summary": "Ambessa quét đao xích của bà theo hình bán nguyệt trước mặt, gây sát thương cộng thêm lên những kẻ địch trúng lưỡi đao. Đánh trúng một kẻ địch sẽ biến đổi lần thi triển tiếp theo của kỹ năng này trong thoáng chốc, khiến bà dậm mạnh đao xích theo đường thẳng trước mặt, gây sát thương cộng thêm lên kẻ địch đầu tiên trúng chiêu.",
+            "description": "Đòn Quét Xảo Quyệt: Ambessa quét đao xích về phía trước, gây 40/60/80/100/120 (+60% SMCK cộng thêm) + 4/4.5/5/5.5/6% (+3% / 100 SMCK cộng thêm) Máu tối đa thành sát thương vật lý lên những kẻ địch ở rìa của cú quét. Những kẻ địch khác sẽ nhận 50% sát thương. Đánh trúng một kẻ địch sẽ mở khóa Cú Đập Phân Tách.\nCú Đập Phân Tách: Ambessa dậm mạnh đao xích xuống mặt đất, gây 50/75/100/125/150 (+90% SMCK cộng thêm) + 4/4.5/5/5.5/6% (+4% / 100 SMCK cộng thêm) Máu tối đa thành sát thương vật lý lên kẻ địch đầu tiên trúng chiêu. Những kẻ địch khác sẽ nhận 50% sát thương.",
+            "details": "Gây thêm 75 sát thương vật lý lên quái.\nSát thương máu tối đa lên quái không thể vượt quá 100–300 (Cấp độ 1–18).",
+            "markup": "<spellActive>Đòn Quét Xảo Quyệt</spellActive>: Ambessa quét đao xích về phía trước, gây <physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+60% SMCK cộng thêm)</number> + <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+3% / 100 SMCK cộng thêm)</number> Máu tối đa thành sát thương vật lý</physicalDamage> lên những kẻ địch ở rìa của cú quét. Những kẻ địch khác sẽ nhận <number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> sát thương. Đánh trúng một kẻ địch sẽ mở khóa <spellActive>Cú Đập Phân Tách</spellActive>.<br><br><spellActive>Cú Đập Phân Tách</spellActive>: Ambessa dậm mạnh đao xích xuống mặt đất, gây <physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+90% SMCK cộng thêm)</number> + <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">4/4.5/5/5.5/6% (+4% / 100 SMCK cộng thêm)</number> Máu tối đa thành sát thương vật lý</physicalDamage> lên kẻ địch đầu tiên trúng chiêu. Những kẻ địch khác sẽ nhận <number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> sát thương.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Đòn Quét Xảo Quyệt | Sát Thương",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Đòn Quét Xảo Quyệt | Sát Thương Máu Tối Đa",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "Cú Đập Phân Tách | Sát Thương",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Cú Đập Phân Tách | Sát Thương Máu Tối Đa",
+                    "text": "4/4.5/5/5.5/6%"
+                }
+            ],
+            "values": {
+                "Damage_1_BAD_Ratio": [
+                    0.6
+                ],
+                "Damage_1_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Damage_1_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_1_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Damage_2_BAD_Ratio": [
+                    0.9
+                ],
+                "Damage_2_Base": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Damage_2_Min_Ratio": [
+                    0.5
+                ],
+                "Damage_2_Percent": [
+                    0.04,
+                    0.045,
+                    0.05,
+                    0.055,
+                    0.06
+                ],
+                "Swap_Duration": [
+                    4
+                ],
+                "Swap_Static_Cooldown": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_1_Max": {
+                    "text": "40/60/80/100/120 (+60% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% SMCK cộng thêm",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_1_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+3% / 100 SMCK cộng thêm)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3% / 100 SMCK cộng thêm",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Max": {
+                    "text": "50/75/100/125/150 (+90% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% SMCK cộng thêm",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Min_Ratio": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_2_Percent_Max": {
+                    "text": "4/4.5/5/5.5/6% (+4% / 100 SMCK cộng thêm)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.04,
+                                0.045,
+                                0.05,
+                                0.055,
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "4% / 100 SMCK cộng thêm",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Flat_Bonus": {
+                    "text": "75",
+                    "parts": [
+                        {
+                            "values": [
+                                75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Monster_Percent_Cap": {
+                    "text": "100–300 (Cấp độ 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "{1442dbe0}": {
+                    "text": "2/2.25/2.5/2.75/3% (+2% / 100 SMCK cộng thêm)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2% / 100 SMCK cộng thêm",
+                            "values": [
+                                0.0002
+                            ]
+                        }
+                    ]
+                },
+                "{17768f39}": {
+                    "text": "2/2.25/2.5/2.75/3% (+1.5% / 100 SMCK cộng thêm)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02,
+                                0.0225,
+                                0.025,
+                                0.0275,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.5% / 100 SMCK cộng thêm",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "{3ce89b9e}": {
+                    "text": "25/37.5/50/62.5/75 (+45% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                37.5,
+                                50,
+                                62.5,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% SMCK cộng thêm",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "{a7907b77}": {
+                    "text": "20/30/40/50/60 (+30% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40,
+                                50,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% SMCK cộng thêm",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Damage_1_BAD_Ratio": [
+                            0.45
+                        ],
+                        "Damage_1_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ],
+                        "Damage_2_BAD_Ratio": [
+                            0.7
+                        ],
+                        "Damage_2_Percent": [
+                            0.02,
+                            0.0275,
+                            0.035,
+                            0.0425,
+                            0.05
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage_1_Max": {
+                            "text": "40/60/80/100/120 (+45% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "45% SMCK cộng thêm",
+                                    "values": [
+                                        0.45
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_1_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+3% / 100 SMCK cộng thêm)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 SMCK cộng thêm",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Max": {
+                            "text": "50/75/100/125/150 (+70% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% SMCK cộng thêm",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "Calc_Damage_2_Percent_Max": {
+                            "text": "2/2.75/3.5/4.25/5% (+4% / 100 SMCK cộng thêm)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.0275,
+                                        0.035,
+                                        0.0425,
+                                        0.05
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "4% / 100 SMCK cộng thêm",
+                                    "values": [
+                                        0.0004
+                                    ]
+                                }
+                            ]
+                        },
+                        "{1442dbe0}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+2% / 100 SMCK cộng thêm)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2% / 100 SMCK cộng thêm",
+                                    "values": [
+                                        0.0002
+                                    ]
+                                }
+                            ]
+                        },
+                        "{17768f39}": {
+                            "text": "1/1.38/1.75/2.13/2.5% (+1.5% / 100 SMCK cộng thêm)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.01,
+                                        0.01375,
+                                        0.0175,
+                                        0.02125,
+                                        0.025
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 SMCK cộng thêm",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "{3ce89b9e}": {
+                            "text": "25/37.5/50/62.5/75 (+35% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        37.5,
+                                        50,
+                                        62.5,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "35% SMCK cộng thêm",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        },
+                        "{a7907b77}": {
+                            "text": "20/30/40/50/60 (+22.5% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40,
+                                        50,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "22.5% SMCK cộng thêm",
+                                    "values": [
+                                        0.225
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Đòn Quét Xảo Quyệt: Ambessa quét đao xích về phía trước, gây 40/60/80/100/120 (+45% SMCK cộng thêm) + 2/2.75/3.5/4.25/5% (+3% / 100 SMCK cộng thêm) Máu tối đa thành sát thương vật lý lên những kẻ địch ở rìa của cú quét. Những kẻ địch khác sẽ nhận 50% sát thương. Đánh trúng một kẻ địch sẽ mở khóa Cú Đập Phân Tách.\nCú Đập Phân Tách: Ambessa dậm mạnh đao xích xuống mặt đất, gây 50/75/100/125/150 (+70% SMCK cộng thêm) + 2/2.75/3.5/4.25/5% (+4% / 100 SMCK cộng thêm) Máu tối đa thành sát thương vật lý lên kẻ địch đầu tiên trúng chiêu. Những kẻ địch khác sẽ nhận 50% sát thương.",
+                    "markup": "<spellActive>Đòn Quét Xảo Quyệt</spellActive>: Ambessa quét đao xích về phía trước, gây <physicalDamage><number of=\"Calc_Damage_1_Max\">40/60/80/100/120 (+45% SMCK cộng thêm)</number> + <number of=\"Calc_Damage_1_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+3% / 100 SMCK cộng thêm)</number> Máu tối đa thành sát thương vật lý</physicalDamage> lên những kẻ địch ở rìa của cú quét. Những kẻ địch khác sẽ nhận <number of=\"Calc_Damage_1_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> sát thương. Đánh trúng một kẻ địch sẽ mở khóa <spellActive>Cú Đập Phân Tách</spellActive>.<br><br><spellActive>Cú Đập Phân Tách</spellActive>: Ambessa dậm mạnh đao xích xuống mặt đất, gây <physicalDamage><number of=\"Calc_Damage_2_Max\">50/75/100/125/150 (+70% SMCK cộng thêm)</number> + <number of=\"Calc_Damage_2_Percent_Max\" times=\"100\" unit=\"%\">2/2.75/3.5/4.25/5% (+4% / 100 SMCK cộng thêm)</number> Máu tối đa thành sát thương vật lý</physicalDamage> lên kẻ địch đầu tiên trúng chiêu. Những kẻ địch khác sẽ nhận <number of=\"Calc_Damage_2_Min_Ratio\" times=\"100\" unit=\"%\">50%</number> sát thương."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AmbessaW",
+            "name": "Thoái Thác",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_w.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Nội Năng",
+            "range": [
+                325
+            ],
+            "summary": "Ambessa nhận một lá chắn, gồng mình trong thoáng chốc, sau đó dậm mạnh xuống mặt đất gây sát thương lên kẻ địch xung quanh. Nếu bà chặn được sát thương từ kẻ địch (trừ lính địch) khi đang gồng, kỹ năng này sẽ gây thêm sát thương.",
+            "description": "Ambessa nhận được 50–320 (Cấp độ 1–18) (+150% SMCK cộng thêm) Lá Chắn trong 1.5 giây và gồng mình trong 0.5 giây. Sau đó bà dậm mạnh xuống đất, gây 50/75/100/125/150 (+50% SMCK cộng thêm) sát thương vật lý lên những kẻ địch ở gần, tăng lên thành 75/112.5/150/187.5/225 (+75% SMCK cộng thêm) sát thương vật lý nếu bà chặn được sát thương từ tướng địch, quái lớn hoặc trụ địch.",
+            "markup": "Ambessa nhận được <shield><number of=\"Calc_Shield\">50–320 (Cấp độ 1–18) (+150% SMCK cộng thêm)</number> Lá Chắn</shield> trong <number of=\"Shield_Duration\">1.5</number> giây và gồng mình trong <number of=\"Buff_Duration\">0.5</number> giây. Sau đó bà dậm mạnh xuống đất, gây <physicalDamage><number of=\"Calc_Damage_Low\">50/75/100/125/150 (+50% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> lên những kẻ địch ở gần, tăng lên thành <physicalDamage><number of=\"Calc_Damage_High\">75/112.5/150/187.5/225 (+75% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> nếu bà chặn được sát thương từ tướng địch, quái lớn hoặc trụ địch.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "50/75/100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "Buff_Duration": [
+                    0.5
+                ],
+                "DamageADRatio": [
+                    0.5
+                ],
+                "Dash_Delay": [
+                    0.225
+                ],
+                "HighDamageMultiplier": [
+                    1.5
+                ],
+                "Shield_Duration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_High": {
+                    "text": "75/112.5/150/187.5/225 (+75% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                112.5,
+                                150,
+                                187.5,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% SMCK cộng thêm",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Damage_Low": {
+                    "text": "50/75/100/125/150 (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Shield": {
+                    "text": "50–320 (Cấp độ 1–18) (+150% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65.8824,
+                                81.7647,
+                                97.6471,
+                                113.529,
+                                129.412,
+                                145.294,
+                                161.176,
+                                177.059,
+                                192.941,
+                                208.824,
+                                224.706,
+                                240.588,
+                                256.471,
+                                272.353,
+                                288.235,
+                                304.118,
+                                320
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% SMCK cộng thêm",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "AmbessaE",
+            "name": "Liệt Trảm",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Nội Năng",
+            "range": [
+                325
+            ],
+            "summary": "Ambessa quất đao xích của bà ra xung quanh, gây sát thương và làm chậm kẻ địch trúng chiêu. Kích hoạt Bước Chân Long Khuyển từ kỹ năng này sẽ khiến bà tung đòn đánh lần thứ hai tại điểm đến của cú lướt.",
+            "description": "Ambessa quất đao xích ra xung quanh, gây 40/60/80/100/120 (+50% SMCK cộng thêm) sát thương vật lý và Làm Chậm kẻ địch đi 99%, giảm dần trong 1 giây. Sử dụng Bước Chân Long Khuyển từ Kỹ Năng này sẽ kích hoạt thêm một đòn đánh nữa.",
+            "markup": "Ambessa quất đao xích ra xung quanh, gây <physicalDamage><number of=\"Calc_Damage_Flat\">40/60/80/100/120 (+50% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và <status>Làm Chậm</status> kẻ địch đi <status><number of=\"Slow_Amount\" times=\"100\" unit=\"%\">99%</number></status>, giảm dần trong <number of=\"Slow_Duration\">1</number> giây. Sử dụng <spellName>Bước Chân Long Khuyển</spellName> từ Kỹ Năng này sẽ kích hoạt thêm một đòn đánh nữa.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "40/60/80/100/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "Damage_Flat_Base": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "Slow_Amount": [
+                    0.99
+                ],
+                "Slow_Duration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "Calc_Damage_Flat": {
+                    "text": "40/60/80/100/120 (+50% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% SMCK cộng thêm",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.225,
+            "castRange": [
+                325
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AmbessaR",
+            "name": "Hành Quyết Công Khai",
+            "icon": "game/assets/characters/ambessa/hud/icons2d/icon_ambessa_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "costText": "Không tiêu hao",
+            "range": [
+                1250
+            ],
+            "summary": "Ambessa dịch chuyển đến tướng địch ở xa nhất trên một đường thẳng và áp chế chúng khi đến đích. Sau đó bà quật kẻ địch xuống đất, khiến chúng chịu sát thương và làm choáng.",
+            "description": "Nội Tại: Ambessa nhận thêm 10/20/30% Xuyên Giáp và các Kỹ Năng của bà giúp bà hồi máu bằng 15/17.5/20% (+50% × Hút Máu) sát thương đã gây ra.\nKích Hoạt: Ambessa trở nên Không Thể Cản Phá và dịch chuyển đến tướng địch ở xa nhất theo một đường thẳng, Áp Chế mục tiêu trong 0.75 giây và sau đó quật chúng xuống mặt đất, gây 150/250/350 (+80% SMCK cộng thêm) sát thương vật lý và Làm Choáng chúng trong 0.4 giây.",
+            "details": "Hồi máu chỉ có 25% hiệu lực trên lính và 25% hiệu lực trên quái vật.",
+            "markup": "<spellPassive>Nội Tại</spellPassive>: Ambessa nhận thêm <armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">10/20/30%</number>  Xuyên Giáp</armorPen> và các Kỹ Năng của bà <healing>giúp bà hồi máu bằng <number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × Hút Máu)</number> sát thương đã gây ra</healing>.<br><br><spellActive>Kích Hoạt</spellActive>: Ambessa trở nên <attention>Không Thể Cản Phá</attention> và dịch chuyển đến tướng địch ở xa nhất theo một đường thẳng, <status>Áp Chế</status> mục tiêu trong <number of=\"Suppress_Duration\">0.75</number> giây và sau đó quật chúng xuống mặt đất, gây <physicalDamage><number of=\"Calc_Damage\">150/250/350 (+80% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và <status>Làm Choáng</status> chúng trong <number of=\"Stun_Duration\">0.4</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Xuyên Giáp",
+                    "text": "10/20/30%"
+                },
+                {
+                    "name": "Hồi Máu",
+                    "text": "15/17.5/20%"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "Armor_Penetration": [
+                    0.1,
+                    0.2,
+                    0.3
+                ],
+                "Damage": [
+                    150,
+                    250,
+                    350
+                ],
+                "Omnivamp": [
+                    0.15,
+                    0.175,
+                    0.2
+                ],
+                "Omnivamp_LifeStealScaling": [
+                    0.5
+                ],
+                "Omnivamp_MinionMod": [
+                    0.25
+                ],
+                "Omnivamp_MonsterMod": [
+                    0.25
+                ],
+                "Stun_Duration": [
+                    0.4
+                ],
+                "Suppress_Duration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Calc_Damage": {
+                    "text": "150/250/350 (+80% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% SMCK cộng thêm",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Omnivamp": {
+                    "text": "15/17.5/20% (+50% × Hút Máu)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15,
+                                0.175,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "life steal",
+                            "text": "50% × Hút Máu",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            0.7
+                        ],
+                        "Armor_Penetration": [
+                            0.075,
+                            0.15,
+                            0.225
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_Damage": {
+                            "text": "150/250/350 (+70% SMCK cộng thêm)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% SMCK cộng thêm",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nội Tại: Ambessa nhận thêm 7.5/15/22.5% Xuyên Giáp và các Kỹ Năng của bà giúp bà hồi máu bằng 15/17.5/20% (+50% × Hút Máu) sát thương đã gây ra.\nKích Hoạt: Ambessa trở nên Không Thể Cản Phá và dịch chuyển đến tướng địch ở xa nhất theo một đường thẳng, Áp Chế mục tiêu trong 0.75 giây và sau đó quật chúng xuống mặt đất, gây 150/250/350 (+70% SMCK cộng thêm) sát thương vật lý và Làm Choáng chúng trong 0.4 giây.",
+                    "markup": "<spellPassive>Nội Tại</spellPassive>: Ambessa nhận thêm <armorPen><number of=\"Armor_Penetration\" times=\"100\" unit=\"%\">7.5/15/22.5%</number>  Xuyên Giáp</armorPen> và các Kỹ Năng của bà <healing>giúp bà hồi máu bằng <number of=\"Calc_Omnivamp\" times=\"100\" unit=\"%\">15/17.5/20% (+50% × Hút Máu)</number> sát thương đã gây ra</healing>.<br><br><spellActive>Kích Hoạt</spellActive>: Ambessa trở nên <attention>Không Thể Cản Phá</attention> và dịch chuyển đến tướng địch ở xa nhất theo một đường thẳng, <status>Áp Chế</status> mục tiêu trong <number of=\"Suppress_Duration\">0.75</number> giây và sau đó quật chúng xuống mặt đất, gây <physicalDamage><number of=\"Calc_Damage\">150/250/350 (+70% SMCK cộng thêm)</number> sát thương vật lý</physicalDamage> và <status>Làm Choáng</status> chúng trong <number of=\"Stun_Duration\">0.4</number> giây."
+                }
+            },
+            "castTime": 0.7,
+            "castRange": [
+                1250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Cơ Động",
+        "Băng Vào"
+    ],
+    "since": "14.22",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01975
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AmbessaBasicAttack",
+            "castTime": 0.25,
+            "totalTime": 1.6,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "AmbessaCritAttackChained2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained1",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "AmbessaBasicAttackChained2",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

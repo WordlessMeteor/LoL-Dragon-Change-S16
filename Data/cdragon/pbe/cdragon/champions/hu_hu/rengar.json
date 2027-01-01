@@ -1,0 +1,1804 @@
+{
+    "id": 107,
+    "alias": "Rengar",
+    "name": "Rengar",
+    "title": "a büszke ragadozó",
+    "roles": [
+        "assassin",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/107.png",
+    "resource": "Kegyetlenség",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 34,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.667,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.667,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 4,
+        "moveSpeed": 345,
+        "selectionHeight": 225,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RengarPassive",
+            "name": "Láthatatlan ragadozó",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_p.png",
+            "ranks": 1,
+            "summary": "Amíg Rengar egy bokorban lapul, az alaptámadásaival a célpontjára ugorhat.\nRengar Kegyetlenség jelzőre tesz szert, amikor elsüt egy képességet. A maximális Kegyetlenség elérésekor Rengar következő képessége felerősödik.\nRengar minden egyes ellenséges hős meggyilkolásakor trófeákat gyűjt a Trófeanyakláncára, amivel bónusz sebzést szerez magának.",
+            "description": "Ha Rengar bokorban rejtőzik, ráugrik a megtámadott célpontra.\nRengar 1 Kegyetlenség jelzőre tesz szert bármely nem végső képessége használatakor. Az ugrás kezdetén a Láthatatlan ragadozó 1 Kegyetlenség jelzőt biztosít, ha a jelenlegi Kegyetlenség jelzőinek egyike sem így jött létre.\n4 Kegyetlenség elérésekor Rengar következő nem végső képessége felerősödik. Egy felerősített képesség használatakor Rengar 1.5 másodpercre 30/40/50% (Szint 1/7/13) mozgási sebességre tesz szert.\nAz egyedi kiiktatások megnövelik Rengar Trófeanyakláncból nyert sebzését.",
+            "details": "Rengar az összes Kegyetlenség jelzőjét elveszíti, ha 10 másodpercig nem vesz részt harcban.\nRengar extra sebzésre tesz szert Kha'Zix megölésekor.",
+            "markup": "Ha Rengar bokorban rejtőzik, ráugrik a megtámadott célpontra.<br><br>Rengar <keywordMajor>1 Kegyetlenség</keywordMajor> jelzőre tesz szert bármely nem végső képessége használatakor. Az ugrás kezdetén a Láthatatlan ragadozó <keywordMajor>1 Kegyetlenség</keywordMajor> jelzőt biztosít, ha a jelenlegi Kegyetlenség jelzőinek egyike sem így jött létre.<br> <br><keywordMajor><number of=\"MaxFerocity\">4</number> Kegyetlenség</keywordMajor> elérésekor Rengar következő nem végső képessége felerősödik. Egy felerősített képesség használatakor Rengar <number of=\"EmpoweredMSDuration\">1.5</number> másodpercre <speed><number of=\"EmpoweredMS\" times=\"100\" unit=\"%\">30/40/50% (Szint 1/7/13)</number> mozgási sebességre</speed> tesz szert.<br><br>Az egyedi kiiktatások megnövelik Rengar <keywordMajor>Trófeanyakláncból</keywordMajor> nyert <physicalDamage>sebzését</physicalDamage>.",
+            "values": {
+                "BonusLeapRange": [
+                    620
+                ],
+                "EmpoweredMSDuration": [
+                    1.5
+                ],
+                "InCombatTimer": [
+                    10
+                ],
+                "InCombatTimerVisual": [
+                    10
+                ],
+                "LeapFerocityGeneration": [
+                    1
+                ],
+                "MaxFerocity": [
+                    4
+                ],
+                "RengarPassiveRangeIncrease": [
+                    620
+                ]
+            },
+            "formulas": {
+                "EmpoweredMS": {
+                    "text": "30/40/50% (Szint 1/7/13)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.4,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RengarQ",
+            "name": "Vadság",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengarq.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "1 Kegyetlenség jelzőt hoz létre",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "range": [
+                450
+            ],
+            "summary": "Rengar következő támadása egy brutális szúrás, amely bónusz sebzést okoz.\nKegyetlenségi hatás: nagyobb sebzést okoz, és növeli a támadási sebességet.",
+            "description": "Rengar támadási sebessége a következő 2 támadás idejére 40%-kal nő. Az első támadás 20/55/90/125/160 (+105% sebzés) fizikai sebzést okoz.\nMaximális Kegyetlenség elérésekor: az első támadás 35–240 (Szint 1–18) (+120% sebzés) fizikai sebzést okoz, és 5 másodpercre további 50–101% (Szint 1–18) támadási sebességet biztosít Rengarnak.",
+            "details": "A képesség bónusz sebzése 60%-os hatékonyságú épületek ellen.",
+            "markup": "Rengar támadási sebessége a következő 2 támadás idejére <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number>-kal nő</attackSpeed>. Az első támadás <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+105% sebzés)</number> fizikai sebzést</physicalDamage> okoz.<br><br><keywordMajor>Maximális Kegyetlenség elérésekor:</keywordMajor> az első támadás <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Szint 1–18) (+120% sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"ASDuration\">5</number> másodpercre további <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Szint 1–18)</number> támadási sebességet</attackSpeed> biztosít Rengarnak.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "20/55/90/125/160"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    40
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BaseADRatio": [
+                    0.05
+                ],
+                "BaseADRatioTooltip": [
+                    5
+                ],
+                "BaseDamage": [
+                    20,
+                    55,
+                    90,
+                    125,
+                    160
+                ],
+                "BuffDuration": [
+                    3
+                ],
+                "EmpoweredADRatio": [
+                    0.2
+                ],
+                "TowerMod": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "EmpoweredQAS": {
+                    "text": "50–101% (Szint 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.53,
+                                0.56,
+                                0.59,
+                                0.62,
+                                0.65,
+                                0.68,
+                                0.71,
+                                0.74,
+                                0.77,
+                                0.8,
+                                0.83,
+                                0.86,
+                                0.89,
+                                0.92,
+                                0.95,
+                                0.98,
+                                1.01
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredQTotalDamage": {
+                    "text": "35–240 (Szint 1–18) (+120% sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "120% sebzés",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "QBonusDamage": {
+                    "text": "20/55/90/125/160 (+5% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "5% sebzés",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "QTotalDamage": {
+                    "text": "20/55/90/125/160 (+105% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                55,
+                                90,
+                                125,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% sebzés",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "{95c7ca04}": {
+                    "text": "12/33/54/75/96 (+3% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                12,
+                                33,
+                                54,
+                                75,
+                                96
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "3% sebzés",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                },
+                "{d4a43abe}": {
+                    "text": "35–240 (Szint 1–18) (+20% sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "{f2ca2500}": {
+                    "text": "21–144 (Szint 1–18) (+12% sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                21,
+                                30,
+                                39,
+                                48,
+                                57,
+                                66,
+                                75,
+                                84,
+                                90,
+                                96,
+                                102,
+                                108,
+                                114,
+                                120,
+                                126,
+                                132,
+                                138,
+                                144
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "12% sebzés",
+                            "values": [
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (Szint 1–18) (+140% sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% sebzés",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% sebzés",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% sebzés",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% sebzés",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (Szint 1–18) (+40% sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% sebzés",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (Szint 1–18) (+24% sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% sebzés",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar támadási sebessége a következő 2 támadás idejére 40%-kal nő. Az első támadás 20/55/90/125/160 (+110/113.75/117.5/121.25/125% sebzés) fizikai sebzést okoz.\nMaximális Kegyetlenség elérésekor: az első támadás 35–240 (Szint 1–18) (+140% sebzés) fizikai sebzést okoz, és 5 másodpercre további 50–101% (Szint 1–18) támadási sebességet biztosít Rengarnak.",
+                    "markup": "Rengar támadási sebessége a következő 2 támadás idejére <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number>-kal nő</attackSpeed>. Az első támadás <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% sebzés)</number> fizikai sebzést</physicalDamage> okoz.<br><br><keywordMajor>Maximális Kegyetlenség elérésekor:</keywordMajor> az első támadás <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Szint 1–18) (+140% sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"ASDuration\">5</number> másodpercre további <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Szint 1–18)</number> támadási sebességet</attackSpeed> biztosít Rengarnak."
+                },
+                "CHERRY": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "BaseDamage": [
+                            40,
+                            80,
+                            120,
+                            160,
+                            200
+                        ],
+                        "EmpoweredADRatio": [
+                            0.55
+                        ],
+                        "TotalADRatio": [
+                            1.05,
+                            1.1,
+                            1.15,
+                            1.2,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.55
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (Szint 1–18) (+155% sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "155% sebzés",
+                                    "values": [
+                                        1.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "40/80/120/160/200 (+5/10/15/20/25% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "5/10/15/20/25% sebzés",
+                                    "values": [
+                                        0.05,
+                                        0.1,
+                                        0.15,
+                                        0.2,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "40/80/120/160/200 (+105/110/115/120/125% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        80,
+                                        120,
+                                        160,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "105/110/115/120/125% sebzés",
+                                    "values": [
+                                        1.05,
+                                        1.1,
+                                        1.15,
+                                        1.2,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "24/48/72/96/120 (+3/6/9/12/15% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        24,
+                                        48,
+                                        72,
+                                        96,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "3/6/9/12/15% sebzés",
+                                    "values": [
+                                        0.03,
+                                        0.06,
+                                        0.09,
+                                        0.12,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (Szint 1–18) (+55% sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "55% sebzés",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (Szint 1–18) (+33% sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "33% sebzés",
+                                    "values": [
+                                        0.33
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar támadási sebessége a következő 2 támadás idejére 40%-kal nő. Az első támadás 40/80/120/160/200 (+105/110/115/120/125% sebzés) fizikai sebzést okoz.\nMaximális Kegyetlenség elérésekor: az első támadás 35–240 (Szint 1–18) (+155% sebzés) fizikai sebzést okoz, és 5 másodpercre további 50–101% (Szint 1–18) támadási sebességet biztosít Rengarnak.",
+                    "markup": "Rengar támadási sebessége a következő 2 támadás idejére <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number>-kal nő</attackSpeed>. Az első támadás <physicalDamage><number of=\"QTotalDamage\">40/80/120/160/200 (+105/110/115/120/125% sebzés)</number> fizikai sebzést</physicalDamage> okoz.<br><br><keywordMajor>Maximális Kegyetlenség elérésekor:</keywordMajor> az első támadás <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Szint 1–18) (+155% sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"ASDuration\">5</number> másodpercre további <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Szint 1–18)</number> támadási sebességet</attackSpeed> biztosít Rengarnak."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseADRatio": [
+                            0.1,
+                            0.1375,
+                            0.175,
+                            0.2125,
+                            0.25
+                        ],
+                        "EmpoweredADRatio": [
+                            0.4
+                        ],
+                        "TotalADRatio": [
+                            1.1,
+                            1.1375,
+                            1.175,
+                            1.2125,
+                            1.25
+                        ],
+                        "TotalEmpoweredADRatio": [
+                            1.4
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredQTotalDamage": {
+                            "text": "35–240 (Szint 1–18) (+140% sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "140% sebzés",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "QBonusDamage": {
+                            "text": "20/55/90/125/160 (+10/13.75/17.5/21.25/25% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "10/13.75/17.5/21.25/25% sebzés",
+                                    "values": [
+                                        0.1,
+                                        0.1375,
+                                        0.175,
+                                        0.2125,
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "QTotalDamage": {
+                            "text": "20/55/90/125/160 (+110/113.75/117.5/121.25/125% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        55,
+                                        90,
+                                        125,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "110/113.75/117.5/121.25/125% sebzés",
+                                    "values": [
+                                        1.1,
+                                        1.1375,
+                                        1.175,
+                                        1.2125,
+                                        1.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "{95c7ca04}": {
+                            "text": "12/33/54/75/96 (+6/8.25/10.5/12.75/15% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        12,
+                                        33,
+                                        54,
+                                        75,
+                                        96
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "6/8.25/10.5/12.75/15% sebzés",
+                                    "values": [
+                                        0.06,
+                                        0.0825,
+                                        0.105,
+                                        0.1275,
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{d4a43abe}": {
+                            "text": "35–240 (Szint 1–18) (+40% sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        35,
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220,
+                                        230,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "40% sebzés",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f2ca2500}": {
+                            "text": "21–144 (Szint 1–18) (+24% sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        21,
+                                        30,
+                                        39,
+                                        48,
+                                        57,
+                                        66,
+                                        75,
+                                        84,
+                                        90,
+                                        96,
+                                        102,
+                                        108,
+                                        114,
+                                        120,
+                                        126,
+                                        132,
+                                        138,
+                                        144
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "24% sebzés",
+                                    "values": [
+                                        0.24
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar támadási sebessége a következő 2 támadás idejére 40%-kal nő. Az első támadás 20/55/90/125/160 (+110/113.75/117.5/121.25/125% sebzés) fizikai sebzést okoz.\nMaximális Kegyetlenség elérésekor: az első támadás 35–240 (Szint 1–18) (+140% sebzés) fizikai sebzést okoz, és 5 másodpercre további 50–101% (Szint 1–18) támadási sebességet biztosít Rengarnak.",
+                    "markup": "Rengar támadási sebessége a következő 2 támadás idejére <attackSpeed><number of=\"ASBonus\" unit=\"%\">40%</number>-kal nő</attackSpeed>. Az első támadás <physicalDamage><number of=\"QTotalDamage\">20/55/90/125/160 (+110/113.75/117.5/121.25/125% sebzés)</number> fizikai sebzést</physicalDamage> okoz.<br><br><keywordMajor>Maximális Kegyetlenség elérésekor:</keywordMajor> az első támadás <physicalDamage><number of=\"EmpoweredQTotalDamage\">35–240 (Szint 1–18) (+140% sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"ASDuration\">5</number> másodpercre további <attackSpeed><number of=\"EmpoweredQAS\" times=\"100\" unit=\"%\">50–101% (Szint 1–18)</number> támadási sebességet</attackSpeed> biztosít Rengarnak."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RengarW",
+            "name": "Csataüvöltés",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_w.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "1 Kegyetlenség jelzőt hoz létre",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                16,
+                14.5,
+                13,
+                11.5,
+                10
+            ],
+            "range": [
+                450
+            ],
+            "summary": "Rengar csataüvöltést hallat, amellyel sebzést okoz az ellenségnek, és visszanyeri a közelmúltban elvesztett életerő egy részét.\nKegyetlenségi hatás: megszünteti a tömegirányító hatásokat.",
+            "description": "Rengar felüvölt, amivel 50/80/110/140/170 (+80% varázserő) varázssebzést okoz a közelben tartózkodó ellenfeleknek, és életerőként nyeri vissza az előző 1.5 másodpercben elszenvedett sebzés 50%-át.\nMaximális Kegyetlenség elérésekor: 50–220 (Szint 1–18) (+80% varázserő) varázssebzést okoz, és megszabadítja Rengart minden tömegirányító hatástól.",
+            "details": "További 65–130 (Szint 1–18) varázssebzést okoz a dzsungelszörnyeknek. A dzsungelszörnyektől elszenvedett sebzés 100%-át visszatölti.",
+            "markup": "Rengar felüvölt, amivel <magicDamage><number of=\"TotalDamage\">50/80/110/140/170 (+80% varázserő)</number> varázssebzést</magicDamage> okoz a közelben tartózkodó ellenfeleknek, és életerőként nyeri vissza az előző <number of=\"HealingWindow\">1.5</number> másodpercben elszenvedett sebzés <healing><number of=\"DamagePercentageHealed\" unit=\"%\">50%</number>-át</healing>.<br><br><keywordMajor>Maximális Kegyetlenség elérésekor:</keywordMajor> <magicDamage><number of=\"TotalDamageEmpowered\">50–220 (Szint 1–18) (+80% varázserő)</number> varázssebzést</magicDamage> okoz, és megszabadítja Rengart minden tömegirányító hatástól.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "16/14.5/13/11.5/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "CCImmuneDuration": [
+                    1.5
+                ],
+                "DamagePercentageHealed": [
+                    50
+                ],
+                "EmpoweredAPRatio": [
+                    0.8
+                ],
+                "HealingWindow": [
+                    1.5
+                ],
+                "MonsterHealingMod": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusMonsterDamage": {
+                    "text": "65–130 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                65,
+                                68.8235,
+                                72.6471,
+                                76.4706,
+                                80.2941,
+                                84.1176,
+                                87.9412,
+                                91.7647,
+                                95.5882,
+                                99.4118,
+                                103.235,
+                                107.059,
+                                110.882,
+                                114.706,
+                                118.529,
+                                122.353,
+                                126.176,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/80/110/140/170 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageEmpowered": {
+                    "text": "50–220 (Szint 1–18) (+80% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.2
+                        ],
+                        "BaseDamage": [
+                            60,
+                            100,
+                            140,
+                            180,
+                            220
+                        ],
+                        "DamagePercentageHealed": [
+                            60
+                        ],
+                        "EmpoweredAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/100/140/180/220 (+120% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        100,
+                                        140,
+                                        180,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% varázserő",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageEmpowered": {
+                            "text": "50–220 (Szint 1–18) (+120% varázserő)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        60,
+                                        70,
+                                        80,
+                                        90,
+                                        100,
+                                        110,
+                                        120,
+                                        130,
+                                        140,
+                                        150,
+                                        160,
+                                        170,
+                                        180,
+                                        190,
+                                        200,
+                                        210,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% varázserő",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar felüvölt, amivel 60/100/140/180/220 (+120% varázserő) varázssebzést okoz a közelben tartózkodó ellenfeleknek, és életerőként nyeri vissza az előző 1.5 másodpercben elszenvedett sebzés 60%-át.\nMaximális Kegyetlenség elérésekor: 50–220 (Szint 1–18) (+120% varázserő) varázssebzést okoz, és megszabadítja Rengart minden tömegirányító hatástól.",
+                    "markup": "Rengar felüvölt, amivel <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+120% varázserő)</number> varázssebzést</magicDamage> okoz a közelben tartózkodó ellenfeleknek, és életerőként nyeri vissza az előző <number of=\"HealingWindow\">1.5</number> másodpercben elszenvedett sebzés <healing><number of=\"DamagePercentageHealed\" unit=\"%\">60%</number>-át</healing>.<br><br><keywordMajor>Maximális Kegyetlenség elérésekor:</keywordMajor> <magicDamage><number of=\"TotalDamageEmpowered\">50–220 (Szint 1–18) (+120% varázserő)</number> varázssebzést</magicDamage> okoz, és megszabadítja Rengart minden tömegirányító hatástól."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RengarE",
+            "name": "Boladobás",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_e.png",
+            "ranks": 5,
+            "cooldown": [
+                0.25
+            ],
+            "costText": "1 Kegyetlenség jelzőt hoz létre",
+            "charges": [
+                1
+            ],
+            "recharge": [
+                10
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Rengar elhajít egy bolát, amellyel egy kis időre lelassítja az elsőként eltalált ellenfelet.\nKegyetlenségi hatás: mozgásképtelenné teszi a célpontot.",
+            "description": "Rengar elhajít egy bolát, amely 55/100/145/190/235 (+80% bónusz sebzés) fizikai sebzést okoz az első eltalált ellenfélnek, felfedi őt, valamint 1.75 másodpercre 30/45/60/75/90%-kal lelassítja.\nMaximális Kegyetlenség elérésekor: 50–305 (Szint 1–18) (+80% bónusz sebzés) fizikai sebzést okoz, és 1.75 másodpercre mozgásképtelenné teszi az eltalált ellenfelet.",
+            "details": "2 másodpercre felfedi az ellenfeleket.\nA Boladobásnak nincs elsütési ideje ugrás közben.",
+            "markup": "Rengar elhajít egy bolát, amely <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+80% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek, felfedi őt, valamint <number of=\"CCDuration\">1.75</number> másodpercre <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number>-kal <status>lelassítja</status>.<br><br><keywordMajor>Maximális Kegyetlenség elérésekor:</keywordMajor> <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (Szint 1–18) (+80% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"CCDuration\">1.75</number> másodpercre <status>mozgásképtelenné</status> teszi az eltalált ellenfelet.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "55/100/145/190/235"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "30/45/60/75/90%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    55,
+                    100,
+                    145,
+                    190,
+                    235
+                ],
+                "BonusADRatio": [
+                    0.8
+                ],
+                "CCDuration": [
+                    1.75
+                ],
+                "RevealDuration": [
+                    2
+                ],
+                "SlowAmount": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "55/100/145/190/235 (+80% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                100,
+                                145,
+                                190,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% bónusz sebzés",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "50–305 (Szint 1–18) (+80% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                65,
+                                80,
+                                95,
+                                110,
+                                125,
+                                140,
+                                155,
+                                170,
+                                185,
+                                200,
+                                215,
+                                230,
+                                245,
+                                260,
+                                275,
+                                290,
+                                305
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% bónusz sebzés",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bónusz sebzés",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (Szint 1–18) (+100% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bónusz sebzés",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar elhajít egy bolát, amely 55/100/145/190/235 (+100% bónusz sebzés) fizikai sebzést okoz az első eltalált ellenfélnek, felfedi őt, valamint 1.75 másodpercre 30/45/60/75/90%-kal lelassítja.\nMaximális Kegyetlenség elérésekor: 50–305 (Szint 1–18) (+100% bónusz sebzés) fizikai sebzést okoz, és 1.75 másodpercre mozgásképtelenné teszi az eltalált ellenfelet.",
+                    "markup": "Rengar elhajít egy bolát, amely <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek, felfedi őt, valamint <number of=\"CCDuration\">1.75</number> másodpercre <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number>-kal <status>lelassítja</status>.<br><br><keywordMajor>Maximális Kegyetlenség elérésekor:</keywordMajor> <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (Szint 1–18) (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"CCDuration\">1.75</number> másodpercre <status>mozgásképtelenné</status> teszi az eltalált ellenfelet."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "55/100/145/190/235 (+100% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        55,
+                                        100,
+                                        145,
+                                        190,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bónusz sebzés",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "50–305 (Szint 1–18) (+100% bónusz sebzés)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        50,
+                                        65,
+                                        80,
+                                        95,
+                                        110,
+                                        125,
+                                        140,
+                                        155,
+                                        170,
+                                        185,
+                                        200,
+                                        215,
+                                        230,
+                                        245,
+                                        260,
+                                        275,
+                                        290,
+                                        305
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% bónusz sebzés",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rengar elhajít egy bolát, amely 55/100/145/190/235 (+100% bónusz sebzés) fizikai sebzést okoz az első eltalált ellenfélnek, felfedi őt, valamint 1.75 másodpercre 30/45/60/75/90%-kal lelassítja.\nMaximális Kegyetlenség elérésekor: 50–305 (Szint 1–18) (+100% bónusz sebzés) fizikai sebzést okoz, és 1.75 másodpercre mozgásképtelenné teszi az eltalált ellenfelet.",
+                    "markup": "Rengar elhajít egy bolát, amely <physicalDamage><number of=\"TotalDamage\">55/100/145/190/235 (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz az első eltalált ellenfélnek, felfedi őt, valamint <number of=\"CCDuration\">1.75</number> másodpercre <number of=\"SlowAmount\" unit=\"%\">30/45/60/75/90%</number>-kal <status>lelassítja</status>.<br><br><keywordMajor>Maximális Kegyetlenség elérésekor:</keywordMajor> <physicalDamage><number of=\"TotalEmpoweredDamage\">50–305 (Szint 1–18) (+100% bónusz sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"CCDuration\">1.75</number> másodpercre <status>mozgásképtelenné</status> teszi az eltalált ellenfelet."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "RengarEMis",
+                    "speed": 1500,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RengarR",
+            "name": "A vadászat izgalma",
+            "icon": "game/assets/characters/rengar/hud/icons2d/rengar_r.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "costText": "Nincs költsége",
+            "range": [
+                2500,
+                3000,
+                3500
+            ],
+            "summary": "Rengar aktiválja ragadozóösztönét, álcázza magát, és maga körül egy széles körben felfedi a legközelebbi ellenséges hőst. A Vadászat izgalma során megnő Rengar mozgási sebessége, és a felfedett ellenfélre vetheti magát, csökkentve annak páncélját akkor is, ha nem egy bokorból indult.",
+            "description": "Passzív: Rengar akkor is ráugrik az ellenfeleire, amikor álcázva van.\nAktív: Rengar 12/16/20 másodpercre további 40/50/60% mozgási sebességre tesz szert, illetve Igazlátással felfed egy kis területet a legközelebbi ellenséges hős körül.\n2 másodperc eltelte után Rengar álcázza magát, és rávetheti magát egy ellenfélre anélkül is, hogy elbújna egy bokorban. Amikor Rengar ráugrik a legközelebbi hősre, további 100% sebzés fizikai sebzést okoz neki, a célpont 4 másodpercre 15/20/25 páncélt veszít, és véget ér a képesség.",
+            "details": "Az álcázott egységek csak akkor válnak láthatóvá, ha egy ellenséges hős az észlelési hatókörükön belül tartózkodik.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Rengar akkor is ráugrik az ellenfeleire, amikor <keywordStealth>álcázva</keywordStealth> van.<br><br><spellActive>Aktív:</spellActive> Rengar <number of=\"StealthDuration\">12/16/20</number> másodpercre további <speed><number of=\"StealthMS\" unit=\"%\">40/50/60%</number> mozgási sebességre</speed> tesz szert, illetve <keywordStealth>Igazlátással</keywordStealth> felfed egy kis területet a legközelebbi ellenséges hős körül.<br><br><number of=\"FadeTime\">2</number> másodperc eltelte után Rengar <keywordStealth>álcázza</keywordStealth> magát, és rávetheti magát egy ellenfélre anélkül is, hogy elbújna egy bokorban. Amikor Rengar ráugrik a legközelebbi hősre, további <physicalDamage><number of=\"BonusDamage\">100% sebzés</number> fizikai sebzést</physicalDamage> okoz neki, a célpont <number of=\"ArmorShredDuration\">4</number> másodpercre <scaleArmor><number of=\"ArmorShred\">15/20/25</number> páncélt</scaleArmor> veszít, és véget ér a képesség.",
+            "levelUp": [
+                {
+                    "name": "Páncélcsökkentés",
+                    "text": "15/20/25"
+                },
+                {
+                    "name": "Időtartam",
+                    "text": "12/16/20"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Nyomkövetési hatótáv",
+                    "text": "2500/3000/3500"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    15,
+                    20,
+                    25
+                ],
+                "ArmorShredDuration": [
+                    4
+                ],
+                "EnemyDetectionRange": [
+                    1600
+                ],
+                "FadeTime": [
+                    2
+                ],
+                "LeapRange": [
+                    725
+                ],
+                "SelfRevealRange": [
+                    750
+                ],
+                "SelfVisionRange": [
+                    2500,
+                    3000,
+                    3500
+                ],
+                "StealthDuration": [
+                    12,
+                    16,
+                    20
+                ],
+                "StealthMS": [
+                    40,
+                    50,
+                    60
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "100% sebzés",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StealthMS": [
+                            50,
+                            70,
+                            90
+                        ]
+                    },
+                    "description": "Passzív: Rengar akkor is ráugrik az ellenfeleire, amikor álcázva van.\nAktív: Rengar 12/16/20 másodpercre további 50/70/90% mozgási sebességre tesz szert, illetve Igazlátással felfed egy kis területet a legközelebbi ellenséges hős körül.\n2 másodperc eltelte után Rengar álcázza magát, és rávetheti magát egy ellenfélre anélkül is, hogy elbújna egy bokorban. Amikor Rengar ráugrik a legközelebbi hősre, további 100% sebzés fizikai sebzést okoz neki, a célpont 4 másodpercre 15/20/25 páncélt veszít, és véget ér a képesség.",
+                    "markup": "<spellPassive>Passzív:</spellPassive> Rengar akkor is ráugrik az ellenfeleire, amikor <keywordStealth>álcázva</keywordStealth> van.<br><br><spellActive>Aktív:</spellActive> Rengar <number of=\"StealthDuration\">12/16/20</number> másodpercre további <speed><number of=\"StealthMS\" unit=\"%\">50/70/90%</number> mozgási sebességre</speed> tesz szert, illetve <keywordStealth>Igazlátással</keywordStealth> felfed egy kis területet a legközelebbi ellenséges hős körül.<br><br><number of=\"FadeTime\">2</number> másodperc eltelte után Rengar <keywordStealth>álcázza</keywordStealth> magát, és rávetheti magát egy ellenfélre anélkül is, hogy elbújna egy bokorban. Amikor Rengar ráugrik a legközelebbi hősre, további <physicalDamage><number of=\"BonusDamage\">100% sebzés</number> fizikai sebzést</physicalDamage> okoz neki, a célpont <number of=\"ArmorShredDuration\">4</number> másodpercre <scaleArmor><number of=\"ArmorShred\">15/20/25</number> páncélt</scaleArmor> veszít, és véget ér a képesség."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                2500,
+                3000,
+                3500
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Láthatatlanság",
+        "Hirtelen sebzés"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.02211
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RengarBasicAttack",
+            "probability": 0.45,
+            "castTime": 0.3,
+            "totalTime": 1.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RengarCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "probability": 0.45
+        },
+        {
+            "kind": "extra",
+            "probability": 0.1
+        },
+        {
+            "kind": "extra",
+            "spell": "RengarPassiveAttack",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

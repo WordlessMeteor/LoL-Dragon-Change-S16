@@ -1,0 +1,1010 @@
+{
+    "id": 412,
+    "alias": "Thresh",
+    "name": "锤石",
+    "title": "魂锁典狱长",
+    "roles": [
+        "support",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/412.png",
+    "resource": "法力",
+    "stats": {
+        "acquisitionRange": 475,
+        "armor": 33,
+        "attackDamage": 54,
+        "attackDamagePerLevel": 2.2,
+        "attackRange": 450,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 36,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 120,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.55,
+        "mana": 274,
+        "manaPerLevel": 44,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 150,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "ThreshPassiveSouls",
+            "name": "地狱诅咒",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_passive.png",
+            "ranks": 1,
+            "summary": "锤石可以收割那些死在他身边的敌人们的灵魂，从而为他提供护甲和法术强度。",
+            "description": "锤石在走过已死敌人身边的时候，会收集他们的灵魂。每个灵魂为他提供1护甲和1法术强度。",
+            "details": "当前灵魂加成：1/层 法术强度，1/层护甲\n英雄和大型小兵总会掉落一个灵魂，而小型小兵和野怪只会有时掉落一个。史诗级野怪掉落2个灵魂。",
+            "markup": "锤石在走过已死敌人身边的时候，会收集他们的<keywordMajor>灵魂</keywordMajor>。每个<keywordMajor>灵魂</keywordMajor>为他提供<scaleArmor><number of=\"StatValuePerSoul\">1</number>护甲</scaleArmor>和<scaleAP><number of=\"StatValuePerSoul\">1</number>法术强度</scaleAP>。",
+            "values": {
+                "SoulsToGainOnPickUp": [
+                    1
+                ],
+                "StatValuePerSoul": [
+                    1
+                ]
+            },
+            "formulas": {
+                "CurrentSoulBonus": {
+                    "text": "1/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1/层",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "BRAWL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                },
+                "NEXUSBLITZ": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ONEFORALL": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "ULTBOOK": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            2
+                        ]
+                    }
+                },
+                "URF": {
+                    "values": {
+                        "SoulsToGainOnPickUp": [
+                            3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "ThreshQ",
+            "name": "死亡判决",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q.png",
+            "ranks": 5,
+            "cooldown": [
+                19,
+                16.5,
+                14,
+                11.5,
+                9
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 法力",
+            "range": [
+                1075
+            ],
+            "summary": "在激活时，锤石会绑住一名敌方目标，并将该目标拉向锤石。再次激活此技能，会将锤石拉向该目标。",
+            "description": "锤石投出他的镰刀，晕眩命中的第一个单位并将其拉拽向锤石1.5秒。镰刀造成100/150/200/250/300 (+90% 法术强度)魔法伤害并且还会在持续期间提供真实视野。\n锤石可以再次施放这个技能来将自身拉拽到敌人处。\n如果这个技能命中了，那么它的冷却时间缩短2秒。",
+            "markup": "锤石投出他的镰刀，<status>晕眩</status>命中的第一个单位并将其<status>拉拽</status>向锤石<number of=\"TauntLength\">1.5</number>秒。镰刀造成<magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+90% 法术强度)</number>魔法伤害</magicDamage>并且还会在持续期间提供<keywordStealth>真实视野</keywordStealth>。<br><br>锤石可以<recast>再次施放</recast>这个技能来将自身拉拽到敌人处。<br><br>如果这个技能命中了，那么它的冷却时间缩短<number of=\"HitBonusCooldown\">2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "19/16.5/14/11.5/9"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "HitBonusCooldown": [
+                    2
+                ],
+                "SlowPercent": [
+                    75
+                ],
+                "TauntLength": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+90% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% 法术强度",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/150/200/250/300 (+130% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% 法术强度",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "锤石投出他的镰刀，晕眩命中的第一个单位并将其拉拽向锤石1.5秒。镰刀造成100/150/200/250/300 (+130% 法术强度)魔法伤害并且还会在持续期间提供真实视野。\n锤石可以再次施放这个技能来将自身拉拽到敌人处。\n如果这个技能命中了，那么它的冷却时间缩短2秒。",
+                    "markup": "锤石投出他的镰刀，<status>晕眩</status>命中的第一个单位并将其<status>拉拽</status>向锤石<number of=\"TauntLength\">1.5</number>秒。镰刀造成<magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+130% 法术强度)</number>魔法伤害</magicDamage>并且还会在持续期间提供<keywordStealth>真实视野</keywordStealth>。<br><br>锤石可以<recast>再次施放</recast>这个技能来将自身拉拽到敌人处。<br><br>如果这个技能命中了，那么它的冷却时间缩短<number of=\"HitBonusCooldown\">2</number>秒。"
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "ThreshQLeap",
+                    "name": "追魂索命",
+                    "icon": "game/assets/characters/thresh/hud/icons2d/thresh_q3.png",
+                    "ranks": 5,
+                    "range": [
+                        975
+                    ],
+                    "description": "锤石将自己拉向被钩中的那个可怜的灵魂。",
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "ThreshQMissile",
+                            "speed": 1900,
+                            "width": 70,
+                            "castRange": [
+                                1100
+                            ]
+                        },
+                        {
+                            "spell": "ThreshQPullMissile",
+                            "speed": 1000,
+                            "width": 85,
+                            "castRange": [
+                                2000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        975
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "ThreshQMissile",
+                    "speed": 1900,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "ThreshQPullMissile",
+                    "speed": 1000,
+                    "width": 85,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "ThreshW",
+            "name": "魂引之灯",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_w.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 法力",
+            "range": [
+                950
+            ],
+            "summary": "锤石扔出一个灯笼来为周围友军武装一层抵挡伤害的护盾。友军可以通过点击灯笼来冲到锤石身边。",
+            "description": "锤石扔出他的灯笼，允许一名友军点击它来冲刺到锤石处。\n灯笼也会提供持续4秒的50/70/90/110/130 (+2/层)护盾值给锤石和前去触摸灯笼的第一个友方英雄。",
+            "details": "护盾值受益于已收集的灵魂数量。锤石可以用他的灯笼来拾取灵魂。",
+            "markup": "锤石扔出他的灯笼，允许一名友军点击它来冲刺到锤石处。<br><br>灯笼也会提供持续<number of=\"ShieldDuration\">4</number>秒的<shield><number of=\"TotalShield\">50/70/90/110/130 (+2/层)</number>护盾值</shield>给锤石和前去触摸灯笼的第一个友方英雄。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseShieldValue": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "LanternDuration": [
+                    6
+                ],
+                "ShieldDuration": [
+                    4
+                ],
+                "ShieldPerSoul": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "50/70/90/110/130 (+2/层)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "2/层",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "ThreshWLanternOut",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "ThreshWLanternReturn",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "ThreshE",
+            "name": "厄运钟摆",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.25,
+                11.5,
+                10.75,
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 法力",
+            "range": [
+                500
+            ],
+            "summary": "锤石会提升攻击伤害，攻击的间歇期越久伤害值越高。在激活此技能时，锤石会挥舞他的锁链，将命中的所有敌人带向锁链挥舞的方向。",
+            "description": "被动：锤石的攻击造成额外伤害，伤害值基于与他最后一次攻击相隔的时间。造成1.7/层到90/120/150/180/210% 攻击力 (+1.7/层)魔法伤害。\n主动：锤石挥舞他的锁链，沿挥舞的方向拉拽或推挤敌人。还会对命中的敌人们造成持续1秒的20/25/30/35/40%减速和65/110/155/200/245 (+60% 法术强度)魔法伤害。",
+            "details": "被动伤害受益于已收集的灵魂数量。",
+            "markup": "<spellPassive>被动：</spellPassive>锤石的攻击造成额外伤害，伤害值基于与他最后一次攻击相隔的时间。造成<magicDamage><number of=\"PAttackDamageMin\">1.7/层</number></magicDamage>到<magicDamage><number of=\"PAttackDamageMax\">90/120/150/180/210% 攻击力 (+1.7/层)</number>魔法伤害</magicDamage>。<br><br><spellActive>主动：</spellActive>锤石挥舞他的锁链，沿挥舞的方向<status>拉拽</status>或<status>推挤</status>敌人。还会对命中的敌人们造成持续<number of=\"SlowDuration\">1</number>秒的<number of=\"ActiveSlowPercentage\" unit=\"%\">20/25/30/35/40%</number><status>减速</status>和<magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+60% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "被动伤害",
+                    "text": "90/120/150/180/210%"
+                },
+                {
+                    "name": "主动伤害",
+                    "text": "65/110/155/200/245"
+                },
+                {
+                    "name": "减速",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "法力消耗",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "13/12.25/11.5/10.75/10"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "ActiveBaseDamage": [
+                    65,
+                    110,
+                    155,
+                    200,
+                    245
+                ],
+                "ActiveSlowPercentage": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "DmgPerSoul": [
+                    1.7
+                ],
+                "FullChargeDuration": [
+                    10
+                ],
+                "Icon1ThresholdPercentage": [
+                    0.3
+                ],
+                "Icon2ThresholdPercentage": [
+                    0.6
+                ],
+                "Icon3ThresholdPercentage": [
+                    0.975
+                ],
+                "PassiveADRatio": [
+                    90,
+                    120,
+                    150,
+                    180,
+                    210
+                ],
+                "PassiveADRatioTT": [
+                    0.9,
+                    1.2,
+                    1.5,
+                    1.8,
+                    2.1
+                ],
+                "PassiveDmgPerSoul": [
+                    1.5
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "PAttackDamageMax": {
+                    "text": "90/120/150/180/210% 攻击力 (+1.7/层)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "90/120/150/180/210% 攻击力",
+                            "values": [
+                                0.9,
+                                1.2,
+                                1.5,
+                                1.8,
+                                2.1
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "1.7/层",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "PAttackDamageMin": {
+                    "text": "1.7/层",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1.7/层",
+                            "values": [
+                                1.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "65/110/155/200/245 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                110,
+                                155,
+                                200,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.9
+                        ],
+                        "FullChargeDuration": [
+                            5
+                        ],
+                        "PassiveADRatio": [
+                            100,
+                            150,
+                            200,
+                            250,
+                            300
+                        ],
+                        "PassiveADRatioTT": [
+                            1,
+                            1.5,
+                            2,
+                            2.5,
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "PAttackDamageMax": {
+                            "text": "100/150/200/250/300% 攻击力 (+1.7/层)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "100/150/200/250/300% 攻击力",
+                                    "values": [
+                                        1,
+                                        1.5,
+                                        2,
+                                        2.5,
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "stacks",
+                                    "text": "1.7/层",
+                                    "values": [
+                                        1.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "65/110/155/200/245 (+90% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        65,
+                                        110,
+                                        155,
+                                        200,
+                                        245
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% 法术强度",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被动：锤石的攻击造成额外伤害，伤害值基于与他最后一次攻击相隔的时间。造成1.7/层到100/150/200/250/300% 攻击力 (+1.7/层)魔法伤害。\n主动：锤石挥舞他的锁链，沿挥舞的方向拉拽或推挤敌人。还会对命中的敌人们造成持续1秒的20/25/30/35/40%减速和65/110/155/200/245 (+90% 法术强度)魔法伤害。",
+                    "markup": "<spellPassive>被动：</spellPassive>锤石的攻击造成额外伤害，伤害值基于与他最后一次攻击相隔的时间。造成<magicDamage><number of=\"PAttackDamageMin\">1.7/层</number></magicDamage>到<magicDamage><number of=\"PAttackDamageMax\">100/150/200/250/300% 攻击力 (+1.7/层)</number>魔法伤害</magicDamage>。<br><br><spellActive>主动：</spellActive>锤石挥舞他的锁链，沿挥舞的方向<status>拉拽</status>或<status>推挤</status>敌人。还会对命中的敌人们造成持续<number of=\"SlowDuration\">1</number>秒的<number of=\"ActiveSlowPercentage\" unit=\"%\">20/25/30/35/40%</number><status>减速</status>和<magicDamage><number of=\"TotalDamage\">65/110/155/200/245 (+90% 法术强度)</number>魔法伤害</magicDamage>。"
+                }
+            },
+            "castTime": 0.3889,
+            "missiles": [
+                {
+                    "spell": "ThreshEMissile1",
+                    "speed": 2000,
+                    "width": 110,
+                    "castRange": [
+                        1075
+                    ]
+                }
+            ],
+            "castRange": [
+                20000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "ThreshRPenta",
+            "name": "幽冥监牢",
+            "icon": "game/assets/characters/thresh/hud/icons2d/thresh_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 法力",
+            "range": [
+                450
+            ],
+            "summary": "构建一座监牢，其墙壁在被敌方单位打破时对该敌方单位造成伤害和减速效果。",
+            "description": "锤石生成一个由灵魂墙体组成的监牢，对英雄造成持续2秒的99%减速和200/350/500 (+100% 法术强度)魔法伤害。墙体一经碰撞就会被打破，并且一旦被打破一面墙体，剩余的就不会造成伤害且减速时长减半。",
+            "markup": "锤石生成一个由灵魂墙体组成的监牢，对英雄造成持续<number of=\"SlowDuration\">2</number>秒的<number of=\"SlowAmount\" unit=\"%\">99%</number><status>减速</status>和<magicDamage><number of=\"TotalDamage\">200/350/500 (+100% 法术强度)</number>魔法伤害</magicDamage>。墙体一经碰撞就会被打破，并且一旦被打破一面墙体，剩余的就不会造成伤害且<status>减速</status>时长减半。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "200/350/500"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "Damage": [
+                    200,
+                    350,
+                    500
+                ],
+                "SlowAmount": [
+                    99
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "ThreshRCageRadius": [
+                    400
+                ],
+                "ThreshRWallLength": [
+                    470.228
+                ],
+                "ThreshRWallThickness": [
+                    30
+                ],
+                "WallDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/350/500 (+100% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% 法术强度",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.3
+                        ],
+                        "Damage": [
+                            350,
+                            500,
+                            650
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "350/500/650 (+130% 法术强度)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        500,
+                                        650
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "130% 法术强度",
+                                    "values": [
+                                        1.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "锤石生成一个由灵魂墙体组成的监牢，对英雄造成持续2秒的99%减速和350/500/650 (+130% 法术强度)魔法伤害。墙体一经碰撞就会被打破，并且一旦被打破一面墙体，剩余的就不会造成伤害且减速时长减半。",
+                    "markup": "锤石生成一个由灵魂墙体组成的监牢，对英雄造成持续<number of=\"SlowDuration\">2</number>秒的<number of=\"SlowAmount\" unit=\"%\">99%</number><status>减速</status>和<magicDamage><number of=\"TotalDamage\">350/500/650 (+130% 法术强度)</number>魔法伤害</magicDamage>。墙体一经碰撞就会被打破，并且一旦被打破一面墙体，剩余的就不会造成伤害且<status>减速</status>时长减半。"
+                }
+            },
+            "castTime": 0.45,
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 3
+    },
+    "tags": [
+        "先手发起者",
+        "友军保护"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.0675
+        }
+    ],
+    "attack": {
+        "castTime": 0.38333333
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "ThreshBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "ThreshBasicAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1M",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1S",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack1SFast"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2L"
+        },
+        {
+            "kind": "extra",
+            "spell": "ThreshBasicAttack2M",
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "新手教程 第一部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "新手教程 第二部分"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "新手教程 第三部分"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "训练模式"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "极地大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "大对决"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "云顶之弈"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "斗魂竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典召唤师峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "红月决"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "末日人工智能"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "冰雪无限火力"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "克隆大作战"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极魔典"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日人工智能 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日人工智能 - 维迦的邪咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日人工智能 - 维迦的末日厄咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "魄罗大乱斗"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,650 @@
+{
+    "id": 60072,
+    "alias": "Jade_Skarner",
+    "name": "史加纳",
+    "title": "水晶战蝎",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60072.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 26.8,
+        "armorPerLevel": 3.8,
+        "attackDamage": 58.3,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 536,
+        "healthPerLevel": 96,
+        "healthRegen": 1.67,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 245,
+        "manaPerLevel": 40,
+        "manaRegen": 1.38,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SkarnerPassive",
+            "name": "充能",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerenergize.png",
+            "ranks": 1,
+            "summary": "普攻会缩短所有技能的冷却时间。此效果对英雄更强。",
+            "description": "普攻会使所有技能的冷却时间缩短0.5秒。攻击英雄时，冷却缩减为1秒。",
+            "details": "我该往哪里走？我的约德尔骑手不见了……",
+            "markup": "普攻会使所有技能的冷却时间缩短<number of=\"CooldownReduction\">0.5</number>秒。攻击英雄时，冷却缩减为<number of=\"ChampionCooldownReduction\">1</number>秒。",
+            "values": {
+                "ChampionCooldownReduction": [
+                    1
+                ],
+                "CooldownReduction": [
+                    0.5
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SkarnerQ",
+            "name": "水晶横扫",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnervirulentslash.png",
+            "ranks": 5,
+            "cooldown": [
+                3.5
+            ],
+            "cost": [
+                20,
+                22,
+                24,
+                26,
+                28
+            ],
+            "costText": "20/22/24/26/28 魔力",
+            "range": [
+                325
+            ],
+            "summary": "史加纳挥舞双钳，对附近所有敌人造成物理伤害。如果命中单位，则会为自身注入持续数秒的水晶能量。如果在水晶能量强化期间再次施放“水晶横扫”，则会造成额外魔法伤害并减速所有命中的目标。",
+            "description": "史加纳对附近所有敌人造成25/40/55/70/85 (+80% 额外攻击力)物理伤害，如果命中目标，则会为自己注入水晶能量，持续5秒。\n当史加纳处于充能状态时，水晶横扫会造成24/36/48/60/72 (+40% 法术强度)额外魔法伤害和25/30/35/40/45%减速效果，持续2秒。",
+            "markup": "史加纳对附近所有敌人造成<physicalDamage><number of=\"TotalBaseDamage\">25/40/55/70/85 (+80% 额外攻击力)</number>物理伤害</physicalDamage>，如果命中目标，则会为自己注入<keywordMajor>水晶能量</keywordMajor>，持续<number of=\"CrystalEnergyDuration\">5</number>秒。<br><br>当史加纳处于充能状态时，<spellName>水晶横扫</spellName>会造成<magicDamage><number of=\"TotalProcDamage\">24/36/48/60/72 (+40% 法术强度)</number>额外魔法伤害</magicDamage>和<number of=\"SlowPercent\" times=\"-100\" unit=\"%\">25/30/35/40/45%</number><status>减速</status>效果，持续<number of=\"SlowDuration\">2</number>秒。",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "额外伤害",
+                    "text": "24/36/48/60/72"
+                },
+                {
+                    "name": "缓速",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "20/22/24/26/28"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "CrystalEnergyDuration": [
+                    5
+                ],
+                "ProcDamage": [
+                    24,
+                    36,
+                    48,
+                    60,
+                    72
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.25,
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45
+                ]
+            },
+            "formulas": {
+                "TotalBaseDamage": {
+                    "text": "25/40/55/70/85 (+80% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% 额外攻击力",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalProcDamage": {
+                    "text": "24/36/48/60/72 (+40% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                36,
+                                48,
+                                60,
+                                72
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 法术强度",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                325
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SkarnerW",
+            "name": "结晶骨骼",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerexoskeleton.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 魔力",
+            "range": [
+                700
+            ],
+            "summary": "史加纳获得一道护盾，护盾持续期间，他的移动速度和攻击速度都会提升。",
+            "description": "史加纳获得一道可吸收70/115/160/205/250 (+60% 法术强度)伤害的护盾，持续6秒。护盾持续期间，史加纳获得30/35/40/45/50%攻击速度和15/17/19/21/23%移动速度。",
+            "markup": "史加纳获得一道可吸收<number of=\"{b7ea64af}\">70/115/160/205/250 (+60% 法术强度)</number>伤害的<shield>护盾</shield>，持续<number of=\"ShieldDuration\">6</number>秒。护盾持续期间，史加纳获得<attackSpeed><number of=\"ASBonus\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>攻击速度</attackSpeed>和<speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">15/17/19/21/23%</number>移动速度</speed>。",
+            "levelUp": [
+                {
+                    "name": "护盾值",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "15/17/19/21/23%"
+                },
+                {
+                    "name": "攻击速度",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ASBonus": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "MSBonus": [
+                    0.15,
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "baseBlockDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ]
+            },
+            "formulas": {
+                "{b7ea64af}": {
+                    "text": "70/115/160/205/250 (+60% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 法术强度",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SkarnerW",
+                    "speed": 1650,
+                    "width": 200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SkarnerE",
+            "name": "水晶尘爆",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerfracture.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 魔力",
+            "range": [
+                800
+            ],
+            "summary": "史加纳召唤一股水晶能量，对命中的敌人造成伤害并将其标记。攻击敌人会消耗标记并为史加纳提供治疗。击杀目标也会触发治疗效果。",
+            "description": "史加纳对一条直线上的敌人造成80/120/160/200/240 (+70% 法术强度)魔法伤害并将其标记，持续6秒。\n命中敌人会消耗标记，并为史加纳提供30/45/60/75/90 (+30% 法术强度)治疗。击杀目标也会触发治疗效果。（每次触发的治疗效果降低50%。）",
+            "markup": "史加纳对一条直线上的敌人造成<magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+70% 法术强度)</number>魔法伤害</magicDamage>并将其标记，持续<number of=\"MarkDuration\">6</number>秒。<br><br>命中敌人会消耗标记，并为史加纳提供<number of=\"TotalHealing\">30/45/60/75/90 (+30% 法术强度)</number><healing>治疗</healing>。击杀目标也会触发治疗效果。（每次触发的治疗效果降低<number of=\"SubsequentHealMultiplier\" times=\"100\" unit=\"%\">50%</number>。）",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "治愈",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "HealingAmount": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "MarkDuration": [
+                    6
+                ],
+                "MinimumHealingMultiplier": [
+                    0.0625
+                ],
+                "SubsequentHealMultiplier": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalHealing": {
+                    "text": "30/45/60/75/90 (+30% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 法术强度",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SkarnerE_Missile",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SkarnerR",
+            "name": "蝎尾穿刺",
+            "icon": "game/assets/ux/jade/s3icons/samesized/skarnerimpale.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                120,
+                110
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 魔力",
+            "range": [
+                350
+            ],
+            "summary": "史加纳压制一名敌方英雄，并对其造成魔法伤害。在此期间，他可以自由移动并将无助的敌人四处拖行。效果结束时，史加纳的目标会受到额外伤害。",
+            "description": "史加纳压制一名敌方英雄1.75秒，并造成100/150/200 (+50% 法术强度)魔法伤害。在此期间，他可以自由移动并将无助的敌人四处拖行。效果结束时，史加纳的目标会额外受到100/150/200 (+50% 法术强度)魔法伤害。",
+            "markup": "史加纳<status>压制</status>一名敌方英雄<number of=\"SuppressionDuration\">1.75</number>秒，并造成<magicDamage><number of=\"{44692fb2}\">100/150/200 (+50% 法术强度)</number>魔法伤害</magicDamage>。在此期间，他可以自由移动并将无助的敌人四处拖行。效果结束时，史加纳的目标会额外受到<magicDamage><number of=\"{44692fb2}\">100/150/200 (+50% 法术强度)</number>魔法伤害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "基础伤害",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "130/120/110"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    100,
+                    150,
+                    200
+                ],
+                "SuppressionDuration": [
+                    1.75
+                ]
+            },
+            "formulas": {
+                "{44692fb2}": {
+                    "text": "100/150/200 (+50% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 法术强度",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "控制型",
+        "发动者"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SkarnerBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

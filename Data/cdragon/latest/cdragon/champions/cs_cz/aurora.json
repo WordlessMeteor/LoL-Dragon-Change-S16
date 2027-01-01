@@ -1,0 +1,848 @@
+{
+    "id": 893,
+    "alias": "Aurora",
+    "name": "Aurora",
+    "title": "Čarodějka mezi světy",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/893.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 607,
+        "healthPerLevel": 110,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AuroraPassive",
+            "name": "Zavržení duchů",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorapassive.png",
+            "ranks": 1,
+            "summary": "Aurořina kouzla a útoky vyženou duchy z nepřátel, které poškodí. Takto osvobození duchové následují Auroru a léčí ji.",
+            "description": "Když Aurora způsobí nepříteli 3x poškození schopnostmi nebo útoky, vyžene z něj ducha, čímž cíli způsobí magické poškození ve výši 1% (+2.7% / 100 SS) maximálního zdraví. Pokud se jednalo o šampiona, osvobodí tohoto ducha, který bude Auroru 4 sek. následovat, přičemž jí každou sekundu obnoví 3–20 (Úroveň 1–18) (+2% SS) zdraví.",
+            "details": "Magické poškození odvislé od maximálního zdraví nemůže u příšer překročit 100–270 bodů, hodnota se odvíjí od Aurořiny úrovně.",
+            "markup": "Když Aurora způsobí nepříteli 3x poškození schopnostmi nebo útoky, vyžene z něj ducha, čímž cíli způsobí <magicDamage>magické poškození ve výši <number of=\"ProcDamage\" times=\"100\" unit=\"%\">1% (+2.7% / 100 SS)</number> maximálního zdraví</magicDamage>. Pokud se jednalo o šampiona, osvobodí tohoto ducha, který bude Auroru <number of=\"SpiritModeDuration\">4</number> sek. následovat, přičemž jí každou sekundu obnoví <healing><number of=\"HealCalc\">3–20 (Úroveň 1–18) (+2% SS)</number></healing> zdraví.",
+            "values": {
+                "BaseHPDamage": [
+                    0.01
+                ],
+                "BonusMsIncrease": [
+                    0.02
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MSIncrease": [
+                    5
+                ],
+                "MonsterMaxDamage": [
+                    90
+                ],
+                "SpiritModeDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusMSCalc": {
+                    "text": "2% (+1.5% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 SS",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "CooldownDuration": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealCalc": {
+                    "text": "3–20 (Úroveň 1–18) (+2% SS)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% SS",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedCalc": {
+                    "text": "5–8.6% (Úroveň 1–18) (+3% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.054,
+                                0.056,
+                                0.058,
+                                0.06,
+                                0.062,
+                                0.064,
+                                0.066,
+                                0.068,
+                                0.07,
+                                0.072,
+                                0.074,
+                                0.076,
+                                0.078,
+                                0.08,
+                                0.082,
+                                0.084,
+                                0.086
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 SS",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "ProcDamage": {
+                    "text": "1% (+2.7% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.7% / 100 SS",
+                            "values": [
+                                0.00027
+                            ]
+                        }
+                    ]
+                },
+                "{394d1781}": {
+                    "text": "100–270 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270
+                            ]
+                        }
+                    ]
+                },
+                "{406b6e3e}": {
+                    "text": "1% maximálního zdraví cíle (+0.027% SS × maximálního zdraví cíle)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "0.027% SS × maximálního zdraví cíle",
+                            "values": [
+                                0.00027
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1% maximálního zdraví cíle",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AuroraQ",
+            "name": "Dvojí kletba",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraq.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Aurora vyšle střelu, která prokleje všechny zasažené nepřátele. Opětovným sesláním pak přitáhne aktivní kletby zpátky k sobě, čímž poškodí soupeře, které tím zasáhne.",
+            "description": "Aurora vyšle zvoleným směrem výboj prokleté energie, který nepřátelům způsobí 45/70/95/120/145 (+40% SS) bodů magického poškození a na 3.5 sek. je prokleje.\nOpětovné seslání: Působení kletby se ukončí a Aurora přitáhne část protivníkovy duše k sobě. Nepřátelům, kterými duše prošla, způsobí až 67.5/105/142.5/180/217.5 (+60% SS) bodů magického poškození, tato hodnota se odvíjí od jejich chybějícího zdraví. Poškození nepřátelům kromě prvního je snížené na 20 %.\nPokud trvání skončí, provede Aurora opětovné seslání schopnosti automaticky.",
+            "details": "Opětovné seslání způsobuje poskokům a příšerám 40% poškození.",
+            "markup": "Aurora vyšle zvoleným směrem výboj prokleté energie, který nepřátelům způsobí <magicDamage><number of=\"Damage\">45/70/95/120/145 (+40% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"MarkDuration\">3.5</number> sek. je prokleje.<br><br><recast>Opětovné seslání:</recast> Působení kletby se ukončí a Aurora přitáhne část protivníkovy duše k sobě. Nepřátelům, kterými duše prošla, způsobí až <magicDamage><number of=\"Q2DamageMax\">67.5/105/142.5/180/217.5 (+60% SS)</number> bodů magického poškození</magicDamage>, tato hodnota se odvíjí od jejich chybějícího zdraví. Poškození nepřátelům kromě prvního je snížené na 20 %.<br><br>Pokud trvání skončí, provede Aurora <recast>opětovné seslání</recast> schopnosti automaticky.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "DamageReduction": [
+                    0.2
+                ],
+                "MarkDuration": [
+                    3.5
+                ],
+                "MinionDamageReduction": [
+                    0.1
+                ],
+                "MissingHealthPercentMod": [
+                    0.5
+                ],
+                "Q2BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "Q2MinionMod": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Q2DamageMax": {
+                    "text": "67.5/105/142.5/180/217.5 (+60% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                67.5,
+                                105,
+                                142.5,
+                                180,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f7c018c7}": {
+                    "text": "45/70/95/120/145 (+40% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% SS",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AuroraQ",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "AuroraQReturnMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuroraW",
+            "name": "Za závojem",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Aurora skočí zvoleným směrem a po dopadu vstoupí do říše duchů, čímž se na chvíli stane neviditelnou a získá bonus k rychlosti pohybu.",
+            "description": "Aurora skočí ve vybraném směru. Po dopadu vstoupí do říše duchů, stane se na 1/1.15/1.3/1.45/1.6 sek. neviditelnou a aktivuje si efekt Hopsání mezi světy, který jí přidá 20/25/30/35/40% k rychlosti pohybu.\nPřipsáním likvidace nepřátelského šampiona se přebíjecí doba této schopnosti resetuje.",
+            "markup": "Aurora skočí ve vybraném směru. Po dopadu vstoupí do říše duchů, stane se na <number of=\"InvisDuration\">1/1.15/1.3/1.45/1.6</number> sek. <keywordStealth>neviditelnou</keywordStealth> a aktivuje si efekt <keywordMajor>Hopsání mezi světy</keywordMajor>, který jí přidá <speed><number of=\"MoveSpeedBonus\" unit=\"%\">20/25/30/35/40%</number> k rychlosti pohybu</speed>.<br><br>Připsáním likvidace nepřátelského šampiona se přebíjecí doba této schopnosti resetuje.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Trvání",
+                    "text": "1/1.15/1.3/1.45/1.6"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DashBonusSpeed": [
+                    350
+                ],
+                "InvisDuration": [
+                    1,
+                    1.15,
+                    1.3,
+                    1.45,
+                    1.6
+                ],
+                "JumpDistance": [
+                    300
+                ],
+                "MoveSpeedBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WallCheatDistance": [
+                    450
+                ]
+            },
+            "castTime": 0,
+            "displayRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AuroraE",
+            "name": "Divotvornost",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorae.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Aurora propojí světy, čímž vyšle výboj přízračné magie, který nepřátele poškodí a zpomalí, načež Aurora skočí zpátky do bezpečí.",
+            "description": "Propojí světy, čímž vyšle výboj přízračné magie, který nepřátelům v oblasti způsobí 80/120/160/200/240 (+70% SS) bodů magického poškození a na 1 sek. je zpomalí o 80%, tento postih postupně odeznívá.\nAurora po seslání odskočí o kousek zpět.",
+            "markup": "Propojí světy, čímž vyšle výboj přízračné magie, který nepřátelům v oblasti způsobí <magicDamage><number of=\"DamageCalc\">80/120/160/200/240 (+70% SS)</number> bodů magického poškození</magicDamage> a na <number of=\"SlowDuration\">1</number> sek. je <status>zpomalí</status> o <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">80%</number>, tento postih postupně odeznívá.<br><br>Aurora po seslání odskočí o kousek zpět.<br>",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "AoELength": [
+                    825
+                ],
+                "AoEWidth": [
+                    175
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "SelfKnockBackDistance": [
+                    250
+                ],
+                "SlowDecay": [
+                    0.85
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160/200/240 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AuroraR",
+            "name": "Mezi světy",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorar.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Aurora skočí zvoleným směrem a vypustí tlakovou vlnu, která poškodí a zpomalí zasažené nepřátele. Pak vytvoří oblast, která nepřátele zpomalí a umožní Auroře teleportovat se z jedné strany oblasti na druhou.",
+            "description": "Aurora skočí ve vybraném směru. Po dopadu propojí světy a vyšle výboj duchovní energie, který zasaženým nepřátelům způsobí 175/275/375 (+70% SS) bodů magického poškození a na 2 sekundy je zpomalí o 30%.\nOblast s propojenými světy je aktivní 3/3.5/4 sek., Aurora na 3/3.5/4 sek. získá Hopsání mezi světy a může přeskakovat z jednoho konce oblasti na druhý.\nNepřátelé, kteří se pokusí do oblasti vstoupit nebo ji opustit, budou na 1.5/1.75/2 sek. zpomaleni o 50%.\nAurora může působení tohoto efektu ukončit předčasně opětovným sesláním této schopnosti.",
+            "markup": "Aurora skočí ve vybraném směru. Po dopadu propojí světy a vyšle výboj duchovní energie, který zasaženým nepřátelům způsobí <magicDamage><number of=\"DamageCalc\">175/275/375 (+70% SS)</number> bodů magického poškození</magicDamage> a na 2 sekundy je <status>zpomalí</status> o <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number>.<br><br>Oblast s propojenými světy je aktivní <number of=\"AreaDuration\">3/3.5/4</number> sek., Aurora na <number of=\"AreaDuration\">3/3.5/4</number> sek. získá <keywordMajor>Hopsání mezi světy</keywordMajor> a může přeskakovat z jednoho konce oblasti na druhý.<br><br>Nepřátelé, kteří se pokusí do oblasti vstoupit nebo ji opustit, budou na <number of=\"StunDuration\">1.5/1.75/2</number> sek. <status>zpomaleni</status> o <number of=\"ExitSlowPercent\" times=\"-100\" unit=\"%\">50%</number>.<br><br>Aurora může působení tohoto efektu ukončit předčasně <recast>opětovným sesláním</recast> této schopnosti.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "175/275/375"
+                },
+                {
+                    "name": "Trvání",
+                    "text": "3/3.5/4"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    700
+                ],
+                "AreaDuration": [
+                    3,
+                    3.5,
+                    4
+                ],
+                "BaseDamage": [
+                    175,
+                    275,
+                    375
+                ],
+                "ExitBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "ExitSlowPercent": [
+                    -0.5
+                ],
+                "JumpMaxDistance": [
+                    250
+                ],
+                "JumpMinDistance": [
+                    25
+                ],
+                "MSMultiplier": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "175/275/375 (+70% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                275,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SS",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AuroraRMissile",
+                    "speed": 700,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Nárazové poškození",
+        "Neviditelnost"
+    ],
+    "since": "14.14",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01254
+        }
+    ],
+    "attack": {
+        "castTime": 0.3002021,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AuroraBasicAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AuroraCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AuroraBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

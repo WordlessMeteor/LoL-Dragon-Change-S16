@@ -1,0 +1,829 @@
+{
+    "id": 164,
+    "alias": "Camille",
+    "name": "Camille",
+    "title": "agentul din umbră",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/164.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.5,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 650,
+        "healthPerLevel": 99,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 375,
+        "manaPerLevel": 52,
+        "manaRegen": 1.63,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 280,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "CamillePassive",
+            "name": "Defensivă strategică",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_passive.png",
+            "ranks": 1,
+            "summary": "Atacurile de bază împotriva campionilor îi oferă lui Camille un scut egal cu un procent din viața ei maximă, care o protejează pentru scurt timp de tipul principal de daune al acestora (fizice sau magice).",
+            "description": "Atacurile împotriva campionilor îi oferă lui Camille un scut în valoare de 10/15/20% (Nivel 1/7/13) viață maximă, care o protejează de tipul principal de daune al acestora (fizice sau magice) timp de 2 secunde. Efectul are un timp de reactivare de 14/11/8 (Nivel 1/7/13) sec.",
+            "markup": "Atacurile împotriva campionilor îi oferă lui Camille un <shield>scut în valoare de <number of=\"ShieldAmount\">10/15/20% (Nivel 1/7/13) viață maximă</number></shield>, care o protejează de tipul principal de daune al acestora (<physicalDamage>fizice</physicalDamage> sau <magicDamage>magice</magicDamage>) timp de <number of=\"ShieldDuration\">2</number> secunde. Efectul are un timp de reactivare de <number of=\"PassiveCooldown\">14/11/8 (Nivel 1/7/13)</number> sec.",
+            "values": {
+                "ShieldDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "14/11/8 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                14,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                11,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAmount": {
+                    "text": "10/15/20% (Nivel 1/7/13) viață maximă",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10/15/20% (Nivel 1/7/13) viață maximă",
+                            "levels": [
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.1,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.15,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "CamilleQ",
+            "name": "Precizie letală",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_q1.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Mană",
+            "range": [
+                325
+            ],
+            "summary": "Următorul atac al lui Camille provoacă daune bonus și îi oferă un bonus la viteza de mișcare. Pentru scurt timp după folosire, vraja poate fi reactivată și provoacă daune bonus semnificativ mai mari dacă Camille așteaptă puțin înainte de a lansa cel de-al doilea atac.",
+            "description": "Următorul atac al lui Camille provoacă încă 20/25/30/35/40% AD daune fizice și îi oferă 25/30/35/40/45% viteză de mișcare timp de 1 secundă. Această abilitate poate fi refolosită în următoarele 3.5 secunde.\nDacă atacul refolosirii lovește la cel puțin 1.5 secunde după primul, daunele bonus cresc la 40/50/60/70/80% AD, iar 40–108% (Nivel 1–18) din daunele atacului sunt transformate în daune reale.\nAceastă abilitate declanșează efectele vrăjilor când provoacă daune.",
+            "markup": "Următorul atac al lui Camille provoacă încă <physicalDamage><number of=\"BonusDamage\">20/25/30/35/40% AD</number> daune fizice</physicalDamage> și îi oferă <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">25/30/35/40/45%</number> viteză de mișcare</speed> timp de <number of=\"MSDuration\">1</number> secundă. Această abilitate poate fi <recast>refolosită</recast> în următoarele <number of=\"QTotalRecastTime\">3.5</number> secunde.<br><br>Dacă atacul <recast>refolosirii</recast> lovește la cel puțin <number of=\"QRampUpTime\">1.5</number> secunde după primul, daunele bonus cresc la <physicalDamage><number of=\"EmpoweredBonusDamage\">40/50/60/70/80% AD</number></physicalDamage>, iar <number of=\"DamageConversionPercentage\" times=\"100\" unit=\"%\">40–108% (Nivel 1–18)</number> din daunele atacului sunt transformate în <trueDamage>daune reale</trueDamage>.<br><br><rules>Această abilitate declanșează efectele vrăjilor când provoacă daune.</rules>",
+            "levelUp": [
+                {
+                    "name": "Raport daune din atac totale",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "25/30/35/40/45%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "BonusAARange": [
+                    50
+                ],
+                "MSBonus": [
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45
+                ],
+                "MSDuration": [
+                    1
+                ],
+                "Q2Duration": [
+                    2
+                ],
+                "QEmpoweredAmp": [
+                    2
+                ],
+                "QRampUpTime": [
+                    1.5
+                ],
+                "QTotalRecastTime": [
+                    3.5
+                ],
+                "TADRatio": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "20/25/30/35/40% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20/25/30/35/40% AD",
+                            "values": [
+                                0.2,
+                                0.25,
+                                0.3,
+                                0.35,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "DamageConversionPercentage": {
+                    "text": "40–108% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.4,
+                                0.44,
+                                0.48,
+                                0.52,
+                                0.56,
+                                0.6,
+                                0.64,
+                                0.68,
+                                0.72,
+                                0.76,
+                                0.8,
+                                0.84,
+                                0.88,
+                                0.92,
+                                0.96,
+                                1,
+                                1.04,
+                                1.08
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredBonusDamage": {
+                    "text": "40/50/60/70/80% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/50/60/70/80% AD",
+                            "values": [
+                                0.4,
+                                0.5,
+                                0.6,
+                                0.7,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "CamilleW",
+            "name": "Presiune tactică",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "range": [
+                610
+            ],
+            "summary": "După o perioadă de pregătire, Camille atacă într-o zonă în formă de con, provocând daune. Inamicii prinși în jumătatea exterioară a conului sunt încetiniți și suferă daune suplimentare, vindecând-o pe Camille.",
+            "description": "Camille se pregătește și atacă, provocând 60/85/110/135/160 (+60% AD bonus) daune fizice.\nInamicii aflați în zona exterioară a conului abilității sunt încetiniți cu 80%, valoare ce scade de-a lungul a 2 secunde. Apoi, aceștia suferă daune fizice suplimentare în valoare de 7/7.5/8/8.5/9% (+2.5% / 100 AD bonus) din viața maximă. Camille se vindecă în valoare de 100% din daunele bonus provocate campionilor.",
+            "details": "Această abilitate provoacă cu 50% mai puține daune împotriva monștrilor non-epici din junglă.\nDaunele din viața maximă sunt limitate la 300 împotriva monștrilor din junglă.",
+            "markup": "Camille se pregătește și atacă, provocând <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% AD bonus)</number> daune fizice</physicalDamage>.<br><br>Inamicii aflați în zona exterioară a conului abilității sunt <status>încetiniți</status> cu <number of=\"SlowPercentage\" unit=\"%\">80%</number>, valoare ce scade de-a lungul a <number of=\"SlowDuration\">2</number> secunde. Apoi, aceștia suferă <physicalDamage>daune fizice suplimentare în valoare de <number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+2.5% / 100 AD bonus)</number> din viața maximă</physicalDamage>. Camille se <healing>vindecă în valoare de <number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number> din daunele bonus provocate campionilor</healing>.",
+            "levelUp": [
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Daune",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Daune din viața maximă",
+                    "text": "7/7.5/8/8.5/9%"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "ADRequiredFor1PercentDamage": [
+                    40
+                ],
+                "ADRequiredTooltipOnly": [
+                    0.00025
+                ],
+                "BADRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "BlastLength": [
+                    650
+                ],
+                "ChargeDuration": [
+                    0.75
+                ],
+                "ConeAngle": [
+                    35
+                ],
+                "MonsterDamageReduction": [
+                    50
+                ],
+                "OuterConeHealingRatio": [
+                    100
+                ],
+                "OuterConeMaxHPDamage": [
+                    0.07,
+                    0.075,
+                    0.08,
+                    0.085,
+                    0.09
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercentage": [
+                    80
+                ]
+            },
+            "formulas": {
+                "BaseDamageTotal": {
+                    "text": "60/85/110/135/160 (+60% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% AD bonus",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealthDamageCap": {
+                    "text": "300",
+                    "parts": [
+                        {
+                            "values": [
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "OuterEdgeTooltip": {
+                    "text": "7/7.5/8/8.5/9% (+2.5% / 100 AD bonus)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.07,
+                                0.075,
+                                0.08,
+                                0.085,
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "2.5% / 100 AD bonus",
+                            "values": [
+                                0.00025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRequiredTooltipOnly": [
+                            0.0003
+                        ]
+                    },
+                    "formulas": {
+                        "OuterEdgeTooltip": {
+                            "text": "7/7.5/8/8.5/9% (+3% / 100 AD bonus)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07,
+                                        0.075,
+                                        0.08,
+                                        0.085,
+                                        0.09
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 AD bonus",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Camille se pregătește și atacă, provocând 60/85/110/135/160 (+60% AD bonus) daune fizice.\nInamicii aflați în zona exterioară a conului abilității sunt încetiniți cu 80%, valoare ce scade de-a lungul a 2 secunde. Apoi, aceștia suferă daune fizice suplimentare în valoare de 7/7.5/8/8.5/9% (+3% / 100 AD bonus) din viața maximă. Camille se vindecă în valoare de 100% din daunele bonus provocate campionilor.",
+                    "markup": "Camille se pregătește și atacă, provocând <physicalDamage><number of=\"BaseDamageTotal\">60/85/110/135/160 (+60% AD bonus)</number> daune fizice</physicalDamage>.<br><br>Inamicii aflați în zona exterioară a conului abilității sunt <status>încetiniți</status> cu <number of=\"SlowPercentage\" unit=\"%\">80%</number>, valoare ce scade de-a lungul a <number of=\"SlowDuration\">2</number> secunde. Apoi, aceștia suferă <physicalDamage>daune fizice suplimentare în valoare de <number of=\"OuterEdgeTooltip\" times=\"100\" unit=\"%\">7/7.5/8/8.5/9% (+3% / 100 AD bonus)</number> din viața maximă</physicalDamage>. Camille se <healing>vindecă în valoare de <number of=\"OuterConeHealingRatio\" unit=\"%\">100%</number> din daunele bonus provocate campionilor</healing>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                610
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "CamilleE",
+            "name": "Aruncarea cârligului",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mană",
+            "range": [
+                800
+            ],
+            "summary": "Camille se năpustește către un zid, apoi sare de pe el asupra campionilor inamici și îi aruncă în sus când aterizează.",
+            "description": "Camille aruncă un cârlig cu care se prinde de un zid și se năpustește spre el timp de 1 secundă. Această abilitate poate fi refolosită.\nRefolosire: Camille se năpustește de pe zid, lovindu-se de primul campion inamic întâlnit în cale. La aterizare, primește 40/45/50/55/60% viteză de atac timp de 5 secunde, le provoacă 60/90/120/150/180 (+75% AD bonus) daune fizice inamicilor din apropiere și amețește campionii inamici timp de 0.75 secunde. Năpustirile către campioni inamici sunt de două ori mai lungi.",
+            "markup": "Camille aruncă un cârlig cu care se prinde de un zid și se năpustește spre el timp de 1 secundă. Această abilitate poate fi <recast>refolosită</recast>.<br><br><recast>Refolosire:</recast> Camille se năpustește de pe zid, lovindu-se de primul campion inamic întâlnit în cale. La aterizare, primește <attackSpeed><number of=\"ASBuff\" times=\"100\" unit=\"%\">40/45/50/55/60%</number> viteză de atac</attackSpeed> timp de <number of=\"ASDuration\">5</number> secunde, le provoacă <physicalDamage><number of=\"TotalDamage\">60/90/120/150/180 (+75% AD bonus)</number> daune fizice</physicalDamage> inamicilor din apropiere și <status>amețește</status> campionii inamici timp de <number of=\"KnockupDuration\">0.75</number> secunde. Năpustirile către campioni inamici sunt de două ori mai lungi.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "16/15/14/13/12"
+                },
+                {
+                    "name": "Daune",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "Viteză de atac",
+                    "text": "40/45/50/55/60%"
+                }
+            ],
+            "values": {
+                "ASBuff": [
+                    0.4,
+                    0.45,
+                    0.5,
+                    0.55,
+                    0.6
+                ],
+                "ASDuration": [
+                    5
+                ],
+                "BADRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "DashSpeed": [
+                    1050
+                ],
+                "E2LongDashRange": [
+                    800
+                ],
+                "E2ShortDashRange": [
+                    400
+                ],
+                "ECollisionRange": [
+                    130
+                ],
+                "EMinionMonsterGhostDuration": [
+                    3
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "WallHangDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/90/120/150/180 (+75% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% AD bonus",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "CamilleELeftMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleEMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "CamilleERightMissile",
+                    "speed": 1400,
+                    "width": 30,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "CamilleR",
+            "name": "Ultimatum hextech",
+            "icon": "game/assets/characters/camille/hud/icons2d/camille_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                115,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                475
+            ],
+            "summary": "Camille se năpustește către un campion-țintă și îl blochează într-o zonă. În plus, atacurile ei de bază îi provoacă daune magice bonus țintei.",
+            "description": "Camille devine imposibil de țintit pentru scurt timp și sare asupra unui campion inamic, oprindu-l din a pregăti vrăji și blocându-l într-o zonă din care nu poate ieși în niciun fel timp de 2.5/3.25/4 secunde. Ceilalți inamici din apropiere sunt aruncați în spate. Atacurile ei împotriva campionului capturat provoacă daune magice suplimentare în valoare de 4/6/8% din viața actuală.",
+            "details": "Această abilitate se încheie în cazul în care Camille iese din zonă.",
+            "markup": "Camille devine imposibil de țintit pentru scurt timp și sare asupra unui campion inamic, oprindu-l din a pregăti vrăji și blocându-l într-o zonă din care nu poate ieși în niciun fel timp de <number of=\"RDuration\">2.5/3.25/4</number> secunde. Ceilalți inamici din apropiere sunt <status>aruncați în spate</status>. Atacurile ei împotriva campionului capturat provoacă <magicDamage>daune magice suplimentare în valoare de <number of=\"RPercentCurrentHPDamage\" unit=\"%\">4/6/8%</number> din viața actuală</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune din viața actuală",
+                    "text": "4/6/8%"
+                },
+                {
+                    "name": "Durată",
+                    "text": "2.5/3.25/4"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "140/115/90"
+                }
+            ],
+            "values": {
+                "RCircleRadius": [
+                    425
+                ],
+                "RDuration": [
+                    2.5,
+                    3.25,
+                    4
+                ],
+                "ROnHitDamage": [
+                    0
+                ],
+                "RPercentCurrentHPDamage": [
+                    4,
+                    6,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                475
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Înaintare",
+        "Duelist"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02267
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "CamilleBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.552,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "CamilleCritAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack2",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "CamilleBasicAttack3",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

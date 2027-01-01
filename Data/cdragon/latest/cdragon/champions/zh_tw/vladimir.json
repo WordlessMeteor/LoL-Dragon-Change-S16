@@ -1,0 +1,1010 @@
+{
+    "id": 8,
+    "alias": "Vladimir",
+    "name": "弗拉迪米爾",
+    "title": "血色收割者",
+    "roles": [
+        "mage",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/8.png",
+    "resource": "腥紅脈搏",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 3,
+        "attackRange": 450,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 2,
+        "moveSpeed": 330,
+        "selectionHeight": 183.33,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VladimirBloodGorged",
+            "name": "血色契約",
+            "icon": "game/assets/characters/vladimir/hud/icons2d/vladimirp.png",
+            "ranks": 1,
+            "summary": "每 30 點額外生命會增加弗拉迪米爾 1 點魔法攻擊，每 1 點魔法攻擊會增加弗拉迪米爾 1.6 點額外生命。（該效果不會迴圈累加）。",
+            "description": "弗拉迪米爾每有30額外生命，增加1魔攻。弗拉迪米爾每有1魔攻，增加1.6最大生命。\n額外魔攻：-5.65% 魔法攻擊 (+3.53% 額外生命)\n額外生命：169.6% 額外魔法攻擊 (-5.65% 額外生命)",
+            "details": "這些加成不會彼此累加。",
+            "markup": "弗拉迪米爾每有<scaleHealth><number of=\"HPforAP\">30</number>額外生命</scaleHealth>，增加<scaleAP>1魔攻</scaleAP>。弗拉迪米爾每有<scaleAP>1魔攻</scaleAP>，增加<scaleHealth><number of=\"APRatioBonusHP\">1.6</number>最大生命</scaleHealth>。<br><br><scaleAP>額外魔攻：<number of=\"ApproximateAPBonusAvoidingRecursion\">-5.65% 魔法攻擊 (+3.53% 額外生命)</number></scaleAP><br><scaleHealth>額外生命：<number of=\"ApproximateHPBonusAvoidingRecursion\">169.6% 額外魔法攻擊 (-5.65% 額外生命)</number></scaleHealth>",
+            "values": {
+                "APRatioBonusHP": [
+                    1.6
+                ],
+                "HPforAP": [
+                    30
+                ]
+            },
+            "formulas": {
+                "ApproximateAPBonusAvoidingRecursion": {
+                    "text": "-5.65% 魔法攻擊 (+3.53% 額外生命)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "-5.65% 魔法攻擊",
+                            "values": [
+                                -0.0565277
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3.53% 額外生命",
+                            "values": [
+                                0.0353298
+                            ]
+                        }
+                    ]
+                },
+                "ApproximateHPBonusAvoidingRecursion": {
+                    "text": "169.6% 額外魔法攻擊 (-5.65% 額外生命)",
+                    "parts": [
+                        {
+                            "by": "bonus ap",
+                            "text": "169.6% 額外魔法攻擊",
+                            "values": [
+                                1.696
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "-5.65% 額外生命",
+                            "values": [
+                                -0.0565277
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioBonusHP": [
+                            1.3
+                        ],
+                        "HPforAP": [
+                            50
+                        ]
+                    },
+                    "formulas": {
+                        "ApproximateAPBonusAvoidingRecursion": {
+                            "text": "-4.59% 魔法攻擊 (+3.53% 額外生命)",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "-4.59% 魔法攻擊",
+                                    "values": [
+                                        -0.0459287
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "3.53% 額外生命",
+                                    "values": [
+                                        0.0353298
+                                    ]
+                                }
+                            ]
+                        },
+                        "ApproximateHPBonusAvoidingRecursion": {
+                            "text": "137.8% 額外魔法攻擊 (-4.59% 額外生命)",
+                            "parts": [
+                                {
+                                    "by": "bonus ap",
+                                    "text": "137.8% 額外魔法攻擊",
+                                    "values": [
+                                        1.378
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "-4.59% 額外生命",
+                                    "values": [
+                                        -0.0459287
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "弗拉迪米爾每有50額外生命，增加1魔攻。弗拉迪米爾每有1魔攻，增加1.3最大生命。\n額外魔攻：-4.59% 魔法攻擊 (+3.53% 額外生命)\n額外生命：137.8% 額外魔法攻擊 (-4.59% 額外生命)",
+                    "markup": "弗拉迪米爾每有<scaleHealth><number of=\"HPforAP\">50</number>額外生命</scaleHealth>，增加<scaleAP>1魔攻</scaleAP>。弗拉迪米爾每有<scaleAP>1魔攻</scaleAP>，增加<scaleHealth><number of=\"APRatioBonusHP\">1.3</number>最大生命</scaleHealth>。<br><br><scaleAP>額外魔攻：<number of=\"ApproximateAPBonusAvoidingRecursion\">-4.59% 魔法攻擊 (+3.53% 額外生命)</number></scaleAP><br><scaleHealth>額外生命：<number of=\"ApproximateHPBonusAvoidingRecursion\">137.8% 額外魔法攻擊 (-4.59% 額外生命)</number></scaleHealth>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VladimirQ",
+            "name": "鮮血轉換",
+            "icon": "game/assets/characters/vladimir/hud/icons2d/vladimirq.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                7.9,
+                6.8,
+                5.7,
+                4.6
+            ],
+            "costText": "無消耗",
+            "range": [
+                600
+            ],
+            "summary": "弗拉迪米爾從他的目標身上抽取生命。當滿足條件時，鮮血轉換傷害會大幅增加，並在短時間內獲得治療效果。",
+            "description": "弗拉迪米爾汲取目標的生命力，造成80/100/120/140/160 (+60% 魔法攻擊)魔法傷害，並回復20/25/30/35/40 (+35% 魔法攻擊)生命。施放此技能兩次後，弗拉迪米爾增加10/20/30/40% (等級 1/6/11/16)跑速，持續0.5秒，並強化此技能(只限下一次)，持續2.5秒。\n此技能的強化版改為造成148/185/222/259/296 (+111% 魔法攻擊)魔法傷害，並額外回復30–200 (等級 1–18)加上5% (+4% / 100 魔法攻擊)已損失生命。",
+            "details": "強化治療效果對士兵降低為 30%。",
+            "markup": "弗拉迪米爾汲取目標的生命力，造成<magicDamage><number of=\"BaseDamageTooltip\">80/100/120/140/160 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>，並回復<healing><number of=\"BaseHealTooltip\">20/25/30/35/40 (+35% 魔法攻擊)</number>生命</healing>。施放此技能兩次後，弗拉迪米爾增加<speed><number of=\"MovementSpeedOnQ2\" unit=\"%\">10/20/30/40% (等級 1/6/11/16)</number>跑速</speed>，持續0.5秒，並強化此技能(只限下一次)，持續<number of=\"FrenzyDuration\">2.5</number>秒。<br><br>此技能的強化版改為造成<magicDamage><number of=\"EmpoweredDamageTooltip\">148/185/222/259/296 (+111% 魔法攻擊)</number>魔法傷害</magicDamage>，並額外回復<healing><number of=\"EmpoweredHealTooltip\">30–200 (等級 1–18)</number>加上<number of=\"EmpoweredHealPercentTooltip\" times=\"100\" unit=\"%\">5% (+4% / 100 魔法攻擊)</number>已損失生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/100/120/140/160"
+                },
+                {
+                    "name": "治療",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "9/7.9/6.8/5.7/4.6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "BaseHeal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "DamagePercentAmp": [
+                    85
+                ],
+                "Empowered___HealPer100AP_0_1_": [
+                    0.04
+                ],
+                "FrenzyDuration": [
+                    2.5
+                ],
+                "HealAPRatio": [
+                    0.35
+                ],
+                "MinionHealPercent": [
+                    35
+                ]
+            },
+            "formulas": {
+                "BaseDamageTooltip": {
+                    "text": "80/100/120/140/160 (+60% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% 魔法攻擊",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "BaseHealTooltip": {
+                    "text": "20/25/30/35/40 (+35% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                25,
+                                30,
+                                35,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔法攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredDamageTooltip": {
+                    "text": "148/185/222/259/296 (+111% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                148,
+                                185,
+                                222,
+                                259,
+                                296
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "111% 魔法攻擊",
+                            "values": [
+                                1.11
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredHealPercent": {
+                    "text": "5% (+4% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 魔法攻擊",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredHealPercentTooltip": {
+                    "text": "5% (+4% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 魔法攻擊",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredHealTooltip": {
+                    "text": "30–200 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200
+                            ]
+                        }
+                    ]
+                },
+                "MovementSpeedOnQ2": {
+                    "text": "10/20/30/40 (等級 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                40,
+                                40,
+                                40
+                            ]
+                        }
+                    ]
+                },
+                "{097cda4f}": {
+                    "text": "30–200 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            0.2
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHealTooltip": {
+                            "text": "20/25/30/35/40 (+20% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        25,
+                                        30,
+                                        35,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 魔法攻擊",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "弗拉迪米爾汲取目標的生命力，造成80/100/120/140/160 (+60% 魔法攻擊)魔法傷害，並回復20/25/30/35/40 (+20% 魔法攻擊)生命。施放此技能兩次後，弗拉迪米爾增加10/20/30/40% (等級 1/6/11/16)跑速，持續0.5秒，並強化此技能(只限下一次)，持續2.5秒。\n此技能的強化版改為造成148/185/222/259/296 (+111% 魔法攻擊)魔法傷害，並額外回復30–200 (等級 1–18)加上5% (+4% / 100 魔法攻擊)已損失生命。",
+                    "markup": "弗拉迪米爾汲取目標的生命力，造成<magicDamage><number of=\"BaseDamageTooltip\">80/100/120/140/160 (+60% 魔法攻擊)</number>魔法傷害</magicDamage>，並回復<healing><number of=\"BaseHealTooltip\">20/25/30/35/40 (+20% 魔法攻擊)</number>生命</healing>。施放此技能兩次後，弗拉迪米爾增加<speed><number of=\"MovementSpeedOnQ2\" unit=\"%\">10/20/30/40% (等級 1/6/11/16)</number>跑速</speed>，持續0.5秒，並強化此技能(只限下一次)，持續<number of=\"FrenzyDuration\">2.5</number>秒。<br><br>此技能的強化版改為造成<magicDamage><number of=\"EmpoweredDamageTooltip\">148/185/222/259/296 (+111% 魔法攻擊)</number>魔法傷害</magicDamage>，並額外回復<healing><number of=\"EmpoweredHealTooltip\">30–200 (等級 1–18)</number>加上<number of=\"EmpoweredHealPercentTooltip\" times=\"100\" unit=\"%\">5% (+4% / 100 魔法攻擊)</number>已損失生命</healing>。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "targeting": "target",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VladimirSanguinePool",
+            "name": "血紅之池",
+            "icon": "game/assets/characters/vladimir/hud/icons2d/vladimirw.png",
+            "ranks": 5,
+            "cooldown": [
+                28,
+                25,
+                22,
+                19,
+                16
+            ],
+            "costText": "消耗15%當前生命(@f2@)",
+            "range": [
+                350
+            ],
+            "summary": "弗拉迪米爾潛入血泊之中，不能被選為目標，持續 2 秒。血泊上的敵人被減速，同時弗拉迪米爾吸取他們的生命。",
+            "description": "弗拉迪米爾潛進血潭2秒，進入鬼步狀態且無法被指定，並增加37.5%跑速，在1秒內衰減至失效，且位於血潭範圍內的敵軍將會被緩速40%。\n弗拉迪米爾會造成80/135/190/245/300 (+15% 額外生命)魔法傷害，且血潭每傷害一位敵軍就回復24/40.5/57/73.5/90 (+4.5% 額外生命)生命。",
+            "details": "這項技能可在血之潮汐的蓄力期間施放。\n弗拉迪米爾在血潭中時無法進行普攻或使用其他技能。\n對士兵時，治療量降為60%。\n無法被指定的單位不會受到敵人攻擊或技能的影響，除非在進入此狀態前已被其影響。\n受鬼步效果影響的單位可以穿越其他單位。",
+            "markup": "弗拉迪米爾潛進血潭2秒，進入<keyword>鬼步</keyword>狀態且<keyword>無法被指定</keyword>，並增加<speed><number of=\"HasteBoost\" times=\"100\" unit=\"%\">37.5%</number>跑速</speed>，在<number of=\"HasteDuration\">1</number>秒內衰減至失效，且位於血潭範圍內的敵軍將會被<status>緩速</status><number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">40%</number>。<br><br>弗拉迪米爾會造成<magicDamage><number of=\"TotalDamage\">80/135/190/245/300 (+15% 額外生命)</number>魔法傷害</magicDamage>，且血潭每傷害一位敵軍就回復<healing><number of=\"TotalHeal\">24/40.5/57/73.5/90 (+4.5% 額外生命)</number>生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/135/190/245/300"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "28/25/22/19/16"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    135,
+                    190,
+                    245,
+                    300
+                ],
+                "BonusHealthRatio": [
+                    0.15
+                ],
+                "HasteBoost": [
+                    0.375
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "HealthCost": [
+                    0.15
+                ],
+                "MinionHealingMod": [
+                    0.6
+                ],
+                "MoveSpeedMod": [
+                    -0.4
+                ],
+                "VampPercent": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/135/190/245/300 (+15% 額外生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                135,
+                                190,
+                                245,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% 額外生命",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalHeal": {
+                    "text": "24/40.5/57/73.5/90 (+4.5% 額外生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                40.5,
+                                57,
+                                73.5,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "4.5% 額外生命",
+                            "values": [
+                                0.045
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VladimirE",
+            "name": "血之潮汐",
+            "icon": "game/assets/characters/vladimir/hud/icons2d/vladimire.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11,
+                9,
+                7,
+                5
+            ],
+            "costText": "詠唱時消耗8%最大生命(8% 最大生命)",
+            "range": [
+                600
+            ],
+            "summary": "弗拉迪米爾消耗自身生命來儲存一股血液，當施放時對周圍單位造成傷害，但不能穿透目標。",
+            "description": "開始蓄力：弗拉迪米爾儲存一股血液，最多消耗8% 最大生命生命。蓄力完成後，弗拉迪米爾會緩速20%。\n釋放：弗拉迪米爾對附近的敵人釋放血柱飛彈，根據蓄力時間造成30/45/60/75/90 (+35% 魔法攻擊) (+1.5% 最大生命)至60/90/120/150/180 (+80% 魔法攻擊) (+6% 最大生命)魔法傷害。若這項技能蓄力至少1秒，那麼它還會使目標緩速40/45/50/55/60%，持續0.5秒。",
+            "details": "此技能會在1.5秒後自動釋放。\n敵軍可被多發血紅飛彈命中，但只有第一發會造成傷害。",
+            "markup": "<charge>開始蓄力：</charge>弗拉迪米爾儲存一股血液，最多消耗<font color='#CC3300'><number of=\"ChargeHealthTooltip\">8% 最大生命</number>生命</font>。蓄力完成後，弗拉迪米爾會<status>緩速</status>20%。<br><br><release>釋放：</release>弗拉迪米爾對附近的敵人釋放血柱飛彈，根據蓄力時間造成<magicDamage><number of=\"MinDamageTooltip\">30/45/60/75/90 (+35% 魔法攻擊) (+1.5% 最大生命)</number></magicDamage>至<magicDamage><number of=\"MaxDamageTooltip\">60/90/120/150/180 (+80% 魔法攻擊) (+6% 最大生命)</number>魔法傷害</magicDamage>。若這項技能蓄力至少1秒，那麼它還會使目標<status>緩速</status><number of=\"SlowPercent\" unit=\"%\">40/45/50/55/60%</number>，持續0.5秒。",
+            "levelUp": [
+                {
+                    "name": "最小傷害",
+                    "text": "30/45/60/75/90"
+                },
+                {
+                    "name": "最大傷害",
+                    "text": "60/90/120/150/180"
+                },
+                {
+                    "name": "緩速",
+                    "text": "40/45/50/55/60%"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "13/11/9/7/5"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BaseMaxDamage": [
+                    60,
+                    90,
+                    120,
+                    150,
+                    180
+                ],
+                "MaxChannelTime": [
+                    1.5
+                ],
+                "MaxHealthCost": [
+                    8
+                ],
+                "SlowPercent": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ],
+                "TimetoRampMaxDamage": [
+                    1
+                ],
+                "TotalMaxHPDamage": [
+                    6
+                ]
+            },
+            "formulas": {
+                "ChargeHealthTooltip": {
+                    "text": "8% 最大生命",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8% 最大生命",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageTooltip": {
+                    "text": "60/90/120/150/180 (+80% 魔法攻擊) (+6% 最大生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                90,
+                                120,
+                                150,
+                                180
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 魔法攻擊",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% 最大生命",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                },
+                "MinDamageTooltip": {
+                    "text": "30/45/60/75/90 (+35% 魔法攻擊) (+1.5% 最大生命)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔法攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1.5% 最大生命",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                }
+            },
+            "channel": [
+                1
+            ],
+            "missiles": [
+                {
+                    "spell": "VladimirEMissile",
+                    "speed": 4000,
+                    "width": 60,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "isChannel": true,
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VladimirHemoplague",
+            "name": "血之瘟疫",
+            "icon": "game/assets/characters/vladimir/hud/icons2d/vladimirr.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "無消耗",
+            "range": [
+                625
+            ],
+            "summary": "弗拉迪米爾向目標區域注入劇毒瘟疫。持續時間內增加被感染的敵人所受到的傷害。血之瘟疫在數秒後會對被感染的敵人造成額外魔法傷害並治療弗拉迪米爾。",
+            "description": "弗拉迪米爾生成一個劇毒瘟疫，造成目標從所有來源受到的傷害提高10%，持續4秒。在其消散後，弗拉迪米爾對所有被感染的目標造成150/250/350 (+70% 魔法攻擊)魔法傷害。若弗拉迪米爾命中敵方英雄，回復150/250/350 (+70% 魔法攻擊)生命，此後每命中一名敵方英雄再回復60/100/140 (+28% 魔法攻擊)生命。",
+            "markup": "弗拉迪米爾生成一個劇毒瘟疫，造成目標從所有來源受到的傷害提高<number of=\"DamageAmp\" unit=\"%\">10%</number>，持續<number of=\"Duration\">4</number>秒。在其消散後，弗拉迪米爾對所有被感染的目標造成<magicDamage><number of=\"Damage\">150/250/350 (+70% 魔法攻擊)</number>魔法傷害</magicDamage>。若弗拉迪米爾命中敵方英雄，回復<healing><number of=\"Damage\">150/250/350 (+70% 魔法攻擊)</number>生命</healing>，此後每命中一名敵方英雄再回復<healing><number of=\"SecondaryHealingTooltip\">60/100/140 (+28% 魔法攻擊)</number>生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "150/250/350"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DamageAmp": [
+                    10
+                ],
+                "Duration": [
+                    4
+                ],
+                "VampPercentAdditionalChamp": [
+                    40
+                ],
+                "VampPercentFirstChamp": [
+                    100
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+70% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 魔法攻擊",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryHealingTooltip": {
+                    "text": "60/100/140 (+28% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "28% 魔法攻擊",
+                            "values": [
+                                0.28
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                625
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "自我治療",
+        "戰鬥法師"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01954
+        }
+    ],
+    "attack": {
+        "castTime": 0.299952,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VladimirBasicAttack",
+            "probability": 0.25,
+            "castTime": 0.3,
+            "totalTime": 1.52,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "VladimirCritAttack",
+            "spellSpeed": 1400,
+            "missileSpeed": 1400
+        },
+        {
+            "kind": "extra",
+            "spell": "VladimirBasicAttack2",
+            "probability": 0.25,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "VladimirBasicAttack3",
+            "probability": 0.25,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "VladimirBasicAttack4",
+            "probability": 0.25,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

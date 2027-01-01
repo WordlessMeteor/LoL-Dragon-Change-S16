@@ -1,0 +1,623 @@
+{
+    "id": 60032,
+    "alias": "Jade_Amumu",
+    "name": "Amumu",
+    "title": "Xác Ướp U Sầu",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60032.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 25.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 50.8,
+        "attackDamagePerLevel": 3.8,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 2.18,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 556,
+        "healthPerLevel": 84,
+        "healthRegen": 1.66,
+        "healthRegenPerLevel": 0.17,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 260,
+        "manaPerLevel": 40,
+        "manaRegen": 1.4,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_AmumuP",
+            "name": "Cú Đập Nguyền Rủa",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_corpseexplosion.png",
+            "ranks": 1,
+            "summary": "Các đòn đánh của Amumu giảm Kháng Phép của mục tiêu.",
+            "description": "Các Đòn Đánh thường của Amumu giảm Kháng Phép của mục tiêu đi 15/20/25 (Cấp độ 1/7/13) trong 4 giây.",
+            "markup": "Các Đòn Đánh thường của Amumu giảm <scaleMR>Kháng Phép của mục tiêu đi <number of=\"{46da6601}\">15/20/25 (Cấp độ 1/7/13)</number></scaleMR> trong <number of=\"DebuffDuration\">4</number> giây.",
+            "values": {
+                "DebuffDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{46da6601}": {
+                    "text": "15/20/25 (Cấp độ 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                15,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                25,
+                                25,
+                                25,
+                                25,
+                                25,
+                                25
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_AmumuBandageToss",
+            "name": "Quăng Dải Băng",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_bandageflinger.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                80,
+                90,
+                100,
+                110,
+                120
+            ],
+            "costText": "80/90/100/110/120 Năng Lượng",
+            "recharge": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "range": [
+                1100
+            ],
+            "summary": "Amumu quăng một dải băng dính vào mục tiêu, làm choáng rồi kéo hắn lại bên cạnh nạn nhân.",
+            "description": "Amumu phóng ra một dải băng, kéo mình tới kẻ địch đầu tiên trúng phải, Làm Choáng chúng trong 1 giây và gây 80/130/180/230/280 (+70% SMPT) sát thương phép.",
+            "markup": "Amumu phóng ra một dải băng, kéo mình tới kẻ địch đầu tiên trúng phải, <status>Làm Choáng</status> chúng trong <number of=\"StunDuration\">1</number> giây và gây <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+70% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Tiêu hao",
+                    "text": "80/90/100/110/120"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_AmumuSadMummyBandageToss",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_AmumuAuraofDespair",
+            "name": "Tuyệt Vọng",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_auraofdespair.png",
+            "ranks": 5,
+            "cooldown": [
+                1
+            ],
+            "cost": [
+                8
+            ],
+            "costText": "8 Năng Lượng mỗi giây",
+            "range": [
+                300
+            ],
+            "summary": "Đau đớn tột cùng, kẻ địch xung quanh mất một số phần trăm máu tối đa của chúng mỗi giây.",
+            "description": "Bật/tắt: Amumu bắt đầu khóc, gây 8/12/16/20/24 sát thương phép tương đương + 1.5/1.8/2.1/2.4/2.7% (+1% / 100 SMPT) máu tối đa lên các kẻ địch ở gần mỗi giây.",
+            "markup": "<toggle>Bật/tắt:</toggle> Amumu bắt đầu khóc, gây <magicDamage><number of=\"BaseDamage\">8/12/16/20/24</number> sát thương phép tương đương + <number of=\"TotalHealthDamage\" unit=\"%\">1.5/1.8/2.1/2.4/2.7% (+1% / 100 SMPT)</number> máu tối đa</magicDamage> lên các kẻ địch ở gần mỗi giây.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "Sát Thương Theo % Máu",
+                    "text": "1.5/1.8/2.1/2.4/2.7%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.01
+                ],
+                "BaseDamage": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "HealthDamage": [
+                    1.5,
+                    1.8,
+                    2.1,
+                    2.4,
+                    2.7
+                ]
+            },
+            "formulas": {
+                "TotalHealthDamage": {
+                    "text": "1.5/1.8/2.1/2.4/2.7 (+1% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.5,
+                                1.8,
+                                2.1,
+                                2.4,
+                                2.7
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% SMPT",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                },
+                "{c8e45bc3}": {
+                    "text": "8/12/16/20/24",
+                    "parts": [
+                        {
+                            "values": [
+                                8,
+                                12,
+                                16,
+                                20,
+                                24
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_AmumuTantrum",
+            "name": "Giận Dữ",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_tantrum.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Năng Lượng",
+            "range": [
+                350
+            ],
+            "summary": "Vĩnh viễn giảm lượng sát thương vật lý mà Amumu gánh chịu. Amumu có thể phóng thích cơn giận, gây sát thương lên kẻ địch xung quanh. Mỗi khi Amumu bị đánh trúng, hồi chiêu của Giận Dữ được giảm đi.",
+            "description": "Nội Tại: Amumu giảm 2/4/6/8/10 sát thương vật lý nhận vào.\nKích hoạt: Amumu gây 75/100/125/150/175 (+50% SMPT) sát thương phép lên các đơn vị xung quanh. Mỗi khi Amumu bị đánh trúng, thời gian hồi Giận Dữ giảm 0.5 giây.",
+            "markup": "<spellPassive>Nội Tại:</spellPassive> Amumu giảm <number of=\"PassiveDamageReduction\">2/4/6/8/10</number> sát thương vật lý nhận vào.<br><br><spellActive>Kích hoạt:</spellActive> Amumu gây <magicDamage><number of=\"TantrumDamage\">75/100/125/150/175 (+50% SMPT)</number> sát thương phép</magicDamage> lên các đơn vị xung quanh. Mỗi khi Amumu bị đánh trúng, thời gian hồi Giận Dữ giảm <number of=\"CooldownReduction\">0.5</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Giảm Thiểu",
+                    "text": "2/4/6/8/10"
+                },
+                {
+                    "name": "Sát thương",
+                    "text": "75/100/125/150/175"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    100,
+                    125,
+                    150,
+                    175
+                ],
+                "CooldownReduction": [
+                    0.5
+                ],
+                "PassiveDamageReduction": [
+                    2,
+                    4,
+                    6,
+                    8,
+                    10
+                ]
+            },
+            "formulas": {
+                "TantrumDamage": {
+                    "text": "75/100/125/150/175 (+50% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                100,
+                                125,
+                                150,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                350
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_AmumuCurseoftheSadMummy",
+            "name": "Lời Nguyền Xác Ướp U Sầu",
+            "icon": "game/assets/ux/jade/s3icons/dds/sadmummy_bandaidthingy.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                145,
+                120
+            ],
+            "cost": [
+                100,
+                150,
+                200
+            ],
+            "costText": "100/150/200 Năng Lượng",
+            "range": [
+                550
+            ],
+            "summary": "Amumu trói những đơn vị địch xung quanh với băng gạc của mình, đặt hiệu ứng Nguyền Rủa, gây sát thương và làm choáng chúng.",
+            "description": "Amumu quấn lấy các tướng địch xung quanh, gây 150/250/350 (+80% SMPT) Sát Thương Phép và khiến chúng không thể di chuyển cũng như tung đòn đánh trong 2 giây.",
+            "markup": "Amumu quấn lấy các tướng địch xung quanh, gây <magicDamage><number of=\"RCalculatedDamage\">150/250/350 (+80% SMPT)</number> Sát Thương Phép</magicDamage> và khiến chúng không thể di chuyển cũng như tung đòn đánh trong <number of=\"DebuffDuration\">2</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "170/145/120"
+                },
+                {
+                    "name": "Tiêu hao",
+                    "text": "100/150/200"
+                }
+            ],
+            "values": {
+                "DebuffDuration": [
+                    2
+                ],
+                "RCoefficient": [
+                    0.8
+                ],
+                "RDamage": [
+                    150,
+                    250,
+                    350
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "150/250/350 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Khống Chế",
+        "Khởi Đầu Giao Tranh"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_AmumuBasicAttack",
+            "probability": 0.5
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_AmumuCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_AmumuBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,797 @@
+{
+    "id": 79,
+    "alias": "Gragas",
+    "name": "Gragas",
+    "title": "Kavgacı Ayyaş",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/79.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 38,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.675,
+        "attackSpeedPerLevel": 2.05,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 115,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 185,
+        "selectionRadius": 140
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GragasPassive",
+            "name": "İçelim Güzelleşelim",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragaspassiveheal.png",
+            "ranks": 1,
+            "cooldown": [
+                12
+            ],
+            "summary": "Gragas yetenek kullandığında belli aralıklarla iyileşir.",
+            "description": "Gragas yetenek kullandığında içki içerek 5.5% azami can Can yeniler.",
+            "markup": "Gragas yetenek kullandığında içki içerek <healing><number of=\"HealAmount\">5.5% azami can</number> Can</healing> yeniler.",
+            "values": {
+                "AdditionalBonusAtThisLevel": [
+                    -2
+                ],
+                "BonusPerLevelAtAndAfter": [
+                    0
+                ],
+                "HealRatio": [
+                    0.055
+                ],
+                "Level1Value": [
+                    12
+                ]
+            },
+            "formulas": {
+                "HealAmount": {
+                    "text": "5.5% azami can",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5.5% azami can",
+                            "values": [
+                                0.055
+                            ]
+                        }
+                    ]
+                },
+                "HealCooldown": {
+                    "text": "12/10/8/6 (Seviye 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                12,
+                                12,
+                                12,
+                                12,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AdditionalBonusAtThisLevel": [
+                            -1.5
+                        ],
+                        "Level1Value": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "HealCooldown": {
+                            "text": "8/6.5/5/3.5 (Seviye 1/6/11/16)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        8,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        6.5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        5,
+                                        3.5,
+                                        3.5,
+                                        3.5
+                                    ]
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GragasQ",
+            "name": "Fıçı Yuvarla",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbarrelroll.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                850
+            ],
+            "summary": "Gragas fıçısını belli bir konuma yuvarlar. Fıçı etkinleştirilerek patlatılabileceği gibi, 4 saniye sonra kendi kendine de patlayabilir. Patlamanın şiddeti zamanla artar. Patlamaya yakalanan rakipler yavaşlar.",
+            "description": "Gragas'ın yuvarladığı fıçı 4 saniyenin ardından patlayarak rakiplere 80/120/160/200/240 (+80% YG) ila 120/180/240/300/360 (+120% YG) Büyü Hasarı verir ve onları 2 saniyeliğine %40/45/50/55/60 ila %60/67.5/75/82.5/90 yavaşlatır. Hasar ve yavaşlatma etkisinin süresi, fıçının patlamadan önce yerde kaldığı süreye bağlı olarak artar.\nGragas yeteneği yeniden kullanarak fıçıyı erken patlatabilir.",
+            "details": "Minyonlara %70 Hasar verir.",
+            "markup": "Gragas'ın yuvarladığı fıçı <number of=\"BarrelMaxDuration\">4</number> saniyenin ardından patlayarak rakiplere <magicDamage><number of=\"MinDamage\">80/120/160/200/240 (+80% YG)</number></magicDamage> ila <magicDamage><number of=\"MaxDamage\">120/180/240/300/360 (+120% YG)</number> Büyü Hasarı</magicDamage> verir ve onları <number of=\"SlowDuration\">2</number> saniyeliğine %<number of=\"SlowPercent\">40/45/50/55/60</number> ila %<number of=\"SlowPercent\" times=\"1.5\">60/67.5/75/82.5/90</number> <status>yavaşlatır</status>. Hasar ve <status>yavaşlatma</status> etkisinin süresi, fıçının patlamadan önce yerde kaldığı süreye bağlı olarak artar.<br><br>Gragas yeteneği <recast>yeniden kullanarak</recast> fıçıyı erken patlatabilir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Yavaşlatma",
+                    "text": "40/45/50/55/60"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BarrelCookMaxAmp": [
+                    150
+                ],
+                "BarrelCookMaxTime": [
+                    2
+                ],
+                "BarrelMaxDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "MinionDamageMod": [
+                    70
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPercent": [
+                    40,
+                    45,
+                    50,
+                    55,
+                    60
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "120/180/240/300/360 (+120% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                180,
+                                240,
+                                300,
+                                360
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% YG",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "80/120/160/200/240 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasQMissile",
+                    "speed": 1000,
+                    "width": 110,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                850
+            ],
+            "displayRange": [
+                850
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GragasW",
+            "name": "Ayyaş Hiddeti",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasdrunkenrage.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Gragas 1 saniyeliğine fıçısından içer. İçtikten sonra saldırganlaşıp coşarak bir sonraki normal saldırısında yakındaki bütün rakiplere büyü hasarı verirken, aldığı hasar da azalır.",
+            "description": "Gragas fıçısından içerek 2.5 saniyeliğine aldığı hasarı 10/14/18/22/26% (+4% / 100 YG) azaltır ve sonraki saldırısı güçlenerek hedefe ve çevresindeki rakiplere fazladan 20/50/80/110/140 (+70% YG) artı azami canın %7 kadarına eşdeğer miktarda büyü hasarı verir.",
+            "details": "Orman canavarlarına yönelik azami can hasarı en fazla 300 olabilir.\nYapılara %50 Hasar verir.",
+            "markup": "Gragas fıçısından içerek <number of=\"DefenseDuration\">2.5</number> saniyeliğine aldığı hasarı <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 YG)</number> azaltır ve sonraki saldırısı güçlenerek hedefe ve çevresindeki rakiplere fazladan <magicDamage><number of=\"TotalDamage\">20/50/80/110/140 (+70% YG)</number></magicDamage> artı <magicDamage>azami canın %<number of=\"MaxHPPercentDamage\">7</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar Azaltma",
+                    "text": "10/14/18/22/26%"
+                },
+                {
+                    "name": "Hasar",
+                    "text": "20/50/80/110/140"
+                }
+            ],
+            "values": {
+                "AttackDuration": [
+                    5
+                ],
+                "AttackRangeBuff": [
+                    50
+                ],
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "BaseDamageAP": [
+                    0.7
+                ],
+                "BaseDamageReduction": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "DamageReductionAP": [
+                    0.04
+                ],
+                "DefenseDuration": [
+                    2.5
+                ],
+                "MaxHPPercentDamage": [
+                    7
+                ],
+                "MonsterDamageCap": [
+                    300
+                ],
+                "TurretDamageMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageReduction": {
+                    "text": "10/14/18/22/26% (+4% / 100 YG)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1,
+                                0.14,
+                                0.18,
+                                0.22,
+                                0.26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 YG",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+70% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% YG",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MaxHPPercentDamage": [
+                            9
+                        ]
+                    },
+                    "description": "Gragas fıçısından içerek 2.5 saniyeliğine aldığı hasarı 10/14/18/22/26% (+4% / 100 YG) azaltır ve sonraki saldırısı güçlenerek hedefe ve çevresindeki rakiplere fazladan 20/50/80/110/140 (+70% YG) artı azami canın %9 kadarına eşdeğer miktarda büyü hasarı verir.",
+                    "markup": "Gragas fıçısından içerek <number of=\"DefenseDuration\">2.5</number> saniyeliğine aldığı hasarı <number of=\"DamageReduction\" times=\"100\" unit=\"%\">10/14/18/22/26% (+4% / 100 YG)</number> azaltır ve sonraki saldırısı güçlenerek hedefe ve çevresindeki rakiplere fazladan <magicDamage><number of=\"TotalDamage\">20/50/80/110/140 (+70% YG)</number></magicDamage> artı <magicDamage>azami canın %<number of=\"MaxHPPercentDamage\">9</number> kadarına eşdeğer miktarda büyü hasarı</magicDamage> verir."
+                }
+            },
+            "castTime": 0.001,
+            "channel": [
+                0.75
+            ],
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false
+        },
+        {
+            "slot": "E",
+            "spell": "GragasE",
+            "name": "Vücut Darbesi",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasbodyslam.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.5,
+                13,
+                12.5,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Gragas belli bir konuma hücum ederek, karşılaştığı ilk birime çarpar ve yakındaki bütün birimlere hasar verir ve onları sersemletir.",
+            "description": "Gragas ileri hücum edip karşısına çıkan ilk rakibe çarparak yakındaki rakipleri 1 saniyeliğine havaya savurur ve onlara 80/125/170/215/260 (+60% YG) Büyü Hasarı verir.\nGragas bir rakibe çarparsa bu yeteneğin bekleme süresi %40 azalır.",
+            "markup": "Gragas ileri hücum edip karşısına çıkan ilk rakibe çarparak yakındaki rakipleri <number of=\"StunDuration\">1</number> saniyeliğine <status>havaya savurur</status> ve onlara <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>Gragas bir rakibe çarparsa bu yeteneğin bekleme süresi %<number of=\"CooldownRefund\" times=\"100\">40</number> azalır.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "14/13.5/13/12.5/12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "CooldownRefund": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    900
+                ],
+                "ForwardHitbox": [
+                    40
+                ],
+                "HitboxArea": [
+                    180
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+60% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% YG",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas ileri hücum edip karşısına çıkan ilk rakibe çarparak yakındaki rakipleri 1 saniyeliğine havaya savurur ve onlara 80/125/170/215/260 (+60% YG) Büyü Hasarı verir.\nGragas bir rakibe çarparsa bu yeteneğin bekleme süresi %25 azalır.",
+                    "markup": "Gragas ileri hücum edip karşısına çıkan ilk rakibe çarparak yakındaki rakipleri <number of=\"StunDuration\">1</number> saniyeliğine <status>havaya savurur</status> ve onlara <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>Gragas bir rakibe çarparsa bu yeteneğin bekleme süresi %<number of=\"CooldownRefund\" times=\"100\">25</number> azalır."
+                },
+                "URF": {
+                    "values": {
+                        "CooldownRefund": [
+                            0.25
+                        ]
+                    },
+                    "description": "Gragas ileri hücum edip karşısına çıkan ilk rakibe çarparak yakındaki rakipleri 1 saniyeliğine havaya savurur ve onlara 80/125/170/215/260 (+60% YG) Büyü Hasarı verir.\nGragas bir rakibe çarparsa bu yeteneğin bekleme süresi %25 azalır.",
+                    "markup": "Gragas ileri hücum edip karşısına çıkan ilk rakibe çarparak yakındaki rakipleri <number of=\"StunDuration\">1</number> saniyeliğine <status>havaya savurur</status> ve onlara <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+60% YG)</number> Büyü Hasarı</magicDamage> verir.<br><br>Gragas bir rakibe çarparsa bu yeteneğin bekleme süresi %<number of=\"CooldownRefund\" times=\"100\">25</number> azalır."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GragasR",
+            "name": "Patlayan Fıçı",
+            "icon": "game/assets/characters/gragas/hud/icons2d/gragasexplosivecask.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                85,
+                70
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Gragas fıçısını belli bir alana savurur. Fıçının patlama alanı içinde kalan rakiplere hasar vererek onları geri savurur.",
+            "description": "Gragas'ın fırlattığı fıçı rakiplere 200/300/400 (+80% YG) Büyü Hasarı verir ve onları patlama alanından uzağa savurur.",
+            "details": "Rakipler bu yetenekle duvarların üstünden savrulamaz.",
+            "markup": "Gragas'ın fırlattığı fıçı rakiplere <magicDamage><number of=\"DamageDone\">200/300/400 (+80% YG)</number> Büyü Hasarı</magicDamage> verir ve onları patlama alanından <status>uzağa savurur</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "200/300/400"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "100/85/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockbackDistance": [
+                    900
+                ]
+            },
+            "formulas": {
+                "DamageDone": {
+                    "text": "200/300/400 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GragasRBoom",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.5,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Anlık Hasar",
+        "Kitle Kontrolü"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01291
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GragasBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "GragasCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "GragasBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,971 @@
+{
+    "id": 777,
+    "alias": "Yone",
+    "name": "يوني",
+    "title": "خالد الذكرى",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/777.png",
+    "resource": "التدفق",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 4.9,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 2,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 105,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 500,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YonePassive",
+            "name": "طريق الصياد",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonepassive.png",
+            "ranks": 1,
+            "summary": "يلحق يوني ضرر سحر في كل هجوم ثانٍ. وكذلك تزيد فرصة الضربة الحرجة لديه.",
+            "description": "الفولاذ والروح: يستخدم يوني نصلين، مما يجعل كل هجوم ثانٍ يلحق 50% ضرر سحر.\nالنية: تزداد فرصة الضربة الحرجة لدى يوني بنسبة 100%، لكن ينخفض ضرر ضرباته الحرجة إلى 200%. يكسب 0.5 ضرر هجوم إضافي مقابل كل 1% فرصة ضربة حرجة تتجاوز 100%.",
+            "details": "تُحتسب النية بعد تأثيرات تعديل فرصة الضربة الحرجة الأخرى.\nالمكافأة الحالية: @f2@% فرصة ضربة حرجة، @f3@ ضرر هجوم إضافي.",
+            "markup": "<spellPassive>الفولاذ والروح:</spellPassive> يستخدم يوني نصلين، مما يجعل كل هجوم ثانٍ يلحق <magicDamage><number of=\"MagicDamageSplit\" times=\"100\" unit=\"%\">50%</number> ضرر سحر</magicDamage>.<br><br><spellPassive>النية:</spellPassive> تزداد فرصة الضربة الحرجة لدى يوني بنسبة <number of=\"CritChanceMultiplier\" times=\"100\" unit=\"%\">100%</number>، لكن ينخفض ضرر ضرباته الحرجة إلى <number of=\"CurrentCritDamage\" times=\"100\" unit=\"%\">200%</number>. يكسب <physicalDamage><number of=\"YoneCritToAD\" times=\"0.01\">0.5</number> ضرر هجوم إضافي</physicalDamage> مقابل كل 1% فرصة ضربة حرجة تتجاوز 100%.",
+            "values": {
+                "CritChanceMultiplier": [
+                    1
+                ],
+                "CritDamageMod": [
+                    0.95
+                ],
+                "MagicDamageSplit": [
+                    0.5
+                ],
+                "YoneCritToAD": [
+                    50
+                ]
+            },
+            "formulas": {
+                "CurrentCritDamage": {
+                    "text": "200%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "live": [
+                "f2",
+                "f3"
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "YoneQ",
+            "name": "فولاذ فتاك",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoneq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                450
+            ],
+            "summary": "يندفع إلى الأمام، فيلحق الضرر بكل الأعداء ضمن خط مستقيم.\nعند الإصابة، يمنح تكدسًا من بوادر العاصفة لبضع ثوان. وعند بلوغ تكدُّسَين، تدفع قدرة الفولاذ الفتاك يوني إلى الأمام مع زوبعة تطيح بالأعداء في الهواء.",
+            "description": "يندفع يوني إلى الأمام، ملحقًا 25/50/75/100/125 (+105% ضرر الهجوم) ضرر مادي.\nلدى الإصابة، يمنح تكدسًا لمدة 6ث. عند بلوغ 2 من التكدسات، تتسبب هذه القدرة في اندفاع يوني إلى الأمام مصحوبًا بموجة رياح تؤدي إلى الإطاحة لأعلى لمدة 0.75ث وتلحق 25/50/75/100/125 (+105% ضرر الهجوم) ضرر مادي.",
+            "details": "تعتبر هذه القدرة بمثابة هجوم: يمكنها تحقيق ضربة حرجة و 25/50/75/100/125 (+210% ضرر الهجوم) ضرر مادي، وتطبق تأثيرات لدى الإصابة وسرقة الصحة على أول عدو يقع الهجوم عليه، ويمكن إيقافها بخاصية إعاقة التحكم، وتتقلص فترة التبريد ومدة الإلقاء بتقلص سرعة الهجوم.",
+            "markup": "يندفع يوني إلى الأمام، ملحقًا <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% ضرر الهجوم)</number> ضرر مادي</physicalDamage>.<br><br>لدى الإصابة، يمنح تكدسًا لمدة <number of=\"BuffDuration\">6</number>ث. عند بلوغ 2 من التكدسات، تتسبب هذه القدرة في اندفاع يوني إلى الأمام مصحوبًا بموجة رياح تؤدي إلى <status>الإطاحة لأعلى</status> لمدة <number of=\"Q3KnockupDuration\">0.75</number>ث وتلحق <physicalDamage><number of=\"QDamage\">25/50/75/100/125 (+105% ضرر الهجوم)</number> ضرر مادي</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "25/50/75/100/125"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.05
+                ],
+                "BaseDamage": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "Q3AoESize": [
+                    100
+                ],
+                "Q3DashSpeed": [
+                    1500
+                ],
+                "Q3KnockupDuration": [
+                    0.75
+                ],
+                "Q3KnockupHeight": [
+                    0.5
+                ],
+                "Q3MaxDistance": [
+                    450
+                ],
+                "Q3MinDistance": [
+                    450
+                ],
+                "QAttackSpeedCDMax": [
+                    0.66667
+                ],
+                "QAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "QBaseCastTime": [
+                    0.35
+                ],
+                "Width": [
+                    80
+                ]
+            },
+            "formulas": {
+                "QDamage": {
+                    "text": "25/50/75/100/125 (+105% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "105% ضرر الهجوم",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageCrit": {
+                    "text": "25/50/75/100/125 (+210% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "210% ضرر الهجوم",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "YoneQ3Missile",
+                    "speed": 1500,
+                    "width": 80,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YoneW",
+            "name": "ساطور الأرواح",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonew.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                700
+            ],
+            "summary": "يضرب بالساطور أمامه ويدمر الأعداء ضمن مخروط. يمنح يوني درعًا، ويزيد المقدار بناءً على عدد الأبطال المصابين من جراء ضربته.\nتتناسب فترة تبريد ساطور الأرواح وفترة إلقائه مع سرعة الهجوم.",
+            "description": "يضرب يوني بالساطور ملحقًا 5/10/15/20/25 + 4/4.5/5/5.5/6% من الصحة القصوى على شكل ضرر مادي و 5/10/15/20/25 + 4/4.5/5/5.5/6% ضرر سحر على الصحة القصوى.\nإن أصاب يوني هدفه، فإنه يكسب 40–90 (المستوى 1–18) (+65% ضرر الهجوم الإضافي) درعًا لمدة 1.5ث. تزيد كمية الدرع مع كل بطل مصاب.",
+            "details": "يزداد الدرع بنسبة 100% عن البطل المصاب الأول و 50% لكل الأبطال اللاحقين.\nتتقلص فترة تبريد وفترة إلقاء هذه القدرة مع سرعة الهجوم.\nالحد الأدنى 30–400 (المستوى 1–18) ضرر إجمالي ضد الأتباع.",
+            "markup": "يضرب يوني بالساطور ملحقًا <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> من الصحة القصوى على شكل ضرر مادي</physicalDamage> و <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> ضرر سحر على الصحة القصوى</magicDamage>.<br><br>إن أصاب يوني هدفه، فإنه يكسب <shield><number of=\"WShield\">40–90 (المستوى 1–18) (+65% ضرر الهجوم الإضافي)</number> درعًا</shield> لمدة <number of=\"ShieldDuration\">1.5</number>ث. تزيد كمية <shield>الدرع</shield> مع كل بطل مصاب.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "إجمالي ضرر الصحة القصوى",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BaseHealing": [
+                    0
+                ],
+                "BaseShield": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "ConeWidth": [
+                    40
+                ],
+                "FirstChampShieldMultiplier": [
+                    1
+                ],
+                "HealthStealMultiplier": [
+                    1
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ],
+                "MinionMod": [
+                    0.25
+                ],
+                "SecondChampShieldMultiplier": [
+                    0.5
+                ],
+                "ShieldDuration": [
+                    1.5
+                ],
+                "ShieldbADRatio": [
+                    0.65
+                ],
+                "WAttackSpeedCDMax": [
+                    0.57142
+                ],
+                "WAttackSpeedCDPercent": [
+                    0.6
+                ],
+                "WAttackSpeedCastReductionMax": [
+                    0.5
+                ],
+                "WAttackSpeedCastReductionPercent": [
+                    0.41667
+                ],
+                "WBaseCastTime": [
+                    0.5
+                ],
+                "WCritMultiplier": [
+                    0.8
+                ]
+            },
+            "formulas": {
+                "MinimumDamageMinions": {
+                    "text": "30–400 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                240,
+                                280,
+                                320,
+                                360,
+                                400
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150–320 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270,
+                                280,
+                                290,
+                                300,
+                                310,
+                                320
+                            ]
+                        }
+                    ]
+                },
+                "WDamage": {
+                    "text": "10/20/30/40/50 (+100% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "WShield": {
+                    "text": "40–90 (المستوى 1–18) (+65% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                42.9412,
+                                45.8824,
+                                48.8235,
+                                51.7647,
+                                54.7059,
+                                57.6471,
+                                60.5882,
+                                63.5294,
+                                66.4706,
+                                69.4118,
+                                72.3529,
+                                75.2941,
+                                78.2353,
+                                81.1765,
+                                84.1176,
+                                87.0588,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "65% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "{8dfeb810}": {
+                    "text": "20–100% (المستوى 1–18) ضرر الهجوم",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20–100% (المستوى 1–18) ضرر الهجوم",
+                            "levels": [
+                                0.2,
+                                0.247059,
+                                0.294118,
+                                0.341176,
+                                0.388235,
+                                0.435294,
+                                0.482353,
+                                0.529412,
+                                0.576471,
+                                0.623529,
+                                0.670588,
+                                0.717647,
+                                0.764706,
+                                0.811765,
+                                0.858824,
+                                0.905882,
+                                0.952941,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ShieldbADRatio": [
+                            0.75
+                        ]
+                    },
+                    "formulas": {
+                        "WShield": {
+                            "text": "40–90 (المستوى 1–18) (+75% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        40,
+                                        42.9412,
+                                        45.8824,
+                                        48.8235,
+                                        51.7647,
+                                        54.7059,
+                                        57.6471,
+                                        60.5882,
+                                        63.5294,
+                                        66.4706,
+                                        69.4118,
+                                        72.3529,
+                                        75.2941,
+                                        78.2353,
+                                        81.1765,
+                                        84.1176,
+                                        87.0588,
+                                        90
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يضرب يوني بالساطور ملحقًا 5/10/15/20/25 + 4/4.5/5/5.5/6% من الصحة القصوى على شكل ضرر مادي و 5/10/15/20/25 + 4/4.5/5/5.5/6% ضرر سحر على الصحة القصوى.\nإن أصاب يوني هدفه، فإنه يكسب 40–90 (المستوى 1–18) (+75% ضرر الهجوم الإضافي) درعًا لمدة 1.5ث. تزيد كمية الدرع مع كل بطل مصاب.",
+                    "markup": "يضرب يوني بالساطور ملحقًا <physicalDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> من الصحة القصوى على شكل ضرر مادي</physicalDamage> و <magicDamage><number of=\"BaseDamage\" times=\"0.5\">5/10/15/20/25</number> + <number of=\"MaxHealthDamage\" times=\"50\" unit=\"%\">4/4.5/5/5.5/6%</number> ضرر سحر على الصحة القصوى</magicDamage>.<br><br>إن أصاب يوني هدفه، فإنه يكسب <shield><number of=\"WShield\">40–90 (المستوى 1–18) (+75% ضرر الهجوم الإضافي)</number> درعًا</shield> لمدة <number of=\"ShieldDuration\">1.5</number>ث. تزيد كمية <shield>الدرع</shield> مع كل بطل مصاب."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YoneE",
+            "name": "انفصال الروح",
+            "icon": "game/assets/characters/yone/hud/icons2d/yonee.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                19,
+                16,
+                13,
+                10
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                25000
+            ],
+            "summary": "تغادر روح يوني جسده، فيكسب سرعة حركة. عند انتهاء هذه القدرة، تعود روح يوني إلى جسده مرغمةً، ويكرر يوني جزءًا من الضرر الذي ألحقه عندما كان في هيئة الروح.",
+            "description": "يدخل يوني في هيئة الروح لمدة 5ث، تاركًا جسده خلفه طوال تلك المدة ويكسب 10% إلى 30% سرعة حركة تتزايد تدريجيًا..\nعند زوال هيئة الروح، يعود يوني إلى جسده ويكرر نسبة 25/27.5/30/32.5/35% من إجمالي ضرر الهجوم وضرر القدرة الذي ألحقه بالأبطال خلال تلك المدة. يمكنك إعادة إلقاء هذه القدرة أثناء فترة هيئة الروح.\nإعادة الإلقاء: تنهي هيئة الروح مبكرًا.",
+            "details": "لا يستطيع يوني العودة إلى جسده عند خضوعه لتأثيرات إعاقة تحكم قوية.",
+            "markup": "يدخل يوني في هيئة الروح لمدة <number of=\"ReturnTimer\">5</number>ث، تاركًا جسده خلفه طوال تلك المدة ويكسب <speed><number of=\"StartingMS\" times=\"100\" unit=\"%\">10%</number></speed> إلى <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">30%</number> سرعة حركة تتزايد تدريجيًا.</speed>. <br><br>عند زوال هيئة الروح، يعود يوني إلى جسده ويكرر نسبة <number of=\"DeathmarkPercent\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35%</number> من إجمالي ضرر الهجوم وضرر القدرة الذي ألحقه بالأبطال خلال تلك المدة. يمكنك <recast>إعادة إلقاء</recast> هذه القدرة أثناء فترة هيئة الروح.<br><br><recast>إعادة الإلقاء: </recast>تنهي هيئة الروح مبكرًا.",
+            "levelUp": [
+                {
+                    "name": "ضرر متكرر",
+                    "text": "25/27.5/30/32.5/35%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "22/19/16/13/10"
+                }
+            ],
+            "values": {
+                "DeathmarkBase": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "DeathmarkPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "EDashRange": [
+                    300
+                ],
+                "EDashSpeed": [
+                    1200
+                ],
+                "MissingHealthPercent": [
+                    0.25,
+                    0.275,
+                    0.3,
+                    0.325,
+                    0.35
+                ],
+                "MovementSpeed": [
+                    0.3
+                ],
+                "OnHitIncrease": [
+                    0.25
+                ],
+                "RecastLockout": [
+                    0.5
+                ],
+                "ReturnTimer": [
+                    5
+                ],
+                "StartingMS": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "{df232269}": {
+                    "text": "20/35/50/65/80 (+25% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% ضرر الهجوم",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "R",
+            "spell": "YoneR",
+            "name": "مصير محتوم",
+            "icon": "game/assets/characters/yone/hud/icons2d/yoner.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "بلا تكاليف",
+            "range": [
+                1000
+            ],
+            "summary": "ينتقل يوني بشكل خاطف خلف آخر بطل في خط مستقيم ويحدث به جرحًا غائرًا للغاية لدرجة تجعله يسحب كل الأعداء المصابين تجاهه.",
+            "description": "يضرب يوني كل الأعداء طوال المسار لإلحاق 100/200/300 (+40% ضرر الهجوم الإضافي) ضرر مادي و100/200/300 (+40% ضرر الهجوم الإضافي) ضرر سحر، وينتقل وراء آخر بطل مصاب و يطيح به لأعلى نحو يوني.",
+            "details": "إن لم يُصب أي بطل معادٍ، فإن يوني سينتقل بشكل خاطف إلى النطاق الأقصى.",
+            "markup": "يضرب يوني كل الأعداء طوال المسار لإلحاق <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+40% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> و<magicDamage><number of=\"TooltipDamage\">100/200/300 (+40% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage>، وينتقل وراء آخر بطل مصاب و <status>يطيح به لأعلى</status> نحو يوني.",
+            "levelUp": [
+                {
+                    "name": "الضرر الأساسي",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "BlinkDistanceBehindTarget": [
+                    200
+                ],
+                "RKnockTowardsDampener": [
+                    0.8
+                ],
+                "RKnockTowardsSpeed": [
+                    3000
+                ],
+                "RKnockupDuration": [
+                    0.75
+                ],
+                "RKnockupHeight": [
+                    0.5
+                ],
+                "Width": [
+                    225
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+80% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TooltipDamage": {
+                    "text": "100/200/300 (+40% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                200,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "200/400/600 (+100% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        200,
+                                        400,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TooltipDamage": {
+                            "text": "100/200/300 (+50% ضرر الهجوم الإضافي)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        200,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% ضرر الهجوم الإضافي",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يضرب يوني كل الأعداء طوال المسار لإلحاق 100/200/300 (+50% ضرر الهجوم الإضافي) ضرر مادي و100/200/300 (+50% ضرر الهجوم الإضافي) ضرر سحر، وينتقل وراء آخر بطل مصاب و يطيح به لأعلى نحو يوني.",
+                    "markup": "يضرب يوني كل الأعداء طوال المسار لإلحاق <physicalDamage><number of=\"TooltipDamage\">100/200/300 (+50% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> و<magicDamage><number of=\"TooltipDamage\">100/200/300 (+50% ضرر الهجوم الإضافي)</number> ضرر سحر</magicDamage>، وينتقل وراء آخر بطل مصاب و <status>يطيح به لأعلى</status> نحو يوني."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "حركة رشيقة",
+        "فئة مبارز"
+    ],
+    "since": "10.16",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.03713
+        },
+        {
+            "position": "TOP",
+            "share": 0.03513
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YoneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "YoneCritAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "YoneBasicAttack4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

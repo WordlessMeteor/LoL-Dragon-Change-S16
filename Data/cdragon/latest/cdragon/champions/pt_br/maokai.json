@@ -1,0 +1,1135 @@
+{
+    "id": 57,
+    "alias": "Maokai",
+    "name": "Maokai",
+    "title": "o Ente Sinistro",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/57.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.8,
+        "attackSpeedPerLevel": 2.125,
+        "attackSpeedRatio": 0.695,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 665,
+        "healthPerLevel": 109,
+        "healthRegen": 1,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 375,
+        "manaPerLevel": 43,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 335,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MaokaiPassive",
+            "name": "Seiva Mágica",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_passive.png",
+            "ranks": 1,
+            "summary": "O ataque básico de Maokai também concede cura a ele e causa dano adicional com um Tempo de Recarga moderado. Sempre que ele conjurar uma habilidade ou for atingido por uma habilidade inimiga, o Tempo de Recarga da cura é reduzido.",
+            "description": "O próximo Ataque de Maokai restaura 4–12.8% (Nível 1–18) Vida máxima de Vida.\nUsar uma Habilidade ou ser atingido pela Habilidade de um Campeão inimigo reduz o Tempo de Recarga em 4s. Ser atingido por Ataques ou Habilidades de monstros grandes ou épicos reduz o Tempo de Recarga em 1.5s.",
+            "markup": "O próximo Ataque de Maokai restaura <healing><number of=\"PassiveHealingTotal\">4–12.8% (Nível 1–18) Vida máxima</number> de Vida</healing>.<br><br>Usar uma Habilidade ou ser atingido pela Habilidade de um Campeão inimigo reduz o Tempo de Recarga em <number of=\"PassiveCooldownReduction\">4</number>s. Ser atingido por Ataques ou Habilidades de monstros grandes ou épicos reduz o Tempo de Recarga em <number of=\"JungPassCooldownReduction\">1.5</number>s.",
+            "values": {
+                "JungPassCooldownReduction": [
+                    1.5
+                ],
+                "PassiveCooldownReduction": [
+                    4
+                ],
+                "PassiveHealthThreshold": [
+                    0.95
+                ]
+            },
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "30–20 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                29.4118,
+                                28.8235,
+                                28.2353,
+                                27.6471,
+                                27.0588,
+                                26.4706,
+                                25.8824,
+                                25.2941,
+                                24.7059,
+                                24.1176,
+                                23.5294,
+                                22.9412,
+                                22.3529,
+                                21.7647,
+                                21.1765,
+                                20.5882,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "PassiveHealingTotal": {
+                    "text": "4–12.8% (Nível 1–18) Vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "4–12.8% (Nível 1–18) Vida máxima",
+                            "levels": [
+                                0.04,
+                                0.042,
+                                0.044,
+                                0.046,
+                                0.048,
+                                0.05,
+                                0.0565,
+                                0.063,
+                                0.0695,
+                                0.076,
+                                0.0825,
+                                0.089,
+                                0.0955,
+                                0.102,
+                                0.1085,
+                                0.115,
+                                0.1215,
+                                0.128
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "PassiveCooldownReduction": [
+                            3
+                        ]
+                    },
+                    "description": "O próximo Ataque de Maokai restaura 4–12.8% (Nível 1–18) Vida máxima de Vida.\nUsar uma Habilidade ou ser atingido pela Habilidade de um Campeão inimigo reduz o Tempo de Recarga em 3s. Ser atingido por Ataques ou Habilidades de monstros grandes ou épicos reduz o Tempo de Recarga em 1.5s.",
+                    "markup": "O próximo Ataque de Maokai restaura <healing><number of=\"PassiveHealingTotal\">4–12.8% (Nível 1–18) Vida máxima</number> de Vida</healing>.<br><br>Usar uma Habilidade ou ser atingido pela Habilidade de um Campeão inimigo reduz o Tempo de Recarga em <number of=\"PassiveCooldownReduction\">3</number>s. Ser atingido por Ataques ou Habilidades de monstros grandes ou épicos reduz o Tempo de Recarga em <number of=\"JungPassCooldownReduction\">1.5</number>s."
+                },
+                "CHERRY": {
+                    "values": {
+                        "PassiveCooldownReduction": [
+                            3
+                        ]
+                    },
+                    "description": "O próximo Ataque de Maokai restaura 4–12.8% (Nível 1–18) Vida máxima de Vida.\nUsar uma Habilidade ou ser atingido pela Habilidade de um Campeão inimigo reduz o Tempo de Recarga em 3s. Ser atingido por Ataques ou Habilidades de monstros grandes ou épicos reduz o Tempo de Recarga em 1.5s.",
+                    "markup": "O próximo Ataque de Maokai restaura <healing><number of=\"PassiveHealingTotal\">4–12.8% (Nível 1–18) Vida máxima</number> de Vida</healing>.<br><br>Usar uma Habilidade ou ser atingido pela Habilidade de um Campeão inimigo reduz o Tempo de Recarga em <number of=\"PassiveCooldownReduction\">3</number>s. Ser atingido por Ataques ou Habilidades de monstros grandes ou épicos reduz o Tempo de Recarga em <number of=\"JungPassCooldownReduction\">1.5</number>s."
+                },
+                "KIWI": {
+                    "values": {
+                        "PassiveCooldownReduction": [
+                            3
+                        ]
+                    },
+                    "description": "O próximo Ataque de Maokai restaura 4–12.8% (Nível 1–18) Vida máxima de Vida.\nUsar uma Habilidade ou ser atingido pela Habilidade de um Campeão inimigo reduz o Tempo de Recarga em 3s. Ser atingido por Ataques ou Habilidades de monstros grandes ou épicos reduz o Tempo de Recarga em 1.5s.",
+                    "markup": "O próximo Ataque de Maokai restaura <healing><number of=\"PassiveHealingTotal\">4–12.8% (Nível 1–18) Vida máxima</number> de Vida</healing>.<br><br>Usar uma Habilidade ou ser atingido pela Habilidade de um Campeão inimigo reduz o Tempo de Recarga em <number of=\"PassiveCooldownReduction\">3</number>s. Ser atingido por Ataques ou Habilidades de monstros grandes ou épicos reduz o Tempo de Recarga em <number of=\"JungPassCooldownReduction\">1.5</number>s."
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "MaokaiQ",
+            "name": "Esmagamento Espinhoso",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Maokai empurra inimigos próximos para trás com uma onda de choque, causando Dano Mágico e redução de velocidade.",
+            "description": "Maokai soca o punho no chão, causando 75/120/165/210/255 (+50% PdH) mais 2.5/3/3.5/4/4.5% da Vida Máxima como Dano Mágico e breve Lentidão. Inimigos próximos também são Empurrados.",
+            "details": "Esta Habilidade causa 150/160/170/180/190 de Dano Mágico adicional a monstros da selva.",
+            "markup": "Maokai soca o punho no chão, causando <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+50% PdH)</number> mais <number of=\"BasePercentHealth\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5%</number> da Vida Máxima como Dano Mágico</magicDamage> e breve <status>Lentidão</status>. Inimigos próximos também são <status>Empurrados</status>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "75/120/165/210/255"
+                },
+                {
+                    "name": "Vida Máx. %",
+                    "text": "2.5/3/3.5/4/4.5%"
+                },
+                {
+                    "name": "Dano em Monstro",
+                    "text": "150/160/170/180/190"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "7/6.5/6/5.5/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    75,
+                    120,
+                    165,
+                    210,
+                    255
+                ],
+                "BasePercentHealth": [
+                    0.025,
+                    0.03,
+                    0.035,
+                    0.04,
+                    0.045
+                ],
+                "BonusMonsterDamage": [
+                    150,
+                    160,
+                    170,
+                    180,
+                    190
+                ],
+                "KnockbackDistance": [
+                    400
+                ],
+                "KnockbackSpeed": [
+                    950
+                ],
+                "LolipopRadius": [
+                    325
+                ],
+                "NonChampMax": [
+                    9999
+                ],
+                "SlowAmount": [
+                    0.99
+                ],
+                "SlowDuration": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/120/165/210/255 (+50% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                120,
+                                165,
+                                210,
+                                255
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalPercentHealth": {
+                    "text": "2.5/3/3.5/4/4.5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.025,
+                                0.03,
+                                0.035,
+                                0.04,
+                                0.045
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/120/165/210/255 (+60% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        120,
+                                        165,
+                                        210,
+                                        255
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PdH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Maokai soca o punho no chão, causando 75/120/165/210/255 (+60% PdH) mais 2.5/3/3.5/4/4.5% da Vida Máxima como Dano Mágico e breve Lentidão. Inimigos próximos também são Empurrados.",
+                    "markup": "Maokai soca o punho no chão, causando <magicDamage><number of=\"TotalDamage\">75/120/165/210/255 (+60% PdH)</number> mais <number of=\"BasePercentHealth\" times=\"100\" unit=\"%\">2.5/3/3.5/4/4.5%</number> da Vida Máxima como Dano Mágico</magicDamage> e breve <status>Lentidão</status>. Inimigos próximos também são <status>Empurrados</status>."
+                }
+            },
+            "castTime": 0.375,
+            "missiles": [
+                {
+                    "spell": "MaokaiQMissile",
+                    "speed": 1600,
+                    "width": 110,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MaokaiW",
+            "name": "Avanço Retorcido",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                525
+            ],
+            "summary": "Maokai se transforma em uma massa de raízes ambulante, ficando inalvejável e avançando até o alvo. Ao chegar, ele enraíza o alvo.",
+            "description": "Maokai se transforma em uma massa ambulante de raízes, tornando-se Inalvejável e avançando até um inimigo. Ao chegar, ele Enraíza o inimigo por 1/1.1/1.2/1.3/1.4s e causa 60/85/110/135/160 (+40% PdH) de Dano Mágico.",
+            "markup": "Maokai se transforma em uma massa ambulante de raízes, tornando-se Inalvejável e avançando até um inimigo. Ao chegar, ele <status>Enraíza</status> o inimigo por <number of=\"RootDuration\">1/1.1/1.2/1.3/1.4</number>s e causa <magicDamage><number of=\"TotalDamage\">60/85/110/135/160 (+40% PdH)</number> de Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Duração do enraizamento",
+                    "text": "1/1.1/1.2/1.3/1.4"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "DashAcceleration": [
+                    0
+                ],
+                "DashSpeed": [
+                    1300
+                ],
+                "RootDuration": [
+                    1,
+                    1.1,
+                    1.2,
+                    1.3,
+                    1.4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+40% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PdH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MaokaiE",
+            "name": "Atirar Mudas",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                1100
+            ],
+            "summary": "Maokai arremessa uma muda na área-alvo para ficar de guarda, sendo mais eficiente em arbustos.",
+            "description": "Maokai atira uma muda que fica de guarda por 30s. Mudas perseguem inimigos próximos e detonam ao chegar, causando 50/75/100/125/150 (+25% PdH) (+5% Vida adicional) de Dano Mágico e 45% de Lentidão aos inimigos ao redor por 2s. Se a muda atingir um Campeão inimigo ou um monstro épico, o Tempo de Recarga de Seiva Mágica é reduzido em mais 4s.\nSe forem plantadas em arbustos, as Mudas duram 30 (+1.5% Vida adicional)s e geram uma explosão maior, causando 100/150/200/250/300 (+50% PdH) (+10% Vida adicional) de Dano Mágico ao longo de 2s e 45% (+1% / 100 PdH) (+1% / 100 Vida adicional) de Lentidão aos inimigos.",
+            "details": "Mudas correm com 400–485 (Nível 1–18) de Velocidade de Movimento. O dano aumentado das Mudas nos arbustos não se aplica a tropas.",
+            "markup": "Maokai atira uma muda que fica de guarda por <number of=\"SaplingDuration\">30</number>s. Mudas perseguem inimigos próximos e detonam ao chegar, causando <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+25% PdH) (+5% Vida adicional)</number> de Dano Mágico</magicDamage> e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number> de <status>Lentidão</status> aos inimigos ao redor por <number of=\"SlowDuration\">2</number>s. Se a muda atingir um Campeão inimigo ou um monstro épico, o Tempo de Recarga de <keywordMajor>Seiva Mágica</keywordMajor> é reduzido em mais 4s.<br><br>Se forem plantadas em arbustos, as Mudas duram <number of=\"EmpoweredSaplingDuration\">30 (+1.5% Vida adicional)</number>s e geram uma explosão maior, causando <magicDamage><number of=\"TotalEmpoweredDamage\">100/150/200/250/300 (+50% PdH) (+10% Vida adicional)</number> de Dano Mágico</magicDamage> ao longo de <number of=\"EmpoweredDoTDuration\">2</number>s e <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">45% (+1% / 100 PdH) (+1% / 100 Vida adicional)</number> de <status>Lentidão</status> aos inimigos.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "Dano energizado",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "18/17/16/15/14"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseAPRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "BaseEmpoweredSlowAmount": [
+                    0.45
+                ],
+                "EmpoweredAPRatio": [
+                    0.5
+                ],
+                "EmpoweredBaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "EmpoweredDoTDuration": [
+                    2
+                ],
+                "GrowthDuration": [
+                    0.5
+                ],
+                "MaxTraps": [
+                    25000
+                ],
+                "SaplingDetectionRadius": [
+                    550
+                ],
+                "SaplingDuration": [
+                    30
+                ],
+                "SlowAmount": [
+                    0.45
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "EmpoweredSaplingDuration": {
+                    "text": "30 (+1.5% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1.5% Vida adicional",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredSlowAmount": {
+                    "text": "45% (+1% / 100 PdH) (+1% / 100 Vida adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1% / 100 PdH",
+                            "values": [
+                                0.0001
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1% / 100 Vida adicional",
+                            "values": [
+                                0.0001
+                            ]
+                        }
+                    ]
+                },
+                "SaplingMoveSpeed": {
+                    "text": "400–485 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                400,
+                                405,
+                                410,
+                                415,
+                                420,
+                                425,
+                                430,
+                                435,
+                                440,
+                                445,
+                                450,
+                                455,
+                                460,
+                                465,
+                                470,
+                                475,
+                                480,
+                                485
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/75/100/125/150 (+25% PdH) (+5% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PdH",
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% Vida adicional",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "TotalEmpoweredDamage": {
+                    "text": "100/150/200/250/300 (+50% PdH) (+10% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% Vida adicional",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BaseAPRatio": [
+                            0.2
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "50/75/100/125/150 (+20% PdH) (+5% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% PdH",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "5% Vida adicional",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "100/150/200/250/300 (+40% PdH) (+10% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PdH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% Vida adicional",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Maokai atira uma muda que fica de guarda por 30s. Mudas perseguem inimigos próximos e detonam ao chegar, causando 50/75/100/125/150 (+20% PdH) (+5% Vida adicional) de Dano Mágico e 45% de Lentidão aos inimigos ao redor por 2s. Se a muda atingir um Campeão inimigo ou um monstro épico, o Tempo de Recarga de Seiva Mágica é reduzido em mais 4s.\nSe forem plantadas em arbustos, as Mudas duram 30 (+1.5% Vida adicional)s e geram uma explosão maior, causando 100/150/200/250/300 (+40% PdH) (+10% Vida adicional) de Dano Mágico ao longo de 2s e 45% (+1% / 100 PdH) (+1% / 100 Vida adicional) de Lentidão aos inimigos.",
+                    "markup": "Maokai atira uma muda que fica de guarda por <number of=\"SaplingDuration\">30</number>s. Mudas perseguem inimigos próximos e detonam ao chegar, causando <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+20% PdH) (+5% Vida adicional)</number> de Dano Mágico</magicDamage> e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number> de <status>Lentidão</status> aos inimigos ao redor por <number of=\"SlowDuration\">2</number>s. Se a muda atingir um Campeão inimigo ou um monstro épico, o Tempo de Recarga de <keywordMajor>Seiva Mágica</keywordMajor> é reduzido em mais 4s.<br><br>Se forem plantadas em arbustos, as Mudas duram <number of=\"EmpoweredSaplingDuration\">30 (+1.5% Vida adicional)</number>s e geram uma explosão maior, causando <magicDamage><number of=\"TotalEmpoweredDamage\">100/150/200/250/300 (+40% PdH) (+10% Vida adicional)</number> de Dano Mágico</magicDamage> ao longo de <number of=\"EmpoweredDoTDuration\">2</number>s e <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">45% (+1% / 100 PdH) (+1% / 100 Vida adicional)</number> de <status>Lentidão</status> aos inimigos."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseAPRatio": [
+                            0.2
+                        ],
+                        "EmpoweredAPRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "50/75/100/125/150 (+20% PdH) (+5% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% PdH",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "5% Vida adicional",
+                                    "values": [
+                                        0.05
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalEmpoweredDamage": {
+                            "text": "100/150/200/250/300 (+40% PdH) (+10% Vida adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% PdH",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "10% Vida adicional",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Maokai atira uma muda que fica de guarda por 30s. Mudas perseguem inimigos próximos e detonam ao chegar, causando 50/75/100/125/150 (+20% PdH) (+5% Vida adicional) de Dano Mágico e 45% de Lentidão aos inimigos ao redor por 2s. Se a muda atingir um Campeão inimigo ou um monstro épico, o Tempo de Recarga de Seiva Mágica é reduzido em mais 4s.\nSe forem plantadas em arbustos, as Mudas duram 30 (+1.5% Vida adicional)s e geram uma explosão maior, causando 100/150/200/250/300 (+40% PdH) (+10% Vida adicional) de Dano Mágico ao longo de 2s e 45% (+1% / 100 PdH) (+1% / 100 Vida adicional) de Lentidão aos inimigos.",
+                    "markup": "Maokai atira uma muda que fica de guarda por <number of=\"SaplingDuration\">30</number>s. Mudas perseguem inimigos próximos e detonam ao chegar, causando <magicDamage><number of=\"TotalDamage\">50/75/100/125/150 (+20% PdH) (+5% Vida adicional)</number> de Dano Mágico</magicDamage> e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">45%</number> de <status>Lentidão</status> aos inimigos ao redor por <number of=\"SlowDuration\">2</number>s. Se a muda atingir um Campeão inimigo ou um monstro épico, o Tempo de Recarga de <keywordMajor>Seiva Mágica</keywordMajor> é reduzido em mais 4s.<br><br>Se forem plantadas em arbustos, as Mudas duram <number of=\"EmpoweredSaplingDuration\">30 (+1.5% Vida adicional)</number>s e geram uma explosão maior, causando <magicDamage><number of=\"TotalEmpoweredDamage\">100/150/200/250/300 (+40% PdH) (+10% Vida adicional)</number> de Dano Mágico</magicDamage> ao longo de <number of=\"EmpoweredDoTDuration\">2</number>s e <number of=\"EmpoweredSlowAmount\" times=\"100\" unit=\"%\">45% (+1% / 100 PdH) (+1% / 100 Vida adicional)</number> de <status>Lentidão</status> aos inimigos."
+                },
+                "URF": {
+                    "values": {
+                        "MaxTraps": [
+                            5
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MaokaiEMissile",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        20000
+                    ]
+                },
+                {
+                    "spell": "MaokaiEMissileBrush",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.85,
+                    "castRange": [
+                        20000
+                    ]
+                },
+                {
+                    "spell": "MaokaiEMissileBrushTiny",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.35,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MaokaiEMissileBrushTiny2",
+                    "movement": "time",
+                    "width": 120,
+                    "travelTime": 0.35,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MaokaiR",
+            "name": "Garras da Natureza",
+            "icon": "game/assets/characters/maokai/hud/icons2d/maokai_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                110,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                3000
+            ],
+            "summary": "Maokai invoca uma parede colossal de espinhos que avança lentamente, causando dano e enraizando inimigos no caminho.",
+            "description": "Maokai invoca uma onda gigantesca de espinheiros, causando 150/225/300 (+75% PdH) de Dano Mágico e Enraizando inimigos por 0.75s - 2.25s, dependendo da distância percorrida. Atingir um Campeão concede a Maokai 40/50/60% de Velocidade de Movimento, que decai ao longo de 2s.",
+            "markup": "Maokai invoca uma onda gigantesca de espinheiros, causando <magicDamage><number of=\"TotalDamage\">150/225/300 (+75% PdH)</number> de Dano Mágico</magicDamage> e <status>Enraizando</status> inimigos por <number of=\"MinRootDuration\">0.75</number>s - <number of=\"MaxRootDuration\">2.25</number>s, dependendo da distância percorrida. Atingir um Campeão concede a Maokai <speed><number of=\"MoveHaste\" times=\"100\" unit=\"%\">40/50/60%</number> de Velocidade de Movimento</speed>, que decai ao longo de <number of=\"HasteDuration\">2</number>s.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "150/225/300"
+                },
+                {
+                    "name": "Velocidade de Movimento",
+                    "text": "40/50/60%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "130/110/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    150,
+                    225,
+                    300
+                ],
+                "HasteDuration": [
+                    2
+                ],
+                "MaxRootDuration": [
+                    2.25
+                ],
+                "MinRootDuration": [
+                    0.75
+                ],
+                "MoveHaste": [
+                    0.4,
+                    0.5,
+                    0.6
+                ],
+                "RootDuration": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/225/300 (+75% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                225,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PdH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 1.1666666,
+            "missiles": [
+                {
+                    "spell": "MaokaiRMis",
+                    "movement": "accelerating",
+                    "speed": 100,
+                    "width": 120,
+                    "maxSpeed": 750,
+                    "acceleration": 300,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "MaokaiRMisExtra",
+                    "movement": "accelerating",
+                    "speed": 100,
+                    "width": 150,
+                    "maxSpeed": 750,
+                    "acceleration": 300,
+                    "castRange": [
+                        3000
+                    ]
+                },
+                {
+                    "spell": "MaokaiRSoundMis",
+                    "movement": "accelerating",
+                    "speed": 150,
+                    "width": 120,
+                    "maxSpeed": 450,
+                    "acceleration": 150,
+                    "castRange": [
+                        2200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                3000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Iniciadora",
+        "Controle de Grupo"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.00846
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MaokaiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "MaokaiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MaokaiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "MaokaiFastAttack",
+            "probability": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

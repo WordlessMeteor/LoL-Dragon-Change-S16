@@ -1,0 +1,899 @@
+{
+    "id": 111,
+    "alias": "Nautilus",
+    "name": "Nautilus",
+    "title": "a mélység titánja",
+    "roles": [
+        "tank",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/111.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 39,
+        "armorPerLevel": 4.95,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.706,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.612,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 646,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 400,
+        "manaPerLevel": 47,
+        "manaRegen": 1.73,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 325,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NautilusPassive",
+            "name": "Megrázó csapás",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_staggeringblow.png",
+            "ranks": 1,
+            "summary": "Nautilus a célpont elleni első támadása megnövelt fizikai sebzést okoz, és rövid időre mozgásképtelenné teszi.",
+            "description": "Nautilus a célpont elleni első támadása 14–116 (Szint 1–18) (+100% sebzés) fizikai sebzést okoz, és 0.75/1/1.25/1.5 (Szint 1/6/11/16) másodpercre mozgásképtelenné teszi.",
+            "details": "Ez a hatás 6 másodpercenként egyszer aktiválódhat ugyanazon célpont ellen.",
+            "markup": "Nautilus a célpont elleni első támadása <physicalDamage><number of=\"TotalDamageTooltip\">14–116 (Szint 1–18) (+100% sebzés)</number> fizikai sebzést</physicalDamage> okoz, és <number of=\"RootDuration\">0.75/1/1.25/1.5 (Szint 1/6/11/16)</number> másodpercre <status>mozgásképtelenné</status> teszi.",
+            "values": {
+                "PerTargetCD": [
+                    6
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "14–116 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110,
+                                116
+                            ]
+                        }
+                    ]
+                },
+                "RootDuration": {
+                    "text": "0.75/1/1.25/1.5 (Szint 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                0.75,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "14–116 (Szint 1–18) (+100% sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                14,
+                                20,
+                                26,
+                                32,
+                                38,
+                                44,
+                                50,
+                                56,
+                                62,
+                                68,
+                                74,
+                                80,
+                                86,
+                                92,
+                                98,
+                                104,
+                                110,
+                                116
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "PerTargetCD": [
+                            5
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NautilusAnchorDrag",
+            "name": "Vasmacska",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_anchorchain.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                1150
+            ],
+            "summary": "Nautilus előrehajítja a horgonyát. Ha eltalál egy ellenfelet, egymás felé húzza Nautilust és a célpontot, valamint varázssebzést okoz. Ha tereptárgyat talál el, Nautilus odahúzza magát.",
+            "description": "Nautilus előrehajítja a horgonyát. Ha eltalál egy ellenfelet, egymás felé húzza magát és a célpontot, amivel 85/125/165/205/245 (+90% varázserő) varázssebzést okoz, és rövid időre elkábítja a célpontját. Ha a horgony tereptárgyat talál el, Nautilus odahúzza magát.",
+            "details": "Ha Nautilus horgonya tereptárgyat talál el, a képesség töltési ideje 50%-kal csökken, és visszanyeri a manaköltség 50%-át.",
+            "markup": "Nautilus előrehajítja a horgonyát. Ha eltalál egy ellenfelet, egymás felé húzza magát és a célpontot, amivel <magicDamage><number of=\"QDamageCalc\">85/125/165/205/245 (+90% varázserő)</number> varázssebzést</magicDamage> okoz, és rövid időre <status>elkábítja</status> a célpontját. Ha a horgony tereptárgyat talál el, Nautilus odahúzza magát.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "85/125/165/205/245"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "TerrainCDR": [
+                    0.5
+                ],
+                "TerrainMana": [
+                    0.5
+                ],
+                "TerrainManaRefund": [
+                    0.5
+                ],
+                "TerrainReduction": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "85/125/165/205/245 (+90% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NautilusAnchorDragMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1150
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NautilusPiercingGaze",
+            "name": "A titán dühe",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_wrath.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Nautilust egy ideiglenes pajzs veszi körül. Amíg a pajzs aktív, a támadásai folyamatos sebzést okoznak a célpontnak és a környező ellenfeleknek.",
+            "description": "Nautilust 6 másodpercre egy 50/60/70/80/90 (+8/9/10/11/12% maximális életerő) erejű pajzs veszi körül. Amíg a pajzs aktív, Nautilus támadásai 2 másodperc alatt további 30/40/50/60/70 (+40% varázserő) varázssebzést okoznak a célpontnak és a környező ellenfeleknek.",
+            "markup": "Nautilust <number of=\"ShieldDuration\">6</number> másodpercre egy <shield><number of=\"ShieldCalc\">50/60/70/80/90 (+8/9/10/11/12% maximális életerő)</number> erejű pajzs</shield> veszi körül. Amíg a <shield>pajzs</shield> aktív, Nautilus támadásai 2 másodperc alatt további <magicDamage><number of=\"DotDamageCalc\">30/40/50/60/70 (+40% varázserő)</number> varázssebzést</magicDamage> okoznak a célpontnak és a környező ellenfeleknek.",
+            "levelUp": [
+                {
+                    "name": "Pajzs mértéke",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Varázssebzés",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "% maximális életerő",
+                    "text": "8/9/10/11/12%"
+                }
+            ],
+            "values": {
+                "DotDamageAPRatio": [
+                    0.4
+                ],
+                "DotDamageBase": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "ShieldBase": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "ShieldDuration": [
+                    6
+                ],
+                "ShieldHealthRatio": [
+                    0.08,
+                    0.09,
+                    0.1,
+                    0.11,
+                    0.12
+                ]
+            },
+            "formulas": {
+                "DotDamageCalc": {
+                    "text": "30/40/50/60/70 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "50/60/70/80/90 (+8/9/10/11/12% maximális életerő)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8/9/10/11/12% maximális életerő",
+                            "values": [
+                                0.08,
+                                0.09,
+                                0.1,
+                                0.11,
+                                0.12
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DotDamageAPRatio": [
+                            0.55
+                        ],
+                        "DotDamageBase": [
+                            40,
+                            55,
+                            70,
+                            85,
+                            100
+                        ],
+                        "ShieldBase": [
+                            80,
+                            100,
+                            120,
+                            140,
+                            160
+                        ],
+                        "ShieldHealthRatio": [
+                            0.09,
+                            0.1,
+                            0.11,
+                            0.12,
+                            0.13
+                        ]
+                    },
+                    "formulas": {
+                        "DotDamageCalc": {
+                            "text": "40/55/70/85/100 (+55% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        55,
+                                        70,
+                                        85,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "55% varázserő",
+                                    "values": [
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "ShieldCalc": {
+                            "text": "80/100/120/140/160 (+9/10/11/12/13% maximális életerő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        100,
+                                        120,
+                                        140,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "9/10/11/12/13% maximális életerő",
+                                    "values": [
+                                        0.09,
+                                        0.1,
+                                        0.11,
+                                        0.12,
+                                        0.13
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Nautilust 6 másodpercre egy 80/100/120/140/160 (+9/10/11/12/13% maximális életerő) erejű pajzs veszi körül. Amíg a pajzs aktív, Nautilus támadásai 2 másodperc alatt további 40/55/70/85/100 (+55% varázserő) varázssebzést okoznak a célpontnak és a környező ellenfeleknek.",
+                    "markup": "Nautilust <number of=\"ShieldDuration\">6</number> másodpercre egy <shield><number of=\"ShieldCalc\">80/100/120/140/160 (+9/10/11/12/13% maximális életerő)</number> erejű pajzs</shield> veszi körül. Amíg a <shield>pajzs</shield> aktív, Nautilus támadásai 2 másodperc alatt további <magicDamage><number of=\"DotDamageCalc\">40/55/70/85/100 (+55% varázserő)</number> varázssebzést</magicDamage> okoznak a célpontnak és a környező ellenfeleknek."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700,
+                800,
+                900,
+                1000,
+                1100
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "NautilusSplashZone",
+            "name": "Földindulás",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_rippleeffect.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                50,
+                60,
+                70,
+                80,
+                90
+            ],
+            "costText": "50/60/70/80/90 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Nautilus három robbanó hullámot hoz létre maga körül. Mindegyik robbanás sebzi és lelassítja az ellenfeleket.",
+            "description": "Nautilus három robbanó hullámot hoz létre maga körül. Mindegyik hullám 55/90/125/160/195 (+50% varázserő) varázssebzést okoz a területen tartózkodó ellenfeleknek, és 30/35/40/45/50%-kal lelassítja őket. A hatás 1.25 másodperc alatt megszűnik.",
+            "details": "Az elsőt követő hullámok 50%-kal kevesebb sebzést okoznak.\nA képesség az első találatkor 125/165/205/245/285 (+50% varázserő) bónusz sebzést okoz dzsungelszörnyeknek.",
+            "markup": "Nautilus három robbanó hullámot hoz létre maga körül. Mindegyik hullám <magicDamage><number of=\"DamageCalc\">55/90/125/160/195 (+50% varázserő)</number> varázssebzést</magicDamage> okoz a területen tartózkodó ellenfeleknek, és <number of=\"SlowPercent\" times=\"100\" unit=\"%\">30/35/40/45/50%</number>-kal <status>lelassítja</status> őket. A hatás <number of=\"SlowDuration\">1.25</number> másodperc alatt megszűnik.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/60/70/80/90"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "55/90/125/160/195"
+                },
+                {
+                    "name": "Szörnyek elleni sebzés",
+                    "text": "125/165/205/245/285"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "DamageAPRatio": [
+                    0.5
+                ],
+                "DamageBase": [
+                    55,
+                    90,
+                    125,
+                    160,
+                    195
+                ],
+                "DamageMonsterMod": [
+                    1.5
+                ],
+                "DamageRadius": [
+                    125
+                ],
+                "ExtraWavePenalty": [
+                    0.5
+                ],
+                "MonsterBonusDamage": [
+                    125,
+                    165,
+                    205,
+                    245,
+                    285
+                ],
+                "MultiHitReduction": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1.25
+                ],
+                "SlowPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "55/90/125/160/195 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                55,
+                                90,
+                                125,
+                                160,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MonsterBonusCalc": {
+                    "text": "125/165/205/245/285 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                165,
+                                205,
+                                245,
+                                285
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NautilusSplashZoneSplash",
+                    "speed": 450,
+                    "width": 85,
+                    "castRange": [
+                        350
+                    ]
+                }
+            ],
+            "displayRange": [
+                600
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NautilusGrandLine",
+            "name": "Mélységi roham",
+            "icon": "game/assets/characters/nautilus/hud/icons2d/nautilus_grandline.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Nautilus lökéshullámot kelt a földben, ami üldözőbe vesz egy ellenfelet. A lökéshullám felszakítja a talajt, és a levegőbe repíti az ellenfeleket. Ha eléri a célpontot, a lökéshullám kirobban a föld alól, a levegőbe löki a célpontot, és elkábítja azt.",
+            "description": "Nautilus egy lökéshullámot idéz elő, amely üldözőbe vesz egy ellenséges hőst, akinek 150/275/400 (+80% varázserő) varázssebzést okoz, valamint 1/1.5/2 másodpercre fellöki és elkábítja. A lökéshullám által eltalált többi ellenfelet is fellöki és elkábítja, valamint 125/175/225 (+40% varázserő) varázssebzést okoz nekik.",
+            "markup": "Nautilus egy lökéshullámot idéz elő, amely üldözőbe vesz egy ellenséges hőst, akinek <magicDamage><number of=\"PrimaryTargetDamage\">150/275/400 (+80% varázserő)</number> varázssebzést</magicDamage> okoz, valamint <number of=\"StunDuration\">1/1.5/2</number> másodpercre <status>fellöki</status> és <status>elkábítja</status>. A lökéshullám által eltalált többi ellenfelet is <status>fellöki</status> és <status>elkábítja</status>, valamint <magicDamage><number of=\"SecondaryTargetDamage\">125/175/225 (+40% varázserő)</number> varázssebzést</magicDamage> okoz nekik.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Áthaladási sebzés",
+                    "text": "150/275/400"
+                },
+                {
+                    "name": "Kábítás időtartama",
+                    "text": "1/1.5/2"
+                },
+                {
+                    "name": "Robbanás sebzése",
+                    "text": "125/175/225"
+                }
+            ],
+            "values": {
+                "PrimaryDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "SecondaryDamage": [
+                    125,
+                    175,
+                    225
+                ],
+                "StunDuration": [
+                    1,
+                    1.5,
+                    2
+                ]
+            },
+            "formulas": {
+                "PrimaryTargetDamage": {
+                    "text": "150/275/400 (+80% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% varázserő",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "SecondaryTargetDamage": {
+                    "text": "125/175/225 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                175,
+                                225
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.46,
+            "castRange": [
+                825
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Kezdeményező",
+        "Tömegirányítás"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.05165
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NautilusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "NautilusCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusBackswingAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "NautilusWideswingAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

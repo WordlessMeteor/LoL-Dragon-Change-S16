@@ -1,0 +1,841 @@
+{
+    "id": 895,
+    "alias": "Nilah",
+    "name": "ニーラ",
+    "title": "放たれし喜び",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/895.png",
+    "resource": "マナ",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 27,
+        "armorPerLevel": 4.5,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 2,
+        "attackRange": 225,
+        "attackSpeed": 0.697,
+        "attackSpeedPerLevel": 1.25,
+        "attackSpeedRatio": 0.67,
+        "collisionRadius": 32,
+        "critDamage": 2,
+        "health": 570,
+        "healthPerLevel": 101,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 350,
+        "manaPerLevel": 35,
+        "manaRegen": 1.64,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "NilahPassive",
+            "name": "終わりなき喜び",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahp.png",
+            "ranks": 1,
+            "range": [
+                1000
+            ],
+            "summary": "ラストヒットしたミニオンから得る経験値が増加する。また、周囲の味方の体力回復およびシールド効果を強化し、その味方と共有する。",
+            "description": "ミニオンをキルすると、自身および最も近くにいる味方1体が、本来ならキルを共有することで失うはずだった経験値の50%を獲得する。\n味方チャンピオンのスキルから受ける体力回復効果が7.5%、シールド効果が15%増加する。ニーラに体力回復またはシールド効果を付与した味方も、この増加量と同じだけ体力回復またはシールド効果を受ける。味方が自身に体力回復またはシールド効果を付与すると、ニーラも前述の増加量と同じだけ体力回復またはシールド効果を受ける。",
+            "details": "ニーラが共有したシールドの最大効果時間は4秒。",
+            "markup": "ミニオンをキルすると、自身および最も近くにいる味方1体が、本来ならキルを共有することで失うはずだった経験値の<number of=\"ExperiencePercentage\" times=\"100\" unit=\"%\">50%</number>を獲得する。<br><br>味方チャンピオンのスキルから受ける<healing>体力回復効果が<number of=\"HealingIncrease\" times=\"100\" unit=\"%\">7.5%</number></healing>、<shield>シールド効果が<number of=\"ShieldIncrease\" times=\"100\" unit=\"%\">15%</number></shield>増加する。ニーラに体力回復またはシールド効果を付与した味方も、この増加量と同じだけ体力回復またはシールド効果を受ける。味方が自身に体力回復またはシールド効果を付与すると、ニーラも前述の増加量と同じだけ体力回復またはシールド効果を受ける。",
+            "values": {
+                "ExperiencePercentage": [
+                    0.5
+                ],
+                "HealDistance": [
+                    1000
+                ],
+                "HealingIncrease": [
+                    0.075
+                ],
+                "ShieldIncrease": [
+                    0.15
+                ],
+                "ShieldMaxDuration": [
+                    4
+                ]
+            },
+            "missiles": [
+                {
+                    "spell": "NilahPMissile",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        2000
+                    ]
+                },
+                {
+                    "spell": "NilahPMissileSmall",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        2000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "NilahQ",
+            "name": "形なき刃",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahq.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 マナ",
+            "range": [
+                600
+            ],
+            "summary": "鞭の刃を指定した方向に打ちつけ、直線上にいるすべての敵にダメージを与える。この攻撃が命中すると、少しの間だけ射程距離が増加する。",
+            "description": "自動効果: 30% × クリティカル率の物理防御貫通を獲得し、チャンピオンに対する通常攻撃で与ダメージの20% × クリティカル率にあたる体力を回復する。この効果で受けた余剰の体力回復量は4秒間シールドに変換される。\n発動効果: 鞭の刃を叩きつけ、0/10/20/30/40 (+100% 攻撃力) (+0/7/14/21/28 × クリティカル率) (+70% 攻撃力 × クリティカル率)の物理ダメージを与える。敵のユニットまたは建造物に命中すると4秒間、射程距離が125、攻撃速度が10–60% (レベル 1–18)増加し、通常攻撃が扇状の範囲に命中するようになる。",
+            "details": "ダメージは自身のクリティカル率およびクリティカルダメージの70%分だけ増加する。\n「流撃」の最中に発動すると波が発生し、通り道にいたすべての敵を攻撃する。\n範囲攻撃はミニオンに対して33%のダメージを与え、モンスターに対しては100%のダメージを与える。\nこのスキルは体力が低下したミニオンにとどめを刺す。",
+            "markup": "<spellPassive>自動効果:</spellPassive> <number of=\"CritArmorPen\" times=\"100\" unit=\"%\">30% × クリティカル率</number>の物理防御貫通を獲得し、チャンピオンに対する通常攻撃で<healing>与ダメージの<number of=\"CritLifesteal\" times=\"100\" unit=\"%\">20% × クリティカル率</number>にあたる体力</healing>を回復する。この効果で受けた余剰の体力回復量は<number of=\"ShieldDuration\">4</number>秒間<shield>シールド</shield>に変換される。<br><br><spellActive>発動効果:</spellActive> 鞭の刃を叩きつけ、<physicalDamage><number of=\"DamageCalc\">0/10/20/30/40 (+100% 攻撃力) (+0/7/14/21/28 × クリティカル率) (+70% 攻撃力 × クリティカル率)</number>の物理ダメージ</physicalDamage>を与える。敵のユニットまたは建造物に命中すると<number of=\"BuffDuration\">4</number>秒間、射程距離が125、<attackSpeed>攻撃速度が<number of=\"BonusAttackSpeedCalc\" unit=\"%\">10–60% (レベル 1–18)</number></attackSpeed>増加し、通常攻撃が扇状の範囲に命中するようになる。<br>",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "0/10/20/30/40"
+                }
+            ],
+            "values": {
+                "ActiveCritScaling": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    0,
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CastRange": [
+                    600
+                ],
+                "CheatingThreshold": [
+                    20
+                ],
+                "CritArmorPenScalar": [
+                    0.3
+                ],
+                "CritDamageRatio": [
+                    0
+                ],
+                "CritHealScalar": [
+                    0.2
+                ],
+                "MinionMod": [
+                    0.33
+                ],
+                "MonsterMod": [
+                    1
+                ],
+                "QADRatio": [
+                    1
+                ],
+                "RangeIncrease": [
+                    125
+                ],
+                "ShieldDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AttackTotalDamageTooltip": {
+                    "text": "100% 攻撃力",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeedCalc": {
+                    "text": "10–60 (レベル 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.9412,
+                                15.8824,
+                                18.8235,
+                                21.7647,
+                                24.7059,
+                                27.6471,
+                                30.5882,
+                                33.5294,
+                                36.4706,
+                                39.4118,
+                                42.3529,
+                                45.2941,
+                                48.2353,
+                                51.1765,
+                                54.1176,
+                                57.0588,
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "CritArmorPen": {
+                    "text": "30% × クリティカル率",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "30% × クリティカル率",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "CritLifesteal": {
+                    "text": "20% × クリティカル率",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "20% × クリティカル率",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "DamageCalc": {
+                    "text": "0/10/20/30/40 (+100% 攻撃力) (+0/7/14/21/28 × クリティカル率) (+70% 攻撃力 × クリティカル率)",
+                    "parts": [
+                        {
+                            "values": [
+                                0,
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻撃力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance",
+                            "text": "-70% 攻撃力 × クリティカル率",
+                            "values": [
+                                -0.7
+                            ]
+                        },
+                        {
+                            "by": "ad*crit chance*crit damage",
+                            "text": "140% 攻撃力 × クリティカル率",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "0/-7/-14/-21/-28 × クリティカル率",
+                            "values": [
+                                0,
+                                -7,
+                                -14,
+                                -21,
+                                -28
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "0/14/28/42/56 × クリティカル率",
+                            "values": [
+                                0,
+                                7,
+                                14,
+                                21,
+                                28
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NilahEQMis",
+                    "speed": 2400,
+                    "width": 125,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NilahW",
+            "name": "歓喜のヴェール",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahw.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                25,
+                24,
+                23,
+                22
+            ],
+            "cost": [
+                60,
+                45,
+                30,
+                15,
+                0
+            ],
+            "costText": "60/45/30/15/0 マナ",
+            "range": [
+                150
+            ],
+            "summary": "霧に身を包み、移動速度が増加して、あらゆる通常攻撃を軽やかに回避する。また、霧の効果時間中に接触したすべての味方が、この効果を獲得する。",
+            "description": "2.25秒間、霧に身を包んでゴースト化する。この間は、移動速度が15/17.5/20/22.5/25%増加して、通常攻撃を回避し、受ける魔法ダメージを25%軽減する。\n発動中は、自身に触れた味方チャンピオンも霧に包まれ、1.5秒間、同じ効果を獲得する。",
+            "details": "ゴースト化したユニットは他のユニットをすり抜けて移動できる。",
+            "markup": "<number of=\"BaseDuration\">2.25</number>秒間、霧に身を包んでゴースト化する。この間は、<speed>移動速度が<number of=\"MoveSpeedPercent\" times=\"100\" unit=\"%\">15/17.5/20/22.5/25%</number></speed>増加して、通常攻撃を回避し、受ける<magicDamage>魔法ダメージ</magicDamage>を<number of=\"MagicDamageReduction\" times=\"100\" unit=\"%\">25%</number>軽減する。<br><br>発動中は、自身に触れた味方チャンピオンも霧に包まれ、<number of=\"ShareBaseDuration\">1.5</number>秒間、同じ効果を獲得する。<br>",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "26/25/24/23/22"
+                },
+                {
+                    "name": "移動速度",
+                    "text": "15/17.5/20/22.5/25%"
+                },
+                {
+                    "name": "マナコスト",
+                    "text": "60/45/30/15/0"
+                }
+            ],
+            "values": {
+                "AreaTriggerSize": [
+                    150
+                ],
+                "BaseDuration": [
+                    2.25
+                ],
+                "ExtensionBonus": [
+                    0.75
+                ],
+                "MagicDamageReduction": [
+                    0.25
+                ],
+                "MoveSpeedPercent": [
+                    0.15,
+                    0.175,
+                    0.2,
+                    0.225,
+                    0.25
+                ],
+                "ShareBaseDuration": [
+                    1.5
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                150
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "NilahE",
+            "name": "流撃",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahe.png",
+            "ranks": 5,
+            "cooldown": [
+                0.5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 マナ",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                26,
+                22.5,
+                19,
+                15.5,
+                12
+            ],
+            "range": [
+                550
+            ],
+            "summary": "対象に向かって勢いよくダッシュし、その際に接触したすべての敵にダメージを与える。",
+            "description": "ユニットを通り過ぎるようにダッシュし、接触したすべての敵に60/70/80/90/100 (+20% 増加攻撃力)の物理ダメージを与える。",
+            "markup": "ユニットを通り過ぎるようにダッシュし、接触したすべての敵に<physicalDamage><number of=\"DashDamage\">60/70/80/90/100 (+20% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。",
+            "levelUp": [
+                {
+                    "name": "ダメージ",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "リチャージ時間",
+                    "text": "26/22.5/19/15.5/12"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "DashSpeed": [
+                    2200
+                ],
+                "DashTotalDistance": [
+                    600
+                ]
+            },
+            "formulas": {
+                "DashDamage": {
+                    "text": "60/70/80/90/100 (+20% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80,
+                                90,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 増加攻撃力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "NilahE",
+                    "movement": "time",
+                    "travelTime": 0.065,
+                    "castRange": [
+                        550
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "target",
+            "canMoveWhileChanneling": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "NilahR",
+            "name": "アポテオシス",
+            "icon": "game/assets/characters/nilah/hud/icons2d/nilahr.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 マナ",
+            "summary": "あふれ出る喜びの中で鞭の刃を振り回し、周囲の敵にダメージを与えてから、自身の方向に引き寄せる。",
+            "description": "鞭の刃を振り回し、1秒かけて60/100/140 (+40% 増加攻撃力)の物理ダメージを与える。そして最後に衝撃波で125/225/325 (+100% 増加攻撃力)の物理ダメージを与えて、周囲の敵を自身の方向に引き寄せる。\n「アポテオシス」により、自身および周囲の味方が、敵チャンピオンに対する与ダメージの20% (+10% × クリティカル率) (+20% × クリティカル率 形なき刃)にあたる体力を回復し、余剰の体力回復量は6秒間シールドに変換される。",
+            "details": "対象がチャンピオン以外の場合は体力が10%回復する。",
+            "markup": "鞭の刃を振り回し、1秒かけて<physicalDamage><number of=\"DamagePerTickCalcTooltip\">60/100/140 (+40% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与える。そして最後に衝撃波で<physicalDamage><number of=\"DamageCalc\">125/225/325 (+100% 増加攻撃力)</number>の物理ダメージ</physicalDamage>を与えて、周囲の敵を自身の方向に<status>引き寄せる</status>。<br><br>「アポテオシス」により、自身および周囲の味方が、敵チャンピオンに対する<healing>与ダメージの<number of=\"ChampHealingPercent\" times=\"100\" unit=\"%\">20% (+10% × クリティカル率)</number> (+<number of=\"NilahQ:CritLifesteal\" times=\"100\" unit=\"%\">20% × クリティカル率</number> 形なき刃)</healing>にあたる体力を回復し、余剰の体力回復量は<number of=\"Duration\">6</number>秒間<shield>シールド</shield>に変換される。",
+            "levelUp": [
+                {
+                    "name": "クールダウン",
+                    "text": "110/95/80"
+                },
+                {
+                    "name": "ダメージ",
+                    "text": "125/225/325"
+                },
+                {
+                    "name": "継続ダメージ",
+                    "text": "60/100/140"
+                }
+            ],
+            "values": {
+                "DamageBase": [
+                    125,
+                    225,
+                    325
+                ],
+                "DamagePerTick": [
+                    15,
+                    25,
+                    35
+                ],
+                "Duration": [
+                    6
+                ],
+                "Microslow": [
+                    -0.1
+                ],
+                "NumTicks": [
+                    6
+                ],
+                "OtherHealingPercent": [
+                    0.1
+                ],
+                "ShieldBase": [
+                    65,
+                    115,
+                    165
+                ],
+                "TickDelay": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "ChampHealingPercent": {
+                    "text": "20% (+10% × クリティカル率)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "10% × クリティカル率",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "DamageCalc": {
+                    "text": "125/225/325 (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                225,
+                                325
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTickCalc": {
+                    "text": "15/25/35 (+10% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% 増加攻撃力",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "DamagePerTickCalcTooltip": {
+                    "text": "60/100/140 (+40% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "40% 増加攻撃力",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "NilahQ:CritLifesteal": {
+                    "text": "20% × クリティカル率",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "20% × クリティカル率",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "65/115/165 (+100% 増加攻撃力)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                115,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% 増加攻撃力",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 3,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "通常攻撃",
+        "範囲効果"
+    ],
+    "since": "12.13",
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.00619
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "NilahBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "NilahCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "NilahCritAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "NilahBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "サモナーズリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "チュートリアル パート1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "チュートリアル パート2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "チュートリアル パート3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "プラクティスツール"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ランダムミッド"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "ショーダウン"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "チームファイト タクティクス"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "アリーナ"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "クラシックリフト"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "ブラッドムーン"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "ドゥームボット 悪夢のAI"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "スノーバトル ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "ワン・フォー・オール"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "アルティメット スペルブック"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "ドゥームボット"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "ドゥームボット - ベイガーの呪い！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "ドゥームボット - ベイガーの悪！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "ドゥームボット - ベイガーのドゥーム！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "ポロキングの伝説"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

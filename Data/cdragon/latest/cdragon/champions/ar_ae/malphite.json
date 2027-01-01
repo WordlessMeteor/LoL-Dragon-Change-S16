@@ -1,0 +1,887 @@
+{
+    "id": 54,
+    "alias": "Malphite",
+    "name": "مالفايت",
+    "title": "شظية المونوليث",
+    "roles": [
+        "tank",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/54.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 40,
+        "armorPerLevel": 4.95,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.736,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 665,
+        "healthPerLevel": 104,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 28,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.46,
+        "manaRegenPerLevel": 0.11,
+        "moveSpeed": 335,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MalphiteShield",
+            "name": "درع الغرانيت",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_passive.png",
+            "ranks": 1,
+            "summary": "يتحصن مالفايت بطبقة من الصخر تمتص ضررًا حتى 10% من الحد الأقصى لصحته. تتم إعادة شحن هذا التأثير إن لم يتعرض مالفايت للإصابة لبضع ثوان.",
+            "description": "يمنح مالفايت نفسه 10% الصحة القصوى درعًا بعد عدم تلقي الضرر لمدة 8/7/6 (المستوى 1/7/13)ث.",
+            "markup": "يمنح مالفايت نفسه <shield><number of=\"TotalShield\">10% الصحة القصوى</number> درعًا</shield> بعد عدم تلقي الضرر لمدة <number of=\"PassiveCooldown\">8/7/6 (المستوى 1/7/13)</number>ث.",
+            "formulas": {
+                "PassiveCooldown": {
+                    "text": "8/7/6 (المستوى 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                8,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                7,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6,
+                                6
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "10% الصحة القصوى",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "10% الصحة القصوى",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SeismicShard",
+            "name": "الشظية المزلزلة",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 المانا",
+            "range": [
+                625
+            ],
+            "summary": "يرسل مالفايت شظية أرضية عبر الأرض نحو خصمه، فتلحق به الضرر عند الارتطام وتسلبه سرعة الحركة لمدة 3 ثواني.",
+            "description": "يطلق مالفايت شظية أرضية على عدو، فيلحق 70/120/170/220/270 (+60% قوة القدرة) ضرر سحر كما يبطئه بنسبة 20/25/30/35/40% لمدة 3ث. يسرق مالفايت أيضًا مقدار الإبطاء المحقق، فيكسبه على شكل سرعة حركة لمدة 3ث.",
+            "markup": "يطلق مالفايت شظية أرضية على عدو، فيلحق <magicDamage><number of=\"QDamageCalc\">70/120/170/220/270 (+60% قوة القدرة)</number> ضرر سحر</magicDamage> كما <status>يبطئه</status> بنسبة <number of=\"SpeedSteal\" unit=\"%\">20/25/30/35/40%</number> لمدة <number of=\"SlowDuration\">3</number>ث. يسرق مالفايت أيضًا مقدار <status>الإبطاء</status> المحقق، فيكسبه على شكل <speed>سرعة حركة</speed> لمدة <number of=\"SlowDuration\">3</number>ث.",
+            "levelUp": [
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/75/80/85/90"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "SpeedSteal": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ]
+            },
+            "formulas": {
+                "QDamageCalc": {
+                    "text": "70/120/170/220/270 (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            150,
+                            200,
+                            250,
+                            300
+                        ]
+                    },
+                    "formulas": {
+                        "QDamageCalc": {
+                            "text": "100/150/200/250/300 (+60% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        150,
+                                        200,
+                                        250,
+                                        300
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% قوة القدرة",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "يطلق مالفايت شظية أرضية على عدو، فيلحق 100/150/200/250/300 (+60% قوة القدرة) ضرر سحر كما يبطئه بنسبة 20/25/30/35/40% لمدة 3ث. يسرق مالفايت أيضًا مقدار الإبطاء المحقق، فيكسبه على شكل سرعة حركة لمدة 3ث.",
+                    "markup": "يطلق مالفايت شظية أرضية على عدو، فيلحق <magicDamage><number of=\"QDamageCalc\">100/150/200/250/300 (+60% قوة القدرة)</number> ضرر سحر</magicDamage> كما <status>يبطئه</status> بنسبة <number of=\"SpeedSteal\" unit=\"%\">20/25/30/35/40%</number> لمدة <number of=\"SlowDuration\">3</number>ث. يسرق مالفايت أيضًا مقدار <status>الإبطاء</status> المحقق، فيكسبه على شكل <speed>سرعة حركة</speed> لمدة <number of=\"SlowDuration\">3</number>ث."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SeismicShard",
+                    "movement": "accelerating",
+                    "speed": 1200,
+                    "minSpeed": 1200,
+                    "maxSpeed": 1200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Obduracy",
+            "name": "قصف الرعد",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                30,
+                35,
+                40,
+                45,
+                50
+            ],
+            "costText": "30/35/40/45/50 المانا",
+            "summary": "يهاجم مالفايت بقوة كبيرة بما يكفي لإنشاء قنبلة صوتية. خلال الثواني القليلة التالية، تنشئُ هجماته صدمات ارتدادية أمامه.",
+            "description": "تأثير كامن: يكسب مالفايت 10/15/20/25/30% دروع (@f1@). يزداد هذا التأثير ليبلغ 30/45/60/75/90% (@f2@) حين يكون درع الغرانيت مفعّلًا.\nتأثير نشط: يلحق هجوم مالفايت التالي 30/40/50/60/70 (+20% قوة القدرة) (+15% الدروع) ضرر مادي إضافي وينشئ صدمة ارتدادية تلحق 15/25/35/45/55 (+30% قوة القدرة) (+15% الدروع) ضرر مادي لدى الإصابة في اتجاهه. تستمر هجماته في إنشاء صدمات ارتدادية لدى الإصابة لمدة 5ث بعدها.",
+            "details": "تلحق 180% ضرر ضد وحوش الأدغال.",
+            "markup": "<spellPassive>تأثير كامن: </spellPassive>يكسب مالفايت <scaleArmor><number of=\"BonusArmorPassive\" times=\"100\" unit=\"%\">10/15/20/25/30%</number> دروع (@f1@)</scaleArmor>. يزداد هذا التأثير ليبلغ <scaleArmor><number of=\"BonusArmorPassive\" times=\"300\" unit=\"%\">30/45/60/75/90%</number> (@f2@)</scaleArmor> حين يكون <spellName>درع الغرانيت</spellName> مفعّلًا.<br><br><spellPassive>تأثير نشط: </spellPassive>يلحق هجوم مالفايت التالي <physicalDamage><number of=\"TotalBonusDamage\">30/40/50/60/70 (+20% قوة القدرة) (+15% الدروع)</number> ضرر مادي</physicalDamage> إضافي وينشئ صدمة ارتدادية تلحق <physicalDamage><number of=\"ThunderclapSplash\">15/25/35/45/55 (+30% قوة القدرة) (+15% الدروع)</number> ضرر مادي</physicalDamage>  <OnHit>لدى الإصابة</OnHit> في اتجاهه. تستمر هجماته في إنشاء صدمات ارتدادية  <OnHit>لدى الإصابة</OnHit> لمدة <number of=\"ThunderclapBuffDuration\">5</number>ث بعدها.",
+            "levelUp": [
+                {
+                    "name": "تكلفة المانا",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "الدروع",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "ضرر تناثر الصدمة الارتدادية",
+                    "text": "15/25/35/45/55"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BonusArmorPassive": [
+                    0.1,
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "BonusArmorPassiveMultiplier": [
+                    3
+                ],
+                "MonsterDamageMod": [
+                    1.8
+                ],
+                "ThunderClapSplashRange": [
+                    400
+                ],
+                "ThunderclapBaseDamage": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "ThunderclapBaseDamageAPRatio": [
+                    0.2
+                ],
+                "ThunderclapBaseDamageArmorRatio": [
+                    0.15
+                ],
+                "ThunderclapBuffDuration": [
+                    5
+                ],
+                "ThunderclapSlowDamage": [
+                    2
+                ],
+                "ThunderclapSplashAP": [
+                    0.3
+                ],
+                "ThunderclapSplashArmor": [
+                    0.15
+                ],
+                "ThunderclapSplashDamage": [
+                    15,
+                    25,
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "ThunderclapSplash": {
+                    "text": "15/25/35/45/55 (+30% قوة القدرة) (+15% الدروع)",
+                    "parts": [
+                        {
+                            "values": [
+                                15,
+                                25,
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "15% الدروع",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "TotalBonusDamage": {
+                    "text": "30/40/50/60/70 (+20% قوة القدرة) (+15% الدروع)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "15% الدروع",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{185669f9}": {
+                    "text": "60/80/100/120/140 (+40% قوة القدرة) (+30% الدروع)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                80,
+                                100,
+                                120,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30% الدروع",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{71941255}": {
+                    "text": "0.3/0.45/0.6/0.75/0.9",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.45,
+                                0.6,
+                                0.75,
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusArmorPassive": [
+                            0.15,
+                            0.2,
+                            0.25,
+                            0.3,
+                            0.35
+                        ],
+                        "ThunderclapBaseDamageAPRatio": [
+                            0.3
+                        ],
+                        "ThunderclapSplashAP": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "ThunderclapSplash": {
+                            "text": "15/25/35/45/55 (+40% قوة القدرة) (+15% الدروع)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        15,
+                                        25,
+                                        35,
+                                        45,
+                                        55
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% قوة القدرة",
+                                    "values": [
+                                        0.4
+                                    ]
+                                },
+                                {
+                                    "by": "armor",
+                                    "text": "15% الدروع",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalBonusDamage": {
+                            "text": "30/40/50/60/70 (+30% قوة القدرة) (+15% الدروع)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        40,
+                                        50,
+                                        60,
+                                        70
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% قوة القدرة",
+                                    "values": [
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "armor",
+                                    "text": "15% الدروع",
+                                    "values": [
+                                        0.15
+                                    ]
+                                }
+                            ]
+                        },
+                        "{185669f9}": {
+                            "text": "60/80/100/120/140 (+60% قوة القدرة) (+30% الدروع)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% قوة القدرة",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "armor",
+                                    "text": "30% الدروع",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "{71941255}": {
+                            "text": "0.45/0.6/0.75/0.9/1.05",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.45,
+                                        0.6,
+                                        0.75,
+                                        0.9,
+                                        1.05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "تأثير كامن: يكسب مالفايت 15/20/25/30/35% دروع (@f1@). يزداد هذا التأثير ليبلغ 45/60/75/90/105% (@f2@) حين يكون درع الغرانيت مفعّلًا.\nتأثير نشط: يلحق هجوم مالفايت التالي 30/40/50/60/70 (+30% قوة القدرة) (+15% الدروع) ضرر مادي إضافي وينشئ صدمة ارتدادية تلحق 15/25/35/45/55 (+40% قوة القدرة) (+15% الدروع) ضرر مادي لدى الإصابة في اتجاهه. تستمر هجماته في إنشاء صدمات ارتدادية لدى الإصابة لمدة 5ث بعدها.",
+                    "markup": "<spellPassive>تأثير كامن: </spellPassive>يكسب مالفايت <scaleArmor><number of=\"BonusArmorPassive\" times=\"100\" unit=\"%\">15/20/25/30/35%</number> دروع (@f1@)</scaleArmor>. يزداد هذا التأثير ليبلغ <scaleArmor><number of=\"BonusArmorPassive\" times=\"300\" unit=\"%\">45/60/75/90/105%</number> (@f2@)</scaleArmor> حين يكون <spellName>درع الغرانيت</spellName> مفعّلًا.<br><br><spellPassive>تأثير نشط: </spellPassive>يلحق هجوم مالفايت التالي <physicalDamage><number of=\"TotalBonusDamage\">30/40/50/60/70 (+30% قوة القدرة) (+15% الدروع)</number> ضرر مادي</physicalDamage> إضافي وينشئ صدمة ارتدادية تلحق <physicalDamage><number of=\"ThunderclapSplash\">15/25/35/45/55 (+40% قوة القدرة) (+15% الدروع)</number> ضرر مادي</physicalDamage>  <OnHit>لدى الإصابة</OnHit> في اتجاهه. تستمر هجماته في إنشاء صدمات ارتدادية  <OnHit>لدى الإصابة</OnHit> لمدة <number of=\"ThunderclapBuffDuration\">5</number>ث بعدها."
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Landslide",
+            "name": "خبطة الأرض",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_e.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 المانا",
+            "summary": "يضرب مالفايت الأرض فيرسل موجة ارتجاجية تلحق ضرر السحر المرتكز على درعه وتقلص سرعة هجوم الأعداء لفترة قصيرة.",
+            "description": "يضرب مالفايت الأرض، مما يلحق 60/95/130/165/200 (+60% قوة القدرة) (+40% الدروع) ضرر سحر ويقلص سرعة الهجوم بنسبة 30/35/40/45/50% لمدة 3ث.",
+            "markup": "يضرب مالفايت الأرض، مما يلحق <magicDamage><number of=\"EDamageCalc\">60/95/130/165/200 (+60% قوة القدرة) (+40% الدروع)</number> ضرر سحر</magicDamage> ويقلص <attackSpeed>سرعة الهجوم بنسبة <number of=\"ASReduction\" unit=\"%\">30/35/40/45/50%</number></attackSpeed> لمدة <number of=\"Duration\">3</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "تقليص سرعة الهجوم",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ASReduction": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "BaseDamage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "Duration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "EDamageCalc": {
+                    "text": "60/95/130/165/200 (+60% قوة القدرة) (+40% الدروع)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "40% الدروع",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2419,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UFSlash",
+            "name": "قوة لا تقهر",
+            "icon": "game/assets/characters/malphite/hud/icons2d/malphite_r.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "يلقي مالفايت بنفسه نحو موقع معين بسرعة كبيرة فيلحق الضرر بالأعداء ويطيح بهم في الهواء.",
+            "description": "يشحن مالفايت بقوة الانهيار الأرضي، ويندفع بلا توقف. في نهاية الاندفاع، يطيح مالفايت بالأعداء لمدة 1.5ث ويلحق بهم 200/300/400 (+90% قوة القدرة) ضرر سحر.",
+            "markup": "يشحن مالفايت بقوة الانهيار الأرضي، ويندفع بلا توقف. في نهاية الاندفاع، <status>يطيح</status> مالفايت بالأعداء لمدة <number of=\"KnockupDuration\">1.5</number>ث ويلحق بهم <magicDamage><number of=\"TotalDamage\">200/300/400 (+90% قوة القدرة)</number> ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "200/300/400"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    300,
+                    400
+                ],
+                "KnockupDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "200/300/400 (+90% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                300,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% قوة القدرة",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "مبادر",
+        "إعاقة تحكم"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03224
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MalphiteBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "critical",
+            "spell": "MalphiteCritAttack",
+            "spellSpeed": 1000
+        },
+        {
+            "kind": "extra",
+            "spell": "MalphiteBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

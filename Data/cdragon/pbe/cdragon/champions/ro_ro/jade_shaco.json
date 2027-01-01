@@ -1,0 +1,736 @@
+{
+    "id": 60035,
+    "alias": "Jade_Shaco",
+    "name": "Shaco",
+    "title": "bufonul demonic",
+    "roles": [
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60035.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 22.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 55.2,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 125,
+        "attackSpeed": 0.694,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 525,
+        "healthPerLevel": 84,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 270,
+        "manaPerLevel": 40,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 350,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShacoPassive",
+            "name": "Lovitură pe la spate",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_carefulstrikes.png",
+            "ranks": 1,
+            "summary": "Atacurile și abilitățile lui Shaco provoacă daune bonus din spate.",
+            "description": "Atacurile și abilitățile lui Shaco provoacă 20% daune bonus din spate.",
+            "markup": "Atacurile și abilitățile lui Shaco provoacă <number of=\"BonusDamagePercent\" times=\"100\" unit=\"%\">20%</number> daune bonus din spate.",
+            "values": {
+                "BonusDamagePercent": [
+                    0.2
+                ]
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                },
+                "CHERRY": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                },
+                "KIWI": {
+                    "values": {
+                        "AttackBonusADRatio": [
+                            0.4
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShacoDeceive",
+            "name": "Amăgire",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_maniacalcloak2.png",
+            "ranks": 5,
+            "cooldown": [
+                11
+            ],
+            "cost": [
+                90,
+                80,
+                70,
+                60,
+                50
+            ],
+            "costText": "90/80/70/60/50 Mană",
+            "range": [
+                400
+            ],
+            "summary": "Shaco devine invizibil și se teleportează în locația-țintă. Următorul său atac va fi garantat o lovitură critică.",
+            "description": "Shaco se teleportează în apropiere și devine invizibil timp de 3.5 secunde.\nUrmătorul său atac de bază în decurs de 6 secunde va lovi critic, provocând 140/160/180/200/220% daune.",
+            "details": "Unitățile invizibile nu pot fi dezvăluite decât de turnuri sau prin ''viziune supranaturală''.",
+            "markup": "Shaco se teleportează în apropiere și devine <keywordStealth>invizibil</keywordStealth> timp de <number of=\"StealthDuration\">3.5</number> secunde.<br><br>Următorul său atac de bază în decurs de <number of=\"EnhancedAttackDuration\">6</number> secunde va lovi critic, provocând <number of=\"{80835cbf}\" times=\"100\" unit=\"%\">140/160/180/200/220%</number> daune.<br>",
+            "levelUp": [
+                {
+                    "name": "Daune din lovitură critică",
+                    "text": "140/160/180/200/220%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "90/80/70/60/50"
+                }
+            ],
+            "values": {
+                "CritDamageBonus": [
+                    -0.6,
+                    -0.4,
+                    -0.2,
+                    0,
+                    0.2
+                ],
+                "CritDamageBonusLevelUpTooltip": [
+                    140,
+                    160,
+                    180,
+                    200,
+                    220
+                ],
+                "EnhancedAttackDuration": [
+                    6
+                ],
+                "StealthDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "{80835cbf}": {
+                    "text": "140/160/180/200/220%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                -0.6,
+                                -0.4,
+                                -0.2,
+                                0,
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "200%",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                400
+            ],
+            "targeting": "location"
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShacoJackInTheBox",
+            "name": "Clovn în cutie",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_deathward.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "range": [
+                425
+            ],
+            "summary": "Shaco creează o cutie cu surprize animată în locația-țintă, care va aștepta, invizibilă, să terifieze unitățile din apropiere și să le atace atunci când cineva se apropie.",
+            "description": "Shaco creează o capcană care devine invizibilă după 2 secunde și rezistă timp de 60 secunde. Se activează când un inamic se apropie, terifiind inamicii din apropiere timp de 0.5/0.75/1/1.25/1.5 secunde.\nOdată activată, capcana trage către inamicii din apropiere timp de 5 secunde, provocând 35/50/65/80/95 (+20% AP) daune magice.",
+            "markup": "Shaco creează o capcană care devine <keywordStealth>invizibilă</keywordStealth> după <number of=\"StealthTImer\">2</number> secunde și rezistă timp de <number of=\"TrapDuration\">60</number> secunde. Se activează când un inamic se apropie, <status>terifiind</status> inamicii din apropiere timp de <number of=\"FearDuration\">0.5/0.75/1/1.25/1.5</number> secunde.<br><br>Odată activată, capcana trage către inamicii din apropiere timp de <number of=\"TrapTriggeredLifetime\">5</number> secunde, provocând <magicDamage><number of=\"{77ed806c}\">35/50/65/80/95 (+20% AP)</number> daune magice</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "35/50/65/80/95"
+                },
+                {
+                    "name": "Durată a terifierii",
+                    "text": "0.5/0.75/1/1.25/1.5"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BoxAPScaling_Jade": [
+                    0.2
+                ],
+                "BoxBaseDamage_Jade": [
+                    35,
+                    50,
+                    65,
+                    80,
+                    95
+                ],
+                "BoxBonusHP": [
+                    0,
+                    100,
+                    200,
+                    300,
+                    400
+                ],
+                "FearDuration": [
+                    0.5,
+                    0.75,
+                    1,
+                    1.25,
+                    1.5
+                ],
+                "StealthTImer": [
+                    2
+                ],
+                "TrapDuration": [
+                    60
+                ],
+                "TrapTriggeredLifetime": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{77ed806c}": {
+                    "text": "35/50/65/80/95 (+20% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                50,
+                                65,
+                                80,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% AP",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShacoBoxSpell",
+                    "speed": 1500,
+                    "castRange": [
+                        450
+                    ]
+                }
+            ],
+            "castRange": [
+                425
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShacoTwoShivPoison",
+            "name": "Otravă pe două cuțite",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_incrediblyprecise.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mană",
+            "range": [
+                625
+            ],
+            "summary": "Cuțitele lui Shaco otrăvesc în mod pasiv țintele la impact, încetinindu-le și aplicându-le minionilor o șansă de a-și rata atacurile. El poate să-și arunce cuțitele pentru a provoca daune și a-și otrăvi ținta.",
+            "description": "Pasivă: cât timp abilitatea este gata de folosire, atacurile lui Shaco încetinesc ținta cu 10/15/20/25/30% timp de 2 secunde. În plus, minionii au șanse reduse cu 20/22.5/25/27.5/30% de a-și nimeri atacurile timp de 2 secunde.\nActivă: Shaco aruncă un cuțit, provocându-i 50/90/130/170/210 (+100% AP) (+100% AD bonus) daune magice inamicului-țintă și încetinindu-l cu 10/15/20/25/30% timp de 3 secunde.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> cât timp abilitatea este gata de folosire, atacurile lui Shaco <status>încetinesc</status> ținta cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">10/15/20/25/30%</number> timp de <number of=\"SlowDurationPassive\">2</number> secunde. În plus, minionii au șanse reduse cu <number of=\"MissChance\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> de a-și nimeri atacurile timp de <number of=\"SlowDurationPassive\">2</number> secunde.<br><br><spellActive>Activă:</spellActive> Shaco aruncă un cuțit, provocându-i <magicDamage><number of=\"TotalDamage\">50/90/130/170/210 (+100% AP) (+100% AD bonus)</number> daune magice</magicDamage> inamicului-țintă și <status>încetinindu-l</status> cu <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">10/15/20/25/30%</number> timp de <number of=\"SlowDurationActive\">3</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Daune cuțit",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "Încetinire",
+                    "text": "10/15/20/25/30%"
+                },
+                {
+                    "name": "Șanse de ratare",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Cost de Mană",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BonusADRatio": [
+                    1
+                ],
+                "MissChance": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "SlowAmount": [
+                    -0.1,
+                    -0.15,
+                    -0.2,
+                    -0.25,
+                    -0.3
+                ],
+                "SlowDurationActive": [
+                    3
+                ],
+                "SlowDurationPassive": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "50/90/130/170/210 (+100% AP) (+100% AD bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% AD bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShacoTwoShivPoison",
+                    "speed": 1500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShacoHallucinateFull",
+            "name": "Halucinație",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shaco_hallucinogenbomb.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                200
+            ],
+            "summary": "Shaco își creează o copie care apare lângă el și poate ataca inamicii aflați în apropiere. Când moare, explodează și le provoacă daune inamicilor din apropiere.",
+            "description": "Shaco dispare pentru scurt timp și reapare însoțit de o clonă, care rezistă timp de până la 18 secunde. Clona provoacă 75% din daunele lui Shaco și suferă cu 50% mai multe daune.\nCând moare, clona se detonează, provocându-le 300/450/600 (+100% AP) daune magice inamicilor din apropiere.",
+            "details": "Clona poate fi controlată folosind tasta Alt și clic dreapta sau prin refolosirea abilității.",
+            "markup": "Shaco dispare pentru scurt timp și reapare însoțit de o clonă, care rezistă timp de până la <number of=\"CloneLifetime\">18</number> secunde. Clona provoacă <number of=\"CloneAADamagePercent\" times=\"100\" unit=\"%\">75%</number> din daunele lui Shaco și suferă cu <number of=\"{76c2c8d6}\" times=\"100\" unit=\"%\">50%</number> mai multe daune.<br><br>Când moare, clona se detonează, provocându-le <magicDamage><number of=\"ExplosionTotalDamage\">300/450/600 (+100% AP)</number> daune magice</magicDamage> inamicilor din apropiere.",
+            "levelUp": [
+                {
+                    "name": "Daune la moarte",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "CloneAADamagePercent": [
+                    0.75
+                ],
+                "CloneIncomingDamagePercent": [
+                    1.5
+                ],
+                "CloneLifetime": [
+                    18
+                ],
+                "ExplosionBaseDamage": [
+                    300,
+                    450,
+                    600
+                ],
+                "ExplosionRadius": [
+                    300
+                ],
+                "TeleportRange": [
+                    150
+                ]
+            },
+            "formulas": {
+                "ExplosionTotalDamage": {
+                    "text": "300/450/600 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{76c2c8d6}": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_ShacoHallucinateGuide",
+                    "name": "Ghid de halucinație",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/shaco_hallucinogenbomb_r.png",
+                    "ranks": 3,
+                    "costText": "Fără cost",
+                    "range": [
+                        20000
+                    ],
+                    "description": "Shaco îi comandă clonei să se deplaseze către locația-țintă sau să atace inamicul-țintă.\nClona rezistă cel mult 18 secunde și explodează când moare, provocându-le 300/450/600 (+100% AP) daune magice inamicilor din apropiere.\nClona provoacă 75% din daunele lui Shaco și suferă cu 150% mai multe daune.\nClona poate fi de asemenea controlată ținând apăsată tasta Alt și folosind butonul drept al mouse-ului.",
+                    "markup": "Shaco îi comandă clonei să se deplaseze către locația-țintă sau să atace inamicul-țintă.<br><br>Clona rezistă cel mult <number of=\"Jade_ShacoHallucinateFull:CloneLifetime\">18</number> secunde și explodează când moare, provocându-le <magicDamage><number of=\"Jade_ShacoHallucinateFull:ExplosionTotalDamage\">300/450/600 (+100% AP)</number> daune magice</magicDamage> inamicilor din apropiere.<br><br>Clona provoacă <number of=\"Jade_ShacoHallucinateFull:CloneAADamagePercent\" times=\"100\" unit=\"%\">75%</number> din daunele lui Shaco și suferă cu <number of=\"Jade_ShacoHallucinateFull:CloneIncomingDamagePercent\" times=\"100\" unit=\"%\">150%</number> mai multe daune.<br><br>Clona poate fi de asemenea controlată ținând apăsată tasta Alt și folosind butonul drept al mouse-ului.",
+                    "formulas": {
+                        "Jade_ShacoHallucinateFull:CloneAADamagePercent": {
+                            "text": "0.75",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:CloneIncomingDamagePercent": {
+                            "text": "1.5",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:CloneLifetime": {
+                            "text": "18",
+                            "parts": [
+                                {
+                                    "values": [
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "Jade_ShacoHallucinateFull:ExplosionTotalDamage": {
+                            "text": "300/450/600 (+100% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        300,
+                                        450,
+                                        600
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% AP",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20000
+                    ],
+                    "targeting": "area",
+                    "isChannel": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "clampedLocation",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "Camuflare",
+        "Invocare"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShacoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShacoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShacoBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

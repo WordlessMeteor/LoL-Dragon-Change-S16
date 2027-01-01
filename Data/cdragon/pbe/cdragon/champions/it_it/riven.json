@@ -1,0 +1,622 @@
+{
+    "id": 92,
+    "alias": "Riven",
+    "name": "Riven",
+    "title": "l'esiliata",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/92.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 3,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 100,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "moveSpeed": 340,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RivenPassive",
+            "name": "Lama runica",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenrunicblades.png",
+            "ranks": 1,
+            "summary": "Le abilità di Riven caricano la sua lama e i suoi attacchi base spendono cariche per infliggere danni aggiuntivi.",
+            "description": "Usare un'abilità conferisce a Riven una carica per 6 secondi, fino a un massimo di 3 cariche. I suoi attacchi base spendono una carica per infliggere 30–45% (Livello 1–18) attacco fisico danni fisici aggiuntivi.",
+            "details": "I danni bonus possono infliggere colpi critici.\nInfligge 50 danni bonus ai mostri.",
+            "markup": "Usare un'abilità conferisce a Riven una carica per 6 secondi, fino a un massimo di <number of=\"Charges\">3</number> cariche. I suoi attacchi base spendono una carica per infliggere <physicalDamage><number of=\"TotalDamage\">30–45% (Livello 1–18) attacco fisico</number> danni fisici</physicalDamage> aggiuntivi.",
+            "values": {
+                "Charges": [
+                    3
+                ],
+                "MonsterBonusDamage": [
+                    50
+                ],
+                "TowerRatio": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30–45% (Livello 1–18) attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "30–45% (Livello 1–18) attacco fisico",
+                            "levels": [
+                                0.3,
+                                0.308824,
+                                0.317647,
+                                0.326471,
+                                0.335294,
+                                0.344118,
+                                0.352941,
+                                0.361765,
+                                0.370588,
+                                0.379412,
+                                0.388235,
+                                0.397059,
+                                0.405882,
+                                0.414706,
+                                0.423529,
+                                0.432353,
+                                0.441176,
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "RivenTriCleave",
+            "name": "Ali spezzate",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbrokenwings.png",
+            "ranks": 5,
+            "cooldown": [
+                13
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                275
+            ],
+            "summary": "Riven si lancia in una serie di attacchi. L'abilità può essere riattivata tre volte in un breve periodo, con il terzo attacco che respinge i nemici nelle vicinanze.",
+            "description": "Riven scatta in avanti, infliggendo 45/75/105/135/165 (+60/65/70/75/80% attacco fisico bonus) danni fisici. Può rilanciare questa abilità per due volte. Il primo rilancio è come il lancio originale, ma il secondo ha un effetto diverso:\nRilancio: Riven salta in avanti e colpisce il terreno, infliggendo 45/75/105/135/165 (+60/65/70/75/80% attacco fisico bonus) danni fisici e lancia in aria i nemici vicini per 0,75 secondi.",
+            "details": "Solo l'ultimo uso di questa abilità può far attraversare il terreno.\nRiven prende di mira l'unità coperta dal cursore, o scatta in avanti se non ci sono bersagli.",
+            "markup": "Riven scatta in avanti, infliggendo <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% attacco fisico bonus)</number> danni fisici</physicalDamage>. Può <recast>rilanciare</recast> questa abilità per due volte. Il primo <recast>rilancio</recast> è come il lancio originale, ma il secondo ha un effetto diverso:<br><br><recast>Rilancio</recast>: Riven salta in avanti e colpisce il terreno, infliggendo <physicalDamage><number of=\"FirstSlashDamage\">45/75/105/135/165 (+60/65/70/75/80% attacco fisico bonus)</number> danni fisici</physicalDamage> e <status>lancia in aria</status> i nemici vicini per 0,75 secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "45/75/105/135/165"
+                },
+                {
+                    "name": "Rapporto attacco fisico",
+                    "text": "60/65/70/75/80%"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "BaseDamage": [
+                    45,
+                    75,
+                    105,
+                    135,
+                    165
+                ]
+            },
+            "formulas": {
+                "FirstSlashDamage": {
+                    "text": "45/75/105/135/165 (+60/65/70/75/80% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                75,
+                                105,
+                                135,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60/65/70/75/80% attacco fisico bonus",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                275
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "RivenMartyr",
+            "name": "Esplosione del Ki",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenkishout.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                260
+            ],
+            "summary": "Riven emette un'Esplosione del Ki, che infligge danni e stordisce i nemici nelle vicinanze.",
+            "description": "La spada di Riven emette una scarica di energia runica, infliggendo 65/95/125/155/185 (+100% attacco fisico bonus) danni fisici e stordendo per 0.75 secondo/i.",
+            "markup": "La spada di Riven emette una scarica di energia runica, infliggendo <physicalDamage><number of=\"TotalDamage\">65/95/125/155/185 (+100% attacco fisico bonus)</number> danni fisici</physicalDamage> e <status>stordendo</status> per <number of=\"StunDuration\">0.75</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "StunDuration": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+100% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% attacco fisico bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.2667,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                260
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "RivenFeint",
+            "name": "Valore",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenpathoftheexile.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                250
+            ],
+            "summary": "Riven avanza di una breve distanza e blocca il danno che subisce.",
+            "description": "Riven scatta in avanti e guadagna uno scudo da 70/95/120/145/170 (+110% attacco fisico bonus) per 1,5 secondi.",
+            "details": "Questo scatto non può superare il terreno.",
+            "markup": "Riven scatta in avanti e guadagna <shield>uno scudo da <number of=\"TotalShield\">70/95/120/145/170 (+110% attacco fisico bonus)</number></shield> per 1,5 secondi.",
+            "levelUp": [
+                {
+                    "name": "Quantità scudo",
+                    "text": "70/95/120/145/170"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "10/9/8/7/6"
+                }
+            ],
+            "values": {
+                "BaseShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldAmount": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "70/95/120/145/170 (+110% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% attacco fisico bonus",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RivenFengShuiEngine",
+            "name": "Lama dell'esiliato",
+            "icon": "game/assets/characters/riven/hud/icons2d/rivenbladeoftheexile.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "costText": "Nessun costo",
+            "range": [
+                200
+            ],
+            "summary": "Riven potenzia la sua arma della rimembranza con energia e ottiene attacco fisico e gittata. Durante questo periodo, guadagna l'abilità di usare una volta Taglio del vento, un potente attacco a distanza.",
+            "description": "L'arma di Riven si carica di energia spirituale, conferendole 20% attacco fisico attacco fisico e gittata aumentata per le sue abilità offensive e i suoi attacchi per 15 secondi. Mentre è attiva, può rilanciare.\nRilancio: Riven lancia un'onda d'urto che infligge da 100/150/200 (+55% attacco fisico bonus) a 300/450/600 (+165% attacco fisico bonus) danni fisici a tutti i nemici colpiti, in base alla quantità della loro salute mancante.",
+            "details": "Ottiene 75 gittata d'attacco",
+            "markup": "L'arma di Riven si carica di energia spirituale, conferendole <physicalDamage><number of=\"BonusAD\">20% attacco fisico</number> attacco fisico</physicalDamage> e gittata aumentata per le sue abilità offensive e i suoi attacchi per <number of=\"Duration\">15</number> secondi. Mentre è attiva, può <recast>rilanciare</recast>.<br><br><recast>Rilancio</recast>: Riven lancia un'onda d'urto che infligge da <physicalDamage><number of=\"MinDamage\">100/150/200 (+55% attacco fisico bonus)</number></physicalDamage> a <physicalDamage><number of=\"MaxDamage\">300/450/600 (+165% attacco fisico bonus)</number> danni fisici</physicalDamage> a tutti i nemici colpiti, in base alla quantità della loro salute mancante.",
+            "levelUp": [
+                {
+                    "name": "Danni minimi onda d'urto",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "Danni massimi onda d'urto",
+                    "text": "300/450/600"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "120/90/60"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    15
+                ],
+                "MaxBase": [
+                    300,
+                    450,
+                    600
+                ],
+                "MinBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "PercentBonusAD": [
+                    0.2
+                ],
+                "TooltipAttackRange": [
+                    75
+                ]
+            },
+            "formulas": {
+                "BonusAD": {
+                    "text": "20% attacco fisico",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "20% attacco fisico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "300/450/600 (+165% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                450,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "165% attacco fisico bonus",
+                            "values": [
+                                1.65
+                            ]
+                        }
+                    ]
+                },
+                "MinDamage": {
+                    "text": "100/150/200 (+55% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "55% attacco fisico bonus",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                200
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilità",
+        "Duellante"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01422
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RivenBasicAttack",
+            "probability": 0.34,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "RivenCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "RivenBasicAttack3",
+            "probability": 0.33,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

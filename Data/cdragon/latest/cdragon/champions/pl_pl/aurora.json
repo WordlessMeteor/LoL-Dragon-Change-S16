@@ -1,0 +1,848 @@
+{
+    "id": 893,
+    "alias": "Aurora",
+    "name": "Aurora",
+    "title": "Wiedźma spomiędzy Światów",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/893.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 23,
+        "armorPerLevel": 4.5,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.668,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 607,
+        "healthPerLevel": 110,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AuroraPassive",
+            "name": "Duchowe Wsparcie",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorapassive.png",
+            "ranks": 1,
+            "summary": "Zaklęcia i ataki Aurory egzorcyzmują duchy z wrogów, którym zadała obrażenia. Egzorcyzmowane duchy podążają za Aurorą i leczą ją.",
+            "description": "Zadanie obrażeń przeciwnikowi 3 razy za pomocą umiejętności lub ataków aktywuje egzorcyzm, zadając obrażenia magiczne równe 1% (+2.7% / 100 mocy umiejętności) maksymalnego zdrowia celu. Jeśli jest nim bohater, uwalnia on ducha, który podąża za Aurorą przez 4 sek., i przywraca jej 3–20 (Poziom 1–18) (+2% mocy umiejętności) pkt. zdrowia co sekundę.",
+            "details": "Zadanie obrażeń przeciwnikowi 3 razy za pomocą umiejętności lub ataków aktywuje egzorcyzm, zadając obrażenia magiczne równe 1% (+2.7% / 100 mocy umiejętności) maksymalnego zdrowia celu. Jeśli jest nim bohater, uwalnia on ducha, który podąża za Aurorą przez 4 sek. i przywraca jej 3–20 (Poziom 1–18) (+2% mocy umiejętności) pkt. zdrowia co sekundę.\nObrażenia magiczne zależne od maksymalnego zdrowia są ograniczone do 100-270 pkt. przeciwko potworom w zależności od poziomu Aurory.",
+            "markup": "Zadanie obrażeń przeciwnikowi 3 razy za pomocą umiejętności lub ataków aktywuje egzorcyzm, zadając <magicDamage>obrażenia magiczne równe <number of=\"ProcDamage\" times=\"100\" unit=\"%\">1% (+2.7% / 100 mocy umiejętności)</number> maksymalnego zdrowia celu</magicDamage>. Jeśli jest nim bohater, uwalnia on ducha, który podąża za Aurorą przez <number of=\"SpiritModeDuration\">4</number> sek., i przywraca jej <healing><number of=\"HealCalc\">3–20 (Poziom 1–18) (+2% mocy umiejętności)</number> pkt. zdrowia</healing> co sekundę.",
+            "values": {
+                "BaseHPDamage": [
+                    0.01
+                ],
+                "BonusMsIncrease": [
+                    0.02
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MSIncrease": [
+                    5
+                ],
+                "MonsterMaxDamage": [
+                    90
+                ],
+                "SpiritModeDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusMSCalc": {
+                    "text": "2% (+1.5% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.02
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.5% / 100 mocy umiejętności",
+                            "values": [
+                                0.00015
+                            ]
+                        }
+                    ]
+                },
+                "CooldownDuration": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "HealCalc": {
+                    "text": "3–20 (Poziom 1–18) (+2% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                4,
+                                5,
+                                6,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2% mocy umiejętności",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedCalc": {
+                    "text": "5–8.6% (Poziom 1–18) (+3% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.054,
+                                0.056,
+                                0.058,
+                                0.06,
+                                0.062,
+                                0.064,
+                                0.066,
+                                0.068,
+                                0.07,
+                                0.072,
+                                0.074,
+                                0.076,
+                                0.078,
+                                0.08,
+                                0.082,
+                                0.084,
+                                0.086
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 mocy umiejętności",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "ProcDamage": {
+                    "text": "1% (+2.7% / 100 mocy umiejętności)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.7% / 100 mocy umiejętności",
+                            "values": [
+                                0.00027
+                            ]
+                        }
+                    ]
+                },
+                "{394d1781}": {
+                    "text": "100–270 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260,
+                                270
+                            ]
+                        }
+                    ]
+                },
+                "{406b6e3e}": {
+                    "text": "1% maksymalnego zdrowia celu (+0.027% mocy umiejętności × maksymalnego zdrowia celu)",
+                    "parts": [
+                        {
+                            "by": "ap*target's health",
+                            "text": "0.027% mocy umiejętności × maksymalnego zdrowia celu",
+                            "values": [
+                                0.00027
+                            ]
+                        },
+                        {
+                            "by": "target's health",
+                            "text": "1% maksymalnego zdrowia celu",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "AuroraQ",
+            "name": "Podwójny Urok",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraq.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                900
+            ],
+            "summary": "Aurora wysyła pocisk, który nakłada klątwę na trafionych wrogów. Może powtórnie użyć tej umiejętności, aby przyciągnąć do siebie aktywne klątwy, zadając obrażenia wrogom, którzy zostaną nimi przy okazji trafieni.",
+            "description": "Aurora wysyła ukierunkowany wybuch przeklętej energii, zadając 45/70/95/120/145 (+40% mocy umiejętności) pkt. obrażeń magicznych wrogom i przeklinając ich na 3.5 sek.\nPonowne użycie: Aurora kończy klątwę i przyciąga do siebie fragment duszy przeciwnika, zadając do 67.5/105/142.5/180/217.5 (+60% mocy umiejętności) pkt. obrażeń magicznych zależnych od brakującego zdrowia wrogom, przez których ta energia przeniknie. Po trafieniu pierwszego wroga obrażenia zadawane kolejnym przeciwnikom zmniejszone są do 20%.\nGdy minie określony czas, Aurora automatycznie ponownie użyje tej umiejętności.",
+            "details": "Ponowne użycie zadaje 40% obrażeń stworom i potworom.",
+            "markup": "Aurora wysyła ukierunkowany wybuch przeklętej energii, zadając <magicDamage><number of=\"Damage\">45/70/95/120/145 (+40% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wrogom i przeklinając ich na <number of=\"MarkDuration\">3.5</number> sek.<br><br><recast>Ponowne użycie:</recast> Aurora kończy klątwę i przyciąga do siebie fragment duszy przeciwnika, zadając do <magicDamage><number of=\"Q2DamageMax\">67.5/105/142.5/180/217.5 (+60% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> zależnych od brakującego zdrowia wrogom, przez których ta energia przeniknie. Po trafieniu pierwszego wroga obrażenia zadawane kolejnym przeciwnikom zmniejszone są do 20%.<br><br>Gdy minie określony czas, Aurora automatycznie <recast>ponownie użyje</recast> tej umiejętności.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "DamageReduction": [
+                    0.2
+                ],
+                "MarkDuration": [
+                    3.5
+                ],
+                "MinionDamageReduction": [
+                    0.1
+                ],
+                "MissingHealthPercentMod": [
+                    0.5
+                ],
+                "Q2BaseDamage": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "Q2MinionMod": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "45/70/95/120/145 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "Q2DamageMax": {
+                    "text": "67.5/105/142.5/180/217.5 (+60% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                67.5,
+                                105,
+                                142.5,
+                                180,
+                                217.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% mocy umiejętności",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{f7c018c7}": {
+                    "text": "45/70/95/120/145 (+40% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% mocy umiejętności",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AuroraQ",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        900
+                    ]
+                },
+                {
+                    "spell": "AuroraQReturnMissile",
+                    "speed": 2000,
+                    "width": 90,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                900
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AuroraW",
+            "name": "Przez Zasłonę",
+            "icon": "game/assets/characters/aurora/hud/icons2d/auroraw.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Aurora skacze w wybranym kierunku, a lądując przenika do świata duchowego i na krótko staje się niewidzialna oraz zyskuje prędkość ruchu.",
+            "description": "Skacze w wybranym kierunku. Lądując, Aurora przenika do świata duchowego, staje się niewidzialna i na 1/1.15/1.3/1.45/1.6 sek. aktywuje Międzywymiarowe Kicanie, zyskując 20/25/30/35/40% prędkości ruchu.\nWzięcie udziału w zabójstwie odświeża czas odnowienia tej umiejętności.",
+            "markup": "Skacze w wybranym kierunku. Lądując, Aurora przenika do świata duchowego, staje się <keywordStealth>niewidzialna</keywordStealth> i na <number of=\"InvisDuration\">1/1.15/1.3/1.45/1.6</number> sek. aktywuje <keywordMajor>Międzywymiarowe Kicanie</keywordMajor>, zyskując <speed><number of=\"MoveSpeedBonus\" unit=\"%\">20/25/30/35/40%</number> prędkości ruchu</speed>.<br><br>Wzięcie udziału w zabójstwie odświeża czas odnowienia tej umiejętności.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Czas działania",
+                    "text": "1/1.15/1.3/1.45/1.6"
+                },
+                {
+                    "name": "Prędkość ruchu",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "DashBonusSpeed": [
+                    350
+                ],
+                "InvisDuration": [
+                    1,
+                    1.15,
+                    1.3,
+                    1.45,
+                    1.6
+                ],
+                "JumpDistance": [
+                    300
+                ],
+                "MoveSpeedBonus": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "WallCheatDistance": [
+                    450
+                ]
+            },
+            "castTime": 0,
+            "displayRange": [
+                700
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AuroraE",
+            "name": "Dziwaczenie",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorae.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                14,
+                13,
+                12,
+                11
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Aurora łączy światy, inicjując wybuch magii duchowej, która zadaje obrażenia wrogom i spowalnia ich, nim Aurora odskoczy do tyłu na bezpieczną odległość.",
+            "description": "Łączysz światy, wywołując wybuch magii duchowej zadający 80/120/160/200/240 (+70% mocy umiejętności) pkt. obrażeń magicznych wrogom znajdującym się na obszarze wokół, nakładając na nich 80% spowolnienia, zanikającego przez 1 sek.\nChwilę po rzuceniu zaklęcia Aurora wykonuje mały skok w tył.",
+            "markup": "Łączysz światy, wywołując wybuch magii duchowej zadający <magicDamage><number of=\"DamageCalc\">80/120/160/200/240 (+70% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> wrogom znajdującym się na obszarze wokół, nakładając na nich <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">80%</number> <status>spowolnienia</status>, zanikającego przez <number of=\"SlowDuration\">1</number> sek.<br><br>Chwilę po rzuceniu zaklęcia Aurora wykonuje mały skok w tył.<br>",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "15/14/13/12/11"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "80/120/160/200/240"
+                }
+            ],
+            "values": {
+                "AoELength": [
+                    825
+                ],
+                "AoEWidth": [
+                    175
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "SelfKnockBackDistance": [
+                    250
+                ],
+                "SlowDecay": [
+                    0.85
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    -0.8
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "80/120/160/200/240 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "castRange": [
+                825
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AuroraR",
+            "name": "Pomiędzy Światami",
+            "icon": "game/assets/characters/aurora/hud/icons2d/aurorar.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                250
+            ],
+            "summary": "Aurora skacze w wybranym kierunku, uwalniając falę uderzeniową, która zadaje obrażenia wszystkim trafionym wrogom i ich spowalnia. Następnie Aurora tworzy obszar, który spowalnia znajdujących się w nim wrogów, a Aurora może teleportować się z jednego końca obszaru na drugi.",
+            "description": "Skacze w wybranym kierunku. Po wylądowaniu Aurora łączy światy, wystrzeliwując wiązkę duchowej energii zadającą 175/275/375 (+70% mocy umiejętności) pkt. obrażeń magicznych i spowalniającą trafionych wrogów o 30% na 2 sek.\nObszar łączący światy pozostaje aktywny przez 3/3.5/4 sek., zapewniając Aurorze efekty Międzywymiarowego Kicania na 3/3.5/4 sek., co pozwala jej na skakanie między granicami obszaru.\nWrogowie próbujący wejść do tego obszaru lub z niego wyjść są spowolnieni o 50% na 1.5/1.75/2 sek.\nAurora może ponownie użyć tej umiejętności, aby przerwać ten efekt wcześniej.",
+            "markup": "Skacze w wybranym kierunku. Po wylądowaniu Aurora łączy światy, wystrzeliwując wiązkę duchowej energii zadającą <magicDamage><number of=\"DamageCalc\">175/275/375 (+70% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalniającą</status> trafionych wrogów o <number of=\"SlowPercent\" times=\"-100\" unit=\"%\">30%</number> na 2 sek.<br><br>Obszar łączący światy pozostaje aktywny przez <number of=\"AreaDuration\">3/3.5/4</number> sek., zapewniając Aurorze efekty <keywordMajor>Międzywymiarowego Kicania</keywordMajor> na <number of=\"AreaDuration\">3/3.5/4</number> sek., co pozwala jej na skakanie między granicami obszaru.<br><br>Wrogowie próbujący wejść do tego obszaru lub z niego wyjść są <status>spowolnieni</status> o <number of=\"ExitSlowPercent\" times=\"-100\" unit=\"%\">50%</number> na <number of=\"StunDuration\">1.5/1.75/2</number> sek.<br><br>Aurora może <recast>ponownie użyć</recast> tej umiejętności, aby przerwać ten efekt wcześniej.",
+            "levelUp": [
+                {
+                    "name": "Czas odnowienia",
+                    "text": "140/120/100"
+                },
+                {
+                    "name": "Obrażenia",
+                    "text": "175/275/375"
+                },
+                {
+                    "name": "Czas działania",
+                    "text": "3/3.5/4"
+                }
+            ],
+            "values": {
+                "AoESize": [
+                    700
+                ],
+                "AreaDuration": [
+                    3,
+                    3.5,
+                    4
+                ],
+                "BaseDamage": [
+                    175,
+                    275,
+                    375
+                ],
+                "ExitBaseDamage": [
+                    50,
+                    100,
+                    150
+                ],
+                "ExitSlowPercent": [
+                    -0.5
+                ],
+                "JumpMaxDistance": [
+                    250
+                ],
+                "JumpMinDistance": [
+                    25
+                ],
+                "MSMultiplier": [
+                    2
+                ],
+                "SlowPercent": [
+                    -0.3
+                ],
+                "StunDuration": [
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "DamageCalc": {
+                    "text": "175/275/375 (+70% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                275,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% mocy umiejętności",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AuroraRMissile",
+                    "speed": 700,
+                    "width": 100,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                250
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Obrażenia eksplozywne",
+        "Ukrywanie się"
+    ],
+    "since": "14.14",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01254
+        }
+    ],
+    "attack": {
+        "castTime": 0.3002021,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AuroraBasicAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AuroraCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AuroraBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

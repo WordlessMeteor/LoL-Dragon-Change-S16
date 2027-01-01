@@ -1,0 +1,1230 @@
+{
+    "id": 106,
+    "alias": "Volibear",
+    "name": "弗力贝尔",
+    "title": "无情风暴",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/106.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 5.2,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 3.5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.7,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 104,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 350,
+        "manaPerLevel": 70,
+        "manaRegen": 1.25,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VolibearP",
+            "name": "无情风暴",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_p.png",
+            "ranks": 1,
+            "summary": "弗力贝尔的攻击与技能会提供攻击速度，并最终让他的普攻可以对附近的敌人造成额外魔法伤害。",
+            "description": "弗力贝尔每次使用普攻或技能造成伤害都会获得5% (+4% / 100 法术强度)攻击速度，持续6秒，最多叠加5层。\n雷霆怒爪：叠加至5层时，弗力贝尔的双爪会激荡闪电，使他的普攻对距离最近的4名敌人额外造成11–60 (等级 1–18) (+45% 法术强度) (+20% 额外攻击力)魔法伤害。",
+            "markup": "弗力贝尔每次使用普攻或技能造成伤害都会获得<attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 法术强度)</number>攻击速度</attackSpeed>，持续<number of=\"BuffDuration\">6</number>秒，最多叠加5层。<br><br>雷霆怒爪：叠加至5层时，弗力贝尔的双爪会激荡闪电，使他的普攻对距离最近的4名敌人额外造成<magicDamage><number of=\"ChainLightningDamage\">11–60 (等级 1–18) (+45% 法术强度) (+20% 额外攻击力)</number>魔法伤害</magicDamage>。",
+            "values": {
+                "APRatio": [
+                    0.45
+                ],
+                "BounceCounterMax": [
+                    5
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "PAttackSpeed": [
+                    0.05
+                ],
+                "PDamageRatio": [
+                    0.2
+                ]
+            },
+            "formulas": {
+                "AttackSpeedCalc": {
+                    "text": "5% (+4% / 100 法术强度)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 法术强度",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "ChainLightningDamage": {
+                    "text": "11–60 (等级 1–18) (+45% 法术强度) (+20% 额外攻击力)",
+                    "parts": [
+                        {
+                            "levels": [
+                                11,
+                                12,
+                                13,
+                                15,
+                                17,
+                                19,
+                                22,
+                                25,
+                                28,
+                                31,
+                                34,
+                                37,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "45% 法术强度",
+                            "values": [
+                                0.45
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% 额外攻击力",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.35
+                        ]
+                    },
+                    "formulas": {
+                        "ChainLightningDamage": {
+                            "text": "11–60 (等级 1–18) (+35% 法术强度) (+20% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        11,
+                                        12,
+                                        13,
+                                        15,
+                                        17,
+                                        19,
+                                        22,
+                                        25,
+                                        28,
+                                        31,
+                                        34,
+                                        37,
+                                        40,
+                                        44,
+                                        48,
+                                        52,
+                                        56,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% 法术强度",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "20% 额外攻击力",
+                                    "values": [
+                                        0.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "弗力贝尔每次使用普攻或技能造成伤害都会获得5% (+4% / 100 法术强度)攻击速度，持续6秒，最多叠加5层。\n雷霆怒爪：叠加至5层时，弗力贝尔的双爪会激荡闪电，使他的普攻对距离最近的4名敌人额外造成11–60 (等级 1–18) (+35% 法术强度) (+20% 额外攻击力)魔法伤害。",
+                    "markup": "弗力贝尔每次使用普攻或技能造成伤害都会获得<attackSpeed><number of=\"AttackSpeedCalc\" times=\"100\" unit=\"%\">5% (+4% / 100 法术强度)</number>攻击速度</attackSpeed>，持续<number of=\"BuffDuration\">6</number>秒，最多叠加5层。<br><br>雷霆怒爪：叠加至5层时，弗力贝尔的双爪会激荡闪电，使他的普攻对距离最近的4名敌人额外造成<magicDamage><number of=\"ChainLightningDamage\">11–60 (等级 1–18) (+35% 法术强度) (+20% 额外攻击力)</number>魔法伤害</magicDamage>。"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "VolibearQ",
+            "name": "雷霆贯击",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11.5,
+                11,
+                10.5,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                300
+            ],
+            "summary": "弗力贝尔向敌人移动时获得移动速度，晕眩并伤害他第一个攻击的敌人。",
+            "description": "弗力贝尔获得 12/15.5/19/22.5/26% 移动速度，在朝着敌方英雄时加倍至 24/31/38/45/52%，持续 4 秒。在启动时，弗力贝尔的下次攻击会造成 10/20/30/40/50 (+100% 攻击力) (+160% 额外攻击力) 物理伤害并使目标晕眩1 秒。\n如果在弗力贝尔对一个目标造成晕眩效果前被敌人定身的话，此技能会提前结束并刷新它的冷却时间。",
+            "details": "弗力贝尔的本次攻击获得25攻击距离。",
+            "markup": "弗力贝尔获得 <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> 移动速度</speed>，在朝着敌方英雄时加倍至 <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed>，持续 <number of=\"Duration\">4</number> 秒。在启动时，弗力贝尔的下次攻击会造成 <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% 攻击力) (+160% 额外攻击力)</number> 物理伤害</physicalDamage>并使目标<status>晕眩</status><number of=\"StunDuration\">1</number> 秒。<br><br>如果在弗力贝尔对一个目标造成<status>晕眩</status>效果前被敌人<status>定身</status>的话，此技能会提前结束并刷新它的冷却时间。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "移动速度",
+                    "text": "12/15.5/19/22.5/26%"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "12/11.5/11/10.5/10"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusADRatio": [
+                    1.6
+                ],
+                "BonusRange": [
+                    25
+                ],
+                "CDReset": [
+                    0
+                ],
+                "Duration": [
+                    4
+                ],
+                "MaxSpeed": [
+                    0.24,
+                    0.31,
+                    0.38,
+                    0.45,
+                    0.52
+                ],
+                "MinSpeed": [
+                    0.12,
+                    0.155,
+                    0.19,
+                    0.225,
+                    0.26
+                ],
+                "StunDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "ADRatioTooltip": {
+                    "text": "160% 额外攻击力",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "160% 额外攻击力",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "10/20/30/40/50 (+100% 攻击力) (+160% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% 攻击力",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% 额外攻击力",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSpeedCalc": {
+                    "text": "24/31/38/45/52%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.24,
+                                0.31,
+                                0.38,
+                                0.45,
+                                0.52
+                            ]
+                        }
+                    ]
+                },
+                "MinSpeedCalc": {
+                    "text": "12/15.5/19/22.5/26%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.12,
+                                0.155,
+                                0.19,
+                                0.225,
+                                0.26
+                            ]
+                        }
+                    ]
+                },
+                "{10404951}": {
+                    "text": "10/20/30/40/50 (+160% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "160% 额外攻击力",
+                            "values": [
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusADRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "ADRatioTooltip": {
+                            "text": "100% 额外攻击力",
+                            "parts": [
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "CalculatedDamage": {
+                            "text": "10/20/30/40/50 (+100% 攻击力) (+100% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% 攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "{10404951}": {
+                            "text": "10/20/30/40/50 (+100% 额外攻击力)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        20,
+                                        30,
+                                        40,
+                                        50
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "100% 额外攻击力",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "弗力贝尔获得 12/15.5/19/22.5/26% 移动速度，在朝着敌方英雄时加倍至 24/31/38/45/52%，持续 4 秒。在启动时，弗力贝尔的下次攻击会造成 10/20/30/40/50 (+100% 攻击力) (+100% 额外攻击力) 物理伤害并使目标晕眩1 秒。\n如果在弗力贝尔对一个目标造成晕眩效果前被敌人定身的话，此技能会提前结束并刷新它的冷却时间。",
+                    "markup": "弗力贝尔获得 <speed><number of=\"MinSpeedCalc\" times=\"100\" unit=\"%\">12/15.5/19/22.5/26%</number> 移动速度</speed>，在朝着敌方英雄时加倍至 <speed><number of=\"MaxSpeedCalc\" times=\"100\" unit=\"%\">24/31/38/45/52%</number></speed>，持续 <number of=\"Duration\">4</number> 秒。在启动时，弗力贝尔的下次攻击会造成 <physicalDamage><number of=\"CalculatedDamage\">10/20/30/40/50 (+100% 攻击力) (+100% 额外攻击力)</number> 物理伤害</physicalDamage>并使目标<status>晕眩</status><number of=\"StunDuration\">1</number> 秒。<br><br>如果在弗力贝尔对一个目标造成<status>晕眩</status>效果前被敌人<status>定身</status>的话，此技能会提前结束并刷新它的冷却时间。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "VolibearW",
+            "name": "狂熊撕咬",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                20,
+                25,
+                30,
+                35,
+                40
+            ],
+            "costText": "20/25/30/35/40 魔力",
+            "range": [
+                325
+            ],
+            "summary": "弗力贝尔伤害一名敌人，附加命中效果并标记敌人。再次对一个目标施展这个技能会造成额外伤害并治愈弗力贝尔。",
+            "description": "弗力贝尔猛击一名敌人，造成 5/30/55/80/105 (+110% 攻击力) (+6% 额外生命值) 物理伤害，并标记目标 8 秒。\n如果对一名带有标记的目标施放此技能，此技能的伤害会提升至 7.5/45/82.5/120/157.5 (+165% 攻击力) (+1.25/7.5/13.75/20/26.25% 额外攻击力) (+9% 额外生命值) (+0.275% 攻击力 × 额外攻击力) (+0.015% 额外攻击力 × 额外生命值)，且弗力贝尔会回复 20/35/50/65/80 生命加上 8/11/14/17/20% 失去生命。",
+            "details": "强化伤害随着增加而提升（伤害倍率：150%+25%）\n此技能可施加命中效果。\n对士兵的治疗效果为50%。",
+            "markup": "弗力贝尔猛击一名敌人，造成 <physicalDamage><number of=\"TotalDamage\">5/30/55/80/105 (+110% 攻击力) (+6% 额外生命值)</number> 物理伤害</physicalDamage>，并标记目标 <number of=\"MarkDuration\">8</number> 秒。<br><br>如果对一名带有标记的目标施放此技能，此技能的伤害会提升至 <physicalDamage><number of=\"EmpoweredDamage\">7.5/45/82.5/120/157.5 (+165% 攻击力) (+1.25/7.5/13.75/20/26.25% 额外攻击力) (+9% 额外生命值) (+0.275% 攻击力 × 额外攻击力) (+0.015% 额外攻击力 × 额外生命值)</number></physicalDamage>，且弗力贝尔会回复 <healing><number of=\"BaseHeal\">20/35/50/65/80</number> 生命加上 <number of=\"PercentMissingHealthHealingRatio\" times=\"100\" unit=\"%\">8/11/14/17/20%</number> 失去生命</healing>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "5/30/55/80/105"
+                },
+                {
+                    "name": "基础治愈量",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "已失去生命百分比",
+                    "text": "8/11/14/17/20%"
+                },
+                {
+                    "name": "魔力 消耗",
+                    "text": "20/25/30/35/40"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    5,
+                    30,
+                    55,
+                    80,
+                    105
+                ],
+                "BaseHeal": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "BonusHealthRatio": [
+                    0.06
+                ],
+                "HealPercent": [
+                    0.08,
+                    0.11,
+                    0.14,
+                    0.17,
+                    0.2
+                ],
+                "MarkDuration": [
+                    8
+                ],
+                "MinionAndMonsterMod": [
+                    0.5
+                ],
+                "W2BonusADDamageMultiplier": [
+                    0.0025
+                ],
+                "W2DamageMultiplier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "EmpoweredDamage": {
+                    "text": "7.5/45/82.5/120/157.5 (+165% 攻击力) (+1.25/7.5/13.75/20/26.25% 额外攻击力) (+9% 额外生命值) (+0.275% 攻击力 × 额外攻击力) (+0.015% 额外攻击力 × 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                7.5,
+                                45,
+                                82.5,
+                                120,
+                                157.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "165% 攻击力",
+                            "values": [
+                                1.65
+                            ]
+                        },
+                        {
+                            "by": "ad*bonus ad",
+                            "text": "0.275% 攻击力 × 额外攻击力",
+                            "values": [
+                                0.00275
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "1.25/7.5/13.75/20/26.25% 额外攻击力",
+                            "values": [
+                                0.0125,
+                                0.075,
+                                0.1375,
+                                0.2,
+                                0.2625
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus health",
+                            "text": "0.015% 额外攻击力 × 额外生命值",
+                            "values": [
+                                0.00015
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "9% 额外生命值",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "PercentMissingHealthHealingRatio": {
+                    "text": "8/11/14/17/20%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08,
+                                0.11,
+                                0.14,
+                                0.17,
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "5/30/55/80/105 (+110% 攻击力) (+6% 额外生命值)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                30,
+                                55,
+                                80,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "110% 攻击力",
+                            "values": [
+                                1.1
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "6% 额外生命值",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "VolibearE",
+            "name": "苍穹裂隙",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                1200
+            ],
+            "summary": "弗力贝尔在目标地点召唤一束闪电，对敌人造成伤害和缓速，如果弗力贝尔身处爆炸半径内，则会获得一个护盾。",
+            "description": "弗力贝尔召唤会发射闪电的雷电云，造成 80/110/140/170/200 (+70% 法术强度) 加上 11/12/13/14/15% 最大生命魔法伤害，并缓速 40%，持续 2 秒。\n如果弗力贝尔位于引爆区域内，则获得75% 法术强度 加上 14% 最大生命护盾，持续 3 秒。",
+            "details": "对非英雄单位的伤害最大值为 150/265/380/495/610 (+70% 法术强度)。",
+            "markup": "弗力贝尔召唤会发射闪电的雷电云，造成 <magicDamage><number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% 法术强度)</number> 加上 <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> 最大生命魔法伤害</magicDamage>，并<status>缓速</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>，持续 <number of=\"SlowDuration\">2</number> 秒。<br><br>如果弗力贝尔位于引爆区域内，则获得<shield><number of=\"ShieldAPRatioTooltip\">75% 法术强度</number> 加上 <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">14%</number> 最大生命护盾</shield>，持续 <number of=\"ShieldDuration\">3</number> 秒。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "百分比伤害",
+                    "text": "11/12/13/14/15%"
+                },
+                {
+                    "name": "对野怪最大伤害",
+                    "text": "150/265/380/495/610"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "MonsterDamageCapBase": [
+                    150,
+                    265,
+                    380,
+                    495,
+                    610
+                ],
+                "PercentDamage": [
+                    0.11,
+                    0.12,
+                    0.13,
+                    0.14,
+                    0.15
+                ],
+                "ShieldAPRatio": [
+                    0.75
+                ],
+                "ShieldAmount": [
+                    0.14
+                ],
+                "ShieldDuration": [
+                    3
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "APRatioTooltip": {
+                    "text": "70% 法术强度",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "CalculatedDamage": {
+                    "text": "80/110/140/170/200 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "150/265/380/495/610 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                265,
+                                380,
+                                495,
+                                610
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "ShieldAPRatioTooltip": {
+                    "text": "75% 法术强度",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "ShieldValue": {
+                    "text": "75% 法术强度 (+14% 最大生命值)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "75% 法术强度",
+                            "values": [
+                                0.75
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "14% 最大生命值",
+                            "values": [
+                                0.14
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "80/110/140/170/200 (+70% 法术强度)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 法术强度",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ShieldAmount": [
+                            0.11
+                        ]
+                    },
+                    "formulas": {
+                        "ShieldValue": {
+                            "text": "75% 法术强度 (+11% 最大生命值)",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "75% 法术强度",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "11% 最大生命值",
+                                    "values": [
+                                        0.11
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "弗力贝尔召唤会发射闪电的雷电云，造成 80/110/140/170/200 (+70% 法术强度) 加上 11/12/13/14/15% 最大生命魔法伤害，并缓速 40%，持续 2 秒。\n如果弗力贝尔位于引爆区域内，则获得75% 法术强度 加上 11% 最大生命护盾，持续 3 秒。",
+                    "markup": "弗力贝尔召唤会发射闪电的雷电云，造成 <magicDamage><number of=\"TotalDamageTooltip\">80/110/140/170/200 (+70% 法术强度)</number> 加上 <number of=\"PercentDamage\" times=\"100\" unit=\"%\">11/12/13/14/15%</number> 最大生命魔法伤害</magicDamage>，并<status>缓速</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>，持续 <number of=\"SlowDuration\">2</number> 秒。<br><br>如果弗力贝尔位于引爆区域内，则获得<shield><number of=\"ShieldAPRatioTooltip\">75% 法术强度</number> 加上 <number of=\"ShieldAmount\" times=\"100\" unit=\"%\">11%</number> 最大生命护盾</shield>，持续 <number of=\"ShieldDuration\">3</number> 秒。"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1200
+            ],
+            "targeting": "location",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "VolibearR",
+            "name": "风暴使者",
+            "icon": "game/assets/characters/volibear/hud/icons2d/volibear_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                135,
+                110
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 魔力",
+            "range": [
+                550
+            ],
+            "summary": "弗力贝尔跃向指定地点，对身下的敌人造成伤害并对之造成缓速，同时自身获得额外生命。在他着陆点附近的敌方防御塔将暂时被封锁。",
+            "description": "弗力贝尔转换形态并跃起，获得 175/350/525 生命和50 攻击距离，持续 12 秒。\n在落地时，弗力贝尔震碎地面，使附近的敌方防御塔失效 2/3/4 秒，并对其造成 300/500/700 (+125% 法术强度) (+250% 额外攻击力) 物理伤害。附近的敌人会被缓速 50%，缓速效果会在 1 秒中递减。被弗力贝尔直接压住的敌人们会受到 300/500/700 (+125% 法术强度) (+250% 额外攻击力) 物理伤害。",
+            "markup": "弗力贝尔转换形态并跃起，获得 <healing><number of=\"HealthAmount\">175/350/525</number> 生命</healing>和<number of=\"BonusAttackRange\">50</number> 攻击距离，持续 <number of=\"TransformDuration\">12</number> 秒。<br><br>在落地时，弗力贝尔震碎地面，使附近的敌方防御塔<status>失效</status> <number of=\"TowerDisableDuration\">2/3/4</number> 秒，并对其造成 <physicalDamage><number of=\"TowerDamageTooltip\">300/500/700 (+125% 法术强度) (+250% 额外攻击力)</number> 物理伤害</physicalDamage>。附近的敌人会被<status>缓速</status> <number of=\"SlowAmount\" times=\"100\" unit=\"%\">50%</number>，缓速效果会在 1 秒中递减。被弗力贝尔直接压住的敌人们会受到  <physicalDamage><number of=\"SweetSpotDamageTooltip\">300/500/700 (+125% 法术强度) (+250% 额外攻击力)</number> 物理伤害</physicalDamage>。",
+            "levelUp": [
+                {
+                    "name": "伤害",
+                    "text": "300/500/700"
+                },
+                {
+                    "name": "额外生命",
+                    "text": "175/350/525"
+                },
+                {
+                    "name": "防御塔无效持续时间",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "冷却时间",
+                    "text": "160/135/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1.25
+                ],
+                "BonusAttackRange": [
+                    50
+                ],
+                "DashSpeed": [
+                    750
+                ],
+                "HealthAmount": [
+                    175,
+                    350,
+                    525
+                ],
+                "SlowAmount": [
+                    0.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SweetSpotDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDamage": [
+                    300,
+                    500,
+                    700
+                ],
+                "TowerDisableDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "TransformDuration": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ADRatio": {
+                    "text": "250% 额外攻击力",
+                    "parts": [
+                        {
+                            "by": "bonus ad",
+                            "text": "250% 额外攻击力",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "APRatioTooltip": {
+                    "text": "125% 法术强度",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "125% 法术强度",
+                            "values": [
+                                1.25
+                            ]
+                        }
+                    ]
+                },
+                "SweetSpotDamageTooltip": {
+                    "text": "300/500/700 (+125% 法术强度) (+250% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 法术强度",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% 额外攻击力",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TowerDamageTooltip": {
+                    "text": "300/500/700 (+125% 法术强度) (+250% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 法术强度",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% 额外攻击力",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{4402b0fa}": {
+                    "text": "300/500/700 (+125% 法术强度) (+250% 额外攻击力)",
+                    "parts": [
+                        {
+                            "values": [
+                                300,
+                                500,
+                                700
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% 法术强度",
+                            "values": [
+                                1.25
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "250% 额外攻击力",
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "{d9a2963e}": {
+                    "text": "175/350/525",
+                    "parts": [
+                        {
+                            "values": [
+                                175,
+                                350,
+                                525
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "displayRange": [
+                550
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "决斗型",
+        "耐战型"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02048
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "VolibearBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "VolibearCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "VolibearBasicAttackTower",
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召唤峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教学模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教学模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教学模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "练习工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "随机单中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "决胜庆典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "联盟战棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "竞技场"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "经典峡谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月猎杀"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "梦魇电脑"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大战"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "无限死斗"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "终极法书"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日机器人"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日机器人 - 维迦的诅咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日机器人 - 维迦的邪恶！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日机器人 - 维迦的末日！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普罗王传说"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

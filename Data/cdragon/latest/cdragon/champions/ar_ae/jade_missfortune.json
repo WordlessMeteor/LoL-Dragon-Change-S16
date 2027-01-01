@@ -1,0 +1,722 @@
+{
+    "id": 60021,
+    "alias": "Jade_MissFortune",
+    "name": "ميس فورتشن",
+    "title": "صيادة الجوائز",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60021.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 22,
+        "armorPerLevel": 3,
+        "attackDamage": 49.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3.01,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 520,
+        "healthPerLevel": 85,
+        "healthRegen": 1.15,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 250,
+        "manaPerLevel": 38,
+        "manaRegen": 1.52,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MissFortunePassive",
+            "name": "البخترة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_strut.png",
+            "ranks": 1,
+            "summary": "تمتلك ميس فورتشن زيادة في سرعة الحركة حتى تتلقى إصابة في القتال.",
+            "description": "بعد 5ث من عدم تلقي أي هجوم، تكسب ميس فورتشن 25 سرعة حركة إضافية. تكبر هذه الزيادة كل ثانية حتى تصل إلى حد أقصى قدره 70.",
+            "markup": "بعد <number of=\"DurationMin\">5</number>ث من عدم تلقي أي هجوم، تكسب ميس فورتشن <speed><number of=\"MinimumSpeed\">25</number> سرعة حركة</speed> إضافية. تكبر هذه الزيادة كل ثانية حتى تصل إلى حد أقصى قدره <number of=\"MaximumSpeed\">70</number>.",
+            "values": {
+                "DurationMin": [
+                    5
+                ],
+                "MaximumSpeed": [
+                    70
+                ],
+                "MinimumSpeed": [
+                    25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MissFortuneRicochetShot",
+            "name": "الضربة المضاعفة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_doubleup.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 المانا",
+            "range": [
+                650
+            ],
+            "summary": "تطلق ميس فورتشن طلقة على عدو، فتلحق الضرر به وبهدف خلفه.",
+            "description": "تطلق ميس فورتشن طلقة على هدف معادٍ، فتُلحق به 35/70/105/140/175 (+75% ضرر الهجوم) ضرر مادي و 42/84/126/168/210 (+90% ضرر الهجوم) ضرر مادي بهدف معادٍ آخر خلف الهدف الأول. تطبق تأثيرات الإصابة.",
+            "markup": "تطلق ميس فورتشن طلقة على هدف معادٍ، فتُلحق به <physicalDamage><number of=\"TotalDamage\">35/70/105/140/175 (+75% ضرر الهجوم)</number> ضرر مادي</physicalDamage> و <physicalDamage><number of=\"{ce5e078d}\">42/84/126/168/210 (+90% ضرر الهجوم)</number> ضرر مادي</physicalDamage> بهدف معادٍ آخر خلف الهدف الأول. تطبق تأثيرات الإصابة.",
+            "levelUp": [
+                {
+                    "name": "فترة التبريد",
+                    "text": "9/8/7/6/5"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "35/70/105/140/175"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.75
+                ],
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    35,
+                    70,
+                    105,
+                    140,
+                    175
+                ],
+                "BounceRange": [
+                    500
+                ],
+                "RicochetBonus": [
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/70/105/140/175 (+75% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                70,
+                                105,
+                                140,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "75% ضرر الهجوم",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "{ce5e078d}": {
+                    "text": "42/84/126/168/210 (+90% ضرر الهجوم)",
+                    "parts": [
+                        {
+                            "values": [
+                                42,
+                                84,
+                                126,
+                                168,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "90% ضرر الهجوم",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_MissFortuneRShotExtra",
+                    "speed": 1400,
+                    "castRange": [
+                        575
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneRicochetShot",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneRicochetShotDud",
+                    "speed": 400,
+                    "width": 60,
+                    "castRange": [
+                        176
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MissFortuneViciousStrikes",
+            "name": "الطلقات الآثمة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_impureshots.png",
+            "ranks": 5,
+            "cooldown": [
+                16
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 المانا",
+            "range": [
+                600
+            ],
+            "summary": "تزيد ميس فورتشن بشكل تلقائي من الضرر الملحق بكل هدف مع كل ضربة. يمكن تفعيل هذه القدرة لزيادة سرعة الهجوم لدى ميس فورتشن وجعل هجماتها تقلل من العلاج الذي يتلقاه الهدف.",
+            "description": "تأثير كامن: تلحق ميس فورتشن 6/8/10/12/14 (+5% قوة القدرة) ضرر سحر بهدفها مع كل هجوم، ويتكدس التأثير تراكميًا حتى 4 من المرات على نفس الهدف.\nالضرر الإضافي الأقصى: 24/32/40/48/56 (+20% قوة القدرة)\nتأثير نشط: تزداد سرعة هجوم ميس فورتشن بنسبة 30/35/40/45/50% لمدة 6ث وتتسبب هجماتها في تطبيق الجراح الخطيرة بنسبة 50% لمدة 3ث.",
+            "details": "الجراح الخطيرة: تتسبب بتقليص فعالية العلاج وتأثيرات التجدد.",
+            "markup": "<font color='#FF9900'>تأثير كامن:</font> تلحق ميس فورتشن <magicDamage><number of=\"{7a5be266}\">6/8/10/12/14 (+5% قوة القدرة)</number> ضرر سحر</magicDamage> بهدفها مع كل هجوم، ويتكدس التأثير تراكميًا حتى <number of=\"MaxStacks\">4</number> من المرات على نفس الهدف.<br><magicDamage>الضرر الإضافي الأقصى: <number of=\"{9926de8a}\">24/32/40/48/56 (+20% قوة القدرة)</number></magicDamage><br><br><font color='#FF9900'>تأثير نشط:</font> تزداد <attackSpeed>سرعة هجوم</attackSpeed> ميس فورتشن بنسبة <attackSpeed><number of=\"ASMod\" unit=\"%\">30/35/40/45/50%</number></attackSpeed> لمدة <number of=\"ActiveDuration\">6</number>ث وتتسبب هجماتها في تطبيق <keyword>الجراح الخطيرة بنسبة 50%</keyword> لمدة 3ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر لكل تكدس",
+                    "text": "6/8/10/12/14"
+                },
+                {
+                    "name": "الضرر الإضافي الأقصى",
+                    "text": "24/32/40/48/56"
+                },
+                {
+                    "name": "% سرعة الهجوم",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ASMod": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "ActiveDuration": [
+                    6
+                ],
+                "DamageOnHItPerStack": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ],
+                "DamageOnHitPerStackAPRatio": [
+                    0.05
+                ],
+                "GrievousAmount": [
+                    0.5
+                ],
+                "GrievousDuration": [
+                    3
+                ],
+                "MaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "{7a5be266}": {
+                    "text": "6/8/10/12/14 (+5% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                8,
+                                10,
+                                12,
+                                14
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% قوة القدرة",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "{9926de8a}": {
+                    "text": "24/32/40/48/56 (+20% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                32,
+                                40,
+                                48,
+                                56
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% قوة القدرة",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MissFortuneScattershot",
+            "name": "فلتمطر السماء",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_makeitrain.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 المانا",
+            "range": [
+                800
+            ],
+            "summary": "تطلق ميس فورتشن وابلًا من الطلقات في موقع معين، فتلحق موجات من الضرر بالخصوم وتبطئ حركتهم.",
+            "description": "تطلق ميس فورتشن مئات الرصاصات في الهواء لتنهمر كالمطر وتلحق 95/155/215/275/335 (+80% قوة القدرة) ضرر سحر على مدار 2ث، وتبطئ الأعداء بنسبة 20/28/36/44/52%.",
+            "markup": "تطلق ميس فورتشن مئات الرصاصات في الهواء لتنهمر كالمطر وتلحق <magicDamage><number of=\"TotalDamage\">95/155/215/275/335 (+80% قوة القدرة)</number> ضرر سحر</magicDamage> على مدار <number of=\"Duration\">2</number>ث، و<status>تبطئ</status> الأعداء بنسبة <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">20/28/36/44/52%</number>.",
+            "levelUp": [
+                {
+                    "name": "الضرر كل ثانية",
+                    "text": "95/155/215/275/335"
+                },
+                {
+                    "name": "الإبطاء",
+                    "text": "20/28/36/44/52%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    95,
+                    155,
+                    215,
+                    275,
+                    335
+                ],
+                "Duration": [
+                    2
+                ],
+                "MoveSpeedMod": [
+                    -0.2,
+                    -0.28,
+                    -0.36,
+                    -0.44,
+                    -0.52
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "95/155/215/275/335 (+80% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                95,
+                                155,
+                                215,
+                                275,
+                                335
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% قوة القدرة",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                800
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MissFortuneBulletTime",
+            "name": "وقت الرصاص",
+            "icon": "game/assets/ux/jade/s3icons/samesized/missfortune_bullettime.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                25000
+            ],
+            "summary": "توجه ميس فورتشن وابلًا من الطلقات ضمن مخروط أمامها، فتلحق كميات كبيرة من الضرر بالأعداء.",
+            "description": "تطلق ميس فورتشن وابلًا من الرصاص في شكل مخروطي أمامها لمدة 2ث فتلحق 65/95/125 (+30% قوة القدرة) (+45% ضرر الهجوم الإضافي) ضرر مادي لكل رصاصة (إجمالي الضرر: 520/760/1000 (+240% قوة القدرة) (+360% ضرر الهجوم الإضافي)).",
+            "markup": "تطلق ميس فورتشن وابلًا من الرصاص في شكل مخروطي أمامها لمدة <number of=\"ChannelDuration\">2</number>ث فتلحق <physicalDamage><number of=\"PhysicalDamagePerWave\">65/95/125 (+30% قوة القدرة) (+45% ضرر الهجوم الإضافي)</number> ضرر مادي</physicalDamage> لكل رصاصة (<physicalDamage>إجمالي الضرر: <number of=\"TotalDamage\">520/760/1000 (+240% قوة القدرة) (+360% ضرر الهجوم الإضافي)</number></physicalDamage>).",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "65/95/125"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.45
+                ],
+                "APRatio": [
+                    0.3
+                ],
+                "BaseDamagePerWave": [
+                    65,
+                    95,
+                    125
+                ],
+                "ChannelDuration": [
+                    2
+                ],
+                "TotalWaves": [
+                    8
+                ]
+            },
+            "formulas": {
+                "PhysicalDamagePerWave": {
+                    "text": "65/95/125 (+30% قوة القدرة) (+45% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% قوة القدرة",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% ضرر الهجوم الإضافي",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "520/760/1000 (+240% قوة القدرة) (+360% ضرر الهجوم الإضافي)",
+                    "parts": [
+                        {
+                            "values": [
+                                520,
+                                760,
+                                1000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "240% قوة القدرة",
+                            "values": [
+                                2.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "360% ضرر الهجوم الإضافي",
+                            "values": [
+                                3.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.001,
+            "missiles": [
+                {
+                    "spell": "Jade_MissFortuneBulletEMPTY",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "Jade_MissFortuneBullets",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "تأثير منطقة",
+        "دفقات ضرر"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM"
+        }
+    ],
+    "attack": {
+        "castTime": 0.22561988,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MissFortuneBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MissFortuneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MissFortuneBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

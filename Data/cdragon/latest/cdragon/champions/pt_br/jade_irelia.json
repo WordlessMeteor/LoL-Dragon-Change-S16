@@ -1,0 +1,739 @@
+{
+    "id": 60039,
+    "alias": "Jade_Irelia",
+    "name": "Irelia",
+    "title": "A Vontade das Lâminas",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60039.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 18.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 59.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 125,
+        "attackSpeed": 0.665,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.665,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 515,
+        "healthPerLevel": 90,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 265,
+        "manaPerLevel": 35,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 345,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_IreliaPassive",
+            "name": "Fervor Ioniano",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_ionianfervor.png",
+            "ranks": 1,
+            "range": [
+                1350
+            ],
+            "summary": "Irelia recebe Tenacidade para cada Campeão inimigo próximo.",
+            "description": "Irelia recebe Tenacidade para cada Campeão inimigo próximo.\n1 Campeão: 10%.\n2 Campeões: 25%.\n3 Campeões: 40%.",
+            "markup": "Irelia recebe <status>Tenacidade</status> para cada Campeão inimigo próximo.<br><br>1 Campeão: <attention><number of=\"OneEnemyValue\" times=\"100\" unit=\"%\">10%</number></attention>.<br>2 Campeões: <attention><number of=\"TwoEnemiesValue\" times=\"100\" unit=\"%\">25%</number></attention>.<br>3 Campeões: <attention><number of=\"ThreeEnemiesValue\" times=\"100\" unit=\"%\">40%</number></attention>.",
+            "values": {
+                "OneEnemyValue": [
+                    0.1
+                ],
+                "PassiveRange": [
+                    1400
+                ],
+                "ThreeEnemiesValue": [
+                    0.4
+                ],
+                "TwoEnemiesValue": [
+                    0.25
+                ]
+            },
+            "castRange": [
+                1400
+            ],
+            "displayRange": [
+                1350
+            ],
+            "targeting": "aroundSelf"
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_IreliaQ",
+            "name": "Surto da Lâmina",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_bladesurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                620
+            ],
+            "summary": "Irelia avança e golpeia o alvo. Se ele for abatido, o Tempo de Recarga de Surto da Lâmina zerará e parte do Custo de Mana da Habilidade será restituído.",
+            "description": "Irelia avança até um inimigo, causando 20/50/80/110/140 (+100% DdA) de Dano Físico e infligindo efeitos ao contato.\nSe Surto da Lâmina abater o alvo, seu Tempo de Recarga é zerado e Irelia restaura 35 de Mana.",
+            "markup": "Irelia avança até um inimigo, causando <physicalDamage><number of=\"TotalDamage\">20/50/80/110/140 (+100% DdA)</number> de Dano Físico</physicalDamage> e infligindo efeitos ao contato.<br><br>Se Surto da Lâmina abater o alvo, seu Tempo de Recarga é zerado e Irelia restaura <scaleMana><number of=\"ManaReturn\">35</number> de Mana</scaleMana>.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "20/50/80/110/140"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "14/12/10/8/6"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    20,
+                    50,
+                    80,
+                    110,
+                    140
+                ],
+                "DashSpeedBonus": [
+                    1400
+                ],
+                "ManaReturn": [
+                    35
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "20/50/80/110/140 (+100% DdA)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                50,
+                                80,
+                                110,
+                                140
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DdA",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                620
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_IreliaW",
+            "name": "Estilo Hiten",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_hitenstyle.png",
+            "ranks": 5,
+            "cooldown": [
+                15
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                825
+            ],
+            "summary": "Passivo: os ataques de Irelia restauram Vida.\nAtivo: os ataques de Irelia causam Dano Verdadeiro adicional e restauram mais Vida por alguns segundos.",
+            "description": "Passivo: os Ataques básicos de Irelia Restauram 5/7/9/11/13 de Vida.\nAtivo: os Ataques básicos de Irelia causam 15/30/45/60/75 de Dano Verdadeiro e agora restauram 10/14/18/22/26 de Vida por 6s.",
+            "markup": "<spellPassive>Passivo:</spellPassive> os Ataques básicos de Irelia <healing>Restauram <number of=\"Health\">5/7/9/11/13</number> de Vida</healing>.<br><br><spellActive>Ativo:</spellActive> os Ataques básicos de Irelia causam <trueDamage><number of=\"Damage\">15/30/45/60/75</number> de Dano Verdadeiro</trueDamage> e agora <healing>restauram <number of=\"HealthRestoreActive\">10/14/18/22/26</number> de Vida</healing> por <number of=\"ActiveDuration\">6</number>s.",
+            "levelUp": [
+                {
+                    "name": "Cura",
+                    "text": "5/7/9/11/13"
+                },
+                {
+                    "name": "Dano ativo",
+                    "text": "15/30/45/60/75"
+                },
+                {
+                    "name": "Cura Potencializada",
+                    "text": "10/14/18/22/26"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    6
+                ],
+                "Damage": [
+                    15,
+                    30,
+                    45,
+                    60,
+                    75
+                ],
+                "Health": [
+                    5,
+                    7,
+                    9,
+                    11,
+                    13
+                ],
+                "HealthRestoreActive": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "displayRange": [
+                825
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_IreliaE",
+            "name": "Ataque do Equilíbrio",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_equilibriumstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                325
+            ],
+            "summary": "O Ataque de Irelia equilibra a balança, causando dano e Lentidão ao alvo. Se o alvo tiver uma porcentagem de Vida maior que a de Irelia, em vez disso o golpe o atordoará.",
+            "description": "Irelia perfura o alvo, causando 80/130/180/230/280 (+50% PdH) de Dano Mágico e 60% de Lentidão por 1/1.25/1.5/1.75/2s.\nSe o alvo tiver uma porcentagem de Vida maior que a de Irelia, em vez disso ele ficará Atordoado pela mesma duração.",
+            "markup": "Irelia perfura o alvo, causando <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+50% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowAmount\" unit=\"%\">60%</number> de <status>Lentidão</status> por <number of=\"StunDuration\">1/1.25/1.5/1.75/2</number>s.<br><br>Se o alvo tiver uma <scaleHealth>porcentagem de Vida</scaleHealth> maior que a de Irelia, em vez disso ele ficará <status>Atordoado</status> pela mesma duração.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Duração da Lentidão",
+                    "text": "1/1.25/1.5/1.75/2"
+                },
+                {
+                    "name": "Custo de Mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    60
+                ],
+                "StunDuration": [
+                    1,
+                    1.25,
+                    1.5,
+                    1.75,
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+50% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "queueThreshold": 0.3,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_IreliaR",
+            "name": "Lâminas Transcendentais",
+            "icon": "game/assets/ux/jade/s3icons/samesized/irelia_transcendentblades.png",
+            "ranks": 3,
+            "cooldown": [
+                70,
+                60,
+                50
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "recharge": [
+                -1
+            ],
+            "range": [
+                1200
+            ],
+            "summary": "Irelia invoca 4 lâminas espirituais que ela pode lançar para causar dano e drenar Vida dos inimigos atravessados.",
+            "description": "Irelia invoca 4 lâminas espirituais que ela pode lançar para causar 80/120/160 (+50% PdH) (+60% DdA adicional) de Dano Físico aos inimigos atravessados. Ela se cura em 25% do dano causado a Campeões e em 10% do dano causado a outros inimigos.",
+            "markup": "Irelia invoca 4 lâminas espirituais que ela pode lançar para causar <physicalDamage><number of=\"TotalDamage\">80/120/160 (+50% PdH) (+60% DdA adicional)</number> de Dano Físico</physicalDamage> aos inimigos atravessados. Ela <healing>se cura</healing> em <number of=\"ChampionHealPercent\" unit=\"%\">25%</number> do dano causado a Campeões e em <number of=\"MinionHealPercent\" unit=\"%\">10%</number> do dano causado a outros inimigos.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/120/160"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "70/60/50"
+                }
+            ],
+            "values": {
+                "BaseMissileDamage": [
+                    80,
+                    120,
+                    160
+                ],
+                "ChampionHealPercent": [
+                    25
+                ],
+                "MinionHealPercent": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160 (+50% PdH) (+60% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "60% DdA adicional",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_IreliaRSpell",
+                    "name": "Lâmina da Vanguarda",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/irelia_transcendentbladesready.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        0.5
+                    ],
+                    "cost": [
+                        100
+                    ],
+                    "costText": "100 Mana",
+                    "recharge": [
+                        -1
+                    ],
+                    "range": [
+                        1200
+                    ],
+                    "summary": "Irelia lança uma série de lâminas que explodem ao atingir um Campeão inimigo. Inimigos atingidos pelas lâminas sofrem dano e são marcados. Depois, as lâminas formam uma parede que causa dano e reduz a velocidade dos inimigos que a atravessarem.",
+                    "description": "Irelia lança uma barragem de lâminas, causando 125/200/275 (+70% PdH) de Dano Mágico e deixando Campeões e monstros grandes da selva Instáveis por 5s. A barragem explode, criando uma prisão em volta do primeiro Campeão atingido por 2.5s. A prisão causa 125/200/275 (+70% PdH) de Dano Mágico e 90% de Lentidão por 1.5s.",
+                    "details": "Quando a barragem explode, os inimigos próximos também são atingidos.",
+                    "markup": "Irelia lança uma barragem de lâminas, causando <magicDamage><number of=\"MissileDamage\">125/200/275 (+70% PdH)</number> de Dano Mágico</magicDamage> e deixando Campeões e monstros grandes da selva <keywordMajor>Instáveis</keywordMajor> por <number of=\"MarkDuration\">5</number>s. A barragem explode, criando uma prisão em volta do primeiro Campeão atingido por <number of=\"ZoneDuration\">2.5</number>s. A prisão causa <magicDamage><number of=\"ZoneDamage\">125/200/275 (+70% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowAmount\" unit=\"%\">90%</number> de <status>Lentidão</status> por <number of=\"CCDuration\">1.5</number>s.",
+                    "levelUp": [
+                        {
+                            "name": "Dano",
+                            "text": "125/200/275"
+                        },
+                        {
+                            "name": "Dano da parede",
+                            "text": "125/200/275"
+                        },
+                        {
+                            "name": "Tempo de Recarga",
+                            "text": "0.5"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ],
+                        "BaseMissileDamage": [
+                            125,
+                            200,
+                            275
+                        ],
+                        "BaseZoneDamage": [
+                            125,
+                            200,
+                            275
+                        ],
+                        "CCDuration": [
+                            1.5
+                        ],
+                        "CooldownAmount": [
+                            0.5,
+                            1,
+                            1.5
+                        ],
+                        "MarkDuration": [
+                            5
+                        ],
+                        "SlowAmount": [
+                            90
+                        ],
+                        "ZoneDuration": [
+                            2.5
+                        ]
+                    },
+                    "formulas": {
+                        "MissileDamage": {
+                            "text": "125/200/275 (+70% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PdH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        },
+                        "ZoneDamage": {
+                            "text": "125/200/275 (+70% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        200,
+                                        275
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% PdH",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.4,
+                    "missiles": [
+                        {
+                            "spell": "Jade_IreliaR",
+                            "speed": 779,
+                            "width": 120,
+                            "castRange": [
+                                1200
+                            ]
+                        },
+                        {
+                            "spell": "Jade_IreliaRSpell",
+                            "speed": 1600,
+                            "width": 160,
+                            "castRange": [
+                                1200
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1200
+                    ],
+                    "queueThreshold": 0.5,
+                    "targeting": "direction",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_IreliaR",
+                    "speed": 779,
+                    "width": 120,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "Jade_IreliaRSpell",
+                    "speed": 1600,
+                    "width": 160,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 2
+    },
+    "tags": [
+        "Mobilidade",
+        "Duelista"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_IreliaBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_IreliaCritAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

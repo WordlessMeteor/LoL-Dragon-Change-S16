@@ -1,0 +1,890 @@
+{
+    "id": 15,
+    "alias": "Sivir",
+    "name": "Sivir",
+    "title": "Nữ Chúa Chiến Trường",
+    "roles": [
+        "marksman"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/15.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 500,
+        "armor": 30,
+        "armorPerLevel": 4,
+        "attackDamage": 60,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 500,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.6,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 600,
+        "healthPerLevel": 104,
+        "healthRegen": 0.65,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 340,
+        "manaPerLevel": 45,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 160,
+        "selectionRadius": 115
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SivirPassive",
+            "name": "Bước Chân Thần Tốc",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_passive.png",
+            "ranks": 1,
+            "summary": "Sivir nhận thêm Tốc độ Di chuyển mỗi khi tấn công tướng địch.",
+            "description": "Đòn Đánh và Kỹ Năng của Sivir cho cô một lượng lớn 55/60/65/70/75 (Cấp độ 1/6/11/16/18) Tốc Độ Di Chuyển giảm dần trong 1.5 giây khi chúng gây sát thương lên kẻ địch.",
+            "markup": "Đòn Đánh và Kỹ Năng của Sivir cho cô một lượng lớn <speed><number of=\"FlatMS\">55/60/65/70/75 (Cấp độ 1/6/11/16/18)</number> Tốc Độ Di Chuyển giảm dần</speed> trong <number of=\"HasteDuration\">1.5</number> giây khi chúng gây sát thương lên kẻ địch.",
+            "values": {
+                "HasteDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "FlatMS": {
+                    "text": "55/60/65/70/75 (Cấp độ 1/6/11/16/18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                55,
+                                55,
+                                55,
+                                55,
+                                55,
+                                60,
+                                60,
+                                60,
+                                60,
+                                60,
+                                65,
+                                65,
+                                65,
+                                65,
+                                65,
+                                70,
+                                70,
+                                75
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SivirQ",
+            "name": "Gươm Boomerang",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 Năng Lượng",
+            "range": [
+                1200
+            ],
+            "summary": "Sivir phóng thanh thập tự gươm của mình đi như một cái boomerang, gây sát thương cả lượt đi lẫn về.",
+            "description": "Sivir ném thanh thập tự kiếm như một chiếc boomerang, gây 60/85/110/135/160 (+60% SMPT) (+70% SMCK cộng thêm) (+24/34/44/54/64 × Tỉ Lệ Chí Mạng) (+24% SMPT × Tỉ Lệ Chí Mạng) (+28% SMCK cộng thêm × Tỉ Lệ Chí Mạng) lên tất cả kẻ địch nó cắt qua. Cắt qua các mục tiêu không phải tướng sẽ giảm sát thương của kỹ năng lên các mục tiêu tiếp theo, tối thiểu 40%",
+            "details": "Hiệu ứng giảm sát thương được đặt lại khi nó bắt đầu quay lại.\nSát thương tăng theo Tỉ Lệ Chí Mạng và Sát Thương Chí Mạng với 40% hiệu lực.\nThời gian thi triển được giảm với Tốc Độ Đánh.",
+            "markup": "Sivir ném thanh thập tự kiếm như một chiếc boomerang, gây <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+60% SMPT) (+70% SMCK cộng thêm) (+24/34/44/54/64 × Tỉ Lệ Chí Mạng) (+24% SMPT × Tỉ Lệ Chí Mạng) (+28% SMCK cộng thêm × Tỉ Lệ Chí Mạng)</number></physicalDamage> lên tất cả kẻ địch nó cắt qua. Cắt qua các mục tiêu không phải tướng sẽ giảm sát thương của kỹ năng lên các mục tiêu tiếp theo, tối thiểu <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>",
+            "levelUp": [
+                {
+                    "name": "Sát thương",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "10/9.5/9/8.5/8"
+                },
+                {
+                    "name": "Tiêu hao",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.7
+                ],
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "CritRatio": [
+                    0.4
+                ],
+                "FallOffMinimum": [
+                    0.4
+                ],
+                "FallOffRatio": [
+                    0.15
+                ],
+                "QAttackSpeedCastReductionMax": [
+                    0.6
+                ],
+                "QAttackSpeedCastReductionPercent": [
+                    0.5
+                ],
+                "QBaseCastTime": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "CritScaling": {
+                    "text": "40% × Tỉ Lệ Chí Mạng",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "by": "crit chance",
+                            "text": "40% × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PreCritDamage": {
+                    "text": "60/85/110/135/160 (+60% SMPT) (+70% SMCK cộng thêm)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% SMCK cộng thêm",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "60/85/110/135/160 (+60% SMPT) (+70% SMCK cộng thêm) (+24/34/44/54/64 × Tỉ Lệ Chí Mạng) (+24% SMPT × Tỉ Lệ Chí Mạng) (+28% SMCK cộng thêm × Tỉ Lệ Chí Mạng)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SMPT",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance",
+                            "text": "-24% SMPT × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -0.24
+                            ]
+                        },
+                        {
+                            "by": "ap*crit chance*crit damage",
+                            "text": "48% SMPT × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.24
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "70% SMCK cộng thêm",
+                            "values": [
+                                0.7
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance",
+                            "text": "-28% SMCK cộng thêm × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -0.28
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*crit chance*crit damage",
+                            "text": "56% SMCK cộng thêm × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                0.28
+                            ]
+                        },
+                        {
+                            "by": "crit chance",
+                            "text": "-24/-34/-44/-54/-64 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                -24,
+                                -34,
+                                -44,
+                                -54,
+                                -64
+                            ]
+                        },
+                        {
+                            "by": "crit chance*crit damage",
+                            "text": "48/68/88/108/128 × Tỉ Lệ Chí Mạng",
+                            "values": [
+                                24,
+                                34,
+                                44,
+                                54,
+                                64
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.8
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/85/110/135/160 (+80% SMPT) (+70% SMCK cộng thêm) (+24/34/44/54/64 × Tỉ Lệ Chí Mạng) (+32% SMPT × Tỉ Lệ Chí Mạng) (+28% SMCK cộng thêm × Tỉ Lệ Chí Mạng)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% SMPT",
+                                    "values": [
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance",
+                                    "text": "-32% SMPT × Tỉ Lệ Chí Mạng",
+                                    "values": [
+                                        -0.32
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit chance*crit damage",
+                                    "text": "64% SMPT × Tỉ Lệ Chí Mạng",
+                                    "values": [
+                                        0.32
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "70% SMCK cộng thêm",
+                                    "values": [
+                                        0.7
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance",
+                                    "text": "-28% SMCK cộng thêm × Tỉ Lệ Chí Mạng",
+                                    "values": [
+                                        -0.28
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*crit chance*crit damage",
+                                    "text": "56% SMCK cộng thêm × Tỉ Lệ Chí Mạng",
+                                    "values": [
+                                        0.28
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance",
+                                    "text": "-24/-34/-44/-54/-64 × Tỉ Lệ Chí Mạng",
+                                    "values": [
+                                        -24,
+                                        -34,
+                                        -44,
+                                        -54,
+                                        -64
+                                    ]
+                                },
+                                {
+                                    "by": "crit chance*crit damage",
+                                    "text": "48/68/88/108/128 × Tỉ Lệ Chí Mạng",
+                                    "values": [
+                                        24,
+                                        34,
+                                        44,
+                                        54,
+                                        64
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir ném thanh thập tự kiếm như một chiếc boomerang, gây 60/85/110/135/160 (+80% SMPT) (+70% SMCK cộng thêm) (+24/34/44/54/64 × Tỉ Lệ Chí Mạng) (+32% SMPT × Tỉ Lệ Chí Mạng) (+28% SMCK cộng thêm × Tỉ Lệ Chí Mạng) lên tất cả kẻ địch nó cắt qua. Cắt qua các mục tiêu không phải tướng sẽ giảm sát thương của kỹ năng lên các mục tiêu tiếp theo, tối thiểu 40%",
+                    "markup": "Sivir ném thanh thập tự kiếm như một chiếc boomerang, gây <physicalDamage><number of=\"TotalDamage\">60/85/110/135/160 (+80% SMPT) (+70% SMCK cộng thêm) (+24/34/44/54/64 × Tỉ Lệ Chí Mạng) (+32% SMPT × Tỉ Lệ Chí Mạng) (+28% SMCK cộng thêm × Tỉ Lệ Chí Mạng)</number></physicalDamage> lên tất cả kẻ địch nó cắt qua. Cắt qua các mục tiêu không phải tướng sẽ giảm sát thương của kỹ năng lên các mục tiêu tiếp theo, tối thiểu <number of=\"FallOffMinimum\" times=\"100\" unit=\"%\">40%</number>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "SivirQMissile",
+                    "speed": 1450,
+                    "width": 90,
+                    "castRange": [
+                        1250
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SivirW",
+            "name": "Nảy Bật",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_w.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Năng Lượng",
+            "range": [
+                20
+            ],
+            "summary": "Một vài đòn đánh tiếp theo của Sivir được tăng tốc độ đánh và nảy bật vào các mục tiêu gần đó, giảm sát thương so với đòn đánh gốc.",
+            "description": "Trong 4 giây tiếp theo, Sivir được nhận 20/25/30/35/40% Tốc Độ Đánh và các đòn đánh của cô được cường hóa để nảy bật vào các kẻ địch xung quanh gây 40/42.5/45/47.5/50% SMCK sát thương vật lý mỗi lần nảy, lên đến tối đa 8 lần nảy.\nNhững đòn nảy bật này cũng sẽ chí mạng nếu đòn đánh gốc chí mạng.",
+            "details": "Những đòn nảy bật sẽ ưu tiên vào các mục tiêu mới trước khi quay trở lại các mục tiêu đã bị tấn công. Chỉ có thể trúng mỗi mục tiêu tối đa hai lần.\nĐòn này bật gây 65% sát thương lên lính.\nKỹ năng này kết liễu lính thấp Máu.",
+            "markup": "Trong <number of=\"BuffDuration\">4</number> giây tiếp theo, Sivir được nhận <attackSpeed><number of=\"RicochetAttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> Tốc Độ Đánh</attackSpeed> và các đòn đánh của cô được cường hóa để nảy bật vào các kẻ địch xung quanh gây <physicalDamage><number of=\"BounceDamage\">40/42.5/45/47.5/50% SMCK</number> sát thương vật lý</physicalDamage> mỗi lần nảy, lên đến tối đa <number of=\"MaxBounces\">8</number> lần nảy.<br><br>Những đòn nảy bật này cũng sẽ chí mạng nếu đòn đánh gốc chí mạng.",
+            "levelUp": [
+                {
+                    "name": "Tốc độ Đánh",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Tỉ lệ Tổng SMCK",
+                    "text": "40/42.5/45/47.5/50%"
+                }
+            ],
+            "values": {
+                "BounceADRatio": [
+                    0.4,
+                    0.425,
+                    0.45,
+                    0.475,
+                    0.5
+                ],
+                "BounceAttacks": [
+                    3
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "MaxBounces": [
+                    8
+                ],
+                "MinionDamageMod": [
+                    0.65
+                ],
+                "RicochetAttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ]
+            },
+            "formulas": {
+                "BounceDamage": {
+                    "text": "40/42.5/45/47.5/50% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "40/42.5/45/47.5/50% SMCK",
+                            "values": [
+                                0.4,
+                                0.425,
+                                0.45,
+                                0.475,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FirstTargetDamage": {
+                    "text": "100% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "100% SMCK",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMaxDamage": {
+                    "text": "420/440/460/480/500% SMCK",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "420/440/460/480/500% SMCK",
+                            "values": [
+                                4.2,
+                                4.4,
+                                4.6,
+                                4.8,
+                                5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "SivirE",
+            "name": "Khiên Chống Phép",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                22.5,
+                21,
+                19.5,
+                18
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Tạo một lá chắn ma thuật ngăn chặn kỹ năng đầu tiên trúng vào Sivir. Cô nhận lại máu và tốc độ di chuyển trong thoáng chốc nếu chặn được một kỹ năng.",
+            "description": "Sivir tạo ra một lớp lá chắn ma thuật trong 1.5 giây giúp chặn 1 Kỹ Năng kế tiếp của kẻ địch. Nếu chặn được kỹ năng, Sivir sẽ hồi lại 60/65/70/75/80% SMCK (+50% SMPT) máu và kích hoạt Bước Chân Thần Tốc.",
+            "details": "Lá chắn này có thể chặn cả Kỹ năng của tướng lẫn của trang bị.",
+            "markup": "Sivir tạo ra một lớp lá chắn ma thuật trong <number of=\"SpellShieldDuration\">1.5</number> giây giúp chặn 1 Kỹ Năng kế tiếp của kẻ địch. Nếu chặn được kỹ năng, Sivir sẽ hồi lại <healing><number of=\"TotalHeal\">60/65/70/75/80% SMCK (+50% SMPT)</number> máu</healing> và kích hoạt Bước Chân Thần Tốc.",
+            "levelUp": [
+                {
+                    "name": "Tỉ lệ Tổng SMCK",
+                    "text": "60/65/70/75/80%"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "24/22.5/21/19.5/18"
+                }
+            ],
+            "values": {
+                "HealAPRatio": [
+                    0.5
+                ],
+                "HealRatio": [
+                    0.6,
+                    0.65,
+                    0.7,
+                    0.75,
+                    0.8
+                ],
+                "SpellShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "60/65/70/75/80% SMCK (+50% SMPT)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "60/65/70/75/80% SMCK",
+                            "values": [
+                                0.6,
+                                0.65,
+                                0.7,
+                                0.75,
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% SMPT",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "HealAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHeal": {
+                            "text": "60/65/70/75/80% SMCK (+120% SMPT)",
+                            "parts": [
+                                {
+                                    "by": "ad",
+                                    "text": "60/65/70/75/80% SMCK",
+                                    "values": [
+                                        0.6,
+                                        0.65,
+                                        0.7,
+                                        0.75,
+                                        0.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% SMPT",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Sivir tạo ra một lớp lá chắn ma thuật trong 1.5 giây giúp chặn 1 Kỹ Năng kế tiếp của kẻ địch. Nếu chặn được kỹ năng, Sivir sẽ hồi lại 60/65/70/75/80% SMCK (+120% SMPT) máu và kích hoạt Bước Chân Thần Tốc.",
+                    "markup": "Sivir tạo ra một lớp lá chắn ma thuật trong <number of=\"SpellShieldDuration\">1.5</number> giây giúp chặn 1 Kỹ Năng kế tiếp của kẻ địch. Nếu chặn được kỹ năng, Sivir sẽ hồi lại <healing><number of=\"TotalHeal\">60/65/70/75/80% SMCK (+120% SMPT)</number> máu</healing> và kích hoạt Bước Chân Thần Tốc."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "SivirR",
+            "name": "Săn Đuổi",
+            "icon": "game/assets/characters/sivir/hud/icons2d/sivir_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                1000
+            ],
+            "summary": "Sivir dẫn dắt đồng minh trên chiến trường, giúp tăng cho họ một lượng Tốc độ Di chuyển trong thời gian ngắn. Ngoài ra, đòn đánh của Sivir cũng sẽ giảm hồi chiêu kỹ năng của cô.",
+            "description": "Sivir dẫn dắt đồng minh xung quanh, cho họ 20/25/30% Tốc Độ Di Chuyển trong 8/10/12 giây.\nĐòn đánh của Sivir trong thời gian Săn Đuổi sẽ giảm hồi chiêu các kỹ năng cơ bản của cô đi 0.5 giây.\nTham gia hạ gục lên mục tiêu bị gây sát thương gần đây sẽ tái tạo thời gian săn đuổi.",
+            "markup": "Sivir dẫn dắt đồng minh xung quanh, cho họ <speed><number of=\"MaxMS\" times=\"100\" unit=\"%\">20/25/30%</number> Tốc Độ Di Chuyển</speed> trong <number of=\"UltDuration\">8/10/12</number> giây.<br><br>Đòn đánh của Sivir trong thời gian Săn Đuổi sẽ giảm hồi chiêu các kỹ năng cơ bản của cô đi <number of=\"AttackCooldownRefund\">0.5</number> giây.<br><br>Tham gia hạ gục lên mục tiêu bị gây sát thương gần đây sẽ tái tạo thời gian săn đuổi.",
+            "levelUp": [
+                {
+                    "name": "Hồi chiêu",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Tốc Độ Tối Đa",
+                    "text": "20/25/30%"
+                },
+                {
+                    "name": "Thời gian hiệu lực",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "AttackCooldownRefund": [
+                    0.5
+                ],
+                "AuraRange": [
+                    1000
+                ],
+                "BuffExtension": [
+                    8,
+                    10,
+                    12
+                ],
+                "DamagedMarkerDuration": [
+                    3
+                ],
+                "HuntAttackSpeed": [
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "MaxMS": [
+                    0.2,
+                    0.25,
+                    0.3
+                ],
+                "MaxMSDuration": [
+                    2,
+                    3,
+                    4
+                ],
+                "MinMS": [
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "UltDuration": [
+                    8,
+                    10,
+                    12
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1000
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Hiệu Ứng Diện Rộng",
+        "Dùng Đòn Đánh Thường"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.0212
+        }
+    ],
+    "attack": {
+        "castTime": 0.192,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SivirBasicAttack",
+            "probability": 1,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "SivirCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack2",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack3"
+        },
+        {
+            "kind": "extra",
+            "spell": "SivirBasicAttack4"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

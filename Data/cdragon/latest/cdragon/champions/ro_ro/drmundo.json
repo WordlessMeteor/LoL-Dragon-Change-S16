@@ -1,0 +1,842 @@
+{
+    "id": 36,
+    "alias": "DrMundo",
+    "name": "Dr. Mundo",
+    "title": "nebunul din Zaun",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/36.png",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 2.5,
+        "attackRange": 125,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.3,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 640,
+        "healthPerLevel": 103,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 29,
+        "magicResistPerLevel": 2.3,
+        "moveSpeed": 345,
+        "selectionHeight": 175,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DrMundoP",
+            "name": "Merge unde vrea",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_p.png",
+            "ranks": 1,
+            "summary": "Dr. Mundo rezistă în fața următorului efect de imobilizare care îl lovește, pierzând în schimb viață și aruncând un flacon cu substanțe chimice în apropiere. Dr. Mundo îl poate ridica călcând pe el, refăcându-și viață și reducând timpul de reactivare al acestei abilități.\nDr. Mundo are și regenerarea vieții crescută semnificativ.",
+            "description": "Dr. Mundo rezistă primului efect de imobilizare care îl lovește, pierzând în schimb 4% din viața actuală și aruncând un flacon cu substanțe chimice în apropiere timp de 7 secunde. Dacă pășește pe flacon, timpul de reactivare al abilității se reduce cu 15 secunde și își reface 4% din viața maximă. Campionii inamici care calcă pe flacon îl distrug.\nDr. Mundo își regenerează 0.4–2.3% (Nivel 1–18) din viața maximă la fiecare 5 secunde.",
+            "markup": "Dr. Mundo rezistă primului efect de <status>imobilizare</status> care îl lovește, pierzând în schimb <healing><number of=\"CurrentHealthLoss\" times=\"100\" unit=\"%\">4%</number> din viața actuală</healing> și aruncând un flacon cu substanțe chimice în apropiere timp de <number of=\"CannisterGroundDuration\">7</number> secunde. Dacă pășește pe flacon, timpul de reactivare al abilității se reduce cu <number of=\"PassiveCooldownRefund\">15</number> secunde și își reface <healing><number of=\"MaxHealthGain\" times=\"100\" unit=\"%\">4%</number> din viața maximă</healing>. Campionii inamici care calcă pe flacon îl distrug.<br><br>Dr. Mundo își regenerează <healing><number of=\"MaxHealthRegen\" times=\"100\" unit=\"%\">0.4–2.3% (Nivel 1–18)</number> din viața maximă</healing> la fiecare 5 secunde.",
+            "values": {
+                "CannisterDistanceAway": [
+                    525
+                ],
+                "CannisterGroundDuration": [
+                    7
+                ],
+                "CannisterMaxAngle": [
+                    70
+                ],
+                "CannisterPickupRadius": [
+                    115
+                ],
+                "CurrentHealthLoss": [
+                    0.04
+                ],
+                "MaxHealthGain": [
+                    0.04
+                ],
+                "PassiveCooldownRefund": [
+                    15
+                ],
+                "VFXLineIndicatorRange": [
+                    1000
+                ]
+            },
+            "formulas": {
+                "MaxHealthRegen": {
+                    "text": "0.4–2.3% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.004,
+                                0.0045,
+                                0.005,
+                                0.0055,
+                                0.006,
+                                0.0065,
+                                0.0075,
+                                0.0085,
+                                0.0095,
+                                0.0105,
+                                0.0115,
+                                0.0125,
+                                0.014,
+                                0.0155,
+                                0.017,
+                                0.019,
+                                0.021,
+                                0.023
+                            ]
+                        }
+                    ]
+                },
+                "PassiveCooldown": {
+                    "text": "60/51/42/33/24/15 (Nivel 1/3/6/9/12/15)",
+                    "parts": [
+                        {
+                            "levels": [
+                                60,
+                                60,
+                                51,
+                                51,
+                                51,
+                                42,
+                                42,
+                                42,
+                                33,
+                                33,
+                                33,
+                                24,
+                                24,
+                                24,
+                                15,
+                                15,
+                                15,
+                                15
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "DrMundoPObjectMissile",
+                    "speed": 400,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "DrMundoQ",
+            "name": "Fierăstrău infectat",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "costText": "50/60/70/80/90 viață",
+            "range": [
+                975
+            ],
+            "summary": "Dr. Mundo aruncă un fierăstrău infectat, provocându-i primului inamic lovit daune în funcție de viața actuală a acestuia și încetinindu-l.",
+            "description": "Dr. Mundo își aruncă fierăstrăul, provocând daune magice în valoare de 20/22.5/25/27.5/30% din viața actuală primului inamic lovit și încetinindu-l cu 40% timp de 2 secunde.\nDacă fierăstrăul lovește un campion sau un monstru, Dr. Mundo își reface 50/60/70/80/90 viață. Dacă lovește un non-campion sau un non-monstru, Dr. Mundo își reface 25/30/35/40/45 viață.",
+            "details": "Provoacă minimum 80/130/180/230/280 daune magice și maximum 250/325/400/475/550 daune magice împotriva monștrilor din junglă.",
+            "markup": "Dr. Mundo își aruncă fierăstrăul, provocând <magicDamage>daune magice în valoare de <number of=\"CurrentHealthDamage\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30%</number> din viața actuală</magicDamage> primului inamic lovit și <status>încetinindu-l</status> cu <number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number> timp de <number of=\"SlowDuration\">2</number> secunde.<br><br>Dacă fierăstrăul lovește un campion sau un monstru, Dr. Mundo își reface <healing><number of=\"HealthRestoreOnHitChampionMonster\">50/60/70/80/90</number> viață</healing>. Dacă lovește un non-campion sau un non-monstru, Dr. Mundo își reface <healing><number of=\"HealthRestoreOnHitMinion\">25/30/35/40/45</number> viață</healing>.",
+            "levelUp": [
+                {
+                    "name": "Daune din viața actuală",
+                    "text": "20/22.5/25/27.5/30%"
+                },
+                {
+                    "name": "Daune minime",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Limită daune împotriva monștrilor",
+                    "text": "250/325/400/475/550"
+                },
+                {
+                    "name": "Cost de viață",
+                    "text": "50/60/70/80/90"
+                }
+            ],
+            "values": {
+                "CurrentHealthDamage": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "HealthCost": [
+                    50,
+                    60,
+                    70,
+                    80,
+                    90
+                ],
+                "HealthRefundOnHitChampionMonsterPercent": [
+                    1
+                ],
+                "HealthRefundOnHitMinionPercent": [
+                    0.5
+                ],
+                "MaximumMonsterDamage": [
+                    250,
+                    325,
+                    400,
+                    475,
+                    550
+                ],
+                "MinimumDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthRestoreOnHitChampionMonster": {
+                    "text": "50/60/70/80/90",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                60,
+                                70,
+                                80,
+                                90
+                            ]
+                        }
+                    ]
+                },
+                "HealthRestoreOnHitMinion": {
+                    "text": "25/30/35/40/45",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                30,
+                                35,
+                                40,
+                                45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "DrMundoQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DrMundoW",
+            "name": "Defibrilator",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_w.png",
+            "ranks": 5,
+            "cooldown": [
+                17,
+                16.5,
+                16,
+                15.5,
+                15
+            ],
+            "costText": "8% din viața actuală",
+            "range": [
+                325
+            ],
+            "summary": "Dr. Mundo se electrocutează, provocându-le daune persistente inamicilor din apropiere și stocând o parte din daunele pe care le suferă. La sfârșitul efectului sau dacă refolosește abilitatea, Dr. Mundo le provoacă o rafală de daune inamicilor din apropiere. Dacă rafala lovește un inamic, Mundo își reface viață egală cu un procent din daunele stocate.",
+            "description": "Dr. Mundo încarcă un defibrilator, provocându-le 20/35/50/65/80 daune magice pe secundă inamicilor din apropiere timp de până la 3 secunde. În plus, stochează 80–95% (Nivel 1–18) din daunele suferite în primele 0.75 secunde și 25% pentru restul duratei ca viață cenușie și poate reactiva abilitatea.\nReactivare: detonează defibrilatorul, provocându-le 20/35/50/65/80 (+7% viață bonus) daune magice inamicilor din apropiere. Dacă lovește cel puțin un campion, Dr. Mundo își reface 100% din viața cenușie. Altfel, își reface 50% din viața cenușie.",
+            "markup": "Dr. Mundo încarcă un defibrilator, provocându-le <magicDamage><number of=\"DamagePerTick\" times=\"4\">20/35/50/65/80</number> daune magice</magicDamage> pe secundă inamicilor din apropiere timp de până la <number of=\"Duration\">3</number> secunde. În plus, stochează <number of=\"GrayHealthStorageInitial\" times=\"100\" unit=\"%\">80–95% (Nivel 1–18)</number> din daunele suferite în primele <number of=\"GrayHealthInitialDuration\">0.75</number> secunde și <number of=\"GrayHealthStorage\" times=\"100\" unit=\"%\">25%</number> pentru restul duratei ca viață cenușie și poate <recast>reactiva</recast> abilitatea.<br><br><recast>Reactivare:</recast> detonează defibrilatorul, provocându-le <magicDamage><number of=\"TotalDamage\">20/35/50/65/80 (+7% viață bonus)</number> daune magice</magicDamage> inamicilor din apropiere. Dacă lovește cel puțin un campion, Dr. Mundo își reface <healing><number of=\"GrayHealthBigMod\" times=\"100\" unit=\"%\">100%</number> din viața cenușie</healing>. Altfel, își reface <healing><number of=\"GrayHealthSmallMod\" times=\"100\" unit=\"%\">50%</number> din viața cenușie</healing>.",
+            "levelUp": [
+                {
+                    "name": "Daune per declanșare",
+                    "text": "5/8.75/12.5/16.25/20"
+                },
+                {
+                    "name": "Daune refolosire",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "17/16.5/16/15.5/15"
+                }
+            ],
+            "values": {
+                "CurrentHealthCost": [
+                    0.08
+                ],
+                "DamagePerTick": [
+                    5,
+                    8.75,
+                    12.5,
+                    16.25,
+                    20
+                ],
+                "Duration": [
+                    3
+                ],
+                "GrayHealthBigMod": [
+                    1
+                ],
+                "GrayHealthInitialDuration": [
+                    0.75
+                ],
+                "GrayHealthSmallMod": [
+                    0.5
+                ],
+                "GrayHealthStorage": [
+                    0.25
+                ],
+                "RecastBaseDamage": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "SecondCastLockout": [
+                    0.5
+                ],
+                "SecondCastRange": [
+                    325
+                ]
+            },
+            "formulas": {
+                "GrayHealthStorageInitial": {
+                    "text": "80–95% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.8,
+                                0.808824,
+                                0.817647,
+                                0.826471,
+                                0.835294,
+                                0.844118,
+                                0.852941,
+                                0.861765,
+                                0.870588,
+                                0.879412,
+                                0.888235,
+                                0.897059,
+                                0.905882,
+                                0.914706,
+                                0.923529,
+                                0.932353,
+                                0.941176,
+                                0.95
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "20/35/50/65/80 (+7% viață bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                35,
+                                50,
+                                65,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "7% viață bonus",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                325
+            ],
+            "queueThreshold": 0.275,
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true
+        },
+        {
+            "slot": "E",
+            "spell": "DrMundoE",
+            "name": "Lovitură puternică",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_e.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.25,
+                7.5,
+                6.75,
+                6
+            ],
+            "costText": "10/25/40/55/70 viață",
+            "summary": "Pasivă – Dr. Mundo primește daune bonus din atac, care cresc în funcție de viața sa maximă.\nActivă – Dr. Mundo își aruncă trusa ''medicală'' către un inamic, provocându-i daune suplimentare în funcție de viața sa lipsă. Dacă inamicul moare, e înlăturat, provocându-le daune inamicilor prin care trece.",
+            "description": "Pasivă: Dr. Mundo primește 2/2.3/2.6/2.9/3.2% viață maximă daune din atac.\nActivă: Dr. Mundo lovește violent cu trusa ''medicală'', iar următorul său atac provoacă 5/15/25/35/45 (+5% viață bonus) daune fizice suplimentare, care cresc cu până la 40% în funcție de viața sa lipsă. Dacă inamicul este ucis, Mundo îl aruncă în spate, provocându-le 5/15/25/35/45 (+5% viață bonus) daune fizice inamicilor prin care trece.",
+            "details": "Bonusurile pasivei ating valoarea maximă la 70% viață lipsă.\nProvoacă 140% daune împotriva minionilor. Provoacă 140% daune împotriva monștrilor din junglă.",
+            "markup": "<spellPassive>Pasivă:</spellPassive> Dr. Mundo primește <physicalDamage><number of=\"PassiveBonusAD\">2/2.3/2.6/2.9/3.2% viață maximă</number> daune din atac</physicalDamage>.<br><br><spellActive>Activă:</spellActive> Dr. Mundo lovește violent cu trusa ''medicală'', iar următorul său atac provoacă <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% viață bonus)</number> daune fizice</physicalDamage> suplimentare, care cresc cu până la <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number> în funcție de viața sa lipsă. Dacă inamicul este ucis, Mundo îl aruncă în spate, provocându-le <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+5% viață bonus)</number> daune fizice</physicalDamage> inamicilor prin care trece.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "9/8.25/7.5/6.75/6"
+                },
+                {
+                    "name": "Daune de bază",
+                    "text": "5/15/25/35/45"
+                },
+                {
+                    "name": "Cost de viață",
+                    "text": "10/25/40/55/70"
+                },
+                {
+                    "name": "Viață în daune din atac",
+                    "text": "2/2.3/2.6/2.9/3.2%"
+                }
+            ],
+            "values": {
+                "AttackOverrideDuration": [
+                    4
+                ],
+                "BaseDamage": [
+                    5,
+                    15,
+                    25,
+                    35,
+                    45
+                ],
+                "BonusHealthRatio": [
+                    0.05
+                ],
+                "FlatHealthCost": [
+                    10,
+                    25,
+                    40,
+                    55,
+                    70
+                ],
+                "HealthToADRatio": [
+                    2,
+                    2.3,
+                    2.6,
+                    2.9,
+                    3.2
+                ],
+                "MaxDamageAmp": [
+                    1.4
+                ],
+                "MaxMissingHealthThreshold": [
+                    0.7
+                ],
+                "MinionMod": [
+                    1.4
+                ],
+                "MissileDistance": [
+                    800
+                ],
+                "MonsterMod": [
+                    1.4
+                ]
+            },
+            "formulas": {
+                "AdditionalDamage": {
+                    "text": "5/15/25/35/45 (+5% viață bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                15,
+                                25,
+                                35,
+                                45
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "5% viață bonus",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamageAmpTooltip": {
+                    "text": "40%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusAD": {
+                    "text": "2/2.3/2.6/2.9/3.2% viață maximă",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "2/2.3/2.6/2.9/3.2% viață maximă",
+                            "values": [
+                                0.02,
+                                0.023,
+                                0.026,
+                                0.029,
+                                0.032
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BonusHealthRatio": [
+                            0.04
+                        ],
+                        "HealthToADRatio": [
+                            1.5,
+                            1.8,
+                            2.1,
+                            2.4,
+                            2.7
+                        ]
+                    },
+                    "formulas": {
+                        "AdditionalDamage": {
+                            "text": "5/15/25/35/45 (+4% viață bonus)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        15,
+                                        25,
+                                        35,
+                                        45
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "4% viață bonus",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        },
+                        "PassiveBonusAD": {
+                            "text": "1.5/1.8/2.1/2.4/2.7% viață maximă",
+                            "parts": [
+                                {
+                                    "by": "health",
+                                    "text": "1.5/1.8/2.1/2.4/2.7% viață maximă",
+                                    "values": [
+                                        0.015,
+                                        0.018,
+                                        0.021,
+                                        0.024,
+                                        0.027
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasivă: Dr. Mundo primește 1.5/1.8/2.1/2.4/2.7% viață maximă daune din atac.\nActivă: Dr. Mundo lovește violent cu trusa ''medicală'', iar următorul său atac provoacă 5/15/25/35/45 (+4% viață bonus) daune fizice suplimentare, care cresc cu până la 40% în funcție de viața sa lipsă. Dacă inamicul este ucis, Mundo îl aruncă în spate, provocându-le 5/15/25/35/45 (+4% viață bonus) daune fizice inamicilor prin care trece.",
+                    "markup": "<spellPassive>Pasivă:</spellPassive> Dr. Mundo primește <physicalDamage><number of=\"PassiveBonusAD\">1.5/1.8/2.1/2.4/2.7% viață maximă</number> daune din atac</physicalDamage>.<br><br><spellActive>Activă:</spellActive> Dr. Mundo lovește violent cu trusa ''medicală'', iar următorul său atac provoacă <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% viață bonus)</number> daune fizice</physicalDamage> suplimentare, care cresc cu până la <number of=\"MaxDamageAmpTooltip\" times=\"100\" unit=\"%\">40%</number> în funcție de viața sa lipsă. Dacă inamicul este ucis, Mundo îl aruncă în spate, provocându-le <physicalDamage><number of=\"AdditionalDamage\">5/15/25/35/45 (+4% viață bonus)</number> daune fizice</physicalDamage> inamicilor prin care trece."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DrMundoR",
+            "name": "Doză maximă",
+            "icon": "game/assets/characters/drmundo/hud/icons2d/drmundo_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "Fără cost",
+            "range": [
+                20
+            ],
+            "summary": "Dr. Mundo își injectează substanțe chimice, refăcându-și instantaneu un procent din viața lipsă. Apoi primește un bonus la viteza de mișcare și își regenerează o parte din viața sa maximă de-a lungul unei perioade îndelungate.",
+            "description": "Dr. Mundo se injectează cu substanțe chimice, primind viață maximă în valoare de 15/20/25% din viața lipsă, 15/25/35% viteză de mișcare și regenerându-și 20/40/60% din viața maximă de-a lungul a 10 secunde.\nLa nivelul 3, ambele efecte de vindecare cresc cu încă 5% per campion inamic din apropiere.",
+            "markup": "Dr. Mundo se injectează cu substanțe chimice, primind <healing>viață maximă în valoare de <number of=\"MissingHealthHeal\" times=\"100\" unit=\"%\">15/20/25%</number> din viața lipsă</healing>, <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">15/25/35%</number> viteză de mișcare</speed> și regenerându-și <healing><number of=\"MaxHealthHoT\" times=\"100\" unit=\"%\">20/40/60%</number> din viața maximă</healing> de-a lungul a <number of=\"Duration\">10</number> secunde.<br><br>La nivelul 3, ambele efecte de vindecare cresc cu încă <number of=\"BonusPerNearbyChampion\" times=\"100\" unit=\"%\">5%</number> per campion inamic din apropiere.",
+            "levelUp": [
+                {
+                    "name": "Viață bonus",
+                    "text": "15/20/25%"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "15/25/35%"
+                },
+                {
+                    "name": "% viață maximă",
+                    "text": "20/40/60%"
+                }
+            ],
+            "values": {
+                "BonusPerNearbyChampion": [
+                    0.05
+                ],
+                "Duration": [
+                    10
+                ],
+                "MaxHealthHoT": [
+                    0.2,
+                    0.4,
+                    0.6
+                ],
+                "MissingHealthHeal": [
+                    0.15,
+                    0.2,
+                    0.25
+                ],
+                "SpeedBoostAmount": [
+                    0.15,
+                    0.25,
+                    0.35
+                ],
+                "TakedownDurationExtension": [
+                    2
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Rezistent",
+        "Auto-vindecare"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01702
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DrMundoBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DrMundoCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack2",
+            "probability": 0.33,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttack3",
+            "probability": 0.34,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DrMundoBasicAttackTower",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

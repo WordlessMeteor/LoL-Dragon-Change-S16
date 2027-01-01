@@ -1,0 +1,1155 @@
+{
+    "id": 60060,
+    "alias": "Jade_Elise",
+    "name": "Elise",
+    "title": "Die Spinnenkönigin",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60060.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 19.85,
+        "armorPerLevel": 3.35,
+        "attackDamage": 50.5,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 475,
+        "healthPerLevel": 80,
+        "healthRegen": 1.06,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "mana": 290,
+        "manaPerLevel": 50,
+        "manaRegen": 1.49,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 335,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ElisePassive",
+            "name": "Spinnenkönigin",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisepassive.png",
+            "ranks": 1,
+            "summary": "Menschliche Form: Treffer mit Fähigkeiten gewähren schlafende kleine Spinnen. Spinnengestalt: Angriffe verursachen zusätzlichen magischen Schaden und deine kleinen Spinnen greifen an deiner Seite an.",
+            "description": "Menschliche Form: Treffer mit Fähigkeiten gewähren schlafende kleine Spinnen (bis zu 2/3/4/5).\nSpinnengestalt: Angriffe verursachen 10/20/30/40 (+30% AP) zusätzlichen magischen Schaden und deine kleinen Spinnen greifen Gegner in der Nähe an und fügen ihnen jeweils 10/20/30/40 (+10% AP) normalen Schaden zu.",
+            "details": "Die kleinen Spinnen haben 90–260 (Stufe 1–18) Leben, 30/50/70/90 Rüstung, 50/70/90/110 Magieresistenz und erleiden nur 75 % Flächenschaden.",
+            "markup": "<keywordMajor>Menschliche Form</keywordMajor>: Treffer mit Fähigkeiten gewähren schlafende <keywordMajor>kleine Spinnen</keywordMajor> (bis zu <scaleBonus><number of=\"Jade_EliseR:BaseSpiderlingsStored\">2/3/4/5</number></scaleBonus>).<br><br><keywordMajor>Spinnengestalt</keywordMajor>: Angriffe verursachen <magicDamage><number of=\"Jade_EliseR:PassiveTotalDamage\">10/20/30/40 (+30% AP)</number> zusätzlichen magischen Schaden</magicDamage> und deine <keywordMajor>kleinen Spinnen</keywordMajor> greifen Gegner in der Nähe an und fügen ihnen jeweils <physicalDamage><number of=\"Jade_EliseR:SpiderlingTotalDamage\">10/20/30/40 (+10% AP)</number> normalen Schaden</physicalDamage> zu.",
+            "values": {
+                "SpiderlingAoEReduction": [
+                    0.75
+                ]
+            },
+            "formulas": {
+                "Jade_EliseR:BaseSpiderlingsStored": {
+                    "text": "2/3/4/5",
+                    "parts": [
+                        {
+                            "values": [
+                                2,
+                                3,
+                                4,
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "Jade_EliseR:SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_EliseQ",
+            "name": "Neurotoxin / Giftbiss",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 Mana",
+            "range": [
+                615
+            ],
+            "summary": "Menschliche Form: Der Schaden erhöht sich mit dem aktuellen Leben des Gegners. Spinnengestalt: Spring auf einen Gegner zu und füge ihm mehr Schaden zu, je niedriger sein Leben ist.",
+            "description": "Menschliche Form: Spuckt Neurotoxin, das 40/80/120/160/200 plus 8% (+3% / 100 AP) des aktuellen Lebens des Ziels als magischen Schaden verursacht. Der auf dem Leben basierende Schaden ist gegen Monster auf 60/120/180/240/300 begrenzt.",
+            "details": "Spinnengestalt: Spring auf einen Gegner zu und verursache 60/110/160/210/260 plus 8% (+3% / 100 AP) des fehlenden Lebens des Ziels als magischen Schaden. Der auf dem Leben basierende Schaden ist gegen Monster auf 60/120/180/240/300 begrenzt.",
+            "markup": "<keywordMajor>Menschliche Form</keywordMajor>: Spuckt Neurotoxin, das <magicDamage><number of=\"BaseDamage\">40/80/120/160/200</number> plus <number of=\"HumanPercentHealth\" times=\"100\" unit=\"%\">8% (+3% / 100 AP)</number> des aktuellen Lebens des Ziels als magischen Schaden</magicDamage> verursacht. Der auf dem Leben basierende Schaden ist gegen Monster auf <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> begrenzt.",
+            "levelUp": [
+                {
+                    "name": "Neurotoxin – Schaden",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Neurotoxin – Schadensobergrenze gegen Monster",
+                    "text": "60/120/180/240/300"
+                },
+                {
+                    "name": "Manakosten",
+                    "text": "80/85/90/95/100"
+                },
+                {
+                    "name": "„Giftbiss“ – Schaden",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "Giftbiss – Schadensobergrenze gegen Monster",
+                    "text": "60/120/180/240/300"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.03
+                ],
+                "BaseDamage": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "DamageCap": [
+                    60,
+                    120,
+                    180,
+                    240,
+                    300
+                ],
+                "TargetHPDamage": [
+                    8
+                ]
+            },
+            "formulas": {
+                "HumanPercentHealth": {
+                    "text": "8% (+3% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 AP",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCapCalc": {
+                    "text": "60/120/180/240/300",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                120,
+                                180,
+                                240,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "40/80/120/160/200 (+8% aktuelles Leben des Ziels) (+0.03% AP × aktuelles Leben des Ziels)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap*target's current health",
+                            "text": "0.03% AP × aktuelles Leben des Ziels",
+                            "values": [
+                                0.0003
+                            ]
+                        },
+                        {
+                            "by": "target's current health",
+                            "text": "8% aktuelles Leben des Ziels",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "Jade_EliseSpiderQ",
+                    "name": "Giftbiss / Neurotoxin",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderq.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        6
+                    ],
+                    "range": [
+                        475
+                    ],
+                    "summary": "Spring auf einen Gegner zu und füge ihm mehr Schaden zu, je niedriger sein Leben ist.",
+                    "description": "Spinnengestalt: Spring auf einen Gegner zu und verursache 60/110/160/210/260 plus 8% (+3% / 100 AP) des fehlenden Lebens des Ziels als magischen Schaden. Der auf dem Leben basierende Schaden ist gegen Monster auf 60/120/180/240/300 begrenzt.",
+                    "details": "Menschliche Form: Spuckt Neurotoxin, das 40/80/120/160/200 plus 8% (+3% / 100 AP) des aktuellen Lebens des Ziels als magischen Schaden verursacht. Der auf dem Leben basierende Schaden ist gegen Monster auf 60/120/180/240/300 begrenzt.",
+                    "markup": "<keywordMajor>Spinnengestalt</keywordMajor>: Spring auf einen Gegner zu und verursache <magicDamage><number of=\"BaseDamage\">60/110/160/210/260</number> plus <number of=\"MissingHPDamage\" times=\"100\" unit=\"%\">8% (+3% / 100 AP)</number> des fehlenden Lebens des Ziels als magischen Schaden</magicDamage>. Der auf dem Leben basierende Schaden ist gegen Monster auf <scaleBonus><number of=\"DamageCap\">60/120/180/240/300</number></scaleBonus> begrenzt.",
+                    "levelUp": [
+                        {
+                            "name": "Neurotoxin – Schaden",
+                            "text": "40/80/120/160/200"
+                        },
+                        {
+                            "name": "Neurotoxin – Schadensobergrenze gegen Monster",
+                            "text": "60/120/180/240/300"
+                        },
+                        {
+                            "name": "Manakosten",
+                            "text": "80/85/90/95/100"
+                        },
+                        {
+                            "name": "„Giftbiss“ – Schaden",
+                            "text": "60/110/160/210/260"
+                        },
+                        {
+                            "name": "Giftbiss – Schadensobergrenze gegen Monster",
+                            "text": "60/120/180/240/300"
+                        }
+                    ],
+                    "values": {
+                        "APRatio": [
+                            0.03
+                        ],
+                        "BaseDamage": [
+                            60,
+                            110,
+                            160,
+                            210,
+                            260
+                        ],
+                        "DamageCap": [
+                            60,
+                            120,
+                            180,
+                            240,
+                            300
+                        ],
+                        "DashSpeed": [
+                            1200
+                        ],
+                        "TargetMissingHPDamage": [
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "MissingHPDamage": {
+                            "text": "8% (+3% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 AP",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "MonsterDamageCapCalc": {
+                            "text": "60/120/180/240/300",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        120,
+                                        180,
+                                        240,
+                                        300
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "60/110/160/210/260 (+8% fehlendes Leben des Ziels) (+0.03% AP × fehlendes Leben des Ziels)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        110,
+                                        160,
+                                        210,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap*target's missing health",
+                                    "text": "0.03% AP × fehlendes Leben des Ziels",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "target's missing health",
+                                    "text": "8% fehlendes Leben des Ziels",
+                                    "values": [
+                                        0.08
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0.25,
+                    "castRange": [
+                        475
+                    ],
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseQ",
+                    "speed": 2200,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "displayRange": [
+                615
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_EliseW",
+            "name": "Explosive Spinne / Wahnsinniges Wuseln",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumanw.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                950
+            ],
+            "summary": "Lass eine explosive kleine Spinne frei, die Gegner in der Nähe verfolgt.",
+            "description": "Menschliche Form: Beschwöre eine explosive kleine Spinne, die Gegner in der Nähe verfolgt. Sie explodiert bei Kontakt oder nach 3 Sekunden und verursacht 75/125/175/225/275 (+80% AP) magischen Schaden.",
+            "details": "Spinnengestalt Passiv: Die kleinen Spinnen erhalten 5/10/15/20/25% Angriffstempo.\nAktiv: Du und deine kleinen Spinnen erhalten 3 Sekunden lang 60/80/100/120/140% Angriffstempo. Während des Rausches stellen deine Angriffe und die Angriffe deiner kleinen Spinnen bei dir 4 (+4% AP) Leben wieder her.",
+            "markup": "<keywordMajor>Menschliche Form</keywordMajor>: Beschwöre eine explosive kleine Spinne, die Gegner in der Nähe verfolgt. Sie explodiert bei Kontakt oder nach <number of=\"TimeToExplode\">3</number> Sekunden und verursacht <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+80% AP)</number> magischen Schaden</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Explosive Spinne – Schaden",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "Explosive Spinne – Manakosten",
+                    "text": "60/70/80/90/100"
+                },
+                {
+                    "name": "Kleine Spinne – Passives Angriffstempo",
+                    "text": "5/10/15/20/25%"
+                },
+                {
+                    "name": "Wahnsinniges Wuseln – Angriffstempo",
+                    "text": "60/80/100/120/140%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "TimeToExplode": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_EliseSpiderW",
+                    "name": "Wahnsinniges Wuseln",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespiderw.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        12
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "summary": "Die kleinen Spinnen erhalten passives Angriffstempo. Aktiviere die Fähigkeit, um das Angriffstempo von Elise und ihren kleinen Spinnen zu erhöhen und Elise zu heilen, wenn ihre kleinen Spinnen angreifen.",
+                    "description": "Spinnengestalt Passiv: Die kleinen Spinnen erhalten 5/10/15/20/25% Angriffstempo.\nAktiv: Du und deine kleinen Spinnen erhalten 3 Sekunden lang 60/80/100/120/140% Angriffstempo. Während des Rausches stellen deine Angriffe und die Angriffe deiner kleinen Spinnen bei dir 4 (+4% AP) Leben wieder her.",
+                    "details": "Menschliche Form: Beschwöre eine explosive kleine Spinne, die Gegner in der Nähe verfolgt. Sie explodiert bei Kontakt oder nach 3 Sekunden und verursacht 75/125/175/225/275 (+80% AP) magischen Schaden.",
+                    "markup": "<keywordMajor>Spinnengestalt</keywordMajor> <spellPassive>Passiv:</spellPassive> Die <keywordMajor>kleinen Spinnen</keywordMajor> erhalten <attackSpeed><number of=\"PassiveAttackSpeed\" times=\"100\" unit=\"%\">5/10/15/20/25%</number> Angriffstempo</attackSpeed>.<br><br><spellActive>Aktiv:</spellActive> Du und deine <keywordMajor>kleinen Spinnen</keywordMajor> erhalten <number of=\"SpiderWDuration\">3</number> Sekunden lang <attackSpeed><number of=\"AttackSpeedBonusPercent\" times=\"100\" unit=\"%\">60/80/100/120/140%</number> Angriffstempo</attackSpeed>. Während des Rausches stellen deine Angriffe und die Angriffe deiner kleinen Spinnen bei dir <healing><number of=\"TotalHealing\">4 (+4% AP)</number> Leben</healing> wieder her.",
+                    "levelUp": [
+                        {
+                            "name": "Explosive Spinne – Schaden",
+                            "text": "75/125/175/225/275"
+                        },
+                        {
+                            "name": "Explosive Spinne – Manakosten",
+                            "text": "60/70/80/90/100"
+                        },
+                        {
+                            "name": "Kleine Spinne – Passives Angriffstempo",
+                            "text": "5/10/15/20/25%"
+                        },
+                        {
+                            "name": "Wahnsinniges Wuseln – Angriffstempo",
+                            "text": "60/80/100/120/140%"
+                        }
+                    ],
+                    "values": {
+                        "AttackSpeedBonusPercent": [
+                            0.6,
+                            0.8,
+                            1,
+                            1.2,
+                            1.4
+                        ],
+                        "BaseHealing": [
+                            4
+                        ],
+                        "BuffDuration": [
+                            3
+                        ],
+                        "HealAmount": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ],
+                        "HealingAPRatio": [
+                            0.04
+                        ],
+                        "PassiveAttackSpeed": [
+                            0.05,
+                            0.1,
+                            0.15,
+                            0.2,
+                            0.25
+                        ],
+                        "SpiderWDuration": [
+                            3
+                        ],
+                        "SpiderWSpiderlingDuration": [
+                            3.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalHealing": {
+                            "text": "4 (+4% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "4% AP",
+                                    "values": [
+                                        0.04
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        700
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.125,
+            "castRange": [
+                950
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_EliseE",
+            "name": "Kokon / Abseilen",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisehumane.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                1075
+            ],
+            "summary": "Feuere einen Kokon ab, der den ersten getroffenen Gegner betäubt und ihn aufdeckt, falls er nicht sichtbar ist.",
+            "description": "Menschliche Form: Feuere einen Kokon ab, der das Ziel 1.5 Sekunden lang betäubt und enthüllt.",
+            "details": "Kokon enthüllt keine unsichtbaren Einheiten.",
+            "markup": "<keywordMajor>Menschliche Form</keywordMajor>: Feuere einen Kokon ab, der das Ziel <number of=\"HumanEDuration\">1.5</number> Sekunden lang <status>betäubt</status> und <status>enthüllt</status>.",
+            "levelUp": [
+                {
+                    "name": "Kokon – Abklingzeit",
+                    "text": "14/13/12/11/10"
+                },
+                {
+                    "name": "Abseilen – Abklingzeit",
+                    "text": "26/24/22/20/18"
+                }
+            ],
+            "values": {
+                "HumanEDuration": [
+                    1.5
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "VisionRadius": [
+                    250
+                ]
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_EliseSpiderE",
+                    "name": "Abseilen / Kokon",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_elisespidere.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        26,
+                        24,
+                        22,
+                        20,
+                        18
+                    ],
+                    "range": [
+                        750
+                    ],
+                    "summary": "Erhebe dich mit deinen kleinen Spinnen in die Luft, wodurch du nicht anvisiert werden kannst, und stürze dich dann auf einen Gegner.",
+                    "description": "Spinnengestalt: Erhebe dich mit deinen kleinen Spinnen in die Luft, wodurch du nicht anvisiert werden kannst und Gegner in der Nähe aufdeckst. Reaktiviere die Fähigkeit auf einen Gegner, um dich auf ihn zu stürzen.",
+                    "details": "Menschliche Form: Feuere einen Kokon ab, der das Ziel 1.5 Sekunden lang betäubt und enthüllt.",
+                    "markup": "<keywordMajor>Spinnengestalt</keywordMajor>: Erhebe dich mit deinen <keywordMajor>kleinen Spinnen</keywordMajor> in die Luft, wodurch du nicht anvisiert werden kannst und Gegner in der Nähe aufdeckst. <recast>Reaktiviere</recast> die Fähigkeit auf einen Gegner, um dich auf ihn zu stürzen.",
+                    "levelUp": [
+                        {
+                            "name": "Kokon – Abklingzeit",
+                            "text": "14/13/12/11/10"
+                        },
+                        {
+                            "name": "Abseilen – Abklingzeit",
+                            "text": "26/24/22/20/18"
+                        }
+                    ],
+                    "values": {
+                        "GroundVisionRadius": [
+                            700
+                        ],
+                        "VisionDuration": [
+                            6
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        925
+                    ],
+                    "displayRange": [
+                        750
+                    ],
+                    "targeting": "targetOrLocation",
+                    "canCancelChannel": false,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_EliseE",
+                    "speed": 1450,
+                    "width": 70,
+                    "castRange": [
+                        1100
+                    ]
+                }
+            ],
+            "castRange": [
+                1100
+            ],
+            "displayRange": [
+                1075
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_EliseR",
+            "name": "Spinnengestalt",
+            "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+            "ranks": 4,
+            "cooldown": [
+                4
+            ],
+            "range": [
+                20
+            ],
+            "summary": "Verwandle dich in eine Spinne, wodurch du Nahkampfangriffe, Lauftempo, neue Fähigkeiten und deine schlafenden kleinen Spinnen erhältst.",
+            "description": "Nimm die Spinnengestalt an. Dadurch wirst du zu einem Nahkämpfer, verursachst bei Treffern 10/20/30/40 (+30% AP) zusätzlichen magischen Schaden und beschwörst deine schlafenden kleinen Spinnen, die mit Angriff jeweils 10/20/30/40 (+10% AP) normalen Schaden verursachen.",
+            "details": "Nimm wieder die menschliche Form an. Deine kleinen Spinnen schlafen ein.",
+            "markup": "Nimm die <keywordMajor>Spinnengestalt</keywordMajor> an. Dadurch wirst du zu einem Nahkämpfer, verursachst bei Treffern <magicDamage><number of=\"PassiveTotalDamage\">10/20/30/40 (+30% AP)</number> zusätzlichen magischen Schaden</magicDamage> und beschwörst deine schlafenden <keywordMajor>kleinen Spinnen</keywordMajor>, die mit Angriff jeweils <physicalDamage><number of=\"SpiderlingTotalDamage\">10/20/30/40 (+10% AP)</number> normalen Schaden</physicalDamage> verursachen.",
+            "levelUp": [
+                {
+                    "name": "Spinnengestalt – Angriffsschaden",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Kleine Spinne – Angriffsschaden",
+                    "text": "10/20/30/40"
+                },
+                {
+                    "name": "Max. Anzahl an kleinen Spinnen",
+                    "text": "2/3/4/5"
+                },
+                {
+                    "name": "Kleine Spinne – Rüstung",
+                    "text": "30/50/70/90"
+                },
+                {
+                    "name": "Kleine Spinne – Magieresistenz",
+                    "text": "50/70/90/110"
+                }
+            ],
+            "values": {
+                "BaseSpiderlingsStored": [
+                    2,
+                    3,
+                    4,
+                    5
+                ],
+                "HealAmount": [
+                    4
+                ],
+                "HumanEHealDuration": [
+                    1
+                ],
+                "PassiveAPRatio": [
+                    0.3
+                ],
+                "PassiveBonusDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingAPRatio": [
+                    0.1
+                ],
+                "SpiderlingArmor": [
+                    30,
+                    50,
+                    70,
+                    90
+                ],
+                "SpiderlingBaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40
+                ],
+                "SpiderlingMagicResist": [
+                    50,
+                    70,
+                    90,
+                    110
+                ]
+            },
+            "formulas": {
+                "PassiveTotalDamage": {
+                    "text": "10/20/30/40 (+30% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% AP",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "SpiderlingTotalDamage": {
+                    "text": "10/20/30/40 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{b7000ab5}": {
+                    "text": "10–180 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50,
+                                60,
+                                70,
+                                80,
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "{ef306e67}": {
+                    "text": "90–260 (Stufe 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130,
+                                140,
+                                150,
+                                160,
+                                170,
+                                180,
+                                190,
+                                200,
+                                210,
+                                220,
+                                230,
+                                240,
+                                250,
+                                260
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "Jade_EliseSpiderR",
+                    "name": "Menschliche Form",
+                    "icon": "game/assets/characters/jade_elise/hud/icons2d/jade_eliser.png",
+                    "ranks": 4,
+                    "cooldown": [
+                        4
+                    ],
+                    "range": [
+                        20
+                    ],
+                    "summary": "Nimm wieder deine menschliche Form an und bewahre deine kleinen Spinnen für deine nächste Verwandlung auf.",
+                    "description": "Nimm wieder die menschliche Form an. Deine kleinen Spinnen schlafen ein.",
+                    "details": "Nimm die Spinnengestalt an. Dadurch wirst du zu einem Nahkämpfer, verursachst bei Treffern 10/20/30/40 (+30% AP) zusätzlichen magischen Schaden und beschwörst deine schlafenden kleinen Spinnen, die mit Angriff jeweils 10/20/30/40 (+10% AP) normalen Schaden verursachen.",
+                    "markup": "Nimm wieder die <keywordMajor>menschliche Form</keywordMajor> an. Deine <keywordMajor>kleinen Spinnen</keywordMajor> schlafen ein.",
+                    "levelUp": [
+                        {
+                            "name": "Spinnengestalt – Angriffsschaden",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Kleine Spinne – Angriffsschaden",
+                            "text": "10/20/30/40"
+                        },
+                        {
+                            "name": "Max. Anzahl an kleinen Spinnen",
+                            "text": "2/3/4/5"
+                        },
+                        {
+                            "name": "Kleine Spinne – Rüstung",
+                            "text": "30/50/70/90"
+                        },
+                        {
+                            "name": "Kleine Spinne – Magieresistenz",
+                            "text": "50/70/90/110"
+                        }
+                    ],
+                    "values": {
+                        "Jade_EliseBiteDamage": [
+                            12,
+                            22,
+                            32,
+                            42
+                        ],
+                        "SpiderlingArmor": [
+                            30,
+                            50,
+                            70,
+                            90
+                        ],
+                        "SpiderlingCap": [
+                            2,
+                            3,
+                            4,
+                            5
+                        ],
+                        "SpiderlingDamageTooltipOnly": [
+                            10,
+                            20,
+                            30,
+                            40
+                        ],
+                        "SpiderlingMagicResist": [
+                            50,
+                            70,
+                            90,
+                            110
+                        ]
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        20
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Gestaltwandler",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        },
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "UTILITY"
+        }
+    ],
+    "attack": {
+        "castTime": 0.3,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_EliseBasicAttack",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_EliseCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_EliseBasicAttack2",
+            "probability": 0.35,
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "extra",
+            "probability": 0.3
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

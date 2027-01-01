@@ -1,0 +1,738 @@
+{
+    "id": 122,
+    "alias": "Darius",
+    "name": "Darius",
+    "title": "Main de Noxus",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/122.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 37,
+        "armorPerLevel": 5.2,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 1,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 25.7666,
+        "critDamage": 2,
+        "health": 652,
+        "healthPerLevel": 114,
+        "healthRegen": 2,
+        "healthRegenPerLevel": 0.19,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 263,
+        "manaPerLevel": 58,
+        "manaRegen": 1.32,
+        "manaRegenPerLevel": 0.07,
+        "moveSpeed": 340,
+        "selectionHeight": 155,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "DariusHemoMarker",
+            "name": "Plaie béante",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_hemorrhage.png",
+            "ranks": 1,
+            "summary": "Les attaques de Darius et ses compétences infligeant des dégâts font saigner les ennemis, ce qui leur inflige des dégâts physiques en 5 sec (cumulable 5 fois). Darius enrage et gagne un énorme bonus en dégâts d'attaque quand sa cible atteint le nombre max d'effets cumulés.",
+            "description": "Les attaques et les compétences blessantes de Darius appliquent Plaie béante, ce qui inflige 13–30 (Niveau 1–18) (+25% dégâts d'attaque supplémentaires) pts de dégâts physiques en 5 sec (cumulable jusqu'à 5 fois).\nQuand un ennemi porte le maximum d'effets cumulés ou est tué par Guillotine noxienne, Darius gagne +30–230 (Niveau 1–18) dégâts d'attaque et applique 5 effets Plaie béante à chaque attaque ou compétence blessante pendant 5 sec.",
+            "details": "Plaie béante inflige 250% de dégâts aux monstres de la jungle.",
+            "markup": "Les attaques et les compétences blessantes de Darius appliquent <keywordMajor>Plaie béante</keywordMajor>, ce qui inflige <physicalDamage><number of=\"BleedDamagePerStack\">13–30 (Niveau 1–18) (+25% dégâts d'attaque supplémentaires)</number> pts de dégâts physiques</physicalDamage> en <number of=\"BleedDuration\">5</number> sec (cumulable jusqu'à <number of=\"MaxStacks\">5</number> fois).<br><br>Quand un ennemi porte le maximum d'effets cumulés ou est tué par <spellName>Guillotine noxienne</spellName>, Darius gagne <scaleAD>+<number of=\"NoxianMightBonusAD\">30–230 (Niveau 1–18)</number> dégâts d'attaque</scaleAD> et applique <number of=\"MaxStacks\">5</number> effets <keywordMajor>Plaie béante</keywordMajor> à chaque attaque ou compétence blessante pendant <number of=\"BleedDuration\">5</number> sec.",
+            "values": {
+                "BleedDuration": [
+                    5
+                ],
+                "MaxStacks": [
+                    5
+                ],
+                "MonsterMod": [
+                    2.5
+                ],
+                "SecondsPerTick": [
+                    1.26
+                ]
+            },
+            "formulas": {
+                "BleedDamagePerStack": {
+                    "text": "13–30 (Niveau 1–18) (+25% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "levels": [
+                                13,
+                                14,
+                                15,
+                                16,
+                                17,
+                                18,
+                                19,
+                                20,
+                                21,
+                                22,
+                                23,
+                                24,
+                                25,
+                                26,
+                                27,
+                                28,
+                                29,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "25% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "NoxianMightBonusAD": {
+                    "text": "30–230 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                85,
+                                95,
+                                105,
+                                130,
+                                155,
+                                180,
+                                205,
+                                230
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "Q",
+            "spell": "DariusCleave",
+            "name": "Décimation",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_decimate.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                7.75,
+                6.5,
+                5.25,
+                4
+            ],
+            "cost": [
+                25,
+                30,
+                35,
+                40,
+                45
+            ],
+            "costText": "25/30/35/40/45 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Darius tend tous ses muscles et donne un coup circulaire avec sa hache. Les ennemis touchés par la lame subissent plus de dégâts que ceux touchés par la hampe. Darius récupère des PV en fonction du nombre de champions ennemis et de grands monstres touchés par la lame.",
+            "description": "Darius donne un coup de hache circulaire, infligeant 50/80/110/140/170 (+100/110/120/130/140% AD) pts de dégâts physiques avec la lame et 17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% AD) pts de dégâts avec la hampe. Les ennemis touchés par la hampe ne reçoivent pas d'effet Plaie béante.\nDarius récupère 17% de ses PV manquants par champion ennemi ou grand monstre touché par la lame, jusqu'à un maximum de 51%.",
+            "markup": "Darius donne un coup de hache circulaire, infligeant <physicalDamage><number of=\"BladeDamage\">50/80/110/140/170 (+100/110/120/130/140% AD)</number> pts de dégâts physiques</physicalDamage> avec la lame et <physicalDamage><number of=\"HandleDamage\">17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% AD)</number> pts de dégâts</physicalDamage> avec la hampe. Les ennemis touchés par la hampe ne reçoivent pas d'effet <keywordMajor>Plaie béante</keywordMajor>.<br><br>Darius récupère <healing><number of=\"MissingHealthHeal\" unit=\"%\">17%</number> de ses PV manquants</healing> par champion ennemi ou grand monstre touché par la lame, jusqu'à un maximum de <healing><number of=\"MissingHealPercent\" unit=\"%\">51%</number></healing>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Ratio de dégâts d'attaque totaux",
+                    "text": "100/110/120/130/140%"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "9/7.75/6.5/5.25/4"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "25/30/35/40/45"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "InnerCircleDamagePercent": [
+                    35
+                ],
+                "MissingHealPercent": [
+                    51
+                ],
+                "MissingHealthHeal": [
+                    17
+                ],
+                "TotalADRatio": [
+                    100,
+                    110,
+                    120,
+                    130,
+                    140
+                ]
+            },
+            "formulas": {
+                "BladeDamage": {
+                    "text": "50/80/110/140/170 (+100/110/120/130/140% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100/110/120/130/140% AD",
+                            "values": [
+                                1,
+                                1.1,
+                                1.2,
+                                1.3,
+                                1.4
+                            ]
+                        }
+                    ]
+                },
+                "HandleDamage": {
+                    "text": "17.5/28/38.5/49/59.5 (+35/38.5/42/45.5/49% AD)",
+                    "parts": [
+                        {
+                            "values": [
+                                17.5,
+                                28,
+                                38.5,
+                                49,
+                                59.5
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "35/38.5/42/45.5/49% AD",
+                            "values": [
+                                0.35,
+                                0.385,
+                                0.42,
+                                0.455,
+                                0.49
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MissingHealthHeal": [
+                            10
+                        ],
+                        "TotalADRatio": [
+                            80,
+                            90,
+                            100,
+                            110,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "BladeDamage": {
+                            "text": "50/80/110/140/170 (+80/90/100/110/120% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "80/90/100/110/120% AD",
+                                    "values": [
+                                        0.8,
+                                        0.9,
+                                        1,
+                                        1.1,
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        },
+                        "HandleDamage": {
+                            "text": "17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% AD)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        17.5,
+                                        28,
+                                        38.5,
+                                        49,
+                                        59.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "28/31.5/35/38.5/42% AD",
+                                    "values": [
+                                        0.28,
+                                        0.315,
+                                        0.35,
+                                        0.385,
+                                        0.42
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Darius donne un coup de hache circulaire, infligeant 50/80/110/140/170 (+80/90/100/110/120% AD) pts de dégâts physiques avec la lame et 17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% AD) pts de dégâts avec la hampe. Les ennemis touchés par la hampe ne reçoivent pas d'effet Plaie béante.\nDarius récupère 10% de ses PV manquants par champion ennemi ou grand monstre touché par la lame, jusqu'à un maximum de 51%.",
+                    "markup": "Darius donne un coup de hache circulaire, infligeant <physicalDamage><number of=\"BladeDamage\">50/80/110/140/170 (+80/90/100/110/120% AD)</number> pts de dégâts physiques</physicalDamage> avec la lame et <physicalDamage><number of=\"HandleDamage\">17.5/28/38.5/49/59.5 (+28/31.5/35/38.5/42% AD)</number> pts de dégâts</physicalDamage> avec la hampe. Les ennemis touchés par la hampe ne reçoivent pas d'effet <keywordMajor>Plaie béante</keywordMajor>.<br><br>Darius récupère <healing><number of=\"MissingHealthHeal\" unit=\"%\">10%</number> de ses PV manquants</healing> par champion ennemi ou grand monstre touché par la lame, jusqu'à un maximum de <healing><number of=\"MissingHealPercent\" unit=\"%\">51%</number></healing>."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                270
+            ],
+            "displayRange": [
+                1
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DariusNoxianTacticsONH",
+            "name": "Estropiaison",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_hamstring.png",
+            "ranks": 5,
+            "cooldown": [
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "La prochaine attaque de Darius tranche une artère vitale de l'ennemi. Le saignement réduit la vitesse de déplacement de la cible.",
+            "description": "La prochaine attaque de Darius inflige 140/145/150/155/160% AD pts de dégâts physiques et ralentit de 90% pendant 1 sec.\nSi cette compétence tue sa cible, son coût en mana est annulé et son délai de récupération est réduit de 50%.\nCette compétence déclenche les effets de sort quand elle inflige des dégâts.",
+            "markup": "La prochaine attaque de Darius inflige <physicalDamage><number of=\"EmpoweredAttackDamage\">140/145/150/155/160% AD</number> pts de dégâts physiques</physicalDamage> et <status>ralentit</status> de <number of=\"SlowPercent\" unit=\"%\">90%</number> pendant <number of=\"SlowDuration\">1</number> sec.<br><br>Si cette compétence tue sa cible, son coût en mana est annulé et son délai de récupération est réduit de <number of=\"PercentCDRefund\" unit=\"%\">50%</number>.<br><br><rules>Cette compétence déclenche les effets de sort quand elle inflige des dégâts.</rules>",
+            "levelUp": [
+                {
+                    "name": "Ratio de dégâts d'attaque totaux",
+                    "text": "140/145/150/155/160"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.4,
+                    1.45,
+                    1.5,
+                    1.55,
+                    1.6
+                ],
+                "PercentCDRefund": [
+                    50
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    90
+                ]
+            },
+            "formulas": {
+                "EmpoweredAttackDamage": {
+                    "text": "140/145/150/155/160% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "140/145/150/155/160% AD",
+                            "values": [
+                                1.4,
+                                1.45,
+                                1.5,
+                                1.55,
+                                1.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "DariusAxeGrabCone",
+            "name": "Crampon",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_axe_grab.png",
+            "ranks": 5,
+            "cooldown": [
+                26,
+                23.5,
+                21,
+                18.5,
+                16
+            ],
+            "cost": [
+                70,
+                60,
+                50,
+                40,
+                30
+            ],
+            "costText": "70/60/50/40/30 Mana",
+            "range": [
+                535
+            ],
+            "summary": "Darius aiguise sa hache, ce qui permet à ses dégâts physiques d'ignorer passivement un pourcentage de l'armure de la cible. À l'activation, Darius attire ses ennemis avec sa hache.",
+            "description": "Passive : Darius gagne 20/25/30/35/40% de pénétration d'armure.\nActive : Darius se sert de sa hache pour attirer un ennemi, le projeter dans les airs et le ralentir de 40% pendant 1 sec.",
+            "markup": "<spellPassive>Passive :</spellPassive> Darius gagne <number of=\"PassivePercentArmorPen\" unit=\"%\">20/25/30/35/40%</number> de pénétration d'armure.<br><br><spellActive>Active :</spellActive> Darius se sert de sa hache pour <status>attirer</status> un ennemi, le <status>projeter dans les airs</status> et le <status>ralentir</status> de <number of=\"SlowPercent\" unit=\"%\">40%</number> pendant <number of=\"SlowDuration\">1</number> sec.",
+            "levelUp": [
+                {
+                    "name": "Pourcentage de pénétration d'armure",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "70/60/50/40/30"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "26/23.5/21/18.5/16"
+                }
+            ],
+            "values": {
+                "PassivePercentArmorPen": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    40
+                ]
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                535
+            ],
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "DariusExecute",
+            "name": "Guillotine noxienne",
+            "icon": "game/assets/characters/darius/hud/icons2d/darius_icon_sudden_death.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100,
+                100,
+                0
+            ],
+            "costText": "100/100/0 Mana",
+            "range": [
+                460
+            ],
+            "summary": "Darius saute sur un champion ennemi et donne un coup fatal, infligeant des dégâts bruts. Plus vous cumulez de Plaies béantes sur la cible, plus les dégâts augmentent. Si Guillotine noxienne tue la cible, son délai de récupération est annulé pendant un court moment.",
+            "description": "Darius saute sur un ennemi et donne un coup fatal, infligeant 125/250/375 (+75% dégâts d'attaque supplémentaires) pts de dégâts bruts. Cette compétence inflige 20% de dégâts supplémentaires par effet Plaie béante sur la cible, jusqu'à un maximum de 250/500/750 (+150% dégâts d'attaque supplémentaires) pts de dégâts.\nSi le coup tue la cible, Darius peut réactiver cette compétence une fois dans les 20 sec. Au rang 3, cette compétence ne coûte pas de mana et son délai de récupération est annulé si elle tue sa cible.",
+            "markup": "Darius saute sur un ennemi et donne un coup fatal, infligeant <trueDamage><number of=\"Damage\">125/250/375 (+75% dégâts d'attaque supplémentaires)</number> pts de dégâts bruts</trueDamage>. Cette compétence inflige <number of=\"RDamagePercentPerHemoStack\" times=\"100\" unit=\"%\">20%</number> de dégâts supplémentaires par effet <keywordMajor>Plaie béante</keywordMajor> sur la cible, jusqu'à un maximum de <trueDamage><number of=\"MaximumDamage\">250/500/750 (+150% dégâts d'attaque supplémentaires)</number> pts de dégâts</trueDamage>.<br><br>Si le coup tue la cible, Darius peut <recast>réactiver</recast> cette compétence une fois dans les <number of=\"RRecastDuration\">20</number> sec. Au rang 3, cette compétence ne coûte pas de mana et son délai de récupération est annulé si elle tue sa cible.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "125/250/375"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "RBaseDamage": [
+                    125,
+                    250,
+                    375
+                ],
+                "RDamagePercentPerHemoStack": [
+                    0.2
+                ],
+                "RRecastDuration": [
+                    20
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "125/250/375 (+75% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                250,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "75% dégâts d'attaque supplémentaires",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "MaximumDamage": {
+                    "text": "250/500/750 (+150% dégâts d'attaque supplémentaires)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                500,
+                                750
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% dégâts d'attaque supplémentaires",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.3667,
+            "castRange": [
+                475
+            ],
+            "displayRange": [
+                460
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Duelliste",
+        "Soins personnels"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.03744
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "DariusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "DariusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "DariusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

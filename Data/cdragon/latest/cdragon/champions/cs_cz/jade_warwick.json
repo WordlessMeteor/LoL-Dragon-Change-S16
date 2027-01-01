@@ -1,0 +1,656 @@
+{
+    "id": 60019,
+    "alias": "Jade_Warwick",
+    "name": "Warwick",
+    "title": "Krvelačný lovec",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60019.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.5,
+        "armorPerLevel": 3.5,
+        "attackDamage": 60.135,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.88,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 526,
+        "healthPerLevel": 98,
+        "healthRegen": 1.5699999,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 220,
+        "manaPerLevel": 30,
+        "manaRegen": 1.54,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 345,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_WarwickPassive",
+            "name": "Věčná žízeň",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_innerhunger.png",
+            "ranks": 1,
+            "summary": "Warwick se každým svým útokem léčí. Když zasáhne tentýž cíl víckrát po sobě, ukradne mu pokaždé větší množství zdraví.",
+            "description": "Warwickovy základní útoky způsobují 3–16 (Úroveň 1–18) body/ů bonusového magického poškození a ve stejné hodnotě jej léčí. Tento efekt se s každým následujícím útokem nasčítává, celkem může nasbírat až 3 stupně.",
+            "markup": "Warwickovy základní útoky způsobují <magicDamage><number of=\"OnHitDamage\">3–16 (Úroveň 1–18)</number> body/ů bonusového magického poškození</magicDamage> a ve stejné hodnotě jej <healing>léčí</healing>. Tento efekt se s každým následujícím útokem nasčítává, celkem může nasbírat až 3 stupně.",
+            "values": {
+                "Jade_WarwickPassiveStacks": [
+                    3
+                ]
+            },
+            "formulas": {
+                "OnHitDamage": {
+                    "text": "3–16 (Úroveň 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                3,
+                                3.5,
+                                4,
+                                4.5,
+                                5,
+                                5.5,
+                                6,
+                                6.5,
+                                7,
+                                8,
+                                9,
+                                10,
+                                11,
+                                12,
+                                13,
+                                14,
+                                15,
+                                16
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_WarwickQ",
+            "name": "Hladový úder",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_severarmor.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Mana",
+            "summary": "Warwick se zahryzne do nepřátelské jednotky a sám se tak vyléčí.",
+            "description": "Způsobí nepříteli magické poškození ve výši 75/125/175/225/275 (+100% SS) bodů nebo 8/10/12/14/16% + 100% SS maximálního zdraví cíle (podle toho, která z hodnot je vyšší). (Příšerám může způsobit jen fixně dané poškození.) Warwick se zároveň vyléčí ve výši 80% způsobeného poškození.",
+            "markup": "Způsobí nepříteli <magicDamage>magické poškození</magicDamage> ve výši <magicDamage><number of=\"TotalFlatDamage\">75/125/175/225/275 (+100% SS)</number></magicDamage> bodů nebo <magicDamage><number of=\"MaxHealthDamage\" times=\"100\" unit=\"%\">8/10/12/14/16%</number> + <number of=\"APDamage\">100% SS</number></magicDamage> maximálního zdraví cíle (podle toho, která z hodnot je vyšší). (Příšerám může způsobit jen fixně dané poškození.) Warwick se zároveň <healing>vyléčí</healing> ve výši <number of=\"HealingRatio\" times=\"100\" unit=\"%\">80%</number> způsobeného poškození.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "% maximálního zdraví",
+                    "text": "8/10/12/14/16%"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ],
+                "HealingRatio": [
+                    0.8
+                ],
+                "MaxHealthDamage": [
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14,
+                    0.16
+                ]
+            },
+            "formulas": {
+                "APDamage": {
+                    "text": "100% SS",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalFlatDamage": {
+                    "text": "75/125/175/225/275 (+100% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% SS",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_WarwickW",
+            "name": "Lovcovo volání",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_frenziedstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                27,
+                24,
+                21,
+                18
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "recharge": [
+                3
+            ],
+            "range": [
+                1250
+            ],
+            "summary": "Warwick zavyje, čímž na krátkou dobu zvýší rychlost útoků všem spojeneckým šampionům.",
+            "description": "Warwick vydá vlčí zavytí, které povzbudí všechny spojenecké šampiony – Warwickovi se na 10 sek. zvýší rychlost útoků o 40/50/60/70/80% a všem spojeneckým šampionům o 20/25/30/35/40%.",
+            "markup": "Warwick vydá vlčí zavytí, které povzbudí všechny spojenecké šampiony – Warwickovi se na <number of=\"AttackSpeedDuration\">10</number> sek. zvýší <attackSpeed>rychlost útoků o <number of=\"AttackSpeedMod\" times=\"100\" unit=\"%\">40/50/60/70/80%</number></attackSpeed> a všem spojeneckým šampionům <attackSpeed>o <number of=\"AllyAttackSpeedMod\" times=\"100\" unit=\"%\">20/25/30/35/40%</number></attackSpeed>.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "30/27/24/21/18"
+                },
+                {
+                    "name": "Rychlost útoků",
+                    "text": "40/50/60/70/80%"
+                }
+            ],
+            "values": {
+                "AllyAttackSpeedMod": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AttackSpeedDuration": [
+                    10
+                ],
+                "AttackSpeedMod": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "Range": [
+                    1200
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1200
+            ],
+            "displayRange": [
+                1250
+            ],
+            "targeting": "aroundSelf"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_WarwickE",
+            "name": "Vůně krve",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_bloodscent.png",
+            "ranks": 5,
+            "costText": "Pasivní schopnost",
+            "range": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "summary": "Warwick pasivně vycítí oslabené nepřátelské šampiony ve svém okolí. Pach krve v něm probudí zuřivost, díky čemuž se pohybuje neuvěřitelnou rychlostí.",
+            "description": "Pasivní efekt: Warwick vycítí nepřátelské šampiony s méně než 50 % zdraví v okruhu 1500/2300/3100/3900/4700 jednotek; při vyhledání vážně zraněných protivníků získává 20/25/30/35/40% k rychlosti pohybu.",
+            "markup": "<spellPassive>Pasivní efekt: </spellPassive>Warwick vycítí nepřátelské šampiony s méně než 50 % zdraví v okruhu <number of=\"Range\">1500/2300/3100/3900/4700</number> jednotek; při vyhledání vážně zraněných protivníků získává <speed><number of=\"MSBonus\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> k rychlosti pohybu</speed>.",
+            "levelUp": [
+                {
+                    "name": "Dosah pro odhalení",
+                    "text": "1500/2300/3100/3900/4700"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "20/25/30/35/40%"
+                }
+            ],
+            "values": {
+                "MSBonus": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "Range": [
+                    1500,
+                    2300,
+                    3100,
+                    3900,
+                    4700
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_WarwickE",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1500,
+                        2300,
+                        3100,
+                        3900,
+                        4700
+                    ]
+                }
+            ],
+            "castRange": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "displayRange": [
+                1500,
+                2300,
+                3100,
+                3900,
+                4700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_WarwickR",
+            "name": "Nekonečný nátlak",
+            "icon": "game/assets/ux/jade/s3icons/samesized/warwick_infiniteduress.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                80,
+                70
+            ],
+            "cost": [
+                100,
+                125,
+                150
+            ],
+            "costText": "100/125/150 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Warwick se vrhne na nepřátelského šampiona, čímž cíl potlačí a na pár sekund mu bude působit magické poškození.",
+            "description": "Warwick se vrhne před nepřátelského šampiona a na 1.8 sek. ho potlačí. Během této doby Warwick na svoji oběť 5x zaútočí, čímž jí způsobí celkem 180/300/420 (+200% bonusového ÚP) bodů magického poškození (zásahové efekty aplikuje 5x).\nWarwick na tuto dobu získá 30% k léčení útoky.",
+            "markup": "Warwick se vrhne před nepřátelského šampiona a na <number of=\"RDuration\">1.8</number> sek. ho <status>potlačí</status>. Během této doby Warwick na svoji oběť <number of=\"NumberOfHits\">5</number>x zaútočí, čímž jí způsobí celkem <magicDamage><number of=\"TotalDamage\">180/300/420 (+200% bonusového ÚP)</number> bodů magického poškození</magicDamage> (zásahové efekty aplikuje <number of=\"NumberOfHits\">5</number>x).<br><br>Warwick na tuto dobu získá <number of=\"BonusLifesteal\" times=\"100\" unit=\"%\">30%</number> k léčení útoky.",
+            "levelUp": [
+                {
+                    "name": "Poškození",
+                    "text": "180/300/420"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "90/80/70"
+                },
+                {
+                    "name": "Mana pro seslání",
+                    "text": "100/125/150"
+                }
+            ],
+            "values": {
+                "ADScaling": [
+                    2
+                ],
+                "BonusLifesteal": [
+                    0.3
+                ],
+                "NumberOfHits": [
+                    5
+                ],
+                "RBaseDamage": [
+                    180,
+                    300,
+                    420
+                ],
+                "RDuration": [
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "180/300/420 (+200% bonusového ÚP)",
+                    "parts": [
+                        {
+                            "values": [
+                                180,
+                                300,
+                                420
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% bonusového ÚP",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                625
+            ],
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Léčení sebe",
+        "Duelista"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_WarwickBasicAttack",
+            "probability": 1,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive1",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive2",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive3",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttack4",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_WarwickBasicAttackPassive4",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

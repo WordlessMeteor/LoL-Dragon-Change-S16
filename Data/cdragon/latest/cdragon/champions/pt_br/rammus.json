@@ -1,0 +1,1043 @@
+{
+    "id": 33,
+    "alias": "Rammus",
+    "name": "Rammus",
+    "title": "o Tatu Blindado",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/33.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 35,
+        "armorPerLevel": 4.5,
+        "attackDamage": 65,
+        "attackDamagePerLevel": 2.75,
+        "attackRange": 125,
+        "attackSpeed": 0.7,
+        "attackSpeedPerLevel": 2.215,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 100,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 310,
+        "manaPerLevel": 33,
+        "manaRegen": 1.57,
+        "manaRegenPerLevel": 0.1,
+        "moveSpeed": 335,
+        "selectionHeight": 130,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "RammusP",
+            "name": "Casco Espetado",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_scavengearmor.png",
+            "ranks": 1,
+            "summary": "Rammus recebe escalamento de Dano de Ataque adicional com sua Armadura e sua Resistência Mágica.",
+            "description": "Rammus recebe 15% Armadura (+15% Resistência Mágica) de Dano de Ataque.",
+            "markup": "Rammus recebe <scaleAD><number of=\"TotalDamage\">15% Armadura (+15% Resistência Mágica)</number> de Dano de Ataque</scaleAD>.",
+            "values": {
+                "ArmorRatio": [
+                    0.15
+                ],
+                "BaseDamage": [
+                    10
+                ],
+                "MagicResistRatio": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "15% Armadura (+15% Resistência Mágica)",
+                    "parts": [
+                        {
+                            "by": "armor",
+                            "text": "15% Armadura",
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "15% Resistência Mágica",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "PowerBall",
+            "name": "Bola do Poder",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_powerball.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                10.5,
+                9,
+                7.5,
+                6
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Rammus acelera em forma de bola na direção de seus inimigos, causando dano e lentidão nos alvos afetados pelo impacto.",
+            "description": "Rammus se encolhe em uma bola, recebendo 25–39.1% (Nível 1–18) de Velocidade de Movimento e chegando a 150–234.6% (Nível 1–18) de Velocidade de Movimento ao longo de 6s. Rammus para depois de colidir com um inimigo, causando 80/120/160/200/240 (+100% PdH) de Dano Mágico, Empurrando e causando 40/50/60/70/80% de Lentidão aos inimigos próximos por 1s.\nReconjuração: Rammus finaliza a Habilidade antecipadamente.",
+            "markup": "Rammus se encolhe em uma bola, recebendo <speed><number of=\"MinimumMoveSpeed\" times=\"100\" unit=\"%\">25–39.1% (Nível 1–18)</number> de Velocidade de Movimento</speed> e chegando a <speed><number of=\"MaximumMoveSpeed\" times=\"100\" unit=\"%\">150–234.6% (Nível 1–18)</number> de Velocidade de Movimento</speed> ao longo de <number of=\"RollDuration\">6</number>s. Rammus para depois de colidir com um inimigo, causando <magicDamage><number of=\"PowerBallDamage\">80/120/160/200/240 (+100% PdH)</number> de Dano Mágico</magicDamage>, <status>Empurrando</status> e causando <number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number> de <status>Lentidão</status> aos inimigos próximos por <number of=\"SlowDuration\">1</number>s.<br><br><recast>Reconjuração:</recast> Rammus finaliza a Habilidade antecipadamente.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "12/10.5/9/7.5/6"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "HeightVariable": [
+                    25
+                ],
+                "KnockbackDistance": [
+                    125
+                ],
+                "MSMultiplier": [
+                    1
+                ],
+                "QBaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "RollDuration": [
+                    6
+                ],
+                "SelfStunTiming": [
+                    0.25
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "StunDuration": [
+                    0.35
+                ],
+                "UnnamedEffectAmount4": [
+                    0
+                ]
+            },
+            "formulas": {
+                "MaximumMoveSpeed": {
+                    "text": "150–234.6% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                1.5,
+                                1.54976,
+                                1.59953,
+                                1.64929,
+                                1.69906,
+                                1.74882,
+                                1.79859,
+                                1.84835,
+                                1.89812,
+                                1.94788,
+                                1.99765,
+                                2.04741,
+                                2.09718,
+                                2.14694,
+                                2.19671,
+                                2.24647,
+                                2.29624,
+                                2.346
+                            ]
+                        }
+                    ]
+                },
+                "MinimumMoveSpeed": {
+                    "text": "25–39.1% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.25,
+                                0.258294,
+                                0.266588,
+                                0.274882,
+                                0.283176,
+                                0.291471,
+                                0.299765,
+                                0.308059,
+                                0.316353,
+                                0.324647,
+                                0.332941,
+                                0.341235,
+                                0.349529,
+                                0.357824,
+                                0.366118,
+                                0.374412,
+                                0.382706,
+                                0.391
+                            ]
+                        }
+                    ]
+                },
+                "PowerBallDamage": {
+                    "text": "80/120/160/200/240 (+100% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1.5
+                        ],
+                        "MSMultiplier": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "MaximumMoveSpeed": {
+                            "text": "300–469.2% (Nível 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        3,
+                                        3.09953,
+                                        3.19906,
+                                        3.29859,
+                                        3.39812,
+                                        3.49765,
+                                        3.59718,
+                                        3.69671,
+                                        3.79624,
+                                        3.89576,
+                                        3.99529,
+                                        4.09482,
+                                        4.19435,
+                                        4.29388,
+                                        4.39341,
+                                        4.49294,
+                                        4.59247,
+                                        4.692
+                                    ]
+                                }
+                            ]
+                        },
+                        "MinimumMoveSpeed": {
+                            "text": "50–78.2% (Nível 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.5,
+                                        0.516588,
+                                        0.533176,
+                                        0.549765,
+                                        0.566353,
+                                        0.582941,
+                                        0.599529,
+                                        0.616118,
+                                        0.632706,
+                                        0.649294,
+                                        0.665882,
+                                        0.682471,
+                                        0.699059,
+                                        0.715647,
+                                        0.732235,
+                                        0.748824,
+                                        0.765412,
+                                        0.782
+                                    ]
+                                }
+                            ]
+                        },
+                        "PowerBallDamage": {
+                            "text": "80/120/160/200/240 (+150% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% PdH",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rammus se encolhe em uma bola, recebendo 50–78.2% (Nível 1–18) de Velocidade de Movimento e chegando a 300–469.2% (Nível 1–18) de Velocidade de Movimento ao longo de 6s. Rammus para depois de colidir com um inimigo, causando 80/120/160/200/240 (+150% PdH) de Dano Mágico, Empurrando e causando 40/50/60/70/80% de Lentidão aos inimigos próximos por 1s.\nReconjuração: Rammus finaliza a Habilidade antecipadamente.",
+                    "markup": "Rammus se encolhe em uma bola, recebendo <speed><number of=\"MinimumMoveSpeed\" times=\"100\" unit=\"%\">50–78.2% (Nível 1–18)</number> de Velocidade de Movimento</speed> e chegando a <speed><number of=\"MaximumMoveSpeed\" times=\"100\" unit=\"%\">300–469.2% (Nível 1–18)</number> de Velocidade de Movimento</speed> ao longo de <number of=\"RollDuration\">6</number>s. Rammus para depois de colidir com um inimigo, causando <magicDamage><number of=\"PowerBallDamage\">80/120/160/200/240 (+150% PdH)</number> de Dano Mágico</magicDamage>, <status>Empurrando</status> e causando <number of=\"SlowPercent\" unit=\"%\">40/50/60/70/80%</number> de <status>Lentidão</status> aos inimigos próximos por <number of=\"SlowDuration\">1</number>s.<br><br><recast>Reconjuração:</recast> Rammus finaliza a Habilidade antecipadamente."
+                }
+            },
+            "castTime": 0,
+            "channel": [
+                6
+            ],
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "DefensiveBallCurl",
+            "name": "Bola Curva Defensiva",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_shellbash.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                300
+            ],
+            "summary": "Rammus assume uma posição defensiva, aumentando bastante sua Armadura e sua Resistência Mágica e devolvendo dano aos inimigos que o atacarem.",
+            "description": "Rammus assume uma posição defensiva por 7s, recebendo 32.5/40.5/49/58/67.5 (+30/35/40/45/50% Armadura) de Armadura e 26/33.75/42/50.75/60 (+30/35/40/45/50% Resistência Mágica) de Resistência Mágica, além de causar 15 (+10% Armadura) (+10% Resistência Mágica) de Dano Mágico aos inimigos que o atacarem.\nReconjuração: Rammus finaliza a Habilidade antecipadamente.",
+            "markup": "Rammus assume uma posição defensiva por <number of=\"BuffDuration\">7</number>s, recebendo <scaleArmor><number of=\"BonusArmorTooltip\">32.5/40.5/49/58/67.5 (+30/35/40/45/50% Armadura)</number> de Armadura </scaleArmor> e <scaleMR><number of=\"BonusMRTooltip\">26/33.75/42/50.75/60 (+30/35/40/45/50% Resistência Mágica)</number> de Resistência Mágica</scaleMR>, além de causar <magicDamage><number of=\"ReturnDamageCalc\">15 (+10% Armadura) (+10% Resistência Mágica)</number> de Dano Mágico</magicDamage> aos inimigos que o atacarem.<br><br><recast>Reconjuração:</recast> Rammus finaliza a Habilidade antecipadamente.",
+            "levelUp": [
+                {
+                    "name": "Armadura adicional",
+                    "text": "25/30/35/40/45"
+                },
+                {
+                    "name": "Resistência Mágica adicional",
+                    "text": "20/25/30/35/40"
+                },
+                {
+                    "name": "Percentual de Armadura adicional",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Percentual de Resistência Mágica adicional",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "BonusArmorPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "BonusMRPercent": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ],
+                "BuffDuration": [
+                    7
+                ],
+                "DamageArmorRatio": [
+                    0.1
+                ],
+                "DamageMRRatio": [
+                    0.1
+                ],
+                "FlatBonusArmor": [
+                    25,
+                    30,
+                    35,
+                    40,
+                    45
+                ],
+                "FlatBonusMR": [
+                    20,
+                    25,
+                    30,
+                    35,
+                    40
+                ],
+                "FlatDamageReturn": [
+                    15
+                ]
+            },
+            "formulas": {
+                "BonusArmorTooltip": {
+                    "text": "32.5/40.5/49/58/67.5 (+30/35/40/45/50% Armadura)",
+                    "parts": [
+                        {
+                            "values": [
+                                32.5,
+                                40.5,
+                                49,
+                                58,
+                                67.5
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "30/35/40/45/50% Armadura",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "BonusMRTooltip": {
+                    "text": "26/33.75/42/50.75/60 (+30/35/40/45/50% Resistência Mágica)",
+                    "parts": [
+                        {
+                            "values": [
+                                26,
+                                33.75,
+                                42,
+                                50.75,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "30/35/40/45/50% Resistência Mágica",
+                            "values": [
+                                0.3,
+                                0.35,
+                                0.4,
+                                0.45,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamageTooltip": {
+                    "text": "15 (+10% Armadura) (+10% Resistência Mágica)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% Armadura",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "10% Resistência Mágica",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "ReturnDamageCalc": {
+                    "text": "15 (+10% Armadura) (+10% Resistência Mágica)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "armor",
+                            "text": "10% Armadura",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "magic resist",
+                            "text": "10% Resistência Mágica",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                300
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "PuncturingTaunt",
+            "name": "Provocação Enlouquecedora",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_scaledplating.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                325
+            ],
+            "summary": "Rammus provoca um Campeão inimigo ou um monstro, fazendo com que o ataquem ferozmente.",
+            "description": "Rammus Provoca um Campeão inimigo ou monstro por 1.2/1.4/1.6/1.8/2s. Monstros sofrem 80/100/120/140/160 (+70% PdH) de Dano Mágico.",
+            "markup": "Rammus <status>Provoca</status> um Campeão inimigo ou monstro por <number of=\"Duration\">1.2/1.4/1.6/1.8/2</number>s. Monstros sofrem <magicDamage><number of=\"MonsterDamageCalc\">80/100/120/140/160 (+70% PdH)</number> de Dano Mágico</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Duração",
+                    "text": "1.2/1.4/1.6/1.8/2"
+                },
+                {
+                    "name": "Dano em Monstro",
+                    "text": "80/100/120/140/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "Duration": [
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8,
+                    2
+                ],
+                "MonsterDamage": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "80/100/120/140/160 (+70% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% PdH",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Duration": [
+                            1.6,
+                            1.8,
+                            2,
+                            2.2,
+                            2.4
+                        ]
+                    },
+                    "description": "Rammus Provoca um Campeão inimigo ou monstro por 1.6/1.8/2/2.2/2.4s. Monstros sofrem 80/100/120/140/160 (+70% PdH) de Dano Mágico.",
+                    "markup": "Rammus <status>Provoca</status> um Campeão inimigo ou monstro por <number of=\"Duration\">1.6/1.8/2/2.2/2.4</number>s. Monstros sofrem <magicDamage><number of=\"MonsterDamageCalc\">80/100/120/140/160 (+70% PdH)</number> de Dano Mágico</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "displayRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Tremors2",
+            "name": "Colisão Ascendente",
+            "icon": "game/assets/characters/rammus/hud/icons2d/armordillo_recklesscharge.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Rammus salta e se joga com força na área-alvo, causando Dano Mágico e Lentidão aos inimigos atingidos. Se a Habilidade for conjurada enquanto Rammus estiver com Bola do Poder ativa, ele também arremessará ao ar os inimigos próximos ao centro.",
+            "description": "Rammus salta e se joga com força em uma área, causando 150/250/350 (+60% PdH) de Dano Mágico e 30/40/50% de Lentidão por 1.5s. Se conjurada durante Bola do Poder, inimigos no centro sofrem 80/120/160/200/240 (+100% PdH) de Dano Mágico adicional e são Arremessados ao ar por 0.75s.\nDepois, Rammus cria 3 tremores na área ao longo de 3.5s, repetindo a Lentidão.\nO alcance da Habilidade aumenta de acordo com a Velocidade de Movimento do Rammus.",
+            "details": "Esta Habilidade causa 200% de dano a torres.",
+            "markup": "Rammus salta e se joga com força em uma área, causando <magicDamage><number of=\"InitialDamageCalc\">150/250/350 (+60% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/40/50%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">1.5</number>s. Se conjurada durante <spellName>Bola do Poder</spellName>, inimigos no centro sofrem <magicDamage><number of=\"PowerBall:PowerBallDamage\">80/120/160/200/240 (+100% PdH)</number> de Dano Mágico</magicDamage> adicional e são <status>Arremessados ao ar</status> por <number of=\"KnockupDuration\">0.75</number>s.<br><br>Depois, Rammus cria <number of=\"NumberOfPulses\">3</number> tremores na área ao longo de <number of=\"BuffDuration\">3.5</number>s, repetindo a <status>Lentidão</status>.<br><br>O alcance da Habilidade aumenta de acordo com a <speed>Velocidade de Movimento</speed> do Rammus.",
+            "levelUp": [
+                {
+                    "name": "Dano",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Lentidão",
+                    "text": "30/40/50%"
+                },
+                {
+                    "name": "Tempo de Recarga",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseCastRange": [
+                    800
+                ],
+                "BonusDamageMultiplier": [
+                    0
+                ],
+                "BuffDuration": [
+                    3.5
+                ],
+                "DashRangeGrowth": [
+                    1.5
+                ],
+                "DashSpeedGrowth": [
+                    1.1
+                ],
+                "InitialDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "KnockupDuration": [
+                    0.75
+                ],
+                "MaxDashSpeed": [
+                    2000
+                ],
+                "MaxRangeForDmgGrowth": [
+                    1700
+                ],
+                "MinDashSpeed": [
+                    900
+                ],
+                "NumberOfPulses": [
+                    3
+                ],
+                "PulseBaseDamage": [
+                    0
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.4,
+                    0.5
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "TremorsAoERange": [
+                    400
+                ],
+                "TremorsKnockupRange": [
+                    200
+                ],
+                "TurretDamageModifier": [
+                    2
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "150/250/350 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxSlow": {
+                    "text": "90/120/150",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                120,
+                                150
+                            ]
+                        }
+                    ]
+                },
+                "PowerBall:PowerBallDamage": {
+                    "text": "80/120/160/200/240 (+100% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% PdH",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "PulseDamageCalc": {
+                    "text": "10% PdH",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "10% PdH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TooltipMaxDamageCalc": {
+                    "text": "150/250/350 (+60% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% PdH",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "InitialDamageCalc": {
+                            "text": "150/250/350 (+100% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        250,
+                                        350
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% PdH",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "PowerBall:PowerBallDamage": {
+                            "text": "80/120/160/200/240 (+150% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        120,
+                                        160,
+                                        200,
+                                        240
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "150% PdH",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Rammus salta e se joga com força em uma área, causando 150/250/350 (+100% PdH) de Dano Mágico e 30/40/50% de Lentidão por 1.5s. Se conjurada durante Bola do Poder, inimigos no centro sofrem 80/120/160/200/240 (+150% PdH) de Dano Mágico adicional e são Arremessados ao ar por 0.75s.\nDepois, Rammus cria 3 tremores na área ao longo de 3.5s, repetindo a Lentidão.\nO alcance da Habilidade aumenta de acordo com a Velocidade de Movimento do Rammus.",
+                    "markup": "Rammus salta e se joga com força em uma área, causando <magicDamage><number of=\"InitialDamageCalc\">150/250/350 (+100% PdH)</number> de Dano Mágico</magicDamage> e <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/40/50%</number> de <status>Lentidão</status> por <number of=\"SlowDuration\">1.5</number>s. Se conjurada durante <spellName>Bola do Poder</spellName>, inimigos no centro sofrem <magicDamage><number of=\"PowerBall:PowerBallDamage\">80/120/160/200/240 (+150% PdH)</number> de Dano Mágico</magicDamage> adicional e são <status>Arremessados ao ar</status> por <number of=\"KnockupDuration\">0.75</number>s.<br><br>Depois, Rammus cria <number of=\"NumberOfPulses\">3</number> tremores na área ao longo de <number of=\"BuffDuration\">3.5</number>s, repetindo a <status>Lentidão</status>.<br><br>O alcance da Habilidade aumenta de acordo com a <speed>Velocidade de Movimento</speed> do Rammus."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Mobilidade",
+        "Controle de Grupo"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00716
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "RammusBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "RammusCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "RammusBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

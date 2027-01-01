@@ -1,0 +1,1114 @@
+{
+    "id": 83,
+    "alias": "Yorick",
+    "name": "Yorick",
+    "title": "a lelkek pásztora",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/83.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 36,
+        "armorPerLevel": 4.5,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 5,
+        "attackRange": 175,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 650,
+        "healthPerLevel": 114,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.16,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 300,
+        "manaPerLevel": 60,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 340,
+        "selectionHeight": 190,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "YorickPassive",
+            "name": "Lelkek pásztora",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_p.png",
+            "ranks": 1,
+            "summary": "Az elátkozott horda: Yorick Ködjárókat idéz meg, amelyek lerohanják és megtámadják a közeli ellenfeleket.",
+            "description": "A Yorick közelében meghalt minden 8–2 (Szint 1–18) ellenfél után egy sír marad hátra. A hősök és a nagy szörnyek mindig hátrahagynak sírokat.\nA sírokból Yorick egy területen belül legfeljebb 4 Ködjárót támaszthat fel, amelyek 100–300 (Szint 1–18) (+15% bónusz életerő) életerővel és 15–100 (Szint 1–18) (+20% bónusz sebzés) sebzéssel rendelkeznek.",
+            "details": "Ködjárók\n50% sebzést okoznak az építményeknek.\n60% sebzést okoznak a dzsungelszörnyeknek.\n200% sebzést szenvednek el a közelharcos hősök támadásaitól.\n66–32% (Szint 1–18) sebzést szenvednek el a területre ható képességektől.\n60% sebzést szenvednek el az ösvényes minionoktól.\n100% sebzést szenvednek el a dzsungelszörnyektől.",
+            "markup": "A Yorick közelében meghalt minden <number of=\"YorickPassiveSpawnThreshold\">8–2 (Szint 1–18)</number> ellenfél után egy sír marad hátra. A hősök és a nagy szörnyek mindig hátrahagynak sírokat.<br><br>A sírokból Yorick egy területen belül legfeljebb <number of=\"YorickPassiveGhoulMax\">4</number> <keywordMajor>Ködjárót</keywordMajor> <spellName>támaszthat fel</spellName>, amelyek <healing><number of=\"YorickPassiveGhoulHealth\">100–300 (Szint 1–18) (+15% bónusz életerő)</number> életerővel</healing> és <physicalDamage><number of=\"YorickPassiveGhoulDamage\">15–100 (Szint 1–18) (+20% bónusz sebzés)</number> sebzéssel</physicalDamage> rendelkeznek.",
+            "values": {
+                "ARAMPassiveSpawnThreshold": [
+                    5
+                ],
+                "CherryGhoulHPMod": [
+                    0.8
+                ],
+                "GhoulADRatio": [
+                    0.2
+                ],
+                "GhoulHealthRatio": [
+                    0.15
+                ],
+                "GhoulMonsterDamageMod": [
+                    0.6
+                ],
+                "GraveDuration": [
+                    300
+                ],
+                "MeleeAttackDamageModifier": [
+                    2
+                ],
+                "MinionDamageTakenMod": [
+                    0.6
+                ],
+                "MinionMoveBonus": [
+                    40
+                ],
+                "MonsterDamageTakenMod": [
+                    1
+                ],
+                "ProcDamageModifier": [
+                    0.5
+                ],
+                "YorickGhoulDamageReductionVsTowers": [
+                    0.5
+                ],
+                "YorickGhoulLeashRange": [
+                    1600
+                ],
+                "YorickGhoulSpawnDelay": [
+                    1
+                ],
+                "YorickPassiveGhoulMax": [
+                    4
+                ]
+            },
+            "formulas": {
+                "AOEDamageModifier": {
+                    "text": "66–32% (Szint 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.66,
+                                0.64,
+                                0.62,
+                                0.6,
+                                0.58,
+                                0.56,
+                                0.54,
+                                0.52,
+                                0.5,
+                                0.48,
+                                0.46,
+                                0.44,
+                                0.42,
+                                0.4,
+                                0.38,
+                                0.36,
+                                0.34,
+                                0.32
+                            ]
+                        }
+                    ]
+                },
+                "BonusAttackSpeed": {
+                    "text": "0.08–0.8 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.110494,
+                                0.142471,
+                                0.175929,
+                                0.210871,
+                                0.247294,
+                                0.2852,
+                                0.324588,
+                                0.365459,
+                                0.407812,
+                                0.451647,
+                                0.496965,
+                                0.543765,
+                                0.592047,
+                                0.641812,
+                                0.693059,
+                                0.745788,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulDamage": {
+                    "text": "15–100 (Szint 1–18) (+20% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "levels": [
+                                15,
+                                18.6,
+                                22.375,
+                                26.325,
+                                30.45,
+                                34.75,
+                                39.225,
+                                43.875,
+                                48.7,
+                                53.7,
+                                58.875,
+                                64.225,
+                                69.75,
+                                75.45,
+                                81.325,
+                                87.375,
+                                93.6,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% bónusz sebzés",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveGhoulHealth": {
+                    "text": "100–300 (Szint 1–18) (+15% bónusz életerő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                108.471,
+                                117.353,
+                                126.647,
+                                136.353,
+                                146.471,
+                                157,
+                                167.941,
+                                179.294,
+                                191.059,
+                                203.235,
+                                215.824,
+                                228.824,
+                                242.235,
+                                256.059,
+                                270.294,
+                                284.941,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "15% bónusz életerő",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassiveSpawnThreshold": {
+                    "text": "8–2 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                8,
+                                7,
+                                7,
+                                6,
+                                6,
+                                5,
+                                5,
+                                4,
+                                4,
+                                3,
+                                3,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "YorickGhoulDamageReductionVsTowers": [
+                            0.3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "YorickQ",
+            "name": "Utolsó rítus",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "summary": "Yorick a következő támadásával bónusz sebzést okoz, és életerőt nyer vissza. Ha a célpont egy hős vagy egy nagy szörny, vagy ha a célpont meghal, egy sír marad utána.",
+            "description": "Yorick következő támadása további 30/50/70/90/110 (+50% sebzés) fizikai sebzést okoz, és visszatölt 10–68 (Szint 1–18) plusz a hiányzó életereje 6/7/8/9/10%-ának megfelelő életerőt (minionok ellen ez 50%-kal csökken). Ha ez a támadás eltalál egy hőst vagy nagy szörnyet, illetve végez a célponttal, az egy sírt hagy hátra.\nHa 3 vagy több sír van a közelben, és Yorick már elsütötte ezt a képességet, újraaktiválhatja azt, hogy Ködjárókat támasszon fel a közeli sírokból.",
+            "details": "Ez a képesség sebzés esetén aktiválja a varázslati hatásokat.",
+            "markup": "Yorick következő támadása további <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+50% sebzés)</number> fizikai sebzést</physicalDamage> okoz, és visszatölt <healing><number of=\"QHeal\">10–68 (Szint 1–18)</number> plusz a hiányzó életereje <number of=\"MissingHealthRatio\" unit=\"%\">6/7/8/9/10%</number>-ának megfelelő életerőt</healing> (minionok ellen ez <number of=\"HealReduction\" unit=\"%\">50%</number>-kal csökken). Ha ez a támadás eltalál egy hőst vagy nagy szörnyet, illetve végez a célponttal, az egy sírt hagy hátra.<br><br>Ha 3 vagy több sír van a közelben, és Yorick már elsütötte ezt a képességet, <recast>újraaktiválhatja</recast> azt, hogy <keywordMajor>Ködjárókat</keywordMajor> támasszon fel a közeli sírokból.",
+            "levelUp": [
+                {
+                    "name": "Bónusz sebzés",
+                    "text": "30/50/70/90/110"
+                },
+                {
+                    "name": "Gyógyítás",
+                    "text": "6/7/8/9/10%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70,
+                    90,
+                    110
+                ],
+                "BonusDamageAD": [
+                    0.5
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "CherryGhoulPassiveSpawnRate": [
+                    8
+                ],
+                "HealReduction": [
+                    50
+                ],
+                "MissingHealthRatio": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ]
+            },
+            "formulas": {
+                "BonusDamage": {
+                    "text": "30/50/70/90/110 (+50% sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70,
+                                90,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% sebzés",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "QHeal": {
+                    "text": "10–68 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12,
+                                14,
+                                16,
+                                18,
+                                20,
+                                23,
+                                26,
+                                29,
+                                32,
+                                35,
+                                38,
+                                43,
+                                48,
+                                53,
+                                58,
+                                63,
+                                68
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% sebzés",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yorick következő támadása további 30/50/70/90/110 (+30% sebzés) fizikai sebzést okoz, és visszatölt 10–68 (Szint 1–18) plusz a hiányzó életereje 4/5/6/7/8%-ának megfelelő életerőt (minionok ellen ez 50%-kal csökken). Ha ez a támadás eltalál egy hőst vagy nagy szörnyet, illetve végez a célponttal, az egy sírt hagy hátra.\nHa 3 vagy több sír van a közelben, és Yorick már elsütötte ezt a képességet, újraaktiválhatja azt, hogy Ködjárókat támasszon fel a közeli sírokból.",
+                    "markup": "Yorick következő támadása további <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% sebzés)</number> fizikai sebzést</physicalDamage> okoz, és visszatölt <healing><number of=\"QHeal\">10–68 (Szint 1–18)</number> plusz a hiányzó életereje <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number>-ának megfelelő életerőt</healing> (minionok ellen ez <number of=\"HealReduction\" unit=\"%\">50%</number>-kal csökken). Ha ez a támadás eltalál egy hőst vagy nagy szörnyet, illetve végez a célponttal, az egy sírt hagy hátra.<br><br>Ha 3 vagy több sír van a közelben, és Yorick már elsütötte ezt a képességet, <recast>újraaktiválhatja</recast> azt, hogy <keywordMajor>Ködjárókat</keywordMajor> támasszon fel a közeli sírokból."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusDamageAD": [
+                            0.3
+                        ],
+                        "MissingHealthRatio": [
+                            4,
+                            5,
+                            6,
+                            7,
+                            8
+                        ]
+                    },
+                    "formulas": {
+                        "BonusDamage": {
+                            "text": "30/50/70/90/110 (+30% sebzés)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        50,
+                                        70,
+                                        90,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "30% sebzés",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Yorick következő támadása további 30/50/70/90/110 (+30% sebzés) fizikai sebzést okoz, és visszatölt 10–68 (Szint 1–18) plusz a hiányzó életereje 4/5/6/7/8%-ának megfelelő életerőt (minionok ellen ez 50%-kal csökken). Ha ez a támadás eltalál egy hőst vagy nagy szörnyet, illetve végez a célponttal, az egy sírt hagy hátra.\nHa 3 vagy több sír van a közelben, és Yorick már elsütötte ezt a képességet, újraaktiválhatja azt, hogy Ködjárókat támasszon fel a közeli sírokból.",
+                    "markup": "Yorick következő támadása további <physicalDamage><number of=\"BonusDamage\">30/50/70/90/110 (+30% sebzés)</number> fizikai sebzést</physicalDamage> okoz, és visszatölt <healing><number of=\"QHeal\">10–68 (Szint 1–18)</number> plusz a hiányzó életereje <number of=\"MissingHealthRatio\" unit=\"%\">4/5/6/7/8%</number>-ának megfelelő életerőt</healing> (minionok ellen ez <number of=\"HealReduction\" unit=\"%\">50%</number>-kal csökken). Ha ez a támadás eltalál egy hőst vagy nagy szörnyet, illetve végez a célponttal, az egy sírt hagy hátra.<br><br>Ha 3 vagy több sír van a közelben, és Yorick már elsütötte ezt a képességet, <recast>újraaktiválhatja</recast> azt, hogy <keywordMajor>Ködjárókat</keywordMajor> támasszon fel a közeli sírokból."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "Q",
+                    "spell": "YorickQ2",
+                    "name": "Ébredés",
+                    "icon": "game/assets/characters/yorick/hud/icons2d/yorick_q2.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        5
+                    ],
+                    "costText": "Nincs költsége",
+                    "range": [
+                        1000
+                    ],
+                    "description": "Yorick Ködjárókat támaszt fel a közeli sírokból.",
+                    "markup": "Yorick <keywordMajor>Ködjárókat</keywordMajor> támaszt fel a közeli sírokból.",
+                    "castTime": 0,
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "YorickW",
+            "name": "Sötét menet",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_w.png",
+            "ranks": 5,
+            "cooldown": [
+                20,
+                18,
+                16,
+                14,
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Yorick egy lerombolható falat idéz meg a kijelölt helyen, hogy akadályozza az ellenfelek mozgását.",
+            "description": "Yorick szellemekből álló falat idéz, amely elállja az ellenfelek útját, de a szövetségeseket nem akadályozza. A fal 2/2/3/3/4 életerővel rendelkezik, és 4 másodperc után eltűnik.",
+            "markup": "Yorick szellemekből álló falat idéz, amely elállja az ellenfelek útját, de a szövetségeseket nem akadályozza. A fal <healing><number of=\"WallHealthTooltip\">2/2/3/3/4</number> életerővel</healing> rendelkezik, és <number of=\"CircleDuration\">4</number> másodperc után eltűnik.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "20/18/16/14/12"
+                },
+                {
+                    "name": "Életerő",
+                    "text": "2/2/3/3/4"
+                }
+            ],
+            "values": {
+                "CircleDuration": [
+                    4
+                ],
+                "Delay": [
+                    0.75
+                ],
+                "GhoulNumber": [
+                    18
+                ],
+                "HPBonus": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    2
+                ],
+                "WallHealthTooltip": [
+                    2,
+                    2,
+                    3,
+                    3,
+                    4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "YorickE",
+            "name": "A gyász köde",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Yorick egy Fekete Ködből formált gömböt hajít el, amely lelassítja és megjelöli az ellenfeleket, valamint csökkenti a páncéljukat. A megidézett egységek mozgási sebességre tesznek szert a megjelölt célpontok irányába haladva.",
+            "description": "Yorick egy Fekete Ködből formált gömböt hajít el, amely a maximális életerővel arányosan 6/6.5/7/7.5/8% (+3% / 100 varázserő) varázssebzést okoz, 1.5 másodpercre 30%-kal lelassítja a célpontot, valamint 4 másodpercre megjelöli a hősöket és a szörnyeket. A megjelölt ellenfelek folyamatosan Ködjárókat támasztanak fel a közeli sírokból (de legfeljebb 4 Ködjárót), és 13/16/19/22/25%-kal csökken a páncéljuk.\nYorick és az általa megidézett egységek 18/21/24/27/30% mozgási sebességet kapnak a megjelölt célpont felé haladva. A Ködjárók egyszer az előlük elmenekülő megjelölt ellenfelekre ugranak.",
+            "details": "Ösvényes minionoknak legalább 70/105/140/175/210 (+100% varázserő) varázssebzést okoz.\nDzsungelszörnyeknek legfeljebb 50/75/100/125/150 (+100% varázserő) varázssebzést okoz.",
+            "markup": "Yorick egy Fekete Ködből formált gömböt hajít el, amely <magicDamage>a maximális életerővel arányosan <number of=\"Calc_HealthDamage\" times=\"100\" unit=\"%\">6/6.5/7/7.5/8% (+3% / 100 varázserő)</number> varázssebzést</magicDamage> okoz, <number of=\"SlowDuration\">1.5</number> másodpercre <number of=\"Calc_Slow\" times=\"100\" unit=\"%\">30%</number>-kal <status>lelassítja</status> a célpontot, valamint <number of=\"MarkDuration\">4</number> másodpercre megjelöli a hősöket és a szörnyeket. A megjelölt ellenfelek folyamatosan Ködjárókat <spellName>támasztanak fel</spellName> a közeli sírokból (de legfeljebb <number of=\"YorickPassive:YorickPassiveGhoulMax\">4</number> Ködjárót), és <scaleArmor><number of=\"ArmorShred\" times=\"100\" unit=\"%\">13/16/19/22/25%</number>-kal csökken a páncéljuk</scaleArmor>.<br><br>Yorick és az általa megidézett egységek <speed><number of=\"HasteAmount\" times=\"100\" unit=\"%\">18/21/24/27/30%</number> mozgási sebességet</speed> kapnak a megjelölt célpont felé haladva. A <keywordMajor>Ködjárók</keywordMajor> egyszer az előlük elmenekülő megjelölt ellenfelekre ugranak.",
+            "levelUp": [
+                {
+                    "name": "Páncélcsökkentés %",
+                    "text": "13/16/19/22/25%"
+                },
+                {
+                    "name": "Mozgási sebesség",
+                    "text": "18/21/24/27/30%"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "Mana költség",
+                    "text": "50/55/60/65/70"
+                },
+                {
+                    "name": "Max. életerővel arányos sebzés",
+                    "text": "6/6.5/7/7.5/8%"
+                }
+            ],
+            "values": {
+                "ArmorShred": [
+                    0.13,
+                    0.16,
+                    0.19,
+                    0.22,
+                    0.25
+                ],
+                "HasteAmount": [
+                    0.18,
+                    0.21,
+                    0.24,
+                    0.27,
+                    0.3
+                ],
+                "HealthAPRatio": [
+                    0.03
+                ],
+                "HealthDamage": [
+                    6,
+                    6.5,
+                    7,
+                    7.5,
+                    8
+                ],
+                "MarkDuration": [
+                    4
+                ],
+                "MarkRange": [
+                    1500
+                ],
+                "MinimumMinionDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "MonsterMaxDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "SlowAmount": [
+                    0.3
+                ],
+                "SlowDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Calc_HealthDamage": {
+                    "text": "6/6.5/7/7.5/8% (+3% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06,
+                                0.065,
+                                0.07,
+                                0.075,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 varázserő",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MinimumDamage": {
+                    "text": "70/105/140/175/210 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_MonsterCapDamage": {
+                    "text": "50/75/100/125/150 (+100% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% varázserő",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "Calc_Slow": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickPassive:YorickPassiveGhoulMax": {
+                    "text": "4",
+                    "parts": [
+                        {
+                            "values": [
+                                4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "GhoulBonusDamage": [
+                            0.15
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "YorickEMissile",
+                    "speed": 1800,
+                    "width": 80,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "YorickR",
+            "name": "Árnyak himnusza",
+            "icon": "game/assets/characters/yorick/hud/icons2d/yorick_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                130,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Yorick megidézi a Köd Asszonyát, akinek célpontjai ellen bónusz sebzést okoz. A Köd Asszonya ezenkívül automatikusan Ködjáróként támasztja fel a halott ellenfeleket.",
+            "description": "Yorick megidézi a Köd Asszonyát, aki 1050–3200 (Szint 1–18) (+60% bónusz életerő) életerővel és 50/75/100 (+30% bónusz sebzés) varázssebzéssel rendelkezik, valamint 2/3/4 Ködjárót. A Köd Asszonya automatikusan Ködjáróként támasztja fel a közeli halott ellenfeleket, és a támadásaival megjelöli az ellenséges hősöket. Amikor Yorick megsebzi a Köd Asszonyának célpontját, a célpont maximális életerejének 2/2.5/3%-ával egyenlő varázssebzést okoz.\n10 másodperc elteltével Yorick a képesség újraaktiválásával szabadon engedi a Köd Asszonyát, ezzel elküldve őt a legközelebbi ösvényre.",
+            "details": "A Köd Asszonya\n30–90 (Szint 1–18) páncél\n30–90 (Szint 1–18) varázsellenállás\n30% elszenvedett sebzés az ösvénybeli minionoktól",
+            "markup": "Yorick megidézi a <keywordMajor>Köd Asszonyát</keywordMajor>, aki <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Szint 1–18) (+60% bónusz életerő)</number> életerővel</healing> és <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% bónusz sebzés)</number> varázssebzéssel</magicDamage> rendelkezik, valamint <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>Ködjárót</keywordMajor>. A <keywordMajor>Köd Asszonya</keywordMajor> automatikusan <keywordMajor>Ködjáróként</keywordMajor> támasztja fel a közeli halott ellenfeleket, és a támadásaival megjelöli az ellenséges hősöket. Amikor Yorick megsebzi a <keywordMajor>Köd Asszonyának</keywordMajor> célpontját, a <magicDamage>célpont maximális életerejének <number of=\"RMarkDamagePercent\" unit=\"%\">2/2.5/3%</number>-ával egyenlő varázssebzést</magicDamage> okoz.<br><br>10 másodperc elteltével Yorick a képesség <recast>újraaktiválásával</recast> szabadon engedi a <keywordMajor>Köd Asszonyát</keywordMajor>, ezzel elküldve őt a legközelebbi ösvényre.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "50/75/100"
+                },
+                {
+                    "name": "Jel sebzése",
+                    "text": "2/2.5/3%"
+                },
+                {
+                    "name": "Ködjárók",
+                    "text": "2/3/4"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "160/130/100"
+                }
+            ],
+            "values": {
+                "MaidenADRatio": [
+                    0.3
+                ],
+                "MaidenHealthRatio": [
+                    0.6
+                ],
+                "MinionDamageTakenModifier": [
+                    0.3
+                ],
+                "RBigGhoulBonusAD": [
+                    50,
+                    75,
+                    100
+                ],
+                "RControlTime": [
+                    25000
+                ],
+                "RGhoulNumbers": [
+                    2,
+                    3,
+                    4
+                ],
+                "RMarkDamagePercent": [
+                    2,
+                    2.5,
+                    3
+                ],
+                "RMarkMaxDamage": [
+                    30
+                ],
+                "RRadius": [
+                    700
+                ],
+                "RSummonDelay": [
+                    1
+                ]
+            },
+            "formulas": {
+                "YorickBigGhoulDamage": {
+                    "text": "50/75/100 (+30% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "30% bónusz sebzés",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "YorickBigGhoulHealth": {
+                    "text": "1050–3200 (Szint 1–18) (+60% bónusz életerő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1050,
+                                1150,
+                                1250,
+                                1350,
+                                1450,
+                                1650,
+                                1850,
+                                2050,
+                                2250,
+                                2450,
+                                2700,
+                                2950,
+                                3200
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "60% bónusz életerő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "YorickMaidenResists": {
+                    "text": "30–90 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "SWIFTPLAY": {
+                    "values": {
+                        "RMarkDamagePercent": [
+                            1.5,
+                            1.75,
+                            2
+                        ]
+                    },
+                    "description": "Yorick megidézi a Köd Asszonyát, aki 1050–3200 (Szint 1–18) (+60% bónusz életerő) életerővel és 50/75/100 (+30% bónusz sebzés) varázssebzéssel rendelkezik, valamint 2/3/4 Ködjárót. A Köd Asszonya automatikusan Ködjáróként támasztja fel a közeli halott ellenfeleket, és a támadásaival megjelöli az ellenséges hősöket. Amikor Yorick megsebzi a Köd Asszonyának célpontját, a célpont maximális életerejének 1.5/1.75/2%-ával egyenlő varázssebzést okoz.\n10 másodperc elteltével Yorick a képesség újraaktiválásával szabadon engedi a Köd Asszonyát, ezzel elküldve őt a legközelebbi ösvényre.",
+                    "markup": "Yorick megidézi a <keywordMajor>Köd Asszonyát</keywordMajor>, aki <healing><number of=\"YorickBigGhoulHealth\">1050–3200 (Szint 1–18) (+60% bónusz életerő)</number> életerővel</healing> és <magicDamage><number of=\"YorickBigGhoulDamage\">50/75/100 (+30% bónusz sebzés)</number> varázssebzéssel</magicDamage> rendelkezik, valamint <number of=\"RGhoulNumbers\">2/3/4</number> <keywordMajor>Ködjárót</keywordMajor>. A <keywordMajor>Köd Asszonya</keywordMajor> automatikusan <keywordMajor>Ködjáróként</keywordMajor> támasztja fel a közeli halott ellenfeleket, és a támadásaival megjelöli az ellenséges hősöket. Amikor Yorick megsebzi a <keywordMajor>Köd Asszonyának</keywordMajor> célpontját, a <magicDamage>célpont maximális életerejének <number of=\"RMarkDamagePercent\" unit=\"%\">1.5/1.75/2%</number>-ával egyenlő varázssebzést</magicDamage> okoz.<br><br>10 másodperc elteltével Yorick a képesség <recast>újraaktiválásával</recast> szabadon engedi a <keywordMajor>Köd Asszonyát</keywordMajor>, ezzel elküldve őt a legközelebbi ösvényre."
+                }
+            },
+            "castTime": 0.5,
+            "castRange": [
+                600
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Idézés",
+        "Párbajhős"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01469
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "YorickBasicAttack",
+            "probability": 1,
+            "castTime": 0.33,
+            "totalTime": 1.6,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "YorickCritAttack",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

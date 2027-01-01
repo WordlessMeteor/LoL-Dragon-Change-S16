@@ -1,0 +1,788 @@
+{
+    "id": 103,
+    "alias": "Ahri",
+    "name": "Άρι",
+    "title": "η Αλεπού με τις Εννιά Ουρές",
+    "roles": [
+        "mage",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/103.png",
+    "resource": "Μάνα",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 21,
+        "armorPerLevel": 4.2,
+        "attackDamage": 53,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.668,
+        "attackSpeedPerLevel": 2.2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 104,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 330,
+        "selectionHeight": 135,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AhriPassive",
+            "name": "Ψυχοφάγος",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_passive.png",
+            "ranks": 1,
+            "summary": "Αφού εκτελέσει 9 υπηρέτες ή τέρατα, η Άρι θεραπεύεται.\nΑφού εκτελέσει έναν αντίπαλο Ήρωα, η Άρι θεραπεύεται για ακόμα περισσότερο.",
+            "description": "Οι εκτελέσεις Υπηρετών ή Τεράτων δίνουν στην Άρι ένα Θραύσμα Ουσίας. Αφού αποκτήσει 9 Θραύσματα, η Άρι τα καταναλώνει για να ανακτήσει 35–95 (Επίπεδο 1–18) (+20% Ισχύος Ικανότητας) Ζωή.\nΌταν η Άρι εξοντώσει έναν εχθρό εντός 3 δευτ. που του έχει κάνει ζημιά, καταναλώνει την Ουσία του ανακτώντας 75–165 (Επίπεδο 1–18) (+30% Ισχύος Ικανότητας) Ζωή.",
+            "markup": "Οι εκτελέσεις Υπηρετών ή Τεράτων δίνουν στην Άρι ένα Θραύσμα Ουσίας. Αφού αποκτήσει <number of=\"MaxStacks\">9</number> Θραύσματα, η Άρι τα καταναλώνει για να <healing>ανακτήσει <number of=\"MinionHeal\">35–95 (Επίπεδο 1–18) (+20% Ισχύος Ικανότητας)</number> Ζωή</healing>.<br><br>Όταν η Άρι εξοντώσει έναν εχθρό εντός <number of=\"TakedownWindow\">3</number> δευτ. που του έχει κάνει ζημιά, καταναλώνει την Ουσία του <healing>ανακτώντας <number of=\"ChampionHeal\">75–165 (Επίπεδο 1–18) (+30% Ισχύος Ικανότητας)</number> Ζωή</healing>.",
+            "values": {
+                "MaxStacks": [
+                    9
+                ],
+                "TakedownWindow": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "75–165 (Επίπεδο 1–18) (+30% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "levels": [
+                                75,
+                                80.2941,
+                                85.5882,
+                                90.8824,
+                                96.1765,
+                                101.471,
+                                106.765,
+                                112.059,
+                                117.353,
+                                122.647,
+                                127.941,
+                                133.235,
+                                138.529,
+                                143.824,
+                                149.118,
+                                154.412,
+                                159.706,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "MinionHeal": {
+                    "text": "35–95 (Επίπεδο 1–18) (+20% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "levels": [
+                                35,
+                                38.5294,
+                                42.0588,
+                                45.5882,
+                                49.1176,
+                                52.6471,
+                                56.1765,
+                                59.7059,
+                                63.2353,
+                                66.7647,
+                                70.2941,
+                                73.8235,
+                                77.3529,
+                                80.8824,
+                                84.4118,
+                                87.9412,
+                                91.4706,
+                                95
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% Ισχύος Ικανότητας",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "AhriPassiveMissile",
+                    "movement": "accelerating",
+                    "speed": 1800,
+                    "minSpeed": 1200,
+                    "maxSpeed": 8000,
+                    "acceleration": 800,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "AhriQ",
+            "name": "Σφαίρα της Παραπλάνησης",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                55,
+                65,
+                75,
+                85,
+                95
+            ],
+            "costText": "55/65/75/85/95 Μάνα",
+            "range": [
+                970
+            ],
+            "summary": "Η Άρι εξαπολύει και τραβά πίσω τη σφαίρα της, προκαλώντας Μαγική Ζημιά όταν φεύγει και Πραγματική Ζημιά όταν επιστρέφει.",
+            "description": "Η Άρι εξαπολύει και μετά τραβά πίσω τη σφαίρα της, προκαλώντας 35/60/85/110/135 (+50% Ισχύος Ικανότητας) Μαγική Ζημιά όταν φεύγει και 35/60/85/110/135 (+50% Ισχύος Ικανότητας) Πραγματική Ζημιά όταν επιστρέφει.",
+            "markup": "Η Άρι εξαπολύει και μετά τραβά πίσω τη σφαίρα της, προκαλώντας <magicDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> όταν φεύγει και <trueDamage><number of=\"TotalDamage\">35/60/85/110/135 (+50% Ισχύος Ικανότητας)</number> Πραγματική Ζημιά</trueDamage> όταν επιστρέφει.",
+            "levelUp": [
+                {
+                    "name": "Κόστος Μάνα",
+                    "text": "55/65/75/85/95"
+                },
+                {
+                    "name": "Ζημιά",
+                    "text": "35/60/85/110/135"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    35,
+                    60,
+                    85,
+                    110,
+                    135
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "35/60/85/110/135 (+50% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                60,
+                                85,
+                                110,
+                                135
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% Ισχύος Ικανότητας",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriQMissile",
+                    "movement": "accelerating",
+                    "speed": 2500,
+                    "width": 100,
+                    "minSpeed": 400,
+                    "maxSpeed": 2500,
+                    "acceleration": -3200,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "AhriQReturnMissile",
+                    "movement": "accelerating",
+                    "speed": 60,
+                    "width": 100,
+                    "minSpeed": 60,
+                    "maxSpeed": 2600,
+                    "acceleration": 1900,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                970
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AhriW",
+            "name": "Αλεπύρ",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_w.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Μάνα",
+            "range": [
+                700
+            ],
+            "summary": "Η Άρι αποκτά αυξημένη Ταχύτητα Κίνησης για σύντομο χρονικό διάστημα και εξαπολύει τρεις σφαίρες Αλεπυρός, οι οποίες αναζητούν και επιτίθενται στους κοντινούς εχθρούς της.",
+            "description": "Η Άρι εξαπολύει 3 σφαίρες Αλεπυρός που αναζητούν κοντινούς εχθρούς και προκαλούν 40/60/80/100/120 (+40% Ισχύος Ικανότητας) Μαγική Ζημιά, η οποία μειώνεται σε 16/24/32/40/48 (+16% Ισχύος Ικανότητας) ζημιά μετά την πρώτη βολή. Επίσης, αποκτά 40% Ταχύτητα Κίνησης που μηδενίζεται σταδιακά μέσα σε 2 δευτ.",
+            "details": "Οι σφαίρες Αλεπυρός δίνουν προτεραιότητα στους Ήρωες που έχουν χτυπηθεί από την ικανότητα Γοητεία, στους εχθρούς στους οποίους έχει επιτεθεί ήδη η Άρι και, τέλος, σε άλλους Ήρωες. Οι υπηρέτες με Ζωή λιγότερη από 20% δέχονται 200% ζημιά.",
+            "markup": "Η Άρι εξαπολύει 3 σφαίρες Αλεπυρός που αναζητούν κοντινούς εχθρούς και προκαλούν <magicDamage><number of=\"SingleFireDamage\">40/60/80/100/120 (+40% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>, η οποία μειώνεται σε <magicDamage><number of=\"MultiFireDamage\">16/24/32/40/48 (+16% Ισχύος Ικανότητας)</number> ζημιά</magicDamage> μετά την πρώτη βολή. Επίσης, αποκτά <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">40%</number> Ταχύτητα Κίνησης</speed> που μηδενίζεται σταδιακά μέσα σε <number of=\"MovementSpeedDuration\">2</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "40/60/80/100/120"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "AcquisitionRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    40,
+                    60,
+                    80,
+                    100,
+                    120
+                ],
+                "BonusAcquisitionRange": [
+                    725
+                ],
+                "FlameDuration": [
+                    2.5
+                ],
+                "InitialDelay": [
+                    0.25
+                ],
+                "MinionBonusDamageMultiplier": [
+                    2
+                ],
+                "MinionBonusDamageThreshold": [
+                    0.2
+                ],
+                "MovementSpeed": [
+                    0.4
+                ],
+                "MovementSpeedDuration": [
+                    2
+                ],
+                "OrbitRadius": [
+                    150
+                ],
+                "RepeatDamageMod": [
+                    0.4
+                ],
+                "SecondaryDelay": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "MultiFireDamage": {
+                    "text": "16/24/32/40/48 (+16% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                24,
+                                32,
+                                40,
+                                48
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "16% Ισχύος Ικανότητας",
+                            "values": [
+                                0.16
+                            ]
+                        }
+                    ]
+                },
+                "SingleFireDamage": {
+                    "text": "40/60/80/100/120 (+40% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                60,
+                                80,
+                                100,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% Ισχύος Ικανότητας",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriWDamageMissile",
+                    "movement": "variable",
+                    "speed": 1400,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "AhriWMissile",
+                    "movement": "circle",
+                    "castRange": [
+                        300
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AhriE",
+            "name": "Γοητεία",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Μάνα",
+            "range": [
+                975
+            ],
+            "summary": "Η Άρι στέλνει ένα φιλί που προκαλεί ζημιά και γοητεύει τον εχθρό που θα πετύχει, σταματώντας άμεσα τις ικανότητες κίνησής του και αναγκάζοντάς τον να κινηθεί προς το μέρος της χωρίς να την απειλεί.",
+            "description": "Η Άρι στέλνει ένα φιλί που Γοητεύει τον πρώτο εχθρό που χτυπά για 1.2/1.35/1.5/1.65/1.8 δευτ. και προκαλεί 80/120/160/200/240 (+85% Ισχύος Ικανότητας) Μαγική Ζημιά.",
+            "details": "Αυτή η Ικανότητα Ρίχνει κάτω τους αντιπάλους.",
+            "markup": "Η Άρι στέλνει ένα φιλί που <status>Γοητεύει</status> τον πρώτο εχθρό που χτυπά για <number of=\"CharmDuration\">1.2/1.35/1.5/1.65/1.8</number> δευτ. και προκαλεί <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+85% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Διάρκεια",
+                    "text": "1.2/1.35/1.5/1.65/1.8"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.85
+                ],
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CharmDuration": [
+                    1.2,
+                    1.35,
+                    1.5,
+                    1.65,
+                    1.8
+                ],
+                "SlowPercent": [
+                    -0.65
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+85% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% Ισχύος Ικανότητας",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AhriEMissile",
+                    "speed": 1550,
+                    "width": 60,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                975
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AhriR",
+            "name": "Πνευματική Ορμή",
+            "icon": "game/assets/characters/ahri/hud/icons2d/icons_ahri_r.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Μάνα",
+            "range": [
+                450
+            ],
+            "summary": "Η Άρι ορμά προς τα εμπρός και εκτοξεύει πνευματικές βολές, προκαλώντας ζημιά σε κοντινούς εχθρούς Η Πνευματική Ορμή μπορεί να χρησιμοποιηθεί έως και τρεις φορές προτού ξεκινήσει ο Χρόνος Επαναφόρτισης, και αποκτά επιπλέον νέες χρήσεις όταν εκτελεί αντίπαλους Ήρωες.",
+            "description": "Η Άρι εφορμά γρήγορα και εκτοξεύει 3 πνευματικές βολές σε κοντινούς εχθρούς, δίνοντας προτεραιότητα σε Ήρωες. Αυτές οι βολές προκαλούν 75/125/175 (+35% Ισχύος Ικανότητας) Μαγική Ζημιά η καθεμία. Η Πνευματική Ορμή μπορεί να κάνει Νέα Χρήση έως 2 ακόμα φορές εντός 15 δευτ.\nΌταν καταναλώνει την ουσία ενός αντίπαλου Ήρωα με τον Ψυχοφάγο σε αυτό το διάστημα, επεκτείνει το παράθυρο νέας χρήσης κατά έως και 10 δευτ. και δίνει μια επιπλέον νέα χρήση Πνευματικής Ορμής (έως και 3 αποθηκευμένες).",
+            "markup": "Η Άρι εφορμά γρήγορα και εκτοξεύει <number of=\"RMaxTargetsPerCast\">3</number> πνευματικές βολές σε κοντινούς εχθρούς, δίνοντας προτεραιότητα σε Ήρωες. Αυτές οι βολές προκαλούν <magicDamage><number of=\"RCalculatedDamage\">75/125/175 (+35% Ισχύος Ικανότητας)</number> Μαγική Ζημιά</magicDamage> η καθεμία. Η <spellName>Πνευματική Ορμή</spellName> μπορεί να κάνει <recast>Νέα Χρήση</recast> έως 2 ακόμα φορές εντός <number of=\"RRecastWindow\">15</number> δευτ.<br><br>Όταν καταναλώνει την ουσία ενός αντίπαλου Ήρωα με τον <spellName>Ψυχοφάγο</spellName> σε αυτό το διάστημα, επεκτείνει το παράθυρο νέας χρήσης κατά έως και <number of=\"PDurationExtension\">10</number> δευτ. και δίνει μια επιπλέον νέα χρήση <spellName>Πνευματικής Ορμής</spellName> (έως και <number of=\"RMaxCasts\">3</number> αποθηκευμένες).",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "75/125/175"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "PDurationExtension": [
+                    10
+                ],
+                "RAPCoefficient": [
+                    0.35
+                ],
+                "RAcquisitionRange": [
+                    600
+                ],
+                "RBaseDamage": [
+                    75,
+                    125,
+                    175
+                ],
+                "RBaseDashSpeed": [
+                    1200
+                ],
+                "RDashCooldown": [
+                    1
+                ],
+                "RDashDistance": [
+                    500
+                ],
+                "RMaxCasts": [
+                    3
+                ],
+                "RMaxTargetsPerCast": [
+                    3
+                ],
+                "RRecastWindow": [
+                    15
+                ],
+                "RResetCasts": [
+                    1
+                ]
+            },
+            "formulas": {
+                "RCalculatedDamage": {
+                    "text": "75/125/175 (+35% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% Ισχύος Ικανότητας",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RResetCasts": [
+                            2
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "AhriRMissile",
+                    "speed": 1400,
+                    "castRange": [
+                        800
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Κινητικότητα",
+        "Άμεση Ζημιά"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.05421
+        }
+    ],
+    "attack": {
+        "castTime": 0.2994012,
+        "missileSpeed": 1750
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AhriBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "critical",
+            "spell": "AhriCritAttack",
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        },
+        {
+            "kind": "extra",
+            "spell": "AhriBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1750,
+            "missileSpeed": 1750
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

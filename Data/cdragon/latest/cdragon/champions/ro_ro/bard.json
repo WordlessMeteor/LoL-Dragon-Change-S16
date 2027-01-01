@@ -1,0 +1,1365 @@
+{
+    "id": 432,
+    "alias": "Bard",
+    "name": "Bard",
+    "title": "ocrotitorul misterelor",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/432.png",
+    "resource": "Mană",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 32,
+        "armorPerLevel": 4.7,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3,
+        "attackRange": 500,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.658,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 103,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 350,
+        "manaPerLevel": 50,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 335,
+        "selectionHeight": 302.7778,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "BardPTooltip_D_nS",
+            "name": "Chemarea rătăcirii",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_passive.png",
+            "ranks": 1,
+            "summary": "Mipi: Bard atrage spirite micuțe care îi intensifică atacurile de bază pentru a provoca daune magice bonus. După ce Bard adună suficienți clopoței, și mipii săi vor provoca daune într-o zonă și vor încetini inamicii loviți.\nClopoței: pe hartă apar la întâmplare clopoței străvechi care pot fi adunați de Bard. Aceștia oferă experiență, refac mană și oferă viteză de mișcare în afara luptei.",
+            "description": "Bard atrage clopoței aleatorii de pe hartă. Când Bard se apropie de un clopoțel, îl colectează, primind 24% viteză de mișcare (efectul se cumulează de maximum 10 ori) în afara luptei timp de 20 secunde, @f1@ experiență și refăcându-și 12% din mana maximă.\nBard atrage un mip la fiecare @f5@ secunde (maximum @f4@). Atacurile lui Bard consumă un mip pentru a provoca daune magice suplimentare în valoare de 30 (+40% AP) + 6 per 5 clopoței, plus efecte suplimentare în funcție de numărul clopoțeilor colectați.",
+            "details": "Timpul de generare și numărul maxim al mipilor se îmbunătățesc în funcție de numărul clopoțeilor.\nLa 5 clopoței, mipii încetinesc cu @f2@% timp de 1 secundă.\nLa 15 clopoței, mipii lovesc într-o zonă din jurul și din spatele inamicului.\nLa 35 clopoței, zona este mai mare.\nViteza de mișcare se poate cumula până la 150%.\nExperiența crește cu 1 pe minut după 5 minute.",
+            "markup": "Bard atrage <font color='#cccc00'>clopoței</font> aleatorii de pe hartă. Când Bard se apropie de un <font color='#cccc00'>clopoțel</font>, îl colectează, primind <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> viteză de mișcare</speed> (efectul se cumulează de maximum <number of=\"MaxSpeedStacks\">10</number> ori) în afara luptei timp de <number of=\"SpeedStackDuration\">20</number> secunde, @f1@ experiență și refăcându-și <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> din mana maximă</scaleMana>.<br><br>Bard atrage un <font color='#FF9900'>mip</font> la fiecare @f5@ secunde (maximum @f4@). Atacurile lui Bard consumă un <font color='#FF9900'>mip</font> pentru a provoca <magicDamage>daune magice suplimentare în valoare de <number of=\"MeepDamageNoChime\">30 (+40% AP)</number> + <number of=\"DamagePerCheckpoint\">6</number> per <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>clopoței</font></magicDamage>, plus efecte suplimentare în funcție de numărul <font color='#cccc00'>clopoțeilor</font> colectați.",
+            "values": {
+                "BaseMeepDamage": [
+                    30
+                ],
+                "BaseMeepSpawnCD": [
+                    8
+                ],
+                "ChimesPerUpgrade": [
+                    5
+                ],
+                "DamagePerCheckpoint": [
+                    6
+                ],
+                "MaxSpeedStacks": [
+                    10
+                ],
+                "MeepAPRatio": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SpeedStackDuration": [
+                    20
+                ],
+                "TooltipChimeDamageCheckpoint": [
+                    5
+                ],
+                "TooltipMSMax": [
+                    150
+                ],
+                "TooltipMSPerStack": [
+                    24
+                ],
+                "TooltipManaRestore": [
+                    12
+                ]
+            },
+            "formulas": {
+                "ChimesForSlowUpgrade": {
+                    "text": "5",
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashAreaUpgrade": {
+                    "text": "35",
+                    "parts": [
+                        {
+                            "values": [
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "ChimesForSplashDamageUpgrade": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "MeepDamageNoChime": {
+                    "text": "30 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard atrage clopoței aleatorii de pe hartă. Când Bard se apropie de un clopoțel, îl colectează, primind 24% viteză de mișcare (efectul se cumulează de maximum 10 ori) în afara luptei timp de 20 secunde, @f1@ experiență și refăcându-și 12% din mana maximă.\nBard atrage un mip la fiecare @f5@ secunde (maximum @f4@). Atacurile lui Bard consumă un mip pentru a provoca daune magice suplimentare în valoare de 30 (+50% AP) + 6 per 3 clopoței, plus efecte suplimentare în funcție de numărul clopoțeilor colectați.",
+                    "markup": "Bard atrage <font color='#cccc00'>clopoței</font> aleatorii de pe hartă. Când Bard se apropie de un <font color='#cccc00'>clopoțel</font>, îl colectează, primind <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> viteză de mișcare</speed> (efectul se cumulează de maximum <number of=\"MaxSpeedStacks\">10</number> ori) în afara luptei timp de <number of=\"SpeedStackDuration\">20</number> secunde, @f1@ experiență și refăcându-și <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> din mana maximă</scaleMana>.<br><br>Bard atrage un <font color='#FF9900'>mip</font> la fiecare @f5@ secunde (maximum @f4@). Atacurile lui Bard consumă un <font color='#FF9900'>mip</font> pentru a provoca <magicDamage>daune magice suplimentare în valoare de <number of=\"MeepDamageNoChime\">30 (+50% AP)</number> + <number of=\"DamagePerCheckpoint\">6</number> per <number of=\"TooltipChimeDamageCheckpoint\">3</number> <font color='#cccc00'>clopoței</font></magicDamage>, plus efecte suplimentare în funcție de numărul <font color='#cccc00'>clopoțeilor</font> colectați."
+                },
+                "BRAWL": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard atrage clopoței aleatorii de pe hartă. Când Bard se apropie de un clopoțel, îl colectează, primind 24% viteză de mișcare (efectul se cumulează de maximum 10 ori) în afara luptei timp de 20 secunde, @f1@ experiență și refăcându-și 12% din mana maximă.\nBard atrage un mip la fiecare @f5@ secunde (maximum @f4@). Atacurile lui Bard consumă un mip pentru a provoca daune magice suplimentare în valoare de 30 (+50% AP) + 6 per 5 clopoței, plus efecte suplimentare în funcție de numărul clopoțeilor colectați.",
+                    "markup": "Bard atrage <font color='#cccc00'>clopoței</font> aleatorii de pe hartă. Când Bard se apropie de un <font color='#cccc00'>clopoțel</font>, îl colectează, primind <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> viteză de mișcare</speed> (efectul se cumulează de maximum <number of=\"MaxSpeedStacks\">10</number> ori) în afara luptei timp de <number of=\"SpeedStackDuration\">20</number> secunde, @f1@ experiență și refăcându-și <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> din mana maximă</scaleMana>.<br><br>Bard atrage un <font color='#FF9900'>mip</font> la fiecare @f5@ secunde (maximum @f4@). Atacurile lui Bard consumă un <font color='#FF9900'>mip</font> pentru a provoca <magicDamage>daune magice suplimentare în valoare de <number of=\"MeepDamageNoChime\">30 (+50% AP)</number> + <number of=\"DamagePerCheckpoint\">6</number> per <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>clopoței</font></magicDamage>, plus efecte suplimentare în funcție de numărul <font color='#cccc00'>clopoțeilor</font> colectați."
+                },
+                "CHERRY": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "MeepAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard atrage clopoței aleatorii de pe hartă. Când Bard se apropie de un clopoțel, îl colectează, primind 24% viteză de mișcare (efectul se cumulează de maximum 10 ori) în afara luptei timp de 20 secunde, @f1@ experiență și refăcându-și 12% din mana maximă.\nBard atrage un mip la fiecare @f5@ secunde (maximum @f4@). Atacurile lui Bard consumă un mip pentru a provoca daune magice suplimentare în valoare de 30 (+50% AP) + 6 per 5 clopoței, plus efecte suplimentare în funcție de numărul clopoțeilor colectați.",
+                    "markup": "Bard atrage <font color='#cccc00'>clopoței</font> aleatorii de pe hartă. Când Bard se apropie de un <font color='#cccc00'>clopoțel</font>, îl colectează, primind <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> viteză de mișcare</speed> (efectul se cumulează de maximum <number of=\"MaxSpeedStacks\">10</number> ori) în afara luptei timp de <number of=\"SpeedStackDuration\">20</number> secunde, @f1@ experiență și refăcându-și <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> din mana maximă</scaleMana>.<br><br>Bard atrage un <font color='#FF9900'>mip</font> la fiecare @f5@ secunde (maximum @f4@). Atacurile lui Bard consumă un <font color='#FF9900'>mip</font> pentru a provoca <magicDamage>daune magice suplimentare în valoare de <number of=\"MeepDamageNoChime\">30 (+50% AP)</number> + <number of=\"DamagePerCheckpoint\">6</number> per <number of=\"TooltipChimeDamageCheckpoint\">5</number> <font color='#cccc00'>clopoței</font></magicDamage>, plus efecte suplimentare în funcție de numărul <font color='#cccc00'>clopoțeilor</font> colectați."
+                },
+                "KIWI": {
+                    "values": {
+                        "BaseMeepSpawnCD": [
+                            5
+                        ],
+                        "ChimesPerUpgrade": [
+                            3
+                        ],
+                        "DamagePerCheckpoint": [
+                            10
+                        ],
+                        "MeepAPRatio": [
+                            0.67
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "21",
+                            "parts": [
+                                {
+                                    "values": [
+                                        21
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "9",
+                            "parts": [
+                                {
+                                    "values": [
+                                        9
+                                    ]
+                                }
+                            ]
+                        },
+                        "MeepDamageNoChime": {
+                            "text": "30 (+67% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "67% AP",
+                                    "values": [
+                                        0.67
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard atrage clopoței aleatorii de pe hartă. Când Bard se apropie de un clopoțel, îl colectează, primind 24% viteză de mișcare (efectul se cumulează de maximum 10 ori) în afara luptei timp de 20 secunde, @f1@ experiență și refăcându-și 12% din mana maximă.\nBard atrage un mip la fiecare @f5@ secunde (maximum @f4@). Atacurile lui Bard consumă un mip pentru a provoca daune magice suplimentare în valoare de 30 (+67% AP) + 10 per 3 clopoței, plus efecte suplimentare în funcție de numărul clopoțeilor colectați.",
+                    "markup": "Bard atrage <font color='#cccc00'>clopoței</font> aleatorii de pe hartă. Când Bard se apropie de un <font color='#cccc00'>clopoțel</font>, îl colectează, primind <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> viteză de mișcare</speed> (efectul se cumulează de maximum <number of=\"MaxSpeedStacks\">10</number> ori) în afara luptei timp de <number of=\"SpeedStackDuration\">20</number> secunde, @f1@ experiență și refăcându-și <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> din mana maximă</scaleMana>.<br><br>Bard atrage un <font color='#FF9900'>mip</font> la fiecare @f5@ secunde (maximum @f4@). Atacurile lui Bard consumă un <font color='#FF9900'>mip</font> pentru a provoca <magicDamage>daune magice suplimentare în valoare de <number of=\"MeepDamageNoChime\">30 (+67% AP)</number> + <number of=\"DamagePerCheckpoint\">10</number> per <number of=\"TooltipChimeDamageCheckpoint\">3</number> <font color='#cccc00'>clopoței</font></magicDamage>, plus efecte suplimentare în funcție de numărul <font color='#cccc00'>clopoțeilor</font> colectați."
+                },
+                "URF": {
+                    "values": {
+                        "ChimesPerUpgrade": [
+                            2
+                        ],
+                        "TooltipChimeDamageCheckpoint": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "ChimesForSlowUpgrade": {
+                            "text": "2",
+                            "parts": [
+                                {
+                                    "values": [
+                                        2
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashAreaUpgrade": {
+                            "text": "14",
+                            "parts": [
+                                {
+                                    "values": [
+                                        14
+                                    ]
+                                }
+                            ]
+                        },
+                        "ChimesForSplashDamageUpgrade": {
+                            "text": "6",
+                            "parts": [
+                                {
+                                    "values": [
+                                        6
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard atrage clopoței aleatorii de pe hartă. Când Bard se apropie de un clopoțel, îl colectează, primind 24% viteză de mișcare (efectul se cumulează de maximum 10 ori) în afara luptei timp de 20 secunde, @f1@ experiență și refăcându-și 12% din mana maximă.\nBard atrage un mip la fiecare @f5@ secunde (maximum @f4@). Atacurile lui Bard consumă un mip pentru a provoca daune magice suplimentare în valoare de 30 (+40% AP) + 6 per 2 clopoței, plus efecte suplimentare în funcție de numărul clopoțeilor colectați.",
+                    "markup": "Bard atrage <font color='#cccc00'>clopoței</font> aleatorii de pe hartă. Când Bard se apropie de un <font color='#cccc00'>clopoțel</font>, îl colectează, primind <speed><number of=\"TooltipMSPerStack\" unit=\"%\">24%</number> viteză de mișcare</speed> (efectul se cumulează de maximum <number of=\"MaxSpeedStacks\">10</number> ori) în afara luptei timp de <number of=\"SpeedStackDuration\">20</number> secunde, @f1@ experiență și refăcându-și <scaleMana><number of=\"TooltipManaRestore\" unit=\"%\">12%</number> din mana maximă</scaleMana>.<br><br>Bard atrage un <font color='#FF9900'>mip</font> la fiecare @f5@ secunde (maximum @f4@). Atacurile lui Bard consumă un <font color='#FF9900'>mip</font> pentru a provoca <magicDamage>daune magice suplimentare în valoare de <number of=\"MeepDamageNoChime\">30 (+40% AP)</number> + <number of=\"DamagePerCheckpoint\">6</number> per <number of=\"TooltipChimeDamageCheckpoint\">2</number> <font color='#cccc00'>clopoței</font></magicDamage>, plus efecte suplimentare în funcție de numărul <font color='#cccc00'>clopoțeilor</font> colectați."
+                }
+            },
+            "live": [
+                "f1",
+                "f5",
+                "f4",
+                "f2"
+            ],
+            "missiles": [
+                {
+                    "spell": "BardPChimePickupLinesMissile",
+                    "movement": "time",
+                    "travelTime": 0.25,
+                    "castRange": [
+                        1200
+                    ]
+                },
+                {
+                    "spell": "BardPSpiritMissile",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "BardQ",
+            "name": "Țintuire cosmică",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_q.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mană",
+            "range": [
+                25000
+            ],
+            "summary": "Bard lansează un fulger de energie care îl va încetini pe primul inamic lovit și apoi își va continua drumul. Dacă vraja lovește un perete, ținta inițială va fi amețită; dacă lovește un alt inamic, ambii vor fi amețiți.",
+            "description": "Bard lansează un fulger de energie, provocând 80/125/170/215/260 (+100% AP) daune magice primilor doi inamici loviți. Prima țintă lovită este încetinită cu 60% timp de 1/1.2/1.4/1.6/1.8 sec.\nDacă fulgerul lovește un al doilea inamic sau un zid, inamicii loviți sunt amețiți timp de 1/1.2/1.4/1.6/1.8 sec.",
+            "markup": "Bard lansează un fulger de energie, provocând <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% AP)</number> daune magice</magicDamage> primilor doi inamici loviți. Prima țintă lovită este <status>încetinită</status> cu <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> timp de <number of=\"SlowDuration\">1/1.2/1.4/1.6/1.8</number> sec.<br><br>Dacă fulgerul lovește un al doilea inamic sau un zid, inamicii loviți sunt <status>amețiți</status> timp de <number of=\"StunDuration\">1/1.2/1.4/1.6/1.8</number> sec.<br>",
+            "levelUp": [
+                {
+                    "name": "Daune",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Durată încetinire",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "Durată amețire",
+                    "text": "1/1.2/1.4/1.6/1.8"
+                },
+                {
+                    "name": "Timp de reactivare",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ],
+                "SlowAmountPercentage": [
+                    60
+                ],
+                "SlowDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ],
+                "StunDuration": [
+                    1,
+                    1.2,
+                    1.4,
+                    1.6,
+                    1.8
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "Bard lansează un fulger de energie, provocând 80/125/170/215/260 (+100% AP) daune magice primilor doi inamici loviți. Prima țintă lovită este încetinită cu 60% timp de 1.6/1.7/1.8/1.9/2 sec.\nDacă fulgerul lovește un al doilea inamic sau un zid, inamicii loviți sunt amețiți timp de 1.6/1.7/1.8/1.9/2 sec.",
+                    "markup": "Bard lansează un fulger de energie, provocând <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% AP)</number> daune magice</magicDamage> primilor doi inamici loviți. Prima țintă lovită este <status>încetinită</status> cu <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> timp de <number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number> sec.<br><br>Dacă fulgerul lovește un al doilea inamic sau un zid, inamicii loviți sunt <status>amețiți</status> timp de <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number> sec.<br>"
+                },
+                "KIWI": {
+                    "values": {
+                        "SlowDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ],
+                        "StunDuration": [
+                            1.6,
+                            1.7,
+                            1.8,
+                            1.9,
+                            2
+                        ]
+                    },
+                    "description": "Bard lansează un fulger de energie, provocând 80/125/170/215/260 (+100% AP) daune magice primilor doi inamici loviți. Prima țintă lovită este încetinită cu 60% timp de 1.6/1.7/1.8/1.9/2 sec.\nDacă fulgerul lovește un al doilea inamic sau un zid, inamicii loviți sunt amețiți timp de 1.6/1.7/1.8/1.9/2 sec.",
+                    "markup": "Bard lansează un fulger de energie, provocând <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+100% AP)</number> daune magice</magicDamage> primilor doi inamici loviți. Prima țintă lovită este <status>încetinită</status> cu <number of=\"SlowAmountPercentage\" unit=\"%\">60%</number> timp de <number of=\"SlowDuration\">1.6/1.7/1.8/1.9/2</number> sec.<br><br>Dacă fulgerul lovește un al doilea inamic sau un zid, inamicii loviți sunt <status>amețiți</status> timp de <number of=\"StunDuration\">1.6/1.7/1.8/1.9/2</number> sec.<br>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "BardQMissile",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        950
+                    ]
+                },
+                {
+                    "spell": "BardQMissile2",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        525
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "BardW",
+            "name": "Altarul ocrotirii",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_w.png",
+            "ranks": 5,
+            "cost": [
+                70
+            ],
+            "costText": "70 Mană",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                18
+            ],
+            "range": [
+                800
+            ],
+            "summary": "Dezvăluie un altar al vindecării care se încarcă de-a lungul unei perioade scurte. Când un aliat îl atinge, altarul îl vindecă și îi oferă un bonus la viteza de mișcare, după care dispare.",
+            "description": "Bard creează un altar tămăduitor care oferă 20/22.5/25/27.5/30% (+6% / 100 AP) viteză de mișcare, valoare ce scade de-a lungul a 1.5 secunde și îi reface cel puțin 25/50/75/100/125 (+40% AP) viață primului aliat care pășește în el. Altarul crește, refăcând 50/87.5/125/162.5/200 (+70% AP) viață, după 5 secunde de la apariția sa.\nBard poate avea până la 3 altare în același timp. Dacă un inamic intră într-un altar, îl distruge.\nAbilitatea are 2 cumuluri.\nAltare active în prezent: @f1@ / @f2@",
+            "markup": "Bard creează un altar tămăduitor care oferă <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 AP)</number> viteză de mișcare</speed>, valoare ce scade de-a lungul a <number of=\"MoveSpeed_Duration\">1.5</number> secunde și îi reface cel puțin <healing><number of=\"InitialHeal\">25/50/75/100/125 (+40% AP)</number> viață</healing> primului aliat care pășește în el. Altarul crește, refăcând <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+70% AP)</number> viață</healing>, după <number of=\"ChargeupTime\">5</number> secunde de la apariția sa.<br><br>Bard poate avea până la <number of=\"MaxPacks\">3</number> altare în același timp. Dacă un inamic intră într-un altar, îl distruge.<br><br>Abilitatea are <number of=\"Ammo_Limit\">2</number> cumuluri.<br><br>Altare active în prezent: @f1@ / @f2@",
+            "levelUp": [
+                {
+                    "name": "Vindecare de bază",
+                    "text": "25/50/75/100/125"
+                },
+                {
+                    "name": "Vindecare maximă",
+                    "text": "50/87.5/125/162.5/200"
+                },
+                {
+                    "name": "Viteză de mișcare",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "APRatio_Max": [
+                    0.7
+                ],
+                "APRatio_Min": [
+                    0.4
+                ],
+                "Ammo_Cooldown": [
+                    18
+                ],
+                "Ammo_Limit": [
+                    2
+                ],
+                "ChargeupTime": [
+                    5
+                ],
+                "HealingMult": [
+                    1
+                ],
+                "MaxPacks": [
+                    3
+                ],
+                "MaximumHeal": [
+                    50,
+                    87.5,
+                    125,
+                    162.5,
+                    200
+                ],
+                "MinimumHeal": [
+                    25,
+                    50,
+                    75,
+                    100,
+                    125
+                ],
+                "MoveSpeed_Base": [
+                    0.2,
+                    0.225,
+                    0.25,
+                    0.275,
+                    0.3
+                ],
+                "MoveSpeed_Duration": [
+                    1.5
+                ],
+                "MoveSpeed_Ratio": [
+                    0.0006
+                ]
+            },
+            "formulas": {
+                "Calc_MoveSpeed": {
+                    "text": "20/22.5/25/27.5/30% (+6% / 100 AP)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.2,
+                                0.225,
+                                0.25,
+                                0.275,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 AP",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                },
+                "InitialHeal": {
+                    "text": "25/50/75/100/125 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                50,
+                                75,
+                                100,
+                                125
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MaxHeal": {
+                    "text": "50/87.5/125/162.5/200 (+70% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                87.5,
+                                125,
+                                162.5,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% AP",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            10
+                        ]
+                    },
+                    "formulas": {
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard creează un altar tămăduitor care oferă 20/22.5/25/27.5/30% (+6% / 100 AP) viteză de mișcare, valoare ce scade de-a lungul a 1.5 secunde și îi reface cel puțin 25/50/75/100/125 (+60% AP) viață primului aliat care pășește în el. Altarul crește, refăcând 50/87.5/125/162.5/200 (+90% AP) viață, după 5 secunde de la apariția sa.\nBard poate avea până la 3 altare în același timp. Dacă un inamic intră într-un altar, îl distruge.\nAbilitatea are 2 cumuluri.\nAltare active în prezent: @f1@ / @f2@",
+                    "markup": "Bard creează un altar tămăduitor care oferă <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+6% / 100 AP)</number> viteză de mișcare</speed>, valoare ce scade de-a lungul a <number of=\"MoveSpeed_Duration\">1.5</number> secunde și îi reface cel puțin <healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% AP)</number> viață</healing> primului aliat care pășește în el. Altarul crește, refăcând <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% AP)</number> viață</healing>, după <number of=\"ChargeupTime\">5</number> secunde de la apariția sa.<br><br>Bard poate avea până la <number of=\"MaxPacks\">3</number> altare în același timp. Dacă un inamic intră într-un altar, îl distruge.<br><br>Abilitatea are <number of=\"Ammo_Limit\">2</number> cumuluri.<br><br>Altare active în prezent: @f1@ / @f2@"
+                },
+                "CHERRY": {
+                    "values": {
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "ChargeupTime": [
+                            2.5
+                        ],
+                        "HealingMult": [
+                            2
+                        ],
+                        "MaxPacks": [
+                            33
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.0008
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "20/22.5/25/27.5/30% (+8% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.2,
+                                        0.225,
+                                        0.25,
+                                        0.275,
+                                        0.3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "8% / 100 AP",
+                                    "values": [
+                                        0.0008
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "50/100/150/200/250 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        100,
+                                        150,
+                                        200,
+                                        250
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "100/175/250/325/400 (+140% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        175,
+                                        250,
+                                        325,
+                                        400
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "140% AP",
+                                    "values": [
+                                        1.4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard creează un altar tămăduitor care oferă 20/22.5/25/27.5/30% (+8% / 100 AP) viteză de mișcare, valoare ce scade de-a lungul a 1.5 secunde și îi reface cel puțin 50/100/150/200/250 (+80% AP) viață primului aliat care pășește în el. Altarul crește, refăcând 100/175/250/325/400 (+140% AP) viață, după 2.5 secunde de la apariția sa.\nBard poate avea până la 33 altare în același timp. Dacă un inamic intră într-un altar, îl distruge.\nAbilitatea are 2 cumuluri.\nAltare active în prezent: @f1@ / @f2@",
+                    "markup": "Bard creează un altar tămăduitor care oferă <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">20/22.5/25/27.5/30% (+8% / 100 AP)</number> viteză de mișcare</speed>, valoare ce scade de-a lungul a <number of=\"MoveSpeed_Duration\">1.5</number> secunde și îi reface cel puțin <healing><number of=\"InitialHeal\">50/100/150/200/250 (+80% AP)</number> viață</healing> primului aliat care pășește în el. Altarul crește, refăcând <healing><number of=\"MaxHeal\">100/175/250/325/400 (+140% AP)</number> viață</healing>, după <number of=\"ChargeupTime\">2.5</number> secunde de la apariția sa.<br><br>Bard poate avea până la <number of=\"MaxPacks\">33</number> altare în același timp. Dacă un inamic intră într-un altar, îl distruge.<br><br>Abilitatea are <number of=\"Ammo_Limit\">2</number> cumuluri.<br><br>Altare active în prezent: @f1@ / @f2@"
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio_Max": [
+                            0.9
+                        ],
+                        "APRatio_Min": [
+                            0.6
+                        ],
+                        "Ammo_Cooldown": [
+                            8
+                        ],
+                        "MoveSpeed_Base": [
+                            0.25,
+                            0.275,
+                            0.3,
+                            0.325,
+                            0.35
+                        ],
+                        "MoveSpeed_Ratio": [
+                            0.00075
+                        ]
+                    },
+                    "formulas": {
+                        "Calc_MoveSpeed": {
+                            "text": "25/27.5/30/32.5/35% (+7.5% / 100 AP)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.25,
+                                        0.275,
+                                        0.3,
+                                        0.325,
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "7.5% / 100 AP",
+                                    "values": [
+                                        0.00075
+                                    ]
+                                }
+                            ]
+                        },
+                        "InitialHeal": {
+                            "text": "25/50/75/100/125 (+60% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% AP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHeal": {
+                            "text": "50/87.5/125/162.5/200 (+90% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        87.5,
+                                        125,
+                                        162.5,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Bard creează un altar tămăduitor care oferă 25/27.5/30/32.5/35% (+7.5% / 100 AP) viteză de mișcare, valoare ce scade de-a lungul a 1.5 secunde și îi reface cel puțin 25/50/75/100/125 (+60% AP) viață primului aliat care pășește în el. Altarul crește, refăcând 50/87.5/125/162.5/200 (+90% AP) viață, după 5 secunde de la apariția sa.\nBard poate avea până la 3 altare în același timp. Dacă un inamic intră într-un altar, îl distruge.\nAbilitatea are 2 cumuluri.\nAltare active în prezent: @f1@ / @f2@",
+                    "markup": "Bard creează un altar tămăduitor care oferă <speed><number of=\"Calc_MoveSpeed\" times=\"100\" unit=\"%\">25/27.5/30/32.5/35% (+7.5% / 100 AP)</number> viteză de mișcare</speed>, valoare ce scade de-a lungul a <number of=\"MoveSpeed_Duration\">1.5</number> secunde și îi reface cel puțin <healing><number of=\"InitialHeal\">25/50/75/100/125 (+60% AP)</number> viață</healing> primului aliat care pășește în el. Altarul crește, refăcând <healing><number of=\"MaxHeal\">50/87.5/125/162.5/200 (+90% AP)</number> viață</healing>, după <number of=\"ChargeupTime\">5</number> secunde de la apariția sa.<br><br>Bard poate avea până la <number of=\"MaxPacks\">3</number> altare în același timp. Dacă un inamic intră într-un altar, îl distruge.<br><br>Abilitatea are <number of=\"Ammo_Limit\">2</number> cumuluri.<br><br>Altare active în prezent: @f1@ / @f2@"
+                }
+            },
+            "live": [
+                "f1",
+                "f2"
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                800
+            ],
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "BardE",
+            "name": "Călătorie fermecată",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20.5,
+                19,
+                17.5,
+                16
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mană",
+            "range": [
+                900
+            ],
+            "summary": "Bard deschide un portal în terenul din apropiere. Atât aliații cât și inamicii pot traversa terenul respectiv (într-o singură direcție) dacă trec prin portal.",
+            "description": "Bard deschide un portal unidirecțional printr-un teren timp de 10 secunde. Orice campion poate intra în portal deplasându-se spre el în timp ce se află lângă intrare.",
+            "details": "Aliații călătoresc cu 33% mai repede decât inamicii.",
+            "markup": "Bard deschide un portal unidirecțional printr-un teren timp de <number of=\"DoorDuration\">10</number> secunde. Orice campion poate intra în portal deplasându-se spre el în timp ce se află lângă intrare.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "22/20.5/19/17.5/16"
+                }
+            ],
+            "values": {
+                "BaseTravelSpeed": [
+                    900
+                ],
+                "DoorDuration": [
+                    10
+                ],
+                "FriendlyMovementBonusPercentage": [
+                    33
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "FriendlyMovementBonusPercentage": [
+                            50
+                        ]
+                    }
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                900
+            ],
+            "targeting": "terrainLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "BardR",
+            "name": "Soartă schimbătoare",
+            "icon": "game/assets/characters/bard/hud/icons2d/bard_r.png",
+            "ranks": 3,
+            "cooldown": [
+                110,
+                95,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mană",
+            "range": [
+                3400
+            ],
+            "summary": "Bard lansează o energie imaterială într-o anumită zonă, plasând în stază toți campionii, minionii, monștrii și turnurile din acea zonă pentru un scurt timp.",
+            "description": "Bard aruncă o energie magică protectoare într-o zonă, plasând toate unitățile și structurile lovite într-o stază timp de 2.5 secunde.",
+            "details": "Unitățile aflate în stază nu se pot mișca și nu pot acționa, sunt invulnerabile și imposibil de țintit.",
+            "markup": "Bard aruncă o energie magică protectoare într-o zonă, plasând toate unitățile și structurile lovite într-o stază timp de <number of=\"RStasisDuration\">2.5</number> secunde.",
+            "levelUp": [
+                {
+                    "name": "Timp de reactivare",
+                    "text": "110/95/80"
+                }
+            ],
+            "values": {
+                "RStasisDuration": [
+                    2.5
+                ]
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "BardRMissileFixedTravelTime",
+                    "movement": "time",
+                    "travelTime": 0.5,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange1",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange2",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange3",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange4",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "BardRMissileRange5",
+                    "speed": 2100,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                3400
+            ],
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 1,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Controlul maselor",
+        "Mobil"
+    ],
+    "positions": [
+        {
+            "position": "UTILITY",
+            "share": 0.02123
+        }
+    ],
+    "attack": {
+        "castTime": 0.2849544,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "BardBasicAttack",
+            "probability": 1,
+            "castTime": 0.3,
+            "totalTime": 1.6,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "BardCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "BardBasicAttack3",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Riftul Invocatorului"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial – partea 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial – partea a 2-a"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial – partea a 3-a"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Platforma de antrenament"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Tur de forță"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arenă"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lună sângerie"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF: Bătaie cu bulgări"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One for All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Cartea vrăjilor supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS – BLESTEMUL LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS – RĂUTATEA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS – APOCALIPSA LUI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda Regelui Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

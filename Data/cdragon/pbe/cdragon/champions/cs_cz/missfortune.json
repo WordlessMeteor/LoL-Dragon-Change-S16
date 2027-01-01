@@ -1,0 +1,1177 @@
+{
+    "id": 21,
+    "alias": "MissFortune",
+    "name": "Miss Fortune",
+    "title": "Lovkyně odměn",
+    "roles": [
+        "marksman",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/21.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 25,
+        "armorPerLevel": 4,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.4,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.656,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 625,
+        "healthPerLevel": 100,
+        "healthRegen": 0.75,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 33,
+        "magicResistPerLevel": 1.1,
+        "mana": 300,
+        "manaPerLevel": 40,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 325,
+        "selectionHeight": 122.2222,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MissFortunePassive",
+            "name": "Dotyk lásky",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_w.png",
+            "ranks": 1,
+            "summary": "Kdykoliv Miss Fortune zaútočí základním útokem na nový cíl, způsobí mu bonusové fyzické poškození.",
+            "description": "Kdykoliv Miss Fortune zaútočí na nový cíl, způsobí mu tímto útokem navíc 50/60/70/80/90/100% (Úroveň 1/4/7/9/11/13) ÚP bodů fyzického poškození.\nAktivací schopnosti Dotyk lásky se zkrátí přebíjecí doba schopnosti Ostrý krok o 2 sek.",
+            "details": "Poskokům tato schopnost způsobuje 25/30/35/40/45/50% (Úroveň 1/4/7/9/11/13) ÚP bodů poškození.",
+            "markup": "Kdykoliv Miss Fortune zaútočí na nový cíl, způsobí mu tímto útokem navíc <physicalDamage><number of=\"TotalDamage\">50/60/70/80/90/100% (Úroveň 1/4/7/9/11/13) ÚP</number> bodů fyzického poškození</physicalDamage>. <br><br>Aktivací schopnosti <spellName>Dotyk lásky</spellName> se zkrátí přebíjecí doba schopnosti <spellName>Ostrý krok</spellName> o <number of=\"MissFortuneViciousStrikes:LoveTapRefund\">2</number> sek.",
+            "formulas": {
+                "MinionDamage": {
+                    "text": "25/30/35/40/45/50% (Úroveň 1/4/7/9/11/13) ÚP",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "25/30/35/40/45/50% (Úroveň 1/4/7/9/11/13) ÚP",
+                            "levels": [
+                                0.25,
+                                0.25,
+                                0.25,
+                                0.3,
+                                0.3,
+                                0.3,
+                                0.35,
+                                0.35,
+                                0.4,
+                                0.4,
+                                0.45,
+                                0.45,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "MissFortuneViciousStrikes:LoveTapRefund": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50/60/70/80/90/100% (Úroveň 1/4/7/9/11/13) ÚP",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "50/60/70/80/90/100% (Úroveň 1/4/7/9/11/13) ÚP",
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.9,
+                                0.9,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MissFortunePassiveAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        554.1
+                    ]
+                },
+                {
+                    "spell": "MissFortunePassiveAttack2",
+                    "speed": 2000,
+                    "castRange": [
+                        554.1
+                    ]
+                },
+                {
+                    "spell": "MissFortunePassiveAttackCrit",
+                    "speed": 2000,
+                    "castRange": [
+                        554.1
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MissFortuneRicochetShot",
+            "name": "Dvojnásob",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                650
+            ],
+            "summary": "Miss Fortune vypálí na nepřítele střelu, čímž způsobí poškození jak jemu, tak i cíli za ním. Oba zásahy mohou navíc aplikovat Dotyk lásky.",
+            "description": "Miss Fortune vypálí odráživou střelu, která způsobí 20/45/70/95/120 (+100% ÚP) (+35% SS) bodů fyzického poškození zvolenému nepříteli a jednomu dalšímu, který se nachází za ním.\nDruhá střela může způsobit kritický zásah ve výši 30/67.5/105/142.5/180 (+150% ÚP) (+52.5% SS) bodů fyzického poškození. Tento kritický zásah je zaručený, pokud první výstřel svůj cíl zabije.",
+            "details": "Oba výstřely aplikují zásahové efekty.",
+            "markup": "Miss Fortune vypálí odráživou střelu, která způsobí <physicalDamage><number of=\"TotalDamageTooltip\">20/45/70/95/120 (+100% ÚP) (+35% SS)</number> bodů fyzického poškození</physicalDamage> zvolenému nepříteli a jednomu dalšímu, který se nachází za ním. <br><br>Druhá střela může způsobit kritický zásah ve výši <physicalDamage><number of=\"TotalDamageCrit\">30/67.5/105/142.5/180 (+150% ÚP) (+52.5% SS)</number> bodů fyzického poškození</physicalDamage>. Tento kritický zásah je zaručený, pokud první výstřel svůj cíl zabije.",
+            "levelUp": [
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "Poškození",
+                    "text": "20/45/70/95/120"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "BounceCriticalMod": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalDamageCrit": {
+                    "text": "30/67.5/105/142.5/180 (+150% ÚP) (+52.5% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                22.5,
+                                35,
+                                47.5,
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "100% ÚP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "17.5% SS",
+                            "values": [
+                                0.175
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "35% SS",
+                            "values": [
+                                0.175
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/45/70/95/120",
+                            "values": [
+                                10,
+                                22.5,
+                                35,
+                                47.5,
+                                60
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "20/45/70/95/120 (+100% ÚP) (+35% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                45,
+                                70,
+                                95,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ÚP",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% SS",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{5a1fd353}": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "by": "crit damage",
+                            "text": "2",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageCrit": {
+                            "text": "30/67.5/105/142.5/180 (+150% ÚP) (+105% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        10,
+                                        22.5,
+                                        35,
+                                        47.5,
+                                        60
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "50% ÚP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "100% ÚP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% SS",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "70% SS",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "20/45/70/95/120",
+                                    "values": [
+                                        10,
+                                        22.5,
+                                        35,
+                                        47.5,
+                                        60
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamageTooltip": {
+                            "text": "20/45/70/95/120 (+100% ÚP) (+70% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        45,
+                                        70,
+                                        95,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "100% ÚP",
+                                    "values": [
+                                        1
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% SS",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Miss Fortune vypálí odráživou střelu, která způsobí 20/45/70/95/120 (+100% ÚP) (+70% SS) bodů fyzického poškození zvolenému nepříteli a jednomu dalšímu, který se nachází za ním.\nDruhá střela může způsobit kritický zásah ve výši 30/67.5/105/142.5/180 (+150% ÚP) (+105% SS) bodů fyzického poškození. Tento kritický zásah je zaručený, pokud první výstřel svůj cíl zabije.",
+                    "markup": "Miss Fortune vypálí odráživou střelu, která způsobí <physicalDamage><number of=\"TotalDamageTooltip\">20/45/70/95/120 (+100% ÚP) (+70% SS)</number> bodů fyzického poškození</physicalDamage> zvolenému nepříteli a jednomu dalšímu, který se nachází za ním. <br><br>Druhá střela může způsobit kritický zásah ve výši <physicalDamage><number of=\"TotalDamageCrit\">30/67.5/105/142.5/180 (+150% ÚP) (+105% SS)</number> bodů fyzického poškození</physicalDamage>. Tento kritický zásah je zaručený, pokud první výstřel svůj cíl zabije."
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MissFortuneRShotExtra",
+                    "speed": 1400,
+                    "castRange": [
+                        575
+                    ]
+                },
+                {
+                    "spell": "MissFortuneRicochetShot",
+                    "speed": 1400,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "MissFortuneRicochetShotDud",
+                    "speed": 400,
+                    "width": 60,
+                    "castRange": [
+                        176
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "displayRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MissFortuneViciousStrikes",
+            "name": "Ostrý krok",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_passive.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                45
+            ],
+            "costText": "45 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Když na Miss Fortune nikdo neútočí, zvyšuje se jí pasivně rychlost pohybu. Aktivace této schopnosti udělí krátkodobý bonus k rychlosti útoků. Pokud Ostrému kroku běží přebíjecí doba, Dotyk lásky ji zkracuje.",
+            "description": "Pasivní efekt: Když Miss Fortune neutrpí po dobu 4 sek. žádné poškození, získá 30/35/40/45/50 bodů k rychlosti pohybu. Po dalších 3 sek. se tento bonus navýší na 60/70/80/90/100 bodů.\nAktivace: Miss Fortune získá na 4 sek. plný bonus k rychlosti pohybu z pasivní schopnosti a 40/55/70/85/100% k rychlosti útoků.\nDotyky lásky zkracují přebíjecí dobu této schopnosti o 2 sek.",
+            "markup": "<passive>Pasivní efekt:</passive> Když Miss Fortune neutrpí po dobu <number of=\"PassiveBaseMSOOC\">4</number> sek. žádné poškození, získá <speed><number of=\"PassiveBaseMS\">30/35/40/45/50</number> bodů k rychlosti pohybu</speed>. Po dalších <number of=\"PassiveMaxMSExtraOOC\">3</number> sek. se tento bonus navýší na <speed><number of=\"PassiveMaxMS\">60/70/80/90/100</number> bodů</speed>.<br><br><active>Aktivace:</active> Miss Fortune získá na <number of=\"ActiveDuration\">4</number> sek. plný bonus k <speed>rychlosti pohybu</speed> z pasivní schopnosti a <attackSpeed><number of=\"ActiveAS\" times=\"100\" unit=\"%\">40/55/70/85/100%</number> k rychlosti útoků</attackSpeed>.<br><br><spellName>Dotyky lásky</spellName> zkracují přebíjecí dobu této schopnosti o <number of=\"LoveTapRefund\">2</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Rychlost útoků",
+                    "text": "40/55/70/85/100%"
+                },
+                {
+                    "name": "Rychlost pohybu",
+                    "text": "30/35/40/45/50"
+                },
+                {
+                    "name": "Maximální rychlost pohybu",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "ActiveAS": [
+                    0.4,
+                    0.55,
+                    0.7,
+                    0.85,
+                    1
+                ],
+                "ActiveDuration": [
+                    4
+                ],
+                "LoveTapBaseRefund": [
+                    2
+                ],
+                "PassiveBaseMS": [
+                    30,
+                    35,
+                    40,
+                    45,
+                    50
+                ],
+                "PassiveBaseMSOOC": [
+                    4
+                ],
+                "PassiveMaxMS": [
+                    60,
+                    70,
+                    80,
+                    90,
+                    100
+                ],
+                "PassiveMaxMSExtraOOC": [
+                    3
+                ]
+            },
+            "formulas": {
+                "LoveTapRefund": {
+                    "text": "2",
+                    "parts": [
+                        {
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "MissFortuneScattershot",
+            "name": "Ať zaprší",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_e.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                17,
+                16,
+                15,
+                14
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Miss Fortune odhalí danou oblast a zasype ji rojem střel, který způsobí několik vln poškození všem protivníkům a také je zpomalí.",
+            "description": "Miss Fortune zasype oblast deštěm kulek, čímž ji odhalí, jednotky v ní zpomalí o 40% (+6% / 100 SS) a po dobu 2 sek. jim bude způsobovat 45/60/75/90/105 (+60% SS) bodů magického poškození za sekundu (celkem 90/120/150/180/210 (+120% SS) bodů magického poškození).",
+            "markup": "Miss Fortune zasype oblast deštěm kulek, čímž ji odhalí, jednotky v ní <status>zpomalí</status> o <number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">40% (+6% / 100 SS)</number> a po dobu <number of=\"BaseDuration\">2</number> sek. jim bude způsobovat <magicDamage><number of=\"TotalDamagePerSecond\">45/60/75/90/105 (+60% SS)</number> bodů magického poškození</magicDamage> za sekundu (celkem <magicDamage><number of=\"TotalDamage\">90/120/150/180/210 (+120% SS)</number> bodů magického poškození</magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Poškození za sekundu",
+                    "text": "45/60/75/90/105"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "18/17/16/15/14"
+                }
+            ],
+            "values": {
+                "APRatioPerSecond": [
+                    0.6
+                ],
+                "BaseDamagePerSecond": [
+                    45,
+                    60,
+                    75,
+                    90,
+                    105
+                ],
+                "BaseDuration": [
+                    2
+                ],
+                "BaseSlowAmount": [
+                    0.4
+                ],
+                "CastDelay": [
+                    0.25
+                ],
+                "SlowPer100AP": [
+                    0.0006
+                ],
+                "TicksPerSecond": [
+                    4
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "90/120/150/180/210 (+120% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                120,
+                                150,
+                                180,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% SS",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePerSecond": {
+                    "text": "45/60/75/90/105 (+60% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                60,
+                                75,
+                                90,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% SS",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "TotalSlowAmount": {
+                    "text": "40% (+6% / 100 SS)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "6% / 100 SS",
+                            "values": [
+                                0.0006
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioPerSecond": [
+                            0.9
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "90/120/150/180/210 (+180% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        120,
+                                        150,
+                                        180,
+                                        210
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "180% SS",
+                                    "values": [
+                                        1.8
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePerSecond": {
+                            "text": "45/60/75/90/105 (+90% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        60,
+                                        75,
+                                        90,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% SS",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Miss Fortune zasype oblast deštěm kulek, čímž ji odhalí, jednotky v ní zpomalí o 40% (+6% / 100 SS) a po dobu 2 sek. jim bude způsobovat 45/60/75/90/105 (+90% SS) bodů magického poškození za sekundu (celkem 90/120/150/180/210 (+180% SS) bodů magického poškození).",
+                    "markup": "Miss Fortune zasype oblast deštěm kulek, čímž ji odhalí, jednotky v ní <status>zpomalí</status> o <number of=\"TotalSlowAmount\" times=\"100\" unit=\"%\">40% (+6% / 100 SS)</number> a po dobu <number of=\"BaseDuration\">2</number> sek. jim bude způsobovat <magicDamage><number of=\"TotalDamagePerSecond\">45/60/75/90/105 (+90% SS)</number> bodů magického poškození</magicDamage> za sekundu (celkem <magicDamage><number of=\"TotalDamage\">90/120/150/180/210 (+180% SS)</number> bodů magického poškození</magicDamage>)."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                1000
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MissFortuneBulletTime",
+            "name": "Salva kulek",
+            "icon": "game/assets/characters/missfortune/hud/icons2d/missfortune_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                110,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                25000
+            ],
+            "summary": "Miss Fortune soustředí salvu střel do kuželu před sebou, čímž nepřátelům způsobí rozsáhlé poškození. Každá vlna Salvy kulek může způsobit kritický zásah.",
+            "description": "Miss Fortune soustředí do kuželového prostoru před sebou salvu kulek, během 3 sek. tak vypálí 14/16/18 vln. Každá vlna výstřelů způsobí 20/30/40 (+60% ÚP) (+25% SS) bodů fyzického poškození (celkem 280/480/720 (+840/960/1080% ÚP) (+350/400/450% SS) bodů fyzického poškození).\nKaždá vlna této schopnosti může způsobit kritický zásah ve výši 29/43.5/58 (+87% ÚP) (+36.25% SS) bodů fyzického poškození.",
+            "markup": "Miss Fortune soustředí do kuželového prostoru před sebou salvu kulek, během <number of=\"BaseChannelDuration\">3</number> sek. tak vypálí <number of=\"BaseWaves\">14/16/18</number> vln. Každá vlna výstřelů způsobí <physicalDamage><number of=\"PhysicalDamagePerWave\">20/30/40 (+60% ÚP) (+25% SS)</number> bodů fyzického poškození</physicalDamage> (celkem <physicalDamage><number of=\"TotalPhysicalDamage\">280/480/720 (+840/960/1080% ÚP) (+350/400/450% SS)</number> bodů fyzického poškození</physicalDamage>).<br><br>Každá vlna této schopnosti může způsobit kritický zásah ve výši  <physicalDamage><number of=\"CritDamagePerWave\">29/43.5/58 (+87% ÚP) (+36.25% SS)</number> bodů fyzického poškození</physicalDamage>.",
+            "levelUp": [
+                {
+                    "name": "Salvy střel",
+                    "text": "14/16/18"
+                },
+                {
+                    "name": "Přebíjecí doba",
+                    "text": "120/110/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "BaseChannelDuration": [
+                    3
+                ],
+                "BaseDamage": [
+                    20,
+                    30,
+                    40
+                ],
+                "BaseWaves": [
+                    14,
+                    16,
+                    18
+                ],
+                "CritDamageMultiplier": [
+                    0.45
+                ],
+                "tADRatio": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "CritDamagePerWave": {
+                    "text": "29/43.5/58 (+87% ÚP) (+36.25% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                11,
+                                16.5,
+                                22
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "33% ÚP",
+                            "values": [
+                                0.33
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "54% ÚP",
+                            "values": [
+                                0.27
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "13.75% SS",
+                            "values": [
+                                0.1375
+                            ]
+                        },
+                        {
+                            "by": "ap*crit damage",
+                            "text": "22.5% SS",
+                            "values": [
+                                0.1125
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "18/27/36",
+                            "values": [
+                                9,
+                                13.5,
+                                18
+                            ]
+                        }
+                    ]
+                },
+                "PhysicalDamagePerWave": {
+                    "text": "20/30/40 (+60% ÚP) (+25% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                30,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "60% ÚP",
+                            "values": [
+                                0.6
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% SS",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalPhysicalDamage": {
+                    "text": "280/480/720 (+840/960/1080% ÚP) (+350/400/450% SS)",
+                    "parts": [
+                        {
+                            "values": [
+                                280,
+                                480,
+                                720
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "840/960/1080% ÚP",
+                            "values": [
+                                8.4,
+                                9.6,
+                                10.8
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "350/400/450% SS",
+                            "values": [
+                                3.5,
+                                4,
+                                4.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "CritDamagePerWave": {
+                            "text": "29/43.5/58 (+87% ÚP) (+58% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        11,
+                                        16.5,
+                                        22
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "33% ÚP",
+                                    "values": [
+                                        0.33
+                                    ]
+                                },
+                                {
+                                    "by": "ad*crit damage",
+                                    "text": "54% ÚP",
+                                    "values": [
+                                        0.27
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "22% SS",
+                                    "values": [
+                                        0.22
+                                    ]
+                                },
+                                {
+                                    "by": "ap*crit damage",
+                                    "text": "36% SS",
+                                    "values": [
+                                        0.18
+                                    ]
+                                },
+                                {
+                                    "by": "crit damage",
+                                    "text": "18/27/36",
+                                    "values": [
+                                        9,
+                                        13.5,
+                                        18
+                                    ]
+                                }
+                            ]
+                        },
+                        "PhysicalDamagePerWave": {
+                            "text": "20/30/40 (+60% ÚP) (+40% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        30,
+                                        40
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "60% ÚP",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% SS",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalPhysicalDamage": {
+                            "text": "280/480/720 (+840/960/1080% ÚP) (+560/640/720% SS)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        280,
+                                        480,
+                                        720
+                                    ]
+                                },
+                                {
+                                    "by": "ad",
+                                    "text": "840/960/1080% ÚP",
+                                    "values": [
+                                        8.4,
+                                        9.6,
+                                        10.8
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "560/640/720% SS",
+                                    "values": [
+                                        5.6,
+                                        6.4,
+                                        7.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Miss Fortune soustředí do kuželového prostoru před sebou salvu kulek, během 3 sek. tak vypálí 14/16/18 vln. Každá vlna výstřelů způsobí 20/30/40 (+60% ÚP) (+40% SS) bodů fyzického poškození (celkem 280/480/720 (+840/960/1080% ÚP) (+560/640/720% SS) bodů fyzického poškození).\nKaždá vlna této schopnosti může způsobit kritický zásah ve výši 29/43.5/58 (+87% ÚP) (+58% SS) bodů fyzického poškození.",
+                    "markup": "Miss Fortune soustředí do kuželového prostoru před sebou salvu kulek, během <number of=\"BaseChannelDuration\">3</number> sek. tak vypálí <number of=\"BaseWaves\">14/16/18</number> vln. Každá vlna výstřelů způsobí <physicalDamage><number of=\"PhysicalDamagePerWave\">20/30/40 (+60% ÚP) (+40% SS)</number> bodů fyzického poškození</physicalDamage> (celkem <physicalDamage><number of=\"TotalPhysicalDamage\">280/480/720 (+840/960/1080% ÚP) (+560/640/720% SS)</number> bodů fyzického poškození</physicalDamage>).<br><br>Každá vlna této schopnosti může způsobit kritický zásah ve výši  <physicalDamage><number of=\"CritDamagePerWave\">29/43.5/58 (+87% ÚP) (+58% SS)</number> bodů fyzického poškození</physicalDamage>."
+                }
+            },
+            "castTime": 0.001,
+            "missiles": [
+                {
+                    "spell": "MissFortuneBulletEMPTY",
+                    "speed": 2000,
+                    "width": 100,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "MissFortuneBullets",
+                    "speed": 2000,
+                    "width": 20,
+                    "castRange": [
+                        1450
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "targeting": "cone",
+            "isChannel": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Plošné poškození",
+        "Nárazové poškození"
+    ],
+    "positions": [
+        {
+            "position": "BOTTOM",
+            "share": 0.03652
+        }
+    ],
+    "attack": {
+        "castTime": 0.22561988,
+        "missileSpeed": 2000
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MissFortuneBasicAttack",
+            "probability": 1,
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "critical",
+            "spell": "MissFortuneCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "MissFortuneBasicAttack2",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Vyvolávačův žleb"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Výuka, část 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Výuka, část 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Výuka, část 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Tréninkový nástroj"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Klání"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Žleb Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krvavý měsíc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Zkázonosní boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "NURF: Sněhová bitva"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za všechny"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimátní kniha kouzel"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Boti zkázy"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTI ZKÁZY – VEIGAROVA KLETBA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTI ZKÁZY – VEIGAROVO ZLO!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTI ZKÁZY – VEIGAROVA ZKÁZA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Králi porů"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

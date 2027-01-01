@@ -1,0 +1,663 @@
+{
+    "id": 60078,
+    "alias": "Jade_Poppy",
+    "name": "بوبي",
+    "title": "سفيرة الحديد",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60078.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 26,
+        "armorPerLevel": 4,
+        "attackDamage": 59.675,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.638,
+        "attackSpeedPerLevel": 3.35,
+        "attackSpeedRatio": 0.638,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 504,
+        "healthPerLevel": 81,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 215,
+        "manaPerLevel": 30,
+        "manaRegen": 1.37,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 345,
+        "selectionHeight": 115,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_PoppyPassive",
+            "name": "المقاتلة الباسلة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_valiantfighter.png",
+            "ranks": 1,
+            "summary": "يتقلص الضرر الذي تتلقاه بوبي إذا تجاوز نسبة من صحتها الحالية.",
+            "description": "لن تستسلم بوبي دون قتال. يتم تقليص كل الضرر المتلقى الذي يتجاوز 10% من صحتها الحالية بنسبة 50%. لا يتأثر الضرر الصادر من المباني.",
+            "markup": "لن تستسلم بوبي دون قتال. يتم تقليص كل الضرر المتلقى الذي يتجاوز <number of=\"HealthThreshold\" times=\"100\" unit=\"%\">10%</number> من صحتها الحالية بنسبة <number of=\"DamageReduction\" times=\"100\" unit=\"%\">50%</number>. لا يتأثر الضرر الصادر من المباني.",
+            "values": {
+                "DamageReduction": [
+                    0.5
+                ],
+                "HealthThreshold": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_PoppyQ",
+            "name": "الانفجار المدمر",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydevastatingblow.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                55
+            ],
+            "costText": "55 المانا",
+            "range": [
+                430
+            ],
+            "summary": "يسحق هجوم بوبي التالي خصمها، ملحقًا ضررًا إضافيًا بناءً على صحة هدفها القصوى.",
+            "description": "يلحق هجوم بوبي التالي 20/40/60/80/100 (+100% ضرر الهجوم) (+60% قوة القدرة) + 8% من الصحة القصوى على شكل ضرر سحر.",
+            "details": "يبلغ الحد الأقصى لضرر الانفجار المدمر 75/150/225/300/375 (+100% ضرر الهجوم) (+60% قوة القدرة).\nيتحول الضرر الناجم عن نصل التعويذة إلى ضرر سحر.\nيمكن توجيه ضربة حرجة تسبب 20/40/60/80/100 (+200% ضرر الهجوم) (+60% قوة القدرة) ضرر (بحد أقصى يبلغ 75/150/225/300/375 (+200% ضرر الهجوم) (+60% قوة القدرة)).",
+            "markup": "يلحق هجوم بوبي التالي <magicDamage><number of=\"FlatDamageCalc\">20/40/60/80/100 (+100% ضرر الهجوم) (+60% قوة القدرة)</number> + <number of=\"HealthRatio\" times=\"100\" unit=\"%\">8%</number> من الصحة القصوى على شكل ضرر سحر</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "الضرر الإضافي",
+                    "text": "20/40/60/80/100"
+                },
+                {
+                    "name": "الضرر الأقصى",
+                    "text": "55/110/165/220/275"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.6
+                ],
+                "BaseDamage": [
+                    20,
+                    40,
+                    60,
+                    80,
+                    100
+                ],
+                "HealthDamageCap": [
+                    55,
+                    110,
+                    165,
+                    220,
+                    275
+                ],
+                "HealthRatio": [
+                    0.08
+                ],
+                "TotalADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "FlatDamageCalc": {
+                    "text": "20/40/60/80/100 (+100% ضرر الهجوم) (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MaxHealthDamageCalc": {
+                    "text": "8% صحة الهدف القصوى",
+                    "parts": [
+                        {
+                            "by": "target's health",
+                            "text": "8% صحة الهدف القصوى",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "{4703f6f4}": {
+                    "text": "75/150/225/300/375 (+200% ضرر الهجوم) (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{c8693ea4}": {
+                    "text": "75/150/225/300/375 (+100% ضرر الهجوم) (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                150,
+                                225,
+                                300,
+                                375
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{dfd66c3f}": {
+                    "text": "20/40/60/80/100 (+200% ضرر الهجوم) (+60% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                40,
+                                60,
+                                80,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% ضرر الهجوم",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% قوة القدرة",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                430
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_PoppyW",
+            "name": "أمثولة ديماسيا",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppydefenseofdemacia.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 المانا",
+            "summary": "تأثير كامن: عند تلقي بوبي ضررًا من هجوم أساسي أو إلحاقها الضرر بهجوم أساسي، تزداد دروعها وضررها، ويمكن أن يتكدس هذا التأثير. تأثير نشط: تكسب بوبي الحد الأقصى من تكدسات زيادة سرعة الحركة من أمثولة ديماسيا.",
+            "description": "تأثير كامن: تكسب بوبي 1.5/2/2.5/3/3.5 دروع و ضرر هجوم لمدة 5ث كلما ألحقت أو تلقت ضرر هجوم. هذا التأثير قابل للتكدس 10 من المرات.\nتأثير نشط: تكسب بوبي الحد الأقصى من تكدسات أمثولة ديماسيا، وتزداد سرعة حركتها بنسبة 17/19/21/23/25% لمدة 5ث.",
+            "markup": "<spellPassive>تأثير كامن:</spellPassive> تكسب بوبي <number of=\"BonusStats\">1.5/2/2.5/3/3.5</number> <scaleArmor>دروع</scaleArmor> و <scaleAD>ضرر هجوم</scaleAD> لمدة <number of=\"PassiveDuration\">5</number>ث كلما ألحقت أو تلقت ضرر هجوم. هذا التأثير قابل للتكدس <number of=\"MaxStacks\">10</number> من المرات.<br><br><spellActive>تأثير نشط:</spellActive> تكسب بوبي الحد الأقصى من تكدسات أمثولة ديماسيا، وتزداد سرعة حركتها بنسبة <number of=\"Speed\" times=\"100\" unit=\"%\">17/19/21/23/25%</number> لمدة <number of=\"ActiveDuration\">5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "دروع وضرر هجوم",
+                    "text": "1.5/2/2.5/3/3.5"
+                },
+                {
+                    "name": "سرعة الحركة القصوى",
+                    "text": "17/19/21/23/25%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "ActiveDuration": [
+                    5
+                ],
+                "BonusStats": [
+                    1.5,
+                    2,
+                    2.5,
+                    3,
+                    3.5
+                ],
+                "MaxStacks": [
+                    10
+                ],
+                "PassiveDuration": [
+                    5
+                ],
+                "Speed": [
+                    0.17,
+                    0.19,
+                    0.21,
+                    0.23,
+                    0.25
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_PoppyE",
+            "name": "الاندفاع البطولي",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_heroiccharge.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 المانا",
+            "range": [
+                525
+            ],
+            "summary": "تندفع بوبي نحو عدو وتحمله لمسافة أبعد. يلحق الارتطام الأولي قدرًا بسيطًا من الضرر، وإذا اصطدم الهدف بالتضاريس، يتلقى قدرًا كبيرًا من الضرر ويصاب بالصعق.",
+            "description": "تندفع بوبي نحو عدو، فتلحق 50/75/100/125/150 (+40% قوة القدرة) ضرر سحر وتحمله لمسافة قصيرة. إذا اصطدم بالتضاريس، يتلقى هدفها 75/125/175/225/275 (+40% قوة القدرة) ضرر سحر ويخضع لتأثير الصعق لمدة 1.5ث.",
+            "markup": "تندفع بوبي نحو عدو، فتلحق <magicDamage><number of=\"InitialDamageCalc\">50/75/100/125/150 (+40% قوة القدرة)</number> ضرر سحر</magicDamage> وتحمله لمسافة قصيرة. إذا اصطدم بالتضاريس، يتلقى هدفها <magicDamage><number of=\"{f846fa4d}\">75/125/175/225/275 (+40% قوة القدرة)</number> ضرر سحر</magicDamage> ويخضع لتأثير <status>الصعق</status> لمدة <number of=\"StunDuration\">1.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر المبدئي",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "ضرر الجدار",
+                    "text": "75/125/175/225/275"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "12/11/10/9/8"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "DashSpeed": [
+                    1600
+                ],
+                "EnemyPushSpeed": [
+                    1400
+                ],
+                "InitialDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "StunDuration": [
+                    1.5
+                ],
+                "WallDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "InitialDamageCalc": {
+                    "text": "50/75/100/125/150 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{f846fa4d}": {
+                    "text": "75/125/175/225/275 (+40% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% قوة القدرة",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                525
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_PoppyR",
+            "name": "الحصانة الدبلوماسية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/poppy_diplomaticimmunity.png",
+            "ranks": 3,
+            "cooldown": [
+                140,
+                120,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                900
+            ],
+            "summary": "تركّز بوبي بشدة على بطل معادٍ واحد، فتلحق به ضررًا إضافيًا. تصبح بوبي منيعة ضد أي ضرر أو قدرات من الأعداء باستثناء هدفها.",
+            "description": "تستهدف بوبي عدوها الأهم. لمدة 6/7/8ث، تلحق بوبي ضررًا أكبر بنسبة 20/30/40% به وتصبح منيعة ضد جميع الأعداء الآخرين.",
+            "markup": "تستهدف بوبي عدوها الأهم. لمدة <number of=\"Duration\">6/7/8</number>ث، تلحق بوبي ضررًا أكبر بنسبة <number of=\"DamageMulti\" unit=\"%\">20/30/40%</number> به وتصبح <status>منيعة</status> ضد جميع الأعداء الآخرين.",
+            "levelUp": [
+                {
+                    "name": "المدة",
+                    "text": "6/7/8"
+                },
+                {
+                    "name": "الضرر الإضافي",
+                    "text": "20/30/40%"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "140/120/100"
+                }
+            ],
+            "values": {
+                "DamageMulti": [
+                    20,
+                    30,
+                    40
+                ],
+                "Duration": [
+                    6,
+                    7,
+                    8
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                900
+            ]
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "قوة تحمل",
+        "اندفاع"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_PoppyBasicAttack",
+            "probability": 1,
+            "castTime": 0.375,
+            "totalTime": 1.6,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_PoppyCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

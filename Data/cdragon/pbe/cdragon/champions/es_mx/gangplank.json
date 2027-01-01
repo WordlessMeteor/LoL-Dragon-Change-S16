@@ -1,0 +1,852 @@
+{
+    "id": 41,
+    "alias": "Gangplank",
+    "name": "Gangplank",
+    "title": "el Azote de los Mares",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+    "resource": "Maná",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 5,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GangplankPassive",
+            "name": "Prueba de Fuego",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
+            "ranks": 1,
+            "summary": "Cada cierto tiempo, los ataques cuerpo a cuerpo de Gangplank incendiarán a sus oponentes.",
+            "description": "Los ataques cuerpo a cuerpo de Gangplank incendian al objetivo, lo cual inflige 50–250 (Nivel 1–18) (+100% DA adicional) de daño verdadero adicional durante 2.5 seg y otorga a Gangplank 15–30% (Nivel 1–18) de Velocidad de Movimiento por 2 seg.\nDestruir un Barril de Pólvora restablece este enfriamiento y le otorga a Gangplank la misma velocidad de movimiento.",
+            "details": "Inflige un 50% de daño a las torretas.\nParrrlamentar no activa esta habilidad.",
+            "markup": "Los ataques cuerpo a cuerpo de Gangplank incendian al objetivo, lo cual inflige <trueDamage><number of=\"TotalDamage\">50–250 (Nivel 1–18) (+100% DA adicional)</number> de daño verdadero</trueDamage> adicional durante <number of=\"DoTDuration\">2.5</number> seg y otorga a Gangplank <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15–30% (Nivel 1–18)</number> de Velocidad de Movimiento</speed> por <number of=\"MoveSpeedDuration\">2</number> seg.<br><br>Destruir un <keywordMajor>Barril de Pólvora</keywordMajor> restablece este enfriamiento y le otorga a Gangplank la misma <speed>velocidad de movimiento</speed>.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Cooldown": [
+                    15
+                ],
+                "DoTDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "TurretDamageMult": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "15–30% (Nivel 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.158824,
+                                0.167647,
+                                0.176471,
+                                0.185294,
+                                0.194118,
+                                0.202941,
+                                0.211765,
+                                0.220588,
+                                0.229412,
+                                0.238235,
+                                0.247059,
+                                0.255882,
+                                0.264706,
+                                0.273529,
+                                0.282353,
+                                0.291176,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–250 (Nivel 1–18) (+100% DA adicional)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                61.7647,
+                                73.5294,
+                                85.2941,
+                                97.0588,
+                                108.824,
+                                120.588,
+                                132.353,
+                                144.118,
+                                155.882,
+                                167.647,
+                                179.412,
+                                191.176,
+                                202.941,
+                                214.706,
+                                226.471,
+                                238.235,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            10
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GangplankQWrapper",
+            "name": "Parrrlamentar",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4.5
+            ],
+            "cost": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "50/45/40/35/30 Maná",
+            "range": [
+                625
+            ],
+            "summary": "Dispara al objetivo y saquea oro por cada unidad enemiga asesinada.",
+            "description": "Gangplank dispara una bala que inflige 10/40/70/100/130 (+100% DA) de daño físico. Si esta mata al objetivo, Gangplank obtiene 3/4/5/6/7 de Oro y 4/5/6/7/8 Serpientes de Plata adicionales.\nGangplank puede gastar las Serpientes de Plata en la tienda para mejorar Descarga de Cañones.",
+            "details": "El disparo aplica efectos al impacto (distintos a Prueba de Fuego) y puede asestar un golpe crítico que inflige 20/80/140/200/260 (+200% DA) de daño físico.",
+            "markup": "Gangplank dispara una bala que inflige <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% DA)</number> de daño físico</physicalDamage>. Si esta mata al objetivo, Gangplank obtiene 3/4/5/6/7 de Oro y 4/5/6/7/8 Serpientes de Plata adicionales.<br><br>Gangplank puede gastar las Serpientes de Plata en la tienda para mejorar <spellName>Descarga de Cañones</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Oro saqueado",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Serpientes de plata saqueadas",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CherryRatio": [
+                    0.07
+                ],
+                "CritDamageMod": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldProc": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "ManaRefundPercent": [
+                    0
+                ],
+                "PlunderThreshold": [
+                    500
+                ],
+                "SSProc": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "SpellDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "ShotCrit": {
+                    "text": "20/80/140/200/260 (+200% DA)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% DA",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/80/140/200/260",
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "ShotDamage": {
+                    "text": "10/40/70/100/130 (+100% DA)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% DA",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Gangplank dispara una bala que inflige 10/40/70/100/130 (+100% DA) de daño físico. Contra campeones, Gangplank obtiene el 7% del daño que inflige como oro y como Serpientes de plata. Si esta mata al objetivo, Gangplank obtiene 3/4/5/6/7 de Oro y 4/5/6/7/8 Serpientes de Plata adicionales.\nGangplank puede gastar las Serpientes de Plata en la tienda para mejorar Descarga de Cañones.",
+                    "markup": "Gangplank dispara una bala que inflige <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% DA)</number> de daño físico</physicalDamage>. Contra campeones, Gangplank obtiene el <number of=\"CherryRatio\" times=\"100\" unit=\"%\">7%</number> del daño que inflige como oro y como Serpientes de plata. Si esta mata al objetivo, Gangplank obtiene 3/4/5/6/7 de Oro y 4/5/6/7/8 Serpientes de Plata adicionales.<br><br>Gangplank puede gastar las Serpientes de Plata en la tienda para mejorar <spellName>Descarga de Cañones</spellName>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "GangplankQProceed",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                },
+                {
+                    "spell": "GangplankQProceedCrit",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "GangplankW",
+            "name": "Eliminar Escorbuto",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Maná",
+            "summary": "Come cítricos para curar los efectos de control de masas y recuperar vida.",
+            "description": "Gangplank consume una gran cantidad de cítricos, lo que elimina todos los efectos incapacitantes que le hayan aplicado y restaura 45/70/95/120/145 (+90% PH) más un 13% de la Vida faltante.",
+            "markup": "Gangplank consume una gran cantidad de cítricos, lo que elimina todos los efectos <status>incapacitantes</status> que le hayan aplicado y restaura <healing><number of=\"BaseHealth\">45/70/95/120/145 (+90% PH)</number> más un <number of=\"PercentHeal\" unit=\"%\">13%</number> de la Vida faltante</healing>.",
+            "levelUp": [
+                {
+                    "name": "Curación",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "Costo de Maná",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BuffDuration_unused": [
+                    0.25
+                ],
+                "HasteAmount": [
+                    200
+                ],
+                "PercentHeal": [
+                    13
+                ],
+                "SteroidAmount_unused": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "formulas": {
+                "BaseHealth": {
+                    "text": "45/70/95/120/145 (+90% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% PH",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GangplankE",
+            "name": "Barril de Pólvora",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_e.png",
+            "ranks": 5,
+            "costText": "Sin costo",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Gangplank coloca un barril de pólvora en la ubicación objetivo. Si lo ataca, explota y esparce el daño de ataque a los enemigos en la zona, además de ralentizarlos.",
+            "description": "Gangplank coloca un barril de pólvora que él y los campeones enemigos pueden atacar durante 25 seg. El barril de pólvora se desactiva cuando un enemigo lo destruye. Si Gangplank lo destruye, explotará, ralentizará un 40/50/60/70/80% durante 2 seg, infligirá el daño del ataque e ignorará un 40% de Armadura. Los campeones reciben 75/95/115/135/155 de daño físico adicional.\nLa vida del barril decae cada 2/1/0.5 (Nivel 1/7/13) seg. Las explosiones de los barriles detonan otros barriles con zonas de explosión conectadas, pero no le infligirán daño al mismo objetivo más de una vez. Las explosiones de los barriles activadas por Parrrlamentar otorgarán oro adicional por asesinatos de objetivos.",
+            "details": "La velocidad de disminución de vida de los barriles aumenta en los niveles 7 y 13.",
+            "markup": "Gangplank coloca un barril de pólvora que él y los campeones enemigos pueden atacar durante <number of=\"BarrelDuration\">25</number> seg. El barril de pólvora se desactiva cuando un enemigo lo destruye. Si Gangplank lo destruye, explotará, <status>ralentizará</status> un <number of=\"FinalSlowAmount\" unit=\"%\">40/50/60/70/80%</number> durante <number of=\"DebuffDuration\">2</number> seg, infligirá el <physicalDamage>daño del ataque</physicalDamage> e ignorará un <number of=\"BarrelArmorPenetration\" unit=\"%\">40%</number> de Armadura. Los campeones reciben <physicalDamage><number of=\"BonusDamageToChampions\">75/95/115/135/155</number> de daño físico</physicalDamage> adicional.<br><br>La vida del barril decae cada <number of=\"BarrelDecayTime\">2/1/0.5 (Nivel 1/7/13)</number> seg. Las explosiones de los barriles detonan otros barriles con zonas de explosión conectadas, pero no le infligirán daño al mismo objetivo más de una vez. Las explosiones de los barriles activadas por <spellName>Parrrlamentar</spellName> otorgarán oro adicional por asesinatos de objetivos.",
+            "levelUp": [
+                {
+                    "name": "Bono de Daño contra Campeones",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Máximo de cargas",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "Ralentización",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Tiempo de recarga",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "BarrelArmorPenetration": [
+                    40
+                ],
+                "BarrelBaseDecay": [
+                    2
+                ],
+                "BarrelDuration": [
+                    25
+                ],
+                "BarrelEnemyGoldBounty": [
+                    10
+                ],
+                "BarrelSlow": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "BonusDamageToChampions": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "CooldownBetweenBarrels": [
+                    0.5
+                ],
+                "DebuffDuration": [
+                    2
+                ],
+                "MaxBarrels": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MinionDamagePercentage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BarrelDecayTime": {
+                    "text": "2/1/0.5 (Nivel 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FinalSlowAmount": {
+                    "text": "40/50/60/70/80",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GangplankEBarrelFuseMissile",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GangplankR",
+            "name": "Descarga de Cañones",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Maná",
+            "range": [
+                30000
+            ],
+            "summary": "Gangplank le indica a su barco que bombardee una zona, lo que ralentiza y daña a los enemigos.",
+            "description": "Gangplank hace señales a su barco para que dispare 12 descargas de balas de cañón a cualquier parte del mapa durante 8 seg. Cada descarga Ralentiza en un 30% durante 0.5 seg e inflige 40/70/100 (+10% PH) de Daño Mágico. Daño máximo: 480/840/1200 (+120% PH)\nEsta habilidad puede mejorarse en la tienda mediante Parrrlamentar.\nFuego a Discreción: Dispara 6 descarga de balas de cañón adicionales.\nHija de la Muerte: Dispara una bala de cañón gigante que inflige 120/210/300 (+30% PH) de daño verdadero y ralentiza en un 75% durante 1 seg.\nSubiendo la Moral: Los aliados dentro de la Descarga de Cañones obtienen un 40% de Velocidad de Movimiento durante 2 seg.",
+            "markup": "Gangplank hace señales a su barco para que dispare <number of=\"TotalWavesTooltip\">12</number> descargas de balas de cañón a cualquier parte del mapa durante <number of=\"ZoneDuration\">8</number> seg. Cada descarga <status>Ralentiza</status> en un <number of=\"SlowPercent\" unit=\"%\">30%</number> durante <number of=\"SlowDuration\">0.5</number> seg e inflige <magicDamage><number of=\"OneWaveDamage\">40/70/100 (+10% PH)</number> de Daño Mágico</magicDamage>. Daño máximo: <number of=\"TotalDamageTooltip\">480/840/1200 (+120% PH)</number><br><br>Esta habilidad puede mejorarse en la tienda mediante <spellName>Parrrlamentar</spellName>.<br><br><spellName>Fuego a Discreción</spellName>: Dispara 6 descarga de balas de cañón adicionales.<br><spellName>Hija de la Muerte</spellName>: Dispara una bala de cañón gigante que inflige <trueDamage><number of=\"DeathsDaughterDamage\">120/210/300 (+30% PH)</number> de daño verdadero</trueDamage> y <status>ralentiza</status> en un <number of=\"DeathsDaughterSlow\" unit=\"%\">75%</number> durante <number of=\"DeathsDaughterSlowDuration\">1</number> seg.<br><spellName>Subiendo la Moral</spellName>: Los aliados dentro de la Descarga de Cañones obtienen un <speed><number of=\"RaiseMoraleHaste\" unit=\"%\">40%</number> de Velocidad de Movimiento</speed> durante <number of=\"RaiseMoraleHasteDuration\">2</number> seg.",
+            "levelUp": [
+                {
+                    "name": "Daño por oleada",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "Enfriamiento",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "CannonDelay": [
+                    0.5
+                ],
+                "CannonInterval": [
+                    2
+                ],
+                "DamagePerWave": [
+                    40,
+                    70,
+                    100
+                ],
+                "DeathsDaughterBaseDamage": [
+                    120,
+                    210,
+                    300
+                ],
+                "DeathsDaughterSlow": [
+                    75
+                ],
+                "DeathsDaughterSlowDuration": [
+                    1
+                ],
+                "RaiseMoraleHaste": [
+                    40
+                ],
+                "RaiseMoraleHasteDuration": [
+                    2
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    30
+                ],
+                "TotalWavesTooltip": [
+                    12
+                ],
+                "ZoneDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DeathsDaughterDamage": {
+                    "text": "120/210/300 (+30% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% PH",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "OneWaveDamage": {
+                    "text": "40/70/100 (+10% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% PH",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "480/840/1200 (+120% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                480,
+                                840,
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% PH",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                30000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Área de efecto",
+        "Ráfaga"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02616
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del Tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Enfrentamiento"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta de Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna de Sangre"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Apocalípticos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFAR Nevado"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivo"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS APOCALÍPTICOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS APOCALÍPTICOS: ¡EL APOCALIPSIS DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

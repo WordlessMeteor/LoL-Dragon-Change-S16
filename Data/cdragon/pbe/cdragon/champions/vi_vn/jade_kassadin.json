@@ -1,0 +1,633 @@
+{
+    "id": 60038,
+    "alias": "Jade_Kassadin",
+    "name": "Kassadin",
+    "title": "Lữ Khách Hư Không",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60038.png",
+    "resource": "Năng Lượng",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21.2,
+        "armorPerLevel": 3.2,
+        "attackDamage": 56.2,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 125,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 511,
+        "healthPerLevel": 78,
+        "healthRegen": 1.49,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 275,
+        "manaPerLevel": 45,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 340,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KassadinPassive",
+            "name": "Đá Hư Không",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_netherburn.png",
+            "ranks": 1,
+            "summary": "Kassadin nhận sát thương phép giảm đi và chuyển hóa sát thương phép nhận vào thành Tốc Độ Đánh cộng thêm.",
+            "description": "Kassadin nhận 15% sát thương phép giảm đi và chuyển hóa 15% sát thương phép nhận vào thành Tốc Độ Đánh trong 4 giây.",
+            "markup": "Kassadin nhận <number of=\"MagicDamageReduction\" unit=\"%\">15%</number> <magicDamage>sát thương phép</magicDamage> giảm đi và chuyển hóa <number of=\"AttackSpeedConversion\" unit=\"%\">15%</number> sát thương phép nhận vào thành <speed>Tốc Độ Đánh</speed> trong <number of=\"AttackSpeedBuffDuration\">4</number> giây.",
+            "values": {
+                "AttackSpeedBuffDuration": [
+                    4
+                ],
+                "AttackSpeedConversion": [
+                    15
+                ],
+                "MagicDamageReduction": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KassadinQ",
+            "name": "Quả Cầu Hư Không",
+            "icon": "game/assets/ux/jade/s3icons/samesized/averdrian_astralbeam.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                70,
+                80,
+                90,
+                100,
+                110
+            ],
+            "costText": "70/80/90/100/110 Năng Lượng",
+            "range": [
+                650
+            ],
+            "summary": "Kassadin bắn ra một tia năng lượng Hư Không huyền ảo, gây sát thương và làm câm lặng mục tiêu trong một khoảng thời gian.",
+            "description": "Kassadin bắn ra một tia hư không, gây 80/130/180/230/280 (+70% SMPT) sát thương phép và Câm Lặng mục tiêu trong 1/1.4/1.8/2.2/2.6 giây.",
+            "markup": "Kassadin bắn ra một tia hư không, gây <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+70% SMPT)</number> sát thương phép</magicDamage> và <status>Câm Lặng</status> mục tiêu trong <number of=\"SilenceDuration\">1/1.4/1.8/2.2/2.6</number> giây.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Thời gian Câm lặng",
+                    "text": "1/1.4/1.8/2.2/2.6"
+                },
+                {
+                    "name": "Tiêu hao Năng Lượng",
+                    "text": "70/80/90/100/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "SilenceDuration": [
+                    1,
+                    1.4,
+                    1.8,
+                    2.2,
+                    2.6
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KassadinQ",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KassadinW",
+            "name": "Lưỡi Kiếm Âm Ti",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_nullblade.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                25
+            ],
+            "costText": "25 Năng Lượng",
+            "range": [
+                1
+            ],
+            "summary": "Nội Tại: Đòn đánh thường của Kassadin hồi lại Năng Lượng. Kích Hoạt: Đòn đánh thường của Kassadin gây thêm sát thương phép.",
+            "description": "Nội Tại: Đòn đánh thường của Kassadin hấp thụ năng lượng từ hư không, hồi lại 8/11/14/17/20 Năng Lượng mỗi đòn đánh, tăng thành 24/33/42/51/60 Năng Lượng lên Tướng.\nKích Hoạt: Kassadin vận sức cho lưỡi kiếm âm ti trong 5 giây, khiến các đòn đánh thường của hắn gây thêm 30/45/60/75/90 (+30% SMPT) sát thương phép.",
+            "markup": "<spellPassive>Nội Tại: </spellPassive>Đòn đánh thường của Kassadin hấp thụ năng lượng từ hư không, hồi lại <scaleMana><number of=\"ManaGainAmount\">8/11/14/17/20</number> Năng Lượng</scaleMana> mỗi đòn đánh, tăng thành <scaleMana><number of=\"{d2436d75}\">24/33/42/51/60</number> Năng Lượng</scaleMana> lên Tướng.<br><br><spellActive>Kích Hoạt: </spellActive>Kassadin vận sức cho lưỡi kiếm âm ti trong <number of=\"BuffDuration\">5</number> giây, khiến các đòn đánh thường của hắn gây thêm <magicDamage><number of=\"TotalDamage\">30/45/60/75/90 (+30% SMPT)</number> sát thương phép</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Năng lượng phục hồi",
+                    "text": "8/11/14/17/20"
+                },
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "30/45/60/75/90"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    45,
+                    60,
+                    75,
+                    90
+                ],
+                "BuffDuration": [
+                    5
+                ],
+                "ChampionManaMod": [
+                    3
+                ],
+                "ManaGainAmount": [
+                    8,
+                    11,
+                    14,
+                    17,
+                    20
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "30/45/60/75/90 (+30% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                45,
+                                60,
+                                75,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% SMPT",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{d2436d75}": {
+                    "text": "24/33/42/51/60",
+                    "parts": [
+                        {
+                            "values": [
+                                24,
+                                33,
+                                42,
+                                51,
+                                60
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KassadinE",
+            "name": "Áp Suất Hư Không",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_forcepulse.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Năng Lượng",
+            "summary": "Kassadin hút năng lượng từ những phép tung ra từ xung quanh. Khi tích tụ xong, Kassadin có thể sử dụng Áp Suất Hư Không để gây sát thương và làm chậm kẻ địch theo hình nón trước mặt hắn.",
+            "description": "Kassadin hút năng lượng từ những phép tung ra xung quanh hắn, nhận 1 điểm cộng dồn mỗi khi có kỹ năng được thi triển ở gần hắn.\nKhi đạt đủ 6 cộng dồn, Kassadin có thể sử dụng Áp Suất Hư Không để gây 80/130/180/230/280 (+70% SMPT) sát thương phép và Làm Chậm kẻ địch đi 30/35/40/45/50% trong 3 giây theo hình nón phía trước.",
+            "details": "Kỹ năng được sử dụng trong phạm vi 1800 đơn vị sẽ tích lũy Áp Suất Hư Không.",
+            "markup": "Kassadin hút năng lượng từ những phép tung ra xung quanh hắn, nhận 1 điểm cộng dồn mỗi khi có kỹ năng được thi triển ở gần hắn.<br><br>Khi đạt đủ <number of=\"RequiredChargesTooltip\">6</number> cộng dồn, Kassadin có thể sử dụng <spellName>Áp Suất Hư Không</spellName> để gây <magicDamage><number of=\"TotalDamage\">80/130/180/230/280 (+70% SMPT)</number> sát thương phép</magicDamage> và <status>Làm Chậm</status> kẻ địch đi <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number> trong <number of=\"SlowDuration\">3</number> giây theo hình nón phía trước.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "80/130/180/230/280"
+                },
+                {
+                    "name": "Làm Chậm",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "ChargeRange": [
+                    1800
+                ],
+                "Damage": [
+                    80,
+                    130,
+                    180,
+                    230,
+                    280
+                ],
+                "MoveSpeedMod": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ],
+                "RequiredChargesTooltip": [
+                    6
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/130/180/230/280 (+70% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                130,
+                                180,
+                                230,
+                                280
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% SMPT",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KassadinR",
+            "name": "Hư Vô Bộ Pháp",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kassadin_riftwalk.png",
+            "ranks": 3,
+            "cooldown": [
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Năng Lượng",
+            "range": [
+                700
+            ],
+            "summary": "Kassadin dịch chuyển đến vị trí gần bên gây sát thương lên các kẻ địch xung quanh. Ngoài ra, sử dụng Hư Vô Bộ Pháp nhiều lần trong thời gian ngắn sẽ làm hao tổn thêm năng lượng, nhưng bù lại gây thêm sát thương.",
+            "description": "Kassadin bay đến một vị trí cạnh bên và gây 60/70/80 (+80% SMPT) sát thương phép lên những đơn vị xung quanh. Ngoài ra, mỗi lần dùng Hư Vô Bộ Pháp sau đó trong 8 giây kế tiếp sẽ tiêu tốn thêm 100 Năng Lượng và gây thêm 60/70/80 sát thương.",
+            "details": "Hư Vô Bộ Pháp cộng dồn tối đa 10 lần.",
+            "markup": "Kassadin bay đến một vị trí cạnh bên và gây <magicDamage><number of=\"TotalDamage\">60/70/80 (+80% SMPT)</number> sát thương phép</magicDamage> lên những đơn vị xung quanh. Ngoài ra, mỗi lần dùng <spellName>Hư Vô Bộ Pháp</spellName> sau đó trong <number of=\"BuffDuration\">8</number> giây kế tiếp sẽ tiêu tốn thêm <scaleMana><number of=\"AdditionalManaPerCast\">100</number> Năng Lượng</scaleMana> và gây thêm <magicDamage><number of=\"Damage\">60/70/80</number> sát thương</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Sát Thương Cơ Bản",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "Hồi chiêu",
+                    "text": "7/6/5"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "AdditionalManaPerCast": [
+                    100
+                ],
+                "BuffDuration": [
+                    8
+                ],
+                "Damage": [
+                    60,
+                    70,
+                    80
+                ],
+                "MaxDistance": [
+                    700
+                ],
+                "MaxStacks": [
+                    10
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/70/80 (+80% SMPT)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{40d36ab1}": {
+                    "text": "60/70/80 (+80% SMPT) (+60/70/80 mỗi cộng dồn)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% SMPT",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "stacks",
+                            "text": "60/70/80 mỗi cộng dồn",
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                },
+                "{50a3f8e1}": {
+                    "text": "60/70/80 mỗi cộng dồn",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "60/70/80 mỗi cộng dồn",
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Chủ Lực Gánh Đội",
+        "Cơ Động"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Hướng dẫn phần 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Hướng dẫn phần 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Hướng dẫn phần 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Phòng Tập"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Đối Mặt"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Đấu Trường Chân Lý"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Võ Đài"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Đấu Trường Cổ Điển"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Huyết Nguyệt"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Thảm Họa Diệt Vong"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Đại Chiến Cầu Tuyết ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Một Cho Tất Cả"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Sách Phép Tối Thượng"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Máy Siêu Khủng Khiếp"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR NGUYỀN RỦA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR TÀ ÁC!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "MÁY SIÊU KHỦNG KHIẾP - VEIGAR SIÊU KHỦNG KHIẾP!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Huyền Thoại Vua Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

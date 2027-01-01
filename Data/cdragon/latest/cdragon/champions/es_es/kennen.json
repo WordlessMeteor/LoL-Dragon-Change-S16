@@ -1,0 +1,941 @@
+{
+    "id": 85,
+    "alias": "Kennen",
+    "name": "Kennen",
+    "title": "El Corazón de la Tempestad",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/85.png",
+    "resource": "Energía",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 29,
+        "armorPerLevel": 4.95,
+        "attackDamage": 48,
+        "attackDamagePerLevel": 3.75,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 580,
+        "healthPerLevel": 98,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KennenPassive",
+            "name": "Marca de la tormenta",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_passive.png",
+            "ranks": 1,
+            "summary": "Kennen aturde a los enemigos a los que golpea 3 veces con sus habilidades.",
+            "description": "Las habilidades de Kennen aplican una acumulación durante 6 s. Con 3 acumulaciones, los enemigos quedan aturdidos durante 1.25 s y Kennen obtiene 25 de energía.",
+            "details": "Si un enemigo resulta aturdido más de una vez por esta habilidad en un margen de 6 s, en su lugar queda aturdido durante 0.5 s.",
+            "markup": "Las habilidades de Kennen aplican una acumulación durante <number of=\"MarkDuration\">6</number> s. Con 3 acumulaciones, los enemigos quedan <status>aturdidos</status> durante <number of=\"StunDuration\">1.25</number> s y Kennen obtiene <keywordMajor><number of=\"EnergyRestore\">25</number> de energía</keywordMajor>.",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "KennenShurikenHurlMissile1",
+            "name": "Shuriken atronador",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.25,
+                5.5,
+                4.75,
+                4
+            ],
+            "cost": [
+                60,
+                55,
+                50,
+                45,
+                40
+            ],
+            "costText": "60/55/50/45/40 Energía",
+            "range": [
+                950
+            ],
+            "summary": "Kennen arroja hacia un lugar un veloz shuriken, causando daño y añadiendo una Marca de la tormenta a todos los rivales que golpea.",
+            "description": "Kennen lanza un shuriken que inflige 75/125/175/225/275 (+75% PH) de daño mágico al primer enemigo alcanzado.",
+            "markup": "Kennen lanza un shuriken que inflige <magicDamage><number of=\"TotalDamage\">75/125/175/225/275 (+75% PH)</number> de daño mágico</magicDamage> al primer enemigo alcanzado.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "7/6.25/5.5/4.75/4"
+                },
+                {
+                    "name": "Coste de Energía",
+                    "text": "60/55/50/45/40"
+                },
+                {
+                    "name": "Daño",
+                    "text": "75/125/175/225/275"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    125,
+                    175,
+                    225,
+                    275
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/125/175/225/275 (+75% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                125,
+                                175,
+                                225,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% PH",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "KennenShurikenHurlMissile1",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                950
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KennenBringTheLight",
+            "name": "Tensión eléctrica",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                11.25,
+                9.5,
+                7.75,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Energía",
+            "range": [
+                725
+            ],
+            "summary": "Kennen inflige daño adicional de forma pasiva y añade a su objetivo una Marca de la tormenta cada varios ataques. Puede activar esta habilidad para dañar y añadir otra Marca de la tormenta a los objetivos que ya están marcados.",
+            "description": "Pasiva: Cada 5 ataques, inflige 35/45/55/65/75 (+35% PH) (+80/90/100/110/120% DA adicional) de daño mágico adicional al impactar.\nActiva: Kennen lanza una explosión de electricidad que inflige 70/95/120/145/170 (+80% PH) de daño mágico a los enemigos cercanos afectados por Marca de la tormenta.",
+            "details": "La pasiva también aplica Marca de la tormenta y puede asestar impactos críticos que infligen 49/63/77/91/105 (+49% PH) (+112/126/140/154/168% DA adicional) (+14/18/22/26/30 × daño de impacto crítico adicional) (+14% PH × daño de impacto crítico adicional) (+32/36/40/44/48% DA adicional × daño de impacto crítico adicional) de daño.\nAtacar a estructuras otorga acumulaciones de la pasiva, pero no las gasta. La activa golpea automáticamente a los enemigos dentro de Tempestad cercenante.",
+            "markup": "<spellPassive>Pasiva:</spellPassive> Cada 5 ataques, inflige <magicDamage><number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% PH) (+80/90/100/110/120% DA adicional)</number> de daño mágico</magicDamage> adicional  <OnHit>al impactar</OnHit>.<br><br><spellActive>Activa:</spellActive> Kennen lanza una explosión de electricidad que inflige <magicDamage><number of=\"TotalDamageActive\">70/95/120/145/170 (+80% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos afectados por <spellName>Marca de la tormenta</spellName>.<br>",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "13/11.25/9.5/7.75/6"
+                },
+                {
+                    "name": "Relación de DA adicional",
+                    "text": "80/90/100/110/120%"
+                },
+                {
+                    "name": "Daño (de la pasiva)",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "Daño (de la activa)",
+                    "text": "70/95/120/145/170"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.8
+                ],
+                "BaseDamageActive": [
+                    70,
+                    95,
+                    120,
+                    145,
+                    170
+                ],
+                "BaseOnHitDamage": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "bADRatio": [
+                    0.8,
+                    0.9,
+                    1,
+                    1.1,
+                    1.2
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "70/95/120/145/170 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                95,
+                                120,
+                                145,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "35/45/55/65/75 (+35% PH) (+80/90/100/110/120% DA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PH",
+                            "values": [
+                                0.35
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "80/90/100/110/120% DA adicional",
+                            "values": [
+                                0.8,
+                                0.9,
+                                1,
+                                1.1,
+                                1.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassiveCrit": {
+                    "text": "49/63/77/91/105 (+49% PH) (+112/126/140/154/168% DA adicional) (+14/18/22/26/30 × daño de impacto crítico adicional) (+14% PH × daño de impacto crítico adicional) (+32/36/40/44/48% DA adicional × daño de impacto crítico adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                49,
+                                63,
+                                77,
+                                91,
+                                105
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "49% PH",
+                            "values": [
+                                0.49
+                            ]
+                        },
+                        {
+                            "by": "ap*bonus crit damage",
+                            "text": "14% PH × daño de impacto crítico adicional",
+                            "values": [
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "112/126/140/154/168% DA adicional",
+                            "values": [
+                                1.12,
+                                1.26,
+                                1.4,
+                                1.54,
+                                1.68
+                            ]
+                        },
+                        {
+                            "by": "bonus ad*bonus crit damage",
+                            "text": "32/36/40/44/48% DA adicional × daño de impacto crítico adicional",
+                            "values": [
+                                0.32,
+                                0.36,
+                                0.4,
+                                0.44,
+                                0.48
+                            ]
+                        },
+                        {
+                            "by": "bonus crit damage",
+                            "text": "14/18/22/26/30 × daño de impacto crítico adicional",
+                            "values": [
+                                14,
+                                18,
+                                22,
+                                26,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatioActive": [
+                            0.6
+                        ],
+                        "BaseDamageActive": [
+                            70,
+                            90,
+                            110,
+                            130,
+                            150
+                        ],
+                        "bADRatio": [
+                            1.1,
+                            1.2,
+                            1.3,
+                            1.4,
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamageActive": {
+                            "text": "70/90/110/130/150 (+60% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        90,
+                                        110,
+                                        130,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassive": {
+                            "text": "35/45/55/65/75 (+35% PH) (+110/120/130/140/150% DA adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% PH",
+                                    "values": [
+                                        0.35
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "110/120/130/140/150% DA adicional",
+                                    "values": [
+                                        1.1,
+                                        1.2,
+                                        1.3,
+                                        1.4,
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamagePassiveCrit": {
+                            "text": "49/63/77/91/105 (+49% PH) (+154/168/182/196/210% DA adicional) (+14/18/22/26/30 × daño de impacto crítico adicional) (+14% PH × daño de impacto crítico adicional) (+44/48/52/56/60% DA adicional × daño de impacto crítico adicional)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        49,
+                                        63,
+                                        77,
+                                        91,
+                                        105
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "49% PH",
+                                    "values": [
+                                        0.49
+                                    ]
+                                },
+                                {
+                                    "by": "ap*bonus crit damage",
+                                    "text": "14% PH × daño de impacto crítico adicional",
+                                    "values": [
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "154/168/182/196/210% DA adicional",
+                                    "values": [
+                                        1.54,
+                                        1.68,
+                                        1.82,
+                                        1.96,
+                                        2.1
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad*bonus crit damage",
+                                    "text": "44/48/52/56/60% DA adicional × daño de impacto crítico adicional",
+                                    "values": [
+                                        0.44,
+                                        0.48,
+                                        0.52,
+                                        0.56,
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus crit damage",
+                                    "text": "14/18/22/26/30 × daño de impacto crítico adicional",
+                                    "values": [
+                                        14,
+                                        18,
+                                        22,
+                                        26,
+                                        30
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Pasiva: Cada 5 ataques, inflige 35/45/55/65/75 (+35% PH) (+110/120/130/140/150% DA adicional) de daño mágico adicional al impactar.\nActiva: Kennen lanza una explosión de electricidad que inflige 70/90/110/130/150 (+60% PH) de daño mágico a los enemigos cercanos afectados por Marca de la tormenta.",
+                    "markup": "<spellPassive>Pasiva:</spellPassive> Cada 5 ataques, inflige <magicDamage><number of=\"TotalDamagePassive\">35/45/55/65/75 (+35% PH) (+110/120/130/140/150% DA adicional)</number> de daño mágico</magicDamage> adicional  <OnHit>al impactar</OnHit>.<br><br><spellActive>Activa:</spellActive> Kennen lanza una explosión de electricidad que inflige <magicDamage><number of=\"TotalDamageActive\">70/90/110/130/150 (+60% PH)</number> de daño mágico</magicDamage> a los enemigos cercanos afectados por <spellName>Marca de la tormenta</spellName>.<br>"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KennenLightningRush",
+            "name": "Ataque del rayo",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                80
+            ],
+            "costText": "80 Energía",
+            "range": [
+                170
+            ],
+            "summary": "Kennen adopta la forma de un rayo, lo que le permite atravesar a las unidades y aplicar una Marca de la tormenta. Kennen obtiene velocidad de movimiento cuando adopta esta forma y velocidad de ataque cuando la abandona.",
+            "description": "Kennen se convierte en una bola de rayos, obtiene un 100% de velocidad de movimiento, inflige 80/120/160/200/240 (+80% PH) de daño mágico a los enemigos que atraviesa y se vuelve fantasmal durante 2 s. Si Kennen daña al menos a un enemigo, obtiene 40 de energía.\nCuando la habilidad termina, Kennen obtiene un 50/65/80/95/110% de velocidad de ataque durante 5 s. Los impactos críticos aumentan la duración en 1 s. Kennen puede reactivar esta habilidad para que termine antes.",
+            "details": "Las unidades en estado fantasmal pueden atravesar otras unidades.\nInflige un 65% del daño a súbditos y monstruos de la jungla.\nLa duración no se puede prolongar más allá de su valor original.",
+            "markup": "Kennen se convierte en una bola de rayos, obtiene un <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number> de velocidad de movimiento</speed>, inflige <magicDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% PH)</number> de daño mágico</magicDamage> a los enemigos que atraviesa y se vuelve fantasmal durante <number of=\"DurationAsBall\">2</number> s. Si Kennen daña al menos a un enemigo, obtiene <number of=\"EnergyRefund\">40</number> de energía. <br><br>Cuando la habilidad termina, Kennen obtiene un <attackSpeed><number of=\"TotalAS\" times=\"100\" unit=\"%\">50/65/80/95/110%</number> de velocidad de ataque</attackSpeed> durante <number of=\"DurationAfterBall\">5</number> s. Los impactos críticos aumentan la duración en <number of=\"CritDurationBonus\">1</number> s. Kennen puede <recast>reactivar</recast> esta habilidad para que termine antes.",
+            "levelUp": [
+                {
+                    "name": "Enfriamiento",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Daño",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Velocidad de ataque",
+                    "text": "50/65/80/95/110%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "CritDurationBonus": [
+                    1
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.65
+                ],
+                "DurationAfterBall": [
+                    5
+                ],
+                "DurationAsBall": [
+                    2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "TotalAS": [
+                    0.5,
+                    0.65,
+                    0.8,
+                    0.95,
+                    1.1
+                ],
+                "defenses": [
+                    0
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% PH",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "KennenLRCancel",
+                    "name": "Cancelación de Ataque del rayo",
+                    "icon": "game/assets/characters/kennen/hud/icons2d/kennen_e.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "Puedes volver a activar ahora Ataque del rayo para cancelar el hechizo actual.",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KennenShurikenStorm",
+            "name": "Tempestad cercenante",
+            "icon": "game/assets/characters/kennen/hud/icons2d/kennen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "costText": "Sin coste",
+            "range": [
+                550
+            ],
+            "summary": "Kennen invoca una tormenta que golpea a los campeones enemigos cercanos y les causa daño mágico.",
+            "description": "Kennen libera una tormenta mágica que inflige 50/85/120 (+25% PH) de daño mágico a todos los enemigos cercanos cada 0.5 s, y obtiene 25/50/75 de armadura y 25/50/75 de resistencia mágica durante 3 s. Los impactos sucesivos infligen un 10% más de daño por cada impacto que haya alcanzado al enemigo.",
+            "details": "Los enemigos solo pueden recibir 3 acumulaciones de Marca de la tormenta con esta habilidad.",
+            "markup": "Kennen libera una tormenta mágica que inflige <magicDamage><number of=\"PerTickDamageCalculated\">50/85/120 (+25% PH)</number> de daño mágico</magicDamage> a todos los enemigos cercanos cada <number of=\"KennenRTickRate\">0.5</number> s, y obtiene <scaleArmor><number of=\"KennenRDefenses\">25/50/75</number> de armadura</scaleArmor> y <scaleMR><number of=\"KennenRDefenses\">25/50/75</number> de resistencia mágica</scaleMR> durante <number of=\"KennenRDuration\">3</number> s. Los impactos sucesivos infligen un <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> más de daño por cada impacto que haya alcanzado al enemigo.",
+            "levelUp": [
+                {
+                    "name": "Daño",
+                    "text": "50/85/120"
+                },
+                {
+                    "name": "Bonificación de armadura",
+                    "text": "25/50/75"
+                },
+                {
+                    "name": "Resistencia mágica adicional",
+                    "text": "25/50/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.25
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "KennenRDefenses": [
+                    25,
+                    50,
+                    75
+                ],
+                "KennenRDuration": [
+                    3
+                ],
+                "KennenRTickRate": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "50/85/120 (+25% PH)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% PH",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.18
+                        ],
+                        "BaseDamage": [
+                            30,
+                            55,
+                            80
+                        ],
+                        "KennenRDefenses": [
+                            20,
+                            30,
+                            40
+                        ]
+                    },
+                    "formulas": {
+                        "PerTickDamageCalculated": {
+                            "text": "30/55/80 (+18% PH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        30,
+                                        55,
+                                        80
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "18% PH",
+                                    "values": [
+                                        0.18
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kennen libera una tormenta mágica que inflige 30/55/80 (+18% PH) de daño mágico a todos los enemigos cercanos cada 0.5 s, y obtiene 20/30/40 de armadura y 20/30/40 de resistencia mágica durante 3 s. Los impactos sucesivos infligen un 10% más de daño por cada impacto que haya alcanzado al enemigo.",
+                    "markup": "Kennen libera una tormenta mágica que inflige <magicDamage><number of=\"PerTickDamageCalculated\">30/55/80 (+18% PH)</number> de daño mágico</magicDamage> a todos los enemigos cercanos cada <number of=\"KennenRTickRate\">0.5</number> s, y obtiene <scaleArmor><number of=\"KennenRDefenses\">20/30/40</number> de armadura</scaleArmor> y <scaleMR><number of=\"KennenRDefenses\">20/30/40</number> de resistencia mágica</scaleMR> durante <number of=\"KennenRDuration\">3</number> s. Los impactos sucesivos infligen un <number of=\"DamageAmp\" times=\"100\" unit=\"%\">10%</number> más de daño por cada impacto que haya alcanzado al enemigo."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Daño explosivo",
+        "Área de efecto"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.00896
+        }
+    ],
+    "attack": {
+        "castTime": 0.32,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Grieta del Invocador"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Parte 1 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Parte 2 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Parte 3 del tutorial"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Herramienta de práctica"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelo"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Grieta Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna sangrienta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots Malditos de la Muerte"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF de las Nieves"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno para Todos"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro de Hechizos Definitivos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bots Malditos"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS MALDITOS: ¡LA MALDICIÓN DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS MALDITOS: ¡LA MALDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS MALDITOS: ¡LA LETALIDAD DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "La Leyenda del Rey Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,572 @@
+{
+    "id": 60011,
+    "alias": "Jade_MasterYi",
+    "name": "Master Yi",
+    "title": "The Wuju Bladesman",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60011.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 24,
+        "armorPerLevel": 3.7,
+        "attackDamage": 58,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 125,
+        "attackSpeed": 0.679,
+        "attackSpeedPerLevel": 2.98,
+        "attackSpeedRatio": 0.679,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 530,
+        "healthPerLevel": 86,
+        "healthRegen": 1.48,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 235,
+        "manaPerLevel": 36,
+        "manaRegen": 1.39,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 355,
+        "selectionHeight": 155,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_MasterYiPassive",
+            "name": "Double Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_doublestrike.png",
+            "ranks": 1,
+            "summary": "Master Yi occassionaly strikes twice.",
+            "description": "Master Yi has a 15% to strike twice.",
+            "markup": "Master Yi has a <number of=\"DoubleStrikeChance\" unit=\"%\">15%</number> to strike twice.",
+            "values": {
+                "DoubleStrikeChance": [
+                    15
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_MasterYiAlphaStrike",
+            "name": "Alpha Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_leapstrike.png",
+            "ranks": 5,
+            "cooldown": [
+                18,
+                16,
+                14,
+                12,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Master Yi leaps across the battlefield with blinding speed, dealing physical damage to multiple units in his path. Alpha strike can critically strike and deals bonus physical damage to minions and monsters. Basic attacks reduce Alpha Strike's cooldown.",
+            "description": "Master Yi leaps across the battlefield striking up to 4 enemies, dealing 100/150/200/250/300 (+100% AP) magic damage to each enemy with a 50% chance to deal 260/320/380/440/500 bonus magic damage to minions and monsters.",
+            "markup": "Master Yi leaps across the battlefield striking up to 4 enemies, dealing <magicDamage><number of=\"TotalDamage\">100/150/200/250/300 (+100% AP)</number> magic damage</magicDamage> to each enemy with a <number of=\"MonsterDamageProcChance\" times=\"100\" unit=\"%\">50%</number> chance to deal <magicDamage><number of=\"TotalMonsterDamage\">260/320/380/440/500</number> bonus magic damage</magicDamage> to minions and monsters.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Bonus Monster Damage",
+                    "text": "260/320/380/440/500"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "18/16/14/12/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    1
+                ],
+                "BaseDamage": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "MonsterDamageProcChance": [
+                    0.5
+                ],
+                "TotalMonsterDamage": [
+                    260,
+                    320,
+                    380,
+                    440,
+                    500
+                ]
+            },
+            "formulas": {
+                "MonsterDamageCalc": {
+                    "text": "360/470/580/690/800 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                360,
+                                470,
+                                580,
+                                690,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "100/150/200/250/300 (+100% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200,
+                                250,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% AP",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.1,
+            "missiles": [
+                {
+                    "spell": "Jade_MasterYiAlphaStrike",
+                    "speed": 2000,
+                    "castRange": [
+                        600
+                    ]
+                },
+                {
+                    "spell": "Jade_MasterYiAlphaStrikeBounce",
+                    "speed": 2000,
+                    "castRange": [
+                        3000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_MasterYiMeditate",
+            "name": "Meditate",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus.png",
+            "ranks": 5,
+            "cooldown": [
+                35
+            ],
+            "cost": [
+                50,
+                65,
+                80,
+                95,
+                110
+            ],
+            "costText": "50/65/80/95/110 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi rejuvenates his body by focus of mind, restoring Health and taking reduced damage for a short time.",
+            "description": "Master Yi channels, restoring 200/350/500/650/800 (+200% AP) Health over 5 seconds. While channeling, Master Yi gains 100/150/200/250/300 Armor and Magic Resist.",
+            "markup": "Master Yi channels, restoring <healing><number of=\"TotalHeal\">200/350/500/650/800 (+200% AP)</number> Health</healing> over <number of=\"Duration\">5</number> seconds. While channeling, Master Yi gains <scaleArmor><number of=\"DefenseStat\">100/150/200/250/300</number> Armor</scaleArmor> and <scaleMR>Magic Resist</scaleMR>.",
+            "levelUp": [
+                {
+                    "name": "Health Restored",
+                    "text": "200/350/500/650/800"
+                },
+                {
+                    "name": "Armor and Magic Resist",
+                    "text": "100/150/200/250/300"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "50/65/80/95/110"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    2
+                ],
+                "BaseHeal": [
+                    200,
+                    350,
+                    500,
+                    650,
+                    800
+                ],
+                "BaseManaCost": [
+                    40
+                ],
+                "DefenseStat": [
+                    100,
+                    150,
+                    200,
+                    250,
+                    300
+                ],
+                "Duration": [
+                    5
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TotalHeal": {
+                    "text": "200/350/500/650/800 (+200% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                350,
+                                500,
+                                650,
+                                800
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "200% AP",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "isChannel": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_MasterYiWujuStyle",
+            "name": "Wuju Style",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_sunderingstrikes.png",
+            "ranks": 5,
+            "cooldown": [
+                25,
+                23,
+                21,
+                19,
+                17
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                20
+            ],
+            "summary": "Master Yi becomes skilled in the art of Wuju, passively increasing his Attack Damage. Activating Wuju Style grants bonus true damage on basic attacks, but the passive bonus is then lost while on cooldown.",
+            "description": "Passive: Master Yi gains 15/20/25/30/35 Attack Damage.\nActive: Master Yi gains 30/40/50/60/70 Attack Damage for 10 seconds but loses the passive bonus until it comes off of cooldown.",
+            "markup": "<spellPassive>Passive:</spellPassive> Master Yi gains <physicalDamage><number of=\"PassiveAD\">15/20/25/30/35</number> Attack Damage</physicalDamage>.<br><br><spellActive>Active:</spellActive> Master Yi gains <physicalDamage><number of=\"PassiveAD\" times=\"2\">30/40/50/60/70</number> Attack Damage</physicalDamage> for <number of=\"Duration\">10</number> seconds but loses the passive bonus until it comes off of cooldown.",
+            "levelUp": [
+                {
+                    "name": "Attack Damage",
+                    "text": "15/20/25/30/35"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "25/23/21/19/17"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    10
+                ],
+                "LegacySwordVFXDuration": [
+                    3
+                ],
+                "PassiveAD": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_MasterYiHighlander",
+            "name": "Highlander",
+            "icon": "game/assets/ux/jade/s3icons/samesized/masteryi_innerfocus2.png",
+            "ranks": 3,
+            "cooldown": [
+                75
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1
+            ],
+            "summary": "Master Yi moves with unparalleled agility, temporarily increasing his Movement and Attack speeds as well as making him immune to all slowing effects. While active, Champion kills or assists extends Highlander's duration. Passively reduces cooldown for his other abilities on a kill or assist.",
+            "description": "Increases Master Yi's Movement Speed by 40% and Attack Speed by 40/60/80%, and he becomes immune to all slowing effects for 8/10/12 seconds.\nWhile active, killing a champion refreshes all of Master Yi's cooldowns (assists reduce half of the base cooldown amount).",
+            "markup": "Increases Master Yi's <speed>Movement Speed</speed> by <number of=\"RMSBonus\" times=\"100\" unit=\"%\">40%</number> and <attackSpeed>Attack Speed</attackSpeed> by <number of=\"RASBonus\" times=\"100\" unit=\"%\">40/60/80%</number>, and he becomes immune to all slowing effects for <number of=\"RDuration\">8/10/12</number> seconds. <br><br>While active, killing a champion refreshes all of Master Yi's cooldowns (assists reduce half of the base cooldown amount).",
+            "levelUp": [
+                {
+                    "name": "Attack Speed",
+                    "text": "40/60/80%"
+                },
+                {
+                    "name": "Duration",
+                    "text": "8/10/12"
+                }
+            ],
+            "values": {
+                "RASBonus": [
+                    0.4,
+                    0.6,
+                    0.8
+                ],
+                "RDuration": [
+                    8,
+                    10,
+                    12
+                ],
+                "RMSBonus": [
+                    0.4
+                ]
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Auto-attack",
+        "Hypercarry"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_MasterYiBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_MasterYiCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiBasicAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_MasterYiDoubleStrike",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

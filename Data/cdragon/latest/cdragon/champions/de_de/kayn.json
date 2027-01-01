@@ -1,0 +1,1181 @@
+{
+    "id": 141,
+    "alias": "Kayn",
+    "name": "Kayn",
+    "title": "der Schatten des Todes",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/141.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 38,
+        "armorPerLevel": 4.5,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 175,
+        "attackSpeed": 0.669,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.669,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 655,
+        "healthPerLevel": 103,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 340,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "KaynPassive",
+            "name": "Kriegssense der Düsteren",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_passive_primary.png",
+            "ranks": 1,
+            "summary": "Kayn führt eine uralte Waffe und ringt mit Rhaast, dem Düsteren in ihr, um Kontrolle. Entweder siegt der Düstere oder Kayn meistert Rhaast und wird der Schattenassassine.\nDer Düstere: Heilt dich um einen Prozentanteil des Schadens, den deine Fähigkeiten Champions zufügen.\nSchattenassassine: Während der ersten paar Sekunden eines Kampfes mit einem gegnerischen Champion verursachst du zusätzlichen Schaden.",
+            "description": "Kayn, der Schattenassassine, kämpft mit Rhaast, dem Düsteren, um die Kontrolle. Einer wird gewinnen, der andere wird sterben.\nSchaden an\nFernkampf-Champions lädt den Schattenassassinen auf, und Schaden an Nahkampf-Champions lädt den Düsteren auf. Bei voller Aufladung kann sich Kayn in seiner Basis dauerhaft verwandeln.\nSchattenassassine: Wenn Kayn einen Kampf beginnt, verursachen seine Angriffe und Fähigkeiten 3 Sekunden lang zusätzlich 20–40% (Stufe 1–18) magischen Schaden. Das ist nur der Fall, wenn sich Kayn 8 Sekunden lang nicht im Kampf befunden hat oder er Finstere Heimsuchung eingesetzt hat.\nDer Düstere: Kayn heilt sich um 25% (+0.5% / 100 zusätzliches Leben) des an Champions verursachten normalen Schadens.",
+            "details": "4 Minuten, nachdem er in einer beliebigen Form volle Aufladung erreicht hat, kann sich Kayn verwandeln, selbst wenn die gewählte Form noch nicht die volle Aufladung erreicht hat. Der Timer wird um 5 Sekunden verringert, wenn er in nicht voll aufgeladener Form Aufladung generiert.\nKayn erhält nach seiner Verwandlung „Heimwacht“.",
+            "markup": "Kayn, der <keywordMajor>Schattenassassine</keywordMajor>, kämpft mit Rhaast, dem <keywordMajor>Düsteren</keywordMajor>, um die Kontrolle. Einer wird gewinnen, der andere wird sterben.<br>Schaden an <br>Fernkampf-Champions lädt den <keywordMajor>Schattenassassinen</keywordMajor> auf, und Schaden an Nahkampf-Champions lädt den <keywordMajor>Düsteren</keywordMajor> auf. Bei voller Aufladung kann sich Kayn in seiner Basis dauerhaft verwandeln.<br><br><keywordMajor>Schattenassassine:</keywordMajor> Wenn Kayn einen Kampf beginnt, verursachen seine Angriffe und Fähigkeiten <number of=\"PAmpDurationAss\">3</number> Sekunden lang zusätzlich <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">20–40% (Stufe 1–18)</number> magischen Schaden</magicDamage>. Das ist nur der Fall, wenn sich Kayn <number of=\"PAmpCooldownAss\">8</number> Sekunden lang nicht im Kampf befunden hat oder er <spellName>Finstere Heimsuchung</spellName> eingesetzt hat.<br><br><keywordMajor>Der Düstere</keywordMajor>: Kayn heilt sich um <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 zusätzliches Leben)</number> des an Champions verursachten normalen Schadens.",
+            "values": {
+                "BonusHealRatio": [
+                    5e-05
+                ],
+                "KaynAssMaxValue": [
+                    0.4
+                ],
+                "KaynAssMinValue": [
+                    0.2
+                ],
+                "PAmpCooldownAss": [
+                    8
+                ],
+                "PAmpDurationAss": [
+                    3
+                ],
+                "PAmpPercentBaseAss": [
+                    18.823
+                ],
+                "PAmpPercentPerLvlAss": [
+                    1.1777
+                ],
+                "PassiveSecondFormDelayTooltip": [
+                    4
+                ],
+                "SlayerHealing": [
+                    0.25
+                ],
+                "TransformationVariable": [
+                    0.6
+                ]
+            },
+            "formulas": {
+                "KaynAssBonusDamage": {
+                    "text": "20–40% (Stufe 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.211765,
+                                0.223529,
+                                0.235294,
+                                0.247059,
+                                0.258824,
+                                0.270588,
+                                0.282353,
+                                0.294118,
+                                0.305882,
+                                0.317647,
+                                0.329412,
+                                0.341176,
+                                0.352941,
+                                0.364706,
+                                0.376471,
+                                0.388235,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "KaynSlayerHealing": {
+                    "text": "25% (+0.5% / 100 zusätzliches Leben)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.5% / 100 zusätzliches Leben",
+                            "values": [
+                                5e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (Stufe 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn, der Schattenassassine, kämpft mit Rhaast, dem Düsteren, um die Kontrolle. Einer wird gewinnen, der andere wird sterben.\nSchaden an\nFernkampf-Champions lädt den Schattenassassinen auf, und Schaden an Nahkampf-Champions lädt den Düsteren auf. Bei voller Aufladung kann sich Kayn in seiner Basis dauerhaft verwandeln.\nSchattenassassine: Wenn Kayn einen Kampf beginnt, verursachen seine Angriffe und Fähigkeiten 4 Sekunden lang zusätzlich 35–55% (Stufe 1–18) magischen Schaden. Das ist nur der Fall, wenn sich Kayn 4 Sekunden lang nicht im Kampf befunden hat oder er Finstere Heimsuchung eingesetzt hat.\nDer Düstere: Kayn heilt sich um 25% (+0.5% / 100 zusätzliches Leben) des an Champions verursachten normalen Schadens.",
+                    "markup": "Kayn, der <keywordMajor>Schattenassassine</keywordMajor>, kämpft mit Rhaast, dem <keywordMajor>Düsteren</keywordMajor>, um die Kontrolle. Einer wird gewinnen, der andere wird sterben.<br>Schaden an <br>Fernkampf-Champions lädt den <keywordMajor>Schattenassassinen</keywordMajor> auf, und Schaden an Nahkampf-Champions lädt den <keywordMajor>Düsteren</keywordMajor> auf. Bei voller Aufladung kann sich Kayn in seiner Basis dauerhaft verwandeln.<br><br><keywordMajor>Schattenassassine:</keywordMajor> Wenn Kayn einen Kampf beginnt, verursachen seine Angriffe und Fähigkeiten <number of=\"PAmpDurationAss\">4</number> Sekunden lang zusätzlich <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (Stufe 1–18)</number> magischen Schaden</magicDamage>. Das ist nur der Fall, wenn sich Kayn <number of=\"PAmpCooldownAss\">4</number> Sekunden lang nicht im Kampf befunden hat oder er <spellName>Finstere Heimsuchung</spellName> eingesetzt hat.<br><br><keywordMajor>Der Düstere</keywordMajor>: Kayn heilt sich um <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 zusätzliches Leben)</number> des an Champions verursachten normalen Schadens."
+                },
+                "CHERRY": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PAmpPercentBaseAss": [
+                            28.2353
+                        ],
+                        "SlayerHealing": [
+                            0.15
+                        ],
+                        "TransformationVariable": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (Stufe 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        },
+                        "KaynSlayerHealing": {
+                            "text": "15% (+0.5% / 100 zusätzliches Leben)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.15
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.5% / 100 zusätzliches Leben",
+                                    "values": [
+                                        5e-05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn, der Schattenassassine, kämpft mit Rhaast, dem Düsteren, um die Kontrolle. Einer wird gewinnen, der andere wird sterben.\nSchaden an\nFernkampf-Champions lädt den Schattenassassinen auf, und Schaden an Nahkampf-Champions lädt den Düsteren auf. Bei voller Aufladung kann sich Kayn in seiner Basis dauerhaft verwandeln.\nSchattenassassine: Wenn Kayn einen Kampf beginnt, verursachen seine Angriffe und Fähigkeiten 4 Sekunden lang zusätzlich 35–55% (Stufe 1–18) magischen Schaden. Das ist nur der Fall, wenn sich Kayn 4 Sekunden lang nicht im Kampf befunden hat oder er Finstere Heimsuchung eingesetzt hat.\nDer Düstere: Kayn heilt sich um 15% (+0.5% / 100 zusätzliches Leben) des an Champions verursachten normalen Schadens.",
+                    "markup": "Kayn, der <keywordMajor>Schattenassassine</keywordMajor>, kämpft mit Rhaast, dem <keywordMajor>Düsteren</keywordMajor>, um die Kontrolle. Einer wird gewinnen, der andere wird sterben.<br>Schaden an <br>Fernkampf-Champions lädt den <keywordMajor>Schattenassassinen</keywordMajor> auf, und Schaden an Nahkampf-Champions lädt den <keywordMajor>Düsteren</keywordMajor> auf. Bei voller Aufladung kann sich Kayn in seiner Basis dauerhaft verwandeln.<br><br><keywordMajor>Schattenassassine:</keywordMajor> Wenn Kayn einen Kampf beginnt, verursachen seine Angriffe und Fähigkeiten <number of=\"PAmpDurationAss\">4</number> Sekunden lang zusätzlich <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (Stufe 1–18)</number> magischen Schaden</magicDamage>. Das ist nur der Fall, wenn sich Kayn <number of=\"PAmpCooldownAss\">4</number> Sekunden lang nicht im Kampf befunden hat oder er <spellName>Finstere Heimsuchung</spellName> eingesetzt hat.<br><br><keywordMajor>Der Düstere</keywordMajor>: Kayn heilt sich um <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">15% (+0.5% / 100 zusätzliches Leben)</number> des an Champions verursachten normalen Schadens."
+                },
+                "KIWI": {
+                    "values": {
+                        "KaynAssMaxValue": [
+                            0.55
+                        ],
+                        "KaynAssMinValue": [
+                            0.35
+                        ],
+                        "PAmpCooldownAss": [
+                            4
+                        ],
+                        "PAmpDurationAss": [
+                            4
+                        ],
+                        "PassiveSecondFormDelayTooltip": [
+                            2
+                        ]
+                    },
+                    "formulas": {
+                        "KaynAssBonusDamage": {
+                            "text": "35–55% (Stufe 1–18)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.35,
+                                        0.361765,
+                                        0.373529,
+                                        0.385294,
+                                        0.397059,
+                                        0.408824,
+                                        0.420588,
+                                        0.432353,
+                                        0.444118,
+                                        0.455882,
+                                        0.467647,
+                                        0.479412,
+                                        0.491176,
+                                        0.502941,
+                                        0.514706,
+                                        0.526471,
+                                        0.538235,
+                                        0.55
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn, der Schattenassassine, kämpft mit Rhaast, dem Düsteren, um die Kontrolle. Einer wird gewinnen, der andere wird sterben.\nSchaden an\nFernkampf-Champions lädt den Schattenassassinen auf, und Schaden an Nahkampf-Champions lädt den Düsteren auf. Bei voller Aufladung kann sich Kayn in seiner Basis dauerhaft verwandeln.\nSchattenassassine: Wenn Kayn einen Kampf beginnt, verursachen seine Angriffe und Fähigkeiten 4 Sekunden lang zusätzlich 35–55% (Stufe 1–18) magischen Schaden. Das ist nur der Fall, wenn sich Kayn 4 Sekunden lang nicht im Kampf befunden hat oder er Finstere Heimsuchung eingesetzt hat.\nDer Düstere: Kayn heilt sich um 25% (+0.5% / 100 zusätzliches Leben) des an Champions verursachten normalen Schadens.",
+                    "markup": "Kayn, der <keywordMajor>Schattenassassine</keywordMajor>, kämpft mit Rhaast, dem <keywordMajor>Düsteren</keywordMajor>, um die Kontrolle. Einer wird gewinnen, der andere wird sterben.<br>Schaden an <br>Fernkampf-Champions lädt den <keywordMajor>Schattenassassinen</keywordMajor> auf, und Schaden an Nahkampf-Champions lädt den <keywordMajor>Düsteren</keywordMajor> auf. Bei voller Aufladung kann sich Kayn in seiner Basis dauerhaft verwandeln.<br><br><keywordMajor>Schattenassassine:</keywordMajor> Wenn Kayn einen Kampf beginnt, verursachen seine Angriffe und Fähigkeiten <number of=\"PAmpDurationAss\">4</number> Sekunden lang zusätzlich <magicDamage><number of=\"KaynAssBonusDamage\" times=\"100\" unit=\"%\">35–55% (Stufe 1–18)</number> magischen Schaden</magicDamage>. Das ist nur der Fall, wenn sich Kayn <number of=\"PAmpCooldownAss\">4</number> Sekunden lang nicht im Kampf befunden hat oder er <spellName>Finstere Heimsuchung</spellName> eingesetzt hat.<br><br><keywordMajor>Der Düstere</keywordMajor>: Kayn heilt sich um <number of=\"KaynSlayerHealing\" times=\"100\" unit=\"%\">25% (+0.5% / 100 zusätzliches Leben)</number> des an Champions verursachten normalen Schadens."
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "KaynQ",
+            "name": "Sensenwirbel",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_q_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6.5,
+                6,
+                5.5,
+                5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                350
+            ],
+            "summary": "Kayn springt nach vorne und schlägt dann zu. Beides verursacht Schaden.",
+            "description": "Kayn springt nach vorn, lässt seine Kriegssense wirbeln und fügt Gegnern, die er auf seinem Weg trifft, 75/105/135/165/195 (+85% zusätzlicher Angriffsschaden) normalen Schaden zu. Im Anschluss erleiden Gegner in der Nähe denselben Schaden erneut.\nDer Düstere: Kayn verursacht stattdessen normalen Schaden in Höhe von 65% AD plus 6% (+3.5% / 100 zusätzlicher Angriffsschaden) des maximalen Lebens.",
+            "details": "Fügt Vasallen und Dschungelmonstern zusätzlich 40 normalen Schaden zu (maximal: 200/250/300/350/400).",
+            "markup": "Kayn springt nach vorn, lässt seine Kriegssense wirbeln und fügt Gegnern, die er auf seinem Weg trifft, <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu. Im Anschluss erleiden Gegner in der Nähe denselben Schaden erneut.<br><br><keywordMajor>Der Düstere:</keywordMajor> Kayn verursacht stattdessen <physicalDamage>normalen Schaden</physicalDamage> in Höhe von <number of=\"DarkinFlatDamage\">65% AD</number> plus <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 zusätzlicher Angriffsschaden)</number> des maximalen Lebens.",
+            "levelUp": [
+                {
+                    "name": "Abklingzeit",
+                    "text": "7/6.5/6/5.5/5"
+                },
+                {
+                    "name": "Grundschaden",
+                    "text": "75/105/135/165/195"
+                }
+            ],
+            "values": {
+                "AoERadius": [
+                    300
+                ],
+                "BaseDamage": [
+                    75,
+                    105,
+                    135,
+                    165,
+                    195
+                ],
+                "BonusADRatio": [
+                    0.85
+                ],
+                "FlatBonusDmgToMonsters": [
+                    40
+                ],
+                "MaxDmgToMonsters": [
+                    200,
+                    250,
+                    300,
+                    350,
+                    400
+                ],
+                "SlayTADRatio": [
+                    0.65
+                ],
+                "SlayerBaseMaxHPDamage": [
+                    6
+                ],
+                "SlayerMaxHPPer100BAD": [
+                    3.5
+                ],
+                "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                    0.035
+                ]
+            },
+            "formulas": {
+                "DarkinFlatDamage": {
+                    "text": "65% AD",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "65% AD",
+                            "values": [
+                                0.65
+                            ]
+                        }
+                    ]
+                },
+                "DarkinPercentDamage": {
+                    "text": "6% (+3.5% / 100 zusätzlicher Angriffsschaden)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "75/105/135/165/195 (+85% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                105,
+                                135,
+                                165,
+                                195
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "85% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn springt nach vorn, lässt seine Kriegssense wirbeln und fügt Gegnern, die er auf seinem Weg trifft, 75/105/135/165/195 (+95% zusätzlicher Angriffsschaden) normalen Schaden zu. Im Anschluss erleiden Gegner in der Nähe denselben Schaden erneut.\nDer Düstere: Kayn verursacht stattdessen normalen Schaden in Höhe von 65% AD plus 6% (+3.5% / 100 zusätzlicher Angriffsschaden) des maximalen Lebens.",
+                    "markup": "Kayn springt nach vorn, lässt seine Kriegssense wirbeln und fügt Gegnern, die er auf seinem Weg trifft, <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu. Im Anschluss erleiden Gegner in der Nähe denselben Schaden erneut.<br><br><keywordMajor>Der Düstere:</keywordMajor> Kayn verursacht stattdessen <physicalDamage>normalen Schaden</physicalDamage> in Höhe von <number of=\"DarkinFlatDamage\">65% AD</number> plus <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 zusätzlicher Angriffsschaden)</number> des maximalen Lebens."
+                },
+                "CHERRY": {
+                    "values": {
+                        "SlayerBaseMaxHPDamage": [
+                            3
+                        ],
+                        "SlayerMaxHPPer100BAD": [
+                            1.5
+                        ],
+                        "SlayerMaxHPPer100BADTOOLTIPONLY": [
+                            0.015
+                        ]
+                    },
+                    "formulas": {
+                        "DarkinPercentDamage": {
+                            "text": "3% (+1.5% / 100 zusätzlicher Angriffsschaden)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn springt nach vorn, lässt seine Kriegssense wirbeln und fügt Gegnern, die er auf seinem Weg trifft, 75/105/135/165/195 (+85% zusätzlicher Angriffsschaden) normalen Schaden zu. Im Anschluss erleiden Gegner in der Nähe denselben Schaden erneut.\nDer Düstere: Kayn verursacht stattdessen normalen Schaden in Höhe von 65% AD plus 3% (+1.5% / 100 zusätzlicher Angriffsschaden) des maximalen Lebens.",
+                    "markup": "Kayn springt nach vorn, lässt seine Kriegssense wirbeln und fügt Gegnern, die er auf seinem Weg trifft, <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+85% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu. Im Anschluss erleiden Gegner in der Nähe denselben Schaden erneut.<br><br><keywordMajor>Der Düstere:</keywordMajor> Kayn verursacht stattdessen <physicalDamage>normalen Schaden</physicalDamage> in Höhe von <number of=\"DarkinFlatDamage\">65% AD</number> plus <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">3% (+1.5% / 100 zusätzlicher Angriffsschaden)</number> des maximalen Lebens."
+                },
+                "KIWI": {
+                    "values": {
+                        "BonusADRatio": [
+                            0.95
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/105/135/165/195 (+95% zusätzlicher Angriffsschaden)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        105,
+                                        135,
+                                        165,
+                                        195
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "95% zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.95
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Kayn springt nach vorn, lässt seine Kriegssense wirbeln und fügt Gegnern, die er auf seinem Weg trifft, 75/105/135/165/195 (+95% zusätzlicher Angriffsschaden) normalen Schaden zu. Im Anschluss erleiden Gegner in der Nähe denselben Schaden erneut.\nDer Düstere: Kayn verursacht stattdessen normalen Schaden in Höhe von 65% AD plus 6% (+3.5% / 100 zusätzlicher Angriffsschaden) des maximalen Lebens.",
+                    "markup": "Kayn springt nach vorn, lässt seine Kriegssense wirbeln und fügt Gegnern, die er auf seinem Weg trifft, <physicalDamage><number of=\"TotalDamage\">75/105/135/165/195 (+95% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu. Im Anschluss erleiden Gegner in der Nähe denselben Schaden erneut.<br><br><keywordMajor>Der Düstere:</keywordMajor> Kayn verursacht stattdessen <physicalDamage>normalen Schaden</physicalDamage> in Höhe von <number of=\"DarkinFlatDamage\">65% AD</number> plus <number of=\"DarkinPercentDamage\" times=\"100\" unit=\"%\">6% (+3.5% / 100 zusätzlicher Angriffsschaden)</number> des maximalen Lebens."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                350
+            ],
+            "targeting": "clampedLocation",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "KaynW",
+            "name": "Klingenschlag",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_w_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12,
+                11,
+                10,
+                9
+            ],
+            "cost": [
+                40,
+                45,
+                50,
+                55,
+                60
+            ],
+            "costText": "40/45/50/55/60 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Kayn verursacht Schaden in einer Linie und verlangsamt seine Ziele.",
+            "description": "Kayn schlägt mit seiner Kriegssense zu, verursacht 85/130/175/220/265 (+110% zusätzlicher Angriffsschaden) normalen Schaden und verlangsamt getroffene Gegner um 90%. Der Effekt fällt über 1.5 Sekunden hinweg ab.\nSchattenassassine: Während Kayn diese Fähigkeit einsetzt, kann er sich frei bewegen und profitiert von einer erhöhten Reichweite.\nDer Düstere: Schleudert getroffene Gegner zusätzlich 1 Sekunde(n) lang hoch.",
+            "markup": "Kayn schlägt mit seiner Kriegssense zu, verursacht <physicalDamage><number of=\"TotalDamage\">85/130/175/220/265 (+110% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> und <status>verlangsamt</status> getroffene Gegner um 90%. Der Effekt fällt über 1.5 Sekunden hinweg ab.<br><br><keywordMajor>Schattenassassine:</keywordMajor> Während Kayn diese Fähigkeit einsetzt, kann er sich frei bewegen und profitiert von einer erhöhten Reichweite.<br><br><keywordMajor>Der Düstere:</keywordMajor> <status>Schleudert</status> getroffene Gegner zusätzlich 1 Sekunde(n) lang hoch.",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "85/130/175/220/265"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "13/12/11/10/9"
+                },
+                {
+                    "name": "Kosten (Mana)",
+                    "text": "40/45/50/55/60"
+                }
+            ],
+            "values": {
+                "AssRange": [
+                    900
+                ],
+                "BaseDamage": [
+                    85,
+                    130,
+                    175,
+                    220,
+                    265
+                ],
+                "BoxWidth": [
+                    160
+                ],
+                "KnockupDuration": [
+                    1
+                ],
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowIntensity": [
+                    -0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/130/175/220/265 (+110% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                130,
+                                175,
+                                220,
+                                265
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "110% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.55,
+            "castRange": [
+                700
+            ],
+            "targeting": "clampedArea",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "KaynE",
+            "name": "Schattenschritt",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_e_primary.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                19,
+                17,
+                15,
+                13
+            ],
+            "cost": [
+                90
+            ],
+            "costText": "90 Mana",
+            "summary": "Kayn kann sich durch Terrain bewegen.",
+            "description": "Kayn erhält 40% Lauftempo, „Geist“ und kann sich 7/7.5/8/8.5/9 Sekunden lang durch Terrain bewegen. Wenn er zum ersten Mal Terrain betritt, stellt er 90/100/110/120/130 (+45% zusätzlicher Angriffsschaden) Leben wieder her.\nIst Kayn bewegungsunfähig oder hält er sich über 1.5 Sekunden in Folge außerhalb des Terrains auf, endet diese Fähigkeit frühzeitig.\nSchattenassassine: Kayn erhält 70% Lauftempo, Immunität gegen Verlangsamung und die Abklingzeit verringert sich um 10 Sekunden.",
+            "details": "Einheiten mit „Geist“ können sich durch andere Einheiten hindurchbewegen.\nMaximal 1.5 Sekunden lang im Kampf mit gegnerischen Champions.",
+            "markup": "Kayn erhält <speed>40% Lauftempo</speed>, „Geist“ und kann sich 7/7.5/8/8.5/9 Sekunden lang durch Terrain bewegen. Wenn er zum ersten Mal Terrain betritt, stellt er <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% zusätzlicher Angriffsschaden)</number> Leben</healing> wieder her.<br><br>Ist Kayn <status>bewegungsunfähig</status> oder hält er sich über 1.5 Sekunden in Folge außerhalb des Terrains auf, endet diese Fähigkeit frühzeitig.<br><br><keywordMajor>Schattenassassine:</keywordMajor> Kayn erhält <speed>70% Lauftempo</speed>, Immunität gegen <status>Verlangsamung</status> und die Abklingzeit verringert sich um <number of=\"AssassinCDReduction\">10</number> Sekunden.",
+            "levelUp": [
+                {
+                    "name": "Dauer",
+                    "text": "7/7.5/8/8.5/9"
+                },
+                {
+                    "name": "Heilung",
+                    "text": "90/100/110/120/130"
+                }
+            ],
+            "values": {
+                "AssMS": [
+                    70
+                ],
+                "AssassinCDReduction": [
+                    10
+                ],
+                "HealAmount": [
+                    90,
+                    100,
+                    110,
+                    120,
+                    130
+                ],
+                "HealBADRatio": [
+                    0.45
+                ],
+                "LingerTime": [
+                    1.5
+                ],
+                "MS": [
+                    40
+                ],
+                "MaxInCombatTime": [
+                    1.5
+                ],
+                "WallWalkDuration": [
+                    7,
+                    7.5,
+                    8,
+                    8.5,
+                    9
+                ],
+                "WarningParticleRange": [
+                    1250
+                ]
+            },
+            "formulas": {
+                "TotalHealing": {
+                    "text": "90/100/110/120/130 (+45% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                100,
+                                110,
+                                120,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "45% zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.45
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn erhält 40% Lauftempo, „Geist“ und kann sich 7/7.5/8/8.5/9 Sekunden lang durch Terrain bewegen. Wenn er zum ersten Mal Terrain betritt, stellt er 90/100/110/120/130 (+45% zusätzlicher Angriffsschaden) Leben wieder her.\nIst Kayn bewegungsunfähig oder hält er sich über 1.5 Sekunden in Folge außerhalb des Terrains auf, endet diese Fähigkeit frühzeitig.\nSchattenassassine: Kayn erhält 70% Lauftempo, Immunität gegen Verlangsamung und die Abklingzeit verringert sich um 7 Sekunden.",
+                    "markup": "Kayn erhält <speed>40% Lauftempo</speed>, „Geist“ und kann sich 7/7.5/8/8.5/9 Sekunden lang durch Terrain bewegen. Wenn er zum ersten Mal Terrain betritt, stellt er <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% zusätzlicher Angriffsschaden)</number> Leben</healing> wieder her.<br><br>Ist Kayn <status>bewegungsunfähig</status> oder hält er sich über 1.5 Sekunden in Folge außerhalb des Terrains auf, endet diese Fähigkeit frühzeitig.<br><br><keywordMajor>Schattenassassine:</keywordMajor> Kayn erhält <speed>70% Lauftempo</speed>, Immunität gegen <status>Verlangsamung</status> und die Abklingzeit verringert sich um <number of=\"AssassinCDReduction\">7</number> Sekunden."
+                },
+                "CHERRY": {
+                    "values": {
+                        "AssMS": [
+                            100
+                        ],
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn erhält 40% Lauftempo, „Geist“ und kann sich 7/7.5/8/8.5/9 Sekunden lang durch Terrain bewegen. Wenn er zum ersten Mal Terrain betritt, stellt er 90/100/110/120/130 (+45% zusätzlicher Angriffsschaden) Leben wieder her.\nIst Kayn bewegungsunfähig oder hält er sich über 1.5 Sekunden in Folge außerhalb des Terrains auf, endet diese Fähigkeit frühzeitig.\nSchattenassassine: Kayn erhält 70% Lauftempo, Immunität gegen Verlangsamung und die Abklingzeit verringert sich um 7 Sekunden.",
+                    "markup": "Kayn erhält <speed>40% Lauftempo</speed>, „Geist“ und kann sich 7/7.5/8/8.5/9 Sekunden lang durch Terrain bewegen. Wenn er zum ersten Mal Terrain betritt, stellt er <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% zusätzlicher Angriffsschaden)</number> Leben</healing> wieder her.<br><br>Ist Kayn <status>bewegungsunfähig</status> oder hält er sich über 1.5 Sekunden in Folge außerhalb des Terrains auf, endet diese Fähigkeit frühzeitig.<br><br><keywordMajor>Schattenassassine:</keywordMajor> Kayn erhält <speed>70% Lauftempo</speed>, Immunität gegen <status>Verlangsamung</status> und die Abklingzeit verringert sich um <number of=\"AssassinCDReduction\">7</number> Sekunden."
+                },
+                "KIWI": {
+                    "values": {
+                        "AssassinCDReduction": [
+                            7
+                        ]
+                    },
+                    "description": "Kayn erhält 40% Lauftempo, „Geist“ und kann sich 7/7.5/8/8.5/9 Sekunden lang durch Terrain bewegen. Wenn er zum ersten Mal Terrain betritt, stellt er 90/100/110/120/130 (+45% zusätzlicher Angriffsschaden) Leben wieder her.\nIst Kayn bewegungsunfähig oder hält er sich über 1.5 Sekunden in Folge außerhalb des Terrains auf, endet diese Fähigkeit frühzeitig.\nSchattenassassine: Kayn erhält 70% Lauftempo, Immunität gegen Verlangsamung und die Abklingzeit verringert sich um 7 Sekunden.",
+                    "markup": "Kayn erhält <speed>40% Lauftempo</speed>, „Geist“ und kann sich 7/7.5/8/8.5/9 Sekunden lang durch Terrain bewegen. Wenn er zum ersten Mal Terrain betritt, stellt er <healing><number of=\"TotalHealing\">90/100/110/120/130 (+45% zusätzlicher Angriffsschaden)</number> Leben</healing> wieder her.<br><br>Ist Kayn <status>bewegungsunfähig</status> oder hält er sich über 1.5 Sekunden in Folge außerhalb des Terrains auf, endet diese Fähigkeit frühzeitig.<br><br><keywordMajor>Schattenassassine:</keywordMajor> Kayn erhält <speed>70% Lauftempo</speed>, Immunität gegen <status>Verlangsamung</status> und die Abklingzeit verringert sich um <number of=\"AssassinCDReduction\">7</number> Sekunden."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "KaynR",
+            "name": "Finstere Heimsuchung",
+            "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r1_primary.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "recharge": [
+                12,
+                11,
+                10
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Kayn versteckt sich im Körper eines Gegners und verursacht massiven Schaden, wenn er hervorbricht.",
+            "description": "Passiv: Champions, denen Kayn Schaden zufügt, werden 3,15 Sekunden lang markiert.\nKayn befällt einen markierten Gegner und kann nicht anvisiert werden. Nach 2.5 Sekunden oder nach Reaktivierung der Fähigkeit bricht Kayn hervor und fügt dem Gegner 150/250/350 (+150% zusätzlicher Angriffsschaden) normalen Schaden zu.\nSchattenassassine: Erhöht die Reichweite dieser Fähigkeit, die Entfernung, in der Kayn herausbricht, und setzt die Abklingzeit von Kriegssense der Düsteren nach dem Herausbrechen zurück.\nDer Düstere: Fügt stattdessen normalen Schaden in Höhe von 15% (+10% / 100 zusätzlicher Angriffsschaden) des maximalen Lebens zu und stellt 11.25% (+7.5% / 100 zusätzlicher Angriffsschaden) Leben wieder her (75% des Schadens).",
+            "details": "Einheiten, die nicht anvisiert werden können, ignorieren gegnerische Angriffe oder Fähigkeiten, solange sie nicht zuvor von ihnen getroffen wurden.",
+            "markup": "<spellPassive>Passiv:</spellPassive> Champions, denen Kayn Schaden zufügt, werden 3,15 Sekunden lang markiert.<br><br>Kayn befällt einen markierten Gegner und kann nicht anvisiert werden. Nach <number of=\"InfestDuration\">2.5</number> Sekunden oder nach <recast>Reaktivierung</recast> der Fähigkeit bricht Kayn hervor und fügt dem Gegner <physicalDamage><number of=\"Damage\">150/250/350 (+150% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu.<br><br><keywordMajor>Schattenassassine:</keywordMajor> Erhöht die Reichweite dieser Fähigkeit, die Entfernung, in der Kayn herausbricht, und setzt die Abklingzeit von <spellName>Kriegssense der Düsteren</spellName> nach dem Herausbrechen zurück.<br><br><keywordMajor>Der Düstere:</keywordMajor> Fügt stattdessen <physicalDamage>normalen Schaden in Höhe von <number of=\"SlayerDamage\" times=\"100\" unit=\"%\">15% (+10% / 100 zusätzlicher Angriffsschaden)</number> des maximalen Lebens</physicalDamage> zu und stellt <healing><number of=\"HealValue\" times=\"100\" unit=\"%\">11.25% (+7.5% / 100 zusätzlicher Angriffsschaden)</number> Leben</healing> wieder her (<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">75%</number> des Schadens).",
+            "levelUp": [
+                {
+                    "name": "Schaden",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Abklingzeit",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "AssCastRange": [
+                    750
+                ],
+                "AssassinCastRange": [
+                    750
+                ],
+                "AssassinJumpOutDistance": [
+                    500
+                ],
+                "BaseCastRange": [
+                    550
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "InfestDuration": [
+                    2.5
+                ],
+                "JumpOutDistance": [
+                    300
+                ],
+                "MinimumInfestTime": [
+                    0.5
+                ],
+                "SlayerHealPercent": [
+                    0.75
+                ],
+                "SlayerMaxHPBaseDamage": [
+                    0.15
+                ],
+                "SlayerMaxHPDamagerPer100AD": [
+                    0.001
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+150% zusätzlicher Angriffsschaden)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "150% zusätzlicher Angriffsschaden",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "HealValue": {
+                    "text": "11.25% (+7.5% / 100 zusätzlicher Angriffsschaden)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.1125
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "7.5% / 100 zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.00075
+                            ]
+                        }
+                    ]
+                },
+                "SlayerDamage": {
+                    "text": "15% (+10% / 100 zusätzlicher Angriffsschaden)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.15
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% / 100 zusätzlicher Angriffsschaden",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "AssassinCastRange": [
+                            950
+                        ],
+                        "AssassinJumpOutDistance": [
+                            700
+                        ],
+                        "SlayerHealPercent": [
+                            0.5
+                        ],
+                        "SlayerMaxHPBaseDamage": [
+                            0.07
+                        ],
+                        "SlayerMaxHPDamagerPer100AD": [
+                            0.0005
+                        ]
+                    },
+                    "formulas": {
+                        "HealValue": {
+                            "text": "3.5% (+2.5% / 100 zusätzlicher Angriffsschaden)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.035
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "2.5% / 100 zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.00025
+                                    ]
+                                }
+                            ]
+                        },
+                        "SlayerDamage": {
+                            "text": "7% (+5% / 100 zusätzlicher Angriffsschaden)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.07
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "5% / 100 zusätzlicher Angriffsschaden",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passiv: Champions, denen Kayn Schaden zufügt, werden 3,15 Sekunden lang markiert.\nKayn befällt einen markierten Gegner und kann nicht anvisiert werden. Nach 2.5 Sekunden oder nach Reaktivierung der Fähigkeit bricht Kayn hervor und fügt dem Gegner 150/250/350 (+150% zusätzlicher Angriffsschaden) normalen Schaden zu.\nSchattenassassine: Erhöht die Reichweite dieser Fähigkeit, die Entfernung, in der Kayn herausbricht, und setzt die Abklingzeit von Kriegssense der Düsteren nach dem Herausbrechen zurück.\nDer Düstere: Fügt stattdessen normalen Schaden in Höhe von 7% (+5% / 100 zusätzlicher Angriffsschaden) des maximalen Lebens zu und stellt 3.5% (+2.5% / 100 zusätzlicher Angriffsschaden) Leben wieder her (50% des Schadens).",
+                    "markup": "<spellPassive>Passiv:</spellPassive> Champions, denen Kayn Schaden zufügt, werden 3,15 Sekunden lang markiert.<br><br>Kayn befällt einen markierten Gegner und kann nicht anvisiert werden. Nach <number of=\"InfestDuration\">2.5</number> Sekunden oder nach <recast>Reaktivierung</recast> der Fähigkeit bricht Kayn hervor und fügt dem Gegner <physicalDamage><number of=\"Damage\">150/250/350 (+150% zusätzlicher Angriffsschaden)</number> normalen Schaden</physicalDamage> zu.<br><br><keywordMajor>Schattenassassine:</keywordMajor> Erhöht die Reichweite dieser Fähigkeit, die Entfernung, in der Kayn herausbricht, und setzt die Abklingzeit von <spellName>Kriegssense der Düsteren</spellName> nach dem Herausbrechen zurück.<br><br><keywordMajor>Der Düstere:</keywordMajor> Fügt stattdessen <physicalDamage>normalen Schaden in Höhe von <number of=\"SlayerDamage\" times=\"100\" unit=\"%\">7% (+5% / 100 zusätzlicher Angriffsschaden)</number> des maximalen Lebens</physicalDamage> zu und stellt <healing><number of=\"HealValue\" times=\"100\" unit=\"%\">3.5% (+2.5% / 100 zusätzlicher Angriffsschaden)</number> Leben</healing> wieder her (<number of=\"SlayerHealPercent\" times=\"100\" unit=\"%\">50%</number> des Schadens)."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "KaynRJumpOut",
+                    "name": "Finstere Heimsuchung",
+                    "icon": "game/assets/characters/kayn/hud/icons2d/kayn_r2_primary.png",
+                    "ranks": 3,
+                    "range": [
+                        500
+                    ],
+                    "description": "Beendet diese Fähigkeit vorzeitig.",
+                    "castTime": 0,
+                    "channel": [
+                        2
+                    ],
+                    "castRange": [
+                        450
+                    ],
+                    "displayRange": [
+                        500
+                    ],
+                    "targeting": "clampedLocation",
+                    "canMoveWhileChanneling": true,
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 1,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Mobil",
+        "Stürmer"
+    ],
+    "since": "7.14",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.03243
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KaynBasicAttack",
+            "probability": 1,
+            "castTime": 0.28,
+            "totalTime": 1.495,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "KaynCritAttack",
+            "castTime": 0.28,
+            "totalTime": 1.8,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "KaynBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Kluft der Beschwörer"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Einführung: Teil 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Einführung: Teil 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Einführung: Teil 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Übungsmodus"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duell"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Kluft (Klassisch)"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blutmond"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Horror-Bots des Todes"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Schnee-U.R.F. (zufällig)"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Einer für Alle"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimatives Zauberbuch"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Horror-Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "HORROR-BOTS – VEIGARS FLUCH!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "HORROR-BOTS – VEIGARS BÖSARTIGKEIT!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "HORROR-BOTS – VEIGARS HORROR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legende des Porokönigs"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

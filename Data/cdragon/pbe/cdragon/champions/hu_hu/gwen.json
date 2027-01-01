@@ -1,0 +1,1195 @@
+{
+    "id": 887,
+    "alias": "Gwen",
+    "name": "Gwen",
+    "title": "Az Áldott varrónő",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/887.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 39,
+        "armorPerLevel": 5.2,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 3,
+        "attackRange": 150,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 2.25,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 115,
+        "healthRegen": 1.8,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 330,
+        "manaPerLevel": 40,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 340,
+        "selectionHeight": 120,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GwenP",
+            "name": "Ezer vágás",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_passive.png",
+            "ranks": 1,
+            "summary": "Gwen támadásai a célpont életerejével arányos bónusz varázssebzést okoznak. Az ezzel a hatással hősöknek okozott sebzés egy részét életerőként nyeri vissza.",
+            "description": "Gwen támadásai találatkor a célpont maximális életerejének 1% (+0.6% / 100 varázserő)-ával egyenlő bónusz varázssebzést okoznak. Gwen a képességgel a hősöknek okozott sebzés 67%-át életerőként nyeri vissza (legfeljebb 12–40 (Szint 1–18) (+7% varázserő) életerőig).",
+            "details": "Szörnyek elleni maximális sebzés: 3 (+5% varázserő). 8–30 (Szint 1–18) bónusz sebzést okoz a kevesebb mint 40% életerővel rendelkező minionoknak.",
+            "markup": "Gwen támadásai találatkor <magicDamage>a célpont maximális életerejének <number of=\"PercentHealth1000Cuts\" times=\"100\" unit=\"%\">1% (+0.6% / 100 varázserő)</number>-ával egyenlő bónusz varázssebzést</magicDamage> okoznak. Gwen a képességgel a hősöknek okozott sebzés <healing><number of=\"HealingPercent\" times=\"100\" unit=\"%\">67%</number>-át</healing> életerőként nyeri vissza (legfeljebb <healing><number of=\"HealCap\">12–40 (Szint 1–18) (+7% varázserő)</number></healing> életerőig).<br>",
+            "values": {
+                "ExecuteThreshold": [
+                    0.4
+                ]
+            },
+            "formulas": {
+                "ExecuteDamage": {
+                    "text": "8–30 (Szint 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                9.29412,
+                                10.5882,
+                                11.8824,
+                                13.1765,
+                                14.4706,
+                                15.7647,
+                                17.0588,
+                                18.3529,
+                                19.6471,
+                                20.9412,
+                                22.2353,
+                                23.5294,
+                                24.8235,
+                                26.1176,
+                                27.4118,
+                                28.7059,
+                                30
+                            ]
+                        }
+                    ]
+                },
+                "HealCap": {
+                    "text": "12–40 (Szint 1–18) (+7% varázserő)",
+                    "parts": [
+                        {
+                            "levels": [
+                                12,
+                                13.6471,
+                                15.2941,
+                                16.9412,
+                                18.5882,
+                                20.2353,
+                                21.8824,
+                                23.5294,
+                                25.1765,
+                                26.8235,
+                                28.4706,
+                                30.1176,
+                                31.7647,
+                                33.4118,
+                                35.0588,
+                                36.7059,
+                                38.3529,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% varázserő",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                },
+                "HealingPercent": {
+                    "text": "67%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.67
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "3 (+5% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% varázserő",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxQTooltip": {
+                    "text": "6% (+3.6% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.06
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.6% / 100 varázserő",
+                            "values": [
+                                0.00036
+                            ]
+                        }
+                    ]
+                },
+                "PassiveMaxRTooltip": {
+                    "text": "9% (+5.4% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.09
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5.4% / 100 varázserő",
+                            "values": [
+                                0.00054
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealth1000Cuts": {
+                    "text": "1% (+0.6% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.01
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.6% / 100 varázserő",
+                            "values": [
+                                6e-05
+                            ]
+                        }
+                    ]
+                },
+                "{4097817a}": {
+                    "text": "5% (+3% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 varázserő",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "{4197830d}": {
+                    "text": "3% (+1.8% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.8% / 100 varázserő",
+                            "values": [
+                                0.00018
+                            ]
+                        }
+                    ]
+                },
+                "{540bce84}": {
+                    "text": "100% (+60% / 100 varázserő)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% / 100 varázserő",
+                            "values": [
+                                0.006
+                            ]
+                        }
+                    ]
+                },
+                "{5bade13c}": {
+                    "text": "1 jelzőnként",
+                    "parts": [
+                        {
+                            "by": "stacks",
+                            "text": "1 jelzőnként",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GwenQ",
+            "name": "Nyissz, nyissz!",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6.5,
+                5.75,
+                5,
+                4.25,
+                3.5
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                450
+            ],
+            "summary": "Gwen legfeljebb 6 alkalommal nyisszant az ollójával, és ezzel tölcsér alakban varázssebzést okoz. A hatóterület közepén lévőknek tényleges sebzést okoz, és minden nyisszantással alkalmazza rájuk a passzív hatást.",
+            "description": "Passzív: Gwen 1 jelzőre tesz szert, amikor eltalál egy ellenfelet a támadásaival (legfeljebb 4 jelzője lehet, amelyek 6 másodpercig használhatók fel).\nAktív: felhasználja a jelzőket. Gwen nyisszant egyet, amivel 10/14/18/22/26 (+5% varázserő) varázssebzést okoz. Ezt addig folytathatja, amíg marad jelzője, és az utolsó nyisszantás 60/85/110/135/160 (+35% varázserő) varázssebzést okoz.\nA képesség a hatóterület közepén a sebzés 50%-át tényleges sebzéssé alakítja, és az Ezer vágás hatást alkalmazza az eltalált ellenfelekre.\nA minionoknak 80% sebzést okoz.\nAzok a minionok, amelyeknek az életereje 20% alatt van, csökkentett sebzés helyett 1000% bónusz sebzést szenvednek el.",
+            "details": "Maximális sebzés: 110/155/200/245/290 (+60% varázserő), plusz az életerő 6% (+3.6% / 100 varázserő)-a az Ezer vágás hatás miatt.",
+            "markup": "<spellPassive>Passzív</spellPassive>: Gwen 1 jelzőre tesz szert, amikor eltalál egy ellenfelet a támadásaival (legfeljebb 4 jelzője lehet, amelyek <number of=\"BuffDuration\">6</number> másodpercig használhatók fel).<br><br><spellActive>Aktív</spellActive>: felhasználja a jelzőket. Gwen nyisszant egyet, amivel <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% varázserő)</number> varázssebzést</magicDamage> okoz. Ezt addig folytathatja, amíg marad jelzője, és az utolsó nyisszantás <magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+35% varázserő)</number> varázssebzést</magicDamage> okoz. <br><br>A képesség a hatóterület közepén a sebzés <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number>-át <trueDamage>tényleges sebzéssé</trueDamage> alakítja, és az <spellName>Ezer vágás</spellName> hatást alkalmazza az eltalált ellenfelekre.<br><rules><br>A minionoknak <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> sebzést okoz.<br>Azok a minionok, amelyeknek az életereje <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> alatt van, csökkentett sebzés helyett <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> bónusz sebzést szenvednek el.</rules>",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "6.5/5.75/5/4.25/3.5"
+                },
+                {
+                    "name": "Kezdeti sebzés",
+                    "text": "10/14/18/22/26"
+                },
+                {
+                    "name": "Utolsó támadás sebzése",
+                    "text": "60/85/110/135/160"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BuffDuration": [
+                    6
+                ],
+                "ExecuteBonus": [
+                    1000
+                ],
+                "ExecuteThreshold": [
+                    0.2
+                ],
+                "InitialArcLength": [
+                    475
+                ],
+                "MiniDamageRatio": [
+                    0.2
+                ],
+                "MiniSwipeAPRatio": [
+                    0.05
+                ],
+                "MiniSwipeBaseDamage": [
+                    10,
+                    14,
+                    18,
+                    22,
+                    26
+                ],
+                "MinionMod": [
+                    0.8
+                ],
+                "SwipeDamageBase": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "TrueDamageConversion": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "FinalSwipeDamage": {
+                    "text": "60/85/110/135/160 (+35% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% varázserő",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "MaxDamage": {
+                    "text": "110/155/200/245/290 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                110,
+                                155,
+                                200,
+                                245,
+                                290
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "MiniSwipeDamage": {
+                    "text": "10/14/18/22/26 (+5% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                14,
+                                18,
+                                22,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% varázserő",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.4
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "60/85/110/135/160 (+40% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        85,
+                                        110,
+                                        135,
+                                        160
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% varázserő",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "110/155/200/245/290 (+65% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        110,
+                                        155,
+                                        200,
+                                        245,
+                                        290
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% varázserő",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: Gwen 1 jelzőre tesz szert, amikor eltalál egy ellenfelet a támadásaival (legfeljebb 4 jelzője lehet, amelyek 6 másodpercig használhatók fel).\nAktív: felhasználja a jelzőket. Gwen nyisszant egyet, amivel 10/14/18/22/26 (+5% varázserő) varázssebzést okoz. Ezt addig folytathatja, amíg marad jelzője, és az utolsó nyisszantás 60/85/110/135/160 (+40% varázserő) varázssebzést okoz.\nA képesség a hatóterület közepén a sebzés 50%-át tényleges sebzéssé alakítja, és az Ezer vágás hatást alkalmazza az eltalált ellenfelekre.\nA minionoknak 80% sebzést okoz.\nAzok a minionok, amelyeknek az életereje 20% alatt van, csökkentett sebzés helyett 1000% bónusz sebzést szenvednek el.",
+                    "markup": "<spellPassive>Passzív</spellPassive>: Gwen 1 jelzőre tesz szert, amikor eltalál egy ellenfelet a támadásaival (legfeljebb 4 jelzője lehet, amelyek <number of=\"BuffDuration\">6</number> másodpercig használhatók fel).<br><br><spellActive>Aktív</spellActive>: felhasználja a jelzőket. Gwen nyisszant egyet, amivel <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% varázserő)</number> varázssebzést</magicDamage> okoz. Ezt addig folytathatja, amíg marad jelzője, és az utolsó nyisszantás <magicDamage><number of=\"FinalSwipeDamage\">60/85/110/135/160 (+40% varázserő)</number> varázssebzést</magicDamage> okoz. <br><br>A képesség a hatóterület közepén a sebzés <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number>-át <trueDamage>tényleges sebzéssé</trueDamage> alakítja, és az <spellName>Ezer vágás</spellName> hatást alkalmazza az eltalált ellenfelekre.<br><rules><br>A minionoknak <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> sebzést okoz.<br>Azok a minionok, amelyeknek az életereje <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> alatt van, csökkentett sebzés helyett <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> bónusz sebzést szenvednek el.</rules>"
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.25
+                        ],
+                        "SwipeDamageBase": [
+                            50,
+                            70,
+                            90,
+                            110,
+                            130
+                        ]
+                    },
+                    "formulas": {
+                        "FinalSwipeDamage": {
+                            "text": "50/70/90/110/130 (+25% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% varázserő",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxDamage": {
+                            "text": "100/140/180/220/260 (+50% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% varázserő",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passzív: Gwen 1 jelzőre tesz szert, amikor eltalál egy ellenfelet a támadásaival (legfeljebb 4 jelzője lehet, amelyek 6 másodpercig használhatók fel).\nAktív: felhasználja a jelzőket. Gwen nyisszant egyet, amivel 10/14/18/22/26 (+5% varázserő) varázssebzést okoz. Ezt addig folytathatja, amíg marad jelzője, és az utolsó nyisszantás 50/70/90/110/130 (+25% varázserő) varázssebzést okoz.\nA képesség a hatóterület közepén a sebzés 50%-át tényleges sebzéssé alakítja, és az Ezer vágás hatást alkalmazza az eltalált ellenfelekre.\nA minionoknak 80% sebzést okoz.\nAzok a minionok, amelyeknek az életereje 20% alatt van, csökkentett sebzés helyett 1000% bónusz sebzést szenvednek el.",
+                    "markup": "<spellPassive>Passzív</spellPassive>: Gwen 1 jelzőre tesz szert, amikor eltalál egy ellenfelet a támadásaival (legfeljebb 4 jelzője lehet, amelyek <number of=\"BuffDuration\">6</number> másodpercig használhatók fel).<br><br><spellActive>Aktív</spellActive>: felhasználja a jelzőket. Gwen nyisszant egyet, amivel <magicDamage><number of=\"MiniSwipeDamage\">10/14/18/22/26 (+5% varázserő)</number> varázssebzést</magicDamage> okoz. Ezt addig folytathatja, amíg marad jelzője, és az utolsó nyisszantás <magicDamage><number of=\"FinalSwipeDamage\">50/70/90/110/130 (+25% varázserő)</number> varázssebzést</magicDamage> okoz. <br><br>A képesség a hatóterület közepén a sebzés <number of=\"TrueDamageConversion\" times=\"100\" unit=\"%\">50%</number>-át <trueDamage>tényleges sebzéssé</trueDamage> alakítja, és az <spellName>Ezer vágás</spellName> hatást alkalmazza az eltalált ellenfelekre.<br><rules><br>A minionoknak <number of=\"MinionMod\" times=\"100\" unit=\"%\">80%</number> sebzést okoz.<br>Azok a minionok, amelyeknek az életereje <number of=\"ExecuteThreshold\" times=\"100\" unit=\"%\">20%</number> alatt van, csökkentett sebzés helyett <number of=\"ExecuteBonus\" unit=\"%\">1000%</number> bónusz sebzést szenvednek el.</rules>"
+                }
+            },
+            "castTime": 0.5,
+            "missiles": [
+                {
+                    "spell": "GwenQ",
+                    "speed": 2000,
+                    "width": 60,
+                    "castRange": [
+                        500
+                    ]
+                }
+            ],
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "GwenW",
+            "name": "Áldott köd",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Mana",
+            "summary": "Gwen egy ködöt idéz meg, amely megvédi őt a hatóterületen kívüli ellenfelektől. Csak a ködbe belépő ellenfelek tudják őt megcélozni.",
+            "description": "Gwen megidézi az Áldott ködöt, amely 4 másodpercre megcélozhatatlanná teszi a zónán kívüli ellenfelek számára (kivéve a tornyokat). A hatás megszűnik, ha elhagyja a zónát. A Ködön belül Gwen 22/24/26/28/30 (+7% varázserő) páncélra és varázsellenállásra tesz szert.\nGwen egyszer újraaktiválhatja a képességet, amivel magához hívja a Ködöt. Amikor Gwen első alkalommal elhagyná a zónát, ez az újraaktiválás automatikusan megtörténik.",
+            "markup": "Gwen megidézi az Áldott ködöt, amely <number of=\"ZoneDuration\">4</number> másodpercre megcélozhatatlanná teszi a zónán kívüli ellenfelek számára (kivéve a tornyokat). A hatás megszűnik, ha elhagyja a zónát. A Ködön belül Gwen <number of=\"TotalResists\">22/24/26/28/30 (+7% varázserő)</number> <scaleArmor>páncélra</scaleArmor> és <scaleMR>varázsellenállásra</scaleMR> tesz szert.<br><br>Gwen egyszer <recast>újraaktiválhatja</recast> a képességet, amivel magához hívja a Ködöt. Amikor Gwen első alkalommal elhagyná a zónát, ez az <recast>újraaktiválás</recast> automatikusan megtörténik.",
+            "levelUp": [
+                {
+                    "name": "Bónusz ellenállások",
+                    "text": "22/24/26/28/30"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "22/21/20/19/18"
+                }
+            ],
+            "values": {
+                "BaseResists": [
+                    22,
+                    24,
+                    26,
+                    28,
+                    30
+                ],
+                "DashTargetForgiveness": [
+                    125
+                ],
+                "NewDashCooldown": [
+                    2
+                ],
+                "PullOffset": [
+                    75
+                ],
+                "RecastDelay": [
+                    0.5
+                ],
+                "ZONE_VARS": [
+                    0
+                ],
+                "ZoneDuration": [
+                    4
+                ],
+                "ZonePullSpeed": [
+                    2000
+                ],
+                "ZoneRadius": [
+                    370
+                ],
+                "ZoneWallOffset": [
+                    -100
+                ]
+            },
+            "formulas": {
+                "TotalResists": {
+                    "text": "22/24/26/28/30 (+7% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                22,
+                                24,
+                                26,
+                                28,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% varázserő",
+                            "values": [
+                                0.07
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "self",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GwenE",
+            "name": "Csak egy gyors vágás",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_e.png",
+            "ranks": 5,
+            "cooldown": [
+                13,
+                12.5,
+                12,
+                11.5,
+                11
+            ],
+            "cost": [
+                35
+            ],
+            "costText": "35 Mana",
+            "summary": "Gwen rövid rohamozást hajt végre, amitől néhány másodpercre megnő a támadási sebessége, a támadási hatótávja, valamint találati varázssebzést okoz. Ha ezalatt eltalál egy ellenfelet, a képesség töltési ideje lecsökken.",
+            "description": "Gwen előretör, és 4 másodpercre felerősíti a támadásait.\nA felerősített támadásokkal 30/42.5/55/67.5/80% támadási sebességre, találat esetén 15 (+20% varázserő) varázssebzésre és 75 hatótávra tesz szert, és az első, ellenfelet eltaláló támadás 25/35/45/55/65%-kal csökkenti a képesség töltési idejét.",
+            "markup": "Gwen előretör, és <number of=\"BuffDuration\">4</number> másodpercre felerősíti a támadásait.<br><br>A felerősített támadásokkal <attackSpeed><number of=\"BonusAttackSpeed\" times=\"100\" unit=\"%\">30/42.5/55/67.5/80%</number> támadási sebességre</attackSpeed>,  <OnHit>találat esetén</OnHit> <magicDamage><number of=\"OnHitDamage\">15 (+20% varázserő)</number> varázssebzésre</magicDamage> és <number of=\"BonusAttackRange\">75</number> hatótávra tesz szert, és az első, ellenfelet eltaláló támadás <number of=\"CDRefund\" times=\"100\" unit=\"%\">25/35/45/55/65%</number>-kal csökkenti a képesség töltési idejét.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "13/12.5/12/11.5/11"
+                },
+                {
+                    "name": "Támadási sebesség",
+                    "text": "30/42.5/55/67.5/80%"
+                },
+                {
+                    "name": "Visszanyert töltési idő",
+                    "text": "0.25/0.35/0.45/0.55/0.65"
+                }
+            ],
+            "values": {
+                "BaseAttackSpeed": [
+                    30,
+                    42.5,
+                    55,
+                    67.5,
+                    80
+                ],
+                "BaseDamage": [
+                    15
+                ],
+                "BonusAttackRange": [
+                    75
+                ],
+                "BuffDuration": [
+                    4
+                ],
+                "CDRefund": [
+                    0.25,
+                    0.35,
+                    0.45,
+                    0.55,
+                    0.65
+                ],
+                "DashRange": [
+                    350
+                ],
+                "DashSpeed": [
+                    800
+                ],
+                "WallCheatDistance": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BonusAttackSpeed": {
+                    "text": "30/42.5/55/67.5/80%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.425,
+                                0.55,
+                                0.675,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "15 (+20% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% varázserő",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.5,
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GwenR",
+            "name": "Hímzés",
+            "icon": "game/assets/characters/gwen/hud/icons2d/gwen_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                1200
+            ],
+            "summary": "Gwen elhajít egy tűt, amely lelassítja az eltalált ellenfeleket, varázssebzést okoz nekik, valamint alkalmazza az eltalált hősökre az Ezer vágás hatást.\nA képesség legfeljebb további két alkalommal aktiválható, és Gwen minden alkalommal egyre több tűt hajít el, amelyek megnövelt sebzést okoznak.",
+            "description": "Első aktiválás: Gwen elhajít egy tűt, amely 30/50/70 (+10% varázserő) varázssebzést okoz minden eltalált ellenfélnek, valamint 1.5 másodpercre 40/50/60%-kal lelassítja őket, és alkalmazza rájuk az Ezer vágás hatást. Gwen 6 másodpercen belül legfeljebb 2-szer újból elsütheti a képességet (1 másodperc töltési idő az aktiválások között).\nMásodik aktiválás: három tűt lő ki, amelyek 90/150/210 (+30% varázserő) varázssebzést okoznak.\nHarmadik aktiválás: öt tűt lő ki, amelyek 150/250/350 (+50% varázserő) varázssebzést okoznak.",
+            "details": "Az ugyanazon egység elleni újabb találatok 15/20/25%-kal lassítják a célpontot.\nMaximális sebzés: 270/450/630 (+90% varázserő), plusz a maximális életerő 9% (+5.4% / 100 varázserő)-a az Ezer vágás hatás miatt.",
+            "markup": "<spellActive>Első aktiválás:</spellActive> Gwen elhajít egy tűt, amely <magicDamage><number of=\"TotalDamage\">30/50/70 (+10% varázserő)</number> varázssebzést</magicDamage> okoz minden eltalált ellenfélnek, valamint <number of=\"DebuffDuration\">1.5</number> másodpercre <number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number>-kal <status>lelassítja</status> őket, és alkalmazza rájuk az <spellName>Ezer vágás</spellName> hatást. Gwen 6 másodpercen belül legfeljebb 2-szer <recast>újból elsütheti</recast> a képességet (<number of=\"LockoutTime\">1</number> másodperc töltési idő az aktiválások között).<br><br><recast>Második aktiválás:</recast> három tűt lő ki, amelyek <magicDamage><number of=\"TotalDamage3\">90/150/210 (+30% varázserő)</number> varázssebzést</magicDamage> okoznak.<br><recast>Harmadik aktiválás:</recast> öt tűt lő ki, amelyek <magicDamage><number of=\"TotalDamage5\">150/250/350 (+50% varázserő)</number> varázssebzést</magicDamage> okoznak.",
+            "levelUp": [
+                {
+                    "name": "Töltési idő",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Alapsebzés",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Lassítás",
+                    "text": "40/50/60%"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    30,
+                    50,
+                    70
+                ],
+                "DebuffDuration": [
+                    1.5
+                ],
+                "InitialSlow": [
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "LockoutTime": [
+                    1
+                ],
+                "SlowAmount": [
+                    0.15
+                ],
+                "SubsequentSlow": [
+                    -0.15,
+                    -0.2,
+                    -0.25
+                ]
+            },
+            "formulas": {
+                "MaxDamage": {
+                    "text": "270/450/630 (+90% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                270,
+                                450,
+                                630
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% varázserő",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "30/50/70 (+10% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% varázserő",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage3": {
+                    "text": "90/150/210 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                150,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage5": {
+                    "text": "150/250/350 (+50% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% varázserő",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            25,
+                            50,
+                            75
+                        ]
+                    },
+                    "formulas": {
+                        "MaxDamage": {
+                            "text": "225/450/675 (+90% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        225,
+                                        450,
+                                        675
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% varázserő",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "25/50/75 (+10% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% varázserő",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage3": {
+                            "text": "75/150/225 (+30% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        150,
+                                        225
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% varázserő",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage5": {
+                            "text": "125/250/375 (+50% varázserő)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        250,
+                                        375
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% varázserő",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Első aktiválás: Gwen elhajít egy tűt, amely 25/50/75 (+10% varázserő) varázssebzést okoz minden eltalált ellenfélnek, valamint 1.5 másodpercre 40/50/60%-kal lelassítja őket, és alkalmazza rájuk az Ezer vágás hatást. Gwen 6 másodpercen belül legfeljebb 2-szer újból elsütheti a képességet (1 másodperc töltési idő az aktiválások között).\nMásodik aktiválás: három tűt lő ki, amelyek 75/150/225 (+30% varázserő) varázssebzést okoznak.\nHarmadik aktiválás: öt tűt lő ki, amelyek 125/250/375 (+50% varázserő) varázssebzést okoznak.",
+                    "markup": "<spellActive>Első aktiválás:</spellActive> Gwen elhajít egy tűt, amely <magicDamage><number of=\"TotalDamage\">25/50/75 (+10% varázserő)</number> varázssebzést</magicDamage> okoz minden eltalált ellenfélnek, valamint <number of=\"DebuffDuration\">1.5</number> másodpercre <number of=\"InitialSlow\" times=\"-100\" unit=\"%\">40/50/60%</number>-kal <status>lelassítja</status> őket, és alkalmazza rájuk az <spellName>Ezer vágás</spellName> hatást. Gwen 6 másodpercen belül legfeljebb 2-szer <recast>újból elsütheti</recast> a képességet (<number of=\"LockoutTime\">1</number> másodperc töltési idő az aktiválások között).<br><br><recast>Második aktiválás:</recast> három tűt lő ki, amelyek <magicDamage><number of=\"TotalDamage3\">75/150/225 (+30% varázserő)</number> varázssebzést</magicDamage> okoznak.<br><recast>Harmadik aktiválás:</recast> öt tűt lő ki, amelyek <magicDamage><number of=\"TotalDamage5\">125/250/375 (+50% varázserő)</number> varázssebzést</magicDamage> okoznak."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GwenRMis",
+                    "speed": 1800,
+                    "width": 120,
+                    "castRange": [
+                        1350
+                    ]
+                },
+                {
+                    "spell": "GwenRRecast",
+                    "speed": 1500,
+                    "width": 60,
+                    "castRange": [
+                        1300
+                    ]
+                }
+            ],
+            "castRange": [
+                1300
+            ],
+            "displayRange": [
+                1200
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Folyamatos sebzés",
+        "Párbajhős"
+    ],
+    "since": "11.7",
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.0149
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GwenBasicAttack",
+            "castTime": 0.3,
+            "totalTime": 1.525,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "GwenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack2"
+        },
+        {
+            "kind": "extra",
+            "spell": "GwenPEmpoweredAttack3"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

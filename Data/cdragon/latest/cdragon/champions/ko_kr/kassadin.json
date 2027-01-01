@@ -1,0 +1,989 @@
+{
+    "id": 38,
+    "alias": "Kassadin",
+    "name": "카사딘",
+    "title": "공허의 방랑자",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/38.png",
+    "resource": "마나",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 21,
+        "armorPerLevel": 4,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.9,
+        "attackRange": 150,
+        "attackSpeed": 0.64,
+        "attackSpeedPerLevel": 3.7,
+        "attackSpeedRatio": 0.64,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 646,
+        "healthPerLevel": 113,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.1,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 87,
+        "manaRegen": 1.2,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 165,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "VoidStone",
+            "name": "공허석",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_passive.png",
+            "ranks": 1,
+            "summary": "카사딘이 받는 마법 피해가 감소하며, 유닛과의 충돌을 무시합니다.",
+            "description": "카사딘이 받는 마법 피해가 10% 감소하며 유체화 상태가 됩니다.",
+            "details": "유체화 상태인 유닛은 다른 유닛을 통과할 수 있습니다.",
+            "markup": "카사딘이 받는 마법 피해가 <number of=\"DamageReductionPercent\" times=\"100\" unit=\"%\">10%</number> 감소하며 유체화 상태가 됩니다.",
+            "values": {
+                "DamageReductionPercent": [
+                    0.1
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "NullLance",
+            "name": "무의 구체",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_q.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8.5,
+                8,
+                7.5,
+                7
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 마나",
+            "range": [
+                650
+            ],
+            "summary": "카사딘이 대상에게 공허 에너지로 구성된 구체를 발사하여 피해를 입히고 정신 집중을 끊습니다. 여분의 에너지는 카사딘의 몸을 감싸 잠시 동안 보호막을 형성하며 마법 피해를 흡수합니다.",
+            "description": "카사딘이 공허 에너지 구체를 발사하여 65/95/125/155/185 (+80% 주문력)의 마법 피해를 입히고 정신 집중을 끊습니다. 또한 1.5초 동안 80/110/140/170/200 (+30% 주문력)의 마법 피해를 흡수하는 보호막을 얻습니다.",
+            "markup": "카사딘이 공허 에너지 구체를 발사하여 <magicDamage><number of=\"TotalDamage\">65/95/125/155/185 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입히고 정신 집중을 끊습니다. 또한 1.5초 동안 <shield><number of=\"TotalShield\">80/110/140/170/200 (+30% 주문력)</number>의 마법 피해를 흡수하는 보호막</shield>을 얻습니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "보호막 흡수량",
+                    "text": "80/110/140/170/200"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/65/70/75/80"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "9/8.5/8/7.5/7"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "ShieldAmount": [
+                    80,
+                    110,
+                    140,
+                    170,
+                    200
+                ],
+                "ShieldDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "65/95/125/155/185 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "80/110/140/170/200 (+30% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                110,
+                                140,
+                                170,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 주문력",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            100,
+                            130,
+                            160,
+                            190,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "100/130/160/190/220 (+80% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        130,
+                                        160,
+                                        190,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 주문력",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "카사딘이 공허 에너지 구체를 발사하여 100/130/160/190/220 (+80% 주문력)의 마법 피해를 입히고 정신 집중을 끊습니다. 또한 1.5초 동안 80/110/140/170/200 (+30% 주문력)의 마법 피해를 흡수하는 보호막을 얻습니다.",
+                    "markup": "카사딘이 공허 에너지 구체를 발사하여 <magicDamage><number of=\"TotalDamage\">100/130/160/190/220 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입히고 정신 집중을 끊습니다. 또한 1.5초 동안 <shield><number of=\"TotalShield\">80/110/140/170/200 (+30% 주문력)</number>의 마법 피해를 흡수하는 보호막</shield>을 얻습니다."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "NullLance",
+                    "speed": 1400,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "NetherBlade",
+            "name": "황천의 검",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                1
+            ],
+            "costText": "1 마나",
+            "range": [
+                1
+            ],
+            "summary": "기본 지속 효과: 카사딘의 기본 공격이 추가 마법 피해를 입힙니다. 사용 시: 카사딘의 다음 기본 공격이 큰 추가 마법 피해를 입히고 마나가 회복됩니다.",
+            "description": "기본 지속 효과: 카사딘의 기본 공격이 25 (+10% 주문력)의 마법 피해를 추가로 입힙니다.\n사용 시: 카사딘이 검을 충전하여 다음 기본 공격으로 50/75/100/125/150 (+80% 주문력)의 마법 피해를 입히고 잃은 마나의 4/4.5/5/5.5/6%를 회복합니다. (챔피언 공격 시 20/22.5/25/27.5/30%로 증가)",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 카사딘의 기본 공격이 <magicDamage><number of=\"OnHitDamage\">25 (+10% 주문력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.<br><br><spellActive>사용 시:</spellActive> 카사딘이 검을 충전하여 다음 기본 공격으로 <magicDamage><number of=\"ActiveDamage\">50/75/100/125/150 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <scaleMana>잃은 마나의 <number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number></scaleMana>를 회복합니다. (챔피언 공격 시 <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana>로 증가)",
+            "levelUp": [
+                {
+                    "name": "사용 시 피해량",
+                    "text": "50/75/100/125/150"
+                },
+                {
+                    "name": "기본 마나 회복량",
+                    "text": "4/4.5/5/5.5/6%"
+                },
+                {
+                    "name": "챔피언 마나 회복량",
+                    "text": "20/22.5/25/27.5/30%"
+                }
+            ],
+            "values": {
+                "ActiveBaseDamage": [
+                    50,
+                    75,
+                    100,
+                    125,
+                    150
+                ],
+                "ChampionMissingManaRatio": [
+                    20,
+                    22.5,
+                    25,
+                    27.5,
+                    30
+                ],
+                "MissingManaRatio": [
+                    4,
+                    4.5,
+                    5,
+                    5.5,
+                    6
+                ],
+                "PassiveBaseDamage": [
+                    25
+                ]
+            },
+            "formulas": {
+                "ActiveDamage": {
+                    "text": "50/75/100/125/150 (+80% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                75,
+                                100,
+                                125,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% 주문력",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "25 (+10% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% 주문력",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ActiveBaseDamage": [
+                            75,
+                            100,
+                            125,
+                            150,
+                            175
+                        ]
+                    },
+                    "formulas": {
+                        "ActiveDamage": {
+                            "text": "75/100/125/150/175 (+80% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        100,
+                                        125,
+                                        150,
+                                        175
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% 주문력",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 카사딘의 기본 공격이 25 (+10% 주문력)의 마법 피해를 추가로 입힙니다.\n사용 시: 카사딘이 검을 충전하여 다음 기본 공격으로 75/100/125/150/175 (+80% 주문력)의 마법 피해를 입히고 잃은 마나의 4/4.5/5/5.5/6%를 회복합니다. (챔피언 공격 시 20/22.5/25/27.5/30%로 증가)",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 카사딘의 기본 공격이 <magicDamage><number of=\"OnHitDamage\">25 (+10% 주문력)</number>의 마법 피해</magicDamage>를 추가로 입힙니다.<br><br><spellActive>사용 시:</spellActive> 카사딘이 검을 충전하여 다음 기본 공격으로 <magicDamage><number of=\"ActiveDamage\">75/100/125/150/175 (+80% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <scaleMana>잃은 마나의 <number of=\"MissingManaRatio\" unit=\"%\">4/4.5/5/5.5/6%</number></scaleMana>를 회복합니다. (챔피언 공격 시 <scaleMana><number of=\"ChampionMissingManaRatio\" unit=\"%\">20/22.5/25/27.5/30%</number></scaleMana>로 증가)"
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                1
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "ForcePulse",
+            "name": "힘의 파동",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_e.png",
+            "ranks": 5,
+            "cooldown": [
+                21,
+                20,
+                19,
+                18,
+                17
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 마나",
+            "summary": "카사딘이 자신의 영역 안에서 사용된 스킬에서 에너지를 뽑아냅니다. 충전이 완료되면 힘의 파동을 사용하여 정면 원뿔 반경에 있는 적의 속도를 늦추고 피해를 입힐 수 있습니다.",
+            "description": "기본 지속 효과: 카사딘 근처에서 스킬을 사용하면 힘의 파동의 재사용 대기시간이 0.75초 감소합니다.\n사용 시: 카사딘이 공허의 파동을 발사해 70/100/130/160/190 (+70% 주문력)의 마법 피해를 입히고 1초 동안 50/55/60/65/70% 둔화시킵니다.",
+            "markup": "<spellPassive>기본 지속 효과:</spellPassive> 카사딘 근처에서 스킬을 사용하면 <spellName>힘의 파동의</spellName> 재사용 대기시간이 <number of=\"ReductionPerSpellCast\">0.75</number>초 감소합니다.<br><br><spellActive>사용 시:</spellActive> 카사딘이 공허의 파동을 발사해 <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+70% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">1</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> <status>둔화</status>시킵니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "70/100/130/160/190"
+                },
+                {
+                    "name": "둔화",
+                    "text": "50/55/60/65/70%"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "21/20/19/18/17"
+                },
+                {
+                    "name": "소모값 마나",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    70,
+                    100,
+                    130,
+                    160,
+                    190
+                ],
+                "ReductionPerSpellCast": [
+                    0.75
+                ],
+                "SlowAmount": [
+                    50,
+                    55,
+                    60,
+                    65,
+                    70
+                ],
+                "SlowDuration": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/100/130/160/190 (+70% 주문력)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                100,
+                                130,
+                                160,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% 주문력",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "ARAM": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% 주문력",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 카사딘 근처에서 스킬을 사용하면 힘의 파동의 재사용 대기시간이 0.75초 감소합니다.\n사용 시: 카사딘이 공허의 파동을 발사해 80/115/150/185/220 (+75% 주문력)의 마법 피해를 입히고 1초 동안 50/55/60/65/70% 둔화시킵니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 카사딘 근처에서 스킬을 사용하면 <spellName>힘의 파동의</spellName> 재사용 대기시간이 <number of=\"ReductionPerSpellCast\">0.75</number>초 감소합니다.<br><br><spellActive>사용 시:</spellActive> 카사딘이 공허의 파동을 발사해 <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">1</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> <status>둔화</status>시킵니다."
+                },
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "ReductionPerSpellCast": [
+                            1.5
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "70/100/130/160/190 (+65% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        100,
+                                        130,
+                                        160,
+                                        190
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% 주문력",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 카사딘 근처에서 스킬을 사용하면 힘의 파동의 재사용 대기시간이 1.5초 감소합니다.\n사용 시: 카사딘이 공허의 파동을 발사해 70/100/130/160/190 (+65% 주문력)의 마법 피해를 입히고 1초 동안 50/55/60/65/70% 둔화시킵니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 카사딘 근처에서 스킬을 사용하면 <spellName>힘의 파동의</spellName> 재사용 대기시간이 <number of=\"ReductionPerSpellCast\">1.5</number>초 감소합니다.<br><br><spellActive>사용 시:</spellActive> 카사딘이 공허의 파동을 발사해 <magicDamage><number of=\"TotalDamage\">70/100/130/160/190 (+65% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">1</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> <status>둔화</status>시킵니다."
+                },
+                "KIWI": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            80,
+                            115,
+                            150,
+                            185,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "80/115/150/185/220 (+75% 주문력)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        115,
+                                        150,
+                                        185,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% 주문력",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "기본 지속 효과: 카사딘 근처에서 스킬을 사용하면 힘의 파동의 재사용 대기시간이 0.75초 감소합니다.\n사용 시: 카사딘이 공허의 파동을 발사해 80/115/150/185/220 (+75% 주문력)의 마법 피해를 입히고 1초 동안 50/55/60/65/70% 둔화시킵니다.",
+                    "markup": "<spellPassive>기본 지속 효과:</spellPassive> 카사딘 근처에서 스킬을 사용하면 <spellName>힘의 파동의</spellName> 재사용 대기시간이 <number of=\"ReductionPerSpellCast\">0.75</number>초 감소합니다.<br><br><spellActive>사용 시:</spellActive> 카사딘이 공허의 파동을 발사해 <magicDamage><number of=\"TotalDamage\">80/115/150/185/220 (+75% 주문력)</number>의 마법 피해</magicDamage>를 입히고 <number of=\"SlowDuration\">1</number>초 동안 <number of=\"SlowAmount\" unit=\"%\">50/55/60/65/70%</number> <status>둔화</status>시킵니다."
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "RiftWalk",
+            "name": "균열 이동",
+            "icon": "game/assets/characters/kassadin/hud/icons2d/kassadin_r.png",
+            "ranks": 3,
+            "cooldown": [
+                5,
+                3.5,
+                2
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 마나",
+            "range": [
+                500
+            ],
+            "summary": "카사딘이 가까운 지역으로 순간 이동하면서 주변 적 유닛에게 피해를 입힙니다. 짧은 시간 동안 여러 번의 균열 이동을 시전하면 마나를 추가로 소모하는 대신 추가 피해를 입힐 수 있습니다.",
+            "description": "카사딘이 근처로 순간이동하며 80/95/110 (+50% 주문력) (+2% 최대 마나)의 마법 피해를 입힙니다.\n다음 15초 안에 이 스킬을 연속으로 사용하면 두 배의 마나를 소모하며 35/45/55 (+7% 주문력) (+1% 최대 마나)의 마법 피해를 추가로 입힙니다. 마나 소모량 및 피해량 증가는 최대 4회까지 중첩됩니다.",
+            "markup": "카사딘이 근처로 순간이동하며 <magicDamage><number of=\"BaseDamage\">80/95/110 (+50% 주문력) (+2% 최대 마나)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>다음 <number of=\"RStackDuration\">15</number>초 안에 이 스킬을 연속으로 사용하면 두 배의 마나를 소모하며 <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% 주문력) (+1% 최대 마나)</number>의 마법 피해</magicDamage>를 추가로 입힙니다. 마나 소모량 및 피해량 증가는 최대 <number of=\"MaxStacks\">4</number>회까지 중첩됩니다.",
+            "levelUp": [
+                {
+                    "name": "피해량",
+                    "text": "80/95/110"
+                },
+                {
+                    "name": "중첩당 피해량",
+                    "text": "35/45/55"
+                },
+                {
+                    "name": "재사용 대기시간",
+                    "text": "5/3.5/2"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "APStackRatio": [
+                    0.07
+                ],
+                "BaseCD": [
+                    5,
+                    3.5,
+                    2
+                ],
+                "CastRange": [
+                    500
+                ],
+                "MaxStacks": [
+                    4
+                ],
+                "RBaseCost": [
+                    40
+                ],
+                "RBaseDamage": [
+                    80,
+                    95,
+                    110
+                ],
+                "RManaRatio": [
+                    2
+                ],
+                "RStackDuration": [
+                    15
+                ],
+                "RStackManaRatio": [
+                    1
+                ],
+                "RiftWalkBaseDamage": [
+                    70,
+                    90,
+                    110
+                ],
+                "StackDamage": [
+                    35,
+                    45,
+                    55
+                ]
+            },
+            "formulas": {
+                "BaseDamage": {
+                    "text": "80/95/110 (+50% 주문력) (+2% 최대 마나)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                95,
+                                110
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 주문력",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "2% 최대 마나",
+                            "values": [
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "BonusDamage": {
+                    "text": "35/45/55 (+7% 주문력) (+1% 최대 마나)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "7% 주문력",
+                            "values": [
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "1% 최대 마나",
+                            "values": [
+                                0.01
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RBaseDamage": [
+                            100,
+                            120,
+                            140
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "100/120/140 (+50% 주문력) (+2% 최대 마나)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% 주문력",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% 최대 마나",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "카사딘이 근처로 순간이동하며 100/120/140 (+50% 주문력) (+2% 최대 마나)의 마법 피해를 입힙니다.\n다음 15초 안에 이 스킬을 연속으로 사용하면 두 배의 마나를 소모하며 35/45/55 (+7% 주문력) (+1% 최대 마나)의 마법 피해를 추가로 입힙니다. 마나 소모량 및 피해량 증가는 최대 4회까지 중첩됩니다.",
+                    "markup": "카사딘이 근처로 순간이동하며 <magicDamage><number of=\"BaseDamage\">100/120/140 (+50% 주문력) (+2% 최대 마나)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>다음 <number of=\"RStackDuration\">15</number>초 안에 이 스킬을 연속으로 사용하면 두 배의 마나를 소모하며 <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% 주문력) (+1% 최대 마나)</number>의 마법 피해</magicDamage>를 추가로 입힙니다. 마나 소모량 및 피해량 증가는 최대 <number of=\"MaxStacks\">4</number>회까지 중첩됩니다."
+                },
+                "URF": {
+                    "values": {
+                        "APRatio": [
+                            0.2
+                        ],
+                        "BaseCD": [
+                            15,
+                            10,
+                            5
+                        ],
+                        "Cooldown": [
+                            4,
+                            3,
+                            2
+                        ],
+                        "MaxStacks": [
+                            2
+                        ],
+                        "RBaseCost": [
+                            50
+                        ]
+                    },
+                    "formulas": {
+                        "BaseDamage": {
+                            "text": "80/95/110 (+20% 주문력) (+2% 최대 마나)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        80,
+                                        95,
+                                        110
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "20% 주문력",
+                                    "values": [
+                                        0.2
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "2% 최대 마나",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "카사딘이 근처로 순간이동하며 80/95/110 (+20% 주문력) (+2% 최대 마나)의 마법 피해를 입힙니다.\n다음 15초 안에 이 스킬을 연속으로 사용하면 두 배의 마나를 소모하며 35/45/55 (+7% 주문력) (+1% 최대 마나)의 마법 피해를 추가로 입힙니다. 마나 소모량 및 피해량 증가는 최대 2회까지 중첩됩니다.",
+                    "markup": "카사딘이 근처로 순간이동하며 <magicDamage><number of=\"BaseDamage\">80/95/110 (+20% 주문력) (+2% 최대 마나)</number>의 마법 피해</magicDamage>를 입힙니다.<br><br>다음 <number of=\"RStackDuration\">15</number>초 안에 이 스킬을 연속으로 사용하면 두 배의 마나를 소모하며 <magicDamage><number of=\"BonusDamage\">35/45/55 (+7% 주문력) (+1% 최대 마나)</number>의 마법 피해</magicDamage>를 추가로 입힙니다. 마나 소모량 및 피해량 증가는 최대 <number of=\"MaxStacks\">2</number>회까지 중첩됩니다."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "하이퍼캐리",
+        "기동력"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01532
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "KassadinBasicAttack",
+            "probability": 1,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "KassadinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack2",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "KassadinBasicAttack3",
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "튜토리얼 파트 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "튜토리얼 파트 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "튜토리얼 파트 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "연습 모드"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "무작위 총력전"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "최후의 결전"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "전략적 팀 전투"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "아레나"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "클래식 소환사의 협곡"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "핏빛달"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "초토화 봇"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "눈싸움 모두 무작위 U.R.F."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "단일 챔피언"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "궁극기 주문서"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "초토화 봇 - 베이가의 저주!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "초토화 봇 - 베이가의 사악함!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "초토화 봇 - 베이가의 초토화!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "전설의 포로 왕"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

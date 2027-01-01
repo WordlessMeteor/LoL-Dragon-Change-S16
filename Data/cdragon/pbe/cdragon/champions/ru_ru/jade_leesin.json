@@ -1,0 +1,631 @@
+{
+    "id": 60064,
+    "alias": "Jade_LeeSin",
+    "name": "Ли Син",
+    "title": "Слепой монах",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60064.png",
+    "resource": "Энергия",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.7,
+        "armorPerLevel": 3.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.39,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 350,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeeSinPassive",
+            "name": "Шквал",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leesinpassive.png",
+            "ranks": 1,
+            "summary": "После использования любого умения скорость атаки для следующих нескольких автоатак Ли Сина растет, и он восстанавливает энергию.",
+            "description": "После использования любого умения скорость атаки для следующих 2 автоатак Ли Сина растет на 40%, и он восстанавливает 15 энергии за каждую.",
+            "markup": "После использования любого умения скорость атаки для следующих <number of=\"TotalHits\">2</number> автоатак Ли Сина растет на <attackSpeed><number of=\"PassiveAS\" unit=\"%\">40%</number></attackSpeed>, и он восстанавливает <number of=\"EnergyPerHit\">15</number> энергии за каждую.",
+            "values": {
+                "EnergyPerHit": [
+                    15
+                ],
+                "PassiveAS": [
+                    40
+                ],
+                "TotalHits": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeeSinQOne",
+            "name": "Звуковая волна / Резонирующий удар",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkqone.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Энергия",
+            "range": [
+                1100
+            ],
+            "summary": "Звуковая волна: Ли Син создает диссонирующую волну звука, позволяющую обнаружить врагов и наносящую физ. урон 1-му пораженному врагу. Поразив врага Звуковой волной, Ли Син может применить Резонирующий удар.\nРезонирующий удар: Ли Син совершает рывок к пораженному Звуковой волной врагу, нанося ему доп. урон плюс урон в размере доли недост. здоровья цели.",
+            "description": "Звуковая волна: Ли Син создает диссонирующую волну звука, позволяющую обнаружить врагов и наносящую 50/80/110/140/170 (+90% доп. силы атаки) ед. физ. урона 1-му пораженному врагу. Поразив врага Звуковой волной, Ли Син может применить Резонирующий удар в следующие 3 сек.\nРезонирующий удар: Ли Син совершает рывок к пораженному Звуковой волной врагу, нанося ему 50/80/110/140/170 (+90% доп. силы атаки) ед. физ. урона плюс урон в размере 8% от недост. здоровья цели.",
+            "details": "Монстры получают не более 400 урона от недост. здоровья.",
+            "markup": "<spellName>Звуковая волна:</spellName> Ли Син создает диссонирующую волну звука, позволяющую обнаружить врагов и наносящую <physicalDamage><number of=\"InitialDamage\">50/80/110/140/170 (+90% доп. силы атаки)</number> ед. физ. урона</physicalDamage> 1-му пораженному врагу. Поразив врага <spellName>Звуковой волной</spellName>, Ли Син может применить <spellName>Резонирующий удар</spellName> в следующие 3 сек.<br><br><spellName>Резонирующий удар:</spellName> Ли Син совершает рывок к пораженному Звуковой волной врагу, нанося ему <physicalDamage><number of=\"RecastDamage\">50/80/110/140/170 (+90% доп. силы атаки)</number> ед. физ. урона</physicalDamage> плюс урон в размере <number of=\"MissingHealthDamage\" times=\"100\" unit=\"%\">8%</number> от недост. здоровья цели.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxMonsterHealthDamage": [
+                    400
+                ],
+                "MissingHealthDamage": [
+                    0.08
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+90% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% доп. силы атаки",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "50/80/110/140/170 (+90% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% доп. силы атаки",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                1150
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeeSinWOne",
+            "name": "Защитник / Железная воля",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkwone.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Энергия",
+            "range": [
+                700
+            ],
+            "summary": "Защитник: Ли Син бросается к выбранному союзнику, давая ему и себе щит. Применив Защитника, Ли Син может применить Железную волю.\nЖелезная воля: интенсивные тренировки позволяют Ли Сину прекрасно чувствовать себя в бою – он получает вампиризм, маг. вампиризм и броню.",
+            "description": "Защитник: Ли Син бросается к выбранному союзнику, давая ему и себе щит прочностью 40/80/120/160/200 (+80% силы умений) на 5 сек. Применив Защитника, Ли Син может применить Железную волю в следующие 3 сек.\nЖелезная воля: интенсивные тренировки позволяют Ли Сину прекрасно чувствовать себя в бою – он получает 5/9/13/17/21% вампиризма и маг. вампиризма и 10/15/20/25/30 брони на 5 сек.",
+            "markup": "<spellName>Защитник:</spellName> Ли Син бросается к выбранному союзнику, давая ему и себе <shield>щит</shield> прочностью <number of=\"ShieldAmount\">40/80/120/160/200 (+80% силы умений)</number> на <number of=\"ShieldDuration\">5</number> сек. Применив <spellName>Защитника</spellName>, Ли Син может применить <spellName>Железную волю</spellName> в следующие <number of=\"W1ReactivateTime\">3</number> сек.<br><br><spellName>Железная воля</spellName>: интенсивные тренировки позволяют Ли Сину прекрасно чувствовать себя в бою – он получает <number of=\"LifestealAndSpellVamp\" unit=\"%\">5/9/13/17/21%</number> вампиризма и маг. вампиризма и <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number> брони</scaleArmor> на <number of=\"LifestealAndSpellVampTime\">5</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Прочность щита Защитника",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Вампиризм / маг. вампиризм (%) от Железной воли",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "Броня от Железной воли",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    5,
+                    9,
+                    13,
+                    17,
+                    21
+                ],
+                "LifestealAndSpellVampTime": [
+                    5
+                ],
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldValue": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "40/80/120/160/200 (+80% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% силы умений",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeeSinEOne",
+            "name": "Натиск / Увечье",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkeone.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Энергия",
+            "range": [
+                425
+            ],
+            "summary": "Натиск: Ли Син бьет по земле, создавая ударную волну, наносящую маг. урон и раскрывающую врагов. Поразив врага Натиском, Ли Син сможет применить Увечье в следующие 3 сек.\nУвечье: Ли Син калечит ближайших врагов, раскрытых Натиском, снижая их скорость передвижения и атаки на 4 сек. (эффект постепенно ослабевает).",
+            "description": "Натиск: Ли Син бьет по земле, создавая ударную волну, наносящую 60/95/130/165/200 (+100% доп. силы атаки) ед. маг. урона и раскрывающую врагов на 4 сек. Поражая врага Натиском, Ли Син может применить Увечье в следующие 3 сек.\nУвечье: Ли Син калечит ближайших врагов, раскрытых Натиском, на 4 сек., снижая их скорость передвижения и атаки на 30/37.5/45/52.5/60%. Скорость передвижения и атаки постепенно восстанавливается.",
+            "markup": "<spellName>Натиск:</spellName> Ли Син бьет по земле, создавая ударную волну, наносящую <magicDamage><number of=\"InitialDamage\">60/95/130/165/200 (+100% доп. силы атаки)</number> ед. маг. урона</magicDamage> и раскрывающую врагов на 4 сек. Поражая врага <spellName>Натиском</spellName>, Ли Син может применить <spellName>Увечье</spellName> в следующие 3 сек.<br><br><spellName>Увечье:</spellName> Ли Син калечит ближайших врагов, раскрытых <spellName>Натиском</spellName>, на 4 сек., <status>снижая</status> их <speed>скорость передвижения</speed> и <attackSpeed>атаки</attackSpeed> на <number of=\"SlowAmount\" unit=\"%\">30/37.5/45/52.5/60%</number>. <speed>Скорость передвижения</speed> и <attackSpeed>атаки</attackSpeed> постепенно восстанавливается.",
+            "levelUp": [
+                {
+                    "name": "Урон от Натиска",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Замедление и снижение скорости атаки (%) от Увечья",
+                    "text": "30/37.5/45/52.5/60%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "E2PercentReducion": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    30,
+                    37.5,
+                    45,
+                    52.5,
+                    60
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60/95/130/165/200 (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinETwoMissile",
+                    "speed": 1600,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeeSinR",
+            "name": "Ярость Дракона",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkr.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "range": [
+                375
+            ],
+            "summary": "Ли Син выполняет мощный удар с разворота, отбрасывая вражеского чемпиона назад, нанося физ. урон ему и врагам, с которыми он столкнется, и ненадолго подбрасывая последних. Этой технике его обучил Джесси Перринг, хотя Ли Син и не выкидывает игроков за пределы карты.",
+            "description": "Ли Син выполняет мощный удар с разворота, отбрасывая вражеского чемпиона назад и нанося 200/400/600 (+200% доп. силы атаки) ед. физ. урона ему и врагам, с которыми он столкнется. Последние ненадолго подбрасываются.",
+            "details": "Пинает всех, как и должен.",
+            "markup": "Ли Син выполняет мощный удар с разворота, <status>отбрасывая</status> вражеского чемпиона назад и нанося <physicalDamage><number of=\"Damage\">200/400/600 (+200% доп. силы атаки)</number> ед. физ. урона</physicalDamage> ему и врагам, с которыми он столкнется. Последние ненадолго <status>подбрасываются</status>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+200% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% доп. силы атаки",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Подвижность",
+        "Дуэлянт"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

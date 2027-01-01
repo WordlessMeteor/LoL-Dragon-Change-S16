@@ -1,0 +1,2826 @@
+{
+    "id": 77,
+    "alias": "Udyr",
+    "name": "Udyr",
+    "title": "o Andarilho Espiritual",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/77.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 31,
+        "armorPerLevel": 4.7,
+        "attackDamage": 62,
+        "attackDamagePerLevel": 4,
+        "attackRange": 125,
+        "attackSpeed": 0.65,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.65,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 664,
+        "healthPerLevel": 92,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 271,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.09,
+        "moveSpeed": 350,
+        "selectionHeight": 180,
+        "selectionRadius": 125
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "UdyrPassive",
+            "name": "Ponte Espiritual",
+            "icon": "game/assets/characters/udyr/hud/icons2d/udyr_p.png",
+            "ranks": 1,
+            "summary": "Udyr tem quatro Habilidades básicas que o fazem alternar entre Posturas e pode Reconjurar uma Habilidade para renová-la com efeitos adicionais na ultimate. Além disso, após usar uma Habilidade, os próximos dois Ataques de Udyr recebem Velocidade de Ataque.",
+            "description": "Espírito Desperto: Udyr tem quatro Habilidades básicas que o fazem alternar entre Posturas. Udyr pode Reconjurar uma Habilidade que está em Tempo de Recarga para receber seus efeitos novamente com adicionais na ultimate (50/40/30/20 (Nível 1/6/11/16)s de Tempo de Recarga).\nTreinamento de Monge: após usar uma Habilidade, os próximos dois Ataques de Udyr dentro de 4s recebem 30% de Velocidade de Ataque e restituem 5% do Tempo de Recarga de Despertar.",
+            "markup": "<spellPassive>Espírito Desperto:</spellPassive> Udyr tem quatro Habilidades básicas que o fazem alternar entre <i>Posturas</i>. Udyr pode <recast>Reconjurar</recast> uma Habilidade que está em Tempo de Recarga para receber seus efeitos novamente com adicionais na ultimate (<number of=\"UltCD\">50/40/30/20 (Nível 1/6/11/16)</number>s de Tempo de Recarga).<br><br><spellPassive>Treinamento de Monge:</spellPassive> após usar uma Habilidade, os próximos dois Ataques de Udyr dentro de <number of=\"AttackSpeedDuration\">4</number>s recebem <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30%</number> de Velocidade de Ataque</attackSpeed> e restituem <number of=\"UltCDReduction\" times=\"100\" unit=\"%\">5%</number> do Tempo de Recarga de <keywordMajor>Despertar</keywordMajor>.<br>",
+            "values": {
+                "AttackSpeedDuration": [
+                    4
+                ],
+                "GlobalCD": [
+                    1.5
+                ],
+                "GlobalCDEmpowered": [
+                    0.5
+                ],
+                "MaxCharge": [
+                    1000
+                ],
+                "SwapChargeBonus": [
+                    1
+                ],
+                "UdyrAHAmountPerCloudDragon": [
+                    6
+                ],
+                "UltCDMultiplier": [
+                    1
+                ],
+                "UltCDReduction": [
+                    0.05
+                ]
+            },
+            "formulas": {
+                "AttackSpeed": {
+                    "text": "30%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "LightningDamage": {
+                    "text": "10% DdA (+20% PdH)",
+                    "parts": [
+                        {
+                            "by": "ad",
+                            "text": "10% DdA",
+                            "values": [
+                                0.1
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "20% PdH",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "UltCD": {
+                    "text": "50/40/30/20 (Nível 1/6/11/16)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                50,
+                                50,
+                                50,
+                                50,
+                                40,
+                                40,
+                                40,
+                                40,
+                                40,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                20,
+                                20,
+                                20
+                            ]
+                        }
+                    ]
+                },
+                "{01dc7936}": {
+                    "text": "5–40 (Nível 1–18) (+40% DdA)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                7.05882,
+                                9.11765,
+                                11.1765,
+                                13.2353,
+                                15.2941,
+                                17.3529,
+                                19.4118,
+                                21.4706,
+                                23.5294,
+                                25.5882,
+                                27.6471,
+                                29.7059,
+                                31.7647,
+                                33.8235,
+                                35.8824,
+                                37.9412,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "40% DdA",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{1800f4cb}": {
+                    "text": "20–30% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.205882,
+                                0.211765,
+                                0.217647,
+                                0.223529,
+                                0.229412,
+                                0.235294,
+                                0.241176,
+                                0.247059,
+                                0.252941,
+                                0.258824,
+                                0.264706,
+                                0.270588,
+                                0.276471,
+                                0.282353,
+                                0.288235,
+                                0.294118,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "{1cfcbfbe}": {
+                    "text": "30–80% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.329412,
+                                0.358824,
+                                0.388235,
+                                0.417647,
+                                0.447059,
+                                0.476471,
+                                0.505882,
+                                0.535294,
+                                0.564706,
+                                0.594118,
+                                0.623529,
+                                0.652941,
+                                0.682353,
+                                0.711765,
+                                0.741176,
+                                0.770588,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "{5e1424c3}": {
+                    "text": "20 (+5% Vida máxima)",
+                    "parts": [
+                        {
+                            "values": [
+                                20
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "5% Vida máxima",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "{6a8aaac9}": {
+                    "text": "15",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        }
+                    ]
+                },
+                "{73fab8fe}": {
+                    "text": "10 (+30% DdA) (+40% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "30% DdA",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PdH",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "URF": {
+                    "values": {
+                        "UltCDMultiplier": [
+                            0.5
+                        ],
+                        "UltCDReduction": [
+                            0.1
+                        ]
+                    },
+                    "formulas": {
+                        "UltCD": {
+                            "text": "25/20/15/10 (Nível 1/6/11/16)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        25,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        20,
+                                        15,
+                                        15,
+                                        15,
+                                        15,
+                                        15,
+                                        10,
+                                        10,
+                                        10
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Espírito Desperto: Udyr tem quatro Habilidades básicas que o fazem alternar entre Posturas. Udyr pode Reconjurar uma Habilidade que está em Tempo de Recarga para receber seus efeitos novamente com adicionais na ultimate (25/20/15/10 (Nível 1/6/11/16)s de Tempo de Recarga).\nTreinamento de Monge: após usar uma Habilidade, os próximos dois Ataques de Udyr dentro de 4s recebem 30% de Velocidade de Ataque e restituem 10% do Tempo de Recarga de Despertar.",
+                    "markup": "<spellPassive>Espírito Desperto:</spellPassive> Udyr tem quatro Habilidades básicas que o fazem alternar entre <i>Posturas</i>. Udyr pode <recast>Reconjurar</recast> uma Habilidade que está em Tempo de Recarga para receber seus efeitos novamente com adicionais na ultimate (<number of=\"UltCD\">25/20/15/10 (Nível 1/6/11/16)</number>s de Tempo de Recarga).<br><br><spellPassive>Treinamento de Monge:</spellPassive> após usar uma Habilidade, os próximos dois Ataques de Udyr dentro de <number of=\"AttackSpeedDuration\">4</number>s recebem <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">30%</number> de Velocidade de Ataque</attackSpeed> e restituem <number of=\"UltCDReduction\" times=\"100\" unit=\"%\">10%</number> do Tempo de Recarga de <keywordMajor>Despertar</keywordMajor>.<br>"
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "UdyrQ",
+            "name": "Garra Selvagem",
+            "icon": "game/assets/characters/udyr/hud/icons2d/udyr_q.png",
+            "ranks": 6,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                20
+            ],
+            "costText": "20 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Udyr recebe Velocidade de Ataque, e seus próximos dois Ataques causam Dano Físico adicional. Reconjuração: recebe ainda mais Velocidade de Ataque, e seus próximos dois Ataques conjuram relâmpagos no alvo.",
+            "description": "Postura da Garra: Udyr recebe 20/32/44/56/68/80% de Velocidade de Ataque e seus Ataques causam 6/12/18/24/30/36 (+20% DdA adicional) (+1/1.2/1.4/1.6/1.8/2% Vida adicional) de Dano Físico ao contato por 4s. Além disso, os próximos dois Ataques de Udyr nessa postura causam 3/4/5/6/7/8% (+3.5% / 100 DdA adicional) da Vida máxima como Dano Físico adicional e ganham 50 de alcance.\nDespertar: aumenta a Velocidade de Ataque adicional para 40–90/52–102/64–114/76–126/88–138/100–150% (Nível 1–18) e o dano da Vida máxima para 5–7/6–8/7–9/8–10/9–11/10–12% (Nível 1–18) (+5% / 100 DdA adicional) (+0.1% / 100 Vida adicional). Os próximos dois Ataques de Udyr invocam relâmpagos seis vezes, causando um total de 9–18% (Nível 1–18) (+3.6% / 100 PdH) da Vida máxima como Dano Mágico a alvos isolados (os relâmpagos se propagam para outros alvos próximos quando possível).",
+            "details": "O dano com base na Vida máxima de Postura da Garra é limitado a 15 (+50% PdH) (+100% DdA adicional) contra monstros. Cada relâmpago causa 1.5–3% (Nível 1–18) (+0.6% / 100 PdH) da Vida máxima como Dano Mágico (dano mínimo contra tropas: 40–160 (Nível 1–18)).",
+            "markup": "<spellActive>Postura da Garra:</spellActive> Udyr recebe <attackSpeed><number of=\"AttackSpeedBase\" times=\"100\" unit=\"%\">20/32/44/56/68/80%</number> de Velocidade de Ataque</attackSpeed> e seus Ataques causam <physicalDamage><number of=\"OnHitDamage\">6/12/18/24/30/36 (+20% DdA adicional) (+1/1.2/1.4/1.6/1.8/2% Vida adicional)</number> de Dano Físico</physicalDamage>  <OnHit>ao contato</OnHit> por <number of=\"AttackSpeedDurationBase\">4</number>s. Além disso, os próximos dois Ataques de Udyr nessa postura causam <physicalDamage><number of=\"MaxHPOnHit1\" times=\"100\" unit=\"%\">3/4/5/6/7/8% (+3.5% / 100 DdA adicional)</number> da Vida máxima como Dano Físico</physicalDamage> adicional e ganham <number of=\"AttackRange\">50</number> de alcance.<br><br><keywordMajor>Despertar:</keywordMajor> aumenta a <attackSpeed>Velocidade de Ataque</attackSpeed> adicional para <attackSpeed><number of=\"EmpoweredTotalAS\" times=\"100\" unit=\"%\">40–90/52–102/64–114/76–126/88–138/100–150% (Nível 1–18)</number></attackSpeed> e o dano da Vida máxima para <physicalDamage><number of=\"Q2TotalOnHitHPDamage\" times=\"100\" unit=\"%\">5–7/6–8/7–9/8–10/9–11/10–12% (Nível 1–18) (+5% / 100 DdA adicional) (+0.1% / 100 Vida adicional)</number></physicalDamage>. Os próximos dois Ataques de Udyr invocam relâmpagos seis vezes, causando um total de <magicDamage><number of=\"EmpoweredLightningBonusMax\" times=\"100\" unit=\"%\">9–18% (Nível 1–18) (+3.6% / 100 PdH)</number> da Vida máxima como Dano Mágico</magicDamage> a alvos isolados (os relâmpagos se propagam para outros alvos próximos quando possível).<br>",
+            "levelUp": [
+                {
+                    "name": "Velocidade de Ataque",
+                    "text": "20/32/44/56/68/80%"
+                },
+                {
+                    "name": "% de dano com base na Vida máxima",
+                    "text": "3/4/5/6/7/8%"
+                },
+                {
+                    "name": "Dano ao contato",
+                    "text": "6/12/18/24/30/36"
+                },
+                {
+                    "name": "Multiplicador de Vida adicional com base no dano ao contato",
+                    "text": "1/1.2/1.4/1.6/1.8/2%"
+                }
+            ],
+            "values": {
+                "AttackRange": [
+                    50
+                ],
+                "AttackSpeedBase": [
+                    0.2,
+                    0.32,
+                    0.44,
+                    0.56,
+                    0.68,
+                    0.8
+                ],
+                "AttackSpeedDurationBase": [
+                    4
+                ],
+                "AttackSpeedDurationEmpowered": [
+                    4
+                ],
+                "BaseDamage": [
+                    6,
+                    12,
+                    18,
+                    24,
+                    30,
+                    36
+                ],
+                "BounceRange": [
+                    450
+                ],
+                "Bounces": [
+                    6
+                ],
+                "EmpoweredBonusASLevel1": [
+                    0.2
+                ],
+                "EmpoweredBonusASLevel18": [
+                    0.7
+                ],
+                "LightningAPRatio": [
+                    6e-05
+                ],
+                "LightningDamageLevel1": [
+                    0.015
+                ],
+                "LightningDamageLevel18": [
+                    0.03
+                ],
+                "MaxHPADRatio": [
+                    0.00035
+                ],
+                "MaxHPOnHitBase": [
+                    0.03,
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07,
+                    0.08
+                ],
+                "OnHitBonusHPRatio": [
+                    0.01,
+                    0.012,
+                    0.014,
+                    0.016,
+                    0.018,
+                    0.02
+                ],
+                "Q2MaxHPADRatio": [
+                    0.0005
+                ],
+                "RepeatBouncePenalty": [
+                    1
+                ]
+            },
+            "formulas": {
+                "EmpoweredLightningBonus": {
+                    "text": "1.5–3% (Nível 1–18) (+0.6% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.0158824,
+                                0.0167647,
+                                0.0176471,
+                                0.0185294,
+                                0.0194118,
+                                0.0202941,
+                                0.0211765,
+                                0.0220588,
+                                0.0229412,
+                                0.0238235,
+                                0.0247059,
+                                0.0255882,
+                                0.0264706,
+                                0.0273529,
+                                0.0282353,
+                                0.0291176,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.6% / 100 PdH",
+                            "values": [
+                                6e-05
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredLightningBonusMax": {
+                    "text": "9–18% (Nível 1–18) (+3.6% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.09,
+                                0.0952941,
+                                0.100588,
+                                0.105882,
+                                0.111176,
+                                0.116471,
+                                0.121765,
+                                0.127059,
+                                0.132353,
+                                0.137647,
+                                0.142941,
+                                0.148235,
+                                0.153529,
+                                0.158824,
+                                0.164118,
+                                0.169412,
+                                0.174706,
+                                0.18
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.6% / 100 PdH",
+                            "values": [
+                                0.00036
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredTotalAS": {
+                    "text": "40–90/52–102/64–114/76–126/88–138/100–150% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    0.4,
+                                    0.429412,
+                                    0.458824,
+                                    0.488235,
+                                    0.517647,
+                                    0.547059,
+                                    0.576471,
+                                    0.605882,
+                                    0.635294,
+                                    0.664706,
+                                    0.694118,
+                                    0.723529,
+                                    0.752941,
+                                    0.782353,
+                                    0.811765,
+                                    0.841176,
+                                    0.870588,
+                                    0.9
+                                ],
+                                [
+                                    0.52,
+                                    0.549412,
+                                    0.578824,
+                                    0.608235,
+                                    0.637647,
+                                    0.667059,
+                                    0.696471,
+                                    0.725882,
+                                    0.755294,
+                                    0.784706,
+                                    0.814118,
+                                    0.843529,
+                                    0.872941,
+                                    0.902353,
+                                    0.931765,
+                                    0.961176,
+                                    0.990588,
+                                    1.02
+                                ],
+                                [
+                                    0.64,
+                                    0.669412,
+                                    0.698824,
+                                    0.728235,
+                                    0.757647,
+                                    0.787059,
+                                    0.816471,
+                                    0.845882,
+                                    0.875294,
+                                    0.904706,
+                                    0.934118,
+                                    0.963529,
+                                    0.992941,
+                                    1.02235,
+                                    1.05176,
+                                    1.08118,
+                                    1.11059,
+                                    1.14
+                                ],
+                                [
+                                    0.76,
+                                    0.789412,
+                                    0.818824,
+                                    0.848235,
+                                    0.877647,
+                                    0.907059,
+                                    0.936471,
+                                    0.965882,
+                                    0.995294,
+                                    1.02471,
+                                    1.05412,
+                                    1.08353,
+                                    1.11294,
+                                    1.14235,
+                                    1.17176,
+                                    1.20118,
+                                    1.23059,
+                                    1.26
+                                ],
+                                [
+                                    0.88,
+                                    0.909412,
+                                    0.938824,
+                                    0.968235,
+                                    0.997647,
+                                    1.02706,
+                                    1.05647,
+                                    1.08588,
+                                    1.11529,
+                                    1.14471,
+                                    1.17412,
+                                    1.20353,
+                                    1.23294,
+                                    1.26235,
+                                    1.29176,
+                                    1.32118,
+                                    1.35059,
+                                    1.38
+                                ],
+                                [
+                                    1,
+                                    1.02941,
+                                    1.05882,
+                                    1.08824,
+                                    1.11765,
+                                    1.14706,
+                                    1.17647,
+                                    1.20588,
+                                    1.23529,
+                                    1.26471,
+                                    1.29412,
+                                    1.32353,
+                                    1.35294,
+                                    1.38235,
+                                    1.41176,
+                                    1.44118,
+                                    1.47059,
+                                    1.5
+                                ]
+                            ]
+                        }
+                    ]
+                },
+                "LightningDamageToMinionsMin": {
+                    "text": "40–160 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                47.0588,
+                                54.1176,
+                                61.1765,
+                                68.2353,
+                                75.2941,
+                                82.3529,
+                                89.4118,
+                                96.4706,
+                                103.529,
+                                110.588,
+                                117.647,
+                                124.706,
+                                131.765,
+                                138.824,
+                                145.882,
+                                152.941,
+                                160
+                            ]
+                        }
+                    ]
+                },
+                "MaxHPOnHit1": {
+                    "text": "3/4/5/6/7/8% (+3.5% / 100 DdA adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07,
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "3.5% / 100 DdA adicional",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "15 (+50% PdH) (+100% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MonsterNukeMinRCalc": {
+                    "text": "40–280 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                40,
+                                54.1176,
+                                68.2353,
+                                82.3529,
+                                96.4706,
+                                110.588,
+                                124.706,
+                                138.824,
+                                152.941,
+                                167.059,
+                                181.176,
+                                195.294,
+                                209.412,
+                                223.529,
+                                237.647,
+                                251.765,
+                                265.882,
+                                280
+                            ]
+                        }
+                    ]
+                },
+                "OnHitDamage": {
+                    "text": "6/12/18/24/30/36 (+20% DdA adicional) (+1/1.2/1.4/1.6/1.8/2% Vida adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                12,
+                                18,
+                                24,
+                                30,
+                                36
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "20% DdA adicional",
+                            "values": [
+                                0.2
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "1/1.2/1.4/1.6/1.8/2% Vida adicional",
+                            "values": [
+                                0.01,
+                                0.012,
+                                0.014,
+                                0.016,
+                                0.018,
+                                0.02
+                            ]
+                        }
+                    ]
+                },
+                "Q2TotalOnHitHPDamage": {
+                    "text": "5–7/6–8/7–9/8–10/9–11/10–12% (Nível 1–18) (+5% / 100 DdA adicional) (+0.1% / 100 Vida adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    0.05,
+                                    0.0511765,
+                                    0.0523529,
+                                    0.0535294,
+                                    0.0547059,
+                                    0.0558824,
+                                    0.0570588,
+                                    0.0582353,
+                                    0.0594118,
+                                    0.0605882,
+                                    0.0617647,
+                                    0.0629412,
+                                    0.0641176,
+                                    0.0652941,
+                                    0.0664706,
+                                    0.0676471,
+                                    0.0688235,
+                                    0.07
+                                ],
+                                [
+                                    0.06,
+                                    0.0611765,
+                                    0.0623529,
+                                    0.0635294,
+                                    0.0647059,
+                                    0.0658824,
+                                    0.0670588,
+                                    0.0682353,
+                                    0.0694118,
+                                    0.0705882,
+                                    0.0717647,
+                                    0.0729412,
+                                    0.0741176,
+                                    0.0752941,
+                                    0.0764706,
+                                    0.0776471,
+                                    0.0788235,
+                                    0.08
+                                ],
+                                [
+                                    0.07,
+                                    0.0711765,
+                                    0.0723529,
+                                    0.0735294,
+                                    0.0747059,
+                                    0.0758824,
+                                    0.0770588,
+                                    0.0782353,
+                                    0.0794118,
+                                    0.0805882,
+                                    0.0817647,
+                                    0.0829412,
+                                    0.0841176,
+                                    0.0852941,
+                                    0.0864706,
+                                    0.0876471,
+                                    0.0888235,
+                                    0.09
+                                ],
+                                [
+                                    0.08,
+                                    0.0811765,
+                                    0.0823529,
+                                    0.0835294,
+                                    0.0847059,
+                                    0.0858824,
+                                    0.0870588,
+                                    0.0882353,
+                                    0.0894118,
+                                    0.0905882,
+                                    0.0917647,
+                                    0.0929412,
+                                    0.0941176,
+                                    0.0952941,
+                                    0.0964706,
+                                    0.0976471,
+                                    0.0988235,
+                                    0.1
+                                ],
+                                [
+                                    0.09,
+                                    0.0911765,
+                                    0.0923529,
+                                    0.0935294,
+                                    0.0947059,
+                                    0.0958824,
+                                    0.0970588,
+                                    0.0982353,
+                                    0.0994118,
+                                    0.100588,
+                                    0.101765,
+                                    0.102941,
+                                    0.104118,
+                                    0.105294,
+                                    0.106471,
+                                    0.107647,
+                                    0.108824,
+                                    0.11
+                                ],
+                                [
+                                    0.1,
+                                    0.101176,
+                                    0.102353,
+                                    0.103529,
+                                    0.104706,
+                                    0.105882,
+                                    0.107059,
+                                    0.108235,
+                                    0.109412,
+                                    0.110588,
+                                    0.111765,
+                                    0.112941,
+                                    0.114118,
+                                    0.115294,
+                                    0.116471,
+                                    0.117647,
+                                    0.118824,
+                                    0.12
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% / 100 DdA adicional",
+                            "values": [
+                                0.0005
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "0.1% / 100 Vida adicional",
+                            "values": [
+                                1e-05
+                            ]
+                        }
+                    ]
+                },
+                "{af259c48}": {
+                    "text": "5–35 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.76471,
+                                8.52941,
+                                10.2941,
+                                12.0588,
+                                13.8235,
+                                15.5882,
+                                17.3529,
+                                19.1176,
+                                20.8824,
+                                22.6471,
+                                24.4118,
+                                26.1765,
+                                27.9412,
+                                29.7059,
+                                31.4706,
+                                33.2353,
+                                35
+                            ]
+                        }
+                    ]
+                },
+                "{ba540e22}": {
+                    "text": "15 (+50% PdH) (+100% DdA adicional)",
+                    "parts": [
+                        {
+                            "values": [
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% PdH",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{ec11b8c6}": {
+                    "text": "50–100% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.529412,
+                                0.558824,
+                                0.588235,
+                                0.617647,
+                                0.647059,
+                                0.676471,
+                                0.705882,
+                                0.735294,
+                                0.764706,
+                                0.794118,
+                                0.823529,
+                                0.852941,
+                                0.882353,
+                                0.911765,
+                                0.941176,
+                                0.970588,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "{f18e2661}": {
+                    "text": "1.5–3% (Nível 1–18) (+0.6% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.015,
+                                0.0158824,
+                                0.0167647,
+                                0.0176471,
+                                0.0185294,
+                                0.0194118,
+                                0.0202941,
+                                0.0211765,
+                                0.0220588,
+                                0.0229412,
+                                0.0238235,
+                                0.0247059,
+                                0.0255882,
+                                0.0264706,
+                                0.0273529,
+                                0.0282353,
+                                0.0291176,
+                                0.03
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.6% / 100 PdH",
+                            "values": [
+                                6e-05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "LightningAPRatio": [
+                            9e-05
+                        ],
+                        "LightningDamageLevel1": [
+                            0.01
+                        ],
+                        "LightningDamageLevel18": [
+                            0.02
+                        ],
+                        "MaxHPADRatio": [
+                            0.00015
+                        ],
+                        "Q2MaxHPADRatio": [
+                            0.0003
+                        ]
+                    },
+                    "formulas": {
+                        "EmpoweredLightningBonus": {
+                            "text": "1–2% (Nível 1–18) (+0.9% / 100 PdH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.01,
+                                        0.0105882,
+                                        0.0111765,
+                                        0.0117647,
+                                        0.0123529,
+                                        0.0129412,
+                                        0.0135294,
+                                        0.0141176,
+                                        0.0147059,
+                                        0.0152941,
+                                        0.0158824,
+                                        0.0164706,
+                                        0.0170588,
+                                        0.0176471,
+                                        0.0182353,
+                                        0.0188235,
+                                        0.0194118,
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.9% / 100 PdH",
+                                    "values": [
+                                        9e-05
+                                    ]
+                                }
+                            ]
+                        },
+                        "EmpoweredLightningBonusMax": {
+                            "text": "6–12% (Nível 1–18) (+5.4% / 100 PdH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.06,
+                                        0.0635294,
+                                        0.0670588,
+                                        0.0705882,
+                                        0.0741176,
+                                        0.0776471,
+                                        0.0811765,
+                                        0.0847059,
+                                        0.0882353,
+                                        0.0917647,
+                                        0.0952941,
+                                        0.0988235,
+                                        0.102353,
+                                        0.105882,
+                                        0.109412,
+                                        0.112941,
+                                        0.116471,
+                                        0.12
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5.4% / 100 PdH",
+                                    "values": [
+                                        0.00054
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaxHPOnHit1": {
+                            "text": "3/4/5/6/7/8% (+1.5% / 100 DdA adicional)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03,
+                                        0.04,
+                                        0.05,
+                                        0.06,
+                                        0.07,
+                                        0.08
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "1.5% / 100 DdA adicional",
+                                    "values": [
+                                        0.00015
+                                    ]
+                                }
+                            ]
+                        },
+                        "Q2TotalOnHitHPDamage": {
+                            "text": "5–7/6–8/7–9/8–10/9–11/10–12% (Nível 1–18) (+3% / 100 DdA adicional) (+0.1% / 100 Vida adicional)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            0.05,
+                                            0.0511765,
+                                            0.0523529,
+                                            0.0535294,
+                                            0.0547059,
+                                            0.0558824,
+                                            0.0570588,
+                                            0.0582353,
+                                            0.0594118,
+                                            0.0605882,
+                                            0.0617647,
+                                            0.0629412,
+                                            0.0641176,
+                                            0.0652941,
+                                            0.0664706,
+                                            0.0676471,
+                                            0.0688235,
+                                            0.07
+                                        ],
+                                        [
+                                            0.06,
+                                            0.0611765,
+                                            0.0623529,
+                                            0.0635294,
+                                            0.0647059,
+                                            0.0658824,
+                                            0.0670588,
+                                            0.0682353,
+                                            0.0694118,
+                                            0.0705882,
+                                            0.0717647,
+                                            0.0729412,
+                                            0.0741176,
+                                            0.0752941,
+                                            0.0764706,
+                                            0.0776471,
+                                            0.0788235,
+                                            0.08
+                                        ],
+                                        [
+                                            0.07,
+                                            0.0711765,
+                                            0.0723529,
+                                            0.0735294,
+                                            0.0747059,
+                                            0.0758824,
+                                            0.0770588,
+                                            0.0782353,
+                                            0.0794118,
+                                            0.0805882,
+                                            0.0817647,
+                                            0.0829412,
+                                            0.0841176,
+                                            0.0852941,
+                                            0.0864706,
+                                            0.0876471,
+                                            0.0888235,
+                                            0.09
+                                        ],
+                                        [
+                                            0.08,
+                                            0.0811765,
+                                            0.0823529,
+                                            0.0835294,
+                                            0.0847059,
+                                            0.0858824,
+                                            0.0870588,
+                                            0.0882353,
+                                            0.0894118,
+                                            0.0905882,
+                                            0.0917647,
+                                            0.0929412,
+                                            0.0941176,
+                                            0.0952941,
+                                            0.0964706,
+                                            0.0976471,
+                                            0.0988235,
+                                            0.1
+                                        ],
+                                        [
+                                            0.09,
+                                            0.0911765,
+                                            0.0923529,
+                                            0.0935294,
+                                            0.0947059,
+                                            0.0958824,
+                                            0.0970588,
+                                            0.0982353,
+                                            0.0994118,
+                                            0.100588,
+                                            0.101765,
+                                            0.102941,
+                                            0.104118,
+                                            0.105294,
+                                            0.106471,
+                                            0.107647,
+                                            0.108824,
+                                            0.11
+                                        ],
+                                        [
+                                            0.1,
+                                            0.101176,
+                                            0.102353,
+                                            0.103529,
+                                            0.104706,
+                                            0.105882,
+                                            0.107059,
+                                            0.108235,
+                                            0.109412,
+                                            0.110588,
+                                            0.111765,
+                                            0.112941,
+                                            0.114118,
+                                            0.115294,
+                                            0.116471,
+                                            0.117647,
+                                            0.118824,
+                                            0.12
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "3% / 100 DdA adicional",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "0.1% / 100 Vida adicional",
+                                    "values": [
+                                        1e-05
+                                    ]
+                                }
+                            ]
+                        },
+                        "{f18e2661}": {
+                            "text": "1–2% (Nível 1–18) (+0.9% / 100 PdH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.01,
+                                        0.0105882,
+                                        0.0111765,
+                                        0.0117647,
+                                        0.0123529,
+                                        0.0129412,
+                                        0.0135294,
+                                        0.0141176,
+                                        0.0147059,
+                                        0.0152941,
+                                        0.0158824,
+                                        0.0164706,
+                                        0.0170588,
+                                        0.0176471,
+                                        0.0182353,
+                                        0.0188235,
+                                        0.0194118,
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.9% / 100 PdH",
+                                    "values": [
+                                        9e-05
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Postura da Garra: Udyr recebe 20/32/44/56/68/80% de Velocidade de Ataque e seus Ataques causam 6/12/18/24/30/36 (+20% DdA adicional) (+1/1.2/1.4/1.6/1.8/2% Vida adicional) de Dano Físico ao contato por 4s. Além disso, os próximos dois Ataques de Udyr nessa postura causam 3/4/5/6/7/8% (+1.5% / 100 DdA adicional) da Vida máxima como Dano Físico adicional e ganham 50 de alcance.\nDespertar: aumenta a Velocidade de Ataque adicional para 40–90/52–102/64–114/76–126/88–138/100–150% (Nível 1–18) e o dano da Vida máxima para 5–7/6–8/7–9/8–10/9–11/10–12% (Nível 1–18) (+3% / 100 DdA adicional) (+0.1% / 100 Vida adicional). Os próximos dois Ataques de Udyr invocam relâmpagos seis vezes, causando um total de 6–12% (Nível 1–18) (+5.4% / 100 PdH) da Vida máxima como Dano Mágico a alvos isolados (os relâmpagos se propagam para outros alvos próximos quando possível).",
+                    "markup": "<spellActive>Postura da Garra:</spellActive> Udyr recebe <attackSpeed><number of=\"AttackSpeedBase\" times=\"100\" unit=\"%\">20/32/44/56/68/80%</number> de Velocidade de Ataque</attackSpeed> e seus Ataques causam <physicalDamage><number of=\"OnHitDamage\">6/12/18/24/30/36 (+20% DdA adicional) (+1/1.2/1.4/1.6/1.8/2% Vida adicional)</number> de Dano Físico</physicalDamage>  <OnHit>ao contato</OnHit> por <number of=\"AttackSpeedDurationBase\">4</number>s. Além disso, os próximos dois Ataques de Udyr nessa postura causam <physicalDamage><number of=\"MaxHPOnHit1\" times=\"100\" unit=\"%\">3/4/5/6/7/8% (+1.5% / 100 DdA adicional)</number> da Vida máxima como Dano Físico</physicalDamage> adicional e ganham <number of=\"AttackRange\">50</number> de alcance.<br><br><keywordMajor>Despertar:</keywordMajor> aumenta a <attackSpeed>Velocidade de Ataque</attackSpeed> adicional para <attackSpeed><number of=\"EmpoweredTotalAS\" times=\"100\" unit=\"%\">40–90/52–102/64–114/76–126/88–138/100–150% (Nível 1–18)</number></attackSpeed> e o dano da Vida máxima para <physicalDamage><number of=\"Q2TotalOnHitHPDamage\" times=\"100\" unit=\"%\">5–7/6–8/7–9/8–10/9–11/10–12% (Nível 1–18) (+3% / 100 DdA adicional) (+0.1% / 100 Vida adicional)</number></physicalDamage>. Os próximos dois Ataques de Udyr invocam relâmpagos seis vezes, causando um total de <magicDamage><number of=\"EmpoweredLightningBonusMax\" times=\"100\" unit=\"%\">6–12% (Nível 1–18) (+5.4% / 100 PdH)</number> da Vida máxima como Dano Mágico</magicDamage> a alvos isolados (os relâmpagos se propagam para outros alvos próximos quando possível).<br>"
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "UdyrQBounceMis",
+                    "movement": "time",
+                    "travelTime": 0.19,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "UdyrQBounceMis2",
+                    "movement": "time",
+                    "travelTime": 0.19,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "UdyrW",
+            "name": "Manto de Ferro",
+            "icon": "game/assets/characters/udyr/hud/icons2d/udyr_w.png",
+            "ranks": 6,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "summary": "Udyr recebe um Escudo e seus próximos dois Ataques o curam. Reconjuração: recebe um Escudo ainda maior e cura com base na Vida máxima pelos próximos segundos.",
+            "description": "Postura do Manto: Udyr recebe 45/65/85/105/125/145 (+40% PdH) (+50% DdA adicional) (+2/2.3/2.6/2.9/3.2/3.5% Vida máxima) de Escudo por 4s. Além disso, os próximos dois Ataques de Udyr recebem 15/16/17/18/19/20% de Roubo de Vida e restauram 8% PdH (+1.2% Vida máxima) de Vida.\nDespertar: recebe 65–195/85–215/105–235/125–255/145–275/165–295 (Nível 1–18) (+65% PdH) (+100% DdA adicional) (+8% Vida máxima) de Escudo, restaura 32.5–97.5/42.5–107.5/52.5–117.5/62.5–127.5/72.5–137.5/82.5–147.5 (Nível 1–18) (+32.5% PdH) (+50% DdA adicional) (+4% Vida máxima) de Vida ao longo de 4s, e os próximos dois Ataques de Udyr recebem 30/32/34/36/38/40% de Roubo de Vida e restauram 16% PdH (+2.4% Vida máxima) de Vida.",
+            "details": "O Escudo concedido pela conjuração de Despertar acumula com qualquer Escudo remanescente da conjuração original. Vida ao contato reduzida em 40% contra tropas.",
+            "markup": "<spellPassive>Postura do Manto:</spellPassive> Udyr recebe <shield><number of=\"TotalShield\">45/65/85/105/125/145 (+40% PdH) (+50% DdA adicional) (+2/2.3/2.6/2.9/3.2/3.5% Vida máxima)</number> de Escudo</shield> por <number of=\"ShieldDuration\">4</number>s. Além disso, os próximos dois Ataques de Udyr recebem <number of=\"LifeSteal\" times=\"100\" unit=\"%\">15/16/17/18/19/20%</number> de Roubo de Vida e restauram <healing><number of=\"LifeOnHit\">8% PdH (+1.2% Vida máxima)</number> de Vida</healing>.<br><br><keywordMajor>Despertar:</keywordMajor> recebe <shield><number of=\"RecastShield\">65–195/85–215/105–235/125–255/145–275/165–295 (Nível 1–18) (+65% PdH) (+100% DdA adicional) (+8% Vida máxima)</number> de Escudo</shield>, restaura <healing><number of=\"RecastHeal\">32.5–97.5/42.5–107.5/52.5–117.5/62.5–127.5/72.5–137.5/82.5–147.5 (Nível 1–18) (+32.5% PdH) (+50% DdA adicional) (+4% Vida máxima)</number> de Vida</healing> ao longo de <number of=\"ShieldDuration\">4</number>s, e os próximos dois Ataques de Udyr recebem <number of=\"LifeSteal\" times=\"200\" unit=\"%\">30/32/34/36/38/40%</number> de Roubo de Vida e restauram <healing><number of=\"LifeOnHitAwakened\">16% PdH (+2.4% Vida máxima)</number> de Vida</healing>.<br>",
+            "levelUp": [
+                {
+                    "name": "Quantidade do escudo",
+                    "text": "45/65/85/105/125/145"
+                },
+                {
+                    "name": "% da Vida como Escudo",
+                    "text": "2/2.3/2.6/2.9/3.2/3.5%"
+                },
+                {
+                    "name": "Roubo de Vida",
+                    "text": "15/16/17/18/19/20%"
+                }
+            ],
+            "values": {
+                "HealAttackMult": [
+                    2
+                ],
+                "HealOnHitMinionPenalty": [
+                    0.4
+                ],
+                "LifeOnHitHPRatio": [
+                    0.012
+                ],
+                "LifeSteal": [
+                    0.15,
+                    0.16,
+                    0.17,
+                    0.18,
+                    0.19,
+                    0.2
+                ],
+                "OnHitHealAPRatio": [
+                    0.08
+                ],
+                "PercentOfShieldHealAmount": [
+                    0.5
+                ],
+                "ShieldAPRatio": [
+                    0.4
+                ],
+                "ShieldBase": [
+                    45,
+                    65,
+                    85,
+                    105,
+                    125,
+                    145
+                ],
+                "ShieldDuration": [
+                    4
+                ],
+                "ShieldPercentHealth": [
+                    0.02,
+                    0.023,
+                    0.026,
+                    0.029,
+                    0.032,
+                    0.035
+                ]
+            },
+            "formulas": {
+                "HealPerSecond": {
+                    "text": "5% Vida máxima",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "5% Vida máxima",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "LifeOnHit": {
+                    "text": "8% PdH (+1.2% Vida máxima)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "8% PdH",
+                            "values": [
+                                0.08
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1.2% Vida máxima",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "LifeOnHitAwakened": {
+                    "text": "16% PdH (+2.4% Vida máxima)",
+                    "parts": [
+                        {
+                            "by": "ap",
+                            "text": "16% PdH",
+                            "values": [
+                                0.16
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "2.4% Vida máxima",
+                            "values": [
+                                0.024
+                            ]
+                        }
+                    ]
+                },
+                "Omnivamp": {
+                    "text": "25%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "RecastHeal": {
+                    "text": "32.5–97.5/42.5–107.5/52.5–117.5/62.5–127.5/72.5–137.5/82.5–147.5 (Nível 1–18) (+32.5% PdH) (+50% DdA adicional) (+4% Vida máxima)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    32.5,
+                                    36.3235,
+                                    40.1471,
+                                    43.9706,
+                                    47.7941,
+                                    51.6176,
+                                    55.4412,
+                                    59.2647,
+                                    63.0882,
+                                    66.9118,
+                                    70.7353,
+                                    74.5588,
+                                    78.3824,
+                                    82.2059,
+                                    86.0294,
+                                    89.8529,
+                                    93.6765,
+                                    97.5
+                                ],
+                                [
+                                    42.5,
+                                    46.3235,
+                                    50.1471,
+                                    53.9706,
+                                    57.7941,
+                                    61.6176,
+                                    65.4412,
+                                    69.2647,
+                                    73.0882,
+                                    76.9118,
+                                    80.7353,
+                                    84.5588,
+                                    88.3824,
+                                    92.2059,
+                                    96.0294,
+                                    99.8529,
+                                    103.676,
+                                    107.5
+                                ],
+                                [
+                                    52.5,
+                                    56.3235,
+                                    60.1471,
+                                    63.9706,
+                                    67.7941,
+                                    71.6176,
+                                    75.4412,
+                                    79.2647,
+                                    83.0882,
+                                    86.9118,
+                                    90.7353,
+                                    94.5588,
+                                    98.3824,
+                                    102.206,
+                                    106.029,
+                                    109.853,
+                                    113.676,
+                                    117.5
+                                ],
+                                [
+                                    62.5,
+                                    66.3235,
+                                    70.1471,
+                                    73.9706,
+                                    77.7941,
+                                    81.6176,
+                                    85.4412,
+                                    89.2647,
+                                    93.0882,
+                                    96.9118,
+                                    100.735,
+                                    104.559,
+                                    108.382,
+                                    112.206,
+                                    116.029,
+                                    119.853,
+                                    123.676,
+                                    127.5
+                                ],
+                                [
+                                    72.5,
+                                    76.3235,
+                                    80.1471,
+                                    83.9706,
+                                    87.7941,
+                                    91.6176,
+                                    95.4412,
+                                    99.2647,
+                                    103.088,
+                                    106.912,
+                                    110.735,
+                                    114.559,
+                                    118.382,
+                                    122.206,
+                                    126.029,
+                                    129.853,
+                                    133.676,
+                                    137.5
+                                ],
+                                [
+                                    82.5,
+                                    86.3235,
+                                    90.1471,
+                                    93.9706,
+                                    97.7941,
+                                    101.618,
+                                    105.441,
+                                    109.265,
+                                    113.088,
+                                    116.912,
+                                    120.735,
+                                    124.559,
+                                    128.382,
+                                    132.206,
+                                    136.029,
+                                    139.853,
+                                    143.676,
+                                    147.5
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "32.5% PdH",
+                            "values": [
+                                0.325
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% DdA adicional",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "4% Vida máxima",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "RecastShield": {
+                    "text": "65–195/85–215/105–235/125–255/145–275/165–295 (Nível 1–18) (+65% PdH) (+100% DdA adicional) (+8% Vida máxima)",
+                    "parts": [
+                        {
+                            "ranksAndLevels": [
+                                [
+                                    65,
+                                    72.6471,
+                                    80.2941,
+                                    87.9412,
+                                    95.5882,
+                                    103.235,
+                                    110.882,
+                                    118.529,
+                                    126.176,
+                                    133.824,
+                                    141.471,
+                                    149.118,
+                                    156.765,
+                                    164.412,
+                                    172.059,
+                                    179.706,
+                                    187.353,
+                                    195
+                                ],
+                                [
+                                    85,
+                                    92.6471,
+                                    100.294,
+                                    107.941,
+                                    115.588,
+                                    123.235,
+                                    130.882,
+                                    138.529,
+                                    146.176,
+                                    153.824,
+                                    161.471,
+                                    169.118,
+                                    176.765,
+                                    184.412,
+                                    192.059,
+                                    199.706,
+                                    207.353,
+                                    215
+                                ],
+                                [
+                                    105,
+                                    112.647,
+                                    120.294,
+                                    127.941,
+                                    135.588,
+                                    143.235,
+                                    150.882,
+                                    158.529,
+                                    166.176,
+                                    173.824,
+                                    181.471,
+                                    189.118,
+                                    196.765,
+                                    204.412,
+                                    212.059,
+                                    219.706,
+                                    227.353,
+                                    235
+                                ],
+                                [
+                                    125,
+                                    132.647,
+                                    140.294,
+                                    147.941,
+                                    155.588,
+                                    163.235,
+                                    170.882,
+                                    178.529,
+                                    186.176,
+                                    193.824,
+                                    201.471,
+                                    209.118,
+                                    216.765,
+                                    224.412,
+                                    232.059,
+                                    239.706,
+                                    247.353,
+                                    255
+                                ],
+                                [
+                                    145,
+                                    152.647,
+                                    160.294,
+                                    167.941,
+                                    175.588,
+                                    183.235,
+                                    190.882,
+                                    198.529,
+                                    206.176,
+                                    213.824,
+                                    221.471,
+                                    229.118,
+                                    236.765,
+                                    244.412,
+                                    252.059,
+                                    259.706,
+                                    267.353,
+                                    275
+                                ],
+                                [
+                                    165,
+                                    172.647,
+                                    180.294,
+                                    187.941,
+                                    195.588,
+                                    203.235,
+                                    210.882,
+                                    218.529,
+                                    226.176,
+                                    233.824,
+                                    241.471,
+                                    249.118,
+                                    256.765,
+                                    264.412,
+                                    272.059,
+                                    279.706,
+                                    287.353,
+                                    295
+                                ]
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "65% PdH",
+                            "values": [
+                                0.65
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% DdA adicional",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "8% Vida máxima",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "45/65/85/105/125/145 (+40% PdH) (+50% DdA adicional) (+2/2.3/2.6/2.9/3.2/3.5% Vida máxima)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                65,
+                                85,
+                                105,
+                                125,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% PdH",
+                            "values": [
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "50% DdA adicional",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "2/2.3/2.6/2.9/3.2/3.5% Vida máxima",
+                            "values": [
+                                0.02,
+                                0.023,
+                                0.026,
+                                0.029,
+                                0.032,
+                                0.035
+                            ]
+                        }
+                    ]
+                },
+                "{5fcd3b84}": {
+                    "text": "0.3/0.32/0.34/0.36/0.38/0.4",
+                    "parts": [
+                        {
+                            "values": [
+                                0.3,
+                                0.32,
+                                0.34,
+                                0.36,
+                                0.38,
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "{b038be53}": {
+                    "text": "0%",
+                    "percent": true,
+                    "parts": []
+                },
+                "{bbb9794b}": {
+                    "text": "10–20% (Nível 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.105882,
+                                0.111765,
+                                0.117647,
+                                0.123529,
+                                0.129412,
+                                0.135294,
+                                0.141176,
+                                0.147059,
+                                0.152941,
+                                0.158824,
+                                0.164706,
+                                0.170588,
+                                0.176471,
+                                0.182353,
+                                0.188235,
+                                0.194118,
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "LifeOnHitHPRatio": [
+                            0.015
+                        ],
+                        "OnHitHealAPRatio": [
+                            0.12
+                        ],
+                        "PercentOfShieldHealAmount": [
+                            0.75
+                        ],
+                        "ShieldAPRatio": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "LifeOnHit": {
+                            "text": "12% PdH (+1.5% Vida máxima)",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "12% PdH",
+                                    "values": [
+                                        0.12
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "1.5% Vida máxima",
+                                    "values": [
+                                        0.015
+                                    ]
+                                }
+                            ]
+                        },
+                        "LifeOnHitAwakened": {
+                            "text": "24% PdH (+3% Vida máxima)",
+                            "parts": [
+                                {
+                                    "by": "ap",
+                                    "text": "24% PdH",
+                                    "values": [
+                                        0.24
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "3% Vida máxima",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        },
+                        "RecastHeal": {
+                            "text": "48.75–146.25/63.75–161.25/78.75–176.25/93.75–191.25/108.75–206.25/123.75–221.25 (Nível 1–18) (+48.75% PdH) (+75% DdA adicional) (+6% Vida máxima)",
+                            "parts": [
+                                {
+                                    "ranksAndLevels": [
+                                        [
+                                            48.75,
+                                            54.4853,
+                                            60.2206,
+                                            65.9559,
+                                            71.6912,
+                                            77.4265,
+                                            83.1618,
+                                            88.8971,
+                                            94.6324,
+                                            100.368,
+                                            106.103,
+                                            111.838,
+                                            117.574,
+                                            123.309,
+                                            129.044,
+                                            134.779,
+                                            140.515,
+                                            146.25
+                                        ],
+                                        [
+                                            63.75,
+                                            69.4853,
+                                            75.2206,
+                                            80.9559,
+                                            86.6912,
+                                            92.4265,
+                                            98.1618,
+                                            103.897,
+                                            109.632,
+                                            115.368,
+                                            121.103,
+                                            126.838,
+                                            132.574,
+                                            138.309,
+                                            144.044,
+                                            149.779,
+                                            155.515,
+                                            161.25
+                                        ],
+                                        [
+                                            78.75,
+                                            84.4853,
+                                            90.2206,
+                                            95.9559,
+                                            101.691,
+                                            107.426,
+                                            113.162,
+                                            118.897,
+                                            124.632,
+                                            130.368,
+                                            136.103,
+                                            141.838,
+                                            147.574,
+                                            153.309,
+                                            159.044,
+                                            164.779,
+                                            170.515,
+                                            176.25
+                                        ],
+                                        [
+                                            93.75,
+                                            99.4853,
+                                            105.221,
+                                            110.956,
+                                            116.691,
+                                            122.426,
+                                            128.162,
+                                            133.897,
+                                            139.632,
+                                            145.368,
+                                            151.103,
+                                            156.838,
+                                            162.574,
+                                            168.309,
+                                            174.044,
+                                            179.779,
+                                            185.515,
+                                            191.25
+                                        ],
+                                        [
+                                            108.75,
+                                            114.485,
+                                            120.221,
+                                            125.956,
+                                            131.691,
+                                            137.426,
+                                            143.162,
+                                            148.897,
+                                            154.632,
+                                            160.368,
+                                            166.103,
+                                            171.838,
+                                            177.574,
+                                            183.309,
+                                            189.044,
+                                            194.779,
+                                            200.515,
+                                            206.25
+                                        ],
+                                        [
+                                            123.75,
+                                            129.485,
+                                            135.221,
+                                            140.956,
+                                            146.691,
+                                            152.426,
+                                            158.162,
+                                            163.897,
+                                            169.632,
+                                            175.368,
+                                            181.103,
+                                            186.838,
+                                            192.574,
+                                            198.309,
+                                            204.044,
+                                            209.779,
+                                            215.515,
+                                            221.25
+                                        ]
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "48.75% PdH",
+                                    "values": [
+                                        0.4875
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "75% DdA adicional",
+                                    "values": [
+                                        0.75
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "6% Vida máxima",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalShield": {
+                            "text": "45/65/85/105/125/145 (+60% PdH) (+50% DdA adicional) (+2/2.3/2.6/2.9/3.2/3.5% Vida máxima)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        45,
+                                        65,
+                                        85,
+                                        105,
+                                        125,
+                                        145
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "60% PdH",
+                                    "values": [
+                                        0.6
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "50% DdA adicional",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "2/2.3/2.6/2.9/3.2/3.5% Vida máxima",
+                                    "values": [
+                                        0.02,
+                                        0.023,
+                                        0.026,
+                                        0.029,
+                                        0.032,
+                                        0.035
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Postura do Manto: Udyr recebe 45/65/85/105/125/145 (+60% PdH) (+50% DdA adicional) (+2/2.3/2.6/2.9/3.2/3.5% Vida máxima) de Escudo por 4s. Além disso, os próximos dois Ataques de Udyr recebem 15/16/17/18/19/20% de Roubo de Vida e restauram 12% PdH (+1.5% Vida máxima) de Vida.\nDespertar: recebe 65–195/85–215/105–235/125–255/145–275/165–295 (Nível 1–18) (+65% PdH) (+100% DdA adicional) (+8% Vida máxima) de Escudo, restaura 48.75–146.25/63.75–161.25/78.75–176.25/93.75–191.25/108.75–206.25/123.75–221.25 (Nível 1–18) (+48.75% PdH) (+75% DdA adicional) (+6% Vida máxima) de Vida ao longo de 4s, e os próximos dois Ataques de Udyr recebem 30/32/34/36/38/40% de Roubo de Vida e restauram 24% PdH (+3% Vida máxima) de Vida.",
+                    "markup": "<spellPassive>Postura do Manto:</spellPassive> Udyr recebe <shield><number of=\"TotalShield\">45/65/85/105/125/145 (+60% PdH) (+50% DdA adicional) (+2/2.3/2.6/2.9/3.2/3.5% Vida máxima)</number> de Escudo</shield> por <number of=\"ShieldDuration\">4</number>s. Além disso, os próximos dois Ataques de Udyr recebem <number of=\"LifeSteal\" times=\"100\" unit=\"%\">15/16/17/18/19/20%</number> de Roubo de Vida e restauram <healing><number of=\"LifeOnHit\">12% PdH (+1.5% Vida máxima)</number> de Vida</healing>.<br><br><keywordMajor>Despertar:</keywordMajor> recebe <shield><number of=\"RecastShield\">65–195/85–215/105–235/125–255/145–275/165–295 (Nível 1–18) (+65% PdH) (+100% DdA adicional) (+8% Vida máxima)</number> de Escudo</shield>, restaura <healing><number of=\"RecastHeal\">48.75–146.25/63.75–161.25/78.75–176.25/93.75–191.25/108.75–206.25/123.75–221.25 (Nível 1–18) (+48.75% PdH) (+75% DdA adicional) (+6% Vida máxima)</number> de Vida</healing> ao longo de <number of=\"ShieldDuration\">4</number>s, e os próximos dois Ataques de Udyr recebem <number of=\"LifeSteal\" times=\"200\" unit=\"%\">30/32/34/36/38/40%</number> de Roubo de Vida e restauram <healing><number of=\"LifeOnHitAwakened\">24% PdH (+3% Vida máxima)</number> de Vida</healing>.<br>"
+                }
+            },
+            "castTime": 0,
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "UdyrE",
+            "name": "Investida Ardente",
+            "icon": "game/assets/characters/udyr/hud/icons2d/udyr_e.png",
+            "ranks": 6,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Udyr recebe Velocidade de Movimento e causa Atordoamento em seu primeiro Ataque a cada alvo. Reconjuração: recebe ainda mais Velocidade de Movimento e imunidade a efeitos imobilizadores por alguns segundos.",
+            "description": "Postura da Investida: Udyr recebe 25/31/37/43/49/55% (+5% / 100 DdA adicional) de Velocidade de Movimento que decai ao longo de 4s. Além disso, os Ataques de Udyr o fazem avançar até o alvo e causam Atordoamento por 0.75s (6/5.6/5.2/4.8/4.4/4s de Tempo de Recarga por alvo).\nDespertar: concede imunidade a efeitos Imobilizadores e Debilitantes e 30–40% (Nível 1–18) (+10% / 100 DdA adicional) de Velocidade de Movimento adicional por 1.5s.",
+            "details": "Udyr se movimenta através de unidades durante o impulso de Velocidade de Movimento e seus Ataques nesta Postura não podem ser cancelados.",
+            "markup": "<spellActive>Postura da Investida:</spellActive> Udyr recebe <speed><number of=\"MoveSpeed\" times=\"100\" unit=\"%\">25/31/37/43/49/55% (+5% / 100 DdA adicional)</number> de Velocidade de Movimento</speed> que decai ao longo de <number of=\"MoveSpeedDuration\">4</number>s. Além disso, os Ataques de Udyr o fazem avançar até o alvo e causam <status>Atordoamento</status> por <number of=\"StunDuration\">0.75</number>s (<number of=\"ICD\">6/5.6/5.2/4.8/4.4/4</number>s de Tempo de Recarga por alvo).<br><br><keywordMajor>Despertar:</keywordMajor> concede imunidade a efeitos <status>Imobilizadores</status> e <status>Debilitantes</status> e <speed><number of=\"MoveSpeedBonus\" times=\"100\" unit=\"%\">30–40% (Nível 1–18) (+10% / 100 DdA adicional)</number> de Velocidade de Movimento</speed> adicional por <number of=\"UnstoppableDuration\">1.5</number>s.",
+            "levelUp": [
+                {
+                    "name": "Velocidade de Movimento",
+                    "text": "25/31/37/43/49/55%"
+                },
+                {
+                    "name": "Tempo de Recarga por unidade",
+                    "text": "6/5.6/5.2/4.8/4.4/4"
+                }
+            ],
+            "values": {
+                "BaseMoveSpeed": [
+                    0.25,
+                    0.31,
+                    0.37,
+                    0.43,
+                    0.49,
+                    0.55
+                ],
+                "EmpoweredBonusRange": [
+                    75
+                ],
+                "ICD": [
+                    6,
+                    5.6,
+                    5.2,
+                    4.8,
+                    4.4,
+                    4
+                ],
+                "MoveSpeedDuration": [
+                    4
+                ],
+                "StunDuration": [
+                    0.75
+                ],
+                "UnstoppableDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "25/31/37/43/49/55% (+5% / 100 DdA adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.25,
+                                0.31,
+                                0.37,
+                                0.43,
+                                0.49,
+                                0.55
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "5% / 100 DdA adicional",
+                            "values": [
+                                0.0005
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedBonus": {
+                    "text": "30–40% (Nível 1–18) (+10% / 100 DdA adicional)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.3,
+                                0.305882,
+                                0.311765,
+                                0.317647,
+                                0.323529,
+                                0.329412,
+                                0.335294,
+                                0.341176,
+                                0.347059,
+                                0.352941,
+                                0.358824,
+                                0.364706,
+                                0.370588,
+                                0.376471,
+                                0.382353,
+                                0.388235,
+                                0.394118,
+                                0.4
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "10% / 100 DdA adicional",
+                            "values": [
+                                0.001
+                            ]
+                        }
+                    ]
+                },
+                "{aedeb4cc}": {
+                    "text": "1 (-2 × tempo decorrido)",
+                    "parts": [
+                        {
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "elapsed",
+                            "text": "-2 × tempo decorrido",
+                            "values": [
+                                -2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "MoveSpeed": [
+                            0.4,
+                            0.46,
+                            0.52,
+                            0.58,
+                            0.64,
+                            0.7
+                        ]
+                    }
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UdyrR",
+            "name": "Tempestade Alada",
+            "icon": "game/assets/characters/udyr/hud/icons2d/udyr_r.png",
+            "ranks": 6,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Mana",
+            "range": [
+                370
+            ],
+            "summary": "Udyr cerca a si mesmo com uma tempestade glacial, causando dano e Lentidão a inimigos próximos. Reconjuração: fortalece e desencadeia a tempestade, fazendo com que ela siga inimigos e cause dano adicional.",
+            "description": "Postura da Tormenta: Udyr cerca a si mesmo com uma tempestade glacial por 4s, causando 15/18/21/24/27/30% de Lentidão e 20/36/52/68/84/100 (+35% PdH) de Dano Mágico por segundo aos inimigos próximos. Além disso, os próximos dois Ataques de Udyr nessa postura causam 10–40 (Nível 1–18) (+35% PdH) de Dano Mágico aos inimigos dentro da tempestade.\nDespertar: desencadeia a tempestade, fazendo-a perseguir o último inimigo Atacado por Udyr, causando 8–14% (Nível 1–18) (+3.5% / 100 PdH) da Vida máxima como Dano Mágico adicional ao longo da duração e 5% de Lentidão adicional.",
+            "details": "A tempestade causa 50/60/70/80% (Nível 1/6/11/16) de dano contra tropas. Despertar causa um mínimo de 40–280 (Nível 1–18) a monstros.",
+            "markup": "<spellActive>Postura da Tormenta:</spellActive> Udyr cerca a si mesmo com uma tempestade glacial por <number of=\"BuffDuration\">4</number>s, causando <number of=\"SlowPotency\" times=\"100\" unit=\"%\">15/18/21/24/27/30%</number> de <status>Lentidão</status> e <magicDamage><number of=\"StormDamage\">20/36/52/68/84/100 (+35% PdH)</number> de Dano Mágico</magicDamage> por segundo aos inimigos próximos. Além disso, os próximos dois Ataques de Udyr nessa postura causam <magicDamage><number of=\"PulseDamage\">10–40 (Nível 1–18) (+35% PdH)</number> de Dano Mágico</magicDamage> aos inimigos dentro da tempestade.<br><br><keywordMajor>Despertar:</keywordMajor> desencadeia a tempestade, fazendo-a perseguir o último inimigo Atacado por Udyr, causando <magicDamage><number of=\"PercentHPBlast\" times=\"100\" unit=\"%\">8–14% (Nível 1–18) (+3.5% / 100 PdH)</number> da Vida máxima como Dano Mágico</magicDamage> adicional ao longo da duração e <number of=\"EmpoweredSlow\" times=\"100\" unit=\"%\">5%</number> de <status>Lentidão</status> adicional.",
+            "levelUp": [
+                {
+                    "name": "Dano por segundo",
+                    "text": "20/36/52/68/84/100"
+                },
+                {
+                    "name": "Redução de velocidade",
+                    "text": "15/18/21/24/27/30%"
+                }
+            ],
+            "values": {
+                "BuffDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    2
+                ],
+                "SlowPotency": [
+                    0.15,
+                    0.18,
+                    0.21,
+                    0.24,
+                    0.27,
+                    0.3
+                ],
+                "StormAPRatio": [
+                    0.00035
+                ],
+                "StormBaseDamage": [
+                    20,
+                    36,
+                    52,
+                    68,
+                    84,
+                    100
+                ]
+            },
+            "formulas": {
+                "DamageToMinions_Scaling": {
+                    "text": "50/60/70/80% (Nível 1/6/11/16)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.6,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.7,
+                                0.8,
+                                0.8,
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "EmpoweredSlow": {
+                    "text": "5%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "MonsterCap": {
+                    "text": "10–50 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                12.3529,
+                                14.7059,
+                                17.0588,
+                                19.4118,
+                                21.7647,
+                                24.1176,
+                                26.4706,
+                                28.8235,
+                                31.1765,
+                                33.5294,
+                                35.8824,
+                                38.2353,
+                                40.5882,
+                                42.9412,
+                                45.2941,
+                                47.6471,
+                                50
+                            ]
+                        }
+                    ]
+                },
+                "PercentHPBlast": {
+                    "text": "8–14% (Nível 1–18) (+3.5% / 100 PdH)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0835294,
+                                0.0870588,
+                                0.0905882,
+                                0.0941176,
+                                0.0976471,
+                                0.101176,
+                                0.104706,
+                                0.108235,
+                                0.111765,
+                                0.115294,
+                                0.118824,
+                                0.122353,
+                                0.125882,
+                                0.129412,
+                                0.132941,
+                                0.136471,
+                                0.14
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.5% / 100 PdH",
+                            "values": [
+                                0.00035
+                            ]
+                        }
+                    ]
+                },
+                "PulseDamage": {
+                    "text": "10–40 (Nível 1–18) (+35% PdH)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                11.7647,
+                                13.5294,
+                                15.2941,
+                                17.0588,
+                                18.8235,
+                                20.5882,
+                                22.3529,
+                                24.1176,
+                                25.8824,
+                                27.6471,
+                                29.4118,
+                                31.1765,
+                                32.9412,
+                                34.7059,
+                                36.4706,
+                                38.2353,
+                                40
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PdH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "StormDamage": {
+                    "text": "20/36/52/68/84/100 (+35% PdH)",
+                    "parts": [
+                        {
+                            "values": [
+                                20,
+                                36,
+                                52,
+                                68,
+                                84,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% PdH",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "{817f8a73}": {
+                    "text": "-400–-100 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                -400,
+                                -382.353,
+                                -364.706,
+                                -347.059,
+                                -329.412,
+                                -311.765,
+                                -294.118,
+                                -276.471,
+                                -258.824,
+                                -241.176,
+                                -223.529,
+                                -205.882,
+                                -188.235,
+                                -170.588,
+                                -152.941,
+                                -135.294,
+                                -117.647,
+                                -100
+                            ]
+                        }
+                    ]
+                },
+                "{af259c48}": {
+                    "text": "5–35 (Nível 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                5,
+                                6.76471,
+                                8.52941,
+                                10.2941,
+                                12.0588,
+                                13.8235,
+                                15.5882,
+                                17.3529,
+                                19.1176,
+                                20.8824,
+                                22.6471,
+                                24.4118,
+                                26.1765,
+                                27.9412,
+                                29.7059,
+                                31.4706,
+                                33.2353,
+                                35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StormAPRatio": [
+                            0.0005
+                        ],
+                        "StormBaseDamage": [
+                            25,
+                            50,
+                            75,
+                            100,
+                            125,
+                            150
+                        ]
+                    },
+                    "formulas": {
+                        "PercentHPBlast": {
+                            "text": "8–14% (Nível 1–18) (+5% / 100 PdH)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "levels": [
+                                        0.08,
+                                        0.0835294,
+                                        0.0870588,
+                                        0.0905882,
+                                        0.0941176,
+                                        0.0976471,
+                                        0.101176,
+                                        0.104706,
+                                        0.108235,
+                                        0.111765,
+                                        0.115294,
+                                        0.118824,
+                                        0.122353,
+                                        0.125882,
+                                        0.129412,
+                                        0.132941,
+                                        0.136471,
+                                        0.14
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "5% / 100 PdH",
+                                    "values": [
+                                        0.0005
+                                    ]
+                                }
+                            ]
+                        },
+                        "StormDamage": {
+                            "text": "25/50/75/100/125/150 (+35% PdH)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75,
+                                        100,
+                                        125,
+                                        150
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% PdH",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Postura da Tormenta: Udyr cerca a si mesmo com uma tempestade glacial por 4s, causando 15/18/21/24/27/30% de Lentidão e 25/50/75/100/125/150 (+35% PdH) de Dano Mágico por segundo aos inimigos próximos. Além disso, os próximos dois Ataques de Udyr nessa postura causam 10–40 (Nível 1–18) (+35% PdH) de Dano Mágico aos inimigos dentro da tempestade.\nDespertar: desencadeia a tempestade, fazendo-a perseguir o último inimigo Atacado por Udyr, causando 8–14% (Nível 1–18) (+5% / 100 PdH) da Vida máxima como Dano Mágico adicional ao longo da duração e 5% de Lentidão adicional.",
+                    "markup": "<spellActive>Postura da Tormenta:</spellActive> Udyr cerca a si mesmo com uma tempestade glacial por <number of=\"BuffDuration\">4</number>s, causando <number of=\"SlowPotency\" times=\"100\" unit=\"%\">15/18/21/24/27/30%</number> de <status>Lentidão</status> e <magicDamage><number of=\"StormDamage\">25/50/75/100/125/150 (+35% PdH)</number> de Dano Mágico</magicDamage> por segundo aos inimigos próximos. Além disso, os próximos dois Ataques de Udyr nessa postura causam <magicDamage><number of=\"PulseDamage\">10–40 (Nível 1–18) (+35% PdH)</number> de Dano Mágico</magicDamage> aos inimigos dentro da tempestade.<br><br><keywordMajor>Despertar:</keywordMajor> desencadeia a tempestade, fazendo-a perseguir o último inimigo Atacado por Udyr, causando <magicDamage><number of=\"PercentHPBlast\" times=\"100\" unit=\"%\">8–14% (Nível 1–18) (+5% / 100 PdH)</number> da Vida máxima como Dano Mágico</magicDamage> adicional ao longo da duração e <number of=\"EmpoweredSlow\" times=\"100\" unit=\"%\">5%</number> de <status>Lentidão</status> adicional."
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                370
+            ],
+            "queueThreshold": 0.15,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Ataque automático",
+        "Durável"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00873
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "UdyrBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 467
+        },
+        {
+            "kind": "critical",
+            "spell": "UdyrBasicAttack",
+            "spellSpeed": 467
+        },
+        {
+            "kind": "extra",
+            "spell": "UdyrBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 467
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial, Parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial, Parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial, Parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Modo de Treino"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Confronto"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Rift Clássico"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lua Sangrenta"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots da Condenação"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "URFeA Guerra na Neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Todos por Um"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Livro Supremo de Ultimates"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DA CONDENAÇÃO – MALDIÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DA CONDENAÇÃO – MALEVOLÊNCIA DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DA CONDENAÇÃO – CONDENAÇÃO DE VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Lenda do Rei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

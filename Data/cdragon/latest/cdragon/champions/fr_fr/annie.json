@@ -1,0 +1,1019 @@
+{
+    "id": 1,
+    "alias": "Annie",
+    "name": "Annie",
+    "title": "Enfant des ténèbres",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/1.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 23,
+        "armorPerLevel": 4,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 2.65,
+        "attackRange": 625,
+        "attackSpeed": 0.61,
+        "attackSpeedPerLevel": 1.36,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 560,
+        "healthPerLevel": 96,
+        "healthRegen": 1.1,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 418,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 335,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "AnniePassive",
+            "name": "Pyromanie",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_passive.png",
+            "ranks": 1,
+            "summary": "Après qu'Annie a utilisé 4 compétences, sa prochaine compétence offensive étourdit sa cible.\nAnnie commence la partie et réapparaît avec Pyromanie disponible.",
+            "description": "Après qu'Annie a utilisé 4 compétences, sa prochaine compétence blessante étourdit sa cible pendant 1.25/1.5/1.75 (Niveau 1/6/11) sec.\nAnnie commence la partie et réapparaît avec Pyromanie disponible.",
+            "markup": "Après qu'Annie a utilisé 4 compétences, sa prochaine compétence blessante <status>étourdit</status> sa cible pendant <number of=\"StunDuration\">1.25/1.5/1.75 (Niveau 1/6/11)</number> sec.<br><br>Annie commence la partie et réapparaît avec <spellName>Pyromanie</spellName> disponible.",
+            "values": {
+                "MaxStacks": [
+                    4
+                ],
+                "StunBaseDuration": [
+                    1.25
+                ],
+                "StunDurationPerTier": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "StunDuration": {
+                    "text": "1.25/1.5/1.75 (Niveau 1/6/11)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.25,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.5,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75,
+                                1.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "StunBaseDuration": [
+                            1
+                        ]
+                    }
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "AnnieQ",
+            "name": "Désintégration",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Annie projette une boule d'énergie magique qui inflige des dégâts ; le coût en mana lui est rendu si l'attaque détruit la cible.",
+            "description": "Annie lance une boule de feu, infligeant 80/125/170/215/260 (+80% AP) pts de dégâts magiques. Si la cible meurt, Annie récupère le coût en mana de la compétence et son délai de récupération est réduit de 50%.",
+            "markup": "Annie lance une boule de feu, infligeant <magicDamage><number of=\"TotalDamage\">80/125/170/215/260 (+80% AP)</number> pts de dégâts magiques</magicDamage>. Si la cible meurt, Annie récupère le coût en mana de la compétence et son délai de récupération est réduit de 50%.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "80/125/170/215/260"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    80,
+                    125,
+                    170,
+                    215,
+                    260
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/125/170/215/260 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                125,
+                                170,
+                                215,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.65
+                        ],
+                        "BaseDamage": [
+                            60,
+                            95,
+                            130,
+                            165,
+                            200
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/95/130/165/200 (+65% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        95,
+                                        130,
+                                        165,
+                                        200
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "65% AP",
+                                    "values": [
+                                        0.65
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Annie lance une boule de feu, infligeant 60/95/130/165/200 (+65% AP) pts de dégâts magiques. Si la cible meurt, Annie récupère le coût en mana de la compétence et son délai de récupération est réduit de 50%.",
+                    "markup": "Annie lance une boule de feu, infligeant <magicDamage><number of=\"TotalDamage\">60/95/130/165/200 (+65% AP)</number> pts de dégâts magiques</magicDamage>. Si la cible meurt, Annie récupère le coût en mana de la compétence et son délai de récupération est réduit de 50%."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "AnnieQ",
+                    "speed": 1400,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ],
+            "queueThreshold": 0.5,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "AnnieW",
+            "name": "Incinération",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_w.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                70,
+                75,
+                80,
+                85,
+                90
+            ],
+            "costText": "70/75/80/85/90 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Annie projette un cône de flammes, infligeant des dégâts à tous les ennemis dans la zone.",
+            "description": "Annie projette une vague de feu qui inflige 70/110/150/190/230 (+80% AP) pts de dégâts magiques.",
+            "markup": "Annie projette une vague de feu qui inflige <magicDamage><number of=\"TotalDamage\">70/110/150/190/230 (+80% AP)</number> pts de dégâts magiques</magicDamage>.",
+            "levelUp": [
+                {
+                    "name": "Dégâts",
+                    "text": "70/110/150/190/230"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "70/75/80/85/90"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.8
+                ],
+                "BaseDamage": [
+                    70,
+                    110,
+                    150,
+                    190,
+                    230
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/110/150/190/230 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                110,
+                                150,
+                                190,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.75
+                        ],
+                        "BaseDamage": [
+                            60,
+                            100,
+                            140,
+                            180,
+                            220
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "60/100/140/180/220 (+75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        100,
+                                        140,
+                                        180,
+                                        220
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Annie projette une vague de feu qui inflige 60/100/140/180/220 (+75% AP) pts de dégâts magiques.",
+                    "markup": "Annie projette une vague de feu qui inflige <magicDamage><number of=\"TotalDamage\">60/100/140/180/220 (+75% AP)</number> pts de dégâts magiques</magicDamage>."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "cone",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "AnnieE",
+            "name": "Bouclier en fusion",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_e.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                800
+            ],
+            "summary": "Octroie à Annie ou à un allié un bonus en vitesse de déplacement et un bouclier, lequel blesse les ennemis qui lui lancent des attaques ou des compétences.",
+            "description": "Annie octroie à un champion allié un bouclier de 60/95/130/165/200 (+40% AP) PV pendant 3 sec et +20–50% (Niveau 1–18) vitesse de déplacement (diminuant progressivement) pendant 1.5 sec. Tant que le bouclier est actif, les ennemis qui lancent une attaque ou une compétence sur l'allié protégé subissent 25/35/45/55/65 (+40% AP) pts de dégâts magiques (une fois par bouclier).\nTibbers gagne toujours les effets de Bouclier en fusion quand il est invoqué.",
+            "markup": "Annie octroie à un champion allié un <shield>bouclier de <number of=\"ShieldBlockTotal\">60/95/130/165/200 (+40% AP)</number> PV</shield> pendant <number of=\"ShieldDuration\">3</number> sec et <speed>+<number of=\"MoveSpeedCalc\" times=\"100\" unit=\"%\">20–50% (Niveau 1–18)</number> vitesse de déplacement</speed> (diminuant progressivement) pendant <number of=\"MovementSpeedDuration\">1.5</number> sec. Tant que le bouclier est actif, les ennemis qui lancent une attaque ou une compétence sur l'allié protégé subissent <magicDamage><number of=\"DamageReturn\">25/35/45/55/65 (+40% AP)</number> pts de dégâts magiques</magicDamage> (une fois par bouclier).<br><br>Tibbers gagne toujours les effets de <spellName>Bouclier en fusion</spellName> quand il est invoqué.",
+            "levelUp": [
+                {
+                    "name": "PV du bouclier",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Dégâts renvoyés",
+                    "text": "25/35/45/55/65"
+                },
+                {
+                    "name": "Coût en Mana",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "CastRangeGenerosity": [
+                    225
+                ],
+                "DamageReduction": [
+                    13,
+                    17,
+                    21,
+                    25,
+                    29
+                ],
+                "DamageReflection": [
+                    25,
+                    35,
+                    45,
+                    55,
+                    65
+                ],
+                "MovementSpeed": [
+                    0.15,
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35
+                ],
+                "MovementSpeedDuration": [
+                    1.5
+                ],
+                "ShieldAmount": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "DamageReturn": {
+                    "text": "25/35/45/55/65 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                35,
+                                45,
+                                55,
+                                65
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "MoveSpeedCalc": {
+                    "text": "20–50% (Niveau 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.2,
+                                0.217647,
+                                0.235294,
+                                0.252941,
+                                0.270588,
+                                0.288235,
+                                0.305882,
+                                0.323529,
+                                0.341176,
+                                0.358824,
+                                0.376471,
+                                0.394118,
+                                0.411765,
+                                0.429412,
+                                0.447059,
+                                0.464706,
+                                0.482353,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "ShieldBlockTotal": {
+                    "text": "60/95/130/165/200 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                800
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "targetOrLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "AnnieR",
+            "name": "Invocation : Tibbers",
+            "icon": "game/assets/characters/annie/hud/icons2d/annie_r1.png",
+            "ranks": 3,
+            "cooldown": [
+                130,
+                115,
+                100
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "Annie insuffle la vie à son ours Tibbers et inflige des dégâts aux unités dans la zone d'effet. Tibbers peut attaquer et brûle les ennemis proches de lui.",
+            "description": "Passive : Annie gagne 10/15/20% de pénétration magique.\nAnnie invoque son ours Tibbers, infligeant 150/275/400 (+75% AP) pts de dégâts magiques. Pendant les 45 prochaines secondes, Tibbers brûle les ennemis proches en leur infligeant 10/15/20 (+4% AP) pts de dégâts magiques par seconde.\nTibbers devient enragé quand il est invoqué, quand Annie étourdit un champion ennemi et quand Annie meurt. Il gagne alors 275% de vitesse d'attaque et 100% de vitesse de déplacement (ce bonus diminue en 3 sec).\nRéactivation : permet de donner des ordres manuellement à Tibbers.",
+            "details": "Tibbers a :\n1275–4000 (Niveau 1–18) (+50% AP) (+150% PV supplémentaires) PV.\n30–90 (Niveau 1–18) armure.\n30–90 (Niveau 1–18) résistance magique.\n30/50/70 (+10% AP) dégâts d'attaque.",
+            "markup": "<spellPassive>Passive :</spellPassive> Annie gagne <magicPen><number of=\"RPercentPenBuff\" times=\"100\" unit=\"%\">10/15/20%</number> de pénétration magique</magicPen>.<br><br>Annie invoque son ours Tibbers, infligeant <magicDamage><number of=\"InitialBurstDamage\">150/275/400 (+75% AP)</number> pts de dégâts magiques</magicDamage>. Pendant les <number of=\"TibbersLifetime\">45</number> prochaines secondes, Tibbers brûle les ennemis proches en leur infligeant <magicDamage><number of=\"TibbersAuraDamage\">10/15/20 (+4% AP)</number> pts de dégâts magiques par seconde</magicDamage>.<br><br>Tibbers devient enragé quand il est invoqué, quand Annie étourdit un champion ennemi et quand Annie meurt. Il gagne alors <attackSpeed>275% de vitesse d'attaque</attackSpeed> et <speed>100% de vitesse de déplacement</speed> (ce bonus diminue en 3 sec).<br><br><recast>Réactivation :</recast> permet de donner des ordres manuellement à Tibbers.",
+            "levelUp": [
+                {
+                    "name": "Dégâts initiaux",
+                    "text": "150/275/400"
+                },
+                {
+                    "name": "Dégâts du halo",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "Dégâts d'attaque",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Vitesse de déplacement bonus",
+                    "text": "0/25/50"
+                },
+                {
+                    "name": "Délai de récupération",
+                    "text": "130/115/100"
+                },
+                {
+                    "name": "Pénétration magique",
+                    "text": "10/15/20%"
+                }
+            ],
+            "values": {
+                "AuraDamage": [
+                    10,
+                    15,
+                    20
+                ],
+                "AvengerEnrageDuration": [
+                    10
+                ],
+                "EnrageDuration": [
+                    3
+                ],
+                "InitialDamage": [
+                    150,
+                    275,
+                    400
+                ],
+                "MovespeedBurst": [
+                    1
+                ],
+                "RPercentPenBuff": [
+                    0.1,
+                    0.15,
+                    0.2
+                ],
+                "TibbersAttackAPRatio": [
+                    0.1
+                ],
+                "TibbersAttackDamage": [
+                    30,
+                    50,
+                    70
+                ],
+                "TibbersAttackSpeedDecay": [
+                    -0.1
+                ],
+                "TibbersBonusMS": [
+                    0,
+                    25,
+                    50
+                ],
+                "TibbersLifetime": [
+                    45
+                ],
+                "TibbersModeSpecificHPMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "InitialBurstDamage": {
+                    "text": "150/275/400 (+75% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                275,
+                                400
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% AP",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "TibbersAADamage": {
+                    "text": "30/50/70 (+10% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                50,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% AP",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TibbersAuraDamage": {
+                    "text": "10/15/20 (+4% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                15,
+                                20
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% AP",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                },
+                "TibbersTotalHP": {
+                    "text": "1275–4000 (Niveau 1–18) (+50% AP) (+150% PV supplémentaires)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1275,
+                                1275,
+                                1275,
+                                1275,
+                                1275,
+                                1275,
+                                1350,
+                                1425,
+                                1500,
+                                1575,
+                                1850,
+                                2125,
+                                2400,
+                                2675,
+                                2950,
+                                3300,
+                                3650,
+                                4000
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "150% PV supplémentaires",
+                            "values": [
+                                1.5
+                            ]
+                        }
+                    ]
+                },
+                "TibbersTotalResists": {
+                    "text": "30–90 (Niveau 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                35,
+                                40,
+                                45,
+                                50,
+                                55,
+                                60,
+                                65,
+                                70,
+                                75,
+                                80,
+                                85,
+                                90
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "InitialDamage": [
+                            125,
+                            225,
+                            325
+                        ],
+                        "TibbersAttackAPRatio": [
+                            0.1
+                        ],
+                        "TibbersAttackDamage": [
+                            25,
+                            50,
+                            75
+                        ],
+                        "TibbersModeSpecificHPMod": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "InitialBurstDamage": {
+                            "text": "125/225/325 (+75% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        125,
+                                        225,
+                                        325
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "75% AP",
+                                    "values": [
+                                        0.75
+                                    ]
+                                }
+                            ]
+                        },
+                        "TibbersAADamage": {
+                            "text": "25/50/75 (+10% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        25,
+                                        50,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "10% AP",
+                                    "values": [
+                                        0.1
+                                    ]
+                                }
+                            ]
+                        },
+                        "TibbersTotalHP": {
+                            "text": "637.5–2000 (Niveau 1–18) (+50% AP) (+150% PV supplémentaires)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        637.5,
+                                        637.5,
+                                        637.5,
+                                        637.5,
+                                        637.5,
+                                        637.5,
+                                        675,
+                                        712.5,
+                                        750,
+                                        787.5,
+                                        925,
+                                        1062.5,
+                                        1200,
+                                        1337.5,
+                                        1475,
+                                        1650,
+                                        1825,
+                                        2000
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "150% PV supplémentaires",
+                                    "values": [
+                                        1.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Passive : Annie gagne 10/15/20% de pénétration magique.\nAnnie invoque son ours Tibbers, infligeant 125/225/325 (+75% AP) pts de dégâts magiques. Pendant les 45 prochaines secondes, Tibbers brûle les ennemis proches en leur infligeant 10/15/20 (+4% AP) pts de dégâts magiques par seconde.\nTibbers devient enragé quand il est invoqué, quand Annie étourdit un champion ennemi et quand Annie meurt. Il gagne alors 275% de vitesse d'attaque et 100% de vitesse de déplacement (ce bonus diminue en 3 sec).\nRéactivation : permet de donner des ordres manuellement à Tibbers.",
+                    "markup": "<spellPassive>Passive :</spellPassive> Annie gagne <magicPen><number of=\"RPercentPenBuff\" times=\"100\" unit=\"%\">10/15/20%</number> de pénétration magique</magicPen>.<br><br>Annie invoque son ours Tibbers, infligeant <magicDamage><number of=\"InitialBurstDamage\">125/225/325 (+75% AP)</number> pts de dégâts magiques</magicDamage>. Pendant les <number of=\"TibbersLifetime\">45</number> prochaines secondes, Tibbers brûle les ennemis proches en leur infligeant <magicDamage><number of=\"TibbersAuraDamage\">10/15/20 (+4% AP)</number> pts de dégâts magiques par seconde</magicDamage>.<br><br>Tibbers devient enragé quand il est invoqué, quand Annie étourdit un champion ennemi et quand Annie meurt. Il gagne alors <attackSpeed>275% de vitesse d'attaque</attackSpeed> et <speed>100% de vitesse de déplacement</speed> (ce bonus diminue en 3 sec).<br><br><recast>Réactivation :</recast> permet de donner des ordres manuellement à Tibbers."
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "Invocation",
+        "Burst"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01527
+        }
+    ],
+    "attack": {
+        "castTime": 0.320975,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "AnnieBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "AnnieCritAttack",
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "AnnieBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1200,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Faille de l'invocateur"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Didacticiel, 1re partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Didacticiel, 2e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Didacticiel, 3e partie"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Outil d'entraînement"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Épreuve"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Faille Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Lune de sang"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bots du chaos"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sous la neige"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Un pour tous"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Grimoire ultime"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOTS DU CHAOS - MALÉDICTION DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOTS DU CHAOS - MALFAISANCE DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOTS DU CHAOS - CHAOS DE VEIGAR !"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Légende du roi des Poros"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

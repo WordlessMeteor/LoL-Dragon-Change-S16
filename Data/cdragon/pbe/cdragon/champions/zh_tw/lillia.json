@@ -1,0 +1,1131 @@
+{
+    "id": 876,
+    "alias": "Lillia",
+    "name": "莉莉亞",
+    "title": "羞赧綻華",
+    "roles": [
+        "fighter",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/876.png",
+    "resource": "魔力",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 24,
+        "armorPerLevel": 4.5,
+        "attackDamage": 61,
+        "attackDamagePerLevel": 3.1,
+        "attackRange": 325,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 605,
+        "healthPerLevel": 105,
+        "healthRegen": 0.5,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 32,
+        "magicResistPerLevel": 1.55,
+        "mana": 410,
+        "manaPerLevel": 50,
+        "manaRegen": 2.3,
+        "manaRegenPerLevel": 0.19,
+        "moveSpeed": 330,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LilliaP",
+            "name": "夢沉枝枒",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_passive.png",
+            "ranks": 1,
+            "summary": "以技能命中英雄或野怪時，將在一段時間內對他們造成一部分最大生命值的額外傷害。",
+            "description": "莉莉亞的技能會附加「夢境之塵」，在3秒內造成相當於目標最大生命5% (+1.25% / 100 魔法攻擊)的魔法傷害。若目標為大型野怪，莉莉亞會在持續時間內回復39 (+15% 魔法攻擊)生命；若目標為英雄，則回復6–90 (等級 1–18) (+30% 魔法攻擊)生命。",
+            "details": "夢境之塵在持續時間內對野怪造成最多70–180 (等級 1–18)傷害。\n夢境之塵從第一個之後的每個後續來源獲得的治療僅會有15%效果。\n夢境之塵在同一時間內只能從一隻野怪物獲得治療效果。",
+            "markup": "莉莉亞的技能會附加「<keywordMajor>夢境之塵</keywordMajor>」，在<number of=\"Duration\">3</number>秒內造成相當於<magicDamage>目標最大生命<number of=\"DotPercentTooltip\" times=\"100\" unit=\"%\">5% (+1.25% / 100 魔法攻擊)</number>的魔法傷害</magicDamage>。若目標為大型野怪，莉莉亞會在持續時間內回復<healing><number of=\"MonsterHealTT\">39 (+15% 魔法攻擊)</number>生命</healing>；若目標為英雄，則回復<healing><number of=\"ChampionHealTT\">6–90 (等級 1–18) (+30% 魔法攻擊)</number>生命</healing>。",
+            "values": {
+                "ChampionHealingPercent": [
+                    1
+                ],
+                "DotDamagePercent": [
+                    5
+                ],
+                "DotTicks": [
+                    6
+                ],
+                "Duration": [
+                    3
+                ],
+                "LargeMonsterHealMod": [
+                    1.5
+                ],
+                "MonsterHealingPercent": [
+                    0.25
+                ],
+                "MultiHealMod": [
+                    0.15
+                ],
+                "SmallMonsterHealMod": [
+                    0.25
+                ]
+            },
+            "formulas": {
+                "ChampionHeal": {
+                    "text": "1–15 (等級 1–18) (+5% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                1,
+                                1.59294,
+                                2.21471,
+                                2.86529,
+                                3.54471,
+                                4.25294,
+                                4.99,
+                                5.75588,
+                                6.55059,
+                                7.37412,
+                                8.22647,
+                                9.10765,
+                                10.0176,
+                                10.9565,
+                                11.9241,
+                                12.9206,
+                                13.9459,
+                                15
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% 魔法攻擊",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                },
+                "ChampionHealTT": {
+                    "text": "6–90 (等級 1–18) (+30% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "levels": [
+                                6,
+                                9.55765,
+                                13.2882,
+                                17.1918,
+                                21.2682,
+                                25.5176,
+                                29.94,
+                                34.5353,
+                                39.3035,
+                                44.2447,
+                                49.3588,
+                                54.6459,
+                                60.1059,
+                                65.7388,
+                                71.5447,
+                                77.5235,
+                                83.6753,
+                                90
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% 魔法攻擊",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "DotPercentTooltip": {
+                    "text": "5% (+1.25% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.05
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.25% / 100 魔法攻擊",
+                            "values": [
+                                0.000125
+                            ]
+                        }
+                    ]
+                },
+                "DotPercentTotal": {
+                    "text": "500% (+125% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "125% / 100 魔法攻擊",
+                            "values": [
+                                0.0125
+                            ]
+                        }
+                    ]
+                },
+                "MonsterDamageCap": {
+                    "text": "70–180 (等級 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                70,
+                                76.4706,
+                                82.9412,
+                                89.4118,
+                                95.8824,
+                                102.353,
+                                108.824,
+                                115.294,
+                                121.765,
+                                128.235,
+                                134.706,
+                                141.176,
+                                147.647,
+                                154.118,
+                                160.588,
+                                167.059,
+                                173.529,
+                                180
+                            ]
+                        }
+                    ]
+                },
+                "MonsterHealTT": {
+                    "text": "39 (+15% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                39
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "15% 魔法攻擊",
+                            "values": [
+                                0.15
+                            ]
+                        }
+                    ]
+                },
+                "{395ffd44}": {
+                    "text": "1.63 (+0.625% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.625
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.625% 魔法攻擊",
+                            "values": [
+                                0.00625
+                            ]
+                        }
+                    ]
+                },
+                "{7969ffc2}": {
+                    "text": "9.75 (+3.75% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                9.75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3.75% 魔法攻擊",
+                            "values": [
+                                0.0375
+                            ]
+                        }
+                    ]
+                },
+                "{b5d0316f}": {
+                    "text": "6.5 (+2.5% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                6.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "2.5% 魔法攻擊",
+                            "values": [
+                                0.025
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DotDamagePercent": [
+                            3
+                        ]
+                    },
+                    "formulas": {
+                        "DotPercentTooltip": {
+                            "text": "3% (+1.25% / 100 魔法攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.03
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "1.25% / 100 魔法攻擊",
+                                    "values": [
+                                        0.000125
+                                    ]
+                                }
+                            ]
+                        },
+                        "DotPercentTotal": {
+                            "text": "300% (+125% / 100 魔法攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        3
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "125% / 100 魔法攻擊",
+                                    "values": [
+                                        0.0125
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "莉莉亞的技能會附加「夢境之塵」，在3秒內造成相當於目標最大生命3% (+1.25% / 100 魔法攻擊)的魔法傷害。若目標為大型野怪，莉莉亞會在持續時間內回復39 (+15% 魔法攻擊)生命；若目標為英雄，則回復6–90 (等級 1–18) (+30% 魔法攻擊)生命。",
+                    "markup": "莉莉亞的技能會附加「<keywordMajor>夢境之塵</keywordMajor>」，在<number of=\"Duration\">3</number>秒內造成相當於<magicDamage>目標最大生命<number of=\"DotPercentTooltip\" times=\"100\" unit=\"%\">3% (+1.25% / 100 魔法攻擊)</number>的魔法傷害</magicDamage>。若目標為大型野怪，莉莉亞會在持續時間內回復<healing><number of=\"MonsterHealTT\">39 (+15% 魔法攻擊)</number>生命</healing>；若目標為英雄，則回復<healing><number of=\"ChampionHealTT\">6–90 (等級 1–18) (+30% 魔法攻擊)</number>生命</healing>。"
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "LilliaQ",
+            "name": "盛綻之舞",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_q.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                65
+            ],
+            "costText": "65 魔力",
+            "range": [
+                450
+            ],
+            "summary": "被動：莉莉亞用技能命中敵人時會獲得可以累加的跑速。她也可以主動開啟這個技能，對附近的敵人造成魔法傷害，對外圈的敵人造成額外真實傷害。",
+            "description": "被動：莉莉亞的技能命中時將給予她 3/4/5/6/7% (+3% / 100 魔法攻擊) 跑速，持續 6.5 秒，可堆積至最多 4 次。\n主動：莉莉亞揮舞她的香爐，造成 35/45/55/65/75 (+35% 魔法攻擊) 魔法傷害，外圍命中的敵人會受到額外 35/45/55/65/75 (+35% 魔法攻擊) 真實傷害。",
+            "markup": "<spellPassive>被動：</spellPassive>莉莉亞的技能命中時將給予她 <speed><number of=\"PranceSpeed\" times=\"100\" unit=\"%\">3/4/5/6/7% (+3% / 100 魔法攻擊)</number> 跑速</speed>，持續 <number of=\"PranceDuration\">6.5</number> 秒，可堆積至最多 <number of=\"PranceMaxStacks\">4</number> 次。<br><br><spellActive>主動：</spellActive>莉莉亞揮舞她的香爐，造成 <magicDamage><number of=\"TotalDamage\">35/45/55/65/75 (+35% 魔法攻擊)</number> 魔法傷害</magicDamage>，外圍命中的敵人會受到額外 <trueDamage><number of=\"BonusTrueDamage\">35/45/55/65/75 (+35% 魔法攻擊)</number> 真實傷害</trueDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "6/5.5/5/4.5/4"
+                },
+                {
+                    "name": "跑速",
+                    "text": "3/4/5/6/7%"
+                },
+                {
+                    "name": "魔法傷害",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "真實傷害",
+                    "text": "35/45/55/65/75"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "CAST_VARS": [
+                    0
+                ],
+                "FlatDamageBase": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "FlatDamageTrue": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "MaximumRadius": [
+                    485
+                ],
+                "MinimumRadius": [
+                    225
+                ],
+                "MinionDamageMod": [
+                    1
+                ],
+                "PRANCE_VARS": [
+                    0
+                ],
+                "PranceBonusPerStack": [
+                    0.03,
+                    0.04,
+                    0.05,
+                    0.06,
+                    0.07
+                ],
+                "PranceDuration": [
+                    6.5
+                ],
+                "PranceFalloffTime": [
+                    1
+                ],
+                "PranceMaxStacks": [
+                    4
+                ]
+            },
+            "formulas": {
+                "BonusTrueDamage": {
+                    "text": "35/45/55/65/75 (+35% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔法攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "PranceSpeed": {
+                    "text": "3/4/5/6/7% (+3% / 100 魔法攻擊)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.03,
+                                0.04,
+                                0.05,
+                                0.06,
+                                0.07
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "3% / 100 魔法攻擊",
+                            "values": [
+                                0.0003
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "35/45/55/65/75 (+35% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔法攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.3
+                        ],
+                        "PranceBonusPerStack": [
+                            0.02,
+                            0.03,
+                            0.04,
+                            0.05,
+                            0.06
+                        ]
+                    },
+                    "formulas": {
+                        "BonusTrueDamage": {
+                            "text": "35/45/55/65/75 (+30% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔法攻擊",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "PranceSpeed": {
+                            "text": "2/3/4/5/6% (+3% / 100 魔法攻擊)",
+                            "percent": true,
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.02,
+                                        0.03,
+                                        0.04,
+                                        0.05,
+                                        0.06
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "3% / 100 魔法攻擊",
+                                    "values": [
+                                        0.0003
+                                    ]
+                                }
+                            ]
+                        },
+                        "TotalDamage": {
+                            "text": "35/45/55/65/75 (+30% 魔法攻擊)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        35,
+                                        45,
+                                        55,
+                                        65,
+                                        75
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "30% 魔法攻擊",
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "被動：莉莉亞的技能命中時將給予她 2/3/4/5/6% (+3% / 100 魔法攻擊) 跑速，持續 6.5 秒，可堆積至最多 4 次。\n主動：莉莉亞揮舞她的香爐，造成 35/45/55/65/75 (+30% 魔法攻擊) 魔法傷害，外圍命中的敵人會受到額外 35/45/55/65/75 (+30% 魔法攻擊) 真實傷害。",
+                    "markup": "<spellPassive>被動：</spellPassive>莉莉亞的技能命中時將給予她 <speed><number of=\"PranceSpeed\" times=\"100\" unit=\"%\">2/3/4/5/6% (+3% / 100 魔法攻擊)</number> 跑速</speed>，持續 <number of=\"PranceDuration\">6.5</number> 秒，可堆積至最多 <number of=\"PranceMaxStacks\">4</number> 次。<br><br><spellActive>主動：</spellActive>莉莉亞揮舞她的香爐，造成 <magicDamage><number of=\"TotalDamage\">35/45/55/65/75 (+30% 魔法攻擊)</number> 魔法傷害</magicDamage>，外圍命中的敵人會受到額外 <trueDamage><number of=\"BonusTrueDamage\">35/45/55/65/75 (+30% 魔法攻擊)</number> 真實傷害</trueDamage>。"
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                500
+            ],
+            "displayRange": [
+                450
+            ],
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LilliaW",
+            "name": "拽柯之擊",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13,
+                12,
+                11,
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                500
+            ],
+            "summary": "莉莉亞對附近一個區域造成傷害，對該區域正中心的敵人造成沉重的傷害。",
+            "description": "莉莉亞猛力砸下，造成80/100/120/140/160 (+35% 魔法攻擊) 魔法傷害。正中心的敵人會承受240/300/360/420/480 (+105% 魔法攻擊) 傷害。",
+            "details": "莉莉亞無法以此技能穿過地形。\n對士兵僅造成 50% 傷害。",
+            "markup": "莉莉亞猛力砸下，造成<magicDamage><number of=\"FlatDamage\">80/100/120/140/160 (+35% 魔法攻擊)</number> 魔法傷害</magicDamage>。正中心的敵人會承受<magicDamage><number of=\"FlatDamageSweetSpot\">240/300/360/420/480 (+105% 魔法攻擊)</number> 傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "80/100/120/140/160"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "14/13/12/11/10"
+                }
+            ],
+            "values": {
+                "AnimRangeCutoff": [
+                    300
+                ],
+                "FlatDamageBase": [
+                    80,
+                    100,
+                    120,
+                    140,
+                    160
+                ],
+                "LandingOffset": [
+                    150
+                ],
+                "MaxSpeed": [
+                    500
+                ],
+                "MaximumCastTime": [
+                    0.75
+                ],
+                "MaximumDistance": [
+                    700
+                ],
+                "MinimumCastTime": [
+                    0.6
+                ],
+                "MinimumDistance": [
+                    500
+                ],
+                "MinimumRadius": [
+                    250
+                ],
+                "MinionDamageMod": [
+                    0.5
+                ],
+                "SweetSpotBonus": [
+                    3
+                ],
+                "SweetSpotRadius": [
+                    65
+                ]
+            },
+            "formulas": {
+                "FlatDamage": {
+                    "text": "80/100/120/140/160 (+35% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                100,
+                                120,
+                                140,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% 魔法攻擊",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "FlatDamageSweetSpot": {
+                    "text": "240/300/360/420/480 (+105% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                240,
+                                300,
+                                360,
+                                420,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "105% 魔法攻擊",
+                            "values": [
+                                1.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                500
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LilliaE",
+            "name": "飛旋種籽",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "cost": [
+                70
+            ],
+            "costText": "70 魔力",
+            "range": [
+                700
+            ],
+            "summary": "莉莉亞擲出一顆種籽，對命中的敵人造成傷害與緩速。如果種籽錯失目標，它將持續滾動，直至命中牆體或者目標。",
+            "description": "莉莉亞高高扔出一顆飛旋種籽，對敵人造成60/85/110/135/160 (+50% 魔法攻擊) 魔法傷害 並使他們緩速40%，持續 3 秒。如果沒有命中敵人，種籽將持續滾動，直至命中一名敵人或者撞到地形。",
+            "markup": "莉莉亞高高扔出一顆飛旋種籽，對敵人造成<magicDamage><number of=\"ImpactDamageTotal\">60/85/110/135/160 (+50% 魔法攻擊)</number> 魔法傷害 </magicDamage> 並使他們<status>緩速</status><number of=\"SlowAmount\" times=\"100\" unit=\"%\">40%</number>，持續 <number of=\"SlowDuration\">3</number> 秒。如果沒有命中敵人，種籽將持續滾動，直至命中一名敵人或者撞到地形。",
+            "levelUp": [
+                {
+                    "name": "傷害",
+                    "text": "60/85/110/135/160"
+                },
+                {
+                    "name": "冷卻時間",
+                    "text": "12"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "AnimCutoffRange": [
+                    350
+                ],
+                "BounceRange": [
+                    25000
+                ],
+                "HitboxLength": [
+                    200
+                ],
+                "HitboxWidth": [
+                    350
+                ],
+                "ImpactDamage": [
+                    60,
+                    85,
+                    110,
+                    135,
+                    160
+                ],
+                "ImpactRangeCheck": [
+                    115
+                ],
+                "SlowAmount": [
+                    0.4
+                ],
+                "SlowDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ImpactDamageTotal": {
+                    "text": "60/85/110/135/160 (+50% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                85,
+                                110,
+                                135,
+                                160
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% 魔法攻擊",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "LilliaE",
+                    "speed": 1400,
+                    "width": 80,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LilliaERollingMissile",
+                    "speed": 1150,
+                    "width": 60,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "clampedLocation",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LilliaR",
+            "name": "柔沉夢謠",
+            "icon": "game/assets/characters/lillia/hud/icons2d/lillia_icon_r.png",
+            "ranks": 3,
+            "cooldown": [
+                150,
+                130,
+                110
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 魔力",
+            "range": [
+                1600
+            ],
+            "summary": "莉莉亞讓所有已經受到夢境之塵影響的敵人疲倦，接著陷入沉睡。這些敵人在被強力喚醒時會承受額外傷害。",
+            "description": "莉莉亞讓所有已經受到夢境之塵影響的敵人疲倦，持續 1.5 秒。接著，他們會陷入 2.5/2.75/3 秒的沉睡。\n當他們被傷害所喚醒時，他們會承受額外100/150/200 (+40% 魔法攻擊) 魔法傷害。",
+            "details": "陷入疲倦狀態的單位會在持續時間內受到緩速，接著陷入沉睡。\n陷入沉睡狀態的單位無法移動或行動，直到被一名敵人用非週期性傷害給喚醒為止。",
+            "markup": "莉莉亞讓所有已經受到<keywordMajor>夢境之塵</keywordMajor>影響的敵人<status>疲倦</status>，持續 <number of=\"DrowsyDuration\">1.5</number> 秒。接著，他們會陷入 <number of=\"SleepDuration\">2.5/2.75/3</number> 秒的<status>沉睡</status>。<br><br>當他們被傷害所喚醒時，他們會承受額外<magicDamage><number of=\"TotalDamage\">100/150/200 (+40% 魔法攻擊)</number> 魔法傷害</magicDamage>。",
+            "levelUp": [
+                {
+                    "name": "冷卻時間",
+                    "text": "150/130/110"
+                },
+                {
+                    "name": "驚醒傷害",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "持續時間",
+                    "text": "2.5/2.75/3"
+                }
+            ],
+            "values": {
+                "BreakDamageBase": [
+                    100,
+                    150,
+                    200
+                ],
+                "DrowsyDuration": [
+                    1.5
+                ],
+                "ImpactDamage": [
+                    25
+                ],
+                "InitialSlow": [
+                    -0.1
+                ],
+                "SleepDuration": [
+                    2.5,
+                    2.75,
+                    3
+                ],
+                "SlowIncrement": [
+                    0
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "100/150/200 (+40% 魔法攻擊)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% 魔法攻擊",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.4,
+            "missiles": [
+                {
+                    "spell": "LilliaR",
+                    "movement": "time",
+                    "width": 100,
+                    "travelTime": 0.2,
+                    "castRange": [
+                        1600
+                    ]
+                },
+                {
+                    "spell": "LilliaRExpungeMissile",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        19500
+                    ]
+                },
+                {
+                    "spell": "LilliaRExpungeMissileTwo",
+                    "movement": "time",
+                    "width": 50,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        19500
+                    ]
+                }
+            ],
+            "castRange": [
+                1600
+            ],
+            "displayRange": [
+                1600
+            ],
+            "queueThreshold": 0.05,
+            "targeting": "self",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 2
+    },
+    "tags": [
+        "高機動性",
+        "持續傷害"
+    ],
+    "since": "10.15",
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.0239
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LilliaBasicAttack1",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.7,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "LilliaCritAttack",
+            "castTime": 0.25,
+            "totalTime": 1.7,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LilliaBasicAttack2",
+            "probability": 0,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "LilliaBasicAttack3",
+            "probability": 0,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "教學模式 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "教學模式 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "教學模式 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "練習工具"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "隨機單中"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "決勝慶典"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "聯盟戰棋"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "競技場"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "經典召喚峽谷"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "血月獵殺"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "阿福快打"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "夢魘電腦"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "阿福快打：雪球大戰"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "無限死鬥"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "終極法書"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "末日機兵"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "末日機兵：維迦的詛咒！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "末日機兵：維迦的惡意！"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "末日機兵：維迦的夢魘！"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "普羅王傳說"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

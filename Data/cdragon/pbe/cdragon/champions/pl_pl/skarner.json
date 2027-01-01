@@ -1,0 +1,979 @@
+{
+    "id": 72,
+    "alias": "Skarner",
+    "name": "Skarner",
+    "title": "Przedwieczny Suweren",
+    "roles": [
+        "tank",
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/72.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 33,
+        "armorPerLevel": 4.5,
+        "attackDamage": 63,
+        "attackDamagePerLevel": 5,
+        "attackRange": 150,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 50,
+        "critDamage": 2,
+        "gameplayRadius": 80,
+        "health": 630,
+        "healthPerLevel": 110,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.15,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 320,
+        "manaPerLevel": 40,
+        "manaRegen": 1.44,
+        "manaRegenPerLevel": 0.15,
+        "moveSpeed": 335,
+        "selectionHeight": 150,
+        "selectionRadius": 130
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "SkarnerPassive",
+            "name": "Nici Wibracji",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_passive.png",
+            "ranks": 1,
+            "summary": "Ataki Skarnera, Roztrzaskana Ziemia, Tąpnięcie i Nadzianie nakładają efekt Trzęsienia. Przy maksymalnej liczbie ładunków Trzęsienia wrogowie otrzymują obrażenia magiczne zależne od maksymalnego zdrowia przez czas utrzymywania się ładunków.",
+            "description": "Ataki Skarnera, Roztrzaskana Ziemia, Tąpnięcie i Nadzianie nakładają efekt Trzęsienia na 4 sek. Przy 3 ładunkach Trzęsienia wrogowie otrzymują obrażenia magiczne równe 5–9% (Poziom 1–18) maksymalnego zdrowia przez czas utrzymywania się ładunków.",
+            "details": "Całkowite obrażenia przeciw potworom są ograniczone do 100–300 (Poziom 1–18) pkt.",
+            "markup": "Ataki Skarnera, <spellName>Roztrzaskana Ziemia</spellName>, <spellName>Tąpnięcie</spellName> i <spellName>Nadzianie</spellName> nakładają efekt <keywordMajor>Trzęsienia</keywordMajor> na <number of=\"Duration\">4</number> sek. Przy <number of=\"StacksToTriggerPassive\">3</number> ładunkach <keywordMajor>Trzęsienia</keywordMajor> wrogowie otrzymują <magicDamage>obrażenia magiczne równe <number of=\"PercentHealthDamage\" times=\"100\" unit=\"%\">5–9% (Poziom 1–18)</number> maksymalnego zdrowia</magicDamage> przez czas utrzymywania się ładunków.",
+            "values": {
+                "Duration": [
+                    4
+                ],
+                "StacksToTriggerPassive": [
+                    3
+                ],
+                "TickFrequency": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "DamageMonsterCap": {
+                    "text": "100–300 (Poziom 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                100,
+                                111.765,
+                                123.529,
+                                135.294,
+                                147.059,
+                                158.824,
+                                170.588,
+                                182.353,
+                                194.118,
+                                205.882,
+                                217.647,
+                                229.412,
+                                241.176,
+                                252.941,
+                                264.706,
+                                276.471,
+                                288.235,
+                                300
+                            ]
+                        }
+                    ]
+                },
+                "PercentHealthDamage": {
+                    "text": "5–9% (Poziom 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.05,
+                                0.0523529,
+                                0.0547059,
+                                0.0570588,
+                                0.0594118,
+                                0.0617647,
+                                0.0641176,
+                                0.0664706,
+                                0.0688235,
+                                0.0711765,
+                                0.0735294,
+                                0.0758824,
+                                0.0782353,
+                                0.0805882,
+                                0.0829412,
+                                0.0852941,
+                                0.0876471,
+                                0.09
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "SkarnerQ",
+            "name": "Roztrzaskana Ziemia / Tąpnięcie",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_q.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                6.75,
+                5.5,
+                4.25,
+                3
+            ],
+            "cost": [
+                30
+            ],
+            "costText": "30 Mana",
+            "summary": "Skarner wyrywa z ziemi głaz, który wzmacnia jego ataki i może zostać użyty jako pocisk.",
+            "description": "Skarner wyrywa z ziemi głaz, wzmacniając swoje następne 3 ataki o 20/25/30/35/40% prędkości ataku i zadając 10/20/30/40/50 (+90% dodatkowych obrażeń od ataku) (+3% dodatkowego zdrowia) pkt. obrażeń fizycznych pobliskim wrogom. Jego ostateczny atak zadaje dodatkowo obrażenia fizyczne równe 11% maksymalnego zdrowia i spowalnia wrogów objętych działaniem umiejętności o 40% na 1 sek.\nPonowne użycie: Skarner kończy tę umiejętność i rzuca głazem, zadając obrażenia fizyczne równe 10/20/30/40/50 (+90% dodatkowych obrażeń od ataku) (+3% dodatkowego zdrowia) pkt. + 11% maksymalnego zdrowia oraz dodatkowo spowalniając pierwszego trafionego wroga i wszystkich otaczających go wrogów o 40% na 1 sek.",
+            "details": "Obrażenia procenta zdrowia zadawane potworom są ograniczone do 150/200/250/300/350 pkt.\nTa umiejętność zadaje 100% obrażeń budowlom.",
+            "markup": "Skarner wyrywa z ziemi głaz, wzmacniając swoje następne 3 ataki o <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> prędkości ataku</attackSpeed> i zadając <physicalDamage><number of=\"AbilityDamage\">10/20/30/40/50 (+90% dodatkowych obrażeń od ataku) (+3% dodatkowego zdrowia)</number> pkt. obrażeń fizycznych</physicalDamage> pobliskim wrogom. Jego ostateczny atak zadaje dodatkowo <physicalDamage>obrażenia fizyczne równe <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">11%</number> maksymalnego zdrowia</physicalDamage> i <status>spowalnia</status> wrogów objętych działaniem umiejętności o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> na <number of=\"SlowDuration\">1</number> sek.<br><br><recast>Ponowne użycie:</recast> Skarner kończy tę umiejętność i rzuca głazem, zadając <physicalDamage>obrażenia fizyczne równe <number of=\"AbilityDamage\">10/20/30/40/50 (+90% dodatkowych obrażeń od ataku) (+3% dodatkowego zdrowia)</number> pkt. + <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">11%</number> maksymalnego zdrowia</physicalDamage> oraz dodatkowo <status>spowalniając</status> pierwszego trafionego wroga i wszystkich otaczających go wrogów o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> na <number of=\"SlowDuration\">1</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Prędkość ataku",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "Limit obrażeń zadawanych potworom",
+                    "text": "150/200/250/300/350"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "8/6.75/5.5/4.25/3"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "AttackRadius": [
+                    300
+                ],
+                "AttackRange": [
+                    25
+                ],
+                "AttackSpeed": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "BaseDamage": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "BonusHealthRatio": [
+                    0.03
+                ],
+                "MaxHPPercent": [
+                    0.11
+                ],
+                "MonsterDamageCap": [
+                    150,
+                    200,
+                    250,
+                    300,
+                    350
+                ],
+                "RockHoldDuration": [
+                    5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowPercent": [
+                    0.4
+                ],
+                "TurretDamageMod": [
+                    1
+                ]
+            },
+            "formulas": {
+                "AbilityDamage": {
+                    "text": "10/20/30/40/50 (+90% dodatkowych obrażeń od ataku) (+3% dodatkowego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30,
+                                40,
+                                50
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% dodatkowych obrażeń od ataku",
+                            "values": [
+                                0.9
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "3% dodatkowego zdrowia",
+                            "values": [
+                                0.03
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "ADRatio": [
+                            1.5
+                        ],
+                        "BaseDamage": [
+                            20,
+                            40,
+                            60,
+                            80,
+                            100
+                        ],
+                        "MaxHPPercent": [
+                            0.12
+                        ]
+                    },
+                    "formulas": {
+                        "AbilityDamage": {
+                            "text": "20/40/60/80/100 (+150% dodatkowych obrażeń od ataku) (+3% dodatkowego zdrowia)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        20,
+                                        40,
+                                        60,
+                                        80,
+                                        100
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "150% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1.5
+                                    ]
+                                },
+                                {
+                                    "by": "bonus health",
+                                    "text": "3% dodatkowego zdrowia",
+                                    "values": [
+                                        0.03
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner wyrywa z ziemi głaz, wzmacniając swoje następne 3 ataki o 20/25/30/35/40% prędkości ataku i zadając 20/40/60/80/100 (+150% dodatkowych obrażeń od ataku) (+3% dodatkowego zdrowia) pkt. obrażeń fizycznych pobliskim wrogom. Jego ostateczny atak zadaje dodatkowo obrażenia fizyczne równe 12% maksymalnego zdrowia i spowalnia wrogów objętych działaniem umiejętności o 40% na 1 sek.\nPonowne użycie: Skarner kończy tę umiejętność i rzuca głazem, zadając obrażenia fizyczne równe 20/40/60/80/100 (+150% dodatkowych obrażeń od ataku) (+3% dodatkowego zdrowia) pkt. + 12% maksymalnego zdrowia oraz dodatkowo spowalniając pierwszego trafionego wroga i wszystkich otaczających go wrogów o 40% na 1 sek.",
+                    "markup": "Skarner wyrywa z ziemi głaz, wzmacniając swoje następne 3 ataki o <attackSpeed><number of=\"AttackSpeed\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> prędkości ataku</attackSpeed> i zadając <physicalDamage><number of=\"AbilityDamage\">20/40/60/80/100 (+150% dodatkowych obrażeń od ataku) (+3% dodatkowego zdrowia)</number> pkt. obrażeń fizycznych</physicalDamage> pobliskim wrogom. Jego ostateczny atak zadaje dodatkowo <physicalDamage>obrażenia fizyczne równe <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">12%</number> maksymalnego zdrowia</physicalDamage> i <status>spowalnia</status> wrogów objętych działaniem umiejętności o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> na <number of=\"SlowDuration\">1</number> sek.<br><br><recast>Ponowne użycie:</recast> Skarner kończy tę umiejętność i rzuca głazem, zadając <physicalDamage>obrażenia fizyczne równe <number of=\"AbilityDamage\">20/40/60/80/100 (+150% dodatkowych obrażeń od ataku) (+3% dodatkowego zdrowia)</number> pkt. + <number of=\"MaxHPPercent\" times=\"100\" unit=\"%\">12%</number> maksymalnego zdrowia</physicalDamage> oraz dodatkowo <status>spowalniając</status> pierwszego trafionego wroga i wszystkich otaczających go wrogów o <number of=\"SlowPercent\" times=\"100\" unit=\"%\">40%</number> na <number of=\"SlowDuration\">1</number> sek."
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "SkarnerQClawAttack",
+                    "speed": 2000,
+                    "castRange": [
+                        50
+                    ]
+                },
+                {
+                    "spell": "SkarnerQRockThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "SkarnerW",
+            "name": "Sejsmiczny Bastion",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Skarner osłania się tarczą i wywołuje trzęsienie ziemi, którego fale uderzeniowe zadają obrażenia i spowalniają wrogów.",
+            "description": "Skarner osłania się tarczą o wytrzymałości 8% maksymalnego zdrowia pkt. na 2.5 sek. i wywołuje trzęsienie ziemi, które zadaje 50/70/90/110/130 (+80% mocy umiejętności) pkt. obrażeń magicznych i spowalnia pobliskich wrogów o 20% na 1 sek.",
+            "markup": "Skarner osłania się <shield>tarczą o wytrzymałości <number of=\"InitialShield\">8% maksymalnego zdrowia</number> pkt.</shield> na <number of=\"ShieldDuration\">2.5</number> sek. i wywołuje trzęsienie ziemi, które zadaje <magicDamage><number of=\"Damage\">50/70/90/110/130 (+80% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalnia</status> pobliskich wrogów o <number of=\"SlowEffect\" times=\"-100\" unit=\"%\">20%</number> na <number of=\"SlowDuration\">1</number> sek.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "DamageAPRatio": [
+                    0.8
+                ],
+                "InitialShieldRatio": [
+                    0.08
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "SlowDuration": [
+                    1
+                ],
+                "SlowEffect": [
+                    -0.2
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "50/70/90/110/130 (+80% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% mocy umiejętności",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "InitialShield": {
+                    "text": "8% maksymalnego zdrowia",
+                    "parts": [
+                        {
+                            "by": "health",
+                            "text": "8% maksymalnego zdrowia",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DamageAPRatio": [
+                            1.2
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "50/70/90/110/130 (+120% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        70,
+                                        90,
+                                        110,
+                                        130
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "120% mocy umiejętności",
+                                    "values": [
+                                        1.2
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner osłania się tarczą o wytrzymałości 8% maksymalnego zdrowia pkt. na 2.5 sek. i wywołuje trzęsienie ziemi, które zadaje 50/70/90/110/130 (+120% mocy umiejętności) pkt. obrażeń magicznych i spowalnia pobliskich wrogów o 20% na 1 sek.",
+                    "markup": "Skarner osłania się <shield>tarczą o wytrzymałości <number of=\"InitialShield\">8% maksymalnego zdrowia</number> pkt.</shield> na <number of=\"ShieldDuration\">2.5</number> sek. i wywołuje trzęsienie ziemi, które zadaje <magicDamage><number of=\"Damage\">50/70/90/110/130 (+120% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>spowalnia</status> pobliskich wrogów o <number of=\"SlowEffect\" times=\"-100\" unit=\"%\">20%</number> na <number of=\"SlowDuration\">1</number> sek."
+                }
+            },
+            "castTime": 0.3,
+            "missiles": [
+                {
+                    "spell": "SkarnerW",
+                    "speed": 1650,
+                    "width": 200,
+                    "castRange": [
+                        650
+                    ]
+                }
+            ],
+            "castRange": [
+                650
+            ],
+            "displayRange": [
+                700
+            ],
+            "targeting": "direction",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "SkarnerE",
+            "name": "Uderzenie Ixtal",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_e.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                21,
+                20,
+                19,
+                18
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1700
+            ],
+            "summary": "Skarner szarżuje naprzód i przenika przez teren. Jeśli zderzy się z bohaterem lub dużym potworem, wbije ich w kolejną trafioną ścianę i ogłuszy.",
+            "description": "Skarner szarżuje naprzód, kierując się w wybranym kierunku i ignorując teren. Jeśli po drodze natrafi na bohatera lub dużego potwora, ciągnie ich ze sobą przez resztę swojej szarży.\nZderzenie się ze ścianą podczas ciągnięcia za sobą wroga zadaje mu 30/60/90/120/150 (+120% dodatkowych obrażeń od ataku) (+6% maksymalnego zdrowia) pkt. obrażeń fizycznych oraz ogłusza go na 1.1 sek.\nSkarner może ponownie użyć tej umiejętności, aby zakończyć szarżę wcześniej.",
+            "details": "Skuteczne zderzenie ze ścianą skraca czas odnowienia tej umiejętności do 65%.",
+            "markup": "Skarner szarżuje naprzód, kierując się w wybranym kierunku i ignorując teren. Jeśli po drodze natrafi na bohatera lub dużego potwora, ciągnie ich ze sobą przez resztę swojej szarży.<br><br>Zderzenie się ze ścianą podczas ciągnięcia za sobą wroga zadaje mu <physicalDamage><number of=\"PinDamage\">30/60/90/120/150 (+120% dodatkowych obrażeń od ataku) (+6% maksymalnego zdrowia)</number> pkt. obrażeń fizycznych</physicalDamage> oraz <status>ogłusza</status> go na <number of=\"StunDuration\">1.1</number> sek.<br><br>Skarner może <recast>ponownie użyć</recast> tej umiejętności, aby zakończyć szarżę wcześniej.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "30/60/90/120/150"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "22/21/20/19/18"
+                },
+                {
+                    "name": "Koszt (Mana)",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1.2
+                ],
+                "Acceleration": [
+                    100
+                ],
+                "ChargeDuration": [
+                    2.75
+                ],
+                "DistancePostGrab": [
+                    675
+                ],
+                "FinalHitboxDelay": [
+                    0.4
+                ],
+                "GrabHitboxOffset": [
+                    90
+                ],
+                "GrabHitboxRadius": [
+                    160
+                ],
+                "GrabbedMoveSpeedBonus": [
+                    200
+                ],
+                "InitialHitboxOffset": [
+                    90
+                ],
+                "InitialHitboxRadius": [
+                    160
+                ],
+                "InitialSpeed": [
+                    150
+                ],
+                "MaximumSpeed": [
+                    950
+                ],
+                "MinGrabbedSpeed": [
+                    650
+                ],
+                "MinimumQRenew": [
+                    1.5
+                ],
+                "PinBaseDamage": [
+                    30,
+                    60,
+                    90,
+                    120,
+                    150
+                ],
+                "PinDamageRatio": [
+                    0.06
+                ],
+                "RefundPercent": [
+                    0.65
+                ],
+                "SecondHitboxDelay": [
+                    0.3
+                ],
+                "SecondHitboxOffset": [
+                    150
+                ],
+                "SecondHitboxRadius": [
+                    100
+                ],
+                "StunDuration": [
+                    1.1
+                ],
+                "VictimOffsetIncrease": [
+                    200
+                ],
+                "WallRevealRadius": [
+                    650
+                ],
+                "WallWarningRadius": [
+                    1750
+                ]
+            },
+            "formulas": {
+                "PinDamage": {
+                    "text": "30/60/90/120/150 (+120% dodatkowych obrażeń od ataku) (+6% maksymalnego zdrowia)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                60,
+                                90,
+                                120,
+                                150
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "120% dodatkowych obrażeń od ataku",
+                            "values": [
+                                1.2
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "6% maksymalnego zdrowia",
+                            "values": [
+                                0.06
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "DistancePostGrab": [
+                            1000
+                        ],
+                        "PinBaseDamage": [
+                            50,
+                            80,
+                            110,
+                            140,
+                            170
+                        ]
+                    },
+                    "formulas": {
+                        "PinDamage": {
+                            "text": "50/80/110/140/170 (+120% dodatkowych obrażeń od ataku) (+6% maksymalnego zdrowia)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        50,
+                                        80,
+                                        110,
+                                        140,
+                                        170
+                                    ]
+                                },
+                                {
+                                    "by": "bonus ad",
+                                    "text": "120% dodatkowych obrażeń od ataku",
+                                    "values": [
+                                        1.2
+                                    ]
+                                },
+                                {
+                                    "by": "health",
+                                    "text": "6% maksymalnego zdrowia",
+                                    "values": [
+                                        0.06
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner szarżuje naprzód, kierując się w wybranym kierunku i ignorując teren. Jeśli po drodze natrafi na bohatera lub dużego potwora, ciągnie ich ze sobą przez resztę swojej szarży.\nZderzenie się ze ścianą podczas ciągnięcia za sobą wroga zadaje mu 50/80/110/140/170 (+120% dodatkowych obrażeń od ataku) (+6% maksymalnego zdrowia) pkt. obrażeń fizycznych oraz ogłusza go na 1.1 sek.\nSkarner może ponownie użyć tej umiejętności, aby zakończyć szarżę wcześniej.",
+                    "markup": "Skarner szarżuje naprzód, kierując się w wybranym kierunku i ignorując teren. Jeśli po drodze natrafi na bohatera lub dużego potwora, ciągnie ich ze sobą przez resztę swojej szarży.<br><br>Zderzenie się ze ścianą podczas ciągnięcia za sobą wroga zadaje mu <physicalDamage><number of=\"PinDamage\">50/80/110/140/170 (+120% dodatkowych obrażeń od ataku) (+6% maksymalnego zdrowia)</number> pkt. obrażeń fizycznych</physicalDamage> oraz <status>ogłusza</status> go na <number of=\"StunDuration\">1.1</number> sek.<br><br>Skarner może <recast>ponownie użyć</recast> tej umiejętności, aby zakończyć szarżę wcześniej."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "SkarnerECancel",
+                    "name": "Uderzenie Ixtal",
+                    "icon": "game/assets/characters/skarner/hud/icons2d/skarner_charge_cancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10
+                    ],
+                    "description": "Skarner kończy swoją szarżę i wypuszcza wszystkie przygwożdżone ofiary.",
+                    "castTime": 0,
+                    "targeting": "self"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                1700
+            ],
+            "targeting": "direction"
+        },
+        {
+            "slot": "R",
+            "spell": "SkarnerR",
+            "name": "Nadzianie",
+            "icon": "game/assets/characters/skarner/hud/icons2d/skarner_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                105,
+                90
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "range": [
+                625
+            ],
+            "summary": "Skarner uderza swoimi ogonami, by przygwoździć wrogich bohaterów. Skarner będzie ciągnąć przygwożdżone ofiary za sobą.",
+            "description": "Skarner uderza swoimi ogonami, zadając 150/250/350 (+100% mocy umiejętności) pkt. obrażeń magicznych i przygważdżając pierwszych trzech trafionych bohaterów na 1.5 sek. Trafione ofiary są ciągnięte za Skarnerem przez czas trwania tej umiejętności.\nJeśli Skarner trafi co najmniej jednego bohatera, zyskuje 40% prędkości ruchu na 1.5 sek.\nJeśli Roztrzaskana Ziemia jest w użyciu, Skarner najpierw użyje Tąpnięcia.",
+            "markup": "Skarner uderza swoimi ogonami, zadając <magicDamage><number of=\"Damage\">150/250/350 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>przygważdżając</status> pierwszych trzech trafionych bohaterów na <number of=\"Duration\">1.5</number> sek. Trafione ofiary są ciągnięte za Skarnerem przez czas trwania tej umiejętności.<br><br>Jeśli Skarner trafi co najmniej jednego bohatera, zyskuje <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">40%</number> prędkości ruchu</speed> na <number of=\"SpeedBoostDuration\">1.5</number> sek.<br><br>Jeśli <spellName>Roztrzaskana Ziemia</spellName> jest w użyciu, Skarner najpierw użyje <spellName>Tąpnięcia</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Obrażenia",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "Czas odnowienia",
+                    "text": "120/105/90"
+                }
+            ],
+            "values": {
+                "BackwardOffset": [
+                    50
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "DropDistance": [
+                    200
+                ],
+                "Duration": [
+                    1.5
+                ],
+                "HitboxEndHalfWidth": [
+                    100
+                ],
+                "HitboxStartHalfWidth": [
+                    175
+                ],
+                "HoldDistance": [
+                    300
+                ],
+                "SpeedBoostAmount": [
+                    0.4
+                ],
+                "SpeedBoostDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "150/250/350 (+100% mocy umiejętności)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "100% mocy umiejętności",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            350,
+                            450,
+                            550
+                        ],
+                        "SpeedBoostAmount": [
+                            0.6
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "350/450/550 (+100% mocy umiejętności)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        350,
+                                        450,
+                                        550
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "100% mocy umiejętności",
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Skarner uderza swoimi ogonami, zadając 350/450/550 (+100% mocy umiejętności) pkt. obrażeń magicznych i przygważdżając pierwszych trzech trafionych bohaterów na 1.5 sek. Trafione ofiary są ciągnięte za Skarnerem przez czas trwania tej umiejętności.\nJeśli Skarner trafi co najmniej jednego bohatera, zyskuje 60% prędkości ruchu na 1.5 sek.\nJeśli Roztrzaskana Ziemia jest w użyciu, Skarner najpierw użyje Tąpnięcia.",
+                    "markup": "Skarner uderza swoimi ogonami, zadając <magicDamage><number of=\"Damage\">350/450/550 (+100% mocy umiejętności)</number> pkt. obrażeń magicznych</magicDamage> i <status>przygważdżając</status> pierwszych trzech trafionych bohaterów na <number of=\"Duration\">1.5</number> sek. Trafione ofiary są ciągnięte za Skarnerem przez czas trwania tej umiejętności.<br><br>Jeśli Skarner trafi co najmniej jednego bohatera, zyskuje <speed><number of=\"SpeedBoostAmount\" times=\"100\" unit=\"%\">60%</number> prędkości ruchu</speed> na <number of=\"SpeedBoostDuration\">1.5</number> sek.<br><br>Jeśli <spellName>Roztrzaskana Ziemia</spellName> jest w użyciu, Skarner najpierw użyje <spellName>Tąpnięcia</spellName>."
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                625
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Kontrola tłumu",
+        "Inicjator"
+    ],
+    "positions": [
+        {
+            "position": "JUNGLE",
+            "share": 0.00581
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "SkarnerBasicAttack",
+            "probability": 0.4,
+            "castTime": 0.3,
+            "totalTime": 1.6
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Samouczek — część 1."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Samouczek — część 2."
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Samouczek — część 3."
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Narzędzie treningowe"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Starcie"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Klasyczne Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Krwawy Księżyc"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Niszczące Boty Zagłady"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Śnieżna Bitwa ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Jeden za Wszystkich"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Superksięga Czarów"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Niszczące Boty"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "NISZCZĄCE BOTY — KLĄTWA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "NISZCZĄCE BOTY — ZŁOWIESZCZOŚĆ VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "NISZCZĄCE BOTY — ZAGŁADA VEIGARA!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legenda o Królu Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

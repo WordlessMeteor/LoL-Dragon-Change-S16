@@ -1,0 +1,714 @@
+{
+    "id": 60085,
+    "alias": "Jade_Kennen",
+    "name": "Kennen",
+    "title": "A vihar szíve",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60085.png",
+    "resource": "Energia",
+    "stats": {
+        "acquisitionRange": 550,
+        "armor": 17.75,
+        "armorPerLevel": 3.75,
+        "attackDamage": 50.3,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.69,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 30,
+        "critDamage": 2,
+        "gameplayRadius": 55,
+        "health": 482,
+        "healthPerLevel": 79,
+        "healthRegen": 1.03,
+        "healthRegenPerLevel": 0.13,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 177.7778,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_KennenPassive",
+            "name": "Viharjel",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_markofstorm.png",
+            "ranks": 1,
+            "summary": "Kennen megjelöli az ellenfeleket, amikor eltalálja őket a képességeivel. Ha a célponton összegyűlik három jelző, elkábul.",
+            "description": "Kennen képességei 6.25 másodpercre Viharjelet tesznek a célpontra. 3 Viharjel után az ellenfél 1.25 másodpercre elkábul, Kennen pedig 25 egységnyi energiát kap.\nHa ugyanazt a célpontot 6 másodpercen belül ismét elkábítja a Viharjel, akkor ehelyett 0.5 másodpercre kábul el.",
+            "markup": "Kennen képességei <number of=\"MarkDuration\">6.25</number> másodpercre <spellName>Viharjelet</spellName> tesznek a célpontra. 3 <spellName>Viharjel</spellName> után az ellenfél <number of=\"StunDuration\">1.25</number> másodpercre <status>elkábul</status>, Kennen pedig <keywordMajor><number of=\"EnergyRestore\">25</number> egységnyi energiát</keywordMajor> kap.<br><br>Ha ugyanazt a célpontot <number of=\"DiminishingReturnDuration\">6</number> másodpercen belül ismét <status>elkábítja</status> a <spellName>Viharjel</spellName>, akkor ehelyett <number of=\"ReducedStunDuration\">0.5</number> másodpercre <status>kábul el</status>.",
+            "values": {
+                "DiminishingReturnDuration": [
+                    6
+                ],
+                "EnergyRestore": [
+                    25
+                ],
+                "MarkDuration": [
+                    6.25
+                ],
+                "ReducedStunDuration": [
+                    0.5
+                ],
+                "StunDuration": [
+                    1.25
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_KennenQ",
+            "name": "Mennydörgő dobócsillag",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_thunderingshuriken.png",
+            "ranks": 5,
+            "cooldown": [
+                8,
+                7,
+                6,
+                5,
+                4
+            ],
+            "cost": [
+                65,
+                60,
+                55,
+                50,
+                45
+            ],
+            "costText": "65/60/55/50/45 Energia",
+            "range": [
+                1000
+            ],
+            "summary": "Kennen egy gyorsan mozgó dobócsillagot hajít a megcélzott hely felé, amely megsebez minden ellenfelet, akin áthalad, és Viharjelet is tesz rájuk.",
+            "description": "Kennen elhajít egy dobócsillagot, amely 75/115/155/195/235 (+75% varázserő) varázssebzést okoz az első eltalált ellenfélnek.",
+            "markup": "Kennen elhajít egy dobócsillagot, amely <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+75% varázserő)</number> varázssebzést</magicDamage> okoz az első eltalált ellenfélnek.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "Energia költség",
+                    "text": "65/60/55/50/45"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "8/7/6/5/4"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+75% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% varázserő",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.175,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenQ",
+                    "speed": 1700,
+                    "width": 50,
+                    "castRange": [
+                        1050
+                    ]
+                }
+            ],
+            "castRange": [
+                1050
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_KennenW",
+            "name": "Elektromos hullám",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_electricalsurge.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                12,
+                10,
+                8,
+                6
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 Energia",
+            "range": [
+                725
+            ],
+            "summary": "Kennen néhány támadásonként passzívan extra sebzést okoz a célpontnak, és Viharjelet helyez rá. A képességet aktiválva megsebezheti a már megjelölt ellenfeleket, és újabb Viharjelet tehet rájuk.",
+            "description": "Passzív: Kennen minden 5. támadása 25/40/55/70/85 (+100% bónusz sebzés) varázssebzést okoz, és egy Viharjelet hagy a célpontján.\nAktív: elektromos áram fut át a Viharjellel megjelölt közeli ellenfeleken, amely 65/95/125/155/185 (+55% varázserő) varázssebzést okoz.",
+            "markup": "<spellPassive>Passzív:</spellPassive> Kennen minden <number of=\"PassiveHitsRequired\">5</number>. támadása <magicDamage><number of=\"TotalDamagePassive\">25/40/55/70/85 (+100% bónusz sebzés)</number> varázssebzést</magicDamage> okoz, és egy <spellName>Viharjelet</spellName> hagy a célpontján.<br><br><spellActive>Aktív:</spellActive> elektromos áram fut át a <spellName>Viharjellel</spellName> megjelölt közeli ellenfeleken, amely <magicDamage><number of=\"TotalDamageActive\">65/95/125/155/185 (+55% varázserő)</number> varázssebzést</magicDamage> okoz.",
+            "levelUp": [
+                {
+                    "name": "Passzív sebzés",
+                    "text": "25/40/55/70/85"
+                },
+                {
+                    "name": "Sebzés",
+                    "text": "65/95/125/155/185"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "14/12/10/8/6"
+                }
+            ],
+            "values": {
+                "APRatioActive": [
+                    0.55
+                ],
+                "BaseDamageActive": [
+                    65,
+                    95,
+                    125,
+                    155,
+                    185
+                ],
+                "BaseDamagePassive": [
+                    25,
+                    40,
+                    55,
+                    70,
+                    85
+                ],
+                "PassiveHitsRequired": [
+                    5
+                ],
+                "PassiveOnHitADRatio": [
+                    1
+                ]
+            },
+            "formulas": {
+                "TotalDamageActive": {
+                    "text": "65/95/125/155/185 (+55% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                95,
+                                125,
+                                155,
+                                185
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% varázserő",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamagePassive": {
+                    "text": "25/40/55/70/85 (+100% bónusz sebzés)",
+                    "parts": [
+                        {
+                            "values": [
+                                25,
+                                40,
+                                55,
+                                70,
+                                85
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% bónusz sebzés",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_KennenWPassiveProc",
+                    "speed": 1700,
+                    "castRange": [
+                        200
+                    ]
+                }
+            ],
+            "castRange": [
+                725
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_KennenE",
+            "name": "Villámroham",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lightningrush.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                100,
+                95,
+                90,
+                85,
+                80
+            ],
+            "costText": "100/95/90/85/80 Energia",
+            "range": [
+                170
+            ],
+            "summary": "Kennen villámalakot vesz fel, így áthaladhat más egységeken. Megsebzi az ellenfeleket, akiken átrohan, és egy Viharjelet tesz rájuk.",
+            "description": "Kennen 2.2 másodpercre gömbvillámmá alakul. Ezalatt 100% mozgási sebességre tesz szert, anyagtalanná válik, és 85/125/165/205/245 (+60% varázserő) varázssebzést okoz azon ellenfeleknek, akiken áthalad. Emellett 4 másodperc erejéig 10/20/30/40/50 páncélra és 10/20/30/40/50 varázsellenállásra tesz szert.\nKennen visszakap 40 energiát, ha áthalad egy ellenfélen, de ezt a hatást csak egyszer érvényesítheti. Ez a képesség a minionoknak feleakkora sebzést okoz (42.5/62.5/82.5/102.5/122.5 (+30% varázserő)).",
+            "details": "Az anyagtalanná vált egységek áthaladhatnak más egységeken.",
+            "markup": "Kennen <number of=\"DurationAsBall\">2.2</number> másodpercre gömbvillámmá alakul. Ezalatt <speed><number of=\"MovementSpeed\" times=\"100\" unit=\"%\">100%</number> mozgási sebességre</speed> tesz szert, anyagtalanná válik, és <magicDamage><number of=\"TotalDamage\">85/125/165/205/245 (+60% varázserő)</number> varázssebzést</magicDamage> okoz azon ellenfeleknek, akiken áthalad. Emellett <number of=\"ResistancesDuration\">4</number> másodperc erejéig <scaleArmor><number of=\"Resists\">10/20/30/40/50</number> páncélra</scaleArmor> és <scaleMR><number of=\"Resists\">10/20/30/40/50</number> varázsellenállásra</scaleMR> tesz szert. <br><br>Kennen visszakap <keywordMajor><number of=\"EnergyRefund\">40</number> energiát</keywordMajor>, ha áthalad egy ellenfélen, de ezt a hatást csak egyszer érvényesítheti. Ez a képesség a minionoknak feleakkora sebzést okoz (<magicDamage><number of=\"{341aec2a}\">42.5/62.5/82.5/102.5/122.5 (+30% varázserő)</number></magicDamage>).",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "85/125/165/205/245"
+                },
+                {
+                    "name": "Védelmi bónusz",
+                    "text": "10/20/30/40/50"
+                },
+                {
+                    "name": "Töltési idő",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "Energia költség",
+                    "text": "100/95/90/85/80"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    85,
+                    125,
+                    165,
+                    205,
+                    245
+                ],
+                "DamageRadius": [
+                    200
+                ],
+                "DamageToMinions": [
+                    0.5
+                ],
+                "DurationAsBall": [
+                    2.2
+                ],
+                "EnergyRefund": [
+                    40
+                ],
+                "MovementSpeed": [
+                    1
+                ],
+                "ResistancesDuration": [
+                    4
+                ],
+                "Resists": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                ],
+                "linger": [
+                    0.15
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "85/125/165/205/245 (+60% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                85,
+                                125,
+                                165,
+                                205,
+                                245
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% varázserő",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                },
+                "{341aec2a}": {
+                    "text": "42.5/62.5/82.5/102.5/122.5 (+30% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                42.5,
+                                62.5,
+                                82.5,
+                                102.5,
+                                122.5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% varázserő",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "E",
+                    "spell": "Jade_KennenECancel",
+                    "name": "Villámroham – Megszakítás",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/kennen_lrcancel.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        10,
+                        9,
+                        8,
+                        7,
+                        6
+                    ],
+                    "range": [
+                        200
+                    ],
+                    "description": "Villámroham megszakítása",
+                    "markup": "<spellName>Villámroham</spellName> megszakítása",
+                    "castTime": 0,
+                    "castRange": [
+                        200
+                    ],
+                    "targeting": "self",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                200
+            ],
+            "displayRange": [
+                170
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_KennenR",
+            "name": "Forgatag",
+            "icon": "game/assets/ux/jade/s3icons/samesized/kennen_slicingmaelstrom.png",
+            "ranks": 3,
+            "cooldown": [
+                120
+            ],
+            "range": [
+                550
+            ],
+            "summary": "Kennen megidéz egy vihart, ami véletlenszerűen támadja meg a közelben tartózkodó ellenséges hősöket, és varázssebzést okoz.",
+            "description": "3 másodpercre megidéz egy mágikus vihart, amely 0.5/0.4/0.3 másodpercenként 80/145/210 (+40% varázserő) varázssebzést okoz egy véletlenszerű, Kennen közelében tartózkodó ellenséges hősnek. Ez a vihar egy célpontra legfeljebb 3 alkalommal sújthat le.",
+            "markup": "<number of=\"Jade_KennenRDuration\">3</number> másodpercre megidéz egy mágikus vihart, amely <number of=\"Jade_KennenRTickRate\">0.5/0.4/0.3</number> másodpercenként <magicDamage><number of=\"PerTickDamageCalculated\">80/145/210 (+40% varázserő)</number> varázssebzést</magicDamage> okoz egy véletlenszerű, Kennen közelében tartózkodó ellenséges hősnek. Ez a vihar egy célpontra legfeljebb <number of=\"MaximumHitsPerCast\">3</number> alkalommal sújthat le.",
+            "levelUp": [
+                {
+                    "name": "Sebzés",
+                    "text": "80/145/210"
+                },
+                {
+                    "name": "Aktiválások közötti idő",
+                    "text": "0.5/0.4/0.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.4
+                ],
+                "BaseDamage": [
+                    80,
+                    145,
+                    210
+                ],
+                "DamageAmp": [
+                    0.1
+                ],
+                "Jade_KennenRDefenses": [
+                    20,
+                    40,
+                    60
+                ],
+                "Jade_KennenRDuration": [
+                    3
+                ],
+                "Jade_KennenRTickRate": [
+                    0.5,
+                    0.4,
+                    0.3
+                ],
+                "MaximumHitsPerCast": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PerTickDamageCalculated": {
+                    "text": "80/145/210 (+40% varázserő)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                145,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% varázserő",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                550
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 7,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Hirtelen sebzés",
+        "Területre ható képesség"
+    ],
+    "positions": [
+        {
+            "position": "TOP"
+        },
+        {
+            "position": "MIDDLE"
+        }
+    ],
+    "attack": {
+        "castTime": 0.28985506,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_KennenBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_KennenCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_KennenBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Idézők szurdoka"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Edzés – 1. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Edzés – 2. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Edzés – 3. rész"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Gyakorlómód"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Leszámolás"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Aréna"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Szurdok"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Vérhold"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "A Végzet Végzetes Botjai"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Téli VURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Egy mindenkiért"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Végső varázskönyv"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Végzetes Botok"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "VÉGZETES BOTOK – VEIGAR ÁTKA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "VÉGZETES BOTOK – VEIGAR GONOSZSÁGA!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "VÉGZETES BOTOK – VEIGAR VÉGZETE!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "A Porokirály legendája"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

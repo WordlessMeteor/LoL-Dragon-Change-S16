@@ -1,0 +1,852 @@
+{
+    "id": 41,
+    "alias": "Gangplank",
+    "name": "Гангпланк",
+    "title": "Гроза морей",
+    "roles": [
+        "fighter"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/41.png",
+    "resource": "Мана",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 31,
+        "armorPerLevel": 4.7,
+        "attackDamage": 64,
+        "attackDamagePerLevel": 4.2,
+        "attackRange": 125,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 3.2,
+        "attackSpeedRatio": 0.69,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 630,
+        "healthPerLevel": 114,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 280,
+        "manaPerLevel": 60,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.14,
+        "moveSpeed": 345,
+        "selectionHeight": 145,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "GangplankPassive",
+            "name": "Испытание огнем",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_passive.png",
+            "ranks": 1,
+            "summary": "Раз в несколько секунд при очередной автоатаке Гангпланк поджигает врагов.",
+            "description": "Автоатаки ближнего боя поджигают цель, дополнительно нанося 50–250 (Уровень 1–18) (+100% доп. силы атаки) чистого урона в течение 2.5 сек. и увеличивая скорость передвижения Гангпланка на 15–30% (Уровень 1–18) на 2 сек.\nПри уничтожении пороховой бочки эта перезарядка сбрасывается, а скорость передвижения Гангпланка снова увеличивается на ту же величину.",
+            "details": "Наносит 50% урона башням.\nПри использовании умения Аррргумент данный эффект не учитывается.",
+            "markup": "Автоатаки ближнего боя поджигают цель, дополнительно нанося <trueDamage><number of=\"TotalDamage\">50–250 (Уровень 1–18) (+100% доп. силы атаки)</number> чистого урона</trueDamage> в течение <number of=\"DoTDuration\">2.5</number> сек. и увеличивая <speed>скорость передвижения Гангпланка на <number of=\"MoveSpeed\" times=\"100\" unit=\"%\">15–30% (Уровень 1–18)</number></speed> на <number of=\"MoveSpeedDuration\">2</number> сек.<br><br>При уничтожении <keywordMajor>пороховой бочки</keywordMajor> эта перезарядка сбрасывается, а <speed>скорость передвижения</speed> Гангпланка снова увеличивается на ту же величину.",
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "Cooldown": [
+                    15
+                ],
+                "DoTDuration": [
+                    2.5
+                ],
+                "MoveSpeedDuration": [
+                    2
+                ],
+                "TurretDamageMult": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "MoveSpeed": {
+                    "text": "15–30% (Уровень 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.15,
+                                0.158824,
+                                0.167647,
+                                0.176471,
+                                0.185294,
+                                0.194118,
+                                0.202941,
+                                0.211765,
+                                0.220588,
+                                0.229412,
+                                0.238235,
+                                0.247059,
+                                0.255882,
+                                0.264706,
+                                0.273529,
+                                0.282353,
+                                0.291176,
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "50–250 (Уровень 1–18) (+100% доп. силы атаки)",
+                    "parts": [
+                        {
+                            "levels": [
+                                50,
+                                61.7647,
+                                73.5294,
+                                85.2941,
+                                97.0588,
+                                108.824,
+                                120.588,
+                                132.353,
+                                144.118,
+                                155.882,
+                                167.647,
+                                179.412,
+                                191.176,
+                                202.941,
+                                214.706,
+                                226.471,
+                                238.235,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% доп. силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            10
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "GangplankQWrapper",
+            "name": "Аррргумент",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_q.png",
+            "ranks": 5,
+            "cooldown": [
+                4.5
+            ],
+            "cost": [
+                50,
+                45,
+                40,
+                35,
+                30
+            ],
+            "costText": "50/45/40/35/30 Мана",
+            "range": [
+                625
+            ],
+            "summary": "Гангпланк стреляет в цель. За каждого убитого в результате этого бойца Гангпланк получает золото.",
+            "description": "Гангпланк стреляет в цель, нанося 10/40/70/100/130 (+100% силы атаки) физического урона. Если цель при этом погибает, Гангпланк дополнительно получает 3/4/5/6/7 золота и серебряные змеи (4/5/6/7/8).\nСеребряные змеи можно тратить в магазине на улучшения умения Пушечный обстрел.",
+            "details": "Выстрел накладывает эффекты при попадании (кроме эффекта умения Испытание огнем) и может стать критическим, нанося 20/80/140/200/260 (+200% силы атаки) ед. физического урона.",
+            "markup": "Гангпланк стреляет в цель, нанося <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% силы атаки)</number> физического урона</physicalDamage>. Если цель при этом погибает, Гангпланк дополнительно получает 3/4/5/6/7 золота и серебряные змеи (4/5/6/7/8).<br><br>Серебряные змеи можно тратить в магазине на улучшения умения <spellName>Пушечный обстрел</spellName>.",
+            "levelUp": [
+                {
+                    "name": "Урон",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Золото",
+                    "text": "3/4/5/6/7"
+                },
+                {
+                    "name": "Серебряные змеи",
+                    "text": "4/5/6/7/8"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "50/45/40/35/30"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "CherryRatio": [
+                    0.07
+                ],
+                "CritDamageMod": [
+                    1
+                ],
+                "GameModeInteger": [
+                    1
+                ],
+                "GoldProc": [
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                ],
+                "ManaRefundPercent": [
+                    0
+                ],
+                "PlunderThreshold": [
+                    500
+                ],
+                "SSProc": [
+                    4,
+                    5,
+                    6,
+                    7,
+                    8
+                ],
+                "SpellDamage": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ]
+            },
+            "formulas": {
+                "ShotCrit": {
+                    "text": "20/80/140/200/260 (+200% силы атаки)",
+                    "parts": [
+                        {
+                            "by": "ad*crit damage",
+                            "text": "200% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        },
+                        {
+                            "by": "crit damage",
+                            "text": "20/80/140/200/260",
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        }
+                    ]
+                },
+                "ShotDamage": {
+                    "text": "10/40/70/100/130 (+100% силы атаки)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "100% силы атаки",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "GameModeInteger": [
+                            2
+                        ]
+                    },
+                    "description": "Гангпланк стреляет во врага, нанося 10/40/70/100/130 (+100% силы атаки) физического урона. Если цель – чемпион, Гангпланк получает золото и серебряные змеи в размере 7% от нанесенного урона. Если враг при этом погибает, Гангпланк дополнительно получает 3/4/5/6/7 золота и серебряные змеи (4/5/6/7/8).\nСеребряные змеи можно тратить в магазине на улучшения умения Пушечный обстрел.",
+                    "markup": "Гангпланк стреляет во врага, нанося <physicalDamage><number of=\"ShotDamage\">10/40/70/100/130 (+100% силы атаки)</number> физического урона</physicalDamage>. Если цель – чемпион, Гангпланк получает золото и серебряные змеи в размере <number of=\"CherryRatio\" times=\"100\" unit=\"%\">7%</number> от нанесенного урона. Если враг при этом погибает, Гангпланк дополнительно получает 3/4/5/6/7 золота и серебряные змеи (4/5/6/7/8).<br><br>Серебряные змеи можно тратить в магазине на улучшения умения <spellName>Пушечный обстрел</spellName>."
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "GangplankQProceed",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                },
+                {
+                    "spell": "GangplankQProceedCrit",
+                    "speed": 2600,
+                    "castRange": [
+                        30000
+                    ]
+                }
+            ],
+            "castRange": [
+                625
+            ]
+        },
+        {
+            "slot": "W",
+            "spell": "GangplankW",
+            "name": "Заедание цинги",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_w.png",
+            "ranks": 5,
+            "cooldown": [
+                22,
+                20,
+                18,
+                16,
+                14
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Мана",
+            "summary": "Гангпланк ест цитрусовые, восстанавливая себе здоровье и снимая эффекты контроля.",
+            "description": "Гангпланк поглощает большое число цитрусовых, снимая с себя все нейтрализующие эффекты и восстанавливая 45/70/95/120/145 (+90% силы умений) плюс 13% от недост. здоровья.",
+            "markup": "Гангпланк поглощает большое число цитрусовых, снимая с себя все <status>нейтрализующие</status> эффекты и восстанавливая <healing><number of=\"BaseHealth\">45/70/95/120/145 (+90% силы умений)</number> плюс <number of=\"PercentHeal\" unit=\"%\">13%</number> от недост. здоровья</healing>.",
+            "levelUp": [
+                {
+                    "name": "Лечение",
+                    "text": "45/70/95/120/145"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "22/20/18/16/14"
+                },
+                {
+                    "name": "Стоимость – Мана",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseHeal": [
+                    45,
+                    70,
+                    95,
+                    120,
+                    145
+                ],
+                "BuffDuration_unused": [
+                    0.25
+                ],
+                "HasteAmount": [
+                    200
+                ],
+                "PercentHeal": [
+                    13
+                ],
+                "SteroidAmount_unused": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ]
+            },
+            "formulas": {
+                "BaseHealth": {
+                    "text": "45/70/95/120/145 (+90% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                45,
+                                70,
+                                95,
+                                120,
+                                145
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% силы умений",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "GangplankE",
+            "name": "Пороховая бочка",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_e.png",
+            "ranks": 5,
+            "costText": "Без стоимости",
+            "charges": [
+                3,
+                3,
+                4,
+                4,
+                5
+            ],
+            "recharge": [
+                17,
+                16,
+                15,
+                14,
+                13
+            ],
+            "range": [
+                1000
+            ],
+            "summary": "Гангпланк откапывает в указанной точке спрятанную пороховую бочку. Если он атакует ее, та взрывается, нанося всем врагам вокруг урон, равный силе атаки Гангпланка, и замедляя их.",
+            "description": "Гангпланк на 25 сек. ставит пороховую бочку – ее могут атаковать вражеские чемпионы и он сам. Если бочку уничтожает враг, она исчезает. Если бочку уничтожает Гангпланк, она взрывается, замедляет врагов на 40/50/60/70/80% на 2 сек. и наносит им урон автоатаки, игнорируя 40% брони. Чемпионы дополнительно получают 75/95/115/135/155 ед. физ. урона.\nЗдоровье бочки снижается раз в 2/1/0.5 (Уровень 1/7/13) сек. Если в области взрыва есть другие бочки, они тоже взрываются, но враг может получить урон лишь от 1 бочки за раз. Гангпланк может взрывать бочки с помощью умения Аррргумент, получая доп. золото при убийстве целей.",
+            "details": "Скорость уменьшения здоровья бочек увеличивается на 7-м и 13-м уровнях.",
+            "markup": "Гангпланк на <number of=\"BarrelDuration\">25</number> сек. ставит пороховую бочку – ее могут атаковать вражеские чемпионы и он сам. Если бочку уничтожает враг, она исчезает. Если бочку уничтожает Гангпланк, она взрывается, <status>замедляет</status> врагов на <number of=\"FinalSlowAmount\" unit=\"%\">40/50/60/70/80%</number> на <number of=\"DebuffDuration\">2</number> сек. и наносит им <physicalDamage>урон автоатаки</physicalDamage>, игнорируя <number of=\"BarrelArmorPenetration\" unit=\"%\">40%</number> брони. Чемпионы дополнительно получают <physicalDamage><number of=\"BonusDamageToChampions\">75/95/115/135/155</number> ед. физ. урона</physicalDamage>.<br><br>Здоровье бочки снижается раз в <number of=\"BarrelDecayTime\">2/1/0.5 (Уровень 1/7/13)</number> сек. Если в области взрыва есть другие бочки, они тоже взрываются, но враг может получить урон лишь от 1 бочки за раз. Гангпланк может взрывать бочки с помощью умения <spellName>Аррргумент</spellName>, получая доп. золото при убийстве целей.",
+            "levelUp": [
+                {
+                    "name": "Дополнительный урон чемпионам",
+                    "text": "75/95/115/135/155"
+                },
+                {
+                    "name": "Максимальное количество зарядов",
+                    "text": "3/3/4/4/5"
+                },
+                {
+                    "name": "Замедление",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Время восстановления",
+                    "text": "17/16/15/14/13"
+                }
+            ],
+            "values": {
+                "BarrelArmorPenetration": [
+                    40
+                ],
+                "BarrelBaseDecay": [
+                    2
+                ],
+                "BarrelDuration": [
+                    25
+                ],
+                "BarrelEnemyGoldBounty": [
+                    10
+                ],
+                "BarrelSlow": [
+                    40,
+                    50,
+                    60,
+                    70,
+                    80
+                ],
+                "BonusDamageToChampions": [
+                    75,
+                    95,
+                    115,
+                    135,
+                    155
+                ],
+                "CooldownBetweenBarrels": [
+                    0.5
+                ],
+                "DebuffDuration": [
+                    2
+                ],
+                "MaxBarrels": [
+                    3,
+                    3,
+                    4,
+                    4,
+                    5
+                ],
+                "MinionDamagePercentage": [
+                    100
+                ]
+            },
+            "formulas": {
+                "BarrelDecayTime": {
+                    "text": "2/1/0.5 (Уровень 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                2,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                1,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5,
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "FinalSlowAmount": {
+                    "text": "40/50/60/70/80",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                50,
+                                60,
+                                70,
+                                80
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "GangplankEBarrelFuseMissile",
+                    "movement": "time",
+                    "width": 60,
+                    "travelTime": 0.3,
+                    "castRange": [
+                        1200
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "GangplankR",
+            "name": "Пушечный обстрел",
+            "icon": "game/assets/characters/gangplank/hud/icons2d/gangplank_r.png",
+            "ranks": 3,
+            "cooldown": [
+                160,
+                140,
+                120
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Мана",
+            "range": [
+                30000
+            ],
+            "summary": "Гангпланк дает сигнал своему судну вести обстрел указанной области. Все противники в зоне обстрела замедляются и получают урон.",
+            "description": "Гангпланк дает сигнал своему судну на протяжении 8 сек. вести обстрел любой выбранной области на карте, накрыв ее 12 волнами ядер. Каждая волна замедляет врагов на 30% на 0.5 сек. и наносит 40/70/100 (+10% силы умений) магического урона. Максимальный урон: 480/840/1200 (+120% силы умений).\nЭто умение можно улучшать в магазине с помощью умения Аррргумент.\nСтрельба по готовности: судно Гангпланка выпускает 6 дополнительных волн ядер.\nДочь смерти: судно Гангпланка выпускает мегаядро, которое наносит 120/210/300 (+30% силы умений) чистого урона и замедляет на 75% на 1 сек.\nБоевой дух: скорость передвижения союзников в области обстрела увеличивается на 40% на 2 сек.",
+            "markup": "Гангпланк дает сигнал своему судну на протяжении <number of=\"ZoneDuration\">8</number> сек. вести обстрел любой выбранной области на карте, накрыв ее <number of=\"TotalWavesTooltip\">12</number> волнами ядер. Каждая волна <status>замедляет</status> врагов на <number of=\"SlowPercent\" unit=\"%\">30%</number> на <number of=\"SlowDuration\">0.5</number> сек. и наносит <magicDamage><number of=\"OneWaveDamage\">40/70/100 (+10% силы умений)</number> магического урона</magicDamage>. Максимальный урон: <number of=\"TotalDamageTooltip\">480/840/1200 (+120% силы умений)</number>.<br><br>Это умение можно улучшать в магазине с помощью умения <spellName>Аррргумент</spellName>.<br><br><spellName>Стрельба по готовности</spellName>: судно Гангпланка выпускает 6 дополнительных волн ядер.<br><spellName>Дочь смерти</spellName>: судно Гангпланка выпускает мегаядро, которое наносит <trueDamage><number of=\"DeathsDaughterDamage\">120/210/300 (+30% силы умений)</number> чистого урона</trueDamage> и <status>замедляет</status> на <number of=\"DeathsDaughterSlow\" unit=\"%\">75%</number> на <number of=\"DeathsDaughterSlowDuration\">1</number> сек.<br><spellName>Боевой дух</spellName>: <speed>скорость передвижения</speed> союзников в области обстрела увеличивается на <speed><number of=\"RaiseMoraleHaste\" unit=\"%\">40%</number></speed> на <number of=\"RaiseMoraleHasteDuration\">2</number> сек.",
+            "levelUp": [
+                {
+                    "name": "Урон за волну ядер",
+                    "text": "40/70/100"
+                },
+                {
+                    "name": "Перезарядка",
+                    "text": "160/140/120"
+                }
+            ],
+            "values": {
+                "CannonDelay": [
+                    0.5
+                ],
+                "CannonInterval": [
+                    2
+                ],
+                "DamagePerWave": [
+                    40,
+                    70,
+                    100
+                ],
+                "DeathsDaughterBaseDamage": [
+                    120,
+                    210,
+                    300
+                ],
+                "DeathsDaughterSlow": [
+                    75
+                ],
+                "DeathsDaughterSlowDuration": [
+                    1
+                ],
+                "RaiseMoraleHaste": [
+                    40
+                ],
+                "RaiseMoraleHasteDuration": [
+                    2
+                ],
+                "SlowDuration": [
+                    0.5
+                ],
+                "SlowPercent": [
+                    30
+                ],
+                "TotalWavesTooltip": [
+                    12
+                ],
+                "ZoneDuration": [
+                    8
+                ]
+            },
+            "formulas": {
+                "DeathsDaughterDamage": {
+                    "text": "120/210/300 (+30% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                120,
+                                210,
+                                300
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% силы умений",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "OneWaveDamage": {
+                    "text": "40/70/100 (+10% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                70,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% силы умений",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTooltip": {
+                    "text": "480/840/1200 (+120% силы умений)",
+                    "parts": [
+                        {
+                            "values": [
+                                480,
+                                840,
+                                1200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "120% силы умений",
+                            "values": [
+                                1.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                30000
+            ],
+            "targeting": "area",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 8,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "УпП",
+        "Взрывной"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.02443
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "GangplankBasicAttack",
+            "probability": 1,
+            "castTime": 0.25,
+            "totalTime": 1.52
+        },
+        {
+            "kind": "critical",
+            "spell": "GangplankCritAttack"
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Ущелье призывателей"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Обучение – часть 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Обучение – часть 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Обучение – часть 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Инструмент для тренировки"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Поединок"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Арена"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Ущелье Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Кровавая Луна"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Кошмарные боты"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Снежный А.Р. У.Р.Ф."
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Все за одного"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Книга абсолютных умений"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "КОШМАРНЫЕ БОТЫ – ПРОКЛЯТИЕ ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "КОШМАРНЫЕ БОТЫ – ЗЛО ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "КОШМАРНЫЕ БОТЫ – КОШМАР ВЕЙГАРА!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Легенда о короле поро"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

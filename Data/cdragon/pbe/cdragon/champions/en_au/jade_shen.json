@@ -1,0 +1,711 @@
+{
+    "id": 60098,
+    "alias": "Jade_Shen",
+    "name": "Shen",
+    "title": "Eye of Twilight",
+    "roles": [
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60098.png",
+    "resource": "Energy",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 19,
+        "armorPerLevel": 4,
+        "attackDamage": 57.875,
+        "attackDamagePerLevel": 3.375,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.6,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 335,
+        "selectionHeight": 175,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_ShenPassive",
+            "name": "Ki Strike",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_kistrike.png",
+            "ranks": 1,
+            "cooldown": [
+                11
+            ],
+            "summary": "Periodically, Shen's next attack deals bonus damage. Each time Shen attacks a minion, monster, or champion, Ki Strike's cooldown is reduced.",
+            "description": "Every 9 seconds, Shen's next basic attack restores 10/20/30 (level 1/7/13) Energy and deals an addtional 8–76 (level 1–18) (+10% bonus health) magic damage. Each time Shen attacks a minion, monster, or champion, Shen's passive Cooldown is reduced by 1 second.",
+            "markup": "Every <number of=\"PassiveCooldown\">9</number> seconds, Shen's next basic attack restores <number of=\"{f1de9730}\">10/20/30 (level 1/7/13)</number> Energy and deals an addtional <magicDamage><number of=\"{5abc5b7f}\">8–76 (level 1–18) (+10% bonus health)</number> magic damage</magicDamage>. Each time Shen attacks a minion, monster, or champion, Shen's passive Cooldown is reduced by <number of=\"CooldownReduction\">1</number> second.",
+            "values": {
+                "CooldownReduction": [
+                    1
+                ],
+                "HealthPercentDamageMod": [
+                    0.1
+                ],
+                "PassiveCooldown": [
+                    9
+                ]
+            },
+            "formulas": {
+                "{5abc5b7f}": {
+                    "text": "8–76 (level 1–18) (+10% bonus health)",
+                    "parts": [
+                        {
+                            "levels": [
+                                8,
+                                12,
+                                16,
+                                20,
+                                24,
+                                28,
+                                32,
+                                36,
+                                40,
+                                44,
+                                48,
+                                52,
+                                56,
+                                60,
+                                64,
+                                68,
+                                72,
+                                76
+                            ]
+                        },
+                        {
+                            "by": "bonus health",
+                            "text": "10% bonus health",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "{f1de9730}": {
+                    "text": "10/20/30 (level 1/7/13)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                10,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                20,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30,
+                                30
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_ShenQ",
+            "name": "Vorpal Blade",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_vorpalblade.png",
+            "ranks": 5,
+            "cooldown": [
+                6,
+                5.5,
+                5,
+                4.5,
+                4
+            ],
+            "cost": [
+                60
+            ],
+            "costText": "60 Energy",
+            "range": [
+                475
+            ],
+            "summary": "Damages target unit and life taps him, healing allies that attack the target.",
+            "description": "Shen throws a vorpal blade, dealing 60/100/140/180/220 (+60% AP) magic damage to target unit, marking them for 5 seconds. Allied spells and attacks against this target heal them for 6/10/14/18/22 (+1.5% max health) over 3 seconds. Killing an enemy with this Ability restores 2/3.33/4.67/6/7.33 (+0.5% max health) Health instantly instead.",
+            "markup": "Shen throws a vorpal blade, dealing <magicDamage><number of=\"{bea6a524}\">60/100/140/180/220 (+60% AP)</number> magic damage</magicDamage> to target unit, marking them for <number of=\"MarkDuration_Jade\">5</number> seconds. Allied spells and attacks against this target heal them for <healing><number of=\"{3a1fcf2b}\">6/10/14/18/22 (+1.5% max health)</number></healing> over <number of=\"HealDuration_Jade\">3</number> seconds. Killing an enemy with this Ability restores <healing><number of=\"{01153b5e}\">2/3.33/4.67/6/7.33 (+0.5% max health)</number> Health</healing> instantly instead.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Base Heal Amount",
+                    "text": "6/10/14/18/22"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "6/5.5/5/4.5/4"
+                }
+            ],
+            "values": {
+                "APRatio_Jade": [
+                    0.6
+                ],
+                "BaseDamage_Jade": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "BaseHealAmount_Jade": [
+                    6,
+                    10,
+                    14,
+                    18,
+                    22
+                ],
+                "HealDuration_Jade": [
+                    3
+                ],
+                "HealthPercentBonus_Jade": [
+                    0.015
+                ],
+                "InstantHealMod": [
+                    0.33333
+                ],
+                "MarkDuration_Jade": [
+                    5
+                ]
+            },
+            "formulas": {
+                "{01153b5e}": {
+                    "text": "2/3.33/4.67/6/7.33 (+0.5% max health)",
+                    "parts": [
+                        {
+                            "values": [
+                                1.99998,
+                                3.3333,
+                                4.66662,
+                                5.99994,
+                                7.33326
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "0.5% max health",
+                            "values": [
+                                0.00499995
+                            ]
+                        }
+                    ]
+                },
+                "{3a1fcf2b}": {
+                    "text": "6/10/14/18/22 (+1.5% max health)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                10,
+                                14,
+                                18,
+                                22
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "1.5% max health",
+                            "values": [
+                                0.015
+                            ]
+                        }
+                    ]
+                },
+                "{bea6a524}": {
+                    "text": "60/100/140/180/220 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_ShenQ",
+                    "speed": 1500,
+                    "castRange": [
+                        475
+                    ]
+                }
+            ],
+            "castRange": [
+                475
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_ShenW",
+            "name": "Feint",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_feint.png",
+            "ranks": 5,
+            "cooldown": [
+                9,
+                8,
+                7,
+                6,
+                5
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Energy",
+            "range": [
+                20
+            ],
+            "summary": "Shen shields himself, absorbing incoming damage for a few seconds.",
+            "description": "Shen grants himself 60/100/140/180/220 (+60% AP) Shield for 3 seconds. While this Ability holds, his attacks reduce Ki Strike's Cooldown by an additional 1 second.",
+            "markup": "Shen grants himself <shield><number of=\"TotalShieldAmount\">60/100/140/180/220 (+60% AP)</number> Shield</shield> for <number of=\"ShieldDuration\">3</number> seconds. While this Ability holds, his attacks reduce <keywordMajor>Ki Strike's</keywordMajor> Cooldown by an additional <number of=\"PassiveCooldownReduction\">1</number> second.",
+            "levelUp": [
+                {
+                    "name": "Damage Blocked",
+                    "text": "60/100/140/180/220"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "9/8/7/6/5"
+                }
+            ],
+            "values": {
+                "APShieldMod": [
+                    0.6
+                ],
+                "BaseShieldAmount": [
+                    60,
+                    100,
+                    140,
+                    180,
+                    220
+                ],
+                "PassiveCooldownReduction": [
+                    1
+                ],
+                "ShieldDuration": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalShieldAmount": {
+                    "text": "60/100/140/180/220 (+60% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                100,
+                                140,
+                                180,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% AP",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                20
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_ShenE",
+            "name": "Shadow Dash",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_shadowdash.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                14,
+                12,
+                10,
+                8
+            ],
+            "cost": [
+                120
+            ],
+            "costText": "120 Energy",
+            "range": [
+                575
+            ],
+            "summary": "Shen dashes rapidly toward a target location, taunting enemy champions he encounters and dealing minor damage.",
+            "description": "Shen dashes, Taunting for 1.5 second(s) and dealing 50/85/120/155/190 (+50% AP) magic damage on collision with enemy champions. Taunted champions are forced to attack Shen and deal 50% reduced physical damage. Restores 40 Energy per champion affected.",
+            "markup": "Shen dashes, <status>Taunting</status> for <number of=\"TauntDuration\">1.5</number> second(s) and dealing <magicDamage><number of=\"{05bf97a8}\">50/85/120/155/190 (+50% AP)</number> magic damage</magicDamage> on collision with enemy champions. <status>Taunted</status> champions are forced to attack Shen and deal <number of=\"PhysDamageReductionRatio\" times=\"100\" unit=\"%\">50%</number> reduced physical damage. Restores <keywordMajor><number of=\"EnergyRestore\">40</number> Energy</keywordMajor> per champion affected.",
+            "levelUp": [
+                {
+                    "name": "Cooldown",
+                    "text": "16/14/12/10/8"
+                },
+                {
+                    "name": "Damage Dealt",
+                    "text": "50/85/120/155/190"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    50,
+                    85,
+                    120,
+                    155,
+                    190
+                ],
+                "CollisionPadding": [
+                    15
+                ],
+                "DashBonusSpeed": [
+                    800
+                ],
+                "EndRadius": [
+                    200
+                ],
+                "EnergyRestore": [
+                    40
+                ],
+                "MaximumDistance": [
+                    575
+                ],
+                "MinimumDistance": [
+                    300
+                ],
+                "PhysDamageReductionRatio": [
+                    0.5
+                ],
+                "StartRadius": [
+                    150
+                ],
+                "TauntDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "{05bf97a8}": {
+                    "text": "50/85/120/155/190 (+50% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                85,
+                                120,
+                                155,
+                                190
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% AP",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                575
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_ShenR",
+            "name": "Stand United",
+            "icon": "game/assets/ux/jade/s3icons/samesized/shen_standunited.png",
+            "ranks": 3,
+            "cooldown": [
+                200,
+                180,
+                160
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "Shen shields target allied champion from incoming damage, and soon after teleports to their location.",
+            "description": "Shen grants an allied champion 250/550/850 (+135% AP) Shield for 5 seconds. After channeling for 3 seconds, Shen Teleports to his ally's location.",
+            "markup": "Shen grants an allied champion <shield><number of=\"TotalShield\">250/550/850 (+135% AP)</number> Shield</shield> for <number of=\"ShieldDuration\">5</number> seconds. After channeling for <number of=\"ChannelDuration\">3</number> seconds, Shen Teleports to his ally's location.",
+            "levelUp": [
+                {
+                    "name": "Shield Health",
+                    "text": "250/550/850"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "200/180/160"
+                }
+            ],
+            "values": {
+                "ArrivalCheckRadiusInvisible": [
+                    600
+                ],
+                "ArrivalCheckRadiusVisible": [
+                    2000
+                ],
+                "ArrivalPersonalSpace": [
+                    175
+                ],
+                "BaseShieldAmount": [
+                    250,
+                    550,
+                    850
+                ],
+                "ChannelDuration": [
+                    3
+                ],
+                "ShieldAPRatio": [
+                    1.35
+                ],
+                "ShieldDuration": [
+                    5
+                ]
+            },
+            "formulas": {
+                "TotalShield": {
+                    "text": "250/550/850 (+135% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                250,
+                                550,
+                                850
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "135% AP",
+                            "values": [
+                                1.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "channel": [
+                3
+            ],
+            "castRange": [
+                25000
+            ],
+            "isChannel": true,
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "mixed",
+    "difficulty": 1,
+    "style": 5,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 3,
+        "mobility": 2,
+        "utility": 3
+    },
+    "tags": [
+        "Ally Protection",
+        "Duelist"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_ShenBasicAttack",
+            "probability": 0.5,
+            "castTime": 0.26666,
+            "totalTime": 1.536
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_ShenCritAttack"
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_ShenBasicAttack2",
+            "probability": 0.5
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Practice Tool"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

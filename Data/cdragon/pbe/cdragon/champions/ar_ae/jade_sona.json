@@ -1,0 +1,800 @@
+{
+    "id": 60037,
+    "alias": "Jade_Sona",
+    "name": "سونا",
+    "title": "خبيرة الأوتار",
+    "roles": [
+        "support",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60037.png",
+    "resource": "المانا",
+    "stats": {
+        "acquisitionRange": 800,
+        "armor": 15.3,
+        "armorPerLevel": 3.3,
+        "attackDamage": 50,
+        "attackDamagePerLevel": 3,
+        "attackRange": 550,
+        "attackSpeed": 0.644,
+        "attackSpeedPerLevel": 2.3,
+        "attackSpeedRatio": 0.644,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 450,
+        "healthPerLevel": 70,
+        "healthRegen": 1.01,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "mana": 310,
+        "manaPerLevel": 45,
+        "manaRegen": 1.53,
+        "manaRegenPerLevel": 0.13,
+        "moveSpeed": 330,
+        "selectionHeight": 145,
+        "selectionRadius": 110
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_SonaPassive",
+            "name": "وتر القوة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_powerchordcharged.png",
+            "ranks": 1,
+            "summary": "كل بضع تعويذات، يلحق هجوم سونا التالي ضرر سحر إضافيًا ويجعل هدفها يلحق ضررًا أقل لبضع ثوانٍ.",
+            "description": "بعد إلقاء 3 من التعويذات، يلحق الهجوم الأساسي التالي 36–240 (المستوى 1–18) ضرر سحر إضافي ويجعل هدفها يلحق ضررًا مخفضًا بنسبة 30% لمدة 3ث.\nتستمر الهالات لمدة 2ث بعد إيقاف التفعيل.",
+            "markup": "بعد إلقاء <number of=\"PowerChordPassiveCountMax\">3</number> من التعويذات، يلحق الهجوم الأساسي التالي <magicDamage><number of=\"PowerChordDamage\">36–240 (المستوى 1–18)</number> ضرر سحر إضافي</magicDamage> ويجعل هدفها يلحق ضررًا مخفضًا بنسبة <number of=\"DamageDebuff\" unit=\"%\">30%</number> لمدة <number of=\"DebuffDuration\">3</number>ث.<br><br>تستمر <keywordMajor>الهالات</keywordMajor> لمدة <number of=\"AuraPersistDuration\">2</number>ث بعد إيقاف التفعيل.",
+            "values": {
+                "AuraPersistDuration": [
+                    2
+                ],
+                "DamageDebuff": [
+                    30
+                ],
+                "DebuffDuration": [
+                    3
+                ],
+                "GlobalCooldown": [
+                    2
+                ],
+                "PowerChordPassiveCountMax": [
+                    3
+                ]
+            },
+            "formulas": {
+                "PowerChordDamage": {
+                    "text": "36–240 (المستوى 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                36,
+                                48,
+                                60,
+                                72,
+                                84,
+                                96,
+                                108,
+                                120,
+                                132,
+                                144,
+                                156,
+                                168,
+                                180,
+                                192,
+                                204,
+                                216,
+                                228,
+                                240
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "Jade_SonaPassive_Missile",
+                    "speed": 1280,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_SonaQ",
+            "name": "نشيد البسالة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_hymnofvalor.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 المانا",
+            "range": [
+                825
+            ],
+            "summary": "تعزف سونا نشيد البسالة، فتمنح الأبطال الحلفاء المجاورين ضررًا وقوة قدرة إضافيين. بالإضافة إلى ذلك، يؤدي إلقاء هذه القدرة إلى إطلاق صواعق صوتية، تلحق ضرر سحر بأقرب اثنين من الأبطال المعادين أو الوحوش.",
+            "description": "هالة مستمرة: تمنح الأبطال الحلفاء القريبين 6/8/10/12/14 ضرر هجوم وقوة قدرة.\nتأثير نشط: تلحق 60/110/160/210/260 (+50% قوة القدرة) ضرر سحر بأقرب 2 من الأعداء، وتعطي الأولوية للأبطال.",
+            "markup": "<keywordMajor>هالة مستمرة:</keywordMajor> تمنح الأبطال الحلفاء القريبين <number of=\"APADBoost\">6/8/10/12/14</number> <physicalDamage>ضرر هجوم</physicalDamage> و<magicDamage>قوة قدرة</magicDamage>.<br><br><spellActive>تأثير نشط: </spellActive>تلحق <magicDamage><number of=\"TotalDamage\">60/110/160/210/260 (+50% قوة القدرة)</number> ضرر سحر</magicDamage> بأقرب <number of=\"EnemiesToHit\">2</number> من الأعداء، وتعطي الأولوية للأبطال.",
+            "levelUp": [
+                {
+                    "name": "هالة الضرر / قوة القدرة",
+                    "text": "6/8/10/12/14"
+                },
+                {
+                    "name": "الضرر",
+                    "text": "60/110/160/210/260"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APADBoost": [
+                    6,
+                    8,
+                    10,
+                    12,
+                    14
+                ],
+                "APRatio": [
+                    0.5
+                ],
+                "DamageMissile": [
+                    60,
+                    110,
+                    160,
+                    210,
+                    260
+                ],
+                "EnemiesToHit": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "60/110/160/210/260 (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                110,
+                                160,
+                                210,
+                                260
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaQ_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaQ_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaQ_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                825
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_SonaW",
+            "name": "لحن المثابرة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_ariaofperseverance.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "تعزف سونا لحن المثابرة، فتمنح الأبطال الحلفاء المجاورين دروعًا ومقاومة سحر إضافية. بالإضافة إلى ذلك، يطلق إلقاء هذه القدرة ألحانًا علاجية تعالج سونا وحليفًا مصابًا قريبًا.",
+            "description": "هالة مستمرة: تمنح الأبطال الحلفاء القريبين 8/12/16/20/24 دروع ومقاومة سحر.\nتأثير نشط: تستعيد سونا والبطل الحليف المجاور الأكثر إصابة 30/55/80/105/130 (+50% قوة القدرة) صحة.",
+            "markup": "<keywordMajor>هالة مستمرة:</keywordMajor> تمنح الأبطال الحلفاء القريبين <number of=\"ARMRBoost\">8/12/16/20/24</number> <scaleArmor>دروع</scaleArmor> و<scaleMR>مقاومة سحر</scaleMR>.<br><br><spellActive>تأثير نشط:</spellActive> تستعيد سونا والبطل الحليف المجاور الأكثر إصابة <healing><number of=\"Healing\">30/55/80/105/130 (+50% قوة القدرة)</number> صحة</healing>.",
+            "levelUp": [
+                {
+                    "name": "مقاومات الهالة",
+                    "text": "8/12/16/20/24"
+                },
+                {
+                    "name": "علاج",
+                    "text": "30/55/80/105/130"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.5
+                ],
+                "ARMRBoost": [
+                    8,
+                    12,
+                    16,
+                    20,
+                    24
+                ],
+                "Heal": [
+                    30,
+                    55,
+                    80,
+                    105,
+                    130
+                ]
+            },
+            "formulas": {
+                "Healing": {
+                    "text": "30/55/80/105/130 (+50% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                55,
+                                80,
+                                105,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% قوة القدرة",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "Jade_SonaW_Aura",
+                    "name": "لحن المثابرة",
+                    "icon": "game/assets/ux/jade/s3icons/samesized/sona_ariaofperseverancegold.png",
+                    "ranks": 5,
+                    "cooldown": [
+                        7
+                    ],
+                    "cost": [
+                        60,
+                        65,
+                        70,
+                        75,
+                        80
+                    ],
+                    "costText": "60/65/70/75/80 المانا",
+                    "range": [
+                        1000
+                    ],
+                    "summary": "تعزف سونا لحن المثابرة، فتمنح الأبطال الحلفاء المجاورين دروعًا ومقاومة سحر إضافية. بالإضافة إلى ذلك، يطلق إلقاء هذه القدرة ألحانًا علاجية تعالج سونا وحليفًا مصابًا قريبًا.",
+                    "description": "هالة مستمرة: تمنح الأبطال الحلفاء القريبين 3/6/9/12/15 دروع ومقاومة سحر.\nتأثير نشط: تستعيد سونا والبطل الحليف المجاور الأكثر إصابة 40/60/80/100/120 (+25% قوة القدرة) صحة.",
+                    "markup": "<keywordMajor>هالة مستمرة:</keywordMajor> تمنح الأبطال الحلفاء القريبين <number of=\"ARMRBoost\">3/6/9/12/15</number> <scaleArmor>دروع</scaleArmor> و<scaleMR>مقاومة سحر</scaleMR>.<br><br><spellActive>تأثير نشط:</spellActive> تستعيد سونا والبطل الحليف المجاور الأكثر إصابة <healing><number of=\"Healing\">40/60/80/100/120 (+25% قوة القدرة)</number> صحة</healing>.",
+                    "levelUp": [
+                        {
+                            "name": "مقاومات الهالة",
+                            "text": "3/6/9/12/15"
+                        },
+                        {
+                            "name": "الدروع ومقاومة السحر",
+                            "text": "3/6/9/12/15"
+                        },
+                        {
+                            "name": "علاج",
+                            "text": "40/60/80/100/120"
+                        },
+                        {
+                            "name": "تكلفة المانا",
+                            "text": "60/65/70/75/80"
+                        }
+                    ],
+                    "values": {
+                        "ARMRBoost": [
+                            3,
+                            6,
+                            9,
+                            12,
+                            15
+                        ],
+                        "Heal": [
+                            40,
+                            60,
+                            80,
+                            100,
+                            120
+                        ]
+                    },
+                    "formulas": {
+                        "Healing": {
+                            "text": "40/60/80/100/120 (+25% قوة القدرة)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        40,
+                                        60,
+                                        80,
+                                        100,
+                                        120
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "25% قوة القدرة",
+                                    "values": [
+                                        0.25
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "missiles": [
+                        {
+                            "spell": "Jade_SonaW_Attack",
+                            "speed": 1500,
+                            "castRange": [
+                                550
+                            ]
+                        },
+                        {
+                            "spell": "Jade_SonaW_AttackUpgrade",
+                            "speed": 1500,
+                            "castRange": [
+                                550
+                            ]
+                        },
+                        {
+                            "spell": "Jade_SonaW_Missile",
+                            "speed": 1300,
+                            "castRange": [
+                                10000
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        1000
+                    ],
+                    "targeting": "aroundSelf",
+                    "canCancelWindup": false
+                }
+            ],
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaW_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaW_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaW_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_SonaE",
+            "name": "ترنيمة السرعة",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_songofdiscord.png",
+            "ranks": 5,
+            "cooldown": [
+                7
+            ],
+            "cost": [
+                65,
+                70,
+                75,
+                80,
+                85
+            ],
+            "costText": "65/70/75/80/85 المانا",
+            "range": [
+                1000
+            ],
+            "summary": "تعزف سونا ترنيمة السرعة، فتمنح الحلفاء المجاورين سرعة حركة إضافية. بالإضافة إلى ذلك، يمد إلقاء هذه القدرة الحلفاء المجاورين بدفقة سرعة.",
+            "description": "هالة مستمرة: تمنح الحلفاء في الجوار 8/11/14/17/20سرعة حركة.\nتأثير نشط: تمنح الحلفاء في الجوار 6/8/10/12/14% سرعة حركة لمدة 1.5ث.",
+            "markup": "<keywordMajor>هالة مستمرة:</keywordMajor> تمنح الحلفاء في الجوار <speed><number of=\"MSBoost\">8/11/14/17/20</number>سرعة حركة</speed>.<br><br><spellActive>تأثير نشط:</spellActive> تمنح الحلفاء في الجوار <speed><number of=\"MoveSpeedMod\" times=\"100\" unit=\"%\">6/8/10/12/14%</number> سرعة حركة</speed> لمدة <number of=\"ActiveSpeedDuration\">1.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "هالة سرعة الحركة",
+                    "text": "8/11/14/17/20"
+                },
+                {
+                    "name": "سرعة الحركة",
+                    "text": "6/8/10/12/14%"
+                },
+                {
+                    "name": "تكلفة المانا",
+                    "text": "65/70/75/80/85"
+                }
+            ],
+            "values": {
+                "ActiveSpeedDuration": [
+                    1.5
+                ],
+                "MSBoost": [
+                    8,
+                    11,
+                    14,
+                    17,
+                    20
+                ],
+                "MoveSpeedMod": [
+                    0.06,
+                    0.08,
+                    0.1,
+                    0.12,
+                    0.14
+                ]
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaE_Attack",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaE_AttackUpgrade",
+                    "speed": 1500,
+                    "castRange": [
+                        550
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaE_Missile",
+                    "speed": 1300,
+                    "castRange": [
+                        10000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                1000
+            ],
+            "targeting": "aroundSelf",
+            "canMoveWhileChanneling": true,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_SonaR",
+            "name": "النغمة التصاعدية",
+            "icon": "game/assets/ux/jade/s3icons/samesized/sona_crescendo.png",
+            "ranks": 3,
+            "cooldown": [
+                170,
+                150,
+                130
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 المانا",
+            "range": [
+                900
+            ],
+            "summary": "تعزف سونا وترها الخارق، فتجبر أبطال العدو على الرقص وتلحق بهم ضرر سحر.",
+            "description": "تعزف على وترٍ بموسيقى لا تقاوم، فتلحق 150/250/350 (+70% قوة القدرة) ضرر سحر وتجبر أبطال العدو على الرقص لمدة 1.5ث.",
+            "markup": "تعزف على وترٍ بموسيقى لا تقاوم، فتلحق <magicDamage><number of=\"TotalDamage\">150/250/350 (+70% قوة القدرة)</number> ضرر سحر</magicDamage> وتجبر أبطال العدو على <status>الرقص</status> لمدة <number of=\"StunDuration\">1.5</number>ث.",
+            "levelUp": [
+                {
+                    "name": "الضرر",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "فترة التبريد",
+                    "text": "170/150/130"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.7
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "StunDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "150/250/350 (+70% قوة القدرة)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% قوة القدرة",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_SonaR",
+                    "speed": 2400,
+                    "width": 170,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "Jade_SonaRDamage",
+                    "speed": 2400,
+                    "width": 170,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "displayRange": [
+                900
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 1,
+    "style": 9,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 2
+    },
+    "tags": [
+        "حماية الحليف",
+        "إعاقة تحكم"
+    ],
+    "attack": {
+        "castTime": 0.26680326,
+        "missileSpeed": 1500
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_SonaBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_SonaCritAttack",
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_SonaBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1500,
+            "missileSpeed": 1500
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "سامنرز ريفت"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "نمط تعليمي 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "نمط تعليمي 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "نمط تعليمي 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "أداة التدريب"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "آرام"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "المواجهة"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "الحلبة"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "ريفت كلاسيك"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "القمر الدامي"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "إطلاق النار السريع"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "روبوتات الهلاك المحتوم"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "معركة الثلج ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "البطل الموحد"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "كتاب التعويذات الخارقة"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "روبوتات الهلاك"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "روبوتات الهلاك - لعنة فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "روبوتات الهلاك - شر فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "روبوتات الهلاك- هلاك فيغار!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "أسطورة ملك البورو"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

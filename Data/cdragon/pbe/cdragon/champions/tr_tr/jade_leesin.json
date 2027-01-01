@@ -1,0 +1,631 @@
+{
+    "id": 60064,
+    "alias": "Jade_LeeSin",
+    "name": "Lee Sin",
+    "title": "Kör Keşiş",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/60064.png",
+    "resource": "Enerji",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 23.7,
+        "armorPerLevel": 3.7,
+        "attackDamage": 59,
+        "attackDamagePerLevel": 3.2,
+        "attackRange": 125,
+        "attackSpeed": 0.651,
+        "attackSpeedPerLevel": 3,
+        "attackSpeedRatio": 0.651,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 513,
+        "healthPerLevel": 85,
+        "healthRegen": 1.39,
+        "healthRegenPerLevel": 0.14,
+        "magicResist": 31.25,
+        "magicResistPerLevel": 1.25,
+        "mana": 200,
+        "manaRegen": 10,
+        "moveSpeed": 350,
+        "selectionHeight": 225,
+        "selectionRadius": 102.7778
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "Jade_LeeSinPassive",
+            "name": "Artçı Rüzgâr",
+            "icon": "game/assets/ux/jade/s3icons/samesized/leesinpassive.png",
+            "ranks": 1,
+            "summary": "Lee Sin'in bir yetenek kullandıktan sonraki normal saldırıları, saldırı hızı kazandırır ve enerji iade eder.",
+            "description": "Lee Sin'in bir yetenek kullandıktan sonraki 2 normal saldırısının her biri, %40 Saldırı Hızı kazandırır ve 15 Enerji iade eder.",
+            "markup": "Lee Sin'in bir yetenek kullandıktan sonraki <number of=\"TotalHits\">2</number> normal saldırısının her biri, <attackSpeed>%<number of=\"PassiveAS\">40</number> Saldırı Hızı</attackSpeed> kazandırır ve <number of=\"EnergyPerHit\">15</number> Enerji iade eder.",
+            "values": {
+                "EnergyPerHit": [
+                    15
+                ],
+                "PassiveAS": [
+                    40
+                ],
+                "TotalHits": [
+                    2
+                ]
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "Jade_LeeSinQOne",
+            "name": "Ses Dalgası / Titreşim Darbesi",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkqone.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Enerji",
+            "range": [
+                1100
+            ],
+            "summary": "Ses Dalgası: Lee Sin isabet alan ilk rakibe hasar veren ve rakiplerinin yerini tespit eden düzensiz bir ses dalgası gönderir. Ses Dalgası isabet ederse Lee Sin, Titreşim Darbesi'ni kullanabilir.\nTitreşim Darbesi: Lee Sin, Ses Dalgası'nın isabet ettiği rakibin üstüne atılarak daha fazla hasar artı rakibin eksik canının belli bir kısmına eşdeğer miktarda hasar verir.",
+            "description": "Ses Dalgası: Lee Sin isabet alan ilk rakibe 50/80/110/140/170 (+90% ilave SG) Fiziksel Hasar veren ve rakiplerinin yerini tespit eden düzensiz bir ses dalgası gönderir. Ses Dalgası isabet ederse Lee Sin sonraki 3 saniye boyunca Titreşim Darbesi'ni kullanabilir.\nTitreşim Darbesi: Lee Sin, Ses Dalgası'nın isabet ettiği rakibin üstüne atılarak 50/80/110/140/170 (+90% ilave SG) Fiziksel Hasar artı rakibin eksik can miktarının %8 kadarına eşdeğer hasar verir.",
+            "details": "Canavarlara yönelik eksik can hasarı en fazla 400 olabilir.",
+            "markup": "<spellName>Ses Dalgası:</spellName> Lee Sin isabet alan ilk rakibe <physicalDamage><number of=\"InitialDamage\">50/80/110/140/170 (+90% ilave SG)</number> Fiziksel Hasar</physicalDamage> veren ve rakiplerinin yerini tespit eden düzensiz bir ses dalgası gönderir. <spellName>Ses Dalgası</spellName> isabet ederse Lee Sin sonraki 3 saniye boyunca <spellName>Titreşim Darbesi</spellName>'ni kullanabilir.<br><br><spellName>Titreşim Darbesi: </spellName>Lee Sin, Ses Dalgası'nın isabet ettiği rakibin üstüne atılarak <physicalDamage><number of=\"RecastDamage\">50/80/110/140/170 (+90% ilave SG)</number> Fiziksel Hasar</physicalDamage> artı rakibin eksik can miktarının %<number of=\"MissingHealthDamage\" times=\"100\">8</number> kadarına eşdeğer hasar verir.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "50/80/110/140/170"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.9
+                ],
+                "BaseDamage": [
+                    50,
+                    80,
+                    110,
+                    140,
+                    170
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "MaxMonsterHealthDamage": [
+                    400
+                ],
+                "MissingHealthDamage": [
+                    0.08
+                ],
+                "ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "50/80/110/140/170 (+90% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% ilave SG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                },
+                "RecastDamage": {
+                    "text": "50/80/110/140/170 (+90% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                80,
+                                110,
+                                140,
+                                170
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "90% ilave SG",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinQOne",
+                    "speed": 1800,
+                    "width": 60,
+                    "castRange": [
+                        1150
+                    ]
+                }
+            ],
+            "castRange": [
+                1150
+            ],
+            "displayRange": [
+                1100
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "Jade_LeeSinWOne",
+            "name": "Koruma Güdüsü / Demir İrade",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkwone.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Enerji",
+            "range": [
+                700
+            ],
+            "summary": "Koruma Güdüsü: Lee Sin hedef takım arkadaşına atılarak kendine ve ona kalkan sağlar. Lee Sin, Koruma Güdüsü'nü kullandıktan sonra Demir İrade'yi kullanabilir.\nDemir İrade: Lee Sin'in yoğun eğitimi savaşma kabiliyetini arttırarak can çalma, can emme ve zırh kazanmasını sağlar.",
+            "description": "Koruma Güdüsü: Lee Sin hedef takım arkadaşına atılarak kendine ve ona 5 saniyeliğine 40/80/120/160/200 (+80% YG) Hasar soğuran bir kalkan sağlar. Lee Sin, Koruma Güdüsü'nü kullandıktan sonraki 3 saniye içinde Demir İrade'yi kullanabilir.\nDemir İrade: Lee Sin'in yoğun eğitimi savaşma kabiliyetini arttırır. Lee Sin 5 saniyeliğine %5/9/13/17/21 Can Çalma, Can Emme ve 10/15/20/25/30 Zırh kazanır.",
+            "markup": "<spellName>Koruma Güdüsü:</spellName> Lee Sin hedef takım arkadaşına atılarak kendine ve ona <number of=\"ShieldDuration\">5</number> saniyeliğine <number of=\"ShieldAmount\">40/80/120/160/200 (+80% YG)</number> Hasar soğuran bir <shield>kalkan</shield> sağlar. Lee Sin, <spellName>Koruma Güdüsü</spellName>'nü kullandıktan sonraki <number of=\"W1ReactivateTime\">3</number> saniye içinde <spellName>Demir İrade</spellName>'yi kullanabilir.<br><br><spellName>Demir İrade:</spellName> Lee Sin'in yoğun eğitimi savaşma kabiliyetini arttırır. Lee Sin <number of=\"LifestealAndSpellVampTime\">5</number> saniyeliğine %<number of=\"LifestealAndSpellVamp\">5/9/13/17/21</number> Can Çalma, Can Emme ve <scaleArmor><number of=\"ArmorBonus\">10/15/20/25/30</number> Zırh</scaleArmor> kazanır.",
+            "levelUp": [
+                {
+                    "name": "Koruma Güdüsü Kalkan Miktarı",
+                    "text": "40/80/120/160/200"
+                },
+                {
+                    "name": "Demir İrade Can Çalma / Can Emme Yüzdesi",
+                    "text": "5/9/13/17/21%"
+                },
+                {
+                    "name": "Demir İrade Zırhı",
+                    "text": "10/15/20/25/30"
+                }
+            ],
+            "values": {
+                "ArmorBonus": [
+                    10,
+                    15,
+                    20,
+                    25,
+                    30
+                ],
+                "DashSpeed": [
+                    1350
+                ],
+                "LifestealAndSpellVamp": [
+                    5,
+                    9,
+                    13,
+                    17,
+                    21
+                ],
+                "LifestealAndSpellVampTime": [
+                    5
+                ],
+                "ShieldDuration": [
+                    5
+                ],
+                "ShieldValue": [
+                    40,
+                    80,
+                    120,
+                    160,
+                    200
+                ],
+                "W1ReactivateTime": [
+                    3
+                ]
+            },
+            "formulas": {
+                "ShieldAmount": {
+                    "text": "40/80/120/160/200 (+80% YG)",
+                    "parts": [
+                        {
+                            "values": [
+                                40,
+                                80,
+                                120,
+                                160,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% YG",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "Jade_LeeSinEOne",
+            "name": "Fırtına / Sakatla",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkeone.png",
+            "ranks": 5,
+            "cooldown": [
+                10
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Enerji",
+            "range": [
+                425
+            ],
+            "summary": "Fırtına: Lee Sin yere vurarak büyü hasarı veren ve isabet ettiği rakip birimleri açığa çıkaran bir şok dalgası oluşturur. Fırtına bir rakibe isabet ederse Lee Sin sonraki 3 saniye boyunca Sakatla yeteneğini kullanabilir.\nSakatla: Lee Sin, Fırtına'yla açığa çıkarılan yakındaki rakipleri sakatlayarak onların hareket hızını ve saldırı hızını 4 saniyeliğine azaltır. Hareket hızı ve saldırı hızı, etki süresi boyunca yavaş yavaş normale döner.",
+            "description": "Fırtına: Lee Sin yere vurarak 60/95/130/165/200 (+100% ilave SG) Büyü Hasarı veren ve isabet ettiği rakip birimleri 4 saniyeliğine açığa çıkaran bir şok dalgası oluşturur. Fırtına bir rakibe isabet ederse Lee Sin sonraki 3 saniye boyunca Sakatla'yı kullanabilir.\nSakatla: Lee Sin, Fırtına'yla açığa çıkarılan yakındaki rakipleri 4 saniyeliğine sakatlayarak onların hareket hızını ve saldırı hızını %30/37.5/45/52.5/60 azaltır. Hareket hızı ve saldırı hızı, etki süresi boyunca yavaş yavaş normale döner.",
+            "markup": "<spellName>Fırtına:</spellName> Lee Sin yere vurarak <magicDamage><number of=\"InitialDamage\">60/95/130/165/200 (+100% ilave SG)</number> Büyü Hasarı</magicDamage> veren ve isabet ettiği rakip birimleri 4 saniyeliğine açığa çıkaran bir şok dalgası oluşturur. <spellName>Fırtına</spellName> bir rakibe isabet ederse Lee Sin sonraki 3 saniye boyunca <spellName>Sakatla</spellName>'yı kullanabilir.<br><br><spellName>Sakatla:</spellName> Lee Sin, <spellName>Fırtına</spellName>'yla açığa çıkarılan yakındaki rakipleri 4 saniyeliğine sakatlayarak onların <speed>hareket hızını</speed> ve <attackSpeed>saldırı hızını</attackSpeed> %<number of=\"SlowAmount\">30/37.5/45/52.5/60</number> <status>azaltır</status>. <speed>Hareket hızı</speed> ve <attackSpeed>saldırı hızı</attackSpeed>, etki süresi boyunca yavaş yavaş normale döner.",
+            "levelUp": [
+                {
+                    "name": "Fırtına Hasarı",
+                    "text": "60/95/130/165/200"
+                },
+                {
+                    "name": "Sakatla'nın Hareket ve Saldırı Hızı Yüzdesi Azaltması",
+                    "text": "30/37.5/45/52.5/60%"
+                }
+            ],
+            "values": {
+                "E1Damage": [
+                    60,
+                    95,
+                    130,
+                    165,
+                    200
+                ],
+                "E2PercentReducion": [
+                    -0.2,
+                    -0.3,
+                    -0.4,
+                    -0.5,
+                    -0.6
+                ],
+                "ReactivateTime": [
+                    3
+                ],
+                "SlowAmount": [
+                    30,
+                    37.5,
+                    45,
+                    52.5,
+                    60
+                ],
+                "SlowDuration": [
+                    4
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60/95/130/165/200 (+100% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                95,
+                                130,
+                                165,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% ilave SG",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "Jade_LeeSinETwoMissile",
+                    "speed": 1600,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                350
+            ],
+            "displayRange": [
+                425
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "Jade_LeeSinR",
+            "name": "Ejderhanın Gazabı",
+            "icon": "game/assets/ux/jade/s3icons/samesized/blindmonkr.png",
+            "ranks": 3,
+            "cooldown": [
+                90,
+                75,
+                60
+            ],
+            "range": [
+                375
+            ],
+            "summary": "Lee Sin güçlü bir döner tekmeyle hedefini geri savurarak hedefe ve hedefin çarptığı bütün rakiplere fiziksel hasar verir. Hedefin çarptığı rakipler kısa süreliğine havaya savrulur. Lee Sin, oyuncuları harita dışına tekmelemese de bu tekniği Jesse Perring'den öğrenmiştir.",
+            "description": "Lee Sin güçlü bir döner tekmeyle bir rakip şampiyonu geri savurarak hedefe ve hedefin çarptığı bütün rakiplere 200/400/600 (+200% ilave SG) Fiziksel Hasar verir. Hedefin çarptığı rakipler kısa süreliğine havaya savrulur.",
+            "details": "Rakipleri tekmelemek için doğmuş.",
+            "markup": "Lee Sin güçlü bir döner tekmeyle bir rakip şampiyonu <status>geri savurarak</status> hedefe ve hedefin çarptığı bütün rakiplere <physicalDamage><number of=\"Damage\">200/400/600 (+200% ilave SG)</number> Fiziksel Hasar</physicalDamage> verir. Hedefin çarptığı rakipler kısa süreliğine <status>havaya savrulur</status>.",
+            "levelUp": [
+                {
+                    "name": "Hasar",
+                    "text": "200/400/600"
+                },
+                {
+                    "name": "Bekleme Süresi",
+                    "text": "90/75/60"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    200,
+                    400,
+                    600
+                ],
+                "KickDistance": [
+                    800
+                ],
+                "PercentHPCarryThrough": [
+                    12,
+                    15,
+                    18
+                ]
+            },
+            "formulas": {
+                "Damage": {
+                    "text": "200/400/600 (+200% ilave SG)",
+                    "parts": [
+                        {
+                            "values": [
+                                200,
+                                400,
+                                600
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "200% ilave SG",
+                            "values": [
+                                2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                375
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 3,
+    "style": 6,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Hareketli",
+        "Düellocu"
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "Jade_LeeSinBasicAttack",
+            "probability": 0.4,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "critical",
+            "spell": "Jade_LeeSinCritAttack",
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack3",
+            "probability": 0.2,
+            "spellSpeed": 0
+        },
+        {
+            "kind": "extra",
+            "spell": "Jade_LeeSinBasicAttack4",
+            "probability": 0.1,
+            "spellSpeed": 0
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Sihirdar Vadisi"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "1. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "2. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "3. Eğitim Bölümü"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Antrenman Modu"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Hesaplaşma"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Vadi"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Kanlı Av"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ölümcül Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Kar Savaşı RURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Birimiz Hepimiz İçin"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ulti Büyü Kitabı"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Felaket Botları"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "FELAKET BOTLARI - VEIGAR'IN LANETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "FELAKET BOTLARI - VEIGAR'IN KÖTÜLÜĞÜ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "FELAKET BOTLARI - VEIGAR'IN FELAKETİ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Poro Kralı Efsanesi"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

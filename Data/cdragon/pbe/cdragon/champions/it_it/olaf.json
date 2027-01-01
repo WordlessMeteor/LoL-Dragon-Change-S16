@@ -1,0 +1,808 @@
+{
+    "id": 2,
+    "alias": "Olaf",
+    "name": "Olaf",
+    "title": "il berserker",
+    "roles": [
+        "fighter",
+        "tank"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/2.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 35,
+        "armorPerLevel": 4.2,
+        "attackDamage": 68,
+        "attackDamagePerLevel": 4.7,
+        "attackRange": 125,
+        "attackSpeed": 0.72,
+        "attackSpeedPerLevel": 2.7,
+        "attackSpeedRatio": 0.694,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 645,
+        "healthPerLevel": 119,
+        "healthRegen": 1.3,
+        "healthRegenPerLevel": 0.12,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.05,
+        "mana": 316,
+        "manaPerLevel": 50,
+        "manaRegen": 1.5,
+        "manaRegenPerLevel": 0.12,
+        "moveSpeed": 350,
+        "selectionHeight": 191.6667,
+        "selectionRadius": 111.1111
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "OlafBerzerkerRage",
+            "name": "Rabbia del berserker",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafp.png",
+            "ranks": 1,
+            "charges": [
+                75
+            ],
+            "summary": "Olaf ottiene velocità d'attacco e rubavita in base alla sua salute mancante.",
+            "description": "Olaf ottiene fino a 50–100% (Livello 1–18) velocità d'attacco e 8–25% (Livello 1–18) rubavita, in base alla sua salute mancante.",
+            "details": "Raggiunge il massimo al 30% di salute",
+            "markup": "Olaf ottiene fino a <attackSpeed><number of=\"MaxAttackSpeed\" times=\"100\" unit=\"%\">50–100% (Livello 1–18)</number> velocità d'attacco</attackSpeed> e <number of=\"MaxLifeSteal\" times=\"100\" unit=\"%\">8–25% (Livello 1–18)</number> rubavita, in base alla sua salute mancante.",
+            "values": {
+                "AttackSpeedPerMissingHPPerc": [
+                    0.009
+                ],
+                "MaxStatsThreshold": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxAttackSpeed": {
+                    "text": "50–100% (Livello 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.521176,
+                                0.543382,
+                                0.566618,
+                                0.590882,
+                                0.616176,
+                                0.6425,
+                                0.669853,
+                                0.698235,
+                                0.727647,
+                                0.758088,
+                                0.789559,
+                                0.822059,
+                                0.855588,
+                                0.890147,
+                                0.925735,
+                                0.962353,
+                                1
+                            ]
+                        }
+                    ]
+                },
+                "MaxLifeSteal": {
+                    "text": "8–25% (Livello 1–18)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.08,
+                                0.0872,
+                                0.09475,
+                                0.10265,
+                                0.1109,
+                                0.1195,
+                                0.12845,
+                                0.13775,
+                                0.1474,
+                                0.1574,
+                                0.16775,
+                                0.17845,
+                                0.1895,
+                                0.2009,
+                                0.21265,
+                                0.22475,
+                                0.2372,
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "targeting": "self"
+        },
+        {
+            "slot": "Q",
+            "spell": "OlafAxeThrowCast",
+            "name": "Ascia turbinante",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafq.png",
+            "ranks": 5,
+            "cooldown": [
+                9
+            ],
+            "cost": [
+                50,
+                55,
+                60,
+                65,
+                70
+            ],
+            "costText": "50/55/60/65/70 Mana",
+            "range": [
+                1000
+            ],
+            "summary": "Olaf lancia un'ascia nel suolo in un punto bersaglio, infliggendo danni ai nemici colpiti lungo il suo percorso e riducendone armatura e velocità di movimento. Se Olaf raccoglie l'ascia, la ricarica dell'abilità viene azzerata.",
+            "description": "Olaf lancia un'ascia, infliggendo 70/120/170/220/270 (+100% attacco fisico bonus) danni fisici e rallentando i nemici di un 30/35/40/45/50% fino a 3 secondi (in base alla distanza percorsa). I campioni colpiti perdono un 20% di armatura per 4 secondo/i.\nSe Olaf raccoglie l'ascia, la ricarica di questa abilità si riduce a 2.5 secondi o viene del tutto rimborsata se sono passati 2.5 secondi.",
+            "details": "Infligge 20/45/70/95/120 danni bonus ai mostri.",
+            "markup": "Olaf lancia un'ascia, infliggendo <physicalDamage><number of=\"TotalDamage\">70/120/170/220/270 (+100% attacco fisico bonus)</number> danni fisici</physicalDamage> e <status>rallentando</status> i nemici di un <number of=\"SlowAmount\" times=\"100\" unit=\"%\">30/35/40/45/50%</number> fino a <number of=\"MaxSlowDuration\">3</number> secondi (in base alla distanza percorsa). I campioni colpiti perdono un <scaleArmor><number of=\"ShredAmount\" times=\"100\" unit=\"%\">20%</number> di armatura</scaleArmor> per <number of=\"DebuffDuration\">4</number> secondo/i.<br><br>Se Olaf raccoglie l'ascia, la ricarica di questa abilità si riduce a <number of=\"TooltipCDRefund\">2.5</number> secondi o viene del tutto rimborsata se sono passati <number of=\"TooltipCDRefund\">2.5</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "70/120/170/220/270"
+                },
+                {
+                    "name": "Rallentamento",
+                    "text": "30/35/40/45/50%"
+                },
+                {
+                    "name": "Danni ai mostri",
+                    "text": "20/45/70/95/120"
+                },
+                {
+                    "name": "Costo in mana",
+                    "text": "50/55/60/65/70"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    120,
+                    170,
+                    220,
+                    270
+                ],
+                "DebuffDuration": [
+                    4
+                ],
+                "MaxSlowDistance": [
+                    800
+                ],
+                "MaxSlowDuration": [
+                    3
+                ],
+                "MinSlowDistance": [
+                    400
+                ],
+                "MinSlowDuration": [
+                    1
+                ],
+                "MinimumCooldown": [
+                    2.5
+                ],
+                "MinimumRange": [
+                    425
+                ],
+                "MonsterDamage": [
+                    20,
+                    45,
+                    70,
+                    95,
+                    120
+                ],
+                "ShredAmount": [
+                    0.2
+                ],
+                "SlowAmount": [
+                    0.3,
+                    0.35,
+                    0.4,
+                    0.45,
+                    0.5
+                ]
+            },
+            "formulas": {
+                "TooltipCDRefund": {
+                    "text": "2.5",
+                    "parts": [
+                        {
+                            "values": [
+                                2.5
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/120/170/220/270 (+100% attacco fisico bonus)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                120,
+                                170,
+                                220,
+                                270
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% attacco fisico bonus",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "OlafAxeThrow",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                },
+                {
+                    "spell": "OlafAxeThrowDamage",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "OlafFrenziedStrikes",
+            "name": "Denti stretti",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafw.png",
+            "ranks": 5,
+            "cooldown": [
+                16,
+                15,
+                14,
+                13,
+                12
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "Olaf ottiene uno scudo e la sua velocità d'attacco è aumentata.",
+            "description": "Olaf ottiene 40/50/60/70/80% velocità d'attacco per 5 secondi e uno scudo da 10/40/70/100/130 più un 17.5% della salute mancante (fino a uno scudo massimo di 10/40/70/100/130 (+12.25% salute massima) con meno di 30% salute) per 2.5 secondi.",
+            "markup": "Olaf ottiene <attackSpeed><number of=\"Attackspeed\" times=\"100\" unit=\"%\">40/50/60/70/80%</number> velocità d'attacco</attackSpeed> per <number of=\"Duration\">5</number> secondi e <shield>uno scudo da <number of=\"BaseShield\">10/40/70/100/130</number> più un <number of=\"ShieldPercMissingHP\" times=\"100\" unit=\"%\">17.5%</number> della salute mancante (fino a uno scudo massimo di <number of=\"MaxShieldCalc\">10/40/70/100/130 (+12.25% salute massima)</number> con meno di <number of=\"ThresholdForMax\" times=\"100\" unit=\"%\">30%</number> salute)</shield> per <number of=\"ShieldDuration\">2.5</number> secondi.",
+            "levelUp": [
+                {
+                    "name": "Velocità d'attacco",
+                    "text": "40/50/60/70/80%"
+                },
+                {
+                    "name": "Scudo base",
+                    "text": "10/40/70/100/130"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "16/15/14/13/12"
+                }
+            ],
+            "values": {
+                "Attackspeed": [
+                    0.4,
+                    0.5,
+                    0.6,
+                    0.7,
+                    0.8
+                ],
+                "BaseShield": [
+                    10,
+                    40,
+                    70,
+                    100,
+                    130
+                ],
+                "Duration": [
+                    5
+                ],
+                "ShieldDuration": [
+                    2.5
+                ],
+                "ShieldPercMissingHP": [
+                    0.175
+                ],
+                "ThresholdForMax": [
+                    0.3
+                ]
+            },
+            "formulas": {
+                "MaxShieldCalc": {
+                    "text": "10/40/70/100/130 (+12.25% salute massima)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "health",
+                            "text": "12.25% salute massima",
+                            "values": [
+                                0.1225
+                            ]
+                        }
+                    ]
+                },
+                "ShieldCalc": {
+                    "text": "10/40/70/100/130 (+17.5% salute mancante)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                40,
+                                70,
+                                100,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "missing health",
+                            "text": "17.5% salute mancante",
+                            "values": [
+                                0.175
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                700
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "OlafRecklessStrike",
+            "name": "Attacco temerario",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafe.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10,
+                9,
+                8,
+                7
+            ],
+            "costText": "Costa 28/46/64/82/100 (+20% attacco fisico) salute",
+            "range": [
+                325
+            ],
+            "summary": "Olaf attacca con così tanta forza che infligge danni puri al suo bersaglio e a sé stesso, recuperando la salute perduta se distrugge il bersaglio.",
+            "description": "Olaf brandisce ferocemente le sue asce, infliggendo 70/115/160/205/250 (+50% attacco fisico) danni puri. Se il nemico muore, il costo di questa abilità viene rimborsato.\nGli attacchi riducono la ricarica di questa abilità di 1 secondo. I secondi diventano 2 attaccando i mostri.",
+            "details": "Il tempo di lancio cresce in base alla velocità d'attacco bonus.",
+            "markup": "Olaf brandisce ferocemente le sue asce, infliggendo <trueDamage><number of=\"TotalDamage\">70/115/160/205/250 (+50% attacco fisico)</number> danni puri</trueDamage>. Se il nemico muore, il costo di questa abilità viene rimborsato.<br><br>Gli attacchi riducono la ricarica di questa abilità di 1 secondo. I secondi diventano 2 attaccando i mostri.",
+            "levelUp": [
+                {
+                    "name": "Danni",
+                    "text": "70/115/160/205/250"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "11/10/9/8/7"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    0.5
+                ],
+                "BaseDamage": [
+                    70,
+                    115,
+                    160,
+                    205,
+                    250
+                ],
+                "BaseHealthCost": [
+                    28,
+                    46,
+                    64,
+                    82,
+                    100
+                ],
+                "Cast_Time_Attack_Speed_Cap": [
+                    125
+                ],
+                "Cast_Time_Base": [
+                    0.25
+                ],
+                "Cast_Time_Min": [
+                    0.175
+                ],
+                "ChampionRefresh": [
+                    1
+                ],
+                "HealthCostADRatio": [
+                    0.2
+                ],
+                "HealthCostPercent": [
+                    0.4
+                ],
+                "MonsterRefresh": [
+                    2
+                ]
+            },
+            "formulas": {
+                "HealthCostCalc": {
+                    "text": "28/46/64/82/100 (+20% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% attacco fisico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamage": {
+                    "text": "70/115/160/205/250 (+50% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                115,
+                                160,
+                                205,
+                                250
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "50% attacco fisico",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{fcf1daee}": {
+                    "text": "28/46/64/82/100 (+20% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                28,
+                                46,
+                                64,
+                                82,
+                                100
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "20% attacco fisico",
+                            "values": [
+                                0.2
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "castRange": [
+                325
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "OlafRagnarok",
+            "name": "Ragnarok",
+            "icon": "game/assets/characters/olaf/hud/icons2d/olafr.png",
+            "ranks": 3,
+            "cooldown": [
+                100,
+                90,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 Mana",
+            "summary": "Olaf ottiene passivamente un aumento di armatura e resistenza magica. Può attivare questa abilità per diventare immune agli effetti di controllo finché continua ad attaccare.",
+            "description": "Passiva: Olaf ottiene 10/15/20 armatura e 10/15/20 resistenza magica.\nAttiva: Olaf rimuove tutti gli effetti di immobilizzazione e impedimento su di sé e ne diventa immune per 3 secondi. Mentre è attiva, Olaf ottiene 10/20/30 (+25% attacco fisico) attacco fisico. Colpire un campione con un attacco o Attacco temerario aumenta la durata di 2.5 secondi.\nInoltre, Olaf ottiene 20/45/70% velocità di movimento verso i campioni nemici per 1 secondo/i.",
+            "markup": "<spellPassive>Passiva:</spellPassive> Olaf ottiene <scaleArmor><number of=\"Resists\">10/15/20</number> armatura</scaleArmor> e <scaleMR><number of=\"Resists\">10/15/20</number> resistenza magica</scaleMR>.<br><br><spellActive>Attiva: </spellActive>Olaf rimuove tutti gli effetti di <status>immobilizzazione</status> e <status>impedimento</status> su di sé e ne diventa immune per <number of=\"Duration\">3</number> secondi. Mentre è attiva, Olaf ottiene <scaleAD><number of=\"AD\">10/20/30 (+25% attacco fisico)</number> attacco fisico</scaleAD>. Colpire un campione con un attacco o <spellName>Attacco temerario</spellName> aumenta la durata di <number of=\"DurationExtension\">2.5</number> secondi.<br><br>Inoltre, Olaf ottiene <speed><number of=\"Haste\" times=\"100\" unit=\"%\">20/45/70%</number> velocità di movimento</speed> verso i campioni nemici per <number of=\"HasteDuration\">1</number> secondo/i.",
+            "levelUp": [
+                {
+                    "name": "Resistenza magica e armatura",
+                    "text": "10/15/20"
+                },
+                {
+                    "name": "Attacco fisico",
+                    "text": "10/20/30"
+                },
+                {
+                    "name": "Velocità di movimento",
+                    "text": "20/45/70"
+                },
+                {
+                    "name": "Ricarica",
+                    "text": "100/90/80"
+                }
+            ],
+            "values": {
+                "Duration": [
+                    3
+                ],
+                "DurationExtension": [
+                    2.5
+                ],
+                "FlatAD": [
+                    10,
+                    20,
+                    30
+                ],
+                "Haste": [
+                    0.2,
+                    0.45,
+                    0.7
+                ],
+                "HasteDuration": [
+                    1
+                ],
+                "PercentTotalADAmp": [
+                    0.25
+                ],
+                "Resists": [
+                    10,
+                    15,
+                    20
+                ]
+            },
+            "formulas": {
+                "AD": {
+                    "text": "10/20/30 (+25% attacco fisico)",
+                    "parts": [
+                        {
+                            "values": [
+                                10,
+                                20,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ad",
+                            "text": "25% attacco fisico",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "OlafRagnarokPassiveBuff",
+                    "speed": 1600,
+                    "width": 90,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 2,
+    "style": 4,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 2,
+        "durability": 2,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "Duellante",
+        "Auto-guarigione"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01565
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "OlafBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "OlafCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "OlafBasicAttack3",
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Landa degli evocatori"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial parte 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial parte 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial parte 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Strumento di allenamento"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Duelli"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Landa Classic"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Luna di Sangue"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Bot dell'apocalisse"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF sulla neve"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Uno per Tutti"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Libro delle supreme"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT DELL'APOCALISSE - LA MALEDIZIONE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT DELL'APOCALISSE - LA MALVAGITÀ DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT DELL'APOCALISSE - L'APOCALISSE DI VEIGAR!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Leggenda del Re dei Poro"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

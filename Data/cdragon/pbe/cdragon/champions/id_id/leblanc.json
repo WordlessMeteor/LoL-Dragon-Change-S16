@@ -1,0 +1,1331 @@
+{
+    "id": 7,
+    "alias": "Leblanc",
+    "name": "LeBlanc",
+    "title": "the Deceiver",
+    "roles": [
+        "assassin",
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/7.png",
+    "resource": "Mana",
+    "stats": {
+        "acquisitionRange": 525,
+        "armor": 22,
+        "armorPerLevel": 4.2,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.2,
+        "attackRange": 525,
+        "attackSpeed": 0.658,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 598,
+        "healthPerLevel": 108,
+        "healthRegen": 1.5,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 400,
+        "manaPerLevel": 25,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.16,
+        "moveSpeed": 340,
+        "selectionHeight": 85,
+        "selectionRadius": 100
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LeblancP",
+            "name": "Mirror Image",
+            "icon": "game/assets/characters/leblanc/hud/icons2d/leblancp.png",
+            "ranks": 1,
+            "cooldown": [
+                60
+            ],
+            "summary": "Ketika Health LeBlanc turun di bawah 40%, dia menjadi tak terlihat selama 1 detik dan menciptakan Mirror Image yang menghasilkan nol damage dan bertahan hingga 8 detik.",
+            "description": "Ketika Health LeBlanc turun di bawah 40%, dia menjadi Invisible selama 1 detik dan membuat versi kloning yang tidak berbahaya yang bertahan selama 8 detik. LeBlanc bisa memindahkan versi kloningnya dengan tombol \"Alt\".",
+            "details": "Unit yang Invisible tidak bisa terungkap kecuali oleh turret atau True Sight.",
+            "markup": "Ketika Health LeBlanc turun di bawah 40%, dia menjadi <keywordStealth>Invisible</keywordStealth> selama 1 detik dan membuat versi kloning yang tidak berbahaya yang bertahan selama 8 detik. LeBlanc bisa memindahkan versi kloningnya dengan tombol \"Alt\".",
+            "values": {
+                "Cooldown": [
+                    60
+                ],
+                "TooltipCooldown": [
+                    60
+                ]
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "Cooldown": [
+                            5
+                        ],
+                        "TooltipCooldown": [
+                            5
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "LeblancQ",
+            "name": "Sigil of Malice",
+            "icon": "game/assets/characters/leblanc/hud/icons2d/leblancq.png",
+            "ranks": 5,
+            "cooldown": [
+                6
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                700
+            ],
+            "summary": "LeBlanc melemparkan sigil, menghasilkan damage dan menandai target selama 3,5 detik. Menghasilkan damage dengan ability lain ke target yang ditandai akan meledakkan sigil, menghasilkan damage tambahan. Jika salah satunya mengeliminasi target, Leblanc mendapatkan kembali Mana dan sebagian Cooldown dari spell ini.",
+            "description": "LeBlanc melemparkan sigil ke musuh, menghasilkan 65/90/115/140/165 (+35% AP) magic damage dan menandainya selama 3.5 detik.\nMenghasilkan damage dengan ability lain ke target yang ditandai akan meledakkan sigil, menghasilkan 65/90/115/140/165 (+35% AP) magic damage.\nJika salah satunya mengeliminasi target, Leblanc mendapatkan kembali 100% Mana dan 30% sisa Cooldown spell ini.\nSigil awal menghasilkan tambahan 10–146 (Level 1–18) damage ke minion.",
+            "markup": "LeBlanc melemparkan sigil ke musuh, menghasilkan <magicDamage><number of=\"Damage\">65/90/115/140/165 (+35% AP)</number> magic damage</magicDamage> dan menandainya selama <number of=\"MarkDuration\">3.5</number> detik.<br><br>Menghasilkan damage dengan ability lain ke target yang ditandai akan meledakkan sigil, menghasilkan <magicDamage><number of=\"MarkDamage\">65/90/115/140/165 (+35% AP)</number> magic damage</magicDamage>.<br><br>Jika salah satunya mengeliminasi target, Leblanc mendapatkan kembali <number of=\"ManaRefund\" times=\"100\" unit=\"%\">100%</number> Mana dan <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">30%</number> sisa Cooldown spell ini.<br><br><rules>Sigil awal menghasilkan tambahan <number of=\"BonusMinionDamage\">10–146 (Level 1–18)</number> damage ke minion. </rules>",
+            "levelUp": [
+                {
+                    "name": "Damage Sigil",
+                    "text": "65/90/115/140/165"
+                },
+                {
+                    "name": "Damage Ledakan",
+                    "text": "65/90/115/140/165"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.35
+                ],
+                "BaseDamage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "BaseMarkDamage": [
+                    65,
+                    90,
+                    115,
+                    140,
+                    165
+                ],
+                "CooldownRefund": [
+                    0.3
+                ],
+                "ManaRefund": [
+                    1
+                ],
+                "MarkDuration": [
+                    3.5
+                ]
+            },
+            "formulas": {
+                "BonusMinionDamage": {
+                    "text": "10–146 (Level 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                10,
+                                18,
+                                26,
+                                34,
+                                42,
+                                50,
+                                58,
+                                66,
+                                74,
+                                82,
+                                90,
+                                98,
+                                106,
+                                114,
+                                122,
+                                130,
+                                138,
+                                146
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "65/90/115/140/165 (+35% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                },
+                "MarkDamage": {
+                    "text": "65/90/115/140/165 (+35% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                65,
+                                90,
+                                115,
+                                140,
+                                165
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "35% AP",
+                            "values": [
+                                0.35
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDamage": [
+                            105,
+                            130,
+                            155,
+                            180,
+                            205
+                        ],
+                        "CooldownRefund": [
+                            1
+                        ]
+                    },
+                    "formulas": {
+                        "Damage": {
+                            "text": "105/130/155/180/205 (+35% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        105,
+                                        130,
+                                        155,
+                                        180,
+                                        205
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "35% AP",
+                                    "values": [
+                                        0.35
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "LeBlanc melemparkan sigil ke musuh, menghasilkan 105/130/155/180/205 (+35% AP) magic damage dan menandainya selama 3.5 detik.\nMenghasilkan damage dengan ability lain ke target yang ditandai akan meledakkan sigil, menghasilkan 65/90/115/140/165 (+35% AP) magic damage.\nJika salah satunya mengeliminasi target, Leblanc mendapatkan kembali 100% Mana dan 100% sisa Cooldown spell ini.\nSigil awal menghasilkan tambahan 10–146 (Level 1–18) damage ke minion.",
+                    "markup": "LeBlanc melemparkan sigil ke musuh, menghasilkan <magicDamage><number of=\"Damage\">105/130/155/180/205 (+35% AP)</number> magic damage</magicDamage> dan menandainya selama <number of=\"MarkDuration\">3.5</number> detik.<br><br>Menghasilkan damage dengan ability lain ke target yang ditandai akan meledakkan sigil, menghasilkan <magicDamage><number of=\"MarkDamage\">65/90/115/140/165 (+35% AP)</number> magic damage</magicDamage>.<br><br>Jika salah satunya mengeliminasi target, Leblanc mendapatkan kembali <number of=\"ManaRefund\" times=\"100\" unit=\"%\">100%</number> Mana dan <number of=\"CooldownRefund\" times=\"100\" unit=\"%\">100%</number> sisa Cooldown spell ini.<br><br><rules>Sigil awal menghasilkan tambahan <number of=\"BonusMinionDamage\">10–146 (Level 1–18)</number> damage ke minion. </rules>"
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeblancQ",
+                    "speed": 2000,
+                    "castRange": [
+                        700
+                    ]
+                }
+            ],
+            "castRange": [
+                700
+            ],
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LeblancW",
+            "name": "Distortion",
+            "icon": "game/assets/characters/leblanc/hud/icons2d/leblancw.png",
+            "ranks": 5,
+            "cooldown": [
+                15,
+                13.75,
+                12.5,
+                11.25,
+                10
+            ],
+            "cost": [
+                60,
+                70,
+                80,
+                90,
+                100
+            ],
+            "costText": "60/70/80/90/100 Mana",
+            "range": [
+                600
+            ],
+            "summary": "LeBlanc melakukan dash ke satu lokasi, menghasilkan damage ke musuh di sekitar tujuannya. Dalam 4 detik berikutnya, mengaktifkan Distortion lagi untuk mengembalikan LeBlanc ke lokasi awal.",
+            "description": "LeBlanc melakukan dash lalu menghasilkan 75/115/155/195/235 (+90% AP) magic damage ke musuh di sekitar. Dalam 4 detik setelah dash, LeBlanc bisa Recast.\nRecast: LeBlanc kembali ke lokasi awalnya.",
+            "markup": "LeBlanc melakukan dash lalu menghasilkan <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+90% AP)</number> magic damage</magicDamage> ke musuh di sekitar. Dalam <number of=\"SnapbackTimeAllowed\">4</number> detik setelah dash, LeBlanc bisa <recast>Recast</recast>.<br><br><recast>Recast:</recast> LeBlanc kembali ke lokasi awalnya.",
+            "levelUp": [
+                {
+                    "name": "Damage",
+                    "text": "75/115/155/195/235"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "15/13.75/12.5/11.25/10"
+                },
+                {
+                    "name": "Mana Cost",
+                    "text": "60/70/80/90/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    75,
+                    115,
+                    155,
+                    195,
+                    235
+                ],
+                "SnapbackDelay": [
+                    0.2
+                ],
+                "SnapbackQueueWindow": [
+                    0.2
+                ],
+                "SnapbackTimeAllowed": [
+                    4
+                ],
+                "SpellMaxRange": [
+                    600
+                ],
+                "WAPRatio": [
+                    0.9
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "75/115/155/195/235 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                75,
+                                115,
+                                155,
+                                195,
+                                235
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "WAPRatio": [
+                            0.7
+                        ]
+                    },
+                    "formulas": {
+                        "TotalDamage": {
+                            "text": "75/115/155/195/235 (+70% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        75,
+                                        115,
+                                        155,
+                                        195,
+                                        235
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "70% AP",
+                                    "values": [
+                                        0.7
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "LeBlanc melakukan dash lalu menghasilkan 75/115/155/195/235 (+70% AP) magic damage ke musuh di sekitar. Dalam 4 detik setelah dash, LeBlanc bisa Recast.\nRecast: LeBlanc kembali ke lokasi awalnya.",
+                    "markup": "LeBlanc melakukan dash lalu menghasilkan <magicDamage><number of=\"TotalDamage\">75/115/155/195/235 (+70% AP)</number> magic damage</magicDamage> ke musuh di sekitar. Dalam <number of=\"SnapbackTimeAllowed\">4</number> detik setelah dash, LeBlanc bisa <recast>Recast</recast>.<br><br><recast>Recast:</recast> LeBlanc kembali ke lokasi awalnya."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "W",
+                    "spell": "LeblancWReturn",
+                    "name": "Distortion Return",
+                    "icon": "game/assets/characters/leblanc/hud/icons2d/leblancwreturn.png",
+                    "ranks": 5,
+                    "range": [
+                        25000
+                    ],
+                    "description": "LeBlanc kembali ke penanda kuningnya.",
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "queueThreshold": 0.3,
+                    "targeting": "location"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                600
+            ],
+            "queueThreshold": 0.5,
+            "targeting": "area",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LeblancE",
+            "name": "Ethereal Chains",
+            "icon": "game/assets/characters/leblanc/hud/icons2d/leblance.png",
+            "ranks": 5,
+            "cooldown": [
+                14,
+                13.25,
+                12.5,
+                11.75,
+                11
+            ],
+            "cost": [
+                50
+            ],
+            "costText": "50 Mana",
+            "range": [
+                925
+            ],
+            "summary": "LeBlanc melontarkan rantai yang membelenggu musuh pertama yang terkena hit. Jika target tetap terbelenggu selama 1,5 detik, LeBlanc menerapkan root dan menghasilkan damage tambahan.",
+            "description": "LeBlanc meluncurkan rantai yang membelenggu musuh pertama yang kena, menghasilkan 50/70/90/110/130 (+40% AP) magic damage dan memberikan True Sight.\nJika mereka tetap terbelenggu selama 1.5 detik, LeBlanc menerapkan Root selama 1.5 detik dan menghasilkan 80/120/160/200/240 (+85% AP) magic damage tambahan.",
+            "markup": "LeBlanc meluncurkan rantai yang membelenggu musuh pertama yang kena, menghasilkan <magicDamage><number of=\"InitialDamage\">50/70/90/110/130 (+40% AP)</number> magic damage</magicDamage> dan memberikan <keywordStealth>True Sight</keywordStealth>.<br><br>Jika mereka tetap terbelenggu selama <number of=\"TetherDuration\">1.5</number> detik, LeBlanc menerapkan <status>Root</status> selama <number of=\"RootDuration\">1.5</number> detik dan menghasilkan <magicDamage><number of=\"DelayedDamage\">80/120/160/200/240 (+85% AP)</number> magic damage</magicDamage> tambahan.",
+            "levelUp": [
+                {
+                    "name": "Damage Chain",
+                    "text": "50/70/90/110/130"
+                },
+                {
+                    "name": "Damage Root",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "14/13.25/12.5/11.75/11"
+                }
+            ],
+            "values": {
+                "BaseDelayedDamage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "BaseInitialDamage": [
+                    50,
+                    70,
+                    90,
+                    110,
+                    130
+                ],
+                "DelayedAPRatio": [
+                    0.85
+                ],
+                "InitialAPRatio": [
+                    0.4
+                ],
+                "RootDuration": [
+                    1.5
+                ],
+                "TetherDistance": [
+                    865
+                ],
+                "TetherDuration": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "DelayedDamage": {
+                    "text": "80/120/160/200/240 (+85% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% AP",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "InitialDamage": {
+                    "text": "50/70/90/110/130 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                70,
+                                90,
+                                110,
+                                130
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BaseDelayedDamage": [
+                            100,
+                            140,
+                            180,
+                            220,
+                            260
+                        ]
+                    },
+                    "formulas": {
+                        "DelayedDamage": {
+                            "text": "100/140/180/220/260 (+85% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        100,
+                                        140,
+                                        180,
+                                        220,
+                                        260
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "85% AP",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "LeBlanc meluncurkan rantai yang membelenggu musuh pertama yang kena, menghasilkan 50/70/90/110/130 (+40% AP) magic damage dan memberikan True Sight.\nJika mereka tetap terbelenggu selama 1.5 detik, LeBlanc menerapkan Root selama 1.5 detik dan menghasilkan 100/140/180/220/260 (+85% AP) magic damage tambahan.",
+                    "markup": "LeBlanc meluncurkan rantai yang membelenggu musuh pertama yang kena, menghasilkan <magicDamage><number of=\"InitialDamage\">50/70/90/110/130 (+40% AP)</number> magic damage</magicDamage> dan memberikan <keywordStealth>True Sight</keywordStealth>.<br><br>Jika mereka tetap terbelenggu selama <number of=\"TetherDuration\">1.5</number> detik, LeBlanc menerapkan <status>Root</status> selama <number of=\"RootDuration\">1.5</number> detik dan menghasilkan <magicDamage><number of=\"DelayedDamage\">100/140/180/220/260 (+85% AP)</number> magic damage</magicDamage> tambahan."
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LeblancEMissile",
+                    "speed": 1750,
+                    "width": 55,
+                    "castRange": [
+                        950
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                925
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LeblancR",
+            "name": "Mimic",
+            "icon": "game/assets/characters/leblanc/hud/icons2d/leblancr.png",
+            "ranks": 3,
+            "cooldown": [
+                45,
+                35,
+                25
+            ],
+            "costText": "Tanpa Biaya",
+            "charges": [
+                2
+            ],
+            "recharge": [
+                5
+            ],
+            "range": [
+                25000
+            ],
+            "summary": "LeBlanc menggunakan versi tiruan dari salah satu spell dasarnya.",
+            "description": "LeBlanc meniru Ability terakhirnya dan menggunakannya lagi. Ability tiruan menghasilkan damage yang ditingkatkan.\nSigil of Malice tiruan menghasilkan 70/150/230 (+40% AP) magic damage saat diterapkan dan 140/300/460 (+80% AP) magic damage saat digunakan.\nDistortion tiruan menghasilkan 150/315/480 (+90% AP) magic damage.\nEthereal Chains tiruan menghasilkan 70/150/230 (+40% AP) magic damage saat membelenggu dan 140/300/460 (+85% AP) magic damage saat menerapkan Root.",
+            "markup": "LeBlanc meniru Ability terakhirnya dan menggunakannya lagi. Ability tiruan menghasilkan damage yang ditingkatkan.<br><br><spellName>Sigil of Malice tiruan</spellName> menghasilkan <magicDamage><number of=\"RQ1Damage\">70/150/230 (+40% AP)</number> magic damage</magicDamage> saat diterapkan dan <magicDamage><number of=\"RQ2Damage\">140/300/460 (+80% AP)</number> magic damage</magicDamage> saat digunakan.<br><spellName>Distortion tiruan</spellName> menghasilkan <magicDamage><number of=\"RWDamage\">150/315/480 (+90% AP)</number> magic damage</magicDamage>.<br><spellName>Ethereal Chains tiruan</spellName> menghasilkan <magicDamage><number of=\"RE1Damage\">70/150/230 (+40% AP)</number> magic damage</magicDamage> saat membelenggu dan <magicDamage><number of=\"RE2Damage\">140/300/460 (+85% AP)</number> magic damage</magicDamage> saat menerapkan <status>Root</status>.",
+            "levelUp": [
+                {
+                    "name": "Damage Tiruan Sigil of Malice / Ethereal Chains",
+                    "text": "70/150/230"
+                },
+                {
+                    "name": "Damage Tiruan Mark / Root",
+                    "text": "140/300/460"
+                },
+                {
+                    "name": "Damage Tiruan Distortion",
+                    "text": "150/315/480"
+                },
+                {
+                    "name": "Cooldown",
+                    "text": "45/35/25"
+                }
+            ],
+            "values": {
+                "RE1Base": [
+                    70,
+                    150,
+                    230
+                ],
+                "RE2Base": [
+                    140,
+                    300,
+                    460
+                ],
+                "RQ1Base": [
+                    70,
+                    150,
+                    230
+                ],
+                "RQ1RE1BaseAPRatio": [
+                    0.4
+                ],
+                "RQ2Base": [
+                    140,
+                    300,
+                    460
+                ],
+                "RQMarkDuration": [
+                    3.5
+                ],
+                "RWBase": [
+                    150,
+                    315,
+                    480
+                ]
+            },
+            "formulas": {
+                "RE1Damage": {
+                    "text": "70/150/230 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                150,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "RE2Damage": {
+                    "text": "140/300/460 (+85% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                300,
+                                460
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "85% AP",
+                            "values": [
+                                0.85
+                            ]
+                        }
+                    ]
+                },
+                "RQ1Damage": {
+                    "text": "70/150/230 (+40% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                150,
+                                230
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "40% AP",
+                            "values": [
+                                0.4
+                            ]
+                        }
+                    ]
+                },
+                "RQ2Damage": {
+                    "text": "140/300/460 (+80% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                140,
+                                300,
+                                460
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% AP",
+                            "values": [
+                                0.8
+                            ]
+                        }
+                    ]
+                },
+                "RWDamage": {
+                    "text": "150/315/480 (+90% AP)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                315,
+                                480
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "90% AP",
+                            "values": [
+                                0.9
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "RE1Base": [
+                            90,
+                            160,
+                            230
+                        ],
+                        "RQ1Base": [
+                            90,
+                            160,
+                            230
+                        ],
+                        "RQ1RE1BaseAPRatio": [
+                            0.5
+                        ]
+                    },
+                    "formulas": {
+                        "RE1Damage": {
+                            "text": "90/160/230 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        160,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "RQ1Damage": {
+                            "text": "90/160/230 (+50% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        90,
+                                        160,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% AP",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "LeBlanc meniru Ability terakhirnya dan menggunakannya lagi. Ability tiruan menghasilkan damage yang ditingkatkan.\nSigil of Malice tiruan menghasilkan 90/160/230 (+50% AP) magic damage saat diterapkan dan 140/300/460 (+80% AP) magic damage saat digunakan.\nDistortion tiruan menghasilkan 150/315/480 (+90% AP) magic damage.\nEthereal Chains tiruan menghasilkan 90/160/230 (+50% AP) magic damage saat membelenggu dan 140/300/460 (+85% AP) magic damage saat menerapkan Root.",
+                    "markup": "LeBlanc meniru Ability terakhirnya dan menggunakannya lagi. Ability tiruan menghasilkan damage yang ditingkatkan.<br><br><spellName>Sigil of Malice tiruan</spellName> menghasilkan <magicDamage><number of=\"RQ1Damage\">90/160/230 (+50% AP)</number> magic damage</magicDamage> saat diterapkan dan <magicDamage><number of=\"RQ2Damage\">140/300/460 (+80% AP)</number> magic damage</magicDamage> saat digunakan.<br><spellName>Distortion tiruan</spellName> menghasilkan <magicDamage><number of=\"RWDamage\">150/315/480 (+90% AP)</number> magic damage</magicDamage>.<br><spellName>Ethereal Chains tiruan</spellName> menghasilkan <magicDamage><number of=\"RE1Damage\">90/160/230 (+50% AP)</number> magic damage</magicDamage> saat membelenggu dan <magicDamage><number of=\"RE2Damage\">140/300/460 (+85% AP)</number> magic damage</magicDamage> saat menerapkan <status>Root</status>."
+                }
+            },
+            "shapes": [
+                {
+                    "slot": "R",
+                    "spell": "LeblancRE",
+                    "name": "Mimic: Ethereal Chains",
+                    "icon": "game/assets/characters/leblanc/hud/icons2d/leblancre.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        45,
+                        35,
+                        25
+                    ],
+                    "range": [
+                        925
+                    ],
+                    "description": "LeBlanc meniru Ethereal Chains, menghasilkan 70/150/230 (+40% AP) magic damage saat membelenggu dan 140/300/460 (+85% AP) magic damage saat menerapkan Root.",
+                    "markup": "LeBlanc meniru <spellName>Ethereal Chains</spellName>, menghasilkan <magicDamage><number of=\"LeblancR:RE1Damage\">70/150/230 (+40% AP)</number> magic damage</magicDamage> saat membelenggu dan <magicDamage><number of=\"LeblancR:RE2Damage\">140/300/460 (+85% AP)</number> magic damage</magicDamage> saat menerapkan <status>Root</status>.",
+                    "formulas": {
+                        "LeblancR:RE1Damage": {
+                            "text": "70/150/230 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        150,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeblancR:RE2Damage": {
+                            "text": "140/300/460 (+85% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        300,
+                                        460
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "85% AP",
+                                    "values": [
+                                        0.85
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "CHERRY": {
+                            "values": {},
+                            "formulas": {
+                                "LeblancR:RE1Damage": {
+                                    "text": "90/160/230 (+50% AP)",
+                                    "parts": [
+                                        {
+                                            "values": [
+                                                90,
+                                                160,
+                                                230
+                                            ]
+                                        },
+                                        {
+                                            "by": "ap",
+                                            "text": "50% AP",
+                                            "values": [
+                                                0.5
+                                            ]
+                                        }
+                                    ]
+                                }
+                            },
+                            "description": "LeBlanc meniru Ethereal Chains, menghasilkan 90/160/230 (+50% AP) magic damage saat membelenggu dan 140/300/460 (+85% AP) magic damage saat menerapkan Root.",
+                            "markup": "LeBlanc meniru <spellName>Ethereal Chains</spellName>, menghasilkan <magicDamage><number of=\"LeblancR:RE1Damage\">90/160/230 (+50% AP)</number> magic damage</magicDamage> saat membelenggu dan <magicDamage><number of=\"LeblancR:RE2Damage\">140/300/460 (+85% AP)</number> magic damage</magicDamage> saat menerapkan <status>Root</status>."
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "LeblancREMissile",
+                            "speed": 1750,
+                            "width": 55,
+                            "castRange": [
+                                950
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        10000
+                    ],
+                    "displayRange": [
+                        925
+                    ],
+                    "targeting": "location",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "R",
+                    "spell": "LeblancRQ",
+                    "name": "Mimic: Sigil of Malice",
+                    "icon": "game/assets/characters/leblanc/hud/icons2d/leblancrq.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        45,
+                        35,
+                        25
+                    ],
+                    "range": [
+                        700
+                    ],
+                    "description": "LeBlanc meniru Sigil of Malice, menghasilkan 70/150/230 (+40% AP) magic damage saat diterapkan, dan 140/300/460 (+80% AP) magic damage saat digunakan.\nJika salah satunya mengeliminasi target, LeBlanc mendapatkan kembali 100% Mana dan 30% sisa Cooldown spell ini.\nSigil menghasilkan tambahan 10–146 (Level 1–18) damage ke minion.",
+                    "markup": "LeBlanc meniru <spellName>Sigil of Malice</spellName>, menghasilkan <magicDamage><number of=\"LeblancR:RQ1Damage\">70/150/230 (+40% AP)</number> magic damage</magicDamage> saat diterapkan, dan <magicDamage><number of=\"LeblancR:RQ2Damage\">140/300/460 (+80% AP)</number> magic damage</magicDamage> saat digunakan.<br><br>Jika salah satunya mengeliminasi target, LeBlanc mendapatkan kembali <number of=\"LeblancQ:ManaRefund\" times=\"100\" unit=\"%\">100%</number> Mana dan <number of=\"LeblancQ:CooldownRefund\" times=\"100\" unit=\"%\">30%</number> sisa Cooldown spell ini.<br><br><rules>Sigil menghasilkan tambahan <number of=\"LeblancQ:BonusMinionDamage\">10–146 (Level 1–18)</number> damage ke minion. </rules>",
+                    "formulas": {
+                        "LeblancQ:BonusMinionDamage": {
+                            "text": "10–146 (Level 1–18)",
+                            "parts": [
+                                {
+                                    "levels": [
+                                        10,
+                                        18,
+                                        26,
+                                        34,
+                                        42,
+                                        50,
+                                        58,
+                                        66,
+                                        74,
+                                        82,
+                                        90,
+                                        98,
+                                        106,
+                                        114,
+                                        122,
+                                        130,
+                                        138,
+                                        146
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeblancQ:CooldownRefund": {
+                            "text": "0.3",
+                            "parts": [
+                                {
+                                    "values": [
+                                        0.3
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeblancQ:ManaRefund": {
+                            "text": "1",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeblancR:RQ1Damage": {
+                            "text": "70/150/230 (+40% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        70,
+                                        150,
+                                        230
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "40% AP",
+                                    "values": [
+                                        0.4
+                                    ]
+                                }
+                            ]
+                        },
+                        "LeblancR:RQ2Damage": {
+                            "text": "140/300/460 (+80% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        140,
+                                        300,
+                                        460
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "80% AP",
+                                    "values": [
+                                        0.8
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "modes": {
+                        "CHERRY": {
+                            "values": {},
+                            "formulas": {
+                                "LeblancQ:CooldownRefund": {
+                                    "text": "1",
+                                    "parts": [
+                                        {
+                                            "values": [
+                                                1
+                                            ]
+                                        }
+                                    ]
+                                },
+                                "LeblancR:RQ1Damage": {
+                                    "text": "90/160/230 (+50% AP)",
+                                    "parts": [
+                                        {
+                                            "values": [
+                                                90,
+                                                160,
+                                                230
+                                            ]
+                                        },
+                                        {
+                                            "by": "ap",
+                                            "text": "50% AP",
+                                            "values": [
+                                                0.5
+                                            ]
+                                        }
+                                    ]
+                                }
+                            },
+                            "description": "LeBlanc meniru Sigil of Malice, menghasilkan 90/160/230 (+50% AP) magic damage saat diterapkan, dan 140/300/460 (+80% AP) magic damage saat digunakan.\nJika salah satunya mengeliminasi target, LeBlanc mendapatkan kembali 100% Mana dan 100% sisa Cooldown spell ini.\nSigil menghasilkan tambahan 10–146 (Level 1–18) damage ke minion.",
+                            "markup": "LeBlanc meniru <spellName>Sigil of Malice</spellName>, menghasilkan <magicDamage><number of=\"LeblancR:RQ1Damage\">90/160/230 (+50% AP)</number> magic damage</magicDamage> saat diterapkan, dan <magicDamage><number of=\"LeblancR:RQ2Damage\">140/300/460 (+80% AP)</number> magic damage</magicDamage> saat digunakan.<br><br>Jika salah satunya mengeliminasi target, LeBlanc mendapatkan kembali <number of=\"LeblancQ:ManaRefund\" times=\"100\" unit=\"%\">100%</number> Mana dan <number of=\"LeblancQ:CooldownRefund\" times=\"100\" unit=\"%\">100%</number> sisa Cooldown spell ini.<br><br><rules>Sigil menghasilkan tambahan <number of=\"LeblancQ:BonusMinionDamage\">10–146 (Level 1–18)</number> damage ke minion. </rules>"
+                        }
+                    },
+                    "castTime": 0.25,
+                    "missiles": [
+                        {
+                            "spell": "LeblancRQ",
+                            "speed": 2000,
+                            "castRange": [
+                                700
+                            ]
+                        }
+                    ],
+                    "castRange": [
+                        700
+                    ],
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "R",
+                    "spell": "LeblancRW",
+                    "name": "Mimic: Distortion",
+                    "icon": "game/assets/characters/leblanc/hud/icons2d/leblancrw.png",
+                    "ranks": 3,
+                    "cooldown": [
+                        45,
+                        35,
+                        25
+                    ],
+                    "range": [
+                        600
+                    ],
+                    "description": "LeBlanc meniru Distortion, menghasilkan 150/315/480 (+90% AP) magic damage.",
+                    "markup": "LeBlanc meniru <spellName>Distortion</spellName>, menghasilkan <magicDamage><number of=\"LeblancR:RWDamage\">150/315/480 (+90% AP)</number> magic damage</magicDamage>.",
+                    "formulas": {
+                        "LeblancR:RWDamage": {
+                            "text": "150/315/480 (+90% AP)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        150,
+                                        315,
+                                        480
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "90% AP",
+                                    "values": [
+                                        0.9
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "displayRange": [
+                        600
+                    ],
+                    "queueThreshold": 0.5,
+                    "targeting": "area",
+                    "canCancelWindup": false
+                },
+                {
+                    "slot": "R",
+                    "spell": "LeblancRWReturn",
+                    "name": "Mimic: Distortion Return",
+                    "icon": "game/assets/characters/leblanc/hud/icons2d/leblancrwreturn.png",
+                    "ranks": 3,
+                    "range": [
+                        25000
+                    ],
+                    "description": "LeBlanc kembali ke tanda merah.",
+                    "castTime": 0,
+                    "castRange": [
+                        25000
+                    ],
+                    "queueThreshold": 0.3,
+                    "targeting": "location"
+                }
+            ],
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 3,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 3,
+        "utility": 1
+    },
+    "tags": [
+        "Burst",
+        "Mobile"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02174
+        }
+    ],
+    "attack": {
+        "castTime": 0.2532928,
+        "missileSpeed": 1700
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LeblancBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "critical",
+            "spell": "LeblancCritAttack",
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        },
+        {
+            "kind": "extra",
+            "spell": "LeblancBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 1700,
+            "missileSpeed": 1700
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Tutorial Part 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Tutorial Part 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Tutorial Part 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Alat Latihan"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

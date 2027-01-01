@@ -1,0 +1,770 @@
+{
+    "id": 127,
+    "alias": "Lissandra",
+    "name": "Lissandra",
+    "title": "แม่มดน้ำแข็ง",
+    "roles": [
+        "mage"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/127.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 600,
+        "armor": 22,
+        "armorPerLevel": 4.2,
+        "attackDamage": 55,
+        "attackDamagePerLevel": 2.7,
+        "attackRange": 550,
+        "attackSpeed": 0.656,
+        "attackSpeedPerLevel": 1.5,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 620,
+        "healthPerLevel": 110,
+        "healthRegen": 1.4,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 475,
+        "manaPerLevel": 30,
+        "manaRegen": 1.6,
+        "manaRegenPerLevel": 0.08,
+        "moveSpeed": 325,
+        "selectionHeight": 250,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "LissandraPassive",
+            "name": "Iceborn Subjugation",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_passive.png",
+            "ranks": 1,
+            "summary": "เมื่อแชมเปี้ยนศัตรูตายใกล้ ๆ Lissandra พวกเขาจะกลายเป็นทาสน้ำแข็ง ทาสน้ำแข็งจะสโลว์ศัตรูที่อยู่ใกล้และจากนั้น หลังจากเวลาผ่านไปเล็กน้อย น้ำแข็งจะแตกกระจายออกเพราะความเยือกเย็น สร้างความเสียหายเวทกับเป้าหมายที่อยู่ใกล้เคียง",
+            "description": "เมื่อแชมเปี้ยนศัตรูตายใกล้ ๆ Lissandra พวกเขาจะกลายเป็นซอมบี้น้ำแข็งที่จะไล่ตามศัตรูที่ยังมีชีวิตอยู่ ศัตรูที่อยู่ใกล้ซอมบี้เหล่านี้จะถูกสโลว์ 25% หลังจากผ่านไป 4 วินาที ซอมบี้น้ำแข็งจะแตกกระจายออก สร้างความเสียหายเวท 120–520 (เลเวล 1–18) (+50% พลังเวท) หน่วย",
+            "markup": "เมื่อแชมเปี้ยนศัตรูตายใกล้ ๆ Lissandra พวกเขาจะกลายเป็นซอมบี้น้ำแข็งที่จะไล่ตามศัตรูที่ยังมีชีวิตอยู่ ศัตรูที่อยู่ใกล้ซอมบี้เหล่านี้จะถูก<status>สโลว์</status> <number of=\"MoveSpeedMod\" times=\"-100\" unit=\"%\">25%</number> หลังจากผ่านไป <number of=\"ExplosionDelay\">4</number> วินาที ซอมบี้น้ำแข็งจะแตกกระจายออก สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">120–520 (เลเวล 1–18) (+50% พลังเวท)</number> หน่วย</magicDamage>",
+            "values": {
+                "ExplosionDelay": [
+                    4
+                ],
+                "MoveSpeedMod": [
+                    -0.25
+                ],
+                "Radius": [
+                    450
+                ],
+                "Range": [
+                    1350
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "120–520 (เลเวล 1–18) (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "levels": [
+                                120,
+                                140,
+                                160,
+                                180,
+                                200,
+                                220,
+                                240,
+                                260,
+                                280,
+                                300,
+                                320,
+                                340,
+                                370,
+                                400,
+                                430,
+                                460,
+                                490,
+                                520
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "LissandraPassiveAttack",
+                    "speed": 3500,
+                    "castRange": [
+                        625
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "LissandraQ",
+            "name": "Ice Shard",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_q.png",
+            "ranks": 5,
+            "cooldown": [
+                7,
+                6,
+                5,
+                4,
+                3
+            ],
+            "cost": [
+                55,
+                60,
+                65,
+                70,
+                75
+            ],
+            "costText": "55/60/65/70/75 มานา",
+            "range": [
+                725
+            ],
+            "summary": "ปล่อยหอกน้ำแข็งออกไป ซึ่งมันจะแตกออกเมื่อกระทบกับศัตรู หอกน้ำแข็งจะสร้างความเสียหายเวท พร้อมทั้งสโลว์ศัตรูที่โดน ส่วนเศษน้ำแข็งที่ผ่านเป้าหมายไป จะสร้างความเสียหายให้แก่ศัตรูตัวอื่นด้วย",
+            "description": "Lissandra ปล่อยหอกน้ำแข็งออกไปซึ่งมันจะแตกออกเมื่อกระทบกับศัตรูตัวแรก สร้างความเสียหายเวท 80/115/150/185/220 (+75% พลังเวท) หน่วย และสโลว์พวกเขา 20/24/28/32/36% เป็นเวลา 1.5 วินาที พร้อมทั้งสร้างความเสียหายและสโลว์ศัตรูที่อยู่ข้างหลังเป้าหมาย",
+            "markup": "Lissandra ปล่อยหอกน้ำแข็งออกไปซึ่งมันจะแตกออกเมื่อกระทบกับศัตรูตัวแรก สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">80/115/150/185/220 (+75% พลังเวท)</number> หน่วย</magicDamage> และ<status>สโลว์</status>พวกเขา <number of=\"slowPercentage\" times=\"-100\" unit=\"%\">20/24/28/32/36%</number> เป็นเวลา <number of=\"slowDuration\">1.5</number> วินาที พร้อมทั้งสร้างความเสียหายและสโลว์ศัตรูที่อยู่ข้างหลังเป้าหมาย",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "80/115/150/185/220"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "20/24/28/32/36%"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "7/6/5/4/3"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "55/60/65/70/75"
+                }
+            ],
+            "values": {
+                "SlowDuration": [
+                    1.5
+                ],
+                "SlowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ],
+                "damage": [
+                    80,
+                    115,
+                    150,
+                    185,
+                    220
+                ],
+                "slowDuration": [
+                    1.5
+                ],
+                "slowPercentage": [
+                    -0.2,
+                    -0.24,
+                    -0.28,
+                    -0.32,
+                    -0.36
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/115/150/185/220 (+75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                115,
+                                150,
+                                185,
+                                220
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% พลังเวท",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "LissandraQMissile",
+                    "speed": 2200,
+                    "width": 75,
+                    "castRange": [
+                        700
+                    ]
+                },
+                {
+                    "spell": "LissandraQShards",
+                    "speed": 2200,
+                    "width": 90,
+                    "castRange": [
+                        1650
+                    ]
+                }
+            ],
+            "castRange": [
+                10000
+            ],
+            "displayRange": [
+                725
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "LissandraW",
+            "name": "Ring of Frost",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_w.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9.5,
+                9,
+                8.5,
+                8
+            ],
+            "cost": [
+                40
+            ],
+            "costText": "40 มานา",
+            "range": [
+                450
+            ],
+            "summary": "แช่แข็งศัตรูรอบข้างด้วยพลังน้ำแข็ง สร้างความเสียหายเวท พร้อมทั้งทำให้ศัตรูเคลื่อนที่ไม่ได้",
+            "description": "Lissandra สร้างพื้นที่น้ำแข็ง ตรึงศัตรูที่อยู่รอบข้างเป็นเวลา 1.25/1.35/1.45/1.55/1.65 วินาที และสร้างความเสียหายเวท 70/105/140/175/210 (+70% พลังเวท) หน่วย",
+            "markup": "Lissandra สร้างพื้นที่น้ำแข็ง <status>ตรึง</status>ศัตรูที่อยู่รอบข้างเป็นเวลา <number of=\"SnareDuration\">1.25/1.35/1.45/1.55/1.65</number> วินาที และสร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">70/105/140/175/210 (+70% พลังเวท)</number> หน่วย</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "ระยะเวลาการตรึง",
+                    "text": "1.25/1.35/1.45/1.55/1.65"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10/9.5/9/8.5/8"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ],
+                "FreeCastCD": [
+                    8
+                ],
+                "SnareDuration": [
+                    1.25,
+                    1.35,
+                    1.45,
+                    1.55,
+                    1.65
+                ],
+                "TargetsToHit": [
+                    3
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraWFrozen",
+                    "speed": 2300,
+                    "width": 250,
+                    "castRange": [
+                        375
+                    ]
+                }
+            ],
+            "castRange": [
+                450
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "LissandraE",
+            "name": "Glacial Path",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_e.png",
+            "ranks": 5,
+            "cooldown": [
+                24,
+                21,
+                18,
+                15,
+                12
+            ],
+            "cost": [
+                80,
+                85,
+                90,
+                95,
+                100
+            ],
+            "costText": "80/85/90/95/100 มานา",
+            "range": [
+                1050
+            ],
+            "summary": "Lissandra ปล่อยกรงเล็บน้ำแข็งออกไป สร้างความเสียหายเวทให้แก่ศัตรู หากกดใช้สกิลนี้อีกครั้งจะทำให้ Lissandra เทเลพอร์ตไปยังตำแหน่งของกรงเล็บน้ำแข็ง",
+            "description": "Lissandra ร่ายกรงเล็บน้ำแข็งออกไปที่สร้างความเสียหายเวท 70/105/140/175/210 (+60% พลังเวท) หน่วย Lissandra สามารถกดใช้ซ้ำในขณะที่กรงเล็บกำลังเคลื่อนที่เพื่อเทเลพอร์ตไปยังตำแหน่งนั้น",
+            "markup": "Lissandra ร่ายกรงเล็บน้ำแข็งออกไปที่สร้าง<magicDamage>ความเสียหายเวท <number of=\"TotalDamage\">70/105/140/175/210 (+60% พลังเวท)</number> หน่วย</magicDamage> Lissandra สามารถ<recast>กดใช้ซ้ำ</recast>ในขณะที่กรงเล็บกำลังเคลื่อนที่เพื่อเทเลพอร์ตไปยังตำแหน่งนั้น",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "70/105/140/175/210"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "24/21/18/15/12"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "80/85/90/95/100"
+                }
+            ],
+            "values": {
+                "BaseDamage": [
+                    70,
+                    105,
+                    140,
+                    175,
+                    210
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "70/105/140/175/210 (+60% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                70,
+                                105,
+                                140,
+                                175,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "60% พลังเวท",
+                            "values": [
+                                0.6
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraEDamage",
+                    "speed": 850,
+                    "width": 110,
+                    "castRange": [
+                        1100
+                    ]
+                },
+                {
+                    "spell": "LissandraEMissile",
+                    "speed": 1200,
+                    "width": 125,
+                    "castRange": [
+                        1025
+                    ]
+                }
+            ],
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                1050
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "LissandraR",
+            "name": "Frozen Tomb",
+            "icon": "game/assets/characters/lissandra/hud/icons2d/lissandra_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                550
+            ],
+            "summary": "ถ้าหากใช้ใส่แชมเปี้ยนศัตรู ทำให้เป้าหมายถูกแช่แข็ง ส่งผลให้ถูกสตัน ถ้าหากใช้ใส่ Lissandra เอง เธอจะหุ้มร่างตนเองไว้ในน้ำแข็งแห่งความมืด ทำการฟื้นฟูพลังชีวิตของตนเองไปพร้อมกับส่งผลให้ตนเองเป็นอมตะ และไม่ตกเป็นเป้าหมายของศัตรูชั่วคราว แล้วน้ำแข็งแห่งความมืดจะแผ่กระจายออกมาจากเป้าหมาย จะทำให้ศัตรูที่อยู่รอบเป้าหมายโดนความเสียหายเวท พร้อมทั้งโดนสโลว์",
+            "description": "Lissandra แช่ตัวเธอเองหรือแชมเปี้ยนศัตรูไว้ในกรอบน้ำแข็ง ศัตรูจะถูกสตันเป็นเวลา 1.5 วินาที เมื่อร่ายใส่ตัวเอง Lissandra จะเข้าสู่สถานะหยุดนิ่ง 2.5 วินาที และฟื้นฟูพลังชีวิต 100/150/200 (+55% พลังเวท) หน่วย เพิ่มขึ้น 1% สำหรับทุก 1% ของพลังชีวิตที่หายไป\nจากทั้งสองกรณี น้ำแข็งแห่งความมืดจากเป้าหมายที่แช่แข็งจะสร้างความเสียหายเวท 150/250/350 (+75% พลังเวท) หน่วย น้ำแข็งจะคงอยู่ 3 วินาที และสโลว์ศัตรู 45/60/75%",
+            "details": "ยูนิตที่หยุดนิ่งจะไม่สามารถเคลื่อนที่หรือกระทำสิ่งใดได้ อีกทั้งเป็นอมตะและไม่ตกเป็นเป้าหมาย\nสกิลนี้ทำให้ศัตรูถูกกระแทกลงมา",
+            "markup": "Lissandra แช่ตัวเธอเองหรือแชมเปี้ยนศัตรูไว้ในกรอบน้ำแข็ง ศัตรูจะถูก<status>สตัน</status>เป็นเวลา <number of=\"EnemyCastDuration\">1.5</number> วินาที เมื่อร่ายใส่ตัวเอง Lissandra จะเข้าสู่สถานะหยุดนิ่ง <number of=\"SelfCastDuration\">2.5</number> วินาที และ<healing>ฟื้นฟูพลังชีวิต <number of=\"HealAmount\">100/150/200 (+55% พลังเวท)</number> หน่วย</healing> เพิ่มขึ้น <number of=\"SelfCastMissingHPRatio\" unit=\"%\">1%</number> สำหรับทุก <number of=\"SelfCastMissingHPPerAbove\" unit=\"%\">1%</number> ของพลังชีวิตที่หายไป<br><br>จากทั้งสองกรณี น้ำแข็งแห่งความมืดจากเป้าหมายที่แช่แข็งจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"CalculatedDamage\">150/250/350 (+75% พลังเวท)</number> หน่วย</magicDamage> น้ำแข็งจะคงอยู่ <number of=\"SlowDuration\">3</number> วินาที และ<status>สโลว์</status>ศัตรู <number of=\"SlowAmount\" times=\"-100\" unit=\"%\">45/60/75%</number>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "150/250/350"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "45/60/75%"
+                },
+                {
+                    "name": "ฮีล",
+                    "text": "100/150/200"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/100/80"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.75
+                ],
+                "BaseDamage": [
+                    150,
+                    250,
+                    350
+                ],
+                "EnemyCastDuration": [
+                    1.5
+                ],
+                "PercentMissingHPRatio": [
+                    0.55
+                ],
+                "SelfCastDuration": [
+                    2.5
+                ],
+                "SelfCastFlatHeal": [
+                    100,
+                    150,
+                    200
+                ],
+                "SelfCastMissingHPPerAbove": [
+                    1
+                ],
+                "SelfCastMissingHPRatio": [
+                    1
+                ],
+                "SlowAmount": [
+                    -0.45,
+                    -0.6,
+                    -0.75
+                ],
+                "SlowDuration": [
+                    3
+                ],
+                "StartingAoESize": [
+                    292
+                ]
+            },
+            "formulas": {
+                "CalculatedDamage": {
+                    "text": "150/250/350 (+75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                150,
+                                250,
+                                350
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "75% พลังเวท",
+                            "values": [
+                                0.75
+                            ]
+                        }
+                    ]
+                },
+                "HealAmount": {
+                    "text": "100/150/200 (+55% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                100,
+                                150,
+                                200
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "55% พลังเวท",
+                            "values": [
+                                0.55
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "LissandraREnemy2",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                },
+                {
+                    "spell": "LissandraRSlow",
+                    "speed": 2000,
+                    "width": 80,
+                    "castRange": [
+                        650
+                    ]
+                },
+                {
+                    "spell": "LissandraRSpellShieldCheck",
+                    "movement": "time",
+                    "travelTime": 0.33,
+                    "castRange": [
+                        1500
+                    ]
+                }
+            ],
+            "castRange": [
+                550
+            ],
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 3,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "ควบคุมการเคลื่อนไหว",
+        "ความเสียหายฉับพลัน"
+    ],
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.02367
+        }
+    ],
+    "attack": {
+        "castTime": 0.28582317,
+        "missileSpeed": 2200
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "LissandraBasicAttack",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        },
+        {
+            "kind": "critical",
+            "spell": "LissandraCritAttack",
+            "spellSpeed": 2000,
+            "missileSpeed": 2000
+        },
+        {
+            "kind": "extra",
+            "spell": "LissandraBasicAttack2",
+            "probability": 0.5,
+            "spellSpeed": 2000,
+            "missileSpeed": 2200
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

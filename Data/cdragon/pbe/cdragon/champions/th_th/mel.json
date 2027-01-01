@@ -1,0 +1,1243 @@
+{
+    "id": 800,
+    "alias": "Mel",
+    "name": "Mel",
+    "title": "เงาสะท้อนแห่งจิตวิญญาณ",
+    "roles": [
+        "mage",
+        "support"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/800.png",
+    "resource": "มานา",
+    "stats": {
+        "acquisitionRange": 625,
+        "armor": 21,
+        "armorPerLevel": 5.4,
+        "attackDamage": 52,
+        "attackDamagePerLevel": 3.3,
+        "attackRange": 550,
+        "attackSpeed": 0.625,
+        "attackSpeedPerLevel": 2.75,
+        "attackSpeedRatio": 0.625,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 590,
+        "healthPerLevel": 107,
+        "healthRegen": 1.2,
+        "healthRegenPerLevel": 0.11,
+        "magicResist": 30,
+        "magicResistPerLevel": 1.3,
+        "mana": 455,
+        "manaPerLevel": 38,
+        "manaRegen": 1.8,
+        "manaRegenPerLevel": 0.18,
+        "moveSpeed": 330,
+        "selectionHeight": 85,
+        "selectionRadius": 120
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "MelPassive",
+            "name": "Searing Brilliance",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_passive.png",
+            "ranks": 1,
+            "summary": "ทุก ๆ ครั้งที่ Mel ใช้สกิล เธอจะได้รับโบนัสโปรเจกไทล์ 3 ลูก (สะสมได้สูงสุด 9 ลูก) สำหรับการโจมตีครั้งถัดไปของเธอ\nเมื่อ Mel สร้างความเสียหายด้วยสกิลหรือการโจมตี เธอจะมอบเอฟเฟกต์ Overwhelm ที่จะสแตคได้อย่างไร้ขีดจำกัด และหากศัตรูที่ถูก Mel โจมตีสะสมความเสียหาย Overwhelm ได้มากพอ สแตคดังกล่าวจะถูกใช้งานเพื่อสังหารเป้าหมาย",
+            "description": "การโจมตีและสกิลของ Mel ที่สร้างความเสียหายในแต่ละครั้ง จะมอบและรีเฟรชระยะเวลาของสแตค Overwhelm เป็นเวลา 5 วินาที โดยจะกักเก็บความเสียหายเวท 60/70/80 (+10% พลังเวท) หน่วย บวกด้วย 3/4/5 (+0.75% พลังเวท) หน่วย ต่อหนึ่งสแตค หากความเสียหายที่กักเก็บไว้เกินกว่าปริมาณโล่ป้องกันและพลังชีวิตของศัตรูรวมกัน เอฟเฟกต์จะทำงานเพื่อสังหารศัตรู\nเมื่อร่ายสกิลแล้ว การโจมตีครั้งถัดไปของ Mel จะยิงโปรเจกไทล์เพิ่ม 3 ลูก โดยแต่ละลูกจะสร้างความเสียหายเวท 4–30 (เลเวล 1–18) (+4% พลังเวท) หน่วย เอฟเฟกต์นี้สามารถสแตคได้สูงสุดที่โปรเจกไทล์ 9 ลูก",
+            "details": "Overwhelm สร้างความเสียหาย 55% กับสแตคแรก เมื่อเป้าหมายเป็นมินเนี่ยน",
+            "markup": "การโจมตีและสกิลของ Mel ที่สร้างความเสียหายในแต่ละครั้ง จะมอบและรีเฟรชระยะเวลาของสแตค <keywordMajor>Overwhelm</keywordMajor> เป็นเวลา <number of=\"OverwhelmDuration\">5</number> วินาที โดยจะกักเก็บ<magicDamage>ความเสียหายเวท <number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% พลังเวท)</number> หน่วย บวกด้วย <number of=\"MelR:PassiveStackDamage\">3/4/5 (+0.75% พลังเวท)</number> หน่วย ต่อหนึ่งสแตค</magicDamage> หากความเสียหายที่กักเก็บไว้เกินกว่าปริมาณโล่ป้องกันและพลังชีวิตของศัตรูรวมกัน เอฟเฟกต์จะทำงานเพื่อสังหารศัตรู<br><br>เมื่อร่ายสกิลแล้ว การโจมตีครั้งถัดไปของ Mel จะยิงโปรเจกไทล์เพิ่ม <number of=\"PassiveBonusMissiles\">3</number> ลูก โดยแต่ละลูกจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"PassiveBonusMissileDamage\">4–30 (เลเวล 1–18) (+4% พลังเวท)</number> หน่วย</magicDamage> เอฟเฟกต์นี้สามารถสแตคได้สูงสุดที่โปรเจกไทล์ <number of=\"MaxPassiveBonusMissiles\">9</number> ลูก",
+            "values": {
+                "BonusAttackDuration": [
+                    5
+                ],
+                "MaxPassiveBonusMissiles": [
+                    9
+                ],
+                "OverwhelmDuration": [
+                    5
+                ],
+                "PassiveBonusMissiles": [
+                    3
+                ]
+            },
+            "formulas": {
+                "MelR:PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% พลังเวท",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "MelR:PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% พลังเวท",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "PassiveBonusMissileDamage": {
+                    "text": "4–30 (เลเวล 1–18) (+4% พลังเวท)",
+                    "parts": [
+                        {
+                            "levels": [
+                                4,
+                                5.52941,
+                                7.05882,
+                                8.58824,
+                                10.1176,
+                                11.6471,
+                                13.1765,
+                                14.7059,
+                                16.2353,
+                                17.7647,
+                                19.2941,
+                                20.8235,
+                                22.3529,
+                                23.8824,
+                                25.4118,
+                                26.9412,
+                                28.4706,
+                                30
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% พลังเวท",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {},
+                    "formulas": {
+                        "MelR:PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% พลังเวท",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "การโจมตีและสกิลของ Mel ที่สร้างความเสียหายในแต่ละครั้ง จะมอบและรีเฟรชระยะเวลาของสแตค Overwhelm เป็นเวลา 5 วินาที โดยจะกักเก็บความเสียหายเวท 60/70/80 (+10% พลังเวท) หน่วย บวกด้วย 5/6/7 (+0.75% พลังเวท) หน่วย ต่อหนึ่งสแตค หากความเสียหายที่กักเก็บไว้เกินกว่าปริมาณโล่ป้องกันและพลังชีวิตของศัตรูรวมกัน เอฟเฟกต์จะทำงานเพื่อสังหารศัตรู\nเมื่อร่ายสกิลแล้ว การโจมตีครั้งถัดไปของ Mel จะยิงโปรเจกไทล์เพิ่ม 3 ลูก โดยแต่ละลูกจะสร้างความเสียหายเวท 4–30 (เลเวล 1–18) (+4% พลังเวท) หน่วย เอฟเฟกต์นี้สามารถสแตคได้สูงสุดที่โปรเจกไทล์ 9 ลูก",
+                    "markup": "การโจมตีและสกิลของ Mel ที่สร้างความเสียหายในแต่ละครั้ง จะมอบและรีเฟรชระยะเวลาของสแตค <keywordMajor>Overwhelm</keywordMajor> เป็นเวลา <number of=\"OverwhelmDuration\">5</number> วินาที โดยจะกักเก็บ<magicDamage>ความเสียหายเวท <number of=\"MelR:PassiveFlatDamage\">60/70/80 (+10% พลังเวท)</number> หน่วย บวกด้วย <number of=\"MelR:PassiveStackDamage\">5/6/7 (+0.75% พลังเวท)</number> หน่วย ต่อหนึ่งสแตค</magicDamage> หากความเสียหายที่กักเก็บไว้เกินกว่าปริมาณโล่ป้องกันและพลังชีวิตของศัตรูรวมกัน เอฟเฟกต์จะทำงานเพื่อสังหารศัตรู<br><br>เมื่อร่ายสกิลแล้ว การโจมตีครั้งถัดไปของ Mel จะยิงโปรเจกไทล์เพิ่ม <number of=\"PassiveBonusMissiles\">3</number> ลูก โดยแต่ละลูกจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"PassiveBonusMissileDamage\">4–30 (เลเวล 1–18) (+4% พลังเวท)</number> หน่วย</magicDamage> เอฟเฟกต์นี้สามารถสแตคได้สูงสุดที่โปรเจกไทล์ <number of=\"MaxPassiveBonusMissiles\">9</number> ลูก"
+                }
+            },
+            "missiles": [
+                {
+                    "spell": "MelPassiveBonusMissileLeft",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelPassiveBonusMissileRight",
+                    "movement": "curve",
+                    "speed": 5000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ]
+        },
+        {
+            "slot": "Q",
+            "spell": "MelQ",
+            "name": "Radiant Barrage",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_q.png",
+            "ranks": 5,
+            "cooldown": [
+                10,
+                9,
+                8,
+                7,
+                6
+            ],
+            "cost": [
+                60,
+                65,
+                70,
+                75,
+                80
+            ],
+            "costText": "60/65/70/75/80 มานา",
+            "range": [
+                950
+            ],
+            "summary": "Mel ปล่อยฝนโปรเจกไทล์ออกไปเพื่อสร้างความเสียหายเวท ซึ่งการโจมตีแชมเปี้ยนศัตรูจะช่วยลดคูลดาวน์ของสกิลนี้",
+            "description": "Mel ปลดปล่อยโปรเจกไทล์ 6/7/8/9/10 ลูกที่จะระเบิดรอบ ๆ พื้นที่เป้าหมาย เมื่อโจมตีโดนศัตรูครั้งแรก จะสร้างความเสียหายเวท 60 (+25% พลังเวท) หน่วย และการโจมตีครั้งถัด ๆ ไปจะสร้างความเสียหายเวท 6/11/16/21/26 (+9% พลังเวท) หน่วยในแต่ละครั้ง สูงสุด 90/126/172/228/294 (+70/79/88/97/106% พลังเวท) หน่วย\nหากฝนโปรเจกไทล์โดนแชมเปี้ยนศัตรูอย่างน้อยหนึ่งครั้ง คูลดาวน์ของสกิลนี้จะลดลง 0.5–1 (เลเวล 1–18) วินาที",
+            "markup": "Mel ปลดปล่อยโปรเจกไทล์ <number of=\"Count\">6/7/8/9/10</number> ลูกที่จะระเบิดรอบ ๆ พื้นที่เป้าหมาย เมื่อโจมตีโดนศัตรูครั้งแรก จะสร้าง<magicDamage>ความเสียหายเวท <number of=\"InitialDamage\">60 (+25% พลังเวท)</number> หน่วย</magicDamage> และการโจมตีครั้งถัด ๆ ไปจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"{1baafc99}\">6/11/16/21/26 (+9% พลังเวท)</number> หน่วย</magicDamage>ในแต่ละครั้ง สูงสุด <magicDamage><number of=\"TotalDamageTT\">90/126/172/228/294 (+70/79/88/97/106% พลังเวท)</number> หน่วย</magicDamage><br><br>หากฝนโปรเจกไทล์โดนแชมเปี้ยนศัตรูอย่างน้อยหนึ่งครั้ง คูลดาวน์ของสกิลนี้จะลดลง <number of=\"{b7b202ec}\">0.5–1 (เลเวล 1–18)</number> วินาที",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายครั้งถัด ๆ ไป",
+                    "text": "6/11/16/21/26"
+                },
+                {
+                    "name": "จำนวนมิสไซล์",
+                    "text": "6/7/8/9/10"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "10/9/8/7/6"
+                },
+                {
+                    "name": "ใช้ มานา",
+                    "text": "60/65/70/75/80"
+                }
+            ],
+            "values": {
+                "APRatioInitial": [
+                    0.25
+                ],
+                "APRatioSubsuquent": [
+                    0.09
+                ],
+                "BaseDamageInitial": [
+                    60
+                ],
+                "BaseDamageSubsequent": [
+                    6,
+                    11,
+                    16,
+                    21,
+                    26
+                ],
+                "Count": [
+                    6,
+                    7,
+                    8,
+                    9,
+                    10
+                ],
+                "PostCastTime": [
+                    0.5
+                ],
+                "Radius": [
+                    200
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "60 (+25% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "25% พลังเวท",
+                            "values": [
+                                0.25
+                            ]
+                        }
+                    ]
+                },
+                "TotalDamageTT": {
+                    "text": "90/126/172/228/294 (+70/79/88/97/106% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                90,
+                                126,
+                                172,
+                                228,
+                                294
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70/79/88/97/106% พลังเวท",
+                            "values": [
+                                0.7,
+                                0.79,
+                                0.88,
+                                0.97,
+                                1.06
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "6/11/16/21/26 (+9% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                6,
+                                11,
+                                16,
+                                21,
+                                26
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "9% พลังเวท",
+                            "values": [
+                                0.09
+                            ]
+                        }
+                    ]
+                },
+                "{b7b202ec}": {
+                    "text": "0.5–1 (เลเวล 1–18)",
+                    "parts": [
+                        {
+                            "levels": [
+                                0.5,
+                                0.529412,
+                                0.558824,
+                                0.588235,
+                                0.617647,
+                                0.647059,
+                                0.676471,
+                                0.705882,
+                                0.735294,
+                                0.764706,
+                                0.794118,
+                                0.823529,
+                                0.852941,
+                                0.882353,
+                                0.911765,
+                                0.941176,
+                                0.970588,
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.35,
+            "missiles": [
+                {
+                    "spell": "MelQMissile1",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile10",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile2",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile3",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile4",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile5",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile6",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile7",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile8",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissile9",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelQMissileBase",
+                    "movement": "curve",
+                    "speed": 3200,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                950
+            ],
+            "queueThreshold": 0.75,
+            "targeting": "location",
+            "canCancelChannel": false,
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "MelW",
+            "name": "Rebuttal",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_w.png",
+            "ranks": 5,
+            "cooldown": [
+                30,
+                28.5,
+                27,
+                25.5,
+                24
+            ],
+            "cost": [
+                100,
+                75,
+                50,
+                25,
+                0
+            ],
+            "costText": "100/75/50/25/0 มานา",
+            "range": [
+                250
+            ],
+            "summary": "Mel ปลดปล่อยคลื่นสะท้อนที่จะทำลายโปรเจกไทล์ของศัตรูที่เข้าปะทะ พร้อมโต้กลับด้วยกระสุนเวทมนตร์\nคลื่นสะท้อนยังมอบโล่ป้องกันและเพิ่มความเร็วเคลื่อนที่ให้กับ Mel และเพื่อนร่วมทีมของเธอด้วย",
+            "description": "Mel ปลดปล่อยคลื่นสะท้อนซึ่งทำลายโปรเจกไทล์ของศัตรูที่พุ่งเข้ามา และโต้กลับเป็นความเสียหายเวท 35/45/55/65/75 (+10% พลังเวท) หน่วย การสะท้อนใส่ศัตรูตัวเดิมครั้งถัด ๆ ไปจะสร้างความเสียหายเวท 5/10/15/20/25 (+5% พลังเวท) หน่วยแทน\nคลื่นสะท้อนยังมอบโล่ป้องกัน 50/90/130/170/210 (+50% พลังเวท) หน่วยและความเร็วเคลื่อนที่ 10–30% (เลเวล 1–18) (+4% / 100 พลังเวท) เป็นเวลา 2 วินาทีให้กับ Mel และเพื่อนร่วมทีมด้วย",
+            "details": "ไม่สามารถสะท้อนใส่ศัตรูตัวเดิมได้เกิน 7 ครั้ง",
+            "markup": "Mel ปลดปล่อยคลื่นสะท้อนซึ่งทำลายโปรเจกไทล์ของศัตรูที่พุ่งเข้ามา และโต้กลับเป็น<magicDamage>ความเสียหายเวท <number of=\"InitialDamage\">35/45/55/65/75 (+10% พลังเวท)</number> หน่วย</magicDamage> การสะท้อนใส่ศัตรูตัวเดิมครั้งถัด ๆ ไปจะสร้าง<magicDamage>ความเสียหายเวท <number of=\"{1baafc99}\">5/10/15/20/25 (+5% พลังเวท)</number> หน่วย</magicDamage>แทน<br><br>คลื่นสะท้อนยังมอบ<shield>โล่ป้องกัน <number of=\"TotalShield\">50/90/130/170/210 (+50% พลังเวท)</number> หน่วย</shield>และ<speed>ความเร็วเคลื่อนที่ <number of=\"TotalMS\" times=\"100\" unit=\"%\">10–30% (เลเวล 1–18) (+4% / 100 พลังเวท)</number> </speed> เป็นเวลา <number of=\"BuffDuration\">2</number> วินาทีให้กับ Mel และเพื่อนร่วมทีมด้วย",
+            "levelUp": [
+                {
+                    "name": "คูลดาวน์",
+                    "text": "30/28.5/27/25.5/24"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "100/75/50/25/0"
+                },
+                {
+                    "name": "พลังของโล่",
+                    "text": "50/90/130/170/210"
+                },
+                {
+                    "name": "ความเสียหายเริ่มต้น",
+                    "text": "35/45/55/65/75"
+                },
+                {
+                    "name": "ความเสียหายครั้งถัด ๆ ไป",
+                    "text": "5/10/15/20/25"
+                }
+            ],
+            "values": {
+                "BaseDamageInitial": [
+                    35,
+                    45,
+                    55,
+                    65,
+                    75
+                ],
+                "BaseDamageSubsequent": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    25
+                ],
+                "BaseShield": [
+                    50,
+                    90,
+                    130,
+                    170,
+                    210
+                ],
+                "BuffDuration": [
+                    2
+                ],
+                "Duration": [
+                    0.75
+                ],
+                "MaxRetaliation": [
+                    7
+                ],
+                "Radius": [
+                    400
+                ]
+            },
+            "formulas": {
+                "InitialDamage": {
+                    "text": "35/45/55/65/75 (+10% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                35,
+                                45,
+                                55,
+                                65,
+                                75
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% พลังเวท",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "TotalMS": {
+                    "text": "10–30% (เลเวล 1–18) (+4% / 100 พลังเวท)",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "levels": [
+                                0.1,
+                                0.111765,
+                                0.123529,
+                                0.135294,
+                                0.147059,
+                                0.158824,
+                                0.170588,
+                                0.182353,
+                                0.194118,
+                                0.205882,
+                                0.217647,
+                                0.229412,
+                                0.241176,
+                                0.252941,
+                                0.264706,
+                                0.276471,
+                                0.288235,
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% / 100 พลังเวท",
+                            "values": [
+                                0.0004
+                            ]
+                        }
+                    ]
+                },
+                "TotalShield": {
+                    "text": "50/90/130/170/210 (+50% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                50,
+                                90,
+                                130,
+                                170,
+                                210
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "50% พลังเวท",
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{1baafc99}": {
+                    "text": "5/10/15/20/25 (+5% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                5,
+                                10,
+                                15,
+                                20,
+                                25
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "5% พลังเวท",
+                            "values": [
+                                0.05
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "missiles": [
+                {
+                    "spell": "MelWAbsorbMis",
+                    "speed": 2000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis1",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis2",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis3",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis4",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                },
+                {
+                    "spell": "MelWRetaliationMis5",
+                    "movement": "curve",
+                    "speed": 3000,
+                    "castRange": [
+                        25000
+                    ]
+                }
+            ],
+            "castRange": [
+                250
+            ],
+            "targeting": "self"
+        },
+        {
+            "slot": "E",
+            "spell": "MelE",
+            "name": "Solar Snare",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_e.png",
+            "ranks": 5,
+            "cooldown": [
+                11,
+                10.5,
+                10,
+                9.5,
+                9
+            ],
+            "cost": [
+                40,
+                50,
+                60,
+                70,
+                80
+            ],
+            "costText": "40/50/60/70/80 มานา",
+            "range": [
+                1000
+            ],
+            "summary": "Mel ยิงลูกแก้วเรืองแสงออกไปเพื่อตรึงศัตรูที่อยู่ในจุดศูนย์กลาง พร้อมทั้งสร้างความเสียหายต่อเนื่องและสโลว์ศัตรูบริเวณรอบ ๆ สกิล",
+            "description": "Mel ยิงลูกแก้วเรืองแสงออกไปเพื่อตรึงศัตรูที่อยู่ในจุดศูนย์กลางเป็นเวลา 0.8/0.85/0.9/0.95/1 ถึง 1.6/1.75/1.9/2.05/2.2 วินาที (ขึ้นอยู่กับระยะที่สกิลเดินทาง) และสร้างความเสียหายเวท 60/105/150/195/240 (+70% พลังเวท) หน่วย\nลูกแก้วจะสร้างพื้นที่เหนี่ยวรั้งบริเวณรอบนอกที่จะสโลว์ศัตรู 20/25/30/35/40% และสร้างความเสียหายเวท 16/28/40/52/64 (+8% พลังเวท) หน่วยต่อวินาที",
+            "details": "ผลสโลว์และความเสียหายต่อเนื่องจะยังติดอยู่กับศัตรูเป็นระยะเวลาสั้น ๆ หลังจากที่พวกเขาออกจากพื้นที่ลูกแก้วไปแล้ว\nสร้างความเสียหายลดลง 50% เมื่อเป้าหมายเป็นมินเนี่ยน",
+            "markup": "Mel ยิงลูกแก้วเรืองแสงออกไปเพื่อ<status>ตรึง</status>ศัตรูที่อยู่ในจุดศูนย์กลางเป็นเวลา <number of=\"RootDurationMin\">0.8/0.85/0.9/0.95/1</number> ถึง <number of=\"RootDurationMax\">1.6/1.75/1.9/2.05/2.2</number> วินาที (ขึ้นอยู่กับระยะที่สกิลเดินทาง) และสร้าง<magicDamage>ความเสียหายเวท <number of=\"Damage\">60/105/150/195/240 (+70% พลังเวท)</number> หน่วย</magicDamage><br><br>ลูกแก้วจะสร้างพื้นที่เหนี่ยวรั้งบริเวณรอบนอกที่จะ<status>สโลว์</status>ศัตรู <number of=\"AreaSlowAmount\" times=\"100\" unit=\"%\">20/25/30/35/40%</number> และสร้าง<magicDamage>ความเสียหายเวท <number of=\"AreaDamagePerSecond\">16/28/40/52/64 (+8% พลังเวท)</number> หน่วยต่อวินาที</magicDamage>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหาย",
+                    "text": "60/105/150/195/240"
+                },
+                {
+                    "name": "ความเสียหายต่อวินาที",
+                    "text": "16/28/40/52/64"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "11/10.5/10/9.5/9"
+                },
+                {
+                    "name": "ใช้มานา",
+                    "text": "40/50/60/70/80"
+                },
+                {
+                    "name": "สโลว์",
+                    "text": "20/25/30/35/40%"
+                },
+                {
+                    "name": "ระยะเวลาการตรึงสูงสุด",
+                    "text": "1.6/1.75/1.9/2.05/2.2"
+                }
+            ],
+            "values": {
+                "AreaAPRatio": [
+                    0.08
+                ],
+                "AreaSlowAmount": [
+                    0.2,
+                    0.25,
+                    0.3,
+                    0.35,
+                    0.4
+                ],
+                "AreaSlowDuration": [
+                    0.25
+                ],
+                "AreaTicksPerSecond": [
+                    8
+                ],
+                "BaseAreaDamage": [
+                    16,
+                    28,
+                    40,
+                    52,
+                    64
+                ],
+                "BaseDamage": [
+                    60,
+                    105,
+                    150,
+                    195,
+                    240
+                ],
+                "DoTDuration": [
+                    0.5
+                ],
+                "MaxAreaRadius": [
+                    230
+                ],
+                "MinionMod": [
+                    0.5
+                ],
+                "RootDurationMax": [
+                    1.6,
+                    1.75,
+                    1.9,
+                    2.05,
+                    2.2
+                ],
+                "RootDurationMin": [
+                    0.8,
+                    0.85,
+                    0.9,
+                    0.95,
+                    1
+                ],
+                "TimeToMaxRadius": [
+                    0.5
+                ]
+            },
+            "formulas": {
+                "AreaDamagePerSecond": {
+                    "text": "16/28/40/52/64 (+8% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                16,
+                                28,
+                                40,
+                                52,
+                                64
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "8% พลังเวท",
+                            "values": [
+                                0.08
+                            ]
+                        }
+                    ]
+                },
+                "Damage": {
+                    "text": "60/105/150/195/240 (+70% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                105,
+                                150,
+                                195,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "70% พลังเวท",
+                            "values": [
+                                0.7
+                            ]
+                        }
+                    ]
+                },
+                "MinionModTooltip": {
+                    "text": "50%",
+                    "percent": true,
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0.25,
+            "missiles": [
+                {
+                    "spell": "MelE",
+                    "speed": 1100,
+                    "width": 70,
+                    "castRange": [
+                        1000
+                    ]
+                }
+            ],
+            "castRange": [
+                1000
+            ],
+            "targeting": "direction",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "MelR",
+            "name": "Golden Eclipse",
+            "icon": "game/assets/characters/mel/hud/icons2d/mel_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                90,
+                60
+            ],
+            "cost": [
+                100
+            ],
+            "costText": "100 มานา",
+            "range": [
+                25000
+            ],
+            "summary": "Mel โจมตีใส่ศัตรูทุกตัวที่มีสแตค Overwhelm โดยไม่สนระยะห่างจากตัวเธอ สร้างความเสียหายเพิ่มเติมต่อสแตค Overwhelm ที่ศัตรูมี\nการเพิ่มเลเวลสกิล Golden Eclipse จะเพิ่มความเสียหายให้กับสแตค Overwhelm",
+            "description": "ติดตัว: Overwhelm จะมีความเสียหายเวทเพิ่มขึ้น 60/70/80 (+10% พลังเวท) หน่วยบวกด้วย 3/4/5 (+0.75% พลังเวท) หน่วยต่อสแตค\nกดใช้: Mel ปลดปล่อยพลังของเธอใส่ศัตรูทั้งหมดที่ติดสแตค Overwhelm สร้างความเสียหายเวท 125/200/275 (+30% พลังเวท) หน่วยบวกด้วย 4/7/10 (+4% พลังเวท) หน่วยต่อสแตค Overwhelm\nสกิลนี้จะร่ายได้ก็ต่อเมื่อมีแชมเปี้ยนศัตรูที่ติดสแตค Overwhelm เท่านั้น",
+            "markup": "<spellPassive>ติดตัว</spellPassive>: <keywordMajor>Overwhelm</keywordMajor> จะมีความเสียหายเวทเพิ่มขึ้น<magicDamage> <number of=\"PassiveFlatDamage\">60/70/80 (+10% พลังเวท)</number> หน่วยบวกด้วย <number of=\"PassiveStackDamage\">3/4/5 (+0.75% พลังเวท)</number> หน่วยต่อสแตค</magicDamage><br><br><spellActive>กดใช้</spellActive>: Mel ปลดปล่อยพลังของเธอใส่ศัตรูทั้งหมดที่ติดสแตค <keywordMajor>Overwhelm</keywordMajor> สร้าง<magicDamage>ความเสียหายเวท <number of=\"UltFlatDamage\">125/200/275 (+30% พลังเวท)</number> หน่วยบวกด้วย <number of=\"UltStackDamage\">4/7/10 (+4% พลังเวท)</number> หน่วยต่อสแตค <keywordMajor>Overwhelm</keywordMajor></magicDamage><br><br><rules>สกิลนี้จะร่ายได้ก็ต่อเมื่อมีแชมเปี้ยนศัตรูที่ติดสแตค <keywordMajor>Overwhelm</keywordMajor> เท่านั้น</rules>",
+            "levelUp": [
+                {
+                    "name": "ความเสียหายคงที่ของ Golden Eclipse",
+                    "text": "125/200/275"
+                },
+                {
+                    "name": "ความเสียหายต่อสแตคของ Golden Eclipse",
+                    "text": "4/7/10"
+                },
+                {
+                    "name": "คูลดาวน์",
+                    "text": "120/90/60"
+                },
+                {
+                    "name": "ความเสียหายคงที่ของ Overwhelm",
+                    "text": "60/70/80"
+                },
+                {
+                    "name": "ความเสียหายต่อสแตคของ Overwhelm",
+                    "text": "3/4/5"
+                }
+            ],
+            "values": {
+                "BasePassiveFlatDamage": [
+                    60,
+                    70,
+                    80
+                ],
+                "BasePassiveStackDamage": [
+                    3,
+                    4,
+                    5
+                ],
+                "BaseUltFlatDamage": [
+                    125,
+                    200,
+                    275
+                ],
+                "BaseUltStackDamage": [
+                    4,
+                    7,
+                    10
+                ],
+                "DisintegrateDelay": [
+                    0.9
+                ],
+                "FlatMinionMod": [
+                    0.55
+                ]
+            },
+            "formulas": {
+                "PassiveFlatDamage": {
+                    "text": "60/70/80 (+10% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                60,
+                                70,
+                                80
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "10% พลังเวท",
+                            "values": [
+                                0.1
+                            ]
+                        }
+                    ]
+                },
+                "PassiveStackDamage": {
+                    "text": "3/4/5 (+0.75% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                3,
+                                4,
+                                5
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "0.75% พลังเวท",
+                            "values": [
+                                0.0075
+                            ]
+                        }
+                    ]
+                },
+                "UltFlatDamage": {
+                    "text": "125/200/275 (+30% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                125,
+                                200,
+                                275
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% พลังเวท",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "UltStackDamage": {
+                    "text": "4/7/10 (+4% พลังเวท)",
+                    "parts": [
+                        {
+                            "values": [
+                                4,
+                                7,
+                                10
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "4% พลังเวท",
+                            "values": [
+                                0.04
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "BasePassiveStackDamage": [
+                            5,
+                            6,
+                            7
+                        ]
+                    },
+                    "formulas": {
+                        "PassiveStackDamage": {
+                            "text": "5/6/7 (+0.75% พลังเวท)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        5,
+                                        6,
+                                        7
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "0.75% พลังเวท",
+                                    "values": [
+                                        0.0075
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "ติดตัว: Overwhelm จะมีความเสียหายเวทเพิ่มขึ้น 60/70/80 (+10% พลังเวท) หน่วยบวกด้วย 5/6/7 (+0.75% พลังเวท) หน่วยต่อสแตค\nกดใช้: Mel ปลดปล่อยพลังของเธอใส่ศัตรูทั้งหมดที่ติดสแตค Overwhelm สร้างความเสียหายเวท 125/200/275 (+30% พลังเวท) หน่วยบวกด้วย 4/7/10 (+4% พลังเวท) หน่วยต่อสแตค Overwhelm\nสกิลนี้จะร่ายได้ก็ต่อเมื่อมีแชมเปี้ยนศัตรูที่ติดสแตค Overwhelm เท่านั้น",
+                    "markup": "<spellPassive>ติดตัว</spellPassive>: <keywordMajor>Overwhelm</keywordMajor> จะมีความเสียหายเวทเพิ่มขึ้น<magicDamage> <number of=\"PassiveFlatDamage\">60/70/80 (+10% พลังเวท)</number> หน่วยบวกด้วย <number of=\"PassiveStackDamage\">5/6/7 (+0.75% พลังเวท)</number> หน่วยต่อสแตค</magicDamage><br><br><spellActive>กดใช้</spellActive>: Mel ปลดปล่อยพลังของเธอใส่ศัตรูทั้งหมดที่ติดสแตค <keywordMajor>Overwhelm</keywordMajor> สร้าง<magicDamage>ความเสียหายเวท <number of=\"UltFlatDamage\">125/200/275 (+30% พลังเวท)</number> หน่วยบวกด้วย <number of=\"UltStackDamage\">4/7/10 (+4% พลังเวท)</number> หน่วยต่อสแตค <keywordMajor>Overwhelm</keywordMajor></magicDamage><br><br><rules>สกิลนี้จะร่ายได้ก็ต่อเมื่อมีแชมเปี้ยนศัตรูที่ติดสแตค <keywordMajor>Overwhelm</keywordMajor> เท่านั้น</rules>"
+                }
+            },
+            "castTime": 0.75,
+            "castRange": [
+                25000
+            ],
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "ranged",
+    "damageType": "magic",
+    "difficulty": 2,
+    "style": 10,
+    "strengths": {
+        "crowdControl": 2,
+        "damage": 3,
+        "durability": 1,
+        "mobility": 1,
+        "utility": 1
+    },
+    "tags": [
+        "ระยะไกล",
+        "โจมตีวงกว้าง"
+    ],
+    "since": "15.2",
+    "positions": [
+        {
+            "position": "MIDDLE",
+            "share": 0.01026
+        }
+    ],
+    "attack": {
+        "castTime": 0.2496,
+        "missileSpeed": 1600
+    },
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "MelBasicAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        },
+        {
+            "kind": "critical",
+            "spell": "MelCritAttack",
+            "spellSpeed": 1600,
+            "missileSpeed": 1600
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Summoner's Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "โหมดฝึกการเล่นรูปแบบที่ 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "เครื่องมือช่วยฝึกซ้อม"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Showdown"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Arena"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Classic Rift"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Blood Moon"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "URF"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Doom Bots of Doom"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "Snow Battle ARURF"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "One For All"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Ultimate Spellbook"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Doom Bots"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "DOOM BOTS - VEIGAR'S CURSE!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "DOOM BOTS - VEIGAR'S EVIL!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "DOOM BOTS - VEIGAR'S DOOM!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Legend of the Poro King"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}

@@ -1,0 +1,712 @@
+{
+    "id": 23,
+    "alias": "Tryndamere",
+    "name": "Τρίνταμερ",
+    "title": "ο Βασιλιάς των Βαρβάρων",
+    "roles": [
+        "fighter",
+        "assassin"
+    ],
+    "icon": "plugins/rcp-be-lol-game-data/global/default/v1/champion-icons/23.png",
+    "resource": "Οργή",
+    "stats": {
+        "acquisitionRange": 400,
+        "armor": 33,
+        "armorPerLevel": 5.1,
+        "attackDamage": 66,
+        "attackDamagePerLevel": 4.5,
+        "attackRange": 175,
+        "attackSpeed": 0.67,
+        "attackSpeedPerLevel": 3.4,
+        "attackSpeedRatio": 0.725,
+        "collisionRadius": 35,
+        "critDamage": 2,
+        "health": 696,
+        "healthPerLevel": 108,
+        "healthRegen": 1.7,
+        "healthRegenPerLevel": 0.18,
+        "magicResist": 32,
+        "magicResistPerLevel": 2.15,
+        "mana": 100,
+        "moveSpeed": 345,
+        "selectionHeight": 180,
+        "selectionRadius": 135
+    },
+    "abilities": [
+        {
+            "slot": "P",
+            "spell": "TryndamerePassive",
+            "name": "Οργή Μάχης",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_passive.png",
+            "ranks": 1,
+            "description": "Οι επιθέσεις του Τρίνταμερ του δίνουν 5 Οργή ή 10 Οργή για κάθε Καίριο Χτύπημα και 10 Οργή όταν σκοτώνει μια μονάδα. Μετά από 8 δευτ. εκτός μάχης, ο Τρίνταμερ χάνει 5 Οργή ανά δευτερόλεπτο.\nΚάθε πόντος Οργής αυξάνει την Πιθανότητα Καίριου Χτυπήματος κατά 0.5%.",
+            "markup": "Οι επιθέσεις του Τρίνταμερ του δίνουν <keywordMajor>5 Οργή</keywordMajor> ή <keywordMajor>10 Οργή</keywordMajor> για κάθε Καίριο Χτύπημα και <keywordMajor>10 Οργή</keywordMajor> όταν σκοτώνει μια μονάδα. Μετά από 8 δευτ. εκτός μάχης, ο Τρίνταμερ χάνει <keywordMajor>5 Οργή</keywordMajor> ανά δευτερόλεπτο.<br><br>Κάθε πόντος <keywordMajor>Οργής</keywordMajor> αυξάνει την Πιθανότητα Καίριου Χτυπήματος κατά <number of=\"PassiveCritConversionTooltip\" unit=\"%\">0.5%</number>.",
+            "values": {
+                "CherryFuryModifier": [
+                    1.5
+                ]
+            },
+            "formulas": {
+                "PassiveCritConversionTooltip": {
+                    "text": "0.5",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5
+                            ]
+                        }
+                    ]
+                },
+                "{dc63b617}": {
+                    "text": "0.005",
+                    "parts": [
+                        {
+                            "values": [
+                                0.005
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "slot": "Q",
+            "spell": "TryndamereQ",
+            "name": "Δίψα για Αίμα",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_q.png",
+            "ranks": 5,
+            "cooldown": [
+                12
+            ],
+            "costText": "Χωρίς κόστος",
+            "summary": "Ο Τρίνταμερ ξεχωρίζει στη μάχη, αυξάνοντας τη Ζημιά Επίθεσης αναλογικά με τις πληγές του. Μπορεί να χρησιμοποιήσει τη Δίψα για Αίμα για να καταβροχθίσει την Οργή του και να θεραπεύσει τον εαυτό του.",
+            "description": "Παθητική: Ο Τρίνταμερ διψά για αίμα, αποκτώντας έως και 20/35/50/65/80 Ζημιά Επίθεσης με βάση τη Ζωή που του λείπει.\nΕνεργή: Ο Τρίνταμερ καταναλώνει την Οργή του, αναπληρώνοντας 30/40/50/60/70 (+30% Ισχύος Ικανότητας) συν 0.5/0.95/1.4/1.85/2.3 (+1.2% Ισχύος Ικανότητας) Ζωή ανά Οργή (ανώτατο όριο: 30/40/50/60/70 (+30% Ισχύος Ικανότητας) (+50/95/140/185/230% μέγιστου Μάνα) (+1.2% Ισχύος Ικανότητας × μέγιστου Μάνα)).",
+            "details": "Αποκτά τη μέγιστη Ζημιά Επίθεσης όταν απομένει 10% Ζωής.",
+            "markup": "<spellPassive>Παθητική:</spellPassive> Ο Τρίνταμερ διψά για αίμα, αποκτώντας έως και <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> Ζημιά Επίθεσης</scaleAD> με βάση τη Ζωή που του λείπει.<br><br><spellActive>Ενεργή:</spellActive> Ο Τρίνταμερ καταναλώνει την <keywordMajor>Οργή</keywordMajor> του, αναπληρώνοντας <healing><number of=\"BaseHeal\">30/40/50/60/70 (+30% Ισχύος Ικανότητας)</number> συν <number of=\"HealPerFury\">0.5/0.95/1.4/1.85/2.3 (+1.2% Ισχύος Ικανότητας)</number> Ζωή ανά Οργή (ανώτατο όριο: <number of=\"MaximumHeal\">30/40/50/60/70 (+30% Ισχύος Ικανότητας) (+50/95/140/185/230% μέγιστου Μάνα) (+1.2% Ισχύος Ικανότητας × μέγιστου Μάνα)</number>)</healing>.",
+            "levelUp": [
+                {
+                    "name": "Μέγιστη ζημιά",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Θεραπεία",
+                    "text": "30/40/50/60/70"
+                },
+                {
+                    "name": "Θεραπεία ανά Οργή",
+                    "text": "0.5/0.95/1.4/1.85/2.3"
+                }
+            ],
+            "values": {
+                "APRatio": [
+                    0.3
+                ],
+                "APRatioPerFury": [
+                    0.012
+                ],
+                "BaseHealing": [
+                    30,
+                    40,
+                    50,
+                    60,
+                    70
+                ],
+                "BonusHealPerFury": [
+                    0.5,
+                    0.95,
+                    1.4,
+                    1.85,
+                    2.3
+                ],
+                "MaximumBonusAD": [
+                    20,
+                    35,
+                    50,
+                    65,
+                    80
+                ],
+                "RemainingHealthThreshold": [
+                    0.1
+                ]
+            },
+            "formulas": {
+                "BaseHeal": {
+                    "text": "30/40/50/60/70 (+30% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        }
+                    ]
+                },
+                "HealPerFury": {
+                    "text": "0.5/0.95/1.4/1.85/2.3 (+1.2% Ισχύος Ικανότητας)",
+                    "parts": [
+                        {
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "1.2% Ισχύος Ικανότητας",
+                            "values": [
+                                0.012
+                            ]
+                        }
+                    ]
+                },
+                "MaximumHeal": {
+                    "text": "30/40/50/60/70 (+30% Ισχύος Ικανότητας) (+50/95/140/185/230% μέγιστου Μάνα) (+1.2% Ισχύος Ικανότητας × μέγιστου Μάνα)",
+                    "parts": [
+                        {
+                            "values": [
+                                30,
+                                40,
+                                50,
+                                60,
+                                70
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "30% Ισχύος Ικανότητας",
+                            "values": [
+                                0.3
+                            ]
+                        },
+                        {
+                            "by": "ap*mana",
+                            "text": "1.2% Ισχύος Ικανότητας × μέγιστου Μάνα",
+                            "values": [
+                                0.012
+                            ]
+                        },
+                        {
+                            "by": "mana",
+                            "text": "50/95/140/185/230% μέγιστου Μάνα",
+                            "values": [
+                                0.5,
+                                0.95,
+                                1.4,
+                                1.85,
+                                2.3
+                            ]
+                        }
+                    ]
+                }
+            },
+            "modes": {
+                "CHERRY": {
+                    "values": {
+                        "APRatio": [
+                            0.5
+                        ],
+                        "APRatioPerFury": [
+                            0.02
+                        ],
+                        "BaseHealing": [
+                            60,
+                            80,
+                            100,
+                            120,
+                            140
+                        ],
+                        "BonusHealPerFury": [
+                            1,
+                            1.75,
+                            2.5,
+                            3.25,
+                            4
+                        ]
+                    },
+                    "formulas": {
+                        "BaseHeal": {
+                            "text": "60/80/100/120/140 (+50% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.5
+                                    ]
+                                }
+                            ]
+                        },
+                        "HealPerFury": {
+                            "text": "1/1.75/2.5/3.25/4 (+2% Ισχύος Ικανότητας)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "2% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.02
+                                    ]
+                                }
+                            ]
+                        },
+                        "MaximumHeal": {
+                            "text": "60/80/100/120/140 (+50% Ισχύος Ικανότητας) (+100/175/250/325/400% μέγιστου Μάνα) (+2% Ισχύος Ικανότητας × μέγιστου Μάνα)",
+                            "parts": [
+                                {
+                                    "values": [
+                                        60,
+                                        80,
+                                        100,
+                                        120,
+                                        140
+                                    ]
+                                },
+                                {
+                                    "by": "ap",
+                                    "text": "50% Ισχύος Ικανότητας",
+                                    "values": [
+                                        0.5
+                                    ]
+                                },
+                                {
+                                    "by": "ap*mana",
+                                    "text": "2% Ισχύος Ικανότητας × μέγιστου Μάνα",
+                                    "values": [
+                                        0.02
+                                    ]
+                                },
+                                {
+                                    "by": "mana",
+                                    "text": "100/175/250/325/400% μέγιστου Μάνα",
+                                    "values": [
+                                        1,
+                                        1.75,
+                                        2.5,
+                                        3.25,
+                                        4
+                                    ]
+                                }
+                            ]
+                        }
+                    },
+                    "description": "Παθητική: Ο Τρίνταμερ διψά για αίμα, αποκτώντας έως και 20/35/50/65/80 Ζημιά Επίθεσης με βάση τη Ζωή που του λείπει.\nΕνεργή: Ο Τρίνταμερ καταναλώνει την Οργή του, αναπληρώνοντας 60/80/100/120/140 (+50% Ισχύος Ικανότητας) συν 1/1.75/2.5/3.25/4 (+2% Ισχύος Ικανότητας) Ζωή ανά Οργή (ανώτατο όριο: 60/80/100/120/140 (+50% Ισχύος Ικανότητας) (+100/175/250/325/400% μέγιστου Μάνα) (+2% Ισχύος Ικανότητας × μέγιστου Μάνα)).",
+                    "markup": "<spellPassive>Παθητική:</spellPassive> Ο Τρίνταμερ διψά για αίμα, αποκτώντας έως και <scaleAD><number of=\"MaximumBonusAD\">20/35/50/65/80</number> Ζημιά Επίθεσης</scaleAD> με βάση τη Ζωή που του λείπει.<br><br><spellActive>Ενεργή:</spellActive> Ο Τρίνταμερ καταναλώνει την <keywordMajor>Οργή</keywordMajor> του, αναπληρώνοντας <healing><number of=\"BaseHeal\">60/80/100/120/140 (+50% Ισχύος Ικανότητας)</number> συν <number of=\"HealPerFury\">1/1.75/2.5/3.25/4 (+2% Ισχύος Ικανότητας)</number> Ζωή ανά Οργή (ανώτατο όριο: <number of=\"MaximumHeal\">60/80/100/120/140 (+50% Ισχύος Ικανότητας) (+100/175/250/325/400% μέγιστου Μάνα) (+2% Ισχύος Ικανότητας × μέγιστου Μάνα)</number>)</healing>."
+                }
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "W",
+            "spell": "TryndamereW",
+            "name": "Κραυγή Χλευασμού",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_w.png",
+            "ranks": 5,
+            "cooldown": [
+                14
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                850
+            ],
+            "summary": "Ο Τρίνταμερ βγάζει μια προσβλητική κραυγή που μειώνει τη Ζημιά Επίθεσης των γύρω Ηρώων. Όσοι εχθροί έχουν στραμμένη την πλάτη τους στον Τρίνταμερ θα έχουν επίσης μειωμένη Ταχύτητα Κίνησης.",
+            "description": "Ο Τρίνταμερ προσβάλλει τους εχθρούς του, μειώνοντας τη Ζημιά Επίθεσης των Ηρώων κατά 20/35/50/65/80 για 4 δευτ. και Επιβραδύνοντάς τους κατά 30/35/40/45/50%, όσο τρέχουν μακριά του για 3.25 δευτ.",
+            "markup": "Ο Τρίνταμερ προσβάλλει τους εχθρούς του, μειώνοντας τη Ζημιά Επίθεσης των Ηρώων κατά <number of=\"ADReduction\" times=\"-1\">20/35/50/65/80</number> για <number of=\"ReductionDuration\">4</number> δευτ. και <status>Επιβραδύνοντάς</status> τους κατά <number of=\"SlowPotency\" times=\"-100\" unit=\"%\">30/35/40/45/50%</number>, όσο τρέχουν μακριά του για <number of=\"SlowDuration\">3.25</number> δευτ.",
+            "levelUp": [
+                {
+                    "name": "Μείωση Σωματικής Ζημιάς",
+                    "text": "20/35/50/65/80"
+                },
+                {
+                    "name": "Επιβράδυνση",
+                    "text": "30/35/40/45/50%"
+                }
+            ],
+            "values": {
+                "ADReduction": [
+                    -20,
+                    -35,
+                    -50,
+                    -65,
+                    -80
+                ],
+                "ReductionDuration": [
+                    4
+                ],
+                "SlowDuration": [
+                    3.25
+                ],
+                "SlowPotency": [
+                    -0.3,
+                    -0.35,
+                    -0.4,
+                    -0.45,
+                    -0.5
+                ]
+            },
+            "castTime": 0.25,
+            "displayRange": [
+                850
+            ],
+            "targeting": "aroundSelf",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "E",
+            "spell": "TryndamereE",
+            "name": "Περιστρεφόμενο Κόψιμο",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_e.png",
+            "ranks": 5,
+            "cooldown": [
+                12,
+                11,
+                10,
+                9,
+                8
+            ],
+            "costText": "Χωρίς κόστος",
+            "range": [
+                650
+            ],
+            "summary": "Ο Τρίνταμερ κόβει προς το μέρος μιας στοχευμένης μονάδας και προκαλεί ζημιά στους εχθρούς που βρίσκονται στο διάβα του.",
+            "description": "Ο Τρίνταμερ περιστρέφεται καθώς περνάει μέσα από τους εχθρούς του, προκαλώντας 80/120/160/200/240 (+80% Ισχύος Ικανότητας) (+100% μπόνους Ζημιάς Επίθεσης) Σωματική Ζημιά και συγκεντρώνοντας 2 Οργή για κάθε εχθρό που χτυπάει, η οποία αυξάνεται σε 5 Οργή ενάντια σε Ήρωες.\nΟ Χρόνος Επαναφόρτισης αυτής της ικανότητας μειώνεται κατά 0.75 δευτ. κάθε φορά που ο Τρίνταμερ προκαλεί Καίριο Χτύπημα και κατά 1.5 δευτ. κάθε φορά που ο Τρίνταμερ προκαλεί Καίριο Χτύπημα σε Ήρωα.",
+            "markup": "Ο Τρίνταμερ περιστρέφεται καθώς περνάει μέσα από τους εχθρούς του, προκαλώντας <physicalDamage><number of=\"TotalDamage\">80/120/160/200/240 (+80% Ισχύος Ικανότητας) (+100% μπόνους Ζημιάς Επίθεσης)</number> Σωματική Ζημιά</physicalDamage> και συγκεντρώνοντας <keywordMajor><number of=\"NonChampFuryGain\">2</number> Οργή</keywordMajor> για κάθε εχθρό που χτυπάει, η οποία αυξάνεται σε <keywordMajor><number of=\"ChampFuryGain\">5</number> Οργή</keywordMajor> ενάντια σε Ήρωες.<br><br>Ο Χρόνος Επαναφόρτισης αυτής της ικανότητας μειώνεται κατά <number of=\"NonChampCDRefund\">0.75</number> δευτ. κάθε φορά που ο Τρίνταμερ προκαλεί Καίριο Χτύπημα και κατά <number of=\"ChampCDRefund\">1.5</number> δευτ. κάθε φορά που ο Τρίνταμερ προκαλεί Καίριο Χτύπημα σε Ήρωα.",
+            "levelUp": [
+                {
+                    "name": "Ζημιά",
+                    "text": "80/120/160/200/240"
+                },
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "12/11/10/9/8"
+                }
+            ],
+            "values": {
+                "ADRatio": [
+                    1
+                ],
+                "APRatio": [
+                    0.8
+                ],
+                "ChampCDRefund": [
+                    1.5
+                ],
+                "ChampFuryGain": [
+                    5
+                ],
+                "Damage": [
+                    80,
+                    120,
+                    160,
+                    200,
+                    240
+                ],
+                "DamageAoE": [
+                    225
+                ],
+                "NonChampCDRefund": [
+                    0.75
+                ],
+                "NonChampFuryGain": [
+                    2
+                ]
+            },
+            "formulas": {
+                "TotalDamage": {
+                    "text": "80/120/160/200/240 (+80% Ισχύος Ικανότητας) (+100% μπόνους Ζημιάς Επίθεσης)",
+                    "parts": [
+                        {
+                            "values": [
+                                80,
+                                120,
+                                160,
+                                200,
+                                240
+                            ]
+                        },
+                        {
+                            "by": "ap",
+                            "text": "80% Ισχύος Ικανότητας",
+                            "values": [
+                                0.8
+                            ]
+                        },
+                        {
+                            "by": "bonus ad",
+                            "text": "100% μπόνους Ζημιάς Επίθεσης",
+                            "values": [
+                                1
+                            ]
+                        }
+                    ]
+                }
+            },
+            "castTime": 0,
+            "castRange": [
+                25000
+            ],
+            "displayRange": [
+                650
+            ],
+            "targeting": "location",
+            "canCancelWindup": false
+        },
+        {
+            "slot": "R",
+            "spell": "UndyingRage",
+            "name": "Αθάνατη Οργή",
+            "icon": "game/assets/characters/tryndamere/hud/icons2d/tryndamere_r.png",
+            "ranks": 3,
+            "cooldown": [
+                120,
+                100,
+                80
+            ],
+            "costText": "Χωρίς κόστος",
+            "summary": "Το πάθος του Τρίνταμερ για μάχη γίνεται τόσο ισχυρό που δεν μπορεί να πεθάνει, όσο τραυματισμένος και αν είναι.",
+            "description": "Ο Τρίνταμερ γίνεται άτρωτος στον θάνατο για 5 δευτ., καθώς η Ζωή του δεν μειώνεται κάτω από 30/50/70, ενώ αποκτά αμέσως 50/75/100 Οργή.",
+            "details": "Αυτή η ικανότητα μπορεί να χρησιμοποιηθεί και όταν είναι Εξουδετερωμένος.",
+            "markup": "Ο Τρίνταμερ γίνεται άτρωτος στον θάνατο για <number of=\"TryndRDuration\">5</number> δευτ., καθώς η Ζωή του δεν μειώνεται κάτω από <number of=\"TryndRMinHealth\">30/50/70</number>, ενώ αποκτά αμέσως <keywordMajor><number of=\"TryndRFuryGain\">50/75/100</number> Οργή</keywordMajor>.",
+            "levelUp": [
+                {
+                    "name": "Χρόνος Επαναφόρτισης",
+                    "text": "120/100/80"
+                },
+                {
+                    "name": "Ελάχιστη Ζωή",
+                    "text": "30/50/70"
+                },
+                {
+                    "name": "Οργή που αποκτήθηκε",
+                    "text": "50/75/100"
+                }
+            ],
+            "values": {
+                "TryndRDuration": [
+                    5
+                ],
+                "TryndRFuryGain": [
+                    50,
+                    75,
+                    100
+                ],
+                "TryndRMinHealth": [
+                    30,
+                    50,
+                    70
+                ]
+            },
+            "castTime": 0,
+            "targeting": "self",
+            "canCancelWindup": false
+        }
+    ],
+    "attackType": "melee",
+    "damageType": "physical",
+    "difficulty": 1,
+    "style": 2,
+    "strengths": {
+        "crowdControl": 1,
+        "damage": 3,
+        "durability": 2,
+        "mobility": 2,
+        "utility": 1
+    },
+    "tags": [
+        "Μονομαχία",
+        "Αυτόματες Επιθέσεις"
+    ],
+    "positions": [
+        {
+            "position": "TOP",
+            "share": 0.01379
+        }
+    ],
+    "attacks": [
+        {
+            "kind": "basic",
+            "spell": "TryndamereBasicAttack",
+            "probability": 0.7,
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "critical",
+            "spell": "TryndamereCritAttack",
+            "spellSpeed": 347.8
+        },
+        {
+            "kind": "extra",
+            "spell": "TryndamereBasicAttack2",
+            "probability": 0.3,
+            "spellSpeed": 347.8
+        }
+    ],
+    "words": [
+        {
+            "kind": "mode",
+            "id": "CLASSIC",
+            "name": "Φαράγγι των Επικαλεστών"
+        },
+        {
+            "kind": "mode",
+            "id": "LCURGMDISABLED",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_1",
+            "name": "Οδηγός Εκμάθησης - Μέρος 1"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_2",
+            "name": "Οδηγός Εκμάθησης - Μέρος 2"
+        },
+        {
+            "kind": "mode",
+            "id": "TUTORIAL_MODULE_3",
+            "name": "Οδηγός Εκμάθησης - Μέρος 3"
+        },
+        {
+            "kind": "mode",
+            "id": "PRACTICETOOL",
+            "name": "Εργαλείο Εξάσκησης"
+        },
+        {
+            "kind": "mode",
+            "id": "SWIFTPLAY",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "ARAM",
+            "name": "ARAM"
+        },
+        {
+            "kind": "mode",
+            "id": "FIRSTBLOOD",
+            "name": "Αναμέτρηση"
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "KIWI_JADE",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "TFT",
+            "name": "Teamfight Tactics"
+        },
+        {
+            "kind": "mode",
+            "id": "CHERRY",
+            "name": "Αρένα"
+        },
+        {
+            "kind": "mode",
+            "id": "JADE",
+            "name": "Κλασικό Φαράγγι"
+        },
+        {
+            "kind": "mode",
+            "id": "ASSASSINATE",
+            "name": "Ματωμένο Φεγγάρι"
+        },
+        {
+            "kind": "mode",
+            "id": "URF",
+            "name": "Υπερταχύτατο Πυρ"
+        },
+        {
+            "kind": "mode",
+            "id": "ARSR",
+            "name": ""
+        },
+        {
+            "kind": "mode",
+            "id": "DOOMBOTSTEEMO",
+            "name": "Ολέθρια Bots του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "SNOWURF",
+            "name": "ARURF - Μάχες στα Χιόνια"
+        },
+        {
+            "kind": "mode",
+            "id": "ONEFORALL",
+            "name": "Ένας για Όλους"
+        },
+        {
+            "kind": "mode",
+            "id": "ULTBOOK",
+            "name": "Υπέρτατο Βιβλίο Επικαλεστή"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY",
+            "name": "Bot του Ολέθρου"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_1",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Η ΚΑΤΑΡΑ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_2",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- ΤΟ ΚΑΚΟ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "RUBY_TRIAL_3",
+            "name": "BOT ΤΟΥ ΟΛΕΘΡΟΥ- Ο ΟΛΕΘΡΟΣ ΤΟΥ ΒΕΪΓΚΑΡ!"
+        },
+        {
+            "kind": "mode",
+            "id": "KINGPORO",
+            "name": "Ο Θρύλος του Βασιλιά των Πόρο"
+        },
+        {
+            "kind": "mode",
+            "id": "BASELINESR",
+            "name": ""
+        }
+    ]
+}
